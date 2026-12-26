@@ -57,7 +57,7 @@ const texts: UiTexts<SidebarWord> = {
     open: "ナビゲーションを開く",
     sidebar: "サイドバー",
     hide: "サイドバーを隠す",
-    show: "サイドバーを表示",
+    show: "サイドバーを表示する",
     width: "サイドバーの幅",
   },
   zh: {

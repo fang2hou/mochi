@@ -34,7 +34,7 @@ export type Answers = Readonly<Record<string, Answer>>;
 
 const places: ByLanguage<(at: number, questions: number) => string> = {
   ja: (at, questions) => `${questions}問中${at}問目`,
-  zh: (at, questions) => `第 ${at} 题，共 ${questions} 题`,
+  zh: (at, questions) => `第 ${at} 项，共 ${questions} 项`,
   "zh-Hant": (at, questions) => `第 ${at} 題，共 ${questions} 題`,
   ko: (at, questions) => `${questions}개 중 ${at}번째`,
   en: (at, questions) => `Question ${at} of ${questions}`,

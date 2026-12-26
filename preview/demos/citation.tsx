@@ -31,15 +31,15 @@ interface SourceTexts {
 
 const texts = defineTexts<SourceTexts>({
   ja: {
-    basic: "文中の出典",
+    basic: "文中の出典番号",
     list: "出典の一覧",
     scene: "出典付きの回答",
     sceneNote:
       "番号にホバーまたはフォーカスすると、出典の該当箇所が表示されます。",
-    first: "育児休業は、子が1歳になる前日まで取得できます",
-    second: "。保育所に入れないなどの事情があれば、2歳まで延長できます",
+    first: "育児休業は、お子さんが1歳になる日の前日まで取得できます",
+    second: "。保育所に入れないなどの事情がある場合は、2歳まで延長できます",
     third:
-      "。申請は休業を始める1か月前までに、人事システムの「休暇・休業」から行ってください",
+      "。開始予定日の1か月前までに、人事システムの「休暇・休業」から申請してください",
     end: "。",
     sources: [
       {
@@ -67,11 +67,10 @@ const texts = defineTexts<SourceTexts>({
     basic: "行内引用编号",
     list: "引用来源列表",
     scene: "带引用来源的回答",
-    sceneNote: "悬停或聚焦编号，浮层展示引用来源的原文摘录。",
-    first: "入职满一年的员工，每年有 5 天年假",
-    second: "；累计工作满十年的，有 10 天",
-    third:
-      "。当年没有休完的，可以顺延到次年 3 月底，需要在 12 月 25 日前提交申请",
+    sceneNote: "鼠标悬停或键盘聚焦到角标数字上，会浮出对应来源的原文摘录。",
+    first: "工作满一年每年可休 5 天年假",
+    second: "，累计工龄满十年可休 10 天",
+    third: "。当年没休完的可顺延到次年 3 月底，但要在 12 月 25 日前提交申请",
     end: "。",
     sources: [
       {
@@ -99,10 +98,10 @@ const texts = defineTexts<SourceTexts>({
     scene: "Answer with citations",
     sceneNote:
       "Hover or focus a citation number to preview its source excerpt.",
-    first: "You can carry up to five days of leave over into next year",
-    second: ". They have to be taken by the end of March",
+    first: "You can carry over up to five days of unused leave into next year",
+    second: ". You’ll need to use those days by March 31",
     third:
-      ". Ask your manager before December 19 so the days show up in your January balance",
+      ". Get your manager’s approval by December 19 so they show up in your January balance",
     end: ".",
     sources: [
       {

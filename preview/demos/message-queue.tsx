@@ -18,24 +18,23 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "送信待ちのメッセージは、編集、キャンセル、即時送信ができます。",
-    scene: "応答中の追加入力",
+    basicNote: "送信待ちのメッセージを編集、取り消し、今すぐ送信できます。",
+    scene: "回答中に続けて送る",
     sceneNote:
-      "応答中に送信するとメッセージ入力欄の上で送信待ちになり、編集、キャンセル、即時送信ができます。",
-    first: "表の単位は万円にそろえてください。",
-    second: "終わったら、田村さんに送る短い説明も書いてください。",
-    draft: "去年の数字も並べてください。",
+      "Composer に onQueue を渡すと、回答中に送ったメッセージが入力欄の上に並びます。",
+    first: "表の単位は万円に揃えてもらえますか？",
+    second: "終わったら、田村さんに送る短い説明もお願いします。",
+    draft: "去年の数字も追加でお願いします。",
     sent: "送信しました：",
   },
   zh: {
     basic: "基本用法",
-    basicNote: "待发队列中的消息可编辑、移除或立即发送。",
+    basicNote: "排队中的消息可以随时修改、移除或插队立即发送。",
     scene: "配合消息输入框",
-    sceneNote:
-      "执行期间发送的消息会进入输入框上方的待发队列，可编辑、移除或立即发送。",
-    first: "表格的单位请统一用万元。",
-    second: "做完以后，再写一段发给陈立群的简短说明。",
-    draft: "请把去年的数字也列出来。",
+    sceneNote: "智能体还在回复时，新发出的消息会暂存在输入框上方排队。",
+    first: "表格单位统一用万元。",
+    second: "整理完再写几句简短说明，我直接发给陈立群。",
+    draft: "把去年的数字也列出来。",
     sent: "已发送：",
   },
   en: {
@@ -43,9 +42,9 @@ const texts = defineTexts({
     basicNote: "Queued messages can be edited, removed, or sent immediately.",
     scene: "With composer",
     sceneNote:
-      "Messages submitted while the agent is responding queue above the composer to edit, remove, or send immediately.",
-    first: "Please show all amounts in thousands.",
-    second: "Then add a short note I can send to James.",
+      "Pass onQueue to Composer so messages sent while the agent is busy wait above the input.",
+    first: "Show all amounts in thousands.",
+    second: "After that, draft a short summary I can forward to James.",
     draft: "Put last year’s numbers next to them.",
     sent: "Sent: ",
   },

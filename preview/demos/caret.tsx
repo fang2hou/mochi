@@ -17,21 +17,22 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    caret: "カスタム描画のキャレット",
-    caretNote: "キャレットの幅は 2 px です。入力欄は内容に合わせて伸びます。",
+    caret: "基本",
+    caretNote: "幅 2px の文字カーソルです。入力内容に合わせて枠が伸びます。",
     start: "公開日は3月10日とし、\n説明会を2月中に2回開きます。",
     memo: "メモ",
   },
   zh: {
     caret: "输入光标",
-    caretNote: "输入光标宽 2 px，输入框随内容自动增高。",
+    caretNote: "宽 2 px，用于在自定义编辑区域里绘制输入光标。",
     start: "3 月 10 日正式发布，\n2 月内举办两场说明会。",
     memo: "备忘",
   },
   en: {
     caret: "Text caret",
-    caretNote: "Draws a 2 px caret in a field that grows with its content.",
-    start: "We go public on March 10\nand hold two briefings in February.",
+    caretNote:
+      "Caret draws a 2 px cursor inside a field that grows as you type.",
+    start: "We launch on March 10\nand run two customer briefings in February.",
     memo: "Notes",
   },
 });

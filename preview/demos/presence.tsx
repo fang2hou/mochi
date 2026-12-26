@@ -16,35 +16,37 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "プレゼンス", zh: "显隐过渡", en: "Presence" },
+  title: { ja: "表示アニメーション", zh: "出入场过渡", en: "Presence" },
   group: "motion",
   order: 1,
 };
 
 const texts = defineTexts({
   ja: {
-    own: "カスタムパネルのマウント制御",
-    ownNote: "Base UI を使わないパネルでも、同じアニメーションで開閉します。",
+    own: "カスタムパネルの開閉",
+    ownNote:
+      "Base UI を使わない独自の要素にも、開閉時のアニメーションを付けられます。",
     panel: "カスタムパネル",
-    stays: "閉じるときも、アニメーションが終わるまで残ります。",
+    stays: "閉じるときも、アニメーションが終わるまで画面に残ります。",
     below: "下に開く",
     above: "上に開く",
     right: "右に開く",
   },
   zh: {
     own: "自定义面板",
-    ownNote: "非 Base UI 面板也可复用同一套显隐过渡动效。",
+    ownNote: "给自定义元素加上与内置浮层一致的出入场动画。",
     panel: "自定义面板",
-    stays: "关闭时会保留到退出动效结束。",
+    stays: "关闭后会等退场动画播完再卸载节点。",
     below: "向下打开",
     above: "向上打开",
     right: "向右打开",
   },
   en: {
-    own: "Custom positioned panels",
-    ownNote: "Adds enter and exit animations to elements outside Base UI.",
+    own: "Custom panel",
+    ownNote:
+      "Wrap custom elements outside Base UI in Presence to animate them on mount and unmount.",
     panel: "Custom panel",
-    stays: "Stays mounted until the exit animation completes.",
+    stays: "This panel stays mounted until its exit animation finishes.",
     below: "Open below",
     above: "Open above",
     right: "Open to the right",

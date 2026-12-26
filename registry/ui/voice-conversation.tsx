@@ -133,7 +133,7 @@ export function VoiceConversation({
         interrupt: "打断",
         end: "结束",
         connecting: "正在连接",
-        listening: "正在听",
+        listening: "正在聆听",
         thinking: "正在思考",
         speaking: "正在说话",
         muted: "已静音",

@@ -24,13 +24,13 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    own: "カスタムトラックへの組み込み",
+    own: "基本",
     ownNote:
       "選択中の要素に data-selected を付けると、インジケーターがそこへスライドします。",
-    across: "別コンポーネント間の引き継ぎ",
+    across: "コンポーネントをまたぐ移動",
     acrossNote:
-      "画面ごとに別のトラックでも、同じ group なら前の位置から動きます。",
-    none: "未選択の状態",
+      "別々の要素に分かれていても、同じ group を指定すれば前の位置からスライドします。",
+    none: "未選択",
     switch: "画面の切り替え",
     meetings: "会議",
     knowledge: "ナレッジ",
@@ -39,10 +39,11 @@ const texts = defineTexts({
   },
   zh: {
     own: "自定义按钮组",
-    ownNote: "为选中项添加 data-selected，选中高亮会自动过渡到该项。",
+    ownNote: "给当前项加上 data-selected，高亮背景就会自动滑过去。",
     across: "跨页面",
-    acrossNote: "各页面独立渲染按钮组，同名 group 可跨页面衔接选中高亮。",
-    none: "未选中状态",
+    acrossNote:
+      "给不同页面的按钮组设置相同的 group，切换页面时高亮会从原来的位置滑过来。",
+    none: "无选中项",
     switch: "切换页面",
     meetings: "会议",
     knowledge: "知识库",
@@ -52,14 +53,14 @@ const texts = defineTexts({
   en: {
     own: "Custom buttons",
     ownNote:
-      "Set data-selected on the active element and the indicator animates to it automatically.",
+      "Place SelectionIndicator first in the track and set data-selected on the active button.",
     across: "Across pages",
     acrossNote:
-      "Indicators sharing a group prop animate smoothly between separate containers.",
+      "Give indicators in separate containers the same group prop so a single highlight slides from the old spot to the new one.",
     none: "No selection",
     switch: "Switch view",
     meetings: "Meetings",
-    knowledge: "Knowledge",
+    knowledge: "Docs",
     settings: "Settings",
     clear: "Clear selection",
   },

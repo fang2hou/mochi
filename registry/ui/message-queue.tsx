@@ -84,7 +84,7 @@ export function MessageQueue({
       ja: {
         label: "送信待ちのメッセージ",
         edit: "編集",
-        remove: "取り消す",
+        remove: "取り消し",
         sendNow: "今すぐ送信",
         save: "保存",
       },

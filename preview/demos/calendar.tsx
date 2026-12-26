@@ -29,10 +29,10 @@ const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote:
-      "月名、曜日名、週の開始曜日、休日の配色はページのロケールに従い、矢印キーで前後の月へ移動できます。",
-    range: "選択範囲の制限",
-    rangeNote: "min と max で、今日から2週間以内に制限しています。",
-    noClear: "クリアボタンの非表示",
+      "月や曜日の表記、週の開始曜日、休日の色はページのロケールに従います。",
+    range: "選択できる期間",
+    rangeNote: "min と max で選択できる期間を指定します。",
+    noClear: "クリアボタンなし",
     locales: "ロケールの指定",
     localesNote: "ページと違うロケールで表示するときだけ locale を指定します。",
     locale: "ロケール",
@@ -41,25 +41,26 @@ const texts = defineTexts({
   zh: {
     basic: "基本用法",
     basicNote:
-      "月份与星期的名称、每周第一天、休息日颜色随页面语言而定，方向键可以跨月。",
-    range: "限定范围",
+      "月份、星期、每周起始日和休息日自动跟随页面语言，按方向键可跨月移动。",
+    range: "可选范围",
     rangeNote: "只能选今天起两周内的日期。",
     noClear: "隐藏清除按钮",
     locales: "指定语言与地区",
-    localesNote: "只有要显示与页面不同的语言时才需要指定。",
+    localesNote: "默认跟随页面语言，单独展示其他语言时再传 locale。",
     locale: "语言与地区",
     date: "日期",
   },
   en: {
     basic: "Basic",
     basicNote:
-      "Month and weekday names, first day of the week, and weekends follow the page locale, and arrow keys move across months.",
+      "Month names, the first day of the week, and weekends follow the page locale automatically.",
     range: "Min and max dates",
-    rangeNote: "Restricts selection to the next two weeks from today.",
-    noClear: "Non-clearable",
+    rangeNote:
+      "You can restrict selection to a date window, such as the next two weeks.",
+    noClear: "Without clear button",
     locales: "Custom locale",
     localesNote:
-      "Only needed when displaying a locale different from the page.",
+      "Pass locale only when the calendar needs a different language or region than the rest of the page.",
     locale: "Language and region",
     date: "Date",
   },

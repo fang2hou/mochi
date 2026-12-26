@@ -298,7 +298,7 @@ export function Questionnaire({
         next: "下一步",
         confirm: "确认回答",
         skip: "跳过",
-        several: "可选择多项。",
+        several: "可多选",
         own: "自行填写",
         summary: "请确认你的回答",
         answers: "你的回答",

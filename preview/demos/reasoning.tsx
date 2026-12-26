@@ -17,44 +17,46 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    basic: "思考完了後",
-    basicNote: "1行に折りたたまれ、押すと展開できます。",
-    nothing: "テキスト出力前",
+    basic: "完了",
+    basicNote: "1行にまとまり、クリックすると展開できます。",
+    nothing: "開始直後",
     thinking: "思考中",
-    scene: "思考開始から完了まで",
-    sceneNote: "thinking の間は展開されたまま、新しい行に追従します。",
+    scene: "開始から完了まで",
+    sceneNote:
+      "thinking の間は開いたまま新しい行へ追従し、終わると自動で折りたたまれます。",
     again: "もう一度再生",
     begun:
-      "会議室の希望は、来週の火曜か水曜の午後で、8人が入れる部屋。\n\n火曜の午後は、大会議室が15時まで営業部の研修で埋まっている。第2会議室は空いているが、定員は6人なので足りない。",
+      "希望条件は、来週の火曜か水曜の午後で8名が入れる会議室です。\n\n火曜の午後は、大会議室が15時まで営業部の研修で埋まっています。第2会議室は空いていますが、定員6名のため足りません。",
     thought:
-      "会議室の希望は、来週の火曜か水曜の午後で、8人が入れる部屋。\n\n火曜の午後は、大会議室が15時まで営業部の研修で埋まっている。第2会議室は空いているが、定員は6人なので足りない。\n\n水曜は、大会議室が13時から17時まで空いている。ただし田村さんは14時まで外出の予定が入っている。\n\nそうすると、水曜の14時半からなら全員がそろう。移動の時間を考えても、30分あれば間に合うはず。\n\n念のため、木曜の午前も候補として添えておく。",
+      "希望条件は、来週の火曜か水曜の午後で8名が入れる会議室です。\n\n火曜の午後は、大会議室が15時まで営業部の研修で埋まっています。第2会議室は空いていますが、定員6名のため足りません。\n\n水曜の午後は、大会議室が13時から17時まで空いています。ただ、田村さんに14時まで外出の予定が入っています。\n\n移動時間を30分見込むと、水曜の14時半からなら全員が揃います。\n\n念のため、木曜の午前も予備の候補として添えておきます。",
   },
   zh: {
-    basic: "思考完成",
-    basicNote: "完成后收起为单行，点击可展开查看。",
-    nothing: "尚无内容",
+    basic: "已完成",
+    basicNote: "思考结束后自动收成一行，点击可展开查看完整过程。",
+    nothing: "无展开内容",
     thinking: "正在思考",
     scene: "实时思考过程",
-    sceneNote: "思考期间保持展开，并自动滚动到最新一行。",
+    sceneNote: "思考过程中默认展开，新内容输出时自动滚到底部。",
     again: "重新播放",
     begun:
-      "会议室的要求是下周二或周三下午，能坐下 8 个人。\n\n周二下午，大会议室到 15 点之前都被销售部的培训占用。第二会议室空着，但只能坐 6 个人，不够。",
+      "用户要订下周二或周三下午的会议室，参会人数 8 人。\n\n先看周二下午：大会议室 15 点前有销售部培训；第二会议室虽然空闲，但最多容纳 6 人，坐不下。",
     thought:
-      "会议室的要求是下周二或周三下午，能坐下 8 个人。\n\n周二下午，大会议室到 15 点之前都被销售部的培训占用。第二会议室空着，但只能坐 6 个人，不够。\n\n周三大会议室 13 点到 17 点都空着，不过陈立群 14 点之前在外面拜访客户。\n\n这样看来，周三 14 点半开始，所有人都能到。算上路上的时间，留半小时应该来得及。\n\n保险起见，再把周四上午作为备选一起列出来。",
+      "用户要订下周二或周三下午的会议室，参会人数 8 人。\n\n先看周二下午：大会议室 15 点前有销售部培训；第二会议室虽然空闲，但最多容纳 6 人，坐不下。\n\n再看周三下午：大会议室 13 点到 17 点都空闲，不过陈立群 14 点前在外拜访客户。\n\n如果定在周三 14 点半，留出半小时返程时间，所有人都能赶上。\n\n稳妥起见，把周四上午也作为备选方案一并附上。",
   },
   en: {
     basic: "Completed",
-    basicNote: "Collapses to a summary line that expands on click.",
+    basicNote:
+      "Finished reasoning collapses to a single line you can click to expand.",
     nothing: "Waiting for output",
     thinking: "In progress",
     scene: "Streaming",
     sceneNote:
-      "Stays expanded while streaming and auto-scrolls to the latest line.",
+      "The block stays open while streaming and scrolls with new lines.",
     again: "Play again",
     begun:
-      "They need a room for eight people on Tuesday or Wednesday afternoon next week.\n\nOn Tuesday, the large room is booked for sales training until 3:00 PM. The second room is open, but it only seats six.",
+      "Let’s find a room that fits eight people next Tuesday or Wednesday afternoon.\n\nLooking at Tuesday: the large conference room is booked for sales training until 3:00 PM. The other room is open, but it only seats six.",
     thought:
-      "They need a room for eight people on Tuesday or Wednesday afternoon next week.\n\nOn Tuesday, the large room is booked for sales training until 3:00 PM. The second room is open, but it only seats six.\n\nOn Wednesday, the large room is open from 1:00 PM to 5:00 PM. James is out with a client until 2:00 PM, though.\n\nStarting at 2:30 PM on Wednesday works for everyone and leaves 30 minutes for travel back.\n\nI’ll offer Thursday morning as a backup.",
+      "Let’s find a room that fits eight people next Tuesday or Wednesday afternoon.\n\nLooking at Tuesday: the large conference room is booked for sales training until 3:00 PM. The other room is open, but it only seats six.\n\nWednesday looks better: the large room is free from 1:00 PM to 5:00 PM. Checking calendars, James is out with a client until 2:00 PM.\n\nStarting at 2:30 PM on Wednesday gives him 30 minutes to get back and works for everyone else.\n\nI’ll suggest Wednesday at 2:30 PM and offer Thursday morning as a backup.",
   },
 });
 
