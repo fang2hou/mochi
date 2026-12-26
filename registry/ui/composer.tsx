@@ -286,7 +286,7 @@ export function Composer({
               {stopping.mounted && (
                 <IconButton
                   label={text.stop}
-                  tone="plain"
+                  tone="secondary"
                   size="small"
                   tooltipSide="top"
                   className="ui-composer__stop"
