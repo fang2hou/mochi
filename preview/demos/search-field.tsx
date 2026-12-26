@@ -40,7 +40,7 @@ const texts = defineTexts({
     basic: "基本用法",
     withText: "已输入内容",
     sizes: "尺寸",
-    sizesNote: "输入内容后显示清除按钮，空间预先保留，不会引起跳动。",
+    sizesNote: "输入后显示清除按钮，空间预先保留。",
     quarter: "季度",
     disabled: "禁用",
     scene: "搜索成员",

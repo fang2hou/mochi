@@ -76,7 +76,7 @@ const texts = defineTexts({
     sizes: "尺寸",
     sizesNote: "描边粗细随尺寸调整，各尺寸下视觉字重一致。",
     optical: "视觉修正",
-    opticalNote: "放大轮廓偏小的图标，使其与相邻图标视觉尺寸一致。",
+    opticalNote: "放大轮廓偏小的图标，与相邻图标视觉等大。",
     before: "修正前",
     after: "修正后",
     own: "内置图形",

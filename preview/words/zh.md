@@ -61,7 +61,7 @@
 | `SteadyCorners`                               | 保形圆角                                    | 稳定的圆角                                  |
 | `Caret`                                       | 输入光标                                    | 文字光标                                    |
 | `ChangingText` / `StableText` / `ShimmerText` | 动态文本 / 定宽文本 / 流光文本              | 变化的文字、定宽文字、流光文字              |
-| `SelectionThumb` / `FollowingPlate`           | 选中滑块 / 跟随底板                         | 滑动底色、跟随底色                          |
+| `SelectionThumb` / `FollowingPlate`           | 选中高亮 / 跟随高亮                         | 滑动底色、跟随底色、选中滑块                |
 | `ModelPicker` / `ContextMeter`                | 模型选择器 / 上下文用量                     | 模型选择、对话空间                          |
 | `Questionnaire`                               | 提问表单                                    | 提问确认                                    |
 | `FileChanges`                                 | 文件变更                                    | 文件改动                                    |

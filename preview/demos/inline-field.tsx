@@ -37,7 +37,7 @@ const texts = defineTexts({
     emptyTitle: "空值占位",
     hint: "输入会议名称",
     click: "点击即编辑",
-    clickNote: "进入编辑态时文字位置不变；按 Enter 或失焦保存，按 Esc 取消。",
+    clickNote: "文字原位不动；按 Enter 或失焦保存，按 Esc 取消。",
     title: "标题",
     wraps: "多行换行",
     name: "会议名称",

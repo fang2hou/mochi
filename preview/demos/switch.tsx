@@ -40,7 +40,7 @@ const texts = defineTexts({
     readOnly: "只读",
     withText: "搭配说明文案",
     sizes: "尺寸与状态",
-    sizesNote: "按住时滑块先向移动方向微微拉伸。",
+    sizesNote: "按住时滑块先拉伸。",
     notices: "通知",
     disabled: "禁用",
     scene: "会议设置",
@@ -49,7 +49,7 @@ const texts = defineTexts({
     mail: "摘要邮件",
     mailNote: "会后汇总要点并发送邮件",
     share: "对外共享",
-    shareNote: "需管理员开启权限后可用",
+    shareNote: "管理员开启后可用",
   },
   en: {
     basic: "Basic",

@@ -41,11 +41,11 @@ const texts = defineTexts({
   zh: {
     sizes: "尺寸",
     basic: "基本用法",
-    basicNote: "按左右方向键切换标签，整栏仅占一个 Tab 焦点位。",
+    basicNote: "左右键切换，整栏只占一个 Tab 焦点。",
     switch: "切换视图",
     withDisabled: "禁用单个标签",
     scene: "侧边面板",
-    sceneNote: "标签栏撑满容器宽度；拖拽右下角可调整宽度。",
+    sceneNote: "标签撑满容器；拖拽右下角可调整宽度。",
     info: "会议信息",
     list: "确认清单",
     listText: "需要确认三点：上线时间、分工，以及与现有系统的衔接。",

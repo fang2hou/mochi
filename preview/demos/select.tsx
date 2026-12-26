@@ -134,7 +134,7 @@ const texts = defineTexts({
     startTime: "开始时间",
     oclock: ":00",
     scene: "多选筛选",
-    sceneNote: "开启多选时，选中选项后浮层保持打开。",
+    sceneNote: "多选时选中后浮层保持打开。",
     filter: "按类型筛选",
     all: "全部类型",
     comma: "、",

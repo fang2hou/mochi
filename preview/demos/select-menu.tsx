@@ -59,7 +59,7 @@ const texts = defineTexts({
     south: "南楼 1 层接待室",
     online: "线上",
     scene: "套餐对比",
-    sceneNote: "选项以多列对齐展示，便于选择前对比数值。",
+    sceneNote: "多列对齐，便于选择前对比数值。",
     light: "轻量版",
     standard: "标准版",
     usual: "默认",

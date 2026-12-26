@@ -47,7 +47,7 @@ const texts = defineTexts({
     row: "水平排列",
     withText: "带说明",
     cards: "卡片样式",
-    cardsNote: "需要突出选项差异时使用卡片样式。",
+    cardsNote: "重要选项可用卡片样式。",
     oneDisabled: "禁用其中一项",
     disabled: "禁用",
     scene: "选择配送方式",

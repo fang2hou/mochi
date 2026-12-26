@@ -48,7 +48,7 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "按上下方向键步进，按住 Shift 按 10 倍步长调整。",
+    basicNote: "方向键步进，按住 Shift 步长乘 10。",
     unit: "带单位",
     limits: "范围与步长",
     money: "金额",

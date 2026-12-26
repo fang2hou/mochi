@@ -37,10 +37,9 @@ const texts = defineTexts({
   zh: {
     reload: "重新加载",
     each: "四种语言",
-    eachNote: "组件内置文案均按对应语言的母语习惯编写，而非逐字翻译。",
+    eachNote: "组件内置文案按各语言母语编写，而非翻译。",
     change: "语言切换与文案覆盖",
-    changeNote:
-      "通过 UiTextProvider 指定界面语言，单条文案也可通过同名属性按需覆盖。",
+    changeNote: "由 UiTextProvider 指定语言，单条文案可用属性覆盖。",
     language: "语言",
     one: "覆盖单条文案",
     without: "不包裹 Provider",

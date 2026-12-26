@@ -82,7 +82,7 @@ const texts = defineTexts({
     show: "显示",
     invite: "邀请链接",
     copy: "复制",
-    sceneNote: "按 Enter 添加；输入法候选词上屏时的 Enter 不会误触发。",
+    sceneNote: "按 Enter 添加；输入法上屏的 Enter 不会触发。",
     lastTime: "确认上次的待办",
     nextTerm: "下一季度的分工",
     addAgenda: "添加议题",
