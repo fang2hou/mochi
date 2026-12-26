@@ -1,6 +1,6 @@
 # questionnaire
 
-Clarifying questions from an agent: one at a time—single choice, multi-select, or free text—with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves it (`closed`).
+Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`).
 
 Not for: confirming an action (`approval`) or a regular form (`field`).
 

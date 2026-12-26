@@ -37,7 +37,7 @@ import { Composer } from "./composer";
 <Composer
   maxRows={5}
   defaultValue={
-    "I’m preparing for next week’s sales meeting.\nPlease total last month’s sales by region and compare them with the same month last year.\nThe North had two very large contracts, so show the numbers without those as well.\nKeep the table to one page, with all amounts in thousands.\nThen list three questions our director is likely to ask, with a short answer for each."
+    "I’m prepping for next week’s sales meeting.\nCan you total last month’s sales by region and compare them to the same month last year?\nThe North had two huge contracts, so I’d like to see the numbers without those too.\nEverything needs to fit on a one-page table in thousands.\nAlso, what are three questions our director will likely ask, with a quick answer for each?"
   }
   onSend={(text) => console.log(text)}
 />;

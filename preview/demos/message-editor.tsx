@@ -37,7 +37,7 @@ const texts = defineTexts({
   },
   zh: {
     basic: "消息编辑",
-    basicNote: "点击编辑按钮即可修改，按 Enter 发送，Escape 取消。",
+    basicNote: "点击编辑按钮即可修改，按 Enter 发送，Esc 取消。",
     versions: "切换版本",
     scene: "编辑后重新发送",
     sceneNote: "重新发送后仍可切换回之前的版本，查看当时的回复。",

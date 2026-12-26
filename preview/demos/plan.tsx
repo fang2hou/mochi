@@ -39,7 +39,8 @@ const texts = defineTexts({
     basicNote: "开始前先列出全部计划步骤，点击标题可收起列表。",
     stuck: "遇到阻碍",
     finished: "已完成",
-    finishedNote: "默认收起，仅显示完成进度。",
+    finishedNote:
+      "设为 defaultOpen={false} 时初始收起，只显示完成进度，点击后再展开。",
     named: "自定义标题",
     scene: "逐步执行",
     again: "重新播放",
@@ -57,7 +58,8 @@ const texts = defineTexts({
       "The plan lists upcoming tasks up front, and clicking the header collapses it.",
     stuck: "Blocked",
     finished: "Completed",
-    finishedNote: "Collapsed by default, showing only the completion summary.",
+    finishedNote:
+      "Pass defaultOpen={false} to show only the progress line until the user expands it.",
     named: "Custom title",
     scene: "Step-by-step execution",
     again: "Play again",

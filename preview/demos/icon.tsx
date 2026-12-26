@@ -78,11 +78,13 @@ const texts = defineTexts({
     sizes: "尺寸",
     sizesNote: "线条粗细随尺寸自动调整，不同大小看起来粗细一致。",
     optical: "视觉修正",
-    opticalNote: "放大轮廓偏小的图标，与相邻图标视觉等大。",
+    opticalNote:
+      "轮廓显小的图标可传入 opticalScale（如 1.15）微调大小，让它和旁边的图标看起来一样大。",
     before: "修正前",
     after: "修正后",
     own: "内置图标",
-    ownNote: "补充 Lucide 未提供的实心媒体控制图形。",
+    ownNote:
+      "提供 Lucide 没有的实心暂停（PauseGlyph）和实心停止（StopGlyph）两个图标。",
     scene: "录音操作",
     sceneNote: "图标直接放进按钮，不要在外面再垫一层彩色背景。",
     stop: "结束录音",
@@ -106,11 +108,12 @@ const texts = defineTexts({
       "Stroke width adjusts at each size so icons keep an even visual weight.",
     optical: "Optical sizing",
     opticalNote:
-      "Scales up compact glyphs to match neighboring icons visually.",
+      "Pass opticalScale (such as 1.15) to enlarge a visually small icon so it matches its neighbors.",
     before: "Before",
     after: "After",
     own: "Custom glyphs",
-    ownNote: "Solid geometric shapes not covered by Lucide.",
+    ownNote:
+      "Use PauseGlyph and StopGlyph for solid filled pause and stop icons.",
     scene: "Recording controls",
     sceneNote:
       "Put icons straight inside buttons rather than placing them on a tinted tile.",

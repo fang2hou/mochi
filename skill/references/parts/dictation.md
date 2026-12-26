@@ -1,6 +1,6 @@
 # dictation
 
-Voice-to-text input: a mic button beside Send (`DictationButton` in `composer` `voice`) and a listening bar replacing the toolbar (`Dictation` in `row`) with audio level, timer, cancel, confirm, and empty-input error messages. Interim words go to `uncertain`.
+Voice-to-text input: a mic button beside Send (`DictationButton` in the `voice` slot of `composer`) and a listening bar that replaces the toolbar (`Dictation` in `row`), with audio level, timer, cancel, confirm, and empty-input errors. Pass interim words to `uncertain`.
 
 Not for: live voice chat (`voice-conversation`) or audio capture; it neither requests a microphone nor recognizes speech.
 

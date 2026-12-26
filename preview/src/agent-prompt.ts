@@ -157,7 +157,7 @@ Ground rules
 - Do not create any commits.
 
 1. Check the project
-mochi requires React 19, TypeScript, and a bundler that supports CSS imports (like Vite or Next.js). If there is no React app in this folder yet, ask me before creating one and installing dependencies with:
+mochi requires React 19, TypeScript, and a bundler that supports CSS imports (like Vite or Next.js). If there is no React app in this folder yet, ask me before creating one with this command and then installing dependencies with the package manager:
 ${block(createCommand(manager))}
 
 2. Configure component paths

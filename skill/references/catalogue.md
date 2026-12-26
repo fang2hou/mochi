@@ -6,7 +6,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `button`: Actions triggered on press; `IconButton` when the icon alone is clear, with its name as `label`. Not for: async actions (`feedback`), or on-off states (`toggle`).
 - `icon`: Renders any Lucide icon at five sizes with matched stroke widths. Use `lucide-react` outlines by default; use `lucide-extended-react` filled icons for active states (`pressedIcon` on `toggle`) and duotone icons for large, subtle spots like an `empty-state` (20 px and up, best in light mode). Not for: icons on tinted tiles (except the type icon in `preview-card`), or agent, reasoning, and voice icons (`agent-icons`).
-- `ui-text`: Sets built-in component text language (Japanese, Chinese, Korean, or English fallback) and date locale via `UiTextProvider` or `<html lang>` alone. Not for: your app’s own text.
+- `ui-text`: Localizes built-in UI strings (Japanese, Chinese, Korean, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone. Not for: your app’s own text.
 
 ## Inputs
 
@@ -23,22 +23,22 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `simple-select`: Data-driven `select` from an options array, with aligned columns of metrics. Not for: options needing custom layout (`select`).
 - `slider`: A rough amount or a range on a scale. Not for: an exact number (`number-field`).
 - `switch`: An on-off setting that applies immediately. Not for: choices submitted with a form (`checkbox`).
-- `tabs`: Switches between related content panels. Panels never drive container width; in a shrink-to-fit parent, the tab list or explicit `width` sets it. Not for: a value (`segmented-control`), or app pages (links).
+- `tabs`: Switches between related content panels. Panels never drive container width; in a shrink-to-fit parent, the tab list or explicit `width` sets it. Not for: choosing a value (`segmented-control`), or navigating between pages (links).
 - `textarea`: Multi-line text that grows with content.
 - `toggle`: One button that stays pressed: a filter, a pin. Not for: a setting in a form (`switch`).
-- `toggle-group`: Grouped toggles with single or multiple selection. Not for: exactly one of a few (`segmented-control`).
+- `toggle-group`: Grouped toggles with single or multiple selection. Not for: choosing one option from a small set (`segmented-control`).
 
 ## Overlays
 
 - `alert-dialog`: Confirmation before an irreversible action; usually `ConfirmDialog`. Not for: notifications (`toast`), or undoable actions (run first, offer undo in `toast`).
 - `anchored-popover`: Programmatic popover anchored to an element or text selection. Not for: a popup with its own trigger (`popover`).
 - `context-menu`: Commands opened on right-click. Not for: the only way to run a command; add a `menu` too.
-- `dialog`: Modal overlay requiring completion or close before continuing, in five `size` presets up to near-fullscreen. Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
+- `dialog`: Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen. Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 - `drawer`: Edge panel for details or lists while keeping page context; a bottom sheet on mobile. Not for: prompts (`alert-dialog`) or short tasks (`dialog`).
 - `menu`: A menu of commands opened by a button. Not for: form selection (`select`), or one to two actions that fit inline (`button`).
 - `popover`: Anchored popup for filters, details, or two to three fields. Not for: commands (`menu`), or hover hints (`tooltip`).
 - `portal-host`: Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window. Not for: an ordinary page; nothing is needed there.
-- `preview-card`: Hover preview for links with optional slots—type icon, title with muted subtitle, summary text, and `DescriptionList` metadata—with automatic spacing. Not for: interactive or exclusive content (`popover`), or a type `badge` redundant with the type icon.
+- `preview-card`: Hover preview for links, with automatically spaced slots for a type icon, title and muted subtitle, summary text, and `DescriptionList` metadata. Not for: interactive or exclusive content (`popover`), or a type `badge` redundant with the type icon.
 - `toast`: Notification for background events or undoable actions. Not for: inline button confirmation (`feedback`), form validation errors (`field`), or persistent callouts (`notice`).
 - `tooltip`: Control label or shortcut shown on hover and focus. Not for: essential text or interactive content (`popover`); `IconButton` already includes a tooltip.
 
@@ -63,7 +63,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `accordion`: Stacked collapsible sections with headings. Multiple can expand by default, or one at a time with `multiple={false}`. Set `width` in shrink-to-fit parents. Not for: content most people need; show it.
 - `action-bar`: Actions on a selection, floating over the content.
-- `button-pair`: Two equal-weight actions that fit narrow containers. Not for: dialog footer action buttons (`DialogFooter`).
+- `button-pair`: Two equal-weight actions that fit narrow containers. Not for: actions in a dialog footer (`DialogFooter`).
 - `card`: A page section with a title, content, and actions. Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 - `collapsible`: Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents. Not for: multiple sections (`accordion`).
 - `empty-state`: Placeholder for an empty list or view, with a first action. Not for: loading (`skeleton`) or errors (`error-banner`).
@@ -72,9 +72,9 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `notice`: Persistent inline callout for a page or section. Not for: alerts (`toast`), or recoverable errors (`error-banner`).
 - `page`: Full-viewport multi-column screen layout; use `CenteredPage` for a single centered card.
 - `page-header`: Top bar of a screen: current location, title, and actions.
-- `resizable`: Horizontal or vertical split panels resized via drag or keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` while `onCollapsedChange` reports collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform rows like messages or files to zero. `ResizablePanelHeader` provides the panel title and collapse button; `storageKey` persists sizes. Not for: app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).
+- `resizable`: Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes. Not for: app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).
 - `scroll-area`: Scroll container with edge fades and custom scrollbar. Not for: dialog bodies (`DialogScroll`), or menus and selects, which scroll on their own.
-- `sidebar`: App or site navigation beside content, grouped and searchable; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger or Cmd+B or Ctrl+B, revealing an overlay on edge hover while collapsed. `resizable` enables edge drag resizing. `storageKey` persists both, and narrow viewports render a drawer automatically. `SidebarInset` holds the main page, laying out long content once instead of every frame while expanding or collapsing. Not for: views on one page (`tabs`), records (`list`), or commands (`menu`).
+- `sidebar`: Grouped, searchable app or site navigation beside the main content; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. `resizable` lets users drag the edge to resize, `storageKey` persists both states, and narrow viewports switch to a drawer automatically. `SidebarInset` holds the main page, laying out long content once instead of on every frame while expanding or collapsing. Not for: views on one page (`tabs`), records (`list`), or commands (`menu`).
 - `stat-tile`: A labeled metric; one in a group can be marked primary. Not for: numbers inside a sentence or row.
 - `surface`: Background container with themed corners for custom layouts. Not for: ordinary content (`card`).
 - `table`: Records compared column by column. Not for: rows that open something (`list`).
@@ -82,22 +82,22 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Time
 
-- `calendar`: Inline month calendar localized for names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. Not for: a date in a form (`date-picker`).
+- `calendar`: Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. Not for: a date in a form (`date-picker`).
 - `date-label`: A date in words with its weekday.
 - `date-picker`: A date in a form.
 - `elapsed-time`: Live timer from a start time.
-- `time-range-picker`: A start and an end within a day.
+- `time-range-picker`: Start and end time picker within a single day.
 
 ## Motion
 
-- `caret`: Drawn text cursor for a custom editor.
+- `caret`: Visual text cursor for a custom editor.
 - `content-transition`: Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration. Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), fixed-set labels (`stable-width-text`), or streaming text.
 - `lazy-module`: Loads a heavy component on hover or idle without a flash.
 - `list-highlight`: Hover and subtle active-row backgrounds for a custom vertical list. Place first in a positioned column with 4 px horizontal padding. Row text changes color as the background overlaps it and turns bold on arrival; `--highlight-row-ink` colors other rows, and `ui-bold-room` with `data-text` prevents layout shift. Not for: `sidebar` (built in), or segments and tabs (`selection-indicator`).
 - `presence`: Enter and exit animations for custom elements. Not for: overlays; each animates itself.
 - `selection-indicator`: Sliding background for the selected item in a custom control. Place it first in the track. Give items `color: var(--ground-ink, var(--color-text-2))` and a radius, set hover or other text colors via `--track-ink`, set `isolation: isolate` on the track, and style `[data-selected]` bold—the component delays it until the background arrives. Not for: `tabs` and `segmented-control` (built in).
 - `shimmer-text`: Short active-status text with a soft white shimmer sweep while work runs; customize color via `--shimmer-color`. Not for: static callouts (`badge`, `notice`), or long-form body text.
-- `text-morph`: Animates in-place changes to short text, numbers, titles, or commands: shared characters stay put, changed ones crossfade, and trailing content animates smoothly. Not for: fixed-set labels needing constant width (`stable-width-text`), larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).
+- `text-morph`: Animates in-place changes to short text, numbers, titles, or commands: shared characters stay in place, changed ones crossfade, and trailing content moves smoothly. Not for: fixed-set labels needing constant width (`stable-width-text`), larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).
 - `use-scale-correction`: Preserves corner radius while Motion scales a box. Apply to a text-free surface and layer text above so characters aren’t stretched. Keep the box at least twice its radius high.
 
 ## AI agents
@@ -106,22 +106,22 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `agent-steps`: Step-by-step log of agent actions; collapses to one line when done. Not for: a user stepper or measurable completion (`progress`).
 - `approval`: Inline permission prompt before an agent acts; the chosen decision replaces the buttons. Includes an input for alternative instructions unless `hideReply` is set. Not for: confirming a user-triggered action (`alert-dialog`).
 - `attachment`: File attached to a message with name, size, thumbnail, upload progress, and error state; group multiple in `AttachmentList`. Not for: files in a folder (`list`).
-- `audio-visualizer`: Voice level as a row of bars, still in silence and a plain bar under reduced motion. Not for: a ratio or quota (`meter`), or a static recording waveform.
+- `audio-visualizer`: Voice level shown as a row of bars; stays still in silence and renders as a plain bar when reduced motion is enabled. Not for: a ratio or quota (`meter`), or a static recording waveform.
 - `chat-thread`: Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, and prepends older messages without scroll jump. Not for: a few turns in an already scrolling page (`Conversation` from `message`) or a record list (`list`).
 - `checkpoint`: Restore point between two turns in a conversation. Not for: date dividers (`date-label`).
 - `citation`: Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`). Not for: a regular link preview (`preview-card`).
 - `code-block`: Code snippet with filename and copy button (`CodeBlock`), or a one-line command (`CodeCommand`). Not for: keyboard shortcuts (`kbd`) or editable code.
 - `composer`: Prompt input for an agent: auto-grows, accepts tools and pasted or dropped files, submits on Enter, and switches Send to Stop while running. `onQueue` enables `message-queue` while busy, `voice` and `row` slot in `dictation`, and `onTalk` starts a `voice-conversation` when empty. Not for: a comment box or form field (`textarea`).
 - `context-meter`: Compact ring showing context window usage in a `composer` row, with a breakdown on hover or press. Not for: other usage or quota bars (`meter`).
-- `dictation`: Voice-to-text input: a mic button beside Send (`DictationButton` in `composer` `voice`) and a listening bar replacing the toolbar (`Dictation` in `row`) with audio level, timer, cancel, confirm, and empty-input error messages. Interim words go to `uncertain`. Not for: live voice chat (`voice-conversation`) or audio capture; it neither requests a microphone nor recognizes speech.
+- `dictation`: Voice-to-text input: a mic button beside Send (`DictationButton` in the `voice` slot of `composer`) and a listening bar that replaces the toolbar (`Dictation` in `row`), with audio level, timer, cancel, confirm, and empty-input errors. Pass interim words to `uncertain`. Not for: live voice chat (`voice-conversation`) or audio capture; it neither requests a microphone nor recognizes speech.
 - `file-changes`: Files changed by an agent, grouped by folder with lines added and removed. Not for: a folder’s file list (`list`) or message attachments (`attachment`).
 - `marker`: Inline non-message divider in a chat thread for states, events, dates, or section breaks. Not for: agent steps (`agent-steps`), an actionable error (`error-banner`), or a layout divider (`separator`).
-- `message`: One turn in an agent chat: user messages in a bubble at the trailing edge, agent replies full-width as plain text with attachments above and actions below, and `streaming` while generating. Not for: multi-person group chat (`list`), a Markdown renderer, or a model client; pass rendered output as children.
+- `message`: One turn in an AI chat: user messages in a bubble at the trailing edge, full-width plain-text agent replies with attachments above and actions below, and a `streaming` state while generating. Not for: multi-person group chat (`list`), a Markdown renderer, or a model client; pass rendered output as children.
 - `message-editor`: In-place editing for user messages (`EditableContent` replacing `MessageContent`) with version switching (`MessageVersions`). `MessageEditor` is the standalone input. Not for: a title or a name (`inline-edit`).
 - `message-queue`: Messages queued while the agent replies, above a `composer` with `onQueue`: edit, remove, or send now. Not for: the steps of a task (`plan`).
 - `model-picker`: Subtle side-by-side menus for model selection and reasoning effort in a `composer` toolbar. Not for: a form dropdown (`simple-select`).
 - `plan`: Live checklist of an agent’s planned tasks and progress while working, or a general task list. Not for: past actions logged in the chat (`agent-steps`).
-- `questionnaire`: Clarifying questions from an agent: one at a time—single choice, multi-select, or free text—with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves it (`closed`). Not for: confirming an action (`approval`) or a regular form (`field`).
+- `questionnaire`: Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`). Not for: confirming an action (`approval`) or a regular form (`field`).
 - `read-aloud`: Last control in `MessageActions` to read a reply aloud, pause, resume, and stop; the app provides the voice. Not for: live voice chat (`voice-conversation`) or a general audio player.
 - `reasoning`: Agent reasoning block: expanded while streaming, one line when done. Not for: the reply itself (`message`) or agent steps (`agent-steps`).
 - `sub-agent`: Delegated subagent showing its assigned task, steps, and final report. Not for: the agent’s own steps (`agent-steps`).
@@ -133,7 +133,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Helpers
 
-- `activity-row`: Shared row primitive for agent activity—icon, label, time, and expandable details—used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.
+- `activity-row`: Shared row primitive for agent activity (icon, label, time, and expandable details) used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.
 - `announcement`: Polite screen reader live-region announcement for state changes without visible text. Not for: errors (`error-banner`) or toasts (`toast`), which already announce.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.

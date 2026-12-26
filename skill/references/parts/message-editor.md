@@ -30,7 +30,7 @@ import { EditableContent } from "./message-editor";
   onSend={(question) => {
     setVersions([
       ...versions,
-      { question, answer: "Updated response appears here." },
+      { question, answer: "The updated reply appears here." },
     ]);
     setCurrent(versions.length + 1);
   }}

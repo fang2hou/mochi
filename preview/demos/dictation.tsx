@@ -53,7 +53,7 @@ const texts = defineTexts({
     sample: "帮我订一间会议室。",
     scene: "配合消息输入框",
     sceneNote:
-      "还没识别稳的字词显示为浅色，点完成后可修改再发送。这是界面演示，不会实际录音。",
+      "识别中的临时字词显示为浅色，点完成后可修改再发送。这是界面演示，不会实际录音。",
     pieces: [
       ["帮我找一间"],
       ["周五下午"],
@@ -75,7 +75,7 @@ const texts = defineTexts({
     sample: "Book a conference room for tomorrow.",
     scene: "Live dictation",
     sceneNote:
-      "Interim text appears muted, finalized text can be edited before sending, and nothing is recorded.",
+      "Interim words appear muted until finalized, and users can edit the text before sending. This demo doesn’t record any audio.",
     pieces: [
       ["Find a"],
       [" meeting room", " meeting rum"],

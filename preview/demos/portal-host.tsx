@@ -105,7 +105,7 @@ const texts = defineTexts({
     pip: "Document Picture-in-Picture",
     follows: "Inside an iframe",
     followsNote:
-      "Popups triggered inside the iframe portal into its own document automatically.",
+      "Overlays opened from inside an iframe render into that iframe’s document automatically, without a PortalHost.",
     pipNote:
       "Wrap floating window content in PortalHost so menus, tooltips, and dialogs render inside that window.",
     elapsed: "Elapsed time",

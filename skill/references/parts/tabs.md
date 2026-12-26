@@ -2,7 +2,7 @@
 
 Switches between related content panels. Panels never drive container width; in a shrink-to-fit parent, the tab list or explicit `width` sets it.
 
-Not for: a value (`segmented-control`), or app pages (links).
+Not for: choosing a value (`segmented-control`), or navigating between pages (links).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/tabs
@@ -37,15 +37,15 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs";
     <TabsTab value="memo">Notes</TabsTab>
   </TabsList>
   <TabsPanel value="list">
-    Three things to confirm: the launch date, who does what, and how it connects
-    to what exists.
+    Three items to confirm: the launch date, owners for each workstream, and
+    integration with existing tools.
   </TabsPanel>
   <TabsPanel value="digest">
     We agreed to send two quotes ahead of next month’s launch.
   </TabsPanel>
   <TabsPanel value="talk">
-    It began with “Let’s hear from the people who use it first.”
+    The call opened with: “Let’s hear from actual users first.”
   </TabsPanel>
-  <TabsPanel value="memo">Bring in the developers next time.</TabsPanel>
+  <TabsPanel value="memo">Loop in engineering for the next sync.</TabsPanel>
 </Tabs>;
 ```

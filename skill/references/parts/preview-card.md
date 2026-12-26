@@ -1,6 +1,6 @@
 # preview-card
 
-Hover preview for links with optional slots—type icon, title with muted subtitle, summary text, and `DescriptionList` metadata—with automatic spacing.
+Hover preview for links, with automatically spaced slots for a type icon, title and muted subtitle, summary text, and `DescriptionList` metadata.
 
 Not for: interactive or exclusive content (`popover`), or a type `badge` redundant with the type icon.
 

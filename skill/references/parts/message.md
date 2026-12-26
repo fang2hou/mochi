@@ -1,6 +1,6 @@
 # message
 
-One turn in an agent chat: user messages in a bubble at the trailing edge, agent replies full-width as plain text with attachments above and actions below, and `streaming` while generating.
+One turn in an AI chat: user messages in a bubble at the trailing edge, full-width plain-text agent replies with attachments above and actions below, and a `streaming` state while generating.
 
 Not for: multi-person group chat (`list`), a Markdown renderer, or a model client; pass rendered output as children.
 

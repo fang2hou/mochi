@@ -41,7 +41,7 @@ import {
     <TableRow>
       <TableHead>Name</TableHead>
       <TableHead>Role</TableHead>
-      <TableHead>Based in</TableHead>
+      <TableHead>Location</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>

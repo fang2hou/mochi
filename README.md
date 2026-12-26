@@ -35,7 +35,7 @@ Ground rules
 - Do not create any commits.
 
 1. Check the project
-mochi requires React 19, TypeScript, and a bundler that supports CSS imports (like Vite or Next.js). If there is no React app in this folder yet, ask me before creating one and installing dependencies with:
+mochi requires React 19, TypeScript, and a bundler that supports CSS imports (like Vite or Next.js). If there is no React app in this folder yet, ask me before creating one with this command and then installing dependencies with the package manager:
 ```sh
 npx create-vite@latest . --template react-ts --no-interactive
 ```
@@ -204,8 +204,8 @@ import "./ui/base.css";
 Each component imports its own stylesheet automatically.
 
 - **Viewport height.** `base.css` sets `html` and `body` to `100%` height and hides the native browser scrollbar so panes scroll inside `ScrollArea`. Set height on your app root as well: `#root { height: 100%; }`.
-- **Fonts.** `npx shadcn@latest add fang2hou/mochi/fonts` installs `fonts.css` (import alongside `tokens.css`) and the font license. It declares Outfit, which sets Latin letters and digits in every language (50 KB for three weights). Because the CLI transfers text files only, it prints the commands that download the `.woff2` files into `public/fonts`.
-- **Japanese, Chinese, and Korean fonts** are separate registry items that bring `fonts` with them, so projects only include what they need: `fonts-ja` (M PLUS 1, 3 MB in 357 unicode-range subsets), `fonts-zh` (IBM Plex Sans SC, 17 MB in 648), `fonts-zh-hant` (IBM Plex Sans TC, 13 MB in 618), and `fonts-ko` (IBM Plex Sans KR, 3 MB in 282). Browsers download only the subsets used on screen. Import the stylesheet alongside `fonts.css` and run the printed commands. Without these items, the OS system font is used.
+- **Fonts.** `npx shadcn@latest add fang2hou/mochi/fonts` installs `fonts.css` (import alongside `tokens.css`) and the font license. It loads Outfit for Latin characters and digits in every language (50 KB across three weights). Because the CLI only writes text files, it prints commands to download the `.woff2` files into `public/fonts`.
+- **Japanese, Chinese, and Korean fonts** are separate registry items that include `fonts` automatically, so projects only add what they need: `fonts-ja` (M PLUS 1, 3 MB in 357 unicode-range subsets), `fonts-zh` (IBM Plex Sans SC, 17 MB in 648), `fonts-zh-hant` (IBM Plex Sans TC, 13 MB in 618), and `fonts-ko` (IBM Plex Sans KR, 3 MB in 282). Browsers only download the subsets used on screen. Import the stylesheet alongside `fonts.css` and run the printed commands. Without these items, text falls back to the OS system font.
 - **Language attributes.** Set `lang` on `<html>` and on any inline span in another language (`<span lang="zh">李晓明</span>`) so font selection, line breaking, and spacing adapt automatically.
 - **Built-in localization.** Component UI strings ship in Japanese, Simplified and Traditional Chinese, Korean, and English. Components read `<html lang>` by default, or `UiTextProvider` from `ui-text` (recommended for SSR), and every string can be overridden via props.
 - **Next.js.** Files that use React hooks, context, or Base UI include `"use client";`. `Icon` is a server-safe component, so Server Components can pass Lucide icons to it directly.
@@ -279,6 +279,6 @@ mochi is released under the [MIT License](LICENSE), excluding the mochi wordmark
 
 ## Third-party licenses
 
-The preview bundles Outfit, M PLUS 1, M PLUS 1p, and IBM Plex Sans under the SIL Open Font License (see `OFL.txt` in each subfolder of [preview/public/fonts](preview/public/fonts)). Outfit and M PLUS are instanced and subsetted by [make-fonts.py](tooling/make-fonts.py); the files of IBM Plex Sans are the official ones, unmodified. Licenses for npm packages bundled in the published site are listed at [licenses.md](https://mochi.fang2hou.com/licenses.md), and attributions for adapted code snippets appear in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md). The two filled thumb icons in [thumb-icons.ts](registry/ui/thumb-icons.ts) come from `lucide-extended` under the ISC License, included inline so it travels with the file.
+The preview bundles Outfit, M PLUS 1, M PLUS 1p, and IBM Plex Sans under the SIL Open Font License (see `OFL.txt` in each subfolder of [preview/public/fonts](preview/public/fonts)). Outfit and M PLUS are instanced and subsetted by [make-fonts.py](tooling/make-fonts.py), while IBM Plex Sans uses the official files unmodified. Licenses for npm packages bundled in the published site are listed at [licenses.md](https://mochi.fang2hou.com/licenses.md), and attributions for adapted code snippets appear in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md). The two filled thumb icons in [thumb-icons.ts](registry/ui/thumb-icons.ts) come from `lucide-extended` under the ISC License, included inline so the license travels with the file.
 
 The mochi wordmark outlines in [brand](brand), [tooling/brand.ts](tooling/brand.ts), and the preview site are derived from the Tokyo Matcha font by Khurasan Studio and are not covered by the MIT License. The font file itself is not distributed in this repository.

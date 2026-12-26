@@ -1,6 +1,6 @@
 # dialog
 
-Modal overlay requiring completion or close before continuing, in five `size` presets up to near-fullscreen.
+Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen.
 
 Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 
@@ -59,14 +59,14 @@ import { Icon } from "./icon";
 
 <Dialog>
   <DialogTrigger render={<Button tone="secondary" />}>
-    Share minutes
+    Share notes
   </DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogIcon>
         <Icon icon={Share2} size={20} />
       </DialogIcon>
-      <DialogTitle>Share minutes?</DialogTitle>
+      <DialogTitle>Share meeting notes?</DialogTitle>
       <DialogDescription>
         Everyone who attended gets an email with the decisions and follow-ups.
       </DialogDescription>

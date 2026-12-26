@@ -80,19 +80,19 @@ It shows neither props nor samples; those are in `references/parts/<name>.md`.
 
 ## Fonts
 
-Take only the languages the product shows. Without them the system font of the language is used.
+Add only the languages the product displays. Uninstalled languages fall back to the OS system font.
 
-| Language                | Item            | Import beside the theme | Size                                 |
-| ----------------------- | --------------- | ----------------------- | ------------------------------------ |
-| English and every other | `fonts`         | `fonts.css`             | 50 KB                                |
-| Japanese                | `fonts-ja`      | `fonts-ja.css`          | 3 MB on the server, loaded in parts  |
-| Simplified Chinese      | `fonts-zh`      | `fonts-zh.css`          | 17 MB on the server, loaded in parts |
-| Traditional Chinese     | `fonts-zh-hant` | `fonts-zh-hant.css`     | 13 MB on the server, loaded in parts |
-| Korean                  | `fonts-ko`      | `fonts-ko.css`          | 3 MB on the server, loaded in parts  |
+| Language                        | Item            | Import beside the theme | Size                                   |
+| ------------------------------- | --------------- | ----------------------- | -------------------------------------- |
+| English and all other languages | `fonts`         | `fonts.css`             | 50 KB                                  |
+| Japanese                        | `fonts-ja`      | `fonts-ja.css`          | 3 MB hosted, subsets loaded on demand  |
+| Simplified Chinese              | `fonts-zh`      | `fonts-zh.css`          | 17 MB hosted, subsets loaded on demand |
+| Traditional Chinese             | `fonts-zh-hant` | `fonts-zh-hant.css`     | 13 MB hosted, subsets loaded on demand |
+| Korean                          | `fonts-ko`      | `fonts-ko.css`          | 3 MB hosted, subsets loaded on demand  |
 
-`fonts` has the Latin letters and digits of every language. The others bring it with them; import `fonts.css` too.
+`fonts` covers Latin characters and digits for every language. Each CJK item includes it automatically; import `fonts.css` alongside the language stylesheet.
 
-The font files are binary and the CLI carries text only: after adding the item, **run the commands it prints**; they fill `public/fonts`. Then text in another language than the page needs its own `lang`: `<span lang="zh">李晓明</span>`.
+Because the CLI only writes text files, **run the commands it prints** after adding an item to populate `public/fonts`. Tag inline text in a language other than the page’s with `lang`: `<span lang="zh">李晓明</span>`.
 
 ## Light and dark
 

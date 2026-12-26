@@ -63,7 +63,8 @@ const texts = defineTexts({
     stopped: "Stopped",
     stoppedNote: "Pass until to stop the timer at an end timestamp.",
     minutes: "Elapsed minutes",
-    minutesNote: "Updates every 15 seconds.",
+    minutesNote:
+      "Use ElapsedMinutes to show elapsed minutes; it updates every 15 seconds.",
     languages: "Other languages",
     scene: "Recording timer",
     sceneNote: "",

@@ -67,7 +67,7 @@ export const agentSetupTexts = defineTexts({
       "连上 shadcn 的 MCP 服务器后，智能体就能自己查找 mochi 组件并直接装进项目。",
     mcpNote: perAgent({
       claude:
-        "命令会写入 .mcp.json；下次启动 Claude Code 时询问是否启用 shadcn，选择允许。",
+        "命令会写入 .mcp.json；下次启动时，Claude Code 会询问是否启用 shadcn 服务，选择允许即可。",
       codex:
         "命令会写入 ~/.codex/config.toml，对所有项目生效；添加后需重启 Codex。",
       other:

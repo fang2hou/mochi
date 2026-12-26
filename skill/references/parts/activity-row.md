@@ -1,6 +1,6 @@
 # activity-row
 
-Shared row primitive for agent activity—icon, label, time, and expandable details—used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.
+Shared row primitive for agent activity (icon, label, time, and expandable details) used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/activity-row

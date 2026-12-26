@@ -80,7 +80,7 @@ const texts = defineTexts({
     two: "有 2 份新的会议纪要。",
     padded: "内嵌文本与表单",
     paddedNote:
-      "默认只有 4 px 内边距，和菜单一样；放文字或表单时需要开启内边距。",
+      "默认只有和菜单一样的 4 px 内边距；放文字或表单控件时加上 padded 留出空间。",
     view: "显示设置",
     viewText: "设置列表展示最近多少天的会议。",
     days: "展示天数",

@@ -76,7 +76,7 @@ const texts = defineTexts({
     caption: "表格说明",
     inCard: "嵌入卡片",
     loadingNote: "加上 fixed 固定列宽，数据加载完后列宽不会跳动。",
-    figuresNote: "数值列等宽右对齐，合计置于表尾。",
+    figuresNote: "加上 numeric 使用等宽数字并右对齐，表尾放合计行。",
     loading: "加载中",
     usage: "每月使用情况",
     tax: "含税",

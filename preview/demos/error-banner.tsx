@@ -44,8 +44,7 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     label: "Custom badge",
-    labelNote:
-      "The leading badge is localized and can be overridden with badge.",
+    labelNote: "Pass badge to replace the default localized Failed label.",
     usage: "Failed to load usage",
     offline: "Offline",
     kept: "Your edits stay on this device and sync once you’re back online",

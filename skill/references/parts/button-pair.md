@@ -2,7 +2,7 @@
 
 Two equal-weight actions that fit narrow containers.
 
-Not for: dialog footer action buttons (`DialogFooter`).
+Not for: actions in a dialog footer (`DialogFooter`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/button-pair

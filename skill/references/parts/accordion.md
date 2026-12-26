@@ -31,20 +31,20 @@ import {
 
 <Accordion defaultValue={["invite"]} style={{ width: 560 }}>
   <AccordionItem value="invite">
-    <AccordionTrigger>What can invited members do</AccordionTrigger>
+    <AccordionTrigger>What can invited members do?</AccordionTrigger>
     <AccordionPanel>
       They can read shared documents and comment on them. To let them edit,
       change their role in the list of members.
     </AccordionPanel>
   </AccordionItem>
   <AccordionItem value="payment">
-    <AccordionTrigger>Can I change how I pay</AccordionTrigger>
+    <AccordionTrigger>Can I change how I pay?</AccordionTrigger>
     <AccordionPanel>
       Anytime. The new method applies starting with your next bill.
     </AccordionPanel>
   </AccordionItem>
   <AccordionItem value="leave">
-    <AccordionTrigger>What happens to my data if I leave</AccordionTrigger>
+    <AccordionTrigger>What happens to my data if I leave?</AccordionTrigger>
     <AccordionPanel>
       You can restore it for 30 days. After that, everything is deleted.
     </AccordionPanel>

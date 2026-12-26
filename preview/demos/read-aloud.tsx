@@ -26,7 +26,7 @@ const texts = defineTexts({
     basic: "基本",
     scene: "回答の読み上げ",
     sceneNote:
-      "停止ボタンは末尾に表示されるためほかのボタンがずれず、音声は再生せずに6秒で完了します。",
+      "MessageActions の末尾に置くと、停止ボタンが出ても隣のボタンがずれません。このデモでは音声を再生せず、6秒で終了します。",
     answer:
       "会議室は金曜日の15時から空いています。予約する場合は参加人数を教えてください。",
     states: "状態",
@@ -45,7 +45,7 @@ const texts = defineTexts({
     basic: "Basic",
     scene: "Read aloud",
     sceneNote:
-      "The stop button appears last to avoid layout shift. Audio is simulated and ends after six seconds.",
+      "Place ReadAloud last in MessageActions so the stop button doesn’t shift neighboring icons. This demo plays no audio and finishes after six seconds.",
     answer:
       "The conference room is open on Friday from 3:00 PM. Let me know the headcount if you’d like me to book it.",
     states: "States",

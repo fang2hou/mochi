@@ -99,7 +99,7 @@ const texts = defineTexts({
     limit: "Limit",
     noLimit: "Unlimited",
     items: "items",
-    scene: "Room pricing",
+    scene: "Team offsite budget",
     persons: "people",
     upTo: "Up to 30 people",
     perPerson: "Price per person",

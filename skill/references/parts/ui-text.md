@@ -1,6 +1,6 @@
 # ui-text
 
-Sets built-in component text language (Japanese, Chinese, Korean, or English fallback) and date locale via `UiTextProvider` or `<html lang>` alone.
+Localizes built-in UI strings (Japanese, Chinese, Korean, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone.
 
 Not for: your app’s own text.
 

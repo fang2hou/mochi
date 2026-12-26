@@ -1,6 +1,6 @@
 # caret
 
-Drawn text cursor for a custom editor.
+Visual text cursor for a custom editor.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/caret

@@ -221,7 +221,7 @@ const texts = defineTexts({
     above: "Vertical",
     collapsing: "Collapsible panel",
     collapsingNote:
-      "Drag past the minimum width to collapse the panel; drag back or click the button to expand it.",
+      "Pass collapsible so dragging well past minSize collapses the panel, or toggle it with a button.",
     remembered: "Persisted layout",
     rememberedNote: "Pass storageKey to save panel sizes across visits.",
     mail: "List-detail layout",

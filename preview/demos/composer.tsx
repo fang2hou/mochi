@@ -66,7 +66,8 @@ const texts = defineTexts({
       "voice に音声入力ボタンを渡せます。聞き取った内容は送信前に編集できます。",
     spoken: "金曜日の午後に空いている会議室を探してください。",
     row: "ツールバーの差し替え",
-    rowNote: "row を指定すると、音声入力中などのバーに下部を差し替えられます。",
+    rowNote:
+      "row を指定すると、下段のツールバーを聞き取り中の Dictation などに差し替えられます。",
     heard: "金曜日の午後に空いている",
     uncertain: "会議室をさがして",
     question: "これで合っていますか？",
@@ -124,7 +125,7 @@ const texts = defineTexts({
     dictateNote: "通过 voice 在发送按钮旁放语音按钮，识别出的文字可改完再发。",
     spoken: "帮我找一间周五下午有空的会议室。",
     row: "替换底部行",
-    rowNote: "录音时通过 row 替换底部工具栏，还没识别稳的字词会以浅色显示。",
+    rowNote: "录音时通过 row 替换底部工具栏，识别中的临时字词显示为浅色。",
     heard: "帮我找一间周五下午",
     uncertain: "有空的会议室",
     question: "最后几个字听对了吗？",

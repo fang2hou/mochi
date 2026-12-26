@@ -403,15 +403,14 @@ export const wallTexts = defineTexts({
     columns: ["Owner", "Due date", "Priority"],
     period: "Period",
     periods: ["Day", "Week", "Month"],
-    badges: ["Done", "In progress", "To do"],
+    badges: ["Done", "Doing", "To do"],
     checkBox: "Checkbox",
     radios: "Radio buttons",
     switch: "Switch",
 
     chat: "Ask company docs",
     example: "Demo",
-    question:
-      "How much notice do we need to cancel the maintenance contract before it renews?",
+    question: "How much notice do we need to cancel the contract?",
     answers: [
       {
         text: "You need to give written notice at least 60 days before the renewal date.",

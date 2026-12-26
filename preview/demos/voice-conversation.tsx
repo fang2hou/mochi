@@ -24,7 +24,7 @@ const texts = defineTexts({
     basic: "基本",
     scene: "会話の流れ",
     sceneNote:
-      "この例では録音や再生は行わず、発話中の割り込みと Escape での終了を試せます。",
+      "発話中の割り込みや Esc キーでの終了を試せます。このデモでは録音や音声の再生は行いません。",
     states: "状態",
     statesNote: "音量と字幕はアプリから渡します。",
     names: {
@@ -45,7 +45,7 @@ const texts = defineTexts({
     basic: "基本用法",
     scene: "对话交互",
     sceneNote:
-      "对方说话时可随时打断，按 Escape 结束对话。这是界面演示，不录音也不播放声音。",
+      "对方说话时可随时打断，按 Esc 结束对话。这是界面演示，不录音也不播放声音。",
     states: "状态",
     statesNote: "组件本身不采集音频，音量大小和实时字幕由应用传入。",
     names: {
