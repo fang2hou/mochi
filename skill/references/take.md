@@ -82,11 +82,15 @@ It shows neither props nor samples; those are in `references/parts/<name>.md`.
 
 Take only the languages the product shows. Without them the system font of the language is used.
 
-| Language           | Item       | Import beside the theme | Size                                 |
-| ------------------ | ---------- | ----------------------- | ------------------------------------ |
-| Japanese, English  | `fonts`    | `fonts.css`             | 2 MB                                 |
-| Simplified Chinese | `fonts-zh` | `fonts-zh.css`          | 18 MB on the server, loaded in parts |
-| Korean             | `fonts-ko` | `fonts-ko.css`          | 3 MB on the server, loaded in parts  |
+| Language                | Item            | Import beside the theme | Size                                 |
+| ----------------------- | --------------- | ----------------------- | ------------------------------------ |
+| English and every other | `fonts`         | `fonts.css`             | 50 KB                                |
+| Japanese                | `fonts-ja`      | `fonts-ja.css`          | 3 MB on the server, loaded in parts  |
+| Simplified Chinese      | `fonts-zh`      | `fonts-zh.css`          | 17 MB on the server, loaded in parts |
+| Traditional Chinese     | `fonts-zh-hant` | `fonts-zh-hant.css`     | 13 MB on the server, loaded in parts |
+| Korean                  | `fonts-ko`      | `fonts-ko.css`          | 3 MB on the server, loaded in parts  |
+
+`fonts` has the Latin letters and digits of every language. The others bring it with them; import `fonts.css` too.
 
 The font files are binary and the CLI carries text only: after adding the item, **run the commands it prints**; they fill `public/fonts`. Then text in another language than the page needs its own `lang`: `<span lang="zh">李晓明</span>`.
 

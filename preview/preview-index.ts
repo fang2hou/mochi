@@ -18,7 +18,6 @@ const resolved = (id: string) => `\0${id}`;
 const root = join(import.meta.dirname, "..");
 const uiFolder = join(root, "registry/ui");
 export const demoFolder = join(root, "preview/demos");
-const fontFolder = join(root, "preview/public/fonts");
 const groupOrder: readonly string[] = groups;
 
 const read = (folder: string, pattern: RegExp) =>
@@ -56,7 +55,6 @@ export function registryItems(
     files: read(uiFolder, /./),
     demos,
     versions: manifest.dependencies,
-    fontFiles: readdirSync(fontFolder).sort(),
   });
 }
 
