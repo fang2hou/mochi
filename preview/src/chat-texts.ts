@@ -891,211 +891,212 @@ export const chatTexts = defineTexts<ChatTexts>({
   },
   en: {
     chats: "Conversations",
-    search: "Find a conversation",
-    nothing: "No conversation matches",
-    create: "New conversation",
-    back: "Back to the components",
+    search: "Search conversations",
+    nothing: "No matching conversations",
+    create: "New chat",
+    back: "Back to components",
     groups: { today: "Today", yesterday: "Yesterday", earlier: "Last week" },
-    questions: "Go to a question",
-    greeting: "What shall we start with today?",
+    questions: "Jump to message",
+    greeting: "What can I help with today?",
     greetingNote:
-      "I can look through your files, mail and calendar. I always ask before I send or change anything.",
+      "I can check your files, email, and calendar. I’ll always ask before sending or changing anything.",
     thinking: "Thinking",
-    stopped: "You stopped this answer",
+    stopped: "Stopped generating",
     again: "Try again",
-    waits: "Needs you",
+    waits: "Needs input",
     works: "Working",
-    attach: "Attach a file",
+    attach: "Attach file",
     example: "Demo",
     exampleNote:
-      "This is a sample screen. Replies and speech are prepared, and nothing is recorded or sent.",
+      "Interactive demo with prewritten replies and speech. Nothing is recorded or sent.",
     models: [
-      ["standard", "Standard", "For everyday work"],
+      ["standard", "Standard", "For everyday tasks"],
       ["fast", "Fast", "Quick answers to short questions"],
-      ["deep", "Thorough", "Takes its time over difficult work"],
+      ["deep", "Deep", "Takes more time on complex tasks"],
     ],
     room: {
-      conversation: "The conversation so far",
-      files: "Attached files",
-      instructions: "Standing instructions",
-      low: "This conversation has grown long. Answers come faster in a new one.",
+      conversation: "Conversation history",
+      files: "Attachments",
+      instructions: "System instructions",
+      low: "This chat is getting long. Start a new chat for faster replies.",
     },
-    returned: "Back to the point you chose",
+    returned: "Restored to checkpoint",
     undo: "Undo",
     starters: [
-      ["minutes", "Summarise what this week’s meetings decided"],
-      ["trip", "Estimate the cost of next week’s trip to Leeds"],
+      ["minutes", "Summarize this week’s meeting decisions"],
+      ["trip", "Estimate the cost of next week’s trip to Boston"],
       ["mails", "Which customers are still waiting for a reply?"],
       ["rooms", "Is there a meeting room free on Friday afternoon?"],
     ],
     scripts: {
-      "Summarise what this week’s meetings decided": {
+      "Summarize this week’s meeting decisions": {
         steps: [
           {
-            plan: "Looking for this week’s minutes",
-            result: "Found three sets of minutes",
+            plan: "Searching this week’s meeting notes",
+            result: "Found 3 sets of meeting notes",
             detail:
-              "Monday’s sales meeting, Wednesday’s planning meeting and Thursday’s stand-up.",
+              "Monday’s sales meeting, Wednesday’s planning sync, and Thursday’s standup.",
             ms: 1500,
           },
           {
-            plan: "Picking out the decisions",
-            result: "Picked out five decisions",
+            plan: "Extracting key decisions",
+            result: "Extracted 5 decisions",
             ms: 1900,
           },
           {
-            plan: "Checking owners and dates in the calendar",
-            result: "Checked owners and dates in the calendar",
+            plan: "Verifying owners and due dates in calendar",
+            result: "Verified owners and due dates",
             ms: 1400,
           },
         ],
-        text: "This week’s meetings settled five things. Here they are, the most urgent first.\n\n- **The revised quote** is Emma’s, due on 28 December, with maintenance listed separately.[1]\n- **The venue for the trade fair** is James’s. It needs a phone call before the holidays.[2]\n- **Customer enquiries** all go to the sales team from January.[1]\n- **Reception duty** will rotate weekly.[3]\n- **The next planning meeting** is on 13 January at 10 am.[2]\n\nThe quote and the venue have to be done this year. The other three can wait until January.",
+        text: "Five decisions came out of this week’s meetings, ordered by urgency.\n\n- **Revised quote**: Emma owns this, due Dec 28, with maintenance broken out as a separate line item.[1]\n- **Trade show venue**: James will call to place a hold before the holidays.[2]\n- **Customer inquiries**: Routing moves entirely to Sales starting in January.[1]\n- **Front-desk coverage**: Switches to a weekly rotation.[3]\n- **Next planning meeting**: Scheduled for Jan 13 at 10:00 AM.[2]\n\nThe quote and venue hold need to happen before year-end; the other three can wait until January.",
         sources: [
           {
-            title: "Sales meeting, 21 December",
+            title: "Sales meeting, Dec 21",
             place: "Sales shared folder",
             excerpt:
-              "Emma to send the revised quote by the 28th, maintenance as a separate item. Sales takes all enquiries from January.",
+              "Emma to send the revised quote by the 28th with maintenance listed separately. Sales handles all inquiries starting in January.",
           },
           {
-            title: "Planning meeting, 23 December",
+            title: "Planning meeting, Dec 23",
             place: "Planning shared folder",
             excerpt:
-              "James to hold the venue by phone this year. Next meeting on 13 January at 10 am.",
+              "James to hold the venue by phone before year-end. Next meeting Jan 13 at 10:00 AM.",
           },
           {
-            title: "Stand-up notes, 24 December",
-            place: "Office shared folder",
-            excerpt: "From January, reception duty changes every week.",
+            title: "Standup notes, Dec 24",
+            place: "Operations shared folder",
+            excerpt: "Starting in January, front-desk coverage rotates weekly.",
           },
         ],
         next: [
-          "Let Emma and James know their deadlines",
-          "Put the deadlines in the calendar",
+          "Remind Emma and James about their deadlines",
+          "Add the deadlines to my calendar",
         ],
       },
-      "Let Emma and James know their deadlines": {
-        text: "I’ve written an email to each of them. Emma’s is about the quote on 28 December, James’s about calling the venue before the holidays.",
+      "Remind Emma and James about their deadlines": {
+        text: "I’ve drafted reminders for both of them: Emma’s covers the Dec 28 quote, and James’s covers calling the venue before the holidays.",
         approval: {
-          request: "Shall I send the emails to Emma and James?",
+          request: "Send these emails to Emma and James?",
           facts: [
-            ["To", "Emma Clark and James Reed"],
-            ["Subject", "Deadlines from this week’s meetings"],
+            ["To", "Emma Clark, James Reed"],
+            ["Subject", "Action items from this week’s meetings"],
           ],
           allow: "Send",
           refuse: "Don’t send",
           allowed: "Emails sent",
           refused: "Emails not sent",
           then: {
-            text: "Both emails are on their way. I’ll remind them again the day before.",
+            text: "Sent both emails. I’ll also send a follow-up reminder the day before each deadline.",
           },
           instead: {
-            text: "The emails are in your drafts. Tell me what you’d like to change.",
+            text: "Saved both emails to your drafts. Let me know what you’d like to edit.",
           },
         },
       },
-      "Put the deadlines in the calendar": {
-        text: "I’ve added two entries: the quote on 28 December at 5 pm, and the call to the venue on 25 December at noon. You’ll get a reminder an hour before each.",
+      "Add the deadlines to my calendar": {
+        text: "Added two events: revised quote due Dec 28 at 5:00 PM, and venue call on Dec 25 at 12:00 PM, each with a 1-hour reminder.",
       },
-      "Estimate the cost of next week’s trip to Leeds": {
+      "Estimate the cost of next week’s trip to Boston": {
         steps: [
           {
-            plan: "Checking the dates in your calendar",
-            result: "You leave on 28 December and return on the 29th",
+            plan: "Checking travel dates on your calendar",
+            result: "Departing Dec 28, returning Dec 29",
             ms: 1300,
           },
           {
-            plan: "Looking up train fares",
-            result: "Looked up the return fare",
+            plan: "Looking up round-trip train fares",
+            result: "Found round-trip Amtrak fares",
             ms: 1700,
           },
           {
-            plan: "Checking the limit for hotels",
-            result: "The limit is £110 a night",
-            detail: "It is the same for everyone.",
+            plan: "Checking hotel reimbursement cap",
+            result: "Hotel cap is $220 per night",
+            detail: "Applies across all roles.",
             ms: 1300,
           },
         ],
-        text: "Two days with one night come to **about £260**.\n\n- The return train is about £125.\n- Hotels are covered up to £110 a night.[1]\n- Allow £25 for getting around in the city.\n\nTrains fill up before the new year, so it’s worth booking today.",
+        text: "Two days and one night comes to **about $415**.\n\n- Round-trip train is around $155.\n- Hotels are covered up to $220 per night.[1]\n- Local transit for two days is roughly $40.\n\nHoliday trains book up fast, so it’s worth reserving today.",
         sources: [
           {
             title: "Travel policy",
-            place: "Section 4, accommodation",
-            excerpt: "Hotels are reimbursed at cost, up to £110 a night.",
+            place: "Section 4, Lodging",
+            excerpt:
+              "Hotel stays are reimbursed at cost, up to $220 per night.",
           },
         ],
-        next: ["Draft the travel request", "What would a day trip cost?"],
+        next: ["Draft the travel request", "What would a same-day trip cost?"],
       },
       "Draft the travel request": {
         steps: [
           {
-            plan: "Filling in the dates and costs",
-            result: "Filled in the dates and costs",
+            plan: "Filling in travel dates and estimated costs",
+            result: "Populated dates and cost breakdown",
             ms: 2200,
           },
         ],
-        text: "The draft is ready. I’ve left the purpose of the trip empty, so please add that before you send it to your manager.",
-        file: { name: "Travel request Leeds.docx", bytes: 38_000 },
+        text: "The draft is ready. I left the business purpose blank—fill that in before submitting it to your manager.",
+        file: { name: "Travel request Boston.docx", bytes: 38_000 },
       },
-      "What would a day trip cost?": {
-        text: "A day trip costs **about £150**, which saves £110. You do have a visit at 10 am on the second day, though, so you’d have to agree another time with them first.",
+      "What would a same-day trip cost?": {
+        text: "A same-day trip would run **about $195**, saving $220 on lodging. However, you have a 10:00 AM client visit on day two, so you’d need to reschedule that first.",
       },
       "Which customers are still waiting for a reply?": {
         thoughts:
-          "I’ll compare this week’s mail with what has already been answered, then read what is left to see how urgent it is. If someone asks about a delivery date, I should check the warehouse schedule before I suggest an answer.",
+          "I’ll cross-check this week’s incoming emails against sent replies, then rank the unanswered threads by urgency. If anyone asked about a delivery date, I’ll check the warehouse schedule before proposing a response.",
         steps: [
           {
-            plan: "Going through this week’s mail",
-            result: "Went through this week’s 46 emails",
+            plan: "Scanning this week’s inbox",
+            result: "Checked 46 incoming emails",
             ms: 1700,
           },
           {
-            plan: "Comparing it with what has been answered",
-            result: "Three emails are still unanswered",
+            plan: "Matching against sent replies",
+            result: "Found 3 unanswered threads",
             ms: 1500,
           },
           {
-            plan: "Checking the warehouse schedule",
-            result: "Delivery on 15 January is possible",
+            plan: "Checking warehouse delivery schedule",
+            result: "Jan 15 delivery slot is open",
             detail:
-              "Nothing else goes out that day, and there is enough stock.",
+              "No conflicting shipments that day, and inventory is available.",
             ms: 1200,
           },
         ],
-        text: "Three customers are still waiting.\n\n- **Maya Reed** asks whether her delivery can move to 15 January. She wrote on Monday.\n- **Owen Clarke** needs a new copy of his invoice. He wrote on Tuesday.\n- **Ines Duarte** is waiting for a quote for 20 more units. She wrote yesterday.\n\nMaya’s is the most urgent. Delivery on 15 January is possible, so I’ve written a reply that confirms it.",
+        text: "Three customers are waiting on a reply.\n\n- **Maya Reed** asked on Monday to move her delivery to Jan 15.\n- **Owen Clarke** asked on Tuesday for a reissued invoice.\n- **Ines Duarte** asked yesterday for a quote on 20 additional units.\n\nMaya’s request is the oldest. Jan 15 works for the warehouse, so I drafted a confirmation.",
         approval: {
-          request: "Shall I send the reply to Maya Reed?",
+          request: "Send this reply to Maya Reed?",
           facts: [
             ["To", "Maya Reed"],
-            ["Subject", "Your new delivery date"],
-            ["Message", "We are happy to deliver on 15 January."],
+            ["Subject", "Updated delivery date"],
+            [
+              "Message",
+              "Confirmed—we’ve scheduled your delivery for January 15.",
+            ],
           ],
           allow: "Send",
           refuse: "Don’t send",
           allowed: "Reply sent",
           refused: "Reply not sent",
           then: {
-            text: "Maya has her reply, and the new date is in the warehouse schedule.\n\nThe other two need an invoice and a quote. Which one shall I do first?",
-            next: [
-              "Make a new copy of Owen’s invoice",
-              "Prepare the quote for Ines",
-            ],
+            text: "Sent the reply to Maya and updated the warehouse schedule.\n\nNext up are Owen’s invoice and Ines’s quote. Which should I tackle first?",
+            next: ["Reissue Owen’s invoice", "Prepare the quote for Ines"],
           },
           instead: {
-            text: "The reply is in your drafts. Tell me which part you’d like to change.",
+            text: "Saved the reply to your drafts. Let me know what you’d like to change.",
           },
         },
       },
-      "Make a new copy of Owen’s invoice": {
-        text: "Here is November’s invoice again, with the same number and today’s date. Please look it over before you send it.",
+      "Reissue Owen’s invoice": {
+        text: "Reissued the November invoice under the original invoice number with today’s date. Please review before sending.",
         file: { name: "Invoice Owen Clarke November.pdf", bytes: 126_000 },
       },
       "Prepare the quote for Ines": {
-        text: "The quote for 20 units uses the same price as last time. It comes to **£1,960** and is valid for 30 days.",
+        text: "Prepared a quote for 20 units at her previous unit rate. The total is **$1,960**, valid for 30 days.",
         file: { name: "Quote Ines Duarte 20 units.pdf", bytes: 118_000 },
       },
       "Is there a meeting room free on Friday afternoon?": {
-        text: "Two rooms are free on Friday afternoon.\n\n- **The room on the second floor** is free from 2 to 4 pm and seats 8.\n- **The room on the fourth floor** is free from 3 to 6 pm and seats 20.\n\nI need to know two things before I book one. If nothing here fits, just write what you need in the box below.",
+        text: "Two rooms are open on Friday afternoon.\n\n- **2nd floor room**: free 2:00–4:00 PM, seats 8.\n- **4th floor room**: free 3:00–6:00 PM, seats 20.\n\nPick a room and duration below to book, or type a different request in the composer.",
         inquiry: {
           questions: [
             {
@@ -1105,100 +1106,101 @@ export const chatTexts = defineTexts<ChatTexts>({
               options: [
                 {
                   value: "small",
-                  label: "The room on the second floor",
+                  label: "2nd floor room",
                   note: "Seats 8",
                 },
                 {
                   value: "large",
-                  label: "The room on the fourth floor",
+                  label: "4th floor room",
                   note: "Seats 20",
                 },
               ],
             },
             {
               id: "time",
-              question: "When do you need it?",
-              note: "Both rooms are free from 3 to 4 pm.",
+              question: "What time should I book?",
+              note: "Both rooms are open from 3:00 to 4:00 PM.",
               kind: "single",
               options: [
-                { value: "15:00", label: "At 3 pm for half an hour" },
-                { value: "15:00-16:00", label: "At 3 pm for an hour" },
+                { value: "15:00", label: "3:00 PM (30 min)" },
+                { value: "15:00-16:00", label: "3:00 PM (1 hour)" },
               ],
             },
           ],
           then: {
-            text: "The room is booked and in your calendar. Once you know who is coming, write their names here and I’ll send the invitations.",
+            text: "Booked the room and added it to your calendar. Reply with the attendees whenever you’re ready and I’ll send invites.",
           },
         },
       },
     },
     withFiles: {
-      text: "This is a sample screen, so your files haven’t been read. Neither they nor what you typed has been sent anywhere.",
+      text: "This is an interactive demo, so attached files aren’t read or uploaded anywhere.",
       next: [
-        "Estimate the cost of next week’s trip to Leeds",
+        "Estimate the cost of next week’s trip to Boston",
         "Is there a meeting room free on Friday afternoon?",
       ],
     },
     unknown: {
-      text: "This is a sample screen, so I can only answer the questions it was made for. What you typed hasn’t been sent anywhere.\n\nPick one of the questions below to see how an agent looks things up and answers.",
+      text: "This is an interactive demo with prewritten responses. Nothing you typed was sent anywhere.\n\nTry one of the prompts below to see a full agent workflow.",
       next: [
-        "Estimate the cost of next week’s trip to Leeds",
+        "Estimate the cost of next week’s trip to Boston",
         "Is there a meeting room free on Friday afternoon?",
       ],
     },
     heeded: {
-      text: "I’ve taken your message as the answer to my question.\n\nThis is a sample screen, so the conversation has no prepared reply from here. A real agent would now change its plan to match what you said.",
+      text: "Got it—I’ve recorded your message as the response.\n\nThis demo doesn’t have scripted follow-ups past this point, though a live agent would adapt its plan from here.",
     },
     saved: [
       {
         id: "holiday",
-        title: "Holiday notice",
+        title: "Holiday closure notice",
         when: "today",
         turns: [
           {
             question:
-              "Please get everything ready to tell our customers about the holiday closure.",
+              "Prepare an email letting our customers know about our holiday closure.",
             files: [{ name: "Customer list December.xlsx", bytes: 84_000 }],
             answer: {
               steps: [
                 {
                   plan: "",
-                  result: "Took the 42 recipients from the list",
+                  result: "Extracted 42 customer contacts from spreadsheet",
                   ms: 6000,
                 },
                 {
                   plan: "",
-                  result: "Corrected three contacts who have changed",
-                  detail: "The new addresses come from the handover notes.",
+                  result: "Updated 3 contacts who changed roles",
+                  detail:
+                    "Pulled updated addresses from account handover notes.",
                   ms: 9000,
                 },
-                { plan: "", result: "Wrote the notice", ms: 7000 },
+                { plan: "", result: "Drafted closure notice", ms: 7000 },
               ],
-              text: "There are 42 customers on the list. The notice says you are closed **from 29 December to 4 January** and gives a number for anything urgent.\n\nThree customers have a new contact this year, so theirs goes to the new person.[1]",
+              text: "Found 42 accounts on the list. The draft notes that we’re closed **Dec 29 through Jan 4** and includes an emergency support number.\n\nThree accounts changed points of contact this year, so I updated their recipients.[1]",
               sources: [
                 {
-                  title: "Customer handover notes",
+                  title: "Account handover notes",
                   place: "Sales shared folder",
                   excerpt:
-                    "Three customers have new contacts. Their details are in the table below.",
+                    "Three accounts updated primary contacts; new email addresses listed below.",
                 },
               ],
               approval: {
-                request: "Shall I send the holiday notice to all 42 customers?",
+                request: "Schedule the holiday notice to all 42 customers?",
                 facts: [
-                  ["To", "The contacts of 42 customers"],
-                  ["Subject", "Our opening hours over the holidays"],
-                  ["When", "Today at 3 pm"],
+                  ["To", "42 customer contacts"],
+                  ["Subject", "Holiday hours and support coverage"],
+                  ["Send time", "Today at 3:00 PM"],
                 ],
-                allow: "Send",
-                refuse: "Don’t send",
-                allowed: "Scheduled for 3 pm",
-                refused: "Not sent",
+                allow: "Schedule",
+                refuse: "Cancel",
+                allowed: "Scheduled for 3:00 PM",
+                refused: "Canceled",
                 then: {
-                  text: "It goes out to all 42 customers at 3 pm. If any address bounces, I’ll tell you here.",
+                  text: "Scheduled for 3:00 PM across all 42 accounts. I’ll flag any bounces here.",
                 },
                 instead: {
-                  text: "Nothing has been sent. The text and the list are still here, so tell me what you’d like to change.",
+                  text: "Canceled the send. The draft and recipient list are saved—let me know what to adjust.",
                 },
               },
             },
@@ -1207,12 +1209,12 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
       {
         id: "maintenance",
-        title: "Comparing maintenance quotes",
+        title: "Compare maintenance quotes",
         when: "yesterday",
         turns: [
           {
             question:
-              "We’ve received three quotes for maintenance. Which one should we take?",
+              "We received three maintenance quotes. Compare them and recommend one.",
             files: [
               { name: "Maintenance quote 01.pdf", bytes: 212_000 },
               { name: "Maintenance quote 02.pdf", bytes: 187_000 },
@@ -1220,57 +1222,57 @@ export const chatTexts = defineTexts<ChatTexts>({
             ],
             answer: {
               steps: [
-                { plan: "", result: "Read all three quotes", ms: 8000 },
+                { plan: "", result: "Parsed all 3 quote PDFs", ms: 8000 },
                 {
                   plan: "",
-                  result: "Compared them for the same hours and services",
-                  detail: "Only the third quote charges for parts separately.",
+                  result: "Normalized coverage hours and exclusions",
+                  detail: "Quote 3 bills replacement parts separately.",
                   ms: 11_000,
                 },
               ],
-              text: "I’d take **the second quote**. It costs £5,400 a year and includes night calls and parts.[2]\n\n- The first is the cheapest at £4,800, but night calls are extra.[1]\n- The third costs £5,100, and parts are extra.[3]\n\nYou had four night calls last year. With the first quote each would cost about £300, which makes it dearer than the second overall.",
+              text: "I recommend **Quote 2**. At $5,400/year, it includes after-hours callouts and replacement parts.[2]\n\n- Quote 1 has the lowest base at $4,800/year, but bills after-hours calls extra.[1]\n- Quote 3 is $5,100/year, with parts billed separately.[3]\n\nWe had four after-hours calls last year. Under Quote 1, those add roughly $300 each, bringing the real total above Quote 2.",
               sources: [
                 {
                   title: "Maintenance quote 01.pdf",
-                  place: "A file you attached",
+                  place: "Attached file",
                 },
                 {
                   title: "Maintenance quote 02.pdf",
-                  place: "A file you attached",
+                  place: "Attached file",
                 },
                 {
                   title: "Maintenance quote 03.pdf",
-                  place: "A file you attached",
+                  place: "Attached file",
                 },
               ],
               file: { name: "Maintenance comparison.xlsx", bytes: 46_000 },
             },
-            checkpoint: "After comparing the three quotes",
+            checkpoint: "Compared three quotes",
           },
           {
-            question: "What if we only have half as many night calls?",
+            question: "What if after-hours calls drop by half?",
             answer: {
-              text: "With two calls, the first quote comes to about £5,400, the same as the second. The second still has one advantage: its price stays the same however often you call, which makes it easier to budget for.",
+              text: "At two calls per year, Quote 1 comes out to roughly $5,400—even with Quote 2. Quote 2 is still more predictable for budgeting since flat-rate coverage caps your downside.",
             },
           },
         ],
       },
       {
         id: "newcomers",
-        title: "Two people joining in January",
+        title: "January onboarding prep",
         when: "yesterday",
         turns: [
           {
             question:
-              "Two people are joining us in January. What do I have to prepare before their first day?",
+              "Two new hires start in January. What do I need ready before day one?",
             answer: {
-              text: "Their first day is 5 January. This order leaves you enough time.[1]\n\n- **Before the holidays**, request two laptops and two door passes.\n- **By 4 January**, arrange their desks and phones.\n- **On the first morning**, go through the paperwork and show them around.\n\nLaptops take five working days to arrive, so please send that request today.",
+              text: "Their start date is Jan 5. Here’s the timeline so nothing slips:[1]\n\n- **Before the holidays**: request two laptops and building badges.\n- **By Jan 4**: set up desks and phone extensions.\n- **Jan 5 morning**: walk through onboarding paperwork and give an office tour.\n\nLaptop requests have a 5-business-day lead time, so submit that today.",
               sources: [
                 {
-                  title: "Welcoming new colleagues",
+                  title: "New hire onboarding checklist",
                   place: "HR shared folder",
                   excerpt:
-                    "Request laptops at least five working days before the first day.",
+                    "Submit laptop requests at least five business days before the start date.",
                 },
               ],
             },
@@ -1279,24 +1281,25 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
       {
         id: "hotel",
-        title: "Limit for hotels",
+        title: "Hotel reimbursement cap",
         when: "earlier",
         turns: [
           {
-            question: "Is there a limit for hotels when I travel?",
+            question: "Is there a nightly limit on hotel expenses?",
             before: {
-              question: "What are the rules for travel costs?",
+              question: "What’s our travel expense policy?",
               answer: {
-                text: "Travel and hotels are paid back at cost, and there’s an allowance of £20 a day. Tell me which part you’d like to know more about.",
+                text: "Transit and lodging are reimbursed at actual cost, plus a $45 daily meal per diem. Let me know which section you want details on.",
               },
             },
             answer: {
-              text: "Yes, **£110 a night**. If it will cost more, ask your manager to approve it before you leave.[1]",
+              text: "Yes, **$220 per night**. Rates above that require manager pre-approval before booking.[1]",
               sources: [
                 {
                   title: "Travel policy",
-                  place: "Section 4, accommodation",
-                  excerpt: "Hotels are reimbursed at cost, up to £110 a night.",
+                  place: "Section 4, Lodging",
+                  excerpt:
+                    "Hotel stays are reimbursed at cost, up to $220 per night.",
                 },
               ],
             },
@@ -1305,20 +1308,20 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
     ],
     daily: {
-      title: "Orders every morning",
+      title: "Daily order summary",
       questions: [
-        "How did yesterday’s orders go?",
-        "What did we get in orders yesterday?",
-        "How many orders came in, and is there anything I should know?",
+        "How did yesterday’s orders look?",
+        "Give me yesterday’s order summary.",
+        "How many orders came in yesterday, and anything to flag?",
       ],
       report: (orders, more) =>
-        `There were **${orders} orders**, ${more === 0 ? "the same as on the working day before" : more > 0 ? `${more} more than on the working day before` : `${-more} fewer than on the working day before`}.`,
+        `We received **${orders} orders**, ${more === 0 ? "matching the previous business day" : more > 0 ? `up ${more} from the previous business day` : `down ${-more} from the previous business day`}.`,
       remarks: [
-        "Shipping is on schedule, and nothing was urgent.",
-        "One product is short in stock. The warehouse is checking when more arrives, and I’ll let you know as soon as it does.",
-        "Two customers would like to change their quantities.\n\n- **The first** goes from 30 to 50 units. There is enough stock.\n- **The second** goes from 10 to 8 units. It hasn’t been shipped yet.\n\nIf someone calls them this morning, both can still go out today.",
-        "A large order came in during the afternoon, so packing will take until late this morning. Delivery times stay the same.",
-        "Three orders came from new customers. Once someone is responsible for them, a short thank-you email would be a nice touch.",
+        "All shipments are on schedule with no rush requests.",
+        "One SKU is running low. I’m checking restock ETA with the warehouse and will update you shortly.",
+        "Two customers requested quantity changes:\n\n- **Order 1**: increased from 30 to 50 units (stock available).\n- **Order 2**: reduced from 10 to 8 units (not yet shipped).\n\nIf an account rep confirms this morning, both can still ship today.",
+        "A large batch of orders arrived late afternoon, so packing wraps up late this morning. Delivery windows are unaffected.",
+        "Three orders came from first-time accounts. Once reps are assigned, a quick welcome note is worth sending.",
       ],
     },
   },

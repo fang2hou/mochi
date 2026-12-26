@@ -79,7 +79,7 @@ export function ReadAloud({
       en: {
         read: "Read aloud",
         pause: "Pause reading",
-        resume: "Go on reading",
+        resume: "Resume reading",
         stop: "Stop reading",
         playing: "Reading aloud",
         paused: "Paused",

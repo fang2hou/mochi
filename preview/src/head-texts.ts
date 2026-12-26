@@ -19,6 +19,6 @@ export const headTexts: Texts<HeadTexts> = {
   en: {
     title: "mochi - Soft, squishy UI components",
     description:
-      "React 19 components with a soft touch, on Base UI with plain CSS. The shadcn CLI puts their source into your project, and it is yours to change.",
+      "React 19 components with a soft touch, built on Base UI and plain CSS. Install the source files into your project with the shadcn CLI and customize them freely.",
   },
 };

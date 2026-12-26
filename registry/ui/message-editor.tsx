@@ -50,8 +50,8 @@ export function MessageEditor({
       ja: { label: "メッセージを編集", send: "送信", cancel: "キャンセル" },
       zh: { label: "编辑消息", send: "发送", cancel: "取消" },
       "zh-Hant": { label: "編輯訊息", send: "傳送", cancel: "取消" },
-      ko: { label: "메시지 편집", send: "보내기", cancel: "취소" },
-      en: { label: "Edit the message", send: "Send", cancel: "Cancel" },
+      ko: { label: "메시지 수정", send: "보내기", cancel: "취소" },
+      en: { label: "Edit message", send: "Send", cancel: "Cancel" },
     },
     { label, send: sendLabel, cancel: cancelLabel },
   );
@@ -134,7 +134,7 @@ export function EditableContent({
       ja: { edit: "編集" },
       zh: { edit: "编辑" },
       "zh-Hant": { edit: "編輯" },
-      ko: { edit: "편집" },
+      ko: { edit: "수정" },
       en: { edit: "Edit" },
     },
     { edit: editLabel },
@@ -218,7 +218,7 @@ export function MessageVersions({
       "zh-Hant": { label: "訊息的版本", previous: "上一版", next: "下一版" },
       ko: { label: "메시지 버전", previous: "이전 버전", next: "다음 버전" },
       en: {
-        label: "Versions of the message",
+        label: "Message version",
         previous: "Previous version",
         next: "Next version",
       },

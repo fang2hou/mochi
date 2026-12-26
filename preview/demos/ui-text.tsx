@@ -46,14 +46,13 @@ const texts = defineTexts({
   },
   en: {
     reload: "Reload",
-    each: "Four languages",
-    eachNote:
-      "The words a component brings itself, written in each language rather than translated.",
-    change: "Switching and replacing",
+    each: "Built-in locales",
+    eachNote: "Built-in UI strings written natively in four languages.",
+    change: "Provider and prop overrides",
     changeNote:
-      "UiTextProvider sets the language, and any text can be replaced by a prop.",
+      "Set the locale via UiTextProvider, or override any string with a prop.",
     language: "Language",
-    one: "One replaced",
+    one: "Prop override",
     without: "Without a provider",
   },
 });

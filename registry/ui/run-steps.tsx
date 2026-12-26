@@ -80,8 +80,8 @@ export function RunSteps({
     {
       ja: { failed: "途中で停止しました" },
       zh: { failed: "中途停下了" },
-      ko: { failed: "도중에 멈췄습니다" },
-      en: { failed: "Stopped partway" },
+      ko: { failed: "실행이 중단되었습니다" },
+      en: { failed: "Stopped before finishing" },
     },
     { failed: failedLabel },
   );

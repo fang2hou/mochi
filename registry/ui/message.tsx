@@ -89,7 +89,7 @@ export function Message({
         agent: "에이전트",
         writing: "답변을 작성하고 있습니다",
       },
-      en: { user: "You", agent: "Agent", writing: "Writing the answer" },
+      en: { user: "You", agent: "Agent", writing: "Writing response" },
     },
     { writing: writingLabel },
   );
@@ -238,7 +238,7 @@ export function MessageRating({
       ja: { good: "良い回答", bad: "良くない回答" },
       zh: { good: "回答得好", bad: "回答得不好" },
       ko: { good: "좋은 답변", bad: "아쉬운 답변" },
-      en: { good: "Good answer", bad: "Bad answer" },
+      en: { good: "Good response", bad: "Bad response" },
     },
     { good: goodLabel, bad: badLabel },
   );

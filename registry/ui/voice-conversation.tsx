@@ -154,7 +154,7 @@ export function VoiceConversation({
         mute: "음소거",
         interrupt: "끼어들기",
         end: "종료",
-        connecting: "연결하는 중",
+        connecting: "연결하고 있습니다",
         listening: "듣고 있습니다",
         thinking: "생각하고 있습니다",
         speaking: "말하고 있습니다",
