@@ -84,8 +84,7 @@ const texts = defineTexts({
     startTime: "開始時刻",
     oclock: "時",
     scene: "複数選択による絞り込み",
-    sceneNote:
-      "multiple を指定すると、項目を選択してもポップアップは開いたままになります。",
+    sceneNote: "multiple を指定すると、選択しても閉じません。",
     filter: "種類で絞り込む",
     all: "すべての種類",
     comma: "、",

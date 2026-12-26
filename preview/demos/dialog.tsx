@@ -91,8 +91,7 @@ const texts = defineTexts({
     wide: "横長",
     full: "フルサイズ",
     groups: "グループ化されたフォーム",
-    groupsNote:
-      'フォームが複数のセクションに分かれる場合は size="large" を使います。',
+    groupsNote: "項目が複数のグループに分かれるときは large を使います。",
     setUp: "会議を準備",
     setUpText: "ここで決めた内容は、招待メールにそのまま載ります。",
     basics: "基本",
@@ -114,8 +113,7 @@ const texts = defineTexts({
     mailTeam: "同じチームの人も読めるようにする",
     invite: "招待を送る",
     compare: "リストと詳細の 2 カラム",
-    compareNote:
-      "steady prop を指定すると、選択項目を切り替えてもダイアログの高さが固定されます。",
+    compareNote: "steady を指定すると、内容が変わっても高さは変わりません。",
     history: "変更履歴",
     historyText: "バージョンを選ぶと、その時点の内容を確認できます。",
     version4: "今日 10:24",
@@ -127,8 +125,7 @@ const texts = defineTexts({
     restore: "このバージョンに戻す",
     settings: "設定",
     settingsExample: "サイドバー付きの設定画面",
-    settingsNote:
-      'size="full" は幅と高さが固定されるため、ナビゲーションを切り替えてもレイアウトが揺れません。',
+    settingsNote: "full は幅も高さも一定なので、項目を切り替えてもずれません。",
     general: "表示と言語",
     recording: "録音",
     notices: "通知",
@@ -150,8 +147,7 @@ const texts = defineTexts({
     approve: "参加に承認を必要とする",
     approveText: "管理者が認めるまで、参加は保留になります。",
     edges: "端まで広がるリスト",
-    edgesNote:
-      "DialogBody に flush prop を指定すると、左右の余白をなくして端まで広げられます。",
+    edgesNote: "DialogBody に flush を指定すると、左右の端まで広がります。",
     handOver: "担当を変える",
     handOverText: "見積もりの確認を、誰に任せますか？",
     person1: "佐藤 美咲",
@@ -165,8 +161,7 @@ const texts = defineTexts({
     office: "総務部",
     handIt: "任せる",
     resizing: "開いた状態でのサイズ変更",
-    resizingNote:
-      "開いたまま size prop を変更すると、幅と高さが滑らかに遷移します。",
+    resizingNote: "開いたまま size を変えると、幅と高さが滑らかに変わります。",
     showPreview: "内容を見る",
     hidePreview: "内容を隠す",
     line1: "見積もりは、利用者40名、契約1年を前提に作り直すことになりました。",
@@ -178,24 +173,21 @@ const texts = defineTexts({
     line6: "費用の承認は、来週の部長会で諮ります。資料は金曜までに用意します。",
     line7: "研修は2回に分け、1回目は基本の操作、2回目は検索と共有を扱います。",
     basicNote:
-      "アイコン、タイトル、説明文、閉じるボタン、および等幅のフッターボタンで構成します。",
+      "アイコン、タイトル、説明文、閉じるボタンと、同じ幅のボタンです。",
     controlled: "制御コンポーネント",
     controlledNote:
       "open と onOpenChange を渡して開閉状態を外部から制御します。",
     input: "フォームの配置",
     long: "長いコンテンツのスクロール",
-    longNote:
-      "ヘッダーとフッターを固定したまま、DialogScroll 内だけをスクロールします。",
+    longNote: "ヘッダーとフッターは固定され、中身だけがスクロールします。",
     nested: "ネストしたダイアログ",
     locked: "処理中のロック",
     scene: "複数オーバーレイの重ね合わせ",
     sceneNote:
       "ポップオーバー、ダイアログ、メニューを重ねて開いても、Esc キーで上から 1 層ずつ閉じます。",
     basic: "基本",
-    inputNote:
-      "入力中はバックドロップのクリックで閉じないため、入力途中の内容が失われません。",
-    lockedNote:
-      "locked prop が有効な間は、Esc キーや閉じるボタンでの閉鎖を無効化します。",
+    inputNote: "背景をクリックしても閉じないので、入力中の内容は失われません。",
+    lockedNote: "locked の間は、Esc でも閉じるボタンでも閉じません。",
     changing: "動的な高さの変化",
     changingNote:
       "開いている間に行数が増減しても、高さが滑らかにアニメーションします。",
@@ -209,7 +201,7 @@ const texts = defineTexts({
     write: "メモを書く",
     notes: "会議のメモ",
     notesText:
-      "IME 変換中の Esc キーは変換候補を閉じるだけで、ダイアログ自体は閉じません。",
+      "IME 変換中の Esc は候補を閉じるだけで、ダイアログは閉じません。",
     topics: "話したいこと",
     topicsHint: "来期の予算と、導入の時期について",
     save: "保存する",

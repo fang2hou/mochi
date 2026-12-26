@@ -24,7 +24,7 @@ import { Textarea } from "./textarea";
 
 <Textarea
   aria-label="Notes"
-  placeholder="Write down what you notice"
+  placeholder="Jot down a note"
   style={{ width: 440 }}
 />;
 ```

@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "インライン編集", zh: "就地编辑", en: "Inline field" },
+  title: { ja: "インライン編集", zh: "行内编辑", en: "Inline edit" },
   group: "inputs",
   order: 4,
 };
@@ -20,7 +20,7 @@ const texts = defineTexts({
     hint: "会議名を入力",
     click: "クリックして編集",
     clickNote:
-      "テキストの位置をずらさずに編集へ切り替わります。Enter またはフォーカスアウトで保存し、Esc でキャンセルします。",
+      "テキストの位置は動きません。Enter か欄外のクリックで保存し、Esc でキャンセルします。",
     title: "タイトル",
     wraps: "複数行の折り返し",
     name: "会議名",
@@ -55,8 +55,7 @@ const texts = defineTexts({
     emptyTitle: "Empty",
     hint: "Enter meeting title",
     click: "Click to edit",
-    clickNote:
-      "No layout shift; Enter or blur saves, Esc cancels.",
+    clickNote: "No layout shift; Enter or blur saves, Esc cancels.",
     title: "Title",
     wraps: "Multi-line wrapping",
     name: "Meeting title",
@@ -65,8 +64,7 @@ const texts = defineTexts({
     question:
       "Confirm target launch date, engineering handoff, and integration with existing systems.",
     selection: "Selection",
-    selectionNote:
-      "Draws its own rounded text selection highlight.",
+    selectionNote: "Draws its own rounded text selection highlight.",
     agenda: "Topic",
     plans: "Discuss next quarter’s team and hiring plan",
   },

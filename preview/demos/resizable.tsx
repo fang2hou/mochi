@@ -61,7 +61,7 @@ const texts = defineTexts({
     booksNote: "3冊とも金曜まで",
     rail: "アイコンレールへの折りたたみ",
     railNote:
-      "minSize より大きく狭めるとアイコンのみのレールに折りたたまれ、項目名はツールチップで表示されます。",
+      "minSize よりずっと狭くするとアイコンだけになり、名前はツールチップに出ます。",
     railFold: "メニューを折りたたむ",
     railOpen: "メニューを展開",
     railPlaces: "メニュー",
@@ -83,14 +83,13 @@ const texts = defineTexts({
     reports: "月次報告",
     reportsNote: "11月分ができました。12月分は来週の金曜日にまとめます。",
     three: "3 パネル構成",
-    threeNote: "ドラッグしたハンドルの両側のパネルだけが伸縮します。",
+    threeNote: "ドラッグしたハンドルの両側だけが変わります。",
     above: "垂直分割",
     collapsing: "完全な折りたたみ",
     collapsingNote:
-      "minSize より大きく狭めると完全に閉じます。ハンドルを引き戻すかボタンで再度展開できます。",
+      "minSize よりずっと狭くすると閉じます。ハンドルを戻すか、ボタンで開きます。",
     remembered: "パネル幅の永続化",
-    rememberedNote:
-      "storageKey prop を指定すると、次回表示時も同じパネル幅を復元します。",
+    rememberedNote: "storageKey を指定すると、次回も同じ幅で表示されます。",
     mail: "メール一覧とプレビュー",
     advice: "設計ガイドライン",
     places: "場所",
@@ -112,14 +111,12 @@ const texts = defineTexts({
     subject2: "請求書の宛名の変更",
     subject3: "議事録を共有します",
     subject4: "来月の勤務表",
-    doText:
-      "一覧と本文のように、ユーザーごとに好みの幅が異なる箇所に使い、必ず minSize を指定します。",
+    doText: "一覧と本文のように、ユーザーごとに好みの幅が違う場所に使います。",
     doRail:
-      "項目数が少なくアイコンだけで判別できるナビゲーションには、collapsedSize でアイコンレールを使います。",
-    dontRail:
-      "全行が同じアイコンのリストをアイコンレールにしないでください。区別がつかないため完全に閉じます。",
+      "項目が少なく、アイコンだけで見分けられるなら、アイコンレールにします。",
+    dontRail: "同じアイコンが並ぶリストはレールにせず、完全に閉じます。",
     dontText:
-      "minSize を省略しないでください。文字が読めない幅まで狭められてしまいます。",
+      "minSize を省略しません。文字が読めない幅まで狭くできてしまいます。",
   },
   zh: {
     beside: "水平分割",

@@ -34,8 +34,7 @@ const texts = defineTexts({
     optionalField: "任意項目",
     disabled: "無効",
     oneLine: "ヘルプテキストとエラーの切り替え",
-    oneLineNote:
-      "エラーメッセージがヘルプテキストと同じ行で切り替わるため、下のレイアウトがずれません。",
+    oneLineNote: "エラーは説明と入れ替わりで表示され、下の内容はずれません。",
     space: "スペース名",
     sales: "営業部",
     taken: "同じ名前のスペースがあります",
@@ -46,8 +45,7 @@ const texts = defineTexts({
     clear: "エラーを解除",
     raise: "エラーを表示",
     validation: "バリデーション",
-    validationNote:
-      "フォーカスが外れたタイミング（onBlur）で検証を実行します。",
+    validationNote: "フォーカスが外れたときに検証します。",
     postalWrong: "郵便番号は7桁の数字で入力してください",
     postal: "郵便番号",
     postalHelp: "ハイフンはなくてもかまいません",

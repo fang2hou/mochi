@@ -21,7 +21,7 @@ const texts = defineTexts({
   ja: {
     centred: "選択時のアクションバー",
     centredNote:
-      "framed prop で複数の要素を 1 つのサーフェスにまとめ、表示と退場をアニメーションします。",
+      "framed で要素を 1 つのサーフェスにまとめます。表示と非表示はアニメーションします。",
     selection: "選択中の操作",
     backButton: "戻るボタン",
     three: "3件を選択中",

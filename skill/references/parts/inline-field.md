@@ -20,7 +20,7 @@ Files: `inline-field.tsx`, `inline-field.css`. Comes with: `is-composing`, `part
 import { InlineField } from "./inline-field";
 
 <InlineField
-  label="Meeting name"
+  label="Meeting title"
   initial={text}
   singleLine
   selectAll

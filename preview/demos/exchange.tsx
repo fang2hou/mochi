@@ -36,8 +36,7 @@ interface ExchangeTexts {
 const texts = defineTexts<ExchangeTexts>({
   ja: {
     loading: "スケルトンとの切り替え",
-    loadingNote:
-      "読み込みに時間がかかる場合のみ、同じ形状のスケルトンを表示します。",
+    loadingNote: "時間がかかるときだけ、同じ形のスケルトンを表示します。",
     reload: "再読み込み",
     swap: "クロスフェードと高さの遷移",
     swapNote:

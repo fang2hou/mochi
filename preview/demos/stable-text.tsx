@@ -13,7 +13,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "固定幅テキスト", zh: "定宽文字", en: "Stable text" },
+  title: { ja: "幅を保つテキスト", zh: "定宽文本", en: "Stable text" },
   group: "display",
   order: 3,
 };
@@ -24,14 +24,13 @@ const texts = defineTexts({
     change: "切り替える",
     align: "揃え位置",
     alignNote:
-      "variants の中で最も長い文字列の幅を常に確保します。クリックすると切り替わります。",
+      "幅は常に最も長いテキストに合わせます。クリックすると切り替わります。",
     body: "本文",
     heading: "見出し",
     numbered: "番号付きリスト",
     quote: "引用",
     scene: "録音コントロール",
-    sceneNote:
-      "ラベルが切り替わってもボタン幅が変わらないため、隣接するボタンがずれません。",
+    sceneNote: "ラベルが変わっても、隣のボタンは動きません。",
     pause: "一時停止",
     resume: "録音を再開する",
     end: "会議を終了",

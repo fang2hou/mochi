@@ -18,8 +18,7 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     caret: "カスタム描画のキャレット",
-    caretNote:
-      "幅 2 px のキャレットを自前で描画し、テキストエリアの高さも入力内容に応じて自動伸縮します。",
+    caretNote: "キャレットの幅は 2 px です。入力欄は内容に合わせて伸びます。",
     start: "公開日は3月10日とし、\n説明会を2月中に2回開きます。",
     memo: "メモ",
   },

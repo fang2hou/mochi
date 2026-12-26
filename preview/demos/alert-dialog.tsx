@@ -33,11 +33,10 @@ const texts = defineTexts({
     danger: "破壊的な操作の確認",
     warning: "警告を伴う操作の確認",
     locked: "処理中のロック",
-    lockedNote:
-      "locked prop が有効な間はダイアログを閉じられず、ボタンも無効になります。",
+    lockedNote: "locked の間は閉じられず、ボタンも無効になります。",
     confirm: "ConfirmDialog による確認",
     confirmNote:
-      "初期フォーカスはキャンセルボタンに置かれ、バックドロップをクリックしても閉じません。",
+      "初期フォーカスはキャンセルに置かれ、背景をクリックしても閉じません。",
     end: "会議を終了",
     endTitle: "会議を終了しますか？",
     endText: "録音を止めて、議事録の作成を始めます。",
@@ -51,8 +50,7 @@ const texts = defineTexts({
     overwriteText: "3分前に、別の参加者がこのメモを書き換えています。",
     overwriteIt: "上書きする",
     parts: "サブコンポーネントの組み合わせ",
-    partsNote:
-      "AlertDialog のサブコンポーネントを組み合わせて構成をカスタマイズできます。",
+    partsNote: "サブコンポーネントを組み合わせて、構成を自由に変えられます。",
     discard: "下書きを破棄",
     discardTitle: "下書きを破棄しますか？",
     discardText: "書きかけのメモは保存されていません。",

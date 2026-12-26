@@ -23,7 +23,7 @@ const texts = defineTexts({
     readOnly: "読み取り専用",
     withText: "ラベルと説明文付き",
     sizes: "サイズと状態",
-    sizesNote: "押下中はサム（つまみ）が進行方向へわずかに伸びます。",
+    sizesNote: "押している間、つまみが少し伸びます。",
     notices: "通知",
     disabled: "無効",
     scene: "会議の設定",

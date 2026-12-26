@@ -51,24 +51,24 @@ import {
 
 <Combobox
   items={[
+    "Atlanta",
+    "Austin",
     "Boston",
     "Chicago",
     "Dallas",
     "Denver",
-    "Edinburgh",
-    "Glasgow",
-    "Leeds",
-    "Liverpool",
-    "London",
-    "Manchester",
+    "Miami",
+    "Minneapolis",
     "New York",
-    "Oxford",
+    "Philadelphia",
+    "Phoenix",
     "Portland",
     "San Diego",
+    "San Francisco",
     "Seattle",
     "Toronto",
   ]}
-  defaultValue="Edinburgh"
+  defaultValue="Dallas"
 >
   <ComboboxInput aria-label="City" style={{ width: 260 }} />
   <ComboboxContent>

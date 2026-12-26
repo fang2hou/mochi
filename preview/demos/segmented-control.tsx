@@ -13,7 +13,7 @@ import {
 export const meta: DemoMeta = {
   title: {
     ja: "セグメントコントロール",
-    zh: "分段选择",
+    zh: "分段控制器",
     en: "Segmented control",
   },
   group: "inputs",
@@ -33,7 +33,7 @@ const texts = defineTexts({
     disabled: "無効",
     option: "一部のみ無効",
     fill: "横幅いっぱい",
-    fillNote: "右下のハンドルをドラッグしてコンテナ幅を変えられます。",
+    fillNote: "右下をドラッグすると幅が変わります。",
     scene: "一覧の絞り込み",
     period: "期間",
     day: "日",

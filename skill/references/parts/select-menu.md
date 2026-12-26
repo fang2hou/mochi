@@ -30,7 +30,7 @@ Files: `select-menu.tsx`. Comes with: `badge`, `field-box`, `option-list`, `sele
 import { SelectMenu } from "./select-menu";
 
 <SelectMenu
-  label="Place"
+  label="Location"
   value={room}
   onValueChange={setRoom}
   options={rooms}

@@ -34,8 +34,7 @@ const texts = defineTexts({
     edgesNote: "0%、極小値、完了、および不確定状態です。",
     loading: "読み込みの進捗",
     scene: "ファイルのインポート進捗",
-    sceneNote:
-      "等幅数字（tabular-nums）を使うため、数値が変化しても表示幅が揺れません。",
+    sceneNote: "数値が変わっても幅は変わりません。",
     files: "資料を取り込んでいます",
     done: (done: number, all: number) => `${all}件中${done}件`,
     back: "1件戻す",

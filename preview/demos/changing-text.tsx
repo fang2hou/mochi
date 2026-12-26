@@ -46,8 +46,7 @@ const texts = defineTexts<ChangingTexts>({
     price: "合計",
     priceOf: (count) => `${(count * 1280).toLocaleString("ja")}円`,
     words: "文字列の更新",
-    wordsNote:
-      "文字数が変わると、後続のテキストやボタンの位置も滑らかに追従します。",
+    wordsNote: "文字数が変わると、後ろのテキストやボタンも滑らかに動きます。",
     next: "次へ",
     states: [
       "3月12日までに返信",
@@ -56,7 +55,7 @@ const texts = defineTexts<ChangingTexts>({
       "返信は不要です",
     ],
     line: "コマンド文字列",
-    lineNote: "共通するトークンはその場に留まるか、新しい位置へスライドします。",
+    lineNote: "共通する部分はその場に残るか、新しい位置へスライドします。",
     tool: "ツール",
   },
   zh: {

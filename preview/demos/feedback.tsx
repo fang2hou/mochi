@@ -31,7 +31,7 @@ const texts = defineTexts({
     thinking: "処理中のドット",
     check: "チェックアニメーション",
     states: "状態",
-    statesNote: "待機中、処理中、完了の間でボタン幅を一定に保ちます。",
+    statesNote: "処理中も完了後も、幅は変わりません。",
     saveChanges: "変更を保存",
     copy: "コピー",
     rewrite: "書き直す",

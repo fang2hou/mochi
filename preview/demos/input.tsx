@@ -28,8 +28,7 @@ const texts = defineTexts({
     emailWrong: "tanaka@",
     mail: "name@example.jp",
     number: "会議番号",
-    sizesNote:
-      "高さは 40、36、32、28 px の 4 段階で、角丸も高さに応じて小さくなります。",
+    sizesNote: "高さは 40、36、32、28 px。角丸も高さに応じて小さくなります。",
     scene: "議題の連続追加",
     sizes: "サイズ",
     meeting: "会議名",
@@ -49,7 +48,7 @@ const texts = defineTexts({
     invite: "招待リンク",
     copy: "コピー",
     sceneNote:
-      "onEnter は Enter キーで実行され、IME 変換確定の Enter では発火しません。",
+      "Enter で追加します。IME の変換を確定する Enter では追加されません。",
     lastTime: "前回の宿題の確認",
     nextTerm: "来期の体制について",
     addAgenda: "議題を追加",
@@ -98,8 +97,7 @@ const texts = defineTexts({
     emailWrong: "james@",
     mail: "name@example.com",
     number: "Meeting ID",
-    sizesNote:
-      "40, 36, 32, and 28 px heights; radius scales with height.",
+    sizesNote: "40, 36, 32, and 28 px heights; radius scales with height.",
     scene: "Adding agenda items",
     sizes: "Sizes",
     meeting: "Meeting name",
@@ -118,8 +116,7 @@ const texts = defineTexts({
     show: "Show",
     invite: "Invite link",
     copy: "Copy",
-    sceneNote:
-      "Enter adds an item, ignoring Enter during IME composition.",
+    sceneNote: "Enter adds an item, ignoring Enter during IME composition.",
     lastTime: "Action items from last meeting",
     nextTerm: "Next quarter’s team roles",
     addAgenda: "Add item",

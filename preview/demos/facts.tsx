@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "メタデータ", zh: "并列信息", en: "Facts" },
+  title: { ja: "メタデータ", zh: "信息项", en: "Facts" },
   group: "display",
   order: 12,
 };
@@ -25,11 +25,9 @@ const texts = defineTexts({
   ja: {
     basic: "基本",
     even: "均一なウェイト",
-    evenNote:
-      "even prop を指定すると先頭項目の強調をなくし、見出し下の補助情報を均一な太さで並べます。",
+    evenNote: "even を指定すると先頭を強調せず、同じ太さで並べます。",
     counts: "数値付きの集計",
-    kindsNote:
-      "中黒や縦棒などの区切り記号は使わず、余白とフォントウェイトだけで項目を区別します。",
+    kindsNote: "区切り記号は使わず、余白とフォントウェイトだけで分けます。",
     person: "佐藤 美咲",
     team: "企画部",
     place: "東京",
@@ -37,9 +35,8 @@ const texts = defineTexts({
     hours: "時間",
     tasks: "宿題",
     compare: "区切り記号を使わない",
-    spaced: "余白とフォントウェイトだけで各項目のまとまりを示します。",
-    barred:
-      "中黒や縦棒などの区切り線を入れないでください。情報より先に記号が目立ちます。",
+    spaced: "余白とフォントウェイトで項目を区切ります。",
+    barred: "区切り記号を入れません。情報より先に目に入ります。",
     scene: "リスト内のメタデータ",
     rows: [
       ["来期の事業計画", "佐藤 美咲", "12月17日", "3ページ"],

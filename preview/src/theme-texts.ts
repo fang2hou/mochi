@@ -16,7 +16,7 @@ export const themeWords: Texts<Readonly<Record<ThemeName, ThemeWords>>> = {
     sesame: { name: "黒ごま", about: "白と黒に、わずかな温かみ。" },
     own: {
       name: "自分の色",
-      about: "3色を選ぶだけで、残りのカラートークンが自動生成されます。",
+      about: "3色を選べば、残りは自動で決まります。",
     },
   },
   zh: {
@@ -83,7 +83,7 @@ export const themeTexts = defineTexts({
     flavours: "テーマを選ぶ",
     make: "自分の色を作る",
     makeNote:
-      "メインカラー、アクセントカラー、背景の色味を選ぶと、コントラスト比を満たす残りの色が自動計算されます。",
+      "メインカラー、アクセントカラー、背景の色味を選びます。残りの色は、読めるコントラストで自動計算されます。",
     main: "メインカラー",
     highlight: "アクセントカラー",
     warmth: "背景の色味",
@@ -92,7 +92,7 @@ export const themeTexts = defineTexts({
     warm: "暖色",
     pairings: "おすすめの配色",
     pick: "カラーを選択",
-    notHex: "# に続けて 0〜9、a〜f の 6 桁の 16 進数で入力してください。",
+    notHex: "# に続けて 0〜9、a〜f を 6 桁で入力してください。",
     byDay: "ライトモードでの色",
     byNight: "ダークモードでの色",
     use: "プロジェクトへの導入",

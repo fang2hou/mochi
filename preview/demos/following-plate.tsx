@@ -21,8 +21,7 @@ const texts = defineTexts({
     currentNote:
       "移動の途中で選択先が変わっても、その時点の位置と速度を引き継いで次の項目へ向かいます。",
     hover: "ホバーのみのリスト",
-    hoverNote:
-      "aria-current の行がない場合は、ポインターに追従するホバー背景のみが表示されます。",
+    hoverNote: "選択中の行がなければ、ホバーの背景だけが表示されます。",
     periods: "期間",
     today: "今日",
     yesterday: "昨日",

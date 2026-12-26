@@ -27,7 +27,7 @@ import { Input } from "./input";
 
 <Input
   aria-label="Meeting name"
-  placeholder="Name the meeting"
+  placeholder="Enter meeting name"
   style={{ width: 280 }}
 />;
 ```

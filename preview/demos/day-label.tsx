@@ -24,7 +24,7 @@ const texts = defineTexts({
     langs: "言語ごとの表記",
     langsNote: "曜日は括弧で囲まず、日付の横に小さなバッジとして表示します。",
     weekday: "曜日バッジ",
-    weekdayNote: "同じ言語内ではすべての曜日バッジが等幅になります。",
+    weekdayNote: "同じ言語なら、どの曜日も同じ幅です。",
     scene: "予定リスト",
     sceneNote: "日付と時刻をそれぞれ独立した列に揃えます。",
     first: "新サービスの導入相談",

@@ -54,7 +54,7 @@ const texts = defineTexts({
     copyLink: "リンクをコピー",
     edit: "編集",
     scene: "ファイルリスト",
-    sceneNote: "リストの各行にコンテキストメニューを設定します。",
+    sceneNote: "行ごとにコンテキストメニューがあります。",
     file1: "キックオフの議事録",
     file2: "来期の計画メモ",
     file3: "お客様インタビューのまとめ",

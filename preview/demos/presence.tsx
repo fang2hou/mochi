@@ -24,10 +24,9 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     own: "カスタムパネルのマウント制御",
-    ownNote:
-      "Base UI を使わない独自パネルでも、共通のアニメーションで開閉でき、退場完了後にアンマウントします。",
+    ownNote: "Base UI を使わないパネルでも、同じアニメーションで開閉します。",
     panel: "カスタムパネル",
-    stays: "閉じるときも退場アニメーションの完了まで DOM に残ります。",
+    stays: "閉じるときも、アニメーションが終わるまで残ります。",
     below: "下に開く",
     above: "上に開く",
     right: "右に開く",

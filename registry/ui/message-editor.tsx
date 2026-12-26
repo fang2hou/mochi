@@ -214,8 +214,8 @@ export function MessageVersions({
         previous: "前のバージョン",
         next: "次のバージョン",
       },
-      zh: { label: "消息的版本", previous: "上一版", next: "下一版" },
-      "zh-Hant": { label: "訊息的版本", previous: "上一版", next: "下一版" },
+      zh: { label: "消息版本", previous: "上一版", next: "下一版" },
+      "zh-Hant": { label: "訊息版本", previous: "上一版", next: "下一版" },
       ko: { label: "메시지 버전", previous: "이전 버전", next: "다음 버전" },
       en: {
         label: "Message version",

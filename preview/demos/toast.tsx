@@ -31,8 +31,7 @@ const texts = defineTexts({
     stack: "Provider なしでの使用",
     stackNote:
       "ToastStack は単体でも動作し、ToastProvider 配下ではそのスタックに合流します。",
-    imperativeNote:
-      "ホバー中は自動クローズが一時停止します。右または下へのスワイプで閉じられます。",
+    imperativeNote: "ホバー中は閉じません。右か下へスワイプすると閉じます。",
     declarative: "宣言的な表示",
     declarativeNote:
       "レンダーされている間だけ表示され続けます。継続中のエラー通知に適しています。",

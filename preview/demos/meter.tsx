@@ -20,10 +20,10 @@ const texts = defineTexts({
     withLabel: "ラベルと現在値",
     tones: "トーン",
     tonesNote:
-      "上限に対する現在の使用割合を示します。処理の進行状況にはプログレスバーを使います。",
+      "上限に対する使用量を示します。進行状況にはプログレスバーを使います。",
     usage: "使用量",
     scene: "ストレージ使用量",
-    sceneNote: "カテゴリごとに上限 50 GB に対する使用量を表示します。",
+    sceneNote: "上限はそれぞれ 50 GB です。",
     audio: "録音データ",
     attached: "添付ファイル",
     exported: "書き出し",

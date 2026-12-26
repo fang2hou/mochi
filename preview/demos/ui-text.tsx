@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "UI テキスト", zh: "组件文字", en: "Component text" },
+  title: { ja: "UI テキスト", zh: "组件文案", en: "Localization" },
   group: "basics",
   order: 3,
 };
@@ -26,7 +26,7 @@ const texts = defineTexts({
     reload: "再読み込み",
     each: "4 言語のサポート",
     eachNote:
-      "コンポーネントが内蔵する UI テキストです。直訳ではなく各言語で自然な表現を定義しています。",
+      "コンポーネントに内蔵の UI テキストです。翻訳ではなく、各言語で書いています。",
     change: "言語の切り替えと上書き",
     changeNote:
       "UiTextProvider で言語を指定でき、個別の文言はすべて prop で上書きできます。",

@@ -28,8 +28,7 @@ const texts = defineTexts({
     without: "useSteadyCorners なし",
     toggle: "開閉する",
     glide: "先行と追従のスプリング",
-    glideNote:
-      "leading のスプリングが先に到達し、trailing が少し遅れて追従することで伸縮する動きを作ります。",
+    glideNote: "進行方向の辺が先に着き、反対側の辺が遅れて追いつきます。",
     move: "動かす",
     candidate: "確認候補",
     candidateText:

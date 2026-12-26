@@ -31,12 +31,10 @@ const texts = defineTexts({
     basicNote:
       "月名、曜日名、週の開始曜日、休日の配色はページのロケールに従い、矢印キーで前後の月へ移動できます。",
     range: "選択範囲の制限",
-    rangeNote:
-      "min と max で今日から2週間以内の日付だけを選択可能にしています。",
+    rangeNote: "min と max で、今日から2週間以内に制限しています。",
     noClear: "クリアボタンの非表示",
     locales: "ロケールの指定",
-    localesNote:
-      "ページ全体と異なるロケールで表示する場合のみ locale prop を指定します。",
+    localesNote: "ページと違うロケールで表示するときだけ locale を指定します。",
     locale: "ロケール",
     date: "日付",
   },

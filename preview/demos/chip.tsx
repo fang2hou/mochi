@@ -22,8 +22,7 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote:
-      "バッジより控えめな見た目で、見出しの横や絞り込み条件の表示に使います。",
+    basicNote: "バッジより控えめで、見出しの横や絞り込み条件に使います。",
     tones: "トーン",
     before: "会議前",
     guests: "参加者",
@@ -38,7 +37,7 @@ const texts = defineTexts({
     trailing: "末尾のアイコン",
     name: "佐藤 美咲",
     scene: "保存状態の遷移",
-    sceneNote: "タイトルをクリックすると、横の保存状態が順に切り替わります。",
+    sceneNote: "見出しをクリックするたびに、横の状態が切り替わります。",
     title: "第4四半期の振り返り",
     editing: "編集中",
     saving: "保存中",

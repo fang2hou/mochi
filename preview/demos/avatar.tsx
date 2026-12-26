@@ -23,11 +23,10 @@ const texts = defineTexts({
     sizesNote:
       "高さは 48、36、32、28、24 px の 5 段階です。角丸は高さに応じて決まり、同じ高さのボタンと揃います。",
     names: "イニシャルと略称",
-    tonesNote:
-      "画像の読み込みに失敗した場合はイニシャルにフォールバックします。",
+    tonesNote: "画像を読み込めないときはイニシャルを表示します。",
     failed: "画像のフォールバック",
     scene: "アバターグループ",
-    sceneNote: "AvatarGroup では重ねずにわずかな間隔を空けて並べます。",
+    sceneNote: "AvatarGroup は、重ねずに少し間隔を空けて並べます。",
     review: "月次レビュー",
     six: "参加者 6名",
     guests: "参加者",

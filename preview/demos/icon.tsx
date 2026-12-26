@@ -38,11 +38,9 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote:
-      "通常はアウトラインアイコンを使い、lucide-react から import します。",
+    basicNote: "通常はアウトラインアイコンを lucide-react から使います。",
     filled: "塗りつぶし",
-    filledNote:
-      "有効（オン）の状態を表すときに使い、lucide-extended-react から import します。",
+    filledNote: "オンの状態を表し、lucide-extended-react から使います。",
     duotone: "デュオトーン",
     duotoneNote:
       "エンプティステートなどの広い余白がある箇所に 20 px 以上で使い、ライトモードで最も映えます。lucide-extended-react から import します。",
@@ -53,12 +51,11 @@ const texts = defineTexts({
       "サイズに応じて線幅を自動調整するため、どのサイズでも視覚的な濃さが揃います。",
     optical: "視覚サイズの補正",
     opticalNote:
-      "opticalScale prop で余白の多い図柄を拡大し、隣接するアイコンと見た目の大きさを揃えます。",
+      "opticalScale で小さく見える図柄を拡大し、隣と大きさを揃えます。",
     before: "補正前",
     after: "補正後",
     own: "専用グリフ",
-    ownNote:
-      "一時停止や停止など、Lucide にない塗りつぶし形状のグリフを提供します。",
+    ownNote: "Lucide にない塗りつぶしの形が必要なときに使います。",
     scene: "録音コントロール",
     sceneNote:
       "アイコンは色付きの背景タイルで囲まず、ボタン内に直接配置します。",

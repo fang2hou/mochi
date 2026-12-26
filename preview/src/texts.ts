@@ -39,8 +39,8 @@ export const frameTexts = defineTexts({
     alsoNeeds: "追加で必要",
     copyInstall: "インストールコマンドをコピー",
     packageManager: "パッケージマネージャー",
-    doThis: "推奨",
-    notThis: "非推奨",
+    doThis: "良い例",
+    notThis: "避けたい例",
     broken: (file: string) => `${file} を表示できません`,
     unloaded: "ページを読み込めませんでした",
     unloadedNote: "通信が途切れたか、サイトが更新された可能性があります。",
@@ -151,7 +151,7 @@ export const openingTexts = defineTexts({
     themeNote: "エントリーファイルの先頭で一度だけ import します。",
     dark: "ダークモード対応",
     darkNote:
-      "color-scheme の指定で OS の外観設定に追従します。要素に dark または light クラスを付けると、配下のコンポーネントごとその外観に固定できます。",
+      "この指定で OS の外観設定に従います。dark か light のクラスを付けた要素は、中のコンポーネントごとその外観に固定されます。",
   },
   zh: {
     line: "手感软糯的 React 组件。",

@@ -1653,7 +1653,7 @@
     {
       "name": "inline-field",
       "type": "registry:ui",
-      "title": "Inline field",
+      "title": "Inline edit",
       "description": "Text that is read first and edited in its own place: a title, a name.",
       "categories": ["inputs"],
       "dependencies": [],
@@ -3963,7 +3963,7 @@
     {
       "name": "ui-text",
       "type": "registry:ui",
-      "title": "Component text",
+      "title": "Localization",
       "description": "The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: UiTextProvider, or <html lang> alone.",
       "categories": ["basics"],
       "dependencies": [],

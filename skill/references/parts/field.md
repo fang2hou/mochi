@@ -30,8 +30,8 @@ import { Field, FieldLabel, FieldMessage } from "./field";
 import { Input } from "./input";
 
 <Field style={{ width: 280 }}>
-  <FieldLabel>Space name</FieldLabel>
+  <FieldLabel>Workspace name</FieldLabel>
   <Input defaultValue="Sales" />
-  <FieldMessage>Every member sees this</FieldMessage>
+  <FieldMessage>Visible to all workspace members</FieldMessage>
 </Field>;
 ```

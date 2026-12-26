@@ -26,12 +26,11 @@ const texts = defineTexts({
     lang: "ja",
     langs: "多言語表示",
     langsNote:
-      "開始時刻を変更すると、時間幅を保ったまま終了時刻も連動します。PageUp と PageDown で1時間単位で移動します。",
+      "開始を変えると、終了も同じ長さのまま動きます。PageUp と PageDown で1時間ずつ移動します。",
     unset: "未選択の初期状態",
-    unsetNote:
-      "unset prop を指定すると、初期スクロール位置だけを決めて未選択状態で表示します。",
+    unsetNote: "unset を指定すると、開く位置だけを決めて未選択で表示します。",
     scene: "カレンダーとの組み合わせ",
-    sceneNote: "1つのサーフェス内で日付と時間帯をまとめて選択できます。",
+    sceneNote: "日付と時間帯をまとめて選択します。",
   },
   zh: {
     basic: "基本用法",

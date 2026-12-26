@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ラジオグループ", zh: "单选", en: "Radio group" },
+  title: { ja: "ラジオグループ", zh: "单选框组", en: "Radio group" },
   group: "inputs",
   order: 11,
 };
@@ -21,8 +21,7 @@ const texts = defineTexts({
     row: "横並び",
     withText: "説明文付き",
     cards: "カード形式",
-    cardsNote:
-      "選択肢ごとの情報量が多い場合は card prop でカード形式にします。",
+    cardsNote: "重要な選択には card を使います。",
     oneDisabled: "一部のみ無効",
     disabled: "無効",
     scene: "配送方法の選択",

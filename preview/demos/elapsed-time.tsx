@@ -25,16 +25,15 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "カウントアップ",
-    basicNote:
-      "等幅数字で数値だけを更新するため、秒数が進んでも幅が変わりません。",
+    basicNote: "数字だけを更新し、秒が進んでも幅は変わりません。",
     hours: "1時間以上",
     stopped: "停止状態",
-    stoppedNote: "until prop を渡すと、その時刻までの経過時間で固定されます。",
+    stoppedNote: "until を渡すと、その時刻で止まります。",
     minutes: "経過分数（MinutesSince）",
     minutesNote: "15秒ごとに表示を更新します。",
     languages: "多言語表示",
     scene: "録音タイマー",
-    sceneNote: "一時停止するとカウントが止まり、再開すると続きから計測します。",
+    sceneNote: "一時停止すると止まり、再開すると続きから進みます。",
     paused: "停止中",
     recording: "録音中",
     resume: "再開する",

@@ -40,10 +40,8 @@ export const tokenTexts = defineTexts({
     sheet: "ドロワー",
     parallel: "入れ子の角丸",
     parallelNote: "外側の半径は、内側の半径に余白を足した値にします。",
-    parallelDo:
-      "外側半径は内側 10 px + 余白 4 px = 14 px にします。角でも縁の幅が均一に保たれます。",
-    parallelDont:
-      "内側と外側に同じ半径（10 px）を指定しないでください。角だけ縁が太くなります。",
+    parallelDo: "内側 10、余白 4、外側 14。縁の幅は角でも同じです。",
+    parallelDont: "内側も外側も 10 にしません。角だけ縁が太くなります。",
     nested: "入れ子コントロールの寸法",
     nestedNote:
       "上下と端の余白を揃え、隣接するコントロールとの間隔も同じ値にします。",

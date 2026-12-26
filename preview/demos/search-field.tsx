@@ -21,12 +21,11 @@ const texts = defineTexts({
     withText: "入力済み",
     sizes: "サイズ",
     sizesNote:
-      "入力するとクリアボタンが表示されます。ボタン分の余白は最初から確保されています。",
+      "入力するとクリアボタンが表示されます。その余白は最初からあります。",
     quarter: "四半期",
     disabled: "無効",
     scene: "メンバー検索",
-    sceneNote:
-      "入力中に Esc を押すと、ダイアログなどを閉じる前にまず入力内容がクリアされます。",
+    sceneNote: "Esc を押すと、まず入力内容がクリアされます。",
     search: "メンバーを検索",
     byName: "名前で検索",
     none: "該当するメンバーはいません",
@@ -60,8 +59,7 @@ const texts = defineTexts({
     basic: "Basic",
     withText: "With value",
     sizes: "Sizes",
-    sizesNote:
-      "Reserves space for the clear button so typing causes no shift.",
+    sizesNote: "Reserves space for the clear button so typing causes no shift.",
     quarter: "quarter",
     disabled: "Disabled",
     scene: "Filtering a list",

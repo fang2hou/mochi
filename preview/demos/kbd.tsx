@@ -19,8 +19,7 @@ const texts = defineTexts({
     combined: "ショートカットの組み合わせ",
     one: "単一キー",
     scene: "ショートカット一覧",
-    sceneNote:
-      "mod を指定すると、Apple 製端末では ⌘、それ以外の OS では Ctrl として描画されます。",
+    sceneNote: "mod は、Apple 製端末では ⌘、それ以外では Ctrl になります。",
     open: "検索を開く",
     undo: "元に戻す",
     redo: "やり直す",

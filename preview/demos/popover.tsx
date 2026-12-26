@@ -43,8 +43,7 @@ const texts = defineTexts({
     notices: "通知",
     two: "新しい議事録が2件あります。",
     padded: "テキストやフォームの配置",
-    paddedNote:
-      "デフォルトの余白はメニューと同じ 4 px です。フォームなどを置く場合は padded prop を指定します。",
+    paddedNote: "デフォルトの余白は、メニューと同じ 4 px です。",
     view: "表示の設定",
     viewText: "一覧に出す会議の期間を選びます。",
     days: "さかのぼる日数",
@@ -52,8 +51,7 @@ const texts = defineTexts({
     none: "通知はありません",
     noneText: "会議が終わると、ここに議事録が届きます。",
     grows: "開いた後の高さ変化",
-    growsNote:
-      "holdSide prop を指定すると、内容が増えても最初に開いた側を維持し、反対側へ反転しません。",
+    growsNote: "holdSide を指定すると、内容が増えても反対側へ反転しません。",
     addGuests: "参加者を追加",
     guests: "参加者",
     oneMore: "もう1人追加",

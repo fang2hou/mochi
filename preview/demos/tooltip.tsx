@@ -66,7 +66,7 @@ const texts = defineTexts({
     noHint: "ヒントなし",
     clipped: "overflow: hidden の回避",
     clippedNote:
-      "上段の CSS のみのラベルは親要素の overflow: hidden で切り取られますが、下段の Tooltip はポータルで描画されるため枠外に表示されます。",
+      "簡易なラベルは枠で切れますが、Tooltip は枠の外に表示されます。",
     inScroll: "スクロールする枠",
     weekly: "週次定例のメモ",
     moreActions: "その他の操作",
@@ -74,8 +74,7 @@ const texts = defineTexts({
     notifyAll: "この会議の参加者全員に通知を送ります",
     edgeButton: "右端のボタン",
     scene: "エディターのツールバー",
-    sceneNote:
-      "TooltipProvider 内では最初のツールチップは 400 ms 後に表示され、隣接ボタンへ移動すると遅延なしで即座に表示されます。",
+    sceneNote: "最初は 400 ms 後に表示され、隣のボタンではすぐに表示されます。",
     format: "書式",
     bold: "太字",
     italic: "斜体",

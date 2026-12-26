@@ -45,7 +45,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ポータルホスト", zh: "另一个窗口", en: "Portal host" },
+  title: { ja: "ポータルホスト", zh: "Portal 容器", en: "Portal host" },
   group: "overlays",
   order: 11,
 };
@@ -55,7 +55,7 @@ const texts = defineTexts({
     pip: "ピクチャーインピクチャー",
     follows: "iframe 内の自動検出",
     followsNote:
-      "下の iframe 内のオーバーレイはすべて、追加設定なしでその iframe の document 内にポータル描画されます。",
+      "下は iframe です。中のオーバーレイは、設定なしでその document 内に描画されます。",
     pipNote:
       "ページの一部を最前面のピクチャーインピクチャーウィンドウへ移します。メニュー、ツールチップ、ダイアログも元のページではなくそのウィンドウ内に描画されます。",
     elapsed: "経過時間",

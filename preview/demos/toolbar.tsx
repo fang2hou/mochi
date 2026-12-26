@@ -44,7 +44,7 @@ const texts = defineTexts({
     disabled: "無効",
     editor: "エディターのツールバー",
     editorNote:
-      "Tab キーのフォーカスストップはツールバー全体で 1 つだけで、項目間は矢印キーで移動します。",
+      "Tab キーで止まるのは一度だけで、項目間は矢印キーで移動します。",
     withInput: "入力欄とリンク",
     vertical: "垂直方向",
     format: "書式",

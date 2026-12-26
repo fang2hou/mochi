@@ -43,10 +43,8 @@ const texts = defineTexts({
     figures: "数値列と合計行",
     caption: "キャプション付き",
     inCard: "カード内の配置",
-    loadingNote:
-      "fixed prop を指定すると列幅が内容に依存しなくなり、データ読み込み完了時も列幅が動きません。",
-    figuresNote:
-      "numeric prop で等幅数字の右揃えにし、合計は TableFooter に配置します。",
+    loadingNote: "fixed を指定すると、データが届いても列幅は変わりません。",
+    figuresNote: "numeric で数値を右揃えにし、合計は TableFooter に置きます。",
     loading: "読み込み中",
     usage: "月別の利用状況",
     tax: "消費税を含みます",

@@ -13,7 +13,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "インライン通知", zh: "提示栏", en: "Notice" },
+  title: { ja: "インライン通知", zh: "提示框", en: "Notice" },
   group: "layout",
   order: 12,
 };
@@ -27,8 +27,7 @@ const texts = defineTexts({
     narrow: "狭い幅での折り返し",
     again: "もう一度表示",
     tones: "トーン",
-    tonesNote:
-      "tone に応じてデフォルトのアイコンと ARIA ライブリージョンの通知優先度が切り替わります。",
+    tonesNote: "tone に応じて、アイコンと読み上げの優先度も変わります。",
     readOnly2: "この文書は閲覧のみできます",
     prices: "明日から新しい料金プランが適用されます",
     drafted: "下書きを作成しました。内容をご確認ください",
@@ -36,8 +35,7 @@ const texts = defineTexts({
     notSaved: "別の画面で更新されたため、この内容は保存されていません",
     payment: "お支払いを確認できませんでした",
     withActions: "アクション付き",
-    withActionsNote:
-      "横幅に収まらない場合、アクションボタンは本文の下へ折り返します。",
+    withActionsNote: "幅に収まらないとき、ボタンは本文の下に移ります。",
     offline: "オフラインです",
     offlineText: "接続が戻ると、変更を自動で保存します。",
     close: "閉じる",

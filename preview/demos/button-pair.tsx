@@ -12,7 +12,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ボタンペア", zh: "按钮对", en: "Button pair" },
+  title: { ja: "ボタンペア", zh: "双按钮组", en: "Button pair" },
   group: "layout",
   order: 4,
 };
@@ -22,10 +22,9 @@ const texts = defineTexts({
     basic: "基本",
     arrow: "狭い幅でのアイコン化",
     stacked: "縦積みへの切り替え",
-    basicNote:
-      "十分な幅がある場合は、2つのボタンともラベルを表示して横並びにします。",
+    basicNote: "幅が足りれば、2つともラベルを表示します。",
     arrowNote:
-      "幅が狭くなると片方が矢印アイコンに縮み、ホバーまたはフォーカス時にラベルへ展開されます。",
+      "幅が狭いと片方が矢印になり、ホバーかフォーカスでラベルに戻ります。",
     back: "一覧へ戻る",
     start: "会議を開始",
     scene: "カード幅に応じた変化",

@@ -17,7 +17,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "コラプシブル", zh: "折叠", en: "Collapsible" },
+  title: { ja: "コラプシブル", zh: "折叠面板", en: "Collapsible" },
   group: "layout",
   order: 5,
 };
@@ -28,11 +28,10 @@ const texts = defineTexts({
     counted: "件数付き",
     disabled: "無効",
     scene: "確認リスト",
-    groupsNote:
-      "シェブロンが回転し、パネルの高さがアニメーションしながら開閉します。",
+    groupsNote: "矢印が回転し、パネルの高さが滑らかに変わります。",
     own: "カスタムトリガーと枠線",
     ownNote:
-      "render prop で任意のボタンをトリガーにできます。framed を指定したパネルは開閉中も角丸の半径を一定に保ちます。",
+      "どのボタンもトリガーにできます。framed のパネルは、開閉中も角丸が変わりません。",
     list: "確認リスト",
     contract: "契約について",
     c1: "開始日の確認",

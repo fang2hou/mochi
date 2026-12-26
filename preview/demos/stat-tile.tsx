@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "統計タイル", zh: "数据块", en: "Stat tile" },
+  title: { ja: "統計タイル", zh: "统计数值", en: "Stat tile" },
   group: "layout",
   order: 13,
 };
@@ -23,9 +23,8 @@ const texts = defineTexts({
     noted: "補足テキスト付き",
     long: "長い値",
     loading: "読み込み中",
-    mainNote: "main prop で強調する指標は、StatGroup 内で 1 つだけに絞ります。",
-    loadingNote:
-      "value が undefined の間はスケルトンを表示し、タイルの高さを維持します。",
+    mainNote: "main で強調するのは、StatGroup の中で 1 つだけです。",
+    loadingNote: "値がない間も、高さは変わりません。",
     figures: "統計グループ",
     month: "今月の利用",
     made: "作成した文書",

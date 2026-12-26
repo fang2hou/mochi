@@ -37,26 +37,24 @@ const texts = defineTexts({
     basic: "基本",
     tones: "トーン",
     tonesNote:
-      "画面の主要な操作には primary を 1 つだけ使い、その他は控えめなトーンから選びます。",
+      "primary は画面の主要な操作に 1 つだけ。ほかは控えめなトーンから選びます。",
     onColour: "背景色の上",
-    onColourNote:
-      "背景の上でサーフェスとして独立させたい場合は surface を使います。",
+    onColourNote: "背景から浮かせたいときは surface を使います。",
     withIcon: "アイコン付き",
     iconOnly: "アイコンのみ",
     iconOnlyNote:
-      "アクセシブルな名前を label prop に渡します。ホバーまたはフォーカス時にツールチップとして表示されます。",
+      "名前は label に渡します。ホバーかフォーカスでツールチップに表示されます。",
     iconTones: "アイコンボタンのトーン",
     link: "リンクとしての使用",
     linkNote:
-      "ページ遷移には render prop で a 要素を渡します。見た目はボタンのままです。",
+      "ページ遷移には render で a 要素を渡します。見た目は変わりません。",
     pressed: "押下状態の保持",
     disabled: "無効",
     loading: "読み込み中",
     loadingNote:
       "処理中と完了の状態をボタン内で表示し、ボタン幅を一定に保ちます。",
     sizes: "サイズ",
-    sizesNote:
-      "高さは 36、32、28、24 px の 4 段階で、角丸の半径は高さから自動で決まります。",
+    sizesNote: "高さは 36、32、28、24 px。角丸は高さだけで決まります。",
     iconSizes: "アイコンボタンのサイズ",
     saveIt: "保存する",
     backToDraft: "下書きに戻す",
@@ -78,7 +76,7 @@ const texts = defineTexts({
     pin: "ピン留め",
     edit: "編集",
     scene: "ダイアログのフッター",
-    sceneNote: "横並びのボタンは同じ幅に揃え、主要な操作は 1 つに絞ります。",
+    sceneNote: "並べるボタンは同じ幅にし、主要な操作は 1 つに絞ります。",
     exportMinutes: "議事録を書き出す",
     close: "閉じる",
     sceneText:
@@ -87,10 +85,9 @@ const texts = defineTexts({
     polish: "要約を整える",
     exportIt: "書き出す",
     advice: "トーンの使い分け",
-    adviceDo:
-      "主要な操作だけに primary を指定し、キャンセルなどは控えめなトーンにします。",
+    adviceDo: "主要な操作だけを primary にします。",
     adviceDont:
-      "複数のボタンに primary を並べないでください。優先すべき操作が判別できなくなります。",
+      "primary を並べません。どちらが主要な操作かわからなくなります。",
   },
   zh: {
     basic: "基本用法",

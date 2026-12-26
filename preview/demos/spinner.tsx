@@ -42,8 +42,7 @@ const texts = defineTexts({
     addressNote: "住所を探しています",
     loading: "読み込み中",
     scene: "検索結果の待機",
-    sceneNote:
-      "結果が表示される領域と同じ高さの EmptyState 内で待機するため、完了時にレイアウトが動きません。",
+    sceneNote: "結果と同じ場所に表示するので、レイアウトが動きません。",
     contracts: "契約書",
     search: "もう一度探す",
     searching: "契約書を探しています",

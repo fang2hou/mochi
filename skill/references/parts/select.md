@@ -45,7 +45,7 @@ import {
 } from "./select";
 
 <Select items={{ week: "Weekly", month: "Monthly" }} defaultValue="month">
-  <SelectTrigger aria-label="Period shown" style={{ width: 180 }}>
+  <SelectTrigger aria-label="Timeframe" style={{ width: 180 }}>
     <SelectValue />
   </SelectTrigger>
   <SelectContent>

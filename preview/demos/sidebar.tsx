@@ -41,8 +41,7 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote:
-      "current prop を指定した項目へ、選択ハイライトが滑らかに追従します。",
+    basicNote: "current の項目へ、ハイライトがスライドします。",
     grouped: "グループ分け",
     counted: "件数付き",
     framed: "ヘッダーとフッター",

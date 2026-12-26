@@ -37,10 +37,8 @@ const texts = defineTexts({
     busy: "処理中の行",
     columns: "カラムとヘッダー",
     rowActions: "行アクション",
-    columnsNote:
-      "ListHead と List に同じ columns prop を渡して列幅を揃えます。",
-    rowActionsNote:
-      "actions prop でボタン用の領域を確保するため、テキストに重なりません。",
+    columnsNote: "ListHead と List に同じ columns を渡します。",
+    rowActionsNote: "ボタンの領域は確保されていて、テキストに重なりません。",
     actions: "アクション付きドキュメント一覧",
     actionsNote:
       "ボタン用の領域が確保され、削除した行は高さが折りたたまれて退場します。",

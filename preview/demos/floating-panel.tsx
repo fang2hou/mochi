@@ -32,13 +32,11 @@ const texts = defineTexts({
     appNote:
       "開閉状態と anchor をアプリ側で制御します。Esc キーで閉じるとフォーカスは元のトリガーに戻ります。",
     draft: "入力内容の保護",
-    draftNote:
-      "holdsDraft prop を指定すると外側クリックで閉じなくなり、入力中の内容が失われません。",
+    draftNote: "holdsDraft を指定すると、外側をクリックしても閉じません。",
     menu: "メニューからの起動",
-    menuNote:
-      "takesFocus prop を指定すると、フォーカスがトリガーではなくパネル内へ移動します。",
+    menuNote: "takesFocus を指定すると、フォーカスがパネル内へ移ります。",
     text: "テキスト選択位置への配置",
-    textNote: "テキストを選択すると、選択範囲の真上にパネルが表示されます。",
+    textNote: "テキストを選択すると、その上に表示されます。",
     remove: "会議を削除",
     removeTitle: "この会議を削除しますか？",
     which: "3月の定例会議",

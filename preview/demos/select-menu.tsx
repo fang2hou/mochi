@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "セレクトメニュー", zh: "数据选择框", en: "Select menu" },
+  title: { ja: "セレクトメニュー", zh: "选择菜单", en: "Select menu" },
   group: "inputs",
   order: 8,
 };
@@ -29,7 +29,7 @@ const texts = defineTexts({
     south: "南館 1階 応接室",
     online: "オンライン",
     scene: "プランの比較",
-    sceneNote: "columns prop で数値の列を揃え、選択前に比較できます。",
+    sceneNote: "選択する前に、各行の数値を比較できます。",
     light: "ライト",
     standard: "スタンダード",
     usual: "デフォルト",
