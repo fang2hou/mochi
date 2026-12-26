@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "その場で編集", zh: "就地编辑", en: "Inline field" },
+  title: { ja: "その場で編集", zh: "就地编辑", en: "Inline edit" },
   group: "inputs",
   order: 4,
 };
@@ -52,20 +52,20 @@ const texts = defineTexts({
   },
   en: {
     emptyTitle: "Empty",
-    hint: "Name the meeting",
-    click: "Click and edit",
+    hint: "Enter meeting title",
+    click: "Click to edit",
     clickNote:
-      "The text stays where it is. Enter or leaving saves, Esc gives up.",
+      "No layout shift; Enter or blur saves, Esc cancels.",
     title: "Title",
-    wraps: "Wrapping text",
-    name: "Meeting name",
-    kickoff: "Planning the launch of the new service",
+    wraps: "Multi-line wrapping",
+    name: "Meeting title",
+    kickoff: "New service launch kickoff",
     point: "To confirm",
     question:
-      "Ask when they want to go live and how the work is split with the developers, and how it connects to what they already have.",
+      "Confirm target launch date, engineering handoff, and integration with existing systems.",
     selection: "Selection",
     selectionNote:
-      "The highlight has rounded corners too; the component draws it.",
+      "Draws its own rounded text selection highlight.",
     agenda: "Topic",
     plans: "Discuss next quarter’s team and hiring plan",
   },
