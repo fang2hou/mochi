@@ -72,19 +72,19 @@ const texts = defineTexts({
   },
   en: {
     groups: "Basic",
-    counted: "With a count",
+    counted: "With count",
     disabled: "Disabled",
-    scene: "A checklist",
-    groupsNote: "The arrow turns, and the content opens and fades in.",
-    own: "Opened by your own button",
+    scene: "Checklist",
+    groupsNote: "Rotates the arrow as the panel expands and fades in.",
+    own: "Custom trigger",
     ownNote:
-      "Any button can open it. A framed box keeps its corners while it opens and closes.",
+      "Any button can be the trigger, and framed panels keep their corners as they expand.",
     list: "Checklist",
-    contract: "The contract",
+    contract: "Contract",
     c1: "Confirm the start date",
-    c2: "Terms of payment",
-    c3: "What happens on cancellation",
-    running: "Day to day",
+    c2: "Payment terms",
+    c3: "Cancellation terms",
+    running: "Day-to-day",
     r1: "Who to contact",
     r2: "How to report an outage",
     other: "Other",
@@ -92,7 +92,7 @@ const texts = defineTexts({
     count: (count: number) => String(count),
     history: "History",
     historyText:
-      "Maya changed the start date on 17 December. Owen added the terms of payment on 15 December.",
+      "Maya changed the start date on Dec 17. Owen added the payment terms on Dec 15.",
   },
 });
 

@@ -38,10 +38,10 @@ const texts = defineTexts({
     lang: "zh",
     langs: "语言",
     langsNote:
-      "改变开始时间，结束时间会跟着移动。PageUp 与 PageDown 一次移动一小时。",
-    unset: "未设定",
-    unsetNote: "只决定打开的位置，不选中任何一项。",
-    scene: "会议的日期与时间",
+      "修改开始时间时结束时间同步顺延，PageUp 与 PageDown 按小时调整。",
+    unset: "未选中",
+    unsetNote: "传入 unselected，range 仅决定打开位置而不选中。",
+    scene: "日期与时间段",
     sceneNote: "在同一个面板里选定日期与时间段。",
   },
   en: {
@@ -49,11 +49,12 @@ const texts = defineTexts({
     lang: "en",
     langs: "Languages",
     langsNote:
-      "Change the start and the end moves along. PageUp and PageDown go by an hour.",
-    unset: "Not set yet",
-    unsetNote: "It only decides where the columns open; nothing is chosen.",
-    scene: "Date and time of a meeting",
-    sceneNote: "One panel for the day and the hours.",
+      "Changing the start shifts the end to keep the duration, and PageUp or PageDown steps by an hour.",
+    unset: "Unselected",
+    unsetNote:
+      "With unselected, range sets where the columns open without selecting a time.",
+    scene: "Date and time",
+    sceneNote: "Pair with Calendar to pick a date and time range in one panel.",
   },
 });
 

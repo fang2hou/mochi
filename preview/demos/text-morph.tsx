@@ -61,14 +61,14 @@ const texts = defineTexts<MorphTexts>({
   zh: {
     figures: "数字",
     figuresNote:
-      "相同的字保持不动，只有变化的数字交替。增加时从下方出现，减少时从上方出现。连续点击也不会中断。",
+      "相同字符保持不动，仅变化的数字随增减从下方或上方进入，连续点击不中断。",
     more: "增加",
     less: "减少",
     going: (count) => `${count} 人参加`,
     price: "合计",
     priceOf: (count) => `${(count * 68).toLocaleString("zh")} 元`,
     words: "文字",
-    wordsNote: "长度变化时，后面的字和按钮会平滑地跟上。",
+    wordsNote: "长度变化时，后续文字与按钮位置平滑过渡。",
     next: "下一个",
     states: [
       "请在 3 月 12 日前回复",
@@ -77,21 +77,21 @@ const texts = defineTexts<MorphTexts>({
       "无需回复",
     ],
     line: "命令",
-    lineNote: "相同的部分留在原处，或滑到新的位置。",
+    lineNote: "相同部分保持原位，或平移到新位置。",
     tool: "工具",
   },
   en: {
-    figures: "Figures",
+    figures: "Numbers",
     figuresNote:
-      "The letters both have stay, and only the digits that differ pass each other: from below when the figure grows, from above when it falls. Pressed again on the way, it goes on from what is seen.",
+      "Unchanged characters stay in place while changed digits crossfade up as numbers increase and down as they decrease, continuing smoothly if interrupted.",
     more: "More",
     less: "Less",
-    going: (count) => `${count} are coming`,
+    going: (count) => `${count} attending`,
     price: "Total",
     priceOf: (count) => `$${(count * 24).toLocaleString("en")}`,
-    words: "Words",
+    words: "Text",
     wordsNote:
-      "When the length changes, the letters after it and the button glide along.",
+      "Trailing characters and adjacent controls animate smoothly when the text length changes.",
     next: "Next",
     states: [
       "Reply by March 12",
@@ -99,8 +99,8 @@ const texts = defineTexts<MorphTexts>({
       "Reply received",
       "No reply needed",
     ],
-    line: "A command",
-    lineNote: "What both share stays in place or slides to the new one.",
+    line: "Command",
+    lineNote: "Shared text stays in place or slides to its new position.",
     tool: "Tool",
   },
 });

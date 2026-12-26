@@ -21,8 +21,8 @@ const texts = defineTexts({
   en: [
     ["Next year’s plan", "Emma, this morning"],
     ["The office move", "Yesterday"],
-    ["Training handouts", "5 December"],
-    ["New seating plan", "1 December"],
+    ["Training handouts", "December 5"],
+    ["New seating plan", "December 1"],
   ],
 });
 

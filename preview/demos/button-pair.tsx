@@ -47,18 +47,18 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    arrow: "One as an arrow",
-    stacked: "One above the other",
-    basicNote: "With room enough, both show their text.",
+    arrow: "Collapsed to arrow",
+    stacked: "Stacked",
+    basicNote: "Shows both button labels when space allows.",
     arrowNote:
-      "In less room one is an arrow, and hover or focus swaps the arrow and the text.",
-    back: "Back to the list",
+      "Collapses one button to an arrow when space is tight; hover or focus swaps the label.",
+    back: "Back to list",
     start: "Start meeting",
     scene: "In a card",
-    prepare: "Getting ready",
+    prepare: "Preparing",
     prepareText:
-      "There are eight things on the checklist. You can add more once it has begun.",
-    width: "Change the width",
+      "Eight items are on the checklist. You can add more once started.",
+    width: "Change width",
   },
 });
 

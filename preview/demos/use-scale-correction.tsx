@@ -35,14 +35,14 @@ const texts = defineTexts({
       "見積もりの有効期限が、先方の回答と食い違っています。送付する前に、担当者へ確認してください。",
   },
   zh: {
-    compared: "与不使用时对比",
-    corners: "伸缩时圆角不变",
-    cornersNote: "Motion 的 layout 动画会拉伸盒子，圆角在整个过程中保持原样。",
-    with: "有",
-    without: "没有",
+    compared: "效果对比",
+    corners: "缩放时保持圆角",
+    cornersNote: "Motion 执行 layout 动效拉伸容器时，圆角在过渡中保持不变。",
+    with: "已校正",
+    without: "未校正",
     toggle: "展开或收起",
-    glide: "先到与后到的边",
-    glideNote: "前缘先到，移动的东西会在途中伸长。",
+    glide: "前缘与后缘",
+    glideNote: "前缘先行到达，元素在移动途中拉伸。",
     move: "移动",
     candidate: "待确认事项",
     candidateText:
@@ -50,19 +50,19 @@ const texts = defineTexts({
   },
   en: {
     compared: "With and without",
-    corners: "Corners that hold while the box stretches",
+    corners: "Preserving corner radius",
     cornersNote:
-      "A layout animation of Motion stretches the box; the corners keep their shape all the way.",
+      "Preserves corner radius while Motion stretches the container during layout animations.",
     with: "With",
     without: "Without",
-    toggle: "Open and close",
-    glide: "The edge that leads and the edge that follows",
+    toggle: "Toggle",
+    glide: "Leading and trailing edges",
     glideNote:
-      "The front edge arrives first, so what moves is stretched on its way.",
+      "The leading edge arrives before the trailing edge, stretching the container mid-transition.",
     move: "Move",
-    candidate: "To check",
+    candidate: "Needs review",
     candidateText:
-      "The quote expires on another day than the customer wrote. Check with the owner before you send it.",
+      "The quote expiration date doesn’t match the customer’s request. Check with the owner before sending.",
   },
 });
 

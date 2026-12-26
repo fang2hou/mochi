@@ -16,7 +16,7 @@ const texts = defineTexts({
     who: ["人数", "12 人"],
   },
   en: {
-    when: ["When", "Friday 18:00", "Friday 19:00"],
+    when: ["When", "Friday 6 PM", "Friday 7 PM"],
     where: ["Where", "Pizza place"],
     who: ["Who", "12 of us"],
   },

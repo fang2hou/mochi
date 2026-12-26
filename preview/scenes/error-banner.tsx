@@ -18,7 +18,7 @@ const texts = defineTexts({
   en: {
     failed: "Not sent",
     again: "Retry",
-    lines: ["Dear Ms Reed,", "Here is our quote.", "Let me know!"],
+    lines: ["Dear Ms. Reed,", "Here is our quote.", "Let me know!"],
   },
 });
 

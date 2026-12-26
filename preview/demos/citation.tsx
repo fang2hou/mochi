@@ -31,11 +31,11 @@ interface SourceTexts {
 
 const texts = defineTexts<SourceTexts>({
   ja: {
-    basic: "文中の番号",
-    list: "一覧だけ",
-    scene: "根拠を示した回答",
+    basic: "文中の出典",
+    list: "出典の一覧",
+    scene: "出典付きの回答",
     sceneNote:
-      "番号にポインターを重ねるかフォーカスすると、根拠になった箇所が現れます。",
+      "番号にホバーまたはフォーカスすると、出典の該当箇所が表示されます。",
     first: "育児休業は、子が1歳になる前日まで取得できます",
     second: "。保育所に入れないなどの事情があれば、2歳まで延長できます",
     third:
@@ -64,10 +64,10 @@ const texts = defineTexts<SourceTexts>({
     ],
   },
   zh: {
-    basic: "句中的编号",
-    list: "只有列表",
-    scene: "标明依据的回答",
-    sceneNote: "悬停或用键盘聚焦编号，就能看到依据的原文。",
+    basic: "行内引用编号",
+    list: "引用来源列表",
+    scene: "带引用来源的回答",
+    sceneNote: "悬停或聚焦编号，浮层展示引用来源的原文摘录。",
     first: "入职满一年的员工，每年有 5 天年假",
     second: "；累计工作满十年的，有 10 天",
     third:
@@ -94,20 +94,20 @@ const texts = defineTexts<SourceTexts>({
     ],
   },
   en: {
-    basic: "A number in the text",
-    list: "The list alone",
-    scene: "An answer with its sources",
+    basic: "Inline citation",
+    list: "Source list",
+    scene: "Answer with citations",
     sceneNote:
-      "Hover over a number, or move the focus to it, to see the words the statement rests on.",
+      "Hover or focus a citation number to preview its source excerpt.",
     first: "You can carry up to five days of leave over into next year",
     second: ". They have to be taken by the end of March",
     third:
-      ". Ask your manager before 19 December, so that the days show up in your January balance",
+      ". Ask your manager before December 19 so the days show up in your January balance",
     end: ".",
     sources: [
       {
         title: "Leave policy, section 4",
-        place: "Staff handbook",
+        place: "Employee handbook",
         excerpt:
           "Employees may carry over a maximum of five days of unused annual leave.",
         href: "#source",
@@ -115,13 +115,13 @@ const texts = defineTexts<SourceTexts>({
       {
         title: "When does carried-over leave expire?",
         place: "HR questions and answers",
-        excerpt: "Days carried over lapse if they are not taken by 31 March.",
+        excerpt: "Days carried over expire if they are not taken by March 31.",
         href: "#source",
       },
       {
-        title: "Closing the leave year 2026",
+        title: "Closing the 2026 leave year",
         place: "Company news",
-        excerpt: "Requests approved by 19 December appear in January.",
+        excerpt: "Requests approved by December 19 appear in January.",
       },
     ],
   },

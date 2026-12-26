@@ -68,11 +68,11 @@ const texts = defineTexts<ExchangeTexts>({
   },
   zh: {
     loading: "加载中",
-    loadingNote: "内容没有马上到达时，才出现同样形状的占位。",
+    loadingNote: "内容未立即返回时，才显示对应形状的骨架屏。",
     reload: "重新加载",
-    swap: "原地切换",
+    swap: "内容过渡",
     swapNote:
-      "旧内容淡出的同时新内容淡入，高度随之变化。连续点击时，从眼前的状态接着动。",
+      "新旧内容交叉淡入淡出并平滑过渡高度，连续切换时从当前状态衔接动效。",
     plan: "方案",
     names: { light: "个人", team: "团队", company: "企业" },
     facts: {
@@ -96,12 +96,11 @@ const texts = defineTexts<ExchangeTexts>({
   },
   en: {
     loading: "Loading",
-    loadingNote:
-      "A skeleton in the same shape comes only when the content is not there at once.",
-    reload: "Load again",
-    swap: "In its place",
+    loadingNote: "Shows a matching skeleton while content is loading.",
+    reload: "Reload",
+    swap: "Crossfade",
     swapNote:
-      "The old content goes while the new comes, and the height glides along. Pressed again on the way, it goes on from what is seen.",
+      "Crossfades content and animates height, continuing smoothly if changed mid-transition.",
     plan: "Plan",
     names: { light: "Personal", team: "Team", company: "Company" },
     facts: {
@@ -113,12 +112,12 @@ const texts = defineTexts<ExchangeTexts>({
         ["People", "Up to 20"],
         ["History", "1 year"],
         ["Sharing", "Within the team"],
-        ["Support", "Mail"],
+        ["Support", "Email"],
       ],
       company: [
-        ["People", "Any number"],
+        ["People", "Unlimited"],
         ["History", "Unlimited"],
-        ["Sharing", "Outside, too"],
+        ["Sharing", "Internal and external"],
       ],
     },
     below: "You can change the plan at any time.",

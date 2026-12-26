@@ -125,7 +125,7 @@ export function Composer({
         placeholder: "질문이나 요청 입력",
         send: "보내기",
         stop: "중지",
-        queue: "이어서 보내기",
+        queue: "대기열에 추가",
         talk: "음성 대화 시작",
         drop: "파일을 여기에 놓아 첨부",
       },

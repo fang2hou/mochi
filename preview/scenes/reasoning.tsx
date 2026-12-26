@@ -5,7 +5,7 @@ import "./reasoning.css";
 
 const texts = defineTexts({
   ja: {
-    took: "考えた時間",
+    took: "思考時間",
     thought: "全部で12名。\n6名席をふたつ、\nつなげてもらおう。",
   },
   zh: {

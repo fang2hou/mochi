@@ -8,7 +8,7 @@ import "./message-editor.css";
 const texts = defineTexts({
   ja: {
     words: ["会議は", "木曜", "金曜", ""],
-    cancel: "やめる",
+    cancel: "キャンセル",
     send: "送信",
   },
   zh: { words: ["改到", "周四", "周五", "开会"], cancel: "取消", send: "发送" },

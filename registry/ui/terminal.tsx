@@ -117,9 +117,9 @@ export function Terminal({
       failed: "命令执行失败",
     },
     "zh-Hant": {
-      running: "正在執行命令",
-      done: "已執行命令",
-      failed: "命令執行失敗",
+      running: "正在執行指令",
+      done: "已執行指令",
+      failed: "指令執行失敗",
     },
     ko: {
       running: "명령어를 실행하고 있습니다",

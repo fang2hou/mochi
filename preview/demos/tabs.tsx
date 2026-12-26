@@ -62,12 +62,12 @@ const texts = defineTexts({
   en: {
     sizes: "Sizes",
     basic: "Basic",
-    basicNote: "The arrow keys switch; Tab stops only once for the whole row.",
-    switch: "Switch the view",
-    withDisabled: "With a disabled tab",
+    basicNote: "Arrow keys switch tabs, and Tab stops once for the whole list.",
+    switch: "Switch view",
+    withDisabled: "Disabled tab",
     scene: "Side panel",
     sceneNote:
-      "The tabs fill the panel. Drag the lower right corner to change its width.",
+      "Tabs fill the panel width; drag the bottom-right corner to resize.",
     info: "About the meeting",
     list: "Checklist",
     listText:
@@ -75,11 +75,11 @@ const texts = defineTexts({
     digest: "Key points",
     digestText: "We agreed to send two quotes ahead of next month’s launch.",
     talk: "Transcript",
-    talkText: "It began with “Let us hear from the people who use it first.”",
+    talkText: "It began with “Let’s hear from the people who use it first.”",
     memo: "Notes",
     memoText: "Bring in the developers next time.",
     three: "There are three things to confirm.",
-    later: "The key points arrive after the meeting.",
+    later: "Key points appear after the meeting.",
   },
 });
 

@@ -23,7 +23,7 @@ const texts = defineTexts({
   en: {
     first: "Thank you for\ncoming by.",
     more: "Read on",
-    rest: "The biscuits\nare all gone.",
+    rest: "The cookies\nare all gone.",
     last: "We hope to see you soon.",
   },
 });

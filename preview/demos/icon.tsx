@@ -97,7 +97,7 @@ const texts = defineTexts({
       "Use filled icons from lucide-extended-react for active states.",
     duotone: "Duotone",
     duotoneNote:
-      "For quiet display areas like empty states at 20px+, best in light mode (lucide-extended-react).",
+      "For quiet display areas like empty states, from 20 px up, best in light mode (lucide-extended-react).",
     off: "Off",
     on: "On",
     sizes: "Sizes",

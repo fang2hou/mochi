@@ -36,7 +36,7 @@ const texts = defineTexts({
     basic: "基本",
     live: "質問から回答まで",
     liveNote:
-      "送った質問は上へ移り、回答はその下に伸びます。最後まで見ている間は文章を追い、少しでも上へ戻すと、その場にとどまります。",
+      "送信した質問は上へ移り、その下に回答が続きます。末尾を表示している間は自動でスクロールし、上へ戻すとその場にとどまります。",
     thinking: "考えています",
     question: "新しい取引先を登録するには、何が必要ですか？",
     answer:
@@ -51,7 +51,7 @@ const texts = defineTexts({
     ],
     long: "長い会話",
     longNote:
-      "上へ近づくと、以前のやり取りが読み込まれます。読んでいる行は動きません。",
+      "上端へ近づくと以前のやり取りが読み込まれ、表示中の位置は保たれます。",
     first: "読み込んだ最初の質問へ",
     lastWeek: "先週の木曜日へ",
     ask: "昨日の受注は何件でしたか？",
@@ -70,7 +70,7 @@ const texts = defineTexts({
     basic: "基本用法",
     live: "从提问到回答",
     liveNote:
-      "发出的问题会移到上方，回答在它下面展开。停在末尾时，画面跟着文字走；只要往上翻一点，画面就停在原处。",
+      "新提问会移到顶部，回答在下方流式展开；停留在底部时自动跟随滚动，向上滚动后保持当前位置。",
     thinking: "正在思考",
     question: "登记新客户需要准备什么？",
     answer:
@@ -83,8 +83,9 @@ const texts = defineTexts({
       "最后由部门经理审批。通过后申请人会收到通知，从当天起就可以在订单和发票里选择这位客户。",
       "如果时间紧，请在备注里写明希望完成的日期和原因。首次交易金额超过十万元时，把合同副本一起提交，核对一次就能通过。",
     ],
-    long: "很长的对话",
-    longNote: "接近顶部时会载入更早的对话，正在读的那一行不会移动。",
+    long: "长对话",
+    longNote:
+      "滚动接近顶部时自动加载更早的消息，当前阅读位置不会发生布局偏移。",
     first: "跳到已载入的第一个问题",
     lastWeek: "跳到上周四",
     ask: "昨天有多少订单？",
@@ -101,34 +102,33 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    live: "From question to answer",
+    live: "Streaming response",
     liveNote:
-      "The question you send moves to the top and the answer grows below it. The view follows while you are at the end, and stays where it is as soon as you scroll up.",
+      "Pins your question to the top while the response streams below, auto-scrolling until you scroll up.",
     thinking: "Thinking",
     question: "What do I need to register a new supplier?",
     answer:
-      "You need the supplier’s registered name, address, bank details and a contact person. Please check the bank details against a statement or an invoice.",
+      "You need the supplier’s registered name, address, bank details, and a contact person. Check the bank details against a statement or an invoice.",
     draft: "How does the registration work, step by step?",
     reply: [
-      "A registration is requested, checked and approved. It takes three working days at best.",
-      "First, fill in the request form, attach the document that confirms the bank details, and send both to accounting. Use the name exactly as it is registered; requests with a shortened name usually come back.",
-      "Next, accounting checks the name on the account and makes sure the supplier is not in the system already. Allow one or two days for this, and one more during the last three days of the month, when the invoices are processed.",
-      "Finally, the head of department approves the request and you get a message. From that day you can choose the supplier in orders and invoices.",
-      "If it is urgent, write the date you need and the reason in the notes. When the first order is above £10,000, send a copy of the contract as well, so that one check is enough.",
+      "Registration is requested, reviewed, and approved. It takes at least three business days.",
+      "First, fill out the request form, attach confirmation of the bank details, and send both to accounting. Use the exact registered name; requests with shortened names are usually returned.",
+      "Next, accounting checks the account name and confirms the supplier isn’t already in the system. Allow one or two days for this, plus an extra day during the last three days of the month when invoices are processed.",
+      "Finally, the department head approves the request and you get a notification. From that day on, you can select the supplier in orders and invoices.",
+      "If it’s urgent, note the date you need and the reason. When the first order is over $10,000, include a copy of the contract so one review covers both.",
     ],
-    long: "A long conversation",
-    longNote:
-      "Earlier messages load as you come near the top, and the line you are reading stays where it is.",
-    first: "To the first question loaded",
-    lastWeek: "To last Thursday",
+    long: "Loading earlier messages",
+    longNote: "Loads earlier messages near the top with no layout shift.",
+    first: "First loaded question",
+    lastWeek: "Last Thursday",
     ask: "How many orders came in yesterday?",
     report: (orders: number, more: number) =>
       more >= 0
-        ? `There were ${orders} orders yesterday, ${more} more than on the working day before.`
-        : `There were ${orders} orders yesterday, ${-more} fewer than on the working day before.`,
+        ? `${orders} orders came in yesterday, ${more} more than the previous business day.`
+        : `${orders} orders came in yesterday, ${-more} fewer than the previous business day.`,
     remarks: [
       "Shipping is on schedule.",
-      "One product is short in stock; the warehouse is checking when more arrives.",
+      "One product is low on stock; the warehouse is checking when more will arrive.",
       "Two customers would like to change their quantities. If someone calls them this morning, today’s shipment can still be adjusted.",
       "There were no urgent orders.",
     ],

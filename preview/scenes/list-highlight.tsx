@@ -6,7 +6,7 @@ import "./list-highlight.css";
 const texts = defineTexts({
   ja: { day: ["朝会", "昼休み", "おやつ"] },
   zh: { day: ["早会", "午饭", "下午茶"] },
-  en: { day: ["Stand-up", "Lunch", "Tea time"] },
+  en: { day: ["Stand-up", "Lunch", "Coffee"] },
 });
 
 export default function ListHighlightScene() {

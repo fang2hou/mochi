@@ -42,17 +42,16 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    label: "Label",
+    label: "Custom badge",
     labelNote:
-      "The label in front follows the language of the page and can be replaced.",
-    usage: "The usage could not be loaded",
+      "The leading badge is localized and can be overridden with badge.",
+    usage: "Failed to load usage",
     offline: "Offline",
     kept: "Changes stay on this device until you are back online",
-    scene: "An export that failed",
-    sceneNote: "Say what happened, and offer the next step.",
+    scene: "Failed export",
+    sceneNote: "Explain what failed and provide a recovery action.",
     retry: "Try again",
-    failed:
-      "The minutes could not be exported. Check your connection and try again.",
+    failed: "Couldn’t export minutes. Check your connection and try again.",
   },
 });
 

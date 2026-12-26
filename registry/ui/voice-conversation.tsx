@@ -152,7 +152,7 @@ export function VoiceConversation({
       ko: {
         label: "음성 대화",
         mute: "음소거",
-        interrupt: "끼어들기",
+        interrupt: "응답 중단",
         end: "종료",
         connecting: "연결하고 있습니다",
         listening: "듣고 있습니다",

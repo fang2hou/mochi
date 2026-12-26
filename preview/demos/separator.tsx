@@ -46,16 +46,16 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     vertical: "Vertical",
-    withText: "With text",
+    withText: "With label",
     twelve: "12 items",
-    updated: "Updated 14:32",
+    updated: "Updated 2:32 PM",
     name: "Owen Clarke",
-    day: "7 December",
-    scene: "Signing in",
-    sceneNote: "Between two ways to sign in.",
+    day: "Dec 7",
+    scene: "Sign-in divider",
+    sceneNote: "Separates alternative sign-in methods.",
     email: "Sign in with email",
     or: "or",
-    company: "Sign in with a work account",
+    company: "Sign in with SSO",
   },
 });
 

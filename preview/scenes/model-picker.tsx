@@ -24,7 +24,7 @@ const texts = defineTexts({
   },
   en: {
     levels: [
-      ["Swift", "Answers at once"],
+      ["Swift", "Fast answers"],
       ["Steady", "For everyday work"],
       ["Deep", "For hard questions"],
     ],

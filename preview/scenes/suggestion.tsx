@@ -5,7 +5,7 @@ import "./suggestion.css";
 
 const texts = defineTexts({
   ja: ["もっと短くして", "英語にして", "メールにして"],
-  zh: ["再短一点", "翻译成英文", "改成邮件的格式"],
+  zh: ["再短一点", "翻译成英文", "改成邮件格式"],
   en: ["Make it shorter", "Say it in French", "Make it an email"],
 });
 

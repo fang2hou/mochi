@@ -19,7 +19,7 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    scene: "聞く、考える、話す",
+    scene: "状態の切り替え",
     sceneNote:
       "白く背を伸ばしているときは聞き、上を見ているときは考え、色づいて口があるときは話しています。",
     connecting: "接続中",
@@ -29,12 +29,12 @@ const texts = defineTexts({
     states: "状態",
     muted: "ミュート中",
     atRest: "静止",
-    sizes: "大きさ",
+    sizes: "サイズ",
   },
   zh: {
     basic: "基本用法",
-    scene: "听、想、说",
-    sceneNote: "洁白挺立时在听，抬眼向上时在想，染上颜色、露出嘴巴时在说。",
+    scene: "对话状态",
+    sceneNote: "纯白直立表示在听，抬眼向上表示在想，上色并露出嘴巴表示在说。",
     connecting: "连接",
     listening: "听",
     thinking: "想",
@@ -42,20 +42,20 @@ const texts = defineTexts({
     states: "状态",
     muted: "已静音",
     atRest: "静止",
-    sizes: "大小",
+    sizes: "尺寸",
   },
   en: {
     basic: "Basic",
-    scene: "It listens, thinks and speaks",
+    scene: "States",
     sceneNote:
-      "White and upright, it listens. Looking up, it thinks. In colour, with a mouth, it speaks.",
+      "Shows listening, thinking, and speaking states through posture, color, and mouth animation.",
     connecting: "Connecting",
     listening: "Listening",
     thinking: "Thinking",
     speaking: "Speaking",
     states: "States",
     muted: "Muted",
-    atRest: "At rest",
+    atRest: "Idle",
     sizes: "Sizes",
   },
 });

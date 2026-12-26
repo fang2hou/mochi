@@ -7,7 +7,7 @@ import "./stat-tile.css";
 const texts = defineTexts({
   ja: { label: "新しいお客様", unit: "社", note: "先月より＋12" },
   zh: { label: "新客户", unit: "家", note: "比上月 +12" },
-  en: { label: "New customers", unit: "firms", note: "+12 on last month" },
+  en: { label: "New customers", unit: "firms", note: "+12 vs. last month" },
 });
 
 export default function StatTileScene() {

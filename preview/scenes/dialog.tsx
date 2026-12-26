@@ -8,7 +8,7 @@ const texts = defineTexts({
   ja: {
     title: "全員に送りますか？",
     text: "128名にメールが届きます。",
-    cancel: "やめる",
+    cancel: "キャンセル",
     send: "送信",
   },
   zh: {

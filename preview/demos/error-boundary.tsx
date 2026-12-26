@@ -48,19 +48,19 @@ const texts = defineTexts({
     custom: "自定义外框",
   },
   en: {
-    card: "Framed as a card",
+    card: "Card frame",
     dialog: "In a dialog",
-    words: "Your own words",
-    dialogNote: "A dialog leaves a toast, and opening it again tries again.",
-    message: "The usage is not available",
-    again: "Load again",
+    words: "Custom message",
+    dialogNote: "Dialog errors show a toast; reopening retries.",
+    message: "Usage is unavailable",
+    again: "Reload",
     kept: "Isolated error",
     keptNote:
-      "Everything else goes on working. Trying again draws only this part anew.",
+      "Isolates crashes so the rest of the page stays interactive. Retrying re-renders only this boundary.",
     usage: "Usage",
     usageText: "128 documents this month.",
-    raise: "Cause an error",
-    custom: "A frame of your own",
+    raise: "Trigger error",
+    custom: "Custom frame",
   },
 });
 

@@ -21,9 +21,9 @@ const texts = defineTexts({
   en: {
     food: [
       ["Tomato soup", "$6"],
-      ["Mushroom pie", "$9"],
+      ["Caesar salad", "$9"],
     ],
-    drink: ["Tea after lunch", "free"],
+    drink: ["Coffee or tea", "free"],
   },
 });
 

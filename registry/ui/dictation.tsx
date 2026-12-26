@@ -139,7 +139,7 @@ export function Dictation({
         asking: "마이크 권한을 기다리고 있습니다",
         listening: "듣고 있습니다",
         refused: "마이크 권한이 없습니다",
-        silent: "목소리가 들리지 않았습니다",
+        silent: "음성이 감지되지 않았습니다",
         broken: "음성 입력이 중단되었습니다",
       },
       en: {

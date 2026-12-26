@@ -38,11 +38,11 @@ const texts = defineTexts({
     clear: "選択を解除",
   },
   zh: {
-    own: "自己的一排按钮",
-    ownNote: "给选中的一项加上 data-selected，底色会自己找到它。",
+    own: "自定义按钮组",
+    ownNote: "为选中项添加 data-selected，选中高亮会自动过渡到该项。",
     across: "跨页面",
-    acrossNote: "每个页面各有一排，同名的 group 会把底色接过去。",
-    none: "可以什么都不选",
+    acrossNote: "各页面独立渲染按钮组，同名 group 可跨页面衔接选中高亮。",
+    none: "未选中状态",
     switch: "切换页面",
     meetings: "会议",
     knowledge: "知识库",
@@ -50,18 +50,18 @@ const texts = defineTexts({
     clear: "取消选择",
   },
   en: {
-    own: "A row of your own buttons",
+    own: "Custom buttons",
     ownNote:
-      "Give the chosen one data-selected and the ground finds it by itself.",
+      "Set data-selected on the active element and the indicator animates to it automatically.",
     across: "Across pages",
     acrossNote:
-      "Each page has its own row; those with the same group hand the ground over.",
-    none: "Nothing chosen",
-    switch: "Switch the page",
+      "Indicators sharing a group prop animate smoothly between separate containers.",
+    none: "No selection",
+    switch: "Switch view",
     meetings: "Meetings",
     knowledge: "Knowledge",
     settings: "Settings",
-    clear: "Clear the choice",
+    clear: "Clear selection",
   },
 });
 

@@ -42,16 +42,16 @@ const texts = defineTexts({
     back: "返回列表",
   },
   en: {
-    centred: "At the foot of the window",
+    centred: "Selection bar",
     centredNote:
-      "With framed the parts share one surface. It moves both in and out.",
-    selection: "Actions on a selection",
+      "With framed, items share a single surface with enter and exit animations.",
+    selection: "Selection actions",
     backButton: "Back button",
     three: "3 selected",
     move: "Move",
     remove: "Delete",
-    clear: "Clear the selection",
-    back: "Back to the list",
+    clear: "Clear selection",
+    back: "Back to list",
   },
 });
 

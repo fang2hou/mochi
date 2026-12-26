@@ -24,8 +24,8 @@ const texts = defineTexts({
     remove: "删除",
   },
   en: {
-    rows: ["Travel costs", "Business cards", "Office supplies", "Parcels"],
-    dates: ["8 Dec", "5 Dec", "4 Dec", "1 Dec"],
+    rows: ["Travel costs", "Business cards", "Office supplies", "Postage"],
+    dates: ["Dec 8", "Dec 5", "Dec 4", "Dec 1"],
     chosen: "2 selected",
     archive: "Archive",
     remove: "Delete",

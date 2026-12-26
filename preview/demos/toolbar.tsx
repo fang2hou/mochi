@@ -91,12 +91,13 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    pressed: "On and off",
+    pressed: "Toggle items",
     disabled: "Disabled",
-    editor: "An editor",
-    editorNote: "Tab stops here once; the arrow keys move between the tools.",
+    editor: "Editor toolbar",
+    editorNote:
+      "Tab stops once on the toolbar, and arrow keys move between tools.",
     withInput: "Input and link",
-    vertical: "Upright",
+    vertical: "Vertical",
     format: "Formatting",
     undo: "Undo",
     redo: "Redo",
@@ -111,7 +112,7 @@ const texts = defineTexts({
     guide: "Guide",
     layout: "Alignment",
     left: "Align left",
-    center: "Centre",
+    center: "Center",
     right: "Align right",
   },
 });

@@ -108,18 +108,17 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     textShape: "Text",
-    rowShape: "Rows of a list",
+    rowShape: "List rows",
     tableShape: "Table",
     cardShape: "Card",
     chartShape: "Chart",
-    shapes: "Shape and content",
-    shapesNote:
-      "The shape while it loads, and beside it what arrives. Both are equally high.",
-    slow: "Takes 1.5 s",
-    quick: "Is there at once",
-    page: "One view",
+    shapes: "Skeleton and content",
+    shapesNote: "Matches the exact height of the loaded text shown beside it.",
+    slow: "Slow (1.5 s)",
+    quick: "Instant",
+    page: "Loading transition",
     pageNote:
-      "What arrives within 0.12 s shows no skeleton; one that has come stays for at least 0.3 s.",
+      "Skips the skeleton if content loads within 0.12 s, and keeps it visible for at least 0.3 s once shown.",
     text: "We agreed to send two quotes ahead of next month’s launch. A table will show how they differ in cost and time, and everyone involved gets it by Friday.",
     people: [
       ["Maya Reed", "Sales"],
@@ -128,14 +127,14 @@ const texts = defineTexts({
     ] as [Pair, Pair, Pair],
     head: ["Task", "Owner", "Due"] as Row,
     rows: [
-      ["Send the quotes", "Maya", "4 Dec"],
-      ["Set up the servers", "Owen", "9 Dec"],
-      ["Invite to the briefing", "Ines", "11 Dec"],
-      ["Check the contract", "Maya", "15 Dec"],
+      ["Send the quotes", "Maya", "Dec 4"],
+      ["Set up the servers", "Owen", "Dec 9"],
+      ["Send briefing invites", "Ines", "Dec 11"],
+      ["Check the contract", "Maya", "Dec 15"],
     ] as [Row, Row, Row, Row],
-    card: "Getting ready",
+    card: "Preparing",
     cardText:
-      "Two of four tasks are done. Their owners check the others this week and report on Tuesday.",
+      "Two of four tasks are done. Owners will review the rest this week and report on Tuesday.",
     chart: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as Months,
   },
 });

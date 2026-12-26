@@ -18,10 +18,10 @@ const texts = defineTexts({
     quote: "“周六下午两点，三楼礼堂。”",
   },
   en: {
-    said: "Party on 18 June",
+    said: "Party on June 18",
     title: "Summer party",
-    place: "Notice board",
-    quote: "“Friday the 18th, 7 pm, on the roof.”",
+    place: "Office memo",
+    quote: "“Friday the 18th, 7 PM, on the roof.”",
   },
 });
 

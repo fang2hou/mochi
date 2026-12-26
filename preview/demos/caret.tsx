@@ -23,15 +23,15 @@ const texts = defineTexts({
     memo: "メモ",
   },
   zh: {
-    caret: "墨色的光标",
-    caretNote: "光标宽 2px，输入框随内容增高。",
+    caret: "输入光标",
+    caretNote: "输入光标宽 2 px，输入框随内容自动增高。",
     start: "3 月 10 日正式发布，\n2 月内举办两场说明会。",
     memo: "备忘",
   },
   en: {
-    caret: "A caret in ink",
-    caretNote: "It is 2px wide, and the field grows with its content.",
-    start: "We go public on 10 March\nand hold two briefings in February.",
+    caret: "Text caret",
+    caretNote: "Draws a 2 px caret in a field that grows with its content.",
+    start: "We go public on March 10\nand hold two briefings in February.",
     memo: "Notes",
   },
 });

@@ -30,10 +30,10 @@ const texts = defineTexts({
     all: "すべての期間",
   },
   zh: {
-    current: "有选中项的一列",
-    currentNote: "移动途中换了目标，也会保持当时的位置和速度继续前进。",
-    hover: "没有选中项的一列",
-    hoverNote: "没有选中的行时，只有跟随指针的底色。",
+    current: "带选中项",
+    currentNote: "移动中切换目标时，保持当前位置和速度继续过渡。",
+    hover: "无选中项",
+    hoverNote: "未选中任何行时，只显示悬停背景。",
     periods: "时间范围",
     today: "今天",
     yesterday: "昨天",
@@ -42,12 +42,12 @@ const texts = defineTexts({
     all: "全部时间",
   },
   en: {
-    current: "A column with a choice",
+    current: "With active selection",
     currentNote:
-      "Sent elsewhere halfway, it goes on from where it is, as fast as it is.",
-    hover: "A column without a choice",
+      "Interrupting a transition redirects smoothly from its current position and velocity.",
+    hover: "Hover only",
     hoverNote:
-      "With no row chosen, only the background that follows the pointer is left.",
+      "Without a selected row, only the hover highlight follows the pointer.",
     periods: "Period",
     today: "Today",
     yesterday: "Yesterday",

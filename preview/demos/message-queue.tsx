@@ -18,11 +18,10 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote:
-      "順番を待つ文章は、直すことも、取り消すことも、すぐ送ることもできます。",
-    scene: "回答を待つ間に書く",
+    basicNote: "送信待ちのメッセージは、編集、キャンセル、即時送信ができます。",
+    scene: "応答中の追加入力",
     sceneNote:
-      "作業中に送った文章は、入力欄の上で順番を待ちます。編集、取り消し、すぐ送ることができます。",
+      "応答中に送信するとメッセージ入力欄の上で送信待ちになり、編集、キャンセル、即時送信ができます。",
     first: "表の単位は万円にそろえてください。",
     second: "終わったら、田村さんに送る短い説明も書いてください。",
     draft: "去年の数字も並べてください。",
@@ -30,10 +29,10 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "排队中的内容可以修改、移除，也可以马上发送。",
-    scene: "等待回答时继续写",
+    basicNote: "待发队列中的消息可编辑、移除或立即发送。",
+    scene: "配合消息输入框",
     sceneNote:
-      "处理期间发出的内容会在输入框上方排队，可以编辑、移除，也可以立即发送。",
+      "执行期间发送的消息会进入输入框上方的待发队列，可编辑、移除或立即发送。",
     first: "表格的单位请统一用万元。",
     second: "做完以后，再写一段发给陈立群的简短说明。",
     draft: "请把去年的数字也列出来。",
@@ -41,13 +40,13 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    basicNote: "What waits its turn can be edited, removed or sent at once.",
-    scene: "Write on while it answers",
+    basicNote: "Queued messages can be edited, removed, or sent immediately.",
+    scene: "With composer",
     sceneNote:
-      "What you send while it works waits its turn above the box. You can edit it, remove it or send it at once.",
+      "Messages submitted while the agent is responding queue above the composer to edit, remove, or send immediately.",
     first: "Please show all amounts in thousands.",
     second: "Then add a short note I can send to James.",
-    draft: "Put last year’s figures next to them.",
+    draft: "Put last year’s numbers next to them.",
     sent: "Sent: ",
   },
 });

@@ -8,7 +8,7 @@ import "./error-boundary.css";
 const texts = defineTexts({
   ja: { today: "今日", time: "14:00", what: "歯医者", retry: "再試行" },
   zh: { today: "今天", time: "14:00", what: "看牙医", retry: "重试" },
-  en: { today: "Today", time: "14:00", what: "Dentist", retry: "Retry" },
+  en: { today: "Today", time: "2:00 PM", what: "Dentist", retry: "Retry" },
 });
 
 export default function ErrorBoundaryScene() {

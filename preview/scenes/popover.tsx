@@ -10,7 +10,7 @@ import "./popover.css";
 const texts = defineTexts({
   ja: { bell: "通知", quiet: "通知オフ", until: "18:00まで" },
   zh: { bell: "通知", quiet: "免打扰", until: "到 18:00" },
-  en: { bell: "Alerts", quiet: "Quiet", until: "Until 18:00" },
+  en: { bell: "Alerts", quiet: "Muted", until: "Until 6 PM" },
 });
 
 export default function PopoverScene() {

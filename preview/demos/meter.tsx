@@ -42,13 +42,12 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    withLabel: "With a name and a value",
+    withLabel: "With label and value",
     tones: "Tones",
-    tonesNote:
-      "Shows how much of something is taken. For progress, use the progress bar.",
+    tonesNote: "Shows usage against a limit. For task progress, use Progress.",
     usage: "Usage",
     scene: "Storage",
-    sceneNote: "Each kind can take up to 50 GB.",
+    sceneNote: "Each category has a 50 GB limit.",
     audio: "Recordings",
     attached: "Attachments",
     exported: "Exports",

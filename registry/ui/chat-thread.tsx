@@ -95,7 +95,7 @@ export function ChatThread({
       },
       ko: {
         thread: "대화 내용",
-        latest: "최신으로",
+        latest: "최신 메시지로",
         earlier: "이전 대화 보기",
       },
       en: {

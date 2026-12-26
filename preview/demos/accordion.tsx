@@ -78,16 +78,16 @@ const texts = defineTexts({
   en: {
     surfaces: "Basic",
     disabled: "Disabled",
-    scene: "A list of settings",
+    scene: "Settings list",
     surfacesNote:
-      "Only one is open at a time, and the corners hold as it opens.",
+      "Only one item expands at a time, keeping its corners intact.",
     linesNote:
-      "For the inside of a card. With multiple={false}, only one stays open.",
+      "Use inside a card. With multiple={false}, only one item expands at a time.",
     lines: "With lines",
     q1: "What can invited members do",
     a1: "They can read shared documents and comment on them. To let them edit, change their role in the list of members.",
     q2: "Can I change how I pay",
-    a2: "At any time. The new method applies from the next bill.",
+    a2: "Anytime. The new method applies starting with your next bill.",
     q3: "What happens to my data if I leave",
     a3: "You can restore it for 30 days. After that, everything is deleted.",
     reissue: "Reissuing an invoice",
@@ -95,13 +95,13 @@ const texts = defineTexts({
     workspace: "Workspace settings",
     twelve: "12 people",
     members: "Members",
-    membersText: "Two admins, six editors and four viewers.",
+    membersText: "Two admins, six editors, and four viewers.",
     payment: "Payment",
     paymentText:
-      "The next bill is on 1 January. The receipt arrives a day later.",
-    check: "To check",
+      "The next bill is on January 1. The receipt arrives a day later.",
+    check: "Needs review",
     security: "Security",
-    securityText: "Three members have not set up two-step sign-in.",
+    securityText: "Three members haven’t set up two-step verification.",
   },
 });
 
