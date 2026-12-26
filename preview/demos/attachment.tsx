@@ -31,7 +31,7 @@ const texts = defineTexts({
     scene: "複数の添付ファイル",
     sceneNote: "アップロード中でも削除できます。",
     restore: "元に戻す",
-    tooLarge: "20MB を超えています",
+    tooLarge: "20MBを超えています",
     contract: "業務委託契約書.pdf",
     expenses: "2026年度下期_営業部_経費精算一覧_確定版_第3版.xlsx",
     slides: "取締役会説明資料.pptx",
