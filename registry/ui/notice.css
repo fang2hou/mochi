@@ -2,32 +2,23 @@
 
 @layer components {
   .ui-notice {
-    --holder-height: 40px;
-    --holder-radius: var(--surface-radius-control);
-    --holder-inset: var(--space-3);
-
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-4);
-    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+    gap: var(--space-5) var(--space-8);
+    min-height: 48px;
+    padding: var(--space-5) var(--space-8);
     color: var(--color-text);
     font-size: var(--text-sm);
     line-height: 20px;
   }
 
-  /* That of one line, however many there are, so the buttons stay parallel to it. */
-  .ui-surface-area.ui-notice[data-radius] {
-    border-radius: var(--holder-corner);
-  }
-
   .ui-notice__message {
     display: flex;
-    flex: 1 1 20em;
+    flex: 1 1 18em;
     align-items: flex-start;
     gap: var(--space-4);
     min-width: 0;
-    padding-block: var(--space-2);
   }
 
   .ui-notice__icon {
@@ -41,7 +32,6 @@
   .ui-notice__text {
     flex: 1;
     min-width: 0;
-    font-weight: 500;
     overflow-wrap: anywhere;
   }
 
@@ -86,7 +76,6 @@
   }
 
   .ui-notice__actions > .ui-press {
-    border-radius: var(--inner-radius);
     --touch-inline: calc(var(--space-3) / -2 - var(--press-edge, 0px));
   }
 }

@@ -19,7 +19,7 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: a bar with `padding: 4px; border-radius: var(--radius-button-group)` around regular buttons.
 - Wrong: the same radius outside and inside.
 
-A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px). Inside one holder with a ground, such as a toolbar, a joined `ToggleGroup` or a `SegmentedControl`, the gap between the controls equals that inset (`--control-gap`). Neighbors of one group without a shared ground, such as chips, badges, names and plain buttons in a row, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
+A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px). Inside one holder with a ground, such as a toolbar, a joined `ToggleGroup` or a `SegmentedControl`, the gap between the controls equals that inset (`--control-gap`). Neighbors of one group without a shared ground, such as chips, badges, names and plain buttons in a row, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand. A small button in a bar whose text may run over several lines, such as a `Notice`, has 16 px at the sides and at least 10 px above and below.
 
 **4. Only tokens paint (P).** No color, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on that of the button that deletes `--color-on-danger-solid`, on the thumb of a selection `--color-on-thumb`.
 
@@ -59,6 +59,11 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 
 - Right: 保存 `primary`, the others `ghost`, `quiet` or `plain`.
 - Wrong: a `primary` button in each card of a page.
+
+A button that stops something always has a ground, for its bare square looks like an empty place: `primary` when it is the one thing to press, else `secondary`, and as large as pause or resume beside it.
+
+- Right: `<IconButton label="停止" tone="secondary"><StopGlyph size={16} /></IconButton>`
+- Wrong: the same with `tone="plain"` or `"ghost"`.
 
 A button that deletes says so by its word and an icon, `Trash2` in `leading`, and not by its red alone: a theme may have a red main color, and not every eye tells red from green.
 

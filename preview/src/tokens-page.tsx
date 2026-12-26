@@ -279,7 +279,7 @@ const typeSamples: Readonly<
     text: "회의에서 정한 내용을 그 자리에서 짧게 정리합니다. 나중에 다시 읽어도 누가 무엇을 언제까지 하는지 바로 알 수 있습니다.",
   },
   en: {
-    font: "--font-body",
+    font: "--font-body-latin",
     words: (
       <>
         Meeting <b>notes</b>
@@ -289,7 +289,14 @@ const typeSamples: Readonly<
   },
 };
 
-const firstFont = (list = "") => list.split(",")[0]?.replaceAll('"', "") ?? "";
+/** The font of the letters and, in a language with a script of its own, the one of that script. */
+function fontNames(language: UiLanguage, tokens: TokensProps["tokens"]) {
+  const names = (tokens.get(typeSamples[language].font) ?? "")
+    .split(",")
+    .map((name) => name.trim().replaceAll('"', ""))
+    .filter((name) => name !== "Outfit Punctuation");
+  return names.slice(0, language === "en" ? 1 : 2).join(" + ");
+}
 
 function Type({ tokens }: TokensProps) {
   const t = useTexts(tokenTexts);
@@ -307,7 +314,7 @@ function Type({ tokens }: TokensProps) {
                 <TableHead key={language}>
                   <span lang={language}>{name}</span>
                   <span className="pv-type__font">
-                    {firstFont(tokens.get(typeSamples[language].font))}
+                    {fontNames(language, tokens)}
                   </span>
                 </TableHead>
               ))}

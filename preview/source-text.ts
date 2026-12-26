@@ -8,10 +8,9 @@ import {
   walk,
   type Node,
 } from "./syntax";
+import type { Language } from "./src/languages";
 
-export const languages = ["ja", "zh", "en"] as const;
-
-export type Language = (typeof languages)[number];
+export { type Language, languages } from "./src/languages";
 
 export const uiFolder = "../../registry/ui/";
 

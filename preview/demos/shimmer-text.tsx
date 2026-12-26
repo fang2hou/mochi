@@ -287,7 +287,7 @@ function Ending() {
         </ShimmerText>
       </span>
       <Button
-        tone="ghost"
+        tone="secondary"
         size="small"
         leading={
           working ? <StopGlyph size={14} /> : <Icon icon={Play} size={14} />

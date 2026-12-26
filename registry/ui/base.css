@@ -44,7 +44,7 @@
   /* Set where a language begins and inherited from there, so an element with a face of its own keeps it. */
   body,
   [lang] {
-    font-family: var(--font-body);
+    font-family: var(--font-body-latin);
     line-break: strict;
     word-break: auto-phrase;
     text-autospace: no-autospace;
@@ -71,6 +71,7 @@
 
   body:lang(ja),
   [lang]:lang(ja) {
+    font-family: var(--font-body);
     --ink-over: 0.1;
     --ink-under: 0.1;
   }
@@ -81,6 +82,11 @@
     text-autospace: normal;
     --ink-over: 0.12;
     --ink-under: 0.09;
+  }
+
+  body:is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO)),
+  [lang]:is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO)) {
+    font-family: var(--font-body-zh-hant);
   }
 
   body:lang(ko),

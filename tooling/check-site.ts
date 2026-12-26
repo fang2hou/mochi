@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
+import { languages } from "../preview/src/languages";
 import { serveSite } from "./built-site";
 import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
@@ -12,7 +13,6 @@ import { unparallelCorners } from "./parallel-corners";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
 const root = join(import.meta.dir, "..");
-const languages = ["ja", "zh", "en"] as const;
 // A letter as high and as deep as most of its script; Latin ones stand on the baseline.
 const inkSamples = { ja: "国", zh: "国", en: "H" } as const;
 const tabsPerLanguage = 4;

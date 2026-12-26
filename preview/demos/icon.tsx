@@ -222,10 +222,10 @@ function RecordingControls() {
         gap: "var(--space-5)",
       }}
     >
-      <Button tone="danger" leading={<StopGlyph />}>
+      <Button tone="secondary" leading={<StopGlyph size={16} />}>
         {t.stop}
       </Button>
-      <Button tone="ghost" leading={<PauseGlyph />}>
+      <Button tone="secondary" leading={<PauseGlyph size={16} />}>
         {t.pause}
       </Button>
       <Button tone="secondary" leading={<Icon icon={Mic} />}>

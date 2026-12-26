@@ -8,37 +8,33 @@ import {
   useMemo,
   useState,
 } from "react";
+import {
+  isWrittenLanguage,
+  type Language,
+  languageOfBrowser,
+  languages,
+  languagesInMenu,
+  type SiteLanguage,
+} from "./languages";
 import { afterPaint } from "./loading";
 
-export const languages = ["ja", "zh", "en"] as const;
-
-export type Language = (typeof languages)[number];
+export { type Language, languages } from "./languages";
 
 export type Texts<Text> = Readonly<Record<Language, Text>>;
-
-export const languageNames: Texts<string> = {
-  ja: "日本語",
-  zh: "中文",
-  en: "English",
-};
-
-const documentTags: Texts<string> = { ja: "ja", zh: "zh", en: "en" };
 
 const storageKey = "preview-language";
 const addressKey = "lang";
 
-const isLanguage = (value: string | null | undefined): value is Language =>
-  languages.some((language) => language === value);
+export const menuLanguages = languagesInMenu(location.search);
 
-export function languageOfBrowser(
-  preferred: readonly string[],
-): Language | undefined {
-  for (const tag of preferred) {
-    const primary = tag.toLowerCase().split("-")[0];
-    if (isLanguage(primary)) return primary;
-  }
-  return undefined;
-}
+const offered: readonly SiteLanguage[] = [...languages, ...menuLanguages];
+
+const isOffered = (value: string | null): value is SiteLanguage =>
+  offered.some((language) => language === value);
+
+// English stands in for a language without texts.
+const writtenFor = (language: SiteLanguage): Language =>
+  isWrittenLanguage(language) ? language : "en";
 
 function remembered(): string | null {
   try {
@@ -48,18 +44,18 @@ function remembered(): string | null {
   }
 }
 
-function startingLanguage(): Language {
+function startingLanguage(): SiteLanguage {
   const inAddress = new URLSearchParams(location.search).get(addressKey);
-  if (isLanguage(inAddress)) return inAddress;
+  if (isOffered(inAddress)) return inAddress;
   const stored = remembered();
-  if (isLanguage(stored)) return stored;
-  return languageOfBrowser(navigator.languages) ?? "ja";
+  if (isOffered(stored)) return stored;
+  return languageOfBrowser(navigator.languages, offered) ?? "ja";
 }
 
 const starting = startingLanguage();
 
-function show(language: Language) {
-  document.documentElement.lang = documentTags[language];
+function show(language: SiteLanguage) {
+  document.documentElement.lang = writtenFor(language);
   const address = new URL(location.href);
   address.searchParams.set(addressKey, language);
   history.replaceState(history.state, "", address);
@@ -67,7 +63,7 @@ function show(language: Language) {
 
 show(starting);
 
-function remember(language: Language) {
+function remember(language: SiteLanguage) {
   try {
     localStorage.setItem(storageKey, language);
   } catch {
@@ -75,12 +71,12 @@ function remember(language: Language) {
   }
 }
 
-const LanguageContext = createContext(starting);
+const LanguageContext = createContext(writtenFor(starting));
 
 interface LanguageChoice {
   // The one that was chosen last; the page may still be on its way to it.
-  readonly chosen: Language;
-  readonly choose: (language: Language) => void;
+  readonly chosen: SiteLanguage;
+  readonly choose: (language: SiteLanguage) => void;
 }
 
 const ChoiceContext = createContext<LanguageChoice>({
@@ -98,7 +94,7 @@ export function LanguageProvider({ children }: PropsWithChildren) {
   const choice = useMemo(
     () => ({
       chosen,
-      choose: (next: Language) => {
+      choose: (next: SiteLanguage) => {
         setChosen(next);
         remember(next);
         afterPaint(() => startTransition(() => setLanguage(next)));
@@ -109,7 +105,7 @@ export function LanguageProvider({ children }: PropsWithChildren) {
   return createElement(
     ChoiceContext,
     { value: choice },
-    createElement(LanguageContext, { value: language }, children),
+    createElement(LanguageContext, { value: writtenFor(language) }, children),
   );
 }
 

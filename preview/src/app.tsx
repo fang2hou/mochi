@@ -34,13 +34,8 @@ import {
 } from "../../registry/ui/sidebar";
 import { demos, findDemos, groupNames, groups, type Demo } from "./demos";
 import { headTexts } from "./head-texts";
-import {
-  languageNames,
-  languages,
-  useLanguage,
-  useLanguageChoice,
-  useTexts,
-} from "./language";
+import { useLanguage, useLanguageChoice, useTexts } from "./language";
+import { LanguageSwitch } from "./language-switch";
 import { loadsAhead, loadWhenIdle, nothingToLoad } from "./loading";
 import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
@@ -178,11 +173,6 @@ function SideControl({ touch = false }: SideControlProps) {
   );
 }
 
-const languageOptions = languages.map((each) => ({
-  value: each,
-  label: languageNames[each],
-}));
-
 function Settings() {
   const t = useTexts(frameTexts);
   const { chosen, choose } = useLanguageChoice();
@@ -204,13 +194,11 @@ function Settings() {
       <PopoverContent padded align="end" className="pv-settings">
         <div className="pv-settings__row">
           <span className="ui-label">{t.language}</span>
-          <SegmentedControl
+          <LanguageSwitch
             label={t.language}
-            size="large"
-            fill
-            options={languageOptions}
-            value={chosen}
-            onValueChange={choose}
+            touch
+            chosen={chosen}
+            onChoose={choose}
           />
         </div>
         <div className="pv-settings__row">
@@ -254,6 +242,7 @@ function Head({ navigation }: HeadProps) {
         </a>
       </div>
       <div className="pv-head__tools">
+        <LanguageSwitch label={t.language} chosen={chosen} onChoose={choose} />
         <div className="pv-head__speed" title={t.speed}>
           <SegmentedControl
             label={t.speed}
@@ -264,13 +253,6 @@ function Head({ navigation }: HeadProps) {
           />
         </div>
         <SideControl />
-        <SegmentedControl
-          label={t.language}
-          size="compact"
-          options={languageOptions}
-          value={chosen}
-          onValueChange={choose}
-        />
       </div>
       <Settings />
     </header>

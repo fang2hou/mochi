@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { layerOrder } from "./registry-contracts";
 import { type PlexFont, plexFonts, plexWeights } from "./plex-fonts";
@@ -26,6 +26,7 @@ async function writeFont(font: PlexFont) {
   const target = join(root, "preview/public/fonts", font.folder);
   await mkdir(target, { recursive: true });
 
+  const wanted = new Set<string>();
   const rules: string[] = [];
   const copies: Promise<number>[] = [];
   for (const [style, weight] of Object.entries(plexWeights)) {
@@ -43,14 +44,20 @@ async function writeFont(font: PlexFont) {
   src: url("/fonts/${font.folder}/${file}") format("woff2");
 ${font.metrics.map((line) => `  ${line};\n`).join("")}  unicode-range: ${range.trim()};
 }`);
+      if (!font.inPreview) continue;
       copies.push(Bun.write(join(target, file), Bun.file(join(source, file))));
+      wanted.add(file);
     }
   }
+  const stale = (await readdir(target)).filter(
+    (file) => file.endsWith(".woff2") && !wanted.has(file),
+  );
   const licence = await Bun.file(
     join(root, "node_modules", font.package, "LICENSE.txt"),
   ).text();
   await Promise.all([
     ...copies,
+    ...stale.map((file) => rm(join(target, file))),
     Bun.write(join(target, "OFL.txt"), licence.replaceAll("\r\n", "\n")),
   ]);
   const sheet = Bun.file(join(root, "registry/ui", font.sheet));

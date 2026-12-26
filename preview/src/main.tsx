@@ -9,6 +9,7 @@ import "../../registry/ui/theme-matcha.css";
 import "../../registry/ui/theme-sesame.css";
 import "../../registry/ui/base.css";
 import "../../registry/ui/fonts.css";
+import "../../registry/ui/fonts-ja.css";
 import "../../registry/ui/fonts-zh.css";
 import "../../registry/ui/fonts-ko.css";
 import "./preview.css";

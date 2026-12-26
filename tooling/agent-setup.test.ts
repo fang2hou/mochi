@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { join } from "node:path";
 import { agentPrompt } from "../preview/src/agent-prompt";
+import { languages } from "../preview/src/languages";
 import {
   agentCommands,
   componentsJson,
@@ -12,7 +13,6 @@ import { installCommand } from "./brand";
 import { packageManagers, runners } from "./package-managers";
 
 const readme = await Bun.file(join(import.meta.dir, "../README.md")).text();
-const languages = ["ja", "zh", "en"] as const;
 
 test("every package manager has its form of a command", () => {
   expect(

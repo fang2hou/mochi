@@ -471,7 +471,7 @@
 .pv-section__title {
   margin: 0 var(--space-2) 0 0;
   color: var(--color-text-strong);
-  font-size: var(--text-xl);
+  font-size: var(--text-3xl);
   line-height: 28px;
 }
 
@@ -620,7 +620,7 @@
 .pv-part__head h2 {
   margin: 0;
   color: var(--color-text-strong);
-  font-size: var(--text-xl);
+  font-size: var(--text-3xl);
   line-height: 28px;
 }
 
@@ -631,6 +631,7 @@
   margin: 0;
   color: var(--color-text-3);
   font-size: var(--text-xs);
+  line-height: 18px;
 }
 
 .pv-props th > code {

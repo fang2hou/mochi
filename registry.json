@@ -1576,8 +1576,8 @@
       "name": "fonts",
       "type": "registry:ui",
       "title": "Fonts",
-      "description": "M PLUS 1p in three weights with its license in public/fonts, plus the stylesheet declaring it for Japanese and English.",
-      "docs": "The font files are binary and do not come with this item. Fetch them into public/fonts:\ncurl -fsSL --create-dirs -o public/fonts/MPLUS1p-Bold.woff2 https://raw.githubusercontent.com/fang2hou/mochi/main/preview/public/fonts/MPLUS1p-Bold.woff2\ncurl -fsSL --create-dirs -o public/fonts/MPLUS1p-Medium.woff2 https://raw.githubusercontent.com/fang2hou/mochi/main/preview/public/fonts/MPLUS1p-Medium.woff2\ncurl -fsSL --create-dirs -o public/fonts/MPLUS1p-Regular.woff2 https://raw.githubusercontent.com/fang2hou/mochi/main/preview/public/fonts/MPLUS1p-Regular.woff2",
+      "description": "Outfit in three weights with its license, plus the stylesheet declaring it for Latin letters and digits in every language.",
+      "docs": "The font files are binary and do not come with this item. Unpack them from the repository into public/fonts:\nmkdir -p public/fonts\ncurl -fsSL https://codeload.github.com/fang2hou/mochi/tar.gz/main | tar -xz -C public/fonts --strip-components=4 mochi-main/preview/public/fonts/outfit",
       "files": [
         {
           "path": "registry/ui/fonts.css",
@@ -1585,9 +1585,34 @@
           "target": "@ui/fonts.css"
         },
         {
-          "path": "preview/public/fonts/OFL.txt",
+          "path": "preview/public/fonts/outfit/OFL.txt",
           "type": "registry:file",
-          "target": "~/public/fonts/OFL.txt"
+          "target": "~/public/fonts/outfit/OFL.txt"
+        }
+      ]
+    },
+    {
+      "name": "fonts-ja",
+      "type": "registry:ui",
+      "title": "Fonts for Japanese",
+      "description": "M PLUS 1 in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
+      "registryDependencies": ["fang2hou/mochi/fonts"],
+      "docs": "The font files are binary and do not come with this item. Unpack them from the repository into public/fonts:\nmkdir -p public/fonts\ncurl -fsSL https://codeload.github.com/fang2hou/mochi/tar.gz/main | tar -xz -C public/fonts --strip-components=4 mochi-main/preview/public/fonts/m-plus-1 mochi-main/preview/public/fonts/m-plus-1p",
+      "files": [
+        {
+          "path": "registry/ui/fonts-ja.css",
+          "type": "registry:ui",
+          "target": "@ui/fonts-ja.css"
+        },
+        {
+          "path": "preview/public/fonts/m-plus-1/OFL.txt",
+          "type": "registry:file",
+          "target": "~/public/fonts/m-plus-1/OFL.txt"
+        },
+        {
+          "path": "preview/public/fonts/m-plus-1p/OFL.txt",
+          "type": "registry:file",
+          "target": "~/public/fonts/m-plus-1p/OFL.txt"
         }
       ]
     },
@@ -1596,7 +1621,8 @@
       "type": "registry:ui",
       "title": "Fonts for Korean",
       "description": "IBM Plex Sans KR in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
-      "docs": "The font files are binary and do not come with this item. Unpack them from the official package into public/fonts/ibm-plex-sans-kr:\nmkdir -p public/fonts/ibm-plex-sans-kr\ncurl -fsSL https://registry.npmjs.org/@ibm/plex-sans-kr/-/plex-sans-kr-1.1.0.tgz | tar -xz -C public/fonts/ibm-plex-sans-kr --strip-components=5 package/fonts/split/woff2/hinted\nfind public/fonts/ibm-plex-sans-kr -type f ! -name \"*-Regular-*\" ! -name \"*-Medium-*\" ! -name \"*-Bold-*\" ! -name OFL.txt -delete",
+      "registryDependencies": ["fang2hou/mochi/fonts"],
+      "docs": "The font files are binary and do not come with this item. Unpack them from the official package into public/fonts/ibm-plex-sans-kr:\nmkdir -p public/fonts/ibm-plex-sans-kr\ncurl -fsSL https://registry.npmjs.org/@ibm/plex-sans-kr/-/plex-sans-kr-1.1.0.tgz | tar -xz -C public/fonts/ibm-plex-sans-kr --strip-components=5 package/fonts/split/woff2/hinted\nfind public/fonts/ibm-plex-sans-kr -type f ! -name \"*-Text-*\" ! -name \"*-Medium-*\" ! -name \"*-Bold-*\" ! -name OFL.txt -delete",
       "files": [
         {
           "path": "registry/ui/fonts-ko.css",
@@ -1615,7 +1641,8 @@
       "type": "registry:ui",
       "title": "Fonts for Chinese",
       "description": "IBM Plex Sans SC in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
-      "docs": "The font files are binary and do not come with this item. Unpack them from the official package into public/fonts/ibm-plex-sans-sc:\nmkdir -p public/fonts/ibm-plex-sans-sc\ncurl -fsSL https://registry.npmjs.org/@ibm/plex-sans-sc/-/plex-sans-sc-1.1.0.tgz | tar -xz -C public/fonts/ibm-plex-sans-sc --strip-components=5 package/fonts/split/woff2/hinted\nfind public/fonts/ibm-plex-sans-sc -type f ! -name \"*-Regular-*\" ! -name \"*-Medium-*\" ! -name \"*-Bold-*\" ! -name OFL.txt -delete",
+      "registryDependencies": ["fang2hou/mochi/fonts"],
+      "docs": "The font files are binary and do not come with this item. Unpack them from the official package into public/fonts/ibm-plex-sans-sc:\nmkdir -p public/fonts/ibm-plex-sans-sc\ncurl -fsSL https://registry.npmjs.org/@ibm/plex-sans-sc/-/plex-sans-sc-1.1.0.tgz | tar -xz -C public/fonts/ibm-plex-sans-sc --strip-components=5 package/fonts/split/woff2/hinted\nfind public/fonts/ibm-plex-sans-sc -type f ! -name \"*-Text-*\" ! -name \"*-Medium-*\" ! -name \"*-Bold-*\" ! -name OFL.txt -delete",
       "files": [
         {
           "path": "registry/ui/fonts-zh.css",
@@ -1626,6 +1653,26 @@
           "path": "preview/public/fonts/ibm-plex-sans-sc/OFL.txt",
           "type": "registry:file",
           "target": "~/public/fonts/ibm-plex-sans-sc/OFL.txt"
+        }
+      ]
+    },
+    {
+      "name": "fonts-zh-hant",
+      "type": "registry:ui",
+      "title": "Fonts for Traditional Chinese",
+      "description": "IBM Plex Sans TC in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
+      "registryDependencies": ["fang2hou/mochi/fonts"],
+      "docs": "The font files are binary and do not come with this item. Unpack them from the official package into public/fonts/ibm-plex-sans-tc:\nmkdir -p public/fonts/ibm-plex-sans-tc\ncurl -fsSL https://registry.npmjs.org/@ibm/plex-sans-tc/-/plex-sans-tc-1.1.1.tgz | tar -xz -C public/fonts/ibm-plex-sans-tc --strip-components=5 package/fonts/split/woff2/hinted\nfind public/fonts/ibm-plex-sans-tc -type f ! -name \"*-Text-*\" ! -name \"*-Medium-*\" ! -name \"*-Bold-*\" ! -name OFL.txt -delete",
+      "files": [
+        {
+          "path": "registry/ui/fonts-zh-hant.css",
+          "type": "registry:ui",
+          "target": "@ui/fonts-zh-hant.css"
+        },
+        {
+          "path": "preview/public/fonts/ibm-plex-sans-tc/OFL.txt",
+          "type": "registry:file",
+          "target": "~/public/fonts/ibm-plex-sans-tc/OFL.txt"
         }
       ]
     },
