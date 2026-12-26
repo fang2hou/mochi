@@ -60,6 +60,11 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 - Right: 保存 `primary`, the others `ghost`, `quiet` or `plain`.
 - Wrong: a `primary` button in each card of a page.
 
+A button that stops something always has a ground, for its bare square looks like an empty place: `primary` when it is the one thing to press, else `secondary`, and as large as pause or resume beside it.
+
+- Right: `<IconButton label="停止" tone="secondary"><StopGlyph size={16} /></IconButton>`
+- Wrong: the same with `tone="plain"` or `"ghost"`.
+
 A button that deletes says so by its word and an icon, `Trash2` in `leading`, and not by its red alone: a theme may have a red main color, and not every eye tells red from green.
 
 **10. Gold is light only (P in part).** Gold is the highlight of the colors as they come; in another [theme](themes.md) the rule is the same for its highlight. `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent`, which is the cream of paper in the dark. The light that passes over words at work (`ShimmerText`) is white, never gold.

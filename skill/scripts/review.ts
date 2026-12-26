@@ -331,6 +331,19 @@ function reviewCode(code: string, report: Report): void {
       );
   }
 
+  for (const button of code.matchAll(
+    /<(?:Icon)?Button\b(?:(?!<\/?(?:Icon)?Button\b)[\s\S])*/g,
+  )) {
+    const tone = /\btone="(?:plain|ghost)"/.exec(button[0]);
+    if (tone !== null && button[0].includes("<StopGlyph"))
+      report(
+        button.index + tone.index,
+        "stop",
+        tone[0],
+        'tone="secondary", or "primary" when it is the one thing to press',
+      );
+  }
+
   if (!code.includes("isComposing"))
     for (const match of code.matchAll(
       /<(?:input|textarea|Input|Textarea|SearchField|ComboboxInput)\b[^<]*?\.key === "Enter"/g,

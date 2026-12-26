@@ -46,6 +46,22 @@ test("finds what breaks the design in a component", () => {
   ]);
 });
 
+test("finds a stop button without a ground", () => {
+  const stop = (tone: string) =>
+    `<IconButton label="Stop" tone="${tone}"><StopGlyph /></IconButton>`;
+  expect(rules("a.tsx", stop("plain"))).toEqual(["stop"]);
+  expect(
+    rules(
+      "a.tsx",
+      '<Button tone="ghost" leading={<StopGlyph />}>Stop</Button>',
+    ),
+  ).toEqual(["stop"]);
+  expect(rules("a.tsx", stop("secondary"))).toEqual([]);
+  expect(rules("a.tsx", `<Button tone="plain" />${stop("primary")}`)).toEqual(
+    [],
+  );
+});
+
 test("leaves alone what only looks like it", () => {
   const sheet = `/* color: #333 */
     :root { --color-accent: #123456; }
