@@ -55,7 +55,7 @@ const sheetItems: Readonly<
   "fonts-ja.css": {
     title: "Fonts for Japanese",
     description:
-      "M PLUS 1 in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
+      "M PLUS 1p in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
   },
   "fonts-zh.css": {
     title: "Fonts for Chinese",
@@ -99,7 +99,7 @@ const isFontSheet = (sheet: string) => /^fonts(-|\.)/.test(sheet);
 // The folders of the files that `make-fonts.py` makes.
 const madeFonts: Readonly<Record<string, readonly string[]>> = {
   [latinSheet]: ["outfit"],
-  "fonts-ja.css": ["m-plus-1", "m-plus-1p"],
+  "fonts-ja.css": ["m-plus-1p"],
 };
 
 // The shadcn CLI reads registry files as text, so the font files themselves are fetched with curl.

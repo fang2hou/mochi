@@ -18,7 +18,7 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     caret: "基本",
-    caretNote: "幅 2px の文字カーソルです。入力内容に合わせて枠が伸びます。",
+    caretNote: "幅2pxの文字カーソルです。入力内容に合わせて枠が伸びます。",
     start: "公開日は3月10日とし、\n説明会を2月中に2回開きます。",
     memo: "メモ",
   },

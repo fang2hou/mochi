@@ -10,7 +10,7 @@ description = "Write the font sheets of IBM Plex and bring their files into the 
 run = "bun tooling/fonts.ts"
 
 [tasks."fonts:make"]
-description = "Make the files of Outfit and M PLUS and their sheets anew from their sources"
+description = "Make the files of Outfit and M PLUS 1p and their sheets anew from their sources"
 tools = { uv = "0.14.0" }
 run = [
   "uv run tooling/make-fonts.py",

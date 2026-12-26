@@ -95,7 +95,7 @@ export const themeTexts = defineTexts({
     warm: "暖色寄り",
     pairings: "おすすめの配色",
     pick: "色を選ぶ",
-    notHex: "# に続けて 0〜9、a〜f を6桁で入力してください。",
+    notHex: "# に続けて0〜9、a〜f を6桁で入力してください。",
     byDay: "ライトモードの色",
     byNight: "ダークモードの色",
     use: "プロジェクトで使う",

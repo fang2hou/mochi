@@ -169,8 +169,7 @@
     /* Latin letters and digits are Outfit in every language. Quotes, dashes and the ellipsis are too, but only where no
        Chinese or Japanese stands, which writes the same signs as wide as an ideograph. */
     --font-body:
-      "Outfit", "M PLUS 1", "M PLUS 1p", "Hiragino Sans", "Yu Gothic UI",
-      sans-serif;
+      "Outfit", "M PLUS 1p", "Hiragino Sans", "Yu Gothic UI", sans-serif;
     --font-body-latin: "Outfit Punctuation", var(--font-body);
     --font-body-zh:
       "Outfit", "IBM Plex Sans SC", "PingFang SC", "Microsoft YaHei UI",

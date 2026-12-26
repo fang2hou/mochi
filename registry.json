@@ -1595,19 +1595,14 @@
       "name": "fonts-ja",
       "type": "registry:ui",
       "title": "Fonts for Japanese",
-      "description": "M PLUS 1 in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
+      "description": "M PLUS 1p in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
       "registryDependencies": ["fang2hou/mochi/fonts"],
-      "docs": "The font files are binary and do not come with this item. Unpack them from the repository into public/fonts:\nmkdir -p public/fonts\ncurl -fsSL https://codeload.github.com/fang2hou/mochi/tar.gz/main | tar -xz -C public/fonts --strip-components=4 mochi-main/preview/public/fonts/m-plus-1 mochi-main/preview/public/fonts/m-plus-1p",
+      "docs": "The font files are binary and do not come with this item. Unpack them from the repository into public/fonts:\nmkdir -p public/fonts\ncurl -fsSL https://codeload.github.com/fang2hou/mochi/tar.gz/main | tar -xz -C public/fonts --strip-components=4 mochi-main/preview/public/fonts/m-plus-1p",
       "files": [
         {
           "path": "registry/ui/fonts-ja.css",
           "type": "registry:ui",
           "target": "@ui/fonts-ja.css"
-        },
-        {
-          "path": "preview/public/fonts/m-plus-1/OFL.txt",
-          "type": "registry:file",
-          "target": "~/public/fonts/m-plus-1/OFL.txt"
         },
         {
           "path": "preview/public/fonts/m-plus-1p/OFL.txt",

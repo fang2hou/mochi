@@ -72,6 +72,7 @@
   body:lang(ja),
   [lang]:lang(ja) {
     font-family: var(--font-body);
+    text-autospace: normal;
     --ink-over: 0.1;
     --ink-under: 0.1;
   }
@@ -101,6 +102,12 @@
   [lang]:is(:lang(ar), :lang(fa)) {
     --ink-over: 0.03;
     --ink-under: 0.33;
+  }
+
+  pre,
+  code,
+  samp {
+    text-autospace: no-autospace;
   }
 
   button {
@@ -235,7 +242,6 @@
 
   .ui-tabular {
     font-variant-numeric: tabular-nums;
-    text-autospace: no-autospace;
   }
 
   .ui-label {
