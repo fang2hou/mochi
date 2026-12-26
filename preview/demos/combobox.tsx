@@ -250,7 +250,7 @@ function Owner() {
       <ComboboxContent
         search={t.byName}
         empty={t.none}
-        foot={
+        footer={
           <Button
             tone="plain"
             size="small"

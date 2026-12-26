@@ -2,7 +2,7 @@
 
 One line in a conversation that nobody has said: a state, an event, a date, where something new begins.
 
-Not for: the steps of an agent (`run-steps`), a failure with a way on (`error-bar`), a line between groups of a page (`separator`).
+Not for: the steps of an agent (`agent-steps`), a failure with a way on (`error-banner`), a line between groups of a page (`separator`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/marker

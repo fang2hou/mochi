@@ -278,7 +278,8 @@ const utilities: readonly (readonly [string, RegExp, string])[] = [
 const styleColour =
   /\b(?:color|background(?:Color|Image)?|border(?:Top|Right|Bottom|Left)?(?:Color)?|boxShadow|outline(?:Color)?|fill|stroke)\s*:\s*(["'`])([^"'`\n]*)\1/g;
 
-const separatorAdvice = "Facts or Tallies, a badge, a column or space";
+const separatorAdvice =
+  "InlineMeta or InlineCounts, a badge, a column or space";
 
 function reviewCode(code: string, report: Report): void {
   for (const match of code.matchAll(styleColour))

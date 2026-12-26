@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { ChangingText } from "../../registry/ui/changing-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { fieldTriggerClass } from "../../registry/ui/field-box";
 import { Icon } from "../../registry/ui/icon";
 import { optionClass, OptionRow } from "../../registry/ui/option-list";
@@ -21,7 +21,7 @@ export default function SelectScene() {
     <Scene name="select" beat={beat} ground="desk">
       <div className="pv-rooms">
         <div className={fieldTriggerClass("large")} data-popup-open>
-          <ChangingText
+          <TextMorph
             className="ui-field-trigger__value"
             text={rooms[chosen] ?? ""}
           />

@@ -2,7 +2,7 @@
 
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import type { ComponentProps, ReactNode } from "react";
-import { Facts, type FactsProps } from "./facts";
+import { InlineMeta, type InlineMetaProps } from "./metadata";
 import { viewportMargin } from "./floating-placement";
 import {
   type PortalContainer,
@@ -92,18 +92,18 @@ export function PreviewCardContent({
   );
 }
 
-export interface PreviewCardHeadProps extends ComponentProps<"div"> {
+export interface PreviewCardHeaderProps extends ComponentProps<"div"> {
   // What kind of thing it is, at a glance: an `Avatar`, of the person or around an icon and named after the kind.
   readonly mark?: ReactNode;
 }
 
 // The title with its quiet line, beside the mark.
-export function PreviewCardHead({
+export function PreviewCardHeader({
   mark,
   className,
   children,
   ...rest
-}: PreviewCardHeadProps) {
+}: PreviewCardHeaderProps) {
   return (
     <div {...rest} className={classes("ui-preview-card__head", className)}>
       {mark}
@@ -117,13 +117,13 @@ export function PreviewCardTitle(props: PartProps<"div">) {
 }
 
 // The one or two facts one looks for first, all in one weight.
-export function PreviewCardDetail({
+export function PreviewCardMeta({
   className,
   ...rest
-}: Omit<FactsProps, "even">) {
+}: Omit<InlineMetaProps, "even">) {
   return (
-    <Facts
-      even
+    <InlineMeta
+      uniform
       className={classes("ui-preview-card__detail", className)}
       {...rest}
     />

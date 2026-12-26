@@ -1,4 +1,4 @@
-/* A vessel rather than a line: `progress-bar` next to it is the line. */
+/* A vessel rather than a line: `progress` next to it is the line. */
 .pv-scene--meter .ui-meter {
   gap: 14px 10px;
   width: calc(100% - 48px);

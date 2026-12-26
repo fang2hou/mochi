@@ -267,7 +267,7 @@ export interface ComboboxContentProps extends Styled<
   // Said when nothing matches.
   readonly empty?: ReactNode;
   // Stays under the options, for a button that creates what was not found.
-  readonly foot?: ReactNode;
+  readonly footer?: ReactNode;
   readonly container?: PortalContainer;
 }
 
@@ -277,7 +277,7 @@ export function ComboboxContent({
   sideOffset = 6,
   search,
   empty,
-  foot,
+  footer,
   container,
   className,
   children,
@@ -317,7 +317,9 @@ export function ComboboxContent({
               {children}
             </BaseCombobox.List>
           </OptionScroll>
-          {foot !== undefined && <div className="ui-combobox-foot">{foot}</div>}
+          {footer !== undefined && (
+            <div className="ui-combobox-footer">{footer}</div>
+          )}
         </BaseCombobox.Popup>
       </BaseCombobox.Positioner>
     </BaseCombobox.Portal>

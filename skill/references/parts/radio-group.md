@@ -14,17 +14,21 @@ Files: `radio-group.tsx`, `radio-group.css`. Comes with: `part`, `press`. npm: `
 
 - `RadioGroup`: `className?: string`; plus the props of Base UI `RadioGroup`
 - `Radio`: `label?: string`, `className?: string`; plus the props of Base UI `Radio.Root`
-  - `label`: Its name where no visible text stands beside it in a `Choice`.
+  - `label`: Its name where no visible text stands beside it in a `FormControlLabel`.
 
 ## Sample
 
 ```tsx
-import { Choice } from "./choice";
+import { FormControlLabel } from "./form-control-label";
 import { Radio, RadioGroup } from "./radio-group";
 
 <RadioGroup defaultValue="all" aria-label="Which notifications">
-  <Choice control={<Radio value="all" />}>Every update</Choice>
-  <Choice control={<Radio value="mention" />}>Only those for me</Choice>
-  <Choice control={<Radio value="none" />}>None</Choice>
+  <FormControlLabel control={<Radio value="all" />}>
+    Every update
+  </FormControlLabel>
+  <FormControlLabel control={<Radio value="mention" />}>
+    Only those for me
+  </FormControlLabel>
+  <FormControlLabel control={<Radio value="none" />}>None</FormControlLabel>
 </RadioGroup>;
 ```

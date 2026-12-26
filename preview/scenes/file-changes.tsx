@@ -1,5 +1,5 @@
 import { FilePen, FilePlus } from "lucide-react";
-import { ChangingText } from "../../registry/ui/changing-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { Icon } from "../../registry/ui/icon";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
@@ -31,7 +31,7 @@ export default function FileChangesScene() {
           <strong>{t.added}</strong>
           <span className="ui-file-changes__lines ui-tabular">
             <span data-lines="added">
-              <ChangingText text={["+38", "+9", "+21", "+38"][beat] ?? ""} />
+              <TextMorph text={["+38", "+9", "+21", "+38"][beat] ?? ""} />
             </span>
           </span>
         </div>

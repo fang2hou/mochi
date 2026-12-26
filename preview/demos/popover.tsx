@@ -51,7 +51,7 @@ const texts = defineTexts({
     none: "通知はありません",
     noneText: "会議が終わると、ここに議事録が届きます。",
     grows: "開いた後の高さ変化",
-    growsNote: "holdSide を指定すると、内容が増えても反対側へ反転しません。",
+    growsNote: "lockSide を指定すると、内容が増えても反対側へ反転しません。",
     addGuests: "参加者を追加",
     guests: "参加者",
     oneMore: "もう1人追加",
@@ -284,7 +284,7 @@ function Growing() {
       >
         {t.addGuests}
       </PopoverTrigger>
-      <PopoverContent padded holdSide align="start">
+      <PopoverContent padded lockSide align="start">
         <PopoverTitle>{t.guests}</PopoverTitle>
         <ul
           style={{

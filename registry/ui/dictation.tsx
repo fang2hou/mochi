@@ -4,14 +4,14 @@ import { Check, Mic, RotateCw, X } from "lucide-react";
 import { type ComponentProps, useEffect, useRef } from "react";
 import { useAnnouncement } from "./announcement";
 import { Button, IconButton } from "./button";
-import { ChangingText } from "./changing-text";
+import { TextMorph } from "./text-morph";
 import { ElapsedTime } from "./elapsed-time";
-import { Exchange } from "./exchange";
+import { ContentTransition } from "./content-transition";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
 import { useTakeover } from "./use-takeover";
-import { VoiceLevel } from "./voice-level";
+import { AudioVisualizer } from "./audio-visualizer";
 import type { Loudness } from "./voice-motion";
 import "./dictation.css";
 
@@ -64,7 +64,7 @@ export interface DictationProps extends Omit<
   readonly onCancel: () => void;
   readonly onRetry: () => void;
   // Words have come, so that they can be kept although it broke off.
-  readonly heard?: boolean;
+  readonly hasText?: boolean;
   readonly label?: string;
   readonly cancelLabel?: string;
   readonly acceptLabel?: string;
@@ -83,7 +83,7 @@ export function Dictation({
   onAccept,
   onCancel,
   onRetry,
-  heard = false,
+  hasText = false,
   label,
   cancelLabel,
   acceptLabel,
@@ -178,7 +178,7 @@ export function Dictation({
   }, [phase]);
 
   const isOn = phase === "asking" || phase === "listening";
-  const canAccept = phase === "listening" || heard;
+  const canAccept = phase === "listening" || hasText;
   const accept = (
     <IconButton
       label={text.accept}
@@ -224,11 +224,15 @@ export function Dictation({
       >
         <Icon icon={X} />
       </IconButton>
-      <Exchange value={isOn} glides={false} className="ui-dictation__middle">
+      <ContentTransition
+        value={isOn}
+        animateHeight={false}
+        className="ui-dictation__middle"
+      >
         {isOn ? (
           <div className="ui-dictation__run ui-chrome">
             <span className="ui-dictation__voice">
-              <VoiceLevel level={phase === "listening" ? level : 0} />
+              <AudioVisualizer level={phase === "listening" ? level : 0} />
               <span className="ui-dictation__asking">{text.asking}</span>
             </span>
             <span className="ui-dictation__time">
@@ -238,7 +242,7 @@ export function Dictation({
           </div>
         ) : (
           <div className="ui-dictation__run">
-            <ChangingText className="ui-dictation__end" text={text[phase]} />
+            <TextMorph className="ui-dictation__end" text={text[phase]} />
             <Button
               tone="quiet"
               size="small"
@@ -247,10 +251,10 @@ export function Dictation({
             >
               {text.retry}
             </Button>
-            {heard && accept}
+            {hasText && accept}
           </div>
         )}
-      </Exchange>
+      </ContentTransition>
       {region}
     </div>
   );

@@ -1,13 +1,13 @@
 import { Calendar, FileText } from "lucide-react";
 import type { ReactNode } from "react";
 import { Avatar } from "../../registry/ui/avatar";
-import { FactList } from "../../registry/ui/facts";
+import { DescriptionList } from "../../registry/ui/metadata";
 import { Icon } from "../../registry/ui/icon";
 import {
   PreviewCard,
   PreviewCardContent,
-  PreviewCardDetail,
-  PreviewCardHead,
+  PreviewCardMeta,
+  PreviewCardHeader,
   PreviewCardText,
   PreviewCardTitle,
   PreviewCardTrigger,
@@ -196,12 +196,12 @@ function Basic() {
         {t.personLink}
       </PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead mark={<Avatar name={t.person} />}>
+        <PreviewCardHeader mark={<Avatar name={t.person} />}>
           <PreviewCardTitle>{t.person}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.planningDept, t.manager]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.planningDept, t.manager]} />
+        </PreviewCardHeader>
         <PreviewCardText>{t.personNote}</PreviewCardText>
-        <FactList
+        <DescriptionList
           items={[
             [t.latest, t.latestAt],
             [t.tasks, t.threeTasks],
@@ -226,12 +226,12 @@ function Linked({ to, mark, title, detail, text, facts }: LinkedProps) {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{to}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead mark={mark}>
+        <PreviewCardHeader mark={mark}>
           <PreviewCardTitle>{title}</PreviewCardTitle>
-          <PreviewCardDetail items={detail} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={detail} />
+        </PreviewCardHeader>
         <PreviewCardText>{text}</PreviewCardText>
-        <FactList items={facts} />
+        <DescriptionList items={facts} />
       </PreviewCardContent>
     </PreviewCard>
   );
@@ -296,7 +296,7 @@ function Above() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.weekly}</PreviewCardTrigger>
       <PreviewCardContent side="top" align="center">
-        <PreviewCardHead
+        <PreviewCardHeader
           mark={
             <Avatar name={t.meeting}>
               <Icon icon={Calendar} size={20} />
@@ -304,10 +304,10 @@ function Above() {
           }
         >
           <PreviewCardTitle>{t.weekly}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.weeklyDay, t.weeklyTime]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.weeklyDay, t.weeklyTime]} />
+        </PreviewCardHeader>
         <PreviewCardText>{t.weeklyNote}</PreviewCardText>
-        <FactList
+        <DescriptionList
           items={[
             [t.guests, t.six],
             [t.nextOne, t.nextAt],
@@ -326,12 +326,12 @@ function Beside() {
         {t.personLink}
       </PreviewCardTrigger>
       <PreviewCardContent side="right">
-        <PreviewCardHead mark={<Avatar name={t.person} />}>
+        <PreviewCardHeader mark={<Avatar name={t.person} />}>
           <PreviewCardTitle>{t.person}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.planningDept, t.manager]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.planningDept, t.manager]} />
+        </PreviewCardHeader>
         <PreviewCardText>{t.personNote}</PreviewCardText>
-        <FactList
+        <DescriptionList
           items={[
             [t.latest, t.latestAt],
             [t.tasks, t.threeTasks],
@@ -348,7 +348,7 @@ function LongTitle() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.minutes}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead
+        <PreviewCardHeader
           mark={
             <Avatar name={t.document}>
               <Icon icon={FileText} size={20} />
@@ -356,10 +356,10 @@ function LongTitle() {
           }
         >
           <PreviewCardTitle>{t.minutesTitle}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.memoAt]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.memoAt]} />
+        </PreviewCardHeader>
         <PreviewCardText>{t.memoNote}</PreviewCardText>
-        <FactList
+        <DescriptionList
           items={[
             [t.author, t.person],
             [t.comments, t.twoOpen],
@@ -376,7 +376,7 @@ function WithoutText() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.memo}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead
+        <PreviewCardHeader
           mark={
             <Avatar name={t.document}>
               <Icon icon={FileText} size={20} />
@@ -384,9 +384,9 @@ function WithoutText() {
           }
         >
           <PreviewCardTitle>{t.memo}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.memoAt]} />
-        </PreviewCardHead>
-        <FactList
+          <PreviewCardMeta items={[t.memoAt]} />
+        </PreviewCardHeader>
+        <DescriptionList
           items={[
             [t.author, t.person],
             [t.comments, t.twoOpen],
@@ -405,10 +405,10 @@ function NameOnly() {
         {t.colleague}
       </PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead mark={<Avatar name={t.colleague} />}>
+        <PreviewCardHeader mark={<Avatar name={t.colleague} />}>
           <PreviewCardTitle>{t.colleague}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.support]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.support]} />
+        </PreviewCardHeader>
       </PreviewCardContent>
     </PreviewCard>
   );
@@ -420,7 +420,7 @@ function TitleOnly() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.memo}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead
+        <PreviewCardHeader
           mark={
             <Avatar name={t.document}>
               <Icon icon={FileText} size={20} />
@@ -428,7 +428,7 @@ function TitleOnly() {
           }
         >
           <PreviewCardTitle>{t.memo}</PreviewCardTitle>
-        </PreviewCardHead>
+        </PreviewCardHeader>
       </PreviewCardContent>
     </PreviewCard>
   );
@@ -440,9 +440,9 @@ function WithoutMark() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.term}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead>
+        <PreviewCardHeader>
           <PreviewCardTitle>{t.term}</PreviewCardTitle>
-        </PreviewCardHead>
+        </PreviewCardHeader>
         <PreviewCardText>{t.termNote}</PreviewCardText>
       </PreviewCardContent>
     </PreviewCard>

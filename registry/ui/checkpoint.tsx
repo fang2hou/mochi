@@ -3,7 +3,7 @@
 import { Bookmark } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Button } from "./button";
-import { Facts } from "./facts";
+import { InlineMeta } from "./metadata";
 import { Marker } from "./marker";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
@@ -61,7 +61,7 @@ export function Checkpoint({
         )
       }
     >
-      <Facts items={at === undefined ? [name] : [name, at]} />
+      <InlineMeta items={at === undefined ? [name] : [name, at]} />
     </Marker>
   );
 }

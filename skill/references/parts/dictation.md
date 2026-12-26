@@ -8,16 +8,16 @@ Not for: talking with the agent (`voice-conversation`), recording sound; it asks
 npx shadcn@latest add fang2hou/mochi/dictation
 ```
 
-Files: `dictation.tsx`, `dictation.css`. Comes with: `announcement`, `button`, `changing-text`, `elapsed-time`, `exchange`, `icon`, `part`, `ui-text`, `use-takeover`, `voice-level`, `voice-motion`. npm: `lucide-react@^1.91.0`.
+Files: `dictation.tsx`, `dictation.css`. Comes with: `announcement`, `audio-visualizer`, `button`, `content-transition`, `elapsed-time`, `icon`, `part`, `text-morph`, `ui-text`, `use-takeover`, `voice-motion`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
 - `DictationButton`: `label?: string`; plus the props of Base UI `IconButton`
-- `Dictation`: `phase: DictationPhase`, `level?: Loudness`, `since?: number`, `onAccept: () => void`, `onCancel: () => void`, `onRetry: () => void`, `heard?: boolean`, `label?: string`, `cancelLabel?: string`, `acceptLabel?: string`, `retryLabel?: string`, `askingText?: string`, `refusedText?: string`, `silentText?: string`, `brokenText?: string`; plus the props of `<div>`
+- `Dictation`: `phase: DictationPhase`, `level?: Loudness`, `since?: number`, `onAccept: () => void`, `onCancel: () => void`, `onRetry: () => void`, `hasText?: boolean`, `label?: string`, `cancelLabel?: string`, `acceptLabel?: string`, `retryLabel?: string`, `askingText?: string`, `refusedText?: string`, `silentText?: string`, `brokenText?: string`; plus the props of `<div>`
   - `since`: When it began to listen; the clock runs from here.
   - `onAccept`: Keeps the words, to be changed and sent.
   - `onCancel`: Leaves the text as it was before. Escape does the same.
-  - `heard`: Words have come, so that they can be kept although it broke off.
+  - `hasText`: Words have come, so that they can be kept although it broke off.
 
 ## Types
 

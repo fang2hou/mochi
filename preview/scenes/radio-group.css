@@ -7,11 +7,11 @@
   zoom: 1.05;
 }
 
-.pv-scene--radio-group .ui-choice {
+.pv-scene--radio-group .ui-form-control-label {
   overflow: hidden;
 }
 
-.pv-scene--radio-group .ui-choice__label {
+.pv-scene--radio-group .ui-form-control-label__label {
   color: var(--color-text-strong);
   font-weight: 700;
 }
@@ -23,7 +23,7 @@
     zoom: 1;
   }
 
-  .pv-scene--radio-group .ui-choice__description {
+  .pv-scene--radio-group .ui-form-control-label__description {
     display: none;
   }
 }

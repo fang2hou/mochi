@@ -1,0 +1,47 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-agent-steps {
+    position: relative;
+    min-width: 0;
+  }
+
+  /* The steps stand under their heading, icon under icon. */
+  .ui-agent-steps
+    > .ui-activity-row
+    > .ui-collapsible
+    > .ui-activity-row__detail
+    > .ui-collapsible__content {
+    padding-inline: 0;
+    padding-bottom: var(--space-2);
+  }
+
+  .ui-agent-steps__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-agent-steps__step {
+    position: relative;
+    animation: ui-activity-row-in var(--duration-screen) var(--ease);
+  }
+
+  /* The line from one icon to the next. */
+  .ui-agent-steps__step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 26px;
+    bottom: -6px;
+    left: 15px;
+    border-inline-start: 1px solid var(--color-border-strong);
+    pointer-events: none;
+  }
+
+  /* It runs past an opened detail as well, which then draws none of its own. */
+  .ui-agent-steps__step:not(:last-child) > .ui-activity-row {
+    --detail-line: 0px;
+  }
+}

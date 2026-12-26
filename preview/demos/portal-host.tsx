@@ -33,7 +33,7 @@ import {
   PopoverTrigger,
 } from "../../registry/ui/popover";
 import { PortalHost } from "../../registry/ui/portal-host";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Surface } from "../../registry/ui/surface";
 import { Tooltip } from "../../registry/ui/tooltip";
 import {
@@ -257,7 +257,7 @@ function PictureInPictureWindow() {
         disabled={api === undefined}
         onClick={() => (small ? small.close() : void open())}
       >
-        <StableText
+        <StableWidthText
           current={small ? t.closePip : t.openPip}
           variants={[t.openPip, t.closePip]}
           align="center"

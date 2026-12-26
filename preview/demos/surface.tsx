@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Avatar, AvatarGroup } from "../../registry/ui/avatar";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
-import { CheckBox } from "../../registry/ui/check-box";
-import { Choice } from "../../registry/ui/choice";
+import { Checkbox } from "../../registry/ui/checkbox";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import {
@@ -291,10 +291,12 @@ function Invitation() {
       />
       <Input aria-label={t.note} placeholder={t.note} />
       <Slider label={t.rice} defaultValue={6} max={10} />
-      <Choice control={<CheckBox defaultChecked />}>{t.bring}</Choice>
-      <Choice control={<Switch defaultChecked />} controlAtEnd>
+      <FormControlLabel control={<Checkbox defaultChecked />}>
+        {t.bring}
+      </FormControlLabel>
+      <FormControlLabel control={<Switch defaultChecked />} controlAtEnd>
         {t.remind}
-      </Choice>
+      </FormControlLabel>
       <div style={row}>
         <Toggle
           tone="outline"

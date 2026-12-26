@@ -2,7 +2,7 @@
 
 The place of a list with nothing in it, and the first step.
 
-Not for: loading (`skeleton`), a failure (`error-bar`).
+Not for: loading (`skeleton`), a failure (`error-banner`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/empty-state

@@ -12,12 +12,12 @@ Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-scroll`
 
 ## Components
 
-- `ChatThread`: `children?: ReactNode`, `foot?: ReactNode`, `openAt?: ChatThreadStart`, `follows?: boolean`, `writing?: boolean`, `onLoadEarlier?: () => void`, `loadingEarlier?: boolean`, `actionsRef?: Ref<ChatThreadActions>`, `label?: string`, `latestLabel?: string`, `earlierLabel?: string`; plus the props of `<div>`
+- `ChatThread`: `children?: ReactNode`, `footer?: ReactNode`, `openAt?: ChatThreadStart`, `autoScroll?: boolean`, `streaming?: boolean`, `onLoadEarlier?: () => void`, `loadingEarlier?: boolean`, `actionsRef?: Ref<ChatThreadActions>`, `label?: string`, `latestLabel?: string`, `earlierLabel?: string`; plus the props of `<div>`
   - `children`: One `ChatThreadItem` for each message or marker, as direct children.
-  - `foot`: Below the scrolling part and as wide as its column: suggestions, a `Composer`.
+  - `footer`: Below the scrolling part and as wide as its column: suggestions, a `Composer`.
   - `openAt`: Where a saved conversation opens.
-  - `follows`: Goes along with the text while the reader is at its end.
-  - `writing`: An answer is on its way; the button back to it says so.
+  - `autoScroll`: Goes along with the text while the reader is at its end.
+  - `streaming`: An answer is on its way; the button back to it says so.
   - `onLoadEarlier`: There are earlier messages: asked for shortly before the reader gets to the first one, and by a button.
 - `ChatThreadItem`: `message: string`, `startsTurn?: boolean`; plus the props of `<div>` and `render`
   - `message`: The name of the message, for `toMessage`; it stays the same while an answer is written.
@@ -26,7 +26,7 @@ Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-scroll`
 ## Types
 
 - `ChatThreadStart`: `"last-turn" | "end" | "start"`
-- `ChatThreadActions`: `{ toEnd: () => void; toMessage: (id: string) => boolean; stay: () => void }`
+- `ChatThreadActions`: `{ scrollToEnd: () => void; scrollToMessage: (id: string) => boolean; keepPosition: () => void }`
 
 ## Sample
 

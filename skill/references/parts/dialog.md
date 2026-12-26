@@ -15,9 +15,9 @@ Files: `dialog.tsx`, `dialog.css`. Comes with: `button`, `icon`, `part`, `portal
 - `Dialog`: `locked?: boolean`; plus the props of Base UI `Dialog.Root`
   - `locked`: Neither Escape, a press outside nor a close button closes it; only `open` does.
 - `DialogTrigger`: plus the props of Base UI `Dialog.Trigger`
-- `DialogContent`: `className?: string`, `size?: DialogSize`, `steady?: boolean`, `container?: PortalContainer`, `keepMounted?: boolean`, `backdropClassName?: string`; plus the props of Base UI `Dialog.Popup`
+- `DialogContent`: `className?: string`, `size?: DialogSize`, `fixedHeight?: boolean`, `container?: PortalContainer`, `keepMounted?: boolean`, `backdropClassName?: string`; plus the props of Base UI `Dialog.Popup`
   - `size`: `small` for a short question, `large` for a form in groups, `wide` for two columns, `full` for work that needs the window. On a phone the last three take the whole screen.
-  - `steady`: Keeps one height whatever it holds, for tabs, steps or a preview that changes. `full` always does.
+  - `fixedHeight`: Keeps one height whatever it holds, for tabs, steps or a preview that changes. `full` always does.
 - `DialogHeader`: `className?: string`; plus the props of `<header>`
 - `DialogIcon`: `className?: string`, `tone?: "accent" | "ai" | "danger" | "warning"`; plus the props of `<span>`
 - `DialogTitle`: `className?: string`, `size?: "regular" | "large"`; plus the props of Base UI `Dialog.Title`

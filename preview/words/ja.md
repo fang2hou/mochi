@@ -30,9 +30,9 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `input` / input box in prose           | テキストフィールド / 入力欄                | テキスト入力                                         |
 | `textarea`                             | テキストエリア                             | 複数行テキスト                                       |
 | `field`                                | フォームフィールド                         | フォーム項目                                         |
-| `inline-field`                         | インライン編集                             | その場で編集                                         |
+| `inline-edit`                          | インライン編集                             | その場で編集                                         |
 | `search-field` / `number-field`        | 検索フィールド / 数値フィールド            | 検索欄、数値入力                                     |
-| `select` / `select-menu`               | セレクト / セレクトメニュー                | 選択枠、表形式のセレクト                             |
+| `select` / `simple-select`             | セレクト / シンプルセレクト                | 選択枠、表形式のセレクト                             |
 | `combobox`                             | コンボボックス                             | 組み合わせ入力                                       |
 | `radio-group`                          | ラジオグループ                             | ラジオボタン（グループ全体のコンポーネント名として） |
 | `segmented-control`                    | セグメントコントロール                     | セグメント切り替え、切り替え                         |
@@ -41,38 +41,38 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `popover` / `tooltip`                  | ポップオーバー / ツールチップ              | 吹き出し、ヒント                                     |
 | `toast` / `drawer`                     | トースト / ドロワー                        | 通知ポップアップ、引き出し                           |
 | `portal-host`                          | ポータルホスト                             | 別ウィンドウ                                         |
-| `stable-text`                          | 幅を保つテキスト                           | 固定幅テキスト（等幅フォントと読まれる）             |
-| `progress-bar` / `meter`               | プログレスバー / メーター                  | 進捗バー                                             |
+| `stable-width-text`                    | 幅を保つテキスト                           | 固定幅テキスト（等幅フォントと読まれる）             |
+| `progress` / `meter`                   | プログレスバー / メーター                  | 進捗バー                                             |
 | `spinner`                              | スピナー                                   | 回る印、回転マーク                                   |
 | `skeleton` / `skeleton-shape`          | スケルトン / スケルトンシェイプ            | 骨組み、読み込み中の形                               |
 | `kbd`                                  | キー表記                                   | キーボードの鍵                                       |
 | `separator`                            | セパレーター                               | 区切り棒                                             |
 | `feedback`                             | フィードバック                             | 操作の応答                                           |
-| `facts`                                | メタデータ                                 | 並ぶ情報                                             |
+| `metadata`                             | メタデータ                                 | 並ぶ情報                                             |
 | `scroll-area`                          | スクロールエリア                           | スクロール領域                                       |
 | `button-pair`                          | ボタンペア                                 | ボタンのペア                                         |
 | `collapsible` / `accordion`            | コラプシブル / アコーディオン              | 折りたたみ（コンポーネント名として）                 |
 | `notice`                               | インライン通知                             | お知らせ（コンポーネント名として）                   |
 | `stat-tile`                            | 統計タイル                                 | 数値タイル                                           |
 | `empty-state`                          | エンプティステート                         | 空の状態                                             |
-| `resizable` / `pane`                   | リサイズパネル / ペイン                    | 可変枠                                               |
+| `resizable`                            | リサイズパネル                             | 可変枠                                               |
 | `date-picker` / `time-range-picker`    | 日付ピッカー / 時間帯ピッカー              | 日付の選択、時間帯の選択                             |
 | `presence`                             | プレゼンス                                 | 表示と退場                                           |
-| `steady-corners`                       | 角丸の維持                                 | 変わらない角丸                                       |
+| `use-scale-correction`                 | スケール補正                               | 角丸の維持、変わらない角丸                           |
 | `caret`                                | キャレット                                 | 文字カーソル                                         |
-| `exchange`                             | コンテンツ切り替え                         | 内容の入れ替え                                       |
-| `changing-text`                        | テキスト遷移                               | 変わる文字                                           |
-| `lazy-code`                            | 遅延読み込み                               | あとから読み込むコード                               |
+| `content-transition`                   | コンテンツトランジション                   | コンテンツ切り替え、内容の入れ替え                   |
+| `text-morph`                           | テキストモーフィング                       | テキスト遷移、変わる文字                             |
+| `lazy-module`                          | 遅延読み込み                               | あとから読み込むコード                               |
 | `shimmer-text` / shimmer               | シマーテキスト / シマー                    | 光る文字、光が通る                                   |
-| `selection-thumb`                      | 選択インジケーター                         | 選択の背景                                           |
-| `following-plate`                      | 追従ハイライト                             | 追いかける背景                                       |
+| `selection-indicator`                  | 選択インジケーター                         | 選択の背景                                           |
+| `list-highlight`                       | リストハイライト                           | 追従ハイライト、追いかける背景                       |
 | `chat-thread`                          | チャットスレッド                           | 会話のスレッド                                       |
 | `composer`                             | コンポーザー                               | メッセージの入力                                     |
 | `model-picker`                         | モデルピッカー                             | モデルの選択                                         |
 | `context-meter`                        | コンテキストメーター                       | 会話の残り容量                                       |
-| `run-steps`                            | 実行ステップ                               | 作業の手順                                           |
+| `agent-steps`                          | エージェントステップ                       | 実行ステップ、作業の手順                             |
 | `reasoning`                            | 思考過程                                   | 考えの過程                                           |
-| `tool-call` / `terminal-run`           | ツール呼び出し / コマンド実行              | ツールの利用、コマンドの実行                         |
+| `tool-call` / `terminal`               | ツール呼び出し / ターミナル                | ツールの利用、コマンドの実行                         |
 | `plan` / `approval`                    | 実行計画 / 実行承認                        | 進め方、実行の許可                                   |
 | `questionnaire`                        | 質問フォーム                               | 確認の質問                                           |
 | `file-changes`                         | ファイル変更                               | 変更したファイル                                     |
@@ -81,9 +81,12 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `suggestion` / `marker`                | プロンプト候補 / マーカー                  | 質問の候補、会話の区切り                             |
 | `dictation` / `read-aloud`             | 音声入力 / 読み上げ                        | 口述入力                                             |
 | `voice-conversation`                   | 音声会話                                   | 音声での会話                                         |
-| `voice-level` / `voice-face`           | 音声レベル / 音声アバター                  | 声の大きさ、声の顔                                   |
+| `audio-visualizer` / `voice-avatar`    | オーディオビジュアライザー / 音声アバター  | 声の大きさ、声の顔                                   |
 | `message-queue` / `message-editor`     | メッセージキュー / メッセージ編集          | 送信待ち、メッセージの編集                           |
 | `agent-icons`                          | エージェントアイコン                       | エージェントのアイコン                               |
 | states: disabled / read-only / loading | 無効 / 読み取り専用 / 読み込み中           | 使用不可、閲覧のみ（prop 状態名として）              |
 | interaction: hover / focus             | ホバー / フォーカス                        | ポインターを重ねる、焦点を当てる                     |
 | action: expand / collapse / dismiss    | 展開・折りたたむ / 閉じる                  | 開き広げる、たたむ、消す                             |
+| `error-banner` / `error-boundary`      | エラーバナー / エラーバウンダリ            | エラーバー、ペイン                                   |
+| `action-bar` / `anchored-popover`      | アクションバー / アンカーポップオーバー    | フローティングバー、フローティングパネル             |
+| `date-label` / `citation`              | 日付ラベル / 出典                          | 引用元                                               |

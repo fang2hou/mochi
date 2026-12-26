@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Calendar } from "../../registry/ui/calendar";
 import { dayOf, isoOf, parseIso, today } from "../../registry/ui/calendar-days";
 import { DatePicker } from "../../registry/ui/date-picker";
-import { DayLabel } from "../../registry/ui/day-label";
+import { DateLabel } from "../../registry/ui/date-label";
 import { Field, FieldLabel } from "../../registry/ui/field";
 import {
   Select,
@@ -156,7 +156,7 @@ function OtherLocales() {
             value={date}
             onChange={setDate}
           />
-          <DayLabel
+          <DateLabel
             locale={locale}
             at={new Date(day.year, day.month, day.day).getTime()}
             year

@@ -191,7 +191,7 @@ function Commenting() {
         value={text}
         onValueChange={setText}
         onSubmit={send}
-        foot={
+        footer={
           <>
             <span className="ui-tabular">{t.left(200 - text.length)}</span>
             <Button

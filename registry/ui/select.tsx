@@ -122,7 +122,7 @@ export function SelectContent({
       >
         <BaseSelect.Popup className={optionPopupClass(className)} {...rest}>
           <OptionScroll
-            head={
+            header={
               columns === undefined ? undefined : <OptionColumns {...columns} />
             }
           >

@@ -10,11 +10,16 @@
       "description": "Every component, hook and helper, with the theme.",
       "registryDependencies": [
         "fang2hou/mochi/accordion",
+        "fang2hou/mochi/action-bar",
+        "fang2hou/mochi/activity-row",
         "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/agent-steps",
         "fang2hou/mochi/alert-dialog",
+        "fang2hou/mochi/anchored-popover",
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/approval",
         "fang2hou/mochi/attachment",
+        "fang2hou/mochi/audio-visualizer",
         "fang2hou/mochi/avatar",
         "fang2hou/mochi/avatar-initials",
         "fang2hou/mochi/badge",
@@ -25,61 +30,59 @@
         "fang2hou/mochi/calendar-days",
         "fang2hou/mochi/card",
         "fang2hou/mochi/caret",
-        "fang2hou/mochi/changing-text",
         "fang2hou/mochi/chat-follow",
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/chat-thread",
-        "fang2hou/mochi/check-box",
+        "fang2hou/mochi/checkbox",
         "fang2hou/mochi/checkpoint",
         "fang2hou/mochi/chip",
-        "fang2hou/mochi/choice",
+        "fang2hou/mochi/citation",
         "fang2hou/mochi/code-block",
         "fang2hou/mochi/collapsible",
-        "fang2hou/mochi/column-room",
+        "fang2hou/mochi/column-layout",
         "fang2hou/mochi/combobox",
         "fang2hou/mochi/composer",
         "fang2hou/mochi/composer-keys",
-        "fang2hou/mochi/confirm-glow",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/content-transition-layers",
         "fang2hou/mochi/context-menu",
         "fang2hou/mochi/context-meter",
         "fang2hou/mochi/context-use",
         "fang2hou/mochi/copy-button",
-        "fang2hou/mochi/crossing",
+        "fang2hou/mochi/crossfade",
+        "fang2hou/mochi/date-label",
         "fang2hou/mochi/date-picker",
-        "fang2hou/mochi/day-label",
         "fang2hou/mochi/dialog",
         "fang2hou/mochi/dictation",
         "fang2hou/mochi/drawer",
+        "fang2hou/mochi/elapsed-minutes",
         "fang2hou/mochi/elapsed-time",
         "fang2hou/mochi/empty-state",
-        "fang2hou/mochi/error-bar",
+        "fang2hou/mochi/error-banner",
+        "fang2hou/mochi/error-boundary",
         "fang2hou/mochi/error-reports",
-        "fang2hou/mochi/exchange",
-        "fang2hou/mochi/exchange-layers",
-        "fang2hou/mochi/facts",
         "fang2hou/mochi/feedback",
         "fang2hou/mochi/field",
         "fang2hou/mochi/field-box",
         "fang2hou/mochi/file-changes",
         "fang2hou/mochi/file-name",
         "fang2hou/mochi/file-tree",
-        "fang2hou/mochi/floating-bar",
-        "fang2hou/mochi/floating-panel",
         "fang2hou/mochi/floating-placement",
-        "fang2hou/mochi/following-plate",
+        "fang2hou/mochi/form-control-label",
         "fang2hou/mochi/glide",
+        "fang2hou/mochi/glow-bounds",
         "fang2hou/mochi/ground-arrival",
-        "fang2hou/mochi/header-room",
+        "fang2hou/mochi/header-layout",
         "fang2hou/mochi/icon",
-        "fang2hou/mochi/inline-field",
+        "fang2hou/mochi/inline-edit",
         "fang2hou/mochi/input",
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/kbd",
-        "fang2hou/mochi/lazy-code",
-        "fang2hou/mochi/letter-passage",
-        "fang2hou/mochi/light-room",
+        "fang2hou/mochi/lazy-module",
+        "fang2hou/mochi/letter-transition",
         "fang2hou/mochi/line-hand",
         "fang2hou/mochi/list",
+        "fang2hou/mochi/list-highlight",
         "fang2hou/mochi/locale",
         "fang2hou/mochi/marked-text",
         "fang2hou/mochi/marker",
@@ -87,15 +90,14 @@
         "fang2hou/mochi/message",
         "fang2hou/mochi/message-editor",
         "fang2hou/mochi/message-queue",
+        "fang2hou/mochi/metadata",
         "fang2hou/mochi/meter",
-        "fang2hou/mochi/minutes-since",
         "fang2hou/mochi/model-picker",
         "fang2hou/mochi/notice",
         "fang2hou/mochi/number-field",
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/page",
         "fang2hou/mochi/page-header",
-        "fang2hou/mochi/pane",
         "fang2hou/mochi/panel-group",
         "fang2hou/mochi/panel-line",
         "fang2hou/mochi/panel-sizes",
@@ -107,7 +109,7 @@
         "fang2hou/mochi/presence",
         "fang2hou/mochi/press",
         "fang2hou/mochi/preview-card",
-        "fang2hou/mochi/progress-bar",
+        "fang2hou/mochi/progress",
         "fang2hou/mochi/questionnaire",
         "fang2hou/mochi/questionnaire-state",
         "fang2hou/mochi/radio-group",
@@ -116,23 +118,21 @@
         "fang2hou/mochi/remembered",
         "fang2hou/mochi/resizable",
         "fang2hou/mochi/run-in-background",
-        "fang2hou/mochi/run-line",
         "fang2hou/mochi/run-state",
-        "fang2hou/mochi/run-steps",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/search-field",
-        "fang2hou/mochi/segment-room",
+        "fang2hou/mochi/segment-layout",
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/segmented-control",
         "fang2hou/mochi/select",
-        "fang2hou/mochi/select-menu",
-        "fang2hou/mochi/selection-thumb",
+        "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/separator",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/sidebar",
-        "fang2hou/mochi/sidebar-page",
+        "fang2hou/mochi/sidebar-inset",
         "fang2hou/mochi/sidebar-peek",
+        "fang2hou/mochi/simple-select",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/skeleton-shape",
         "fang2hou/mochi/slider",
@@ -140,21 +140,19 @@
         "fang2hou/mochi/soft-ground",
         "fang2hou/mochi/soft-plates",
         "fang2hou/mochi/soft-shape",
-        "fang2hou/mochi/source",
         "fang2hou/mochi/spinner",
-        "fang2hou/mochi/spoken-text",
-        "fang2hou/mochi/stable-text",
+        "fang2hou/mochi/stable-width-text",
         "fang2hou/mochi/stat-tile",
-        "fang2hou/mochi/state-icon",
-        "fang2hou/mochi/steady-corners",
         "fang2hou/mochi/sub-agent",
+        "fang2hou/mochi/success-glow",
         "fang2hou/mochi/suggestion",
         "fang2hou/mochi/surface",
         "fang2hou/mochi/switch",
         "fang2hou/mochi/table",
         "fang2hou/mochi/tabs",
-        "fang2hou/mochi/terminal-run",
-        "fang2hou/mochi/text-change",
+        "fang2hou/mochi/terminal",
+        "fang2hou/mochi/text-diff",
+        "fang2hou/mochi/text-morph",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/thumb-icons",
@@ -165,18 +163,20 @@
         "fang2hou/mochi/together",
         "fang2hou/mochi/toggle",
         "fang2hou/mochi/toggle-group",
+        "fang2hou/mochi/toggle-icon",
         "fang2hou/mochi/tool-call",
         "fang2hou/mochi/toolbar",
         "fang2hou/mochi/tooltip",
+        "fang2hou/mochi/transcript",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-audio-level",
         "fang2hou/mochi/use-auto-height",
         "fang2hou/mochi/use-follow-end",
         "fang2hou/mochi/use-now",
-        "fang2hou/mochi/use-stream-level",
+        "fang2hou/mochi/use-scale-correction",
         "fang2hou/mochi/use-takeover",
+        "fang2hou/mochi/voice-avatar",
         "fang2hou/mochi/voice-conversation",
-        "fang2hou/mochi/voice-face",
-        "fang2hou/mochi/voice-level",
         "fang2hou/mochi/voice-look",
         "fang2hou/mochi/voice-motion"
       ]
@@ -208,6 +208,64 @@
       ]
     },
     {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "Action bar",
+      "description": "Actions on a selection, floating over the content.",
+      "categories": ["layout"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/action-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/action-bar.tsx"
+        },
+        {
+          "path": "registry/ui/action-bar.css",
+          "type": "registry:ui",
+          "target": "@ui/action-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "activity-row",
+      "type": "registry:ui",
+      "title": "activity-row",
+      "description": "The one shape of everything an agent does: icon, sentence, time and what lies behind it. agent-steps, reasoning, tool-call, terminal and sub-agent are built on it.",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/letter-transition",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/run-state",
+        "fang2hou/mochi/spinner",
+        "fang2hou/mochi/stable-width-text",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-now"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/activity-row.tsx",
+          "type": "registry:ui",
+          "target": "@ui/activity-row.tsx"
+        },
+        {
+          "path": "registry/ui/activity-row.css",
+          "type": "registry:ui",
+          "target": "@ui/activity-row.css"
+        }
+      ]
+    },
+    {
       "name": "agent-icons",
       "type": "registry:ui",
       "title": "Agent icons",
@@ -220,6 +278,34 @@
           "path": "registry/ui/agent-icons.ts",
           "type": "registry:ui",
           "target": "@ui/agent-icons.ts"
+        }
+      ]
+    },
+    {
+      "name": "agent-steps",
+      "type": "registry:ui",
+      "title": "Agent steps",
+      "description": "What an agent does and did, step by step; one line once it is finished.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/activity-row",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/run-state",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/agent-steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/agent-steps.tsx"
+        },
+        {
+          "path": "registry/ui/agent-steps.css",
+          "type": "registry:ui",
+          "target": "@ui/agent-steps.css"
         }
       ]
     },
@@ -248,6 +334,27 @@
       ]
     },
     {
+      "name": "anchored-popover",
+      "type": "registry:ui",
+      "title": "Anchored popover",
+      "description": "A popover the app opens itself, at an element or a place in a text.",
+      "categories": ["overlays"],
+      "dependencies": ["@floating-ui/dom@^1.8.1"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/popover",
+        "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/anchored-popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/anchored-popover.tsx"
+        }
+      ]
+    },
+    {
       "name": "announcement",
       "type": "registry:ui",
       "title": "announcement",
@@ -266,17 +373,17 @@
       "name": "approval",
       "type": "registry:ui",
       "title": "Approval",
-      "description": "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A field takes what should be done instead (withoutWords leaves it out).",
+      "description": "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A field takes what should be done instead (hideReply leaves it out).",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/button",
         "fang2hou/mochi/composer-keys",
-        "fang2hou/mochi/exchange",
-        "fang2hou/mochi/facts",
+        "fang2hou/mochi/content-transition",
         "fang2hou/mochi/feedback",
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/metadata",
         "fang2hou/mochi/part",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
@@ -308,7 +415,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/progress-bar",
+        "fang2hou/mochi/progress",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -322,6 +429,32 @@
           "path": "registry/ui/attachment.css",
           "type": "registry:ui",
           "target": "@ui/attachment.css"
+        }
+      ]
+    },
+    {
+      "name": "audio-visualizer",
+      "type": "registry:ui",
+      "title": "Audio visualizer",
+      "description": "A voice as a row of lines, still while nobody speaks; a plain bar under reduced motion.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/audio-visualizer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/audio-visualizer.tsx"
+        },
+        {
+          "path": "registry/ui/audio-visualizer.css",
+          "type": "registry:ui",
+          "target": "@ui/audio-visualizer.css"
         }
       ]
     },
@@ -542,31 +675,6 @@
       ]
     },
     {
-      "name": "changing-text",
-      "type": "registry:ui",
-      "title": "Changing text",
-      "description": "A short text, a figure, a title or a command that changes in its place: the letters both have stay as they are, the others pass each other, and what follows glides along.",
-      "categories": ["motion"],
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/letter-passage",
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/theme"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/changing-text.tsx",
-          "type": "registry:ui",
-          "target": "@ui/changing-text.tsx"
-        },
-        {
-          "path": "registry/ui/changing-text.css",
-          "type": "registry:ui",
-          "target": "@ui/changing-text.css"
-        }
-      ]
-    },
-    {
       "name": "chat-follow",
       "type": "registry:ui",
       "title": "chat-follow",
@@ -631,28 +739,28 @@
       ]
     },
     {
-      "name": "check-box",
+      "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "Something agreed to or picked out of a list, taking effect with the form.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
-        "fang2hou/mochi/confirm-glow",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
+        "fang2hou/mochi/success-glow",
         "fang2hou/mochi/theme"
       ],
       "files": [
         {
-          "path": "registry/ui/check-box.tsx",
+          "path": "registry/ui/checkbox.tsx",
           "type": "registry:ui",
-          "target": "@ui/check-box.tsx"
+          "target": "@ui/checkbox.tsx"
         },
         {
-          "path": "registry/ui/check-box.css",
+          "path": "registry/ui/checkbox.css",
           "type": "registry:ui",
-          "target": "@ui/check-box.css"
+          "target": "@ui/checkbox.css"
         }
       ]
     },
@@ -665,8 +773,8 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
-        "fang2hou/mochi/facts",
         "fang2hou/mochi/marker",
+        "fang2hou/mochi/metadata",
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
@@ -706,26 +814,29 @@
       ]
     },
     {
-      "name": "choice",
+      "name": "citation",
       "type": "registry:ui",
-      "title": "choice",
-      "description": "The label, the description and the card around a check box, radio or switch.",
+      "title": "Citation",
+      "description": "Where a statement comes from: the small number in the sentence with its card (InlineCitation), and the list under the answer (SourceList).",
+      "categories": ["agents"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/preview-card",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
       ],
       "files": [
         {
-          "path": "registry/ui/choice.tsx",
+          "path": "registry/ui/citation.tsx",
           "type": "registry:ui",
-          "target": "@ui/choice.tsx"
+          "target": "@ui/citation.tsx"
         },
         {
-          "path": "registry/ui/choice.css",
+          "path": "registry/ui/citation.css",
           "type": "registry:ui",
-          "target": "@ui/choice.css"
+          "target": "@ui/citation.css"
         }
       ]
     },
@@ -783,17 +894,17 @@
       ]
     },
     {
-      "name": "column-room",
+      "name": "column-layout",
       "type": "registry:ui",
-      "title": "column-room",
+      "title": "column-layout",
       "description": "Finds how many columns of a list can be read in the room it has. The title stays, and the last columns go first.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [
         {
-          "path": "registry/ui/column-room.ts",
+          "path": "registry/ui/column-layout.ts",
           "type": "registry:ui",
-          "target": "@ui/column-room.ts"
+          "target": "@ui/column-layout.ts"
         }
       ]
     },
@@ -841,9 +952,9 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/presence",
-        "fang2hou/mochi/spoken-text",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/transcript",
         "fang2hou/mochi/ui-text"
       ],
       "files": [
@@ -878,25 +989,46 @@
       ]
     },
     {
-      "name": "confirm-glow",
+      "name": "content-transition",
       "type": "registry:ui",
-      "title": "confirm-glow",
-      "description": "One soft light from the edge of a control of your own, once its check is drawn: call confirmGlow(control, { after }) in the handler of the press. --glow-color, --glow-spread and --glow-duration set it.",
+      "title": "Content transition",
+      "description": "Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its skeleton, neither too early nor too briefly.",
+      "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/light-room",
+        "fang2hou/mochi/content-transition-layers",
+        "fang2hou/mochi/part",
         "fang2hou/mochi/theme"
       ],
       "files": [
         {
-          "path": "registry/ui/confirm-glow.ts",
+          "path": "registry/ui/content-transition.tsx",
           "type": "registry:ui",
-          "target": "@ui/confirm-glow.ts"
+          "target": "@ui/content-transition.tsx"
         },
         {
-          "path": "registry/ui/confirm-glow.css",
+          "path": "registry/ui/content-transition.css",
           "type": "registry:ui",
-          "target": "@ui/confirm-glow.css"
+          "target": "@ui/content-transition.css"
+        }
+      ]
+    },
+    {
+      "name": "content-transition-layers",
+      "type": "registry:ui",
+      "title": "content-transition-layers",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/crossfade",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/content-transition-layers.ts",
+          "type": "registry:ui",
+          "target": "@ui/content-transition-layers.ts"
         }
       ]
     },
@@ -932,7 +1064,7 @@
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/context-use",
-        "fang2hou/mochi/facts",
+        "fang2hou/mochi/metadata",
         "fang2hou/mochi/meter",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
@@ -996,17 +1128,44 @@
       ]
     },
     {
-      "name": "crossing",
+      "name": "crossfade",
       "type": "registry:ui",
-      "title": "crossing",
+      "title": "crossfade",
       "description": "The one rule for whatever crosses in a place: the shares of the old and the new add up to a whole at every moment.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [
         {
-          "path": "registry/ui/crossing.ts",
+          "path": "registry/ui/crossfade.ts",
           "type": "registry:ui",
-          "target": "@ui/crossing.ts"
+          "target": "@ui/crossfade.ts"
+        }
+      ]
+    },
+    {
+      "name": "date-label",
+      "type": "registry:ui",
+      "title": "Date label",
+      "description": "A date in words with its weekday.",
+      "categories": ["time"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/calendar-days",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/date-label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-label.tsx"
+        },
+        {
+          "path": "registry/ui/date-label.css",
+          "type": "registry:ui",
+          "target": "@ui/date-label.css"
         }
       ]
     },
@@ -1038,33 +1197,6 @@
           "path": "registry/ui/date-picker.css",
           "type": "registry:ui",
           "target": "@ui/date-picker.css"
-        }
-      ]
-    },
-    {
-      "name": "day-label",
-      "type": "registry:ui",
-      "title": "Day label",
-      "description": "A date in words with its weekday.",
-      "categories": ["time"],
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/calendar-days",
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/day-label.tsx",
-          "type": "registry:ui",
-          "target": "@ui/day-label.tsx"
-        },
-        {
-          "path": "registry/ui/day-label.css",
-          "type": "registry:ui",
-          "target": "@ui/day-label.css"
         }
       ]
     },
@@ -1106,16 +1238,16 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
+        "fang2hou/mochi/audio-visualizer",
         "fang2hou/mochi/button",
-        "fang2hou/mochi/changing-text",
+        "fang2hou/mochi/content-transition",
         "fang2hou/mochi/elapsed-time",
-        "fang2hou/mochi/exchange",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-takeover",
-        "fang2hou/mochi/voice-level",
         "fang2hou/mochi/voice-motion"
       ],
       "files": [
@@ -1156,6 +1288,27 @@
           "path": "registry/ui/drawer.css",
           "type": "registry:ui",
           "target": "@ui/drawer.css"
+        }
+      ]
+    },
+    {
+      "name": "elapsed-minutes",
+      "type": "registry:ui",
+      "title": "elapsed-minutes",
+      "description": "The whole minutes since a moment, kept up to date.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-now"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/elapsed-minutes.tsx",
+          "type": "registry:ui",
+          "target": "@ui/elapsed-minutes.tsx"
         }
       ]
     },
@@ -1206,9 +1359,9 @@
       ]
     },
     {
-      "name": "error-bar",
+      "name": "error-banner",
       "type": "registry:ui",
-      "title": "Error bar",
+      "title": "Error banner",
       "description": "What failed in this place, and the way on.",
       "categories": ["display"],
       "dependencies": [],
@@ -1220,14 +1373,39 @@
       ],
       "files": [
         {
-          "path": "registry/ui/error-bar.tsx",
+          "path": "registry/ui/error-banner.tsx",
           "type": "registry:ui",
-          "target": "@ui/error-bar.tsx"
+          "target": "@ui/error-banner.tsx"
         },
         {
-          "path": "registry/ui/error-bar.css",
+          "path": "registry/ui/error-banner.css",
           "type": "registry:ui",
-          "target": "@ui/error-bar.css"
+          "target": "@ui/error-banner.css"
+        }
+      ]
+    },
+    {
+      "name": "error-boundary",
+      "type": "registry:ui",
+      "title": "Error boundary",
+      "description": "A border around a part of a screen: an error in it leaves the rest working.",
+      "categories": ["layout"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/error-banner",
+        "fang2hou/mochi/error-reports",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/toast",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/error-boundary.tsx",
+          "type": "registry:ui",
+          "target": "@ui/error-boundary.tsx"
         }
       ]
     },
@@ -1235,7 +1413,7 @@
       "name": "error-reports",
       "type": "registry:ui",
       "title": "error-reports",
-      "description": "Where the errors a pane caught are sent.",
+      "description": "Where the errors an error-boundary caught are sent.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [
@@ -1243,71 +1421,6 @@
           "path": "registry/ui/error-reports.ts",
           "type": "registry:ui",
           "target": "@ui/error-reports.ts"
-        }
-      ]
-    },
-    {
-      "name": "exchange",
-      "type": "registry:ui",
-      "title": "Exchange",
-      "description": "Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its skeleton, neither too early nor too briefly.",
-      "categories": ["motion"],
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/exchange-layers",
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/theme"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/exchange.tsx",
-          "type": "registry:ui",
-          "target": "@ui/exchange.tsx"
-        },
-        {
-          "path": "registry/ui/exchange.css",
-          "type": "registry:ui",
-          "target": "@ui/exchange.css"
-        }
-      ]
-    },
-    {
-      "name": "exchange-layers",
-      "type": "registry:ui",
-      "title": "exchange-layers",
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/crossing",
-        "fang2hou/mochi/glide",
-        "fang2hou/mochi/presence",
-        "fang2hou/mochi/theme"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/exchange-layers.ts",
-          "type": "registry:ui",
-          "target": "@ui/exchange-layers.ts"
-        }
-      ]
-    },
-    {
-      "name": "facts",
-      "type": "registry:ui",
-      "title": "Facts",
-      "description": "Facts or figures side by side in one line, told apart by space and weight (Facts, Tallies), or each with its name in two columns (FactList).",
-      "categories": ["display"],
-      "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
-      "files": [
-        {
-          "path": "registry/ui/facts.tsx",
-          "type": "registry:ui",
-          "target": "@ui/facts.tsx"
-        },
-        {
-          "path": "registry/ui/facts.css",
-          "type": "registry:ui",
-          "target": "@ui/facts.css"
         }
       ]
     },
@@ -1320,10 +1433,10 @@
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/button",
-        "fang2hou/mochi/confirm-glow",
         "fang2hou/mochi/part",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/spinner",
+        "fang2hou/mochi/success-glow",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -1446,48 +1559,6 @@
       ]
     },
     {
-      "name": "floating-bar",
-      "type": "registry:ui",
-      "title": "Floating bar",
-      "description": "Actions on a selection, floating over the content.",
-      "categories": ["layout"],
-      "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
-      "files": [
-        {
-          "path": "registry/ui/floating-bar.tsx",
-          "type": "registry:ui",
-          "target": "@ui/floating-bar.tsx"
-        },
-        {
-          "path": "registry/ui/floating-bar.css",
-          "type": "registry:ui",
-          "target": "@ui/floating-bar.css"
-        }
-      ]
-    },
-    {
-      "name": "floating-panel",
-      "type": "registry:ui",
-      "title": "Floating panel",
-      "description": "A popover the app opens itself, at an element or a place in a text.",
-      "categories": ["overlays"],
-      "dependencies": ["@floating-ui/dom@^1.8.1"],
-      "registryDependencies": [
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/popover",
-        "fang2hou/mochi/portal-host",
-        "fang2hou/mochi/theme"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/floating-panel.tsx",
-          "type": "registry:ui",
-          "target": "@ui/floating-panel.tsx"
-        }
-      ]
-    },
-    {
       "name": "floating-placement",
       "type": "registry:ui",
       "title": "floating-placement",
@@ -1498,32 +1569,6 @@
           "path": "registry/ui/floating-placement.ts",
           "type": "registry:ui",
           "target": "@ui/floating-placement.ts"
-        }
-      ]
-    },
-    {
-      "name": "following-plate",
-      "type": "registry:ui",
-      "title": "Following plate",
-      "description": "The ground that follows the pointer and the soft one that goes to the current row, in a column of rows of your own. Put it first in the column, which is positioned and has 4 px free at its sides. A row takes the ink as far as the ground lies under it and turns bold once it has arrived; --plate-row-ink is the ink of the other rows, and ui-bold-room with data-text keeps the room of a bold name.",
-      "categories": ["motion"],
-      "dependencies": ["motion@^14.14.0"],
-      "registryDependencies": [
-        "fang2hou/mochi/soft-ground",
-        "fang2hou/mochi/soft-plates",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/together"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/following-plate.tsx",
-          "type": "registry:ui",
-          "target": "@ui/following-plate.tsx"
-        },
-        {
-          "path": "registry/ui/following-plate.css",
-          "type": "registry:ui",
-          "target": "@ui/following-plate.css"
         }
       ]
     },
@@ -1585,6 +1630,30 @@
       ]
     },
     {
+      "name": "form-control-label",
+      "type": "registry:ui",
+      "title": "form-control-label",
+      "description": "The label, the description and the card around a check box, radio or switch.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/form-control-label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form-control-label.tsx"
+        },
+        {
+          "path": "registry/ui/form-control-label.css",
+          "type": "registry:ui",
+          "target": "@ui/form-control-label.css"
+        }
+      ]
+    },
+    {
       "name": "glide",
       "type": "registry:ui",
       "title": "glide",
@@ -1596,6 +1665,21 @@
           "path": "registry/ui/glide.ts",
           "type": "registry:ui",
           "target": "@ui/glide.ts"
+        }
+      ]
+    },
+    {
+      "name": "glow-bounds",
+      "type": "registry:ui",
+      "title": "glow-bounds",
+      "description": "How far the light of success-glow may shine on each side of a control.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/glow-bounds.ts",
+          "type": "registry:ui",
+          "target": "@ui/glow-bounds.ts"
         }
       ]
     },
@@ -1615,17 +1699,17 @@
       ]
     },
     {
-      "name": "header-room",
+      "name": "header-layout",
       "type": "registry:ui",
-      "title": "header-room",
+      "title": "header-layout",
       "description": "Finds the place of the navigation in a page-header, from the widths of what stands there.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [
         {
-          "path": "registry/ui/header-room.ts",
+          "path": "registry/ui/header-layout.ts",
           "type": "registry:ui",
-          "target": "@ui/header-room.ts"
+          "target": "@ui/header-layout.ts"
         }
       ]
     },
@@ -1651,7 +1735,7 @@
       ]
     },
     {
-      "name": "inline-field",
+      "name": "inline-edit",
       "type": "registry:ui",
       "title": "Inline edit",
       "description": "Text that is read first and edited in its own place: a title, a name.",
@@ -1664,14 +1748,14 @@
       ],
       "files": [
         {
-          "path": "registry/ui/inline-field.tsx",
+          "path": "registry/ui/inline-edit.tsx",
           "type": "registry:ui",
-          "target": "@ui/inline-field.tsx"
+          "target": "@ui/inline-edit.tsx"
         },
         {
-          "path": "registry/ui/inline-field.css",
+          "path": "registry/ui/inline-edit.css",
           "type": "registry:ui",
-          "target": "@ui/inline-field.css"
+          "target": "@ui/inline-edit.css"
         }
       ]
     },
@@ -1733,9 +1817,9 @@
       ]
     },
     {
-      "name": "lazy-code",
+      "name": "lazy-module",
       "type": "registry:ui",
-      "title": "Lazy code",
+      "title": "Lazy loading",
       "description": "A heavy part loaded on hover or in idle time, without a flash.",
       "categories": ["motion"],
       "dependencies": [],
@@ -1745,44 +1829,29 @@
       ],
       "files": [
         {
-          "path": "registry/ui/lazy-code.ts",
+          "path": "registry/ui/lazy-module.ts",
           "type": "registry:ui",
-          "target": "@ui/lazy-code.ts"
+          "target": "@ui/lazy-module.ts"
         }
       ]
     },
     {
-      "name": "letter-passage",
+      "name": "letter-transition",
       "type": "registry:ui",
-      "title": "letter-passage",
-      "description": "Draws the letters of changing-text on their way, while the text itself stays whole in the page.",
+      "title": "letter-transition",
+      "description": "Draws the letters of text-morph on their way, while the text itself stays whole in the page.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/glide",
         "fang2hou/mochi/presence",
-        "fang2hou/mochi/text-change",
+        "fang2hou/mochi/text-diff",
         "fang2hou/mochi/theme"
       ],
       "files": [
         {
-          "path": "registry/ui/letter-passage.ts",
+          "path": "registry/ui/letter-transition.ts",
           "type": "registry:ui",
-          "target": "@ui/letter-passage.ts"
-        }
-      ]
-    },
-    {
-      "name": "light-room",
-      "type": "registry:ui",
-      "title": "light-room",
-      "description": "How far the light of confirm-glow may shine on each side of a control.",
-      "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/theme"],
-      "files": [
-        {
-          "path": "registry/ui/light-room.ts",
-          "type": "registry:ui",
-          "target": "@ui/light-room.ts"
+          "target": "@ui/letter-transition.ts"
         }
       ]
     },
@@ -1812,9 +1881,9 @@
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
-        "fang2hou/mochi/column-room",
-        "fang2hou/mochi/following-plate",
+        "fang2hou/mochi/column-layout",
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/list-highlight",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme"
@@ -1829,6 +1898,32 @@
           "path": "registry/ui/list.css",
           "type": "registry:ui",
           "target": "@ui/list.css"
+        }
+      ]
+    },
+    {
+      "name": "list-highlight",
+      "type": "registry:ui",
+      "title": "List highlight",
+      "description": "The ground that follows the pointer and the soft one that goes to the current row, in a column of rows of your own. Put it first in the column, which is positioned and has 4 px free at its sides. A row takes the ink as far as the ground lies under it and turns bold once it has arrived; --highlight-row-ink is the ink of the other rows, and ui-bold-room with data-text keeps the room of a bold name.",
+      "categories": ["motion"],
+      "dependencies": ["motion@^14.14.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/soft-ground",
+        "fang2hou/mochi/soft-plates",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/list-highlight.tsx",
+          "type": "registry:ui",
+          "target": "@ui/list-highlight.tsx"
+        },
+        {
+          "path": "registry/ui/list-highlight.css",
+          "type": "registry:ui",
+          "target": "@ui/list-highlight.css"
         }
       ]
     },
@@ -1919,7 +2014,7 @@
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
-      "description": "One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; writing while the answer is on its way.",
+      "description": "One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; streaming while the answer is on its way.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1929,9 +2024,9 @@
         "fang2hou/mochi/feedback",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/state-icon",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/thumb-icons",
+        "fang2hou/mochi/toggle-icon",
         "fang2hou/mochi/ui-text"
       ],
       "files": [
@@ -1958,7 +2053,7 @@
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/button",
         "fang2hou/mochi/composer-keys",
-        "fang2hou/mochi/exchange",
+        "fang2hou/mochi/content-transition",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/message",
@@ -1990,7 +2085,7 @@
       "registryDependencies": [
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/button",
-        "fang2hou/mochi/exchange",
+        "fang2hou/mochi/content-transition",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/message-editor",
         "fang2hou/mochi/part",
@@ -2007,6 +2102,27 @@
           "path": "registry/ui/message-queue.css",
           "type": "registry:ui",
           "target": "@ui/message-queue.css"
+        }
+      ]
+    },
+    {
+      "name": "metadata",
+      "type": "registry:ui",
+      "title": "Metadata",
+      "description": "Facts or figures side by side in one line, told apart by space and weight (InlineMeta, InlineCounts), or each with its name in two columns (DescriptionList).",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/metadata.tsx",
+          "type": "registry:ui",
+          "target": "@ui/metadata.tsx"
+        },
+        {
+          "path": "registry/ui/metadata.css",
+          "type": "registry:ui",
+          "target": "@ui/metadata.css"
         }
       ]
     },
@@ -2032,27 +2148,6 @@
       ]
     },
     {
-      "name": "minutes-since",
-      "type": "registry:ui",
-      "title": "minutes-since",
-      "description": "The whole minutes since a moment, kept up to date.",
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-now"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/minutes-since.tsx",
-          "type": "registry:ui",
-          "target": "@ui/minutes-since.tsx"
-        }
-      ]
-    },
-    {
       "name": "model-picker",
       "type": "registry:ui",
       "title": "Model picker",
@@ -2064,7 +2159,7 @@
         "fang2hou/mochi/menu",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/stable-text",
+        "fang2hou/mochi/stable-width-text",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -2165,7 +2260,7 @@
       "name": "page",
       "type": "registry:ui",
       "title": "Page",
-      "description": "The frame of a screen that fills the window, in columns; EntryPage for a single card.",
+      "description": "The frame of a screen that fills the window, in columns; CenteredPage for a single card.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
@@ -2191,9 +2286,9 @@
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
-        "fang2hou/mochi/header-room",
+        "fang2hou/mochi/header-layout",
         "fang2hou/mochi/icon",
-        "fang2hou/mochi/inline-field",
+        "fang2hou/mochi/inline-edit",
         "fang2hou/mochi/marked-text",
         "fang2hou/mochi/part",
         "fang2hou/mochi/skeleton",
@@ -2210,31 +2305,6 @@
           "path": "registry/ui/page-header.css",
           "type": "registry:ui",
           "target": "@ui/page-header.css"
-        }
-      ]
-    },
-    {
-      "name": "pane",
-      "type": "registry:ui",
-      "title": "Pane",
-      "description": "A border around a part of a screen: an error in it leaves the rest working.",
-      "categories": ["layout"],
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/button",
-        "fang2hou/mochi/card",
-        "fang2hou/mochi/error-bar",
-        "fang2hou/mochi/error-reports",
-        "fang2hou/mochi/page",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/toast",
-        "fang2hou/mochi/ui-text"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/pane.tsx",
-          "type": "registry:ui",
-          "target": "@ui/pane.tsx"
         }
       ]
     },
@@ -2319,13 +2389,13 @@
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/agent-steps",
         "fang2hou/mochi/collapsible",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/progress-bar",
+        "fang2hou/mochi/progress",
         "fang2hou/mochi/run-state",
-        "fang2hou/mochi/run-steps",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -2443,12 +2513,12 @@
       "name": "preview-card",
       "type": "registry:ui",
       "title": "Preview card",
-      "description": "A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (FactList). Each is optional, and the card keeps the distances.",
+      "description": "A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (DescriptionList). Each is optional, and the card keeps the distances.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
-        "fang2hou/mochi/facts",
         "fang2hou/mochi/floating-placement",
+        "fang2hou/mochi/metadata",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
         "fang2hou/mochi/presence",
@@ -2468,23 +2538,23 @@
       ]
     },
     {
-      "name": "progress-bar",
+      "name": "progress",
       "type": "registry:ui",
-      "title": "Progress bar",
+      "title": "Progress",
       "description": "How far a piece of work is.",
       "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
         {
-          "path": "registry/ui/progress-bar.tsx",
+          "path": "registry/ui/progress.tsx",
           "type": "registry:ui",
-          "target": "@ui/progress-bar.tsx"
+          "target": "@ui/progress.tsx"
         },
         {
-          "path": "registry/ui/progress-bar.css",
+          "path": "registry/ui/progress.css",
           "type": "registry:ui",
-          "target": "@ui/progress-bar.css"
+          "target": "@ui/progress.css"
         }
       ]
     },
@@ -2497,18 +2567,18 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
-        "fang2hou/mochi/changing-text",
-        "fang2hou/mochi/check-box",
-        "fang2hou/mochi/choice",
+        "fang2hou/mochi/checkbox",
         "fang2hou/mochi/composer-keys",
-        "fang2hou/mochi/exchange",
+        "fang2hou/mochi/content-transition",
         "fang2hou/mochi/feedback",
+        "fang2hou/mochi/form-control-label",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/part",
         "fang2hou/mochi/questionnaire-state",
         "fang2hou/mochi/radio-group",
-        "fang2hou/mochi/stable-text",
+        "fang2hou/mochi/stable-width-text",
+        "fang2hou/mochi/text-morph",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
@@ -2603,9 +2673,9 @@
       "categories": ["agents"],
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/activity-row",
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/run-line",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
@@ -2642,7 +2712,7 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable panels",
-      "description": "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: ResizablePanelGroup, ResizablePanel with its sizes in pixels or as a share, ResizableHandle between them. collapsible lets a panel go to nothing, and with collapsedSize it becomes a rail instead: a List in it shows only its marks, a count as a dot, a ListLabel as a line. The rail is as wide as the mark with its room on both sides (56 for icons of 16 px in rows with 8 px beside them), and each row takes a Tooltip with its name while onCollapsedChange says so. A rail is right for a few places people know well, each with a clear icon of its own; a list whose rows look alike without their names, such as letters or files, goes to nothing. ResizablePanelHead holds the name of the panel and the button that folds it, storageKey remembers the sizes.",
+      "description": "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: ResizablePanelGroup, ResizablePanel with its sizes in pixels or as a share, ResizableHandle between them. collapsible lets a panel go to nothing, and with collapsedSize it becomes a rail instead: a List in it shows only its marks, a count as a dot, a ListLabel as a line. The rail is as wide as the mark with its room on both sides (56 for icons of 16 px in rows with 8 px beside them), and each row takes a Tooltip with its name while onCollapsedChange says so. A rail is right for a few places people know well, each with a clear icon of its own; a list whose rows look alike without their names, such as letters or files, goes to nothing. ResizablePanelHeader holds the name of the panel and the button that folds it, storageKey remembers the sizes.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -2684,43 +2754,6 @@
       ]
     },
     {
-      "name": "run-line",
-      "type": "registry:ui",
-      "title": "run-line",
-      "description": "The one shape of everything an agent does: icon, sentence, time and what lies behind it. run-steps, reasoning, tool-call, terminal-run and sub-agent are built on it.",
-      "dependencies": ["lucide-react@^1.91.0"],
-      "registryDependencies": [
-        "fang2hou/mochi/announcement",
-        "fang2hou/mochi/changing-text",
-        "fang2hou/mochi/collapsible",
-        "fang2hou/mochi/exchange",
-        "fang2hou/mochi/feedback",
-        "fang2hou/mochi/icon",
-        "fang2hou/mochi/letter-passage",
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/press",
-        "fang2hou/mochi/run-state",
-        "fang2hou/mochi/spinner",
-        "fang2hou/mochi/stable-text",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-now"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/run-line.tsx",
-          "type": "registry:ui",
-          "target": "@ui/run-line.tsx"
-        },
-        {
-          "path": "registry/ui/run-line.css",
-          "type": "registry:ui",
-          "target": "@ui/run-line.css"
-        }
-      ]
-    },
-    {
       "name": "run-state",
       "type": "registry:ui",
       "title": "run-state",
@@ -2732,34 +2765,6 @@
           "path": "registry/ui/run-state.ts",
           "type": "registry:ui",
           "target": "@ui/run-state.ts"
-        }
-      ]
-    },
-    {
-      "name": "run-steps",
-      "type": "registry:ui",
-      "title": "Run steps",
-      "description": "What an agent does and did, step by step; one line once it is finished.",
-      "categories": ["agents"],
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/run-line",
-        "fang2hou/mochi/run-state",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/run-steps.tsx",
-          "type": "registry:ui",
-          "target": "@ui/run-steps.tsx"
-        },
-        {
-          "path": "registry/ui/run-steps.css",
-          "type": "registry:ui",
-          "target": "@ui/run-steps.css"
         }
       ]
     },
@@ -2834,9 +2839,9 @@
       ]
     },
     {
-      "name": "segment-room",
+      "name": "segment-layout",
       "type": "registry:ui",
-      "title": "segment-room",
+      "title": "segment-layout",
       "description": "Finds the places of the names in a row of tabs or a segmented-control that has little room, and keeps the chosen one in view.",
       "dependencies": [],
       "registryDependencies": [
@@ -2846,9 +2851,9 @@
       ],
       "files": [
         {
-          "path": "registry/ui/segment-room.ts",
+          "path": "registry/ui/segment-layout.ts",
           "type": "registry:ui",
-          "target": "@ui/segment-room.ts"
+          "target": "@ui/segment-layout.ts"
         }
       ]
     },
@@ -2884,9 +2889,9 @@
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
-        "fang2hou/mochi/segment-room",
+        "fang2hou/mochi/segment-layout",
         "fang2hou/mochi/segmented",
-        "fang2hou/mochi/selection-thumb",
+        "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/theme"
       ],
@@ -2922,31 +2927,9 @@
       ]
     },
     {
-      "name": "select-menu",
+      "name": "selection-indicator",
       "type": "registry:ui",
-      "title": "Select menu",
-      "description": "The same as select from an array of options, with columns of figures to compare.",
-      "categories": ["inputs"],
-      "dependencies": ["lucide-react@^1.91.0"],
-      "registryDependencies": [
-        "fang2hou/mochi/badge",
-        "fang2hou/mochi/field-box",
-        "fang2hou/mochi/option-list",
-        "fang2hou/mochi/select",
-        "fang2hou/mochi/theme"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/select-menu.tsx",
-          "type": "registry:ui",
-          "target": "@ui/select-menu.tsx"
-        }
-      ]
-    },
-    {
-      "name": "selection-thumb",
-      "type": "registry:ui",
-      "title": "Selection thumb",
+      "title": "Selection indicator",
       "description": "The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items color: var(--ground-ink, var(--color-text-2)) and a radius, say another ink of theirs, such as that of a hover, in --track-ink, give the track isolation: isolate, and write the bold look for [data-selected]: the part holds it back until the ground is there.",
       "categories": ["motion"],
       "dependencies": [],
@@ -2954,21 +2937,21 @@
         "fang2hou/mochi/ground-arrival",
         "fang2hou/mochi/plate-motion",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/segment-room",
+        "fang2hou/mochi/segment-layout",
         "fang2hou/mochi/sliding-ground",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together"
       ],
       "files": [
         {
-          "path": "registry/ui/selection-thumb.tsx",
+          "path": "registry/ui/selection-indicator.tsx",
           "type": "registry:ui",
-          "target": "@ui/selection-thumb.tsx"
+          "target": "@ui/selection-indicator.tsx"
         },
         {
-          "path": "registry/ui/selection-thumb.css",
+          "path": "registry/ui/selection-indicator.css",
           "type": "registry:ui",
-          "target": "@ui/selection-thumb.css"
+          "target": "@ui/selection-indicator.css"
         }
       ]
     },
@@ -3032,17 +3015,17 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "The pages of an app or a site beside the content, in groups, with search; SidebarProvider around the page, SidebarTrigger in its header. With collapsible the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With resizable its width is drawn at the edge. storageKey remembers both, and in a narrow window it is a drawer by itself. SidebarPage is the page beside it: a long one is laid out once while the sidebar goes or comes, and not in every frame.",
+      "description": "The pages of an app or a site beside the content, in groups, with search; SidebarProvider around the page, SidebarTrigger in its header. With collapsible the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With resizable its width is drawn at the edge. storageKey remembers both, and in a narrow window it is a drawer by itself. SidebarInset is the page beside it: a long one is laid out once while the sidebar goes or comes, and not in every frame.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
         "fang2hou/mochi/drawer",
-        "fang2hou/mochi/following-plate",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/kbd",
         "fang2hou/mochi/line-hand",
+        "fang2hou/mochi/list-highlight",
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/panel-line",
         "fang2hou/mochi/panel-sizes",
@@ -3052,7 +3035,7 @@
         "fang2hou/mochi/remembered",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/search-field",
-        "fang2hou/mochi/sidebar-page",
+        "fang2hou/mochi/sidebar-inset",
         "fang2hou/mochi/sidebar-peek",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/tooltip",
@@ -3072,16 +3055,16 @@
       ]
     },
     {
-      "name": "sidebar-page",
+      "name": "sidebar-inset",
       "type": "registry:ui",
-      "title": "sidebar-page",
+      "title": "sidebar-inset",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/glide", "fang2hou/mochi/theme"],
       "files": [
         {
-          "path": "registry/ui/sidebar-page.ts",
+          "path": "registry/ui/sidebar-inset.ts",
           "type": "registry:ui",
-          "target": "@ui/sidebar-page.ts"
+          "target": "@ui/sidebar-inset.ts"
         }
       ]
     },
@@ -3096,6 +3079,28 @@
           "path": "registry/ui/sidebar-peek.ts",
           "type": "registry:ui",
           "target": "@ui/sidebar-peek.ts"
+        }
+      ]
+    },
+    {
+      "name": "simple-select",
+      "type": "registry:ui",
+      "title": "Simple select",
+      "description": "The same as select from an array of options, with columns of figures to compare.",
+      "categories": ["inputs"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/field-box",
+        "fang2hou/mochi/option-list",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/simple-select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/simple-select.tsx"
         }
       ]
     },
@@ -3124,7 +3129,7 @@
       "name": "skeleton-shape",
       "type": "registry:ui",
       "title": "Skeleton shapes",
-      "description": "Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a SkeletonGroup that is announced once. Exchange brings it and takes it away.",
+      "description": "Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a SkeletonGroup that is announced once. ContentTransition brings it and takes it away.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
@@ -3242,33 +3247,6 @@
       ]
     },
     {
-      "name": "source",
-      "type": "registry:ui",
-      "title": "Source",
-      "description": "Where a statement comes from: the small number in the sentence with its card (SourceMark), and the list under the answer (SourceList).",
-      "categories": ["agents"],
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/press",
-        "fang2hou/mochi/preview-card",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/source.tsx",
-          "type": "registry:ui",
-          "target": "@ui/source.tsx"
-        },
-        {
-          "path": "registry/ui/source.css",
-          "type": "registry:ui",
-          "target": "@ui/source.css"
-        }
-      ]
-    },
-    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -3294,47 +3272,27 @@
       ]
     },
     {
-      "name": "spoken-text",
+      "name": "stable-width-text",
       "type": "registry:ui",
-      "title": "spoken-text",
-      "description": "Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.",
-      "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
-      "files": [
-        {
-          "path": "registry/ui/spoken-text.tsx",
-          "type": "registry:ui",
-          "target": "@ui/spoken-text.tsx"
-        },
-        {
-          "path": "registry/ui/spoken-text.css",
-          "type": "registry:ui",
-          "target": "@ui/spoken-text.css"
-        }
-      ]
-    },
-    {
-      "name": "stable-text",
-      "type": "registry:ui",
-      "title": "Stable text",
-      "description": "A text that changes in place among a known few, at the width of the longest. Its letters pass as in changing-text.",
+      "title": "Stable-width text",
+      "description": "A text that changes in place among a known few, at the width of the longest. Its letters pass as in text-morph.",
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/changing-text",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme"
       ],
       "files": [
         {
-          "path": "registry/ui/stable-text.tsx",
+          "path": "registry/ui/stable-width-text.tsx",
           "type": "registry:ui",
-          "target": "@ui/stable-text.tsx"
+          "target": "@ui/stable-width-text.tsx"
         },
         {
-          "path": "registry/ui/stable-text.css",
+          "path": "registry/ui/stable-width-text.css",
           "type": "registry:ui",
-          "target": "@ui/stable-text.css"
+          "target": "@ui/stable-width-text.css"
         }
       ]
     },
@@ -3365,42 +3323,6 @@
       ]
     },
     {
-      "name": "state-icon",
-      "type": "registry:ui",
-      "title": "state-icon",
-      "description": "The outline of an icon that fades to its filled form in one place, right inside a button of your own with aria-pressed: <StateIcon off={…} on={…} />.",
-      "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/theme"],
-      "files": [
-        {
-          "path": "registry/ui/state-icon.tsx",
-          "type": "registry:ui",
-          "target": "@ui/state-icon.tsx"
-        },
-        {
-          "path": "registry/ui/state-icon.css",
-          "type": "registry:ui",
-          "target": "@ui/state-icon.css"
-        }
-      ]
-    },
-    {
-      "name": "steady-corners",
-      "type": "registry:ui",
-      "title": "Steady corners",
-      "description": "Corners that keep their radius while Motion stretches a box. Give it to a ground without text and lay the text over it, or the letters are stretched too. The box is never lower than twice its radius.",
-      "categories": ["motion"],
-      "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/theme"],
-      "files": [
-        {
-          "path": "registry/ui/steady-corners.ts",
-          "type": "registry:ui",
-          "target": "@ui/steady-corners.ts"
-        }
-      ]
-    },
-    {
       "name": "sub-agent",
       "type": "registry:ui",
       "title": "Sub-agent",
@@ -3408,11 +3330,11 @@
       "categories": ["agents"],
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/activity-row",
         "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/agent-steps",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/run-line",
         "fang2hou/mochi/run-state",
-        "fang2hou/mochi/run-steps",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -3426,6 +3348,29 @@
           "path": "registry/ui/sub-agent.css",
           "type": "registry:ui",
           "target": "@ui/sub-agent.css"
+        }
+      ]
+    },
+    {
+      "name": "success-glow",
+      "type": "registry:ui",
+      "title": "success-glow",
+      "description": "One soft light from the edge of a control of your own, once its check is drawn: call successGlow(control, { after }) in the handler of the press. --glow-color, --glow-spread and --glow-duration set it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glow-bounds",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/success-glow.ts",
+          "type": "registry:ui",
+          "target": "@ui/success-glow.ts"
+        },
+        {
+          "path": "registry/ui/success-glow.css",
+          "type": "registry:ui",
+          "target": "@ui/success-glow.css"
         }
       ]
     },
@@ -3531,13 +3476,13 @@
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
-        "fang2hou/mochi/exchange",
-        "fang2hou/mochi/exchange-layers",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/content-transition-layers",
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/segment-room",
+        "fang2hou/mochi/segment-layout",
         "fang2hou/mochi/segmented",
-        "fang2hou/mochi/selection-thumb",
+        "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -3554,16 +3499,16 @@
       ]
     },
     {
-      "name": "terminal-run",
+      "name": "terminal",
       "type": "registry:ui",
-      "title": "Terminal run",
-      "description": "A command an agent runs, with its output as it comes in (TerminalRun); inside a step of run-steps, TerminalOutput.",
+      "title": "Terminal",
+      "description": "A command an agent runs, with its output as it comes in (Terminal); inside a step of agent-steps, TerminalOutput.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/activity-row",
         "fang2hou/mochi/code-block",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/run-line",
         "fang2hou/mochi/run-state",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/theme",
@@ -3572,32 +3517,57 @@
       ],
       "files": [
         {
-          "path": "registry/ui/terminal-run.tsx",
+          "path": "registry/ui/terminal.tsx",
           "type": "registry:ui",
-          "target": "@ui/terminal-run.tsx"
+          "target": "@ui/terminal.tsx"
         },
         {
-          "path": "registry/ui/terminal-run.css",
+          "path": "registry/ui/terminal.css",
           "type": "registry:ui",
-          "target": "@ui/terminal-run.css"
+          "target": "@ui/terminal.css"
         }
       ]
     },
     {
-      "name": "text-change",
+      "name": "text-diff",
       "type": "registry:ui",
-      "title": "text-change",
+      "title": "text-diff",
       "description": "Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.",
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/crossing",
+        "fang2hou/mochi/crossfade",
         "fang2hou/mochi/theme"
       ],
       "files": [
         {
-          "path": "registry/ui/text-change.ts",
+          "path": "registry/ui/text-diff.ts",
           "type": "registry:ui",
-          "target": "@ui/text-change.ts"
+          "target": "@ui/text-diff.ts"
+        }
+      ]
+    },
+    {
+      "name": "text-morph",
+      "type": "registry:ui",
+      "title": "Text morph",
+      "description": "A short text, a figure, a title or a command that changes in its place: the letters both have stay as they are, the others pass each other, and what follows glides along.",
+      "categories": ["motion"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/letter-transition",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/text-morph.tsx",
+          "type": "registry:ui",
+          "target": "@ui/text-morph.tsx"
+        },
+        {
+          "path": "registry/ui/text-morph.css",
+          "type": "registry:ui",
+          "target": "@ui/text-morph.css"
         }
       ]
     },
@@ -3797,10 +3767,10 @@
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
-        "fang2hou/mochi/confirm-glow",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/success-glow",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -3841,8 +3811,8 @@
       "registryDependencies": [
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/state-icon",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/toggle-icon"
       ],
       "files": [
         {
@@ -3879,16 +3849,36 @@
       ]
     },
     {
+      "name": "toggle-icon",
+      "type": "registry:ui",
+      "title": "toggle-icon",
+      "description": "The outline of an icon that fades to its filled form in one place, right inside a button of your own with aria-pressed: <ToggleIcon off={…} on={…} />.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/toggle-icon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle-icon.tsx"
+        },
+        {
+          "path": "registry/ui/toggle-icon.css",
+          "type": "registry:ui",
+          "target": "@ui/toggle-icon.css"
+        }
+      ]
+    },
+    {
       "name": "tool-call",
       "type": "registry:ui",
       "title": "Tool call",
-      "description": "One use of a tool from input to result or error (ToolCall); inside a step of run-steps, ToolCallDetail.",
+      "description": "One use of a tool from input to result or error (ToolCall); inside a step of agent-steps, ToolCallDetail.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
-        "fang2hou/mochi/facts",
+        "fang2hou/mochi/activity-row",
+        "fang2hou/mochi/metadata",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/run-line",
         "fang2hou/mochi/run-state",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/theme",
@@ -3961,6 +3951,26 @@
       ]
     },
     {
+      "name": "transcript",
+      "type": "registry:ui",
+      "title": "transcript",
+      "description": "Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/transcript.tsx",
+          "type": "registry:ui",
+          "target": "@ui/transcript.tsx"
+        },
+        {
+          "path": "registry/ui/transcript.css",
+          "type": "registry:ui",
+          "target": "@ui/transcript.css"
+        }
+      ]
+    },
+    {
       "name": "ui-text",
       "type": "registry:ui",
       "title": "Localization",
@@ -3973,6 +3983,24 @@
           "path": "registry/ui/ui-text.tsx",
           "type": "registry:ui",
           "target": "@ui/ui-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-audio-level",
+      "type": "registry:ui",
+      "title": "use-audio-level",
+      "description": "How loud a MediaStream is, as the level of dictation, audio-visualizer and voice-conversation. It asks for no microphone; the app passes the stream.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-audio-level.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-audio-level.ts"
         }
       ]
     },
@@ -4022,20 +4050,18 @@
       ]
     },
     {
-      "name": "use-stream-level",
+      "name": "use-scale-correction",
       "type": "registry:ui",
-      "title": "use-stream-level",
-      "description": "How loud a MediaStream is, as the level of dictation, voice-level and voice-conversation. It asks for no microphone; the app passes the stream.",
+      "title": "Scale correction",
+      "description": "Corners that keep their radius while Motion stretches a box. Give it to a ground without text and lay the text over it, or the letters are stretched too. The box is never lower than twice its radius.",
+      "categories": ["motion"],
       "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/voice-motion"
-      ],
+      "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [
         {
-          "path": "registry/ui/use-stream-level.ts",
+          "path": "registry/ui/use-scale-correction.ts",
           "type": "registry:ui",
-          "target": "@ui/use-stream-level.ts"
+          "target": "@ui/use-scale-correction.ts"
         }
       ]
     },
@@ -4055,6 +4081,34 @@
       ]
     },
     {
+      "name": "voice-avatar",
+      "type": "registry:ui",
+      "title": "Voice avatar",
+      "description": "The mochi of a voice-conversation alone, at any size, drawn flat in two colours: white it listens or thinks, in the highlight of the theme and with a gloss it speaks, honey in ink and gold.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/soft-shape",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/voice-look",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/voice-avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/voice-avatar.tsx"
+        },
+        {
+          "path": "registry/ui/voice-avatar.css",
+          "type": "registry:ui",
+          "target": "@ui/voice-avatar.css"
+        }
+      ]
+    },
+    {
       "name": "voice-conversation",
       "type": "registry:ui",
       "title": "Voice conversation",
@@ -4063,19 +4117,19 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
+        "fang2hou/mochi/audio-visualizer",
         "fang2hou/mochi/button",
-        "fang2hou/mochi/exchange",
+        "fang2hou/mochi/content-transition",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/presence",
-        "fang2hou/mochi/spoken-text",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/toggle",
+        "fang2hou/mochi/transcript",
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-takeover",
-        "fang2hou/mochi/voice-face",
-        "fang2hou/mochi/voice-level",
+        "fang2hou/mochi/voice-avatar",
         "fang2hou/mochi/voice-motion"
       ],
       "files": [
@@ -4092,64 +4146,10 @@
       ]
     },
     {
-      "name": "voice-face",
-      "type": "registry:ui",
-      "title": "Voice face",
-      "description": "The mochi of a voice-conversation alone, at any size, drawn flat in two colours: white it listens or thinks, in the highlight of the theme and with a gloss it speaks, honey in ink and gold.",
-      "categories": ["agents"],
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/glide",
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/soft-shape",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/voice-look",
-        "fang2hou/mochi/voice-motion"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/voice-face.tsx",
-          "type": "registry:ui",
-          "target": "@ui/voice-face.tsx"
-        },
-        {
-          "path": "registry/ui/voice-face.css",
-          "type": "registry:ui",
-          "target": "@ui/voice-face.css"
-        }
-      ]
-    },
-    {
-      "name": "voice-level",
-      "type": "registry:ui",
-      "title": "Voice level",
-      "description": "A voice as a row of lines, still while nobody speaks; a plain bar under reduced motion.",
-      "categories": ["agents"],
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/glide",
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/voice-motion"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/voice-level.tsx",
-          "type": "registry:ui",
-          "target": "@ui/voice-level.tsx"
-        },
-        {
-          "path": "registry/ui/voice-level.css",
-          "type": "registry:ui",
-          "target": "@ui/voice-level.css"
-        }
-      ]
-    },
-    {
       "name": "voice-look",
       "type": "registry:ui",
       "title": "voice-look",
-      "description": "The eyes and the mouth of a voice-face: how they look in each state, when they blink and when they smile.",
+      "description": "The eyes and the mouth of a voice-avatar: how they look in each state, when they blink and when they smile.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/soft-shape",

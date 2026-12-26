@@ -2,22 +2,22 @@
 
 What an agent intends to do and how far it is, visible while the work goes on; also a queue or a list of tasks.
 
-Not for: what it did, told in the conversation (`run-steps`).
+Not for: what it did, told in the conversation (`agent-steps`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/plan
 ```
 
-Files: `plan.tsx`, `plan.css`. Comes with: `collapsible`, `icon`, `part`, `press`, `progress-bar`, `run-state`, `run-steps`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `plan.tsx`, `plan.css`. Comes with: `agent-steps`, `collapsible`, `icon`, `part`, `press`, `progress`, `run-state`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `Plan`: `title?: string`, `steps: readonly RunStep[]`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<section>`
-  - `steps`: In the order it will take them; the same steps as in `RunSteps`.
+- `Plan`: `title?: string`, `steps: readonly AgentStep[]`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<section>`
+  - `steps`: In the order it will take them; the same steps as in `AgentSteps`.
 
 ## Types
 
-- `RunStep`: `{ id: string; state: RunStepState; text: string; detail?: ReactNode; tookMs?: number }`
+- `AgentStep`: `{ id: string; state: AgentStepState; text: string; detail?: ReactNode; durationMs?: number }`
 
 ## Sample
 

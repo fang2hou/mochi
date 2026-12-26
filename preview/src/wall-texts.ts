@@ -1,4 +1,4 @@
-import type { Source } from "../../registry/ui/source";
+import type { Source } from "../../registry/ui/citation";
 import { defineTexts } from "./language";
 
 export type Status = "waiting" | "approved" | "returned";

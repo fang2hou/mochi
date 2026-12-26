@@ -4,22 +4,22 @@ import type { ComponentProps, ReactNode } from "react";
 import { ThinkingIcon } from "./agent-icons";
 import { classes } from "./part";
 import {
-  RunLine,
-  type RunOpenProps,
-  useRunAnnouncement,
-  useRunOpen,
-} from "./run-line";
+  ActivityRow,
+  type ActivityOpenProps,
+  useActivityAnnouncement,
+  useActivityOpen,
+} from "./activity-row";
 import { ScrollArea } from "./scroll-area";
 import { useUiText } from "./ui-text";
 import { useFollowEnd } from "./use-follow-end";
 import "./reasoning.css";
 
 export interface ReasoningProps
-  extends Omit<ComponentProps<"div">, "children">, RunOpenProps {
+  extends Omit<ComponentProps<"div">, "children">, ActivityOpenProps {
   // It still thinks: open while the words come, one line afterwards.
   readonly thinking?: boolean;
   readonly since?: number;
-  readonly tookMs?: number;
+  readonly durationMs?: number;
   readonly thinkingLabel?: string;
   readonly doneLabel?: string;
   // Its thoughts, as text or as what your renderer makes of them. Until there are any, the line stands alone.
@@ -29,7 +29,7 @@ export interface ReasoningProps
 export function Reasoning({
   thinking = false,
   since,
-  tookMs,
+  durationMs,
   open,
   defaultOpen,
   onOpenChange,
@@ -50,24 +50,24 @@ export function Reasoning({
   );
   const state = thinking ? "running" : "done";
   const label = thinking ? text.thinking : text.done;
-  const [isOpen, setOpen] = useRunOpen(state, {
+  const [isOpen, setOpen] = useActivityOpen(state, {
     open,
     defaultOpen,
     onOpenChange,
   });
-  const region = useRunAnnouncement(state, label);
+  const region = useActivityAnnouncement(state, label);
   const follow = useFollowEnd();
   const isEmpty = children === undefined || children === "";
   return (
     <div {...rest} className={classes("ui-reasoning", className)}>
-      <RunLine
+      <ActivityRow
         strong
         state={state}
         icon={ThinkingIcon}
         text={label}
         variants={thinking ? [text.done] : []}
         since={since}
-        tookMs={tookMs}
+        durationMs={durationMs}
         open={isOpen}
         onOpenChange={setOpen}
         detail={

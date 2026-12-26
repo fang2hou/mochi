@@ -2,13 +2,13 @@
 
 Changing a message of one's own where it stands (`EditableContent` in the place of `MessageContent`), and the way back to what it was before (`MessageVersions`). `MessageEditor` is the field alone.
 
-Not for: a title or a name (`inline-field`).
+Not for: a title or a name (`inline-edit`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/message-editor
 ```
 
-Files: `message-editor.tsx`, `message-editor.css`. Comes with: `announcement`, `button`, `composer-keys`, `exchange`, `icon`, `is-composing`, `message`, `part`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `message-editor.tsx`, `message-editor.css`. Comes with: `announcement`, `button`, `composer-keys`, `content-transition`, `icon`, `is-composing`, `message`, `part`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

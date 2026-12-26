@@ -2,7 +2,7 @@ import { ThumbsUp } from "lucide-react";
 import { IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { Message, MessageContent } from "../../registry/ui/message";
-import { StateIcon } from "../../registry/ui/state-icon";
+import { ToggleIcon } from "../../registry/ui/toggle-icon";
 import { ThumbsUpFilledIcon } from "../../registry/ui/thumb-icons";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
@@ -29,7 +29,7 @@ export default function MessageScene() {
           tooltip={false}
           aria-pressed={beat === 1}
         >
-          <StateIcon
+          <ToggleIcon
             off={<Icon icon={ThumbsUp} size={20} />}
             on={<Icon icon={ThumbsUpFilledIcon} size={20} />}
           />

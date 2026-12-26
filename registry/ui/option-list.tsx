@@ -37,13 +37,13 @@ export function OptionColumns({ unit, names }: OptionColumnsProps) {
 
 interface OptionScrollProps {
   // Stays above the rows while they scroll.
-  readonly head?: ReactNode;
+  readonly header?: ReactNode;
   readonly children: ReactNode;
 }
 
-export function OptionScroll({ head, children }: OptionScrollProps) {
+export function OptionScroll({ header, children }: OptionScrollProps) {
   return (
-    <ScrollArea className="ui-option-scroll" header={head}>
+    <ScrollArea className="ui-option-scroll" header={header}>
       {children}
     </ScrollArea>
   );

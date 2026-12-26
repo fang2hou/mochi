@@ -46,11 +46,11 @@
   line-height: 20px;
 }
 
-.pv-listening > .ui-voice-level {
+.pv-listening > .ui-audio-visualizer {
   flex: 1;
 }
 
-.pv-listening .ui-voice-level__lines > line {
+.pv-listening .ui-audio-visualizer__lines > line {
   animation: pv-listening 900ms var(--ease-in-out) infinite alternate;
 }
 
@@ -61,11 +61,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pv-listening .ui-voice-level__lines {
+  .pv-listening .ui-audio-visualizer__lines {
     visibility: visible;
   }
 
-  .pv-listening .ui-voice-level__lines > line {
+  .pv-listening .ui-audio-visualizer__lines > line {
     animation: none;
   }
 }

@@ -8,7 +8,7 @@ Not for: one message by voice (`dictation`), a call between people.
 npx shadcn@latest add fang2hou/mochi/voice-conversation
 ```
 
-Files: `voice-conversation.tsx`, `voice-conversation.css`. Comes with: `announcement`, `button`, `exchange`, `glide`, `icon`, `part`, `presence`, `spoken-text`, `toggle`, `ui-text`, `use-takeover`, `voice-face`, `voice-level`, `voice-motion`. npm: `lucide-react@^1.91.0`.
+Files: `voice-conversation.tsx`, `voice-conversation.css`. Comes with: `announcement`, `audio-visualizer`, `button`, `content-transition`, `glide`, `icon`, `part`, `presence`, `toggle`, `transcript`, `ui-text`, `use-takeover`, `voice-avatar`, `voice-motion`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

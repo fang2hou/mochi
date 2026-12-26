@@ -17,7 +17,7 @@ import {
 import { Icon } from "../../registry/ui/icon";
 import {
   Menu,
-  MenuChoices,
+  MenuRadioOptions,
   MenuContent,
   MenuTrigger,
 } from "../../registry/ui/menu";
@@ -321,7 +321,7 @@ function Filtering() {
                 {periods.find((each) => each.value === period)?.label}
               </MenuTrigger>
               <MenuContent align="start">
-                <MenuChoices
+                <MenuRadioOptions
                   label={t.period}
                   value={period}
                   options={periods}

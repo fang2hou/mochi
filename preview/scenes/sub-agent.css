@@ -34,7 +34,7 @@
     translate 520ms var(--spring-gentle);
 }
 
-.pv-sent-out .ui-run-line__icon {
+.pv-sent-out .ui-activity-row__icon {
   color: var(--color-text-strong);
 }
 
@@ -72,12 +72,12 @@
     display: none;
   }
 
-  .pv-sent-out .ui-run-line__row {
+  .pv-sent-out .ui-activity-row__row {
     padding-inline: 28px 8px;
     font-size: 12px;
   }
 
-  .pv-sent-out .ui-run-line__lead {
+  .pv-sent-out .ui-activity-row__lead {
     margin-inline-end: 0;
   }
 }

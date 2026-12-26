@@ -16,7 +16,7 @@ export const meta: DemoMeta = {
   order: 13,
 };
 
-type Facts = readonly (readonly [string, string])[];
+type InlineMeta = readonly (readonly [string, string])[];
 
 interface ApprovalTexts {
   readonly refused: string;
@@ -27,7 +27,7 @@ interface ApprovalTexts {
   readonly instead: string;
   readonly again: string;
   readonly mail: string;
-  readonly mailFacts: Facts;
+  readonly mailFacts: InlineMeta;
   readonly always: string;
   readonly alwaysNote: string;
   readonly command: string;
@@ -35,9 +35,9 @@ interface ApprovalTexts {
   readonly consentNote: string;
   readonly record: string;
   readonly calendar: string;
-  readonly calendarFacts: Facts;
+  readonly calendarFacts: InlineMeta;
   readonly share: string;
-  readonly shareFacts: Facts;
+  readonly shareFacts: InlineMeta;
   readonly folder: string;
   readonly said: string;
   readonly by: string;
@@ -177,7 +177,7 @@ function WithAlways() {
   return (
     <Approval
       request={t.command}
-      offersAlways
+      allowAlways
       insteadPlaceholder={t.instead}
       style={{ width: 560 }}
     >
@@ -188,7 +188,7 @@ function WithAlways() {
 
 function YesOrNo() {
   const t = useTexts(texts);
-  return <Approval request={t.record} withoutWords style={{ width: 560 }} />;
+  return <Approval request={t.record} hideReply style={{ width: 560 }} />;
 }
 
 function Allowed() {
@@ -218,7 +218,7 @@ function Refused() {
       request={t.share}
       facts={t.shareFacts}
       decision="refused"
-      words={t.said}
+      reply={t.said}
       decidedBy={[t.by, "14:35"]}
       style={{ width: 560 }}
     />

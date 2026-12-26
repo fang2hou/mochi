@@ -2,7 +2,7 @@ import { Play } from "lucide-react";
 import { useLayoutEffect, useState, type ReactNode } from "react";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
-import { Tallies } from "../../registry/ui/facts";
+import { InlineCounts } from "../../registry/ui/metadata";
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
@@ -212,7 +212,7 @@ function Swatch({ name, value, tokens }: SwatchProps) {
             </Badge>
           )}
         </span>
-        <Tallies
+        <InlineCounts
           aria-label={t.contrast}
           className="pv-swatch__contrast"
           items={measures.map(({ label, ratio }) => [label, ratio.toFixed(1)])}

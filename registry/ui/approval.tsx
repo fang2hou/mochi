@@ -14,8 +14,8 @@ import {
 import { useAnnouncement } from "./announcement";
 import { Button } from "./button";
 import { sendsMessage } from "./composer-keys";
-import { Exchange } from "./exchange";
-import { FactList, Facts } from "./facts";
+import { ContentTransition } from "./content-transition";
+import { DescriptionList, InlineMeta } from "./metadata";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { classes } from "./part";
@@ -37,11 +37,11 @@ export interface ApprovalProps extends Omit<ComponentProps<"section">, "role"> {
   // `words` is what the user wrote in the field, with a refusal or with a yes. Give it to the agent with the answer.
   readonly onDecide?: (decision: Decision, words?: string) => void;
   // What was said with it, where `decision` comes from outside.
-  readonly words?: string;
+  readonly reply?: string;
   // Leaves out the field for the user's own words, where only a yes or a no makes sense, such as a consent.
-  readonly withoutWords?: boolean;
+  readonly hideReply?: boolean;
   // Offers to stop asking about this kind of thing.
-  readonly offersAlways?: boolean;
+  readonly allowAlways?: boolean;
   // Beside the decision: who took it, and when.
   readonly decidedBy?: readonly ReactNode[];
   readonly allowLabel?: string;
@@ -61,9 +61,9 @@ export function Approval({
   children,
   decision,
   onDecide,
-  words,
-  withoutWords = false,
-  offersAlways = false,
+  reply,
+  hideReply = false,
+  allowAlways = false,
   decidedBy = [],
   allowLabel,
   alwaysLabel,
@@ -153,7 +153,7 @@ export function Approval({
   const said =
     decided === undefined
       ? undefined
-      : (words ?? (own === undefined ? undefined : written));
+      : (reply ?? (own === undefined ? undefined : written));
   // An answer from before needs no room for buttons and is not drawn anew.
   const [first] = useState(decided);
   const requestId = useId();
@@ -205,16 +205,16 @@ export function Approval({
         {request}
       </p>
       {facts.length > 0 && (
-        <FactList items={facts} className="ui-approval__facts" />
+        <DescriptionList items={facts} className="ui-approval__facts" />
       )}
       {children}
-      {(said !== undefined || (first === undefined && !withoutWords)) && (
+      {(said !== undefined || (first === undefined && !hideReply)) && (
         <div
           className="ui-approval__words"
           data-shown={waits || said !== undefined || undefined}
         >
           <div className="ui-approval__room">
-            <Exchange value={said !== undefined}>
+            <ContentTransition value={said !== undefined}>
               {said === undefined ? (
                 <Textarea
                   aria-label={text.instead}
@@ -229,7 +229,7 @@ export function Approval({
               ) : (
                 <p className="ui-approval__said ui-typed">{said}</p>
               )}
-            </Exchange>
+            </ContentTransition>
           </div>
         </div>
       )}
@@ -243,7 +243,7 @@ export function Approval({
             <Button tone="quiet" onClick={decideOnPress("refused")}>
               {text.refuse}
             </Button>
-            {offersAlways && (
+            {allowAlways && (
               <Button tone="quiet" onClick={decideOnPress("always")}>
                 {text.always}
               </Button>
@@ -268,7 +268,7 @@ export function Approval({
                 className={classes(first !== undefined && "ui-approval__still")}
               />
             )}
-            <Facts items={[outcome, ...decidedBy]} />
+            <InlineMeta items={[outcome, ...decidedBy]} />
           </p>
         )}
       </div>

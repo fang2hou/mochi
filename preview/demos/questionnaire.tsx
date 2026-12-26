@@ -351,7 +351,7 @@ function AnsweredBelow() {
       </Button>
       <ChatThread
         style={{ alignSelf: "stretch" }}
-        foot={
+        footer={
           <Composer
             value={message}
             onValueChange={setMessage}

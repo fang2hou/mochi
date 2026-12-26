@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Badge, type BadgeProps } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
-import { DayLabel } from "../../registry/ui/day-label";
-import { Exchange } from "../../registry/ui/exchange";
+import { DateLabel } from "../../registry/ui/date-label";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { Skeleton } from "../../registry/ui/skeleton";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import {
   type DemoMeta,
   defineTexts,
@@ -153,7 +153,7 @@ function Meeting({
           {owner}
         </span>
       </span>
-      <DayLabel at={at} />
+      <DateLabel at={at} />
       <span style={{ display: "flex" }}>
         <Badge tone={tone}>{state}</Badge>
       </span>
@@ -208,7 +208,7 @@ function LoadingList() {
     >
       <div style={{ display: "flex", gap: "var(--space-4)" }}>
         <Button tone="primary" onClick={() => setLoading(!loading)}>
-          <StableText
+          <StableWidthText
             current={loading ? t.show : t.back}
             variants={[t.show, t.back]}
             align="center"
@@ -229,9 +229,9 @@ function LoadingList() {
             {loaded}
           </>
         ) : (
-          <Exchange value="list" loading={loading} skeleton={waiting}>
+          <ContentTransition value="list" loading={loading} skeleton={waiting}>
             {loaded}
-          </Exchange>
+          </ContentTransition>
         )}
       </div>
     </div>

@@ -116,7 +116,7 @@
     max-height: calc(100dvh - 64px);
   }
 
-  .ui-dialog:is([data-steady], .ui-dialog--full) {
+  .ui-dialog:is([data-fixed-height], .ui-dialog--full) {
     height: var(--ui-dialog-height);
   }
 

@@ -18,7 +18,7 @@ import { Icon } from "../../registry/ui/icon";
 import {
   Menu,
   MenuCheckboxItem,
-  MenuChoices,
+  MenuRadioOptions,
   MenuContent,
   MenuGroup,
   MenuItem,
@@ -354,7 +354,7 @@ function OneOfSeveral() {
     <Menu>
       <MenuTrigger render={<Button tone="secondary" />}>{t.order}</MenuTrigger>
       <MenuContent align="start">
-        <MenuChoices
+        <MenuRadioOptions
           label={t.order}
           value={order}
           options={[

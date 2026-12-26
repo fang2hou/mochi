@@ -2,7 +2,7 @@
 
 A label, a description and an error around one control; `Fieldset` around several.
 
-Not for: a control that has its label beside it (`check-box`, `radio-group`, `switch`).
+Not for: a control that has its label beside it (`checkbox`, `radio-group`, `switch`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/field

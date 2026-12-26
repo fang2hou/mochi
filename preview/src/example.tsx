@@ -17,9 +17,9 @@ import {
 import { Button } from "../../registry/ui/button";
 import { CopyButton } from "../../registry/ui/copy-button";
 import { Icon } from "../../registry/ui/icon";
-import { NothingOpens } from "../../registry/ui/portal-host";
+import { DisableOverlays } from "../../registry/ui/portal-host";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { installCommand } from "../../tooling/brand";
 import { packageCommand } from "../../tooling/package-managers";
 import { painted } from "./code-block";
@@ -39,7 +39,7 @@ const Alone = createContext(false);
 export function ExamplesAlone({ children }: { readonly children: ReactNode }) {
   return (
     <Alone value>
-      <NothingOpens>{children}</NothingOpens>
+      <DisableOverlays>{children}</DisableOverlays>
     </Alone>
   );
 }
@@ -134,7 +134,7 @@ function ExampleCode({ code, fileName }: CodeProps) {
             aria-controls={id}
             onClick={toggle}
           >
-            <StableText
+            <StableWidthText
               current={open ? t.foldCode : t.wholeCode(rows)}
               variants={[t.foldCode, t.wholeCode(rows)]}
               align="center"

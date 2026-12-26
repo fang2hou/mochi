@@ -23,7 +23,7 @@ const texts = defineTexts({
     noted: "補足テキスト付き",
     long: "長い値",
     loading: "読み込み中",
-    mainNote: "main で強調するのは、StatGroup の中で 1 つだけです。",
+    mainNote: "primary で強調するのは、StatGroup の中で 1 つだけです。",
     loadingNote: "値がない間も、高さは変わりません。",
     figures: "統計グループ",
     month: "今月の利用",
@@ -90,7 +90,7 @@ function Main() {
   return (
     <Card style={{ width: 620 }}>
       <StatGroup>
-        <StatTile label={t.made} value="128" unit={t.items} main />
+        <StatTile label={t.made} value="128" unit={t.items} primary />
         <StatTile label={t.time} value="46.5" unit={t.hours} />
       </StatGroup>
     </Card>
@@ -114,7 +114,7 @@ function LongValue() {
     <Card style={{ width: 620 }}>
       <StatGroup>
         <StatTile label={t.made} value="128" unit={t.items} />
-        <StatTile label={t.cost} value="¥12,400" long />
+        <StatTile label={t.cost} value="¥12,400" wrap />
       </StatGroup>
     </Card>
   );
@@ -153,7 +153,7 @@ function Month() {
             label={t.made}
             value={loaded ? "128" : undefined}
             unit={t.items}
-            main
+            primary
           />
           <StatTile
             label={t.time}
@@ -164,7 +164,7 @@ function Month() {
           <StatTile
             label={t.cost}
             value={loaded ? "¥12,400" : undefined}
-            long
+            wrap
           />
         </StatGroup>
       </Card>

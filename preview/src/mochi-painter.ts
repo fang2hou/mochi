@@ -5,7 +5,7 @@ import {
   type ValueAnimationTransition,
 } from "motion/react";
 import { still } from "../../registry/ui/glide";
-import { pageMoves, type PageMoves } from "../../registry/ui/sidebar-page";
+import { pageMoves, type PageMoves } from "../../registry/ui/sidebar-inset";
 import { watchSize } from "../../registry/ui/together";
 import { colourOf } from "./colour";
 import { fragmentShader, vertexShader } from "./mochi-shader";
@@ -272,7 +272,7 @@ export function paintMochi(host: HTMLElement, body: HTMLElement): Painting {
 
   // The page is laid out for its new width at the start of a move or at its end, and the mochi would leap there. It is
   // painted on its way instead, in the time of the page itself.
-  const page = host.closest<HTMLElement>(".ui-sidebar-page");
+  const page = host.closest<HTMLElement>(".ui-sidebar-inset");
   const follow = (now: Glide) => {
     if (glide !== now) return;
     if (now.move.playState === "running" || now.move.playState === "paused") {

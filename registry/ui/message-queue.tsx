@@ -4,7 +4,7 @@ import { ArrowUp, CornerDownRight, Pencil, X } from "lucide-react";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
 import { useAnnouncement } from "./announcement";
 import { IconButton } from "./button";
-import { Exchange } from "./exchange";
+import { ContentTransition } from "./content-transition";
 import { Icon } from "./icon";
 import { MessageEditor } from "./message-editor";
 import { classes } from "./part";
@@ -187,7 +187,7 @@ export function MessageQueue({
             data-leaving={leaving || undefined}
             inert={leaving}
           >
-            <Exchange value={edited === id}>
+            <ContentTransition value={edited === id}>
               {edited === id ? (
                 <MessageEditor
                   initial={message}
@@ -249,7 +249,7 @@ export function MessageQueue({
                   </span>
                 </div>
               )}
-            </Exchange>
+            </ContentTransition>
           </li>
         ))}
       </ul>

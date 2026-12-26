@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Calendar } from "../../registry/ui/calendar";
 import { dayOf, isoOf, parseIso } from "../../registry/ui/calendar-days";
-import { DayLabel } from "../../registry/ui/day-label";
+import { DateLabel } from "../../registry/ui/date-label";
 import { formatClock, formatDuration } from "../../registry/ui/time-format";
 import { TimeRangePicker } from "../../registry/ui/time-range-picker";
 import { type TimeRange, withStart } from "../../registry/ui/time-slots";
@@ -28,7 +28,8 @@ const texts = defineTexts({
     langsNote:
       "開始を変えると、終了も同じ長さのまま動きます。PageUp と PageDown で1時間ずつ移動します。",
     unset: "未選択の初期状態",
-    unsetNote: "unset を指定すると、開く位置だけを決めて未選択で表示します。",
+    unsetNote:
+      "unselected を指定すると、開く位置だけを決めて未選択で表示します。",
     scene: "カレンダーとの組み合わせ",
     sceneNote: "日付と時間帯をまとめて選択します。",
   },
@@ -80,7 +81,7 @@ function Unset() {
           end: new Date(2026, 11, 17, 11, 30).getTime(),
         }
       }
-      unset={range === undefined}
+      unselected={range === undefined}
       onChange={setRange}
       style={{ height: 280 }}
     />
@@ -165,7 +166,7 @@ function DayAndTime() {
           gap: "var(--space-6)",
         }}
       >
-        <DayLabel at={schedule.start} />
+        <DateLabel at={schedule.start} />
         <span className="ui-tabular">
           {formatClock(schedule.start)}〜{formatClock(schedule.end)}
         </span>

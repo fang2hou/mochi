@@ -5,9 +5,9 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import type { LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Icon } from "./icon";
-import { segmentRowClass, type SegmentWidths } from "./segment-room";
+import { segmentRowClass, type SegmentWidths } from "./segment-layout";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
-import { SelectionThumb } from "./selection-thumb";
+import { SelectionIndicator } from "./selection-indicator";
 import { Skeleton } from "./skeleton";
 
 export interface SegmentedOption<Value extends string> {
@@ -60,7 +60,7 @@ export function SegmentedControl<Value extends string>({
       }}
     >
       <div className={segmentRowClass} data-widths={widths}>
-        <SelectionThumb />
+        <SelectionIndicator />
         {options.map((option) => (
           <Radio.Root
             key={option.value}

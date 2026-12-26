@@ -2,7 +2,7 @@
 
 A measured share of a limit: storage, a quota.
 
-Not for: progress (`progress-bar`).
+Not for: progress (`progress`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/meter

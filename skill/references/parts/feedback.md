@@ -2,13 +2,13 @@
 
 A button whose work takes time: the turning mark and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`).
 
-Not for: work the page does by itself (`skeleton`, `progress-bar`).
+Not for: work the page does by itself (`skeleton`, `progress`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/feedback
 ```
 
-Files: `feedback.tsx`, `feedback.css`. Comes with: `button`, `confirm-glow`, `part`, `shimmer-text`, `spinner`, `ui-text`.
+Files: `feedback.tsx`, `feedback.css`. Comes with: `button`, `part`, `shimmer-text`, `spinner`, `success-glow`, `ui-text`.
 
 ## Components
 

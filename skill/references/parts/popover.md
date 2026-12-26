@@ -14,8 +14,8 @@ Files: `popover.tsx`, `popover.css`. Comes with: `floating-placement`, `part`, `
 
 - `Popover`: plus the props of Base UI `Popover.Root`
 - `PopoverTrigger`: plus the props of Base UI `Popover.Trigger`
-- `PopoverContent`: `className?: string`, `holdSide?: boolean`, `positionerClassName?: string`, `container?: PortalContainer`, `keepMounted?: boolean`, `padded?: boolean`; plus the props of Base UI `Popover.Popup`, `anchor`, `side`, `align`, `sideOffset`, `alignOffset`, `collisionAvoidance`, `collisionBoundary`, `collisionPadding`, `sticky`
-  - `holdSide`: For a panel whose height changes while it is open: it stays on the side it opened on.
+- `PopoverContent`: `className?: string`, `lockSide?: boolean`, `positionerClassName?: string`, `container?: PortalContainer`, `keepMounted?: boolean`, `padded?: boolean`; plus the props of Base UI `Popover.Popup`, `anchor`, `side`, `align`, `sideOffset`, `alignOffset`, `collisionAvoidance`, `collisionBoundary`, `collisionPadding`, `sticky`
+  - `lockSide`: For a panel whose height changes while it is open: it stays on the side it opened on.
   - `padded`: Room for text and fields; without it the popup hugs rows 4 px in, like a menu.
 - `PopoverTitle`: `className?: string`; plus the props of Base UI `Popover.Title`
 - `PopoverDescription`: `className?: string`; plus the props of Base UI `Popover.Description`

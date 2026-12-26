@@ -1,4 +1,4 @@
-import { ChangingText } from "../../registry/ui/changing-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { StatTile } from "../../registry/ui/stat-tile";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
@@ -16,11 +16,11 @@ export default function StatTileScene() {
   return (
     <Scene name="stat-tile" beat={beat} ground="gold">
       <StatTile
-        main
+        primary
         className="pv-customers"
         label={t.label}
         note={t.note}
-        value={<ChangingText text={beat === 1 ? "42" : "48"} />}
+        value={<TextMorph text={beat === 1 ? "42" : "48"} />}
         unit={t.unit}
         render={<dl />}
       />

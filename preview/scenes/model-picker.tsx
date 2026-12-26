@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { Icon } from "../../registry/ui/icon";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/menu.css";
@@ -50,7 +50,7 @@ export default function ModelPickerScene() {
         ))}
       </div>
       <span className="ui-model-picker__half" data-popup-open>
-        <StableText
+        <StableWidthText
           current={levels[chosen]?.[0] ?? ""}
           variants={levels.map(([name]) => name ?? "")}
         />

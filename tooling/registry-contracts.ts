@@ -94,7 +94,7 @@ const insetLine = /box-shadow:[^;]*\binset 0 0 0 /;
 
 // Small controls with nothing in them that could reach their line.
 const bareControls =
-  /\.ui-(?:check-box|radio|slider__thumb|toggle|toolbar__(?:button|input))(?![\w-])/;
+  /\.ui-(?:checkbox|radio|slider__thumb|toggle|toolbar__(?:button|input))(?![\w-])/;
 
 // An inset shadow lies under the content, and a line laid over a box that scrolls itself goes away with it.
 function lineProblem(rule: Rule, code: readonly string[]): string | undefined {

@@ -2,7 +2,7 @@ import { RotateCw } from "lucide-react";
 import { type ComponentType, useEffect, useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
-import { type LazyCode, lazyCode } from "../../registry/ui/lazy-code";
+import { type LazyModule, lazyModule } from "../../registry/ui/lazy-module";
 import { Notice } from "../../registry/ui/notice";
 import { useTexts } from "./language";
 import { frameTexts } from "./texts";
@@ -59,8 +59,8 @@ function Unloaded() {
 
 export const pageCode = <Props = object,>(
   load: () => Promise<Module<Props>>,
-): LazyCode<ComponentType<Props>> =>
-  lazyCode(() =>
+): LazyModule<ComponentType<Props>> =>
+  lazyModule(() =>
     load().then(
       (module) => module.default,
       (error: unknown) => {

@@ -13,7 +13,7 @@ import {
   useRef,
 } from "react";
 import { Button, IconButton } from "./button";
-import { confirmGlow } from "./confirm-glow";
+import { successGlow } from "./success-glow";
 import { Icon } from "./icon";
 import { type PortalContainer, usePortalContainer } from "./portal-host";
 import "./toast.css";
@@ -63,7 +63,7 @@ function SuccessMark() {
   const place = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (place.current !== null && navigator.userActivation?.isActive)
-      confirmGlow(place.current, { after: arrivedMs });
+      successGlow(place.current, { after: arrivedMs });
   }, []);
   return (
     <span ref={place} className="ui-toast__mark">

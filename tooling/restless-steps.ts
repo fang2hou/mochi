@@ -3,7 +3,7 @@
 // highlight anywhere else for the next text that can, and hides that one.
 export async function restlessSteps(patienceMs: number): Promise<string[]> {
   const run = document.querySelector('[data-piece="run"]');
-  const rows = [...(run?.querySelectorAll(".ui-run-steps__step") ?? [])];
+  const rows = [...(run?.querySelectorAll(".ui-agent-steps__step") ?? [])];
   const stateOf = (row: Element) =>
     row.querySelector("[data-state]")?.getAttribute("data-state");
   const before = rows.map(stateOf);
@@ -21,7 +21,7 @@ export async function restlessSteps(patienceMs: number): Promise<string[]> {
     });
   run?.scrollIntoView({ block: "center", behavior: "instant" });
 
-  const covered = () => [...(CSS.highlights.get("ui-changing-text") ?? [])];
+  const covered = () => [...(CSS.highlights.get("ui-text-morph") ?? [])];
   const deadline = performance.now() + patienceMs;
   while (covered().length === 0 && performance.now() < deadline)
     await new Promise(requestAnimationFrame);

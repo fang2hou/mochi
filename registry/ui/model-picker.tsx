@@ -13,7 +13,7 @@ import {
 } from "./menu";
 import { classes } from "./part";
 import { pressClass } from "./press";
-import { StableText } from "./stable-text";
+import { StableWidthText } from "./stable-width-text";
 import { useUiText } from "./ui-text";
 import "./model-picker.css";
 
@@ -65,7 +65,7 @@ function Half<Value extends string>({
         disabled={disabled}
         aria-label={`${label} ${current ?? ""}`}
       >
-        <StableText current={current ?? label} variants={names} />
+        <StableWidthText current={current ?? label} variants={names} />
         <Icon icon={ChevronDown} size={14} />
       </MenuTrigger>
       <MenuContent align="start" side="top" label={label}>

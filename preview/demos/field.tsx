@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
-import { CheckBox, CheckBoxGroup } from "../../registry/ui/check-box";
-import { Choice } from "../../registry/ui/choice";
+import { Checkbox, CheckboxGroup } from "../../registry/ui/checkbox";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import {
   Field,
   FieldLabel,
@@ -11,8 +11,8 @@ import {
 } from "../../registry/ui/field";
 import { Input } from "../../registry/ui/input";
 import { NumberField } from "../../registry/ui/number-field";
-import { SelectMenu } from "../../registry/ui/select-menu";
-import { StableText } from "../../registry/ui/stable-text";
+import { SimpleSelect } from "../../registry/ui/simple-select";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Textarea } from "../../registry/ui/textarea";
 import {
   type DemoMeta,
@@ -190,7 +190,7 @@ function ErrorInPlace() {
         </FieldMessage>
       </Field>
       <Button tone="ghost" size="small" onClick={() => setWrong(!wrong)}>
-        <StableText
+        <StableWidthText
           current={wrong ? t.clear : t.raise}
           variants={[t.clear, t.raise]}
           align="center"
@@ -275,7 +275,7 @@ function Invitation() {
         >
           <Field>
             <FieldLabel>{t.role}</FieldLabel>
-            <SelectMenu
+            <SimpleSelect
               label={t.role}
               value={role}
               options={[
@@ -295,14 +295,14 @@ function Invitation() {
           <FieldLabel note={t.optional}>{t.message}</FieldLabel>
           <Textarea minRows={2} placeholder={t.addWord} />
         </Field>
-        <CheckBoxGroup defaultValue={["notice"]} aria-label={t.notices}>
-          <Choice control={<CheckBox name="notice" value="notice" />}>
+        <CheckboxGroup defaultValue={["notice"]} aria-label={t.notices}>
+          <FormControlLabel control={<Checkbox name="notice" value="notice" />}>
             {t.joined}
-          </Choice>
-          <Choice control={<CheckBox name="copy" value="copy" />}>
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox name="copy" value="copy" />}>
             {t.copyMe}
-          </Choice>
-        </CheckBoxGroup>
+          </FormControlLabel>
+        </CheckboxGroup>
       </Fieldset>
       <Button tone="primary" type="submit">
         {t.send}

@@ -4,8 +4,8 @@ import { Approval, type Decision } from "../../registry/ui/approval";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
 import { Badge } from "../../registry/ui/badge";
 import { Button, IconButton } from "../../registry/ui/button";
-import { CheckBox, CheckBoxGroup } from "../../registry/ui/check-box";
-import { Choice } from "../../registry/ui/choice";
+import { Checkbox, CheckboxGroup } from "../../registry/ui/checkbox";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Composer } from "../../registry/ui/composer";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import {
@@ -28,14 +28,14 @@ import {
   Message,
   MessageActions,
   MessageContent,
-  MessageCopy,
+  MessageCopyButton,
   MessageRating,
   type Rating,
 } from "../../registry/ui/message";
-import { RunSteps } from "../../registry/ui/run-steps";
+import { AgentSteps } from "../../registry/ui/agent-steps";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { SourceList, SourceMark } from "../../registry/ui/source";
-import { StableText } from "../../registry/ui/stable-text";
+import { SourceList, InlineCitation } from "../../registry/ui/citation";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Textarea } from "../../registry/ui/textarea";
 import { formatClock } from "../../registry/ui/time-format";
 import { useLanguage, useTexts } from "./language";
@@ -144,7 +144,7 @@ export function ChatPiece() {
                       <span key={text}>
                         {text}
                         {from === undefined ? null : (
-                          <SourceMark number={source} source={from} />
+                          <InlineCitation number={source} source={from} />
                         )}{" "}
                       </span>
                     );
@@ -153,7 +153,7 @@ export function ChatPiece() {
               </MessageContent>
               <SourceList sources={t.sources} />
               <MessageActions>
-                <MessageCopy />
+                <MessageCopyButton />
                 <MessageRating value={rating} onValueChange={setRating} />
               </MessageActions>
             </Message>
@@ -161,7 +161,7 @@ export function ChatPiece() {
               <Message
                 key={id}
                 from={from}
-                writing={writing && from === "agent" && id === last}
+                streaming={writing && from === "agent" && id === last}
               >
                 {sent.length > 0 && (
                   <AttachmentList>
@@ -307,10 +307,10 @@ export function RunPiece() {
       <h2>{t.run}</h2>
       <div ref={content}>
         <ScrollArea className="pv-run__steps">
-          <RunSteps
+          <AgentSteps
             open={open}
             onOpenChange={setOpen}
-            tookMs={finished ? runMs : undefined}
+            durationMs={finished ? runMs : undefined}
             steps={t.steps.map(({ plan, result, detail }, index) => ({
               id: plan,
               state:
@@ -362,7 +362,7 @@ export function ApprovalPiece() {
       <div className="pv-piece__head">
         <h2>{t.approval}</h2>
         <Badge size="row" tone={approvalTones[state]}>
-          <StableText
+          <StableWidthText
             align="center"
             current={t.approvalState[state]}
             variants={Object.values(t.approvalState)}
@@ -402,13 +402,13 @@ export function CreateAgentPiece() {
       </Field>
       <Fieldset className="pv-create__tools">
         <FieldsetLegend>{t.toolbox}</FieldsetLegend>
-        <CheckBoxGroup defaultValue={t.toolNames.slice(0, 2)}>
+        <CheckboxGroup defaultValue={t.toolNames.slice(0, 2)}>
           {t.toolNames.map((tool) => (
-            <Choice key={tool} control={<CheckBox value={tool} />}>
+            <FormControlLabel key={tool} control={<Checkbox value={tool} />}>
               {tool}
-            </Choice>
+            </FormControlLabel>
           ))}
-        </CheckBoxGroup>
+        </CheckboxGroup>
       </Fieldset>
       <FeedbackButton
         tone="primary"

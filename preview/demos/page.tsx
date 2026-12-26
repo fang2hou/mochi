@@ -10,7 +10,12 @@ import {
 } from "../../registry/ui/card";
 import { Icon } from "../../registry/ui/icon";
 import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
-import { EntryPage, Page, PageBody, PageColumn } from "../../registry/ui/page";
+import {
+  CenteredPage,
+  Page,
+  PageBody,
+  PageColumn,
+} from "../../registry/ui/page";
 import {
   PageHeader,
   PageHeaderActions,
@@ -40,7 +45,7 @@ const texts = defineTexts({
     whole: "画面全体のレイアウト",
     wholeNote:
       "ビューポート全体に広がり、カラムごとにスクロールします。ヘッダーの配置はどの画面でも同じです。",
-    entry: "単一カード画面（EntryPage）",
+    entry: "単一カード画面（CenteredPage）",
     entryNote: "ログイン、404 ページ、エラー画面などに使います。",
     title: "春の公開準備",
     untitled: "名称未設定",
@@ -248,7 +253,7 @@ function WholeScreen() {
                 <CardTitle>{t.progress}</CardTitle>
               </CardHeader>
               <StatGroup>
-                <StatTile label={t.done} value="12" unit={t.items} main />
+                <StatTile label={t.done} value="12" unit={t.items} primary />
                 <StatTile label={t.left} value="8" unit={t.items} />
               </StatGroup>
             </Card>
@@ -269,7 +274,7 @@ function SingleCard() {
   const t = useTexts(texts);
   return (
     <div style={{ width: "100%", height: 300 }}>
-      <EntryPage>
+      <CenteredPage>
         <Card size="large">
           <CardHeader>
             <CardTitle>{t.missing}</CardTitle>
@@ -279,7 +284,7 @@ function SingleCard() {
             {t.home}
           </Button>
         </Card>
-      </EntryPage>
+      </CenteredPage>
     </div>
   );
 }

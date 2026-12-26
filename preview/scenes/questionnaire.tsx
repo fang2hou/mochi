@@ -1,4 +1,4 @@
-import { Choice } from "../../registry/ui/choice";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Radio, RadioGroup } from "../../registry/ui/radio-group";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
@@ -29,19 +29,19 @@ export default function QuestionnaireScene() {
       <div className="pv-asked">
         <p className="ui-questionnaire__title">{t.ask}</p>
         <RadioGroup value={beat === 1 ? "other" : "one"}>
-          <Choice card control={<Radio value="one" />}>
+          <FormControlLabel card control={<Radio value="one" />}>
             {t.one}
-          </Choice>
-          <Choice card control={<Radio value="other" />}>
+          </FormControlLabel>
+          <FormControlLabel card control={<Radio value="other" />}>
             {t.other}
-          </Choice>
-          <Choice
+          </FormControlLabel>
+          <FormControlLabel
             card
             className="pv-asked__own"
             control={<Radio value="own" />}
           >
             {t.own}
-          </Choice>
+          </FormControlLabel>
         </RadioGroup>
       </div>
     </Scene>

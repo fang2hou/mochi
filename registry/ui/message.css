@@ -68,12 +68,12 @@
     font-weight: 700;
   }
 
-  .ui-message[data-writing] > .ui-message__content > * {
+  .ui-message[data-streaming] > .ui-message__content > * {
     animation: ui-message-fade var(--duration-screen) var(--ease);
   }
 
   /* Where the next word will stand. It takes no room, so it never breaks a line. */
-  .ui-message[data-writing]
+  .ui-message[data-streaming]
     > .ui-message__content
     > :is(
       p:last-child:not(:has(> .ui-thinking))::after,
@@ -103,7 +103,7 @@
     transition: opacity var(--duration-screen) var(--ease);
   }
 
-  .ui-message[data-writing] > .ui-message__actions {
+  .ui-message[data-streaming] > .ui-message__actions {
     opacity: 0;
   }
 

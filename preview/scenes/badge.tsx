@@ -1,5 +1,5 @@
 import { Badge } from "../../registry/ui/badge";
-import { ChangingText } from "../../registry/ui/changing-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { Scene, useBeats } from "../src/scene";
 import "./badge.css";
 
@@ -13,7 +13,7 @@ export default function BadgeScene() {
           <path d="M6 10 64 56q10 8 20 0L142 10" />
         </svg>
         <Badge tone="danger-strong">
-          <ChangingText text={beat === 1 ? "4" : "3"} />
+          <TextMorph text={beat === 1 ? "4" : "3"} />
         </Badge>
       </div>
     </Scene>

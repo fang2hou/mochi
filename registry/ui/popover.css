@@ -65,7 +65,7 @@
     padding: 0;
   }
 
-  .ui-floating-panel {
+  .ui-anchored-popover {
     display: block;
   }
 }

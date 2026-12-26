@@ -147,7 +147,7 @@
     line-height: 20px;
   }
 
-  .ui-combobox-foot {
+  .ui-combobox-footer {
     flex: none;
     padding-top: var(--space-2);
   }

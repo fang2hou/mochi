@@ -25,7 +25,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-  ResizablePanelHead,
+  ResizablePanelHeader,
 } from "../../registry/ui/resizable";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { Tooltip } from "../../registry/ui/tooltip";
@@ -338,7 +338,7 @@ function FoldingToIcons() {
         onCollapsedChange={setFolded}
         style={{ display: "flex", flexDirection: "column" }}
       >
-        <ResizablePanelHead
+        <ResizablePanelHeader
           action={
             <IconButton
               label={folded ? t.railOpen : t.railFold}
@@ -350,12 +350,12 @@ function FoldingToIcons() {
           }
         >
           {t.railHome}
-        </ResizablePanelHead>
+        </ResizablePanelHeader>
         <nav
           aria-label={t.railPlaces}
           style={{ flex: 1, padding: "0 var(--space-4)" }}
         >
-          <List size="compact" following>
+          <List size="compact" highlight>
             {places.map(row)}
             <ListItem>
               <ListLabel>{t.railTeam}</ListLabel>
@@ -364,7 +364,7 @@ function FoldingToIcons() {
           </List>
         </nav>
         <div style={{ padding: "var(--space-4)" }}>
-          <List size="compact" following>
+          <List size="compact" highlight>
             <ListItem>
               <Tooltip label={t.settings} side="inline-end" disabled={!folded}>
                 <ListRow>

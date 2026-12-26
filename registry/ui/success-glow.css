@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Stands in the page right after its control, so it lies on the same layer, but no edge around it cuts it off. */
+  .ui-success-glow {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    pointer-events: none;
+  }
+}

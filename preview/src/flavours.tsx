@@ -3,9 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { Icon } from "../../registry/ui/icon";
 import { pressClass } from "../../registry/ui/press";
 import { RadioGroup } from "../../registry/ui/radio-group";
-import { SelectionThumb } from "../../registry/ui/selection-thumb";
+import { SelectionIndicator } from "../../registry/ui/selection-indicator";
 import { Tooltip, TooltipProvider } from "../../registry/ui/tooltip";
-import { VoiceFace } from "../../registry/ui/voice-face";
+import { VoiceAvatar } from "../../registry/ui/voice-avatar";
 import { themeClass } from "../../skill/scripts/theme-colours";
 import { presetNames } from "../../tooling/theme-presets";
 import { useTexts } from "./language";
@@ -27,7 +27,7 @@ export function Flavours() {
           value={chosen}
           onValueChange={setTheme}
         >
-          <SelectionThumb />
+          <SelectionIndicator />
           {presetNames.map((name) => (
             <Tooltip key={name} label={words[name].name}>
               <Radio.Root
@@ -38,7 +38,7 @@ export function Flavours() {
                 className={`pv-flavour ${pressClass}`}
               >
                 <span className={`pv-flavour__mochi ${themeClass(name)}`}>
-                  <VoiceFace state="speaking" atRest />
+                  <VoiceAvatar state="speaking" paused />
                 </span>
               </Radio.Root>
             </Tooltip>

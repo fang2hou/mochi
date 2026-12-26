@@ -4,7 +4,7 @@ import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import type { ReactNode } from "react";
 import { classes } from "./part";
 import { pressClass } from "./press";
-import { StateIcon } from "./state-icon";
+import { ToggleIcon } from "./toggle-icon";
 import "./toggle.css";
 
 export type ToggleSize = "regular" | "small" | "compact" | "tiny";
@@ -41,7 +41,7 @@ export function Toggle<Value extends string>({
     pressedIcon === undefined ? (
       icon
     ) : (
-      <StateIcon off={icon} on={pressedIcon} />
+      <ToggleIcon off={icon} on={pressedIcon} />
     );
   return (
     <BaseToggle<Value>

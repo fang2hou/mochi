@@ -20,8 +20,8 @@ import { Icon } from "./icon";
   Polish
 </Button>`,
   },
-  "state-icon": {
-    use: "The outline of an icon that fades to its filled form in one place, right inside a button of your own with `aria-pressed`: `<StateIcon off={…} on={…} />`.",
+  "toggle-icon": {
+    use: "The outline of an icon that fades to its filled form in one place, right inside a button of your own with `aria-pressed`: `<ToggleIcon off={…} on={…} />`.",
     not: "a `toggle`, which has it as `pressedIcon`; icons with two meanings, such as play and pause.",
   },
   "ui-text": {
@@ -30,14 +30,14 @@ import { Icon } from "./icon";
   },
   input: {
     use: "One line of text.",
-    not: "a search (`search-field`), a number (`number-field`), a title edited in its place (`inline-field`).",
+    not: "a search (`search-field`), a number (`number-field`), a title edited in its place (`inline-edit`).",
   },
   textarea: { use: "Several lines; it grows with its content." },
   field: {
     use: "A label, a description and an error around one control; `Fieldset` around several.",
-    not: "a control that has its label beside it (`check-box`, `radio-group`, `switch`).",
+    not: "a control that has its label beside it (`checkbox`, `radio-group`, `switch`).",
   },
-  "inline-field": {
+  "inline-edit": {
     use: "Text that is read first and edited in its own place: a title, a name.",
     not: "a form (`input` in a `field`).",
   },
@@ -52,7 +52,7 @@ import { Icon } from "./icon";
     use: "One or several of about 5 to 20 known options, composed by hand.",
     not: "2 to 4 short options (`segmented-control`), options one has to search (`combobox`), commands (`menu`).",
   },
-  "select-menu": {
+  "simple-select": {
     use: "The same as `select` from an array of options, with columns of figures to compare.",
     not: "options with a layout of their own (`select`).",
   },
@@ -60,7 +60,7 @@ import { Icon } from "./icon";
     use: "An option out of many, found by typing; several of them as chips.",
     not: "fewer than about 10 options (`select`).",
   },
-  "check-box": {
+  checkbox: {
     use: "Something agreed to or picked out of a list, taking effect with the form.",
     not: "a setting that takes effect at once (`switch`).",
   },
@@ -70,7 +70,7 @@ import { Icon } from "./icon";
   },
   switch: {
     use: "A setting that is on or off and takes effect at once.",
-    not: "a choice confirmed with a button (`check-box`).",
+    not: "a choice confirmed with a button (`checkbox`).",
   },
   slider: {
     use: "A rough amount or a range on a scale.",
@@ -104,7 +104,7 @@ import { Icon } from "./icon";
     use: "A small panel at its trigger: filters, details, two or three fields.",
     not: "a list of commands (`menu`), a hint (`tooltip`).",
   },
-  "floating-panel": {
+  "anchored-popover": {
     use: "A popover the app opens itself, at an element or a place in a text.",
     not: "a panel with a trigger of its own (`popover`).",
   },
@@ -121,12 +121,12 @@ import { Icon } from "./icon";
     not: "the only way to a command; put it into a `menu` too.",
   },
   "preview-card": {
-    use: "A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (`FactList`). Each is optional, and the card keeps the distances.",
+    use: "A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (`DescriptionList`). Each is optional, and the card keeps the distances.",
     not: "anything one has to press or cannot find elsewhere (`popover`); a `badge` for the kind, which the mark tells.",
     sample: `<PreviewCard>
   <PreviewCardTrigger href="/notes/42">Notes on the new prices</PreviewCardTrigger>
   <PreviewCardContent>
-    <PreviewCardHead
+    <PreviewCardHeader
       mark={
         <Avatar name="Document">
           <Icon icon={FileText} size={20} />
@@ -134,12 +134,12 @@ import { Icon } from "./icon";
       }
     >
       <PreviewCardTitle>Notes on the new prices</PreviewCardTitle>
-      <PreviewCardDetail items={["Updated 19 Dec", "4 pages"]} />
-    </PreviewCardHead>
+      <PreviewCardMeta items={["Updated 19 Dec", "4 pages"]} />
+    </PreviewCardHeader>
     <PreviewCardText>
       Compares three options for the yearly discount.
     </PreviewCardText>
-    <FactList
+    <DescriptionList
       items={[
         ["Author", "Maya Reed"],
         ["Comments", "2 open"],
@@ -176,49 +176,49 @@ const id = toast.add({
     use: "A property, a topic or a small fact beside others.",
     not: "a state (`badge`), a filter to press (`toggle`).",
   },
-  "changing-text": {
+  "text-morph": {
     use: "A short text, a figure, a title or a command that changes in its place: the letters both have stay as they are, the others pass each other, and what follows glides along.",
-    not: "a label among a known few that must keep its width (`stable-text`), larger content (`exchange`), text that is being written, a clock that ticks (`elapsed-time`).",
+    not: "a label among a known few that must keep its width (`stable-width-text`), larger content (`content-transition`), text that is being written, a clock that ticks (`elapsed-time`).",
   },
-  crossing: {
+  crossfade: {
     use: "The one rule for whatever crosses in a place: the shares of the old and the new add up to a whole at every moment.",
   },
-  "text-change": {
+  "text-diff": {
     use: "Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.",
   },
-  "letter-passage": {
-    use: "Draws the letters of `changing-text` on their way, while the text itself stays whole in the page.",
+  "letter-transition": {
+    use: "Draws the letters of `text-morph` on their way, while the text itself stays whole in the page.",
   },
-  "header-room": {
+  "header-layout": {
     use: "Finds the place of the navigation in a `page-header`, from the widths of what stands there.",
   },
-  "column-room": {
+  "column-layout": {
     use: "Finds how many columns of a `list` can be read in the room it has. The title stays, and the last columns go first.",
   },
-  "segment-room": {
+  "segment-layout": {
     use: "Finds the places of the names in a row of `tabs` or a `segmented-control` that has little room, and keeps the chosen one in view.",
   },
-  "stable-text": {
-    use: "A text that changes in place among a known few, at the width of the longest. Its letters pass as in `changing-text`.",
-    not: "a free text or a figure (`changing-text`).",
+  "stable-width-text": {
+    use: "A text that changes in place among a known few, at the width of the longest. Its letters pass as in `text-morph`.",
+    not: "a free text or a figure (`text-morph`).",
   },
   avatar: {
     use: "A person, as a picture, a short name or initials; several in an `AvatarGroup`.",
   },
-  "progress-bar": {
+  progress: {
     use: "How far a piece of work is.",
     not: "a share of a limit (`meter`), work without a known end (`spinner`).",
   },
   meter: {
     use: "A measured share of a limit: storage, a quota.",
-    not: "progress (`progress-bar`).",
+    not: "progress (`progress`).",
   },
   skeleton: {
     use: "Loading: one bar in the place of one word, picture or button on its way, at its final size.",
     not: "a whole text, list, table, card or chart (`skeleton-shape`), a press being worked on (`feedback`).",
   },
   "skeleton-shape": {
-    use: "Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a `SkeletonGroup` that is announced once. `Exchange` brings it and takes it away.",
+    use: "Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a `SkeletonGroup` that is announced once. `ContentTransition` brings it and takes it away.",
     not: "a single value (`skeleton`), a press being worked on (`feedback`), work without a shape (`spinner`).",
   },
   kbd: { use: "A key or a shortcut in a text or at the end of a row." },
@@ -226,8 +226,8 @@ const id = toast.add({
     use: "A line between groups that space alone does not part.",
     not: "a mark between two words or facts (space, colour, a `chip`), a line between a header and its page.",
   },
-  facts: {
-    use: "Facts or figures side by side in one line, told apart by space and weight (`Facts`, `Tallies`), or each with its name in two columns (`FactList`).",
+  metadata: {
+    use: "Facts or figures side by side in one line, told apart by space and weight (`InlineMeta`, `InlineCounts`), or each with its name in two columns (`DescriptionList`).",
     not: "a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).",
   },
   feedback: {
@@ -241,17 +241,17 @@ const id = toast.add({
 >
   保存
 </FeedbackButton>;`,
-    not: "work the page does by itself (`skeleton`, `progress-bar`).",
+    not: "work the page does by itself (`skeleton`, `progress`).",
   },
   spinner: {
     use: "The turning mark for work without a known end, in the text colour and the sizes of the icons: in a button, a badge, a field, an empty state.",
-    not: "content whose shape is known (`skeleton`), work that can be measured (`progress-bar`), a press on a button (`feedback` brings it).",
+    not: "content whose shape is known (`skeleton`), work that can be measured (`progress`), a press on a button (`feedback` brings it).",
   },
   "shimmer-text": {
     use: "A few words that say what is being worked on, with a soft white light passing over them until it is done. `--shimmer-color` gives it a colour of your own.",
     not: "words that are to be noticed (`badge`, `notice`), text one reads at length.",
   },
-  "error-bar": {
+  "error-banner": {
     use: "What failed in this place, and the way on.",
     not: "advice or a state (`notice`), an error of one field (`field`).",
   },
@@ -292,7 +292,7 @@ const id = toast.add({
     not: "figures to compare (`table`).",
   },
   resizable: {
-    use: "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: `ResizablePanelGroup`, `ResizablePanel` with its sizes in pixels or as a share, `ResizableHandle` between them. `collapsible` lets a panel go to nothing, and with `collapsedSize` it becomes a rail instead: a `List` in it shows only its marks, a `count` as a dot, a `ListLabel` as a line. The rail is as wide as the mark with its room on both sides (56 for icons of 16 px in rows with 8 px beside them), and each row takes a `Tooltip` with its name while `onCollapsedChange` says so. A rail is right for a few places people know well, each with a clear icon of its own; a list whose rows look alike without their names, such as letters or files, goes to nothing. `ResizablePanelHead` holds the name of the panel and the button that folds it, `storageKey` remembers the sizes.",
+    use: "Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: `ResizablePanelGroup`, `ResizablePanel` with its sizes in pixels or as a share, `ResizableHandle` between them. `collapsible` lets a panel go to nothing, and with `collapsedSize` it becomes a rail instead: a `List` in it shows only its marks, a `count` as a dot, a `ListLabel` as a line. The rail is as wide as the mark with its room on both sides (56 for icons of 16 px in rows with 8 px beside them), and each row takes a `Tooltip` with its name while `onCollapsedChange` says so. A rail is right for a few places people know well, each with a clear icon of its own; a list whose rows look alike without their names, such as letters or files, goes to nothing. `ResizablePanelHeader` holds the name of the panel and the button that folds it, `storageKey` remembers the sizes.",
     not: "the pages of an app beside the content (`sidebar`, which has it); columns that fit the window by themselves (`page`).",
     sample: `<ResizablePanelGroup storageKey="letters" style={{ height: 440 }}>
   <ResizablePanel defaultSize={280} minSize={200} maxSize={420} collapsible>
@@ -313,7 +313,7 @@ const id = toast.add({
   onCollapsedChange={setFolded}
 >
   <nav style={{ padding: "var(--space-4)" }}>
-    <List size="compact" following>
+    <List size="compact" highlight>
       <ListItem>
         <Tooltip label="受信箱" side="inline-end" disabled={!folded}>
           <ListRow selected>
@@ -327,7 +327,7 @@ const id = toast.add({
 </ResizablePanel>`,
   },
   sidebar: {
-    use: "The pages of an app or a site beside the content, in groups, with search; `SidebarProvider` around the page, `SidebarTrigger` in its header. With `collapsible` the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With `resizable` its width is drawn at the edge. `storageKey` remembers both, and in a narrow window it is a drawer by itself. `SidebarPage` is the page beside it: a long one is laid out once while the sidebar goes or comes, and not in every frame.",
+    use: "The pages of an app or a site beside the content, in groups, with search; `SidebarProvider` around the page, `SidebarTrigger` in its header. With `collapsible` the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With `resizable` its width is drawn at the edge. `storageKey` remembers both, and in a narrow window it is a drawer by itself. `SidebarInset` is the page beside it: a long one is laid out once while the sidebar goes or comes, and not in every frame.",
     sample: `<SidebarProvider collapsible resizable storageKey="app-sidebar">
   <header>
     <SidebarTrigger />
@@ -349,14 +349,14 @@ const id = toast.add({
     not: "views of one page (`tabs`), records that open (`list`), commands (`menu`).",
   },
   page: {
-    use: "The frame of a screen that fills the window, in columns; `EntryPage` for a single card.",
+    use: "The frame of a screen that fills the window, in columns; `CenteredPage` for a single card.",
   },
   "page-header": {
     use: "The bar over a screen: where one is, its name, its actions.",
   },
   notice: {
     use: "A lasting word about the page or the section it stands in.",
-    not: "news (`toast`), a failure with a way on (`error-bar`).",
+    not: "news (`toast`), a failure with a way on (`error-banner`).",
   },
   "stat-tile": {
     use: "A figure with its name; one of a group may be the main one.",
@@ -364,13 +364,13 @@ const id = toast.add({
   },
   "empty-state": {
     use: "The place of a list with nothing in it, and the first step.",
-    not: "loading (`skeleton`), a failure (`error-bar`).",
+    not: "loading (`skeleton`), a failure (`error-banner`).",
   },
-  "floating-bar": { use: "Actions on a selection, floating over the content." },
-  pane: {
+  "action-bar": { use: "Actions on a selection, floating over the content." },
+  "error-boundary": {
     use: "A border around a part of a screen: an error in it leaves the rest working.",
   },
-  "day-label": { use: "A date in words with its weekday." },
+  "date-label": { use: "A date in words with its weekday." },
   "elapsed-time": { use: "A running clock since a moment." },
   calendar: {
     use: "A month open on the page, in any locale: names, first day of the week and days off follow `<html lang>`, `UiTextProvider` or `locale`.",
@@ -378,39 +378,39 @@ const id = toast.add({
   },
   "date-picker": { use: "A date in a form." },
   "time-range-picker": { use: "A start and an end within a day." },
-  exchange: {
+  "content-transition": {
     use: "Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its `skeleton`, neither too early nor too briefly.",
-    not: "panels under tabs (`tabs`; they have it), a word, a figure or a command (`changing-text`), a label among a known few (`stable-text`), text that is being written.",
+    not: "panels under tabs (`tabs`; they have it), a word, a figure or a command (`text-morph`), a label among a known few (`stable-width-text`), text that is being written.",
   },
   presence: {
     use: "Fading and moving out of an element the parts do not cover.",
     not: "overlays; each brings its motion.",
   },
   caret: { use: "The drawn text cursor in an editor of your own." },
-  "lazy-code": {
+  "lazy-module": {
     use: "A heavy part loaded on hover or in idle time, without a flash.",
   },
-  "confirm-glow": {
-    use: "One soft light from the edge of a control of your own, once its check is drawn: call `confirmGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it.",
-    not: "`feedback`, `check-box` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.",
+  "success-glow": {
+    use: "One soft light from the edge of a control of your own, once its check is drawn: call `successGlow(control, { after })` in the handler of the press. `--glow-color`, `--glow-spread` and `--glow-duration` set it.",
+    not: "`feedback`, `checkbox` and `toast`, which do it already; a value that changed by itself, a first render, an error, decoration.",
   },
   press: {
     use: "Which class makes a control of your own give way under a press (`pressClass`), how far (`pressScale`), and which makes a label and the control in it one press (`pressWholeClass`).",
     not: "`button`, `toggle`, `menu`, `list` and the other parts, which do it already.",
   },
-  "light-room": {
-    use: "How far the light of `confirm-glow` may shine on each side of a control.",
+  "glow-bounds": {
+    use: "How far the light of `success-glow` may shine on each side of a control.",
   },
-  "steady-corners": {
+  "use-scale-correction": {
     use: "Corners that keep their radius while Motion stretches a box. Give it to a ground without text and lay the text over it, or the letters are stretched too. The box is never lower than twice its radius.",
   },
-  "selection-thumb": {
+  "selection-indicator": {
     use: "The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items `color: var(--ground-ink, var(--color-text-2))` and a radius, say another ink of theirs, such as that of a hover, in `--track-ink`, give the track `isolation: isolate`, and write the bold look for `[data-selected]`: the part holds it back until the ground is there.",
     not: "`tabs` and `segmented-control`; they have it.",
   },
-  "following-plate": {
-    use: "The ground that follows the pointer and the soft one that goes to the current row, in a column of rows of your own. Put it first in the column, which is positioned and has 4 px free at its sides. A row takes the ink as far as the ground lies under it and turns bold once it has arrived; `--plate-row-ink` is the ink of the other rows, and `ui-bold-room` with `data-text` keeps the room of a bold name.",
-    not: "`sidebar`; it has it. A row of segments or tabs (`selection-thumb`).",
+  "list-highlight": {
+    use: "The ground that follows the pointer and the soft one that goes to the current row, in a column of rows of your own. Put it first in the column, which is positioned and has 4 px free at its sides. A row takes the ink as far as the ground lies under it and turns bold once it has arrived; `--highlight-row-ink` is the ink of the other rows, and `ui-bold-room` with `data-text` keeps the room of a bold name.",
+    not: "`sidebar`; it has it. A row of segments or tabs (`selection-indicator`).",
   },
   "ground-arrival": {
     use: "The way of a ground that slides, frame by frame, when it lies under the chosen item, which turns bold then, and how much of the letters it covers.",
@@ -427,11 +427,11 @@ const id = toast.add({
   "soft-plates": {
     use: "The plates of a list, moved by the browser alone along the way that `soft-ground` works out.",
   },
-  choice: {
+  "form-control-label": {
     use: "The label, the description and the card around a check box, radio or switch.",
   },
   glide: { use: "The springs of something that moves along one axis." },
-  "minutes-since": {
+  "elapsed-minutes": {
     use: "The whole minutes since a moment, kept up to date.",
   },
   "time-format": {
@@ -445,7 +445,7 @@ const id = toast.add({
     use: "Whether a key press belongs to an input method; ask it before Enter or Escape does anything.",
   },
   message: {
-    use: "One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; `writing` while the answer is on its way.",
+    use: "One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; `streaming` while the answer is on its way.",
     not: "a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.",
   },
   composer: {
@@ -460,11 +460,11 @@ const id = toast.add({
     use: "Talking with an agent instead of writing, in the place of the thread: a mochi that listens, thinks and speaks, subtitles, mute, interrupt and end. What was said belongs in the thread as ordinary messages.",
     not: "one message by voice (`dictation`), a call between people.",
   },
-  "voice-face": {
+  "voice-avatar": {
     use: "The mochi of a `voice-conversation` alone, at any size, drawn flat in two colours: white it listens or thinks, in the highlight of the theme and with a gloss it speaks, honey in ink and gold.",
     not: "an avatar in a list (`avatar`), a sign of work in a line (`spinner`).",
   },
-  "voice-level": {
+  "audio-visualizer": {
     use: "A voice as a row of lines, still while nobody speaks; a plain bar under reduced motion.",
     not: "a share of something (`meter`), the picture of a recording.",
   },
@@ -478,39 +478,39 @@ const id = toast.add({
   },
   "message-editor": {
     use: "Changing a message of one's own where it stands (`EditableContent` in the place of `MessageContent`), and the way back to what it was before (`MessageVersions`). `MessageEditor` is the field alone.",
-    not: "a title or a name (`inline-field`).",
+    not: "a title or a name (`inline-edit`).",
   },
   attachment: {
     use: "A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an `AttachmentList`.",
     not: "the files of a folder (`list`).",
   },
-  source: {
-    use: "Where a statement comes from: the small number in the sentence with its card (`SourceMark`), and the list under the answer (`SourceList`).",
+  citation: {
+    use: "Where a statement comes from: the small number in the sentence with its card (`InlineCitation`), and the list under the answer (`SourceList`).",
     not: "an ordinary link in a text (`preview-card`).",
   },
-  "run-steps": {
+  "agent-steps": {
     use: "What an agent does and did, step by step; one line once it is finished.",
-    not: "steps the user goes through, a share that can be measured (`progress-bar`).",
+    not: "steps the user goes through, a share that can be measured (`progress`).",
   },
   reasoning: {
     use: "What an agent thinks: open while the words come, one line afterwards.",
-    not: "the answer itself (`message`), work in steps (`run-steps`).",
+    not: "the answer itself (`message`), work in steps (`agent-steps`).",
   },
   "tool-call": {
-    use: "One use of a tool from input to result or error (`ToolCall`); inside a step of `run-steps`, `ToolCallDetail`.",
-    not: "several in a row (`run-steps`), a command (`terminal-run`).",
+    use: "One use of a tool from input to result or error (`ToolCall`); inside a step of `agent-steps`, `ToolCallDetail`.",
+    not: "several in a row (`agent-steps`), a command (`terminal`).",
   },
-  "terminal-run": {
-    use: "A command an agent runs, with its output as it comes in (`TerminalRun`); inside a step of `run-steps`, `TerminalOutput`.",
+  terminal: {
+    use: "A command an agent runs, with its output as it comes in (`Terminal`); inside a step of `agent-steps`, `TerminalOutput`.",
     not: "a command the user is to copy (`code-block`).",
   },
   "sub-agent": {
     use: "Another agent that was given a part of the work: its task, its own steps and its report.",
-    not: "the agent's own steps (`run-steps`).",
+    not: "the agent's own steps (`agent-steps`).",
   },
   plan: {
     use: "What an agent intends to do and how far it is, visible while the work goes on; also a queue or a list of tasks.",
-    not: "what it did, told in the conversation (`run-steps`).",
+    not: "what it did, told in the conversation (`agent-steps`).",
   },
   questionnaire: {
     use: "The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent. Every choice ends with a row for the user's own words, and a message sent from the `composer` below answers as well (`closed`).",
@@ -518,7 +518,7 @@ const id = toast.add({
   },
   "model-picker": {
     use: "Which model answers and how long it thinks, two quiet menus side by side for the row of a `composer`.",
-    not: "a choice in a form (`select-menu`).",
+    not: "a choice in a form (`simple-select`).",
   },
   "context-meter": {
     use: "How much of the room of a conversation is used: a small ring for the row of a `composer`, with the parts on hover or press.",
@@ -530,10 +530,10 @@ const id = toast.add({
   },
   checkpoint: {
     use: "A point between two turns of a conversation one can return to.",
-    not: "the days of a list (`day-label`).",
+    not: "the days of a list (`date-label`).",
   },
   approval: {
-    use: "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A field takes what should be done instead (`withoutWords` leaves it out).",
+    use: "The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A field takes what should be done instead (`hideReply` leaves it out).",
     not: "a question about the user's own press (`alert-dialog`).",
   },
   "code-block": {
@@ -546,7 +546,7 @@ const id = toast.add({
   },
   marker: {
     use: "One line in a conversation that nobody has said: a state, an event, a date, where something new begins.",
-    not: "the steps of an agent (`run-steps`), a failure with a way on (`error-bar`), a line between groups of a page (`separator`).",
+    not: "the steps of an agent (`agent-steps`), a failure with a way on (`error-banner`), a line between groups of a page (`separator`).",
   },
   suggestion: {
     use: "Short prompts that one press sends, at the start of a conversation or after an answer.",
@@ -561,11 +561,11 @@ const id = toast.add({
   "copy-button": {
     use: "A button that puts a text into the clipboard and draws a check, as an icon or with its word.",
   },
-  "spoken-text": {
+  transcript: {
     use: "Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.",
   },
   "voice-look": {
-    use: "The eyes and the mouth of a `voice-face`: how they look in each state, when they blink and when they smile.",
+    use: "The eyes and the mouth of a `voice-avatar`: how they look in each state, when they blink and when they smile.",
   },
   "soft-shape": {
     use: "Closed curves without a corner, as the `d` of a path: the outline of the mochi and what lies at one distance around it, and ovals whose halves move on their own.",
@@ -573,17 +573,17 @@ const id = toast.add({
   "voice-motion": {
     use: "How a voice moves things: the level as a number or a function asked once per frame, its rise and fall, and the spring of the dough.",
   },
-  "use-stream-level": {
-    use: "How loud a `MediaStream` is, as the `level` of `dictation`, `voice-level` and `voice-conversation`. It asks for no microphone; the app passes the stream.",
+  "use-audio-level": {
+    use: "How loud a `MediaStream` is, as the `level` of `dictation`, `audio-visualizer` and `voice-conversation`. It asks for no microphone; the app passes the stream.",
     sample:
-      "const level = useStreamLevel(stream);\n\n<VoiceLevel level={level} />;",
+      "const level = useAudioLevel(stream);\n\n<AudioVisualizer level={level} />;",
   },
   "use-takeover": {
     use: "For a mode that takes the place of what one was doing: it has the focus, Escape leaves it, and the focus goes back.",
   },
   announcement: {
     use: "One sentence said politely by a screen reader when something changes that has no text of its own on the page.",
-    not: "an error (`error-bar`), news (`toast`); both are announced already.",
+    not: "an error (`error-banner`), news (`toast`); both are announced already.",
   },
   "file-name": {
     use: "The kind of a file, its size in words, and its name cut so that the extension stays.",
@@ -594,8 +594,8 @@ const id = toast.add({
   "composer-keys": {
     use: "Whether a key press sends a message: Enter alone, and never while an input method converts.",
   },
-  "run-line": {
-    use: "The one shape of everything an agent does: icon, sentence, time and what lies behind it. `run-steps`, `reasoning`, `tool-call`, `terminal-run` and `sub-agent` are built on it.",
+  "activity-row": {
+    use: "The one shape of everything an agent does: icon, sentence, time and what lies behind it. `agent-steps`, `reasoning`, `tool-call`, `terminal` and `sub-agent` are built on it.",
   },
   "use-follow-end": {
     use: "Keeps the end of growing text in sight in a `scroll-area`, until the user scrolls up.",
@@ -609,5 +609,7 @@ const id = toast.add({
   "questionnaire-state": {
     use: "When a question counts as answered, what is sent of the form, the answer in words, and which question comes next.",
   },
-  "error-reports": { use: "Where the errors a `pane` caught are sent." },
+  "error-reports": {
+    use: "Where the errors an `error-boundary` caught are sent.",
+  },
 };

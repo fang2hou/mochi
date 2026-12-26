@@ -7,13 +7,13 @@ import {
   Message,
   MessageActions,
   MessageContent,
-  MessageCopy,
+  MessageCopyButton,
   MessageRating,
-  MessageRetry,
+  MessageRetryButton,
   type Rating,
 } from "../../registry/ui/message";
-import { RunSteps } from "../../registry/ui/run-steps";
-import { SourceList, SourceMark } from "../../registry/ui/source";
+import { AgentSteps } from "../../registry/ui/agent-steps";
+import { SourceList, InlineCitation } from "../../registry/ui/citation";
 import {
   type DemoMeta,
   defineTexts,
@@ -165,8 +165,8 @@ function WithActions() {
     <Message from="agent" style={{ width: "100%", maxWidth: 640 }}>
       <MessageContent>{t.reply}</MessageContent>
       <MessageActions>
-        <MessageCopy />
-        <MessageRetry onClick={() => setRating(undefined)} />
+        <MessageCopyButton />
+        <MessageRetryButton onClick={() => setRating(undefined)} />
         <MessageRating value={rating} onValueChange={setRating} />
       </MessageActions>
     </Message>
@@ -175,7 +175,7 @@ function WithActions() {
 
 function Writing() {
   return (
-    <Message from="agent" writing style={{ width: "100%", maxWidth: 640 }}>
+    <Message from="agent" streaming style={{ width: "100%", maxWidth: 640 }}>
       <MessageContent />
     </Message>
   );
@@ -208,18 +208,18 @@ function WithSources() {
   };
   return (
     <Message from="agent" style={{ width: "100%", maxWidth: 640 }}>
-      <RunSteps
+      <AgentSteps
         steps={[
           { id: "read", text: t.step1, state: "done" },
           { id: "calendar", text: t.step2, state: "done" },
           { id: "venue", text: t.step3, state: "done" },
         ]}
-        tookMs={12_400}
+        durationMs={12_400}
       />
       <MessageContent>
         <p>
           {t.answer}
-          <SourceMark number={1} source={minutes} />
+          <InlineCitation number={1} source={minutes} />
         </p>
         <ul>
           <li>
@@ -233,7 +233,7 @@ function WithSources() {
         </ul>
         <p>
           {t.close}
-          <SourceMark number={2} source={venue} />
+          <InlineCitation number={2} source={venue} />
         </p>
       </MessageContent>
       <SourceList sources={[minutes, venue]} />
@@ -282,8 +282,8 @@ function CarryingOn() {
       }}
     >
       <ChatThread
-        writing={reply.writing}
-        foot={
+        streaming={reply.writing}
+        footer={
           <Composer
             value={text}
             onValueChange={setText}
@@ -315,11 +315,13 @@ function CarryingOn() {
               </Message>
             </ChatThreadItem>
             <ChatThreadItem message="next-reply">
-              <Message from="agent" writing={reply.writing}>
+              <Message from="agent" streaming={reply.writing}>
                 <MessageContent>{answer.slice(0, reply.shown)}</MessageContent>
                 <MessageActions>
-                  <MessageCopy />
-                  <MessageRetry onClick={() => reply.start(answer.length)} />
+                  <MessageCopyButton />
+                  <MessageRetryButton
+                    onClick={() => reply.start(answer.length)}
+                  />
                 </MessageActions>
               </Message>
             </ChatThreadItem>

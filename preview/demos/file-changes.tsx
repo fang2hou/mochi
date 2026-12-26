@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Facts } from "../../registry/ui/facts";
+import { InlineMeta } from "../../registry/ui/metadata";
 import { FileChanges } from "../../registry/ui/file-changes";
 import {
   type DemoMeta,
@@ -112,7 +112,7 @@ function Openable() {
         {opened === undefined ? (
           t.nothing
         ) : (
-          <Facts items={[t.opened, opened]} />
+          <InlineMeta items={[t.opened, opened]} />
         )}
       </p>
     </div>

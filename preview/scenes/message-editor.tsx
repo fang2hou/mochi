@@ -1,5 +1,5 @@
 import { Button } from "../../registry/ui/button";
-import { ChangingText } from "../../registry/ui/changing-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { FieldBox } from "../../registry/ui/field-box";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
@@ -28,7 +28,7 @@ export default function MessageEditorScene() {
       <FieldBox className="pv-rewritten">
         <p>
           {before}
-          <ChangingText text={(beat === 1 ? changed : old) ?? ""} />
+          <TextMorph text={(beat === 1 ? changed : old) ?? ""} />
           {after}
         </p>
         <div>

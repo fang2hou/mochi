@@ -14,7 +14,7 @@
   }
 
   /* The icons of its steps stand in line with its own words. */
-  .ui-sub-agent__detail > .ui-run-steps__list {
+  .ui-sub-agent__detail > .ui-agent-steps__list {
     margin-inline-start: -8px;
   }
 

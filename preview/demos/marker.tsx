@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "../../registry/ui/button";
-import { DayLabel } from "../../registry/ui/day-label";
+import { DateLabel } from "../../registry/ui/date-label";
 import { Icon } from "../../registry/ui/icon";
 import { Marker } from "../../registry/ui/marker";
 import {
@@ -150,7 +150,7 @@ function Lines() {
   return (
     <div style={{ display: "grid", gap: "var(--space-8)", width: 560 }}>
       <Marker line>
-        <DayLabel at={new Date(2026, 11, 24).getTime()} size="small" />
+        <DateLabel at={new Date(2026, 11, 24).getTime()} size="small" />
       </Marker>
       <Marker line>{t.unread}</Marker>
       <Marker line icon={Bookmark}>
@@ -171,7 +171,7 @@ function InAConversation() {
   return (
     <Conversation style={{ width: 560 }}>
       <Marker line>
-        <DayLabel at={new Date(2026, 11, 24).getTime()} size="small" />
+        <DateLabel at={new Date(2026, 11, 24).getTime()} size="small" />
       </Marker>
       <Message from="user">
         <MessageContent>{t.question}</MessageContent>

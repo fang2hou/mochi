@@ -81,18 +81,18 @@
     font-size: var(--text-3xl);
   }
 
-  .ui-stat-tile[data-long] .ui-stat-tile__value {
+  .ui-stat-tile[data-wrap] .ui-stat-tile__value {
     font-size: var(--text-md);
     line-height: 16px;
     white-space: normal;
   }
 
-  .ui-stat-tile[data-main],
-  .ui-stat-tile[data-main] .ui-stat-tile__value {
+  .ui-stat-tile[data-primary],
+  .ui-stat-tile[data-primary] .ui-stat-tile__value {
     color: var(--color-accent);
   }
 
-  .ui-stat-tile[data-main]:not([data-long]) .ui-stat-tile__value {
+  .ui-stat-tile[data-primary]:not([data-wrap]) .ui-stat-tile__value {
     font-size: 28px;
   }
 

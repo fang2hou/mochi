@@ -3,7 +3,7 @@ import { IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
-import "../../registry/ui/voice-level.css";
+import "../../registry/ui/audio-visualizer.css";
 import "./dictation.css";
 
 const texts = defineTexts({
@@ -46,8 +46,8 @@ export default function DictationScene() {
         <IconButton label={t.stop} tone="plain" size="small" tooltip={false}>
           <Icon icon={X} />
         </IconButton>
-        <span className="ui-voice-level">
-          <svg className="ui-voice-level__lines" width={200} height={24}>
+        <span className="ui-audio-visualizer">
+          <svg className="ui-audio-visualizer__lines" width={200} height={24}>
             {lines.map((share, index) => (
               <line
                 key={index}

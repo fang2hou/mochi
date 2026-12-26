@@ -12,7 +12,7 @@ import {
 import { useAnnouncement } from "./announcement";
 import { Button, IconButton } from "./button";
 import { sendsMessage } from "./composer-keys";
-import { Exchange } from "./exchange";
+import { ContentTransition } from "./content-transition";
 import { Icon } from "./icon";
 import { isComposing } from "./is-composing";
 import { MessageContent } from "./message";
@@ -87,7 +87,7 @@ export function MessageEditor({
       value={value}
       onValueChange={setValue}
       onKeyDown={onKeyDown}
-      foot={
+      footer={
         <>
           <Button tone="plain" size="compact" onClick={onCancel}>
             {text.cancel}
@@ -148,7 +148,7 @@ export function EditableContent({
     wasEditing.current = editing;
   }, [editing]);
   return (
-    <Exchange
+    <ContentTransition
       value={editing}
       {...rest}
       className={classes("ui-editable-content", className)}
@@ -179,7 +179,7 @@ export function EditableContent({
           <MessageContent>{message}</MessageContent>
         </div>
       )}
-    </Exchange>
+    </ContentTransition>
   );
 }
 

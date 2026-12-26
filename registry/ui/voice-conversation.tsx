@@ -10,21 +10,21 @@ import {
 } from "react";
 import { useAnnouncement } from "./announcement";
 import { Button } from "./button";
-import { Exchange } from "./exchange";
+import { ContentTransition } from "./content-transition";
 import { still } from "./glide";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { tokenMs } from "./presence";
-import { SpokenText } from "./spoken-text";
+import { Transcript } from "./transcript";
 import { Toggle } from "./toggle";
 import { useUiText } from "./ui-text";
 import { useTakeover } from "./use-takeover";
-import { VoiceFace, type VoiceState } from "./voice-face";
-import { VoiceLevel } from "./voice-level";
+import { VoiceAvatar, type VoiceState } from "./voice-avatar";
+import { AudioVisualizer } from "./audio-visualizer";
 import type { Loudness } from "./voice-motion";
 import "./voice-conversation.css";
 
-export type { VoiceState } from "./voice-face";
+export type { VoiceState } from "./voice-avatar";
 
 export interface VoiceCaption {
   // Another one fades over; under the same one the words go on.
@@ -86,7 +86,7 @@ function Caption({ from, text, rest }: VoiceCaption) {
   }, [from, text, rest]);
   return (
     <p ref={words} className="ui-voice-conversation__words" data-from={from}>
-      <SpokenText text={text} rest={rest} />
+      <Transcript text={text} rest={rest} />
     </p>
   );
 }
@@ -200,24 +200,24 @@ export function VoiceConversation({
     >
       <div className="ui-voice-conversation__stage">
         {face ?? (
-          <VoiceFace
+          <VoiceAvatar
             state={state}
             level={level}
             muted={muted}
             className="ui-voice-conversation__face"
           />
         )}
-        <VoiceLevel
+        <AudioVisualizer
           level={state === "listening" && muted ? 0 : level}
           className="ui-voice-conversation__level"
         />
-        <Exchange
+        <ContentTransition
           value={caption?.id ?? ""}
-          glides={false}
+          animateHeight={false}
           className="ui-voice-conversation__caption"
         >
           {caption !== undefined && <Caption {...caption} />}
-        </Exchange>
+        </ContentTransition>
       </div>
       <div className="ui-voice-conversation__controls">
         <Toggle

@@ -60,7 +60,7 @@ const texts = defineTexts({
 function Basic() {
   const t = useTexts(texts);
   return (
-    <Reasoning tookMs={11_800} style={{ width: 560 }}>
+    <Reasoning durationMs={11_800} style={{ width: 560 }}>
       {t.thought}
     </Reasoning>
   );
@@ -93,7 +93,7 @@ function Stream({ text }: { readonly text: string }) {
     <Reasoning
       thinking={thinking}
       since={since}
-      tookMs={thinking ? undefined : text.length * 15}
+      durationMs={thinking ? undefined : text.length * 15}
     >
       {text.slice(0, length)}
     </Reasoning>

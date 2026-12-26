@@ -20,7 +20,7 @@ export default function ApprovalScene() {
   return (
     <Scene name="approval" beat={beat} ground="gold">
       <Approval
-        withoutWords
+        hideReply
         request={t.ask}
         allowLabel={t.yes}
         refuseLabel={t.no}

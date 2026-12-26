@@ -10,9 +10,9 @@ import {
   useState,
 } from "react";
 import { IconButton } from "./button";
-import { headerMiddle } from "./header-room";
+import { headerMiddle } from "./header-layout";
 import { Icon } from "./icon";
-import { InlineField } from "./inline-field";
+import { InlineEdit } from "./inline-edit";
 import { useMarking } from "./marked-text";
 import { classes } from "./part";
 import { Skeleton } from "./skeleton";
@@ -169,7 +169,7 @@ export function PageTitle({
         {title === undefined ? (
           <Skeleton width={240} height={16} line={28} />
         ) : editing && editable ? (
-          <InlineField
+          <InlineEdit
             singleLine
             className="ui-page-title__field"
             label={text.name}

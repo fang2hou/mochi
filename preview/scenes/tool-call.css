@@ -6,7 +6,7 @@
   zoom: 1.2;
 }
 
-.pv-scene--tool-call .ui-run-line__row {
+.pv-scene--tool-call .ui-activity-row__row {
   color: var(--color-text-strong);
   font-weight: 700;
 }
@@ -30,15 +30,15 @@
     zoom: 1;
   }
 
-  .pv-scene--tool-call .ui-run-line__row {
+  .pv-scene--tool-call .ui-activity-row__row {
     padding-inline-end: 0;
   }
 
-  .pv-scene--tool-call .ui-run-line__detail > .ui-collapsible__content {
+  .pv-scene--tool-call .ui-activity-row__detail > .ui-collapsible__content {
     padding-inline-end: 0;
   }
 
-  .pv-scene--tool-call .ui-run-line__chevron,
+  .pv-scene--tool-call .ui-activity-row__chevron,
   .pv-scene--tool-call .ui-label {
     display: none;
   }

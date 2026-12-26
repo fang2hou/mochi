@@ -76,7 +76,7 @@
   }
 
   .ui-list__row,
-  .ui-list-head {
+  .ui-list-header {
     display: flex;
     align-items: center;
     width: 100%;
@@ -101,7 +101,7 @@
     text-decoration: none;
   }
 
-  .ui-list__row:not(.ui-plate-row) {
+  .ui-list__row:not(.ui-highlight-row) {
     color: var(--color-text);
   }
 
@@ -134,7 +134,7 @@
   @media (hover: hover) {
     .ui-list__item:hover
       > .ui-list__row:is(a, button, :has(+ .ui-list__actions)):not(
-        .ui-plate-row
+        .ui-highlight-row
       ) {
       background: var(--color-row-hover);
     }
@@ -143,7 +143,7 @@
   .ui-list__item
     > .ui-list__row.ui-list__row:is(a, button):active:not(
       [data-selected],
-      .ui-plate-row
+      .ui-highlight-row
     ) {
     background: var(--color-fill);
   }
@@ -157,7 +157,7 @@
     opacity: 0.55;
   }
 
-  .ui-list__item > .ui-list__row[data-selected]:not(.ui-plate-row) {
+  .ui-list__item > .ui-list__row[data-selected]:not(.ui-highlight-row) {
     background: var(--color-accent-tint);
     color: var(--color-on-accent-tint);
   }
@@ -190,35 +190,35 @@
     );
   }
 
-  :is(.ui-list, .ui-list-head)[data-columns] .ui-list__cells {
+  :is(.ui-list, .ui-list-header)[data-columns] .ui-list__cells {
     display: grid;
     grid-template-columns: var(--list-columns);
     gap: var(--list-gap, var(--space-12));
   }
 
   /* So many columns have room; the ones behind them are gone from the head and from every row. */
-  :is(.ui-list, .ui-list-head)[data-columns="1"]
+  :is(.ui-list, .ui-list-header)[data-columns="1"]
     .ui-list__cells
     > :nth-child(n + 2),
-  :is(.ui-list, .ui-list-head)[data-columns="2"]
+  :is(.ui-list, .ui-list-header)[data-columns="2"]
     .ui-list__cells
     > :nth-child(n + 3),
-  :is(.ui-list, .ui-list-head)[data-columns="3"]
+  :is(.ui-list, .ui-list-header)[data-columns="3"]
     .ui-list__cells
     > :nth-child(n + 4),
-  :is(.ui-list, .ui-list-head)[data-columns="4"]
+  :is(.ui-list, .ui-list-header)[data-columns="4"]
     .ui-list__cells
     > :nth-child(n + 5),
-  :is(.ui-list, .ui-list-head)[data-columns="5"]
+  :is(.ui-list, .ui-list-header)[data-columns="5"]
     .ui-list__cells
     > :nth-child(n + 6),
-  :is(.ui-list, .ui-list-head)[data-columns="6"]
+  :is(.ui-list, .ui-list-header)[data-columns="6"]
     .ui-list__cells
     > :nth-child(n + 7),
-  :is(.ui-list, .ui-list-head)[data-columns="7"]
+  :is(.ui-list, .ui-list-header)[data-columns="7"]
     .ui-list__cells
     > :nth-child(n + 8),
-  :is(.ui-list, .ui-list-head)[data-columns="8"]
+  :is(.ui-list, .ui-list-header)[data-columns="8"]
     .ui-list__cells
     > :nth-child(n + 9) {
     display: none;
@@ -340,14 +340,15 @@
     margin-inline-start: auto;
     color: color-mix(
       in srgb,
-      var(--plate-current-ink, var(--color-on-accent-tint)) var(--plate-cover),
+      var(--highlight-current-ink, var(--color-on-accent-tint))
+        var(--highlight-cover),
       var(--color-text-muted)
     );
     font-size: var(--text-2xs);
     font-weight: 400;
   }
 
-  .ui-list__row[data-selected]:not(.ui-plate-row) .ui-list__count {
+  .ui-list__row[data-selected]:not(.ui-highlight-row) .ui-list__count {
     color: inherit;
   }
 
@@ -380,7 +381,7 @@
     line-height: 18px;
   }
 
-  .ui-list-head {
+  .ui-list-header {
     position: relative;
     height: 36px;
     padding-inline: calc(var(--space-6) + var(--space-2));
@@ -391,14 +392,14 @@
     white-space: nowrap;
   }
 
-  .ui-list-head[data-arrow] > .ui-list__cells {
+  .ui-list-header[data-arrow] > .ui-list__cells {
     margin-inline-end: calc(
       var(--list-actions) * (28px + var(--group-gap)) +
         min(var(--list-actions), 1) * 2px + 24px
     );
   }
 
-  .ui-list-head::after {
+  .ui-list-header::after {
     content: "";
     position: absolute;
     right: 16px;

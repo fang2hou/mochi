@@ -23,7 +23,7 @@ export default function ReasoningScene() {
   const beat = useBeats(1300);
   return (
     <Scene name="reasoning" beat={beat}>
-      <Reasoning open={beat === 0} doneLabel={t.took} tookMs={8000}>
+      <Reasoning open={beat === 0} doneLabel={t.took} durationMs={8000}>
         {t.thought}
       </Reasoning>
     </Scene>

@@ -30,10 +30,10 @@ import {
 import { Checkpoint } from "../../registry/ui/checkpoint";
 import { Composer } from "../../registry/ui/composer";
 import { ContextMeter } from "../../registry/ui/context-meter";
-import { DayLabel } from "../../registry/ui/day-label";
+import { DateLabel } from "../../registry/ui/date-label";
 import { Dictation, DictationButton } from "../../registry/ui/dictation";
-import { ChangingText } from "../../registry/ui/changing-text";
-import { Exchange } from "../../registry/ui/exchange";
+import { TextMorph } from "../../registry/ui/text-morph";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { Icon } from "../../registry/ui/icon";
 import { Marker } from "../../registry/ui/marker";
 import {
@@ -56,8 +56,8 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarItem,
-  SidebarNone,
-  SidebarPage,
+  SidebarEmpty,
+  SidebarInset,
   SidebarSearch,
 } from "../../registry/ui/sidebar";
 import { Spinner } from "../../registry/ui/spinner";
@@ -139,7 +139,7 @@ function ChatList({ chats, current, onOpen, onCreate }: ChatListProps) {
             </SidebarGroup>
           );
         })}
-        {found.length === 0 && <SidebarNone>{t.nothing}</SidebarNone>}
+        {found.length === 0 && <SidebarEmpty>{t.nothing}</SidebarEmpty>}
       </SidebarContent>
       <SidebarFooter>
         <SidebarItem href="#/" icon={ArrowLeft}>
@@ -176,7 +176,7 @@ function QuestionMenu({ turns, thread }: QuestionMenuProps) {
       <Menu
         onOpenChangeComplete={(open) => {
           if (open || chosen.current === undefined) return;
-          thread.current?.toMessage(chosen.current);
+          thread.current?.scrollToMessage(chosen.current);
           chosen.current = undefined;
         }}
       >
@@ -475,7 +475,7 @@ const TurnItem = memo(function TurnItem({
               current={turn.versions.at + 1}
               count={turn.versions.all.length}
               onCurrentChange={(current) => {
-                thread.current?.stay();
+                thread.current?.keepPosition();
                 agent.showVersion(chat, turn.id, current - 1);
               }}
             />
@@ -493,7 +493,7 @@ const TurnItem = memo(function TurnItem({
         />
       ) : turn.from === "date" ? (
         <Marker line>
-          <DayLabel at={turn.at} size="small" />
+          <DateLabel at={turn.at} size="small" />
         </Marker>
       ) : (
         <Checkpoint name={turn.name} onReturn={isLast ? undefined : goBack} />
@@ -552,14 +552,14 @@ function Talk({ current, chat, agent, asked, thread }: TalkProps) {
         data-away={isTalking || undefined}
         inert={isTalking}
         actionsRef={thread}
-        writing={isRunning(last)}
+        streaming={isRunning(last)}
         onLoadEarlier={
           chat !== undefined && chat.earlierDays > 0
             ? () => agent.loadEarlier(chat.id)
             : undefined
         }
         loadingEarlier={chat?.loading}
-        foot={
+        footer={
           <div className="pv-talk__foot">
             <MessageQueue
               messages={queue}
@@ -679,10 +679,10 @@ function Chats() {
         onOpen={(id) => setOpened(opened(id))}
         onCreate={create}
       />
-      <SidebarPage className="pv-sheet">
+      <SidebarInset className="pv-sheet">
         <div className="pv-talk">
           <header className="pv-talk__head">
-            <ChangingText
+            <TextMorph
               render={<h1 />}
               className="pv-talk__title"
               text={chat?.title ?? t.create}
@@ -700,7 +700,11 @@ function Chats() {
               <Icon icon={SquarePen} size={20} />
             </IconButton>
           </header>
-          <Exchange value={current} glides={false} className="pv-talk__thread">
+          <ContentTransition
+            value={current}
+            animateHeight={false}
+            className="pv-talk__thread"
+          >
             <Talk
               current={current}
               chat={chat}
@@ -708,9 +712,9 @@ function Chats() {
               asked={asked}
               thread={thread}
             />
-          </Exchange>
+          </ContentTransition>
         </div>
-      </SidebarPage>
+      </SidebarInset>
     </>
   );
 }

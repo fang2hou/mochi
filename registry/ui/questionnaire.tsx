@@ -14,11 +14,11 @@ import {
   useState,
 } from "react";
 import { Button } from "./button";
-import { ChangingText } from "./changing-text";
-import { CheckBox, CheckBoxGroup } from "./check-box";
-import { Choice } from "./choice";
+import { TextMorph } from "./text-morph";
+import { Checkbox, CheckboxGroup } from "./checkbox";
+import { FormControlLabel } from "./form-control-label";
 import { sendsMessage } from "./composer-keys";
-import { Exchange } from "./exchange";
+import { ContentTransition } from "./content-transition";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { isComposing } from "./is-composing";
@@ -43,7 +43,7 @@ import {
   withWords,
 } from "./questionnaire-state";
 import { Radio, RadioGroup } from "./radio-group";
-import { StableText } from "./stable-text";
+import { StableWidthText } from "./stable-width-text";
 import { Textarea } from "./textarea";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./questionnaire.css";
@@ -122,16 +122,16 @@ function OwnWords({ question, draft, label, field, onDraft }: OwnWordsProps) {
   };
   return (
     <div
-      className="ui-choice ui-choice--card ui-lined ui-touch ui-questionnaire__own"
+      className="ui-form-control-label ui-form-control-label--card ui-lined ui-touch ui-questionnaire__own"
       onMouseDown={keepFocus}
       onClick={write}
       onBlur={letGo}
     >
-      <span className="ui-choice__control">
+      <span className="ui-form-control-label__control">
         {single ? (
           <Radio ref={control} value={ownValue} label={label} />
         ) : (
-          <CheckBox ref={control} value={ownValue} label={label} />
+          <Checkbox ref={control} value={ownValue} label={label} />
         )}
       </span>
       <Textarea
@@ -187,16 +187,16 @@ function Ask({
   const rows = (
     <>
       {options.map(({ value, label, note }) => (
-        <Choice
+        <FormControlLabel
           key={value}
           card
           description={note}
           control={
-            single ? <Radio value={value} /> : <CheckBox value={value} />
+            single ? <Radio value={value} /> : <Checkbox value={value} />
           }
         >
           {label}
-        </Choice>
+        </FormControlLabel>
       ))}
       {!onlyOptions && (
         <OwnWords
@@ -227,7 +227,7 @@ function Ask({
       {rows}
     </RadioGroup>
   ) : (
-    <CheckBoxGroup
+    <CheckboxGroup
       aria-labelledby={labelledBy}
       value={[...draft.chosen, ...(draft.own ? [ownValue] : [])]}
       onValueChange={(values) => {
@@ -242,7 +242,7 @@ function Ask({
       }}
     >
       {rows}
-    </CheckBoxGroup>
+    </CheckboxGroup>
   );
 }
 
@@ -449,7 +449,7 @@ export function Questionnaire({
     >
       <div className="ui-questionnaire__stage">
         <div ref={content} className="ui-questionnaire__content">
-          <Exchange value={answeredElsewhere} glides={false}>
+          <ContentTransition value={answeredElsewhere} animateHeight={false}>
             {answeredElsewhere ? (
               <ul className="ui-questionnaire__closed">
                 {questions.map((each) => (
@@ -459,7 +459,7 @@ export function Questionnaire({
             ) : (
               <>
                 <div className="ui-questionnaire__head">
-                  <ChangingText
+                  <TextMorph
                     render={<p />}
                     id={titleId}
                     tabIndex={-1}
@@ -468,7 +468,7 @@ export function Questionnaire({
                       question?.question ?? (sent ? text.answers : text.summary)
                     }
                   />
-                  <ChangingText
+                  <TextMorph
                     className="ui-questionnaire__count ui-chrome"
                     text={
                       question === undefined || alone
@@ -477,7 +477,7 @@ export function Questionnaire({
                     }
                   />
                 </div>
-                <Exchange value={at} glides={false}>
+                <ContentTransition value={at} animateHeight={false}>
                   <div
                     className="ui-questionnaire__page"
                     data-forward={forward || undefined}
@@ -541,13 +541,16 @@ export function Questionnaire({
                       </>
                     )}
                   </div>
-                </Exchange>
+                </ContentTransition>
               </>
             )}
-          </Exchange>
+          </ContentTransition>
         </div>
       </div>
-      <Exchange value={sent || closed} className="ui-questionnaire__end">
+      <ContentTransition
+        value={sent || closed}
+        className="ui-questionnaire__end"
+      >
         {sent || closed ? (
           <p
             ref={result}
@@ -587,7 +590,7 @@ export function Questionnaire({
                 focusableWhenDisabled
                 onClick={question === undefined ? () => submit(answers) : next}
               >
-                <StableText
+                <StableWidthText
                   align="center"
                   current={onward}
                   variants={
@@ -600,7 +603,7 @@ export function Questionnaire({
             </div>
           </div>
         )}
-      </Exchange>
+      </ContentTransition>
     </section>
   );
 }

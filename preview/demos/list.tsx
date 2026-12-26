@@ -7,7 +7,7 @@ import { Icon } from "../../registry/ui/icon";
 import {
   List,
   ListCell,
-  ListHead,
+  ListHeader,
   ListItem,
   ListLabel,
   listLeaveMs,
@@ -37,7 +37,7 @@ const texts = defineTexts({
     busy: "処理中の行",
     columns: "カラムとヘッダー",
     rowActions: "行アクション",
-    columnsNote: "ListHead と List に同じ columns を渡します。",
+    columnsNote: "ListHeader と List に同じ columns を渡します。",
     rowActionsNote: "ボタンの領域は確保されていて、テキストに重なりません。",
     actions: "アクション付きドキュメント一覧",
     actionsNote:
@@ -298,11 +298,11 @@ function Columns() {
   const t = useTexts(texts);
   return (
     <div style={{ width: 640 }}>
-      <ListHead {...layout}>
+      <ListHeader {...layout}>
         <span>{t.name}</span>
         <span>{t.updated}</span>
         <span>{t.owner}</span>
-      </ListHead>
+      </ListHeader>
       <List divided {...layout}>
         <ListItem>
           <ListRow>
@@ -467,12 +467,12 @@ function Documents() {
         <ScrollArea
           horizontal
           header={
-            <ListHead {...documentColumns}>
+            <ListHeader {...documentColumns}>
               <span>{t.name}</span>
               <span>{t.updated}</span>
               <span>{t.owner}</span>
               <span>{t.state}</span>
-            </ListHead>
+            </ListHeader>
           }
         >
           <List divided {...documentColumns}>

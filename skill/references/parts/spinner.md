@@ -2,7 +2,7 @@
 
 The turning mark for work without a known end, in the text colour and the sizes of the icons: in a button, a badge, a field, an empty state.
 
-Not for: content whose shape is known (`skeleton`), work that can be measured (`progress-bar`), a press on a button (`feedback` brings it).
+Not for: content whose shape is known (`skeleton`), work that can be measured (`progress`), a press on a button (`feedback` brings it).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/spinner

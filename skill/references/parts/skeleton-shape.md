@@ -1,6 +1,6 @@
 # skeleton-shape
 
-Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a `SkeletonGroup` that is announced once. `Exchange` brings it and takes it away.
+Loading: the shape of a text, rows of a list, a table, a card or a chart, as high as the real one, in a `SkeletonGroup` that is announced once. `ContentTransition` brings it and takes it away.
 
 Not for: a single value (`skeleton`), a press being worked on (`feedback`), work without a shape (`spinner`).
 

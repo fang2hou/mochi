@@ -1,12 +1,12 @@
 import { useId, useLayoutEffect, useRef } from "react";
 import { Button } from "../../registry/ui/button";
-import { Exchange } from "../../registry/ui/exchange";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { Radio, RadioGroup } from "../../registry/ui/radio-group";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { Slider } from "../../registry/ui/slider";
 import { colour, hexOf, themeClass } from "../../skill/scripts/theme-colours";
 import { installCommand } from "../../tooling/brand";
-import { Choice } from "../../registry/ui/choice";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { CodeBlock } from "./code-block";
 import { ColourField } from "./colour-field";
 import { CopyCommandWithChoice } from "./copy-command";
@@ -60,14 +60,14 @@ function Samples() {
             onClick={() => setTheme(name)}
           >
             <ThemePiece />
-            <Choice
+            <FormControlLabel
               card
               className="pv-theme__choice"
               control={<Radio value={name} />}
               description={words[name].about}
             >
               {words[name].name}
-            </Choice>
+            </FormControlLabel>
           </div>
         ))}
       </RadioGroup>
@@ -168,7 +168,7 @@ function Use() {
   const isOwn = name === ownName;
   const asTheyCome = name === "ink";
   return (
-    <Exchange value={isOwn ? "own" : "preset"}>
+    <ContentTransition value={isOwn ? "own" : "preset"}>
       {isOwn ? (
         <div className="pv-use">
           <p>{t.useOwn}</p>
@@ -193,7 +193,7 @@ function Use() {
           />
         </div>
       )}
-    </Exchange>
+    </ContentTransition>
   );
 }
 

@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "../../registry/ui/card";
-import { Exchange } from "../../registry/ui/exchange";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import {
@@ -340,7 +340,7 @@ function OneView() {
           {t.quick}
         </Button>
       </div>
-      <Exchange
+      <ContentTransition
         value="view"
         loading={wait !== undefined}
         skeleton={
@@ -363,7 +363,7 @@ function OneView() {
             <Person name={t.people[2][0]} team={t.people[2][1]} />
           </List>
         </div>
-      </Exchange>
+      </ContentTransition>
     </div>
   );
 }

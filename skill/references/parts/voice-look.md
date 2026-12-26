@@ -1,6 +1,6 @@
 # voice-look
 
-The eyes and the mouth of a `voice-face`: how they look in each state, when they blink and when they smile.
+The eyes and the mouth of a `voice-avatar`: how they look in each state, when they blink and when they smile.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/voice-look

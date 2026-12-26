@@ -17,7 +17,7 @@ import { sendsMessage } from "./composer-keys";
 import { Icon, StopGlyph } from "./icon";
 import { classes } from "./part";
 import { presenceProps, usePresence } from "./presence";
-import { SpokenText } from "./spoken-text";
+import { Transcript } from "./transcript";
 import { Textarea, type TextareaProps } from "./textarea";
 import { useUiText } from "./ui-text";
 import "./composer.css";
@@ -258,7 +258,7 @@ export function Composer({
         disabled={disabled}
         minRows={minRows}
         maxRows={maxRows}
-        head={
+        header={
           attachments !== undefined && (
             <div className="ui-composer__attachments" onClick={keepFocus}>
               {attachments}
@@ -272,10 +272,10 @@ export function Composer({
               {text.placeholder}
             </span>
           ) : (
-            <SpokenText text={written} rest={uncertain} />
+            <Transcript text={written} rest={uncertain} />
           ))
         }
-        foot={
+        footer={
           <>
             <span
               className="ui-composer__row"

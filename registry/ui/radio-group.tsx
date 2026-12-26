@@ -30,7 +30,7 @@ export interface RadioProps extends Omit<
   ComponentProps<typeof BaseRadio.Root>,
   "className"
 > {
-  // Its name where no visible text stands beside it in a `Choice`.
+  // Its name where no visible text stands beside it in a `FormControlLabel`.
   readonly label?: string;
   readonly className?: string;
 }

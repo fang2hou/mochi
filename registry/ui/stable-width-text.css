@@ -1,0 +1,26 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-stable-width-text {
+    display: inline-grid;
+    justify-items: start;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-stable-width-text[data-align="center"] {
+    justify-items: center;
+  }
+
+  .ui-stable-width-text[data-align="end"] {
+    justify-items: end;
+  }
+
+  .ui-stable-width-text > * {
+    grid-area: 1 / 1;
+  }
+
+  .ui-stable-width-text__room {
+    visibility: hidden;
+  }
+}

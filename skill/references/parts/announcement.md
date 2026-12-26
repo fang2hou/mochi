@@ -2,7 +2,7 @@
 
 One sentence said politely by a screen reader when something changes that has no text of its own on the page.
 
-Not for: an error (`error-bar`), news (`toast`); both are announced already.
+Not for: an error (`error-banner`), news (`toast`); both are announced already.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/announcement

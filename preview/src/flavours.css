@@ -75,12 +75,12 @@
 }
 
 /* One face goes as the other comes, while the ground is on its way. */
-.pv-flavour .ui-voice-face__features {
+.pv-flavour .ui-voice-avatar__features {
   opacity: 0;
   transition: opacity var(--duration-screen) var(--ease);
 }
 
-.pv-flavour[data-checked] .ui-voice-face__features {
+.pv-flavour[data-checked] .ui-voice-avatar__features {
   opacity: 1;
 }
 

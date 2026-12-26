@@ -124,10 +124,10 @@ function Basic() {
       name={t.venue}
       text={t.venueText}
       state="done"
-      tookMs={8700}
+      durationMs={8700}
       steps={[
-        { id: "collect", state: "done", text: t.collected, tookMs: 3400 },
-        { id: "check", state: "done", text: t.checked, tookMs: 5300 },
+        { id: "collect", state: "done", text: t.collected, durationMs: 3400 },
+        { id: "check", state: "done", text: t.checked, durationMs: 5300 },
       ]}
       result={t.venueResult}
       style={{ width: 560 }}
@@ -143,7 +143,7 @@ function HeldOpen() {
       name={t.venue}
       text={t.venueText}
       state="done"
-      tookMs={8700}
+      durationMs={8700}
       result={t.venueResult}
       style={{ width: 560 }}
     />
@@ -160,7 +160,7 @@ function Running() {
       state="running"
       since={since}
       steps={[
-        { id: "collect", state: "done", text: t.collected, tookMs: 3400 },
+        { id: "collect", state: "done", text: t.collected, durationMs: 3400 },
         { id: "check", state: "running", text: t.checking },
       ]}
       style={{ width: 560 }}
@@ -175,7 +175,7 @@ function Failed() {
       name={t.material}
       text={t.materialText}
       state="failed"
-      tookMs={6100}
+      durationMs={6100}
       steps={[
         { id: "search", state: "done", text: t.searched },
         { id: "open", state: "failed", text: t.locked },
@@ -221,7 +221,7 @@ function Team() {
         text={t.venueText}
         state={step < 2 ? "running" : "done"}
         since={since}
-        tookMs={step < 2 ? undefined : 4000}
+        durationMs={step < 2 ? undefined : 4000}
         steps={[
           {
             id: "collect",
@@ -243,7 +243,7 @@ function Team() {
         text={t.lunchText}
         state={step < 3 ? "running" : "done"}
         since={since}
-        tookMs={step < 3 ? undefined : 6000}
+        durationMs={step < 3 ? undefined : 6000}
         steps={[
           {
             id: "look",

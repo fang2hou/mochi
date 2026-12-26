@@ -3,7 +3,7 @@ import {
   Message,
   MessageActions,
   MessageContent,
-  MessageCopy,
+  MessageCopyButton,
 } from "../../registry/ui/message";
 import { ReadAloud, type Reading } from "../../registry/ui/read-aloud";
 import {
@@ -95,7 +95,7 @@ function Answer() {
     <Message from="agent">
       <MessageContent>{t.answer}</MessageContent>
       <MessageActions>
-        <MessageCopy />
+        <MessageCopyButton />
         <ReadAloud
           state={state}
           onStateChange={(next) => {

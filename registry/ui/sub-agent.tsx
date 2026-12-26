@@ -4,29 +4,29 @@ import type { ComponentProps, ReactNode } from "react";
 import { SubAgentIcon } from "./agent-icons";
 import { classes } from "./part";
 import {
-  RunLine,
-  type RunOpenProps,
-  useRunAnnouncement,
-  useRunOpen,
-} from "./run-line";
+  ActivityRow,
+  type ActivityOpenProps,
+  useActivityAnnouncement,
+  useActivityOpen,
+} from "./activity-row";
 import type { RunState } from "./run-state";
-import { type RunStep, RunStepList } from "./run-steps";
+import { type AgentStep, AgentStepList } from "./agent-steps";
 import { useUiText } from "./ui-text";
 import "./sub-agent.css";
 
 export interface SubAgentProps
-  extends Omit<ComponentProps<"div">, "children">, RunOpenProps {
+  extends Omit<ComponentProps<"div">, "children">, ActivityOpenProps {
   // What it is called by its task: 経費の確認担当.
   readonly name: string;
   // What it was asked to do, in one sentence.
   readonly text: string;
   readonly state: RunState;
-  readonly steps?: readonly RunStep[];
+  readonly steps?: readonly AgentStep[];
   // What it reported back.
   readonly result?: ReactNode;
   readonly resultLabel?: string;
   readonly since?: number;
-  readonly tookMs?: number;
+  readonly durationMs?: number;
 }
 
 export function SubAgent({
@@ -37,7 +37,7 @@ export function SubAgent({
   result,
   resultLabel,
   since,
-  tookMs,
+  durationMs,
   open,
   defaultOpen,
   onOpenChange,
@@ -54,28 +54,28 @@ export function SubAgent({
     },
     { result: resultLabel },
   );
-  const [isOpen, setOpen] = useRunOpen(state, {
+  const [isOpen, setOpen] = useActivityOpen(state, {
     open,
     defaultOpen,
     onOpenChange,
   });
-  const region = useRunAnnouncement(state, `${name} ${text}`);
+  const region = useActivityAnnouncement(state, `${name} ${text}`);
   const hasDetail = steps.length > 0 || result !== undefined;
   return (
     <div {...rest} className={classes("ui-sub-agent", className)}>
-      <RunLine
+      <ActivityRow
         state={state}
         icon={SubAgentIcon}
         lead={name}
         text={text}
         since={since}
-        tookMs={tookMs}
+        durationMs={durationMs}
         open={isOpen}
         onOpenChange={setOpen}
         detail={
           hasDetail ? (
             <div className="ui-sub-agent__detail">
-              {steps.length > 0 && <RunStepList steps={steps} />}
+              {steps.length > 0 && <AgentStepList steps={steps} />}
               {result !== undefined && (
                 <div className="ui-sub-agent__result">
                   <span className="ui-label">{words.result}</span>

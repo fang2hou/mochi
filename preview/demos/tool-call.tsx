@@ -123,7 +123,7 @@ function Done() {
       icon={BookUser}
       state="done"
       text={t.contacts}
-      tookMs={1400}
+      durationMs={1400}
       input={[
         [t.companyLabel, t.company],
         [t.departmentLabel, t.department],
@@ -136,7 +136,7 @@ function Done() {
 
 function LineAlone() {
   const t = useTexts(texts);
-  return <ToolCall state="done" text={t.looked} tookMs={3200} />;
+  return <ToolCall state="done" text={t.looked} durationMs={3200} />;
 }
 
 function Running() {
@@ -166,7 +166,7 @@ function Failed() {
       icon={Mail}
       state="failed"
       text={t.mail}
-      tookMs={5200}
+      durationMs={5200}
       input={[
         [t.toLabel, t.to],
         [t.subjectLabel, t.subject],
@@ -211,7 +211,7 @@ function Lookup() {
         state={done ? "done" : "running"}
         text={done ? t.looked : t.looking}
         since={since}
-        tookMs={done ? 3200 : undefined}
+        durationMs={done ? 3200 : undefined}
         input={[
           [t.daysLabel, t.days],
           [t.peopleLabel, t.people],

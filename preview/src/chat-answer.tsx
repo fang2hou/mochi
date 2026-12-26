@@ -3,16 +3,16 @@ import { type ReactNode, memo, useState } from "react";
 import { Approval } from "../../registry/ui/approval";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
 import { Button } from "../../registry/ui/button";
-import { FactList } from "../../registry/ui/facts";
+import { DescriptionList } from "../../registry/ui/metadata";
 import { Icon } from "../../registry/ui/icon";
 import { Marker } from "../../registry/ui/marker";
 import {
   Message,
   MessageActions,
   MessageContent,
-  MessageCopy,
+  MessageCopyButton,
   MessageRating,
-  MessageRetry,
+  MessageRetryButton,
   type Rating,
 } from "../../registry/ui/message";
 import { type Reading, ReadAloud } from "../../registry/ui/read-aloud";
@@ -23,9 +23,9 @@ import {
   emptyAnswer,
 } from "../../registry/ui/questionnaire-state";
 import { Reasoning } from "../../registry/ui/reasoning";
-import { RunSteps, type RunStepState } from "../../registry/ui/run-steps";
+import { AgentSteps, type AgentStepState } from "../../registry/ui/agent-steps";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
-import { SourceList, SourceMark } from "../../registry/ui/source";
+import { SourceList, InlineCitation } from "../../registry/ui/citation";
 import { formatClock } from "../../registry/ui/time-format";
 import { useUiLocale } from "../../registry/ui/ui-text";
 import { blocksOf, type Piece } from "./answer-text";
@@ -45,7 +45,7 @@ function Pieces({ pieces, sources }: PiecesProps) {
     if (piece.kind === "source") {
       const source = sources[piece.number - 1];
       return source === undefined ? null : (
-        <SourceMark key={index} source={source} number={piece.number} />
+        <InlineCitation key={index} source={source} number={piece.number} />
       );
     }
     return piece.kind === "text" ? (
@@ -78,14 +78,14 @@ function Steps({ turn }: { readonly turn: AgentTurn }) {
   const { steps: all = [] } = turn.script;
   // Whoever stops the agent knows why; only what it did until then is left.
   const steps = turn.phase === "stopped" ? all.slice(0, turn.stepsDone) : all;
-  const stateOf = (at: number): RunStepState => {
+  const stateOf = (at: number): AgentStepState => {
     if (at < turn.stepsDone) return "done";
     return at > turn.stepsDone ? "waiting" : "running";
   };
   return steps.length === 0 ? null : (
-    <RunSteps
+    <AgentSteps
       since={turn.phaseAt}
-      tookMs={turn.workedMs}
+      durationMs={turn.workedMs}
       steps={steps.map((step, at) => {
         const state = stateOf(at);
         const isDone = state === "done";
@@ -113,7 +113,7 @@ function Asked({ turn, request, onDecide }: AskedProps) {
       request={request.request}
       facts={request.facts}
       decision={turn.decision}
-      words={turn.words}
+      reply={turn.words}
       onDecide={(decision, words) =>
         onDecide(decision === "refused" ? "refused" : "allowed", words)
       }
@@ -154,7 +154,7 @@ function Inquired({ inquiry, answers, onAnswer }: InquiredProps) {
       />
     );
   return (
-    <FactList
+    <DescriptionList
       items={given.map((question) => [
         question.question,
         answerWords(question, answers?.[question.id] ?? emptyAnswer).join(" "),
@@ -217,12 +217,12 @@ export const ChatAnswer = memo(function ChatAnswer({
     onRetried();
   };
   return (
-    <Message from="agent" writing={running}>
+    <Message from="agent" streaming={running}>
       {thoughts !== undefined && (
         <Reasoning
           thinking={isThinking}
           since={turn.startedAt}
-          tookMs={turn.thoughtMs}
+          durationMs={turn.thoughtMs}
         >
           {isThinking ? thoughts.slice(0, turn.shown) : thoughts}
         </Reasoning>
@@ -278,8 +278,8 @@ export const ChatAnswer = memo(function ChatAnswer({
       ) : (
         text !== "" && (
           <MessageActions>
-            <MessageCopy />
-            {isLast && !isSettled && <MessageRetry onClick={retry} />}
+            <MessageCopyButton />
+            {isLast && !isSettled && <MessageRetryButton onClick={retry} />}
             <MessageRating value={rating} onValueChange={setRating} />
             <ReadAloud
               state={reading}

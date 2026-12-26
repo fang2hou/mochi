@@ -7,14 +7,14 @@ import {
   ChatThreadItem,
 } from "../../registry/ui/chat-thread";
 import { Composer } from "../../registry/ui/composer";
-import { DayLabel } from "../../registry/ui/day-label";
+import { DateLabel } from "../../registry/ui/date-label";
 import { Icon } from "../../registry/ui/icon";
 import { Marker } from "../../registry/ui/marker";
 import {
   Message,
   MessageActions,
   MessageContent,
-  MessageCopy,
+  MessageCopyButton,
 } from "../../registry/ui/message";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
 import {
@@ -191,8 +191,8 @@ function FromQuestionToAnswer() {
   return (
     <div style={frame}>
       <ChatThread
-        writing={writing}
-        foot={
+        streaming={writing}
+        footer={
           <Composer
             value={draft}
             onValueChange={setDraft}
@@ -223,7 +223,7 @@ function FromQuestionToAnswer() {
               </Message>
             </ChatThreadItem>,
             <ChatThreadItem key={`a${index}`} message={`a${index}`}>
-              <Message from="agent" writing={isLast && writing}>
+              <Message from="agent" streaming={isLast && writing}>
                 <MessageContent>
                   {text === "" ? (
                     <ShimmerText active={isLast && writing}>
@@ -236,7 +236,7 @@ function FromQuestionToAnswer() {
                   )}
                 </MessageContent>
                 <MessageActions>
-                  <MessageCopy />
+                  <MessageCopyButton />
                 </MessageActions>
               </Message>
             </ChatThreadItem>,
@@ -264,7 +264,7 @@ const Day = memo(function Day({ day }: { readonly day: number }) {
     <>
       <ChatThreadItem message={`date-${day}`}>
         <Marker line>
-          <DayLabel at={workdays[day] ?? 0} size="small" />
+          <DateLabel at={workdays[day] ?? 0} size="small" />
         </Marker>
       </ChatThreadItem>
       <ChatThreadItem message={`ask-${day}`} startsTurn>
@@ -312,7 +312,7 @@ function LongConversation() {
           tone="quiet"
           size="small"
           leading={<Icon icon={CornerLeftUp} />}
-          onClick={() => thread.current?.toMessage("ask-5")}
+          onClick={() => thread.current?.scrollToMessage("ask-5")}
         >
           {t.lastWeek}
         </Button>
@@ -320,7 +320,7 @@ function LongConversation() {
           tone="quiet"
           size="small"
           leading={<Icon icon={CornerLeftUp} />}
-          onClick={() => thread.current?.toMessage(`ask-${days - 1}`)}
+          onClick={() => thread.current?.scrollToMessage(`ask-${days - 1}`)}
         >
           {t.first}
         </Button>

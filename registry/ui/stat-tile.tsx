@@ -18,9 +18,9 @@ export interface StatTileProps extends Omit<
   readonly unit?: ReactNode;
   readonly note?: ReactNode;
   // The figure the group is about.
-  readonly main?: boolean;
+  readonly primary?: boolean;
   // For a value of words or of two amounts, which may break its line.
-  readonly long?: boolean;
+  readonly wrap?: boolean;
 }
 
 export function StatTile({
@@ -28,18 +28,18 @@ export function StatTile({
   value,
   unit,
   note,
-  main = false,
-  long = false,
+  primary = false,
+  wrap = false,
   className,
   ...rest
 }: StatTileProps) {
   return (
     <Surface
-      tone={main ? "accent" : "subtle"}
+      tone={primary ? "accent" : "subtle"}
       radius="control"
       className={classes("ui-stat-tile", className)}
-      data-main={main || undefined}
-      data-long={long || undefined}
+      data-primary={primary || undefined}
+      data-wrap={wrap || undefined}
       {...rest}
     >
       <dt className="ui-stat-tile__label">

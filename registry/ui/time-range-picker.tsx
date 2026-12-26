@@ -28,7 +28,7 @@ export interface TimeRangePickerProps extends Omit<
 > {
   readonly range: TimeRange;
   // The range only says where the columns open; nothing is selected yet.
-  readonly unset?: boolean;
+  readonly unselected?: boolean;
   readonly onChange: (range: TimeRange) => void;
   readonly startLabel?: string;
   readonly endLabel?: string;
@@ -38,7 +38,7 @@ export interface TimeRangePickerProps extends Omit<
 
 export function TimeRangePicker({
   range,
-  unset = false,
+  unselected = false,
   onChange,
   startLabel,
   endLabel,
@@ -119,7 +119,7 @@ export function TimeRangePicker({
         label={text.startTime}
         className="ui-time-column--start"
         slots={starts}
-        selected={unset ? undefined : range.start}
+        selected={unselected ? undefined : range.start}
         anchor={range.start}
         onSelect={(start) => onChange(withStart(range, start))}
       />
@@ -128,7 +128,7 @@ export function TimeRangePicker({
         label={text.endTime}
         className="ui-time-column--end"
         slots={ends}
-        selected={unset ? undefined : range.end}
+        selected={unselected ? undefined : range.end}
         anchor={range.end}
         onSelect={(end) => {
           const next = withEnd(range, end);

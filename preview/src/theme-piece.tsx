@@ -5,10 +5,10 @@ import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { Notice } from "../../registry/ui/notice";
 import {
-  ProgressBar,
+  Progress,
   ProgressLabel,
   ProgressValue,
-} from "../../registry/ui/progress-bar";
+} from "../../registry/ui/progress";
 import { Surface } from "../../registry/ui/surface";
 import { useTexts } from "./language";
 import { pieceTexts } from "./theme-texts";
@@ -44,10 +44,10 @@ export function ThemePiece() {
           <Badge tone="warning">{t.byTomorrow}</Badge>
         </li>
       </ul>
-      <ProgressBar value={72} tone="accent">
+      <Progress value={72} tone="accent">
         <ProgressLabel>{t.ready}</ProgressLabel>
         <ProgressValue />
-      </ProgressBar>
+      </Progress>
       <footer className="pv-sample__foot">
         <Button tone="ghost">{t.skip}</Button>
         <Button tone="primary">{t.join}</Button>

@@ -8,7 +8,7 @@ Not for: the files of a folder (`list`).
 npx shadcn@latest add fang2hou/mochi/attachment
 ```
 
-Files: `attachment.tsx`, `attachment.css`. Comes with: `button`, `file-name`, `icon`, `part`, `press`, `progress-bar`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `attachment.tsx`, `attachment.css`. Comes with: `button`, `file-name`, `icon`, `part`, `press`, `progress`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -10,8 +10,8 @@ Files: `time-range-picker.tsx`, `time-range-picker.css`. Comes with: `locale`, `
 
 ## Components
 
-- `TimeRangePicker`: `range: TimeRange`, `unset?: boolean`, `onChange: (range: TimeRange) => void`, `startLabel?: string`, `endLabel?: string`, `locale?: string`; plus the props of `<div>`
-  - `unset`: The range only says where the columns open; nothing is selected yet.
+- `TimeRangePicker`: `range: TimeRange`, `unselected?: boolean`, `onChange: (range: TimeRange) => void`, `startLabel?: string`, `endLabel?: string`, `locale?: string`; plus the props of `<div>`
+  - `unselected`: The range only says where the columns open; nothing is selected yet.
   - `locale`: For a part in another language than the page; without it the language of the page holds.
 
 ## Types

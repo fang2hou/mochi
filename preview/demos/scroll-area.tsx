@@ -5,13 +5,13 @@ import { Card } from "../../registry/ui/card";
 import {
   List,
   ListCell,
-  ListHead,
+  ListHeader,
   ListItem,
   ListRow,
   ListText,
 } from "../../registry/ui/list";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import {
   type DemoMeta,
   defineTexts,
@@ -206,7 +206,7 @@ function Shrinking() {
         </ScrollArea>
       </Card>
       <Button tone="ghost" size="small" onClick={() => setAll(!all)}>
-        <StableText
+        <StableWidthText
           current={all ? t.three : t.all}
           variants={[t.three, t.all]}
           align="center"
@@ -285,13 +285,13 @@ function Projects() {
         horizontal
         style={{ height: "100%" }}
         header={
-          <ListHead {...layout}>
+          <ListHeader {...layout}>
             <span>{t.name}</span>
             <span>{t.updated}</span>
             <span>{t.owner}</span>
             <span>{t.progress}</span>
             <span>{t.state}</span>
-          </ListHead>
+          </ListHeader>
         }
       >
         <List divided {...layout}>

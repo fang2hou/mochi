@@ -31,7 +31,7 @@ import {
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { pressClass } from "./press";
-import { ProgressBar } from "./progress-bar";
+import { Progress } from "./progress";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./attachment.css";
 
@@ -154,7 +154,7 @@ export function Attachment({
     </span>
   ) : uploading ? (
     <>
-      <ProgressBar
+      <Progress
         value={progress}
         tone="accent"
         label={`${text.uploading} ${name}`}

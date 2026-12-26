@@ -15,8 +15,8 @@ import {
 import { useEffect, useState } from "react";
 import { Avatar } from "../../registry/ui/avatar";
 import { Button, IconButton } from "../../registry/ui/button";
-import { CheckBox } from "../../registry/ui/check-box";
-import { Choice } from "../../registry/ui/choice";
+import { Checkbox } from "../../registry/ui/checkbox";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import {
   Dialog,
   DialogBody,
@@ -32,7 +32,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../../registry/ui/dialog";
-import { Exchange } from "../../registry/ui/exchange";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import {
   Field,
   FieldLabel,
@@ -63,7 +63,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "../../registry/ui/sidebar";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Switch } from "../../registry/ui/switch";
 import { Textarea } from "../../registry/ui/textarea";
 import {
@@ -113,7 +113,8 @@ const texts = defineTexts({
     mailTeam: "同じチームの人も読めるようにする",
     invite: "招待を送る",
     compare: "リストと詳細の 2 カラム",
-    compareNote: "steady を指定すると、内容が変わっても高さは変わりません。",
+    compareNote:
+      "fixedHeight を指定すると、内容が変わっても高さは変わりません。",
     history: "変更履歴",
     historyText: "バージョンを選ぶと、その時点の内容を確認できます。",
     version4: "今日 10:24",
@@ -267,7 +268,7 @@ const texts = defineTexts({
     mailTeam: "同一团队的人也可以阅读",
     invite: "发送邀请",
     compare: "列表与详情并排",
-    compareNote: "传入 steady，切换选中项时高度保持不变。",
+    compareNote: "传入 fixedHeight，切换选中项时高度保持不变。",
     history: "修改记录",
     historyText: "选中一个版本，查看当时的内容。",
     version4: "今天 10:24",
@@ -414,7 +415,8 @@ const texts = defineTexts({
     mailTeam: "Let the rest of the team read them",
     invite: "Send invitations",
     compare: "A list beside its content",
-    compareNote: "With steady the height stays the same, whatever is selected.",
+    compareNote:
+      "With fixedHeight, the height stays the same, whatever is selected.",
     history: "Version history",
     historyText: "Select a version to read what it said.",
     version4: "Today, 10:24",
@@ -711,24 +713,28 @@ function FormInGroups() {
             <Fieldset>
               <FieldsetLegend>{t.records}</FieldsetLegend>
               <div style={pair}>
-                <Choice
-                  control={<CheckBox defaultChecked />}
+                <FormControlLabel
+                  control={<Checkbox defaultChecked />}
                   description={t.recordText}
                 >
                   {t.record}
-                </Choice>
-                <Choice
-                  control={<CheckBox defaultChecked />}
+                </FormControlLabel>
+                <FormControlLabel
+                  control={<Checkbox defaultChecked />}
                   description={t.summaryText}
                 >
                   {t.summary}
-                </Choice>
+                </FormControlLabel>
               </div>
             </Fieldset>
             <Fieldset>
               <FieldsetLegend>{t.sharing}</FieldsetLegend>
-              <Choice control={<CheckBox defaultChecked />}>{t.mailAll}</Choice>
-              <Choice control={<CheckBox />}>{t.mailTeam}</Choice>
+              <FormControlLabel control={<Checkbox defaultChecked />}>
+                {t.mailAll}
+              </FormControlLabel>
+              <FormControlLabel control={<Checkbox />}>
+                {t.mailTeam}
+              </FormControlLabel>
             </Fieldset>
           </div>
         </DialogScroll>
@@ -765,7 +771,7 @@ function ListAndContent() {
       <DialogTrigger render={<Button tone="secondary" />}>
         {t.history}
       </DialogTrigger>
-      <DialogContent size="wide" steady>
+      <DialogContent size="wide" fixedHeight>
         <DialogHeader>
           <DialogTitle>{t.history}</DialogTitle>
           <DialogDescription>{t.historyText}</DialogDescription>
@@ -787,13 +793,13 @@ function ListAndContent() {
             </List>
           </ScrollArea>
           <DialogScroll>
-            <Exchange value={chosen} glides={false}>
+            <ContentTransition value={chosen} animateHeight={false}>
               {versions[chosen]?.lines.map((line) => (
                 <p key={line} style={{ margin: "0 0 var(--space-6)" }}>
                   {line}
                 </p>
               ))}
-            </Exchange>
+            </ContentTransition>
           </DialogScroll>
         </DialogBody>
         <DialogFooter>
@@ -878,23 +884,23 @@ function WithNavigation() {
               </SidebarContent>
             </Sidebar>
             <DialogScroll>
-              <Exchange value={shown} glides={false}>
+              <ContentTransition value={shown} animateHeight={false}>
                 <Fieldset style={{ maxWidth: 560 }}>
                   <FieldsetLegend>{shown}</FieldsetLegend>
                   {sections
                     .find(({ name }) => name === shown)
                     ?.rows.map(([name, description]) => (
-                      <Choice
+                      <FormControlLabel
                         key={name}
                         controlAtEnd
                         control={<Switch defaultChecked />}
                         description={description}
                       >
                         {name}
-                      </Choice>
+                      </FormControlLabel>
                     ))}
                 </Fieldset>
-              </Exchange>
+              </ContentTransition>
             </DialogScroll>
           </DialogBody>
         </SidebarProvider>
@@ -1108,7 +1114,7 @@ function Widening() {
         )}
         <DialogFooter>
           <Button tone="ghost" onClick={() => setPreview(!preview)}>
-            <StableText
+            <StableWidthText
               current={preview ? t.hidePreview : t.showPreview}
               variants={[t.showPreview, t.hidePreview]}
             />

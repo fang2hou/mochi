@@ -17,7 +17,7 @@ Work through all of it in this order, on the files of the diff or of the page. J
 Parts
 
 - [ ] No part is rebuilt by hand, and no browser control stands where a part exists ([pick](pick.md)).
-- [ ] Each part serves the need it is for: `switch` for at once, `check-box` for a form, `badge` for a state, `toast` for elsewhere.
+- [ ] Each part serves the need it is for: `switch` for at once, `checkbox` for a form, `badge` for a state, `toast` for elsewhere.
 - [ ] Every icon-only button is an `IconButton` with a `label`; every field has a `FieldLabel`.
 
 Form ([design](design.md) 1 to 8)
@@ -67,7 +67,7 @@ Stop  src/pages/settings.tsx:41  rule 22
       The close button has no name. → <IconButton label="閉じる" tone="plain">
 
 Fix   src/pages/settings.tsx:18, :52  rule 11
-      "10分 · 佐藤" joins two facts with a dot. → <Facts items={["佐藤", "10分"]} />
+      "10分 · 佐藤" joins two facts with a dot. → <InlineMeta items={["佐藤", "10分"]} />
 
 Fix   src/pages/settings.css:7  rule 1
       A pill. → border-radius: var(--radius-button); corner-shape: squircle

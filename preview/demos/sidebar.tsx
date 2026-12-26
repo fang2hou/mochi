@@ -18,8 +18,8 @@ import {
   SidebarGroup,
   SidebarHeader,
   SidebarItem,
-  SidebarNone,
-  SidebarPage,
+  SidebarEmpty,
+  SidebarInset,
   SidebarProvider,
   SidebarSearch,
   SidebarTrigger,
@@ -276,7 +276,7 @@ function WithSearch() {
             {found.map((place) => (
               <SidebarItem key={place}>{place}</SidebarItem>
             ))}
-            {found.length === 0 && <SidebarNone>{t.none}</SidebarNone>}
+            {found.length === 0 && <SidebarEmpty>{t.none}</SidebarEmpty>}
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
@@ -412,9 +412,9 @@ function AppWindow() {
               </SidebarGroup>
             </SidebarContent>
           </Sidebar>
-          <SidebarPage style={{ padding: "0 var(--space-10)" }}>
+          <SidebarInset style={{ padding: "0 var(--space-10)" }}>
             {t.page}
-          </SidebarPage>
+          </SidebarInset>
         </div>
       </div>
     </SidebarProvider>

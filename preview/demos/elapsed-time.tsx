@@ -4,8 +4,8 @@ import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { ElapsedTime } from "../../registry/ui/elapsed-time";
 import { Icon, PauseGlyph } from "../../registry/ui/icon";
-import { MinutesSince } from "../../registry/ui/minutes-since";
-import { StableText } from "../../registry/ui/stable-text";
+import { ElapsedMinutes } from "../../registry/ui/elapsed-minutes";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { UiTextProvider } from "../../registry/ui/ui-text";
 import {
   type DemoMeta,
@@ -29,7 +29,7 @@ const texts = defineTexts({
     hours: "1時間以上",
     stopped: "停止状態",
     stoppedNote: "until を渡すと、その時刻で止まります。",
-    minutes: "経過分数（MinutesSince）",
+    minutes: "経過分数（ElapsedMinutes）",
     minutesNote: "15秒ごとに表示を更新します。",
     languages: "多言語表示",
     scene: "録音タイマー",
@@ -92,7 +92,7 @@ function Stopped() {
 
 function Minutes() {
   const [since] = useState(() => Date.now() - 7 * 60_000);
-  return <MinutesSince since={since} />;
+  return <ElapsedMinutes since={since} />;
 }
 
 function OtherLanguages() {
@@ -101,22 +101,22 @@ function OtherLanguages() {
     <Variants by="language">
       <UiTextProvider language="ja">
         <span lang="ja">
-          <MinutesSince since={since} />
+          <ElapsedMinutes since={since} />
         </span>
       </UiTextProvider>
       <UiTextProvider language="zh">
         <span lang="zh">
-          <MinutesSince since={since} />
+          <ElapsedMinutes since={since} />
         </span>
       </UiTextProvider>
       <UiTextProvider language="ko">
         <span lang="ko">
-          <MinutesSince since={since} />
+          <ElapsedMinutes since={since} />
         </span>
       </UiTextProvider>
       <UiTextProvider language="en">
         <span lang="en">
-          <MinutesSince since={since} />
+          <ElapsedMinutes since={since} />
         </span>
       </UiTextProvider>
     </Variants>
@@ -141,7 +141,7 @@ function Recording() {
       style={{ display: "flex", alignItems: "center", gap: "var(--space-5)" }}
     >
       <Badge tone={paused ? "neutral" : "danger"} size="row">
-        <StableText
+        <StableWidthText
           current={paused ? t.paused : t.recording}
           variants={[t.paused, t.recording]}
         />{" "}
@@ -153,7 +153,7 @@ function Recording() {
         leading={paused ? <Icon icon={Play} /> : <PauseGlyph size={16} />}
         onClick={toggle}
       >
-        <StableText
+        <StableWidthText
           current={paused ? t.resume : t.pause}
           variants={[t.resume, t.pause]}
           align="center"

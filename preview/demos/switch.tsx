@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Choice } from "../../registry/ui/choice";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Switch } from "../../registry/ui/switch";
 import {
   type DemoMeta,
@@ -104,9 +104,9 @@ function ReadOnly() {
 function WithText() {
   const t = useTexts(texts);
   return (
-    <Choice control={<Switch />} description={t.mailNote}>
+    <FormControlLabel control={<Switch />} description={t.mailNote}>
       {t.mail}
-    </Choice>
+    </FormControlLabel>
   );
 }
 
@@ -114,23 +114,27 @@ function MeetingSettings() {
   const t = useTexts(texts);
   return (
     <div style={{ display: "grid", gap: "var(--space-8)", width: 420 }}>
-      <Choice
+      <FormControlLabel
         controlAtEnd
         control={<Switch defaultChecked />}
         description={t.transcriptNote}
       >
         {t.transcript}
-      </Choice>
-      <Choice controlAtEnd control={<Switch />} description={t.mailNote}>
+      </FormControlLabel>
+      <FormControlLabel
+        controlAtEnd
+        control={<Switch />}
+        description={t.mailNote}
+      >
         {t.mail}
-      </Choice>
-      <Choice
+      </FormControlLabel>
+      <FormControlLabel
         controlAtEnd
         control={<Switch disabled />}
         description={t.shareNote}
       >
         {t.share}
-      </Choice>
+      </FormControlLabel>
     </div>
   );
 }

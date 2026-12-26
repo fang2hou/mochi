@@ -174,19 +174,19 @@ export function ResizablePanel({
   );
 }
 
-export interface ResizablePanelHeadProps extends ComponentProps<"div"> {
+export interface ResizablePanelHeaderProps extends ComponentProps<"div"> {
   // What stands at the end, such as the button that folds the panel.
   readonly action?: ReactNode;
 }
 
 // A name and a button at the top of a panel. Where the panel becomes a rail the name fades and the button, which keeps
 // its distance to the line, comes to stand in the middle.
-export function ResizablePanelHead({
+export function ResizablePanelHeader({
   action,
   className,
   children,
   ...rest
-}: ResizablePanelHeadProps) {
+}: ResizablePanelHeaderProps) {
   return (
     <div className={classes("ui-resizable__head", className)} {...rest}>
       <div className="ui-resizable__name">

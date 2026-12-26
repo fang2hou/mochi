@@ -72,12 +72,12 @@ type Placing = Readonly<
   >
 > & {
   // For a panel whose height changes while it is open: it stays on the side it opened on.
-  readonly holdSide?: boolean;
+  readonly lockSide?: boolean;
   readonly positionerClassName?: string;
 };
 
 function Positioner({
-  holdSide = false,
+  lockSide = false,
   side,
   collisionAvoidance,
   positionerClassName,
@@ -97,7 +97,7 @@ function Positioner({
   );
   const [held, setHeld] = useState<Side>();
   useEffect(() => {
-    if (!holdSide) return undefined;
+    if (!lockSide) return undefined;
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         const placed = positioner.current?.dataset["side"];
@@ -105,7 +105,7 @@ function Positioner({
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [holdSide]);
+  }, [lockSide]);
   return (
     <BasePopover.Positioner
       ref={hold}
@@ -153,7 +153,7 @@ export function PopoverContent({
   collisionBoundary,
   collisionPadding,
   sticky,
-  holdSide,
+  lockSide,
   positionerClassName,
   ...rest
 }: PopoverContentProps) {
@@ -172,7 +172,7 @@ export function PopoverContent({
         collisionBoundary={collisionBoundary}
         collisionPadding={collisionPadding}
         sticky={sticky}
-        holdSide={holdSide}
+        lockSide={lockSide}
         positionerClassName={positionerClassName}
       >
         <BasePopover.Popup

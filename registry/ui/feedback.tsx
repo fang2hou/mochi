@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { Button, type ButtonProps } from "./button";
-import { confirmGlow } from "./confirm-glow";
+import { successGlow } from "./success-glow";
 import { classes } from "./part";
 import { ShimmerText } from "./shimmer-text";
 import { Spinner } from "./spinner";
@@ -116,7 +116,7 @@ export function FeedbackButton({
   useEffect(() => {
     if (feedback === "working") return;
     if (feedback === "done" && pressed.current !== null)
-      confirmGlow(pressed.current, {
+      successGlow(pressed.current, {
         after: checkDrawnMs,
         holds: '[data-feedback="done"]',
       });

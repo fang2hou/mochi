@@ -197,7 +197,7 @@ function BrokenWithWords() {
     <div style={room}>
       <Dictation
         phase={phase}
-        heard
+        hasText
         onAccept={() => console.log("accept")}
         onCancel={() => setPhase("broken")}
         onRetry={() => setPhase("asking")}

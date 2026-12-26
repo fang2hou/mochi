@@ -8,7 +8,7 @@ import {
   shareOfContext,
   usedText,
 } from "./context-use";
-import { FactList } from "./facts";
+import { DescriptionList } from "./metadata";
 import { Meter, type MeterTone } from "./meter";
 import { classes } from "./part";
 import { pressClass } from "./press";
@@ -16,8 +16,8 @@ import {
   PreviewCard,
   PreviewCardContent,
   type PreviewCardContentProps,
-  PreviewCardDetail,
-  PreviewCardHead,
+  PreviewCardMeta,
+  PreviewCardHeader,
   PreviewCardText,
   PreviewCardTitle,
   PreviewCardTrigger,
@@ -109,16 +109,16 @@ export function ContextMeter({
         align={align}
         className="ui-context-meter__card"
       >
-        <PreviewCardHead>
+        <PreviewCardHeader>
           <PreviewCardTitle>{text.label}</PreviewCardTitle>
-          <PreviewCardDetail
+          <PreviewCardMeta
             className="ui-tabular"
             items={[usedText(used, limit, locale)]}
           />
-        </PreviewCardHead>
+        </PreviewCardHeader>
         <Meter value={share * 100} label={text.label} tone={tones[level]} />
         {parts.length > 0 && (
-          <FactList
+          <DescriptionList
             className="ui-context-meter__parts ui-tabular"
             items={parts.map(([name, amount]) => [
               name,
