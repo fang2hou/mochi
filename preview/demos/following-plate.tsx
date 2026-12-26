@@ -10,18 +10,19 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "追いかける背景", zh: "跟随底色", en: "Following plate" },
+  title: { ja: "追従ハイライト", zh: "跟随底色", en: "Following plate" },
   group: "motion",
   order: 21,
 };
 
 const texts = defineTexts({
   ja: {
-    current: "選択のある列",
+    current: "選択項目のあるリスト",
     currentNote:
-      "動いている途中で行き先が変わっても、そのときの位置と速さのまま次へ向かいます。",
-    hover: "選択のない列",
-    hoverNote: "選ばれた行がなければ、ポインターを追う背景だけになります。",
+      "移動の途中で選択先が変わっても、その時点の位置と速度を引き継いで次の項目へ向かいます。",
+    hover: "ホバーのみのリスト",
+    hoverNote:
+      "aria-current の行がない場合は、ポインターに追従するホバー背景のみが表示されます。",
     periods: "期間",
     today: "今日",
     yesterday: "昨日",

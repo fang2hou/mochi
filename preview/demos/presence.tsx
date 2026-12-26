@@ -16,18 +16,18 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "表示と退場", zh: "出场与退场", en: "Presence" },
+  title: { ja: "プレゼンス", zh: "出场与退场", en: "Presence" },
   group: "motion",
   order: 1,
 };
 
 const texts = defineTexts({
   ja: {
-    own: "自分で置くパネル",
+    own: "カスタムパネルのマウント制御",
     ownNote:
-      "Base UI を通さないパネルでも、同じ動きで開き、同じ動きで閉じます。",
-    panel: "自前の面",
-    stays: "閉じるときも、動きが終わるまで残ります。",
+      "Base UI を使わない独自パネルでも、共通のアニメーションで開閉でき、退場完了後にアンマウントします。",
+    panel: "カスタムパネル",
+    stays: "閉じるときも退場アニメーションの完了まで DOM に残ります。",
     below: "下に開く",
     above: "上に開く",
     right: "右に開く",

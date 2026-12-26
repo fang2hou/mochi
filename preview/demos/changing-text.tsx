@@ -13,7 +13,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "変わる文字", zh: "变化的文字", en: "Changing text" },
+  title: { ja: "テキスト遷移", zh: "变化的文字", en: "Changing text" },
   group: "motion",
   order: 3,
 };
@@ -37,16 +37,17 @@ interface ChangingTexts {
 
 const texts = defineTexts<ChangingTexts>({
   ja: {
-    figures: "数字",
+    figures: "数値の更新",
     figuresNote:
-      "同じ文字はそのまま残り、変わった数字だけが入れ替わります。増えると下から、減ると上から現れます。続けて押しても途切れません。",
+      "共通する文字はその場に残し、変化した桁だけを入れ替えます。値が増えると下から、減ると上から現れ、連続クリックでも途切れません。",
     more: "増やす",
     less: "減らす",
     going: (count) => `${count}人が参加`,
     price: "合計",
     priceOf: (count) => `${(count * 1280).toLocaleString("ja")}円`,
-    words: "言葉",
-    wordsNote: "長さが変わると、後ろの文字とボタンが滑らかについてきます。",
+    words: "文字列の更新",
+    wordsNote:
+      "文字数が変わると、後続のテキストやボタンの位置も滑らかに追従します。",
     next: "次へ",
     states: [
       "3月12日までに返信",
@@ -54,8 +55,8 @@ const texts = defineTexts<ChangingTexts>({
       "返信を受け取りました",
       "返信は不要です",
     ],
-    line: "コマンド",
-    lineNote: "共通する部分は動かないか、新しい位置へ滑ります。",
+    line: "コマンド文字列",
+    lineNote: "共通するトークンはその場に留まるか、新しい位置へスライドします。",
     tool: "ツール",
   },
   zh: {

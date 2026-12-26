@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "光る文字", zh: "流光文字", en: "Shimmer text" },
+  title: { ja: "シマーテキスト", zh: "流光文字", en: "Shimmer text" },
   group: "motion",
   order: 4,
 };
@@ -24,33 +24,34 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "文字の上を、白い光がゆっくり通り過ぎます。",
-    grounds: "どの面の上でも",
+    basicNote:
+      "処理中であることを示す白いハイライト（シマー）がテキスト上を流れます。",
+    grounds: "各サーフェス上での見え方",
     groundsNote:
-      "濃い文字は光の中で明るくなり、淡い文字は少し落ち着いた色から白く輝きます。",
-    quiet: "淡い文字",
-    dark: "濃い地の上",
+      "暗い文字はハイライト部分で明るくなり、明るい文字は通常時をわずかに抑えてハイライト部分で白く光ります。",
+    quiet: "控えめな文字色",
+    dark: "濃い背景色の上",
     thinking: "考えています",
     reading: "資料を読んでいます",
     writing: "返信を書いています",
     checking: "数字を確認しています",
-    lines: "数行にわたる文",
-    linesNote: "一つの光が、すべての行を一緒に通ります。",
+    lines: "複数行のテキスト",
+    linesNote: "1つのハイライトがすべての行を同時に通過します。",
     paragraph:
       "先週の会議の議事録と、営業部から届いた三つの見積書を読み比べています。金額の違いが大きい項目を先にまとめ、残りは一覧にします。",
     large: "大きな見出し",
     heading: "来期の予算案を準備しています",
-    slow: "速さを変える",
-    wide: "光の幅を変える",
-    colour: "光の色を変える",
-    cssNote: "CSS の変数は、文字そのものか、それを囲む要素に指定します。",
-    end: "光の消えかた",
+    slow: "デュレーションの変更",
+    wide: "ハイライト幅の変更",
+    colour: "ハイライト色の変更",
+    cssNote: "CSS 変数は要素自身または親要素に指定します。",
+    end: "完了時のフェードアウト",
     endNote:
-      "作業が終わると光はその場で薄れ、動きを減らす設定でははじめから動きません。",
+      "active={false} になるとシマーがその場でフェードアウトします。視覚効果を減らす設定では最初から静止します。",
     comparing: "見積書を比べています",
     compared: "見積書を比べました",
-    start: "もう一度",
-    stop: "止める",
+    start: "もう一度再生",
+    stop: "停止",
   },
   zh: {
     basic: "基本用法",

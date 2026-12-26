@@ -14,7 +14,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "内容の入れ替え", zh: "内容切换", en: "Exchange" },
+  title: { ja: "コンテンツ切り替え", zh: "内容切换", en: "Exchange" },
   group: "motion",
   order: 2,
 };
@@ -35,12 +35,13 @@ interface ExchangeTexts {
 
 const texts = defineTexts<ExchangeTexts>({
   ja: {
-    loading: "読み込み中",
-    loadingNote: "すぐに届かないときだけ、同じ形の骨組みが現れます。",
-    reload: "読み込み直す",
-    swap: "その場で入れ替える",
+    loading: "スケルトンとの切り替え",
+    loadingNote:
+      "読み込みに時間がかかる場合のみ、同じ形状のスケルトンを表示します。",
+    reload: "再読み込み",
+    swap: "クロスフェードと高さの遷移",
     swapNote:
-      "前の内容が消えながら次の内容が現れ、高さも一緒に変わります。続けて押しても、見えているところから動きます。",
+      "新旧のコンテンツがクロスフェードしながら高さも滑らかに遷移します。遷移中に連続で切り替えても途切れません。",
     plan: "プラン",
     names: { light: "個人", team: "チーム", company: "会社" },
     facts: {
