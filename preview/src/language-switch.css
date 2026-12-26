@@ -1,0 +1,112 @@
+.pv-language-name {
+  flex: none;
+  display: block;
+  width: calc(var(--name-width) * 1em);
+  height: 1em;
+  overflow: visible;
+  fill: currentColor;
+  font-size: var(--text-md);
+}
+
+.pv-languages {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: 100% / repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 44px;
+  gap: var(--control-gap);
+}
+
+.pv-languages > .pv-languages__more {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.pv-languages__sign {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--fade-out);
+}
+
+.pv-languages__sign[data-shown="true"] {
+  opacity: 1;
+}
+
+.pv-languages__menu.ui-menu {
+  width: 160px;
+}
+
+.pv-languages__menu .pv-language-name {
+  color: inherit;
+}
+
+/* The end of the row stands still and a name opens towards its start. All columns are one property, so they share one
+   curve, however often it is turned back: the name under the pointer only ever grows at both ends, and no other one
+   comes under a pointer at rest. For the same reason every name opens by as much, that of the longest. */
+@media (hover: hover) {
+  .pv-languages--short .pv-languages {
+    --closed: 34px;
+    --growth: 2.145em;
+    --growing: var(--duration-screen) var(--ease-in-out);
+    grid-template-columns:
+      calc(var(--closed) + var(--ja, 0) * var(--growth))
+      calc(var(--closed) + var(--zh, 0) * var(--growth))
+      calc(var(--closed) + var(--en, 0) * var(--growth));
+    grid-auto-columns: var(--closed);
+    gap: 0;
+    font-size: var(--text-md);
+    transition: grid-template-columns var(--growing);
+  }
+
+  .pv-languages--short .pv-languages__name {
+    justify-content: start;
+    min-width: 0;
+    padding: 0;
+    overflow: clip;
+  }
+
+  .pv-languages--short .pv-languages__name > .pv-language-name {
+    --name-start: calc((var(--closed) - var(--first-width) * 1em) / 2);
+    --name-shift: calc(
+      (var(--growth) - (var(--name-width) - var(--first-width)) * 1em) / 2
+    );
+    width: calc(var(--first-width) * 1em);
+    margin-inline-start: var(--name-start);
+    translate: calc(var(--open, 0) * var(--name-shift));
+    transition: translate var(--growing);
+  }
+
+  .pv-languages--short .pv-languages__name .pv-language-name__rest {
+    opacity: var(--open, 0);
+    transition: opacity var(--growing);
+  }
+
+  .pv-languages__name:hover,
+  .pv-languages:not(:has(> .pv-languages__name:hover))
+    > .pv-languages__name:focus-visible {
+    --open: 1;
+  }
+
+  .pv-languages:has(> [lang="ja"]:hover),
+  .pv-languages:not(:has(> .pv-languages__name:hover)):has(
+      > [lang="ja"]:focus-visible
+    ) {
+    --ja: 1;
+  }
+
+  .pv-languages:has(> [lang="zh-Hans"]:hover),
+  .pv-languages:not(:has(> .pv-languages__name:hover)):has(
+      > [lang="zh-Hans"]:focus-visible
+    ) {
+    --zh: 1;
+  }
+
+  .pv-languages:has(> [lang="en"]:hover),
+  .pv-languages:not(:has(> .pv-languages__name:hover)):has(
+      > [lang="en"]:focus-visible
+    ) {
+    --en: 1;
+  }
+}
