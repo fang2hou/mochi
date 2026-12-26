@@ -7,29 +7,39 @@
   font-size: var(--text-sm);
 }
 
+/* The colour lies under the line, up to the outer edge of the same box: one shape with one corner. A child cut to the
+   inside of a line leaves a gap there. */
+.pv-colour__pick,
+.pv-colour__used i {
+  border: 1px solid color-mix(in srgb, var(--color-text) 24%, transparent);
+  corner-shape: squircle;
+}
+
 .pv-colour__pick {
   appearance: none;
   width: 40px;
   height: 28px;
   padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--color-border-strong);
   border-radius: var(--inner-radius);
-  corner-shape: squircle;
-  background: none;
   cursor: pointer;
+  forced-color-adjust: none;
 }
 
+/* The browser draws its own piece with a corner of its own. */
 .pv-colour__pick::-webkit-color-swatch-wrapper {
   padding: 0;
 }
 
 .pv-colour__pick::-webkit-color-swatch {
   border: 0;
+  border-radius: 0;
+  opacity: 0;
 }
 
 .pv-colour__pick::-moz-color-swatch {
   border: 0;
+  border-radius: 0;
+  opacity: 0;
 }
 
 .pv-colour__pick:focus-visible {
@@ -37,16 +47,36 @@
   outline-offset: 2px;
 }
 
+@media (forced-colors: active) {
+  .pv-colour__pick {
+    border-color: CanvasText;
+  }
+
+  .pv-colour__pick:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
 /* Two halves of one piece: the day and the night of the colour. */
 .pv-colour__used {
   display: flex;
-  overflow: hidden;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-button-tiny);
-  corner-shape: squircle;
 }
 
 .pv-colour__used i {
-  width: 16px;
-  height: 18px;
+  --corner: var(--radius-button-tiny);
+
+  width: 17px;
+  height: 20px;
+}
+
+.pv-colour__used i:first-child {
+  border-inline-end: 0;
+  border-start-start-radius: var(--corner);
+  border-end-start-radius: var(--corner);
+}
+
+.pv-colour__used i:last-child {
+  border-inline-start: 0;
+  border-start-end-radius: var(--corner);
+  border-end-end-radius: var(--corner);
 }

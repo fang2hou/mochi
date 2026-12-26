@@ -57,6 +57,7 @@ export function ColourField({
             type="color"
             className="pv-colour__pick ui-touch"
             aria-label={t.pick}
+            style={{ backgroundColor: value }}
             value={value}
             onChange={(event) => take(event.currentTarget.value)}
           />
