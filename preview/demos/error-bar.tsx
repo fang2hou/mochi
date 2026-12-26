@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "エラーバー", zh: "错误条", en: "Error bar" },
+  title: { ja: "エラーバー", zh: "错误提示条", en: "Error bar" },
   group: "display",
   order: 11,
 };
@@ -30,13 +30,13 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    label: "标签",
-    labelNote: "前面的标签跟随界面语言，也可以替换。",
+    label: "自定义徽标",
+    labelNote: "前置徽标跟随界面语言，也可替换。",
     usage: "未能读取用量",
     offline: "离线",
     kept: "恢复连接之前，更改会保存在本机",
     scene: "导出失败",
-    sceneNote: "说明发生了什么，并给出下一步。",
+    sceneNote: "说明出错原因，并提供下一步操作。",
     retry: "重试",
     failed: "未能导出会议纪要。请检查网络后重试。",
   },

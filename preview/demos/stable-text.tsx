@@ -13,7 +13,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "幅の変わらない文字", zh: "定宽文字", en: "Stable text" },
+  title: { ja: "幅の変わらない文字", zh: "定宽文本", en: "Stable text" },
   group: "display",
   order: 3,
 };
@@ -39,13 +39,13 @@ const texts = defineTexts({
     basic: "基本用法",
     change: "切换",
     align: "对齐",
-    alignNote: "宽度始终等于最长的那一项。点击切换。",
+    alignNote: "宽度固定为最长候选文本；点击切换。",
     body: "正文",
     heading: "标题",
     numbered: "编号列表",
     quote: "引用",
     scene: "录音操作",
-    sceneNote: "文字变化时，旁边的按钮不移动。",
+    sceneNote: "文本切换时，相邻按钮不会偏移。",
     pause: "暂停",
     resume: "继续录音",
     end: "结束会议",

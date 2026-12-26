@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "区切り線", zh: "分隔线", en: "Separator" },
+  title: { ja: "区切り線", zh: "分割线", en: "Separator" },
   group: "display",
   order: 9,
 };
@@ -31,12 +31,12 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    vertical: "竖线",
+    vertical: "垂直方向",
     withText: "带文字",
     twelve: "12 项",
     updated: "14:32 更新",
-    name: "陈 宇",
-    day: "12月7日",
+    name: "陈宇",
+    day: "12 月 7 日",
     scene: "登录界面",
     sceneNote: "放在两种登录方式之间。",
     email: "用邮箱登录",

@@ -30,9 +30,9 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    withLabel: "带名称和数值",
+    withLabel: "带标签与数值",
     tones: "色调",
-    tonesNote: "表示一个量占了多少。表示进展请用进度条。",
+    tonesNote: "展示配额占比；任务进度请用进度条。",
     usage: "用量",
     scene: "存储空间",
     sceneNote: "每一类最多可用 50 GB。",

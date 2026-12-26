@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "並ぶ情報", zh: "并列信息", en: "Facts" },
+  title: { ja: "並ぶ情報", zh: "信息项", en: "Facts" },
   group: "display",
   order: 12,
 };
@@ -49,8 +49,8 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    even: "同样字重",
-    evenNote: "标题下方那行次要信息，不突出任何一项。",
+    even: "统一字重",
+    evenNote: "用于标题下方的辅助信息，各项字重一致。",
     counts: "带数字",
     kindsNote: "不用圆点或竖线，只靠间距和字重区分。",
     person: "林晓雯",
@@ -59,9 +59,9 @@ const texts = defineTexts({
     meetings: "会议",
     hours: "时长",
     tasks: "待办",
-    compare: "用间距分隔",
-    spaced: "间距和字重已经说明哪里是一项。",
-    barred: "分隔线比信息本身更显眼。",
+    compare: "用间距代替分割符",
+    spaced: "仅靠间距与字重区分信息项。",
+    barred: "不要插入分割线，线条比信息本身更抢眼。",
     scene: "最近的文档",
     rows: [
       ["下一季度业务计划", "林晓雯", "12 月 17 日", "3 页"],
