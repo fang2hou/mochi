@@ -18,19 +18,20 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    card: "カードの枠",
-    dialog: "ダイアログの場合",
-    words: "文言を替える",
-    dialogNote: "ダイアログではトーストで知らせ、開き直すと再試行になります。",
+    card: "カードフレーム",
+    dialog: "ダイアログ内のエラー",
+    words: "カスタムエラー文言",
+    dialogNote:
+      'frame="dialog" ではエラーをトーストで通知し、再度開くと再試行されます。',
     message: "利用状況を読み込めませんでした",
     again: "読み込み直す",
-    kept: "エラーは自分の枠の中だけに",
+    kept: "エラー境界の分離",
     keptNote:
-      "ほかの部分はそのまま使えます。再試行すると、その部分だけを描き直します。",
+      "エラーが発生したペインだけをフォールバック表示にし、再試行時はそのペインだけを再マウントします。",
     usage: "利用状況",
     usageText: "今月は128件の文書を作成しました。",
     raise: "エラーを起こす",
-    custom: "自分の枠",
+    custom: "カスタムフレーム",
   },
   zh: {
     card: "卡片样式",

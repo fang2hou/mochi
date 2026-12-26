@@ -40,13 +40,13 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    pressed: "オンとオフ",
+    pressed: "トグル状態",
     disabled: "無効",
-    editor: "編集画面",
+    editor: "エディターのツールバー",
     editorNote:
-      "Tab で止まるのは一度だけで、道具のあいだは矢印キーで移ります。",
+      "Tab キーのフォーカスストップはツールバー全体で 1 つだけで、項目間は矢印キーで移動します。",
     withInput: "入力欄とリンク",
-    vertical: "縦向き",
+    vertical: "垂直方向",
     format: "書式",
     undo: "元に戻す",
     redo: "やり直す",

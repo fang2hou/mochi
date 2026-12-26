@@ -19,9 +19,9 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    centred: "画面の下、中央に",
+    centred: "選択時のアクションバー",
     centredNote:
-      "framed は部品を一つの面にまとめます。現れるときも消えるときも動きます。",
+      "framed prop で複数の要素を 1 つのサーフェスにまとめ、表示と退場をアニメーションします。",
     selection: "選択中の操作",
     backButton: "戻るボタン",
     three: "3件を選択中",
