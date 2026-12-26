@@ -141,8 +141,8 @@ export const frameTexts = defineTexts({
 export const openingTexts = defineTexts({
   ja: {
     line: "もっちり心地いい、React コンポーネント。",
-    ground:
-      "ボタンから AI チャットまで105種。コードごと手元に取り込んで自由に書き換えられます。",
+    ground: (components: number) =>
+      `ボタンから AI チャットまで${components}種。コードごと手元に取り込んで自由に書き換えられます。`,
     start: "クイックスタート",
     folder: "components.json を作成する",
     folderNote:
@@ -158,7 +158,8 @@ export const openingTexts = defineTexts({
   },
   zh: {
     line: "手感软糯的 React 组件。",
-    ground: "105 个组件，从基础按钮到智能体对话；源码直接拷进项目，随你修改。",
+    ground: (components: number) =>
+      `${components} 个组件，从基础按钮到智能体对话；源码直接拷进项目，随你修改。`,
     start: "快速上手",
     folder: "创建 components.json",
     folderNote: "放在项目根目录，告诉 shadcn CLI 组件源码要装到哪里。",
@@ -172,7 +173,7 @@ export const openingTexts = defineTexts({
   },
   en: {
     line: "React components with a soft touch.",
-    ground:
+    ground: () =>
       "Over 100 components, from buttons to AI chat. Copy the source into your project and edit freely.",
     start: "Get started",
     folder: "Configure component paths",

@@ -58,6 +58,10 @@ export function registryItems(
   });
 }
 
+// A component is an item with a group; hooks and helpers have none.
+const componentCount = (demos?: ReadonlyMap<string, DemoMeta>) =>
+  registryItems(demos).filter((item) => item.categories !== undefined).length;
+
 function index() {
   const demos = demoFiles();
   const items = registryItems(demos).map((item) => ({
@@ -77,6 +81,7 @@ function index() {
           a.name.localeCompare(b.name),
       ),
     items,
+    componentCount: componentCount(demos),
   };
 }
 
@@ -119,12 +124,14 @@ function favicon(): string {
 
 const pictureText = `The name ${brand.name} beside a white rice cake on golden powder`;
 
+const description = headTexts.en.description(componentCount());
+
 const shared: Readonly<Record<string, string>> = {
   "og:type": "website",
   "og:site_name": brand.name,
   "og:url": brand.site,
   "og:title": headTexts.en.title,
-  "og:description": headTexts.en.description,
+  "og:description": description,
   "og:image": `${brand.site}share.jpg`,
   "og:image:width": "1200",
   "og:image:height": "630",
@@ -152,7 +159,7 @@ export function previewIndex(): Plugin {
       { tag: "title", children: headTexts.en.title },
       {
         tag: "meta",
-        attrs: { name: "description", content: headTexts.en.description },
+        attrs: { name: "description", content: description },
       },
       ...Object.entries(shared).map(([property, content]) => ({
         tag: "meta",

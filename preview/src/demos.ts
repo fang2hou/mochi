@@ -10,6 +10,7 @@ import type { DemoGroup } from "./groups";
 import type { Texts } from "./language";
 import { pageCode } from "./page-code";
 
+export { componentCount } from "virtual:preview-index";
 export { groupNames, groups, type DemoGroup } from "./groups";
 
 export interface DemoMeta {

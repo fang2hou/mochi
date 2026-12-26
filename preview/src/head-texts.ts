@@ -2,23 +2,23 @@ import type { Texts } from "./language";
 
 interface HeadTexts {
   readonly title: string;
-  readonly description: string;
+  readonly description: (components: number) => string;
 }
 
 export const headTexts: Texts<HeadTexts> = {
   ja: {
     title: "mochi - もちもちの UI コンポーネント集",
-    description:
-      "Base UI と素の CSS で動く React 19 コンポーネント集。AI チャットなど105種を shadcn CLI でソースごと取り込めます。",
+    description: (components) =>
+      `Base UI と素の CSS で動く React 19 コンポーネント集。AI チャットなど${components}種を shadcn CLI でソースごと取り込めます。`,
   },
   zh: {
     title: "mochi - 软软糯糯的 UI 组件库",
-    description:
-      "基于 Base UI 与纯 CSS 的 React 19 组件库，含 105 个常用与智能体组件。通过 shadcn CLI 把源码装进项目，自由修改。",
+    description: (components) =>
+      `基于 Base UI 与纯 CSS 的 React 19 组件库，含 ${components} 个常用与智能体组件。通过 shadcn CLI 把源码装进项目，自由修改。`,
   },
   en: {
     title: "mochi - Soft, squishy UI components",
-    description:
+    description: () =>
       "Over 100 React 19 components on Base UI and plain CSS, from forms to AI chat. Copy the source into your project with the shadcn CLI—no Tailwind needed.",
   },
 };

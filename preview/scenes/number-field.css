@@ -1,6 +1,7 @@
 .pv-scene--number-field .ui-number-field {
-  width: 132px;
-  zoom: 1.9;
+  width: auto;
+  min-width: 132px;
+  zoom: 1.6;
 }
 
 .pv-scene--number-field .ui-field-box {
@@ -8,6 +9,8 @@
 }
 
 .pv-scene--number-field input {
+  flex: 1 0 20px;
+  min-width: 20px;
   color: var(--color-text-strong);
   font-size: 24px;
   font-weight: 700;
@@ -18,10 +21,16 @@
   scale: 0.9;
 }
 
+@container pv-scene (width < 280px) {
+  .pv-scene--number-field .ui-number-field {
+    zoom: 1.3;
+  }
+}
+
 @container pv-scene (width < 220px) {
   .pv-scene--number-field .ui-number-field {
-    width: 104px;
-    zoom: 1.3;
+    min-width: 0;
+    zoom: 1.2;
   }
 
   .pv-scene--number-field .ui-number-field__unit {
