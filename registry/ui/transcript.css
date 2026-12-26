@@ -1,0 +1,21 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-transcript {
+    white-space: pre-wrap;
+  }
+
+  .ui-transcript__rest {
+    color: var(--color-text-3);
+  }
+
+  .ui-transcript__settled[data-new] {
+    animation: ui-transcript-settle var(--duration-screen) var(--ease);
+  }
+
+  @keyframes ui-transcript-settle {
+    from {
+      color: var(--color-text-3);
+    }
+  }
+}

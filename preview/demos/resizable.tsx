@@ -25,7 +25,7 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-  ResizablePanelHead,
+  ResizablePanelHeader,
 } from "../../registry/ui/resizable";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { Tooltip } from "../../registry/ui/tooltip";
@@ -41,16 +41,16 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "リサイズパネル", zh: "可调面板", en: "Resizable panels" },
+  title: { ja: "リサイズパネル", zh: "分割面板", en: "Resizable panels" },
   group: "layout",
   order: 17,
 };
 
 const texts = defineTexts({
   ja: {
-    beside: "左右に並べる",
+    beside: "水平分割",
     besideNote:
-      "境目をドラッグすると幅が変わります。ダブルクリックで最初の幅に戻ります。",
+      "ハンドルをドラッグして幅を変更し、ダブルクリックで初期幅に戻します。",
     trip: "週末の箱根旅行",
     tripNote: "10時の特急、宿は駅から歩いて5分",
     tripText:
@@ -59,11 +59,11 @@ const texts = defineTexts({
     giftNote: "軽い日傘か、前にほしがっていた急須",
     books: "図書館に返す本",
     booksNote: "3冊とも金曜まで",
-    rail: "アイコンだけに変わる",
+    rail: "アイコンレールへの折りたたみ",
     railNote:
-      "最小の幅よりずっと狭くするとアイコンだけになり、名前はツールチップで出ます。",
-    railFold: "メニューをたたむ",
-    railOpen: "メニューを広げる",
+      "minSize よりずっと狭くするとアイコンだけになり、名前はツールチップに出ます。",
+    railFold: "メニューを折りたたむ",
+    railOpen: "メニューを展開",
     railPlaces: "メニュー",
     railHome: "みなと工房",
     settings: "設定",
@@ -82,17 +82,16 @@ const texts = defineTexts({
     membersNote: "7人のうち、今日は鈴木さんがお休みです。",
     reports: "月次報告",
     reportsNote: "11月分ができました。12月分は来週の金曜日にまとめます。",
-    three: "3つのパネル",
-    threeNote: "動かした境目の両側だけが変わります。",
-    above: "上下に並べる",
-    collapsing: "閉じられるパネル",
+    three: "3 パネル構成",
+    threeNote: "ドラッグしたハンドルの両側だけが変わります。",
+    above: "垂直分割",
+    collapsing: "完全な折りたたみ",
     collapsingNote:
-      "最小の幅よりずっと狭くすると閉じます。境目を戻すか、ボタンを押すと開きます。",
-    remembered: "幅を覚える",
-    rememberedNote:
-      "storageKey を付けると、次に開いたときも同じ幅で表示されます。",
-    mail: "メールの一覧と本文",
-    advice: "使い方のヒント",
+      "minSize よりずっと狭くすると閉じます。ハンドルを戻すか、ボタンで開きます。",
+    remembered: "パネル幅の永続化",
+    rememberedNote: "storageKey を指定すると、次回も同じ幅で表示されます。",
+    mail: "メール一覧とプレビュー",
+    advice: "設計ガイドライン",
     places: "場所",
     details: "詳細",
     page: "本文",
@@ -112,17 +111,16 @@ const texts = defineTexts({
     subject2: "請求書の宛名の変更",
     subject3: "議事録を共有します",
     subject4: "来月の勤務表",
-    doText: "一覧と本文のように、幅の好みが人によって違うところに使います。",
+    doText: "一覧と本文のように、ユーザーごとに好みの幅が違う場所に使います。",
     doRail:
-      "数が少なく、アイコンだけで見分けられる場所は、アイコンの列にできます。",
-    dontRail:
-      "アイコンがどれも同じ一覧は、たたむと区別がつきません。完全に閉じるようにします。",
+      "項目が少なく、アイコンだけで見分けられるなら、アイコンレールにします。",
+    dontRail: "同じアイコンが並ぶリストはレールにせず、完全に閉じます。",
     dontText:
-      "最小の幅を決めないと、中の文字が読めなくなるまで狭くできてしまいます。",
+      "minSize を省略しません。文字が読めない幅まで狭くできてしまいます。",
   },
   zh: {
-    beside: "左右排列",
-    besideNote: "拖动分界线可以调整宽度，双击恢复最初的宽度。",
+    beside: "水平分割",
+    besideNote: "拖拽分割线调整宽度，双击恢复初始宽度。",
     trip: "周末去杭州",
     tripNote: "周六九点的高铁，酒店就在西湖边",
     tripText:
@@ -131,19 +129,19 @@ const texts = defineTexts({
     giftNote: "轻一点的遮阳伞，或者她念叨过的那把茶壶",
     books: "该还图书馆的书",
     booksNote: "三本，周五到期",
-    rail: "收成一列图标",
-    railNote: "拖到远小于最小宽度时只留下图标，名称改由悬停提示显示。",
+    rail: "折叠为图标栏",
+    railNote: "拖至远小于最小宽度时折叠为图标栏，名称由文字提示显示。",
     railFold: "收起菜单",
     railOpen: "展开菜单",
     railPlaces: "菜单",
     railHome: "南山工作室",
     settings: "设置",
     inbox: "收件箱",
-    inboxNote: "有12封未读，最新一封是赵佳宁来问交货日期的。",
+    inboxNote: "有 12 封未读，最新一封是赵佳宁来问交货日期的。",
     calendar: "日程",
     calendarNote: "今天上午十一点开会，下午三点看样品。",
     voices: "客户反馈与建议",
-    voicesNote: "新收到3条，都说这次的把手握着更顺手了。",
+    voicesNote: "新收到 3 条，都说这次的把手握着更顺手了。",
     files: "文件",
     filesNote: "春季画册的初稿，李明昨天傍晚改过一版。",
     railTeam: "团队",
@@ -152,11 +150,11 @@ const texts = defineTexts({
     reports: "月度报告",
     reportsNote: "十一月的已经写好，十二月的下周五前整理出来。",
     three: "三个面板",
-    threeNote: "只有被拖动的分界线两侧会变化。",
-    above: "上下排列",
-    collapsing: "可以收起的面板",
-    collapsingNote: "拖到远小于最小宽度时会收起。往回拖或点按钮即可展开。",
-    remembered: "记住宽度",
+    threeNote: "仅改变所拖分割线两侧的面板。",
+    above: "垂直分割",
+    collapsing: "可折叠面板",
+    collapsingNote: "拖至远小于最小宽度时自动收起，往回拖或点按钮展开。",
+    remembered: "持久化尺寸",
     rememberedNote: "加上 storageKey，下次打开时宽度不变。",
     mail: "邮件列表与正文",
     advice: "使用建议",
@@ -171,90 +169,88 @@ const texts = defineTexts({
     p1: "您好！下周参观活动的当天安排发给您。",
     p2: "上午十点在正门前台集合，请穿方便走路的鞋。如遇下雨，活动照常进行。",
     p3: "午餐由我们准备。如有忌口，请在周四之前告诉我们。",
-    closing: "陈 志远",
-    from1: "陈 志远",
-    from2: "王 雨桐",
-    from3: "李 明",
-    from4: "赵 佳宁",
+    closing: "陈志远",
+    from1: "陈志远",
+    from2: "王雨桐",
+    from3: "李明",
+    from4: "赵佳宁",
     subject2: "发票抬头变更",
     subject3: "会议纪要已共享",
     subject4: "下个月的排班表",
-    doText: "用在每个人习惯的宽度不同的地方，例如列表与正文。",
-    doRail: "常去的几个地方，图标又各不相同，就可以收成一列图标。",
-    dontRail: "图标都一样的列表收起后无法分辨，应该让面板完全收起。",
-    dontText: "不设最小宽度，面板就能窄到里面的文字无法阅读。",
+    doText: "用于列表与正文等需自由分配宽度的布局。",
+    doRail: "导航项少且图标各异时，才折叠为图标栏。",
+    dontRail: "各行图标相同时不要折叠为图标栏，应直接完全收起。",
+    dontText: "不要省略 minSize，否则可拖窄到无法阅读。",
   },
   en: {
-    beside: "Side by side",
+    beside: "Horizontal",
     besideNote:
-      "Drag the line to change the width. A double click brings the first width back.",
-    trip: "Weekend by the sea",
-    tripNote: "Train at nine, the inn is by the harbour",
+      "Drag the resize handle to adjust width, or double-click to reset.",
+    trip: "Weekend on the coast",
+    tripNote: "9:00 AM train, inn by the harbor",
     tripText:
-      "We take the nine o’clock train on Saturday and leave our bags at the inn. Fish and chips on the pier, then the long walk along the cliffs. On Sunday we sleep in and look for shells. If it rains, there is the little museum.",
-    gift: "A present for Mum",
-    giftNote: "A light umbrella, or the teapot she keeps talking about",
+      "We’ll catch the 9:00 AM train on Saturday and drop our bags at the inn. Clam chowder on the pier, then the long walk along the bluffs. On Sunday we’ll sleep in and look for shells. If it rains, there’s the maritime museum.",
+    gift: "Gift for Mom",
+    giftNote: "Compact umbrella, or the teapot she keeps mentioning",
     books: "Library books to return",
     booksNote: "All three by Friday",
-    rail: "Folding to icons",
+    rail: "Collapsing to icons",
     railNote:
-      "Drawn far below its least width the panel keeps only its icons, and each name moves into a tooltip.",
-    railFold: "Collapse the menu",
-    railOpen: "Expand the menu",
+      "Dragging well below the minimum width collapses the panel to icons with tooltips.",
+    railFold: "Collapse sidebar",
+    railOpen: "Expand sidebar",
     railPlaces: "Menu",
-    railHome: "Harbour",
+    railHome: "Harbor",
     settings: "Settings",
     inbox: "Inbox",
-    inboxNote:
-      "Twelve unread. The latest is from Elena, who asks about the delivery date.",
+    inboxNote: "12 unread. Latest from Elena asking about the delivery date.",
     calendar: "Calendar",
-    calendarNote: "A meeting at eleven today, and the samples at three.",
+    calendarNote: "Meeting at 11:00 AM today, sample review at 3:00 PM.",
     voices: "Client feedback",
-    voicesNote: "Three new ones, and all of them like the new handle.",
+    voicesNote: "Three new responses, all positive about the new handle.",
     files: "Files",
-    filesNote: "Tom went over the draft of the spring catalogue last night.",
+    filesNote: "Tom reviewed the spring catalog draft last night.",
     railTeam: "Team",
     members: "People",
-    membersNote: "Seven of us. Priya is off today.",
+    membersNote: "Seven active. Priya is out today.",
     reports: "Reports",
     reportsNote: "November is done. December is due next Friday.",
     three: "Three panels",
-    threeNote: "Only the two panels beside the line change.",
-    above: "Above each other",
-    collapsing: "One that collapses",
+    threeNote: "Dragging a resize handle resizes only the two adjacent panels.",
+    above: "Vertical",
+    collapsing: "Collapsible panel",
     collapsingNote:
-      "Drawn far below its least width it goes away. Draw the line back or press the button to open it.",
-    remembered: "Remembering the width",
-    rememberedNote: "With storageKey the width is the same on the next visit.",
-    mail: "A list and a letter",
-    advice: "Good to know",
-    places: "Places",
+      "Drag past the minimum width to collapse the panel; drag back or click the button to expand it.",
+    remembered: "Persisted layout",
+    rememberedNote: "Pass storageKey to persist panel sizes across visits.",
+    mail: "Master-detail layout",
+    advice: "Guidelines",
+    places: "Layers",
     details: "Details",
-    page: "Page",
-    drawing: "Drawing",
-    log: "Log",
+    page: "Canvas",
+    drawing: "Canvas",
+    log: "Console",
     toggle: "List",
     subject: "What to bring on Thursday",
-    greeting: "Dear Maya,",
-    p1: "Here is the plan for the site visit next week.",
-    p2: "We meet at ten at the front desk. Please wear shoes you can walk in. We go ahead in the rain as well.",
-    p3: "Lunch is on us. Let me know by Tuesday if there is anything you don’t eat.",
+    greeting: "Hi Maya,",
+    p1: "Here’s the plan for next week’s site visit.",
+    p2: "We’ll meet at 10:00 AM at reception. Please wear comfortable walking shoes—we’ll go ahead rain or shine.",
+    p3: "Lunch is provided. Let me know by Tuesday if you have any dietary restrictions.",
     closing: "Daniel Reed",
     from1: "Daniel Reed",
     from2: "Priya Shah",
     from3: "Tom Becker",
     from4: "Elena Rossi",
-    subject2: "New address for invoices",
-    subject3: "Minutes from Monday",
-    subject4: "Shifts for next month",
+    subject2: "Updated billing address",
+    subject3: "Monday’s meeting notes",
+    subject4: "Next month’s schedule",
     doText:
-      "Use it where people like different widths, such as a list and its letter.",
+      "Use resizable panels where users benefit from custom widths, such as master-detail views.",
     doRail:
-      "A few places people know, each with an icon of its own, can fold to a rail.",
+      "Collapse navigation panels to an icon rail only when every item has a distinct, recognizable icon.",
     dontRail:
-      "Rows that share one icon cannot be told apart in a rail. Let that panel go to nothing.",
-    dontText:
-      "Without a least width the panel can be drawn until its words can no longer be read.",
+      "Collapse panels completely rather than to an icon rail when items share the same icon.",
+    dontText: "Always set a minimum width so content stays readable.",
   },
 });
 
@@ -340,7 +336,7 @@ function FoldingToIcons() {
         onCollapsedChange={setFolded}
         style={{ display: "flex", flexDirection: "column" }}
       >
-        <ResizablePanelHead
+        <ResizablePanelHeader
           action={
             <IconButton
               label={folded ? t.railOpen : t.railFold}
@@ -352,12 +348,12 @@ function FoldingToIcons() {
           }
         >
           {t.railHome}
-        </ResizablePanelHead>
+        </ResizablePanelHeader>
         <nav
           aria-label={t.railPlaces}
           style={{ flex: 1, padding: "0 var(--space-4)" }}
         >
-          <List size="compact" following>
+          <List size="compact" highlight>
             {places.map(row)}
             <ListItem>
               <ListLabel>{t.railTeam}</ListLabel>
@@ -366,7 +362,7 @@ function FoldingToIcons() {
           </List>
         </nav>
         <div style={{ padding: "var(--space-4)" }}>
-          <List size="compact" following>
+          <List size="compact" highlight>
             <ListItem>
               <Tooltip label={t.settings} side="inline-end" disabled={!folded}>
                 <ListRow>

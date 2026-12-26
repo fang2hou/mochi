@@ -1,0 +1,31 @@
+.pv-to-do {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  zoom: 1.5;
+}
+
+.pv-to-do
+  > .ui-form-control-label:not(.pv-to-do__next)
+  .ui-form-control-label__label {
+  color: var(--color-text-muted);
+}
+
+.pv-to-do__next .ui-form-control-label__label {
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.pv-to-do .pv-to-do__next::after {
+  background-color: var(--color-choice-hover);
+}
+
+.pv-scene[data-beat="1"] .pv-to-do__next::after {
+  background-color: var(--color-choice-pressed);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-to-do {
+    zoom: 1;
+  }
+}

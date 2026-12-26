@@ -14,8 +14,8 @@ import {
 import { useAnnouncement } from "./announcement";
 import { Button } from "./button";
 import { sendsMessage } from "./composer-keys";
-import { Exchange } from "./exchange";
-import { FactList, Facts } from "./facts";
+import { ContentTransition } from "./content-transition";
+import { DescriptionList, InlineMeta } from "./metadata";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { classes } from "./part";
@@ -37,11 +37,11 @@ export interface ApprovalProps extends Omit<ComponentProps<"section">, "role"> {
   // `words` is what the user wrote in the field, with a refusal or with a yes. Give it to the agent with the answer.
   readonly onDecide?: (decision: Decision, words?: string) => void;
   // What was said with it, where `decision` comes from outside.
-  readonly words?: string;
+  readonly reply?: string;
   // Leaves out the field for the user's own words, where only a yes or a no makes sense, such as a consent.
-  readonly withoutWords?: boolean;
+  readonly hideReply?: boolean;
   // Offers to stop asking about this kind of thing.
-  readonly offersAlways?: boolean;
+  readonly allowAlways?: boolean;
   // Beside the decision: who took it, and when.
   readonly decidedBy?: readonly ReactNode[];
   readonly allowLabel?: string;
@@ -61,9 +61,9 @@ export function Approval({
   children,
   decision,
   onDecide,
-  words,
-  withoutWords = false,
-  offersAlways = false,
+  reply,
+  hideReply = false,
+  allowAlways = false,
   decidedBy = [],
   allowLabel,
   alwaysLabel,
@@ -81,9 +81,9 @@ export function Approval({
       ja: {
         asks: "確認してください",
         allow: "許可",
-        always: "今後も許可",
+        always: "常に許可",
         refuse: "許可しない",
-        instead: "代わりにどうしてほしいですか？（任意）",
+        instead: "代わりの指示（任意）",
         hint: "別の指示があれば入力（任意）",
         allowed: "許可しました",
         alwaysAllowed: "今後も許可します",
@@ -94,8 +94,8 @@ export function Approval({
         allow: "允许",
         always: "始终允许",
         refuse: "不允许",
-        instead: "希望改成怎么做？（可不填）",
-        hint: "可写下其他要求（选填）",
+        instead: "希望如何调整？（选填）",
+        hint: "输入其他要求（选填）",
         allowed: "已允许",
         alwaysAllowed: "已允许，今后不再询问",
         refused: "未允许",
@@ -105,32 +105,32 @@ export function Approval({
         allow: "允許",
         always: "一律允許",
         refuse: "不允許",
-        instead: "希望改成怎麼做？（可不填）",
-        hint: "可寫下其他要求（選填）",
+        instead: "希望如何調整？（選填）",
+        hint: "輸入其他要求（選填）",
         allowed: "已允許",
         alwaysAllowed: "已允許，今後不再詢問",
         refused: "未允許",
       },
       ko: {
-        asks: "확인해 주세요",
+        asks: "승인이 필요합니다",
         allow: "허용",
         always: "항상 허용",
         refuse: "허용 안 함",
-        instead: "대신 어떻게 할까요? (선택)",
-        hint: "다른 지시가 있으면 입력 (선택)",
+        instead: "다른 지시 사항 (선택)",
+        hint: "대신 실행할 내용 입력 (선택)",
         allowed: "허용했습니다",
-        alwaysAllowed: "앞으로도 허용합니다",
+        alwaysAllowed: "항상 허용했습니다",
         refused: "허용하지 않았습니다",
       },
       en: {
-        asks: "Your approval is needed",
+        asks: "Approval required",
         allow: "Allow",
         always: "Always allow",
         refuse: "Don’t allow",
-        instead: "What should happen instead? (optional)",
+        instead: "Alternative instructions (optional)",
         hint: "What to do instead (optional)",
         allowed: "Allowed",
-        alwaysAllowed: "Allowed from now on",
+        alwaysAllowed: "Always allowed",
         refused: "Not allowed",
       },
     },
@@ -153,7 +153,7 @@ export function Approval({
   const said =
     decided === undefined
       ? undefined
-      : (words ?? (own === undefined ? undefined : written));
+      : (reply ?? (own === undefined ? undefined : written));
   // An answer from before needs no room for buttons and is not drawn anew.
   const [first] = useState(decided);
   const requestId = useId();
@@ -205,16 +205,16 @@ export function Approval({
         {request}
       </p>
       {facts.length > 0 && (
-        <FactList items={facts} className="ui-approval__facts" />
+        <DescriptionList items={facts} className="ui-approval__facts" />
       )}
       {children}
-      {(said !== undefined || (first === undefined && !withoutWords)) && (
+      {(said !== undefined || (first === undefined && !hideReply)) && (
         <div
           className="ui-approval__words"
           data-shown={waits || said !== undefined || undefined}
         >
           <div className="ui-approval__room">
-            <Exchange value={said !== undefined}>
+            <ContentTransition value={said !== undefined}>
               {said === undefined ? (
                 <Textarea
                   aria-label={text.instead}
@@ -229,7 +229,7 @@ export function Approval({
               ) : (
                 <p className="ui-approval__said ui-typed">{said}</p>
               )}
-            </Exchange>
+            </ContentTransition>
           </div>
         </div>
       )}
@@ -243,7 +243,7 @@ export function Approval({
             <Button tone="quiet" onClick={decideOnPress("refused")}>
               {text.refuse}
             </Button>
-            {offersAlways && (
+            {allowAlways && (
               <Button tone="quiet" onClick={decideOnPress("always")}>
                 {text.always}
               </Button>
@@ -268,7 +268,7 @@ export function Approval({
                 className={classes(first !== undefined && "ui-approval__still")}
               />
             )}
-            <Facts items={[outcome, ...decidedBy]} />
+            <InlineMeta items={[outcome, ...decidedBy]} />
           </p>
         )}
       </div>

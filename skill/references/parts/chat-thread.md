@@ -1,8 +1,8 @@
 # chat-thread
 
-The scrolling conversation with an agent: a question goes to the top and its answer grows below it, the view follows until the reader scrolls up, earlier messages load above without a jump.
+Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, and prepends older messages without scroll jump.
 
-Not for: a few turns on a page that scrolls anyway (`Conversation` from `message`), a list of records (`list`).
+Not for: a few turns in an already scrolling page (`Conversation` from `message`) or a record list (`list`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/chat-thread
@@ -12,12 +12,12 @@ Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-scroll`
 
 ## Components
 
-- `ChatThread`: `children?: ReactNode`, `foot?: ReactNode`, `openAt?: ChatThreadStart`, `follows?: boolean`, `writing?: boolean`, `onLoadEarlier?: () => void`, `loadingEarlier?: boolean`, `actionsRef?: Ref<ChatThreadActions>`, `label?: string`, `latestLabel?: string`, `earlierLabel?: string`; plus the props of `<div>`
+- `ChatThread`: `children?: ReactNode`, `footer?: ReactNode`, `openAt?: ChatThreadStart`, `autoScroll?: boolean`, `streaming?: boolean`, `onLoadEarlier?: () => void`, `loadingEarlier?: boolean`, `actionsRef?: Ref<ChatThreadActions>`, `label?: string`, `latestLabel?: string`, `earlierLabel?: string`; plus the props of `<div>`
   - `children`: One `ChatThreadItem` for each message or marker, as direct children.
-  - `foot`: Below the scrolling part and as wide as its column: suggestions, a `Composer`.
+  - `footer`: Below the scrolling part and as wide as its column: suggestions, a `Composer`.
   - `openAt`: Where a saved conversation opens.
-  - `follows`: Goes along with the text while the reader is at its end.
-  - `writing`: An answer is on its way; the button back to it says so.
+  - `autoScroll`: Goes along with the text while the reader is at its end.
+  - `streaming`: An answer is on its way; the button back to it says so.
   - `onLoadEarlier`: There are earlier messages: asked for shortly before the reader gets to the first one, and by a button.
 - `ChatThreadItem`: `message: string`, `startsTurn?: boolean`; plus the props of `<div>` and `render`
   - `message`: The name of the message, for `toMessage`; it stays the same while an answer is written.
@@ -26,7 +26,7 @@ Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-scroll`
 ## Types
 
 - `ChatThreadStart`: `"last-turn" | "end" | "start"`
-- `ChatThreadActions`: `{ toEnd: () => void; toMessage: (id: string) => boolean; stay: () => void }`
+- `ChatThreadActions`: `{ scrollToEnd: () => void; scrollToMessage: (id: string) => boolean; keepPosition: () => void }`
 
 ## Sample
 
@@ -45,8 +45,8 @@ import { Message, MessageContent } from "./message";
   <ChatThreadItem message="answer">
     <Message from="agent">
       <MessageContent>
-        You need the supplier’s registered name, address, bank details and a
-        contact person. Please check the bank details against a statement or an
+        You need the supplier’s registered name, address, bank details, and a
+        contact person. Check the bank details against a statement or an
         invoice.
       </MessageContent>
     </Message>

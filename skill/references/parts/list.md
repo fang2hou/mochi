@@ -1,24 +1,24 @@
 # list
 
-Rows that open something, with a state and actions of their own.
+Interactive rows that open an item, with status and actions.
 
-Not for: figures to compare (`table`).
+Not for: metrics to compare (`table`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/list
 ```
 
-Files: `list.tsx`, `list.css`. Comes with: `column-room`, `following-plate`, `icon`, `part`, `press`. npm: `lucide-react@^1.91.0`.
+Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highlight`, `part`, `press`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `List`: `divided?: boolean`, `size?: "regular" | "compact"`, `following?: boolean`, `columns?: string`, `actions?: number`, `arrow?: boolean`; plus the props of `<ul>`
+- `List`: `divided?: boolean`, `size?: "regular" | "compact"`, `highlight?: boolean`, `columns?: string`, `actions?: number`, `arrow?: boolean`; plus the props of `<ul>`
   - `divided`: Lines between the rows, for long lists of records; otherwise a small gap.
-  - `following`: For the places of an app: one ground slides to the chosen row and one follows the pointer, as in the sidebar. Keep 4 px free at both sides.
+  - `highlight`: For the places of an app: one ground slides to the chosen row and one follows the pointer, as in the sidebar. Keep 4 px free at both sides.
   - `columns`: The columns every row and the head share, as `grid-template-columns`. Without them the parts of a row follow each other. The first column that stretches is the title: it stays readable, and where there is too little room the last columns go one after another, so the least important one stands last.
   - `actions`: How many compact icon buttons a row can show. Their slot is kept free in every row, so nothing lies under them.
   - `arrow`: Every row ends in an arrow: it opens something.
-- `ListHead`: `columns?: string`, `actions?: number`, `arrow?: boolean`; plus the props of `<div>`
+- `ListHeader`: `columns?: string`, `actions?: number`, `arrow?: boolean`; plus the props of `<div>`
   - `columns`: The columns every row and the head share, as `grid-template-columns`. Without them the parts of a row follow each other. The first column that stretches is the title: it stays readable, and where there is too little room the last columns go one after another, so the least important one stands last.
   - `actions`: How many compact icon buttons a row can show. Their slot is kept free in every row, so nothing lies under them.
   - `arrow`: Every row ends in an arrow: it opens something.

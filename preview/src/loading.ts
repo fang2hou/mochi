@@ -1,19 +1,21 @@
-import type { LazyCode } from "../../registry/ui/lazy-code";
+import type { LazyModule } from "../../registry/ui/lazy-module";
 
-export const nothingToLoad: LazyCode<null> = {
+export const nothingToLoad: LazyModule<null> = {
   preload: () => Promise.resolve(),
   loaded: () => null,
 };
 
 // The pointer or the finger touches it, or the keyboard gets to it, a moment before it is pressed.
-export const loadsAhead = (code: LazyCode<unknown>) => ({
+export const loadsAhead = (code: LazyModule<unknown>) => ({
   onPointerEnter: () => void code.preload(),
   onFocus: () => void code.preload(),
 });
 
 const settledMs = 2000;
 
-export function loadWhenIdle(codes: readonly LazyCode<unknown>[]): () => void {
+export function loadWhenIdle(
+  codes: readonly LazyModule<unknown>[],
+): () => void {
   const timer = window.setTimeout(() => {
     for (const code of codes) void code.preload();
   }, settledMs);

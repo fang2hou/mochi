@@ -1,4 +1,4 @@
-import { VoiceFace } from "../../registry/ui/voice-face";
+import { VoiceAvatar } from "../../registry/ui/voice-avatar";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./voice-conversation.css";
@@ -17,7 +17,7 @@ export default function VoiceConversationScene() {
   return (
     <Scene name="voice-conversation" beat={beat}>
       <div className="pv-heard">
-        <VoiceFace
+        <VoiceAvatar
           state="listening"
           level={beat === 0 ? 0 : voice}
           size={124}

@@ -50,7 +50,7 @@
     margin-inline-end: auto;
   }
 
-  .ui-dictation[data-phase="asking"] .ui-voice-level,
+  .ui-dictation[data-phase="asking"] .ui-audio-visualizer,
   .ui-dictation:not([data-phase="asking"]) .ui-dictation__asking {
     opacity: 0;
   }

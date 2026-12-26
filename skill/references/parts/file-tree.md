@@ -1,6 +1,6 @@
 # file-tree
 
-Folders and files from a list of paths, and the sum of their changed lines.
+Builds a folder and file tree from paths, summing their changed lines.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/file-tree

@@ -36,12 +36,12 @@
   }
 
   /* In HTML from a server nothing is measured yet, and no name may run into the next one. */
-  .ui-segmented__row:has(> .ui-selection-thumb:not([data-laid])) {
+  .ui-segmented__row:has(> .ui-selection-indicator:not([data-laid])) {
     grid-auto-columns: 1fr;
   }
 
   .ui-segmented__row[data-widths="own"]:has(
-      > .ui-selection-thumb:not([data-laid])
+      > .ui-selection-indicator:not([data-laid])
     ) {
     grid-auto-columns: auto;
   }
@@ -198,7 +198,7 @@
     align-self: center;
   }
 
-  .ui-selection-thumb + .ui-segmented__item {
+  .ui-selection-indicator + .ui-segmented__item {
     --touch-inline: calc(var(--control-inset) * -1)
       calc(var(--control-gap) / -2);
   }

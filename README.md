@@ -1,45 +1,45 @@
 # mochi
 
-**See every part at work: <https://mochi.fang2hou.com/>**
+**Live preview: <https://mochi.fang2hou.com/>**
 
-A component library and design system of its own: React 19 components on [Base UI](https://base-ui.com), plain CSS, distributed the shadcn way. A project runs one command, gets the source files into one folder, and may change them.
+A standalone component library and design system: React 19 components built on [Base UI](https://base-ui.com) and plain CSS, distributed through the shadcn CLI. Run one command to copy the component source files into a single folder in your project, where you can customize them freely.
 
-What it is for is the feel: squircle corners that stay parallel, optical icon sizes, motion that never snaps, no layout shift, calm warm surfaces.
+Built for tactile polish: concentric squircle corners, optically balanced icons, smooth spring and crossfade motion, zero layout shift, and calm warm surfaces.
 
-- The preview shows every part with samples, code and props, and the tokens, in Japanese, Chinese and English.
-- For agents there are [a prompt that sets everything up, a skill and MCP](#set-up-with-your-agent).
-- Rules for working on the library: [AGENTS.md](AGENTS.md).
+- The preview showcases every component with interactive examples, copyable code, prop tables, and design tokens in Japanese, Chinese, and English.
+- For coding agents, mochi ships [a one-paste setup prompt, an Agent Skill, and MCP support](#set-up-with-your-agent).
+- Contributing and architecture guidelines: [AGENTS.md](AGENTS.md).
 
 ## Set up with your agent
 
-Copy this prompt and hand it to your agent. It installs mochi in the project at hand, adds the skill, connects MCP and checks the result. The [site](https://mochi.fang2hou.com/) has it in Japanese and Chinese too.
+Copy this prompt and paste it into your coding agent. It installs mochi in your project, adds the skill, connects MCP, and verifies the setup. The [live site](https://mochi.fang2hou.com/) also provides the prompt in Japanese and Chinese.
 
 <details>
-<summary>The prompt</summary>
+<summary>Setup prompt</summary>
 
 ````text
-Set up mochi in this project and get yourself ready to work with it.
+Set up mochi in this project and configure your environment to use it.
 
-mochi is a library of React 19 components on Base UI with plain CSS. The shadcn CLI copies their source into the project.
+mochi is a React 19 component library built on Base UI and plain CSS. The shadcn CLI copies component source files directly into the project.
 Repository: https://github.com/fang2hou/mochi
-Every part at work: https://mochi.fang2hou.com/
+Live preview: https://mochi.fang2hou.com/
 
 Ground rules
-- Look at the project first and follow the way it is written.
-- Ask me before you overwrite, replace or delete a file or setting that is already there, and before you change anything outside this project.
-- Never use --overwrite. If the CLI asks whether to overwrite a file, answer no and show me the difference.
-- The commands are written for npm. If the lock file of the project belongs to another package manager, that one goes first: use its own form instead, such as npx, pnpm dlx or bunx.
-- git has to be installed.
-- Do not commit.
+- Inspect the project first and follow its existing conventions.
+- Ask me before overwriting, replacing, or deleting any existing file or setting, and before modifying anything outside this project.
+- Never pass --overwrite. If the CLI prompts to overwrite a file, answer no and show me the diff.
+- Commands below use npm. If the project's lockfile belongs to a different package manager, use that one instead (npx, pnpm dlx, or bunx).
+- git must be installed.
+- Do not create any commits.
 
 1. Check the project
-It needs React 19, TypeScript and a bundler that takes CSS imports, such as Vite or Next.js. If there is no React project in this folder, ask me whether to create one with this command, then install its packages.
+Requires React 19, TypeScript, and a bundler that supports CSS imports (such as Vite or Next.js). If this folder does not contain a React project yet, ask me before scaffolding one with this command and installing dependencies:
 ```sh
 npx create-vite@latest . --template react-ts --no-interactive
 ```
 
-2. Choose the folder for the parts
-If there is no components.json at the root, create it with this content. The parts go into the folder under aliases; change src/ui if the source lives elsewhere.
+2. Configure the component directory
+If there is no components.json at the project root, create one with this content. Components are installed into the path under aliases (adjust src/ui if the source directory differs):
 ```json
 {
   "$schema": "https://ui.shadcn.com/schema.json",
@@ -61,32 +61,32 @@ If there is no components.json at the root, create it with this content. The par
   }
 }
 ```
-If there is one, leave it as it is, add --path src/mochi to the command in step 3 and adjust the paths that follow.
+If components.json already exists, leave it untouched, pass --path src/mochi in step 3, and adjust subsequent import paths to match.
 
-3. Add the first part and the theme
+3. Install the first component and base styles
 ```sh
 npx shadcn@latest add fang2hou/mochi/button --yes
 ```
-Import the theme once in the entry file (src/main.tsx, or app/layout.tsx in Next.js), before the project's own styles and after Tailwind if it is used.
+Import the tokens and base styles once in the entry file (src/main.tsx, or app/layout.tsx in Next.js), before your app's own stylesheets and after Tailwind if present:
 ```ts
 import "./ui/tokens.css";
 import "./ui/base.css";
 ```
-Set lang on <html> to the language of the product.
+Set the lang attribute on <html> to match the product's UI language.
 
 4. Install the skill
-If the project already has the mochi skill, this command replaces it, so ask me first. Run the one for the agent you are:
+If the mochi skill is already installed, this command replaces it, so ask me first. Run the command for your agent:
 - Claude Code: npx skills add fang2hou/mochi --agent claude-code --yes
 - Codex: npx skills add fang2hou/mochi --agent codex --yes
-- Any other agent: npx skills add fang2hou/mochi --agent <name> --yes
+- Other agents: npx skills add fang2hou/mochi --agent <name> --yes
   Look up <name> in https://github.com/vercel-labs/skills/blob/main/docs/agents.md.
 
 5. Connect MCP
-The shadcn MCP server reads the parts of mochi straight from GitHub; components.json needs no entry for it. If there is already a server named shadcn, keep it.
+The shadcn MCP server reads the mochi registry directly from GitHub, so components.json needs no extra registry entry. If a server named shadcn is already configured, keep it.
 - Claude Code: claude mcp add --scope project shadcn -- npx shadcn@latest mcp
 - Codex: codex mcp add shadcn -- npx shadcn@latest mcp
-  This writes to ~/.codex/config.toml, outside the project, so ask me first.
-- Any other agent: if it reads mcpServers, add this to its configuration file and keep the servers that are already there.
+  This writes to ~/.codex/config.toml outside the project, so ask me first.
+- Other agents: if your agent reads mcpServers, merge this into its config file while preserving existing servers:
 ```json
 {
   "mcpServers": {
@@ -97,47 +97,47 @@ The shadcn MCP server reads the parts of mochi straight from GitHub; components.
   }
 }
 ```
-  If its form differs, as that of OpenCode does, follow its official documentation to add the same server.
+  If your agent uses a different config schema (such as OpenCode), follow its official docs to register the same server.
 
-6. Check the result
-- npx shadcn@latest list fang2hou/mochi lists the parts.
-- The folder named in the output of step 4 has a SKILL.md.
-- The project passes its type check and builds.
-- The MCP server may not work until you have been restarted and I have approved it. Tell me what to do. Once it works, use it to search the registry fang2hou/mochi for dialog.
+6. Verify the setup
+- npx shadcn@latest list fang2hou/mochi lists the available components.
+- The directory printed in step 4 contains SKILL.md.
+- Type checking and the production build both pass.
+- If the MCP server requires a restart and approval before it becomes active, tell me what to do. Once active, query the fang2hou/mochi registry for dialog.
 
-Finish with the files you created or changed, what you left alone and what is left for me to do. Read the skill before you build anything with mochi.
+Summarize which files you created or modified, what you left untouched, and any remaining steps for me. Always read the mochi skill before building UI with mochi.
 ````
 
 </details>
 
-Or set it up yourself. The commands here use `npx`; with another package manager only the beginning differs. The [site](https://mochi.fang2hou.com/) writes every command for the one you choose.
+Or set it up manually. Commands below use `npx`; only the runner prefix changes for other package managers. On the [site](https://mochi.fang2hou.com/), you can switch all commands to your preferred package manager.
 
-| Package manager | In place of `npx shadcn@latest …` | As the MCP server            |
-| --------------- | --------------------------------- | ---------------------------- |
-| pnpm            | `pnpm dlx shadcn@latest …`        | `pnpm dlx shadcn@latest mcp` |
-| Bun             | `bunx shadcn@latest …`            | `bunx shadcn@latest mcp`     |
+| Package manager | Instead of `npx shadcn@latest …` | MCP server command           |
+| --------------- | -------------------------------- | ---------------------------- |
+| pnpm            | `pnpm dlx shadcn@latest …`       | `pnpm dlx shadcn@latest mcp` |
+| Bun             | `bunx shadcn@latest …`           | `bunx shadcn@latest mcp`     |
 
-### The skill
+### Agent Skill
 
-[The skill](skill/SKILL.md) teaches your agent which part to pick, how to change it and which design rules to keep. Use it to build, change or review a page. It has a page with the props and a sample of every part, and a program that finds breaches of the design in source.
+[The skill](skill/SKILL.md) teaches your agent which component to pick, how to customize it, and which design rules to follow when building or reviewing UI. It includes generated prop docs and usage snippets for every component, plus a static design checker.
 
-| Agent       | Command                                                   | Goes into        |
+| Agent       | Command                                                   | Install path     |
 | ----------- | --------------------------------------------------------- | ---------------- |
 | Claude Code | `npx skills add fang2hou/mochi --agent claude-code --yes` | `.claude/skills` |
 | Codex       | `npx skills add fang2hou/mochi --agent codex --yes`       | `.agents/skills` |
 
-For any other agent, `npx skills add fang2hou/mochi` asks where the skill should go.
+For other agents, `npx skills add fang2hou/mochi` prompts for an install folder.
 
 ### MCP
 
-Your agent searches the parts of mochi through the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) and adds what it finds. Use it to see what there is. The server reads the registry straight from GitHub, so `components.json` needs no entry for it; name the registry when you ask: "Find a date picker in fang2hou/mochi".
+Your agent can search and install mochi components through the [shadcn MCP server](https://ui.shadcn.com/docs/mcp). Because the server reads the registry directly from GitHub, `components.json` needs no registry entry; reference the registry by name in prompts (for example, "Find a date picker in fang2hou/mochi").
 
-| Agent       | Command                                                          | Written to                                    | Then                                            |
-| ----------- | ---------------------------------------------------------------- | --------------------------------------------- | ----------------------------------------------- |
-| Claude Code | `claude mcp add --scope project shadcn -- npx shadcn@latest mcp` | `.mcp.json`                                   | Approve shadcn the next time Claude Code starts |
-| Codex       | `codex mcp add shadcn -- npx shadcn@latest mcp`                  | `~/.codex/config.toml`, for all your projects | Restart Codex                                   |
+| Agent       | Command                                                          | Config path                       | Next step                                           |
+| ----------- | ---------------------------------------------------------------- | --------------------------------- | --------------------------------------------------- |
+| Claude Code | `claude mcp add --scope project shadcn -- npx shadcn@latest mcp` | `.mcp.json`                       | Approve `shadcn` the next time Claude Code launches |
+| Codex       | `codex mcp add shadcn -- npx shadcn@latest mcp`                  | `~/.codex/config.toml` (globally) | Restart Codex                                       |
 
-Any other agent that reads `mcpServers` takes this configuration; [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md) has it in `.pi/mcp.json`:
+Other agents that support `mcpServers` can use this configuration (for example, `.pi/mcp.json` in [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/mcp.md)):
 
 ```json
 {
@@ -150,13 +150,13 @@ Any other agent that reads `mcpServers` takes this configuration; [Pi](https://g
 }
 ```
 
-OpenCode has a form of its own; [its documentation](https://opencode.ai/docs/mcp-servers/) shows it.
+OpenCode uses its own config format; see [its documentation](https://opencode.ai/docs/mcp-servers/).
 
-## Install by hand
+## Manual installation
 
-The shadcn CLI reads the parts straight from this repository. It needs [git](https://git-scm.com) on the machine, and no account. The commands use `npx`; [the other package managers](#set-up-with-your-agent) have forms of their own.
+The shadcn CLI fetches components directly from this repository. It requires [git](https://git-scm.com) locally and no account. Commands below use `npx`; see [Set up with your agent](#set-up-with-your-agent) for pnpm and Bun equivalents.
 
-**1. Tell the CLI where the files go.** `shadcn init` insists on Tailwind, so write `components.json` by hand instead. Plain paths work as aliases, so nothing has to be added to `tsconfig.json` or `package.json`, and Tailwind is not needed:
+**1. Configure `components.json`.** Because `shadcn init` requires Tailwind, create `components.json` directly instead. Relative paths work as aliases, so you don't need to touch `tsconfig.json`, `package.json`, or install Tailwind:
 
 ```json
 {
@@ -180,71 +180,71 @@ The shadcn CLI reads the parts straight from this repository. It needs [git](htt
 }
 ```
 
-`aliases.ui` is the folder. Every file of mochi lands there, components, hooks and helpers alike, and they import each other relatively, so the folder can be anywhere.
+`aliases.ui` sets the target directory. Every mochi file (components, hooks, helpers, and CSS) lands in that folder and uses relative imports, so you can place it anywhere.
 
-A project that already uses stock shadcn keeps its own `components.json` and passes the folder instead: `--path src/kit`.
+If your project already uses stock shadcn/ui, keep your existing `components.json` and pass `--path src/kit` when adding mochi components.
 
-**2. Add parts.**
+**2. Add components.**
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/all        # everything
-npx shadcn@latest add fang2hou/mochi/dialog     # one part, with what it imports and its npm packages
-npx shadcn@latest list fang2hou/mochi           # what there is
+npx shadcn@latest add fang2hou/mochi/all        # install all components
+npx shadcn@latest add fang2hou/mochi/dialog     # install one component and its dependencies
+npx shadcn@latest list fang2hou/mochi           # list available items
 ```
 
-**3. Load the theme once**, before anything else, in the entry file (`src/main.tsx`, or `app/layout.tsx` in Next.js):
+**3. Import base styles once** at the top of your entry file (`src/main.tsx`, or `app/layout.tsx` in Next.js):
 
 ```ts
 import "./ui/tokens.css";
 import "./ui/base.css";
 ```
 
-Each component imports its own sheet, so there is nothing else to wire.
+Each component imports its own stylesheet automatically.
 
-- **Page height.** `base.css` gives `html` and `body` the full height and no browser scrollbar; panes scroll in a `ScrollArea`. Give the root element its height too: `#root { height: 100%; }`.
-- **Fonts.** `npx shadcn@latest add fang2hou/mochi/fonts` brings `fonts.css` (import it beside the theme) and the licence. The CLI carries text files only, so it prints the three `curl` commands that fetch the M PLUS 1p files into `public/fonts`.
-- **Fonts for Chinese and Korean** are items of their own, so a project takes only what it shows: `fonts-zh` (IBM Plex Sans SC, 18 MB in 648 parts) and `fonts-ko` (IBM Plex Sans KR, 3 MB in 282 parts). A page loads only the parts whose characters it shows. Import `fonts-zh.css` or `fonts-ko.css` beside the theme and run the commands the CLI prints; they unpack the official files into `public/fonts`. A page in one of these languages needs no M PLUS 1p. Without the item the system font of the language is used.
-- **Marking the language.** Set `lang` on `<html>`, and on any piece of text in another language: `<span lang="zh">李晓明</span>`. The face, the line breaking and the spacing follow from it.
-- **Language.** Text a component brings itself exists in Japanese, Simplified Chinese, Korean and English. It follows `<html lang>`; `UiTextProvider` from `ui-text` sets it explicitly (do that under server rendering), and every text can be replaced by a prop.
-- **Next.js.** Files that use hooks, context or Base UI start with `"use client";`. `Icon` does not, so a server component can pass it a Lucide icon.
-- **Icons.** `lucide-react` comes with the parts, and its outlines are the rule. `lucide-extended-react` adds two forms of the same icons, and `Icon` takes both: filled for what is switched on (`pressedIcon` of `Toggle`), duotone for large, quiet places such as an empty state, from 20 px up and best in the light. No part needs it; add it with `npm install lucide-extended-react`. The signs of an agent, a sub-agent, thinking and voice are an item of their own, `agent-icons`.
+- **Viewport height.** `base.css` sets `html` and `body` to `100%` height and hides the native browser scrollbar so panes scroll inside `ScrollArea`. Set height on your app root as well: `#root { height: 100%; }`.
+- **Fonts.** `npx shadcn@latest add fang2hou/mochi/fonts` installs `fonts.css` (import alongside `tokens.css`) and the font license. Because the CLI transfers text files only, it prints three `curl` commands to download the M PLUS 1p `.woff2` files into `public/fonts`.
+- **Chinese and Korean fonts** are separate registry items so projects only include what they need: `fonts-zh` (IBM Plex Sans SC, 18 MB split into 648 unicode-range subsets) and `fonts-ko` (IBM Plex Sans KR, 3 MB in 282 subsets). Browsers download only the subsets used on screen. Import `fonts-zh.css` or `fonts-ko.css` alongside `tokens.css` and run the printed commands to unpack the official font files into `public/fonts`. Apps solely in Chinese or Korean don't need M PLUS 1p; without these items, the OS system font is used.
+- **Language attributes.** Set `lang` on `<html>` and on any inline span in another language (`<span lang="zh">李晓明</span>`) so font selection, line breaking, and spacing adapt automatically.
+- **Built-in localization.** Component UI strings ship in Japanese, Simplified and Traditional Chinese, Korean, and English. Components read `<html lang>` by default, or `UiTextProvider` from `ui-text` (recommended for SSR), and every string can be overridden via props.
+- **Next.js.** Files that use React hooks, context, or Base UI include `"use client";`. `Icon` is a server-safe component, so Server Components can pass Lucide icons to it directly.
+- **Icons.** Components use outline icons from `lucide-react` by default. `Icon` also supports `lucide-extended-react` (`npm install lucide-extended-react`): filled icons for active toggle states (`pressedIcon` on `Toggle`) and duotone icons at `20px` and above for quiet display areas like `EmptyState`. AI-specific icons (`AgentIcon`, `SubAgentIcon`, `ThinkingIcon`, `VoiceIcon`) ship in the `agent-icons` item.
 
-### With Tailwind v4
+### Using with Tailwind v4
 
-The sheets use Tailwind's layer names (`theme, base, components, utilities`), so utilities override components: `<Button className="w-48" />` works. Import the theme **after** Tailwind's sheet. Some token names are also Tailwind theme names (`--color-accent`, `--color-border`, `--text-sm`, `--ease-out`, …); the later sheet wins, and ours has to: `text-sm` is then 13px, as everywhere in mochi.
+All stylesheets declare Tailwind v4's cascade layer order (`@layer theme, base, components, utilities;`), so utility classes override component styles cleanly (`<Button className="w-48" />`). Import `tokens.css` and `base.css` **after** Tailwind's stylesheet so shared variable names (`--color-accent`, `--color-border`, `--text-sm`, `--ease-out`) resolve to mochi's scale (`text-sm` = `13px`).
 
-### Beside stock shadcn components
+### Using alongside stock shadcn/ui
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/shadcn-bridge --path src/kit
 ```
 
-`shadcn-bridge.css` maps their variables (`--background`, `--primary`, `--border`, `--radius`, …) to the tokens. Import it after the project's own global sheet.
+`shadcn-bridge.css` maps shadcn CSS variables (`--background`, `--primary`, `--border`, `--radius`, etc.) to mochi tokens. Import it after your project's global stylesheet.
 
-## Take updates
+## Updating components
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/button --diff        # what differs, file by file
-npx shadcn@latest add fang2hou/mochi/button --overwrite   # take it
+npx shadcn@latest add fang2hou/mochi/button --diff        # preview upstream changes per file
+npx shadcn@latest add fang2hou/mochi/button --overwrite   # overwrite local files with upstream
 ```
 
-`--diff` compares the registry with the files in the project and writes nothing; `all` instead of a name covers everything. `--overwrite` replaces whole files, so commit first: `git diff` then shows exactly what came in, and `git checkout -p` puts back the project's own edits. Files that did not change are skipped. `…/button#<commit>` installs a fixed state.
+`--diff` compares the registry against your local files without writing anything (`all` checks every installed item). Commit your work before running `--overwrite`: `git diff` shows incoming changes, and `git checkout -p` lets you restore local customizations. Unchanged files are skipped. Append `#<commit>` (for example, `…/button#<commit>`) to pin an exact revision.
 
-If the CLI answers "Something went wrong" while it reads many files, run the command again; every file is a read of its own from GitHub.
+If the CLI prints `"Something went wrong"` while fetching a large batch, rerun the command—each file is fetched individually from GitHub.
 
-## Change
+## Customizing
 
-The files belong to the project; edit them. Things that are better done without editing:
+You own the installed files and can edit them directly. For common adjustments that don't require editing component source:
 
-- **Colours, radii, sizes, durations**: override the tokens in a plain `:root { … }` rule loaded after `tokens.css`. Rules outside the layers win over everything in them.
-- **One component in one place**: `className`, with plain CSS or Tailwind utilities.
-- **Another element**: `render`, as in Base UI (`<Button render={<a href="…" />} />`).
+- **Tokens (colors, radii, spacing, durations)**: override CSS variables in an unlayered `:root { … }` block loaded after `tokens.css`. Unlayered rules take precedence over `@layer`.
+- **Single-instance styling**: pass `className` with plain CSS or Tailwind utilities.
+- **Polymorphic rendering**: pass the `render` prop, just like Base UI (`<Button render={<a href="…" />} />`).
 
-Changes worth having everywhere belong in this repository, as an issue or a pull request; the next `--diff` shows them to every project.
+Improvements that benefit everyone are welcome upstream via issues or pull requests, where `--diff` makes them easy for downstream projects to adopt.
 
-## The colours
+## Color system
 
-Ink and gold, unless a project takes a [theme](#themes). Emphasis is sepia ink: the main button, a selection and a link are dark, never a hue. Gold is light only, the tint and the line behind what is selected or pressed, never text or a solid fill. Accent, danger, warning, success and AI stand on one ladder of lightness (ink for text and solid fills, tint and fill for grounds, line for outlines), so a role can change without the contrast changing. The tokens page of the preview shows each colour with its contrast.
+The default palette is ink and gold, unless you load a [theme](#themes). Visual hierarchy comes from sepia ink contrast rather than bright brand hues: primary buttons, active selections, and links use dark ink, while gold is reserved for subtle backgrounds and borders—never text or solid button fills. Accent, danger, warning, success, and AI tokens share a consistent lightness scale (ink for text and solid fills, tint and fill for backgrounds, line for borders) so semantic roles can swap without shifting contrast. Visit the [tokens page](https://mochi.fang2hou.com/#/tokens) to inspect every swatch and contrast ratio.
 
 ## Themes
 
@@ -252,31 +252,31 @@ Ink and gold, unless a project takes a [theme](#themes). Emphasis is sepia ink: 
 npx shadcn@latest add fang2hou/mochi/theme-matcha
 ```
 
-`theme-technology`, `theme-strawberry`, `theme-matcha` and `theme-sesame` are one sheet each. Import one after `tokens.css`; without one nothing changes. `theme-ink` repeats the colours as they come, for a page or a part of it beside other themes. Each also has a class of its name, `ui-theme-matcha`, for `<html>` or any element, so several can stand on one page.
+`theme-technology`, `theme-strawberry`, `theme-matcha`, and `theme-sesame` are standalone CSS stylesheets. Import one after `tokens.css`; without one, the default ink-and-gold palette applies. `theme-ink` re-declares the default palette explicitly so you can scope it alongside other themes. Every theme also defines a scoping class (`ui-theme-matcha`) that can be placed on `<html>` or any container to mix multiple themes on one page.
 
-A theme is made of three decisions, the main colour, the highlight and the warmth of the paper. The rest is calculated from `tokens.css` in OKLCH: danger, warning, success and AI keep out of the way of the main colour and of each other, and every pair of letters and ground stays readable, light and dark. Make one on the [tokens page](https://mochi.fang2hou.com/#/tokens) and copy its CSS, or write it with `skill/scripts/theme.ts`.
+Each theme is derived in OKLCH from three inputs: primary color, highlight color, and surface warmth. Semantic colors (danger, warning, success, AI) automatically separate from the primary hue and from each other while preserving light and dark contrast ratios. Build a custom theme interactively on the [tokens page](https://mochi.fang2hou.com/#/tokens) and copy the generated CSS, or run `skill/scripts/theme.ts`.
 
-## Working on the library
+## Development
 
-[mise](https://mise.jdx.dev) brings the right version of Bun and runs the commands. The rules are in [AGENTS.md](AGENTS.md).
+[mise](https://mise.jdx.dev) manages the pinned Bun version and project tasks. See [AGENTS.md](AGENTS.md) for architecture and design contracts.
 
 ```sh
-mise run install    # dependencies and the git hook
-mise run dev        # the preview, PORT=… to choose the port
-mise run serve      # the preview as it is published, built and served
-mise run check      # lint, format, types, tests, registry, the code of every example, every page of the built site in Chrome; the pre-push hook runs it
-mise run registry   # write registry.json and the catalogue of the skill again after a change in registry/ui or preview/demos
-mise run themes     # write the sheets of the themes again after a change in tokens.css, tooling/theme-presets.ts or the calculation
-mise run review preview   # look for breaches of the design in a folder
-mise run publish    # build the preview of main and put it on the site; --dry-run does all but the push
+mise run install          # install dependencies and enable git hooks
+mise run dev              # start dev preview (set PORT=… to customize)
+mise run serve            # build and preview production static bundle
+mise run check            # run lint, format, typecheck, tests, registry, examples, and site checks (used by pre-push)
+mise run registry         # regenerate registry.json and skill catalog from registry/ui and preview/demos
+mise run themes           # regenerate theme CSS files from tokens.css and tooling/theme-presets.ts
+mise run review preview   # audit a directory for design contract violations
+mise run publish          # build main and deploy to gh-pages (--dry-run skips git push)
 ```
 
-## Licence
+## License
 
-mochi is under the [MIT licence](LICENSE). It does not cover the letters of the name, nor what comes from others and keeps its own licence; both are below.
+mochi is released under the [MIT License](LICENSE), excluding the mochi wordmark and third-party assets listed below.
 
-## Licences of others
+## Third-party licenses
 
-The preview comes with M PLUS 1p and IBM Plex Sans, both under the SIL Open Font License; each folder of [preview/public/fonts](preview/public/fonts) has its `OFL.txt`. The licences of the npm packages in the published preview are in its [licenses.md](https://mochi.fang2hou.com/licenses.md), and those of the few lines of code taken from others in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md). The two filled thumbs in [thumb-icons.ts](registry/ui/thumb-icons.ts) come from lucide-extended under the ISC licence, which stands in the file and so goes along into a project.
+The preview bundles M PLUS 1p and IBM Plex Sans under the SIL Open Font License (see `OFL.txt` in each subfolder of [preview/public/fonts](preview/public/fonts)). Licenses for npm packages bundled in the published site are listed at [licenses.md](https://mochi.fang2hou.com/licenses.md), and attributions for adapted code snippets appear in [THIRD_PARTY_NOTICES.md](preview/public/THIRD_PARTY_NOTICES.md). The two filled thumb icons in [thumb-icons.ts](registry/ui/thumb-icons.ts) come from `lucide-extended` under the ISC License, included inline so it travels with the file.
 
-The letters of the name mochi, in [brand](brand), in [tooling/brand.ts](tooling/brand.ts) and wherever the preview shows them, are drawn from the font Tokyo Matcha by Khurasan and are not covered by the MIT licence. The font itself is not part of this repository.
+The mochi wordmark outlines in [brand](brand), [tooling/brand.ts](tooling/brand.ts), and the preview site are derived from the Tokyo Matcha font by Khurasan Studio and are not covered by the MIT License. The font file itself is not distributed in this repository.

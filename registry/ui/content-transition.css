@@ -1,0 +1,46 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-content-transition {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    isolation: isolate;
+  }
+
+  .ui-content-transition__layer {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Chrome drops a group that only `isolation` asks for while its layers fade, and would add them to the ground. */
+  .ui-content-transition[data-exchanging] {
+    opacity: 0.999;
+  }
+
+  /* Two halves add up to a whole, so what is the same in both layers stands still. */
+  .ui-content-transition[data-exchanging] > .ui-content-transition__layer {
+    mix-blend-mode: plus-lighter;
+  }
+
+  .ui-content-transition__layer:is([data-away], [data-ending-style]) {
+    position: absolute;
+    top: var(--layer-top, 0);
+    left: var(--layer-left, 0);
+    width: var(--layer-width, 100%);
+    height: var(--layer-height, auto);
+    pointer-events: none;
+  }
+
+  /* Where the layers rest. Their fades run on one clock, in `content-transition-layers`. */
+  .ui-content-transition__layer:is(
+    [data-away],
+    [data-late],
+    [data-ending-style]
+  ) {
+    opacity: 0;
+  }
+}

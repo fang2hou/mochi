@@ -24,7 +24,7 @@
   }
 
   .pv-scene--preview-card
-    :is(.ui-fact-list, .ui-preview-card__detail > :last-child) {
+    :is(.ui-description-list, .ui-preview-card__detail > :last-child) {
     display: none;
   }
 

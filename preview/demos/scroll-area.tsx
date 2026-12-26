@@ -5,13 +5,13 @@ import { Card } from "../../registry/ui/card";
 import {
   List,
   ListCell,
-  ListHead,
+  ListHeader,
   ListItem,
   ListRow,
   ListText,
 } from "../../registry/ui/list";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import {
   type DemoMeta,
   defineTexts,
@@ -21,21 +21,22 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "スクロール領域", zh: "滚动区域", en: "Scroll area" },
+  title: { ja: "スクロールエリア", zh: "滚动区域", en: "Scroll area" },
   group: "layout",
   order: 3,
 };
 
 const texts = defineTexts({
   ja: {
-    shrinking: "中身が減るとき",
-    coloured: "色の付いた地の上",
+    shrinking: "コンテンツ量の減少",
+    coloured: "色付きのサーフェス上",
     sideways: "横スクロール",
-    fades: "端のぼかしとスクロールバー",
+    fades: "端のフェードとスクロールバー",
     fadesNote:
-      "端のぼかしは最初から見えています。中身はスクロールバーの手前で終わります。",
-    header: "動かない見出しと横スクロール",
-    headerNote: "見出しは縦には動かず、横には中身と一緒に動きます。",
+      "フェードは最初から表示されます。コンテンツはスクロールバーと重なりません。",
+    header: "固定ヘッダーと横スクロール",
+    headerNote:
+      "ヘッダーは縦には固定され、横には本文と一緒にスクロールします。",
     p1: "本日の打ち合わせでは、来春の公開に向けた全体の進め方を確認しました。",
     p2: "画面の設計は年内に固め、年明けから開発に入ります。",
     p3: "問い合わせの窓口は一本化し、返信は一営業日以内を目安とします。",
@@ -69,13 +70,13 @@ const texts = defineTexts({
     teams: ["営業第1部", "営業第2部", "営業第3部"],
   },
   zh: {
-    shrinking: "内容变少时",
-    coloured: "在有颜色的底上",
+    shrinking: "内容减少时",
+    coloured: "有色背景上",
     sideways: "横向滚动",
-    fades: "淡出与滚动条",
-    fadesNote: "边缘的淡出从第一帧就在，内容在滚动条之前结束。",
-    header: "固定的标题与横向滚动",
-    headerNote: "标题在纵向上不动，横向则与内容一起移动。",
+    fades: "边缘渐隐与滚动条",
+    fadesNote: "边缘渐隐从首帧即存在，内容在滚动条前留白。",
+    header: "吸顶表头与横向滚动",
+    headerNote: "表头纵向固定，横向随内容同步滚动。",
     p1: "今天的会议确认了明年春季发布的整体推进方式。",
     p2: "界面设计年内定稿，年后开始开发。",
     p3: "统一咨询窗口，力争一个工作日内回复。",
@@ -109,45 +110,45 @@ const texts = defineTexts({
     teams: ["销售一部", "销售二部", "销售三部"],
   },
   en: {
-    shrinking: "When there is less",
-    coloured: "On a coloured ground",
-    sideways: "Sideways",
-    fades: "Fades and scrollbar",
+    shrinking: "Dynamic content height",
+    coloured: "Tinted background",
+    sideways: "Horizontal",
+    fades: "Fade masks and scrollbar",
     fadesNote:
-      "The fades are there from the first frame, and the content ends before the scrollbar.",
-    header: "Fixed heading, scrolled sideways",
+      "Shows scroll fade masks immediately and keeps content clear of the scrollbar.",
+    header: "Sticky header with horizontal scroll",
     headerNote:
-      "The heading stays put up and down, and moves sideways with the content.",
-    p1: "Today we went through the whole path to a launch next spring.",
-    p2: "The design is settled this year, and development begins in January.",
-    p3: "There will be one address for questions, answered within a working day.",
-    p4: "The cost is split into a set-up fee and a monthly one, and the contract renews each year.",
-    p5: "The last three years move over. Older records are kept elsewhere.",
-    p6: "We hold two briefings for users and share the recordings afterwards.",
-    p7: "For a month after the launch we meet every Thursday to see how it goes.",
-    p8: "Next time we rank the screens, based on the first draft.",
-    d1: "New ordering system",
-    d2: "Rework of the store app",
-    d3: "Moving the intranet",
-    d4: "Building an analytics base",
-    d5: "Booking site in more languages",
-    d6: "Review of time tracking",
-    d7: "Paperless invoices",
-    d8: "Automatic stock updates",
-    d9: "One system for members",
-    d10: "One address for questions",
-    all: "Show everything",
+      "Keeps the header sticky vertically while scrolling horizontally with the content.",
+    p1: "Today we reviewed the full roadmap for next spring’s launch.",
+    p2: "Design wraps up this year, and engineering starts in January.",
+    p3: "Questions go to one address and get an answer within one business day.",
+    p4: "Pricing includes a one-time setup fee and a monthly fee, and the contract renews each year.",
+    p5: "We’ll migrate the last three years of data and archive older records.",
+    p6: "We’ll run two training sessions and share the recordings afterward.",
+    p7: "For the first month post-launch, we’ll hold weekly Thursday check-ins.",
+    p8: "Next session, we’ll prioritize screens based on the initial draft.",
+    d1: "Order management system",
+    d2: "Store app redesign",
+    d3: "Intranet migration",
+    d4: "Analytics platform",
+    d5: "Booking site localization",
+    d6: "Time tracking audit",
+    d7: "Paperless invoicing",
+    d8: "Automated inventory sync",
+    d9: "Unified member portal",
+    d10: "Shared support inbox",
+    all: "Show all",
     three: "Show three paragraphs",
     sent: "Quote sent",
-    arranging: "Finding a date",
+    arranging: "Scheduling",
     active: "Active",
-    preparing: "Preparing",
+    preparing: "In prep",
     name: "Project",
     updated: "Updated",
     owner: "Owner",
     progress: "Progress",
-    state: "State",
-    day: (day: number) => `${day} Dec`,
+    state: "Status",
+    day: (day: number) => `Dec ${day}`,
     teams: ["Sales team 1", "Sales team 2", "Sales team 3"],
   },
 });
@@ -205,7 +206,7 @@ function Shrinking() {
         </ScrollArea>
       </Card>
       <Button tone="ghost" size="small" onClick={() => setAll(!all)}>
-        <StableText
+        <StableWidthText
           current={all ? t.three : t.all}
           variants={[t.three, t.all]}
           align="center"
@@ -284,13 +285,13 @@ function Projects() {
         horizontal
         style={{ height: "100%" }}
         header={
-          <ListHead {...layout}>
+          <ListHeader {...layout}>
             <span>{t.name}</span>
             <span>{t.updated}</span>
             <span>{t.owner}</span>
             <span>{t.progress}</span>
             <span>{t.state}</span>
-          </ListHead>
+          </ListHeader>
         }
       >
         <List divided {...layout}>

@@ -17,7 +17,7 @@ import { sendsMessage } from "./composer-keys";
 import { Icon, StopGlyph } from "./icon";
 import { classes } from "./part";
 import { presenceProps, usePresence } from "./presence";
-import { SpokenText } from "./spoken-text";
+import { Transcript } from "./transcript";
 import { Textarea, type TextareaProps } from "./textarea";
 import { useUiText } from "./ui-text";
 import "./composer.css";
@@ -95,16 +95,16 @@ export function Composer({
     {
       ja: {
         label: "エージェントへのメッセージ",
-        placeholder: "依頼したいことを入力",
+        placeholder: "メッセージを入力",
         send: "送信",
         stop: "停止",
-        queue: "次に送る",
-        talk: "声で話す",
+        queue: "次に送信",
+        talk: "音声会話",
         drop: "ここにドロップして添付",
       },
       zh: {
         label: "发给智能体的消息",
-        placeholder: "输入想交代的事",
+        placeholder: "输入消息或指令",
         send: "发送",
         stop: "停止",
         queue: "排队发送",
@@ -112,8 +112,8 @@ export function Composer({
         drop: "松开即可添加文件",
       },
       "zh-Hant": {
-        label: "傳給智慧代理的訊息",
-        placeholder: "輸入想交代的事",
+        label: "傳給 AI 代理的訊息",
+        placeholder: "輸入訊息或指令",
         send: "傳送",
         stop: "停止",
         queue: "排隊傳送",
@@ -121,22 +121,22 @@ export function Composer({
         drop: "放開即可加入檔案",
       },
       ko: {
-        label: "에이전트에게 보내는 메시지",
-        placeholder: "부탁할 일을 입력하세요",
+        label: "메시지 입력",
+        placeholder: "질문이나 요청 입력",
         send: "보내기",
         stop: "중지",
-        queue: "다음에 보내기",
-        talk: "음성으로 대화",
-        drop: "여기에 놓아 첨부",
+        queue: "대기열에 추가",
+        talk: "음성 대화 시작",
+        drop: "파일을 여기에 놓아 첨부",
       },
       en: {
-        label: "Message to the agent",
-        placeholder: "Ask for something",
+        label: "Message",
+        placeholder: "Ask anything",
         send: "Send",
         stop: "Stop",
-        queue: "Send next",
-        talk: "Talk",
-        drop: "Drop to attach",
+        queue: "Queue message",
+        talk: "Start voice chat",
+        drop: "Drop files to attach",
       },
     },
     {
@@ -258,7 +258,7 @@ export function Composer({
         disabled={disabled}
         minRows={minRows}
         maxRows={maxRows}
-        head={
+        header={
           attachments !== undefined && (
             <div className="ui-composer__attachments" onClick={keepFocus}>
               {attachments}
@@ -272,10 +272,10 @@ export function Composer({
               {text.placeholder}
             </span>
           ) : (
-            <SpokenText text={written} rest={uncertain} />
+            <Transcript text={written} rest={uncertain} />
           ))
         }
-        foot={
+        footer={
           <>
             <span
               className="ui-composer__row"

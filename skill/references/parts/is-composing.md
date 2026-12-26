@@ -1,6 +1,6 @@
 # is-composing
 
-Whether a key press belongs to an input method; ask it before Enter or Escape does anything.
+Checks if a key press is part of IME composition before handling Enter or Escape.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/is-composing

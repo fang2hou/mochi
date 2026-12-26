@@ -12,12 +12,12 @@ export interface PageBodyProps extends PartProps<"div"> {
   // The panes side by side, as `grid-template-columns`.
   readonly columns?: string;
   // How much each pane needs to stand beside the others: 180, 240 or 320 px. With less they stand one under the other.
-  readonly leastColumn?: "narrow" | "regular" | "wide";
+  readonly minColumnWidth?: "narrow" | "regular" | "wide";
 }
 
 export function PageBody({
   columns,
-  leastColumn = "regular",
+  minColumnWidth = "regular",
   style,
   render = <main />,
   ...rest
@@ -25,7 +25,7 @@ export function PageBody({
   return usePart("main", "ui-page__body", {
     ...rest,
     render,
-    "data-least": columns === undefined ? undefined : leastColumn,
+    "data-min-width": columns === undefined ? undefined : minColumnWidth,
     style: { "--page-columns": columns, ...style } as CSSProperties,
   } as PartProps<"div">);
 }
@@ -36,6 +36,6 @@ export function PageColumn({ className, ...rest }: ComponentProps<"div">) {
 }
 
 // One card in the middle: signing in, a missing page, a screen that broke.
-export function EntryPage({ className, ...rest }: ComponentProps<"main">) {
-  return <main className={classes("ui-entry-page", className)} {...rest} />;
+export function CenteredPage({ className, ...rest }: ComponentProps<"main">) {
+  return <main className={classes("ui-centered-page", className)} {...rest} />;
 }

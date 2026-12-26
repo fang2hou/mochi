@@ -2,7 +2,7 @@
 
 A number with steps and a unit.
 
-Not for: a number that is only a name, such as a postal code (`input`); a rough amount (`slider`).
+Not for: numeric strings like ZIP codes (`input`), or approximate values (`slider`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/number-field

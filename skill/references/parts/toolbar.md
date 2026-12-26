@@ -1,8 +1,8 @@
 # toolbar
 
-Tools for one thing in a row, walked with the arrow keys.
+Row of controls for one target with arrow-key navigation.
 
-Not for: the actions of a page (`page-header`).
+Not for: page-level actions (`page-header`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/toolbar

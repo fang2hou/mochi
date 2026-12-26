@@ -7,7 +7,7 @@ import "./slider.css";
 const texts = defineTexts({
   ja: { length: "会議の長さ", minutes: "分" },
   zh: { length: "会议时长", minutes: "分钟" },
-  en: { length: "Length of the meeting", minutes: "min" },
+  en: { length: "Meeting length", minutes: "min" },
 });
 
 export default function SliderScene() {

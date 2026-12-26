@@ -1,18 +1,18 @@
 # sub-agent
 
-Another agent that was given a part of the work: its task, its own steps and its report.
+Delegated subagent showing its assigned task, steps, and final report.
 
-Not for: the agent's own steps (`run-steps`).
+Not for: the agent’s own steps (`agent-steps`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/sub-agent
 ```
 
-Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `agent-icons`, `part`, `run-line`, `run-state`, `run-steps`, `ui-text`.
+Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `activity-row`, `agent-icons`, `agent-steps`, `part`, `run-state`, `ui-text`.
 
 ## Components
 
-- `SubAgent`: `name: string`, `text: string`, `state: RunState`, `steps?: readonly RunStep[]`, `result?: ReactNode`, `resultLabel?: string`, `since?: number`, `tookMs?: number`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<div>`
+- `SubAgent`: `name: string`, `text: string`, `state: RunState`, `steps?: readonly AgentStep[]`, `result?: ReactNode`, `resultLabel?: string`, `since?: number`, `durationMs?: number`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<div>`
   - `name`: What it is called by its task: 経費の確認担当.
   - `text`: What it was asked to do, in one sentence.
   - `result`: What it reported back.
@@ -20,8 +20,8 @@ Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `agent-icons`, `part`, `run
 
 ## Types
 
-- `RunState`: `Exclude<RunStepState, "waiting">`
-- `RunStep`: `{ id: string; state: RunStepState; text: string; detail?: ReactNode; tookMs?: number }`
+- `RunState`: `Exclude<AgentStepState, "waiting">`
+- `AgentStep`: `{ id: string; state: AgentStepState; text: string; detail?: ReactNode; durationMs?: number }`
 
 ## Sample
 
@@ -32,22 +32,22 @@ import { SubAgent } from "./sub-agent";
   name="Venue"
   text="Find a room for 40 people close to the station"
   state="done"
-  tookMs={8700}
+  durationMs={8700}
   steps={[
     {
       id: "collect",
       state: "done",
       text: "Collected 12 venues within ten minutes of the station",
-      tookMs: 3400,
+      durationMs: 3400,
     },
     {
       id: "check",
       state: "done",
-      text: "Four of them are free on 14 March",
-      tookMs: 5300,
+      text: "Four of them are free on March 14",
+      durationMs: 5300,
     },
   ]}
-  result="Four venues fit. The cheapest is the first meeting room of the community hall, at £95 for half a day."
+  result="Four venues fit. The cheapest is Room 1 at the community center, at $95 for half a day."
   style={{ width: 560 }}
 />;
 ```

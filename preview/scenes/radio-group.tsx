@@ -1,4 +1,4 @@
-import { Choice } from "../../registry/ui/choice";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Radio, RadioGroup } from "../../registry/ui/radio-group";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
@@ -29,7 +29,7 @@ export default function RadioGroupScene() {
     <Scene name="radio-group" beat={beat} ground="desk">
       <RadioGroup value={beat === 2 ? "fast" : "post"}>
         {(["post", "fast", "pick"] as const).map((way) => (
-          <Choice
+          <FormControlLabel
             key={way}
             card
             control={
@@ -41,7 +41,7 @@ export default function RadioGroupScene() {
             description={t[way][1]}
           >
             {t[way][0]}
-          </Choice>
+          </FormControlLabel>
         ))}
       </RadioGroup>
     </Scene>

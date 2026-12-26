@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "数値タイル", zh: "数据块", en: "Stat tile" },
+  title: { ja: "統計タイル", zh: "统计数值", en: "Stat tile" },
   group: "layout",
   order: 13,
 };
@@ -19,13 +19,13 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    main: "主役の数字",
-    noted: "補足を添える",
+    main: "主要指標の強調",
+    noted: "補足テキスト付き",
     long: "長い値",
     loading: "読み込み中",
-    mainNote: "主役にする数字は、まとまりの中で一つだけです。",
-    loadingNote: "値がまだないあいだも、高さは変わりません。",
-    figures: "数字のまとまり",
+    mainNote: "primary で強調するのは、StatGroup の中で 1 つだけです。",
+    loadingNote: "値がない間も、高さは変わりません。",
+    figures: "統計グループ",
     month: "今月の利用",
     made: "作成した文書",
     items: "件",
@@ -33,17 +33,17 @@ const texts = defineTexts({
     change: "先月より12%増",
     hours: "時間",
     cost: "費用",
-    toggle: "読み込み中を切り替える",
+    toggle: "読み込み状態を切り替え",
   },
   zh: {
     basic: "基本用法",
-    main: "主要数字",
-    noted: "附带说明",
-    long: "较长的值",
+    main: "主指标",
+    noted: "带辅助说明",
+    long: "长数值",
     loading: "加载中",
-    mainNote: "每组只让一个数字当主角。",
-    loadingNote: "数值还没到时，高度也不变。",
-    figures: "一组数字",
+    mainNote: "每组最多突出一个主指标。",
+    loadingNote: "加载期间高度保持不变。",
+    figures: "组合展示",
     month: "本月使用情况",
     made: "创建的文档",
     items: "份",
@@ -55,21 +55,21 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    main: "The leading figure",
-    noted: "With a note",
-    long: "A long value",
+    main: "Primary metric",
+    noted: "With note",
+    long: "Long value",
     loading: "Loading",
-    mainNote: "Only one figure leads a group.",
-    loadingNote: "The height holds while there is no value yet.",
-    figures: "A group of figures",
+    mainNote: "Use primary for at most one metric in a group.",
+    loadingNote: "Maintains height while loading with no layout shift.",
+    figures: "Metric group",
     month: "This month",
     made: "Documents",
     items: "made",
     time: "Editing",
-    change: "12% up",
+    change: "Up 12%",
     hours: "hours",
     cost: "Cost",
-    toggle: "Switch loading",
+    toggle: "Toggle loading",
   },
 });
 
@@ -90,7 +90,7 @@ function Main() {
   return (
     <Card style={{ width: 620 }}>
       <StatGroup>
-        <StatTile label={t.made} value="128" unit={t.items} main />
+        <StatTile label={t.made} value="128" unit={t.items} primary />
         <StatTile label={t.time} value="46.5" unit={t.hours} />
       </StatGroup>
     </Card>
@@ -114,7 +114,7 @@ function LongValue() {
     <Card style={{ width: 620 }}>
       <StatGroup>
         <StatTile label={t.made} value="128" unit={t.items} />
-        <StatTile label={t.cost} value="¥12,400" long />
+        <StatTile label={t.cost} value="¥12,400" wrap />
       </StatGroup>
     </Card>
   );
@@ -153,7 +153,7 @@ function Month() {
             label={t.made}
             value={loaded ? "128" : undefined}
             unit={t.items}
-            main
+            primary
           />
           <StatTile
             label={t.time}
@@ -164,7 +164,7 @@ function Month() {
           <StatTile
             label={t.cost}
             value={loaded ? "¥12,400" : undefined}
-            long
+            wrap
           />
         </StatGroup>
       </Card>

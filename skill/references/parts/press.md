@@ -1,8 +1,8 @@
 # press
 
-Which class makes a control of your own give way under a press (`pressClass`), how far (`pressScale`), and which makes a label and the control in it one press (`pressWholeClass`).
+Classes and scale for press feedback on a custom control (`pressClass`, `pressScale`), or on a label and its control together (`pressWholeClass`).
 
-Not for: `button`, `toggle`, `menu`, `list` and the other parts, which do it already.
+Not for: `button`, `toggle`, `menu`, `list`, and other components that include it.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/press

@@ -7,7 +7,7 @@ import { Icon } from "../../registry/ui/icon";
 import {
   List,
   ListCell,
-  ListHead,
+  ListHeader,
   ListItem,
   ListLabel,
   listLeaveMs,
@@ -33,18 +33,18 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    compact: "詰めた行",
-    busy: "読み込み中の行",
-    columns: "列と見出し",
-    rowActions: "行の操作",
-    columnsNote: "見出しと行に同じ列の指定を渡します。",
-    rowActionsNote: "ボタンには自分の場所があり、文字を隠しません。",
-    actions: "操作のある一覧",
+    compact: "コンパクト行",
+    busy: "処理中の行",
+    columns: "カラムとヘッダー",
+    rowActions: "行アクション",
+    columnsNote: "ListHeader と List に同じ columns を渡します。",
+    rowActionsNote: "ボタンの領域は確保されていて、テキストに重なりません。",
+    actions: "アクション付きドキュメント一覧",
     actionsNote:
-      "ボタンには自分の場所があり、文字を隠しません。削除した行はたたまれて消えます。",
-    choosing: "選択",
-    own: "設定の行",
-    ownNote: "行の中に自分のボタンや切り替えを置けます。",
+      "ボタン用の領域が確保され、削除した行は高さが折りたたまれて退場します。",
+    choosing: "選択状態",
+    own: "カスタムコントロールの配置",
+    ownNote: "行内にボタンやリンクなどの要素を配置できます。",
     documents: "文書",
     name: "名前",
     updated: "更新日",
@@ -85,16 +85,16 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    compact: "紧凑的行",
-    busy: "加载中的行",
+    compact: "紧凑行高",
+    busy: "加载态行",
     columns: "分列与表头",
     rowActions: "行内操作",
-    columnsNote: "表头和行使用同一套列设置。",
-    rowActionsNote: "按钮有自己的位置，不会盖住文字。",
+    columnsNote: "表头与行共用同一套列定义。",
+    rowActionsNote: "操作区独立占位，不会遮挡文字。",
     actions: "带操作的列表",
-    actionsNote: "操作按钮有自己的位置，不会盖住文字。删除时，行会收起。",
+    actionsNote: "操作区独立占位，不遮挡文字；删除时整行折叠退场。",
     choosing: "选择",
-    own: "设置行",
+    own: "自定义行内控件",
     ownNote: "行内可以放自己的控件。",
     documents: "文档",
     name: "名称",
@@ -122,12 +122,12 @@ const texts = defineTexts({
     day3: "12 月 12 日",
     day4: "12 月 9 日",
     day5: "12 月 5 日",
-    sato: "林 晓雯",
-    suzuki: "陈 宇",
-    takahashi: "赵 一帆",
-    tanaka: "王 思远",
-    ito: "周 可欣",
-    public: "已公开",
+    sato: "林晓雯",
+    suzuki: "陈宇",
+    takahashi: "赵一帆",
+    tanaka: "王思远",
+    ito: "周可欣",
+    public: "已发布",
     draft: "草稿",
     check: "待确认",
     planning: "策划部",
@@ -137,23 +137,23 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     compact: "Compact rows",
-    busy: "A busy row",
-    columns: "Columns and a head",
-    rowActions: "Actions on a row",
-    columnsNote: "The head and the rows take the same columns.",
+    busy: "Loading row",
+    columns: "Columns and header",
+    rowActions: "Row actions",
+    columnsNote: "Header and rows share the same column grid.",
     rowActionsNote:
-      "The buttons have a place of their own and never cover the text.",
-    actions: "A list with actions",
+      "Action buttons sit in a reserved column and never overlap text.",
+    actions: "Document list",
     actionsNote:
-      "The buttons have a place of their own and never cover the text. A deleted row folds away.",
+      "Actions sit in a reserved column without overlapping text, and deleted rows collapse smoothly.",
     choosing: "Selection",
-    own: "Rows of settings",
-    ownNote: "Put your own controls inside a row.",
+    own: "Settings rows",
+    ownNote: "Render custom controls inside rows.",
     documents: "Documents",
     name: "Name",
     updated: "Updated",
     owner: "Owner",
-    state: "State",
+    state: "Status",
     move: "Move",
     remove: "Delete",
     undo: "Undo",
@@ -164,17 +164,17 @@ const texts = defineTexts({
     language: "Language",
     japanese: "English",
     terms: "Terms of use",
-    termsNote: "The whole row is a link",
+    termsNote: "Entire row is a link",
     d1: "Business plan for next quarter",
-    d2: "Summary of the new copy and photographs for the careers site",
-    d3: "Results of the customer survey",
-    d4: "How we move the office",
+    d2: "Summary of new copy and photos for the careers site",
+    d3: "Customer survey results",
+    d4: "Office relocation plan",
     d5: "Training material",
-    day1: "17 Dec",
-    day2: "16 Dec",
-    day3: "12 Dec",
-    day4: "9 Dec",
-    day5: "5 Dec",
+    day1: "Dec 17",
+    day2: "Dec 16",
+    day3: "Dec 12",
+    day4: "Dec 9",
+    day5: "Dec 5",
     sato: "Maya Reed",
     suzuki: "Owen Clarke",
     takahashi: "Ines Duarte",
@@ -182,7 +182,7 @@ const texts = defineTexts({
     ito: "Ruth Okoye",
     public: "Published",
     draft: "Draft",
-    check: "To check",
+    check: "Needs review",
     planning: "Planning",
     dev: "Engineering",
     press: "Communications",
@@ -298,11 +298,11 @@ function Columns() {
   const t = useTexts(texts);
   return (
     <div style={{ width: 640 }}>
-      <ListHead {...layout}>
+      <ListHeader {...layout}>
         <span>{t.name}</span>
         <span>{t.updated}</span>
         <span>{t.owner}</span>
-      </ListHead>
+      </ListHeader>
       <List divided {...layout}>
         <ListItem>
           <ListRow>
@@ -467,12 +467,12 @@ function Documents() {
         <ScrollArea
           horizontal
           header={
-            <ListHead {...documentColumns}>
+            <ListHeader {...documentColumns}>
               <span>{t.name}</span>
               <span>{t.updated}</span>
               <span>{t.owner}</span>
               <span>{t.state}</span>
-            </ListHead>
+            </ListHeader>
           }
         >
           <List divided {...documentColumns}>

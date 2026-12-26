@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "区切り線", zh: "分隔线", en: "Separator" },
+  title: { ja: "セパレーター", zh: "分割线", en: "Separator" },
   group: "display",
   order: 9,
 };
@@ -17,26 +17,26 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    vertical: "縦の線",
-    withText: "文字入り",
+    vertical: "垂直方向",
+    withText: "ラベル付き",
     twelve: "12件",
     updated: "14:32に更新",
     name: "高橋 健",
     day: "12月7日",
     scene: "ログイン画面",
-    sceneNote: "二つのログイン方法のあいだに置きます。",
+    sceneNote: "2つのログイン手段を区切ります。",
     email: "メールアドレスでログイン",
     or: "または",
     company: "社内アカウントでログイン",
   },
   zh: {
     basic: "基本用法",
-    vertical: "竖线",
+    vertical: "垂直方向",
     withText: "带文字",
     twelve: "12 项",
     updated: "14:32 更新",
-    name: "陈 宇",
-    day: "12月7日",
+    name: "陈宇",
+    day: "12 月 7 日",
     scene: "登录界面",
     sceneNote: "放在两种登录方式之间。",
     email: "用邮箱登录",
@@ -46,16 +46,16 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     vertical: "Vertical",
-    withText: "With text",
+    withText: "With label",
     twelve: "12 items",
-    updated: "Updated 14:32",
+    updated: "Updated 2:32 PM",
     name: "Owen Clarke",
-    day: "7 December",
-    scene: "Signing in",
-    sceneNote: "Between two ways to sign in.",
+    day: "Dec 7",
+    scene: "Sign-in divider",
+    sceneNote: "Separates alternative sign-in methods.",
     email: "Sign in with email",
     or: "or",
-    company: "Sign in with a work account",
+    company: "Sign in with SSO",
   },
 });
 

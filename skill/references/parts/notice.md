@@ -1,8 +1,8 @@
 # notice
 
-A lasting word about the page or the section it stands in.
+Persistent inline callout for a page or section.
 
-Not for: news (`toast`), a failure with a way on (`error-bar`).
+Not for: alerts (`toast`), or recoverable errors (`error-banner`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/notice
@@ -25,5 +25,5 @@ Files: `notice.tsx`, `notice.css`. Comes with: `agent-icons`, `icon`, `part`, `s
 ```tsx
 import { Notice } from "./notice";
 
-<Notice style={{ width: 640 }}>You can only read this document</Notice>;
+<Notice style={{ width: 640 }}>This document is read-only</Notice>;
 ```

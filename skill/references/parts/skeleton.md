@@ -1,8 +1,8 @@
 # skeleton
 
-Loading: one bar in the place of one word, picture or button on its way, at its final size.
+Loading placeholder bar sized to a single word, image, or button.
 
-Not for: a whole text, list, table, card or chart (`skeleton-shape`), a press being worked on (`feedback`).
+Not for: text blocks, lists, tables, cards, or charts (`skeleton-shape`), or button actions (`feedback`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/skeleton

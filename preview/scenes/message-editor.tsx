@@ -1,5 +1,5 @@
 import { Button } from "../../registry/ui/button";
-import { ChangingText } from "../../registry/ui/changing-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { FieldBox } from "../../registry/ui/field-box";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
@@ -8,7 +8,7 @@ import "./message-editor.css";
 const texts = defineTexts({
   ja: {
     words: ["会議は", "木曜", "金曜", ""],
-    cancel: "やめる",
+    cancel: "キャンセル",
     send: "送信",
   },
   zh: { words: ["改到", "周四", "周五", "开会"], cancel: "取消", send: "发送" },
@@ -28,7 +28,7 @@ export default function MessageEditorScene() {
       <FieldBox className="pv-rewritten">
         <p>
           {before}
-          <ChangingText text={(beat === 1 ? changed : old) ?? ""} />
+          <TextMorph text={(beat === 1 ? changed : old) ?? ""} />
           {after}
         </p>
         <div>

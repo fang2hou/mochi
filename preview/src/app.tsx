@@ -10,9 +10,9 @@ import { type ReactNode, useEffect, useState } from "react";
 import { AgentIcon } from "../../registry/ui/agent-icons";
 import { Badge } from "../../registry/ui/badge";
 import { IconButton } from "../../registry/ui/button";
-import { Exchange } from "../../registry/ui/exchange";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { Icon } from "../../registry/ui/icon";
-import { useLazyCode } from "../../registry/ui/lazy-code";
+import { useLazyModule } from "../../registry/ui/lazy-module";
 import {
   Popover,
   PopoverContent,
@@ -25,8 +25,8 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarItem,
-  SidebarNone,
-  SidebarPage,
+  SidebarEmpty,
+  SidebarInset,
   SidebarProvider,
   SidebarSearch,
   SidebarTrigger,
@@ -101,7 +101,7 @@ function Navigation() {
           <SidebarGroup>
             {shown.map(linkTo)}
             {shown.length === 0 ? (
-              <SidebarNone>{t.nothingFound(word.trim())}</SidebarNone>
+              <SidebarEmpty>{t.nothingFound(word.trim())}</SidebarEmpty>
             ) : null}
           </SidebarGroup>
         ) : (
@@ -284,8 +284,8 @@ export function App() {
   const current = demos.find((demo) => demo.name === name);
   const partView = viewOf(view);
   const chats = name === "chat";
-  const ChatPage = useLazyCode(chats ? chatCode : nothingToLoad);
-  const Samples = useLazyCode(current?.code ?? nothingToLoad);
+  const ChatPage = useLazyModule(chats ? chatCode : nothingToLoad);
+  const Samples = useLazyModule(current?.code ?? nothingToLoad);
   useEffect(() => loadWhenIdle([propsCode, chatCode]), []);
   useEffect(() => {
     const { title, description } = headTexts[language];
@@ -298,7 +298,7 @@ export function App() {
     <SidebarProvider collapsible resizable storageKey="preview-sidebar">
       <div className="pv-frame">
         <Head navigation={<SidebarTrigger />} />
-        <Exchange
+        <ContentTransition
           value={chats}
           loading={ChatPage === undefined}
           skeleton={<ChatSkeleton />}
@@ -310,8 +310,8 @@ export function App() {
             ) : (
               <>
                 <Navigation />
-                <SidebarPage className="pv-sheet">
-                  <Exchange
+                <SidebarInset className="pv-sheet">
+                  <ContentTransition
                     value={
                       current ? "part" : name === "tokens" ? name : "opening"
                     }
@@ -328,12 +328,12 @@ export function App() {
                     ) : (
                       <OpeningPage />
                     )}
-                  </Exchange>
-                </SidebarPage>
+                  </ContentTransition>
+                </SidebarInset>
               </>
             )}
           </div>
-        </Exchange>
+        </ContentTransition>
       </div>
     </SidebarProvider>
   );

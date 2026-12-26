@@ -1,7 +1,7 @@
 import { createLucideIcon } from "lucide-react";
 
 // The signs of an agent and of what it does, on Lucide's grid and with its stroke, so `Icon` draws them like any other.
-// The body is the outline of `voice-face`.
+// The body is the outline of `voice-avatar`.
 
 export const AgentIcon = createLucideIcon("agent", [
   [

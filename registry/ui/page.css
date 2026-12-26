@@ -38,63 +38,63 @@
 
   /* The panes, the gaps between them and the padding of the page. */
   @container ui-page (width < 448px) {
-    .ui-page__body[data-least="narrow"]:has(> :nth-child(2)) {
+    .ui-page__body[data-min-width="narrow"]:has(> :nth-child(2)) {
       --if-beside: ;
       --if-stacked: initial;
     }
   }
 
   @container ui-page (width < 652px) {
-    .ui-page__body[data-least="narrow"]:has(> :nth-child(3)) {
+    .ui-page__body[data-min-width="narrow"]:has(> :nth-child(3)) {
       --if-beside: ;
       --if-stacked: initial;
     }
   }
 
   @container ui-page (width < 856px) {
-    .ui-page__body[data-least="narrow"]:has(> :nth-child(4)) {
+    .ui-page__body[data-min-width="narrow"]:has(> :nth-child(4)) {
       --if-beside: ;
       --if-stacked: initial;
     }
   }
 
   @container ui-page (width < 568px) {
-    .ui-page__body[data-least="regular"]:has(> :nth-child(2)) {
+    .ui-page__body[data-min-width="regular"]:has(> :nth-child(2)) {
       --if-beside: ;
       --if-stacked: initial;
     }
   }
 
   @container ui-page (width < 832px) {
-    .ui-page__body[data-least="regular"]:has(> :nth-child(3)) {
+    .ui-page__body[data-min-width="regular"]:has(> :nth-child(3)) {
       --if-beside: ;
       --if-stacked: initial;
     }
   }
 
   @container ui-page (width < 1096px) {
-    .ui-page__body[data-least="regular"]:has(> :nth-child(4)) {
+    .ui-page__body[data-min-width="regular"]:has(> :nth-child(4)) {
       --if-beside: ;
       --if-stacked: initial;
     }
   }
 
   @container ui-page (width < 728px) {
-    .ui-page__body[data-least="wide"]:has(> :nth-child(2)) {
+    .ui-page__body[data-min-width="wide"]:has(> :nth-child(2)) {
       --if-beside: ;
       --if-stacked: initial;
     }
   }
 
   @container ui-page (width < 1072px) {
-    .ui-page__body[data-least="wide"]:has(> :nth-child(3)) {
+    .ui-page__body[data-min-width="wide"]:has(> :nth-child(3)) {
       --if-beside: ;
       --if-stacked: initial;
     }
   }
 
   @container ui-page (width < 1416px) {
-    .ui-page__body[data-least="wide"]:has(> :nth-child(4)) {
+    .ui-page__body[data-min-width="wide"]:has(> :nth-child(4)) {
       --if-beside: ;
       --if-stacked: initial;
     }
@@ -119,7 +119,7 @@
     min-height: 0;
   }
 
-  .ui-entry-page {
+  .ui-centered-page {
     --surface-color: var(--color-desk);
     display: grid;
     place-items: center;
@@ -129,7 +129,7 @@
     background: var(--surface-color);
   }
 
-  .ui-entry-page > .ui-card {
+  .ui-centered-page > .ui-card {
     width: min(100%, 640px);
   }
 

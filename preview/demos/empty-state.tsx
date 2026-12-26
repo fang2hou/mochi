@@ -14,7 +14,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "空の状態", zh: "空状态", en: "Empty state" },
+  title: { ja: "エンプティステート", zh: "空状态", en: "Empty state" },
   group: "layout",
   order: 14,
 };
@@ -22,9 +22,9 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    forms: "アイコンと見出しだけ",
-    titleOnly: "見出しだけ",
-    loading: "検索中",
+    forms: "アイコンとタイトルのみ",
+    titleOnly: "タイトルのみ",
+    loading: "スピナーとの組み合わせ",
     searching: "文書を検索しています",
     documents: "文書",
     none: "文書はまだありません",
@@ -38,8 +38,8 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    forms: "只有图标和标题",
-    titleOnly: "只有标题",
+    forms: "仅图标与标题",
+    titleOnly: "仅标题",
     loading: "搜索中",
     searching: "正在搜索文档",
     documents: "文档",
@@ -54,12 +54,12 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     forms: "Icon and title",
-    titleOnly: "Title alone",
-    loading: "While it searches",
-    searching: "Searching the documents",
+    titleOnly: "Title only",
+    loading: "Loading state",
+    searching: "Searching documents…",
     documents: "Documents",
     none: "No documents yet",
-    noneText: "What you write appears here. You can also import a file.",
+    noneText: "Documents you create or import appear here.",
     importIt: "Import",
     create: "New document",
     results: "Results",

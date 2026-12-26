@@ -1,8 +1,8 @@
 # collapsible
 
-One part that opens and closes. What it opens never decides its width: in a parent that shrinks to its content set a `width`.
+Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents.
 
-Not for: several of a kind (`accordion`).
+Not for: multiple sections (`accordion`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/collapsible
@@ -30,8 +30,8 @@ import {
 <Collapsible style={{ width: 420 }}>
   <CollapsibleTrigger>History</CollapsibleTrigger>
   <CollapsiblePanel>
-    Maya changed the start date on 17 December. Owen added the terms of payment
-    on 15 December.
+    Maya changed the start date on Dec 17. Owen added the payment terms on Dec
+    15.
   </CollapsiblePanel>
 </Collapsible>;
 ```

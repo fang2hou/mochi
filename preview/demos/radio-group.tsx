@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Choice } from "../../registry/ui/choice";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Radio, RadioGroup } from "../../registry/ui/radio-group";
 import {
   type DemoMeta,
@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ラジオボタン", zh: "单选", en: "Radio group" },
+  title: { ja: "ラジオグループ", zh: "单选框组", en: "Radio group" },
   group: "inputs",
   order: 11,
 };
@@ -18,13 +18,13 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    row: "横に並べる",
-    withText: "説明付き",
-    cards: "カードで選ぶ",
-    cardsNote: "大事な選択にはカードを使います。",
-    oneDisabled: "一つだけ無効",
+    row: "横並び",
+    withText: "説明文付き",
+    cards: "カード形式",
+    cardsNote: "重要な選択には card を使います。",
+    oneDisabled: "一部のみ無効",
     disabled: "無効",
-    scene: "配送方法を選ぶ",
+    scene: "配送方法の選択",
     fee: "送料",
     free: "無料",
     yen: "480円",
@@ -44,55 +44,55 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    row: "横排",
+    row: "水平排列",
     withText: "带说明",
-    cards: "卡片",
-    cardsNote: "重要的选择用卡片。",
+    cards: "卡片样式",
+    cardsNote: "重要选项可用卡片样式。",
     oneDisabled: "禁用其中一项",
     disabled: "禁用",
     scene: "选择配送方式",
     fee: "运费",
     free: "免费",
-    yen: "480 日元",
+    yen: "12 元",
     range: "通知范围",
     all: "所有更新",
-    mine: "只看提到我的",
+    mine: "仅看提及我的",
     none: "不接收",
     digest: "每天汇总一次",
     language: "语言",
     delivery: "配送方式",
     standard: "普通配送",
-    standardNote: "3 到 5 天送达，免运费。",
+    standardNote: "3–5 天送达，免运费。",
     express: "加急配送",
-    expressNote: "次日送达，运费 480 日元。",
+    expressNote: "次日送达，运费 12 元。",
     pickup: "到店自取",
-    pickupNote: "备好后会发邮件通知你。",
+    pickupNote: "备好后会发送邮件通知。",
   },
   en: {
     basic: "Basic",
-    row: "In a row",
+    row: "Horizontal",
     withText: "With descriptions",
-    cards: "As cards",
-    cardsNote: "Use cards when the choice matters.",
-    oneDisabled: "One of them disabled",
+    cards: "Cards",
+    cardsNote: "Use cards to give each option more visual weight.",
+    oneDisabled: "Disabled option",
     disabled: "Disabled",
-    scene: "Choosing a delivery",
+    scene: "Shipping options",
     fee: "Shipping",
     free: "Free",
-    yen: "480 yen",
-    range: "Which notifications",
-    all: "Every update",
-    mine: "Only those for me",
+    yen: "$5",
+    range: "Notifications",
+    all: "All updates",
+    mine: "Mentions and replies",
     none: "None",
-    digest: "One digest a day",
+    digest: "Daily digest",
     language: "Language",
-    delivery: "Delivery method",
+    delivery: "Shipping method",
     standard: "Standard",
-    standardNote: "Three to five days, free of charge.",
+    standardNote: "3–5 business days, free.",
     express: "Express",
-    expressNote: "The next day, for 480 yen.",
-    pickup: "Collect in store",
-    pickupNote: "We will email you when it is ready.",
+    expressNote: "Next business day, $5.",
+    pickup: "In-store pickup",
+    pickupNote: "We’ll email you when your order is ready.",
   },
 });
 
@@ -100,9 +100,15 @@ function Basic() {
   const t = useTexts(texts);
   return (
     <RadioGroup defaultValue="all" aria-label={t.range}>
-      <Choice control={<Radio value="all" />}>{t.all}</Choice>
-      <Choice control={<Radio value="mention" />}>{t.mine}</Choice>
-      <Choice control={<Radio value="none" />}>{t.none}</Choice>
+      <FormControlLabel control={<Radio value="all" />}>
+        {t.all}
+      </FormControlLabel>
+      <FormControlLabel control={<Radio value="mention" />}>
+        {t.mine}
+      </FormControlLabel>
+      <FormControlLabel control={<Radio value="none" />}>
+        {t.none}
+      </FormControlLabel>
     </RadioGroup>
   );
 }
@@ -115,9 +121,13 @@ function InRow() {
       aria-label={t.language}
       style={{ flexDirection: "row", gap: "var(--space-10)" }}
     >
-      <Choice control={<Radio value="ja" />}>日本語</Choice>
-      <Choice control={<Radio value="zh" />}>简体中文</Choice>
-      <Choice control={<Radio value="en" />}>English</Choice>
+      <FormControlLabel control={<Radio value="ja" />}>日本語</FormControlLabel>
+      <FormControlLabel control={<Radio value="zh" />}>
+        简体中文
+      </FormControlLabel>
+      <FormControlLabel control={<Radio value="en" />}>
+        English
+      </FormControlLabel>
     </RadioGroup>
   );
 }
@@ -126,12 +136,18 @@ function WithDescription() {
   const t = useTexts(texts);
   return (
     <RadioGroup defaultValue="standard" aria-label={t.delivery}>
-      <Choice control={<Radio value="standard" />} description={t.standardNote}>
+      <FormControlLabel
+        control={<Radio value="standard" />}
+        description={t.standardNote}
+      >
         {t.standard}
-      </Choice>
-      <Choice control={<Radio value="express" />} description={t.expressNote}>
+      </FormControlLabel>
+      <FormControlLabel
+        control={<Radio value="express" />}
+        description={t.expressNote}
+      >
         {t.express}
-      </Choice>
+      </FormControlLabel>
     </RadioGroup>
   );
 }
@@ -144,27 +160,27 @@ function Cards() {
       aria-label={t.delivery}
       style={{ width: 420 }}
     >
-      <Choice
+      <FormControlLabel
         card
         control={<Radio value="standard" />}
         description={t.standardNote}
       >
         {t.standard}
-      </Choice>
-      <Choice
+      </FormControlLabel>
+      <FormControlLabel
         card
         control={<Radio value="express" />}
         description={t.expressNote}
       >
         {t.express}
-      </Choice>
-      <Choice
+      </FormControlLabel>
+      <FormControlLabel
         card
         control={<Radio value="pickup" />}
         description={t.pickupNote}
       >
         {t.pickup}
-      </Choice>
+      </FormControlLabel>
     </RadioGroup>
   );
 }
@@ -173,9 +189,15 @@ function OneDisabled() {
   const t = useTexts(texts);
   return (
     <RadioGroup defaultValue="all" aria-label={t.range}>
-      <Choice control={<Radio value="all" />}>{t.all}</Choice>
-      <Choice control={<Radio value="mention" />}>{t.mine}</Choice>
-      <Choice control={<Radio value="digest" disabled />}>{t.digest}</Choice>
+      <FormControlLabel control={<Radio value="all" />}>
+        {t.all}
+      </FormControlLabel>
+      <FormControlLabel control={<Radio value="mention" />}>
+        {t.mine}
+      </FormControlLabel>
+      <FormControlLabel control={<Radio value="digest" disabled />}>
+        {t.digest}
+      </FormControlLabel>
     </RadioGroup>
   );
 }
@@ -184,8 +206,12 @@ function Disabled() {
   const t = useTexts(texts);
   return (
     <RadioGroup defaultValue="all" aria-label={t.range} disabled>
-      <Choice control={<Radio value="all" />}>{t.all}</Choice>
-      <Choice control={<Radio value="mention" />}>{t.mine}</Choice>
+      <FormControlLabel control={<Radio value="all" />}>
+        {t.all}
+      </FormControlLabel>
+      <FormControlLabel control={<Radio value="mention" />}>
+        {t.mine}
+      </FormControlLabel>
     </RadioGroup>
   );
 }
@@ -200,12 +226,12 @@ function Delivery() {
         onValueChange={setDelivery}
         aria-label={t.delivery}
       >
-        <Choice card control={<Radio value="standard" />}>
+        <FormControlLabel card control={<Radio value="standard" />}>
           {t.standard}
-        </Choice>
-        <Choice card control={<Radio value="express" />}>
+        </FormControlLabel>
+        <FormControlLabel card control={<Radio value="express" />}>
           {t.express}
-        </Choice>
+        </FormControlLabel>
       </RadioGroup>
       <div style={{ display: "flex", justifyContent: "space-between" }}>
         <span>{t.fee}</span>

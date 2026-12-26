@@ -31,7 +31,7 @@ import {
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { pressClass } from "./press";
-import { ProgressBar } from "./progress-bar";
+import { Progress } from "./progress";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./attachment.css";
 
@@ -97,8 +97,8 @@ export function Attachment({
   const text = useUiText(
     {
       ja: {
-        remove: "添付を外す",
-        retry: "もう一度送る",
+        remove: "添付を削除",
+        retry: "再アップロード",
         uploading: "アップロード中",
         failed: "アップロード失敗",
       },
@@ -122,7 +122,7 @@ export function Attachment({
       },
       en: {
         remove: "Remove attachment",
-        retry: "Upload again",
+        retry: "Retry upload",
         uploading: "Uploading",
         failed: "Upload failed",
       },
@@ -154,7 +154,7 @@ export function Attachment({
     </span>
   ) : uploading ? (
     <>
-      <ProgressBar
+      <Progress
         value={progress}
         tone="accent"
         label={`${text.uploading} ${name}`}

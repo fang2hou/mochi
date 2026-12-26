@@ -21,7 +21,7 @@ const texts = defineTexts({
     total: ["合计", "¥973"],
   },
   en: {
-    title: "Trip to Leeds",
+    title: "Trip to Boston",
     items: [
       ["Train", "$84"],
       ["Hotel", "$126"],

@@ -1,27 +1,27 @@
 # message
 
-One turn of a conversation with an agent: the user's in a bubble at the end side, the agent's as plain text over the full width, with files above and actions below; `writing` while the answer is on its way.
+One turn in an agent chat: user messages in a bubble at the trailing edge, agent replies full-width as plain text with attachments above and actions below, and `streaming` while generating.
 
-Not for: a chat between people with many names (`list`), a Markdown renderer or a client for a model; pass what yours makes as children.
+Not for: multi-person group chat (`list`), a Markdown renderer, or a model client; pass rendered output as children.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/message
 ```
 
-Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `state-icon`, `thumb-icons`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `thumb-icons`, `toggle-icon`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
 - `Conversation`: plus the props of `<div>`
-- `Message`: `from: MessageFrom`, `writing?: boolean`, `speaker?: string`, `writingLabel?: string`; plus the props of `<article>`
-  - `writing`: The answer is on its way. It is read out once it is whole, not letter by letter.
+- `Message`: `from: MessageFrom`, `streaming?: boolean`, `speaker?: string`, `streamingLabel?: string`; plus the props of `<article>`
+  - `streaming`: The answer is on its way. It is read out once it is whole, not letter by letter.
   - `speaker`: Who speaks, for a screen reader.
 - `MessageContent`: plus the props of `<div>`
 - `MessageActions`: plus the props of `<div>`
-- `MessageCopy`: `tone?: "plain" | "quiet"`, `labelled?: boolean`, `label?: string`, `copyingLabel?: string`, `copiedLabel?: string`, `className?: string`, `style?: CSSProperties`, `text?: CopyButtonProps["text"]`
+- `MessageCopyButton`: `tone?: "plain" | "quiet"`, `labelled?: boolean`, `label?: string`, `copyingLabel?: string`, `copiedLabel?: string`, `className?: string`, `style?: CSSProperties`, `text?: CopyButtonProps["text"]`
   - `labelled`: Shows the word beside the icon.
   - `text`: Without it the words of the message are copied as they stand.
-- `MessageRetry`: `label?: string`; plus the props of Base UI `IconButton`
+- `MessageRetryButton`: `label?: string`; plus the props of Base UI `IconButton`
 - `MessageRating`: `value: Rating | undefined`, `onValueChange: (value: Rating | undefined) => void`, `goodLabel?: string`, `badLabel?: string`
   - `onValueChange`: A second press takes the rating back.
 
@@ -38,16 +38,13 @@ import { Conversation, Message, MessageContent } from "./message";
 
 <Conversation style={{ width: "100%", maxWidth: 640 }}>
   <Message from="user">
-    <MessageContent>
-      When do I have to hand in my travel expenses?
-    </MessageContent>
+    <MessageContent>When are travel expense reports due?</MessageContent>
   </Message>
   <Message from="agent">
     <MessageContent>
-      Hand them in within ten days of coming back. Photos of the receipts are
-      fine, as long as the date and the amount can be read. If you travel near
-      the end of the month, the monthly closing date comes first, so send them
-      early to be paid back with your next salary.
+      Submit them within ten days of returning. Photos of receipts are fine as
+      long as the date and amount are legible. If you travel near month-end,
+      submit before the monthly cutoff to get reimbursed on your next paycheck.
     </MessageContent>
   </Message>
 </Conversation>;

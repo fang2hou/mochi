@@ -1,6 +1,6 @@
 # combobox
 
-An option out of many, found by typing; several of them as chips.
+Filtering many options by typing; multi-select renders chips.
 
 Not for: fewer than about 10 options (`select`).
 
@@ -20,10 +20,10 @@ Files: `combobox.tsx`, `combobox.css`. Comes with: `field-box`, `icon`, `option-
   - `children`: Draws one `ComboboxChip` for each chosen value.
 - `ComboboxChip`: `removeLabel?: string`, `className?: string`; plus the props of Base UI `Combobox.Chip`
 - `ComboboxTrigger`: `size?: FieldSize`, `leading?: ReactNode`, `className?: string`; plus the props of Base UI `Combobox.Trigger`
-- `ComboboxContent`: `children: ComponentProps<typeof Combobox.List>["children"]`, `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `search?: string`, `empty?: ReactNode`, `foot?: ReactNode`, `container?: PortalContainer`, `className?: string`; plus the props of Base UI `Combobox.Popup`
+- `ComboboxContent`: `children: ComponentProps<typeof Combobox.List>["children"]`, `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `search?: string`, `empty?: ReactNode`, `footer?: ReactNode`, `container?: PortalContainer`, `className?: string`; plus the props of Base UI `Combobox.Popup`
   - `search`: Puts a search field with this placeholder over the options.
   - `empty`: Said when nothing matches.
-  - `foot`: Stays under the options, for a button that creates what was not found.
+  - `footer`: Stays under the options, for a button that creates what was not found.
 - `ComboboxItem`: `className?: string`, `icon?: LucideIcon`, `tag?: ReactNode`, `description?: ReactNode`; plus the props of Base UI `Combobox.Item`
   - `tag`: A badge or a short text after the label.
   - `description`: A second line under the label.
@@ -51,24 +51,24 @@ import {
 
 <Combobox
   items={[
+    "Atlanta",
+    "Austin",
     "Boston",
     "Chicago",
     "Dallas",
     "Denver",
-    "Edinburgh",
-    "Glasgow",
-    "Leeds",
-    "Liverpool",
-    "London",
-    "Manchester",
+    "Miami",
+    "Minneapolis",
     "New York",
-    "Oxford",
+    "Philadelphia",
+    "Phoenix",
     "Portland",
     "San Diego",
+    "San Francisco",
     "Seattle",
     "Toronto",
   ]}
-  defaultValue="Edinburgh"
+  defaultValue="Dallas"
 >
   <ComboboxInput aria-label="City" style={{ width: 260 }} />
   <ComboboxContent>

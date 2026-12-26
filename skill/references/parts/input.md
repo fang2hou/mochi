@@ -2,7 +2,7 @@
 
 One line of text.
 
-Not for: a search (`search-field`), a number (`number-field`), a title edited in its place (`inline-field`).
+Not for: search (`search-field`), numbers (`number-field`), or edit-in-place titles (`inline-edit`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/input
@@ -27,7 +27,7 @@ import { Input } from "./input";
 
 <Input
   aria-label="Meeting name"
-  placeholder="Name the meeting"
+  placeholder="Enter meeting name"
   style={{ width: 280 }}
 />;
 ```

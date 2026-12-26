@@ -17,7 +17,7 @@ import {
 import { Icon } from "../../registry/ui/icon";
 import {
   Menu,
-  MenuChoices,
+  MenuRadioOptions,
   MenuContent,
   MenuTrigger,
 } from "../../registry/ui/menu";
@@ -40,15 +40,15 @@ const texts = defineTexts({
   ja: {
     basic: "基本",
     filtering: "絞り込み",
-    sharing: "下から共有",
-    sides: "出てくる向き",
-    sidesNote: "縁に向かって引き戻すと閉じます。",
+    sharing: "ボトムシートでの共有",
+    sides: "表示方向",
+    sidesNote: "画面の端へスワイプすると閉じます。",
     right: "右から",
     left: "左から",
     bottom: "下から",
     top: "上から",
     sizes: "幅",
-    sizesNote: "large は、フォームや表を含む詳細のための幅です。",
+    sizesNote: "large は、フォームやテーブルを含む詳細画面に使います。",
     regular: "標準",
     large: "広め",
     notices: "通知",
@@ -56,7 +56,7 @@ const texts = defineTexts({
     close: "閉じる",
     openSettings: "設定を開く",
     scene: "絞り込みと共有",
-    sceneNote: "横からは項目の多い画面を、下からは短い操作を出します。",
+    sceneNote: "項目の多い画面は横から、短い操作は下から出します。",
     filter: "絞り込み",
     filterText: "一覧に表示する会議を期間と参加者で絞り込みます。",
     period: "期間",
@@ -79,23 +79,23 @@ const texts = defineTexts({
   zh: {
     basic: "基本用法",
     filtering: "筛选",
-    sharing: "从底部分享",
-    sides: "方向",
+    sharing: "底部动作面板",
+    sides: "滑出方向",
     sidesNote: "拖回边缘即可关闭。",
     right: "从右侧",
     left: "从左侧",
     bottom: "从底部",
     top: "从顶部",
-    sizes: "宽度",
+    sizes: "尺寸",
     sizesNote: "带表单或表格的详情用 large。",
     regular: "标准",
     large: "宽",
     notices: "通知",
-    noNotices: "没有新通知。收到后会显示在这里。",
+    noNotices: "暂无新通知，收到后会显示在这里。",
     close: "关闭",
     openSettings: "打开设置",
     scene: "筛选与分享",
-    sceneNote: "内容多的从侧边打开，简短的操作从底部打开。",
+    sceneNote: "筛选项多的从侧边滑出，简短操作从底部滑出。",
     filter: "筛选",
     filterText: "按时间范围和参会人筛选列表中的会议。",
     period: "时间范围",
@@ -118,15 +118,15 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     filtering: "Filtering",
-    sharing: "Sharing from below",
+    sharing: "Bottom drawer",
     sides: "Side",
     sidesNote: "Drag it back to its edge to close it.",
-    right: "From the right",
-    left: "From the left",
-    bottom: "From the bottom",
-    top: "From the top",
+    right: "Right",
+    left: "Left",
+    bottom: "Bottom",
+    top: "Top",
     sizes: "Width",
-    sizesNote: "Large is for a record with its form or a table.",
+    sizesNote: "Use large for a record with its form or a table.",
     regular: "Regular",
     large: "Large",
     notices: "Notifications",
@@ -135,9 +135,9 @@ const texts = defineTexts({
     openSettings: "Open settings",
     scene: "Filtering and sharing",
     sceneNote:
-      "From the side for a longer form, from the bottom for a short action.",
+      "Use a side drawer for longer forms and a bottom drawer for quick actions.",
     filter: "Filter",
-    filterText: "Choose which meetings to list, by period and guest.",
+    filterText: "Filter meetings by date range and guest.",
     period: "Period",
     week: "Past week",
     month: "Past month",
@@ -150,7 +150,7 @@ const texts = defineTexts({
     reset: "Reset",
     apply: "Apply",
     share: "Share",
-    shareMinutes: "Share the minutes",
+    shareMinutes: "Share minutes",
     shareText: "Only guests with the link can read them.",
     cancel: "Cancel",
     copyLink: "Copy link",
@@ -321,7 +321,7 @@ function Filtering() {
                 {periods.find((each) => each.value === period)?.label}
               </MenuTrigger>
               <MenuContent align="start">
-                <MenuChoices
+                <MenuRadioOptions
                   label={t.period}
                   value={period}
                   options={periods}

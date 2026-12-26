@@ -2,7 +2,7 @@
 
 One of 2 to 5 options that need a sentence each.
 
-Not for: options of one word (`segmented-control`).
+Not for: single-word options (`segmented-control`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/radio-group
@@ -14,17 +14,21 @@ Files: `radio-group.tsx`, `radio-group.css`. Comes with: `part`, `press`. npm: `
 
 - `RadioGroup`: `className?: string`; plus the props of Base UI `RadioGroup`
 - `Radio`: `label?: string`, `className?: string`; plus the props of Base UI `Radio.Root`
-  - `label`: Its name where no visible text stands beside it in a `Choice`.
+  - `label`: Its name where no visible text stands beside it in a `FormControlLabel`.
 
 ## Sample
 
 ```tsx
-import { Choice } from "./choice";
+import { FormControlLabel } from "./form-control-label";
 import { Radio, RadioGroup } from "./radio-group";
 
-<RadioGroup defaultValue="all" aria-label="Which notifications">
-  <Choice control={<Radio value="all" />}>Every update</Choice>
-  <Choice control={<Radio value="mention" />}>Only those for me</Choice>
-  <Choice control={<Radio value="none" />}>None</Choice>
+<RadioGroup defaultValue="all" aria-label="Notifications">
+  <FormControlLabel control={<Radio value="all" />}>
+    All updates
+  </FormControlLabel>
+  <FormControlLabel control={<Radio value="mention" />}>
+    Mentions and replies
+  </FormControlLabel>
+  <FormControlLabel control={<Radio value="none" />}>None</FormControlLabel>
 </RadioGroup>;
 ```

@@ -9,16 +9,16 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "モデルの選択", zh: "模型选择", en: "Model picker" },
+  title: { ja: "モデルピッカー", zh: "模型选择器", en: "Model picker" },
   group: "agents",
   order: 3,
 };
 
 const texts = defineTexts({
   ja: {
-    basic: "モデルだけ",
-    effort: "モデルと考える時間",
-    effortNote: "選び直しても幅が変わらないので、隣のボタンは動きません。",
+    basic: "モデルのみ",
+    effort: "モデルと思考量",
+    effortNote: "選択を変えても幅が変わらないため、隣のボタンがずれません。",
     disabled: "無効",
     standard: "標準",
     standardNote: "ふだんの仕事に向いています",
@@ -34,9 +34,9 @@ const texts = defineTexts({
     longNote: "答えを何度も確かめます",
   },
   zh: {
-    basic: "只选模型",
+    basic: "仅选模型",
     effort: "模型和思考时间",
-    effortNote: "换了选项宽度也不变，旁边的按钮不会移动。",
+    effortNote: "切换选项时宽度保持不变，避免相邻按钮位移。",
     disabled: "禁用",
     standard: "标准",
     standardNote: "适合日常工作",
@@ -53,22 +53,22 @@ const texts = defineTexts({
   },
   en: {
     basic: "Model only",
-    effort: "Model and thinking time",
+    effort: "Model and reasoning effort",
     effortNote:
-      "The width stays the same whatever is chosen, so the buttons beside it do not move.",
+      "Width stays fixed across selections, with no layout shift for adjacent buttons.",
     disabled: "Disabled",
     standard: "Standard",
     standardNote: "For everyday work",
     fast: "Fast",
     fastNote: "Quick answers to short questions",
     deep: "Thorough",
-    deepNote: "Takes its time over difficult work",
+    deepNote: "Deeper reasoning for complex work",
     short: "Brief",
-    shortNote: "Starts to answer at once",
+    shortNote: "Answers right away",
     medium: "Normal",
-    mediumNote: "Thinks as long as it needs to",
+    mediumNote: "Reasons as long as needed",
     long: "Long",
-    longNote: "Checks its answer several times",
+    longNote: "Verifies its answer multiple times",
   },
 });
 

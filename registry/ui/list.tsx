@@ -13,8 +13,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { columnsWithin, tracksOf } from "./column-room";
-import { FollowingPlate } from "./following-plate";
+import { columnsWithin, tracksOf } from "./column-layout";
+import { ListHighlight } from "./list-highlight";
 import { Icon } from "./icon";
 import { classes, type PartProps, usePart } from "./part";
 import { pressClass } from "./press";
@@ -33,7 +33,7 @@ export interface ListLayout {
 
 interface Rows {
   readonly arrow: boolean | undefined;
-  readonly following: boolean;
+  readonly highlight: boolean;
 }
 
 interface Shown {
@@ -72,7 +72,7 @@ function useColumns(
 
 const ListContext = createContext<Rows>({
   arrow: false,
-  following: false,
+  highlight: false,
 });
 
 const layoutStyle = ({ columns, actions = 0 }: ListLayout) =>
@@ -92,7 +92,7 @@ export interface ListProps extends ComponentProps<"ul">, ListLayout {
   readonly size?: "regular" | "compact";
   // For the places of an app: one ground slides to the chosen row and one follows the pointer, as in the sidebar. Keep
   // 4 px free at both sides.
-  readonly following?: boolean;
+  readonly highlight?: boolean;
 }
 
 export function List({
@@ -101,7 +101,7 @@ export function List({
   arrow,
   divided = false,
   size = "regular",
-  following = false,
+  highlight = false,
   style,
   ref,
   children,
@@ -110,7 +110,7 @@ export function List({
   const box = useRef<HTMLUListElement>(null);
   const shown = useColumns(box, columns);
   const layout = { columns: shown.columns, actions, arrow };
-  const context = useMemo(() => ({ arrow, following }), [arrow, following]);
+  const context = useMemo(() => ({ arrow, highlight }), [arrow, highlight]);
   const attributes = {
     role: "list",
     ...layoutAttributes(layout, shown.count),
@@ -124,7 +124,7 @@ export function List({
     ref: ref === undefined ? box : [ref, box],
     children: (
       <>
-        {following && <FollowingPlate />}
+        {highlight && <ListHighlight />}
         {children}
       </>
     ),
@@ -132,10 +132,10 @@ export function List({
   return <ListContext value={context}>{list}</ListContext>;
 }
 
-export interface ListHeadProps extends ComponentProps<"div">, ListLayout {}
+export interface ListHeaderProps extends ComponentProps<"div">, ListLayout {}
 
 // The names of the columns. Give it to the `header` of the ScrollArea around the list, with the same layout.
-export function ListHead({
+export function ListHeader({
   columns,
   actions,
   arrow,
@@ -143,7 +143,7 @@ export function ListHead({
   ref,
   children,
   ...rest
-}: ListHeadProps) {
+}: ListHeaderProps) {
   const box = useRef<HTMLDivElement>(null);
   const shown = useColumns(box, columns);
   const layout = { columns: shown.columns, actions, arrow };
@@ -151,7 +151,7 @@ export function ListHead({
     ...layoutAttributes(layout, shown.count),
     style: { ...layoutStyle(layout), ...style },
   };
-  return usePart("div", "ui-list-head ui-chrome", {
+  return usePart("div", "ui-list-header ui-chrome", {
     ...attributes,
     ...rest,
     ref: ref === undefined ? box : [ref, box],
@@ -195,13 +195,17 @@ export function ListRow({
   render = <button type="button" />,
   ...rest
 }: ListRowProps) {
-  const { arrow = false, following } = use(ListContext);
+  const { arrow = false, highlight } = use(ListContext);
   const attributes = {
     "data-selected": selected ? "" : undefined,
     "aria-current": selected || undefined,
     "aria-busy": busy || undefined,
   };
-  const name = classes("ui-list__row", following && "ui-plate-row", pressClass);
+  const name = classes(
+    "ui-list__row",
+    highlight && "ui-highlight-row",
+    pressClass,
+  );
   return usePart("button", name, {
     ...attributes,
     ...rest,
@@ -243,8 +247,8 @@ export function ListText({
   className,
   ...rest
 }: ListTextProps) {
-  const { following } = use(ListContext);
-  const isName = following && description === undefined;
+  const { highlight } = use(ListContext);
+  const isName = highlight && description === undefined;
   return (
     <span
       className={classes("ui-list__text ui-ink-box", className)}

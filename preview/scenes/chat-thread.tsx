@@ -19,7 +19,7 @@ const texts = defineTexts({
   en: {
     before: "It opens at 11:30.",
     question: "Even in the rain?",
-    answer: "Yes, by the tunnel",
+    answer: "Yes, in the tunnel",
     more: "you stay dry.",
   },
 });

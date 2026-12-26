@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Badge, type BadgeProps } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
-import { DayLabel } from "../../registry/ui/day-label";
-import { Exchange } from "../../registry/ui/exchange";
+import { DateLabel } from "../../registry/ui/date-label";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { Skeleton } from "../../registry/ui/skeleton";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import {
   type DemoMeta,
   defineTexts,
@@ -25,13 +25,13 @@ const texts = defineTexts({
     basic: "基本",
     preparing: "準備中",
     ready: "確認済み",
-    shape: "形",
-    scene: "読み込み中の一覧",
+    shape: "角丸のバリアント",
+    scene: "リストの読み込み状態",
     sceneNote:
-      "届く内容と同じ場所を占めるので、切り替えても行の高さも列もボタンも動きません。",
+      "実際のコンテンツと同じ寸法なので、レイアウトシフトが起きません。",
     show: "内容を表示",
     back: "読み込み中に戻す",
-    compare: "重ねて比べる",
+    compare: "重ねて比較",
     first: "新サービスの導入相談",
     second: "月次レビュー",
     third: "採用計画のすり合わせ",
@@ -43,31 +43,31 @@ const texts = defineTexts({
     basic: "基本用法",
     preparing: "准备中",
     ready: "已确认",
-    shape: "形状",
+    shape: "圆角形状",
     scene: "加载中的列表",
-    sceneNote: "骨架占的正是内容的位置，切换时行高、列和按钮都不动。",
+    sceneNote: "骨架与真实内容同尺寸占位，切换时无布局偏移。",
     show: "显示内容",
     back: "回到加载中",
-    compare: "叠在一起比较",
+    compare: "叠加对比",
     first: "新服务上线咨询",
     second: "月度回顾",
     third: "对齐招聘计划",
-    sato: "林 晓雯",
-    takahashi: "陈 宇",
-    nakamura: "王 思远",
+    sato: "林晓雯",
+    takahashi: "陈宇",
+    nakamura: "王思远",
   },
   en: {
     basic: "Basic",
-    preparing: "Preparing",
+    preparing: "In prep",
     ready: "Confirmed",
-    shape: "Shape",
-    scene: "A list while it loads",
+    shape: "Shapes",
+    scene: "Loading list",
     sceneNote:
-      "It takes the very place of what will arrive, so rows, columns and buttons stay put.",
+      "Matches the layout of incoming rows, columns, and buttons with no layout shift.",
     show: "Show content",
     back: "Back to loading",
-    compare: "Lay one over the other",
-    first: "Launch of the new service",
+    compare: "Overlay both",
+    first: "New service launch",
     second: "Monthly review",
     third: "Hiring plan",
     sato: "Maya Reed",
@@ -153,7 +153,7 @@ function Meeting({
           {owner}
         </span>
       </span>
-      <DayLabel at={at} />
+      <DateLabel at={at} />
       <span style={{ display: "flex" }}>
         <Badge tone={tone}>{state}</Badge>
       </span>
@@ -208,7 +208,7 @@ function LoadingList() {
     >
       <div style={{ display: "flex", gap: "var(--space-4)" }}>
         <Button tone="primary" onClick={() => setLoading(!loading)}>
-          <StableText
+          <StableWidthText
             current={loading ? t.show : t.back}
             variants={[t.show, t.back]}
             align="center"
@@ -229,9 +229,9 @@ function LoadingList() {
             {loaded}
           </>
         ) : (
-          <Exchange value="list" loading={loading} skeleton={waiting}>
+          <ContentTransition value="list" loading={loading} skeleton={waiting}>
             {loaded}
-          </Exchange>
+          </ContentTransition>
         )}
       </div>
     </div>

@@ -1,8 +1,8 @@
 # announcement
 
-One sentence said politely by a screen reader when something changes that has no text of its own on the page.
+Polite screen reader live-region announcement for state changes without visible text.
 
-Not for: an error (`error-bar`), news (`toast`); both are announced already.
+Not for: errors (`error-banner`) or toasts (`toast`), which already announce.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/announcement

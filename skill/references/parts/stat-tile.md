@@ -1,8 +1,8 @@
 # stat-tile
 
-A figure with its name; one of a group may be the main one.
+A labeled metric; one in a group can be marked primary.
 
-Not for: a figure inside a sentence or a row.
+Not for: numbers inside a sentence or row.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/stat-tile
@@ -13,10 +13,10 @@ Files: `stat-tile.tsx`, `stat-tile.css`. Comes with: `part`, `skeleton`, `surfac
 ## Components
 
 - `StatGroup`: plus the props of `<dl>`
-- `StatTile`: `label: ReactNode`, `value: ReactNode`, `unit?: ReactNode`, `note?: ReactNode`, `main?: boolean`, `long?: boolean`; plus the props of `<div>` and `render`
+- `StatTile`: `label: ReactNode`, `value: ReactNode`, `unit?: ReactNode`, `note?: ReactNode`, `primary?: boolean`, `wrap?: boolean`; plus the props of `<div>` and `render`
   - `value`: undefined while it loads.
-  - `main`: The figure the group is about.
-  - `long`: For a value of words or of two amounts, which may break its line.
+  - `primary`: The figure the group is about.
+  - `wrap`: For a value of words or of two amounts, which may break its line.
 
 ## Sample
 

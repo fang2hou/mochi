@@ -1,4 +1,4 @@
-import { ChangingText } from "../../registry/ui/changing-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { Meter, MeterLabel } from "../../registry/ui/meter";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
@@ -18,7 +18,7 @@ export default function MeterScene() {
     <Scene name="meter" beat={beat} ground="desk">
       <Meter value={full ? 95 : 75} tone={full ? "warning" : "accent"}>
         <MeterLabel>{t.name}</MeterLabel>
-        <ChangingText
+        <TextMorph
           className="ui-meter__value"
           text={full ? t.little : t.left}
         />

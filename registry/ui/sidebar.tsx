@@ -28,7 +28,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "./drawer";
-import { FollowingPlate } from "./following-plate";
+import { ListHighlight } from "./list-highlight";
 import { still } from "./glide";
 import { Icon } from "./icon";
 import { Shortcut } from "./kbd";
@@ -42,7 +42,7 @@ import { pressClass } from "./press";
 import { useRemembered } from "./remembered";
 import { ScrollArea } from "./scroll-area";
 import { SearchField, type SearchFieldProps } from "./search-field";
-import { type PageMove, pageMove } from "./sidebar-page";
+import { type PageMove, pageMove } from "./sidebar-inset";
 import { type PeekHand, watchPeek } from "./sidebar-peek";
 import { Tooltip } from "./tooltip";
 import { type UiTexts, useUiText } from "./ui-text";
@@ -90,7 +90,7 @@ const texts: UiTexts<SidebarWord> = {
     sidebar: "Sidebar",
     hide: "Hide sidebar",
     show: "Show sidebar",
-    width: "Width of the sidebar",
+    width: "Sidebar width",
   },
 };
 
@@ -622,7 +622,7 @@ function SidebarBeside({ label, className, ...rest }: SidebarProps) {
           <PanelLine
             ref={line}
             hand={hand}
-            ruled={false}
+            showLine={false}
             aria-label={text.width}
             aria-controls={id}
             onHeldChange={(next) => {
@@ -636,16 +636,16 @@ function SidebarBeside({ label, className, ...rest }: SidebarProps) {
   );
 }
 
-export type SidebarPageProps = ComponentProps<"main">;
+export type SidebarInsetProps = ComponentProps<"main">;
 
 // The page beside a sidebar that hides or is drawn, next to it in a row and as wide as the sidebar leaves it. However long
 // it is, it goes along without being laid out in every frame.
-export function SidebarPage({
+export function SidebarInset({
   className,
   children,
   ref,
   ...rest
-}: SidebarPageProps) {
+}: SidebarInsetProps) {
   const { stand, places } = useFrame();
   const page = useRef<HTMLElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -671,10 +671,10 @@ export function SidebarPage({
         if (ref) ref.current = element;
         return undefined;
       }}
-      className={classes("ui-sidebar-page", className)}
+      className={classes("ui-sidebar-inset", className)}
       {...rest}
     >
-      <div ref={content} className="ui-sidebar-page__content">
+      <div ref={content} className="ui-sidebar-inset__content">
         {children}
       </div>
     </main>
@@ -781,7 +781,7 @@ export function SidebarContent({
         }}
         {...rest}
       >
-        <FollowingPlate />
+        <ListHighlight />
         {children}
       </div>
     </ScrollArea>
@@ -816,7 +816,7 @@ export function SidebarGroup({
 }
 
 // What stands in the list when a search finds nothing.
-export function SidebarNone({ className, ...rest }: ComponentProps<"p">) {
+export function SidebarEmpty({ className, ...rest }: ComponentProps<"p">) {
   return <p className={classes("ui-sidebar__none", className)} {...rest} />;
 }
 
@@ -864,7 +864,7 @@ export function SidebarItem({
     if (current && item) reveal(item, !arrived.current);
     arrived.current = true;
   }, [current]);
-  return usePart("a", `ui-sidebar__item ui-plate-row ${pressClass}`, {
+  return usePart("a", `ui-sidebar__item ui-highlight-row ${pressClass}`, {
     href,
     "aria-current": current ? "page" : undefined,
     ...rest,

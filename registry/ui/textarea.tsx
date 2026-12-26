@@ -25,11 +25,11 @@ export interface TextareaProps extends Omit<
   readonly minRows?: number;
   readonly maxRows?: number;
   // Over the text, such as the files that go with it.
-  readonly head?: ReactNode;
+  readonly header?: ReactNode;
   // Shown in the place of the text, line for line, while the field itself is `inert`.
   readonly cover?: ReactNode;
   // A row under the text for a count, a hint or buttons.
-  readonly foot?: ReactNode;
+  readonly footer?: ReactNode;
   // Ctrl+Enter or ⌘+Enter, never while an input method is converting.
   readonly onSubmit?: (value: string) => void;
   readonly className?: string;
@@ -40,9 +40,9 @@ export interface TextareaProps extends Omit<
 export function Textarea({
   minRows = 3,
   maxRows = 10,
-  head,
+  header,
   cover,
-  foot,
+  footer,
   onSubmit,
   className,
   style,
@@ -79,7 +79,7 @@ export function Textarea({
         } as CSSProperties
       }
     >
-      {head}
+      {header}
       <ScrollArea className="ui-textarea__scroll">
         <BaseField.Control
           value={value}
@@ -117,7 +117,9 @@ export function Textarea({
           <div className="ui-textarea__cover ui-typed">{cover}</div>
         )}
       </ScrollArea>
-      {foot !== undefined && <span className="ui-textarea__foot">{foot}</span>}
+      {footer !== undefined && (
+        <span className="ui-textarea__foot">{footer}</span>
+      )}
     </FieldBox>
   );
 }

@@ -1,8 +1,8 @@
 # switch
 
-A setting that is on or off and takes effect at once.
+An on-off setting that applies immediately.
 
-Not for: a choice confirmed with a button (`check-box`).
+Not for: choices submitted with a form (`checkbox`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/switch
@@ -13,7 +13,7 @@ Files: `switch.tsx`, `switch.css`. Comes with: `part`, `press`. npm: `@base-ui/r
 ## Components
 
 - `Switch`: `label?: string`, `size?: "regular" | "small"`, `className?: string`; plus the props of Base UI `Switch.Root`
-  - `label`: Its name where no visible text stands beside it in a `Choice` or a `Field`.
+  - `label`: Its name where no visible text stands beside it in a `FormControlLabel` or a `Field`.
 
 ## Sample
 

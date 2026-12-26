@@ -4,8 +4,8 @@ import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { ElapsedTime } from "../../registry/ui/elapsed-time";
 import { Icon, PauseGlyph } from "../../registry/ui/icon";
-import { MinutesSince } from "../../registry/ui/minutes-since";
-import { StableText } from "../../registry/ui/stable-text";
+import { ElapsedMinutes } from "../../registry/ui/elapsed-minutes";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { UiTextProvider } from "../../registry/ui/ui-text";
 import {
   type DemoMeta,
@@ -17,56 +17,56 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "経過時間", zh: "计时", en: "Elapsed time" },
+  title: { ja: "経過時間", zh: "已用时间", en: "Elapsed time" },
   group: "time",
   order: 2,
 };
 
 const texts = defineTexts({
   ja: {
-    basic: "動いている時計",
-    basicNote: "数字だけが描き直され、秒が進んでも幅は変わりません。",
-    hours: "1時間を超えたとき",
-    stopped: "止まった時間",
+    basic: "カウントアップ",
+    basicNote: "数字だけを更新し、秒が進んでも幅は変わりません。",
+    hours: "1時間以上",
+    stopped: "停止状態",
     stoppedNote: "until を渡すと、その時刻で止まります。",
-    minutes: "過ぎた分数",
-    minutesNote: "15 秒ごとに更新します。",
-    languages: "ほかの言語",
-    scene: "録音の時間",
-    sceneNote: "止めるとそこで止まり、再開すると続きから進みます。",
+    minutes: "経過分数（ElapsedMinutes）",
+    minutesNote: "15秒ごとに表示を更新します。",
+    languages: "多言語表示",
+    scene: "録音タイマー",
+    sceneNote: "一時停止すると止まり、再開すると続きから進みます。",
     paused: "停止中",
     recording: "録音中",
     resume: "再開する",
     pause: "一時停止",
   },
   zh: {
-    basic: "正在走的计时",
-    basicNote: "只有数字自己重绘，宽度不随秒数变化。",
+    basic: "已用时间",
+    basicNote: "仅数字重绘，宽度不随秒数变化。",
     hours: "超过一小时",
-    stopped: "停住的时间",
-    stoppedNote: "传入 until，就停在那个时刻。",
-    minutes: "过去的分钟",
+    stopped: "已停止",
+    stoppedNote: "传入 until 后停在该时刻。",
+    minutes: "按分钟显示",
     minutesNote: "每 15 秒更新一次。",
     languages: "其他语言",
     scene: "录音时长",
-    sceneNote: "暂停时停住，继续后接着数。",
+    sceneNote: "暂停时停止，继续后恢复累计。",
     paused: "已暂停",
     recording: "录音中",
     resume: "继续",
     pause: "暂停",
   },
   en: {
-    basic: "A running clock",
+    basic: "Basic",
     basicNote:
-      "Only the figures are drawn again, and the width holds from second to second.",
-    hours: "Past an hour",
-    stopped: "Standing still",
-    stoppedNote: "Given until, it stops at that moment.",
-    minutes: "Minutes gone by",
-    minutesNote: "Brought up to date every 15 seconds.",
+      "Only the numbers re-render, and the width stays fixed from second to second.",
+    hours: "Over an hour",
+    stopped: "Stopped",
+    stoppedNote: "Pass until to stop the timer at that timestamp.",
+    minutes: "Elapsed minutes",
+    minutesNote: "Updates every 15 seconds.",
     languages: "Other languages",
-    scene: "Time of a recording",
-    sceneNote: "It stops when you pause and goes on from there.",
+    scene: "Recording timer",
+    sceneNote: "Stops on pause and resumes from where it left off.",
     paused: "Paused",
     recording: "Recording",
     resume: "Resume",
@@ -92,7 +92,7 @@ function Stopped() {
 
 function Minutes() {
   const [since] = useState(() => Date.now() - 7 * 60_000);
-  return <MinutesSince since={since} />;
+  return <ElapsedMinutes since={since} />;
 }
 
 function OtherLanguages() {
@@ -101,22 +101,22 @@ function OtherLanguages() {
     <Variants by="language">
       <UiTextProvider language="ja">
         <span lang="ja">
-          <MinutesSince since={since} />
+          <ElapsedMinutes since={since} />
         </span>
       </UiTextProvider>
       <UiTextProvider language="zh">
         <span lang="zh">
-          <MinutesSince since={since} />
+          <ElapsedMinutes since={since} />
         </span>
       </UiTextProvider>
       <UiTextProvider language="ko">
         <span lang="ko">
-          <MinutesSince since={since} />
+          <ElapsedMinutes since={since} />
         </span>
       </UiTextProvider>
       <UiTextProvider language="en">
         <span lang="en">
-          <MinutesSince since={since} />
+          <ElapsedMinutes since={since} />
         </span>
       </UiTextProvider>
     </Variants>
@@ -141,7 +141,7 @@ function Recording() {
       style={{ display: "flex", alignItems: "center", gap: "var(--space-5)" }}
     >
       <Badge tone={paused ? "neutral" : "danger"} size="row">
-        <StableText
+        <StableWidthText
           current={paused ? t.paused : t.recording}
           variants={[t.paused, t.recording]}
         />{" "}
@@ -153,7 +153,7 @@ function Recording() {
         leading={paused ? <Icon icon={Play} /> : <PauseGlyph size={16} />}
         onClick={toggle}
       >
-        <StableText
+        <StableWidthText
           current={paused ? t.resume : t.pause}
           variants={[t.resume, t.pause]}
           align="center"

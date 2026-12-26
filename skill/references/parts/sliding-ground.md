@@ -1,6 +1,6 @@
 # sliding-ground
 
-One element that slides along a row to a place of any length by its transform, keeps its corners, and goes on from its place and at its speed when it is sent elsewhere.
+Single element that slides along a row to any width via transforms, preserves corner radius, and redirects smoothly from its current position and velocity.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/sliding-ground

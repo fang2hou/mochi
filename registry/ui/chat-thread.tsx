@@ -29,12 +29,12 @@ export type { ChatThreadStart } from "./chat-scroll";
 
 export interface ChatThreadActions {
   // To the last line, and from there on along with the text.
-  readonly toEnd: () => void;
+  readonly scrollToEnd: () => void;
   // Brings a message to the top and marks it for a moment. False when it is not in the thread.
-  readonly toMessage: (id: string) => boolean;
+  readonly scrollToMessage: (id: string) => boolean;
   // Said before a change the reader has asked for in the middle of the text, such as another version of a message:
   // what they are looking at keeps its place, also at the end.
-  readonly stay: () => void;
+  readonly keepPosition: () => void;
 }
 
 export interface ChatThreadProps extends Omit<
@@ -44,13 +44,13 @@ export interface ChatThreadProps extends Omit<
   // One `ChatThreadItem` for each message or marker, as direct children.
   readonly children?: ReactNode;
   // Below the scrolling part and as wide as its column: suggestions, a `Composer`.
-  readonly foot?: ReactNode;
+  readonly footer?: ReactNode;
   // Where a saved conversation opens.
   readonly openAt?: ChatThreadStart;
   // Goes along with the text while the reader is at its end.
-  readonly follows?: boolean;
+  readonly autoScroll?: boolean;
   // An answer is on its way; the button back to it says so.
-  readonly writing?: boolean;
+  readonly streaming?: boolean;
   // There are earlier messages: asked for shortly before the reader gets to the first one, and by a button.
   readonly onLoadEarlier?: () => void;
   readonly loadingEarlier?: boolean;
@@ -63,10 +63,10 @@ export interface ChatThreadProps extends Omit<
 // The scrolling conversation. What is new in it is read out by the messages themselves, so the thread stays silent.
 export function ChatThread({
   children,
-  foot,
+  footer,
   openAt = "last-turn",
-  follows = true,
-  writing = false,
+  autoScroll = true,
+  streaming = false,
   onLoadEarlier,
   loadingEarlier = false,
   actionsRef,
@@ -79,29 +79,29 @@ export function ChatThread({
   const text = useUiText(
     {
       ja: {
-        thread: "やり取り",
+        thread: "会話",
         latest: "最新へ",
-        earlier: "以前のやり取りを表示",
+        earlier: "以前のメッセージを表示",
       },
       zh: {
         thread: "对话内容",
         latest: "回到最新",
-        earlier: "显示更早的对话",
+        earlier: "显示更早的消息",
       },
       "zh-Hant": {
         thread: "對話內容",
         latest: "回到最新",
-        earlier: "顯示更早的對話",
+        earlier: "顯示較早的訊息",
       },
       ko: {
         thread: "대화 내용",
-        latest: "최신으로",
+        latest: "최신 메시지로",
         earlier: "이전 대화 보기",
       },
       en: {
         thread: "Conversation",
         latest: "Latest",
-        earlier: "Show earlier messages",
+        earlier: "Load earlier messages",
       },
     },
     { thread: label, latest: latestLabel, earlier: earlierLabel },
@@ -111,9 +111,9 @@ export function ChatThread({
   const room = useRef<HTMLDivElement>(null);
   const scroll = useRef<ChatScroll>(undefined);
   const [away, setAway] = useState(false);
-  const wish = useRef({ openAt, follows });
+  const wish = useRef({ openAt, autoScroll });
   useLayoutEffect(() => {
-    wish.current = { openAt, follows };
+    wish.current = { openAt, autoScroll };
   });
   useLayoutEffect(() => {
     if (!view.current || !column.current || !room.current) return undefined;
@@ -122,7 +122,7 @@ export function ChatThread({
       column: column.current,
       room: room.current,
       openAt: wish.current.openAt,
-      follows: () => wish.current.follows,
+      follows: () => wish.current.autoScroll,
       onAway: setAway,
     });
     scroll.current = chat;
@@ -131,9 +131,9 @@ export function ChatThread({
   useImperativeHandle(
     actionsRef,
     () => ({
-      toEnd: () => scroll.current?.toEnd(),
-      toMessage: (id) => scroll.current?.toMessage(id) ?? false,
-      stay: () => scroll.current?.stay(),
+      scrollToEnd: () => scroll.current?.toEnd(),
+      scrollToMessage: (id) => scroll.current?.toMessage(id) ?? false,
+      keepPosition: () => scroll.current?.stay(),
     }),
     [],
   );
@@ -173,7 +173,7 @@ export function ChatThread({
           <Button
             tone="surface"
             size="small"
-            leading={writing ? <Spinner /> : <Icon icon={ArrowDown} />}
+            leading={streaming ? <Spinner /> : <Icon icon={ArrowDown} />}
             onClick={() => {
               scroll.current?.toEnd();
               view.current?.focus({ preventScroll: true });
@@ -183,7 +183,9 @@ export function ChatThread({
           </Button>
         </div>
       </div>
-      {foot !== undefined && <div className="ui-chat-thread__foot">{foot}</div>}
+      {footer !== undefined && (
+        <div className="ui-chat-thread__foot">{footer}</div>
+      )}
     </div>
   );
 }

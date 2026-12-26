@@ -1,8 +1,8 @@
 # marker
 
-One line in a conversation that nobody has said: a state, an event, a date, where something new begins.
+Inline non-message divider in a chat thread for states, events, dates, or section breaks.
 
-Not for: the steps of an agent (`run-steps`), a failure with a way on (`error-bar`), a line between groups of a page (`separator`).
+Not for: agent steps (`agent-steps`), an actionable error (`error-banner`), or a layout divider (`separator`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/marker

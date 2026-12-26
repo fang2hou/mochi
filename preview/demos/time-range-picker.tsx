@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Calendar } from "../../registry/ui/calendar";
 import { dayOf, isoOf, parseIso } from "../../registry/ui/calendar-days";
-import { DayLabel } from "../../registry/ui/day-label";
+import { DateLabel } from "../../registry/ui/date-label";
 import { formatClock, formatDuration } from "../../registry/ui/time-format";
 import { TimeRangePicker } from "../../registry/ui/time-range-picker";
 import { type TimeRange, withStart } from "../../registry/ui/time-slots";
@@ -15,7 +15,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "時間帯の選択", zh: "时间段选择", en: "Time range picker" },
+  title: { ja: "時間帯ピッカー", zh: "时间段选择器", en: "Time range picker" },
   group: "time",
   order: 5,
 };
@@ -24,23 +24,24 @@ const texts = defineTexts({
   ja: {
     basic: "基本",
     lang: "ja",
-    langs: "言語",
+    langs: "多言語表示",
     langsNote:
-      "開始を変えると、終了も同じ長さのまま動きます。PageUp と PageDown で一時間ずつ進みます。",
-    unset: "まだ決まっていない",
-    unsetNote: "開く位置だけが決まり、何も選ばれていません。",
-    scene: "会議の日時",
-    sceneNote: "日付と時間帯を一つの面で決めます。",
+      "開始を変えると、終了も同じ長さのまま動きます。PageUp と PageDown で1時間ずつ移動します。",
+    unset: "未選択の初期状態",
+    unsetNote:
+      "unselected を指定すると、開く位置だけを決めて未選択で表示します。",
+    scene: "カレンダーとの組み合わせ",
+    sceneNote: "日付と時間帯をまとめて選択します。",
   },
   zh: {
     basic: "基本用法",
     lang: "zh",
     langs: "语言",
     langsNote:
-      "改变开始时间，结束时间会跟着移动。PageUp 与 PageDown 一次移动一小时。",
-    unset: "未设定",
-    unsetNote: "只决定打开的位置，不选中任何一项。",
-    scene: "会议的日期与时间",
+      "修改开始时间时结束时间同步顺延，PageUp 与 PageDown 按小时调整。",
+    unset: "未选中",
+    unsetNote: "传入 unselected，range 仅决定打开位置而不选中。",
+    scene: "日期与时间段",
     sceneNote: "在同一个面板里选定日期与时间段。",
   },
   en: {
@@ -48,11 +49,12 @@ const texts = defineTexts({
     lang: "en",
     langs: "Languages",
     langsNote:
-      "Change the start and the end moves along. PageUp and PageDown go by an hour.",
-    unset: "Not set yet",
-    unsetNote: "It only decides where the columns open; nothing is chosen.",
-    scene: "Date and time of a meeting",
-    sceneNote: "One panel for the day and the hours.",
+      "Changing the start shifts the end to keep the duration, and PageUp or PageDown steps by an hour.",
+    unset: "Unselected",
+    unsetNote:
+      "With unselected, range sets where the columns open without selecting a time.",
+    scene: "Date and time",
+    sceneNote: "Pair with Calendar to pick a date and time range in one panel.",
   },
 });
 
@@ -80,7 +82,7 @@ function Unset() {
           end: new Date(2026, 11, 17, 11, 30).getTime(),
         }
       }
-      unset={range === undefined}
+      unselected={range === undefined}
       onChange={setRange}
       style={{ height: 280 }}
     />
@@ -165,7 +167,7 @@ function DayAndTime() {
           gap: "var(--space-6)",
         }}
       >
-        <DayLabel at={schedule.start} />
+        <DateLabel at={schedule.start} />
         <span className="ui-tabular">
           {formatClock(schedule.start)}〜{formatClock(schedule.end)}
         </span>

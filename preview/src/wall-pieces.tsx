@@ -2,10 +2,10 @@ import { Check } from "lucide-react";
 import { useState } from "react";
 import { skillCommand } from "../../tooling/brand";
 import { Avatar, AvatarGroup } from "../../registry/ui/avatar";
-import { DayLabel } from "../../registry/ui/day-label";
+import { DateLabel } from "../../registry/ui/date-label";
 import { Icon } from "../../registry/ui/icon";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { CopyCommand } from "./copy-command";
 import { usePackageManager } from "./package-manager";
 import { useTexts } from "./language";
@@ -30,12 +30,12 @@ export function EventPiece() {
   return (
     <Piece name="event" label={t.event} tone="gold">
       <div className="pv-event__day">
-        <DayLabel at={nextSunday()} />
+        <DateLabel at={nextSunday()} />
         <span className="ui-tabular">11:00</span>
       </div>
       <h2 className="pv-event__title">{t.event}</h2>
       <div className="pv-event__people">
-        <StableText
+        <StableWidthText
           className="ui-tabular"
           current={t.going(others + (going ? 1 : 0))}
           variants={[t.going(others), t.going(others + 1)]}

@@ -1,8 +1,8 @@
 # suggestion
 
-Short prompts that one press sends, at the start of a conversation or after an answer.
+One-press prompt chips at the start of a chat or after a reply.
 
-Not for: filters (`toggle-group`), commands (`menu`), a choice the agent waits for (`approval`).
+Not for: filters (`toggle-group`), commands (`menu`), or pending approvals (`approval`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/suggestion

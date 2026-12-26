@@ -10,13 +10,13 @@ import {
   useLayoutEffect,
   useRef,
 } from "react";
-import { layerClass } from "./exchange";
-import { type LayerStage, layerStage } from "./exchange-layers";
+import { layerClass } from "./content-transition";
+import { type LayerStage, layerStage } from "./content-transition-layers";
 import { plainText } from "./option-list";
 import { classes } from "./part";
-import { segmentRowClass, type SegmentWidths } from "./segment-room";
+import { segmentRowClass, type SegmentWidths } from "./segment-layout";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
-import { SelectionThumb } from "./selection-thumb";
+import { SelectionIndicator } from "./selection-indicator";
 import "./tabs.css";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
@@ -93,7 +93,7 @@ export function TabsList({
       {...rest}
     >
       <div className={segmentRowClass} data-widths={widths}>
-        <SelectionThumb group={thumbGroup} />
+        <SelectionIndicator group={thumbGroup} />
         {children}
       </div>
     </BaseTabs.List>

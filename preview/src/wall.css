@@ -207,7 +207,7 @@
   gap: var(--space-4);
 }
 
-.pv-create__tools .ui-check-box-group {
+.pv-create__tools .ui-checkbox-group {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4) var(--space-8);
@@ -219,7 +219,7 @@
   line-height: 18px;
 }
 
-.pv-create__tools .ui-choice {
+.pv-create__tools .ui-form-control-label {
   font-size: var(--text-sm);
 }
 
@@ -333,7 +333,7 @@
 }
 
 /* As wide as its letters, so that it stays in the middle of the bar, which changes its width. */
-.pv-figures__bars .ui-changing-text {
+.pv-figures__bars .ui-text-morph {
   align-self: center;
   max-width: none;
 }

@@ -103,7 +103,9 @@ const onItsWay = (thumb: HTMLElement) => {
 
 // The ground of the control that was pressed arrives first, or the old picture would show it halfway beside itself.
 function onceArrived() {
-  const thumbs = document.querySelectorAll<HTMLElement>(".ui-selection-thumb");
+  const thumbs = document.querySelectorAll<HTMLElement>(
+    ".ui-selection-indicator",
+  );
   if ([...thumbs].some(onItsWay)) requestAnimationFrame(onceArrived);
   else passOver();
 }

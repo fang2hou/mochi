@@ -19,9 +19,9 @@ const texts = defineTexts({
     stations: ["虹桥火车站", "虹桥路", "虹口足球场", "虹梅路"],
   },
   en: {
-    first: "W",
-    word: "Wat",
-    stations: ["Waterloo", "Watford", "Wembley", "Woking"],
+    first: "B",
+    word: "Bel",
+    stations: ["Bellevue", "Belmont", "Boise", "Boston"],
   },
 });
 

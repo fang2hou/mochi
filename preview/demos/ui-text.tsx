@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "部品の文言", zh: "组件文字", en: "Component text" },
+  title: { ja: "UI テキスト", zh: "组件文案", en: "Localization" },
   group: "basics",
   order: 3,
 };
@@ -24,36 +24,35 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     reload: "再読み込み",
-    each: "四つの言語",
+    each: "4 言語のサポート",
     eachNote:
-      "部品が自分で持つ文言です。翻訳ではなく、それぞれの言語で書いています。",
-    change: "切り替えと置き換え",
+      "コンポーネントに内蔵の UI テキストです。翻訳ではなく、各言語で書いています。",
+    change: "言語の切り替えと上書き",
     changeNote:
-      "言語は UiTextProvider が決め、どの文言もプロパティで置き換えられます。",
+      "UiTextProvider で言語を指定でき、個別の文言はすべて prop で上書きできます。",
     language: "言語",
-    one: "一つだけ置き換え",
+    one: "個別の文言の上書き",
     without: "Provider なし",
   },
   zh: {
     reload: "重新加载",
     each: "四种语言",
-    eachNote: "组件自带的文字，各自按母语写成，不是翻译。",
-    change: "切换与替换",
-    changeNote: "由 UiTextProvider 决定语言，每一条都能用属性替换。",
+    eachNote: "组件内置文案按各语言母语编写，而非翻译。",
+    change: "语言切换与文案覆盖",
+    changeNote: "由 UiTextProvider 指定语言，单条文案可用属性覆盖。",
     language: "语言",
-    one: "替换一条",
-    without: "没有 Provider",
+    one: "覆盖单条文案",
+    without: "不包裹 Provider",
   },
   en: {
     reload: "Reload",
-    each: "Four languages",
-    eachNote:
-      "The words a component brings itself, written in each language rather than translated.",
-    change: "Switching and replacing",
+    each: "Built-in locales",
+    eachNote: "Built-in UI strings written natively in four languages.",
+    change: "Provider and prop overrides",
     changeNote:
-      "UiTextProvider sets the language, and any text can be replaced by a prop.",
+      "Set the locale via UiTextProvider, or override any string with a prop.",
     language: "Language",
-    one: "One replaced",
+    one: "Prop override",
     without: "Without a provider",
   },
 });

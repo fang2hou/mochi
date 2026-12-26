@@ -8,7 +8,7 @@ import {
   shareOfContext,
   usedText,
 } from "./context-use";
-import { FactList } from "./facts";
+import { DescriptionList } from "./metadata";
 import { Meter, type MeterTone } from "./meter";
 import { classes } from "./part";
 import { pressClass } from "./press";
@@ -16,8 +16,8 @@ import {
   PreviewCard,
   PreviewCardContent,
   type PreviewCardContentProps,
-  PreviewCardDetail,
-  PreviewCardHead,
+  PreviewCardMeta,
+  PreviewCardHeader,
   PreviewCardText,
   PreviewCardTitle,
   PreviewCardTrigger,
@@ -60,11 +60,11 @@ export function ContextMeter({
   const locale = useUiLocale();
   const text = useUiText(
     {
-      ja: { label: "会話で使った容量" },
-      zh: { label: "对话已用空间" },
-      "zh-Hant": { label: "對話已用空間" },
-      ko: { label: "대화에 사용한 공간" },
-      en: { label: "Room used by this conversation" },
+      ja: { label: "コンテキスト使用量" },
+      zh: { label: "上下文用量" },
+      "zh-Hant": { label: "上下文用量" },
+      ko: { label: "컨텍스트 사용량" },
+      en: { label: "Context usage" },
     },
     { label },
   );
@@ -109,16 +109,16 @@ export function ContextMeter({
         align={align}
         className="ui-context-meter__card"
       >
-        <PreviewCardHead>
+        <PreviewCardHeader>
           <PreviewCardTitle>{text.label}</PreviewCardTitle>
-          <PreviewCardDetail
+          <PreviewCardMeta
             className="ui-tabular"
             items={[usedText(used, limit, locale)]}
           />
-        </PreviewCardHead>
+        </PreviewCardHeader>
         <Meter value={share * 100} label={text.label} tone={tones[level]} />
         {parts.length > 0 && (
-          <FactList
+          <DescriptionList
             className="ui-context-meter__parts ui-tabular"
             items={parts.map(([name, amount]) => [
               name,

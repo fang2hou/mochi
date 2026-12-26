@@ -131,7 +131,7 @@ export interface PanelLineProps extends Omit<
   // How the panels lie: side by side, or one above the other.
   readonly orientation?: PanelsOrientation;
   // Off where the grounds of the panels part them already.
-  readonly ruled?: boolean;
+  readonly showLine?: boolean;
   readonly disabled?: boolean;
   readonly onHeldChange?: (held: boolean) => void;
 }
@@ -140,7 +140,7 @@ export interface PanelLineProps extends Omit<
 export function PanelLine({
   hand,
   orientation = "horizontal",
-  ruled = true,
+  showLine = true,
   disabled = false,
   onHeldChange,
   className,
@@ -159,7 +159,7 @@ export function PanelLine({
       }
       aria-disabled={disabled || undefined}
       data-panels={orientation}
-      data-ruled={ruled || undefined}
+      data-line={showLine || undefined}
       className={classes("ui-panel-line", className)}
       onPointerDown={(event) => {
         onPointerDown?.(event);

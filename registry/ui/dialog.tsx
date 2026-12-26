@@ -17,7 +17,7 @@ import {
   type PortalContainer,
   TriggerHost,
   usePopupFocus,
-  useKeptClosed,
+  useOverlaysDisabled,
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
@@ -137,7 +137,7 @@ export function Dialog({
           onOpenChange?.(open, details);
         }}
         {...rest}
-        {...useKeptClosed()}
+        {...useOverlaysDisabled()}
       />
     </TriggerHost>
   );
@@ -160,7 +160,7 @@ export type DialogContentProps = Styled<
   // window. On a phone the last three take the whole screen.
   readonly size?: DialogSize;
   // Keeps one height whatever it holds, for tabs, steps or a preview that changes. `full` always does.
-  readonly steady?: boolean;
+  readonly fixedHeight?: boolean;
   readonly container?: PortalContainer;
   readonly keepMounted?: boolean;
   readonly backdropClassName?: string;
@@ -169,7 +169,7 @@ export type DialogContentProps = Styled<
 export function DialogContent({
   ref,
   size = "regular",
-  steady = false,
+  fixedHeight = false,
   className,
   container,
   keepMounted,
@@ -191,7 +191,7 @@ export function DialogContent({
         ref={useEasedHeight(hold)}
         initialFocus={initialFocus ?? popup}
         className={classes("ui-dialog", `ui-dialog--${size}`, className)}
-        data-steady={steady || undefined}
+        data-fixed-height={fixedHeight || undefined}
         {...rest}
       />
     </BaseDialog.Portal>

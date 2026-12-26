@@ -16,36 +16,35 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "表示と退場", zh: "出场与退场", en: "Presence" },
+  title: { ja: "プレゼンス", zh: "显隐过渡", en: "Presence" },
   group: "motion",
   order: 1,
 };
 
 const texts = defineTexts({
   ja: {
-    own: "自分で置くパネル",
-    ownNote:
-      "Base UI を通さないパネルでも、同じ動きで開き、同じ動きで閉じます。",
-    panel: "自前の面",
-    stays: "閉じるときも、動きが終わるまで残ります。",
+    own: "カスタムパネルのマウント制御",
+    ownNote: "Base UI を使わないパネルでも、同じアニメーションで開閉します。",
+    panel: "カスタムパネル",
+    stays: "閉じるときも、アニメーションが終わるまで残ります。",
     below: "下に開く",
     above: "上に開く",
     right: "右に開く",
   },
   zh: {
-    own: "自己摆放的面板",
-    ownNote: "不经过 Base UI 的面板，也用同一套进出动效。",
-    panel: "自己的面板",
-    stays: "关闭时也会留到动作结束。",
+    own: "自定义面板",
+    ownNote: "非 Base UI 面板也可复用同一套显隐过渡动效。",
+    panel: "自定义面板",
+    stays: "关闭时会保留到退出动效结束。",
     below: "向下打开",
     above: "向上打开",
     right: "向右打开",
   },
   en: {
-    own: "Panels you place yourself",
-    ownNote: "A panel outside Base UI opens and closes with the same motion.",
-    panel: "A panel of your own",
-    stays: "On closing it stays until the motion is over.",
+    own: "Custom positioned panels",
+    ownNote: "Adds enter and exit animations to elements outside Base UI.",
+    panel: "Custom panel",
+    stays: "Stays mounted until the exit animation completes.",
     below: "Open below",
     above: "Open above",
     right: "Open to the right",

@@ -1,0 +1,176 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-activity-row {
+    --run-ink: var(--color-text-2);
+    --run-weight: 400;
+    --detail-line: 1px;
+
+    position: relative;
+    min-width: 0;
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-activity-row[data-strong] {
+    --run-ink: var(--color-text);
+    --run-weight: 700;
+  }
+
+  .ui-activity-row[data-state="running"]:not([data-strong]) {
+    --run-ink: var(--color-text-strong);
+    --run-weight: 500;
+  }
+
+  .ui-activity-row[data-state="waiting"] {
+    --run-ink: var(--color-text-3);
+  }
+
+  .ui-activity-row__row {
+    --touch-block: 0px;
+    --touch-inline: 0px;
+
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    padding: var(--space-3) var(--space-4) var(--space-3) 32px;
+    border: 0;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: none;
+    color: var(--run-ink);
+    font: inherit;
+    font-weight: var(--run-weight);
+    text-align: start;
+  }
+
+  div.ui-activity-row__row {
+    transition: color var(--fade-in);
+  }
+
+  button.ui-activity-row__row {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    button.ui-activity-row__row:hover {
+      background: var(--color-row-hover);
+    }
+  }
+
+  button.ui-activity-row__row:active {
+    background: var(--color-fill);
+  }
+
+  button.ui-activity-row__row:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .ui-activity-row__text {
+    overflow-wrap: anywhere;
+  }
+
+  /* A long sentence breaks as text does, and the time and the arrow follow its last word. */
+  .ui-activity-row__text > .ui-text-morph {
+    display: inline;
+  }
+
+  .ui-activity-row__lead {
+    margin-inline-end: var(--space-3);
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .ui-activity-row__icon {
+    width: 16px;
+    height: 20px;
+  }
+
+  /* The sign that goes keeps its colour while the next one comes. */
+  .ui-activity-row__sign {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--color-text-3);
+  }
+
+  .ui-activity-row > .ui-activity-row__icon {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    left: 8px;
+    pointer-events: none;
+    transition: translate var(--duration-release) var(--spring-release);
+  }
+
+  /* It stands beside the row and goes along with it: about what the left end of a pressed row moves. */
+  .ui-activity-row:has(> .ui-collapsible > button:active)
+    > .ui-activity-row__icon {
+    transition: translate var(--duration-press) var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 1.3px 0;
+      will-change: translate;
+    }
+  }
+
+  .ui-activity-row__sign[data-state="done"]:not([data-kind]) {
+    color: var(--color-success);
+  }
+
+  .ui-activity-row__sign[data-state="running"] {
+    color: var(--color-accent);
+  }
+
+  .ui-activity-row__sign[data-state="failed"] {
+    color: var(--color-danger);
+  }
+
+  .ui-activity-row__sign > .ui-icon {
+    animation: none;
+  }
+
+  .ui-activity-row__time {
+    margin-inline-start: var(--space-1);
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+    line-height: 1;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ui-activity-row__chevron {
+    display: inline-grid;
+    margin-block: -2px;
+    margin-inline-start: var(--space-3);
+    color: var(--color-text-3);
+    rotate: -90deg;
+    vertical-align: -2px;
+    animation: ui-activity-row-in var(--fade-in);
+    transition: rotate var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-activity-row__row[data-panel-open]
+    > .ui-activity-row__text
+    > .ui-activity-row__chevron {
+    rotate: 0deg;
+  }
+
+  /* What opens stays clear of the plate of the row, hovered, pressed or in focus. */
+  .ui-activity-row__detail > .ui-collapsible__content {
+    padding: var(--space-4) var(--space-4) var(--space-4) 32px;
+  }
+
+  /* In a turn the icon stands in line with the words, not the plate of the hover. */
+  .ui-message > :is(.ui-activity-row, :has(> .ui-activity-row)) {
+    margin-inline: -8px;
+  }
+
+  @keyframes ui-activity-row-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

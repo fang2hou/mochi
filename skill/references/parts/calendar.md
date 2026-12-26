@@ -1,6 +1,6 @@
 # calendar
 
-A month open on the page, in any locale: names, first day of the week and days off follow `<html lang>`, `UiTextProvider` or `locale`.
+Inline month calendar localized for names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`.
 
 Not for: a date in a form (`date-picker`).
 

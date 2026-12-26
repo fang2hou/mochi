@@ -1,6 +1,6 @@
 # context-use
 
-The share of a conversation's room that is used, when it runs low, and large amounts as each language writes them.
+Calculates context usage ratio, low-context thresholds, and locale-formatted counts.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/context-use

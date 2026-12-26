@@ -1,0 +1,28 @@
+# text-morph
+
+Animates in-place changes to short text, numbers, titles, or commands: shared characters stay put, changed ones crossfade, and trailing content animates smoothly.
+
+Not for: fixed-set labels needing constant width (`stable-width-text`), larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).
+
+```sh
+npx shadcn@latest add fang2hou/mochi/text-morph
+```
+
+Files: `text-morph.tsx`, `text-morph.css`. Comes with: `letter-transition`, `part`.
+
+## Components
+
+- `TextMorph`: `text: string`, `sharedRef?: RefObject<SeenText | null>`; plus the props of `<span>` and `render`
+  - `sharedRef`: One ref for all the places a text may move between, such as a row that turns into a button: its letters go on there.
+
+## Types
+
+- `SeenText`: `{ cut: boolean; passage: Passage; color: string; weight: string; left: number; top: number; width: number; height: number }`
+
+## Sample
+
+```tsx
+import { TextMorph } from "./text-morph";
+
+<TextMorph text={replies[reply % replies.length] ?? ""} />;
+```

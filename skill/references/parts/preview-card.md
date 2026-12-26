@@ -1,24 +1,25 @@
 # preview-card
 
-A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (`FactList`). Each is optional, and the card keeps the distances.
+Hover preview for links with optional slots—type icon, title with muted subtitle, summary text, and `DescriptionList` metadata—with automatic spacing.
 
-Not for: anything one has to press or cannot find elsewhere (`popover`); a `badge` for the kind, which the mark tells.
+Not for: interactive or exclusive content (`popover`), or a type `badge` redundant with the type icon.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/preview-card
 ```
 
-Files: `preview-card.tsx`, `preview-card.css`. Comes with: `facts`, `floating-placement`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.
+Files: `preview-card.tsx`, `preview-card.css`. Comes with: `floating-placement`, `metadata`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 
 - `PreviewCard`: plus the props of Base UI `PreviewCard.Root`
 - `PreviewCardTrigger`: `className?: string`; plus the props of Base UI `PreviewCard.Trigger`
 - `PreviewCardContent`: `className?: string`, `side?: PositionerProps["side"]`, `align?: PositionerProps["align"]`, `sideOffset?: PositionerProps["sideOffset"]`, `alignOffset?: PositionerProps["alignOffset"]`, `anchor?: PositionerProps["anchor"]`, `container?: PortalContainer | null`; plus the props of Base UI `PreviewCard.Popup`
-- `PreviewCardHead`: `mark?: ReactNode`; plus the props of `<div>`
+- `PreviewCardHeader`: `mark?: ReactNode`; plus the props of `<div>`
   - `mark`: What kind of thing it is, at a glance: an `Avatar`, of the person or around an icon and named after the kind.
 - `PreviewCardTitle`: plus the props of `<div>` and `render`
-- `PreviewCardDetail`: `items: readonly ReactNode[]`; plus the props of `<span>`
+- `PreviewCardMeta`: `items: readonly ReactNode[]`, `uniform?: boolean`; plus the props of `<span>`
+  - `uniform`: None leads: all in one weight, as in the quiet line below a title.
 - `PreviewCardText`: plus the props of `<div>` and `render`
 
 ## Types
@@ -34,7 +35,7 @@ Files: `preview-card.tsx`, `preview-card.css`. Comes with: `facts`, `floating-pl
     Notes on the new prices
   </PreviewCardTrigger>
   <PreviewCardContent>
-    <PreviewCardHead
+    <PreviewCardHeader
       mark={
         <Avatar name="Document">
           <Icon icon={FileText} size={20} />
@@ -42,12 +43,12 @@ Files: `preview-card.tsx`, `preview-card.css`. Comes with: `facts`, `floating-pl
       }
     >
       <PreviewCardTitle>Notes on the new prices</PreviewCardTitle>
-      <PreviewCardDetail items={["Updated 19 Dec", "4 pages"]} />
-    </PreviewCardHead>
+      <PreviewCardMeta items={["Updated 19 Dec", "4 pages"]} />
+    </PreviewCardHeader>
     <PreviewCardText>
       Compares three options for the yearly discount.
     </PreviewCardText>
-    <FactList
+    <DescriptionList
       items={[
         ["Author", "Maya Reed"],
         ["Comments", "2 open"],

@@ -131,7 +131,7 @@ function reviewCss(css: string, report: Report): void {
       )
         report(
           at,
-          "colour",
+          "color",
           text,
           "a token of tokens.css: var(--color-…), var(--shadow-…)",
         );
@@ -141,18 +141,13 @@ function reviewCss(css: string, report: Report): void {
         !wholePage.test(selector) &&
         colourValue.test(value)
       )
-        report(
-          at,
-          "colour",
-          text,
-          "a token, which has a light and a dark side",
-        );
+        report(at, "color", text, "a token, which has a light and a dark side");
       if (property === "color" && ofGround.test(value))
         report(
           at,
           "dark",
           text,
-          "var(--color-on-solid): the colour of a ground turns dark with the page",
+          "var(--color-on-solid): the color of a ground turns dark with the page",
         );
       if (
         /^(?:color|fill|stroke)$/.test(property) &&
@@ -247,7 +242,7 @@ const utility = (body: string) =>
   new RegExp(`(?<=^|[\\s"'\`:!])(?:${body})(?=$|[\\s"'\`!])`, "g");
 const utilities: readonly (readonly [string, RegExp, string])[] = [
   [
-    "colour",
+    "color",
     utility(
       `(?:bg|text|border|ring|fill|stroke|from|via|to|outline|shadow)-(?:(?:${palette})-\\d{2,3}(?:/\\d+)?|(?:white|black)(?:/\\d+)?|\\[(?:#|rgb|hsl|oklch)[^\\]]*\\])`,
     ),
@@ -258,7 +253,7 @@ const utilities: readonly (readonly [string, RegExp, string])[] = [
     utility(
       "text-\\[(?:color:)?var\\(--color-(?:surface|desk|subtle|sunken)\\)\\]",
     ),
-    "text-[var(--color-on-solid)]: the colour of a ground turns dark with the page",
+    "text-[var(--color-on-solid)]: the color of a ground turns dark with the page",
   ],
   [
     "radius",
@@ -278,7 +273,8 @@ const utilities: readonly (readonly [string, RegExp, string])[] = [
 const styleColour =
   /\b(?:color|background(?:Color|Image)?|border(?:Top|Right|Bottom|Left)?(?:Color)?|boxShadow|outline(?:Color)?|fill|stroke)\s*:\s*(["'`])([^"'`\n]*)\1/g;
 
-const separatorAdvice = "Facts or Tallies, a badge, a column or space";
+const separatorAdvice =
+  "InlineMeta or InlineCounts, a badge, a column or space";
 
 function reviewCode(code: string, report: Report): void {
   for (const match of code.matchAll(styleColour))
@@ -288,7 +284,7 @@ function reviewCode(code: string, report: Report): void {
         match[2] ?? "",
       )
     )
-      report(match.index, "colour", match[0], "a token: var(--color-…)");
+      report(match.index, "color", match[0], "a token: var(--color-…)");
   for (const match of code.matchAll(
     /\bborderRadius\s*:\s*(?:["'`]\d[^"'`]*["'`]|(?:[2-9]|\d{2,})\b)/g,
   ))

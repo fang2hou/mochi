@@ -62,12 +62,16 @@ const closedHost: Host = { container: null, track: ignore };
 
 // Around a tree that only shows how something looks, such as a small picture of a page: no overlay inside opens,
 // whatever its `open` says, so nothing leaves the picture, takes the focus or holds the scrolling.
-export function NothingOpens({ children }: { readonly children: ReactNode }) {
+export function DisableOverlays({
+  children,
+}: {
+  readonly children: ReactNode;
+}) {
   return <HostContext value={closedHost}>{children}</HostContext>;
 }
 
 // For the root of what covers the page: it holds the scrolling as soon as it is open, even without a popup.
-export function useKeptClosed(): { readonly open?: false } {
+export function useOverlaysDisabled(): { readonly open?: false } {
   return use(HostContext).container === null ? { open: false } : {};
 }
 

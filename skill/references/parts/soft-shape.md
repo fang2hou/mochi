@@ -1,6 +1,6 @@
 # soft-shape
 
-Closed curves without a corner, as the `d` of a path: the outline of the mochi and what lies at one distance around it, and ovals whose halves move on their own.
+Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/soft-shape

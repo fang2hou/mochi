@@ -1,8 +1,8 @@
 # badge
 
-The state of a thing in one word, filled.
+Single-word filled status indicator.
 
-Not for: a property, a topic or a person (`chip`), anything to press (`button`).
+Not for: attributes, tags, or people (`chip`), or actions (`button`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/badge

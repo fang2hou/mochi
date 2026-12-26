@@ -2,7 +2,7 @@ import { RotateCw } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import {
   Toast,
   ToastProvider,
@@ -18,7 +18,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "トースト", zh: "轻提示", en: "Toast" },
+  title: { ja: "トースト", zh: "Toast", en: "Toast" },
   group: "overlays",
   order: 9,
 };
@@ -26,30 +26,29 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    promise: "処理を追う",
+    promise: "Promise の状態追跡",
     summarise: "要約を作成",
-    stack: "プロバイダーなし",
+    stack: "Provider なしでの使用",
     stackNote:
-      "ToastStack は単独でも使え、プロバイダーの下ではその並びに加わります。",
-    imperativeNote:
-      "ポインターを重ねているあいだは消えません。右か下へ払うと閉じます。",
-    declarative: "状態に合わせて出す",
+      "ToastStack は単体でも動作し、ToastProvider 配下ではそのスタックに合流します。",
+    imperativeNote: "ホバー中は閉じません。右か下へスワイプすると閉じます。",
+    declarative: "宣言的な表示",
     declarativeNote:
-      "描画しているあいだ表示されます。エラーが続いていることを知らせるときに使います。",
+      "レンダーされている間だけ表示され続けます。継続中のエラー通知に適しています。",
     copied: "リンクをコピーしました",
     oneLine: "一行",
     sharedTitle: "議事録を共有しました",
     sharedText:
       "参加者6名にメールで通知しました。共有範囲は会議の設定からいつでも変更できます。",
-    withTitle: "見出しと説明",
-    several: "続けて出す",
+    withTitle: "タイトルと説明文",
+    several: "複数件のスタック",
     added: (count: number) => `宿題を${count}件追加しました`,
     success: "成功",
     failure: "失敗",
     saved: "変更を保存しました",
     notSaved: "保存できませんでした",
     offline: "通信が切れています。接続を確認してください。",
-    action: "操作つき",
+    action: "アクション付き",
     removed: "議題「来期の採用計画」を削除しました",
     undo: "元に戻す",
     restored: "元に戻しました",
@@ -66,26 +65,26 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    promise: "跟随处理进度",
+    promise: "异步状态追踪",
     summarise: "生成摘要",
-    stack: "不用 Provider",
-    stackNote: "ToastStack 可以单独使用，放在 Provider 里时会并入同一组。",
-    imperativeNote: "悬停时计时暂停，可向右或向下滑走。",
-    declarative: "声明式",
-    declarativeNote: "只要还在渲染就一直显示，适合持续存在的错误。",
+    stack: "脱离 Provider 独立使用",
+    stackNote: "ToastStack 可单独使用，在 Provider 内则并入同一队列。",
+    imperativeNote: "悬停暂停计时，向右或向下滑走关闭。",
+    declarative: "声明式渲染",
+    declarativeNote: "挂载期间持续显示，适合未解除的持久错误。",
     copied: "已复制链接",
-    oneLine: "一行",
+    oneLine: "单行提示",
     sharedTitle: "已分享会议纪要",
     sharedText: "已用邮件通知 6 位参会人。分享范围可随时在会议设置里更改。",
     withTitle: "标题与说明",
-    several: "连续多条",
+    several: "连续触发多条",
     added: (count: number) => `已添加 ${count} 条待办`,
     success: "成功",
     failure: "失败",
     saved: "更改已保存",
     notSaved: "未能保存",
     offline: "网络已断开，请检查连接。",
-    action: "操作",
+    action: "带操作按钮",
     removed: "已删除议题“下一季度招聘计划”",
     undo: "撤销",
     restored: "已恢复",
@@ -102,43 +101,42 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    promise: "Following a promise",
-    summarise: "Summarise",
+    promise: "Promise",
+    summarise: "Summarize",
     stack: "Without a provider",
     stackNote:
-      "ToastStack works on its own, and under a provider it joins that stack.",
-    imperativeNote:
-      "It waits while the pointer rests on it. Swipe it right or down to dismiss it.",
-    declarative: "Tied to a state",
+      "ToastStack works standalone or joins an enclosing provider’s stack.",
+    imperativeNote: "Pauses on hover; swipe right or down to dismiss.",
+    declarative: "Controlled",
     declarativeNote:
-      "It shows for as long as it is rendered. Use it for an error that persists.",
+      "Stays visible while rendered, useful for persistent errors.",
     copied: "Link copied",
     oneLine: "One line",
-    sharedTitle: "The minutes are shared",
+    sharedTitle: "Minutes shared",
     sharedText:
-      "Six guests were told by email. You can change who has access in the meeting settings.",
-    withTitle: "Title and text",
-    several: "Several in a row",
+      "Six guests were notified by email. Manage access in meeting settings.",
+    withTitle: "With title",
+    several: "Multiple toasts",
     added: (count: number) => `${count} follow-ups added`,
     success: "Success",
-    failure: "Failure",
+    failure: "Error",
     saved: "Changes saved",
     notSaved: "Could not save",
     offline: "You are offline. Check your connection.",
-    action: "With an action",
+    action: "With action",
     removed: "“Hiring next quarter” was deleted",
     undo: "Undo",
     restored: "Restored",
     withUndo: "Delete with undo",
-    writing: "Writing the summary…",
-    written: "The summary is ready",
-    notWritten: "The summary could not be written",
-    clear: "Clear the error",
-    raise: "Cause an error",
+    writing: "Writing summary…",
+    written: "Summary ready",
+    notWritten: "Couldn’t write summary",
+    clear: "Clear error",
+    raise: "Trigger error",
     retry: "Try again",
-    listFailed: "The checklist could not be updated",
+    listFailed: "Couldn’t update the checklist",
     recordingError: "Recording error",
-    micFailed: "Recording could not start. Check the microphone permission.",
+    micFailed: "Couldn’t start recording. Check microphone permissions.",
   },
 });
 
@@ -327,7 +325,7 @@ function WhileTrue() {
   return (
     <ToastProvider>
       <Button tone="secondary" onClick={() => setFailed(!failed)}>
-        <StableText
+        <StableWidthText
           current={failed ? t.clear : t.raise}
           variants={[t.clear, t.raise]}
           align="center"

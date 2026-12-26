@@ -4,8 +4,8 @@ import { DemoRow } from "./demo";
 import { defineTexts, useTexts } from "./language";
 
 const texts = defineTexts({
-  ja: { again: "もう一度見る" },
-  zh: { again: "再看一遍" },
+  ja: { again: "もう一度再生" },
+  zh: { again: "重新播放" },
   en: { again: "Play again" },
 });
 

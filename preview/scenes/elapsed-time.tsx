@@ -8,7 +8,7 @@ import "./elapsed-time.css";
 
 const texts = defineTexts({
   ja: "コーヒーを淹れています",
-  zh: "咖啡正在冲泡",
+  zh: "正在冲泡咖啡",
   en: "Coffee is brewing",
 });
 

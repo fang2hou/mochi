@@ -7,7 +7,7 @@ const texts = defineTexts({
   ja: {
     ask: "請求書を送りますか？",
     yes: "送る",
-    no: "やめる",
+    no: "キャンセル",
     done: "送信しました",
   },
   zh: { ask: "把发票寄出去吗？", yes: "寄出", no: "先不寄", done: "已寄出" },
@@ -20,7 +20,7 @@ export default function ApprovalScene() {
   return (
     <Scene name="approval" beat={beat} ground="gold">
       <Approval
-        withoutWords
+        hideReply
         request={t.ask}
         allowLabel={t.yes}
         refuseLabel={t.no}

@@ -1,8 +1,8 @@
 # spinner
 
-The turning mark for work without a known end, in the text colour and the sizes of the icons: in a button, a badge, a field, an empty state.
+Indeterminate loading indicator matching current text color and icon sizes, for buttons, badges, fields, or empty states.
 
-Not for: content whose shape is known (`skeleton`), work that can be measured (`progress-bar`), a press on a button (`feedback` brings it).
+Not for: known content layouts (`skeleton`), measurable progress (`progress`), or button actions (`feedback` includes one).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/spinner

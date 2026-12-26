@@ -1,4 +1,4 @@
-import type { Source } from "../../registry/ui/source";
+import type { Source } from "../../registry/ui/citation";
 import { defineTexts } from "./language";
 
 export type Status = "waiting" | "approved" | "returned";
@@ -29,7 +29,7 @@ export interface WorkStep {
 
 export const wallTexts = defineTexts({
   ja: {
-    basics: "基本の部品",
+    basics: "基本コンポーネント",
     save: "保存",
     saving: "保存中",
     saved: "保存しました",
@@ -80,7 +80,7 @@ export const wallTexts = defineTexts({
     reply:
       "次の文面でいかがでしょうか。「保守契約につきまして、次回の更新は行わず、契約期間の満了をもって終了いたします。」送付先は契約書の最終ページに記載されています。",
     unknown:
-      "これは画面の見本なので、用意した質問にしかお答えできません。入力した内容は、どこにも送信されていません。",
+      "これは UI デモのため、あらかじめ用意した質問にのみ回答します。入力内容はどこにも送信されません。",
     attach: "ファイルを添付",
     scope: "検索範囲",
     scopes: ["契約書", "社内規程", "議事録"] as readonly string[],
@@ -132,7 +132,7 @@ export const wallTexts = defineTexts({
     instructions: "指示",
     instructionsValue:
       "問い合わせの内容を読み、過去の見積と単価表をもとに見積書を作成してください。有効期限は30日とします。送信する前に、必ず担当者の確認を取ってください。",
-    toolbox: "使えるツール",
+    toolbox: "利用可能なツール",
     toolNames: [
       "社内文書の検索",
       "見積書の作成",
@@ -210,9 +210,9 @@ export const wallTexts = defineTexts({
     skill: "エージェント用のスキル",
     request: "mochi で設定画面を作って",
     done: [
-      "スイッチなど3つの部品を追加しました",
-      "角の丸みをほかの画面に揃えました",
-      "デザインのルールも確認済みです",
+      "スイッチなど3つのコンポーネントを追加しました",
+      "角丸をほかの画面と統一しました",
+      "デザインルールのチェックを通過しました",
     ] as readonly string[],
   },
   zh: {
@@ -227,7 +227,7 @@ export const wallTexts = defineTexts({
     removeIt: "删除",
     mail: "邮箱地址",
     message: "咨询内容",
-    messageHint: "请填写您想咨询的内容",
+    messageHint: "请填写咨询内容",
     team: "部门",
     teams: ["销售部", "财务部", "行政部", "研发部"],
     show: "显示字段",
@@ -236,7 +236,7 @@ export const wallTexts = defineTexts({
     periods: ["日", "周", "月"],
     badges: ["已完成", "处理中", "未开始"],
     checkBox: "复选框",
-    radios: "单选按钮",
+    radios: "单选框",
     switch: "开关",
 
     chat: "公司文档问答",
@@ -262,7 +262,7 @@ export const wallTexts = defineTexts({
     reply:
       "可以这样写：“贵我双方签订的维保合同到期后，我方不再续签，特此通知。”收件地址见合同最后一页。",
     unknown:
-      "这是界面演示，只能回答事先准备好的问题。你输入的内容没有发送到任何地方。",
+      "当前为界面演示，仅支持回答预设问题，输入内容不会发送到任何服务器。",
     attach: "添加文件",
     scope: "搜索范围",
     scopes: ["合同", "规章制度", "会议纪要"],
@@ -365,7 +365,7 @@ export const wallTexts = defineTexts({
     yes: "参加",
     maybe: "待定",
     no: "不参加",
-    you: "自己",
+    you: "我",
     people: [
       { name: "林晓雯", team: "设计部" },
       { name: "陈宇", team: "研发部" },
@@ -377,23 +377,23 @@ export const wallTexts = defineTexts({
       { name: "何嘉树", team: "策划部" },
     ],
 
-    skill: "给智能体的 Skill",
+    skill: "智能体 Skill",
     request: "用 mochi 做一个设置页面",
     done: [
       "已添加开关等 3 个组件",
-      "圆角已和其他页面统一",
-      "已按设计规则检查，没有问题",
+      "圆角已与其他页面统一",
+      "已通过设计规范检查",
     ],
   },
   en: {
-    basics: "The basics",
+    basics: "Basics",
     save: "Save",
     saving: "Saving",
     saved: "Saved",
     cancel: "Cancel",
     remove: "Delete",
-    removeTitle: "Delete what you have entered?",
-    removeText: "This cannot be undone.",
+    removeTitle: "Delete this entry?",
+    removeText: "This action cannot be undone.",
     removeIt: "Delete",
     mail: "Email address",
     message: "Message",
@@ -405,11 +405,11 @@ export const wallTexts = defineTexts({
     period: "Period",
     periods: ["Day", "Week", "Month"],
     badges: ["Done", "Active", "To do"],
-    checkBox: "Check box",
+    checkBox: "Checkbox",
     radios: "Radio buttons",
     switch: "Switch",
 
-    chat: "Ask the company documents",
+    chat: "Ask company docs",
     example: "Demo",
     question: "How early must we cancel the maintenance contract?",
     answers: [
@@ -418,7 +418,7 @@ export const wallTexts = defineTexts({
         source: 1,
       },
       {
-        text: "After that it renews for another year on the same terms.",
+        text: "After that, it renews automatically for another year on the same terms.",
         source: 2,
       },
     ],
@@ -433,45 +433,45 @@ export const wallTexts = defineTexts({
         title: "Contract handbook",
         place: "Page 12",
         excerpt:
-          "Without notice in time, the contract renews for one year on the same terms.",
+          "Without timely notice, the contract renews for one year on the same terms.",
       },
     ],
-    draft: "Please draft the notice as well.",
+    draft: "Please draft the cancellation notice as well.",
     reply:
-      "How about this: “We will not be renewing the maintenance contract and will let it end on its expiry date.” The address for notices is on the last page of the contract.",
+      "Here’s a draft: “Please note that we will not be renewing our maintenance contract, which will expire at the end of the current term.” The notice address is on the last page of the contract.",
     unknown:
-      "This is a sample, so I can only answer the question it was made for. What you typed hasn’t been sent anywhere.",
-    attach: "Attach a file",
+      "This is an interactive demo with prewritten responses. Nothing you type is sent anywhere.",
+    attach: "Attach file",
     scope: "Search in",
-    scopes: ["Contracts", "Policies", "Minutes"],
+    scopes: ["Contracts", "Policies", "Meeting notes"],
 
-    run: "Prepare a quote",
+    run: "Generate a quote",
     steps: [
-      { plan: "Read the enquiry", result: "200 units, due by month end" },
+      { plan: "Read the inquiry", result: "200 units, due by month-end" },
       {
-        plan: "Look for similar quotes",
-        result: "Found three similar quotes",
+        plan: "Find similar past quotes",
+        result: "Found 3 matching quotes",
         detail: "All for the same part, between 150 and 300 units.",
       },
       {
-        plan: "Check the current price",
-        result: "Used the new price",
-        detail: "Since October it has been $9.80 a unit.",
+        plan: "Verify current unit price",
+        result: "Applied updated October pricing",
+        detail: "Updated to $9.80 per unit in October.",
       },
-      { plan: "Write the quote", result: "The quote is written" },
-      { plan: "Check the figures", result: "The figures add up" },
+      { plan: "Draft the quote", result: "Generated quote PDF" },
+      { plan: "Verify totals", result: "Totals verified" },
     ],
     quote: "Quote.pdf",
-    writingQuote: "Writing",
+    writingQuote: "Generating",
     runAgain: "Run again",
 
     approval: "Quote assistant",
     approvalState: {
       open: "Needs approval",
       allowed: "Sent",
-      refused: "Not sent",
+      refused: "Canceled",
     },
-    ask: "May I email this quote to the customer?",
+    ask: "Send this quote to the customer by email?",
     mailFacts: [
       ["To", "Nora Whitfield"],
       ["Subject", "Your quote"],
@@ -480,16 +480,16 @@ export const wallTexts = defineTexts({
     ],
     allow: "Allow",
     refuse: "Don’t send",
-    allowed: "The email has been sent",
-    refused: "The email was not sent",
+    allowed: "Email sent",
+    refused: "Email not sent",
 
     create: "New agent",
     agentName: "Name",
     agentNameValue: "Quote assistant",
     instructions: "Instructions",
     instructionsValue:
-      "Read each enquiry and prepare a quote from past quotes and the price list, valid for 30 days. Always ask the account owner before you send anything.",
-    toolbox: "Tools it can use",
+      "Read incoming inquiries and draft a quote from past quotes and the current price list, valid for 30 days. Always ask the account owner for approval before sending.",
+    toolbox: "Available tools",
     toolNames: [
       "Search documents",
       "Create quotes",
@@ -503,7 +503,7 @@ export const wallTexts = defineTexts({
     claims: "Expense claims",
     claimList: [
       { title: "Train tickets", person: "Owen Clarke", amount: 312 },
-      { title: "Trade fair stand", person: "Ruth Okoye", amount: 1840 },
+      { title: "Trade show booth", person: "Ruth Okoye", amount: 1840 },
       { title: "Training course", person: "Ines Duarte", amount: 450 },
       { title: "Client dinner", person: "Sam Weber", amount: 186 },
     ],
@@ -519,16 +519,16 @@ export const wallTexts = defineTexts({
     approving: "Approving",
     approved: "Approved",
 
-    enquiries: "Enquiries",
-    enquiriesOf: (count: string) => `${count} enquiries`,
+    enquiries: "Inquiries",
+    enquiriesOf: (count: string) => `${count} inquiries`,
     unit: "this month",
     change: "Up 12%",
     byMonth: "By month",
     byTeam: "By team",
-    enquiryTeams: ["Sales", "Support", "Finance", "Office"],
+    enquiryTeams: ["Sales", "Support", "Finance", "Operations"],
     view: "Group by",
-    byAgent: "Answered by agents",
-    byPerson: "By people",
+    byAgent: "Handled by agents",
+    byPerson: "By staff",
 
     members: "Members",
     invite: "Invite",
@@ -536,19 +536,19 @@ export const wallTexts = defineTexts({
     invited: "Invitation sent",
     inviteMail: "Email address to invite",
     pending: "Invited",
-    roleOf: (name: string) => `Role of ${name}`,
+    roleOf: (name: string) => `Role for ${name}`,
     roles: { admin: "Admin", editor: "Editor", viewer: "Viewer" },
 
     settings: "Notifications",
-    finished: "Tell me when an agent finishes",
-    asked: "Tell me when approval is needed",
-    digest: "Send me a weekly summary",
-    sound: "Play a sound",
+    finished: "Notify me when an agent finishes",
+    asked: "Notify me when approval is needed",
+    digest: "Send a weekly email summary",
+    sound: "Play notification sound",
     volume: "Volume",
 
     event: "Year-end mochi pounding",
     going: (count: number) => `${count} going`,
-    answer: "Your answer",
+    answer: "RSVP",
     yes: "Going",
     maybe: "Maybe",
     no: "Can’t go",
@@ -558,18 +558,18 @@ export const wallTexts = defineTexts({
       { name: "Owen Clarke", team: "Engineering" },
       { name: "Ines Duarte", team: "Product" },
       { name: "Theo Lang", team: "Design" },
-      { name: "Ruth Okoye", team: "Press" },
+      { name: "Ruth Okoye", team: "Communications" },
       { name: "Sam Weber", team: "Engineering" },
       { name: "Clara Novak", team: "Design" },
       { name: "Joel Hart", team: "Product" },
     ],
 
-    skill: "A skill for your agent",
+    skill: "Agent skill",
     request: "Build a settings page with mochi",
     done: [
-      "Added a switch and two more parts",
-      "Matched the corners to your other pages",
-      "Checked it against the design rules",
+      "Added Switch and two related components",
+      "Matched corner radii across the layout",
+      "Verified against the design rules",
     ],
   },
 });

@@ -12,7 +12,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ボタンのペア", zh: "按钮对", en: "Button pair" },
+  title: { ja: "ボタンペア", zh: "双按钮组", en: "Button pair" },
   group: "layout",
   order: 4,
 };
@@ -20,45 +20,45 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    arrow: "片方を矢印にする",
-    stacked: "上下に並ぶ",
-    basicNote: "幅が足りれば、二つとも文字で並びます。",
+    arrow: "狭い幅でのアイコン化",
+    stacked: "縦積みへの切り替え",
+    basicNote: "幅が足りれば、2つともラベルを表示します。",
     arrowNote:
-      "狭い幅では片方が矢印になり、重ねるかフォーカスすると文字と入れ替わります。",
+      "幅が狭いと片方が矢印になり、ホバーかフォーカスでラベルに戻ります。",
     back: "一覧へ戻る",
     start: "会議を開始",
-    scene: "カードの中で",
+    scene: "カード幅に応じた変化",
     prepare: "会議の準備",
     prepareText: "確認リストに8件あります。開始してからも追加できます。",
     width: "幅を切り替える",
   },
   zh: {
     basic: "基本用法",
-    arrow: "一个收成箭头",
-    stacked: "上下排列",
+    arrow: "收起为箭头图标",
+    stacked: "垂直堆叠",
     basicNote: "宽度够时，两个按钮都显示文字。",
-    arrowNote: "较窄时一个收成箭头，悬停或聚焦时箭头与文字互换。",
+    arrowNote: "空间不足时次要按钮收为箭头，悬停或聚焦时展开文字。",
     back: "返回列表",
     start: "开始会议",
-    scene: "在卡片里",
+    scene: "卡片内自适应",
     prepare: "会议准备",
     prepareText: "确认清单里有 8 项，开始后也能继续添加。",
     width: "切换宽度",
   },
   en: {
     basic: "Basic",
-    arrow: "One as an arrow",
-    stacked: "One above the other",
-    basicNote: "With room enough, both show their text.",
+    arrow: "Collapsed to arrow",
+    stacked: "Stacked",
+    basicNote: "Shows both button labels when space allows.",
     arrowNote:
-      "In less room one is an arrow, and hover or focus swaps the arrow and the text.",
-    back: "Back to the list",
+      "Collapses one button to an arrow when space is tight; hover or focus swaps the label.",
+    back: "Back to list",
     start: "Start meeting",
     scene: "In a card",
-    prepare: "Getting ready",
+    prepare: "Preparing",
     prepareText:
-      "There are eight things on the checklist. You can add more once it has begun.",
-    width: "Change the width",
+      "Eight items are on the checklist. You can add more once started.",
+    width: "Change width",
   },
 });
 

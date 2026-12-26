@@ -1,6 +1,6 @@
 # plate-motion
 
-The springs of a ground that slides along a row and can be sent elsewhere at any moment.
+Springs for a background sliding along a row that can redirect at any time.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/plate-motion

@@ -17,7 +17,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "折りたたみ", zh: "折叠", en: "Collapsible" },
+  title: { ja: "コラプシブル", zh: "折叠面板", en: "Collapsible" },
   group: "layout",
   order: 5,
 };
@@ -25,13 +25,13 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     groups: "基本",
-    counted: "件数を添える",
+    counted: "件数付き",
     disabled: "無効",
     scene: "確認リスト",
-    groupsNote: "矢印が回り、中身が広がりながら現れます。",
-    own: "自分のボタンで開く",
+    groupsNote: "矢印が回転し、パネルの高さが滑らかに変わります。",
+    own: "カスタムトリガーと枠線",
     ownNote:
-      "どのボタンでも開くきっかけにできます。framed を付けた箱は、開閉中も角の形が変わりません。",
+      "どのボタンもトリガーにできます。framed のパネルは、開閉中も角丸が変わりません。",
     list: "確認リスト",
     contract: "契約について",
     c1: "開始日の確認",
@@ -49,12 +49,12 @@ const texts = defineTexts({
   },
   zh: {
     groups: "基本用法",
-    counted: "附带数量",
+    counted: "带数量",
     disabled: "禁用",
     scene: "确认清单",
     groupsNote: "箭头转动，内容展开并淡入。",
-    own: "自己的按钮",
-    ownNote: "可以换成任意按钮。加上 framed 的方框在展开和收起时圆角始终不变。",
+    own: "自定义触发按钮",
+    ownNote: "可渲染为任意触发按钮；传入 framed 时展开过程圆角不变。",
     list: "确认清单",
     contract: "关于合同",
     c1: "确认开始日期",
@@ -66,25 +66,25 @@ const texts = defineTexts({
     other: "其他",
     nothing: "没有内容",
     count: (count: number) => `${count} 项`,
-    history: "更改历史",
+    history: "修改记录",
     historyText:
       "12 月 17 日，林晓雯更改了开始日期。12 月 15 日，陈宇添加了付款条件。",
   },
   en: {
     groups: "Basic",
-    counted: "With a count",
+    counted: "With count",
     disabled: "Disabled",
-    scene: "A checklist",
-    groupsNote: "The arrow turns, and the content opens and fades in.",
-    own: "Opened by your own button",
+    scene: "Checklist",
+    groupsNote: "Rotates the arrow as the panel expands and fades in.",
+    own: "Custom trigger",
     ownNote:
-      "Any button can open it. A framed box keeps its corners while it opens and closes.",
+      "Any button can be the trigger, and framed panels keep their corners as they expand.",
     list: "Checklist",
-    contract: "The contract",
+    contract: "Contract",
     c1: "Confirm the start date",
-    c2: "Terms of payment",
-    c3: "What happens on cancellation",
-    running: "Day to day",
+    c2: "Payment terms",
+    c3: "Cancellation terms",
+    running: "Day-to-day",
     r1: "Who to contact",
     r2: "How to report an outage",
     other: "Other",
@@ -92,7 +92,7 @@ const texts = defineTexts({
     count: (count: number) => String(count),
     history: "History",
     historyText:
-      "Maya changed the start date on 17 December. Owen added the terms of payment on 15 December.",
+      "Maya changed the start date on Dec 17. Owen added the payment terms on Dec 15.",
   },
 });
 

@@ -1,6 +1,6 @@
 import { Copy } from "lucide-react";
-import { ChangingText } from "../../registry/ui/changing-text";
-import { Exchange } from "../../registry/ui/exchange";
+import { TextMorph } from "../../registry/ui/text-morph";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
@@ -44,15 +44,15 @@ interface CopyCommandProps {
 
 function CommandText({ command }: CopyCommandProps) {
   return (
-    <Exchange value={formOf(command)} className="pv-command__body">
+    <ContentTransition value={formOf(command)} className="pv-command__body">
       <ScrollArea horizontal className="pv-command__scroll">
-        <ChangingText
+        <TextMorph
           render={<code />}
           className="pv-command__text"
           text={command}
         />
       </ScrollArea>
-    </Exchange>
+    </ContentTransition>
   );
 }
 

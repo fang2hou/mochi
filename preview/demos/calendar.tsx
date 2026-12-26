@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Calendar } from "../../registry/ui/calendar";
 import { dayOf, isoOf, parseIso, today } from "../../registry/ui/calendar-days";
 import { DatePicker } from "../../registry/ui/date-picker";
-import { DayLabel } from "../../registry/ui/day-label";
+import { DateLabel } from "../../registry/ui/date-label";
 import { Field, FieldLabel } from "../../registry/ui/field";
 import {
   Select,
@@ -20,7 +20,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "カレンダー", zh: "月历", en: "Calendar" },
+  title: { ja: "カレンダー", zh: "日历", en: "Calendar" },
   group: "time",
   order: 3,
 };
@@ -29,13 +29,13 @@ const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote:
-      "月と曜日の名前、週の始まり、休日の色はページの言語に従い、矢印キーで隣の月へ進めます。",
-    range: "選べる範囲",
-    rangeNote: "今日から二週間のあいだだけ選べます。",
-    noClear: "クリアを出さない",
-    locales: "ほかの言語と地域",
-    localesNote: "ページと違う言語で見せるときだけ指定します。",
-    locale: "言語と地域",
+      "月名、曜日名、週の開始曜日、休日の配色はページのロケールに従い、矢印キーで前後の月へ移動できます。",
+    range: "選択範囲の制限",
+    rangeNote: "min と max で、今日から2週間以内に制限しています。",
+    noClear: "クリアボタンの非表示",
+    locales: "ロケールの指定",
+    localesNote: "ページと違うロケールで表示するときだけ locale を指定します。",
+    locale: "ロケール",
     date: "日付",
   },
   zh: {
@@ -44,8 +44,8 @@ const texts = defineTexts({
       "月份与星期的名称、每周第一天、休息日颜色随页面语言而定，方向键可以跨月。",
     range: "限定范围",
     rangeNote: "只能选今天起两周内的日期。",
-    noClear: "不提供清除",
-    locales: "其他语言与地区",
+    noClear: "隐藏清除按钮",
+    locales: "指定语言与地区",
     localesNote: "只有要显示与页面不同的语言时才需要指定。",
     locale: "语言与地区",
     date: "日期",
@@ -53,12 +53,13 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     basicNote:
-      "Month and weekday names, the first day of the week and the days off follow the page, and the arrow keys cross into the next month.",
-    range: "Within a range",
-    rangeNote: "Only the two weeks from today can be chosen.",
-    noClear: "Without clearing",
-    locales: "Other languages and regions",
-    localesNote: "Only needed to show a language other than that of the page.",
+      "Month and weekday names, first day of the week, and weekends follow the page locale, and arrow keys move across months.",
+    range: "Min and max dates",
+    rangeNote: "Restricts selection to the next two weeks from today.",
+    noClear: "Non-clearable",
+    locales: "Custom locale",
+    localesNote:
+      "Only needed when displaying a locale different from the page.",
     locale: "Language and region",
     date: "Date",
   },
@@ -156,7 +157,7 @@ function OtherLocales() {
             value={date}
             onChange={setDate}
           />
-          <DayLabel
+          <DateLabel
             locale={locale}
             at={new Date(day.year, day.month, day.day).getTime()}
             year

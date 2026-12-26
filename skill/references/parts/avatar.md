@@ -1,6 +1,6 @@
 # avatar
 
-A person, as a picture, a short name or initials; several in an `AvatarGroup`.
+A person’s photo, short name, or initials; group with `AvatarGroup`.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/avatar

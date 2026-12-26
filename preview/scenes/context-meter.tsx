@@ -1,4 +1,4 @@
-import { ChangingText } from "../../registry/ui/changing-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { ContextMeter } from "../../registry/ui/context-meter";
 import { Scene, useBeats } from "../src/scene";
 import "./context-meter.css";
@@ -10,7 +10,7 @@ export default function ContextMeterScene() {
     <Scene name="context-meter" beat={beat} ground="sunken">
       <div className="pv-room-left">
         <ContextMeter used={share} limit={100} />
-        <ChangingText className="ui-tabular" text={`${share}%`} />
+        <TextMorph className="ui-tabular" text={`${share}%`} />
       </div>
     </Scene>
   );

@@ -4,7 +4,7 @@ import { Button } from "../../registry/ui/button";
 import { Icon, StopGlyph } from "../../registry/ui/icon";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
 import { Spinner } from "../../registry/ui/spinner";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Surface } from "../../registry/ui/surface";
 import {
   type DemoMeta,
@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "光る文字", zh: "流光文字", en: "Shimmer text" },
+  title: { ja: "シマーテキスト", zh: "流光文本", en: "Shimmer text" },
   group: "motion",
   order: 4,
 };
@@ -24,90 +24,91 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "文字の上を、白い光がゆっくり通り過ぎます。",
-    grounds: "どの面の上でも",
+    basicNote: "テキストの上を白いハイライトが流れます。",
+    grounds: "各サーフェス上での見え方",
     groundsNote:
-      "濃い文字は光の中で明るくなり、淡い文字は少し落ち着いた色から白く輝きます。",
-    quiet: "淡い文字",
-    dark: "濃い地の上",
+      "暗い文字はハイライトで明るくなり、明るい文字は少し抑えた色から白くなります。",
+    quiet: "控えめな文字色",
+    dark: "濃い背景色の上",
     thinking: "考えています",
     reading: "資料を読んでいます",
     writing: "返信を書いています",
     checking: "数字を確認しています",
-    lines: "数行にわたる文",
-    linesNote: "一つの光が、すべての行を一緒に通ります。",
+    lines: "複数行のテキスト",
+    linesNote: "1つのハイライトがすべての行を同時に通過します。",
     paragraph:
       "先週の会議の議事録と、営業部から届いた三つの見積書を読み比べています。金額の違いが大きい項目を先にまとめ、残りは一覧にします。",
     large: "大きな見出し",
     heading: "来期の予算案を準備しています",
-    slow: "速さを変える",
-    wide: "光の幅を変える",
-    colour: "光の色を変える",
-    cssNote: "CSS の変数は、文字そのものか、それを囲む要素に指定します。",
-    end: "光の消えかた",
+    slow: "デュレーションの変更",
+    wide: "ハイライト幅の変更",
+    colour: "ハイライト色の変更",
+    cssNote: "CSS 変数は要素自身または親要素に指定します。",
+    end: "完了時のフェードアウト",
     endNote:
-      "作業が終わると光はその場で薄れ、動きを減らす設定でははじめから動きません。",
+      "処理が終わるとその場でフェードアウトします。視覚効果を減らす設定では動きません。",
     comparing: "見積書を比べています",
     compared: "見積書を比べました",
-    start: "もう一度",
-    stop: "止める",
+    start: "もう一度再生",
+    stop: "停止",
   },
   zh: {
     basic: "基本用法",
-    basicNote: "一道白光缓缓掠过文字。",
-    grounds: "在任何底色上",
-    groundsNote: "深色的字在光中变亮，浅色的字平时稍暗，光到之处变为纯白。",
-    quiet: "浅色文字",
-    dark: "深色底色上",
+    basicNote: "文字表面循环掠过流光，表示正在处理。",
+    grounds: "适配不同背景",
+    groundsNote:
+      "深色文字在流光经过时提亮；浅色文字平时略暗，流光经过处变为纯白。",
+    quiet: "弱化文字",
+    dark: "深色背景",
     thinking: "正在思考",
     reading: "正在阅读资料",
     writing: "正在撰写回复",
     checking: "正在核对数字",
     lines: "多行文字",
-    linesNote: "同一道光一起经过每一行。",
+    linesNote: "多行同步扫过同一道流光。",
     paragraph:
       "正在对照上周的会议纪要和销售部发来的三份报价单。先整理出金额相差较大的项目，其余的列成清单，方便之后逐项确认。",
     large: "大标题",
     heading: "正在准备下一季度的预算方案",
     slow: "调整速度",
-    wide: "调整光的宽度",
-    colour: "调整光的颜色",
-    cssNote: "CSS 变量写在文字本身或外层元素上即可。",
-    end: "光如何结束",
-    endNote: "工作完成后光在原处淡去，系统设为减少动态效果时文字始终静止。",
+    wide: "调整流光宽度",
+    colour: "调整流光颜色",
+    cssNote: "在元素自身或外层容器上设置 CSS 变量即可。",
+    end: "结束过渡",
+    endNote: "完成后流光在原位淡出；系统开启“减弱动态效果”时文字保持静止。",
     comparing: "正在比较报价单",
     compared: "报价单已比较完",
-    start: "再来一次",
+    start: "重新播放",
     stop: "停止",
   },
   en: {
     basic: "Basic",
-    basicNote: "White light passes slowly over the words.",
-    grounds: "On every ground",
+    basicNote: "A white shimmer sweeps across the text.",
+    grounds: "Surfaces",
     groundsNote:
-      "Dark letters brighten in the light; light ones rest a little dimmer and turn fully white.",
-    quiet: "Quiet words",
-    dark: "On a dark ground",
+      "Dark text brightens in the highlight; light text rests slightly dimmed and peaks at white.",
+    quiet: "Muted text",
+    dark: "Dark background",
     thinking: "Thinking",
     reading: "Reading the files",
     writing: "Writing the reply",
-    checking: "Checking the figures",
-    lines: "Several lines",
-    linesNote: "One light passes over all the lines together.",
+    checking: "Checking the numbers",
+    lines: "Multiline",
+    linesNote: "A single shimmer sweeps across all lines together.",
     paragraph:
       "Comparing the minutes of last week’s meeting with the three quotes from the sales team. The items that differ most come first; the rest will follow as a list.",
-    large: "A large heading",
+    large: "Large heading",
     heading: "Preparing next quarter’s budget",
-    slow: "Another speed",
-    wide: "A wider light",
-    colour: "Another colour",
-    cssNote: "Set the CSS variable on the words or on anything around them.",
-    end: "How the light ends",
+    slow: "Custom speed",
+    wide: "Wider shimmer",
+    colour: "Custom color",
+    cssNote: "Set the CSS variable on the component or a container.",
+    end: "Completion",
     endNote:
-      "Once the work is done the light fades where it is; with reduced motion it never moves.",
+      "When work finishes, the shimmer fades out in place; with reduced motion, it stays static.",
     comparing: "Comparing the quotes",
     compared: "Compared the quotes",
-    start: "Again",
+    start: "Play again",
     stop: "Stop",
   },
 });
@@ -293,7 +294,7 @@ function Ending() {
         }
         onClick={() => setWorking(!working)}
       >
-        <StableText
+        <StableWidthText
           current={working ? t.stop : t.start}
           variants={[t.stop, t.start]}
           align="center"

@@ -1,8 +1,8 @@
 # card
 
-One subject on the page with a title, content and actions.
+A page section with a title, content, and actions.
 
-Not for: a card inside a card (`surface` or space), each row of a list (`list`).
+Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/card
@@ -28,7 +28,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "./card";
 <Card style={{ width: 360 }}>
   <CardHeader>
     <CardTitle>Minutes</CardTitle>
-    <CardDescription>Updated 17 December</CardDescription>
+    <CardDescription>Updated Dec 17</CardDescription>
   </CardHeader>
   Three decisions and five follow-ups. Everyone who attended can edit.
 </Card>;

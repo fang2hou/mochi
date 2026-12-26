@@ -1,6 +1,6 @@
 # accordion
 
-Several parts of a kind, each under its heading. Any number stays open; `multiple={false}` keeps one. In a parent that shrinks to its content set a `width`.
+Stacked collapsible sections with headings. Multiple can expand by default, or one at a time with `multiple={false}`. Set `width` in shrink-to-fit parents.
 
 Not for: content most people need; show it.
 
@@ -40,7 +40,7 @@ import {
   <AccordionItem value="payment">
     <AccordionTrigger>Can I change how I pay</AccordionTrigger>
     <AccordionPanel>
-      At any time. The new method applies from the next bill.
+      Anytime. The new method applies starting with your next bill.
     </AccordionPanel>
   </AccordionItem>
   <AccordionItem value="leave">

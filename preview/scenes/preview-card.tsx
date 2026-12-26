@@ -1,8 +1,8 @@
 import { Avatar } from "../../registry/ui/avatar";
-import { FactList } from "../../registry/ui/facts";
+import { DescriptionList } from "../../registry/ui/metadata";
 import {
-  PreviewCardDetail,
-  PreviewCardHead,
+  PreviewCardMeta,
+  PreviewCardHeader,
   PreviewCardTitle,
 } from "../../registry/ui/preview-card";
 import { defineTexts, useTexts } from "../src/language";
@@ -42,7 +42,7 @@ export default function PreviewCardScene() {
   return (
     <Scene name="preview-card" beat={beat}>
       <div className="ui-preview-card ui-pop" data-side="top" data-open={open}>
-        <PreviewCardHead
+        <PreviewCardHeader
           mark={
             <Avatar tone="accent" size="large">
               {t.short}
@@ -50,9 +50,9 @@ export default function PreviewCardScene() {
           }
         >
           <PreviewCardTitle>{t.name}</PreviewCardTitle>
-          <PreviewCardDetail items={t.place} />
-        </PreviewCardHead>
-        <FactList items={[[label, number]]} />
+          <PreviewCardMeta items={t.place} />
+        </PreviewCardHeader>
+        <DescriptionList items={[[label, number]]} />
       </div>
       <p className="pv-mention">
         {before}

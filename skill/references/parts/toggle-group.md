@@ -1,6 +1,6 @@
 # toggle-group
 
-Several toggles that belong together, one or more pressed.
+Grouped toggles with single or multiple selection.
 
 Not for: exactly one of a few (`segmented-control`).
 
@@ -21,7 +21,7 @@ Files: `toggle-group.tsx`, `toggle-group.css`. Comes with: `part`. npm: `@base-u
 import { Toggle } from "./toggle";
 import { ToggleGroup } from "./toggle-group";
 
-<ToggleGroup label="Kind" defaultValue={["customer"]}>
+<ToggleGroup label="Type" defaultValue={["customer"]}>
   <Toggle value="customer">Customers</Toggle>
   <Toggle value="product">Products</Toggle>
   <Toggle value="person">People</Toggle>

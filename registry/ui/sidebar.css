@@ -117,7 +117,7 @@
     --sidebar-in: 1;
     --sidebar-lift: 1;
     --sidebar-ground: 1;
-    --plate-hover: var(--color-row-hover);
+    --highlight-hover: var(--color-row-hover);
 
     will-change: transform;
     transition:
@@ -170,22 +170,22 @@
   }
 
   /* Beside the sidebar in a row. */
-  .ui-sidebar-page {
+  .ui-sidebar-inset {
     flex: 1;
     min-width: 0;
     overflow: clip;
   }
 
-  .ui-sidebar-page__content {
+  .ui-sidebar-inset__content {
     height: 100%;
   }
 
-  .ui-sidebar-page[data-moving] > .ui-sidebar-page__content {
+  .ui-sidebar-inset[data-moving] > .ui-sidebar-inset__content {
     transform: translateX(var(--page-shift));
     will-change: transform;
   }
 
-  .ui-sidebar-page[data-moving] > .ui-sidebar-page__content:dir(rtl) {
+  .ui-sidebar-inset[data-moving] > .ui-sidebar-inset__content:dir(rtl) {
     transform: translateX(calc(var(--page-shift) * -1));
   }
 
@@ -260,17 +260,17 @@
   /* A plate that runs into itself is up to 4 px wider than the rows at each side. The view reaches that far into the room
      of the scroll bar, so that it is not cut and the rows stay where they are. */
   .ui-sidebar__scroll > .ui-sidebar__content.ui-scroll-area__viewport {
-    --plate-room: 4px;
+    --highlight-room: 4px;
 
     margin-inline-end: calc(
-      var(--scroll-track-inset, 2px) + 14px - var(--plate-room)
+      var(--scroll-track-inset, 2px) + 14px - var(--highlight-room)
     );
     padding-block: var(--space-2) var(--space-8);
-    padding-inline: var(--sidebar-start) var(--plate-room);
+    padding-inline: var(--sidebar-start) var(--highlight-room);
   }
 
   .ui-sidebar__list {
-    --plate-radius: var(--sidebar-radius);
+    --highlight-radius: var(--sidebar-radius);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -321,7 +321,7 @@
       [aria-current="false"],
       .ui-sidebar__list *
     ) {
-    background: var(--plate-current, var(--color-accent-tint));
+    background: var(--highlight-current, var(--color-accent-tint));
   }
 
   @media (hover: hover) {
@@ -330,7 +330,7 @@
         [aria-current],
         .ui-sidebar__list *
       ) {
-      background: var(--plate-hover, var(--color-control-hover));
+      background: var(--highlight-hover, var(--color-control-hover));
     }
   }
 
@@ -374,7 +374,8 @@
     margin-inline-start: auto;
     color: color-mix(
       in srgb,
-      var(--plate-current-ink, var(--color-on-accent-tint)) var(--plate-cover),
+      var(--highlight-current-ink, var(--color-on-accent-tint))
+        var(--highlight-cover),
       var(--color-text-muted)
     );
     font-size: var(--text-2xs);
@@ -431,7 +432,7 @@
     --sidebar-start: var(--space-8);
     --sidebar-row: 44px;
     --sidebar-radius: var(--surface-radius-control);
-    --plate-hover: var(--color-row-hover);
+    --highlight-hover: var(--color-row-hover);
     flex: 1;
     width: auto;
     padding-bottom: 0;

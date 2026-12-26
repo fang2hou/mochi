@@ -1,8 +1,8 @@
 # separator
 
-A line between groups that space alone does not part.
+Divider between groups where spacing isn’t enough.
 
-Not for: a mark between two words or facts (space, colour, a `chip`), a line between a header and its page.
+Not for: dividers between inline facts (use spacing, color, or `chip`), or under a page header.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/separator

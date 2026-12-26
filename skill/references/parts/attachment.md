@@ -1,14 +1,14 @@
 # attachment
 
-A file that goes with a message: its name, size, upload and failure, with a small picture where there is one; several in an `AttachmentList`.
+File attached to a message with name, size, thumbnail, upload progress, and error state; group multiple in `AttachmentList`.
 
-Not for: the files of a folder (`list`).
+Not for: files in a folder (`list`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/attachment
 ```
 
-Files: `attachment.tsx`, `attachment.css`. Comes with: `button`, `file-name`, `icon`, `part`, `press`, `progress-bar`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `attachment.tsx`, `attachment.css`. Comes with: `button`, `file-name`, `icon`, `part`, `press`, `progress`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -1,14 +1,14 @@
 # checkpoint
 
-A point between two turns of a conversation one can return to.
+Restore point between two turns in a conversation.
 
-Not for: the days of a list (`day-label`).
+Not for: date dividers (`date-label`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/checkpoint
 ```
 
-Files: `checkpoint.tsx`, `checkpoint.css`. Comes with: `button`, `facts`, `marker`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `checkpoint.tsx`, `checkpoint.css`. Comes with: `button`, `marker`, `metadata`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

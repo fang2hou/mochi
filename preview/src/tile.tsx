@@ -7,10 +7,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { Exchange } from "../../registry/ui/exchange";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { still } from "../../registry/ui/glide";
 import { Icon } from "../../registry/ui/icon";
-import { useLazyCode } from "../../registry/ui/lazy-code";
+import { useLazyModule } from "../../registry/ui/lazy-module";
 import { pressClass } from "../../registry/ui/press";
 import { DemoBoundary } from "./demo-boundary";
 import type { Demo } from "./demos";
@@ -35,14 +35,14 @@ interface StageProps {
 function SceneStage({ name, Drawn }: StageProps) {
   const language = useLanguage();
   return (
-    <Exchange
+    <ContentTransition
       value={name}
       loading={!Drawn}
       skeleton={<SceneSkeleton />}
       className="pv-fill"
     >
       {Drawn ? <Drawn key={language} /> : null}
-    </Exchange>
+    </ContentTransition>
   );
 }
 
@@ -51,7 +51,11 @@ function PageStage({ name, Drawn }: StageProps) {
   const language = useLanguage();
   return (
     <div className="pv-tile__zoom">
-      <Exchange value={name} loading={!Drawn} skeleton={<TileSkeleton />}>
+      <ContentTransition
+        value={name}
+        loading={!Drawn}
+        skeleton={<TileSkeleton />}
+      >
         {Drawn ? (
           <div className="pv-tile__samples">
             <ExamplesAlone>
@@ -59,7 +63,7 @@ function PageStage({ name, Drawn }: StageProps) {
             </ExamplesAlone>
           </div>
         ) : null}
-      </Exchange>
+      </ContentTransition>
     </div>
   );
 }
@@ -74,7 +78,7 @@ export function Tile({ demo, style }: TileProps): ReactNode {
   const stage = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [plays, setPlays] = useState(0);
-  const Drawn = useLazyCode(near ? (demo.scene ?? demo.code) : nothingToLoad);
+  const Drawn = useLazyModule(near ? (demo.scene ?? demo.code) : nothingToLoad);
   const play = () => {
     if (!still()) setPlays((count) => count + 1);
   };

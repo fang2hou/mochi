@@ -1,6 +1,6 @@
 # use-follow-end
 
-Keeps the end of growing text in sight in a `scroll-area`, until the user scrolls up.
+Follows growing content at the end of a `scroll-area` until the user scrolls up.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/use-follow-end

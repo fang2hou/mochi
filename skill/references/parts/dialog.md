@@ -1,8 +1,8 @@
 # dialog
 
-A task that has to be finished or left before going on, in five sizes from a short question to nearly the whole window (`size`).
+Modal overlay requiring completion or close before continuing, in five `size` presets up to near-fullscreen.
 
-Not for: a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a detail with the page still in mind (`drawer`), what needs an address of its own (a page).
+Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/dialog
@@ -15,9 +15,9 @@ Files: `dialog.tsx`, `dialog.css`. Comes with: `button`, `icon`, `part`, `portal
 - `Dialog`: `locked?: boolean`; plus the props of Base UI `Dialog.Root`
   - `locked`: Neither Escape, a press outside nor a close button closes it; only `open` does.
 - `DialogTrigger`: plus the props of Base UI `Dialog.Trigger`
-- `DialogContent`: `className?: string`, `size?: DialogSize`, `steady?: boolean`, `container?: PortalContainer`, `keepMounted?: boolean`, `backdropClassName?: string`; plus the props of Base UI `Dialog.Popup`
+- `DialogContent`: `className?: string`, `size?: DialogSize`, `fixedHeight?: boolean`, `container?: PortalContainer`, `keepMounted?: boolean`, `backdropClassName?: string`; plus the props of Base UI `Dialog.Popup`
   - `size`: `small` for a short question, `large` for a form in groups, `wide` for two columns, `full` for work that needs the window. On a phone the last three take the whole screen.
-  - `steady`: Keeps one height whatever it holds, for tabs, steps or a preview that changes. `full` always does.
+  - `fixedHeight`: Keeps one height whatever it holds, for tabs, steps or a preview that changes. `full` always does.
 - `DialogHeader`: `className?: string`; plus the props of `<header>`
 - `DialogIcon`: `className?: string`, `tone?: "accent" | "ai" | "danger" | "warning"`; plus the props of `<span>`
 - `DialogTitle`: `className?: string`, `size?: "regular" | "large"`; plus the props of Base UI `Dialog.Title`
@@ -59,14 +59,14 @@ import { Icon } from "./icon";
 
 <Dialog>
   <DialogTrigger render={<Button tone="secondary" />}>
-    Share the minutes
+    Share minutes
   </DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogIcon>
         <Icon icon={Share2} size={20} />
       </DialogIcon>
-      <DialogTitle>Share the minutes?</DialogTitle>
+      <DialogTitle>Share minutes?</DialogTitle>
       <DialogDescription>
         Everyone who attended gets an email with the decisions and follow-ups.
       </DialogDescription>

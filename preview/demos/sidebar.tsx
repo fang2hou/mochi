@@ -18,8 +18,8 @@ import {
   SidebarGroup,
   SidebarHeader,
   SidebarItem,
-  SidebarNone,
-  SidebarPage,
+  SidebarEmpty,
+  SidebarInset,
   SidebarProvider,
   SidebarSearch,
   SidebarTrigger,
@@ -41,20 +41,20 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "current を付けた項目に、金色の背景が滑り込みます。",
-    grouped: "グループに分ける",
+    basicNote: "current の項目へ、ハイライトがスライドします。",
+    grouped: "グループ分け",
     counted: "件数付き",
-    framed: "上と下に置くもの",
+    framed: "ヘッダーとフッター",
     searched: "検索付き",
     narrowNote:
-      "画面が breakpoint より狭いと、ボタンで開くドロワーになります。項目を選ぶと閉じ、フォーカスはボタンに戻ります。",
-    hiding: "隠す・広げる",
+      "画面幅が breakpoint 未満になるとドロワーに切り替わります。項目を選択すると自動で閉じ、フォーカスはトリガーに戻ります。",
+    hiding: "折りたたみとリサイズ",
     hidingNote:
-      "collapsible を付けると、ボタンで隠せます。隠れている間は、左端にポインターを寄せるとページの上に出てきます。resizable を付けると、右の境目をドラッグして幅を変えられます。",
-    whole: "アプリの画面",
+      "collapsible でサイドバーを非表示にでき、非表示中に画面左端へポインターを近づけるとオーバーレイで一時表示されます。resizable で右端のドラッグによる幅調整を有効にします。",
+    whole: "アプリケーション全体",
     wholeNote:
-      "900 px より狭い画面では、サイドバーがドロワーに変わります。storageKey を付けると、幅と隠したかどうかを覚えます。",
-    narrow: "幅の狭い画面",
+      "900 px 未満ではドロワーに切り替わります。storageKey を指定すると幅と折りたたみ状態を保持します。",
+    narrow: "モバイル表示（ドロワー）",
     navigation: "ノートの場所",
     notes: "ノート",
     search: "場所を探す",
@@ -75,25 +75,25 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "金色底色会滑到带 current 的那一项。",
+    basicNote: "跟随高亮会滑向带 current 的当前项。",
     grouped: "分组",
     counted: "带数量",
     framed: "页眉与页脚",
     searched: "带搜索",
     narrowNote:
-      "窗口窄于 breakpoint 时会变成用按钮打开的抽屉。选中一项后自动关闭，焦点回到按钮。",
-    hiding: "隐藏与调整宽度",
+      "窗口窄于 breakpoint 时转为抽屉；选中项后自动关闭，焦点归还触发按钮。",
+    hiding: "折叠与拖拽调宽",
     hidingNote:
-      "加上 collapsible 可以用按钮隐藏，隐藏后把指针移到左边缘，侧边栏会浮现在页面上方。加上 resizable 可以拖动右侧的分界线调整宽度。",
-    whole: "完整的应用界面",
+      "传入 collapsible 可折叠隐藏，指针移至左缘时浮出预览；传入 resizable 可拖拽右侧边线调宽。",
+    whole: "完整应用布局",
     wholeNote:
-      "窗口窄于 900 px 时，侧边栏变成抽屉。加上 storageKey 会记住宽度和隐藏状态。",
+      "窄于 900 px 时转为抽屉；传入 storageKey 可持久化宽度与折叠状态。",
     narrow: "窄屏",
     navigation: "笔记位置",
     notes: "笔记",
     search: "查找位置",
     none: "没有找到",
-    person: "林 晓雯",
+    person: "林晓雯",
     page: "所选位置的内容会显示在这里。",
     mine: "我的",
     team: "团队",
@@ -109,26 +109,26 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    basicNote: "The golden background slides to the item with current.",
-    grouped: "In groups",
+    basicNote: "The active highlight animates to the item with current.",
+    grouped: "Groups",
     counted: "With counts",
     framed: "Header and footer",
-    searched: "With a search",
+    searched: "With search",
     narrowNote:
-      "Below breakpoint it becomes a drawer with a button to open it. Choosing an item closes it, and the focus returns to the button.",
-    hiding: "Hiding and widening",
+      "Below breakpoint, the sidebar becomes a drawer that closes on selection and returns focus to the trigger.",
+    hiding: "Collapsible and resizable",
     hidingNote:
-      "With collapsible the button hides it; while it is hidden, move the pointer to the left edge and it comes in over the page. With resizable its right edge can be dragged to change the width.",
-    whole: "The window of an app",
+      "With collapsible, the trigger collapses the sidebar and hovering the left edge reveals it as an overlay; with resizable, drag the right edge to resize.",
+    whole: "App layout",
     wholeNote:
-      "In a window narrower than 900 px the sidebar turns into a drawer. With storageKey it remembers its width and whether it is hidden.",
-    narrow: "In a narrow window",
-    navigation: "Places for notes",
+      "Below 900 px, the sidebar becomes a drawer, and storageKey persists its width and collapsed state.",
+    narrow: "Narrow viewport",
+    navigation: "Notes",
     notes: "Notes",
-    search: "Find a place",
+    search: "Search pages",
     none: "Nothing found",
     person: "Maya Collins",
-    page: "The place you choose shows up here.",
+    page: "The selected page appears here.",
     mine: "Mine",
     team: "Team",
     more: "More",
@@ -276,7 +276,7 @@ function WithSearch() {
             {found.map((place) => (
               <SidebarItem key={place}>{place}</SidebarItem>
             ))}
-            {found.length === 0 && <SidebarNone>{t.none}</SidebarNone>}
+            {found.length === 0 && <SidebarEmpty>{t.none}</SidebarEmpty>}
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
@@ -412,9 +412,9 @@ function AppWindow() {
               </SidebarGroup>
             </SidebarContent>
           </Sidebar>
-          <SidebarPage style={{ padding: "0 var(--space-10)" }}>
+          <SidebarInset style={{ padding: "0 var(--space-10)" }}>
             {t.page}
-          </SidebarPage>
+          </SidebarInset>
         </div>
       </div>
     </SidebarProvider>

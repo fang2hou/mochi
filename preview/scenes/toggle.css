@@ -8,12 +8,12 @@
 }
 
 /* The pin goes in at a slant and stands upright once it holds. */
-.pv-scene--toggle .ui-toggle > .ui-state-icon {
+.pv-scene--toggle .ui-toggle > .ui-toggle-icon {
   rotate: 0deg;
   transition: rotate 420ms var(--spring-gentle);
 }
 
-.pv-scene--toggle .ui-toggle:not([data-pressed]) > .ui-state-icon {
+.pv-scene--toggle .ui-toggle:not([data-pressed]) > .ui-toggle-icon {
   rotate: 30deg;
 }
 

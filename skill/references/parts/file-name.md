@@ -1,6 +1,6 @@
 # file-name
 
-The kind of a file, its size in words, and its name cut so that the extension stays.
+File type, formatted size, and middle-truncated filename preserving the extension.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/file-name

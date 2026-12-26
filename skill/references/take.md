@@ -99,11 +99,11 @@ A project is light until it says otherwise, so taking the theme changes nothing.
 
 What opens from a part (menu, select, popover, tooltip) takes the side of that part. Dialogs, drawers and toasts take the side of the page.
 
-Rules of the project need nothing more as long as they paint with tokens. A colour of its own is written `light-dark(<light>, <dark>)`. Browsers know it since Chrome 123, Firefox 120 and Safari 17.5; for older ones the build has to translate it, as Vite does by default.
+Rules of the project need nothing more as long as they paint with tokens. A color of its own is written `light-dark(<light>, <dark>)`. Browsers know it since Chrome 123, Firefox 120 and Safari 17.5; for older ones the build has to translate it, as Vite does by default.
 
-## Colour themes
+## Color themes
 
-The colours as they come are ink and gold. Others are items to add, `theme-matcha` and more, or made of three decisions: [themes](themes.md).
+The colors as they come are ink and gold. Others are items to add, `theme-matcha` and more, or made of three decisions: [themes](themes.md).
 
 ## Beside other things
 

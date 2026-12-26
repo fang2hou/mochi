@@ -51,17 +51,17 @@ const sheetItems: Readonly<
   "fonts.css": {
     title: "Fonts",
     description:
-      "M PLUS 1p in three weights with its licence, in public/fonts, and the sheet that declares it. For Japanese and English.",
+      "M PLUS 1p in three weights with its license in public/fonts, plus the stylesheet declaring it for Japanese and English.",
   },
   "fonts-zh.css": {
     title: "Fonts for Chinese",
     description:
-      "IBM Plex Sans SC in three weights with its licence, cut into parts so that a page loads what it shows, and the sheet that declares them.",
+      "IBM Plex Sans SC in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
   },
   "fonts-ko.css": {
     title: "Fonts for Korean",
     description:
-      "IBM Plex Sans KR in three weights with its licence, cut into parts so that a page loads what it shows, and the sheet that declares them.",
+      "IBM Plex Sans KR in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
   },
   "shadcn-bridge.css": {
     title: "Bridge for stock shadcn components",
@@ -75,7 +75,7 @@ const sheetItems: Readonly<
         `theme-${name}.css`,
         {
           title: `Theme: ${title}`,
-          description: `Colour theme, light and dark. ${about} ${asTheyCome ? "The tokens have it already; the sheet is only for a page or an element beside other themes." : "Import the sheet after tokens.css."}`,
+          description: `Color theme, light and dark. ${about} ${asTheyCome ? "The tokens have it already; the sheet is only for a page or an element beside other themes." : "Import the sheet after tokens.css."}`,
         },
       ];
     }),
@@ -254,7 +254,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
     type: "registry:ui",
     title: "Theme",
     description:
-      "The tokens and the base rules. Import both sheets once, before anything else.",
+      "Tokens and base styles. Import both stylesheets once, before anything else.",
     files: themeSheets.filter((sheet) => names.has(sheet)).map(uiFile),
   };
 
@@ -266,7 +266,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
     name: "all",
     type: "registry:item",
     title: "Everything",
-    description: "Every component, hook and helper, with the theme.",
+    description: "Every component, hook, and helper with the theme.",
     registryDependencies: parts
       .filter((item) => !optional.has(item.name))
       .map((item) => address(item.name)),

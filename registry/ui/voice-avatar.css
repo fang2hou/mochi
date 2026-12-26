@@ -1,0 +1,323 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-voice-avatar {
+    --face-unit: calc(var(--face-size, 200px) / 100);
+    --face-change: var(--duration-screen) var(--ease-in-out);
+
+    position: relative;
+    container-type: inline-size;
+    flex: none;
+    width: calc(var(--face-unit) * 100);
+    height: calc(var(--face-unit) * 68);
+  }
+
+  .ui-voice-avatar :is(span, svg) {
+    position: absolute;
+    display: block;
+  }
+
+  .ui-voice-avatar svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .ui-voice-avatar__breath,
+  .ui-voice-avatar__body,
+  .ui-voice-avatar__shadow {
+    inset: 0;
+    transform-origin: 50% 100%;
+  }
+
+  .ui-voice-avatar
+    :is(
+      .ui-voice-avatar__body,
+      .ui-voice-avatar__shadow,
+      .ui-voice-avatar__features
+    ) {
+    will-change: transform;
+  }
+
+  /* As quiet as somebody who sits beside one. */
+  .ui-voice-avatar__breath {
+    animation: ui-voice-avatar-breath 2400ms var(--ease-in-out) infinite
+      alternate;
+  }
+
+  .ui-voice-avatar[data-paused] {
+    :is(
+      .ui-voice-avatar__body,
+      .ui-voice-avatar__shadow,
+      .ui-voice-avatar__features
+    ) {
+      will-change: auto;
+    }
+
+    .ui-voice-avatar__breath {
+      animation: none;
+    }
+  }
+
+  /* Round it and as far from it on every side, so it is seen to open for a voice. */
+  .ui-voice-avatar__halo {
+    fill: var(--color-accent-tint);
+    opacity: 0;
+    transition: opacity var(--face-change);
+  }
+
+  .ui-voice-avatar[data-state="listening"]:not([data-deaf])
+    .ui-voice-avatar__halo {
+    opacity: 1;
+  }
+
+  /* One dough in two colours, drawn flat: an even body, and a shade that stays close to the edge and is widest at the
+     foot. Light and shade lie at the same places in both, so only their colours change. The shade is a deeper tone of
+     the body and no ink, as light goes through dough. White, it has the warmth of the paper and nothing of the
+     highlight. */
+  .ui-voice-avatar {
+    /* The dough hurries through the pale tones between its two colours, on either way. */
+    --dough-change: var(--duration-screen) cubic-bezier(0.75, 0, 0.5, 0.9);
+    --dough: var(--color-knob);
+    /* In a and b, for a browser may forget the hue of so pale a colour. */
+    --dough-shade: light-dark(
+      oklab(
+        from var(--color-sunken) 0.892 calc(a * 3.1 + b * 0.41) calc(b * 3.02)
+      ),
+      oklab(
+        from var(--color-knob) 0.875 calc(a * 2.17 + b * 0.17) calc(b * 2.14)
+      )
+    );
+    --dough-shade-high: light-dark(
+      oklab(
+        from var(--color-sunken) 0.925 calc(a * 2.38 + b * 0.27) calc(b * 2.38)
+      ),
+      oklab(
+        from var(--color-knob) 0.89 calc(a * 1.98 + b * 0.14) calc(b * 1.95)
+      )
+    );
+    --dough-cast: light-dark(
+      oklab(
+        from var(--color-sunken) 0.58 calc(a * 5.88 + b * 2.68) calc(b * 5.88) /
+          0.185
+      ),
+      color-mix(in oklab, var(--color-desk) 60%, transparent)
+    );
+    /* Eyes and mouth stay deep where the main colour is a bright one. */
+    --face-ink: oklab(
+      from var(--color-ink) min(l, 0.34) calc(a * 0.09 / max(0.09, hypot(a, b)))
+        calc(b * 0.09 / max(0.09, hypot(a, b)))
+    );
+  }
+
+  /* The highlight of the theme as a dough, worked out inside `oklch(from …)`, where l, c and h are those of the colour
+     it comes from. Yellow alone is light and full at once, and its shade turns to amber; every other hue lies deeper
+     and keeps to itself. A pale highlight gets some body, a lemon one goes towards honey, a loud one is held back, and a
+     grey is as warm as sesame. */
+  .ui-voice-avatar[data-state="speaking"] {
+    --honey: clamp(0, cos((h - 86) * 1deg) * 6 - 4.9, 1) *
+      clamp(0, (c - 0.01) * 60, 1);
+    --body: max(
+      0.014,
+      min(
+        (c - 0.022) * (5 + 2.8 * var(--honey)) + 0.014,
+        0.085 + 0.035 * var(--honey)
+      )
+    );
+    --most: 0.11 + 0.04 * var(--honey);
+    --hue: 75 + (h - 75) * clamp(0, (c - 0.024) * 10000, 1) - 0.7 *
+      max(0, h - 88) * var(--honey);
+    --deeper: 1.15 - 0.15 * var(--honey);
+
+    --dough-change: var(--duration-screen) cubic-bezier(0.5, 0.1, 0.25, 1);
+    --dough: light-dark(
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.045 + 0.059 * var(--honey))
+          min(max(c * 1.347, var(--body)), var(--most))
+          calc(var(--hue) + 0.5 * var(--honey))
+      ),
+      oklch(
+        from var(--color-accent-fill) calc(l - 0.02 + 0.052 * var(--honey))
+          min(max(c * 1.2, var(--body)), var(--most))
+          calc(var(--hue) + 1.5 * var(--honey))
+      )
+    );
+    --dough-shade: light-dark(
+      oklch(
+        from var(--dough) calc(l - 0.091) calc(c * (var(--deeper)))
+          calc(h - 10 * var(--honey))
+      ),
+      oklch(
+        from var(--dough) calc(l - 0.087) calc(c * (var(--deeper) + 0.033))
+          calc(h - 10 * var(--honey))
+      )
+    );
+    --dough-shade-high: light-dark(
+      oklch(
+        from var(--dough) calc(l - 0.059) calc(c * (var(--deeper) - 0.007))
+          calc(h - 6.5 * var(--honey))
+      ),
+      oklch(
+        from var(--dough) calc(l - 0.057) calc(c * (var(--deeper) + 0.033))
+          calc(h - 6.5 * var(--honey))
+      )
+    );
+    --dough-cast: light-dark(
+      oklch(
+        from var(--dough) calc(l - 0.164) calc(c * 0.881)
+          calc(h - 12.5 * var(--honey)) / 0.34
+      ),
+      color-mix(in oklab, var(--color-desk) 60%, transparent)
+    );
+  }
+
+  .ui-voice-avatar__dough {
+    fill: var(--dough);
+    transition: fill var(--dough-change);
+  }
+
+  .ui-voice-avatar__tones stop {
+    stop-color: var(--dough-shade);
+    transition: stop-color var(--dough-change);
+  }
+
+  .ui-voice-avatar__tones stop:first-child {
+    stop-color: var(--dough-shade-high);
+  }
+
+  .ui-voice-avatar__shade {
+    stroke-width: 0;
+  }
+
+  .ui-voice-avatar__shadow ellipse {
+    fill: var(--dough-cast);
+    transition: fill var(--dough-change);
+  }
+
+  /* Lines along the outline, which starts at the top and goes round with the clock. */
+  :is(.ui-voice-avatar__gloss, .ui-voice-avatar__gloss-dot) {
+    fill: none;
+    stroke: var(--color-knob);
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity var(--face-change);
+  }
+
+  .ui-voice-avatar[data-state="speaking"]
+    :is(.ui-voice-avatar__gloss, .ui-voice-avatar__gloss-dot) {
+    opacity: 1;
+  }
+
+  .ui-voice-avatar__gloss {
+    stroke-dasharray: 7 93;
+    stroke-dashoffset: -86;
+  }
+
+  .ui-voice-avatar__gloss-dot {
+    stroke-dasharray: 0.01 99.99;
+    stroke-dashoffset: -81.2;
+  }
+
+  /* The smaller it is, the broader the shade is around it: a narrow one would look like a line. */
+  @container (width <= 60px) {
+    .ui-voice-avatar__shade {
+      stroke-width: 3.4;
+    }
+  }
+
+  @container (width < 40px) {
+    .ui-voice-avatar__shade {
+      stroke-width: 5;
+    }
+  }
+
+  /* So small, only the gloss is still read, and it is broader. */
+  @container (width < 48px) {
+    .ui-voice-avatar__gloss {
+      stroke-width: 6;
+    }
+
+    .ui-voice-avatar__gloss-dot {
+      display: none;
+    }
+  }
+
+  .ui-voice-avatar__features {
+    fill: var(--face-ink);
+  }
+
+  .ui-voice-avatar__mouth {
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-voice-avatar[data-state="speaking"] .ui-voice-avatar__mouth {
+    opacity: 1;
+  }
+
+  /* What it has in mind, over its shoulder. */
+  .ui-voice-avatar__thought {
+    inset: -16% -14% auto auto;
+    width: 26%;
+    height: 34%;
+  }
+
+  .ui-voice-avatar__thought > span {
+    border-radius: 50%;
+    background: var(--color-accent-fill);
+    opacity: 0;
+    scale: 0.4;
+    transition:
+      opacity var(--fade-out),
+      scale var(--fade-out);
+  }
+
+  .ui-voice-avatar__thought > span:nth-child(1) {
+    bottom: 0;
+    left: 0;
+    width: 18%;
+    aspect-ratio: 1;
+  }
+
+  .ui-voice-avatar__thought > span:nth-child(2) {
+    bottom: 26%;
+    left: 24%;
+    width: 28%;
+    aspect-ratio: 1;
+  }
+
+  .ui-voice-avatar__thought > span:nth-child(3) {
+    top: 0;
+    right: 0;
+    width: 46%;
+    aspect-ratio: 1;
+  }
+
+  .ui-voice-avatar[data-state="thinking"] > .ui-voice-avatar__thought > span {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity var(--fade-in),
+      scale var(--duration-release) var(--spring-release);
+  }
+
+  .ui-voice-avatar[data-state="thinking"]
+    > .ui-voice-avatar__thought
+    > span:nth-child(2) {
+    transition-delay: 90ms;
+  }
+
+  .ui-voice-avatar[data-state="thinking"]
+    > .ui-voice-avatar__thought
+    > span:nth-child(3) {
+    transition-delay: 180ms;
+  }
+
+  @keyframes ui-voice-avatar-breath {
+    to {
+      transform: scale(1.008, 1.018);
+    }
+  }
+}

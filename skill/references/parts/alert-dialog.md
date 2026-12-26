@@ -1,8 +1,8 @@
 # alert-dialog
 
-A question before something that cannot be undone; `ConfirmDialog` is the usual form.
+Confirmation before an irreversible action; usually `ConfirmDialog`.
 
-Not for: news (`toast`), anything that can be undone (do it, and offer the undo in a `toast`).
+Not for: notifications (`toast`), or undoable actions (run first, offer undo in `toast`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/alert-dialog
@@ -61,9 +61,9 @@ import { Icon } from "./icon";
       <AlertDialogIcon tone="danger">
         <Icon icon={Trash2} size={20} />
       </AlertDialogIcon>
-      <AlertDialogTitle>Discard the draft?</AlertDialogTitle>
+      <AlertDialogTitle>Discard draft?</AlertDialogTitle>
       <AlertDialogDescription>
-        The note you began has not been saved.
+        The note you started hasn’t been saved.
       </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>

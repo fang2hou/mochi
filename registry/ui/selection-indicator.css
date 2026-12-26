@@ -1,0 +1,107 @@
+@layer theme, base, components, utilities;
+
+/* How much of an item lies on the thumb, where the thumb is and how long against its rest, and the ink off it. */
+@property --ground-cover {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --ground-shift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ground-stretch {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --track-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@layer components {
+  /* It keeps its layer at rest: Safari on a phone may show nothing while it makes one. */
+  .ui-selection-indicator {
+    --thumb-radius: var(--segment-radius, var(--radius-button));
+
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    transform: translateX(var(--ground-shift)) scaleX(var(--ground-stretch));
+    border-radius: calc(var(--thumb-radius) / var(--ground-stretch)) /
+      var(--thumb-radius);
+    corner-shape: squircle;
+    background: var(--color-thumb);
+    pointer-events: none;
+    transition: scale var(--duration-release) var(--spring-release);
+    will-change: transform;
+  }
+
+  /* The selected item gives way together with the ground it stands on. */
+  .ui-selection-indicator[data-pressed] {
+    transition: scale var(--duration-press) var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: var(--press-scale);
+    }
+  }
+
+  .ui-selection-indicator[data-laid]
+    ~ :is([data-selected], [data-active], [data-checked]) {
+    --ground-cover: 100%;
+  }
+
+  /* The letters have a layer of their own above it, always. Without one Safari paints the items of a row that scrolls
+     into the row itself, below the thumb, all but those it finds the thumb to lie under at that moment. */
+  .ui-selection-indicator ~ :not(input) {
+    z-index: 1;
+    will-change: scale;
+  }
+
+  .ui-selection-indicator ~ * {
+    --track-ink: var(--color-text-2);
+    --ground-ink: color-mix(
+      in srgb,
+      var(--color-on-thumb) var(--ground-cover),
+      var(--track-ink)
+    );
+  }
+
+  /* The ink goes along with the ground, so it must not fade after it. */
+  .ui-selection-indicator ~ .ui-press.ui-press {
+    transition-property: scale, --track-ink;
+  }
+
+  /* In HTML from a server the sheet alone puts the thumb under the selected item. */
+  .ui-selection-indicator:not([data-laid]) {
+    display: none;
+  }
+
+  @supports (anchor-scope: --ground-item) {
+    :has(> .ui-selection-indicator:not([data-laid])) {
+      anchor-scope: --ground-item;
+    }
+
+    .ui-selection-indicator:not([data-laid]) {
+      display: block;
+      position-anchor: --ground-item;
+      top: anchor(top);
+      left: anchor(left);
+      width: anchor-size(width);
+      height: anchor-size(height);
+    }
+
+    .ui-selection-indicator:not([data-laid])
+      ~ :is([data-selected], [data-active], [data-checked]) {
+      --ground-cover: 100%;
+      anchor-name: --ground-item;
+    }
+  }
+}

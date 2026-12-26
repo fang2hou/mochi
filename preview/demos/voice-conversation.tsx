@@ -14,7 +14,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "音声での会話", zh: "语音对话", en: "Voice conversation" },
+  title: { ja: "音声会話", zh: "语音对话", en: "Voice conversation" },
   group: "agents",
   order: 21,
 };
@@ -22,11 +22,11 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    scene: "話してたずねる",
+    scene: "会話の流れ",
     sceneNote:
-      "話している途中でもさえぎれます。Escapeで終了します。声は録音も再生もしていません。",
+      "この例では録音や再生は行わず、発話中の割り込みと Escape での終了を試せます。",
     states: "状態",
-    statesNote: "声と言葉はアプリから渡します。",
+    statesNote: "音量と字幕はアプリから渡します。",
     names: {
       connecting: "接続中",
       listening: "聞く",
@@ -43,11 +43,10 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    scene: "开口提问",
-    sceneNote:
-      "说到一半也可以打断，按 Escape 结束。这里不会录音，也不会播放声音。",
+    scene: "对话交互",
+    sceneNote: "支持中途打断，按 Escape 结束；当前示例不录音也不播放声音。",
     states: "状态",
-    statesNote: "音量和文字都由应用传入。",
+    statesNote: "音量与字幕均由外部传入。",
     names: {
       connecting: "连接",
       listening: "听",
@@ -59,11 +58,11 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    scene: "Ask out loud",
+    scene: "Live conversation",
     sceneNote:
-      "You can break in while it speaks, and Escape ends it. Nothing is recorded or played here.",
+      "Interrupt while the agent speaks or press Escape to end; no audio is recorded or played here.",
     states: "States",
-    statesNote: "The level and the words come from the app.",
+    statesNote: "Pass the audio level and caption text from your app.",
     names: {
       connecting: "Connecting",
       listening: "Listening",

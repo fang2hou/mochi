@@ -5,7 +5,7 @@ import "./reasoning.css";
 
 const texts = defineTexts({
   ja: {
-    took: "考えた時間",
+    took: "思考時間",
     thought: "全部で12名。\n6名席をふたつ、\nつなげてもらおう。",
   },
   zh: {
@@ -23,7 +23,7 @@ export default function ReasoningScene() {
   const beat = useBeats(1300);
   return (
     <Scene name="reasoning" beat={beat}>
-      <Reasoning open={beat === 0} doneLabel={t.took} tookMs={8000}>
+      <Reasoning open={beat === 0} doneLabel={t.took} durationMs={8000}>
         {t.thought}
       </Reasoning>
     </Scene>

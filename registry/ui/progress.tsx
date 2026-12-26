@@ -1,0 +1,85 @@
+"use client";
+
+import { Progress as BaseProgress } from "@base-ui/react/progress";
+import { classes } from "./part";
+import "./progress.css";
+
+export type ProgressTone = "success" | "accent" | "warning" | "danger" | "ai";
+
+export interface ProgressProps extends Omit<
+  BaseProgress.Root.Props,
+  "className"
+> {
+  readonly className?: string;
+  readonly label?: string;
+  readonly tone?: ProgressTone;
+}
+
+export function Progress({
+  value,
+  min = 0,
+  max = 100,
+  label,
+  tone = "success",
+  className,
+  children,
+  ...rest
+}: ProgressProps) {
+  return (
+    <BaseProgress.Root
+      aria-label={label}
+      {...rest}
+      value={value}
+      min={min}
+      max={max}
+      className={classes("ui-progress", `ui-progress--${tone}`, className)}
+    >
+      {children}
+      <BaseProgress.Track className="ui-progress__track">
+        <BaseProgress.Indicator
+          className="ui-progress__fill"
+          style={
+            value === null
+              ? undefined
+              : {
+                  width: "100%",
+                  translate: `${(shareOf(value, min, max) - 1) * 100}% 0`,
+                }
+          }
+        />
+      </BaseProgress.Track>
+    </BaseProgress.Root>
+  );
+}
+
+function shareOf(value: number, min: number, max: number): number {
+  return max <= min ? 0 : Math.min(1, Math.max(0, (value - min) / (max - min)));
+}
+
+export function ProgressLabel({
+  className,
+  ...rest
+}: Omit<BaseProgress.Label.Props, "className"> & {
+  readonly className?: string;
+}) {
+  return (
+    <BaseProgress.Label
+      {...rest}
+      className={classes("ui-progress__label", className)}
+    />
+  );
+}
+
+export function ProgressValue({
+  className,
+  ...rest
+}: Omit<BaseProgress.Value.Props, "className"> & {
+  readonly className?: string;
+}) {
+  return (
+    <BaseProgress.Value
+      {...rest}
+      className={classes("ui-progress__value", "ui-tabular", className)}
+    />
+  );
+}

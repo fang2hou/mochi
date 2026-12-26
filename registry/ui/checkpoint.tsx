@@ -3,7 +3,7 @@
 import { Bookmark } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Button } from "./button";
-import { Facts } from "./facts";
+import { InlineMeta } from "./metadata";
 import { Marker } from "./marker";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
@@ -36,7 +36,7 @@ export function Checkpoint({
       zh: { return: "回到这里" },
       "zh-Hant": { return: "回到這裡" },
       ko: { return: "여기로 돌아가기" },
-      en: { return: "Return here" },
+      en: { return: "Restore" },
     },
     { return: returnLabel },
   );
@@ -61,7 +61,7 @@ export function Checkpoint({
         )
       }
     >
-      <Facts items={at === undefined ? [name] : [name, at]} />
+      <InlineMeta items={at === undefined ? [name] : [name, at]} />
     </Marker>
   );
 }

@@ -7,7 +7,7 @@ import {
 } from "../../registry/ui/combobox";
 import { Composer } from "../../registry/ui/composer";
 import type { FieldSize } from "../../registry/ui/field-box";
-import { InlineField } from "../../registry/ui/inline-field";
+import { InlineEdit } from "../../registry/ui/inline-edit";
 import { Input } from "../../registry/ui/input";
 import { NumberField } from "../../registry/ui/number-field";
 import { Questionnaire } from "../../registry/ui/questionnaire";
@@ -42,7 +42,7 @@ function Fields() {
         minRows={1}
         defaultValue={long}
       />
-      <InlineField initial="Name" focusOnMount={false} />
+      <InlineEdit initial="Name" focusOnMount={false} />
       <Combobox items={[]}>
         <ComboboxInput size="small" />
       </Combobox>

@@ -26,11 +26,12 @@ const texts = defineTexts({
   ja: {
     surfaces: "基本",
     disabled: "無効",
-    scene: "設定の一覧",
-    surfacesNote: "開くのは一度に一つで、開いても角の形は変わりません。",
+    scene: "カード内の設定リスト",
+    surfacesNote:
+      "複数の項目を同時に開いたままにでき、開閉中もパネルの角丸を一定に保ちます。",
     linesNote:
-      "カードの中に置く形です。multiple={false} にすると、開くのは一つだけになります。",
-    lines: "線で区切る",
+      "カード内部に適したスタイルです。multiple={false} を指定すると一度に 1 つだけ開きます。",
+    lines: "区切り線バリアント",
     q1: "招待したメンバーは何ができますか",
     a1: "共有された文書の閲覧とコメントができます。編集を許可するには、メンバーの一覧で権限を変更してください。",
     q2: "支払い方法を変更できますか",
@@ -55,7 +56,7 @@ const texts = defineTexts({
     scene: "设置列表",
     surfacesNote: "一次只展开一项，展开时圆角保持不变。",
     linesNote: "用于卡片内部。设为 multiple={false} 时只展开一项。",
-    lines: "分隔线",
+    lines: "分割线变体",
     q1: "受邀成员可以做什么",
     a1: "可以查看共享文档并发表评论。如需允许编辑，请在成员列表中更改权限。",
     q2: "可以更改付款方式吗",
@@ -77,16 +78,16 @@ const texts = defineTexts({
   en: {
     surfaces: "Basic",
     disabled: "Disabled",
-    scene: "A list of settings",
+    scene: "Settings list",
     surfacesNote:
-      "Only one is open at a time, and the corners hold as it opens.",
+      "Only one item expands at a time, keeping its corners intact.",
     linesNote:
-      "For the inside of a card. With multiple={false}, only one stays open.",
+      "Use inside a card. With multiple={false}, only one item expands at a time.",
     lines: "With lines",
     q1: "What can invited members do",
     a1: "They can read shared documents and comment on them. To let them edit, change their role in the list of members.",
     q2: "Can I change how I pay",
-    a2: "At any time. The new method applies from the next bill.",
+    a2: "Anytime. The new method applies starting with your next bill.",
     q3: "What happens to my data if I leave",
     a3: "You can restore it for 30 days. After that, everything is deleted.",
     reissue: "Reissuing an invoice",
@@ -94,13 +95,13 @@ const texts = defineTexts({
     workspace: "Workspace settings",
     twelve: "12 people",
     members: "Members",
-    membersText: "Two admins, six editors and four viewers.",
+    membersText: "Two admins, six editors, and four viewers.",
     payment: "Payment",
     paymentText:
-      "The next bill is on 1 January. The receipt arrives a day later.",
-    check: "To check",
+      "The next bill is on January 1. The receipt arrives a day later.",
+    check: "Needs review",
     security: "Security",
-    securityText: "Three members have not set up two-step sign-in.",
+    securityText: "Three members haven’t set up two-step verification.",
   },
 });
 

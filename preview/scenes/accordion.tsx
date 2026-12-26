@@ -31,7 +31,7 @@ const texts = defineTexts({
     leave: "Time off?",
     leaveAnswer: "Ask a day ahead.",
     costs: "Travel costs?",
-    costsAnswer: "With your pay.",
+    costsAnswer: "With payroll.",
   },
 });
 

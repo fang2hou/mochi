@@ -17,11 +17,13 @@
   gap: 8px;
 }
 
-.pv-asked .ui-choice {
+.pv-asked .ui-form-control-label {
   min-width: 0;
 }
 
-.pv-asked .ui-choice:not(.pv-asked__own) .ui-choice__label {
+.pv-asked
+  .ui-form-control-label:not(.pv-asked__own)
+  .ui-form-control-label__label {
   color: var(--color-text-strong);
   font-weight: 700;
 }
@@ -30,7 +32,7 @@
   grid-column: 1 / -1;
 }
 
-.pv-asked__own .ui-choice__label {
+.pv-asked__own .ui-form-control-label__label {
   color: var(--color-text-3);
 }
 
@@ -54,7 +56,7 @@
     display: none;
   }
 
-  .pv-asked .ui-choice {
+  .pv-asked .ui-form-control-label {
     padding-block: 7px;
   }
 }

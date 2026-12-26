@@ -1,6 +1,6 @@
 # questionnaire-state
 
-When a question counts as answered, what is sent of the form, the answer in words, and which question comes next.
+Tracks question completion, form payload, formatted answer summary, and next-question navigation.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/questionnaire-state

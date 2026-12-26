@@ -1,0 +1,33 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* One group, so that the two halves add up to a whole and what both icons share stands still. Chrome drops a group
+     that only `isolation` asks for while its layers fade. */
+  .ui-toggle-icon {
+    display: inline-grid;
+    flex: none;
+    align-self: center;
+    opacity: 0.999;
+  }
+
+  .ui-toggle-icon > * {
+    grid-area: 1 / 1;
+    mix-blend-mode: plus-lighter;
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-toggle-icon > :last-child,
+  [aria-pressed="true"] > .ui-toggle-icon > :first-child {
+    opacity: 0;
+  }
+
+  [aria-pressed="true"] > .ui-toggle-icon > :last-child {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-toggle-icon > * {
+      transition: none;
+    }
+  }
+}

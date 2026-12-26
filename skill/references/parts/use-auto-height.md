@@ -1,6 +1,6 @@
 # use-auto-height
 
-The height of a text box that follows its content.
+Sizes a text input’s height to fit its content.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/use-auto-height

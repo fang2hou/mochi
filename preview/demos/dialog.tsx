@@ -15,8 +15,8 @@ import {
 import { useEffect, useState } from "react";
 import { Avatar } from "../../registry/ui/avatar";
 import { Button, IconButton } from "../../registry/ui/button";
-import { CheckBox } from "../../registry/ui/check-box";
-import { Choice } from "../../registry/ui/choice";
+import { Checkbox } from "../../registry/ui/checkbox";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import {
   Dialog,
   DialogBody,
@@ -32,7 +32,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../../registry/ui/dialog";
-import { Exchange } from "../../registry/ui/exchange";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import {
   Field,
   FieldLabel,
@@ -63,7 +63,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "../../registry/ui/sidebar";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Switch } from "../../registry/ui/switch";
 import { Textarea } from "../../registry/ui/textarea";
 import {
@@ -83,15 +83,15 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    sizes: "大きさ",
-    sizesNote: "スマートフォンでは、large、wide、full は画面全体に広がります。",
+    sizes: "サイズ",
+    sizesNote: "モバイル画面では large、wide、full は全画面表示になります。",
     small: "小",
     regular: "標準",
     large: "大",
     wide: "横長",
-    full: "画面いっぱい",
-    groups: "まとまりのあるフォーム",
-    groupsNote: "項目がいくつかのまとまりに分かれるなら large です。",
+    full: "フルサイズ",
+    groups: "グループ化されたフォーム",
+    groupsNote: "項目が複数のグループに分かれるときは large を使います。",
     setUp: "会議を準備",
     setUpText: "ここで決めた内容は、招待メールにそのまま載ります。",
     basics: "基本",
@@ -112,21 +112,21 @@ const texts = defineTexts({
     mailAll: "参加者全員に議事録を送る",
     mailTeam: "同じチームの人も読めるようにする",
     invite: "招待を送る",
-    compare: "一覧と中身を並べる",
+    compare: "リストと詳細の 2 カラム",
     compareNote:
-      "steady を付けると、選ぶたびに中身が変わっても高さは動きません。",
+      "fixedHeight を指定すると、内容が変わっても高さは変わりません。",
     history: "変更履歴",
-    historyText: "版を選ぶと、その時点の内容を確認できます。",
+    historyText: "バージョンを選ぶと、その時点の内容を確認できます。",
     version4: "今日 10:24",
     version3: "昨日 18:02",
     version2: "3月5日 15:40",
     version1: "3月5日 15:12",
     editor1: "佐藤 美咲",
     editor2: "鈴木 健太",
-    restore: "この版に戻す",
+    restore: "このバージョンに戻す",
     settings: "設定",
-    settingsExample: "横に項目が並ぶ設定",
-    settingsNote: "幅も高さも一定なので、項目を切り替えても画面は動きません。",
+    settingsExample: "サイドバー付きの設定画面",
+    settingsNote: "full は幅も高さも一定なので、項目を切り替えてもずれません。",
     general: "表示と言語",
     recording: "録音",
     notices: "通知",
@@ -147,9 +147,8 @@ const texts = defineTexts({
     guestsText: "招待された人が見られるのは、その会議だけです。",
     approve: "参加に承認を必要とする",
     approveText: "管理者が認めるまで、参加は保留になります。",
-    edges: "端まで使う一覧",
-    edgesNote:
-      "flush を付けた DialogBody は、余白を越えて左右の端まで届きます。",
+    edges: "端まで広がるリスト",
+    edgesNote: "DialogBody に flush を指定すると、左右の端まで広がります。",
     handOver: "担当を変える",
     handOverText: "見積もりの確認を、誰に任せますか？",
     person1: "佐藤 美咲",
@@ -162,8 +161,8 @@ const texts = defineTexts({
     systems: "情報システム部",
     office: "総務部",
     handIt: "任せる",
-    resizing: "途中で広げる",
-    resizingNote: "開いたまま size を変えると、枠はなめらかに広がります。",
+    resizing: "開いた状態でのサイズ変更",
+    resizingNote: "開いたまま size を変えると、幅と高さが滑らかに変わります。",
     showPreview: "内容を見る",
     hidePreview: "内容を隠す",
     line1: "見積もりは、利用者40名、契約1年を前提に作り直すことになりました。",
@@ -174,25 +173,27 @@ const texts = defineTexts({
     line5: "次回は3月12日。それまでに、情報システム部の確認を済ませます。",
     line6: "費用の承認は、来週の部長会で諮ります。資料は金曜までに用意します。",
     line7: "研修は2回に分け、1回目は基本の操作、2回目は検索と共有を扱います。",
-    basicNote: "アイコン、見出し、説明、閉じるボタン、そして同じ幅のボタン。",
-    controlled: "コードから開閉する",
-    controlledNote: "open と onOpenChange を渡すと、開閉を自分で決められます。",
-    input: "フォームを入れる",
-    long: "長い内容",
-    longNote: "見出しとボタンはそのまま、中身だけがスクロールします。",
-    nested: "重ねて開く",
-    locked: "作業中は閉じない",
-    scene: "次の会議を決める",
+    basicNote:
+      "アイコン、タイトル、説明文、閉じるボタンと、同じ幅のボタンです。",
+    controlled: "制御コンポーネント",
+    controlledNote:
+      "open と onOpenChange を渡して開閉状態を外部から制御します。",
+    input: "フォームの配置",
+    long: "長いコンテンツのスクロール",
+    longNote: "ヘッダーとフッターは固定され、中身だけがスクロールします。",
+    nested: "ネストしたダイアログ",
+    locked: "処理中のロック",
+    scene: "複数オーバーレイの重ね合わせ",
     sceneNote:
-      "ポップオーバー、ダイアログ、メニューを重ねても、Escape は上から一枚ずつ閉じます。",
+      "ポップオーバー、ダイアログ、メニューを重ねて開いても、Esc キーで上から 1 層ずつ閉じます。",
     basic: "基本",
-    inputNote: "背景をクリックしても閉じないので、書きかけの文は失われません。",
-    lockedNote: "処理が終わるまで、Escape も閉じるボタンも効きません。",
-    changing: "中身が変わる",
+    inputNote: "背景をクリックしても閉じないので、入力中の内容は失われません。",
+    lockedNote: "locked の間は、Esc でも閉じるボタンでも閉じません。",
+    changing: "動的な高さの変化",
     changingNote:
-      "開いているあいだに行が増減しても、高さはなめらかに変わります。",
+      "開いている間に行数が増減しても、高さが滑らかにアニメーションします。",
     nestedNote:
-      "Escape は一度に一枚だけ閉じ、フォーカスは開いたボタンに戻ります。",
+      "Esc キーは最前面のダイアログだけを閉じ、フォーカスを元のトリガーに戻します。",
     share: "議事録を共有",
     shareTitle: "議事録を共有しますか？",
     shareText: "参加者の全員に、決定事項と宿題をまとめたメールを送ります。",
@@ -200,7 +201,8 @@ const texts = defineTexts({
     shareIt: "共有する",
     write: "メモを書く",
     notes: "会議のメモ",
-    notesText: "変換中の Escape は候補を閉じるだけで、この画面は閉じません。",
+    notesText:
+      "IME 変換中の Esc は候補を閉じるだけで、ダイアログは閉じません。",
     topics: "話したいこと",
     topicsHint: "来期の予算と、導入の時期について",
     save: "保存する",
@@ -225,7 +227,7 @@ const texts = defineTexts({
     nextMeeting: "次回の会議",
     when: "3月12日の14:00から1時間",
     editDetails: "詳細を編集",
-    topmost: "Escape は、いちばん上のものだけを閉じます。",
+    topmost: "Esc キーは最前面のオーバーレイだけを閉じます。",
     quote: "見積もりの確認",
     actions: "操作",
     rename: "名前を変える",
@@ -237,14 +239,14 @@ const texts = defineTexts({
   },
   zh: {
     sizes: "尺寸",
-    sizesNote: "在手机上，large、wide 和 full 会铺满整个屏幕。",
+    sizesNote: "在手机端，large、wide 与 full 会铺满全屏。",
     small: "小",
     regular: "标准",
     large: "大",
     wide: "宽",
-    full: "接近全屏",
-    groups: "分组的表单",
-    groupsNote: "填写的内容分成几组时，用 large。",
+    full: "全屏",
+    groups: "分组表单",
+    groupsNote: "表单分组排布时，使用 large。",
     setUp: "准备会议",
     setUpText: "这里填写的内容会原样写进邀请邮件。",
     basics: "基本信息",
@@ -265,8 +267,8 @@ const texts = defineTexts({
     mailAll: "把会议纪要发给所有参会人",
     mailTeam: "同一团队的人也可以阅读",
     invite: "发送邀请",
-    compare: "列表与内容并排",
-    compareNote: "加上 steady，切换选中的内容时高度保持不变。",
+    compare: "列表与详情并排",
+    compareNote: "传入 fixedHeight，切换选中项时高度保持不变。",
     history: "修改记录",
     historyText: "选中一个版本，查看当时的内容。",
     version4: "今天 10:24",
@@ -277,8 +279,8 @@ const texts = defineTexts({
     editor2: "陈宇",
     restore: "恢复此版本",
     settings: "设置",
-    settingsExample: "侧边带导航的设置",
-    settingsNote: "宽高固定，切换栏目时窗口纹丝不动。",
+    settingsExample: "带侧栏导航的设置",
+    settingsNote: "宽高固定，切换分类时弹窗尺寸不变。",
     general: "显示与语言",
     recording: "录音",
     notices: "通知",
@@ -299,8 +301,8 @@ const texts = defineTexts({
     guestsText: "受邀的人只能看到那一场会议。",
     approve: "加入需要批准",
     approveText: "管理员同意之前，申请会一直保留。",
-    edges: "延伸到边缘的列表",
-    edgesNote: "带 flush 的 DialogBody 会越过内边距，一直到左右两边。",
+    edges: "通栏列表",
+    edgesNote: "带 flush 的 DialogBody 忽略水平内边距，撑满两侧。",
     handOver: "更换负责人",
     handOverText: "确认报价这件事交给谁？",
     person1: "林晓雯",
@@ -313,8 +315,8 @@ const texts = defineTexts({
     systems: "信息系统部",
     office: "行政部",
     handIt: "交给此人",
-    resizing: "打开后变宽",
-    resizingNote: "打开时改变 size，窗口会平稳地展开。",
+    resizing: "打开状态下调整尺寸",
+    resizingNote: "打开期间修改 size，宽度平滑过渡。",
     showPreview: "查看内容",
     hidePreview: "收起内容",
     line1: "报价按 40 名用户、合同一年重新制作。",
@@ -325,21 +327,21 @@ const texts = defineTexts({
     line6: "费用由下周的部长会审批，资料周五前备好。",
     line7: "培训分两次：第一次讲基本操作，第二次讲搜索与共享。",
     basicNote: "图标、标题、说明、关闭按钮，以及等宽的操作按钮。",
-    controlled: "由代码控制开关",
-    controlledNote: "传入 open 和 onOpenChange，就由你决定何时开关。",
-    input: "放表单",
-    long: "内容较长",
-    longNote: "标题和按钮不动，只有内容滚动。",
-    nested: "叠放",
-    locked: "处理中不能关闭",
+    controlled: "受控开关",
+    controlledNote: "通过 open 与 onOpenChange 受控管理开关状态。",
+    input: "内嵌表单",
+    long: "长内容滚动",
+    longNote: "标题与按钮固定，仅内容区滚动。",
+    nested: "多层嵌套",
+    locked: "执行期间锁定关闭",
     scene: "安排下次会议",
-    sceneNote: "气泡、对话框和菜单叠在一起时，Escape 从最上面一层层关闭。",
+    sceneNote: "气泡卡片、对话框和菜单叠放时，Escape 从顶层逐级关闭。",
     basic: "基本用法",
-    inputNote: "点击背景不会关闭，写到一半的内容不会丢。",
-    lockedNote: "处理完成之前，Escape 和关闭按钮都无效。",
-    changing: "内容变化",
-    changingNote: "打开时内容增减，高度平滑过渡。",
-    nestedNote: "Escape 一次只关一层，焦点回到打开它的按钮。",
+    inputNote: "点击遮罩不会关闭，避免丢失已填内容。",
+    lockedNote: "任务完成前，Escape 与关闭按钮均无效。",
+    changing: "动态高度",
+    changingNote: "打开时行数增减，高度平滑过渡。",
+    nestedNote: "Escape 每次只关最顶层，焦点归还触发按钮。",
     share: "分享会议纪要",
     shareTitle: "要分享会议纪要吗？",
     shareText: "会给所有参会人发送一封邮件，汇总决定与待办。",
@@ -347,7 +349,7 @@ const texts = defineTexts({
     shareIt: "分享",
     write: "写备忘",
     notes: "会议备忘",
-    notesText: "输入法组字时按 Escape 只会关闭候选，不会关闭这个窗口。",
+    notesText: "输入法组合输入期间按 Escape 仅关闭候选框，不会关闭对话框。",
     topics: "想讨论的事",
     topicsHint: "下一季度的预算，以及上线时间",
     save: "保存",
@@ -372,7 +374,7 @@ const texts = defineTexts({
     nextMeeting: "下次会议",
     when: "3 月 12 日 14:00 开始，一小时",
     editDetails: "编辑详情",
-    topmost: "Escape 只关闭最上面的一层。",
+    topmost: "按 Escape 仅关闭最顶层浮层。",
     quote: "确认报价",
     actions: "操作",
     rename: "重命名",
@@ -384,72 +386,74 @@ const texts = defineTexts({
   },
   en: {
     sizes: "Sizes",
-    sizesNote: "On a phone, large, wide and full take the whole screen.",
+    sizesNote: "On mobile, large, wide, and full expand to full screen.",
     small: "Small",
     regular: "Regular",
     large: "Large",
     wide: "Wide",
     full: "Full",
-    groups: "A form in groups",
-    groupsNote: "Once the fields fall into groups, large gives them room.",
-    setUp: "Set up a meeting",
-    setUpText: "The invitation will say exactly what you enter here.",
+    groups: "Grouped form",
+    groupsNote: "Use the large size to give grouped fields enough space.",
+    setUp: "Schedule meeting",
+    setUpText: "The invitation will include the exact details entered here.",
     basics: "Basics",
     name: "Name",
     nameValue: "Getting ready for April",
-    place: "Place",
+    place: "Location",
     placeValue: "Room B, third floor",
     date: "Date",
-    dateValue: "Thursday, 12 March",
+    dateValue: "Thursday, Mar 12",
     time: "Time",
-    timeValue: "14:00–15:00",
+    timeValue: "2:00–3:00 PM",
     records: "Recording",
     record: "Record the meeting",
     recordText: "Guests are asked for their consent before it starts.",
-    summary: "Write a summary afterwards",
+    summary: "Write a summary afterward",
     summaryText: "Decisions and follow-ups, ready within minutes.",
     sharing: "Sharing",
     mailAll: "Send the minutes to everyone who attended",
     mailTeam: "Let the rest of the team read them",
     invite: "Send invitations",
-    compare: "A list beside its content",
-    compareNote: "With steady the height stays the same, whatever is selected.",
+    compare: "Split view",
+    compareNote:
+      "Use fixedHeight to keep the dialog height constant across selections.",
     history: "Version history",
-    historyText: "Select a version to read what it said.",
-    version4: "Today, 10:24",
-    version3: "Yesterday, 18:02",
-    version2: "5 March, 15:40",
-    version1: "5 March, 15:12",
+    historyText: "Select a version to view its contents.",
+    version4: "Today, 10:24 AM",
+    version3: "Yesterday, 6:02 PM",
+    version2: "Mar 5, 3:40 PM",
+    version1: "Mar 5, 3:12 PM",
     editor1: "Maya Collins",
     editor2: "Owen Hart",
     restore: "Restore this version",
     settings: "Settings",
-    settingsExample: "Settings with a navigation",
+    settingsExample: "Settings with navigation",
     settingsNote:
-      "Width and height are fixed, so nothing moves from one section to the next.",
+      "Fixed width and height prevent layout shift between sections.",
     general: "Display and language",
     recording: "Recording",
     notices: "Notifications",
     members: "Members",
     largeText: "Larger text",
-    largeTextText: "Applies to the text of the minutes only.",
+    largeTextText: "Applies only to meeting minutes.",
     weekStart: "Start the week on Monday",
     weekStartText: "Changes the calendar and the weekly report.",
     autoRecord: "Record when a meeting starts",
-    autoRecordText: "Only for meetings in your calendar.",
+    autoRecordText: "Only for meetings on your calendar.",
     silence: "Skip silence",
-    silenceText: "Playback leaves out pauses of more than ten seconds.",
+    silenceText: "Skips pauses longer than 10 seconds during playback.",
     newMinutes: "When minutes are ready",
     newMinutesText: "Only for meetings you attended.",
     dueTasks: "When a follow-up is due",
-    dueTasksText: "Arrives at nine the morning before.",
-    guests: "Allow guests from outside",
-    guestsText: "They see the meeting they were invited to, and nothing else.",
+    dueTasksText: "Sent at 9:00 AM the day before.",
+    guests: "Allow external guests",
+    guestsText: "External guests only see the meeting they’re invited to.",
     approve: "Approve new members",
-    approveText: "Requests wait until an admin accepts them.",
-    edges: "A list from edge to edge",
-    edgesNote: "With flush, DialogBody goes past the padding to both edges.",
-    handOver: "Hand it over",
+    approveText: "Requests stay pending until an admin approves them.",
+    edges: "Edge-to-edge list",
+    edgesNote:
+      "With flush, DialogBody removes padding so content spans edge to edge.",
+    handOver: "Hand off",
     handOverText: "Who should review the quote?",
     person1: "Maya Collins",
     person2: "Owen Hart",
@@ -460,88 +464,85 @@ const texts = defineTexts({
     sales: "Sales",
     systems: "IT",
     office: "Operations",
-    handIt: "Hand over",
-    resizing: "Wider while open",
-    resizingNote: "Change size while it is open and the window grows smoothly.",
-    showPreview: "Show the minutes",
-    hidePreview: "Hide the minutes",
-    line1: "The quote will be redone for 40 users and a one-year contract.",
+    handIt: "Hand off",
+    resizing: "Dynamic width",
+    resizingNote:
+      "Changing size while open animates the dialog width smoothly.",
+    showPreview: "Show minutes",
+    hidePreview: "Hide minutes",
+    line1: "The quote will be updated for 40 users on a one-year contract.",
     line2:
       "We go live in the second week of April; for the first two weeks only Sales will use it.",
     line3:
       "Only the last year of minutes moves over. Anything older stays in the archive.",
     line4: "Permissions are set per department, with one admin in each.",
-    line5:
-      "We meet again on 12 March. IT will have finished its review by then.",
+    line5: "We meet again on Mar 12. IT will have finished its review by then.",
     line6:
-      "The budget goes to the department heads next week. The papers are due on Friday.",
+      "The budget goes to the department heads next week. Materials are due Friday.",
     line7:
       "Training comes in two parts: the basics first, then search and sharing.",
     basicNote:
-      "An icon, a title, a description, a way to close, and buttons of equal width.",
-    controlled: "Opened from code",
-    controlledNote:
-      "With open and onOpenChange you decide when it opens and closes.",
-    input: "With a form",
+      "Includes an icon, title, description, close button, and equal-width action buttons.",
+    controlled: "Controlled",
+    controlledNote: "Control open state externally with open and onOpenChange.",
+    input: "With form",
     long: "Long content",
-    longNote: "The title and the buttons stay, and only the content scrolls.",
-    nested: "One over another",
-    locked: "Locked while it works",
-    scene: "Planning the next meeting",
+    longNote: "Keeps the header and footer fixed while the content scrolls.",
+    nested: "Nested dialogs",
+    locked: "Locked while pending",
+    scene: "Stacked overlays",
     sceneNote:
-      "With a popover, dialogs and a menu over one another, Escape closes them one by one from the top.",
+      "When a popover, dialogs, and a menu are stacked, Escape closes them in order from the top.",
     basic: "Basic",
     inputNote:
-      "A click on the backdrop does not close it, so a draft is never lost.",
-    lockedNote:
-      "Until the work is done, neither Escape nor the close button does anything.",
-    changing: "Changing content",
-    changingNote: "When rows come and go, the height follows smoothly.",
+      "Backdrop clicks don’t close the dialog, preventing lost drafts.",
+    lockedNote: "Disables Escape and the close button until the task finishes.",
+    changing: "Dynamic height",
+    changingNote: "Animates height smoothly as rows are added or removed.",
     nestedNote:
-      "Escape closes one at a time, and the focus returns to the button that opened it.",
-    share: "Share the minutes",
-    shareTitle: "Share the minutes?",
+      "Escape closes the top dialog and restores focus to its trigger.",
+    share: "Share minutes",
+    shareTitle: "Share minutes?",
     shareText:
       "Everyone who attended gets an email with the decisions and follow-ups.",
     cancel: "Cancel",
     shareIt: "Share",
-    write: "Write a note",
+    write: "Add note",
     notes: "Meeting notes",
     notesText:
-      "While an input method is composing, Escape only closes its suggestions, not this window.",
-    topics: "What to talk about",
+      "During IME composition, Escape closes suggestions without closing the dialog.",
+    topics: "Topic",
     topicsHint: "Next quarter’s budget and the launch date",
     save: "Save",
-    importTerms: "Import a glossary",
+    importTerms: "Import glossary",
     importTitle: "Import this glossary",
-    importing: "Importing. Please wait until it is done.",
-    importText:
-      "128 terms will be added. Terms with the same name are overwritten.",
+    importing: "Importing. Please wait until it finishes.",
+    importText: "128 terms will be added, overwriting any matching terms.",
     importIt: "Import",
-    setAgenda: "Set the agenda",
+    setAgenda: "Set agenda",
     agenda: "Agenda",
-    agendaText: "More rows make the window grow, without a jump.",
+    agendaText: "Adding or removing rows resizes the dialog smoothly.",
     item1: "Follow-ups from last time",
-    item2: "What the quote assumes",
-    item3: "The road to launch",
+    item2: "Quote assumptions",
+    item3: "Launch roadmap",
     minutes: (count: number) => `${count} min`,
-    fewer: "Remove one",
-    more: "Add an item",
-    read: "Read the decisions",
+    fewer: "Remove row",
+    more: "Add item",
+    read: "View decisions",
     decisions: "Decisions",
     close: "Close",
-    nextTime: "Next time",
+    nextTime: "Next meeting",
     nextMeeting: "Next meeting",
-    when: "12 March at 14:00, for one hour",
+    when: "Mar 12 at 2:00 PM, for one hour",
     editDetails: "Edit details",
-    topmost: "Escape closes only the topmost one.",
+    topmost: "Escape closes only the topmost overlay.",
     quote: "Review the quote",
     actions: "Actions",
     rename: "Rename",
-    postpone: "Leave for next time",
-    callOff: "Call off",
-    callOffTitle: "Call off the meeting?",
-    callOffText: "Everyone invited will be told.",
+    postpone: "Save for next time",
+    callOff: "Cancel meeting",
+    callOffTitle: "Cancel meeting?",
+    callOffText: "Everyone invited will be notified.",
     back: "Back",
   },
 });
@@ -710,24 +711,28 @@ function FormInGroups() {
             <Fieldset>
               <FieldsetLegend>{t.records}</FieldsetLegend>
               <div style={pair}>
-                <Choice
-                  control={<CheckBox defaultChecked />}
+                <FormControlLabel
+                  control={<Checkbox defaultChecked />}
                   description={t.recordText}
                 >
                   {t.record}
-                </Choice>
-                <Choice
-                  control={<CheckBox defaultChecked />}
+                </FormControlLabel>
+                <FormControlLabel
+                  control={<Checkbox defaultChecked />}
                   description={t.summaryText}
                 >
                   {t.summary}
-                </Choice>
+                </FormControlLabel>
               </div>
             </Fieldset>
             <Fieldset>
               <FieldsetLegend>{t.sharing}</FieldsetLegend>
-              <Choice control={<CheckBox defaultChecked />}>{t.mailAll}</Choice>
-              <Choice control={<CheckBox />}>{t.mailTeam}</Choice>
+              <FormControlLabel control={<Checkbox defaultChecked />}>
+                {t.mailAll}
+              </FormControlLabel>
+              <FormControlLabel control={<Checkbox />}>
+                {t.mailTeam}
+              </FormControlLabel>
             </Fieldset>
           </div>
         </DialogScroll>
@@ -764,7 +769,7 @@ function ListAndContent() {
       <DialogTrigger render={<Button tone="secondary" />}>
         {t.history}
       </DialogTrigger>
-      <DialogContent size="wide" steady>
+      <DialogContent size="wide" fixedHeight>
         <DialogHeader>
           <DialogTitle>{t.history}</DialogTitle>
           <DialogDescription>{t.historyText}</DialogDescription>
@@ -786,13 +791,13 @@ function ListAndContent() {
             </List>
           </ScrollArea>
           <DialogScroll>
-            <Exchange value={chosen} glides={false}>
+            <ContentTransition value={chosen} animateHeight={false}>
               {versions[chosen]?.lines.map((line) => (
                 <p key={line} style={{ margin: "0 0 var(--space-6)" }}>
                   {line}
                 </p>
               ))}
-            </Exchange>
+            </ContentTransition>
           </DialogScroll>
         </DialogBody>
         <DialogFooter>
@@ -877,23 +882,23 @@ function WithNavigation() {
               </SidebarContent>
             </Sidebar>
             <DialogScroll>
-              <Exchange value={shown} glides={false}>
+              <ContentTransition value={shown} animateHeight={false}>
                 <Fieldset style={{ maxWidth: 560 }}>
                   <FieldsetLegend>{shown}</FieldsetLegend>
                   {sections
                     .find(({ name }) => name === shown)
                     ?.rows.map(([name, description]) => (
-                      <Choice
+                      <FormControlLabel
                         key={name}
                         controlAtEnd
                         control={<Switch defaultChecked />}
                         description={description}
                       >
                         {name}
-                      </Choice>
+                      </FormControlLabel>
                     ))}
                 </Fieldset>
-              </Exchange>
+              </ContentTransition>
             </DialogScroll>
           </DialogBody>
         </SidebarProvider>
@@ -1107,7 +1112,7 @@ function Widening() {
         )}
         <DialogFooter>
           <Button tone="ghost" onClick={() => setPreview(!preview)}>
-            <StableText
+            <StableWidthText
               current={preview ? t.hidePreview : t.showPreview}
               variants={[t.showPreview, t.hidePreview]}
             />

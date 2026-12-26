@@ -13,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "../../registry/ui/card";
-import { ChangingText } from "../../registry/ui/changing-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import {
   Dialog,
   DialogClose,
@@ -32,7 +32,7 @@ import {
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { ClaudeMark, CodexMark } from "./agent-marks";
 import { agentPrompt } from "./agent-prompt";
 import { agentSetupTexts } from "./agent-setup-texts";
@@ -124,10 +124,13 @@ function Way({ title, text, label, command, note, request }: WayProps) {
       </CardHeader>
       <div className="pv-way__step">
         <h4 className="ui-chrome">
-          <StableText current={label} variants={[t.command, t.configuration]} />
+          <StableWidthText
+            current={label}
+            variants={[t.command, t.configuration]}
+          />
         </h4>
         <CopyCommand command={command} />
-        <ChangingText render={<p />} text={note} />
+        <TextMorph render={<p />} text={note} />
       </div>
       <div className="pv-way__step pv-way__step--ask">
         <h4 className="ui-chrome">{t.ask}</h4>

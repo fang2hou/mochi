@@ -1,10 +1,10 @@
 import { type ByLanguage, textIn } from "./locale";
 
-export type RunStepState = "waiting" | "running" | "done" | "failed";
-export type RunState = Exclude<RunStepState, "waiting">;
+export type AgentStepState = "waiting" | "running" | "done" | "failed";
+export type RunState = Exclude<AgentStepState, "waiting">;
 
 // A failed step ends the run only when nothing came after it: an agent often finds another way.
-export function runStateOf(states: readonly RunStepState[]): RunState {
+export function runStateOf(states: readonly AgentStepState[]): RunState {
   if (states.includes("running")) return "running";
   const last = states.findLast((state) => state !== "waiting");
   if (last === "failed") return "failed";

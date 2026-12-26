@@ -17,7 +17,7 @@ import { CopyButton, type CopyButtonProps } from "./copy-button";
 import { Thinking } from "./feedback";
 import { Icon } from "./icon";
 import { classes } from "./part";
-import { StateIcon } from "./state-icon";
+import { ToggleIcon } from "./toggle-icon";
 import { ThumbsDownFilledIcon, ThumbsUpFilledIcon } from "./thumb-icons";
 import { useUiText } from "./ui-text";
 import "./message.css";
@@ -25,7 +25,7 @@ import "./message.css";
 export type MessageFrom = "user" | "agent";
 
 interface MessageState {
-  readonly writing: boolean;
+  readonly streaming: boolean;
   readonly content: RefObject<HTMLDivElement | null>;
 }
 
@@ -59,18 +59,18 @@ export function Conversation({ className, ...rest }: ComponentProps<"div">) {
 export interface MessageProps extends ComponentProps<"article"> {
   readonly from: MessageFrom;
   // The answer is on its way. It is read out once it is whole, not letter by letter.
-  readonly writing?: boolean;
+  readonly streaming?: boolean;
   // Who speaks, for a screen reader.
   readonly speaker?: string;
-  readonly writingLabel?: string;
+  readonly streamingLabel?: string;
 }
 
 // One turn. Files (`AttachmentList`) go above its content, `MessageActions` below.
 export function Message({
   from,
-  writing = false,
+  streaming = false,
   speaker,
-  writingLabel,
+  streamingLabel,
   className,
   children,
   ...rest
@@ -82,36 +82,36 @@ export function Message({
         agent: "エージェント",
         writing: "回答を作成しています",
       },
-      zh: { user: "你", agent: "智能体", writing: "正在撰写回答" },
-      "zh-Hant": { user: "你", agent: "智慧代理", writing: "正在撰寫回答" },
+      zh: { user: "你", agent: "智能体", writing: "正在生成回答" },
+      "zh-Hant": { user: "你", agent: "AI 代理", writing: "正在產生回答" },
       ko: {
         user: "나",
         agent: "에이전트",
         writing: "답변을 작성하고 있습니다",
       },
-      en: { user: "You", agent: "Agent", writing: "Writing the answer" },
+      en: { user: "You", agent: "Agent", writing: "Writing response" },
     },
-    { writing: writingLabel },
+    { writing: streamingLabel },
   );
   const speakerId = useId();
   const content = useRef<HTMLDivElement>(null);
   const { region, announce } = useAnnouncement();
   const wasWriting = useRef(false);
   useEffect(() => {
-    if (writing) announce(text.writing);
+    if (streaming) announce(text.writing);
     else if (wasWriting.current && content.current !== null)
       announce(wordsOf(content.current).trim());
-    wasWriting.current = writing;
-  }, [writing, announce, text.writing]);
-  const state = useMemo(() => ({ writing, content }), [writing]);
+    wasWriting.current = streaming;
+  }, [streaming, announce, text.writing]);
+  const state = useMemo(() => ({ streaming, content }), [streaming]);
   return (
     <article
       aria-labelledby={speakerId}
-      aria-busy={writing || undefined}
+      aria-busy={streaming || undefined}
       {...rest}
       className={classes("ui-message", className)}
       data-from={from}
-      data-writing={writing || undefined}
+      data-streaming={streaming || undefined}
     >
       <span id={speakerId} className="ui-spoken">
         {speaker ?? text[from]}
@@ -129,7 +129,7 @@ export function MessageContent({
   ref,
   ...rest
 }: ComponentProps<"div">) {
-  const { writing, content } = useMessage();
+  const { streaming, content } = useMessage();
   const isEmpty =
     children === undefined ||
     children === null ||
@@ -146,7 +146,7 @@ export function MessageContent({
       }}
       className={classes("ui-message__content ui-content", className)}
     >
-      {isEmpty && writing ? (
+      {isEmpty && streaming ? (
         <p>
           <Thinking aria-hidden />
         </p>
@@ -161,22 +161,22 @@ export function MessageContent({
 
 // Keeps its room while the answer is written and fades in once it is whole.
 export function MessageActions({ className, ...rest }: ComponentProps<"div">) {
-  const { writing } = useMessage();
+  const { streaming } = useMessage();
   return (
     <div
       {...rest}
       className={classes("ui-message__actions", className)}
-      inert={writing}
+      inert={streaming}
     />
   );
 }
 
-export type MessageCopyProps = Omit<CopyButtonProps, "text"> & {
+export type MessageCopyButtonProps = Omit<CopyButtonProps, "text"> & {
   // Without it the words of the message are copied as they stand.
   readonly text?: CopyButtonProps["text"];
 };
 
-export function MessageCopy({ text, ...rest }: MessageCopyProps) {
+export function MessageCopyButton({ text, ...rest }: MessageCopyButtonProps) {
   const { content } = useMessage();
   return (
     <CopyButton
@@ -190,16 +190,19 @@ export function MessageCopy({ text, ...rest }: MessageCopyProps) {
   );
 }
 
-export type MessageRetryProps = Omit<
+export type MessageRetryButtonProps = Omit<
   ComponentProps<typeof IconButton>,
   "label" | "children"
 > & { readonly label?: string };
 
-export function MessageRetry({ label, ...rest }: MessageRetryProps) {
+export function MessageRetryButton({
+  label,
+  ...rest
+}: MessageRetryButtonProps) {
   const text = useUiText(
     {
       ja: { label: "回答をやり直す" },
-      zh: { label: "重新回答" },
+      zh: { label: "重新生成" },
       ko: { label: "다시 답변받기" },
       en: { label: "Try again" },
     },
@@ -238,7 +241,7 @@ export function MessageRating({
       ja: { good: "良い回答", bad: "良くない回答" },
       zh: { good: "回答得好", bad: "回答得不好" },
       ko: { good: "좋은 답변", bad: "아쉬운 답변" },
-      en: { good: "Good answer", bad: "Bad answer" },
+      en: { good: "Good response", bad: "Bad response" },
     },
     { good: goodLabel, bad: badLabel },
   );
@@ -251,7 +254,7 @@ export function MessageRating({
       aria-pressed={value === rating}
       onClick={() => onValueChange(value === rating ? undefined : rating)}
     >
-      <StateIcon off={<Icon icon={icon} />} on={<Icon icon={filled} />} />
+      <ToggleIcon off={<Icon icon={icon} />} on={<Icon icon={filled} />} />
     </IconButton>
   ));
 }

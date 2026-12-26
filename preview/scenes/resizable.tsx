@@ -32,7 +32,7 @@ export default function ResizableScene() {
         </div>
         <div
           className="ui-panel-line"
-          data-ruled=""
+          data-line=""
           data-drawn={beat === 1 || beat === 2 ? "" : undefined}
         >
           <div className="ui-panel-line__grip" />

@@ -17,11 +17,11 @@
 }
 
 /* What is done steps back, so that the eye finds the one that goes on. */
-.pv-scene--plan .ui-run-line[data-state="done"] {
+.pv-scene--plan .ui-activity-row[data-state="done"] {
   --run-ink: var(--color-text-3);
 }
 
-.pv-scene--plan .ui-run-line__text {
+.pv-scene--plan .ui-activity-row__text {
   transition: color 320ms var(--ease);
 }
 
@@ -33,11 +33,11 @@
   }
 
   .pv-scene--plan .ui-plan__chevron,
-  .pv-scene--plan .ui-run-steps__step:first-child {
+  .pv-scene--plan .ui-agent-steps__step:first-child {
     display: none;
   }
 
-  .pv-scene--plan .ui-run-line__row {
+  .pv-scene--plan .ui-activity-row__row {
     padding-inline-end: 0;
   }
 }

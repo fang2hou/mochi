@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
-import { CheckBox, CheckBoxGroup } from "../../registry/ui/check-box";
-import { Choice } from "../../registry/ui/choice";
+import { Checkbox, CheckboxGroup } from "../../registry/ui/checkbox";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import {
   Field,
   FieldLabel,
@@ -11,8 +11,8 @@ import {
 } from "../../registry/ui/field";
 import { Input } from "../../registry/ui/input";
 import { NumberField } from "../../registry/ui/number-field";
-import { SelectMenu } from "../../registry/ui/select-menu";
-import { StableText } from "../../registry/ui/stable-text";
+import { SimpleSelect } from "../../registry/ui/simple-select";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Textarea } from "../../registry/ui/textarea";
 import {
   type DemoMeta,
@@ -23,7 +23,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "フォーム項目", zh: "表单项", en: "Field" },
+  title: { ja: "フォームフィールド", zh: "表单项", en: "Field" },
   group: "inputs",
   order: 3,
 };
@@ -31,10 +31,10 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    optionalField: "任意の項目",
+    optionalField: "任意項目",
     disabled: "無効",
-    oneLine: "説明とエラーは同じ行に",
-    oneLineNote: "エラーは説明と入れ替わりに現れ、下の内容は動きません。",
+    oneLine: "ヘルプテキストとエラーの切り替え",
+    oneLineNote: "エラーは説明と入れ替わりで表示され、下の内容はずれません。",
     space: "スペース名",
     sales: "営業部",
     taken: "同じ名前のスペースがあります",
@@ -42,10 +42,10 @@ const texts = defineTexts({
     optional: "任意",
     display: "表示名",
     example: "例：田中",
-    clear: "エラーを消す",
-    raise: "エラーを出す",
-    validation: "入力の検証",
-    validationNote: "入力欄を離れたときに確かめます。",
+    clear: "エラーを解除",
+    raise: "エラーを表示",
+    validation: "バリデーション",
+    validationNote: "フォーカスが外れたときに検証します。",
     postalWrong: "郵便番号は7桁の数字で入力してください",
     postal: "郵便番号",
     postalHelp: "ハイフンはなくてもかまいません",
@@ -75,21 +75,21 @@ const texts = defineTexts({
     optionalField: "选填项",
     disabled: "禁用",
     oneLine: "说明与错误共用一行",
-    oneLineNote: "错误淡入取代说明，下面的内容不移动。",
+    oneLineNote: "错误信息原位淡入，不引起下方布局偏移。",
     space: "空间名称",
     sales: "销售部",
-    taken: "已经有同名的空间",
-    everyone: "所有成员都能看到",
+    taken: "已存在同名空间",
+    everyone: "所有成员可见",
     optional: "选填",
     display: "显示名称",
     example: "例如：小林",
-    clear: "消除错误",
+    clear: "清除错误",
     raise: "显示错误",
-    validation: "自带的校验",
-    validationNote: "离开输入框时检查。",
-    postalWrong: "请输入七位数字的邮政编码",
+    validation: "失焦校验",
+    validationNote: "失焦时触发校验。",
+    postalWrong: "请输入 7 位数字邮政编码",
     postal: "邮政编码",
-    postalHelp: "可以不写连字符",
+    postalHelp: "连字符可省略",
     plan: "套餐",
     standard: "标准版",
     planHelp: "如需更改，请联系管理员",
@@ -113,43 +113,43 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    optionalField: "An optional field",
+    optionalField: "Optional field",
     disabled: "Disabled",
-    oneLine: "Help and error share a line",
+    oneLine: "Inline error transition",
     oneLineNote:
-      "The error fades in over the help text, and nothing below it moves.",
-    space: "Space name",
+      "Errors crossfade with help text without shifting layout below.",
+    space: "Workspace name",
     sales: "Sales",
-    taken: "There is already a space with this name",
-    everyone: "Every member sees this",
+    taken: "That workspace name is already taken",
+    everyone: "Visible to all workspace members",
     optional: "Optional",
     display: "Display name",
-    example: "For example, Maya",
-    clear: "Clear the error",
-    raise: "Show the error",
+    example: "e.g., Maya",
+    clear: "Clear error",
+    raise: "Trigger error",
     validation: "Validation",
-    validationNote: "Checked when you leave the field.",
-    postalWrong: "Enter the postal code as seven digits",
+    validationNote: "Validates on blur.",
+    postalWrong: "Enter a 7-digit postal code",
     postal: "Postal code",
-    postalHelp: "The hyphen is optional",
+    postalHelp: "Hyphen is optional",
     plan: "Plan",
     standard: "Standard",
-    planHelp: "Ask an admin to change this",
-    scene: "Inviting a member",
-    invite: "Invite a member",
+    planHelp: "Contact an admin to change plans",
+    scene: "Member invitation form",
+    invite: "Invite member",
     email: "Email address",
-    emailWrong: "Check the format of the address",
-    emailHelp: "We will send an invitation",
+    emailWrong: "Enter a valid email address",
+    emailHelp: "Sends an email invitation",
     role: "Role",
     owner: "Admin",
     editor: "Editor",
     viewer: "Viewer",
-    valid: "Valid for",
+    valid: "Expires in",
     days: "days",
     message: "Message",
-    addWord: "Add a few words",
+    addWord: "Add a personal note",
     notices: "Notifications",
-    joined: "Tell me when they join",
+    joined: "Notify me when they join",
     copyMe: "Send me a copy",
     send: "Send invitation",
   },
@@ -190,7 +190,7 @@ function ErrorInPlace() {
         </FieldMessage>
       </Field>
       <Button tone="ghost" size="small" onClick={() => setWrong(!wrong)}>
-        <StableText
+        <StableWidthText
           current={wrong ? t.clear : t.raise}
           variants={[t.clear, t.raise]}
           align="center"
@@ -275,7 +275,7 @@ function Invitation() {
         >
           <Field>
             <FieldLabel>{t.role}</FieldLabel>
-            <SelectMenu
+            <SimpleSelect
               label={t.role}
               value={role}
               options={[
@@ -295,14 +295,14 @@ function Invitation() {
           <FieldLabel note={t.optional}>{t.message}</FieldLabel>
           <Textarea minRows={2} placeholder={t.addWord} />
         </Field>
-        <CheckBoxGroup defaultValue={["notice"]} aria-label={t.notices}>
-          <Choice control={<CheckBox name="notice" value="notice" />}>
+        <CheckboxGroup defaultValue={["notice"]} aria-label={t.notices}>
+          <FormControlLabel control={<Checkbox name="notice" value="notice" />}>
             {t.joined}
-          </Choice>
-          <Choice control={<CheckBox name="copy" value="copy" />}>
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox name="copy" value="copy" />}>
             {t.copyMe}
-          </Choice>
-        </CheckBoxGroup>
+          </FormControlLabel>
+        </CheckboxGroup>
       </Fieldset>
       <Button tone="primary" type="submit">
         {t.send}

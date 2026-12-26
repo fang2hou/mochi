@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ツールの利用", zh: "工具调用", en: "Tool call" },
+  title: { ja: "ツール呼び出し", zh: "工具调用", en: "Tool call" },
   group: "agents",
   order: 9,
 };
@@ -19,13 +19,13 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     done: "完了",
-    doneNote: "押すと、渡した内容と返ってきた結果を確かめられます。",
+    doneNote: "押すと展開し、入力と出力を確認できます。",
     running: "実行中",
     failed: "失敗",
-    failedNote: "失敗したときだけ、自分から開いて理由を見せます。",
-    simple: "1行だけ",
+    failedNote: "失敗時は自動で展開し、エラー内容を表示します。",
+    simple: "1行表示",
     scene: "呼び出しから結果まで",
-    again: "もう一度見る",
+    again: "もう一度再生",
     looking: "来週の会議室の空きを調べています",
     looked: "来週の会議室の空きを調べました",
     daysLabel: "期間",
@@ -48,17 +48,17 @@ const texts = defineTexts({
     subjectLabel: "件名",
     subject: "お見積もりの有効期限について",
     refused:
-      "添付ファイルが25MBを超えているため、相手のサーバーに受け取ってもらえませんでした。",
+      "添付ファイルが 25 MB を超えているため、宛先サーバーに拒否されました。",
   },
   zh: {
     done: "已完成",
-    doneNote: "点开可以看到传入的内容和返回的结果。",
+    doneNote: "展开可查看调用的输入与输出结果。",
     running: "进行中",
     failed: "失败",
-    failedNote: "只有失败时才会自动展开说明原因。",
-    simple: "只有一行",
-    scene: "从调用到得到结果",
-    again: "再看一遍",
+    failedNote: "调用失败时自动展开错误信息。",
+    simple: "单行展示",
+    scene: "完整调用过程",
+    again: "重新播放",
     looking: "正在查询下周会议室的空闲时间",
     looked: "查好了下周会议室的空闲时间",
     daysLabel: "日期",
@@ -79,40 +79,40 @@ const texts = defineTexts({
     to: "海港工业采购部 周敏",
     subjectLabel: "主题",
     subject: "关于报价的有效期",
-    refused: "附件超过 25 MB，被对方的邮件服务器拒收了。",
+    refused: "附件超过 25 MB，对方邮件服务器拒收。",
   },
   en: {
     done: "Done",
-    doneNote: "Press the line to see what it was given and what came back.",
+    doneNote: "Press the row to expand its input and output.",
     running: "Running",
     failed: "Failed",
-    failedNote: "Only when it fails does it open by itself, to say why.",
-    simple: "The line alone",
-    scene: "From the call to the result",
+    failedNote: "Expands automatically on failure to show the error.",
+    simple: "Without details",
+    scene: "Running to completion",
     again: "Play again",
-    looking: "Checking which meeting rooms are free next week",
-    looked: "Checked which meeting rooms are free next week",
+    looking: "Checking available meeting rooms for next week",
+    looked: "Checked available meeting rooms for next week",
     daysLabel: "Days",
-    days: "Monday 5 to Friday 9 January",
+    days: "Mon, Jan 5 to Fri, Jan 9",
     peopleLabel: "People",
     people: "8 or more",
     timeLabel: "Time",
-    time: "1 pm to 5 pm",
-    free: "The large room is free on Wednesday from one to five. The other rooms are too small.",
-    contacts: "Looked up the contact in the customer records",
+    time: "1:00 PM to 5:00 PM",
+    free: "The large room is open Wednesday from 1:00 PM to 5:00 PM. Other rooms are too small.",
+    contacts: "Looked up contact in customer records",
     companyLabel: "Company",
-    company: "Harbour Works",
+    company: "Harbor Works",
     departmentLabel: "Department",
     department: "Purchasing",
     found:
-      "Your contact in purchasing is Helen Marsh. She is easiest to reach by phone after ten.",
-    mail: "Could not send the email to Helen Marsh",
+      "Your purchasing contact is Helen Marsh. She’s easiest to reach by phone after 10:00 AM.",
+    mail: "Could not send email to Helen Marsh",
     toLabel: "To",
-    to: "Helen Marsh, Harbour Works",
+    to: "Helen Marsh, Harbor Works",
     subjectLabel: "Subject",
     subject: "How long your quote is valid",
     refused:
-      "The attachment is larger than 25 MB, so their mail server did not accept it.",
+      "The attachment exceeds 25 MB and was rejected by their mail server.",
   },
 });
 
@@ -123,7 +123,7 @@ function Done() {
       icon={BookUser}
       state="done"
       text={t.contacts}
-      tookMs={1400}
+      durationMs={1400}
       input={[
         [t.companyLabel, t.company],
         [t.departmentLabel, t.department],
@@ -136,7 +136,7 @@ function Done() {
 
 function LineAlone() {
   const t = useTexts(texts);
-  return <ToolCall state="done" text={t.looked} tookMs={3200} />;
+  return <ToolCall state="done" text={t.looked} durationMs={3200} />;
 }
 
 function Running() {
@@ -166,7 +166,7 @@ function Failed() {
       icon={Mail}
       state="failed"
       text={t.mail}
-      tookMs={5200}
+      durationMs={5200}
       input={[
         [t.toLabel, t.to],
         [t.subjectLabel, t.subject],
@@ -211,7 +211,7 @@ function Lookup() {
         state={done ? "done" : "running"}
         text={done ? t.looked : t.looking}
         since={since}
-        tookMs={done ? 3200 : undefined}
+        durationMs={done ? 3200 : undefined}
         input={[
           [t.daysLabel, t.days],
           [t.peopleLabel, t.people],

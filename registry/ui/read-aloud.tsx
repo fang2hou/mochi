@@ -43,11 +43,11 @@ export function ReadAloud({
       ja: {
         read: "読み上げる",
         pause: "一時停止",
-        resume: "続きを読み上げる",
-        stop: "読み上げを止める",
+        resume: "読み上げを再開",
+        stop: "読み上げを停止",
         playing: "読み上げています",
         paused: "一時停止しました",
-        stopped: "読み上げが終わりました",
+        stopped: "読み上げを終了しました",
       },
       zh: {
         read: "朗读",
@@ -79,7 +79,7 @@ export function ReadAloud({
       en: {
         read: "Read aloud",
         pause: "Pause reading",
-        resume: "Go on reading",
+        resume: "Resume reading",
         stop: "Stop reading",
         playing: "Reading aloud",
         paused: "Paused",

@@ -3,7 +3,7 @@ import {
   Message,
   MessageActions,
   MessageContent,
-  MessageCopy,
+  MessageCopyButton,
 } from "../../registry/ui/message";
 import { ReadAloud, type Reading } from "../../registry/ui/read-aloud";
 import {
@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "読み上げ", zh: "朗读", en: "Read aloud" },
+  title: { ja: "読み上げ", zh: "语音朗读", en: "Read aloud" },
   group: "agents",
   order: 24,
 };
@@ -24,9 +24,9 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    scene: "回答を聞く",
+    scene: "回答の読み上げ",
     sceneNote:
-      "停止ボタンは最後に現れるので、ほかのボタンは動きません。声は流れず、6秒で読み終わります。",
+      "停止ボタンは末尾に表示されるためほかのボタンがずれず、音声は再生せずに6秒で完了します。",
     answer:
       "会議室は金曜日の15時から空いています。予約する場合は、参加する人数を教えてください。",
     states: "状態",
@@ -34,20 +34,20 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    scene: "听回答",
+    scene: "语音朗读",
     sceneNote:
-      "停止按钮出现在最后，其他按钮都不会移动。这里没有声音，六秒后读完。",
+      "停止按钮追加在末尾，其余按钮不会位移。示例无音频，6 秒后自动结束。",
     answer: "会议室周五下午三点以后有空。需要预订的话，请告诉我参加的人数。",
     states: "状态",
     disabled: "禁用",
   },
   en: {
     basic: "Basic",
-    scene: "Listen to an answer",
+    scene: "Read aloud",
     sceneNote:
-      "Stop comes last in the row, so the other buttons stay where they are. There is no sound here; it ends after six seconds.",
+      "The stop button appears last to avoid layout shift. Audio is simulated and ends after six seconds.",
     answer:
-      "The meeting room is free on Friday from three. If you’d like to book it, tell me how many of you there will be.",
+      "The conference room is open on Friday from 3:00 PM. Let me know the headcount if you’d like me to book it.",
     states: "States",
     disabled: "Disabled",
   },
@@ -95,7 +95,7 @@ function Answer() {
     <Message from="agent">
       <MessageContent>{t.answer}</MessageContent>
       <MessageActions>
-        <MessageCopy />
+        <MessageCopyButton />
         <ReadAloud
           state={state}
           onStateChange={(next) => {

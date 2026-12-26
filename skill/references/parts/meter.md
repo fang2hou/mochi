@@ -1,8 +1,8 @@
 # meter
 
-A measured share of a limit: storage, a quota.
+Share of a fixed limit, like storage or quota.
 
-Not for: progress (`progress-bar`).
+Not for: progress (`progress`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/meter

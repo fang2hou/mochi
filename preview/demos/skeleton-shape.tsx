@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "../../registry/ui/card";
-import { Exchange } from "../../registry/ui/exchange";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import {
@@ -28,8 +28,8 @@ import {
 
 export const meta: DemoMeta = {
   title: {
-    ja: "読み込み中の形",
-    zh: "加载中的形状",
+    ja: "スケルトンシェイプ",
+    zh: "骨架图形",
     en: "Skeleton shapes",
   },
   group: "display",
@@ -43,19 +43,19 @@ type Months = [string, string, string, string, string, string];
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    textShape: "文章",
-    rowShape: "一覧の行",
-    tableShape: "表",
+    textShape: "テキスト段落",
+    rowShape: "リスト行",
+    tableShape: "テーブル",
     cardShape: "カード",
-    chartShape: "グラフ",
-    shapes: "形と内容",
+    chartShape: "チャート",
+    shapes: "シェイプと実コンテンツ",
     shapesNote:
-      "左が読み込み中の形、右が届いた内容です。高さはどれも同じです。",
-    slow: "1.5秒かかる",
-    quick: "すぐ届く",
-    page: "ひとつの画面",
+      "左がスケルトン、右が実際のコンテンツです。高さはどちらも同じです。",
+    slow: "1.5秒の読み込み",
+    quick: "即時の読み込み",
+    page: "Exchange との組み合わせ",
     pageNote:
-      "0.12秒以内に届けば形は出ません。一度出た形は、少なくとも0.3秒は残ります。",
+      "120 ms 以内に届けば表示しません。一度表示したら、最低 300 ms は残します。",
     text: "来月の導入に向けて、見積もりを2案で提出することになりました。費用と期間の違いは表にまとめ、金曜日までに関係者へ共有します。質問は水曜日の定例で受け付けます。",
     people: [
       ["佐藤 美咲", "営業部"],
@@ -82,44 +82,43 @@ const texts = defineTexts({
     cardShape: "卡片",
     chartShape: "图表",
     shapes: "形状与内容",
-    shapesNote: "左边是加载中的形状，右边是到达后的内容，两者一样高。",
-    slow: "需要 1.5 秒",
-    quick: "马上就到",
-    page: "一个画面",
-    pageNote: "0.12 秒内到达就不出现骨架；骨架一旦出现，至少停留 0.3 秒。",
+    shapesNote: "左侧为骨架图形，右侧为真实内容，两者等高。",
+    slow: "耗时 1.5 秒",
+    quick: "立即返回",
+    page: "整块视图切换",
+    pageNote: "0.12 秒内返回不显示骨架；一旦显示至少保持 0.3 秒。",
     text: "为了下个月上线，我们决定提交两个报价方案。费用和工期的差别会整理成表格，周五之前发给相关同事。有疑问可以在周三的例会上提出，会后统一回复。",
     people: [
-      ["林 晓雯", "销售部"],
-      ["陈 宇", "研发部"],
-      ["王 思远", "人事部"],
+      ["林晓雯", "销售部"],
+      ["陈宇", "研发部"],
+      ["王思远", "人事部"],
     ] as [Pair, Pair, Pair],
     head: ["内容", "负责人", "期限"] as Row,
     rows: [
-      ["提交报价", "林晓雯", "12月4日"],
-      ["准备环境", "陈宇", "12月9日"],
-      ["说明会通知", "王思远", "12月11日"],
-      ["核对合同", "林晓雯", "12月15日"],
+      ["提交报价", "林晓雯", "12 月 4 日"],
+      ["准备环境", "陈宇", "12 月 9 日"],
+      ["说明会通知", "王思远", "12 月 11 日"],
+      ["核对合同", "林晓雯", "12 月 15 日"],
     ] as [Row, Row, Row, Row],
     card: "上线准备",
     cardText:
       "4 项中已完成 2 项。其余由负责人在本周内确认，下周例会上汇报进展和结果。",
-    chart: ["7月", "8月", "9月", "10月", "11月", "12月"] as Months,
+    chart: ["7 月", "8 月", "9 月", "10 月", "11 月", "12 月"] as Months,
   },
   en: {
     basic: "Basic",
     textShape: "Text",
-    rowShape: "Rows of a list",
+    rowShape: "List rows",
     tableShape: "Table",
     cardShape: "Card",
     chartShape: "Chart",
-    shapes: "Shape and content",
-    shapesNote:
-      "The shape while it loads, and beside it what arrives. Both are equally high.",
-    slow: "Takes 1.5 s",
-    quick: "Is there at once",
-    page: "One view",
+    shapes: "Skeleton and content",
+    shapesNote: "Matches the exact height of the loaded text shown beside it.",
+    slow: "Slow (1.5 s)",
+    quick: "Instant",
+    page: "Loading transition",
     pageNote:
-      "What arrives within 0.12 s shows no skeleton; one that has come stays for at least 0.3 s.",
+      "Skips the skeleton if content loads within 0.12 s, and keeps it visible for at least 0.3 s once shown.",
     text: "We agreed to send two quotes ahead of next month’s launch. A table will show how they differ in cost and time, and everyone involved gets it by Friday.",
     people: [
       ["Maya Reed", "Sales"],
@@ -128,14 +127,14 @@ const texts = defineTexts({
     ] as [Pair, Pair, Pair],
     head: ["Task", "Owner", "Due"] as Row,
     rows: [
-      ["Send the quotes", "Maya", "4 Dec"],
-      ["Set up the servers", "Owen", "9 Dec"],
-      ["Invite to the briefing", "Ines", "11 Dec"],
-      ["Check the contract", "Maya", "15 Dec"],
+      ["Send the quotes", "Maya", "Dec 4"],
+      ["Set up the servers", "Owen", "Dec 9"],
+      ["Send briefing invites", "Ines", "Dec 11"],
+      ["Check the contract", "Maya", "Dec 15"],
     ] as [Row, Row, Row, Row],
-    card: "Getting ready",
+    card: "Preparing",
     cardText:
-      "Two of four tasks are done. Their owners check the others this week and report on Tuesday.",
+      "Two of four tasks are done. Owners will review the rest this week and report on Tuesday.",
     chart: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as Months,
   },
 });
@@ -340,7 +339,7 @@ function OneView() {
           {t.quick}
         </Button>
       </div>
-      <Exchange
+      <ContentTransition
         value="view"
         loading={wait !== undefined}
         skeleton={
@@ -363,7 +362,7 @@ function OneView() {
             <Person name={t.people[2][0]} team={t.people[2][1]} />
           </List>
         </div>
-      </Exchange>
+      </ContentTransition>
     </div>
   );
 }

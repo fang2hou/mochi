@@ -2,7 +2,7 @@ import { Play } from "lucide-react";
 import { useLayoutEffect, useState, type ReactNode } from "react";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
-import { Tallies } from "../../registry/ui/facts";
+import { InlineCounts } from "../../registry/ui/metadata";
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
@@ -212,7 +212,7 @@ function Swatch({ name, value, tokens }: SwatchProps) {
             </Badge>
           )}
         </span>
-        <Tallies
+        <InlineCounts
           aria-label={t.contrast}
           className="pv-swatch__contrast"
           items={measures.map(({ label, ratio }) => [label, ratio.toFixed(1)])}
@@ -267,7 +267,7 @@ const typeSamples: Readonly<
         会议<b>要点</b>
       </>
     ),
-    text: "会上定下的事，当场就写成简短的记录。日后再看，谁在什么时候之前完成什么，一眼就能明白。",
+    text: "会上定下的事项当场整理成简短纪要，日后翻阅时，负责人与截止时间一目了然。",
   },
   ko: {
     font: "--font-body-ko",
@@ -285,7 +285,7 @@ const typeSamples: Readonly<
         Meeting <b>notes</b>
       </>
     ),
-    text: "Whatever the meeting settles is written down on the spot, in a few words. Read it again later and you still see who does what, and by when.",
+    text: "Write down key decisions during the meeting in a few clear lines. Anyone reading later can see right away who owns each task and when it’s due.",
   },
 };
 

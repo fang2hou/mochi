@@ -20,7 +20,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "トグルグループ", zh: "切换组", en: "Toggle group" },
+  title: { ja: "トグルグループ", zh: "切换按钮组", en: "Toggle group" },
   group: "inputs",
   order: 17,
 };
@@ -28,13 +28,13 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "選べるのは一つだけ。もう一度押すと解除されます。",
-    several: "いくつも選ぶ",
+    basicNote: "選べるのは1つだけです。もう一度押すと解除されます。",
+    several: "複数選択",
     withCount: "件数付き",
     withIcon: "アイコン付き",
-    joined: "一つの地に並べる",
-    joinedNote: "joined で、ボタンを一つの地の上に置きます。",
-    scene: "文字の書式を選ぶ",
+    joined: "一体型グループ",
+    joinedNote: "joined でボタンを 1 つのコンテナにまとめます。",
+    scene: "テキスト書式の切り替え",
     kind: "種類",
     customer: "お客様",
     product: "製品",
@@ -50,13 +50,13 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "只能选一个，再点一次就取消。",
+    basicNote: "默认单选，再次点击取消选中。",
     several: "多选",
     withCount: "带数量",
     withIcon: "带图标",
-    joined: "连成一组",
-    joinedNote: "加上 joined，几个按钮放在同一块底上。",
-    scene: "设置文字格式",
+    joined: "合并底板",
+    joinedNote: "传入 joined 后，按钮共享同一块底板。",
+    scene: "文本样式工具栏",
     kind: "种类",
     customer: "客户",
     product: "产品",
@@ -72,14 +72,15 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    basicNote: "One at a time; press it again to clear it.",
-    several: "Several at once",
+    basicNote:
+      "Selects one item at a time; press the active item again to clear it.",
+    several: "Multiple selection",
     withCount: "With counts",
     withIcon: "With icons",
-    joined: "On one ground",
-    joinedNote: "With joined the buttons share one ground.",
-    scene: "Styling a sentence",
-    kind: "Kind",
+    joined: "Joined",
+    joinedNote: "Use joined so toggles share a single background.",
+    scene: "Text formatting",
+    kind: "Type",
     customer: "Customers",
     product: "Products",
     person: "People",
@@ -89,7 +90,7 @@ const texts = defineTexts({
     italic: "Italic",
     underline: "Underline",
     strike: "Strikethrough",
-    sentence: "This sentence takes the styles you choose.",
+    sentence: "This sentence reflects the selected styles.",
     disabled: "Disabled",
   },
 });

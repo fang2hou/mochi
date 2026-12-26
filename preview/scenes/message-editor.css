@@ -20,7 +20,7 @@
   white-space: nowrap;
 }
 
-.pv-rewritten .ui-changing-text {
+.pv-rewritten .ui-text-morph {
   isolation: isolate;
   margin-inline: 8px;
   color: var(--color-on-selection);
@@ -28,7 +28,7 @@
 }
 
 /* The word that is being replaced is marked, as one marks it to write over it. */
-.pv-rewritten .ui-changing-text::before {
+.pv-rewritten .ui-text-morph::before {
   content: "";
   position: absolute;
   z-index: -1;

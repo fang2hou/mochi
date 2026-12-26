@@ -5,7 +5,7 @@ import {
   type DemoEntry,
   type ItemEntry,
 } from "virtual:preview-index";
-import type { LazyCode } from "../../registry/ui/lazy-code";
+import type { LazyModule } from "../../registry/ui/lazy-module";
 import type { DemoGroup } from "./groups";
 import type { Texts } from "./language";
 import { pageCode } from "./page-code";
@@ -19,9 +19,9 @@ export interface DemoMeta {
 }
 
 export interface Demo extends DemoEntry {
-  readonly code: LazyCode<ComponentType>;
+  readonly code: LazyModule<ComponentType>;
   // What its tile on the opening page shows; without one the tile shows the page of the examples.
-  readonly scene: LazyCode<ComponentType> | undefined;
+  readonly scene: LazyModule<ComponentType> | undefined;
   readonly item: ItemEntry | undefined;
 }
 

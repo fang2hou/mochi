@@ -3,20 +3,20 @@ import { motion } from "motion/react";
 import { type CSSProperties, useState } from "react";
 import { Badge, type BadgeTone } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
-import { CheckBox } from "../../registry/ui/check-box";
-import { Choice } from "../../registry/ui/choice";
-import { Tallies } from "../../registry/ui/facts";
-import { ChangingText } from "../../registry/ui/changing-text";
-import { Exchange } from "../../registry/ui/exchange";
+import { Checkbox } from "../../registry/ui/checkbox";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
+import { InlineCounts } from "../../registry/ui/metadata";
+import { TextMorph } from "../../registry/ui/text-morph";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { still } from "../../registry/ui/glide";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SelectMenu } from "../../registry/ui/select-menu";
+import { SimpleSelect } from "../../registry/ui/simple-select";
 import { Slider } from "../../registry/ui/slider";
-import { StableText } from "../../registry/ui/stable-text";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Switch } from "../../registry/ui/switch";
 import {
   Table,
@@ -93,7 +93,7 @@ export function ClaimsPiece() {
         <TableHeader>
           <TableRow>
             <TableHead>
-              <CheckBox
+              <Checkbox
                 label={t.chooseAll}
                 disabled={waiting.length === 0}
                 checked={waiting.length > 0 && chosen.size === waiting.length}
@@ -135,7 +135,7 @@ export function ClaimsPiece() {
               transition={{ duration: still() ? 0 : 0.24 }}
             >
               <TableCell>
-                <CheckBox
+                <Checkbox
                   label={t.choose(title)}
                   disabled={state !== "waiting"}
                   checked={chosen.has(id)}
@@ -148,7 +148,7 @@ export function ClaimsPiece() {
               </TableCell>
               <TableCell>
                 <Badge tone={toneOf[state]}>
-                  <StableText
+                  <StableWidthText
                     align="center"
                     current={t.status[state]}
                     variants={Object.values(t.status)}
@@ -161,11 +161,11 @@ export function ClaimsPiece() {
         </TableBody>
       </Table>
       <div className="pv-claims__foot">
-        <Tallies
+        <InlineCounts
           items={[
             [
-              <ChangingText key="count" text={t.chosen(chosen.size)} />,
-              <ChangingText key="sum" text={t.money(total)} />,
+              <TextMorph key="count" text={t.chosen(chosen.size)} />,
+              <TextMorph key="sum" text={t.money(total)} />,
             ],
           ]}
         />
@@ -242,9 +242,9 @@ function Bars({ bars, main }: BarsProps) {
               } as CSSProperties
             }
           >
-            <ChangingText text={written} />
+            <TextMorph text={written} />
             <i />
-            <ChangingText text={name} />
+            <TextMorph text={name} />
           </li>
         );
       })}
@@ -276,13 +276,13 @@ export function FiguresPiece() {
         <strong>{written(total)}</strong>
         {t.unit}
       </p>
-      <Exchange value={still() ? view : "both"}>
+      <ContentTransition value={still() ? view : "both"}>
         <Bars
           bars={byView[view]}
           main={view === "month" ? byMonth.length - 1 : 0}
         />
-      </Exchange>
-      <Tallies
+      </ContentTransition>
+      <InlineCounts
         className="pv-figures__split"
         items={[
           [t.byAgent, written(answeredByAgent)],
@@ -364,7 +364,7 @@ export function MembersPiece() {
                 <strong>{name}</strong>
                 {team}
               </span>
-              <SelectMenu<Role>
+              <SimpleSelect<Role>
                 label={t.roleOf(name)}
                 size="small"
                 value={roles[name] ?? role}
@@ -390,21 +390,21 @@ export function SettingsPiece() {
   const [volume, setVolume] = useState(60);
   return (
     <Piece name="settings" label={t.settings} tone="cream">
-      <Choice controlAtEnd control={<Switch defaultChecked />}>
+      <FormControlLabel controlAtEnd control={<Switch defaultChecked />}>
         {t.finished}
-      </Choice>
-      <Choice controlAtEnd control={<Switch defaultChecked />}>
+      </FormControlLabel>
+      <FormControlLabel controlAtEnd control={<Switch defaultChecked />}>
         {t.asked}
-      </Choice>
-      <Choice controlAtEnd control={<Switch />}>
+      </FormControlLabel>
+      <FormControlLabel controlAtEnd control={<Switch />}>
         {t.digest}
-      </Choice>
-      <Choice
+      </FormControlLabel>
+      <FormControlLabel
         controlAtEnd
         control={<Switch checked={sound} onCheckedChange={setSound} />}
       >
         {t.sound}
-      </Choice>
+      </FormControlLabel>
       <Slider
         label={t.volume}
         showValue

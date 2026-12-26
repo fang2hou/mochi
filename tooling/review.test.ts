@@ -5,7 +5,7 @@ const rules = (name: string, source: string) =>
   review(name, source).map((finding) => finding.rule);
 
 test("finds what breaks the design in a sheet", () => {
-  expect(rules("a.css", ".a { color: #333; }")).toEqual(["colour"]);
+  expect(rules("a.css", ".a { color: #333; }")).toEqual(["color"]);
   expect(rules("a.css", ".a { border-radius: 8px; }")).toEqual(["radius"]);
   expect(
     rules("a.css", ".save-button { border-radius: 999px; cursor: pointer; }"),
@@ -16,7 +16,7 @@ test("finds what breaks the design in a sheet", () => {
     "gold",
   ]);
   expect(rules("a.css", ".ui-a { --tone: light-dark(#fff, #000); }")).toEqual([
-    "colour",
+    "color",
   ]);
   expect(rules("a.css", ".a { color: var(--color-surface); }")).toEqual([
     "dark",
@@ -30,10 +30,8 @@ test("finds what breaks the design in a component", () => {
   expect(rules("a.tsx", "<p>{size} · {owner}</p>")).toEqual(["separator"]);
   expect(rules("a.tsx", "<p>10分・佐藤</p>")).toEqual(["separator"]);
   expect(rules("a.tsx", '<p>{tags.join(" / ")}</p>')).toEqual(["separator"]);
-  expect(rules("a.tsx", '<i style={{ color: "#fff" }} />')).toEqual(["colour"]);
-  expect(rules("a.tsx", '<p className="bg-red-500 p-2" />')).toEqual([
-    "colour",
-  ]);
+  expect(rules("a.tsx", '<i style={{ color: "#fff" }} />')).toEqual(["color"]);
+  expect(rules("a.tsx", '<p className="bg-red-500 p-2" />')).toEqual(["color"]);
   expect(
     rules(
       "a.tsx",

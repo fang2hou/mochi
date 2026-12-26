@@ -1,0 +1,11 @@
+# segment-layout
+
+Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.
+
+```sh
+npx shadcn@latest add fang2hou/mochi/segment-layout
+```
+
+Files: `segment-layout.ts`. Comes with: `glide`, `together`.
+
+Also exports: `segmentRowClass`, `wishedRoom( widths: readonly number[], gap: number, kind: SegmentWidths = "equal", ): number`, `fitNames( names: readonly SegmentName[], gap: number, room: number, kind: SegmentWidths = "equal", ): SegmentFit`, `segmentRow(row: HTMLElement): SegmentRow`, `scrollToSegment( { start, end }: { readonly start: number; readonly end: number }, at: number, room: number, hidden: number, ): number`, `showSegment( track: HTMLElement, place: { readonly start: number; readonly end: number }, glides: boolean, ): void`.

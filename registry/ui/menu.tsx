@@ -347,7 +347,7 @@ export function MenuShortcut({ className, ...rest }: MenuShortcutProps) {
   return <span className={classes("ui-menu__shortcut", className)} {...rest} />;
 }
 
-export interface MenuChoicesProps<Value extends string> {
+export interface MenuRadioOptionsProps<Value extends string> {
   readonly label: string;
   readonly value: Value;
   readonly options: readonly {
@@ -358,13 +358,13 @@ export interface MenuChoicesProps<Value extends string> {
   readonly separated?: boolean;
 }
 
-export function MenuChoices<Value extends string>({
+export function MenuRadioOptions<Value extends string>({
   label,
   value,
   options,
   onChange,
   separated = false,
-}: MenuChoicesProps<Value>) {
+}: MenuRadioOptionsProps<Value>) {
   return (
     <>
       {separated && <MenuSeparator />}

@@ -1,14 +1,14 @@
 # toast
 
-News of something that happened elsewhere or can be undone.
+Notification for background events or undoable actions.
 
-Not for: the success of the button just pressed (`feedback`), an error in a form (`field`), a lasting state (`notice`).
+Not for: inline button confirmation (`feedback`), form validation errors (`field`), or persistent callouts (`notice`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/toast
 ```
 
-Files: `toast.tsx`, `toast.css`. Comes with: `button`, `confirm-glow`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `toast.tsx`, `toast.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `success-glow`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

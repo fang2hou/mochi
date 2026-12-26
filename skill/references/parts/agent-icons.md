@@ -1,8 +1,8 @@
 # agent-icons
 
-The signs of an agent and of what AI wrote (`AgentIcon`), another agent it hands work to (`SubAgentIcon`), thinking (`ThinkingIcon`) and a spoken conversation (`VoiceIcon`), for screens of your own; the parts have them already. `AgentFilledIcon` stands for an agent without a logo among logos. They go through `Icon`.
+Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubAgentIcon`), reasoning (`ThinkingIcon`), and voice conversations (`VoiceIcon`) in custom UI—built-in components include them already. Use `AgentFilledIcon` for an agent without a logo alongside brand logos. Rendered via `Icon`.
 
-Not for: a tool call (`Wrench`) or dictation (`Mic`); stars, a brain or a robot beside them.
+Not for: a tool call (`Wrench`), dictation (`Mic`), or star, brain, or robot icons.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/agent-icons

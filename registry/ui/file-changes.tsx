@@ -34,8 +34,8 @@ const icons: Readonly<Record<NonNullable<ChangedFile["change"]>, LucideIcon>> =
 
 const headings: ByLanguage<(files: number) => string> = {
   ja: (files) => `${files}件のファイルを変更`,
-  zh: (files) => `更改了 ${files} 个文件`,
-  "zh-Hant": (files) => `變更了 ${files} 個檔案`,
+  zh: (files) => `已修改 ${files} 个文件`,
+  "zh-Hant": (files) => `已變更 ${files} 個檔案`,
   ko: (files) => `파일 ${files}개 변경`,
   en: (files) => (files === 1 ? "Changed 1 file" : `Changed ${files} files`),
 };
@@ -47,7 +47,7 @@ interface LinesProps {
 
 function Lines({ added = 0, removed = 0 }: LinesProps) {
   const text = useUiText({
-    ja: { added: "追加された行", removed: "削除された行" },
+    ja: { added: "追加行数", removed: "削除行数" },
     zh: { added: "新增行数", removed: "删除行数" },
     "zh-Hant": { added: "新增行數", removed: "刪除行數" },
     ko: { added: "추가된 줄", removed: "삭제된 줄" },

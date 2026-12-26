@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Avatar, AvatarGroup } from "../../registry/ui/avatar";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
-import { CheckBox } from "../../registry/ui/check-box";
-import { Choice } from "../../registry/ui/choice";
+import { Checkbox } from "../../registry/ui/checkbox";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import {
@@ -38,16 +38,16 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "面の色と角の丸みをそろえて、中身を載せます。",
-    scroll: "中でスクロール",
+    basicNote: "背景色と角丸のトークンを備えた汎用コンテナです。",
+    scroll: "内部スクロール",
     body: "会場は駅から歩いて5分の市民会館です。開始は13時、終了は16時を予定しています。持ち物はエプロンと手ぬぐいです。雨の場合も予定どおり行います。参加できなくなったときは、前日までに幹事へ知らせてください。",
-    tones: "色調",
-    tonesNote: "中のスクロール領域の端も、同じ色に溶け込みます。",
-    outline: "枠線",
-    radius: "角の丸み",
-    side: "一部だけ明るさを変える",
+    tones: "トーン",
+    tonesNote: "中の ScrollArea のフェードも同じ色になります。",
+    outline: "ボーダー付き",
+    radius: "角丸",
+    side: "部分的な外観の切り替え",
     sideNote:
-      "クラスを付けた要素の中だけが切り替わり、そこから開くメニューも同じ明るさになります。",
+      "light か dark のクラスを付けた要素の中だけが切り替わり、そこから開くメニューも同じ外観になります。",
     party: "年末の餅つき",
     joined: "参加",
     people: ["鈴木 健", "田中 葵", "高橋 蓮"],
@@ -73,15 +73,15 @@ const texts = defineTexts({
     scroll: "内部滚动",
     body: "场地是离车站步行 5 分钟的市民中心。预计 13 点开始，16 点结束。请自带围裙和毛巾。下雨也照常举行。如果临时不能参加，请在前一天告诉组织者。",
     tones: "色调",
-    tonesNote: "里面的滚动区域，边缘也会淡入同一个颜色。",
+    tonesNote: "内部滚动区域的边缘渐隐与表面同色。",
     outline: "描边",
     radius: "圆角",
-    side: "只切换一部分的明暗",
-    sideNote: "只有带类名的元素内部会切换，从中打开的菜单也保持同样的明暗。",
+    side: "局部切换深浅模式",
+    sideNote: "仅带类名的子树切换外观，从中弹出的菜单也继承该外观。",
     party: "年终捣年糕",
     joined: "参加",
-    people: ["林 晓雯", "陈 志远", "周 子涵"],
-    you: "你",
+    people: ["林晓雯", "陈志远", "周子涵"],
+    you: "我",
     answer: "是否参加",
     yes: "参加",
     maybe: "待定",
@@ -100,34 +100,35 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     basicNote:
-      "A ground with the colour and corners of the library, for anything to lie on.",
-    scroll: "Scrolling inside",
-    body: "We meet at the community hall, five minutes on foot from the station. We start at one and finish at four. Bring an apron and a towel. It goes ahead in the rain. If you cannot come after all, tell the host the day before.",
+      "A container with standard theme colors and corner radius for custom layouts.",
+    scroll: "Scrollable content",
+    body: "We’re meeting at the community center, a five-minute walk from the station, from 1:00 PM to 4:00 PM. Bring an apron and a towel. We’ll hold it rain or shine. If you can’t make it, let the host know the day before.",
     tones: "Tones",
-    tonesNote: "A scroll area inside fades into the same colour.",
-    outline: "Outline",
+    tonesNote:
+      "A nested scroll area matches its edge fades to the surface color.",
+    outline: "Outlined",
     radius: "Corners",
-    side: "Switch one part only",
+    side: "Scoped theme",
     sideNote:
-      "Only the element with the class changes, and a menu opened from it keeps the same side.",
+      "Switches only the element with the class, and menus opened from it inherit the same light or dark mode.",
     party: "Year-end mochi making",
     joined: "Going",
     people: ["Emma Clark", "Noah Reed", "Mia Stone"],
     you: "You",
-    answer: "Your answer",
+    answer: "Your response",
     yes: "Going",
     maybe: "Maybe",
     no: "Can’t go",
-    note: "A note to the host",
+    note: "Note to the host",
     bring: "Bring an apron",
     remind: "Remind me the day before",
-    rice: "How many to eat",
+    rice: "Servings",
     pin: "Pin",
     send: "Send reply",
     more: "More",
     calendar: "Add to calendar",
-    copy: "Copy the invitation link",
-    leave: "Decline the invitation",
+    copy: "Copy invite link",
+    leave: "Decline invitation",
   },
 });
 
@@ -291,10 +292,12 @@ function Invitation() {
       />
       <Input aria-label={t.note} placeholder={t.note} />
       <Slider label={t.rice} defaultValue={6} max={10} />
-      <Choice control={<CheckBox defaultChecked />}>{t.bring}</Choice>
-      <Choice control={<Switch defaultChecked />} controlAtEnd>
+      <FormControlLabel control={<Checkbox defaultChecked />}>
+        {t.bring}
+      </FormControlLabel>
+      <FormControlLabel control={<Switch defaultChecked />} controlAtEnd>
         {t.remind}
-      </Choice>
+      </FormControlLabel>
       <div style={row}>
         <Toggle
           tone="outline"

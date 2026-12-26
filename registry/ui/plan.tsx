@@ -10,9 +10,9 @@ import {
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { pressClass } from "./press";
-import { ProgressBar } from "./progress-bar";
+import { Progress } from "./progress";
 import { doneOfText } from "./run-state";
-import { type RunStep, RunStepList } from "./run-steps";
+import { type AgentStep, AgentStepList } from "./agent-steps";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./plan.css";
 
@@ -21,8 +21,8 @@ export interface PlanProps extends Omit<
   "children" | "title"
 > {
   readonly title?: string;
-  // In the order it will take them; the same steps as in `RunSteps`.
-  readonly steps: readonly RunStep[];
+  // In the order it will take them; the same steps as in `AgentSteps`.
+  readonly steps: readonly AgentStep[];
   readonly open?: boolean;
   readonly defaultOpen?: boolean;
   readonly onOpenChange?: (open: boolean) => void;
@@ -41,11 +41,11 @@ export function Plan({
   const locale = useUiLocale();
   const text = useUiText(
     {
-      ja: { title: "進め方", progress: "完了した手順" },
+      ja: { title: "計画", progress: "完了した手順" },
       zh: { title: "计划", progress: "已完成的步骤" },
       "zh-Hant": { title: "計畫", progress: "已完成的步驟" },
-      ko: { title: "진행 계획", progress: "완료한 단계" },
-      en: { title: "Plan", progress: "Steps done" },
+      ko: { title: "진행 계획", progress: "완료된 단계" },
+      en: { title: "Plan", progress: "Completed steps" },
     },
     { title },
   );
@@ -75,7 +75,7 @@ export function Plan({
           </span>
         </CollapsibleTrigger>
         <div className="ui-plan__bar">
-          <ProgressBar
+          <Progress
             value={done}
             max={Math.max(steps.length, 1)}
             tone="accent"
@@ -83,7 +83,7 @@ export function Plan({
           />
         </div>
         <CollapsiblePanel>
-          <RunStepList steps={steps} />
+          <AgentStepList steps={steps} />
         </CollapsiblePanel>
       </Collapsible>
     </section>

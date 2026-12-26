@@ -13,7 +13,7 @@ import {
 } from "./menu";
 import { classes } from "./part";
 import { pressClass } from "./press";
-import { StableText } from "./stable-text";
+import { StableWidthText } from "./stable-width-text";
 import { useUiText } from "./ui-text";
 import "./model-picker.css";
 
@@ -65,7 +65,7 @@ function Half<Value extends string>({
         disabled={disabled}
         aria-label={`${label} ${current ?? ""}`}
       >
-        <StableText current={current ?? label} variants={names} />
+        <StableWidthText current={current ?? label} variants={names} />
         <Icon icon={ChevronDown} size={14} />
       </MenuTrigger>
       <MenuContent align="start" side="top" label={label}>
@@ -114,11 +114,11 @@ export function ModelPicker<
 }: ModelPickerProps<Model, Effort>) {
   const text = useUiText(
     {
-      ja: { model: "モデル", effort: "考える時間" },
+      ja: { model: "モデル", effort: "思考時間" },
       zh: { model: "模型", effort: "思考时间" },
       "zh-Hant": { model: "模型", effort: "思考時間" },
-      ko: { model: "모델", effort: "생각하는 시간" },
-      en: { model: "Model", effort: "Thinking time" },
+      ko: { model: "모델", effort: "추론 강도" },
+      en: { model: "Model", effort: "Reasoning effort" },
     },
     { model: modelLabel, effort: effortLabel },
   );

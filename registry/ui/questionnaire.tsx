@@ -14,11 +14,11 @@ import {
   useState,
 } from "react";
 import { Button } from "./button";
-import { ChangingText } from "./changing-text";
-import { CheckBox, CheckBoxGroup } from "./check-box";
-import { Choice } from "./choice";
+import { TextMorph } from "./text-morph";
+import { Checkbox, CheckboxGroup } from "./checkbox";
+import { FormControlLabel } from "./form-control-label";
 import { sendsMessage } from "./composer-keys";
-import { Exchange } from "./exchange";
+import { ContentTransition } from "./content-transition";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { isComposing } from "./is-composing";
@@ -43,7 +43,7 @@ import {
   withWords,
 } from "./questionnaire-state";
 import { Radio, RadioGroup } from "./radio-group";
-import { StableText } from "./stable-text";
+import { StableWidthText } from "./stable-width-text";
 import { Textarea } from "./textarea";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./questionnaire.css";
@@ -122,16 +122,16 @@ function OwnWords({ question, draft, label, field, onDraft }: OwnWordsProps) {
   };
   return (
     <div
-      className="ui-choice ui-choice--card ui-lined ui-touch ui-questionnaire__own"
+      className="ui-form-control-label ui-form-control-label--card ui-lined ui-touch ui-questionnaire__own"
       onMouseDown={keepFocus}
       onClick={write}
       onBlur={letGo}
     >
-      <span className="ui-choice__control">
+      <span className="ui-form-control-label__control">
         {single ? (
           <Radio ref={control} value={ownValue} label={label} />
         ) : (
-          <CheckBox ref={control} value={ownValue} label={label} />
+          <Checkbox ref={control} value={ownValue} label={label} />
         )}
       </span>
       <Textarea
@@ -187,16 +187,16 @@ function Ask({
   const rows = (
     <>
       {options.map(({ value, label, note }) => (
-        <Choice
+        <FormControlLabel
           key={value}
           card
           description={note}
           control={
-            single ? <Radio value={value} /> : <CheckBox value={value} />
+            single ? <Radio value={value} /> : <Checkbox value={value} />
           }
         >
           {label}
-        </Choice>
+        </FormControlLabel>
       ))}
       {!onlyOptions && (
         <OwnWords
@@ -227,7 +227,7 @@ function Ask({
       {rows}
     </RadioGroup>
   ) : (
-    <CheckBoxGroup
+    <CheckboxGroup
       aria-labelledby={labelledBy}
       value={[...draft.chosen, ...(draft.own ? [ownValue] : [])]}
       onValueChange={(values) => {
@@ -242,7 +242,7 @@ function Ask({
       }}
     >
       {rows}
-    </CheckBoxGroup>
+    </CheckboxGroup>
   );
 }
 
@@ -283,12 +283,12 @@ export function Questionnaire({
         next: "次へ",
         confirm: "確認へ",
         skip: "スキップ",
-        several: "いくつでも選べます。",
+        several: "複数選択できます。",
         own: "自由に入力",
         summary: "この内容でよろしいですか？",
-        answers: "回答の内容",
+        answers: "回答内容",
         edit: "変更",
-        skipped: "回答なし",
+        skipped: "未回答",
         submit: "送信",
         sent: "回答を送信しました",
         closed: "メッセージで回答しました",
@@ -296,10 +296,10 @@ export function Questionnaire({
       zh: {
         back: "上一步",
         next: "下一步",
-        confirm: "去确认",
+        confirm: "确认回答",
         skip: "跳过",
-        several: "可以选择多项。",
-        own: "自己填写",
+        several: "可选择多项。",
+        own: "自行填写",
         summary: "请确认你的回答",
         answers: "你的回答",
         edit: "修改",
@@ -311,9 +311,9 @@ export function Questionnaire({
       "zh-Hant": {
         back: "上一步",
         next: "下一步",
-        confirm: "前往確認",
+        confirm: "確認回答",
         skip: "略過",
-        several: "可以選擇多項。",
+        several: "可選擇多項。",
         own: "自行填寫",
         summary: "請確認你的回答",
         answers: "你的回答",
@@ -321,19 +321,19 @@ export function Questionnaire({
         skipped: "未回答",
         submit: "送出",
         sent: "回答已送出",
-        closed: "已用訊息回答",
+        closed: "已透過訊息回答",
       },
       ko: {
         back: "이전",
         next: "다음",
-        confirm: "확인하기",
+        confirm: "확인",
         skip: "건너뛰기",
         several: "여러 개를 선택할 수 있습니다.",
         own: "직접 입력",
-        summary: "이대로 보낼까요?",
+        summary: "이대로 보내시겠습니까?",
         answers: "답변 내용",
         edit: "수정",
-        skipped: "답변 없음",
+        skipped: "건너뜀",
         submit: "보내기",
         sent: "답변을 보냈습니다",
         closed: "메시지로 답변했습니다",
@@ -343,15 +343,15 @@ export function Questionnaire({
         next: "Next",
         confirm: "Review",
         skip: "Skip",
-        several: "Choose as many as you like.",
+        several: "Select all that apply.",
         own: "Type your own answer",
-        summary: "Does this look right?",
+        summary: "Review your answers",
         answers: "Your answers",
-        edit: "Change",
-        skipped: "No answer",
+        edit: "Edit",
+        skipped: "Skipped",
         submit: "Send",
-        sent: "Your answers have been sent",
-        closed: "Answered in a message",
+        sent: "Answers sent",
+        closed: "Answered in chat",
       },
     },
     {
@@ -449,7 +449,7 @@ export function Questionnaire({
     >
       <div className="ui-questionnaire__stage">
         <div ref={content} className="ui-questionnaire__content">
-          <Exchange value={answeredElsewhere} glides={false}>
+          <ContentTransition value={answeredElsewhere} animateHeight={false}>
             {answeredElsewhere ? (
               <ul className="ui-questionnaire__closed">
                 {questions.map((each) => (
@@ -459,7 +459,7 @@ export function Questionnaire({
             ) : (
               <>
                 <div className="ui-questionnaire__head">
-                  <ChangingText
+                  <TextMorph
                     render={<p />}
                     id={titleId}
                     tabIndex={-1}
@@ -468,7 +468,7 @@ export function Questionnaire({
                       question?.question ?? (sent ? text.answers : text.summary)
                     }
                   />
-                  <ChangingText
+                  <TextMorph
                     className="ui-questionnaire__count ui-chrome"
                     text={
                       question === undefined || alone
@@ -477,7 +477,7 @@ export function Questionnaire({
                     }
                   />
                 </div>
-                <Exchange value={at} glides={false}>
+                <ContentTransition value={at} animateHeight={false}>
                   <div
                     className="ui-questionnaire__page"
                     data-forward={forward || undefined}
@@ -541,13 +541,16 @@ export function Questionnaire({
                       </>
                     )}
                   </div>
-                </Exchange>
+                </ContentTransition>
               </>
             )}
-          </Exchange>
+          </ContentTransition>
         </div>
       </div>
-      <Exchange value={sent || closed} className="ui-questionnaire__end">
+      <ContentTransition
+        value={sent || closed}
+        className="ui-questionnaire__end"
+      >
         {sent || closed ? (
           <p
             ref={result}
@@ -587,7 +590,7 @@ export function Questionnaire({
                 focusableWhenDisabled
                 onClick={question === undefined ? () => submit(answers) : next}
               >
-                <StableText
+                <StableWidthText
                   align="center"
                   current={onward}
                   variants={
@@ -600,7 +603,7 @@ export function Questionnaire({
             </div>
           </div>
         )}
-      </Exchange>
+      </ContentTransition>
     </section>
   );
 }

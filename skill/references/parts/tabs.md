@@ -1,14 +1,14 @@
 # tabs
 
-Panels of one subject of which one is shown. A panel never decides the width: in a parent that shrinks to its content the row of tabs does, or the `width` you set.
+Switches between related content panels. Panels never drive container width; in a shrink-to-fit parent, the tab list or explicit `width` sets it.
 
-Not for: a value (`segmented-control`), the pages of an app (links).
+Not for: a value (`segmented-control`), or app pages (links).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/tabs
 ```
 
-Files: `tabs.tsx`, `tabs.css`. Comes with: `exchange`, `exchange-layers`, `option-list`, `part`, `segment-room`, `segmented`, `selection-thumb`. npm: `@base-ui/react@^1.10.0`.
+Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transition-layers`, `option-list`, `part`, `segment-layout`, `segmented`, `selection-indicator`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 
@@ -30,7 +30,7 @@ Files: `tabs.tsx`, `tabs.css`. Comes with: `exchange`, `exchange-layers`, `optio
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs";
 
 <Tabs defaultValue="digest" style={{ width: 420 }}>
-  <TabsList label="Switch the view" widths="own">
+  <TabsList label="Switch view" widths="own">
     <TabsTab value="list">Checklist</TabsTab>
     <TabsTab value="digest">Key points</TabsTab>
     <TabsTab value="talk">Transcript</TabsTab>
@@ -44,7 +44,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs";
     We agreed to send two quotes ahead of next month’s launch.
   </TabsPanel>
   <TabsPanel value="talk">
-    It began with “Let us hear from the people who use it first.”
+    It began with “Let’s hear from the people who use it first.”
   </TabsPanel>
   <TabsPanel value="memo">Bring in the developers next time.</TabsPanel>
 </Tabs>;

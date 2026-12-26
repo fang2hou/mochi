@@ -15,17 +15,18 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "戻れる地点", zh: "检查点", en: "Checkpoint" },
+  title: { ja: "チェックポイント", zh: "检查点", en: "Checkpoint" },
   group: "agents",
   order: 16,
 };
 
 const texts = defineTexts({
   ja: {
-    withReturn: "戻れる形",
-    scene: "会話の途中に戻る",
-    sceneNote: "確認の画面を挟まずにすぐ戻し、取り消せるようにしておきます。",
-    plain: "目印だけ",
+    withReturn: "戻るボタン付き",
+    scene: "会話の途中への復元",
+    sceneNote:
+      "確認ダイアログを挟まず即座に戻し、取り消せるようにしておきます。",
+    plain: "表示のみ",
     long: "長い名前",
     name: "表を部署別に直す前",
     longName:
@@ -40,11 +41,12 @@ const texts = defineTexts({
       "部署別の表に直しました。伸びているのは営業一部で、増えた分の半分以上を占めています。",
   },
   zh: {
-    withReturn: "可以返回",
-    scene: "回到对话中的某一处",
-    sceneNote: "不弹出确认窗口，直接返回，同时留下撤销的机会。",
-    plain: "只作标记",
-    long: "较长的名称",
+    withReturn: "支持回退",
+    scene: "回退到检查点",
+    sceneNote:
+      "点击直接回退到该检查点，不弹确认对话框，通过 Toast 提供撤销操作。",
+    plain: "仅标记",
+    long: "超长名称",
     name: "表格改成按部门统计之前",
     longName:
       "把 10 月到 12 月的销售额改成按部门统计之前，表里只有全公司合计的那一版",
@@ -57,20 +59,20 @@ const texts = defineTexts({
       "已经改成按部门统计。增长主要来自销售一部，占了增加部分的一半以上。",
   },
   en: {
-    withReturn: "With a way back",
-    scene: "Going back in a conversation",
+    withReturn: "With restore",
+    scene: "Restoring a checkpoint",
     sceneNote:
-      "It returns at once without asking, and leaves the chance to undo it.",
-    plain: "A mark only",
-    long: "A long name",
+      "Restores immediately without confirmation and offers an undo action.",
+    plain: "Marker only",
+    long: "Long filename",
     name: "Before the table was split by department",
     longName:
-      "Before the sales from October to December were split by department, when the table only had the total for the whole company",
-    returned: "Back to before the table was split by department",
+      "Before October to December sales were split by department, when the table only showed the company total",
+    returned: "Restored to before the table was split by department",
     undo: "Undo",
     ask1: "Please put the sales from October to December in a table.",
     answer1:
-      "Here are the sales for each month in one table. December was the best month, up 14% on October.",
+      "Here are the monthly sales in one table. December was the best month, up 14% from October.",
     ask2: "Could you split the table by department?",
     answer2:
       "The table is now split by department. More than half of the growth comes from the first sales team.",

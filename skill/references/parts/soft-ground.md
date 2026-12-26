@@ -1,6 +1,6 @@
 # soft-ground
 
-The way of the grounds of a list, known before it begins: the soft one of the current row, the one under the pointer that it covers, and the row at a height.
+Precomputes list highlight motion: the subtle active-row background, the hover background it overlaps, and the row at a given Y offset.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/soft-ground

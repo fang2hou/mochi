@@ -4,14 +4,14 @@ import { Check, Mic, RotateCw, X } from "lucide-react";
 import { type ComponentProps, useEffect, useRef } from "react";
 import { useAnnouncement } from "./announcement";
 import { Button, IconButton } from "./button";
-import { ChangingText } from "./changing-text";
+import { TextMorph } from "./text-morph";
 import { ElapsedTime } from "./elapsed-time";
-import { Exchange } from "./exchange";
+import { ContentTransition } from "./content-transition";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
 import { useTakeover } from "./use-takeover";
-import { VoiceLevel } from "./voice-level";
+import { AudioVisualizer } from "./audio-visualizer";
 import type { Loudness } from "./voice-motion";
 import "./dictation.css";
 
@@ -29,10 +29,10 @@ export type DictationButtonProps = Omit<
 export function DictationButton({ label, ...rest }: DictationButtonProps) {
   const text = useUiText(
     {
-      ja: { label: "音声で入力" },
+      ja: { label: "音声入力" },
       zh: { label: "语音输入" },
       "zh-Hant": { label: "語音輸入" },
-      ko: { label: "음성으로 입력" },
+      ko: { label: "음성 입력" },
       en: { label: "Dictate" },
     },
     { label },
@@ -64,7 +64,7 @@ export interface DictationProps extends Omit<
   readonly onCancel: () => void;
   readonly onRetry: () => void;
   // Words have come, so that they can be kept although it broke off.
-  readonly heard?: boolean;
+  readonly hasText?: boolean;
   readonly label?: string;
   readonly cancelLabel?: string;
   readonly acceptLabel?: string;
@@ -83,7 +83,7 @@ export function Dictation({
   onAccept,
   onCancel,
   onRetry,
-  heard = false,
+  hasText = false,
   label,
   cancelLabel,
   acceptLabel,
@@ -100,58 +100,58 @@ export function Dictation({
     {
       ja: {
         label: "音声入力",
-        cancel: "音声入力をやめる",
-        accept: "文章にする",
-        retry: "もう一度",
+        cancel: "音声入力をキャンセル",
+        accept: "入力を確定",
+        retry: "再試行",
         asking: "マイクの許可を待っています",
         listening: "聞き取っています",
         refused: "マイクが許可されていません",
-        silent: "声が聞こえませんでした",
-        broken: "途中で切れました",
+        silent: "音声を聞き取れませんでした",
+        broken: "音声入力が中断されました",
       },
       zh: {
         label: "语音输入",
         cancel: "取消语音输入",
-        accept: "转成文字",
+        accept: "完成输入",
         retry: "重试",
-        asking: "正在等待麦克风授权",
+        asking: "等待麦克风授权",
         listening: "正在聆听",
-        refused: "没有麦克风权限",
+        refused: "未获得麦克风权限",
         silent: "没有听到声音",
-        broken: "语音输入中断了",
+        broken: "语音输入已中断",
       },
       "zh-Hant": {
         label: "語音輸入",
         cancel: "取消語音輸入",
-        accept: "轉成文字",
+        accept: "完成輸入",
         retry: "重試",
-        asking: "正在等待麥克風授權",
+        asking: "等待麥克風授權",
         listening: "正在聆聽",
-        refused: "沒有麥克風權限",
+        refused: "未取得麥克風權限",
         silent: "沒有聽到聲音",
-        broken: "語音輸入中斷了",
+        broken: "語音輸入已中斷",
       },
       ko: {
         label: "음성 입력",
         cancel: "음성 입력 취소",
-        accept: "글로 옮기기",
+        accept: "입력 완료",
         retry: "다시 시도",
-        asking: "마이크 권한을 기다리는 중",
+        asking: "마이크 권한을 기다리고 있습니다",
         listening: "듣고 있습니다",
         refused: "마이크 권한이 없습니다",
-        silent: "목소리가 들리지 않았습니다",
-        broken: "도중에 끊겼습니다",
+        silent: "음성이 감지되지 않았습니다",
+        broken: "음성 입력이 중단되었습니다",
       },
       en: {
         label: "Dictation",
         cancel: "Cancel dictation",
-        accept: "Keep the text",
+        accept: "Keep text",
         retry: "Try again",
-        asking: "Waiting for the microphone",
+        asking: "Waiting for microphone",
         listening: "Listening",
-        refused: "The microphone is blocked",
-        silent: "Nothing was heard",
-        broken: "Dictation broke off",
+        refused: "Microphone access denied",
+        silent: "No speech detected",
+        broken: "Dictation interrupted",
       },
     },
     {
@@ -178,7 +178,7 @@ export function Dictation({
   }, [phase]);
 
   const isOn = phase === "asking" || phase === "listening";
-  const canAccept = phase === "listening" || heard;
+  const canAccept = phase === "listening" || hasText;
   const accept = (
     <IconButton
       label={text.accept}
@@ -224,11 +224,15 @@ export function Dictation({
       >
         <Icon icon={X} />
       </IconButton>
-      <Exchange value={isOn} glides={false} className="ui-dictation__middle">
+      <ContentTransition
+        value={isOn}
+        animateHeight={false}
+        className="ui-dictation__middle"
+      >
         {isOn ? (
           <div className="ui-dictation__run ui-chrome">
             <span className="ui-dictation__voice">
-              <VoiceLevel level={phase === "listening" ? level : 0} />
+              <AudioVisualizer level={phase === "listening" ? level : 0} />
               <span className="ui-dictation__asking">{text.asking}</span>
             </span>
             <span className="ui-dictation__time">
@@ -238,7 +242,7 @@ export function Dictation({
           </div>
         ) : (
           <div className="ui-dictation__run">
-            <ChangingText className="ui-dictation__end" text={text[phase]} />
+            <TextMorph className="ui-dictation__end" text={text[phase]} />
             <Button
               tone="quiet"
               size="small"
@@ -247,10 +251,10 @@ export function Dictation({
             >
               {text.retry}
             </Button>
-            {heard && accept}
+            {hasText && accept}
           </div>
         )}
-      </Exchange>
+      </ContentTransition>
       {region}
     </div>
   );

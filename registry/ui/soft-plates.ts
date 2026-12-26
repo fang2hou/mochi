@@ -47,8 +47,8 @@ const near = (a: Span, b: Span) =>
 interface HoverLook {
   readonly transform: string;
   readonly borderRadius: string;
-  readonly "--plate-own": number | string;
-  readonly "--plate-seen": number | string;
+  readonly "--highlight-own": number | string;
+  readonly "--highlight-seen": number | string;
 }
 
 // The backgrounds of a column of rows. All of them are there from the first paint to the last, each with a layer of its
@@ -111,8 +111,8 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     hoverAt = over;
     const { style } = plates.hover;
     style.borderRadius = "";
-    style.removeProperty("--plate-own");
-    style.removeProperty("--plate-seen");
+    style.removeProperty("--highlight-own");
+    style.removeProperty("--highlight-seen");
     lay(plates.hover, hoverAt);
     plates.hover.toggleAttribute("data-covered", over === current);
   };
@@ -141,8 +141,8 @@ export function softPlates(track: HTMLElement, plates: Plates) {
         const size = { radius, across: width, width };
         return {
           ...groundShape(each.hover, hoverAt, size),
-          "--plate-own": 1,
-          "--plate-seen": 1,
+          "--highlight-own": 1,
+          "--highlight-seen": 1,
         };
       }
       const left = uncovered(each, taken, most);
@@ -154,8 +154,8 @@ export function softPlates(track: HTMLElement, plates: Plates) {
           across: across * (1 - left.room) + width * left.room,
           width,
         }),
-        "--plate-own": left.own.toFixed(3),
-        "--plate-seen": left.shown.toFixed(3),
+        "--highlight-own": left.own.toFixed(3),
+        "--highlight-seen": left.shown.toFixed(3),
       };
     });
   };
@@ -167,8 +167,8 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     const { style } = plates.hover;
     style.transform = look.transform;
     style.borderRadius = look.borderRadius;
-    style.setProperty("--plate-own", String(look["--plate-own"]));
-    style.setProperty("--plate-seen", String(look["--plate-seen"]));
+    style.setProperty("--highlight-own", String(look["--highlight-own"]));
+    style.setProperty("--highlight-seen", String(look["--highlight-seen"]));
   };
 
   const hoverOpacity = () => Number(getComputedStyle(plates.hover).opacity);
@@ -193,7 +193,7 @@ export function softPlates(track: HTMLElement, plates: Plates) {
         ? []
         : row.element.animate(
             covers.map((cover) => ({
-              "--plate-cover": `${(cover * 100).toFixed(1)}%`,
+              "--highlight-cover": `${(cover * 100).toFixed(1)}%`,
             })),
             { duration },
           );
@@ -356,7 +356,10 @@ export function softPlates(track: HTMLElement, plates: Plates) {
       return cover < 0.05
         ? []
         : row.element.animate(
-            [{ "--plate-cover": `${cover * 100}%` }, { "--plate-cover": "0%" }],
+            [
+              { "--highlight-cover": `${cover * 100}%` },
+              { "--highlight-cover": "0%" },
+            ],
             options,
           );
     });

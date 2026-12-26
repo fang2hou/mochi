@@ -4,7 +4,7 @@ import { ArrowUp, CornerDownRight, Pencil, X } from "lucide-react";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
 import { useAnnouncement } from "./announcement";
 import { IconButton } from "./button";
-import { Exchange } from "./exchange";
+import { ContentTransition } from "./content-transition";
 import { Icon } from "./icon";
 import { MessageEditor } from "./message-editor";
 import { classes } from "./part";
@@ -82,35 +82,35 @@ export function MessageQueue({
   const text = useUiText(
     {
       ja: {
-        label: "このあと送るメッセージ",
+        label: "送信待ちのメッセージ",
         edit: "編集",
         remove: "取り消す",
-        sendNow: "今すぐ送る",
+        sendNow: "今すぐ送信",
         save: "保存",
       },
       zh: {
-        label: "稍后发送的消息",
+        label: "待发送的消息",
         edit: "编辑",
         remove: "移除",
         sendNow: "立即发送",
         save: "保存",
       },
       "zh-Hant": {
-        label: "稍後傳送的訊息",
+        label: "待傳送的訊息",
         edit: "編輯",
         remove: "移除",
         sendNow: "立即傳送",
         save: "儲存",
       },
       ko: {
-        label: "이어서 보낼 메시지",
-        edit: "편집",
-        remove: "취소",
+        label: "전송 대기 메시지",
+        edit: "수정",
+        remove: "제거",
         sendNow: "지금 보내기",
         save: "저장",
       },
       en: {
-        label: "Messages to send next",
+        label: "Queued messages",
         edit: "Edit",
         remove: "Remove",
         sendNow: "Send now",
@@ -187,7 +187,7 @@ export function MessageQueue({
             data-leaving={leaving || undefined}
             inert={leaving}
           >
-            <Exchange value={edited === id}>
+            <ContentTransition value={edited === id}>
               {edited === id ? (
                 <MessageEditor
                   initial={message}
@@ -249,7 +249,7 @@ export function MessageQueue({
                   </span>
                 </div>
               )}
-            </Exchange>
+            </ContentTransition>
           </li>
         ))}
       </ul>

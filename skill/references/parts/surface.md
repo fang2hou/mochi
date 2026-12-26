@@ -1,6 +1,6 @@
 # surface
 
-A painted area with the right corners, for a frame of your own.
+Background container with themed corners for custom layouts.
 
 Not for: ordinary content (`card`).
 

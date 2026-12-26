@@ -18,7 +18,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ページヘッダー", zh: "页面标题栏", en: "Page header" },
+  title: { ja: "ページヘッダー", zh: "页头", en: "Page header" },
   group: "layout",
   order: 11,
 };
@@ -26,16 +26,17 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    emptyTitle: "題名がないとき",
+    emptyTitle: "未入力のタイトル",
     loadingTitle: "読み込み中",
-    narrowTitle: "狭い画面",
-    places: "決まった位置",
-    placesNote: "左に題名、中央に行き先、右にいつものボタンを置きます。",
-    rename: "その場で改名",
+    narrowTitle: "狭い画面幅での省略",
+    places: "3 領域のレイアウト",
+    placesNote:
+      "左にタイトル、中央にナビゲーション、右にアクションを配置します。",
+    rename: "タイトルのインライン編集",
     renameNote:
-      "題名か鉛筆を押すと編集できます。Enter で保存し、Esc で取り消します。",
+      "タイトルか鉛筆をクリックして編集します。Enter で保存、Esc でキャンセルします。",
     narrow: "読み込み中と狭い画面",
-    narrowNote: "先に題名が省略され、バッジはいつも全体が見えます。",
+    narrowNote: "タイトルが先に省略され、バッジは常に全体が表示されます。",
     help: "ヘルプ",
     settings: "設定",
     title: "導入に向けた打ち合わせ",
@@ -49,15 +50,15 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    emptyTitle: "没有标题时",
+    emptyTitle: "无标题占位",
     loadingTitle: "加载中",
     narrowTitle: "窄屏",
-    places: "位置",
-    placesNote: "左边是标题，中间是导航，右边是固定按钮。",
-    rename: "就地改名",
+    places: "三段式布局",
+    placesNote: "左侧标题，居中导航，右侧固定操作区。",
+    rename: "行内重命名",
     renameNote: "点标题或铅笔即可编辑，按 Enter 保存，按 Esc 取消。",
     narrow: "加载与窄屏",
-    narrowNote: "标题先截断，徽章始终完整。",
+    narrowNote: "优先截断标题，徽标保持完整。",
     help: "帮助",
     settings: "设置",
     title: "上线准备会",
@@ -71,27 +72,27 @@ const texts = defineTexts({
   },
   en: {
     basic: "Basic",
-    emptyTitle: "Without a title",
+    emptyTitle: "Untitled state",
     loadingTitle: "Loading",
     narrowTitle: "Narrow",
-    places: "Fixed places",
+    places: "Fixed slots",
     placesNote:
-      "The title on the left, where to go in the middle, the usual buttons on the right.",
-    rename: "Renaming in place",
+      "Title on the left, navigation in the center, actions on the right.",
+    rename: "Inline rename",
     renameNote:
-      "Press the title or the pencil to edit. Enter saves, Esc cancels.",
+      "Click the title or edit button to rename. Enter saves, Esc cancels.",
     narrow: "Loading and narrow",
-    narrowNote: "The title is cut first; the badge always stays whole.",
+    narrowNote: "The title truncates first while the badge stays intact.",
     help: "Help",
     settings: "Settings",
-    title: "Planning the launch",
+    title: "Launch plan",
     knowledge: "Knowledge",
-    switch: "Switch the page",
+    switch: "Switch view",
     all: "All",
-    preparing: "Preparing",
+    preparing: "In prep",
     untitled: "Untitled",
-    long: "Talking through next quarter’s hiring and training plans",
-    check: "To check",
+    long: "Reviewing next quarter’s hiring and training plans",
+    check: "Needs review",
   },
 });
 

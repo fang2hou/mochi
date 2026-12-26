@@ -2,14 +2,14 @@
 
 import { type LucideIcon, Wrench } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import { FactList } from "./facts";
+import { DescriptionList } from "./metadata";
 import { classes } from "./part";
 import {
-  RunLine,
-  type RunOpenProps,
-  useRunAnnouncement,
-  useRunOpen,
-} from "./run-line";
+  ActivityRow,
+  type ActivityOpenProps,
+  useActivityAnnouncement,
+  useActivityOpen,
+} from "./activity-row";
 import type { RunState } from "./run-state";
 import { ShimmerText } from "./shimmer-text";
 import { useUiText } from "./ui-text";
@@ -30,7 +30,7 @@ export interface ToolCallDetailProps extends ToolCallContent {
   readonly waitingLabel?: string;
 }
 
-// From input to output; also the `detail` of a step in `RunSteps`.
+// From input to output; also the `detail` of a step in `AgentSteps`.
 export function ToolCallDetail({
   input = [],
   output,
@@ -43,7 +43,7 @@ export function ToolCallDetail({
   const text = useUiText(
     {
       ja: {
-        input: "渡した内容",
+        input: "入力",
         output: "結果",
         error: "エラー",
         waiting: "結果を待っています",
@@ -70,7 +70,7 @@ export function ToolCallDetail({
         input: "Input",
         output: "Result",
         error: "Error",
-        waiting: "Waiting for the result",
+        waiting: "Waiting for result",
       },
     },
     {
@@ -86,7 +86,7 @@ export function ToolCallDetail({
       {input.length > 0 && (
         <div className="ui-tool-call__part">
           <span className="ui-label">{text.input}</span>
-          <FactList items={input} />
+          <DescriptionList items={input} />
         </div>
       )}
       <div className="ui-tool-call__part" data-failed={failed || undefined}>
@@ -102,14 +102,14 @@ export function ToolCallDetail({
 export interface ToolCallProps
   extends
     Omit<ComponentProps<"div">, "children">,
-    RunOpenProps,
+    ActivityOpenProps,
     ToolCallContent {
   readonly state: RunState;
   // One sentence: what it looks up or changes.
   readonly text: string;
   readonly icon?: LucideIcon;
   readonly since?: number;
-  readonly tookMs?: number;
+  readonly durationMs?: number;
 }
 
 // One use of a tool in a line. It opens by itself only when it fails.
@@ -118,7 +118,7 @@ export function ToolCall({
   text,
   icon = Wrench,
   since,
-  tookMs,
+  durationMs,
   open,
   defaultOpen,
   onOpenChange,
@@ -131,20 +131,20 @@ export function ToolCall({
   className,
   ...rest
 }: ToolCallProps) {
-  const [isOpen, setOpen] = useRunOpen(
+  const [isOpen, setOpen] = useActivityOpen(
     state,
     { open, defaultOpen, onOpenChange },
     false,
   );
-  const region = useRunAnnouncement(state, text);
+  const region = useActivityAnnouncement(state, text);
   return (
     <div {...rest} className={classes("ui-tool-call", className)}>
-      <RunLine
+      <ActivityRow
         state={state}
         icon={icon}
         text={text}
         since={since}
-        tookMs={tookMs}
+        durationMs={durationMs}
         open={isOpen}
         onOpenChange={setOpen}
         detail={

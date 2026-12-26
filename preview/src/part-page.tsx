@@ -2,10 +2,10 @@ import { Download } from "lucide-react";
 import { type ComponentType, useRef } from "react";
 import { installCommand } from "../../tooling/brand";
 import { Button } from "../../registry/ui/button";
-import { ChangingText } from "../../registry/ui/changing-text";
-import { Exchange } from "../../registry/ui/exchange";
+import { TextMorph } from "../../registry/ui/text-morph";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import { Icon } from "../../registry/ui/icon";
-import { useLazyCode } from "../../registry/ui/lazy-code";
+import { useLazyModule } from "../../registry/ui/lazy-module";
 import {
   Popover,
   PopoverContent,
@@ -129,12 +129,12 @@ function PartHead({ demo, view }: PartHeadProps) {
   return (
     <header className="pv-top">
       <div className="pv-top__text">
-        <ChangingText
+        <TextMorph
           render={<h1 />}
           className="pv-top__title"
           text={demo.title[language]}
         />
-        <ChangingText
+        <TextMorph
           render={<code />}
           className="pv-top__name"
           text={demo.name}
@@ -171,7 +171,7 @@ interface PartPageProps extends PartHeadProps {
 // The head stays for all parts, and only the letters of the name that differ change.
 export function PartPage({ demo, view, Samples }: PartPageProps) {
   const language = useLanguage();
-  const Props = useLazyCode(view === "props" ? propsCode : nothingToLoad);
+  const Props = useLazyModule(view === "props" ? propsCode : nothingToLoad);
   const Waiting =
     view === "props"
       ? PropsSkeleton
@@ -183,7 +183,7 @@ export function PartPage({ demo, view, Samples }: PartPageProps) {
       <div className="pv-part-page__head">
         <PartHead demo={demo} view={view} />
       </div>
-      <Exchange
+      <ContentTransition
         value={`${demo.name} ${view}`}
         loading={
           Samples === undefined || (view === "props" && Props === undefined)
@@ -204,7 +204,7 @@ export function PartPage({ demo, view, Samples }: PartPageProps) {
             </DemoBoundary>
           </article>
         </ScrollArea>
-      </Exchange>
+      </ContentTransition>
     </div>
   );
 }

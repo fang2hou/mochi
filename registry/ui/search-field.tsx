@@ -12,9 +12,9 @@ import { useUiText } from "./ui-text";
 import "./search-field.css";
 
 const texts = {
-  ja: { label: "検索", clear: "検索語を消去" },
-  zh: { label: "搜索", clear: "清除搜索词" },
-  "zh-Hant": { label: "搜尋", clear: "清除搜尋字詞" },
+  ja: { label: "検索", clear: "入力をクリア" },
+  zh: { label: "搜索", clear: "清除搜索内容" },
+  "zh-Hant": { label: "搜尋", clear: "清除搜尋內容" },
   ko: { label: "검색", clear: "검색어 지우기" },
   en: { label: "Search", clear: "Clear search" },
 };

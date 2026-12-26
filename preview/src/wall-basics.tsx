@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ConfirmDialog } from "../../registry/ui/alert-dialog";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
-import { CheckBox } from "../../registry/ui/check-box";
+import { Checkbox } from "../../registry/ui/checkbox";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
@@ -15,7 +15,7 @@ import {
 } from "../../registry/ui/menu";
 import { Radio, RadioGroup } from "../../registry/ui/radio-group";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SelectMenu } from "../../registry/ui/select-menu";
+import { SimpleSelect } from "../../registry/ui/simple-select";
 import { Switch } from "../../registry/ui/switch";
 import { Textarea } from "../../registry/ui/textarea";
 import { useTexts } from "./language";
@@ -85,7 +85,7 @@ export function BasicsPiece() {
         onValueChange={setMessage}
       />
       <div className="pv-basics__pair">
-        <SelectMenu
+        <SimpleSelect
           label={t.team}
           value={team}
           options={t.teams.map((name) => ({ value: name, label: name }))}
@@ -138,7 +138,7 @@ export function BasicsPiece() {
           ))}
         </span>
         <span className="pv-basics__choices">
-          <CheckBox label={t.checkBox} defaultChecked />
+          <Checkbox label={t.checkBox} defaultChecked />
           <RadioGroup aria-label={t.radios} defaultValue="1">
             <Radio label="1" value="1" />
             <Radio label="2" value="2" />

@@ -1,8 +1,8 @@
 # button-pair
 
-Two actions of one level whose place may get narrow.
+Two equal-weight actions that fit narrow containers.
 
-Not for: the two buttons at the foot of a dialog (`DialogFooter`).
+Not for: dialog footer action buttons (`DialogFooter`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/button-pair
@@ -25,7 +25,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ButtonPair } from "./button-pair";
 
 <ButtonPair
-  first={{ label: "Back to the list", icon: ArrowLeft, tone: "ghost" }}
+  first={{ label: "Back to list", icon: ArrowLeft, tone: "ghost" }}
   second={{ label: "Start meeting", icon: ArrowRight, tone: "primary" }}
 />;
 ```

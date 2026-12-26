@@ -1,8 +1,8 @@
 # scroll-area
 
-Everything that scrolls, with its fades and its own bar.
+Scroll container with edge fades and custom scrollbar.
 
-Not for: the body of a dialog (`DialogScroll`), a menu or a select, which scroll by themselves.
+Not for: dialog bodies (`DialogScroll`), or menus and selects, which scroll on their own.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/scroll-area
@@ -29,14 +29,14 @@ import { ScrollArea } from "./scroll-area";
       width: "max-content",
     }}
   >
-    <Badge>New ordering system</Badge>
-    <Badge>Rework of the store app</Badge>
-    <Badge>Moving the intranet</Badge>
-    <Badge>Building an analytics base</Badge>
-    <Badge>Booking site in more languages</Badge>
-    <Badge>Review of time tracking</Badge>
-    <Badge>Paperless invoices</Badge>
-    <Badge>Automatic stock updates</Badge>
+    <Badge>Order management system</Badge>
+    <Badge>Store app redesign</Badge>
+    <Badge>Intranet migration</Badge>
+    <Badge>Analytics platform</Badge>
+    <Badge>Booking site localization</Badge>
+    <Badge>Time tracking audit</Badge>
+    <Badge>Paperless invoicing</Badge>
+    <Badge>Automated inventory sync</Badge>
   </div>
 </ScrollArea>;
 ```

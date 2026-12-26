@@ -1,13 +1,13 @@
 import { Calendar, FileText } from "lucide-react";
 import type { ReactNode } from "react";
 import { Avatar } from "../../registry/ui/avatar";
-import { FactList } from "../../registry/ui/facts";
+import { DescriptionList } from "../../registry/ui/metadata";
 import { Icon } from "../../registry/ui/icon";
 import {
   PreviewCard,
   PreviewCardContent,
-  PreviewCardDetail,
-  PreviewCardHead,
+  PreviewCardMeta,
+  PreviewCardHeader,
   PreviewCardText,
   PreviewCardTitle,
   PreviewCardTrigger,
@@ -29,11 +29,11 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    above: "上に開く",
-    beside: "横に開く",
+    above: "上方向への表示",
+    beside: "横方向への表示",
     scene: "文中のリンク",
     sceneNote:
-      "ポインターを重ねるかフォーカスすると、少し待って現れます。カードの上に移っても消えません。",
+      "ホバーまたはフォーカスから少し遅れて表示され、ポインターをカード上に移しても閉じません。",
     person: "森田 遥",
     personLink: "森田さん",
     planningDept: "企画部",
@@ -57,17 +57,17 @@ const texts = defineTexts({
     weeklyDay: "毎週火曜",
     weeklyTime: "10:00〜10:45",
     lessNote:
-      "欠けている部分は詰めて表示し、長いタイトルは2行までで省略します。",
+      "省略した要素の余白は自動で詰められ、長いタイトルは 2 行で省略されます。",
     longTitle: "長いタイトル",
     minutes: "議事録",
     minutesTitle:
       "2026年度下期の料金改定に伴う既存契約の移行手順と、お客様へのご案内時期に関する議事録",
     noText: "本文なし",
-    noFacts: "名前と所属だけ",
+    noFacts: "名前と所属のみ",
     colleague: "小川 拓海",
     support: "サポート窓口",
-    titleOnly: "タイトルだけ",
-    noMark: "マークなし",
+    titleOnly: "タイトルのみ",
+    noMark: "アイコンなし",
     term: "据え置き期間",
     termNote:
       "料金を改定したあとも、契約中のお客様に以前の価格を適用する期間のことです。",
@@ -84,11 +84,11 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    above: "在上方打开",
-    beside: "在旁边打开",
-    scene: "正文里的链接",
-    sceneNote: "悬停或用键盘聚焦链接，稍等即出现；移到卡片上不会消失。",
-    person: "林 晓雯",
+    above: "上方弹出",
+    beside: "侧边弹出",
+    scene: "行内链接预览",
+    sceneNote: "悬停或聚焦链接后延迟弹出，指针移入卡片时保持打开。",
+    person: "林晓雯",
     personLink: "林晓雯",
     planningDept: "策划部",
     manager: "产品经理",
@@ -108,17 +108,17 @@ const texts = defineTexts({
     meeting: "会议",
     weeklyDay: "每周二",
     weeklyTime: "10:00–10:45",
-    lessNote: "缺少的部分不留空位，标题过长时最多显示两行。",
-    longTitle: "标题很长",
+    lessNote: "缺省槽位不占空白，长标题超过两行自动截断。",
+    longTitle: "长标题截断",
     minutes: "会议纪要",
     minutesTitle:
       "2026 年下半年价格调整后现有合同的迁移步骤及客户通知时间安排会议纪要",
-    noText: "没有正文",
-    noFacts: "只有姓名和部门",
-    colleague: "周 子涵",
+    noText: "无摘要正文",
+    noFacts: "仅标题与副标题",
+    colleague: "周子涵",
     support: "客户支持",
-    titleOnly: "只有标题",
-    noMark: "没有图标",
+    titleOnly: "仅标题",
+    noMark: "无标识头像",
     term: "价格保留期",
     termNote: "价格调整后，现有客户仍按原价续费的一段时间。",
     weeklyNote: "上次确认到迁移步骤，支持窗口的人员安排留待下次。",
@@ -135,56 +135,56 @@ const texts = defineTexts({
     basic: "Basic",
     above: "Above the link",
     beside: "Beside the link",
-    scene: "Links in a text",
+    scene: "Inline links",
     sceneNote:
-      "Hover or focus a link and it appears after a moment. It stays while you move onto it.",
+      "Opens after a short delay on hover or focus, and stays open while hovered.",
     person: "Maya Reed",
     personLink: "Maya",
     planningDept: "Planning",
-    manager: "Product manager",
+    manager: "Product Manager",
     personNote:
-      "Reworking the price plans. Will present the move at the next weekly meeting.",
+      "Reworking pricing tiers. Presenting the migration plan at the next weekly sync.",
     latest: "Last meeting",
-    latestAt: "Weekly meeting, 22 Dec",
+    latestAt: "Weekly sync, Dec 22",
     tasks: "Tasks",
     threeTasks: "3, none overdue",
-    memo: "Notes on the new prices",
+    memo: "Pricing update notes",
     document: "Document",
-    memoAt: "Updated 19 Dec",
+    memoAt: "Updated Dec 19",
     memoNote:
-      "Compares three options for the yearly discount and for how long existing contracts keep their price.",
+      "Compares three annual discount options and price-lock periods for current contracts.",
     author: "Author",
     comments: "Comments",
     twoOpen: "2 open",
     weekly: "Weekly meeting",
     meeting: "Meeting",
     weeklyDay: "Tuesdays",
-    weeklyTime: "10:00–10:45",
+    weeklyTime: "10:00–10:45 AM",
     lessNote:
-      "What is missing leaves no gap, and a long title ends after two lines.",
+      "Omitted fields leave no gap, and titles truncate after two lines.",
     longTitle: "Long title",
-    minutes: "the minutes",
+    minutes: "meeting notes",
     minutesTitle:
-      "Minutes on moving existing contracts to the new prices and on when customers hear about it, second half of 2026",
-    noText: "No text",
-    noFacts: "Name and team alone",
+      "Meeting notes: migrating existing contracts to new pricing and customer communication timeline (H2 2026)",
+    noText: "Without text",
+    noFacts: "Name and team only",
     colleague: "Owen Clarke",
     support: "Customer support",
-    titleOnly: "Title alone",
-    noMark: "No mark",
-    term: "Price hold",
+    titleOnly: "Title only",
+    noMark: "Without mark",
+    term: "Price lock",
     termNote:
-      "The time for which existing customers keep the old price after a change.",
+      "How long existing customers keep their current rate after a price change.",
     weeklyNote:
-      "Last time we got as far as the steps of the move. Who runs support is still open.",
+      "Covered migration steps last week; support ownership is still open.",
     guests: "Guests",
     six: "6",
     nextOne: "Next",
-    nextAt: "29 Dec",
-    p1: "The yearly discount follows the second option in ",
+    nextAt: "Dec 29",
+    p1: "The annual discount follows option two in ",
     p2: "’s ",
-    p3: ". What happens to existing contracts is settled at the next ",
-    p4: ", and everyone concerned hears about it the same day.",
+    p3: ". Terms for existing contracts will be finalized at the next ",
+    p4: ", and affected teams will be notified the same day.",
   },
 });
 
@@ -196,12 +196,12 @@ function Basic() {
         {t.personLink}
       </PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead mark={<Avatar name={t.person} />}>
+        <PreviewCardHeader mark={<Avatar name={t.person} />}>
           <PreviewCardTitle>{t.person}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.planningDept, t.manager]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.planningDept, t.manager]} />
+        </PreviewCardHeader>
         <PreviewCardText>{t.personNote}</PreviewCardText>
-        <FactList
+        <DescriptionList
           items={[
             [t.latest, t.latestAt],
             [t.tasks, t.threeTasks],
@@ -226,12 +226,12 @@ function Linked({ to, mark, title, detail, text, facts }: LinkedProps) {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{to}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead mark={mark}>
+        <PreviewCardHeader mark={mark}>
           <PreviewCardTitle>{title}</PreviewCardTitle>
-          <PreviewCardDetail items={detail} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={detail} />
+        </PreviewCardHeader>
         <PreviewCardText>{text}</PreviewCardText>
-        <FactList items={facts} />
+        <DescriptionList items={facts} />
       </PreviewCardContent>
     </PreviewCard>
   );
@@ -296,7 +296,7 @@ function Above() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.weekly}</PreviewCardTrigger>
       <PreviewCardContent side="top" align="center">
-        <PreviewCardHead
+        <PreviewCardHeader
           mark={
             <Avatar name={t.meeting}>
               <Icon icon={Calendar} size={20} />
@@ -304,10 +304,10 @@ function Above() {
           }
         >
           <PreviewCardTitle>{t.weekly}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.weeklyDay, t.weeklyTime]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.weeklyDay, t.weeklyTime]} />
+        </PreviewCardHeader>
         <PreviewCardText>{t.weeklyNote}</PreviewCardText>
-        <FactList
+        <DescriptionList
           items={[
             [t.guests, t.six],
             [t.nextOne, t.nextAt],
@@ -326,12 +326,12 @@ function Beside() {
         {t.personLink}
       </PreviewCardTrigger>
       <PreviewCardContent side="right">
-        <PreviewCardHead mark={<Avatar name={t.person} />}>
+        <PreviewCardHeader mark={<Avatar name={t.person} />}>
           <PreviewCardTitle>{t.person}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.planningDept, t.manager]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.planningDept, t.manager]} />
+        </PreviewCardHeader>
         <PreviewCardText>{t.personNote}</PreviewCardText>
-        <FactList
+        <DescriptionList
           items={[
             [t.latest, t.latestAt],
             [t.tasks, t.threeTasks],
@@ -348,7 +348,7 @@ function LongTitle() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.minutes}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead
+        <PreviewCardHeader
           mark={
             <Avatar name={t.document}>
               <Icon icon={FileText} size={20} />
@@ -356,10 +356,10 @@ function LongTitle() {
           }
         >
           <PreviewCardTitle>{t.minutesTitle}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.memoAt]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.memoAt]} />
+        </PreviewCardHeader>
         <PreviewCardText>{t.memoNote}</PreviewCardText>
-        <FactList
+        <DescriptionList
           items={[
             [t.author, t.person],
             [t.comments, t.twoOpen],
@@ -376,7 +376,7 @@ function WithoutText() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.memo}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead
+        <PreviewCardHeader
           mark={
             <Avatar name={t.document}>
               <Icon icon={FileText} size={20} />
@@ -384,9 +384,9 @@ function WithoutText() {
           }
         >
           <PreviewCardTitle>{t.memo}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.memoAt]} />
-        </PreviewCardHead>
-        <FactList
+          <PreviewCardMeta items={[t.memoAt]} />
+        </PreviewCardHeader>
+        <DescriptionList
           items={[
             [t.author, t.person],
             [t.comments, t.twoOpen],
@@ -405,10 +405,10 @@ function NameOnly() {
         {t.colleague}
       </PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead mark={<Avatar name={t.colleague} />}>
+        <PreviewCardHeader mark={<Avatar name={t.colleague} />}>
           <PreviewCardTitle>{t.colleague}</PreviewCardTitle>
-          <PreviewCardDetail items={[t.support]} />
-        </PreviewCardHead>
+          <PreviewCardMeta items={[t.support]} />
+        </PreviewCardHeader>
       </PreviewCardContent>
     </PreviewCard>
   );
@@ -420,7 +420,7 @@ function TitleOnly() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.memo}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead
+        <PreviewCardHeader
           mark={
             <Avatar name={t.document}>
               <Icon icon={FileText} size={20} />
@@ -428,7 +428,7 @@ function TitleOnly() {
           }
         >
           <PreviewCardTitle>{t.memo}</PreviewCardTitle>
-        </PreviewCardHead>
+        </PreviewCardHeader>
       </PreviewCardContent>
     </PreviewCard>
   );
@@ -440,9 +440,9 @@ function WithoutMark() {
     <PreviewCard>
       <PreviewCardTrigger href="#preview-card">{t.term}</PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHead>
+        <PreviewCardHeader>
           <PreviewCardTitle>{t.term}</PreviewCardTitle>
-        </PreviewCardHead>
+        </PreviewCardHeader>
         <PreviewCardText>{t.termNote}</PreviewCardText>
       </PreviewCardContent>
     </PreviewCard>

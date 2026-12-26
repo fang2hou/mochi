@@ -10,7 +10,12 @@ import {
 } from "../../registry/ui/card";
 import { Icon } from "../../registry/ui/icon";
 import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
-import { EntryPage, Page, PageBody, PageColumn } from "../../registry/ui/page";
+import {
+  CenteredPage,
+  Page,
+  PageBody,
+  PageColumn,
+} from "../../registry/ui/page";
 import {
   PageHeader,
   PageHeaderActions,
@@ -28,7 +33,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ページ", zh: "页面", en: "Page" },
+  title: { ja: "ページ", zh: "页面布局", en: "Page" },
   group: "layout",
   order: 10,
 };
@@ -36,12 +41,12 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    panes: "二つの枠",
-    whole: "画面全体",
+    panes: "2 カラム構成",
+    whole: "画面全体のレイアウト",
     wholeNote:
-      "ページは窓いっぱいに広がり、枠ごとにスクロールします。見出しの並びは、どの画面でも同じ位置です。",
-    entry: "カード一枚の画面",
-    entryNote: "ログイン、見つからないページ、エラーに使います。",
+      "ビューポート全体に広がり、カラムごとにスクロールします。ヘッダーの配置はどの画面でも同じです。",
+    entry: "単一カード画面（CenteredPage）",
+    entryNote: "ログイン、404 ページ、エラー画面などに使います。",
     title: "春の公開準備",
     untitled: "名称未設定",
     active: "進行中",
@@ -60,7 +65,7 @@ const texts = defineTexts({
     missingText: "削除されたか、アドレスが変わった可能性があります。",
     home: "ホームへ戻る",
     t1: "見積もりの確認",
-    t2: "契約書のひな形を送る",
+    t2: "契約書のテンプレートを送る",
     t3: "説明会の会場を予約",
     t4: "移行対象の一覧を作る",
     t5: "問い合わせ窓口を決める",
@@ -70,12 +75,11 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    panes: "两个窗格",
-    whole: "整屏",
-    wholeNote:
-      "页面填满窗口，每个窗格各自滚动。标题栏里的东西在每个页面都在同一位置。",
-    entry: "单卡页面",
-    entryNote: "用于登录、找不到页面和出错时。",
+    panes: "双栏布局",
+    whole: "完整页面",
+    wholeNote: "页面撑满视口，各栏独立滚动；页头元素跨页面保持固定位置。",
+    entry: "单卡片居中页",
+    entryNote: "用于登录、404 与错误页。",
     title: "春季发布准备",
     untitled: "未命名",
     active: "进行中",
@@ -105,35 +109,35 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     panes: "Two panes",
-    whole: "A whole screen",
+    whole: "Full-page layout",
     wholeNote:
-      "The page fills the window and each pane scrolls on its own. What is in the header stays in the same place on every screen.",
-    entry: "A single card",
-    entryNote: "For signing in, a missing page or an error.",
+      "Fills the viewport with independently scrolling panes and a persistent header.",
+    entry: "Centered card",
+    entryNote: "Use for sign-in, 404, or error pages.",
     title: "Spring launch",
     untitled: "Untitled",
     active: "Active",
-    switch: "Switch the page",
+    switch: "Switch view",
     tasks: "Tasks",
     settings: "Settings",
-    add: "Add a task",
+    add: "Add task",
     sort: "Sort",
     progress: "Progress",
     done: "Done",
-    left: "Left",
+    left: "Remaining",
     items: "tasks",
     memo: "Notes",
-    memoText: "The launch is planned for 10 March.",
+    memoText: "The launch is scheduled for Mar 10.",
     missing: "Page not found",
-    missingText: "It may have been deleted, or its address has changed.",
-    home: "Back to the start",
+    missingText: "It may have been deleted, or the URL changed.",
+    home: "Back to home",
     t1: "Review the quote",
     t2: "Send the contract template",
-    t3: "Book a place for the briefing",
-    t4: "List what has to move",
-    t5: "Decide who takes questions",
+    t3: "Book a room for the briefing",
+    t4: "List items to migrate",
+    t5: "Assign Q&A owners",
     t6: "Announce the launch date",
-    t7: "Decide who can see the recording",
+    t7: "Set recording permissions",
     t8: "Prepare the survey",
   },
 });
@@ -249,7 +253,7 @@ function WholeScreen() {
                 <CardTitle>{t.progress}</CardTitle>
               </CardHeader>
               <StatGroup>
-                <StatTile label={t.done} value="12" unit={t.items} main />
+                <StatTile label={t.done} value="12" unit={t.items} primary />
                 <StatTile label={t.left} value="8" unit={t.items} />
               </StatGroup>
             </Card>
@@ -270,7 +274,7 @@ function SingleCard() {
   const t = useTexts(texts);
   return (
     <div style={{ width: "100%", height: 300 }}>
-      <EntryPage>
+      <CenteredPage>
         <Card size="large">
           <CardHeader>
             <CardTitle>{t.missing}</CardTitle>
@@ -280,7 +284,7 @@ function SingleCard() {
             {t.home}
           </Button>
         </Card>
-      </EntryPage>
+      </CenteredPage>
     </div>
   );
 }

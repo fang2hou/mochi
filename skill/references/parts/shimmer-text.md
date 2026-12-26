@@ -1,8 +1,8 @@
 # shimmer-text
 
-A few words that say what is being worked on, with a soft white light passing over them until it is done. `--shimmer-color` gives it a colour of your own.
+Short active-status text with a soft white shimmer sweep while work runs; customize color via `--shimmer-color`.
 
-Not for: words that are to be noticed (`badge`, `notice`), text one reads at length.
+Not for: static callouts (`badge`, `notice`), or long-form body text.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/shimmer-text

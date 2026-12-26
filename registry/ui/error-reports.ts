@@ -1,8 +1,8 @@
-export type ErrorSource = "background" | "pane";
+export type ErrorSource = "background" | "boundary";
 export type ErrorReporter = (
   source: ErrorSource,
   error: unknown,
-  pane?: string,
+  boundary?: string,
 ) => void;
 
 let reporter: ErrorReporter = () => {};
@@ -13,5 +13,5 @@ export function reportErrorsTo(next: ErrorReporter): void {
   reporter = next;
 }
 
-export const reportError: ErrorReporter = (source, error, pane) =>
-  reporter(source, error, pane);
+export const reportError: ErrorReporter = (source, error, boundary) =>
+  reporter(source, error, boundary);
