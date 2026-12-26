@@ -285,7 +285,7 @@ const typeSamples: Readonly<
         Meeting <b>notes</b>
       </>
     ),
-    text: "Whatever the meeting settles is written down on the spot, in a few words. Read it again later and you still see who does what, and by when.",
+    text: "Write down key decisions during the meeting in a few clear lines. Anyone reading later can see right away who owns each task and when it’s due.",
   },
 };
 

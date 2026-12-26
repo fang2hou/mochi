@@ -83,7 +83,7 @@ export const voiceTexts = defineTexts<VoiceScript>({
       [" the cost of"],
       [" next week’s", " next weeks"],
       [" trip"],
-      [" to Leeds", " to leads"],
+      [" to Boston", " to Austin"],
     ],
     talk: [
       {
@@ -93,30 +93,30 @@ export const voiceTexts = defineTexts<VoiceScript>({
           [" tomorrow?"],
         ],
         agent: [
-          "You have three things tomorrow.",
-          "There’s the planning meeting at ten, a call with Ms Carter at one, and an interview at four.",
-          "It’s worth reading the delivery notes before the call.",
+          "You have three events tomorrow.",
+          "Planning meeting at 10:00 AM, a call with Ms. Carter at 1:00 PM, and an interview at 4:00 PM.",
+          "It’s worth reviewing the delivery notes before the call.",
         ],
       },
       {
         user: [
           ["Could we"],
-          [" move"],
+          [" push"],
           [" the interview", " the interviews"],
           [" back"],
           [" half an hour?"],
         ],
         agent: [
           "Yes, that works.",
-          "You’re both free at half past four.",
-          "Shall I move it and let them know?",
+          "You’re both free at 4:30 PM.",
+          "Should I reschedule it and let them know?",
         ],
       },
       {
         user: [["Yes,"], [" please."]],
         agent: [
-          "All done.",
-          "The interview is now at half past four, and I’ve told the other side.",
+          "All set.",
+          "The interview is moved to 4:30 PM, and I’ve sent an update.",
         ],
       },
     ],

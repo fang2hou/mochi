@@ -142,58 +142,58 @@ ${block(other.mcp, "json")}
     claude,
     codex,
     other,
-  }) => `Set up mochi in this project and get yourself ready to work with it.
+  }) => `Set up mochi in this project and configure your environment to use it.
 
-mochi is a library of React 19 components on Base UI with plain CSS. The shadcn CLI copies their source into the project.
+mochi is a React 19 component library built on Base UI and plain CSS. The shadcn CLI copies component source files directly into the project.
 Repository: ${repositoryAddress}
-Every part at work: ${brand.site}
+Live preview: ${brand.site}
 
 Ground rules
-- Look at the project first and follow the way it is written.
-- Ask me before you overwrite, replace or delete a file or setting that is already there, and before you change anything outside this project.
-- Never use --overwrite. If the CLI asks whether to overwrite a file, answer no and show me the difference.
-- The commands are written for ${manager}. If the lock file of the project belongs to another package manager, that one goes first: use its own form instead, such as npx, pnpm dlx or bunx.
-- git has to be installed.
-- Do not commit.
+- Inspect the project first and follow its existing conventions.
+- Ask me before overwriting, replacing, or deleting any existing file or setting, and before modifying anything outside this project.
+- Never pass --overwrite. If the CLI prompts to overwrite a file, answer no and show me the diff.
+- Commands below use ${manager}. If the project's lockfile belongs to a different package manager, use that one instead (npx, pnpm dlx, or bunx).
+- git must be installed.
+- Do not create any commits.
 
 1. Check the project
-It needs React 19, TypeScript and a bundler that takes CSS imports, such as Vite or Next.js. If there is no React project in this folder, ask me whether to create one with this command, then install its packages.
+Requires React 19, TypeScript, and a bundler that supports CSS imports (such as Vite or Next.js). If this folder does not contain a React project yet, ask me before scaffolding one with this command and installing dependencies:
 ${block(createCommand(manager))}
 
-2. Choose the folder for the parts
-If there is no components.json at the root, create it with this content. The parts go into the folder under aliases; change src/ui if the source lives elsewhere.
+2. Configure the component directory
+If there is no components.json at the project root, create one with this content. Components are installed into the path under aliases (adjust src/ui if the source directory differs):
 ${block(componentsJson, "json")}
-If there is one, leave it as it is, add --path src/mochi to the command in step 3 and adjust the paths that follow.
+If components.json already exists, leave it untouched, pass --path src/mochi in step 3, and adjust subsequent import paths to match.
 
-3. Add the first part and the theme
+3. Install the first component and base styles
 ${block(`${installCommand(manager, "button")} --yes`)}
-Import the theme once in the entry file (src/main.tsx, or app/layout.tsx in Next.js), before the project's own styles and after Tailwind if it is used.
+Import the tokens and base styles once in the entry file (src/main.tsx, or app/layout.tsx in Next.js), before your app's own stylesheets and after Tailwind if present:
 ${block(themeImports, "ts")}
-Set lang on <html> to the language of the product.
+Set the lang attribute on <html> to match the product's UI language.
 
 4. Install the skill
-If the project already has the mochi skill, this command replaces it, so ask me first. Run the one for the agent you are:
+If the mochi skill is already installed, this command replaces it, so ask me first. Run the command for your agent:
 - Claude Code: ${claude.skill}
 - Codex: ${codex.skill}
-- Any other agent: ${other.skill} --agent <name> --yes
+- Other agents: ${other.skill} --agent <name> --yes
   Look up <name> in ${skillAgents}.
 
 5. Connect MCP
-The shadcn MCP server reads the parts of mochi straight from GitHub; components.json needs no entry for it. If there is already a server named shadcn, keep it.
+The shadcn MCP server reads the mochi registry directly from GitHub, so components.json needs no extra registry entry. If a server named shadcn is already configured, keep it.
 - Claude Code: ${claude.mcp}
 - Codex: ${codex.mcp}
-  This writes to ~/.codex/config.toml, outside the project, so ask me first.
-- Any other agent: if it reads mcpServers, add this to its configuration file and keep the servers that are already there.
+  This writes to ~/.codex/config.toml outside the project, so ask me first.
+- Other agents: if your agent reads mcpServers, merge this into its config file while preserving existing servers:
 ${block(other.mcp, "json")}
-  If its form differs, as that of OpenCode does, follow its official documentation to add the same server.
+  If your agent uses a different config schema (such as OpenCode), follow its official docs to register the same server.
 
-6. Check the result
-- ${listCommand(manager)} lists the parts.
-- The folder named in the output of step 4 has a SKILL.md.
-- The project passes its type check and builds.
-- The MCP server may not work until you have been restarted and I have approved it. Tell me what to do. Once it works, use it to search the registry ${brand.repository} for dialog.
+6. Verify the setup
+- ${listCommand(manager)} lists the available components.
+- The directory printed in step 4 contains SKILL.md.
+- Type checking and the production build both pass.
+- If the MCP server requires a restart and approval before it becomes active, tell me what to do. Once active, query the ${brand.repository} registry for dialog.
 
-Finish with the files you created or changed, what you left alone and what is left for me to do. Read the skill before you build anything with mochi.`,
+Summarize which files you created or modified, what you left untouched, and any remaining steps for me. Always read the mochi skill before building UI with mochi.`,
 };
 
 export const agentPrompt = (language: Language, manager: PackageManager) =>
