@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "その場で編集", zh: "就地编辑", en: "Inline field" },
+  title: { ja: "その場で編集", zh: "行内编辑", en: "Inline field" },
   group: "inputs",
   order: 4,
 };
@@ -34,19 +34,19 @@ const texts = defineTexts({
     plans: "来期の体制と採用計画について話し合う",
   },
   zh: {
-    emptyTitle: "空白时",
+    emptyTitle: "空值占位",
     hint: "输入会议名称",
-    click: "点一下就能改",
-    clickNote: "文字不移动；按 Enter 或点击别处保存，按 Esc 放弃。",
+    click: "点击即编辑",
+    clickNote: "进入编辑态时文字位置不变；按 Enter 或失焦保存，按 Esc 取消。",
     title: "标题",
-    wraps: "会换行",
+    wraps: "多行换行",
     name: "会议名称",
     kickoff: "新服务上线准备会",
     point: "确认事项",
     question:
       "向对方确认上线时间，以及与开发团队的分工，顺便问清如何与现有系统衔接。",
-    selection: "选区",
-    selectionNote: "选中的底色也是圆角，由组件自己绘制。",
+    selection: "圆角选区",
+    selectionNote: "由组件自行绘制带圆角的文本选区背景。",
     agenda: "议题",
     plans: "讨论下一季度的分工与招聘计划",
   },

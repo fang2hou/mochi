@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "数値入力", zh: "数字输入", en: "Number field" },
+  title: { ja: "数値入力", zh: "数字输入框", en: "Number field" },
   group: "inputs",
   order: 6,
 };
@@ -48,18 +48,18 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "上下键加减，按住 Shift 一次十格。",
+    basicNote: "按上下方向键步进，按住 Shift 按 10 倍步长调整。",
     unit: "带单位",
     limits: "范围与步长",
     money: "金额",
-    moneyNote: "数值很大时，去掉加减按钮。",
+    moneyNote: "数值较大时可隐藏步进按钮。",
     percent: "百分比",
     sizes: "尺寸",
     empty: "空值",
     disabled: "禁用",
     readOnly: "只读",
-    invalid: "输入有误",
-    over: "超过了 30 人的上限",
+    invalid: "校验未通过",
+    over: "超出 30 人上限",
     time: "时长",
     minutes: "分钟",
     people: "人数",

@@ -11,7 +11,11 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "セグメント切り替え", zh: "分段选择", en: "Segmented control" },
+  title: {
+    ja: "セグメント切り替え",
+    zh: "分段控制器",
+    en: "Segmented control",
+  },
   group: "inputs",
   order: 14,
 };
@@ -51,17 +55,17 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "底色滑到新位置，前沿先到。",
+    basicNote: "选中滑块平滑移至目标项，运动前沿先抵达。",
     sizes: "尺寸",
-    sizesNote: "高度为 40、36、32 px。",
-    icons: "图标加文字",
-    iconOnly: "只有图标",
+    sizesNote: "高度依次为 40、36、32 px。",
+    icons: "图标与文字",
+    iconOnly: "纯图标",
     counts: "带数量",
     loading: "数量加载中",
     disabled: "禁用",
     option: "禁用其中一项",
-    fill: "占满整行",
-    fillNote: "拖动右下角改变宽度。",
+    fill: "撑满宽度",
+    fillNote: "拖拽右下角可调整容器宽度。",
     scene: "筛选列表",
     period: "时间范围",
     day: "日",

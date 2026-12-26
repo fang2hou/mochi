@@ -20,7 +20,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "トグルグループ", zh: "切换组", en: "Toggle group" },
+  title: { ja: "トグルグループ", zh: "切换按钮组", en: "Toggle group" },
   group: "inputs",
   order: 17,
 };
@@ -50,13 +50,13 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "只能选一个，再点一次就取消。",
+    basicNote: "默认单选，再次点击已选项可取消选中。",
     several: "多选",
     withCount: "带数量",
     withIcon: "带图标",
-    joined: "连成一组",
-    joinedNote: "加上 joined，几个按钮放在同一块底上。",
-    scene: "设置文字格式",
+    joined: "合并底板",
+    joinedNote: "传入 joined 后，组内按钮共享同一底板。",
+    scene: "文本样式工具栏",
     kind: "种类",
     customer: "客户",
     product: "产品",
