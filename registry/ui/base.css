@@ -244,10 +244,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .ui-tabular:lang(zh) {
-    text-autospace: no-autospace;
-  }
-
   .ui-label {
     font-size: var(--text-xs);
     line-height: 18px;
