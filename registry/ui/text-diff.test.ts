@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import {
+  isSpaced,
   type Letter,
   lettersOf,
   type Passage,
@@ -131,4 +132,14 @@ test("an interrupted sentence goes or returns whole", () => {
   const back = passageTo(between, written(first));
   expect(read(back.leaving)).toBe(second);
   expect(back.letters.every(({ from }) => from.ink === 0.5)).toBe(true);
+});
+
+test("a gap stands between an ideograph and a digit or a Latin letter alone", () => {
+  for (const [one, other] of ["0月", "月2", "Aの", "ーB"].map(lettersOf))
+    expect(isSpaced(one ?? "", other ?? "")).toBe(true);
+  for (const [one, other] of ["月日", "10", "円、", "1、", "月 ", "（1"].map(
+    lettersOf,
+  ))
+    expect(isSpaced(one ?? "", other ?? "")).toBe(false);
+  expect(isSpaced("", "月")).toBe(false);
 });

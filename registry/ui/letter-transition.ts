@@ -1,6 +1,7 @@
 import { still } from "./glide";
 import { tokenMs } from "./presence";
 import {
+  isSpaced,
   type Letter,
   lettersOf,
   moves,
@@ -40,6 +41,33 @@ export interface SeenText extends Room {
   readonly top: number;
 }
 
+// The share of the em that `text-autospace` sets between a digit or a Latin letter and an ideograph.
+const autospace = 1 / 8;
+
+let gapLeads: boolean | undefined;
+
+// Safari counts the gap to the letter after it, Chrome to the one before. A letter that is drawn alone has none.
+function doesGapLead(stage: HTMLElement): boolean {
+  if (gapLeads !== undefined) return gapLeads;
+  const probe = document.createElement("span");
+  probe.textContent = "国国1";
+  probe.style.cssText =
+    "font-size: 40px; text-autospace: normal; visibility: hidden";
+  stage.append(probe);
+  const range = document.createRange();
+  const letters = probe.firstChild ?? probe;
+  const widthOf = (at: number) => {
+    range.setStart(letters, at);
+    range.setEnd(letters, at + 1);
+    return range.getBoundingClientRect().width;
+  };
+  const [plain, beforeDigit] = [widthOf(0), widthOf(1)];
+  probe.remove();
+  if (plain === 0) return false;
+  gapLeads = beforeDigit - plain < 2;
+  return gapLeads;
+}
+
 function measure(
   root: HTMLElement,
   stage: HTMLElement,
@@ -52,20 +80,28 @@ function measure(
   // A control that is being pressed is smaller than its layout.
   const scale = box.width / Number.parseFloat(style.width) || 1;
   const range = document.createRange();
+  const isSet =
+    style.getPropertyValue("text-autospace") === "normal" && doesGapLead(stage);
+  const gap = isSet ? Number.parseFloat(style.fontSize) * autospace : 0;
   let end = 0;
+  let last = { text: "", top: 0 };
   const letters = lettersOf(text?.data ?? "").map((letter): Letter => {
     if (text !== undefined) range.setStart(text, end);
     end += letter.length;
     if (text !== undefined) range.setEnd(text, end);
     const place = range.getBoundingClientRect();
+    const isAfterGap =
+      Math.abs(place.top - last.top) < 1 && isSpaced(last.text, letter);
+    const lead = isAfterGap ? gap : 0;
+    last = { text: letter, top: place.top };
     const spot = {
-      x: (place.left - origin.left) / scale,
+      x: (place.left - origin.left) / scale + lead,
       y: (place.top - origin.top) / scale,
       ink: 1,
     };
     return {
       text: letter,
-      width: place.width / scale,
+      width: place.width / scale - lead,
       height: place.height / scale,
       from: spot,
       to: spot,

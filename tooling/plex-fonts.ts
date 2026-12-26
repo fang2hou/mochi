@@ -18,7 +18,7 @@ const line = [
   "line-gap-override: 9%",
 ];
 
-// Every font has the line of M PLUS (1.075 above, 0.32 below, 0.09 between), so a box keeps its height and baseline in every language.
+// Every font has the line of M PLUS 1p (1.075 above, 0.32 below, 0.09 between), so a box keeps its height and baseline in every language.
 // Hangul is drawn on a smaller body: 104.6% brings its capitals to the height of the others, and the browser scales the line with it.
 export const plexFonts: readonly PlexFont[] = [
   {

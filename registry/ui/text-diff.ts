@@ -8,6 +8,15 @@ const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 export const lettersOf = (text: string): readonly string[] =>
   Array.from(segmenter.segment(text), ({ segment }) => segment);
 
+const ideograph = /^[\p{Script=Han}\u3041-\u30ff\u31c0-\u31ff]/u;
+const alphabetic = /^[\p{L}\p{Nd}]/u;
+
+// Whether `text-autospace` sets a gap between two letters.
+export function isSpaced(before: string, after: string): boolean {
+  const [one, other] = [ideograph.test(before), ideograph.test(after)];
+  return one !== other && alphabetic.test(one ? after : before);
+}
+
 type Span = readonly [from: number, to: number];
 
 export interface Gap {
