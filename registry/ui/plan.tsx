@@ -44,8 +44,8 @@ export function Plan({
       ja: { title: "進め方", progress: "完了した手順" },
       zh: { title: "计划", progress: "已完成的步骤" },
       "zh-Hant": { title: "計畫", progress: "已完成的步驟" },
-      ko: { title: "진행 계획", progress: "완료한 단계" },
-      en: { title: "Plan", progress: "Steps done" },
+      ko: { title: "진행 계획", progress: "완료된 단계" },
+      en: { title: "Plan", progress: "Completed steps" },
     },
     { title },
   );

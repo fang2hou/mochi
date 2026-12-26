@@ -117,8 +117,8 @@ export function ModelPicker<
       ja: { model: "モデル", effort: "考える時間" },
       zh: { model: "模型", effort: "思考时间" },
       "zh-Hant": { model: "模型", effort: "思考時間" },
-      ko: { model: "모델", effort: "생각하는 시간" },
-      en: { model: "Model", effort: "Thinking time" },
+      ko: { model: "모델", effort: "추론 강도" },
+      en: { model: "Model", effort: "Reasoning effort" },
     },
     { model: modelLabel, effort: effortLabel },
   );

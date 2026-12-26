@@ -70,7 +70,7 @@ export function ToolCallDetail({
         input: "Input",
         output: "Result",
         error: "Error",
-        waiting: "Waiting for the result",
+        waiting: "Waiting for result",
       },
     },
     {

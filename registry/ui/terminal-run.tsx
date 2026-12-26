@@ -120,14 +120,14 @@ export function TerminalRun({
       failed: "命令執行失敗",
     },
     ko: {
-      running: "명령을 실행하고 있습니다",
-      done: "명령을 실행했습니다",
-      failed: "명령이 실패했습니다",
+      running: "명령어를 실행하고 있습니다",
+      done: "명령어를 실행했습니다",
+      failed: "명령어 실행에 실패했습니다",
     },
     en: {
-      running: "Running a command",
-      done: "Ran a command",
-      failed: "The command failed",
+      running: "Running command",
+      done: "Ran command",
+      failed: "Command failed",
     },
   });
   const label = text ?? words[state];

@@ -122,7 +122,7 @@ export function Attachment({
       },
       en: {
         remove: "Remove attachment",
-        retry: "Upload again",
+        retry: "Retry upload",
         uploading: "Uploading",
         failed: "Upload failed",
       },

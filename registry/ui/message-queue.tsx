@@ -103,14 +103,14 @@ export function MessageQueue({
         save: "儲存",
       },
       ko: {
-        label: "이어서 보낼 메시지",
-        edit: "편집",
-        remove: "취소",
+        label: "전송 대기 메시지",
+        edit: "수정",
+        remove: "제거",
         sendNow: "지금 보내기",
         save: "저장",
       },
       en: {
-        label: "Messages to send next",
+        label: "Queued messages",
         edit: "Edit",
         remove: "Remove",
         sendNow: "Send now",

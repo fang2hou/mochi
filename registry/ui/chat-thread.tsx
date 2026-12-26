@@ -101,7 +101,7 @@ export function ChatThread({
       en: {
         thread: "Conversation",
         latest: "Latest",
-        earlier: "Show earlier messages",
+        earlier: "Load earlier messages",
       },
     },
     { thread: label, latest: latestLabel, earlier: earlierLabel },

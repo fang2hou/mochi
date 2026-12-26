@@ -90,7 +90,7 @@ const texts: UiTexts<SidebarWord> = {
     sidebar: "Sidebar",
     hide: "Hide sidebar",
     show: "Show sidebar",
-    width: "Width of the sidebar",
+    width: "Sidebar width",
   },
 };
 
