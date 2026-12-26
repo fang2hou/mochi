@@ -11,7 +11,11 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "セグメント切り替え", zh: "分段选择", en: "Segmented control" },
+  title: {
+    ja: "セグメントコントロール",
+    zh: "分段选择",
+    en: "Segmented control",
+  },
   group: "inputs",
   order: 14,
 };
@@ -19,17 +23,17 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "選択の下地がすべって移り、進む側の端が先に届きます。",
+    basicNote: "選択インジケーターがスライドして移動します。",
     sizes: "サイズ",
     sizesNote: "高さは 40、36、32 px です。",
-    icons: "アイコンと文字",
-    iconOnly: "アイコンだけ",
-    counts: "件数",
+    icons: "アイコンとラベル",
+    iconOnly: "アイコンのみ",
+    counts: "件数付き",
     loading: "件数の読み込み中",
     disabled: "無効",
-    option: "一部だけ無効",
-    fill: "幅いっぱいに",
-    fillNote: "右下の角を引くと幅が変わります。",
+    option: "一部のみ無効",
+    fill: "横幅いっぱい",
+    fillNote: "右下のハンドルをドラッグしてコンテナ幅を変えられます。",
     scene: "一覧の絞り込み",
     period: "期間",
     day: "日",

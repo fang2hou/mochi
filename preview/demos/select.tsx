@@ -38,10 +38,10 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    placeholder: "未選択",
+    placeholder: "プレースホルダー",
     invalid: "エラー",
     disabled: "無効",
-    tag: "目印を付ける",
+    tag: "バッジ付き",
     sizes: "サイズ",
     views: {
       week: "週ごと",
@@ -65,8 +65,8 @@ const texts = defineTexts({
     report: "週次の報告",
     longReport:
       "お客様との打ち合わせのあとに社内で共有するための、決定事項と宿題をまとめた長めの報告書",
-    template: "ひな形",
-    usual: "既定",
+    template: "テンプレート",
+    usual: "デフォルト",
     groups: "グループ分け",
     zone: "タイムゾーン",
     asia: "アジア",
@@ -83,8 +83,9 @@ const texts = defineTexts({
     many: "多くの選択肢",
     startTime: "開始時刻",
     oclock: "時",
-    scene: "種類で絞り込む",
-    sceneNote: "複数選べるときは、選んでも閉じません。",
+    scene: "複数選択による絞り込み",
+    sceneNote:
+      "multiple を指定すると、項目を選択してもポップアップは開いたままになります。",
     filter: "種類で絞り込む",
     all: "すべての種類",
     comma: "、",

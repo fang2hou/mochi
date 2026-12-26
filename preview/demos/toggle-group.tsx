@@ -28,13 +28,14 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "選べるのは一つだけ。もう一度押すと解除されます。",
-    several: "いくつも選ぶ",
+    basicNote:
+      "デフォルトは単一選択で、選択中のボタンをもう一度押すと解除されます。",
+    several: "複数選択",
     withCount: "件数付き",
     withIcon: "アイコン付き",
-    joined: "一つの地に並べる",
-    joinedNote: "joined で、ボタンを一つの地の上に置きます。",
-    scene: "文字の書式を選ぶ",
+    joined: "一体型グループ",
+    joinedNote: "joined prop で複数のボタンを 1 つのコンテナにまとめます。",
+    scene: "テキスト書式の切り替え",
     kind: "種類",
     customer: "お客様",
     product: "製品",

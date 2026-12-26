@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "表形式のセレクト", zh: "数据选择框", en: "Select menu" },
+  title: { ja: "セレクトメニュー", zh: "数据选择框", en: "Select menu" },
   group: "inputs",
   order: 8,
 };
@@ -20,7 +20,7 @@ const texts = defineTexts({
     one: "基本",
     disabled: "無効",
     sizes: "サイズ",
-    notChosen: "未選択",
+    notChosen: "プレースホルダー",
     noOptions: "選択肢なし",
     place: "場所",
     choosePlace: "場所を選択",
@@ -29,10 +29,10 @@ const texts = defineTexts({
     south: "南館 1階 応接室",
     online: "オンライン",
     scene: "プランの比較",
-    sceneNote: "選ぶ前に、各行の数字を見比べられます。",
+    sceneNote: "columns prop で数値の列を揃え、選択前に比較できます。",
     light: "ライト",
     standard: "スタンダード",
-    usual: "既定",
+    usual: "デフォルト",
     team: "チーム",
     enterprise: "エンタープライズ",
     p3: "3名",

@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "検索欄", zh: "搜索框", en: "Search field" },
+  title: { ja: "検索フィールド", zh: "搜索框", en: "Search field" },
   group: "inputs",
   order: 5,
 };
@@ -21,11 +21,12 @@ const texts = defineTexts({
     withText: "入力済み",
     sizes: "サイズ",
     sizesNote:
-      "入力すると消去ボタンが現れます。その場所は初めから空けてあります。",
+      "入力するとクリアボタンが表示されます。ボタン分の余白は最初から確保されています。",
     quarter: "四半期",
     disabled: "無効",
-    scene: "メンバーを探す",
-    sceneNote: "Esc を押すと、まず文字が消えます。",
+    scene: "メンバー検索",
+    sceneNote:
+      "入力中に Esc を押すと、ダイアログなどを閉じる前にまず入力内容がクリアされます。",
     search: "メンバーを検索",
     byName: "名前で検索",
     none: "該当するメンバーはいません",

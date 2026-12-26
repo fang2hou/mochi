@@ -13,7 +13,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "テキスト入力", zh: "输入框", en: "Input" },
+  title: { ja: "テキストフィールド", zh: "输入框", en: "Input" },
   group: "inputs",
   order: 1,
 };
@@ -29,8 +29,8 @@ const texts = defineTexts({
     mail: "name@example.jp",
     number: "会議番号",
     sizesNote:
-      "高さは 40、36、32、28 px。角の丸みも高さとともに小さくなります。",
-    scene: "議題を続けて追加する",
+      "高さは 40、36、32、28 px の 4 段階で、角丸も高さに応じて小さくなります。",
+    scene: "議題の連続追加",
     sizes: "サイズ",
     meeting: "会議名",
     review: "四半期の振り返り",
@@ -48,7 +48,8 @@ const texts = defineTexts({
     show: "表示する",
     invite: "招待リンク",
     copy: "コピー",
-    sceneNote: "Enter で追加します。変換を確定する Enter では追加されません。",
+    sceneNote:
+      "onEnter は Enter キーで実行され、IME 変換確定の Enter では発火しません。",
     lastTime: "前回の宿題の確認",
     nextTerm: "来期の体制について",
     addAgenda: "議題を追加",

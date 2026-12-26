@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ラジオボタン", zh: "单选", en: "Radio group" },
+  title: { ja: "ラジオグループ", zh: "单选", en: "Radio group" },
   group: "inputs",
   order: 11,
 };
@@ -18,13 +18,14 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    row: "横に並べる",
-    withText: "説明付き",
-    cards: "カードで選ぶ",
-    cardsNote: "大事な選択にはカードを使います。",
-    oneDisabled: "一つだけ無効",
+    row: "横並び",
+    withText: "説明文付き",
+    cards: "カード形式",
+    cardsNote:
+      "選択肢ごとの情報量が多い場合は card prop でカード形式にします。",
+    oneDisabled: "一部のみ無効",
     disabled: "無効",
-    scene: "配送方法を選ぶ",
+    scene: "配送方法の選択",
     fee: "送料",
     free: "無料",
     yen: "480円",
