@@ -55,7 +55,7 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "选中高亮滑向新选项，前沿先到。",
+    basicNote: "选中高亮滑向新选项，前缘先到。",
     sizes: "尺寸",
     sizesNote: "高度为 40、36、32 px。",
     icons: "图标与文字",
