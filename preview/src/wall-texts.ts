@@ -29,7 +29,7 @@ export interface WorkStep {
 
 export const wallTexts = defineTexts({
   ja: {
-    basics: "基本の部品",
+    basics: "基本コンポーネント",
     save: "保存",
     saving: "保存中",
     saved: "保存しました",
@@ -80,7 +80,7 @@ export const wallTexts = defineTexts({
     reply:
       "次の文面でいかがでしょうか。「保守契約につきまして、次回の更新は行わず、契約期間の満了をもって終了いたします。」送付先は契約書の最終ページに記載されています。",
     unknown:
-      "これは画面の見本なので、用意した質問にしかお答えできません。入力した内容は、どこにも送信されていません。",
+      "これは UI デモのため、あらかじめ用意した質問にのみ回答します。入力内容はどこにも送信されません。",
     attach: "ファイルを添付",
     scope: "検索範囲",
     scopes: ["契約書", "社内規程", "議事録"] as readonly string[],
@@ -132,7 +132,7 @@ export const wallTexts = defineTexts({
     instructions: "指示",
     instructionsValue:
       "問い合わせの内容を読み、過去の見積と単価表をもとに見積書を作成してください。有効期限は30日とします。送信する前に、必ず担当者の確認を取ってください。",
-    toolbox: "使えるツール",
+    toolbox: "利用可能なツール",
     toolNames: [
       "社内文書の検索",
       "見積書の作成",
@@ -210,9 +210,9 @@ export const wallTexts = defineTexts({
     skill: "エージェント用のスキル",
     request: "mochi で設定画面を作って",
     done: [
-      "スイッチなど3つの部品を追加しました",
-      "角の丸みをほかの画面に揃えました",
-      "デザインのルールも確認済みです",
+      "スイッチなど3つのコンポーネントを追加しました",
+      "角丸をほかの画面と統一しました",
+      "デザインルールのチェックを通過しました",
     ] as readonly string[],
   },
   zh: {

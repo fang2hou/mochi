@@ -22,7 +22,7 @@ export const groupNames: Readonly<
     layout: "レイアウト",
     time: "日時",
     motion: "モーション",
-    agents: "AIエージェント",
+    agents: "AI エージェント",
   },
   zh: {
     basics: "基础",
