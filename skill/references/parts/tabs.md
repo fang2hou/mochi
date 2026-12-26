@@ -13,7 +13,8 @@ Files: `tabs.tsx`, `tabs.css`. Comes with: `exchange`, `exchange-layers`, `optio
 ## Components
 
 - `Tabs`: `value?: Value`, `defaultValue?: Value`, `onValueChange?: (value: Value) => void`, `className?: string`; plus the props of Base UI `Tabs.Root`
-- `TabsList`: `label: string`, `size?: SegmentedSize`, `fill?: boolean`, `thumbGroup?: string`, `className?: string`; plus the props of Base UI `Tabs.List`
+- `TabsList`: `label: string`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `thumbGroup?: string`, `className?: string`; plus the props of Base UI `Tabs.List`
+  - `widths`: Each item as wide as its own name instead of the widest: for names of clearly unequal length.
   - `thumbGroup`: Lists with the same name on different screens let the background glide from one to the other.
 - `TabsTab`: `className?: string`; plus the props of Base UI `Tabs.Tab`
 - `TabsPanel`: `className?: string`; plus the props of Base UI `Tabs.Panel`
@@ -21,6 +22,7 @@ Files: `tabs.tsx`, `tabs.css`. Comes with: `exchange`, `exchange-layers`, `optio
 ## Types
 
 - `SegmentedSize`: `"large" | "regular" | "compact"`
+- `SegmentWidths`: `"equal" | "own"`
 
 ## Sample
 
@@ -28,7 +30,7 @@ Files: `tabs.tsx`, `tabs.css`. Comes with: `exchange`, `exchange-layers`, `optio
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs";
 
 <Tabs defaultValue="digest" style={{ width: 420 }}>
-  <TabsList label="Switch the view">
+  <TabsList label="Switch the view" widths="own">
     <TabsTab value="list">Checklist</TabsTab>
     <TabsTab value="digest">Key points</TabsTab>
     <TabsTab value="talk">Transcript</TabsTab>

@@ -230,7 +230,7 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     if (records.some(({ type }) => type === "childList")) {
       watch();
       layOut();
-    }
+    } else if (records.some(({ target }) => target === track)) layOut();
     choose();
     press();
   });
@@ -242,7 +242,10 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     labels.disconnect();
     changes.disconnect();
     resize.observe(track);
-    changes.observe(track, { childList: true });
+    changes.observe(track, {
+      childList: true,
+      attributeFilter: ["data-widths"],
+    });
     for (const child of track.children) {
       if (child === thumb || child instanceof HTMLInputElement) continue;
       // A width that the row gave itself is no reason to measure it again.

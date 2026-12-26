@@ -40,6 +40,12 @@
     grid-auto-columns: 1fr;
   }
 
+  .ui-segmented__row[data-widths="own"]:has(
+      > .ui-selection-thumb:not([data-laid])
+    ) {
+    grid-auto-columns: auto;
+  }
+
   /* From then on the names alone say how wide the track would like to be, and less is no harm to it. What the row
      gives its items counts for nothing there, so it never changes the room they were measured for. */
   .ui-segmented[data-fitted] {

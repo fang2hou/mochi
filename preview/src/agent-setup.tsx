@@ -164,6 +164,7 @@ export function AgentSetup() {
               label: names[id],
               icon: marks[id],
             }))}
+            widths="own"
             value={agent}
             onValueChange={setAgent}
           />
