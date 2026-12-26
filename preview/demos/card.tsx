@@ -139,7 +139,7 @@ const texts = defineTexts({
       "Get today’s meetings and upcoming deadlines every morning at 9:00 AM.",
     later: "Later",
     accept: "Turn on",
-    nextQuestion: "Next question",
+    nextQuestion: "Ask next",
     skip: "Skip",
     checked: "Asked",
     question: "When would you like the contract to start?",

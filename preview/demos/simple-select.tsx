@@ -154,7 +154,7 @@ function Placeholder() {
 function NoOptions() {
   const t = useTexts(texts);
   return (
-    <div style={{ display: "grid", width: 220 }}>
+    <div style={{ display: "grid", width: 240 }}>
       <SimpleSelect
         label={t.place}
         placeholder={t.noPlace}
