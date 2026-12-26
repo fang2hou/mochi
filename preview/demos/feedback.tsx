@@ -17,7 +17,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "操作の応答", zh: "操作反馈", en: "Feedback" },
+  title: { ja: "フィードバック", zh: "操作反馈", en: "Feedback" },
   group: "display",
   order: 10,
 };
@@ -28,20 +28,20 @@ const texts = defineTexts({
     atRest: "待機中",
     workingTitle: "処理中",
     doneTitle: "完了",
-    thinking: "考え中の点",
-    check: "描かれるチェック",
+    thinking: "処理中のドット",
+    check: "チェックアニメーション",
     states: "状態",
-    statesNote: "幅は最初から最後まで変わりません。",
+    statesNote: "待機中、処理中、完了の間でボタン幅を一定に保ちます。",
     saveChanges: "変更を保存",
     copy: "コピー",
     rewrite: "書き直す",
-    alone: "単体で使う",
+    alone: "単体での使用",
     drafting: "下書きを作成中",
     working: "処理中",
-    again: "もう一度描く",
-    scene: "ボタンの中で完了まで",
+    again: "もう一度再生",
+    scene: "非同期処理のフィードバック",
     sceneNote:
-      "押すと1秒あまり処理し、緑のチェックを描き終えると、縁から光が一度だけ広がります。",
+      "クリックすると処理中になり、完了時にチェックの描画とエッジのグロウが 1 回再生されます。",
     saving: "保存中",
     saved: "保存しました",
     copyMinutes: "議事録をコピー",

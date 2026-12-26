@@ -15,7 +15,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "進捗バー", zh: "进度条", en: "Progress bar" },
+  title: { ja: "プログレスバー", zh: "进度条", en: "Progress bar" },
   group: "display",
   order: 5,
 };
@@ -23,18 +23,19 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    labelled: "ラベルと値",
-    empty: "空",
-    barely: "始まったばかり",
+    labelled: "ラベルと現在値",
+    empty: "0%",
+    barely: "開始直後",
     complete: "完了",
-    unknown: "長さが不明",
-    tones: "色調",
+    unknown: "不確定（indeterminate）",
+    tones: "トーン",
     importing: "取り込みの進捗",
     edges: "端の値",
-    edgesNote: "空、わずか、完了、そして長さがわからないときです。",
+    edgesNote: "0%、極小値、完了、および不確定状態です。",
     loading: "読み込みの進捗",
-    scene: "資料の取り込み",
-    sceneNote: "数字が変わっても幅は変わりません。",
+    scene: "ファイルのインポート進捗",
+    sceneNote:
+      "等幅数字（tabular-nums）を使うため、数値が変化しても表示幅が揺れません。",
     files: "資料を取り込んでいます",
     done: (done: number, all: number) => `${all}件中${done}件`,
     back: "1件戻す",
