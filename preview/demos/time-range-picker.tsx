@@ -15,7 +15,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "時間帯の選択", zh: "时间段选择", en: "Time range picker" },
+  title: { ja: "時間帯ピッカー", zh: "时间段选择", en: "Time range picker" },
   group: "time",
   order: 5,
 };
@@ -24,13 +24,14 @@ const texts = defineTexts({
   ja: {
     basic: "基本",
     lang: "ja",
-    langs: "言語",
+    langs: "多言語表示",
     langsNote:
-      "開始を変えると、終了も同じ長さのまま動きます。PageUp と PageDown で一時間ずつ進みます。",
-    unset: "まだ決まっていない",
-    unsetNote: "開く位置だけが決まり、何も選ばれていません。",
-    scene: "会議の日時",
-    sceneNote: "日付と時間帯を一つの面で決めます。",
+      "開始時刻を変更すると、時間幅を保ったまま終了時刻も連動します。PageUp と PageDown で1時間単位で移動します。",
+    unset: "未選択の初期状態",
+    unsetNote:
+      "unset prop を指定すると、初期スクロール位置だけを決めて未選択状態で表示します。",
+    scene: "カレンダーとの組み合わせ",
+    sceneNote: "1つのサーフェス内で日付と時間帯をまとめて選択できます。",
   },
   zh: {
     basic: "基本用法",

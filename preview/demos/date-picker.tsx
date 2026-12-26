@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "日付の選択", zh: "日期选择", en: "Date picker" },
+  title: { ja: "日付ピッカー", zh: "日期选择", en: "Date picker" },
   group: "time",
   order: 4,
 };
@@ -18,17 +18,18 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    empty: "未入力",
-    kept: "消せない日付",
-    bounds: "選べる範囲",
-    keptNote: "clearable を外すと、日付を消すボタンがなくなります。",
-    boundsNote: "12月7日から25日までの日だけ選べます。",
-    langs: "言語",
-    langsNote: "書式も曜日もボタンの文字も、画面の言語に従います。",
+    empty: "未選択",
+    kept: "クリア不可",
+    bounds: "選択範囲の制限",
+    keptNote: "clearable={false} を指定するとクリアボタンを非表示にします。",
+    boundsNote: "min と max で12月7日から25日までの日付に制限しています。",
+    langs: "多言語表示",
+    langsNote: "日付の書式、曜日、ボタンのラベルはすべてロケールに従います。",
     disabled: "無効",
     due: "期限",
-    scene: "期間を決める",
-    sceneNote: "終了日を開始日より前にはできません。",
+    scene: "開始日と終了日の連動",
+    sceneNote:
+      "終了日の min に開始日を渡して、開始日より前の日付を選べないようにします。",
     start: "開始日",
     end: "終了日",
     open: "未定",
