@@ -13,7 +13,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "インライン通知", zh: "提示框", en: "Notice" },
+  title: { ja: "インライン通知", zh: "内联提示", en: "Notice" },
   group: "layout",
   order: 12,
 };

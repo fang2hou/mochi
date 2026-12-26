@@ -13,7 +13,11 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "幅を保つテキスト", zh: "定宽文本", en: "Stable-width text" },
+  title: {
+    ja: "幅を保つテキスト",
+    zh: "宽度稳定文本",
+    en: "Stable-width text",
+  },
   group: "display",
   order: 3,
 };

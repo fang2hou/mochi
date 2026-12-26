@@ -17,7 +17,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "経過時間", zh: "计时器", en: "Elapsed time" },
+  title: { ja: "経過時間", zh: "已用时间", en: "Elapsed time" },
   group: "time",
   order: 2,
 };
