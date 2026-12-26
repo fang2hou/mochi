@@ -2,7 +2,7 @@
 # requires-python = ">=3.13"
 # dependencies = ["brotli==1.2.1", "fonttools==4.69.1"]
 # ///
-"""Makes the files of Outfit and M PLUS and the two sheets that declare them, from the sources named here."""
+"""Makes the files of Outfit and M PLUS 1p and the two sheets that declare them, from the sources named here."""
 
 import hashlib
 import re
@@ -22,7 +22,6 @@ sheets = root / "registry/ui"
 
 google = "https://raw.githubusercontent.com/google/fonts"
 outfit_at = f"{google}/c6f965a0afa8fa6ceb9909884fc9a6c035b5a29f/ofl/outfit"
-mplus1_at = f"{google}/badb95c58fccad31fa1c5c29c5dcbced87d695ec/ofl/mplus1"
 mplus1p_at = f"{google}/d714b17ce2379f06daf6295617f961df605dccb5/ofl/mplus1p"
 slices_at = (
     "https://raw.githubusercontent.com/googlefonts/nam-files/"
@@ -30,7 +29,6 @@ slices_at = (
 )
 hashes = {
     "Outfit[wght].ttf": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade",
-    "MPLUS1[wght].ttf": "32dab296a06c3e87841ecd2bc9912434a964ad541e22ea19f764969dae93fced",
     "MPLUS1p-Regular.ttf": "2f294ad496432b1608f070d310e3aa2adcf1de4af429f4901df97ec4bd361ed1",
     "MPLUS1p-Medium.ttf": "28b2f52a40ae988064810b71d67e127df75a16e08d7df4e192d1006e4075394f",
     "MPLUS1p-Bold.ttf": "76eb077b0a31ca33ca40238e47da5a17e2786741607cec09678d7d2e5ab1afc1",
@@ -38,14 +36,13 @@ hashes = {
 }
 
 styles = {"Regular": 400, "Medium": 500, "Bold": 700}
-# Where the stem of the l, at the size the font is brought to, is as wide as in IBM Plex Sans Text, Medium and Bold: 1.30, 1.53 and 2.07 px at 14 px. The
-# ideographs of a bold M PLUS are heavier than those of Plex already, so it stays at its own bold.
+# Where the stem of the l, at the size the font is brought to, is as wide as in IBM Plex Sans Text, Medium and Bold: 1.30, 1.53 and 2.07 px at 14 px.
+# M PLUS 1p comes as the static files of its three weights, whose outlines stay as they are.
 outfit_weights = {"Regular": 392, "Medium": 474, "Bold": 650}
-mplus1_weights = {"Regular": 440, "Medium": 500, "Bold": 700}
 
 # The line every font of the library keeps, in percent of the size. The browser scales it with `size-adjust`.
 line = {"ascent-override": 107.5, "descent-override": 32, "line-gap-override": 9}
-# How high the capitals of M PLUS and Plex are, in em. Those of Outfit are lower, and the less the bolder it is.
+# How high the capitals of M PLUS 1p and Plex are, in em. Those of Outfit are lower, and the less the bolder it is.
 capitals = 0.73
 
 # Signs that Chinese and Japanese write too, as wide as an ideograph: they come from the font of the script.
@@ -196,48 +193,35 @@ def japanese_slices() -> list[set[int]]:
 mplus_features = ["ccmp", "kern", "locl", "mark", "mkmk", "vert", "vkna", "vrt2"]
 
 
-def cut(file: Path, own: set[int], target: Path) -> None:
-    font = TTFont(file, recalcTimestamp=False)
-    write(font, own, mplus_features, target)
-
-
-def cut_mplus1(style: str, file: Path, folder: Path, slices: list[set[int]]) -> None:
-    whole = cache / f"MPLUS1-{style}.ttf"
-    instance(file, mplus1_weights[style], "M PLUS 1", style).save(whole)
+def cut(style: str, file: Path, folder: Path, slices: list[set[int]]) -> None:
     for number, own in enumerate(slices):
-        cut(whole, own, folder / f"MPLUS1-{style}-{number:03}.woff2")
+        font = TTFont(file, recalcTimestamp=False)
+        write(font, own, mplus_features, folder / f"MPLUS1p-{style}-{number:03}.woff2")
 
 
 def make_mplus(latin: set[int]) -> None:
-    file = source(f"{mplus1_at}/MPLUS1%5Bwght%5D.ttf", "MPLUS1[wght].ttf")
-    folder = empty(fonts / "m-plus-1")
-    has = set(TTFont(file).getBestCmap()) - latin
+    files = {
+        style: source(f"{mplus1p_at}/MPLUS1p-{style}.ttf", f"MPLUS1p-{style}.ttf")
+        for style in styles
+    }
+    folder = empty(fonts / "m-plus-1p")
+    has = {each for each in TTFont(files["Regular"]).getBestCmap() if each >= 0x20}
+    has -= latin
     slices = [own for each in japanese_slices() if (own := each & has)]
-    if rest := has.difference(*slices):
-        slices.insert(0, rest)
+    rest = has.difference(*slices)
+    signs = {each for each in rest if each >= 0x2000}
+    slices = [own for own in (rest - signs, signs) if own] + slices
     with ProcessPoolExecutor(len(styles)) as pool:
         for done in [
-            pool.submit(cut_mplus1, style, file, folder, slices) for style in styles
+            pool.submit(cut, style, file, folder, slices)
+            for style, file in files.items()
         ]:
             done.result()
     faces = [
-        face("M PLUS 1", style, f"m-plus-1/MPLUS1-{style}-{number:03}.woff2", own)
+        face("M PLUS 1p", style, f"m-plus-1p/MPLUS1p-{style}-{number:03}.woff2", own)
         for style in styles
         for number, own in enumerate(slices)
     ]
-    licence(mplus1_at, folder)
-
-    folder = empty(fonts / "m-plus-1p")
-    for style in styles:
-        name = f"MPLUS1p-{style}.ttf"
-        file = source(f"{mplus1p_at}/{name}", name)
-        lacking = {each for each in TTFont(file).getBestCmap() if each >= 0x20}
-        lacking -= has | latin
-        signs = {each for each in lacking if each >= 0x2000}
-        for part, own in (("letters", lacking - signs), ("signs", signs)):
-            name = f"MPLUS1p-{style}-{part}.woff2"
-            cut(file, own, folder / name)
-            faces.append(face("M PLUS 1p", style, f"m-plus-1p/{name}", own))
     licence(mplus1p_at, folder)
     sheet("fonts-ja.css", faces)
 
