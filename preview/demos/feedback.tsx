@@ -66,7 +66,7 @@ const texts = defineTexts({
     alone: "单独使用",
     drafting: "正在起草",
     working: "处理中",
-    again: "重播",
+    again: "重新播放",
     scene: "按钮内完整反馈",
     sceneNote: "点击后进入处理态，完成后绘出绿色对勾并泛出一次边缘微光。",
     saving: "正在保存",

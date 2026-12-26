@@ -32,7 +32,7 @@ const texts = defineTexts({
     closed: "質問の外の返事",
     closedNote:
       "下の入力欄から送った内容を答えとして受け取り、質問を閉じます。",
-    again: "もう一度見る",
+    again: "もう一度再生",
     format: "報告書はどの形で作りますか？",
     page: "1ページの要約",
     slides: "会議で映すスライド",
@@ -71,7 +71,7 @@ const texts = defineTexts({
     onlyNote: "必须给出明确答复的问题，可以去掉自己填写的那一行。",
     closed: "问题之外的回复",
     closedNote: "从下面输入框发出的内容就是回答，问题随之关闭。",
-    again: "再看一遍",
+    again: "重新播放",
     format: "报告做成哪种形式？",
     page: "一页纸的摘要",
     slides: "开会时投影用的幻灯片",
