@@ -107,7 +107,7 @@ export function TerminalRun({
     ja: {
       running: "コマンドを実行しています",
       done: "コマンドを実行しました",
-      failed: "コマンドが途中で失敗しました",
+      failed: "コマンドの実行に失敗しました",
     },
     zh: {
       running: "正在运行命令",

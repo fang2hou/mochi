@@ -13,22 +13,23 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "変わらない角丸", zh: "稳定的圆角", en: "Steady corners" },
+  title: { ja: "角丸の維持", zh: "稳定的圆角", en: "Steady corners" },
   group: "motion",
   order: 1,
 };
 
 const texts = defineTexts({
   ja: {
-    compared: "使わない場合と比べる",
-    corners: "伸び縮みしても変わらない角",
+    compared: "使用有無の比較",
+    corners: "レイアウトアニメーション時の角丸維持",
     cornersNote:
-      "Motion の layout アニメーションは箱を引き伸ばしますが、角の形は最後まで変わりません。",
-    with: "あり",
-    without: "なし",
+      "Motion の layout アニメーションによる拡大縮小中も、角丸が歪まず一定の半径を保ちます。",
+    with: "useSteadyCorners あり",
+    without: "useSteadyCorners なし",
     toggle: "開閉する",
-    glide: "先に着く縁と、あとから着く縁",
-    glideNote: "前の縁が先に着くので、動くものは途中で伸びて見えます。",
+    glide: "先行と追従のスプリング",
+    glideNote:
+      "leading のスプリングが先に到達し、trailing が少し遅れて追従することで伸縮する動きを作ります。",
     move: "動かす",
     candidate: "確認候補",
     candidateText:

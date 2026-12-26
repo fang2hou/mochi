@@ -16,10 +16,11 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    combined: "組み合わせ",
-    one: "キー一つ",
-    scene: "ショートカット",
-    sceneNote: "mod は、Apple の機器では ⌘、ほかでは Ctrl になります。",
+    combined: "ショートカットの組み合わせ",
+    one: "単一キー",
+    scene: "ショートカット一覧",
+    sceneNote:
+      "mod を指定すると、Apple 製端末では ⌘、それ以外の OS では Ctrl として描画されます。",
     open: "検索を開く",
     undo: "元に戻す",
     redo: "やり直す",

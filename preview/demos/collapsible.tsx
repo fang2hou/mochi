@@ -17,7 +17,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "折りたたみ", zh: "折叠", en: "Collapsible" },
+  title: { ja: "コラプシブル", zh: "折叠", en: "Collapsible" },
   group: "layout",
   order: 5,
 };
@@ -25,13 +25,14 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     groups: "基本",
-    counted: "件数を添える",
+    counted: "件数付き",
     disabled: "無効",
     scene: "確認リスト",
-    groupsNote: "矢印が回り、中身が広がりながら現れます。",
-    own: "自分のボタンで開く",
+    groupsNote:
+      "シェブロンが回転し、パネルの高さがアニメーションしながら開閉します。",
+    own: "カスタムトリガーと枠線",
     ownNote:
-      "どのボタンでも開くきっかけにできます。framed を付けた箱は、開閉中も角の形が変わりません。",
+      "render prop で任意のボタンをトリガーにできます。framed を指定したパネルは開閉中も角丸の半径を一定に保ちます。",
     list: "確認リスト",
     contract: "契約について",
     c1: "開始日の確認",

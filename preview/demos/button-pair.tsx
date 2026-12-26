@@ -12,7 +12,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ボタンのペア", zh: "按钮对", en: "Button pair" },
+  title: { ja: "ボタンペア", zh: "按钮对", en: "Button pair" },
   group: "layout",
   order: 4,
 };
@@ -20,14 +20,15 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    arrow: "片方を矢印にする",
-    stacked: "上下に並ぶ",
-    basicNote: "幅が足りれば、二つとも文字で並びます。",
+    arrow: "狭い幅でのアイコン化",
+    stacked: "縦積みへの切り替え",
+    basicNote:
+      "十分な幅がある場合は、2つのボタンともラベルを表示して横並びにします。",
     arrowNote:
-      "狭い幅では片方が矢印になり、重ねるかフォーカスすると文字と入れ替わります。",
+      "幅が狭くなると片方が矢印アイコンに縮み、ホバーまたはフォーカス時にラベルへ展開されます。",
     back: "一覧へ戻る",
     start: "会議を開始",
-    scene: "カードの中で",
+    scene: "カード幅に応じた変化",
     prepare: "会議の準備",
     prepareText: "確認リストに8件あります。開始してからも追加できます。",
     width: "幅を切り替える",

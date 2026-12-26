@@ -14,7 +14,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "空の状態", zh: "空状态", en: "Empty state" },
+  title: { ja: "エンプティステート", zh: "空状态", en: "Empty state" },
   group: "layout",
   order: 14,
 };
@@ -22,9 +22,9 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    forms: "アイコンと見出しだけ",
-    titleOnly: "見出しだけ",
-    loading: "検索中",
+    forms: "アイコンとタイトルのみ",
+    titleOnly: "タイトルのみ",
+    loading: "スピナーとの組み合わせ",
     searching: "文書を検索しています",
     documents: "文書",
     none: "文書はまだありません",

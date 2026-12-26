@@ -26,16 +26,18 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    emptyTitle: "題名がないとき",
+    emptyTitle: "未入力のタイトル",
     loadingTitle: "読み込み中",
-    narrowTitle: "狭い画面",
-    places: "決まった位置",
-    placesNote: "左に題名、中央に行き先、右にいつものボタンを置きます。",
-    rename: "その場で改名",
+    narrowTitle: "狭い画面幅での省略",
+    places: "3 領域のレイアウト",
+    placesNote:
+      "左にタイトル、中央にナビゲーション、右にアクションを配置します。",
+    rename: "タイトルのインライン編集",
     renameNote:
-      "題名か鉛筆を押すと編集できます。Enter で保存し、Esc で取り消します。",
+      "タイトルまたは編集アイコンをクリックして編集し、Enter で保存、Esc でキャンセルします。",
     narrow: "読み込み中と狭い画面",
-    narrowNote: "先に題名が省略され、バッジはいつも全体が見えます。",
+    narrowNote:
+      "幅が足りないときはタイトルが先に省略され、ステータスバッジは常に全体が表示されます。",
     help: "ヘルプ",
     settings: "設定",
     title: "導入に向けた打ち合わせ",

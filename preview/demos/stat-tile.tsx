@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "数値タイル", zh: "数据块", en: "Stat tile" },
+  title: { ja: "統計タイル", zh: "数据块", en: "Stat tile" },
   group: "layout",
   order: 13,
 };
@@ -19,13 +19,14 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    main: "主役の数字",
-    noted: "補足を添える",
+    main: "主要指標の強調",
+    noted: "補足テキスト付き",
     long: "長い値",
     loading: "読み込み中",
-    mainNote: "主役にする数字は、まとまりの中で一つだけです。",
-    loadingNote: "値がまだないあいだも、高さは変わりません。",
-    figures: "数字のまとまり",
+    mainNote: "main prop で強調する指標は、StatGroup 内で 1 つだけに絞ります。",
+    loadingNote:
+      "value が undefined の間はスケルトンを表示し、タイルの高さを維持します。",
+    figures: "統計グループ",
     month: "今月の利用",
     made: "作成した文書",
     items: "件",
@@ -33,7 +34,7 @@ const texts = defineTexts({
     change: "先月より12%増",
     hours: "時間",
     cost: "費用",
-    toggle: "読み込み中を切り替える",
+    toggle: "読み込み状態を切り替え",
   },
   zh: {
     basic: "基本用法",

@@ -13,25 +13,25 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "選択の背景", zh: "滑动底色", en: "Selection thumb" },
+  title: { ja: "選択インジケーター", zh: "滑动底色", en: "Selection thumb" },
   group: "motion",
   order: 20,
 };
 
 const texts = defineTexts({
   ja: {
-    own: "自分で作ったボタンの列",
+    own: "カスタムトラックへの組み込み",
     ownNote:
-      "選ばれたものに data-selected を付けると、背景が自分で見つけて滑ります。",
-    across: "画面をまたぐ",
+      "選択中の要素に data-selected を付けると、インジケーターが自動で位置を検出してスライドします。",
+    across: "別コンポーネント間の引き継ぎ",
     acrossNote:
-      "画面ごとに別の列があっても、同じ名前の group どうしで背景を引き継ぎます。",
-    none: "何も選ばない",
+      "マウントし直される別々のトラックでも、同じ group 名を指定すると前の位置からアニメーションを引き継ぎます。",
+    none: "未選択の状態",
     switch: "画面の切り替え",
     meetings: "会議",
     knowledge: "ナレッジ",
     settings: "設定",
-    clear: "選択を外す",
+    clear: "選択を解除",
   },
   zh: {
     own: "自己的一排按钮",

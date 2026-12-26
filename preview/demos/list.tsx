@@ -33,18 +33,20 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    compact: "詰めた行",
-    busy: "読み込み中の行",
-    columns: "列と見出し",
-    rowActions: "行の操作",
-    columnsNote: "見出しと行に同じ列の指定を渡します。",
-    rowActionsNote: "ボタンには自分の場所があり、文字を隠しません。",
-    actions: "操作のある一覧",
+    compact: "コンパクト行",
+    busy: "処理中の行",
+    columns: "カラムとヘッダー",
+    rowActions: "行アクション",
+    columnsNote:
+      "ListHead と List に同じ columns prop を渡して列幅を揃えます。",
+    rowActionsNote:
+      "actions prop でボタン用の領域を確保するため、テキストに重なりません。",
+    actions: "アクション付きドキュメント一覧",
     actionsNote:
-      "ボタンには自分の場所があり、文字を隠しません。削除した行はたたまれて消えます。",
-    choosing: "選択",
-    own: "設定の行",
-    ownNote: "行の中に自分のボタンや切り替えを置けます。",
+      "ボタン用の領域が確保され、削除した行は高さが折りたたまれて退場します。",
+    choosing: "選択状態",
+    own: "カスタムコントロールの配置",
+    ownNote: "行内にボタンやリンクなどの要素を配置できます。",
     documents: "文書",
     name: "名前",
     updated: "更新日",

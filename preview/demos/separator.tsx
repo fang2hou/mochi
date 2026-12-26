@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "区切り線", zh: "分隔线", en: "Separator" },
+  title: { ja: "セパレーター", zh: "分隔线", en: "Separator" },
   group: "display",
   order: 9,
 };
@@ -17,14 +17,14 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    vertical: "縦の線",
-    withText: "文字入り",
+    vertical: "垂直方向",
+    withText: "ラベル付き",
     twelve: "12件",
     updated: "14:32に更新",
     name: "高橋 健",
     day: "12月7日",
     scene: "ログイン画面",
-    sceneNote: "二つのログイン方法のあいだに置きます。",
+    sceneNote: "2つのログイン手段を区切ります。",
     email: "メールアドレスでログイン",
     or: "または",
     company: "社内アカウントでログイン",

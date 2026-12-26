@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "数値入力", zh: "数字输入", en: "Number field" },
+  title: { ja: "数値フィールド", zh: "数字输入", en: "Number field" },
   group: "inputs",
   order: 6,
 };
@@ -19,17 +19,19 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "上下キーで増減し、Shift を押しながらだと十ずつ動きます。",
-    unit: "単位を付ける",
-    limits: "範囲と刻み",
+    basicNote:
+      "上下キーで 1 ステップずつ、Shift + 上下キーで 10 ステップずつ増減します。",
+    unit: "単位付き",
+    limits: "範囲とステップ",
     money: "金額",
-    moneyNote: "大きな値には、増減のボタンを外します。",
-    percent: "割合",
+    moneyNote:
+      "金額など桁の大きい値では steppers={false} で増減ボタンを非表示にします。",
+    percent: "パーセント表示",
     sizes: "サイズ",
-    empty: "空の欄",
+    empty: "未入力の状態",
     disabled: "無効",
     readOnly: "読み取り専用",
-    invalid: "入力の誤り",
+    invalid: "エラー",
     over: "定員の30名を超えています",
     time: "時間",
     minutes: "分",

@@ -43,18 +43,18 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    radio: "一つを選ぶ項目",
+    radio: "ラジオ項目",
     sort: "並び順",
     byName: "名前順",
     byDate: "日付順",
-    area: "範囲で開く",
-    areaNote: "右クリックか、タッチ画面では長押しで開きます。",
+    area: "トリガー領域",
+    areaNote: "右クリック、またはタッチ端末での長押しで開きます。",
     here: "ここを右クリック",
     copy: "コピー",
     copyLink: "リンクをコピー",
     edit: "編集",
-    scene: "ファイルの一覧",
-    sceneNote: "行ごとに自分のメニューがあります。",
+    scene: "ファイルリスト",
+    sceneNote: "リストの各行にコンテキストメニューを設定します。",
     file1: "キックオフの議事録",
     file2: "来期の計画メモ",
     file3: "お客様インタビューのまとめ",

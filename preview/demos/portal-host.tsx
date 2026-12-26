@@ -45,19 +45,19 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "別ウィンドウ", zh: "另一个窗口", en: "Portal host" },
+  title: { ja: "ポータルホスト", zh: "另一个窗口", en: "Portal host" },
   group: "overlays",
   order: 11,
 };
 
 const texts = defineTexts({
   ja: {
-    pip: "いつも手前に出る小窓",
-    follows: "ボタンのある文書に開く",
+    pip: "ピクチャーインピクチャー",
+    follows: "iframe 内の自動検出",
     followsNote:
-      "下は iframe です。中の重なる部品はすべて、設定なしでその文書の中に描かれます。",
+      "下の iframe 内のオーバーレイはすべて、追加設定なしでその iframe の document 内にポータル描画されます。",
     pipNote:
-      "ページの一部を、ほかのウィンドウより手前に残る小窓へ移します。メニューもヒントもダイアログも、後ろのページではなく小窓の中に開きます。",
+      "ページの一部を最前面のピクチャーインピクチャーウィンドウへ移します。メニュー、ツールチップ、ダイアログも元のページではなくそのウィンドウ内に描画されます。",
     elapsed: "経過時間",
     elapsedText: "開始から24分が過ぎました。",
     end: "会議を終了",
@@ -68,13 +68,13 @@ const texts = defineTexts({
     actions: "操作",
     write: "メモを書く",
     later: "あとで確認",
-    inWindow: "この窓の中に出ます",
-    hint: "ヒント",
+    inWindow: "このウィンドウ内に表示されます",
+    hint: "ツールチップ",
     other: "別のドキュメント",
-    openPip: "小窓で開く",
+    openPip: "別ウィンドウで開く",
     closePip: "ページに戻す",
-    away: "小窓に出ています",
-    missing: "このブラウザーは小窓に対応していません。",
+    away: "別ウィンドウで表示中",
+    missing: "このブラウザは Document Picture-in-Picture に対応していません。",
   },
   zh: {
     pip: "始终在最前的小窗",

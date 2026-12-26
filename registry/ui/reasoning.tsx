@@ -41,7 +41,7 @@ export function Reasoning({
 }: ReasoningProps) {
   const text = useUiText(
     {
-      ja: { thinking: "考えをまとめています", done: "考えをまとめました" },
+      ja: { thinking: "思考しています", done: "思考しました" },
       zh: { thinking: "正在思考", done: "思考完毕" },
       ko: { thinking: "생각을 정리하고 있습니다", done: "생각을 정리했습니다" },
       en: { thinking: "Thinking it through", done: "Thought it through" },

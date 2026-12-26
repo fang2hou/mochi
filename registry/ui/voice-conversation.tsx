@@ -117,11 +117,11 @@ export function VoiceConversation({
   const text = useUiText(
     {
       ja: {
-        label: "音声での会話",
+        label: "音声会話",
         mute: "ミュート",
-        interrupt: "さえぎる",
+        interrupt: "割り込む",
         end: "終了",
-        connecting: "つないでいます",
+        connecting: "接続しています",
         listening: "聞いています",
         thinking: "考えています",
         speaking: "話しています",

@@ -8,38 +8,38 @@ const perAgent = (notes: PerAgent) => (agent: AgentId) => notes[agent];
 
 export const agentSetupTexts = defineTexts({
   ja: {
-    title: "導入はエージェントにおまかせ",
-    lead: "プロンプトをコピーして渡すだけ。mochi の導入からスキルと MCP の設定、動作確認まで、エージェントが進めます。",
-    copy: "エージェントに渡すプロンプトをコピー",
-    read: "プロンプトを読む",
+    title: "エージェントによるセットアップ",
+    lead: "プロンプトをコピーして渡すだけで、mochi のインストール、スキルと MCP の設定、動作確認まで完了します。",
+    copy: "エージェント用プロンプトをコピー",
+    read: "プロンプトを表示",
     promptTitle: "エージェントに渡すプロンプト",
     close: "閉じる",
-    byHand: "自分で設定する",
-    agent: "使っているエージェント",
+    byHand: "手動での設定",
+    agent: "使用するエージェント",
     other: "その他",
     command: "コマンド",
     configuration: "設定",
-    ask: "頼み方の例",
+    ask: "プロンプト例",
     skill: "スキル",
     skillText:
-      "部品の選び方、手の加え方、デザインのルールをエージェントに教えます。画面を作るときも、直すときも、見直すときも役立ちます。",
+      "コンポーネントの選び方やカスタマイズ方法、デザインルールをエージェントに伝えます。画面の新規実装、修正、レビューに使えます。",
     skillNote: perAgent({
-      claude: ".claude/skills に入ります。",
-      codex: ".agents/skills に入ります。",
-      other: "実行すると、入れる場所を選べます。",
+      claude: ".claude/skills に追加されます。",
+      codex: ".agents/skills に追加されます。",
+      other: "実行時にインストール先を選択できます。",
     }),
     skillRequest: "mochi で設定画面を作って",
     mcpText:
-      "エージェントが shadcn の MCP サーバーを通して mochi の部品を探し、そのまま追加できます。どんな部品があるか知りたいときに便利です。",
+      "エージェントが shadcn の MCP サーバー経由で mochi のコンポーネントを検索し、そのままプロジェクトへ追加できます。",
     mcpNote: perAgent({
       claude:
-        ".mcp.json に書き込まれます。次に起動したとき、shadcn の使用を許可してください。",
+        ".mcp.json に書き込まれます。次回起動時に shadcn サーバーの使用を許可してください。",
       codex:
-        "~/.codex/config.toml に書き込まれ、すべてのプロジェクトで使えます。追加したら Codex を再起動してください。",
+        "~/.codex/config.toml に書き込まれ、全プロジェクトで有効になります。追加後に Codex を再起動してください。",
       other:
-        "mcpServers を読むツール向けの設定です。Pi では .pi/mcp.json に入れます。OpenCode は形式が異なるので、公式ドキュメントを見てください。",
+        "mcpServers を読み込むツール向けの設定です。Pi では .pi/mcp.json に追加します。OpenCode は形式が異なるため、公式ドキュメントを参照してください。",
     }),
-    mcpRequest: `${brand.repository} から日付を選ぶ部品を探して`,
+    mcpRequest: `${brand.repository} から日付ピッカーのコンポーネントを探して`,
   },
   zh: {
     title: "让智能体帮你装好",

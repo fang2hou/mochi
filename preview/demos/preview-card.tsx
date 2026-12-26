@@ -29,11 +29,11 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    above: "上に開く",
-    beside: "横に開く",
+    above: "上方向への表示",
+    beside: "横方向への表示",
     scene: "文中のリンク",
     sceneNote:
-      "ポインターを重ねるかフォーカスすると、少し待って現れます。カードの上に移っても消えません。",
+      "ホバーまたはフォーカスから少し遅れて表示され、ポインターをカード上に移しても閉じません。",
     person: "森田 遥",
     personLink: "森田さん",
     planningDept: "企画部",
@@ -57,17 +57,17 @@ const texts = defineTexts({
     weeklyDay: "毎週火曜",
     weeklyTime: "10:00〜10:45",
     lessNote:
-      "欠けている部分は詰めて表示し、長いタイトルは2行までで省略します。",
+      "省略した要素の余白は自動で詰められ、長いタイトルは 2 行で省略されます。",
     longTitle: "長いタイトル",
     minutes: "議事録",
     minutesTitle:
       "2026年度下期の料金改定に伴う既存契約の移行手順と、お客様へのご案内時期に関する議事録",
     noText: "本文なし",
-    noFacts: "名前と所属だけ",
+    noFacts: "名前と所属のみ",
     colleague: "小川 拓海",
     support: "サポート窓口",
-    titleOnly: "タイトルだけ",
-    noMark: "マークなし",
+    titleOnly: "タイトルのみ",
+    noMark: "アイコンなし",
     term: "据え置き期間",
     termNote:
       "料金を改定したあとも、契約中のお客様に以前の価格を適用する期間のことです。",

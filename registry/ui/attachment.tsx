@@ -97,8 +97,8 @@ export function Attachment({
   const text = useUiText(
     {
       ja: {
-        remove: "添付を外す",
-        retry: "もう一度送る",
+        remove: "添付を削除",
+        retry: "再アップロード",
         uploading: "アップロード中",
         failed: "アップロード失敗",
       },

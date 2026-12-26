@@ -17,13 +17,13 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    withLabel: "名前と値を添える",
-    tones: "色調",
+    withLabel: "ラベルと現在値",
+    tones: "トーン",
     tonesNote:
-      "量がどれだけを占めるかを示します。進み具合には進捗バーを使います。",
+      "上限に対する現在の使用割合を示します。処理の進行状況にはプログレスバーを使います。",
     usage: "使用量",
-    scene: "保存容量",
-    sceneNote: "それぞれ 50 GB まで使えます。",
+    scene: "ストレージ使用量",
+    sceneNote: "カテゴリごとに上限 50 GB に対する使用量を表示します。",
     audio: "録音データ",
     attached: "添付ファイル",
     exported: "書き出し",

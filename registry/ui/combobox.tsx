@@ -39,7 +39,7 @@ const texts = {
     clear: "選択を解除",
     open: "候補を開く",
     empty: "該当なし",
-    remove: "外す",
+    remove: "削除",
   },
   zh: {
     clear: "清除选择",

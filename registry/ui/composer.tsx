@@ -95,11 +95,11 @@ export function Composer({
     {
       ja: {
         label: "エージェントへのメッセージ",
-        placeholder: "依頼したいことを入力",
+        placeholder: "メッセージを入力",
         send: "送信",
         stop: "停止",
-        queue: "次に送る",
-        talk: "声で話す",
+        queue: "次に送信",
+        talk: "音声会話",
         drop: "ここにドロップして添付",
       },
       zh: {

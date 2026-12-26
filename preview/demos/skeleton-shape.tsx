@@ -28,7 +28,7 @@ import {
 
 export const meta: DemoMeta = {
   title: {
-    ja: "読み込み中の形",
+    ja: "スケルトンシェイプ",
     zh: "加载中的形状",
     en: "Skeleton shapes",
   },
@@ -43,19 +43,19 @@ type Months = [string, string, string, string, string, string];
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    textShape: "文章",
-    rowShape: "一覧の行",
-    tableShape: "表",
+    textShape: "テキスト段落",
+    rowShape: "リスト行",
+    tableShape: "テーブル",
     cardShape: "カード",
-    chartShape: "グラフ",
-    shapes: "形と内容",
+    chartShape: "チャート",
+    shapes: "シェイプと実コンテンツ",
     shapesNote:
-      "左が読み込み中の形、右が届いた内容です。高さはどれも同じです。",
-    slow: "1.5秒かかる",
-    quick: "すぐ届く",
-    page: "ひとつの画面",
+      "左が読み込み中のスケルトン、右が実コンテンツです。どちらも同じ高さに揃えてあります。",
+    slow: "1.5秒の読み込み",
+    quick: "即時の読み込み",
+    page: "Exchange との組み合わせ",
     pageNote:
-      "0.12秒以内に届けば形は出ません。一度出た形は、少なくとも0.3秒は残ります。",
+      "120 ms 以内に完了した場合はスケルトンを表示せず、一度表示した場合はちらつきを防ぐため最低 300 ms 維持します。",
     text: "来月の導入に向けて、見積もりを2案で提出することになりました。費用と期間の違いは表にまとめ、金曜日までに関係者へ共有します。質問は水曜日の定例で受け付けます。",
     people: [
       ["佐藤 美咲", "営業部"],

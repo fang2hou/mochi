@@ -17,13 +17,15 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    label: "ラベル",
-    labelNote: "先頭のラベルは画面の言語に従い、置き換えることもできます。",
+    label: "カスタムバッジ",
+    labelNote:
+      "先頭のバッジは現在のロケールに従い、badge prop で任意の文言に上書きできます。",
     usage: "使用量を読み込めませんでした",
     offline: "オフライン",
     kept: "接続が戻るまで、変更はこの端末に保存されます",
-    scene: "書き出しの失敗",
-    sceneNote: "何が起きたかを伝え、次にできることを添えます。",
+    scene: "アクション付き",
+    sceneNote:
+      "失敗の原因を簡潔に示し、再試行などの復旧アクションを右端に添えます。",
     retry: "再試行",
     failed:
       "議事録を書き出せませんでした。通信状況を確認してから、もう一度お試しください。",

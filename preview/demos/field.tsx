@@ -23,7 +23,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "フォーム項目", zh: "表单项", en: "Field" },
+  title: { ja: "フォームフィールド", zh: "表单项", en: "Field" },
   group: "inputs",
   order: 3,
 };
@@ -31,10 +31,11 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    optionalField: "任意の項目",
+    optionalField: "任意項目",
     disabled: "無効",
-    oneLine: "説明とエラーは同じ行に",
-    oneLineNote: "エラーは説明と入れ替わりに現れ、下の内容は動きません。",
+    oneLine: "ヘルプテキストとエラーの切り替え",
+    oneLineNote:
+      "エラーメッセージがヘルプテキストと同じ行で切り替わるため、下のレイアウトがずれません。",
     space: "スペース名",
     sales: "営業部",
     taken: "同じ名前のスペースがあります",
@@ -42,10 +43,11 @@ const texts = defineTexts({
     optional: "任意",
     display: "表示名",
     example: "例：田中",
-    clear: "エラーを消す",
-    raise: "エラーを出す",
-    validation: "入力の検証",
-    validationNote: "入力欄を離れたときに確かめます。",
+    clear: "エラーを解除",
+    raise: "エラーを表示",
+    validation: "バリデーション",
+    validationNote:
+      "フォーカスが外れたタイミング（onBlur）で検証を実行します。",
     postalWrong: "郵便番号は7桁の数字で入力してください",
     postal: "郵便番号",
     postalHelp: "ハイフンはなくてもかまいません",

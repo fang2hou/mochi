@@ -41,20 +41,21 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "current を付けた項目に、金色の背景が滑り込みます。",
-    grouped: "グループに分ける",
+    basicNote:
+      "current prop を指定した項目へ、選択ハイライトが滑らかに追従します。",
+    grouped: "グループ分け",
     counted: "件数付き",
-    framed: "上と下に置くもの",
+    framed: "ヘッダーとフッター",
     searched: "検索付き",
     narrowNote:
-      "画面が breakpoint より狭いと、ボタンで開くドロワーになります。項目を選ぶと閉じ、フォーカスはボタンに戻ります。",
-    hiding: "隠す・広げる",
+      "画面幅が breakpoint 未満になるとドロワーに切り替わります。項目を選択すると自動で閉じ、フォーカスはトリガーに戻ります。",
+    hiding: "折りたたみとリサイズ",
     hidingNote:
-      "collapsible を付けると、ボタンで隠せます。隠れている間は、左端にポインターを寄せるとページの上に出てきます。resizable を付けると、右の境目をドラッグして幅を変えられます。",
-    whole: "アプリの画面",
+      "collapsible でサイドバーを非表示にでき、非表示中に画面左端へポインターを近づけるとオーバーレイで一時表示されます。resizable で右端のドラッグによる幅調整を有効にします。",
+    whole: "アプリケーション全体",
     wholeNote:
-      "900 px より狭い画面では、サイドバーがドロワーに変わります。storageKey を付けると、幅と隠したかどうかを覚えます。",
-    narrow: "幅の狭い画面",
+      "900 px 未満ではドロワーに切り替わります。storageKey を指定すると幅と折りたたみ状態を保持します。",
+    narrow: "モバイル表示（ドロワー）",
     navigation: "ノートの場所",
     notes: "ノート",
     search: "場所を探す",

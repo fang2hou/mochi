@@ -13,7 +13,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "お知らせ", zh: "提示栏", en: "Notice" },
+  title: { ja: "インライン通知", zh: "提示栏", en: "Notice" },
   group: "layout",
   order: 12,
 };
@@ -21,26 +21,28 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    titled: "見出し付き",
-    ownIcon: "アイコンを替える",
+    titled: "タイトル付き",
+    ownIcon: "カスタムアイコン",
     noIcon: "アイコンなし",
-    narrow: "幅が狭いとき",
+    narrow: "狭い幅での折り返し",
     again: "もう一度表示",
-    tones: "色調",
-    tonesNote: "色調に合わせて、アイコンと読み上げ方も変わります。",
+    tones: "トーン",
+    tonesNote:
+      "tone に応じてデフォルトのアイコンと ARIA ライブリージョンの通知優先度が切り替わります。",
     readOnly2: "この文書は閲覧のみできます",
     prices: "明日から新しい料金プランが適用されます",
     drafted: "下書きを作成しました。内容をご確認ください",
     allSaved: "すべての変更を保存しました",
     notSaved: "別の画面で更新されたため、この内容は保存されていません",
     payment: "お支払いを確認できませんでした",
-    withActions: "操作付き",
-    withActionsNote: "収まらないとき、ボタンは文の下に移ります。",
+    withActions: "アクション付き",
+    withActionsNote:
+      "横幅に収まらない場合、アクションボタンは本文の下へ折り返します。",
     offline: "オフラインです",
     offlineText: "接続が戻ると、変更を自動で保存します。",
     close: "閉じる",
     reconnect: "再接続",
-    scene: "文書の食い違い",
+    scene: "編集の競合",
     minutes: "議事録",
     latest: "最新に切り替え",
     keep: "この内容で上書き",

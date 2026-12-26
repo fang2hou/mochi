@@ -9,27 +9,28 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "その場で編集", zh: "就地编辑", en: "Inline field" },
+  title: { ja: "インライン編集", zh: "就地编辑", en: "Inline field" },
   group: "inputs",
   order: 4,
 };
 
 const texts = defineTexts({
   ja: {
-    emptyTitle: "空の欄",
+    emptyTitle: "未入力の状態",
     hint: "会議名を入力",
-    click: "クリックしてそのまま編集",
+    click: "クリックして編集",
     clickNote:
-      "文字の位置は動きません。Enter か欄外のクリックで保存し、Esc で取り消します。",
+      "テキストの位置をずらさずに編集へ切り替わります。Enter またはフォーカスアウトで保存し、Esc でキャンセルします。",
     title: "タイトル",
-    wraps: "折り返す文",
+    wraps: "複数行の折り返し",
     name: "会議名",
     kickoff: "新サービスの導入に向けた打ち合わせ",
     point: "確認事項",
     question:
       "導入の時期と、開発チームとの役割分担を先方に確認する。既存の仕組みとの連携も合わせて聞く。",
-    selection: "選択範囲",
-    selectionNote: "選択した文字の背景も角が丸く、部品が自分で描きます。",
+    selection: "テキストの選択範囲",
+    selectionNote:
+      "選択範囲のハイライトも角丸でコンポーネント自身が描画します。",
     agenda: "議題",
     plans: "来期の体制と採用計画について話し合う",
   },

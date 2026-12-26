@@ -47,7 +47,7 @@ interface LinesProps {
 
 function Lines({ added = 0, removed = 0 }: LinesProps) {
   const text = useUiText({
-    ja: { added: "追加された行", removed: "削除された行" },
+    ja: { added: "追加行数", removed: "削除行数" },
     zh: { added: "新增行数", removed: "删除行数" },
     "zh-Hant": { added: "新增行數", removed: "刪除行數" },
     ko: { added: "추가된 줄", removed: "삭제된 줄" },

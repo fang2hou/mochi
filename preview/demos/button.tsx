@@ -35,25 +35,28 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    tones: "色調",
+    tones: "トーン",
     tonesNote:
-      "画面の主な操作は primary を一つだけ。ほかは静かな色調から選びます。",
-    onColour: "色の付いた地の上",
-    onColourNote: "白い面として浮かせたいときは surface を使います。",
+      "画面の主要な操作には primary を 1 つだけ使い、その他は控えめなトーンから選びます。",
+    onColour: "背景色の上",
+    onColourNote:
+      "背景の上でサーフェスとして独立させたい場合は surface を使います。",
     withIcon: "アイコン付き",
-    iconOnly: "アイコンだけのボタン",
+    iconOnly: "アイコンのみ",
     iconOnlyNote:
-      "名前は label に書きます。ポインターを重ねるか、フォーカスすると表示されます。",
-    iconTones: "アイコンボタンの色調",
-    link: "リンクにする",
-    linkNote: "別のページへ移るときは、見た目はそのままで a 要素にします。",
-    pressed: "オンとオフ",
+      "アクセシブルな名前を label prop に渡します。ホバーまたはフォーカス時にツールチップとして表示されます。",
+    iconTones: "アイコンボタンのトーン",
+    link: "リンクとしての使用",
+    linkNote:
+      "ページ遷移には render prop で a 要素を渡します。見た目はボタンのままです。",
+    pressed: "押下状態の保持",
     disabled: "無効",
     loading: "読み込み中",
     loadingNote:
-      "処理中も完了も、ボタンの中で伝えます。幅は変わりません。押して確かめてください。",
+      "処理中と完了の状態をボタン内で表示し、ボタン幅を一定に保ちます。",
     sizes: "サイズ",
-    sizesNote: "高さは 36、32、28、24 px。角の丸みは高さだけで決まります。",
+    sizesNote:
+      "高さは 36、32、28、24 px の 4 段階で、角丸の半径は高さから自動で決まります。",
     iconSizes: "アイコンボタンのサイズ",
     saveIt: "保存する",
     backToDraft: "下書きに戻す",
@@ -74,8 +77,8 @@ const texts = defineTexts({
     settings: "設定",
     pin: "ピン留め",
     edit: "編集",
-    scene: "ダイアログの操作",
-    sceneNote: "並ぶボタンは同じ幅にし、主な操作は一つに絞ります。",
+    scene: "ダイアログのフッター",
+    sceneNote: "横並びのボタンは同じ幅に揃え、主要な操作は 1 つに絞ります。",
     exportMinutes: "議事録を書き出す",
     close: "閉じる",
     sceneText:
@@ -83,9 +86,11 @@ const texts = defineTexts({
     more: "その他",
     polish: "要約を整える",
     exportIt: "書き出す",
-    advice: "使い分け",
-    adviceDo: "いちばんしてほしいことが、ひと目でわかります。",
-    adviceDont: "どちらも濃いと、読んで比べるまで選べません。",
+    advice: "トーンの使い分け",
+    adviceDo:
+      "主要な操作だけに primary を指定し、キャンセルなどは控えめなトーンにします。",
+    adviceDont:
+      "複数のボタンに primary を並べないでください。優先すべき操作が判別できなくなります。",
   },
   zh: {
     basic: "基本用法",

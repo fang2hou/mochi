@@ -10,15 +10,16 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "文字カーソル", zh: "文字光标", en: "Caret" },
+  title: { ja: "キャレット", zh: "文字光标", en: "Caret" },
   group: "motion",
   order: 2,
 };
 
 const texts = defineTexts({
   ja: {
-    caret: "墨色のカーソル",
-    caretNote: "太さは 2px です。入力欄は内容に合わせて伸びます。",
+    caret: "カスタム描画のキャレット",
+    caretNote:
+      "幅 2 px のキャレットを自前で描画し、テキストエリアの高さも入力内容に応じて自動伸縮します。",
     start: "公開日は3月10日とし、\n説明会を2月中に2回開きます。",
     memo: "メモ",
   },

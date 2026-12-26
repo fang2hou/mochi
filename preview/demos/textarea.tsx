@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "複数行テキスト", zh: "多行输入", en: "Textarea" },
+  title: { ja: "テキストエリア", zh: "多行输入", en: "Textarea" },
   group: "inputs",
   order: 2,
 };
@@ -19,13 +19,14 @@ const texts = defineTexts({
   ja: {
     basic: "基本",
     memo: "先方は来月の導入を希望している。\n見積もりは2案で提出し、保守の範囲を分けて書く。\n次回は開発チームも同席する。",
-    grows: "内容に合わせて伸びる",
-    growsNote: "上限の行数まで伸び、そこから先は中でスクロールします。",
-    fromOne: "1行から",
+    grows: "自動伸縮とスクロール",
+    growsNote:
+      "maxRows までは行数に応じて高さが伸び、それを超えると内部でスクロールします。",
+    fromOne: "1行からの伸縮",
     note: "メモ",
     notePlaceholder: "気づいたことを書き留める",
     short: "ひとこと",
-    oneLine: "一行から始まり、書いた分だけ伸びます。",
+    oneLine: "1行から始まり、入力に応じて高さが伸びます。",
     minutes: "議事メモ",
     invalid: "エラー",
     reason: "理由",
@@ -34,8 +35,8 @@ const texts = defineTexts({
     lastNotes: "前回のメモ",
     disabled: "無効",
     locked: "会議が終わると書き込めます。",
-    scene: "コメントを残す",
-    sceneNote: "⌘ と Enter で送信します。",
+    scene: "コメント投稿",
+    sceneNote: "⌘ + Enter（Ctrl + Enter）で onSubmit が発火します。",
     comment: "コメント",
     write: "コメントを書く",
     send: "送信",
