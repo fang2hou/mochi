@@ -60,7 +60,7 @@ export function ContextMeter({
   const locale = useUiLocale();
   const text = useUiText(
     {
-      ja: { label: "会話で使った容量" },
+      ja: { label: "コンテキスト使用量" },
       zh: { label: "对话已用空间" },
       "zh-Hant": { label: "對話已用空間" },
       ko: { label: "대화에 사용한 공간" },

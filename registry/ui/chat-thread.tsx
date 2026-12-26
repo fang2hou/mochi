@@ -79,9 +79,9 @@ export function ChatThread({
   const text = useUiText(
     {
       ja: {
-        thread: "やり取り",
+        thread: "会話",
         latest: "最新へ",
-        earlier: "以前のやり取りを表示",
+        earlier: "以前のメッセージを表示",
       },
       zh: {
         thread: "对话内容",

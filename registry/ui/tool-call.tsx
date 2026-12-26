@@ -43,7 +43,7 @@ export function ToolCallDetail({
   const text = useUiText(
     {
       ja: {
-        input: "渡した内容",
+        input: "入力",
         output: "結果",
         error: "エラー",
         waiting: "結果を待っています",

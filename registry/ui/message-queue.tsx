@@ -82,10 +82,10 @@ export function MessageQueue({
   const text = useUiText(
     {
       ja: {
-        label: "このあと送るメッセージ",
+        label: "送信待ちのメッセージ",
         edit: "編集",
         remove: "取り消す",
-        sendNow: "今すぐ送る",
+        sendNow: "今すぐ送信",
         save: "保存",
       },
       zh: {

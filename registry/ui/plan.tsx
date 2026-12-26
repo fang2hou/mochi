@@ -41,7 +41,7 @@ export function Plan({
   const locale = useUiLocale();
   const text = useUiText(
     {
-      ja: { title: "進め方", progress: "完了した手順" },
+      ja: { title: "計画", progress: "完了した手順" },
       zh: { title: "计划", progress: "已完成的步骤" },
       "zh-Hant": { title: "計畫", progress: "已完成的步驟" },
       ko: { title: "진행 계획", progress: "완료한 단계" },

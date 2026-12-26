@@ -29,7 +29,7 @@ export type DictationButtonProps = Omit<
 export function DictationButton({ label, ...rest }: DictationButtonProps) {
   const text = useUiText(
     {
-      ja: { label: "音声で入力" },
+      ja: { label: "音声入力" },
       zh: { label: "语音输入" },
       "zh-Hant": { label: "語音輸入" },
       ko: { label: "음성으로 입력" },
@@ -100,14 +100,14 @@ export function Dictation({
     {
       ja: {
         label: "音声入力",
-        cancel: "音声入力をやめる",
-        accept: "文章にする",
-        retry: "もう一度",
+        cancel: "音声入力をキャンセル",
+        accept: "入力を確定",
+        retry: "再試行",
         asking: "マイクの許可を待っています",
         listening: "聞き取っています",
         refused: "マイクが許可されていません",
-        silent: "声が聞こえませんでした",
-        broken: "途中で切れました",
+        silent: "音声を聞き取れませんでした",
+        broken: "音声入力が中断されました",
       },
       zh: {
         label: "语音输入",

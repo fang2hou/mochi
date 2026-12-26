@@ -81,9 +81,9 @@ export function Approval({
       ja: {
         asks: "確認してください",
         allow: "許可",
-        always: "今後も許可",
+        always: "常に許可",
         refuse: "許可しない",
-        instead: "代わりにどうしてほしいですか？（任意）",
+        instead: "代わりの指示（任意）",
         hint: "別の指示があれば入力（任意）",
         allowed: "許可しました",
         alwaysAllowed: "今後も許可します",
