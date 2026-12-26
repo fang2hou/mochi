@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "部品の文言", zh: "组件文字", en: "Component text" },
+  title: { ja: "部品の文言", zh: "组件文案", en: "Component text" },
   group: "basics",
   order: 3,
 };
@@ -37,12 +37,13 @@ const texts = defineTexts({
   zh: {
     reload: "重新加载",
     each: "四种语言",
-    eachNote: "组件自带的文字，各自按母语写成，不是翻译。",
-    change: "切换与替换",
-    changeNote: "由 UiTextProvider 决定语言，每一条都能用属性替换。",
+    eachNote: "组件内置文案均按对应语言的母语习惯编写，而非逐字翻译。",
+    change: "语言切换与文案覆盖",
+    changeNote:
+      "通过 UiTextProvider 指定界面语言，单条文案也可通过同名属性按需覆盖。",
     language: "语言",
-    one: "替换一条",
-    without: "没有 Provider",
+    one: "覆盖单条文案",
+    without: "不包裹 Provider",
   },
   en: {
     reload: "Reload",
