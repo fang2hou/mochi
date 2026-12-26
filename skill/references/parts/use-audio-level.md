@@ -1,6 +1,6 @@
 # use-audio-level
 
-How loud a `MediaStream` is, as the `level` of `dictation`, `audio-visualizer` and `voice-conversation`. It asks for no microphone; the app passes the stream.
+Reads `MediaStream` volume for `level` in `dictation`, `audio-visualizer`, and `voice-conversation`. Expects an app-provided stream; requests no mic.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/use-audio-level

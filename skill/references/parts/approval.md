@@ -1,8 +1,8 @@
 # approval
 
-The agent asks before it acts, in the flow of the conversation; the answer stays where the buttons were. A field takes what should be done instead (`hideReply` leaves it out).
+Inline permission prompt before an agent acts; the chosen decision replaces the buttons. Includes an input for alternative instructions unless `hideReply` is set.
 
-Not for: a question about the user's own press (`alert-dialog`).
+Not for: confirming a user-triggered action (`alert-dialog`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/approval
@@ -35,9 +35,9 @@ import { Approval } from "./approval";
 import { CodeCommand } from "./code-block";
 
 <Approval
-  request="To bring the sales summary up to date, I need to run this command."
+  request="I need to run this command to update the sales summary."
   allowAlways
-  insteadPlaceholder="For example, only this month"
+  insteadPlaceholder="e.g., only this month"
   style={{ width: 560 }}
 >
   <CodeCommand command="make sales-summary PERIOD=2026-12 REGION=all --no-print-directory" />

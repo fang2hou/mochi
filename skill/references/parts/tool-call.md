@@ -1,8 +1,8 @@
 # tool-call
 
-One use of a tool from input to result or error (`ToolCall`); inside a step of `agent-steps`, `ToolCallDetail`.
+Single tool invocation from input to output or error (`ToolCall`); use `ToolCallDetail` inside `agent-steps`.
 
-Not for: several in a row (`agent-steps`), a command (`terminal`).
+Not for: multiple steps (`agent-steps`) or a command (`terminal`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/tool-call
@@ -34,13 +34,13 @@ import { ToolCall } from "./tool-call";
 <ToolCall
   icon={BookUser}
   state="done"
-  text="Looked up the contact in the customer records"
+  text="Looked up contact in customer records"
   durationMs={1400}
   input={[
-    ["Company", "Harbour Works"],
+    ["Company", "Harbor Works"],
     ["Department", "Purchasing"],
   ]}
-  output="Your contact in purchasing is Helen Marsh. She is easiest to reach by phone after ten."
+  output="Your purchasing contact is Helen Marsh. She’s easiest to reach by phone after 10:00 AM."
   style={{ width: 560 }}
 />;
 ```

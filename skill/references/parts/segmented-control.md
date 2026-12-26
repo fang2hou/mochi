@@ -1,8 +1,8 @@
 # segmented-control
 
-One of 2 to 4 short options, all in sight: a view, a mode, a period.
+One of 2 to 4 visible short options, like a view, mode, or period.
 
-Not for: whole panels of content (`tabs`), several at once (`toggle-group`).
+Not for: full content panels (`tabs`), or multi-select (`toggle-group`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/segmented-control

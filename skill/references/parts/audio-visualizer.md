@@ -1,8 +1,8 @@
 # audio-visualizer
 
-A voice as a row of lines, still while nobody speaks; a plain bar under reduced motion.
+Voice level as a row of bars, still in silence and a plain bar under reduced motion.
 
-Not for: a share of something (`meter`), the picture of a recording.
+Not for: a ratio or quota (`meter`), or a static recording waveform.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/audio-visualizer

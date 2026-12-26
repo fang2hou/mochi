@@ -1,8 +1,8 @@
 # reasoning
 
-What an agent thinks: open while the words come, one line afterwards.
+Agent reasoning block: expanded while streaming, one line when done.
 
-Not for: the answer itself (`message`), work in steps (`agent-steps`).
+Not for: the reply itself (`message`) or agent steps (`agent-steps`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/reasoning
@@ -24,7 +24,7 @@ import { Reasoning } from "./reasoning";
 
 <Reasoning durationMs={11_800} style={{ width: 560 }}>
   {
-    "They want a room for eight people on Tuesday or Wednesday afternoon next week.\n\nOn Tuesday the large room is taken by the sales training until three. The second room is free, but it only seats six.\n\nOn Wednesday the large room is free from one to five. James is out with a customer until two, though.\n\nSo from half past two on Wednesday everyone can be there, and half an hour should be enough for the way back.\n\nI’ll add Thursday morning as a second choice, just in case."
+    "They need a room for eight people on Tuesday or Wednesday afternoon next week.\n\nOn Tuesday, the large room is booked for sales training until 3:00 PM. The second room is open, but it only seats six.\n\nOn Wednesday, the large room is open from 1:00 PM to 5:00 PM. James is out with a client until 2:00 PM, though.\n\nStarting at 2:30 PM on Wednesday works for everyone and leaves 30 minutes for travel back.\n\nI’ll offer Thursday morning as a backup."
   }
 </Reasoning>;
 ```

@@ -1,6 +1,6 @@
 # message-editor
 
-Changing a message of one's own where it stands (`EditableContent` in the place of `MessageContent`), and the way back to what it was before (`MessageVersions`). `MessageEditor` is the field alone.
+In-place editing for user messages (`EditableContent` replacing `MessageContent`) with version switching (`MessageVersions`). `MessageEditor` is the standalone input.
 
 Not for: a title or a name (`inline-edit`).
 
@@ -30,7 +30,7 @@ import { EditableContent } from "./message-editor";
   onSend={(question) => {
     setVersions([
       ...versions,
-      { question, answer: "The answer to what you have changed appears here." },
+      { question, answer: "Updated response appears here." },
     ]);
     setCurrent(versions.length + 1);
   }}

@@ -1,6 +1,6 @@
 # voice-motion
 
-How a voice moves things: the level as a number or a function asked once per frame, its rise and fall, and the spring of the dough.
+Voice-driven motion: the level as a number or a per-frame function, its rise and fall, and the spring of the avatar’s shape.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/voice-motion

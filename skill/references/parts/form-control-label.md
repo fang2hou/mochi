@@ -1,6 +1,6 @@
 # form-control-label
 
-The label, the description and the card around a check box, radio or switch.
+Label, description, and card wrapper for a checkbox, radio, or switch.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/form-control-label

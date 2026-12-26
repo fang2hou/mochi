@@ -1,8 +1,8 @@
 # popover
 
-A small panel at its trigger: filters, details, two or three fields.
+Anchored popup for filters, details, or two to three fields.
 
-Not for: a list of commands (`menu`), a hint (`tooltip`).
+Not for: commands (`menu`), or hover hints (`tooltip`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/popover
@@ -43,7 +43,9 @@ import {
   </PopoverTrigger>
   <PopoverContent>
     <PopoverTitle>Notifications</PopoverTitle>
-    <PopoverDescription>There are two new sets of minutes.</PopoverDescription>
+    <PopoverDescription>
+      Two new sets of meeting notes are ready.
+    </PopoverDescription>
   </PopoverContent>
 </Popover>;
 ```

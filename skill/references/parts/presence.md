@@ -1,8 +1,8 @@
 # presence
 
-Fading and moving out of an element the parts do not cover.
+Enter and exit animations for custom elements.
 
-Not for: overlays; each brings its motion.
+Not for: overlays; each animates itself.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/presence

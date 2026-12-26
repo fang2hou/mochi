@@ -1,8 +1,8 @@
 # ui-text
 
-The language of the texts the parts bring (Japanese, Chinese, Korean, English; any other reads English) and the locale of the dates: `UiTextProvider`, or `<html lang>` alone.
+Sets built-in component text language (Japanese, Chinese, Korean, or English fallback) and date locale via `UiTextProvider` or `<html lang>` alone.
 
-Not for: the texts of the app itself.
+Not for: your app’s own text.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/ui-text

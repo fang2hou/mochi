@@ -1,6 +1,6 @@
 # use-now
 
-The current time, for everything that counts.
+Live current time for timers and counters.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/use-now

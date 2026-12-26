@@ -1,8 +1,8 @@
 # citation
 
-Where a statement comes from: the small number in the sentence with its card (`InlineCitation`), and the list under the answer (`SourceList`).
+Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`).
 
-Not for: an ordinary link in a text (`preview-card`).
+Not for: a regular link preview (`preview-card`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/citation

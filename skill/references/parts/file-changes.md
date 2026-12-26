@@ -1,8 +1,8 @@
 # file-changes
 
-The files an agent changed, folder by folder, with the lines added and removed.
+Files changed by an agent, grouped by folder with lines added and removed.
 
-Not for: the files of a folder (`list`), files that go with a message (`attachment`).
+Not for: a folder’s file list (`list`) or message attachments (`attachment`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/file-changes

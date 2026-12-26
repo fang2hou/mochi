@@ -1,8 +1,8 @@
 # code-block
 
-Code with its file name and a copy button (`CodeBlock`), and a command in one line (`CodeCommand`).
+Code snippet with filename and copy button (`CodeBlock`), or a one-line command (`CodeCommand`).
 
-Not for: a key or a shortcut (`kbd`), code one can edit.
+Not for: keyboard shortcuts (`kbd`) or editable code.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/code-block

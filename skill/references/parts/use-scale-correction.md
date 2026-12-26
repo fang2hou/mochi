@@ -1,6 +1,6 @@
 # use-scale-correction
 
-Corners that keep their radius while Motion stretches a box. Give it to a ground without text and lay the text over it, or the letters are stretched too. The box is never lower than twice its radius.
+Preserves corner radius while Motion scales a box. Apply to a text-free surface and layer text above so characters aren’t stretched. Keep the box at least twice its radius high.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/use-scale-correction

@@ -1,6 +1,6 @@
 # glide
 
-The springs of something that moves along one axis.
+Springs for motion along a single axis.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/glide

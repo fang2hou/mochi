@@ -1,8 +1,8 @@
 # content-transition
 
-Content that is exchanged in one place: it fades over, the room glides to the new height, and what takes time shows its `skeleton`, neither too early nor too briefly.
+Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration.
 
-Not for: panels under tabs (`tabs`; they have it), a word, a figure or a command (`text-morph`), a label among a known few (`stable-width-text`), text that is being written.
+Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), fixed-set labels (`stable-width-text`), or streaming text.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/content-transition

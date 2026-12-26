@@ -1,8 +1,8 @@
 # dialog
 
-A task that has to be finished or left before going on, in five sizes from a short question to nearly the whole window (`size`).
+Modal overlay requiring completion or close before continuing, in five `size` presets up to near-fullscreen.
 
-Not for: a question of yes or no (`alert-dialog`), a detail beside its trigger (`popover`), a detail with the page still in mind (`drawer`), what needs an address of its own (a page).
+Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/dialog
@@ -59,14 +59,14 @@ import { Icon } from "./icon";
 
 <Dialog>
   <DialogTrigger render={<Button tone="secondary" />}>
-    Share the minutes
+    Share minutes
   </DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogIcon>
         <Icon icon={Share2} size={20} />
       </DialogIcon>
-      <DialogTitle>Share the minutes?</DialogTitle>
+      <DialogTitle>Share minutes?</DialogTitle>
       <DialogDescription>
         Everyone who attended gets an email with the decisions and follow-ups.
       </DialogDescription>

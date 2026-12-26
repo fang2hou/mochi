@@ -1,6 +1,6 @@
 # use-takeover
 
-For a mode that takes the place of what one was doing: it has the focus, Escape leaves it, and the focus goes back.
+Focus management for a mode that replaces the current view: claims focus, closes on Escape, and restores focus.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/use-takeover

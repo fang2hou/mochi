@@ -1,8 +1,8 @@
 # simple-select
 
-The same as `select` from an array of options, with columns of figures to compare.
+Data-driven `select` from an options array, with aligned columns of metrics.
 
-Not for: options with a layout of their own (`select`).
+Not for: options needing custom layout (`select`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/simple-select

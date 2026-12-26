@@ -1,8 +1,8 @@
 # chat-thread
 
-The scrolling conversation with an agent: a question goes to the top and its answer grows below it, the view follows until the reader scrolls up, earlier messages load above without a jump.
+Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, and prepends older messages without scroll jump.
 
-Not for: a few turns on a page that scrolls anyway (`Conversation` from `message`), a list of records (`list`).
+Not for: a few turns in an already scrolling page (`Conversation` from `message`) or a record list (`list`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/chat-thread
@@ -45,8 +45,8 @@ import { Message, MessageContent } from "./message";
   <ChatThreadItem message="answer">
     <Message from="agent">
       <MessageContent>
-        You need the supplier’s registered name, address, bank details and a
-        contact person. Please check the bank details against a statement or an
+        You need the supplier’s registered name, address, bank details, and a
+        contact person. Check the bank details against a statement or an
         invoice.
       </MessageContent>
     </Message>

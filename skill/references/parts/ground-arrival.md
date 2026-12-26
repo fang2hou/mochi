@@ -1,6 +1,6 @@
 # ground-arrival
 
-The way of a ground that slides, frame by frame, when it lies under the chosen item, which turns bold then, and how much of the letters it covers.
+Tracks a sliding background frame by frame: how much of an item’s text it overlaps and when it arrives to turn the selected item bold.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/ground-arrival

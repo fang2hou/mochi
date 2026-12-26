@@ -1,8 +1,8 @@
 # model-picker
 
-Which model answers and how long it thinks, two quiet menus side by side for the row of a `composer`.
+Subtle side-by-side menus for model selection and reasoning effort in a `composer` toolbar.
 
-Not for: a choice in a form (`simple-select`).
+Not for: a form dropdown (`simple-select`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/model-picker

@@ -1,6 +1,6 @@
 # time-format
 
-Clock times, durations and dates in any locale.
+Locale-aware clock times, durations, and dates.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/time-format

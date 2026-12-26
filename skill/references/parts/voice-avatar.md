@@ -1,8 +1,8 @@
 # voice-avatar
 
-The mochi of a `voice-conversation` alone, at any size, drawn flat in two colours: white it listens or thinks, in the highlight of the theme and with a gloss it speaks, honey in ink and gold.
+Standalone mochi avatar from `voice-conversation` at any size, rendered flat in two colors: white while listening or thinking, and glossy theme accent while speaking (honey in ink and gold).
 
-Not for: an avatar in a list (`avatar`), a sign of work in a line (`spinner`).
+Not for: a user avatar (`avatar`) or inline loading indicator (`spinner`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/voice-avatar

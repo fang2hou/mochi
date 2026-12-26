@@ -1,6 +1,6 @@
 # portal-host
 
-A part of the page in a small window that stays in front (Picture-in-Picture): its menus, tips and dialogs open there and not in the page behind.
+Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window.
 
 Not for: an ordinary page; nothing is needed there.
 

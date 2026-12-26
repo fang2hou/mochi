@@ -1,8 +1,8 @@
 # drawer
 
-A detail or a list from the edge, with the page still in mind; the sheet from below on a phone.
+Edge panel for details or lists while keeping page context; a bottom sheet on mobile.
 
-Not for: a question (`alert-dialog`), a short task (`dialog`).
+Not for: prompts (`alert-dialog`) or short tasks (`dialog`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/drawer

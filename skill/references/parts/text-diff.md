@@ -1,6 +1,6 @@
 # text-diff
 
-Which letters two texts share, and the way of each letter from the one to the other, from any moment of an earlier change.
+Computes shared characters and per-character interpolation paths between two strings, even mid-transition.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/text-diff

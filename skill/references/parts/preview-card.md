@@ -1,8 +1,8 @@
 # preview-card
 
-A look at what lies behind a link, on hover: a mark that tells the kind, the title with one quiet line, a short text, then facts (`DescriptionList`). Each is optional, and the card keeps the distances.
+Hover preview for links with optional slots—type icon, title with muted subtitle, summary text, and `DescriptionList` metadata—with automatic spacing.
 
-Not for: anything one has to press or cannot find elsewhere (`popover`); a `badge` for the kind, which the mark tells.
+Not for: interactive or exclusive content (`popover`), or a type `badge` redundant with the type icon.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/preview-card

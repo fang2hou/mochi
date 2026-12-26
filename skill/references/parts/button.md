@@ -1,8 +1,8 @@
 # button
 
-Anything a press sets off; `IconButton` where the icon alone is understood, with its name as `label`.
+Actions triggered on press; `IconButton` when the icon alone is clear, with its name as `label`.
 
-Not for: work the user waits for (`feedback`), an on and off state (`toggle`).
+Not for: async actions (`feedback`), or on-off states (`toggle`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/button

@@ -1,8 +1,8 @@
 # checkpoint
 
-A point between two turns of a conversation one can return to.
+Restore point between two turns in a conversation.
 
-Not for: the days of a list (`date-label`).
+Not for: date dividers (`date-label`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/checkpoint

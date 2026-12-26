@@ -1,6 +1,6 @@
 # activity-row
 
-The one shape of everything an agent does: icon, sentence, time and what lies behind it. `agent-steps`, `reasoning`, `tool-call`, `terminal` and `sub-agent` are built on it.
+Shared row primitive for agent activity—icon, label, time, and expandable details—used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/activity-row

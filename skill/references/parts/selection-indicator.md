@@ -1,8 +1,8 @@
 # selection-indicator
 
-The ground that slides to the selected item in a control of your own. Put it first in the track. Give the items `color: var(--ground-ink, var(--color-text-2))` and a radius, say another ink of theirs, such as that of a hover, in `--track-ink`, give the track `isolation: isolate`, and write the bold look for `[data-selected]`: the part holds it back until the ground is there.
+Sliding background for the selected item in a custom control. Place it first in the track. Give items `color: var(--ground-ink, var(--color-text-2))` and a radius, set hover or other text colors via `--track-ink`, set `isolation: isolate` on the track, and style `[data-selected]` bold—the component delays it until the background arrives.
 
-Not for: `tabs` and `segmented-control`; they have it.
+Not for: `tabs` and `segmented-control` (built in).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/selection-indicator

@@ -1,6 +1,6 @@
 # meter
 
-A measured share of a limit: storage, a quota.
+Share of a fixed limit, like storage or quota.
 
 Not for: progress (`progress`).
 

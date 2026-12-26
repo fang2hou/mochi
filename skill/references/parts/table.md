@@ -48,17 +48,17 @@ import {
     <TableRow>
       <TableHead scope="row">Maya Collins</TableHead>
       <TableCell>Sales</TableCell>
-      <TableCell>London</TableCell>
+      <TableCell>Boston</TableCell>
     </TableRow>
     <TableRow>
       <TableHead scope="row">James Porter</TableHead>
       <TableCell>Engineering</TableCell>
-      <TableCell>Leeds</TableCell>
+      <TableCell>Chicago</TableCell>
     </TableRow>
     <TableRow>
       <TableHead scope="row">Priya Shah</TableHead>
       <TableCell>Finance</TableCell>
-      <TableCell>Bristol</TableCell>
+      <TableCell>Denver</TableCell>
     </TableRow>
   </TableBody>
 </Table>;

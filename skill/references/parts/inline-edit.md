@@ -1,6 +1,6 @@
 # inline-edit
 
-Text that is read first and edited in its own place: a title, a name.
+Read-first text edited in place, such as a title or name.
 
 Not for: a form (`input` in a `field`).
 

@@ -1,6 +1,6 @@
 # crossfade
 
-The one rule for whatever crosses in a place: the shares of the old and the new add up to a whole at every moment.
+Shared crossfade curve for in-place transitions where outgoing and incoming opacities always sum to 1.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/crossfade

@@ -1,8 +1,8 @@
 # menu
 
-Commands on one thing, behind a button.
+A menu of commands opened by a button.
 
-Not for: a value in a form (`select`), one or two commands there is room for (`button`).
+Not for: form selection (`select`), or one to two actions that fit inline (`button`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/menu
@@ -57,7 +57,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu";
     </MenuItem>
     <MenuItem>
       <Icon icon={FileDown} />
-      Import from a file
+      Import file
     </MenuItem>
   </MenuContent>
 </Menu>;

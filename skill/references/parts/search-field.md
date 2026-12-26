@@ -1,6 +1,6 @@
 # search-field
 
-A text that filters or searches, with a clear button.
+Search or filter input with a clear button.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/search-field

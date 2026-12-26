@@ -1,6 +1,6 @@
 # page
 
-The frame of a screen that fills the window, in columns; `CenteredPage` for a single card.
+Full-viewport multi-column screen layout; use `CenteredPage` for a single centered card.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/page
@@ -34,7 +34,7 @@ import { PageHeader, PageTitle } from "./page-header";
       <CardHeader>
         <CardTitle>Notes</CardTitle>
       </CardHeader>
-      The launch is planned for 10 March.
+      The launch is scheduled for Mar 10.
     </Card>
   </PageBody>
 </Page>;

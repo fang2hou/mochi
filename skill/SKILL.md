@@ -15,7 +15,7 @@ mochi gives a project the source of its parts, not a package: the files land in 
 | Build a page, a form, a dialog                 | [pick](references/pick.md), then [design](references/design.md) |
 | Put mochi into a project, or add a part        | [take](references/take.md)                                      |
 | Change how a part looks or works; update parts | [change](references/change.md)                                  |
-| Choose a colour theme or make one              | [themes](references/themes.md)                                  |
+| Choose a color theme or make one               | [themes](references/themes.md)                                  |
 | Write any CSS or markup beside the parts       | [design](references/design.md)                                  |
 | Judge a diff or a page                         | [review](references/review.md)                                  |
 
@@ -37,7 +37,7 @@ The props, the command and a sample of each part are in `references/parts/<name>
 ## Always
 
 - One `primary` button in a view. Everything else is quieter.
-- Colours, radii, shadows, sizes and durations are tokens. A value written by hand is a mistake, or a missing token to name in your answer.
+- Colors, radii, shadows, sizes and durations are tokens. A value written by hand is a mistake, or a missing token to name in your answer.
 - Never a dot, slash or bar between things that stand side by side (`10分 · 佐藤`). Use `InlineMeta`, a badge, a column or space.
 - Everything that scrolls is a `ScrollArea`.
 - Nothing jumps: a label that changes keeps its width, and work shows inside the button that started it.

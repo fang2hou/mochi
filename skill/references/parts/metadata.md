@@ -1,8 +1,8 @@
 # metadata
 
-Facts or figures side by side in one line, told apart by space and weight (`InlineMeta`, `InlineCounts`), or each with its name in two columns (`DescriptionList`).
+Single-line facts or counts distinguished by spacing and weight (`InlineMeta`, `InlineCounts`), or two-column key-value pairs (`DescriptionList`).
 
-Not for: a state (`badge`), columns that line up from row to row (`list`, `table`), the figures a page is about (`stat-tile`).
+Not for: status (`badge`), aligned multi-row columns (`list`, `table`), or headline page metrics (`stat-tile`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/metadata
@@ -22,5 +22,5 @@ Files: `metadata.tsx`, `metadata.css`. Comes with: `part`.
 ```tsx
 import { InlineMeta } from "./metadata";
 
-<InlineMeta items={["Maya Reed", "Planning", "London"]} />;
+<InlineMeta items={["Maya Reed", "Planning", "Boston"]} />;
 ```

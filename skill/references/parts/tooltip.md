@@ -1,8 +1,8 @@
 # tooltip
 
-The name or the shortcut of a control, on hover and focus.
+Control label or shortcut shown on hover and focus.
 
-Not for: anything the user must read, a link or a button (`popover`); `IconButton` has its tooltip already.
+Not for: essential text or interactive content (`popover`); `IconButton` already includes a tooltip.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/tooltip
@@ -35,11 +35,9 @@ import { Button } from "./button";
 import { TooltipContent, TooltipRoot, TooltipTrigger } from "./tooltip";
 
 <TooltipRoot>
-  <TooltipTrigger render={<Button tone="ghost" />}>
-    State of saving
-  </TooltipTrigger>
+  <TooltipTrigger render={<Button tone="ghost" />}>Save status</TooltipTrigger>
   <TooltipContent side="top" align="start">
-    Saved three minutes ago
+    Saved 3 minutes ago
   </TooltipContent>
 </TooltipRoot>;
 ```

@@ -1,8 +1,8 @@
 # empty-state
 
-The place of a list with nothing in it, and the first step.
+Placeholder for an empty list or view, with a first action.
 
-Not for: loading (`skeleton`), a failure (`error-banner`).
+Not for: loading (`skeleton`) or errors (`error-banner`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/empty-state
@@ -26,7 +26,7 @@ import { Icon } from "./icon";
 <EmptyState
   icon={FileText}
   title="No documents yet"
-  description="What you write appears here. You can also import a file."
+  description="Documents you create or import appear here."
   actions={
     <>
       <Button tone="ghost">Import</Button>

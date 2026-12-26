@@ -1,6 +1,6 @@
 # letter-transition
 
-Draws the letters of `text-morph` on their way, while the text itself stays whole in the page.
+Renders `text-morph` character transitions while keeping the full text intact in the DOM.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/letter-transition

@@ -1,8 +1,8 @@
 # stat-tile
 
-A figure with its name; one of a group may be the main one.
+A labeled metric; one in a group can be marked primary.
 
-Not for: a figure inside a sentence or a row.
+Not for: numbers inside a sentence or row.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/stat-tile

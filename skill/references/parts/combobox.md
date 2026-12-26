@@ -1,6 +1,6 @@
 # combobox
 
-An option out of many, found by typing; several of them as chips.
+Filtering many options by typing; multi-select renders chips.
 
 Not for: fewer than about 10 options (`select`).
 

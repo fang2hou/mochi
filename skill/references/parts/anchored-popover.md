@@ -1,8 +1,8 @@
 # anchored-popover
 
-A popover the app opens itself, at an element or a place in a text.
+Programmatic popover anchored to an element or text selection.
 
-Not for: a panel with a trigger of its own (`popover`).
+Not for: a popup with its own trigger (`popover`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/anchored-popover
@@ -45,7 +45,7 @@ import { AnchoredPopover } from "./anchored-popover";
   >
     <strong>Comment</strong>
     <span style={{ color: "var(--color-text-3)", fontSize: "var(--text-sm)" }}>
-      Opened from a menu, it still takes the focus.
+      Focus moves here even when opened from a menu.
     </span>
   </div>
 </AnchoredPopover>;

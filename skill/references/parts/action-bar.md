@@ -31,7 +31,7 @@ import { Icon } from "./icon";
     Delete
   </Button>
   <IconButton
-    label="Clear the selection"
+    label="Clear selection"
     tone="plain"
     size="small"
     tooltipSide="top"

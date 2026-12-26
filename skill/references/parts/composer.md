@@ -1,8 +1,8 @@
 # composer
 
-The box in which one writes to an agent: grows, takes tools and files, also pasted or dropped, sends with Enter, and its send button becomes stop while the agent works. With `onQueue` one writes on meanwhile (`message-queue`), `voice` and `row` take `dictation`, and `onTalk` starts a `voice-conversation` from the empty box.
+Prompt input for an agent: auto-grows, accepts tools and pasted or dropped files, submits on Enter, and switches Send to Stop while running. `onQueue` enables `message-queue` while busy, `voice` and `row` slot in `dictation`, and `onTalk` starts a `voice-conversation` when empty.
 
-Not for: a comment or a field in a form (`textarea`).
+Not for: a comment box or form field (`textarea`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/composer
@@ -37,7 +37,7 @@ import { Composer } from "./composer";
 <Composer
   maxRows={5}
   defaultValue={
-    "I’m preparing for next week’s sales meeting.\nPlease add up last month’s sales by region and compare them with the same month last year.\nThe north had two very large contracts, so show the figures without those as well.\nKeep the table to one page, with all amounts in thousands.\nThen think of three questions our director is likely to ask, with a short answer to each."
+    "I’m preparing for next week’s sales meeting.\nPlease total last month’s sales by region and compare them with the same month last year.\nThe North had two very large contracts, so show the numbers without those as well.\nKeep the table to one page, with all amounts in thousands.\nThen list three questions our director is likely to ask, with a short answer for each."
   }
   onSend={(text) => console.log(text)}
 />;

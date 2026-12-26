@@ -1,8 +1,8 @@
 # chip
 
-A property, a topic or a small fact beside others.
+An attribute, topic, or tag alongside others.
 
-Not for: a state (`badge`), a filter to press (`toggle`).
+Not for: status (`badge`) or filter buttons (`toggle`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/chip

@@ -1,8 +1,8 @@
 # field
 
-A label, a description and an error around one control; `Fieldset` around several.
+A label, description, and error message for one control; `Fieldset` for a group.
 
-Not for: a control that has its label beside it (`checkbox`, `radio-group`, `switch`).
+Not for: controls with inline labels (`checkbox`, `radio-group`, `switch`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/field

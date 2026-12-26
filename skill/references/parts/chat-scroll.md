@@ -1,6 +1,6 @@
 # chat-scroll
 
-Moves the view of a `chat-thread`: follows, lets go, keeps the place.
+Manages `chat-thread` scroll: auto-follow, release, and anchor.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/chat-scroll

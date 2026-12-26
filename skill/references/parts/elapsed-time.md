@@ -1,6 +1,6 @@
 # elapsed-time
 
-A running clock since a moment.
+Live timer from a start time.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/elapsed-time

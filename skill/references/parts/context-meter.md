@@ -1,8 +1,8 @@
 # context-meter
 
-How much of the room of a conversation is used: a small ring for the row of a `composer`, with the parts on hover or press.
+Compact ring showing context window usage in a `composer` row, with a breakdown on hover or press.
 
-Not for: any other share of a limit (`meter`).
+Not for: other usage or quota bars (`meter`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/context-meter
@@ -30,9 +30,9 @@ import { ContextMeter } from "./context-meter";
   used={84_000}
   limit={200_000}
   parts={[
-    ["The conversation so far", 46_000],
-    ["Attached files", 32_000],
-    ["Standing instructions", 6000],
+    ["Conversation history", 46_000],
+    ["Attachments", 32_000],
+    ["System instructions", 6000],
   ]}
 />;
 ```

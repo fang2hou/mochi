@@ -1,6 +1,6 @@
 # textarea
 
-Several lines; it grows with its content.
+Multi-line text that grows with content.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/textarea

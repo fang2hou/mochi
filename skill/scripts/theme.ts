@@ -28,7 +28,7 @@ function main(): number {
   const warmth = Number(values.warmth);
   const wrong =
     values.main === undefined
-      ? "--main is missing: the main colour in hex, such as '#1f3b57'"
+      ? "--main is missing: the main color in hex, such as '#1f3b57'"
       : Number.isNaN(warmth) || Math.abs(warmth) > 1
         ? "--warmth goes from -1, cool, to 1, warm"
         : !/^[a-z][a-z\d-]*$/.test(values.name)

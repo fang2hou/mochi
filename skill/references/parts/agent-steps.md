@@ -1,8 +1,8 @@
 # agent-steps
 
-What an agent does and did, step by step; one line once it is finished.
+Step-by-step log of agent actions; collapses to one line when done.
 
-Not for: steps the user goes through, a share that can be measured (`progress`).
+Not for: a user stepper or measurable completion (`progress`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/agent-steps
@@ -33,19 +33,15 @@ import { AgentStepList } from "./agent-steps";
     {
       id: "export",
       state: "done",
-      text: "Took the November invoices out",
+      text: "Exported November invoices",
       durationMs: 6200,
     },
     {
       id: "compare",
       state: "running",
-      text: "Comparing each one with the payments we received",
+      text: "Comparing each invoice with received payments",
     },
-    {
-      id: "draft",
-      state: "waiting",
-      text: "Draft an email asking for payment",
-    },
+    { id: "draft", state: "waiting", text: "Draft a payment reminder email" },
   ]}
 />;
 ```

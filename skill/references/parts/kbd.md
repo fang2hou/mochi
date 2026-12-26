@@ -1,6 +1,6 @@
 # kbd
 
-A key or a shortcut in a text or at the end of a row.
+Displays a key or shortcut inline or at row end.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/kbd

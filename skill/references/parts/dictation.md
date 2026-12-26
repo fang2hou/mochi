@@ -1,8 +1,8 @@
 # dictation
 
-Speaking instead of typing: a microphone beside send (`DictationButton`, for `voice` of a `composer`), and the row that takes the place of the tools while it listens (`Dictation`, for `row`), with the voice, the time, cancel and accept, and what is wrong when nothing comes. Words that are not certain yet go into `uncertain`.
+Voice-to-text input: a mic button beside Send (`DictationButton` in `composer` `voice`) and a listening bar replacing the toolbar (`Dictation` in `row`) with audio level, timer, cancel, confirm, and empty-input error messages. Interim words go to `uncertain`.
 
-Not for: talking with the agent (`voice-conversation`), recording sound; it asks for no microphone and recognises nothing.
+Not for: live voice chat (`voice-conversation`) or audio capture; it neither requests a microphone nor recognizes speech.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/dictation

@@ -1,8 +1,8 @@
 # plan
 
-What an agent intends to do and how far it is, visible while the work goes on; also a queue or a list of tasks.
+Live checklist of an agent’s planned tasks and progress while working, or a general task list.
 
-Not for: what it did, told in the conversation (`agent-steps`).
+Not for: past actions logged in the chat (`agent-steps`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/plan
@@ -30,18 +30,14 @@ import { Plan } from "./plan";
     {
       id: "check",
       state: "waiting",
-      text: "Check which teams the three of them join",
+      text: "Confirm team assignments for all three new hires",
     },
     {
       id: "order",
       state: "waiting",
-      text: "Order laptops and door passes from the office team",
+      text: "Request laptops and badges from workplace ops",
     },
-    {
-      id: "account",
-      state: "waiting",
-      text: "Set up their accounts for our systems",
-    },
+    { id: "account", state: "waiting", text: "Provision system accounts" },
   ]}
 />;
 ```

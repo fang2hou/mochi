@@ -1,6 +1,6 @@
 # composer-keys
 
-Whether a key press sends a message: Enter alone, and never while an input method converts.
+Checks if a key press submits a message: plain Enter only, never during IME composition.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/composer-keys

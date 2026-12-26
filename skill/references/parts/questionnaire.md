@@ -1,8 +1,8 @@
 # questionnaire
 
-The agent asks back: one question at a time, a choice, several or free words, and all answers once more before they are sent. Every choice ends with a row for the user's own words, and a message sent from the `composer` below answers as well (`closed`).
+Clarifying questions from an agent: one at a time—single choice, multi-select, or free text—with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves it (`closed`).
 
-Not for: a yes or no to an action (`approval`), a form the user opened (`field`).
+Not for: confirming an action (`approval`) or a regular form (`field`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/questionnaire
@@ -34,9 +34,9 @@ import { Questionnaire } from "./questionnaire";
       question: "What kind of report do you need?",
       kind: "single",
       options: [
-        { value: "page", label: "A summary on one page" },
-        { value: "slides", label: "Slides for the meeting" },
-        { value: "full", label: "A full report with the evidence" },
+        { value: "page", label: "One-page summary" },
+        { value: "slides", label: "Slide deck for the meeting" },
+        { value: "full", label: "Full report with sources" },
       ],
     },
   ]}

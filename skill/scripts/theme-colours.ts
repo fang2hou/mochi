@@ -47,7 +47,7 @@ export function rgbaOf(hex: string): Rgba {
     : (/^#(?:[\da-f]{6}|[\da-f]{8})$/i.test(hex) &&
         hex.slice(1).match(/../g)) ||
       [];
-  if (pairs.length === 0) throw new Error(`${hex} is no colour in hex`);
+  if (pairs.length === 0) throw new Error(`${hex} is no color in hex`);
   const [red = 0, green = 0, blue = 0, alpha = 255] = pairs.map((pair) =>
     Number.parseInt(pair, 16),
   );

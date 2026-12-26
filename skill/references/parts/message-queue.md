@@ -1,6 +1,6 @@
 # message-queue
 
-What was written while the agent still answers, above the `composer` with `onQueue`: edit, remove, or send at once.
+Messages queued while the agent replies, above a `composer` with `onQueue`: edit, remove, or send now.
 
 Not for: the steps of a task (`plan`).
 

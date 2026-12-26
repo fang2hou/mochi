@@ -1,8 +1,8 @@
 # terminal
 
-A command an agent runs, with its output as it comes in (`Terminal`); inside a step of `agent-steps`, `TerminalOutput`.
+Command executed by an agent with streaming output (`Terminal`); use `TerminalOutput` inside `agent-steps`.
 
-Not for: a command the user is to copy (`code-block`).
+Not for: a copyable command snippet (`code-block`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/terminal
@@ -40,7 +40,7 @@ import { Terminal } from "./terminal";
 
 3 entries differ`}
   state="failed"
-  text="The imported amounts do not match the receipts"
+  text="Imported amounts don’t match the receipts"
   durationMs={1800}
   exitCode={1}
   style={{ width: 560 }}

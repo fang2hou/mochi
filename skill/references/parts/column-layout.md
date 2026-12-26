@@ -1,6 +1,6 @@
 # column-layout
 
-Finds how many columns of a `list` can be read in the room it has. The title stays, and the last columns go first.
+Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/column-layout

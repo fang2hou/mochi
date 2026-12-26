@@ -1,8 +1,8 @@
 # context-menu
 
-The same commands on a right click.
+Commands opened on right-click.
 
-Not for: the only way to a command; put it into a `menu` too.
+Not for: the only way to run a command; add a `menu` too.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/context-menu

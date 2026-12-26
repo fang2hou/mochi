@@ -1,8 +1,8 @@
 # read-aloud
 
-The last of the `MessageActions`: read an answer aloud, pause, go on and stop. The voice belongs to the app.
+Last control in `MessageActions` to read a reply aloud, pause, resume, and stop; the app provides the voice.
 
-Not for: talking with the agent (`voice-conversation`), a player for sound.
+Not for: live voice chat (`voice-conversation`) or a general audio player.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/read-aloud

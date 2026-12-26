@@ -1,8 +1,8 @@
 # text-morph
 
-A short text, a figure, a title or a command that changes in its place: the letters both have stay as they are, the others pass each other, and what follows glides along.
+Animates in-place changes to short text, numbers, titles, or commands: shared characters stay put, changed ones crossfade, and trailing content animates smoothly.
 
-Not for: a label among a known few that must keep its width (`stable-width-text`), larger content (`content-transition`), text that is being written, a clock that ticks (`elapsed-time`).
+Not for: fixed-set labels needing constant width (`stable-width-text`), larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/text-morph

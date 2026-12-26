@@ -1,8 +1,8 @@
 # feedback
 
-A button whose work takes time: the turning mark and the drawn check appear inside it, and its edge glows once (`FeedbackButton`, `useFeedback`).
+Async action button showing an inline spinner, animated checkmark, and single border pulse (`FeedbackButton`, `useFeedback`).
 
-Not for: work the page does by itself (`skeleton`, `progress`).
+Not for: background page loading (`skeleton`, `progress`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/feedback

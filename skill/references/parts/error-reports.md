@@ -1,6 +1,6 @@
 # error-reports
 
-Where the errors an `error-boundary` caught are sent.
+Dispatches errors caught by `error-boundary`.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/error-reports

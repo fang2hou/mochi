@@ -1,6 +1,6 @@
 # segment-layout
 
-Finds the places of the names in a row of `tabs` or a `segmented-control` that has little room, and keeps the chosen one in view.
+Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/segment-layout

@@ -1,6 +1,6 @@
 # chat-follow
 
-Where the view of a `chat-thread` belongs, worked out from its sizes.
+Calculates `chat-thread` scroll targets from element dimensions.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/chat-follow

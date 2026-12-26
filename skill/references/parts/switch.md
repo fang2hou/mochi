@@ -1,8 +1,8 @@
 # switch
 
-A setting that is on or off and takes effect at once.
+An on-off setting that applies immediately.
 
-Not for: a choice confirmed with a button (`checkbox`).
+Not for: choices submitted with a form (`checkbox`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/switch

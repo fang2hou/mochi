@@ -19,14 +19,14 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: a bar with `padding: 4px; border-radius: var(--radius-button-group)` around regular buttons.
 - Wrong: the same radius outside and inside.
 
-A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px). Inside one holder with a ground, such as a toolbar, a joined `ToggleGroup` or a `SegmentedControl`, the gap between the controls equals that inset (`--control-gap`). Neighbours of one group without a shared ground, such as chips, badges, names and plain buttons in a row, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
+A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px). Inside one holder with a ground, such as a toolbar, a joined `ToggleGroup` or a `SegmentedControl`, the gap between the controls equals that inset (`--control-gap`). Neighbors of one group without a shared ground, such as chips, badges, names and plain buttons in a row, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
 
-**4. Only tokens paint (P).** No colour, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on that of the button that deletes `--color-on-danger-solid`, on the thumb of a selection `--color-on-thumb`.
+**4. Only tokens paint (P).** No color, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on that of the button that deletes `--color-on-danger-solid`, on the thumb of a selection `--color-on-thumb`.
 
 - Right: `color: var(--color-text-2);`; `background: var(--color-accent); color: var(--color-on-solid);`
 - Wrong: `color: #666;`, `text-gray-500`; `color: var(--color-surface);`
 
-Text of different sizes in one line stands on one baseline: a figure and its unit, a label and its count, a title and its note. Only what is not text, such as an icon, a badge, an avatar or a button, is centred beside it.
+Text of different sizes in one line stands on one baseline: a figure and its unit, a label and its count, a title and its note. Only what is not text, such as an icon, a badge, an avatar or a button, is centered beside it.
 
 - Right: `align-items: baseline` on the row, `align-self: center` on its icon.
 - Wrong: `align-items: center` around `<strong>128</strong> 件`, which lets the small 件 float at half the height of the figure.
@@ -43,7 +43,7 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 - Right: `<Button tone="ghost" leading={<Icon icon={Plus} />}>追加</Button>`
 - Wrong: an icon at the left edge and the label in the middle; `<Button tone="plain"><X /></Button>`
 
-**7. A ground of hover or selection keeps a gap** of at least 4 px from the edge of its container and from lines, and 2 px from its neighbours.
+**7. A ground of hover or selection keeps a gap** of at least 4 px from the edge of its container and from lines, and 2 px from its neighbors.
 
 - Right: rows with a radius inside a panel with `padding: var(--space-2)`.
 - Wrong: a hovered row that touches the border of the card.
@@ -55,16 +55,16 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 
 ## Emphasis
 
-**9. One emphasis in a view.** At most one `primary` button (or `danger`, in the dialog that asks) in a page or an open dialog. Colour of a role says something about the thing, never "look here".
+**9. One emphasis in a view.** At most one `primary` button (or `danger`, in the dialog that asks) in a page or an open dialog. Color of a role says something about the thing, never "look here".
 
 - Right: 保存 `primary`, the others `ghost`, `quiet` or `plain`.
 - Wrong: a `primary` button in each card of a page.
 
-A button that deletes says so by its word and an icon, `Trash2` in `leading`, and not by its red alone: a theme may have a red main colour, and not every eye tells red from green.
+A button that deletes says so by its word and an icon, `Trash2` in `leading`, and not by its red alone: a theme may have a red main color, and not every eye tells red from green.
 
-**10. Gold is light only (P in part).** Gold is the highlight of the colours as they come; in another [theme](themes.md) the rule is the same for its highlight. `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent`, which is the cream of paper in the dark. The light that passes over words at work (`ShimmerText`) is white, never gold.
+**10. Gold is light only (P in part).** Gold is the highlight of the colors as they come; in another [theme](themes.md) the rule is the same for its highlight. `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent`, which is the cream of paper in the dark. The light that passes over words at work (`ShimmerText`) is white, never gold.
 
-Gold has two strengths in the dark. Small things shine and have dark letters: `--color-accent-fill` and `--color-accent-chip` with `--color-on-accent-fill`. Wide grounds are deep and have light letters: `--color-accent-tint` with `--color-on-accent-tint`. On a wide gold ground the controls stay in its family, never neutral grey; `Surface tone="accent"` does it, and a ground of your own takes the class `ui-gold-ground`.
+Gold has two strengths in the dark. Small things shine and have dark letters: `--color-accent-fill` and `--color-accent-chip` with `--color-on-accent-fill`. Wide grounds are deep and have light letters: `--color-accent-tint` with `--color-on-accent-tint`. On a wide gold ground the controls stay in its family, never neutral gray; `Surface tone="accent"` does it, and a ground of your own takes the class `ui-gold-ground`.
 
 - Right: `background: var(--color-accent-tint); color: var(--color-on-accent-tint);`
 - Wrong: `color: var(--color-accent-line);`
@@ -77,7 +77,7 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 **12. What can be pressed looks like a button or a row with a hover ground; what cannot, does not.** A state is a filled `Badge`.
 
 - Right: `<Badge tone="success">完了</Badge>`
-- Wrong: a word in link colour that opens a dialog; a `Badge` with `onClick`.
+- Wrong: a word in link color that opens a dialog; a `Badge` with `onClick`.
 
 **A mark stands at the middle of the letters beside it**, not of their line boxes, with one line as with three. `PreviewCardHeader`, `ListText`, `Attachment` and the options do it. Lines of your own beside an avatar or an icon take the class `ui-ink-box`, with one element per line, in a row with `align-items: center`. A tick or a bullet belongs to the first line and stays there.
 
@@ -97,7 +97,7 @@ Content that is exchanged in one place is part of this: the old fades out while 
 - Right: `<TextMorph text={t.going(count)} />`
 - Wrong: `{view === "month" ? <Months /> : <Teams />}` alone, where one frame shows the months and the next the teams; a delay on the new content until the old one is gone.
 
-A pressed control gives way as one body: plate, line, icon and letters shrink together by about 3 px, whatever its size, and spring back, while the focus ring, the neighbours and an open menu stand still. A control of your own takes `pressClass` from `press` and leaves `scale` and `transition` to it. Its shade goes one way, from rest over hover to pressed: the tone sets `--press-ink`, the states only raise `--press-shade`.
+A pressed control gives way as one body: plate, line, icon and letters shrink together by about 3 px, whatever its size, and spring back, while the focus ring, the neighbors and an open menu stand still. A control of your own takes `pressClass` from `press` and leaves `scale` and `transition` to it. Its shade goes one way, from rest over hover to pressed: the tone sets `--press-ink`, the states only raise `--press-shade`.
 
 - Right: ``<button className={`my-tile ${pressClass}`}>``
 - Wrong: `:active { transform: scale(0.95); }`, which redraws the letters at every step and takes more from a wide control than from a small one; a plate that moves under a label that stands still.
@@ -109,7 +109,7 @@ An option is pressed as a whole, wherever on it the press begins. `FormControlLa
 
 A piece that moves in a track, such as the knob of a `Switch`, never covers the edge of the track, however it bounces: the end is a wall, and the swing squeezes the piece instead. In a control of your own leave at least 1.5 px of the track in sight in every frame.
 
-A ground that goes from one item to another changes nothing in the letters it passes. The chosen name turns bold once the ground lies under it, the one left is plain at once, and the room for the bold form is kept. In a row (`SegmentedControl`, `Tabs`) the ground slides the whole way. Items of a row are equally wide, which suits day, week and month; where one name is clearly longer than the others, `widths="own"` makes each as wide as its own name, with the same room beside the letters. In a list (`Sidebar`) it is soft: it slides to a row close by, and to one far away it sinks where it is and comes up again beside the new row. One feels how far it came: in the next row it lies down softly, from far away it swings past its row and back, up to a limit. A row of your own with `SelectionIndicator` writes its bold look for the chosen item, its colour as `var(--ground-ink, …)`, and gives the name `ui-bold-room` with `data-text`; a list of your own takes `ListHighlight`, which brings both looks, and keeps 4 px free at its sides.
+A ground that goes from one item to another changes nothing in the letters it passes. The chosen name turns bold once the ground lies under it, the one left is plain at once, and the room for the bold form is kept. In a row (`SegmentedControl`, `Tabs`) the ground slides the whole way. Items of a row are equally wide, which suits day, week and month; where one name is clearly longer than the others, `widths="own"` makes each as wide as its own name, with the same room beside the letters. In a list (`Sidebar`) it is soft: it slides to a row close by, and to one far away it sinks where it is and comes up again beside the new row. One feels how far it came: in the next row it lies down softly, from far away it swings past its row and back, up to a limit. A row of your own with `SelectionIndicator` writes its bold look for the chosen item, its color as `var(--ground-ink, …)`, and gives the name `ui-bold-room` with `data-text`; a list of your own takes `ListHighlight`, which brings both looks, and keeps 4 px free at its sides.
 
 - Right: `.my-item[data-selected] { font-weight: 700; }`, which the part holds back until the ground is there.
 - Wrong: `.my-item[data-selected] { background: var(--color-thumb); color: var(--color-on-thumb); }`, a second ground, and an ink that is there before the first one.
@@ -142,7 +142,7 @@ A box that opens grows downwards from an upper edge that stands still. Its headi
 - Right: `<ContentTransition value="members" loading={!members} skeleton={<SkeletonGroup><SkeletonShape shape="row" /></SkeletonGroup>}>…</ContentTransition>`
 - Wrong: `<Suspense fallback={null}>`; `{members ? <Members /> : <Spinner />}` as the whole page.
 
-## Behaviour
+## Behavior
 
 **19. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room. A fade shows as much as there is content hidden behind it: it creeps in with the first pixels and is whole after a little more than its own height. `--scroll-fade-top`, `--scroll-fade-bottom` and `--scroll-fade-side` set the size, and the distance follows.
 
@@ -154,7 +154,7 @@ A box that opens grows downwards from an upper edge that stands still. Its headi
 - Right: `<Button onClick={…}>`, or `render` when it has to be a link.
 - Wrong: `<div onClick={…}>`; `outline: none` alone.
 
-A finger is not a pointer that hovers: after a tap `:hover` stays on what was tapped, so it stands in `@media (hover: hover)`. A control of your own takes `pressClass`, or `ui-touch` where it does not give way; both switch off the grey flash of a tap and give the finger 44 px where there is room. Where controls stand close, `--touch-block` and `--touch-inline` end the area at half the gap.
+A finger is not a pointer that hovers: after a tap `:hover` stays on what was tapped, so it stands in `@media (hover: hover)`. A control of your own takes `pressClass`, or `ui-touch` where it does not give way; both switch off the gray flash of a tap and give the finger 44 px where there is room. Where controls stand close, `--touch-block` and `--touch-inline` end the area at half the gap.
 
 - Right: `@media (hover: hover) { .my-row:hover { background: var(--color-row-hover); } }`
 - Wrong: `.my-row:hover { … }` alone; an invisible area that lies over the next button.

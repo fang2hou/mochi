@@ -1,6 +1,6 @@
 # error-boundary
 
-A border around a part of a screen: an error in it leaves the rest working.
+Isolates a UI section so runtime errors leave the rest of the page working.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/error-boundary

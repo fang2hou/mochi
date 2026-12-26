@@ -1,6 +1,6 @@
 # run-state
 
-Whether a run of steps goes on, is done or has failed.
+Whether agent steps are running, done, or failed.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/run-state

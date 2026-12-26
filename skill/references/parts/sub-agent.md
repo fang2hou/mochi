@@ -1,8 +1,8 @@
 # sub-agent
 
-Another agent that was given a part of the work: its task, its own steps and its report.
+Delegated subagent showing its assigned task, steps, and final report.
 
-Not for: the agent's own steps (`agent-steps`).
+Not for: the agent’s own steps (`agent-steps`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/sub-agent
@@ -43,11 +43,11 @@ import { SubAgent } from "./sub-agent";
     {
       id: "check",
       state: "done",
-      text: "Four of them are free on 14 March",
+      text: "Four of them are free on March 14",
       durationMs: 5300,
     },
   ]}
-  result="Four venues fit. The cheapest is the first meeting room of the community hall, at £95 for half a day."
+  result="Four venues fit. The cheapest is Room 1 at the community center, at $95 for half a day."
   style={{ width: 560 }}
 />;
 ```

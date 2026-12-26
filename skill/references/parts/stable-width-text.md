@@ -1,8 +1,8 @@
 # stable-width-text
 
-A text that changes in place among a known few, at the width of the longest. Its letters pass as in `text-morph`.
+Morphs between a known set of strings at the widest label’s width, using `text-morph` character transitions.
 
-Not for: a free text or a figure (`text-morph`).
+Not for: dynamic text or numbers (`text-morph`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/stable-width-text

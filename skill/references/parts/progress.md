@@ -1,8 +1,8 @@
 # progress
 
-How far a piece of work is.
+Task completion progress.
 
-Not for: a share of a limit (`meter`), work without a known end (`spinner`).
+Not for: usage against a quota (`meter`), or indeterminate work (`spinner`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/progress

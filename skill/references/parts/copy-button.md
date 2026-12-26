@@ -1,6 +1,6 @@
 # copy-button
 
-A button that puts a text into the clipboard and draws a check, as an icon or with its word.
+Button that copies text to the clipboard and shows a checkmark, icon-only or with a label.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/copy-button

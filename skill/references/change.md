@@ -2,14 +2,14 @@
 
 The files belong to the project. Take the first step on this ladder that does the job; each one further down costs more at the next update.
 
-| Step | What is to change                          | How                                                   | At an update             |
-| ---- | ------------------------------------------ | ----------------------------------------------------- | ------------------------ |
-| 1    | The whole range of colours                 | A theme, ready or made: [themes](themes.md)           | Write a made one again   |
-| 1    | A colour, radius, size or time, everywhere | Set the token in a sheet of the project               | Nothing to do            |
-| 2    | One part in one place                      | A prop (`tone`, `size`), then `className` with a rule | Nothing to do            |
-| 3    | The element a part is drawn as             | `render={<a href="…" />}`                             | Nothing to do            |
-| 4    | One part everywhere, or how it works       | Edit the project's copy, as little as possible        | Merge that file          |
-| 5    | Something every project should have        | Propose it to `fang2hou/mochi`                        | It comes with the update |
+| Step | What is to change                         | How                                                   | At an update             |
+| ---- | ----------------------------------------- | ----------------------------------------------------- | ------------------------ |
+| 1    | The whole range of colors                 | A theme, ready or made: [themes](themes.md)           | Write a made one again   |
+| 1    | A color, radius, size or time, everywhere | Set the token in a sheet of the project               | Nothing to do            |
+| 2    | One part in one place                     | A prop (`tone`, `size`), then `className` with a rule | Nothing to do            |
+| 3    | The element a part is drawn as            | `render={<a href="…" />}`                             | Nothing to do            |
+| 4    | One part everywhere, or how it works      | Edit the project's copy, as little as possible        | Merge that file          |
+| 5    | Something every project should have       | Propose it to `fang2hou/mochi`                        | It comes with the update |
 
 ## Tokens
 
@@ -24,7 +24,7 @@ Never edit `tokens.css`. Write a sheet of the project's own, such as `src/theme.
 }
 ```
 
-- A colour has a light and a dark side, and stands on all three selectors: a build for older browsers works `light-dark()` out where the token is written. In a project that stays light, one value on `:root` is enough.
+- A color has a light and a dark side, and stands on all three selectors: a build for older browsers works `light-dark()` out where the token is written. In a project that stays light, one value on `:root` is enough.
 - On gold (`.ui-gold-ground`, `Surface tone="accent"`) text, surfaces and controls have values of their own; a project that changes those tokens writes them there too: `.ui-gold-ground, .ui-surface-area[data-tone="accent"]`.
 
 - The names stay; only values change. The names are in `tokens.css`.

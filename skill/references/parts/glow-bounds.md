@@ -1,6 +1,6 @@
 # glow-bounds
 
-How far the light of `success-glow` may shine on each side of a control.
+Measures how far `success-glow` can extend on each side of a control.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/glow-bounds

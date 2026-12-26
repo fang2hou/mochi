@@ -1,8 +1,8 @@
 # sidebar
 
-The pages of an app or a site beside the content, in groups, with search; `SidebarProvider` around the page, `SidebarTrigger` in its header. With `collapsible` the button and Cmd or Ctrl with B hide it, and while it is hidden it comes in over the page when the pointer goes to its edge. With `resizable` its width is drawn at the edge. `storageKey` remembers both, and in a narrow window it is a drawer by itself. `SidebarInset` is the page beside it: a long one is laid out once while the sidebar goes or comes, and not in every frame.
+App or site navigation beside content, grouped and searchable; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger or Cmd+B or Ctrl+B, revealing an overlay on edge hover while collapsed. `resizable` enables edge drag resizing. `storageKey` persists both, and narrow viewports render a drawer automatically. `SidebarInset` holds the main page, laying out long content once instead of every frame while expanding or collapsing.
 
-Not for: views of one page (`tabs`), records that open (`list`), commands (`menu`).
+Not for: views on one page (`tabs`), records (`list`), or commands (`menu`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/sidebar

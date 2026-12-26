@@ -1,8 +1,8 @@
 # voice-conversation
 
-Talking with an agent instead of writing, in the place of the thread: a mochi that listens, thinks and speaks, subtitles, mute, interrupt and end. What was said belongs in the thread as ordinary messages.
+Live voice mode replacing the chat thread: a mochi that listens, thinks, and speaks, with subtitles, mute, interrupt, and end controls. Spoken turns stay in the thread as regular messages.
 
-Not for: one message by voice (`dictation`), a call between people.
+Not for: dictating one message (`dictation`) or a call with people.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/voice-conversation

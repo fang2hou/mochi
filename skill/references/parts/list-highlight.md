@@ -1,8 +1,8 @@
 # list-highlight
 
-The ground that follows the pointer and the soft one that goes to the current row, in a column of rows of your own. Put it first in the column, which is positioned and has 4 px free at its sides. A row takes the ink as far as the ground lies under it and turns bold once it has arrived; `--highlight-row-ink` is the ink of the other rows, and `ui-bold-room` with `data-text` keeps the room of a bold name.
+Hover and subtle active-row backgrounds for a custom vertical list. Place first in a positioned column with 4 px horizontal padding. Row text changes color as the background overlaps it and turns bold on arrival; `--highlight-row-ink` colors other rows, and `ui-bold-room` with `data-text` prevents layout shift.
 
-Not for: `sidebar`; it has it. A row of segments or tabs (`selection-indicator`).
+Not for: `sidebar` (built in), or segments and tabs (`selection-indicator`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/list-highlight

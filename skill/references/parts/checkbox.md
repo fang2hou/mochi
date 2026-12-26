@@ -1,8 +1,8 @@
 # checkbox
 
-Something agreed to or picked out of a list, taking effect with the form.
+Opt-in agreement or multi-select list items submitted with a form.
 
-Not for: a setting that takes effect at once (`switch`).
+Not for: settings that apply immediately (`switch`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/checkbox

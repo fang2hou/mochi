@@ -1,6 +1,6 @@
 # elapsed-minutes
 
-The whole minutes since a moment, kept up to date.
+Live whole minutes elapsed since a given time.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/elapsed-minutes

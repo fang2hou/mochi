@@ -1,8 +1,8 @@
 # resizable
 
-Panels side by side or above each other whose line is drawn by hand and by key, such as a list and its letter: `ResizablePanelGroup`, `ResizablePanel` with its sizes in pixels or as a share, `ResizableHandle` between them. `collapsible` lets a panel go to nothing, and with `collapsedSize` it becomes a rail instead: a `List` in it shows only its marks, a `count` as a dot, a `ListLabel` as a line. The rail is as wide as the mark with its room on both sides (56 for icons of 16 px in rows with 8 px beside them), and each row takes a `Tooltip` with its name while `onCollapsedChange` says so. A rail is right for a few places people know well, each with a clear icon of its own; a list whose rows look alike without their names, such as letters or files, goes to nothing. `ResizablePanelHeader` holds the name of the panel and the button that folds it, `storageKey` remembers the sizes.
+Horizontal or vertical split panels resized via drag or keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` while `onCollapsedChange` reports collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform rows like messages or files to zero. `ResizablePanelHeader` provides the panel title and collapse button; `storageKey` persists sizes.
 
-Not for: the pages of an app beside the content (`sidebar`, which has it); columns that fit the window by themselves (`page`).
+Not for: app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/resizable

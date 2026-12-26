@@ -25,7 +25,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | wait while something is loading        | `skeleton-shape` in a `content-transition`; one value: `skeleton` | an empty area, a lone spinner       |
 | see other content in the same place    | `content-transition`, or `tabs`                                   | a bare condition, which flashes     |
 | know that something is being worked on | `spinner` with words, or `shimmer-text` alone                     | both at once in every row           |
-| see the state of a thing               | `badge`                                                           | coloured text, a coloured dot       |
+| see the state of a thing               | `badge`                                                           | colored text, a colored dot         |
 | see its properties                     | `metadata` in a line, `chip`, or a column                         | words joined by `·`                 |
 | open one of several records            | `list`                                                            | `table` with a link in each row     |
 | compare records by columns             | `table`                                                           | `list`                              |
@@ -40,7 +40,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | ask the same thing in other words      | `EditableContent` from `message-editor`                           | a second message                    |
 | read what an agent says                | `message`                                                         | `card` for each turn                |
 | see what an agent does                 | `agent-steps`                                                     | `progress`, a spinner alone         |
-| follow what an agent thinks            | `reasoning`                                                       | grey text in the answer             |
+| follow what an agent thinks            | `reasoning`                                                       | gray text in the answer             |
 | check one tool, command or helper      | `tool-call`, `terminal`, `sub-agent`                              | `accordion`, a raw log              |
 | see what an agent intends to do        | `plan`                                                            | check boxes one cannot tick         |
 | allow what an agent wants to do        | `approval`                                                        | `alert-dialog`                      |

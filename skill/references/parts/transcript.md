@@ -1,6 +1,6 @@
 # transcript
 
-Text that comes with a voice: settled words in full ink, uncertain ones or those still to be said quieter.
+Live voice transcript: finalized words at full contrast, interim or unspoken words muted.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/transcript

@@ -1,6 +1,6 @@
 # page-header
 
-The bar over a screen: where one is, its name, its actions.
+Top bar of a screen: current location, title, and actions.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/page-header

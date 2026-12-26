@@ -1,6 +1,6 @@
 # lazy-module
 
-A heavy part loaded on hover or in idle time, without a flash.
+Loads a heavy component on hover or idle without a flash.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/lazy-module

@@ -1,8 +1,8 @@
 # list
 
-Rows that open something, with a state and actions of their own.
+Interactive rows that open an item, with status and actions.
 
-Not for: figures to compare (`table`).
+Not for: metrics to compare (`table`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/list
