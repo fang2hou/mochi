@@ -36,8 +36,8 @@ export function TerminalOutput({
 }: TerminalContent) {
   const text = useUiText({
     ja: { output: "出力", none: "出力はありません", exit: "終了コード" },
-    zh: { output: "输出", none: "没有输出", exit: "退出代码" },
-    "zh-Hant": { output: "輸出", none: "沒有輸出", exit: "結束代碼" },
+    zh: { output: "输出", none: "无输出", exit: "退出码" },
+    "zh-Hant": { output: "輸出", none: "無輸出", exit: "結束代碼" },
     ko: { output: "출력", none: "출력이 없습니다", exit: "종료 코드" },
     en: { output: "Output", none: "No output", exit: "Exit code" },
   });
@@ -110,13 +110,13 @@ export function TerminalRun({
       failed: "コマンドの実行に失敗しました",
     },
     zh: {
-      running: "正在运行命令",
-      done: "命令已运行完毕",
-      failed: "命令运行失败",
+      running: "正在执行命令",
+      done: "已执行命令",
+      failed: "命令执行失败",
     },
     "zh-Hant": {
       running: "正在執行命令",
-      done: "命令已執行完畢",
+      done: "已執行命令",
       failed: "命令執行失敗",
     },
     ko: {

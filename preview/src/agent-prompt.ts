@@ -84,58 +84,58 @@ ${block(other.mcp, "json")}
     claude,
     codex,
     other,
-  }) => `请在这个项目里装好 mochi，再把你使用它所需的 Skill 和 MCP 一并配好。
+  }) => `请为当前项目安装并配置 mochi，同时配好对应的 Skill 和 MCP。
 
-mochi 是一套基于 Base UI 和纯 CSS 的 React 19 组件，通过 shadcn CLI 把源码直接放进项目。
+mochi 是基于 Base UI 与纯 CSS 的 React 19 组件库，通过 shadcn CLI 将组件源码直接添加到项目中。
 仓库：${repositoryAddress}
 在线演示：${brand.site}
 
-请遵守
-- 先了解项目现状，沿用已有的写法。
-- 凡是要覆盖、替换或删除已有的文件和设置，或者改动项目以外的内容，都要先问我。
-- 不要使用 --overwrite。如果 CLI 询问是否覆盖已有文件，选“否”，再把差异给我看。
-- 下面的命令按 ${manager} 来写。如果项目的锁文件属于另一种包管理器，以项目为准，换成它对应的写法，例如 npx、pnpm dlx 或 bunx。
-- 另外需要装有 git。
+注意事项
+- 先检查项目结构，沿用现有的代码风格。
+- 覆盖、替换、删除已有文件或配置，或修改项目目录以外的内容前，必须先向我确认。
+- 不要使用 --overwrite。若 CLI 询问是否覆盖已有文件，请选择“否”并向我展示差异。
+- 下方命令按 ${manager} 编写。若项目的锁文件对应其他包管理器，请以项目为准，改用 npx、pnpm dlx 或 bunx 等对应命令。
+- 环境需已安装 git。
 - 不要提交代码。
 
-1. 检查项目
-需要 React 19、TypeScript，以及支持导入 CSS 的构建工具，比如 Vite 或 Next.js。如果当前文件夹里没有 React 项目，先问我要不要用下面的命令新建，建好后安装依赖。
+1. 检查项目环境
+需要 React 19、TypeScript，以及支持导入 CSS 的构建工具（如 Vite 或 Next.js）。如果当前目录还没有 React 项目，请先向我确认是否用以下命令创建，创建后再安装依赖。
 ${block(createCommand(manager))}
 
-2. 确定组件目录
-如果根目录没有 components.json，就按下面的内容新建。组件会放进 aliases 指定的目录；源码不在 src 下的话，请相应修改 src/ui。
+2. 配置组件目录
+如果根目录没有 components.json，请按以下内容创建。组件会安装到 aliases 指定的目录；若源码不在 src 下，请相应调整 src/ui。
 ${block(componentsJson, "json")}
-如果已经有这个文件，不要改它，在第 3 步的命令后面加上 --path src/mochi，后面的路径也随之调整。
+如果已有该文件，请勿修改，改为在第 3 步命令后加上 --path src/mochi，并同步调整后续导入路径。
 
 3. 安装第一个组件和主题
 ${block(`${installCommand(manager, "button")} --yes`)}
-在入口文件（src/main.tsx，Next.js 则是 app/layout.tsx）里导入一次主题。要写在项目自己的样式之前；如果用了 Tailwind，则写在它的样式之后。
+在入口文件（src/main.tsx，Next.js 为 app/layout.tsx）中引入一次主题样式：放在项目自定义样式之前；若使用了 Tailwind，则放在 Tailwind 样式之后。
 ${block(themeImports, "ts")}
-把 <html> 的 lang 设成产品界面所用的语言。
+将 <html> 的 lang 属性设为产品界面的语言。
 
 4. 安装 Skill
-如果项目里已经有 mochi 的 Skill，这条命令会直接替换它，请先问我。按你自己是哪个智能体，选一条执行：
+如果项目中已有 mochi 的 Skill，该命令会直接覆盖，执行前请先向我确认。按你所属的智能体选择对应命令：
 - Claude Code：${claude.skill}
 - Codex：${codex.skill}
 - 其他智能体：${other.skill} --agent <名称> --yes
-  <名称> 请在 ${skillAgents} 里查找。
+  <名称> 请在 ${skillAgents} 中查找。
 
-5. 接入 MCP
-shadcn 的 MCP 服务器会直接从 GitHub 读取 mochi 的组件清单，不需要在 components.json 里登记。如果已经有名为 shadcn 的服务器，保留原样即可。
+5. 配置 MCP
+shadcn MCP 服务器会直接从 GitHub 读取 mochi 的组件列表，无需写入 components.json。如果已配置名为 shadcn 的服务器，直接复用即可。
 - Claude Code：${claude.mcp}
 - Codex：${codex.mcp}
-  它会写入项目之外的 ~/.codex/config.toml，执行前先问我。
-- 其他智能体：如果它读取 mcpServers，把下面的内容加进它的配置文件，保留已有的其他服务器。
+  该命令会写入项目目录外的 ~/.codex/config.toml，执行前请先向我确认。
+- 其他智能体：若支持 mcpServers 配置，请将以下内容合并到其配置文件中，并保留原有的其他服务器。
 ${block(other.mcp, "json")}
-  如果像 OpenCode 那样格式不同，就按官方文档添加同一个服务器。
+  若配置格式不同（如 OpenCode），请参照其官方文档添加同一服务器。
 
-6. 检查结果
-- 运行 ${listCommand(manager)}，能列出组件。
-- 第 4 步输出的目录里有 SKILL.md。
-- 类型检查和构建都能通过。
-- MCP 服务器可能要等你重启、我批准之后才能用。告诉我该怎么操作；可用之后，用它在 ${brand.repository} 这个注册表里搜索 dialog。
+6. 验证结果
+- 运行 ${listCommand(manager)} 可正常列出组件。
+- 第 4 步输出的目录中存在 SKILL.md。
+- 类型检查与构建均能通过。
+- MCP 服务器可能需要重启智能体并由我授权后才能生效。请告知我需要执行的操作；生效后，用它在 ${brand.repository} 注册表中搜索 dialog。
 
-最后请列出新建和修改了哪些文件、哪些地方没有动，以及还需要我做什么。以后用 mochi 做界面之前，先读一遍这个 Skill。`,
+最后请汇总新建或修改的文件、未改动的部分，以及还需我配合的操作。后续使用 mochi 开发界面前，请先阅读该 Skill。`,
 
   en: ({
     manager,

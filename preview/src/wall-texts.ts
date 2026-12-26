@@ -227,7 +227,7 @@ export const wallTexts = defineTexts({
     removeIt: "删除",
     mail: "邮箱地址",
     message: "咨询内容",
-    messageHint: "请填写您想咨询的内容",
+    messageHint: "请填写咨询内容",
     team: "部门",
     teams: ["销售部", "财务部", "行政部", "研发部"],
     show: "显示字段",
@@ -236,7 +236,7 @@ export const wallTexts = defineTexts({
     periods: ["日", "周", "月"],
     badges: ["已完成", "处理中", "未开始"],
     checkBox: "复选框",
-    radios: "单选按钮",
+    radios: "单选框",
     switch: "开关",
 
     chat: "公司文档问答",
@@ -262,7 +262,7 @@ export const wallTexts = defineTexts({
     reply:
       "可以这样写：“贵我双方签订的维保合同到期后，我方不再续签，特此通知。”收件地址见合同最后一页。",
     unknown:
-      "这是界面演示，只能回答事先准备好的问题。你输入的内容没有发送到任何地方。",
+      "当前为界面演示，仅支持回答预设问题，输入内容不会发送到任何服务器。",
     attach: "添加文件",
     scope: "搜索范围",
     scopes: ["合同", "规章制度", "会议纪要"],
@@ -365,7 +365,7 @@ export const wallTexts = defineTexts({
     yes: "参加",
     maybe: "待定",
     no: "不参加",
-    you: "自己",
+    you: "我",
     people: [
       { name: "林晓雯", team: "设计部" },
       { name: "陈宇", team: "研发部" },
@@ -377,12 +377,12 @@ export const wallTexts = defineTexts({
       { name: "何嘉树", team: "策划部" },
     ],
 
-    skill: "给智能体的 Skill",
+    skill: "智能体 Skill",
     request: "用 mochi 做一个设置页面",
     done: [
       "已添加开关等 3 个组件",
-      "圆角已和其他页面统一",
-      "已按设计规则检查，没有问题",
+      "圆角已与其他页面统一",
+      "已通过设计规范检查",
     ],
   },
   en: {

@@ -18,7 +18,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "スピナー", zh: "加载指示", en: "Spinner" },
+  title: { ja: "スピナー", zh: "加载指示器", en: "Spinner" },
   group: "display",
   order: 6,
 };
@@ -53,10 +53,9 @@ const texts = defineTexts({
   },
   zh: {
     sizes: "尺寸",
-    leading: "按钮开头",
+    leading: "按钮前置图标",
     form: "形态",
-    formNote:
-      "像揉年糕一样，先拉得细长，再收成软软的一团。颜色与旁边的文字相同。",
+    formNote: "线条先拉长再收拢成团，颜色继承相邻文字。",
     enlarged: "放大",
     button: "按钮",
     badge: "徽标",
@@ -70,7 +69,7 @@ const texts = defineTexts({
     addressNote: "正在查找地址",
     loading: "正在加载",
     scene: "查找合同",
-    sceneNote: "就在结果出现的地方等待，页面高度不变。",
+    sceneNote: "在结果区域原位等待，页面高度不变。",
     contracts: "合同",
     search: "重新查找",
     searching: "正在查找合同",

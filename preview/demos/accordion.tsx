@@ -56,7 +56,7 @@ const texts = defineTexts({
     scene: "设置列表",
     surfacesNote: "一次只展开一项，展开时圆角保持不变。",
     linesNote: "用于卡片内部。设为 multiple={false} 时只展开一项。",
-    lines: "分隔线",
+    lines: "分割线变体",
     q1: "受邀成员可以做什么",
     a1: "可以查看共享文档并发表评论。如需允许编辑，请在成员列表中更改权限。",
     q2: "可以更改付款方式吗",

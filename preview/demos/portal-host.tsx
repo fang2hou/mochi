@@ -77,12 +77,10 @@ const texts = defineTexts({
     missing: "このブラウザは Document Picture-in-Picture に対応していません。",
   },
   zh: {
-    pip: "始终在最前的小窗",
-    follows: "跟随触发器所在的文档",
-    followsNote:
-      "下面是一个 iframe，里面的浮层都渲染在它自己的文档里，无需任何设置。",
-    pipNote:
-      "把页面的一部分移到始终在最前的小窗里。菜单、提示和对话框都在小窗里打开，而不是在后面的页面里。",
+    pip: "置顶画中画小窗",
+    follows: "跟随触发器所属文档",
+    followsNote: "下方为 iframe，内部浮层默认挂载在自身文档中，无需配置。",
+    pipNote: "把页面局部移入置顶小窗后，菜单、文字提示与对话框均在小窗内打开。",
     elapsed: "已用时间",
     elapsedText: "开始至今 24 分钟。",
     end: "结束会议",
@@ -99,7 +97,7 @@ const texts = defineTexts({
     openPip: "在小窗中打开",
     closePip: "放回页面",
     away: "正在小窗中显示",
-    missing: "这个浏览器不支持小窗。",
+    missing: "当前浏览器不支持文档画中画小窗。",
   },
   en: {
     pip: "A small window that stays in front",

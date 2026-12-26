@@ -1,0 +1,80 @@
+# 中文前端术语表（`zh` / `zh-Hant`）
+
+本表约定 mochi 文档站（简体中文 `zh`）与组件内置文案（简体 `zh` 及台湾正体 `zh-Hant`）的标准用词。中英文、中文与数字之间保留一个半角空格（`%`、`°C` 紧贴数字）；全角标点两侧不加空格；不写四字套话、欧化长定语或拟人比喻。`zh-Hant` 按台湾软件界面惯例书写（如「傳送」「儲存」「載入」「搜尋」「重新命名」「核取方塊」「AI 代理」），不做简繁逐字转换。
+
+| Term                                          | Our word                                    | What not to write                           |
+| --------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| component / subcomponent                      | 组件 / 子组件                               | 零件、部件                                  |
+| design token                                  | 设计 Token / Token                          | 设计变量、设计令牌                          |
+| theme / preset                                | 主题 / 预设配色                             | 皮肤                                        |
+| prop                                          | 属性（代码标识符保持原样）                  | 特性、参数（指代 JSX prop 时）              |
+| controlled / uncontrolled                     | 受控 / 非受控                               | 由应用控制、外部控制、自带状态              |
+| slot (`leading` / `trailing`)                 | 插槽（前置 / 后置）                         | 前导位、尾巴                                |
+| render / mount                                | 渲染 / 挂载                                 | 画出、描出、放进文档                        |
+| Portal / `PortalHost`                         | Portal / Portal 容器                        | 传送门、另一个窗口                          |
+| Provider                                      | Provider                                    | 提供者、供应器                              |
+| lazy load / preload                           | 懒加载 / 预加载                             | 延迟读取、按需加载（作 `lazy-code` 组件名） |
+| error boundary / `Pane`                       | 错误边界 / 窗格                             | 坏掉的框                                    |
+| overlay (group)                               | 浮层                                        | 覆盖层、叠层                                |
+| motion (group)                                | 动效                                        | 动作、运动                                  |
+| AI agent / sub-agent                          | 智能体 / 子智能体（繁中：AI 代理 / 子代理） | 机器人、代理程式                            |
+| `UiText`                                      | 组件文案                                    | 组件文字                                    |
+| `Input` / `Textarea`                          | 输入框 / 多行输入框                         | 文字栏、多行输入                            |
+| `NumberField` / `SearchField`                 | 数字输入框 / 搜索框                         | 数字输入、检索栏                            |
+| `Field` / `Fieldset`                          | 表单项 / 表单分组                           | 字段框、项目                                |
+| `InlineField`                                 | 行内编辑                                    | 就地编辑、原地输入                          |
+| `Select` / `SelectMenu`                       | 选择器 / 选择菜单                           | 选择框、数据选择框                          |
+| `Combobox`                                    | 组合框                                      | 复合框、可输入下拉                          |
+| `CheckBox` / indeterminate                    | 复选框 / 半选（繁中：核取方塊）             | 勾选框、部分选中                            |
+| `RadioGroup`                                  | 单选框组（单个称单选框）                    | 单选、单选按钮组                            |
+| `Switch`                                      | 开关                                        | 切换器                                      |
+| `Slider`                                      | 滑块                                        | 拉杆、滑动条                                |
+| `SegmentedControl`                            | 分段控制器                                  | 分段选择、分段切换                          |
+| `Tabs`                                        | 标签页                                      | 选项卡、页签                                |
+| `Toggle` / `ToggleGroup`                      | 切换按钮 / 切换按钮组                       | 开关按钮、切换组                            |
+| `Dialog` / `AlertDialog`                      | 对话框 / 确认对话框                         | 弹窗（作正式组件名）、警告框                |
+| `Popover`                                     | 气泡卡片                                    | 气泡（易与消息气泡混淆）、浮窗              |
+| `FloatingPanel` / `FloatingBar`               | 浮动面板 / 悬浮栏                           | 悬浮窗、漂浮条                              |
+| `Tooltip`                                     | 文字提示                                    | 工具提示、小提示                            |
+| `Menu` / `ContextMenu`                        | 菜单 / 右键菜单                             | 上下文菜单                                  |
+| `PreviewCard`                                 | 预览卡片                                    | 悬停卡                                      |
+| `Toast`                                       | Toast                                       | 轻提示、吐司                                |
+| `Drawer`                                      | 抽屉                                        | 侧滑层                                      |
+| `Badge` / `Chip`                              | 徽标 / 标签                                 | 徽章（混用）、芯片、纸片                    |
+| `ProgressBar` / `Meter`                       | 进度条 / 用量条                             | 计量器                                      |
+| `Spinner`                                     | 加载指示器                                  | 加载指示、转圈                              |
+| `Skeleton` / `SkeletonShape`                  | 骨架屏 / 骨架图形                           | 加载中的形状、占位图                        |
+| `Separator`                                   | 分割线                                      | 分隔线（不混用）                            |
+| `ErrorBar` / `Notice`                         | 错误提示条 / 提示框                         | 错误条、提示栏                              |
+| `Facts` / `FactList`                          | 信息项 / 键值列表                           | 并列信息                                    |
+| `Surface`                                     | 表面                                        | 底面                                        |
+| `ScrollArea`                                  | 滚动区域                                    | 滚动框                                      |
+| `ButtonPair`                                  | 双按钮组                                    | 按钮对                                      |
+| `Collapsible` / `Accordion`                   | 折叠面板 / 手风琴                           | 折叠（单独动词作组件名）                    |
+| `Page` / `PageHeader`                         | 页面布局 / 页头                             | 页面（泛指不清）、页面标题栏                |
+| `StatTile`                                    | 统计数值                                    | 数据块、数字砖                              |
+| `EmptyState`                                  | 空状态                                      | 空白状态                                    |
+| `Resizable`                                   | 分割面板                                    | 可调面板、伸缩板                            |
+| `Calendar` / `DatePicker`                     | 日历 / 日期选择器                           | 月历、日期选择                              |
+| `TimeRangePicker` / `ElapsedTime`             | 时间段选择器 / 计时器                       | 时间段选择、计时                            |
+| `Presence` / `Exchange`                       | 显隐过渡 / 内容切换                         | 出场与退场、内容调换                        |
+| `SteadyCorners`                               | 保形圆角                                    | 稳定的圆角                                  |
+| `Caret`                                       | 输入光标                                    | 文字光标                                    |
+| `ChangingText` / `StableText` / `ShimmerText` | 动态文本 / 定宽文本 / 流光文本              | 变化的文字、定宽文字、流光文字              |
+| `SelectionThumb` / `FollowingPlate`           | 选中高亮 / 跟随高亮                         | 滑动底色、跟随底色、选中滑块                |
+| `ModelPicker` / `ContextMeter`                | 模型选择器 / 上下文用量                     | 模型选择、对话空间                          |
+| `Questionnaire`                               | 提问表单                                    | 提问确认                                    |
+| `FileChanges`                                 | 文件变更                                    | 文件改动                                    |
+| `MessageQueue` / `MessageEditor`              | 待发队列 / 消息编辑                         | 待发消息、编辑消息（动词短语作标题）        |
+| `ReadAloud`                                   | 语音朗读                                    | 朗读（作组件名偏短）                        |
+| tone / variant / size                         | 色调 / 变体 / 尺寸                          | 语气、款式、大小（指 `size` 属性时）        |
+| default / hover / pressed                     | 默认 / 悬停 / 按下                          | 平时、鼠标放上去、按住                      |
+| focus / focus ring                            | 焦点 / 焦点环                               | 对焦、高亮外框                              |
+| disabled / read-only / invalid                | 禁用 / 只读 / 校验未通过                    | 无效、只看、不合法                          |
+| border-radius / squircle                      | 圆角 / squircle（连续曲率圆角）             | 超椭圆角、方圆                              |
+| layout shift / viewport / clip                | 布局偏移 / 视口 / 裁切                      | 挤动下面内容、窗口范围、切掉                |
+| transition / easing / spring                  | 过渡 / 缓动曲线 / 弹簧曲线                  | 变化过程、快慢线                            |
+| `leading` / `trailing` edge (motion)          | 前沿 / 后沿                                 | 先到与后到的边                              |
+| `prefers-reduced-motion`                      | 减弱动态效果                                | 减少动画设置                                |
+| open / close / expand / collapse              | 打开 / 关闭 / 展开 / 收起                   | 弹开、消掉、叠起来                          |
+| drag / swipe / undo / redo                    | 拖拽 / 滑动 / 撤销 / 重做                   | 拉动、划走、反悔                            |

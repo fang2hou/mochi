@@ -28,7 +28,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ページ", zh: "页面", en: "Page" },
+  title: { ja: "ページ", zh: "页面布局", en: "Page" },
   group: "layout",
   order: 10,
 };
@@ -70,12 +70,11 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    panes: "两个窗格",
-    whole: "整屏",
-    wholeNote:
-      "页面填满窗口，每个窗格各自滚动。标题栏里的东西在每个页面都在同一位置。",
-    entry: "单卡页面",
-    entryNote: "用于登录、找不到页面和出错时。",
+    panes: "双栏布局",
+    whole: "完整页面",
+    wholeNote: "页面撑满视口，各栏独立滚动；页头元素跨页面保持固定位置。",
+    entry: "单卡片居中页",
+    entryNote: "用于登录、404 与错误页。",
     title: "春季发布准备",
     untitled: "未命名",
     active: "进行中",

@@ -86,12 +86,12 @@ export function ChatThread({
       zh: {
         thread: "对话内容",
         latest: "回到最新",
-        earlier: "显示更早的对话",
+        earlier: "显示更早的消息",
       },
       "zh-Hant": {
         thread: "對話內容",
         latest: "回到最新",
-        earlier: "顯示更早的對話",
+        earlier: "顯示較早的訊息",
       },
       ko: {
         thread: "대화 내용",

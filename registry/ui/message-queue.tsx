@@ -89,14 +89,14 @@ export function MessageQueue({
         save: "保存",
       },
       zh: {
-        label: "稍后发送的消息",
+        label: "待发送的消息",
         edit: "编辑",
         remove: "移除",
         sendNow: "立即发送",
         save: "保存",
       },
       "zh-Hant": {
-        label: "稍後傳送的訊息",
+        label: "待傳送的訊息",
         edit: "編輯",
         remove: "移除",
         sendNow: "立即傳送",
