@@ -38,8 +38,8 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    forms: "只有图标和标题",
-    titleOnly: "只有标题",
+    forms: "仅图标与标题",
+    titleOnly: "仅标题",
     loading: "搜索中",
     searching: "正在搜索文档",
     documents: "文档",

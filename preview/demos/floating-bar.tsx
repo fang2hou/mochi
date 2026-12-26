@@ -32,8 +32,8 @@ const texts = defineTexts({
   },
   zh: {
     centred: "窗口底部居中",
-    centredNote: "framed 把各部分放在同一个表面上，出现和消失都有过渡。",
-    selection: "选中后的操作",
+    centredNote: "传入 framed 将内容收进同一表面，显隐均带过渡。",
+    selection: "批量操作栏",
     backButton: "返回按钮",
     three: "已选 3 项",
     move: "移动",

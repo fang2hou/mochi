@@ -18,7 +18,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ページヘッダー", zh: "页面标题栏", en: "Page header" },
+  title: { ja: "ページヘッダー", zh: "页头", en: "Page header" },
   group: "layout",
   order: 11,
 };
@@ -49,15 +49,15 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    emptyTitle: "没有标题时",
+    emptyTitle: "无标题占位",
     loadingTitle: "加载中",
     narrowTitle: "窄屏",
-    places: "位置",
-    placesNote: "左边是标题，中间是导航，右边是固定按钮。",
-    rename: "就地改名",
+    places: "三段式布局",
+    placesNote: "左侧标题，居中导航，右侧固定操作区。",
+    rename: "行内重命名",
     renameNote: "点标题或铅笔即可编辑，按 Enter 保存，按 Esc 取消。",
     narrow: "加载与窄屏",
-    narrowNote: "标题先截断，徽章始终完整。",
+    narrowNote: "优先截断标题，徽标保持完整。",
     help: "帮助",
     settings: "设置",
     title: "上线准备会",

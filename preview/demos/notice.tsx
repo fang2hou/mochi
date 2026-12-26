@@ -13,7 +13,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "お知らせ", zh: "提示栏", en: "Notice" },
+  title: { ja: "お知らせ", zh: "提示框", en: "Notice" },
   group: "layout",
   order: 12,
 };
@@ -50,12 +50,12 @@ const texts = defineTexts({
   zh: {
     basic: "基本用法",
     titled: "带标题",
-    ownIcon: "更换图标",
+    ownIcon: "自定义图标",
     noIcon: "不带图标",
-    narrow: "宽度较窄时",
+    narrow: "窄容器换行",
     again: "再显示一次",
     tones: "色调",
-    tonesNote: "图标与朗读方式随色调而定。",
+    tonesNote: "图标与无障碍播报随色调变化。",
     readOnly2: "此文档仅供查看",
     prices: "新的价格方案从明天起生效",
     drafted: "草稿已生成，请确认内容",
@@ -63,7 +63,7 @@ const texts = defineTexts({
     notSaved: "文档已在别处更新，这里的内容尚未保存",
     payment: "未能确认付款",
     withActions: "带操作",
-    withActionsNote: "放不下时，按钮移到文字下面。",
+    withActionsNote: "放不下时操作按钮自动换到下方。",
     offline: "当前离线",
     offlineText: "恢复连接后，更改会自动保存。",
     close: "关闭",
