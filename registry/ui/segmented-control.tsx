@@ -5,7 +5,7 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import type { LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Icon } from "./icon";
-import { segmentRowClass } from "./segment-room";
+import { segmentRowClass, type SegmentWidths } from "./segment-room";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionThumb } from "./selection-thumb";
 import { Skeleton } from "./skeleton";
@@ -27,6 +27,8 @@ export interface SegmentedControlProps<Value extends string> {
   readonly size?: SegmentedSize;
   // Takes the whole width instead of what the labels need.
   readonly fill?: boolean;
+  // Each item as wide as its own name instead of the widest: for names of clearly unequal length.
+  readonly widths?: SegmentWidths;
   readonly iconOnly?: boolean;
   readonly disabled?: boolean;
   readonly className?: string;
@@ -40,6 +42,7 @@ export function SegmentedControl<Value extends string>({
   onValueChange,
   size,
   fill,
+  widths,
   iconOnly = false,
   disabled = false,
   className,
@@ -56,7 +59,7 @@ export function SegmentedControl<Value extends string>({
         if (next !== null) onValueChange(next);
       }}
     >
-      <div className={segmentRowClass}>
+      <div className={segmentRowClass} data-widths={widths}>
         <SelectionThumb />
         {options.map((option) => (
           <Radio.Root

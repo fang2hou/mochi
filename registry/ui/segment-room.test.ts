@@ -1,5 +1,11 @@
 import { expect, test } from "bun:test";
-import { fitNames, scrollToSegment, type SegmentName } from "./segment-room";
+import {
+  fitNames,
+  scrollToSegment,
+  type SegmentName,
+  type SegmentWidths,
+  wishedRoom,
+} from "./segment-room";
 
 const name = (width: number, gapCount = 1): SegmentName => ({
   width,
@@ -8,8 +14,8 @@ const name = (width: number, gapCount = 1): SegmentName => ({
   gapCount,
 });
 const names = [name(90), name(40), name(60)];
-const fitIn = (room: number, given = names) => {
-  const { places, scrolls } = fitNames(given, 4, room);
+const fitIn = (room: number, given = names, kind?: SegmentWidths) => {
+  const { places, scrolls } = fitNames(given, 4, room, kind);
   const round = (value: number) => Math.round(value * 100) / 100;
   const last = places.at(-1);
   return {
@@ -24,6 +30,17 @@ test("names share the room equally, and the short ones give way first", () => {
   expect(fitIn(308).widths).toEqual([100, 100, 100]);
   expect(fitIn(228).widths).toEqual([90, 65, 65]);
   expect(fitIn(203).widths).toEqual([90, 45, 60]);
+});
+
+test("items of their own width share evenly what is left over, and lack like the others", () => {
+  const own = (room: number) => fitIn(room, names, "own");
+  const wish = wishedRoom([90, 40, 60], 4, "own");
+  expect(wish).toBe(198);
+  expect(wishedRoom([90, 40, 60], 4)).toBe(278);
+  expect(own(wish).widths).toEqual([90, 40, 60]);
+  expect(own(228)).toMatchObject({ widths: [100, 50, 70], length: 228 });
+  for (const room of [120, 171, 186, 197.5])
+    expect(own(room)).toEqual(fitIn(room));
 });
 
 test("a row that lacks a little gives up padding, evenly, and then the gap at the mark", () => {

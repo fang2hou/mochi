@@ -6,7 +6,7 @@ export type SegmentedSize = "large" | "regular" | "compact";
 
 export interface SegmentedLook {
   readonly size?: SegmentedSize;
-  // Takes the whole width; otherwise the row is as wide as its items need, all of them equally wide.
+  // Takes the whole width; otherwise the row is as wide as its items need.
   readonly fill?: boolean;
   readonly className?: string;
 }

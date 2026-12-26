@@ -27,6 +27,9 @@ export interface SegmentName {
   readonly gapCount: number;
 }
 
+// All as wide as the widest name, or each as wide as its own, with the same room beside the letters in all of them.
+export type SegmentWidths = "equal" | "own";
+
 export interface SegmentPlace {
   readonly start: number;
   readonly width: number;
@@ -61,6 +64,22 @@ function sharedWidths(widths: readonly number[], room: number): number[] {
   return widths.map((width) => Math.max(width, share));
 }
 
+// What is left over goes evenly to all items, and what a rounding lacks comes evenly from them.
+function evenedWidths(widths: readonly number[], room: number): number[] {
+  const each = (room - sum(widths)) / widths.length;
+  return widths.map((width) => width + each);
+}
+
+export function wishedRoom(
+  widths: readonly number[],
+  gap: number,
+  kind: SegmentWidths = "equal",
+): number {
+  const items =
+    kind === "own" ? sum(widths) : Math.max(...widths) * widths.length;
+  return items + gap * (widths.length - 1);
+}
+
 // How much wider each item has to be, or narrower by what it can spare, for the edge of the row to cut one of them in
 // its first half: the least change that does it.
 function changeToScroll(
@@ -91,6 +110,7 @@ export function fitNames(
   names: readonly SegmentName[],
   gap: number,
   room: number,
+  kind: SegmentWidths = "equal",
 ): SegmentFit {
   const free = room - gap * (names.length - 1);
   const natural = names.map(({ width }) => width);
@@ -115,13 +135,9 @@ export function fitNames(
       closer * (between[index] ?? 0),
   );
   // Within the rounding a hair may still be lacking; without it the last item would stand over the edge.
-  const hair = scrolls ? 0 : Math.max(0, sum(own) - free) / names.length;
-  const widths = scrolls
-    ? own
-    : sharedWidths(
-        own.map((width) => width - hair),
-        free,
-      );
+  const isEvened = kind === "own" || sum(own) > free;
+  const fitting = isEvened ? evenedWidths(own, free) : sharedWidths(own, free);
+  const widths = scrolls ? own : fitting;
   let start = 0;
   const places = widths.map((width, index) => {
     const place = { start, width, closer: closer * (between[index] ?? 0) };
@@ -130,6 +146,9 @@ export function fitNames(
   });
   return { places, scrolls };
 }
+
+const widthsOf = (row: HTMLElement): SegmentWidths =>
+  row.dataset["widths"] === "own" ? "own" : "equal";
 
 const lengthOf = (value: string) => Number.parseFloat(value) || 0;
 
@@ -211,6 +230,7 @@ export function segmentRow(row: HTMLElement): SegmentRow {
         all,
         lengthOf(style.columnGap),
         lengthOf(style.width),
+        widthsOf(row),
       );
       const isReversed = style.direction === "rtl";
       return () => {
@@ -255,10 +275,11 @@ export function segmentRow(row: HTMLElement): SegmentRow {
         const gap = lengthOf(getComputedStyle(row).columnGap);
         return () => {
           row.removeAttribute("data-measuring");
-          const widest = Math.max(
-            ...[...names.values()].map(({ width }) => width),
+          const wish = wishedRoom(
+            [...names.values()].map(({ width }) => width),
+            gap,
+            widthsOf(row),
           );
-          const wish = widest * names.size + gap * (names.size - 1);
           write(track, "--segments-wish", `${wish}px`);
           return share(items, true, next);
         };

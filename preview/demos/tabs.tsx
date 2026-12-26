@@ -86,7 +86,7 @@ function Basic() {
   const t = useTexts(texts);
   return (
     <Tabs defaultValue="digest" style={{ width: 420 }}>
-      <TabsList label={t.switch}>
+      <TabsList label={t.switch} widths="own">
         <TabsTab value="list">{t.list}</TabsTab>
         <TabsTab value="digest">{t.digest}</TabsTab>
         <TabsTab value="talk">{t.talk}</TabsTab>
@@ -130,7 +130,7 @@ function Disabled() {
   const t = useTexts(texts);
   return (
     <Tabs defaultValue="list" style={{ width: 420 }}>
-      <TabsList label={t.switch} size="compact">
+      <TabsList label={t.switch} size="compact" widths="own">
         <TabsTab value="list">{t.list}</TabsTab>
         <TabsTab value="digest">{t.digest}</TabsTab>
         <TabsTab value="talk" disabled>
@@ -162,7 +162,7 @@ function SidePanel() {
       }}
     >
       <Tabs value={page} onValueChange={setPage}>
-        <TabsList label={t.info} fill>
+        <TabsList label={t.info} fill widths="own">
           <TabsTab value="list">{t.list}</TabsTab>
           <TabsTab value="digest">{t.digest}</TabsTab>
           <TabsTab value="talk">{t.talk}</TabsTab>

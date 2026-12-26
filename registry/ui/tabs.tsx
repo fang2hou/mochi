@@ -14,7 +14,7 @@ import { layerClass } from "./exchange";
 import { type LayerStage, layerStage } from "./exchange-layers";
 import { plainText } from "./option-list";
 import { classes } from "./part";
-import { segmentRowClass } from "./segment-room";
+import { segmentRowClass, type SegmentWidths } from "./segment-room";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionThumb } from "./selection-thumb";
 import "./tabs.css";
@@ -68,6 +68,8 @@ export interface TabsListProps extends Styled<
   readonly label: string;
   readonly size?: SegmentedSize;
   readonly fill?: boolean;
+  // Each item as wide as its own name instead of the widest: for names of clearly unequal length.
+  readonly widths?: SegmentWidths;
   // Lists with the same name on different screens let the background glide from one to the other.
   readonly thumbGroup?: string;
 }
@@ -76,6 +78,7 @@ export function TabsList({
   label,
   size,
   fill,
+  widths,
   thumbGroup,
   activateOnFocus = true,
   className,
@@ -89,7 +92,7 @@ export function TabsList({
       activateOnFocus={activateOnFocus}
       {...rest}
     >
-      <div className={segmentRowClass}>
+      <div className={segmentRowClass} data-widths={widths}>
         <SelectionThumb group={thumbGroup} />
         {children}
       </div>
