@@ -104,7 +104,7 @@ export function Composer({
       },
       zh: {
         label: "发给智能体的消息",
-        placeholder: "输入想交代的事",
+        placeholder: "输入消息或指令",
         send: "发送",
         stop: "停止",
         queue: "排队发送",
@@ -112,8 +112,8 @@ export function Composer({
         drop: "松开即可添加文件",
       },
       "zh-Hant": {
-        label: "傳給智慧代理的訊息",
-        placeholder: "輸入想交代的事",
+        label: "傳給 AI 代理的訊息",
+        placeholder: "輸入訊息或指令",
         send: "傳送",
         stop: "停止",
         queue: "排隊傳送",

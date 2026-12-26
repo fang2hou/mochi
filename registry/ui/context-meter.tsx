@@ -61,8 +61,8 @@ export function ContextMeter({
   const text = useUiText(
     {
       ja: { label: "会話で使った容量" },
-      zh: { label: "对话已用空间" },
-      "zh-Hant": { label: "對話已用空間" },
+      zh: { label: "上下文用量" },
+      "zh-Hant": { label: "上下文用量" },
       ko: { label: "대화에 사용한 공간" },
       en: { label: "Room used by this conversation" },
     },

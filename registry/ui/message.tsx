@@ -82,8 +82,8 @@ export function Message({
         agent: "エージェント",
         writing: "回答を作成しています",
       },
-      zh: { user: "你", agent: "智能体", writing: "正在撰写回答" },
-      "zh-Hant": { user: "你", agent: "智慧代理", writing: "正在撰寫回答" },
+      zh: { user: "你", agent: "智能体", writing: "正在生成回答" },
+      "zh-Hant": { user: "你", agent: "AI 代理", writing: "正在產生回答" },
       ko: {
         user: "나",
         agent: "에이전트",
@@ -199,7 +199,7 @@ export function MessageRetry({ label, ...rest }: MessageRetryProps) {
   const text = useUiText(
     {
       ja: { label: "回答をやり直す" },
-      zh: { label: "重新回答" },
+      zh: { label: "重新生成" },
       ko: { label: "다시 답변받기" },
       en: { label: "Try again" },
     },

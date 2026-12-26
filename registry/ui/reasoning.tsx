@@ -42,7 +42,7 @@ export function Reasoning({
   const text = useUiText(
     {
       ja: { thinking: "考えをまとめています", done: "考えをまとめました" },
-      zh: { thinking: "正在思考", done: "思考完毕" },
+      zh: { thinking: "正在思考", done: "已完成思考" },
       ko: { thinking: "생각을 정리하고 있습니다", done: "생각을 정리했습니다" },
       en: { thinking: "Thinking it through", done: "Thought it through" },
     },

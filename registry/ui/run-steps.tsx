@@ -79,7 +79,7 @@ export function RunSteps({
   const { failed } = useUiText(
     {
       ja: { failed: "途中で止まりました" },
-      zh: { failed: "中途停下了" },
+      zh: { failed: "中途停止" },
       ko: { failed: "도중에 멈췄습니다" },
       en: { failed: "Stopped partway" },
     },
