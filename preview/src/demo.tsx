@@ -75,7 +75,7 @@ export function DemoSection({
             />
           )}
         </div>
-        {note === undefined ? null : <p className="pv-section__note">{note}</p>}
+        {note ? <p className="pv-section__note">{note}</p> : null}
       </header>
       <div className="pv-section__body">{children}</div>
       {code === undefined ? null : (

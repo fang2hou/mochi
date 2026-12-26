@@ -10,7 +10,7 @@ export const voiceTexts = defineTexts<VoiceScript>({
       ["大阪出張の", "大阪主張の"],
       ["費用を"],
       ["見積もって", "見つもって"],
-      ["ください"],
+      ["もらえますか？"],
     ],
     talk: [
       {
@@ -47,7 +47,7 @@ export const voiceTexts = defineTexts<VoiceScript>({
   zh: {
     msPerLetter: 130,
     dictated: [
-      ["请估算"],
+      ["帮我算算"],
       ["下周"],
       ["去上海", "去商海"],
       ["出差的"],

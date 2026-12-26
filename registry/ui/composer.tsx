@@ -112,11 +112,11 @@ export function Composer({
         drop: "松开即可添加文件",
       },
       "zh-Hant": {
-        label: "傳給 AI 代理的訊息",
+        label: "輸入訊息",
         placeholder: "輸入訊息或指令",
         send: "傳送",
         stop: "停止",
-        queue: "排隊傳送",
+        queue: "加入待傳送",
         talk: "語音對話",
         drop: "放開即可加入檔案",
       },
@@ -127,7 +127,7 @@ export function Composer({
         stop: "중지",
         queue: "대기열에 추가",
         talk: "음성 대화 시작",
-        drop: "파일을 여기에 놓아 첨부",
+        drop: "여기에 놓아 파일 첨부",
       },
       en: {
         label: "Message",

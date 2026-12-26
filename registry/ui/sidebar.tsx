@@ -77,8 +77,8 @@ const texts: UiTexts<SidebarWord> = {
     width: "側邊欄寬度",
   },
   ko: {
-    navigation: "탐색",
-    open: "탐색 메뉴 열기",
+    navigation: "메뉴",
+    open: "메뉴 열기",
     sidebar: "사이드바",
     hide: "사이드바 숨기기",
     show: "사이드바 표시",

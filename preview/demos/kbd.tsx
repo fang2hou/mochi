@@ -8,7 +8,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "キー表記", zh: "按键", en: "Keyboard key" },
+  title: { ja: "キー表記", zh: "按键", en: "Kbd" },
   group: "display",
   order: 8,
 };
@@ -16,10 +16,11 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    combined: "ショートカットの組み合わせ",
+    combined: "複数キーの組み合わせ",
     one: "単一キー",
     scene: "ショートカット一覧",
-    sceneNote: "mod は、Apple 製端末では ⌘、それ以外では Ctrl になります。",
+    sceneNote:
+      "mod を指定すると、Apple 製の端末では ⌘、それ以外では Ctrl として表示されます。",
     open: "検索を開く",
     undo: "元に戻す",
     redo: "やり直す",
@@ -43,7 +44,8 @@ const texts = defineTexts({
     combined: "Key combinations",
     one: "Single keys",
     scene: "Shortcut list",
-    sceneNote: "mod renders ⌘ on Apple platforms and Ctrl elsewhere.",
+    sceneNote:
+      "Use mod to render ⌘ on Apple platforms and Ctrl everywhere else.",
     open: "Open search",
     undo: "Undo",
     redo: "Redo",

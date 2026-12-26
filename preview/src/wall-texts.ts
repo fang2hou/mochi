@@ -52,7 +52,7 @@ export const wallTexts = defineTexts({
     radios: "ラジオボタン",
     switch: "スイッチ",
 
-    chat: "社内文書への質問",
+    chat: "社内文書 Q&A",
     example: "デモ",
     question: "保守契約を更新しない場合、いつまでに連絡が必要ですか？",
     answers: [
@@ -80,7 +80,7 @@ export const wallTexts = defineTexts({
     reply:
       "次の文面でいかがでしょうか。「保守契約につきまして、次回の更新は行わず、契約期間の満了をもって終了いたします。」送付先は契約書の最終ページに記載されています。",
     unknown:
-      "これは UI デモのため、あらかじめ用意した質問にのみ回答します。入力内容はどこにも送信されません。",
+      "UI デモのため回答は固定です。入力した内容はどこにも送信されません。",
     attach: "ファイルを添付",
     scope: "検索範囲",
     scopes: ["契約書", "社内規程", "議事録"] as readonly string[],
@@ -98,11 +98,11 @@ export const wallTexts = defineTexts({
       },
       {
         plan: "最新の単価を確認します",
-        result: "値上げ後の単価を使いました",
+        result: "改定後の単価を適用しました",
         detail: "10月の改定で、1個980円になっています。",
       },
       { plan: "見積書を作成します", result: "見積書を作成しました" },
-      { plan: "金額を検算します", result: "金額に誤りはありませんでした" },
+      { plan: "金額を検算します", result: "計算に問題はありません" },
     ] as readonly WorkStep[],
     quote: "見積書.pdf",
     writingQuote: "作成中",
@@ -112,7 +112,7 @@ export const wallTexts = defineTexts({
     approvalState: {
       open: "承認待ち",
       allowed: "送信済み",
-      refused: "取りやめ",
+      refused: "却下",
     },
     ask: "見積書をメールで送信してもよろしいですか？",
     mailFacts: [
@@ -124,9 +124,9 @@ export const wallTexts = defineTexts({
     allow: "送信を許可",
     refuse: "許可しない",
     allowed: "メールを送信しました",
-    refused: "送信を取りやめました",
+    refused: "送信を中止しました",
 
-    create: "エージェントを作成",
+    create: "エージェントの作成",
     agentName: "名前",
     agentNameValue: "見積アシスタント",
     instructions: "指示",
@@ -183,13 +183,13 @@ export const wallTexts = defineTexts({
     roles: { admin: "管理者", editor: "編集者", viewer: "閲覧者" },
 
     settings: "通知",
-    finished: "エージェントの完了を知らせる",
-    asked: "承認の依頼を知らせる",
-    digest: "週のまとめをメールで受け取る",
-    sound: "音を鳴らす",
+    finished: "エージェントの作業完了",
+    asked: "承認依頼",
+    digest: "週次まとめメール",
+    sound: "通知音",
     volume: "音量",
 
-    event: "年末の餅つき",
+    event: "社内餅つき会",
     going: (count: number) => `${count}人が参加`,
     answer: "出欠",
     yes: "行く",
@@ -211,8 +211,8 @@ export const wallTexts = defineTexts({
     request: "mochi で設定画面を作って",
     done: [
       "スイッチなど3つのコンポーネントを追加しました",
-      "角丸をほかの画面と統一しました",
-      "デザインルールのチェックを通過しました",
+      "角丸を既存の画面に合わせました",
+      "デザインルールの違反がないことを確認しました",
     ] as readonly string[],
   },
   zh: {
@@ -240,7 +240,7 @@ export const wallTexts = defineTexts({
     switch: "开关",
 
     chat: "公司文档问答",
-    example: "演示",
+    example: "示例",
     question: "维保合同到期后不续签的话，最晚什么时候要通知对方？",
     answers: [
       { text: "需要在到期日前 60 天，以书面形式通知对方。", source: 1 },
@@ -261,8 +261,7 @@ export const wallTexts = defineTexts({
     draft: "再帮我写一份不续签的通知。",
     reply:
       "可以这样写：“贵我双方签订的维保合同到期后，我方不再续签，特此通知。”收件地址见合同最后一页。",
-    unknown:
-      "当前为界面演示，仅支持回答预设问题，输入内容不会发送到任何服务器。",
+    unknown: "这里只是界面示例，只能回答预设问题，输入的内容不会上传。",
     attach: "添加文件",
     scope: "搜索范围",
     scopes: ["合同", "规章制度", "会议纪要"],
@@ -332,14 +331,14 @@ export const wallTexts = defineTexts({
     approving: "正在处理",
     approved: "已通过",
 
-    enquiries: "咨询数量",
+    enquiries: "咨询量",
     enquiriesOf: (count: string) => `${count} 条`,
     unit: "条",
     change: "较上月增长 12%",
     byMonth: "按月",
     byTeam: "按部门",
     enquiryTeams: ["销售", "客服", "财务", "行政"],
-    view: "统计方式",
+    view: "统计维度",
     byAgent: "智能体回复",
     byPerson: "人工回复",
 
@@ -347,19 +346,19 @@ export const wallTexts = defineTexts({
     invite: "邀请",
     inviting: "正在发送",
     invited: "邀请已发送",
-    inviteMail: "受邀人的邮箱地址",
+    inviteMail: "成员邮箱地址",
     pending: "待接受",
     roleOf: (name: string) => `${name}的权限`,
     roles: { admin: "管理员", editor: "可编辑", viewer: "仅查看" },
 
     settings: "通知",
     finished: "智能体完成任务后通知我",
-    asked: "有审批请求时立即通知",
-    digest: "每周通过邮件接收摘要",
+    asked: "需要我审批时通知我",
+    digest: "每周发送邮件汇总",
     sound: "播放提示音",
     volume: "音量",
 
-    event: "年末打年糕",
+    event: "周末一起打糍粑",
     going: (count: number) => `${count} 人参加`,
     answer: "是否参加",
     yes: "参加",
@@ -381,7 +380,7 @@ export const wallTexts = defineTexts({
     request: "用 mochi 做一个设置页面",
     done: [
       "已添加开关等 3 个组件",
-      "圆角已与其他页面统一",
+      "已按现有页面统一圆角",
       "已通过设计规范检查",
     ],
   },
@@ -404,14 +403,15 @@ export const wallTexts = defineTexts({
     columns: ["Owner", "Due date", "Priority"],
     period: "Period",
     periods: ["Day", "Week", "Month"],
-    badges: ["Done", "Active", "To do"],
+    badges: ["Done", "In progress", "To do"],
     checkBox: "Checkbox",
     radios: "Radio buttons",
     switch: "Switch",
 
     chat: "Ask company docs",
     example: "Demo",
-    question: "How early must we cancel the maintenance contract?",
+    question:
+      "How much notice do we need to cancel the maintenance contract before it renews?",
     answers: [
       {
         text: "You need to give written notice at least 60 days before the renewal date.",
@@ -436,11 +436,11 @@ export const wallTexts = defineTexts({
           "Without timely notice, the contract renews for one year on the same terms.",
       },
     ],
-    draft: "Please draft the cancellation notice as well.",
+    draft: "Can you draft the non-renewal notice too?",
     reply:
       "Here’s a draft: “Please note that we will not be renewing our maintenance contract, which will expire at the end of the current term.” The notice address is on the last page of the contract.",
     unknown:
-      "This is an interactive demo with prewritten responses. Nothing you type is sent anywhere.",
+      "This demo uses preset replies, and anything you type stays in your browser.",
     attach: "Attach file",
     scope: "Search in",
     scopes: ["Contracts", "Policies", "Meeting notes"],
@@ -455,10 +455,10 @@ export const wallTexts = defineTexts({
       },
       {
         plan: "Verify current unit price",
-        result: "Applied updated October pricing",
+        result: "$9.80 per unit",
         detail: "Updated to $9.80 per unit in October.",
       },
-      { plan: "Draft the quote", result: "Generated quote PDF" },
+      { plan: "Draft the quote", result: "Quote.pdf ready" },
       { plan: "Verify totals", result: "Totals verified" },
     ],
     quote: "Quote.pdf",
@@ -500,19 +500,19 @@ export const wallTexts = defineTexts({
     creating: "Creating",
     created: "Created",
 
-    claims: "Expense claims",
+    claims: "Expenses",
     claimList: [
       { title: "Train tickets", person: "Owen Clarke", amount: 312 },
       { title: "Trade show booth", person: "Ruth Okoye", amount: 1840 },
       { title: "Training course", person: "Ines Duarte", amount: 450 },
       { title: "Client dinner", person: "Sam Weber", amount: 186 },
     ],
-    content: "Claim",
+    content: "Expense",
     state: "Status",
     amount: "Amount",
     status: { waiting: "Pending", approved: "Approved", returned: "Returned" },
     money: (value: number) => `$${value.toLocaleString("en")}`,
-    chooseAll: "Select all pending claims",
+    chooseAll: "Select all pending expenses",
     choose: (title: string) => `Select “${title}”`,
     chosen: (count: number) => `${count} selected`,
     approve: "Approve",
@@ -527,8 +527,8 @@ export const wallTexts = defineTexts({
     byTeam: "By team",
     enquiryTeams: ["Sales", "Support", "Finance", "Operations"],
     view: "Group by",
-    byAgent: "Handled by agents",
-    byPerson: "By staff",
+    byAgent: "Handled by AI",
+    byPerson: "Handled by people",
 
     members: "Members",
     invite: "Invite",
@@ -546,7 +546,7 @@ export const wallTexts = defineTexts({
     sound: "Play notification sound",
     volume: "Volume",
 
-    event: "Year-end mochi pounding",
+    event: "Team mochi pounding",
     going: (count: number) => `${count} going`,
     answer: "RSVP",
     yes: "Going",
@@ -567,9 +567,9 @@ export const wallTexts = defineTexts({
     skill: "Agent skill",
     request: "Build a settings page with mochi",
     done: [
-      "Added Switch and two related components",
-      "Matched corner radii across the layout",
-      "Verified against the design rules",
+      "Installed Switch and layout components",
+      "Styled cards with nested corner tokens",
+      "Checked labels, focus states, and dark mode",
     ],
   },
 });

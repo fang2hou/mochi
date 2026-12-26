@@ -83,11 +83,11 @@ export function Message({
         writing: "回答を作成しています",
       },
       zh: { user: "你", agent: "智能体", writing: "正在生成回答" },
-      "zh-Hant": { user: "你", agent: "AI 代理", writing: "正在產生回答" },
+      "zh-Hant": { user: "你", agent: "AI 代理", writing: "正在產生回覆" },
       ko: {
         user: "나",
         agent: "에이전트",
-        writing: "답변을 작성하고 있습니다",
+        writing: "답변 작성 중",
       },
       en: { user: "You", agent: "Agent", writing: "Writing response" },
     },

@@ -48,8 +48,8 @@ export function SubAgent({
     {
       ja: { result: "報告" },
       zh: { result: "汇报" },
-      "zh-Hant": { result: "回報" },
-      ko: { result: "결과 보고" },
+      "zh-Hant": { result: "結果" },
+      ko: { result: "결과" },
       en: { result: "Report" },
     },
     { result: resultLabel },

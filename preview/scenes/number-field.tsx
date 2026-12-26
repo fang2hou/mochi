@@ -6,7 +6,7 @@ import "./number-field.css";
 const texts = defineTexts({
   ja: { label: "人数", unit: "名" },
   zh: { label: "人数", unit: "人" },
-  en: { label: "Guests", unit: "guests" },
+  en: { label: "Attendees", unit: "people" },
 });
 
 export default function NumberFieldScene() {

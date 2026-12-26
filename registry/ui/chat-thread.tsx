@@ -90,12 +90,12 @@ export function ChatThread({
       },
       "zh-Hant": {
         thread: "對話內容",
-        latest: "回到最新",
+        latest: "回到最新訊息",
         earlier: "顯示較早的訊息",
       },
       ko: {
         thread: "대화 내용",
-        latest: "최신 메시지로",
+        latest: "최신 메시지로 이동",
         earlier: "이전 대화 보기",
       },
       en: {

@@ -105,7 +105,7 @@ export function MessageQueue({
       ko: {
         label: "전송 대기 메시지",
         edit: "수정",
-        remove: "제거",
+        remove: "삭제",
         sendNow: "지금 보내기",
         save: "저장",
       },

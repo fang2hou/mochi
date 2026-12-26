@@ -2,12 +2,14 @@
 
 **Live preview: <https://mochi.fang2hou.com/>**
 
-A standalone component library and design system: React 19 components built on [Base UI](https://base-ui.com) and plain CSS, distributed through the shadcn CLI. Run one command to copy the component source files into a single folder in your project, where you can customize them freely.
+Over 100 React 19 components—from core UI to AI agent interfaces—built on [Base UI](https://base-ui.com) and plain CSS, with no Tailwind required. Copy the source files into your project with the shadcn CLI and edit them freely.
 
-Built for tactile polish: concentric squircle corners, optically balanced icons, smooth spring and crossfade motion, zero layout shift, and calm warm surfaces.
+Named after the Japanese rice cake, mochi has a soft, responsive feel: rounded squircle corners that nest cleanly, warm surfaces, springy interactions, and smooth transitions without layout shift.
 
-- The preview showcases every component with interactive examples, copyable code, prop tables, and design tokens in Japanese, Chinese, and English.
-- For coding agents, mochi ships [a one-paste setup prompt, an Agent Skill, and MCP support](#set-up-with-your-agent).
+Keyboard navigation, focus management, and screen reader roles and labels come built in through Base UI.
+
+- The live preview includes interactive examples, copyable code, prop tables, and design tokens for every component in English, Japanese, and Chinese.
+- Set up with a coding agent in one step using [the setup prompt, agent skill, and MCP configuration](#set-up-with-your-agent).
 - Contributing and architecture guidelines: [AGENTS.md](AGENTS.md).
 
 ## Set up with your agent
@@ -18,7 +20,7 @@ Copy this prompt and paste it into your coding agent. It installs mochi in your 
 <summary>Setup prompt</summary>
 
 ````text
-Set up mochi in this project and configure your environment to use it.
+Set up mochi in this project, along with its agent skill and MCP server.
 
 mochi is a React 19 component library built on Base UI and plain CSS. The shadcn CLI copies component source files directly into the project.
 Repository: https://github.com/fang2hou/mochi
@@ -26,20 +28,20 @@ Live preview: https://mochi.fang2hou.com/
 
 Ground rules
 - Inspect the project first and follow its existing conventions.
-- Ask me before overwriting, replacing, or deleting any existing file or setting, and before modifying anything outside this project.
+- Ask me before overwriting, replacing, or deleting any file or setting, or changing anything outside this project.
 - Never pass --overwrite. If the CLI prompts to overwrite a file, answer no and show me the diff.
 - Commands below use npm. If the project's lockfile belongs to a different package manager, use that one instead (npx, pnpm dlx, or bunx).
-- git must be installed.
+- Make sure git is installed.
 - Do not create any commits.
 
 1. Check the project
-Requires React 19, TypeScript, and a bundler that supports CSS imports (such as Vite or Next.js). If this folder does not contain a React project yet, ask me before scaffolding one with this command and installing dependencies:
+mochi requires React 19, TypeScript, and a bundler that supports CSS imports (like Vite or Next.js). If there is no React app in this folder yet, ask me before creating one and installing dependencies with:
 ```sh
 npx create-vite@latest . --template react-ts --no-interactive
 ```
 
-2. Configure the component directory
-If there is no components.json at the project root, create one with this content. Components are installed into the path under aliases (adjust src/ui if the source directory differs):
+2. Configure component paths
+If there is no components.json in the project root, create one with this content. Components go into the folder set under aliases (change src/ui if this project puts source files elsewhere):
 ```json
 {
   "$schema": "https://ui.shadcn.com/schema.json",
@@ -61,18 +63,18 @@ If there is no components.json at the project root, create one with this content
   }
 }
 ```
-If components.json already exists, leave it untouched, pass --path src/mochi in step 3, and adjust subsequent import paths to match.
+If components.json already exists, leave it alone, pass --path src/mochi in step 3, and update the import paths below to match.
 
-3. Install the first component and base styles
+3. Install a first component and base styles
 ```sh
 npx shadcn@latest add fang2hou/mochi/button --yes
 ```
-Import the tokens and base styles once in the entry file (src/main.tsx, or app/layout.tsx in Next.js), before your app's own stylesheets and after Tailwind if present:
+Import the tokens and base styles once in the app's entry file (src/main.tsx, or app/layout.tsx in Next.js), after Tailwind if the project uses it and before the app's own stylesheets:
 ```ts
 import "./ui/tokens.css";
 import "./ui/base.css";
 ```
-Set the lang attribute on <html> to match the product's UI language.
+Set the lang attribute on <html> to match the app's UI language.
 
 4. Install the skill
 If the mochi skill is already installed, this command replaces it, so ask me first. Run the command for your agent:
@@ -81,12 +83,12 @@ If the mochi skill is already installed, this command replaces it, so ask me fir
 - Other agents: npx skills add fang2hou/mochi --agent <name> --yes
   Look up <name> in https://github.com/vercel-labs/skills/blob/main/docs/agents.md.
 
-5. Connect MCP
-The shadcn MCP server reads the mochi registry directly from GitHub, so components.json needs no extra registry entry. If a server named shadcn is already configured, keep it.
+5. Connect the shadcn MCP server
+The shadcn MCP server reads mochi directly from GitHub, so components.json does not need a custom registry entry. If a shadcn server is already configured, keep it as is.
 - Claude Code: claude mcp add --scope project shadcn -- npx shadcn@latest mcp
 - Codex: codex mcp add shadcn -- npx shadcn@latest mcp
-  This writes to ~/.codex/config.toml outside the project, so ask me first.
-- Other agents: if your agent reads mcpServers, merge this into its config file while preserving existing servers:
+  This edits ~/.codex/config.toml outside the project, so ask me first.
+- Other agents: if you use an mcpServers config file, merge this entry in without removing existing servers:
 ```json
 {
   "mcpServers": {
@@ -97,15 +99,15 @@ The shadcn MCP server reads the mochi registry directly from GitHub, so componen
   }
 }
 ```
-  If your agent uses a different config schema (such as OpenCode), follow its official docs to register the same server.
+  If you use a different config format (like OpenCode), follow its docs to add the same server.
 
-6. Verify the setup
-- npx shadcn@latest list fang2hou/mochi lists the available components.
-- The directory printed in step 4 contains SKILL.md.
-- Type checking and the production build both pass.
-- If the MCP server requires a restart and approval before it becomes active, tell me what to do. Once active, query the fang2hou/mochi registry for dialog.
+6. Check that everything works
+- Run npx shadcn@latest list fang2hou/mochi and confirm it lists mochi's components.
+- Confirm SKILL.md exists in the folder printed in step 4.
+- Run type checking and a production build, and make sure both pass.
+- If I need to restart or approve the MCP server before it works, tell me. If it is already active, test it by looking up dialog in fang2hou/mochi.
 
-Summarize which files you created or modified, what you left untouched, and any remaining steps for me. Always read the mochi skill before building UI with mochi.
+When you finish, list the files you created or changed, anything you skipped, and any steps left for me. Always read the mochi skill before building UI with mochi.
 ````
 
 </details>
@@ -254,7 +256,7 @@ npx shadcn@latest add fang2hou/mochi/theme-matcha
 
 `theme-technology`, `theme-strawberry`, `theme-matcha`, and `theme-sesame` are standalone CSS stylesheets. Import one after `tokens.css`; without one, the default ink-and-gold palette applies. `theme-ink` re-declares the default palette explicitly so you can scope it alongside other themes. Every theme also defines a scoping class (`ui-theme-matcha`) that can be placed on `<html>` or any container to mix multiple themes on one page.
 
-Each theme is derived in OKLCH from three inputs: primary color, highlight color, and surface warmth. Semantic colors (danger, warning, success, AI) automatically separate from the primary hue and from each other while preserving light and dark contrast ratios. Build a custom theme interactively on the [tokens page](https://mochi.fang2hou.com/#/tokens) and copy the generated CSS, or run `skill/scripts/theme.ts`.
+Each theme is derived in OKLCH from three inputs: primary color, highlight color, and background warmth. Semantic colors (danger, warning, success, AI) automatically separate from the primary hue and from each other while preserving light and dark contrast ratios. Build a custom theme interactively on the [tokens page](https://mochi.fang2hou.com/#/tokens) and copy the generated CSS, or run `skill/scripts/theme.ts`.
 
 ## Development
 

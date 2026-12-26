@@ -76,7 +76,7 @@ export interface ChatTexts {
 export const chatTexts = defineTexts<ChatTexts>({
   ja: {
     chats: "会話",
-    search: "会話を探す",
+    search: "会話を検索",
     nothing: "該当する会話はありません",
     create: "新しい会話",
     back: "コンポーネントに戻る",
@@ -84,20 +84,20 @@ export const chatTexts = defineTexts<ChatTexts>({
     questions: "質問へ移動",
     greeting: "今日は何から始めましょうか？",
     greetingNote:
-      "社内の資料、メール、予定表を確かめながらお手伝いします。送信や登録の前には、必ず確認します。",
+      "社内の資料、メール、予定表から必要な情報を探してお手伝いします。メールの送信や予定の登録は、実行する前に必ず確認します。",
     thinking: "考えています",
-    stopped: "回答を途中で停止しました",
+    stopped: "回答を停止しました",
     again: "再試行",
     waits: "確認待ち",
     works: "作業中",
     attach: "ファイルを添付",
     example: "デモ",
     exampleNote:
-      "UI の動作デモです。回答や音声認識はあらかじめ用意されたもので、録音や外部送信は行われません。",
+      "これは画面のデモです。回答と音声認識はあらかじめ用意されたもので、録音や送信はしません。",
     models: [
-      ["standard", "標準", "ふだんの仕事に向いています"],
-      ["fast", "高速", "短い質問にすぐ答えます"],
-      ["deep", "熟考", "込み入った課題に時間をかけます"],
+      ["standard", "標準", "幅広い業務にバランスよく対応します"],
+      ["fast", "高速", "簡単な質問にすばやく答えます"],
+      ["deep", "思考", "複雑な調査や比較を順序立てて考えます"],
     ],
     room: {
       conversation: "会話履歴",
@@ -105,16 +105,16 @@ export const chatTexts = defineTexts<ChatTexts>({
       instructions: "システム指示",
       low: "会話が長くなっています。新しい会話を始めると応答が速くなります。",
     },
-    returned: "選択したチェックポイントに戻りました",
+    returned: "チェックポイントまで戻しました",
     undo: "元に戻す",
     starters: [
-      ["minutes", "今週の会議で決まったことをまとめてください"],
-      ["trip", "来週の大阪出張の費用を見積もってください"],
-      ["mails", "返事がまだのお客さまを教えてください"],
+      ["minutes", "今週の会議で決まったことのまとめをお願いします"],
+      ["trip", "来週の大阪出張の費用を見積もってもらえますか？"],
+      ["mails", "まだ返信していないお客さまはいますか？"],
       ["rooms", "金曜日の午後に空いている会議室はありますか？"],
     ],
     scripts: {
-      今週の会議で決まったことをまとめてください: {
+      今週の会議で決まったことのまとめをお願いします: {
         steps: [
           {
             plan: "今週の議事録を探しています",
@@ -128,12 +128,12 @@ export const chatTexts = defineTexts<ChatTexts>({
             ms: 1900,
           },
           {
-            plan: "担当と期限を予定表で確かめています",
-            result: "担当と期限を予定表で確かめました",
+            plan: "担当と期限を予定表で確認しています",
+            result: "担当と期限を予定表で確認しました",
             ms: 1400,
           },
         ],
-        text: "今週の会議では、5つのことが決まりました。急ぐものから順に並べます。\n\n- **見積もりの出し直し**は佐藤さんの担当で、期限は12月28日です。保守の費用を分けて書きます。[1]\n- **展示会の会場**は中村さんが仮予約します。年内に電話が必要です。[2]\n- **問い合わせの窓口**は、1月から営業部にまとめます。[1]\n- **受付の当番**は、週ごとの交代に変わります。[3]\n- **次の企画会議**は、1月13日の10時に始まります。[2]\n\n見積もりと会場の2つは、年内の対応が必要です。残りの3つは、年が明けてから進めても間に合います。",
+        text: "今週の会議で決まったことは5件です。期限が近い順にまとめました。\n\n- **見積もりの出し直し**は佐藤さんの担当で、期限は12月28日です。保守の費用を分けて記載します。[1]\n- **展示会の会場**は、中村さんが年内に電話で仮予約します。[2]\n- **問い合わせの窓口**は、1月から営業部にまとめます。[1]\n- **受付の当番**は、1月から週ごとの交代に変わります。[3]\n- **次回の企画会議**は、1月13日の10時からです。[2]\n\n見積もりと会場の2件は、年内の対応が必要です。残りの3件は年明けからでも間に合います。",
         sources: [
           {
             title: "12月21日 営業会議 議事録",
@@ -154,12 +154,12 @@ export const chatTexts = defineTexts<ChatTexts>({
           },
         ],
         next: [
-          "佐藤さんと中村さんに期限を知らせてください",
-          "予定表に期限を入れてください",
+          "佐藤さんと中村さんへの連絡メールをお願いします",
+          "予定表に期限の登録をお願いします",
         ],
       },
-      佐藤さんと中村さんに期限を知らせてください: {
-        text: "お二人に知らせるメールを用意しました。佐藤さんには12月28日の見積もり、中村さんには年内の会場の電話について書いています。",
+      佐藤さんと中村さんへの連絡メールをお願いします: {
+        text: "お二人への連絡メールを下書きしました。佐藤さんには12月28日までの見積もりの出し直し、中村さんには年内の会場の仮予約をお願いする内容です。",
         approval: {
           request: "佐藤さんと中村さんにメールを送ってもよろしいですか？",
           facts: [
@@ -171,20 +171,20 @@ export const chatTexts = defineTexts<ChatTexts>({
           allowed: "メールを送信しました",
           refused: "メールは送信しませんでした",
           then: {
-            text: "お二人に送信しました。期限の前の日にも、もう一度お知らせします。",
+            text: "お二人に送信しました。それぞれの期限の前日にも、あらためてお知らせします。",
           },
           instead: {
-            text: "メールは下書きに残してあります。直したいところがあれば教えてください。",
+            text: "送信せず、下書きとして保存しました。修正したい点があれば教えてください。",
           },
         },
       },
-      予定表に期限を入れてください: {
-        text: "予定表に2件入れました。見積もりの出し直しは12月28日の17時、会場の電話は12月25日の12時です。どちらも、1時間前に知らせが届きます。",
+      予定表に期限の登録をお願いします: {
+        text: "予定表に2件登録しました。見積もりの出し直しは12月28日の17時、会場の仮予約は12月25日の12時です。どちらも1時間前に通知が届きます。",
       },
-      来週の大阪出張の費用を見積もってください: {
+      "来週の大阪出張の費用を見積もってもらえますか？": {
         steps: [
           {
-            plan: "予定表で日程を確かめています",
+            plan: "予定表で出張の日程を確認しています",
             result: "12月28日と29日の1泊2日です",
             ms: 1300,
           },
@@ -194,7 +194,7 @@ export const chatTexts = defineTexts<ChatTexts>({
             ms: 1700,
           },
           {
-            plan: "宿泊費の上限を規程で確かめています",
+            plan: "旅費規程で宿泊費の上限を調べています",
             result: "宿泊費の上限は1泊12,000円です",
             detail: "役職による違いはありません。",
             ms: 1300,
@@ -209,27 +209,27 @@ export const chatTexts = defineTexts<ChatTexts>({
           },
         ],
         next: [
-          "申請書の下書きを作ってください",
-          "日帰りにした場合の費用も教えてください",
+          "申請書の下書きをお願いします",
+          "日帰りにした場合はいくらになりますか？",
         ],
       },
-      申請書の下書きを作ってください: {
+      申請書の下書きをお願いします: {
         steps: [
           {
-            plan: "申請書に日程と費用を書き込んでいます",
-            result: "申請書に日程と費用を書き込みました",
+            plan: "申請書に日程と費用を記入しています",
+            result: "申請書に日程と費用を記入しました",
             ms: 2200,
           },
         ],
-        text: "下書きができました。出張の目的だけ空けてあるので、書き加えてから上司の方へ出してください。",
+        text: "申請書の下書きを作成しました。出張の目的欄だけ空けてあるので、記入してから上司に提出してください。",
         file: { name: "大阪出張_申請書.docx", bytes: 38_000 },
       },
-      日帰りにした場合の費用も教えてください: {
-        text: "日帰りなら**約31,000円**で、12,000円少なくなります。ただし、2日目の10時に訪問の予定が入っています。日帰りにする場合は、先方に日程の相談が必要です。",
+      "日帰りにした場合はいくらになりますか？": {
+        text: "日帰りなら**約31,000円**になり、宿泊費の12,000円分安くなります。ただ、2日目の10時に訪問予定が入っているため、日帰りにする場合は先方との日程調整が必要です。",
       },
-      返事がまだのお客さまを教えてください: {
+      "まだ返信していないお客さまはいますか？": {
         thoughts:
-          "まず、今週届いたメールと返信済みのメールを照らし合わせます。返事がまだのものは、内容を読んで急ぎかどうかを見分けます。納品日の相談が含まれていれば、答える前に倉庫の予定も確かめておきます。",
+          "まず今週の受信メールと送信済みメールを照らし合わせて、未返信のものを洗い出します。それぞれの内容から急ぎかどうかを判断し、納品日の相談があれば、回答を作る前に倉庫のスケジュールと在庫も確認しておきます。",
         steps: [
           {
             plan: "今週届いたメールを確認しています",
@@ -237,18 +237,18 @@ export const chatTexts = defineTexts<ChatTexts>({
             ms: 1700,
           },
           {
-            plan: "返信したものと照らし合わせています",
-            result: "返事がまだのメールが3通ありました",
+            plan: "送信済みメールと照らし合わせています",
+            result: "未返信のメールが3通見つかりました",
             ms: 1500,
           },
           {
-            plan: "倉庫の予定を確かめています",
+            plan: "倉庫の予定と在庫を確認しています",
             result: "1月15日に納品できます",
             detail: "ほかの納品と重ならず、必要な数も在庫にあります。",
             ms: 1200,
           },
         ],
-        text: "返事がまだのお客さまは3名です。\n\n- **石川様**は、納品日を1月15日に変更できるかを尋ねています。月曜日のメールです。\n- **岡田様**は、請求書の再発行を希望しています。火曜日のメールです。\n- **松本様**は、追加で20個の見積もりを待っています。昨日のメールです。\n\nいちばん急いでいるのは石川様です。1月15日に納品できるので、お受けする返信を用意しました。",
+        text: "未返信のお客さまが3名いらっしゃいます。\n\n- **石川様**（月曜受信）：納品日を1月15日に変更できるかというご相談です。\n- **岡田様**（火曜受信）：請求書の再発行をご希望です。\n- **松本様**（昨日受信）：追加20個分の見積もり依頼です。\n\n月曜から日が経っている石川様への返信を優先し、1月15日に納品できる旨のメールを下書きしました。",
         approval: {
           request: "石川様への返信を送ってもよろしいですか？",
           facts: [
@@ -263,25 +263,25 @@ export const chatTexts = defineTexts<ChatTexts>({
           then: {
             text: "石川様に返信しました。変更した納品日は、倉庫の予定表にも入れてあります。\n\n残りのお二人には、請求書と見積もりの準備が必要です。どちらから進めましょうか？",
             next: [
-              "岡田様の請求書を再発行してください",
-              "松本様の見積もりを作ってください",
+              "岡田様の請求書の再発行からお願いします",
+              "松本様の見積もりからお願いします",
             ],
           },
           instead: {
-            text: "返信は下書きに残してあります。文面を直したいところがあれば、このまま教えてください。",
+            text: "送信せず、下書きとして保存しました。文面を直したい場合は、このまま指示してください。",
           },
         },
       },
-      岡田様の請求書を再発行してください: {
-        text: "11月分の請求書を、同じ番号のまま再発行しました。発行日は今日の日付になっています。内容を確かめてからお送りください。",
+      岡田様の請求書の再発行からお願いします: {
+        text: "11月分の請求書を同じ番号のまま再発行しました。発行日は今日の日付にしてあります。内容をご確認のうえ、お送りください。",
         file: { name: "請求書_岡田様_11月分.pdf", bytes: 126_000 },
       },
-      松本様の見積もりを作ってください: {
+      松本様の見積もりからお願いします: {
         text: "前回と同じ単価で、20個の見積もりを作りました。合計は**196,000円**で、有効期限は30日後にしています。",
         file: { name: "見積書_松本様_20個.pdf", bytes: 118_000 },
       },
       "金曜日の午後に空いている会議室はありますか？": {
-        text: "金曜日の午後は、2つの会議室が空いています。\n\n- **2階の会議室**は14時から16時まで空いていて、8名まで入れます。\n- **4階の会議室**は15時から18時まで空いていて、20名まで入れます。\n\n予約に必要なことを2つだけ教えてください。どれも合わなければ、下の入力欄にご希望をそのまま書いてください。",
+        text: "金曜日の午後は、2部屋空いています。\n\n- **2階の会議室**：14時〜16時（8名まで）\n- **4階の会議室**：15時〜18時（20名まで）\n\nこのまま予約する場合は、部屋と時間を選んでください。別の時間帯をご希望なら、下の入力欄からそのままお伝えください。",
         inquiry: {
           questions: [
             {
@@ -311,21 +311,21 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
     },
     withFiles: {
-      text: "これは UI デモのため、添付ファイルは読み込んでいません。ファイルも入力内容も、どこにも送信されません。",
+      text: "画面のデモなので、添付したファイルの中身は読み取られません。ファイルや入力した文章が外に送られることもありません。",
       next: [
-        "来週の大阪出張の費用を見積もってください",
+        "来週の大阪出張の費用を見積もってもらえますか？",
         "金曜日の午後に空いている会議室はありますか？",
       ],
     },
     unknown: {
-      text: "これは UI デモのため、あらかじめ用意した質問にのみ回答します。入力内容はどこにも送信されません。\n\n下のプロンプト候補を選ぶと、エージェントが調査して回答するまでの流れを確認できます。",
+      text: "このデモでは、あらかじめ用意した質問にだけお答えしています（入力した内容はどこにも送信されません）。\n\n下に並んでいる質問を選ぶと、資料を調べて回答するまでの動きを試せます。",
       next: [
-        "来週の大阪出張の費用を見積もってください",
+        "来週の大阪出張の費用を見積もってもらえますか？",
         "金曜日の午後に空いている会議室はありますか？",
       ],
     },
     heeded: {
-      text: "ご希望の内容を回答として受け取りました。\n\nこれは UI デモのため、この先の応答は用意されていません。実際のエージェントでは、入力内容に応じて以降の処理を切り替えます。",
+      text: "入力した内容を受け取りました。\n\n用意されたデモの会話はここまでですが、実際の製品ではこの回答をもとに予約や次の作業へ進みます。",
     },
     saved: [
       {
@@ -334,7 +334,8 @@ export const chatTexts = defineTexts<ChatTexts>({
         when: "today",
         turns: [
           {
-            question: "年末年始の休業を、取引先に知らせる準備をしてください。",
+            question:
+              "取引先へ年末年始の休業案内を送りたいので、準備をお願いします。",
             files: [{ name: "取引先一覧_12月.xlsx", bytes: 84_000 }],
             answer: {
               steps: [
@@ -345,14 +346,14 @@ export const chatTexts = defineTexts<ChatTexts>({
                 },
                 {
                   plan: "",
-                  result: "担当者が変わった3社の宛先を直しました",
+                  result: "担当変更があった3社の宛先を更新しました",
                   detail:
                     "引き継ぎの記録にある新しい担当者のアドレスを使いました。",
                   ms: 9000,
                 },
                 { plan: "", result: "お知らせの文面を用意しました", ms: 7000 },
               ],
-              text: "一覧にある取引先は42社でした。休業は**12月29日から1月4日まで**とし、急ぎの場合の連絡先を添えています。\n\n今年になって担当者が変わった3社は、新しい方を宛先にしました。[1]",
+              text: "一覧から42社分の宛先を読み込みました。休業期間を**12月29日から1月4日まで**とし、緊急時の連絡先も添えた文面にしています。\n\n今年に入って担当者が変わった3社は、引き継ぎ記録をもとに新しいご担当者宛てに更新しました。[1]",
               sources: [
                 {
                   title: "取引先の引き継ぎ記録",
@@ -389,7 +390,7 @@ export const chatTexts = defineTexts<ChatTexts>({
         turns: [
           {
             question:
-              "保守の見積もりが3つ届きました。どれがよいか比べてください。",
+              "保守の見積もりが3つ届きました。どれがいいか比較をお願いします。",
             files: [
               { name: "保守見積_01.pdf", bytes: 212_000 },
               { name: "保守見積_02.pdf", bytes: 187_000 },
@@ -434,9 +435,9 @@ export const chatTexts = defineTexts<ChatTexts>({
         turns: [
           {
             question:
-              "1月に2名入社します。初日までに準備するものを教えてください。",
+              "1月に2名入社します。初日までに何を準備すればいいですか？",
             answer: {
-              text: "初日は1月5日です。準備は次の順に進めると間に合います。[1]\n\n- **年内**に、パソコン2台と入館証を申請します。\n- **1月4日まで**に、席と電話を用意します。\n- **初日の朝**に、書類の説明と社内の案内をします。\n\nパソコンの申請は、届くまでに5営業日かかります。今日のうちに出してください。",
+              text: "初日は1月5日です。準備は次の順に進めると間に合います。[1]\n\n- **年内**に、パソコン2台と入館証を申請します。\n- **1月4日まで**に、席と電話を用意します。\n- **初日の朝**に、書類の説明と社内の案内をします。\n\nパソコンは手配に5営業日かかるため、今日中に申請してください。",
               sources: [
                 {
                   title: "入社の受け入れ手順",
@@ -477,7 +478,7 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
     ],
     daily: {
-      title: "毎朝の受注の確認",
+      title: "毎朝の受注確認",
       questions: [
         "昨日の受注はどうでしたか？",
         "昨日の受注状況を教えてください。",
@@ -490,7 +491,7 @@ export const chatTexts = defineTexts<ChatTexts>({
         "在庫が足りない商品が1点あります。倉庫に入荷日を確認しているので、分かりしだいお知らせします。",
         "数量の変更を希望されたお客さまが2名いらっしゃいます。\n\n- **1件目**は、30個から50個への変更です。在庫は足りています。\n- **2件目**は、10個から8個への変更です。まだ出荷していません。\n\n午前中に担当者から連絡すれば、どちらも今日の出荷に間に合います。",
         "午後にまとまった注文が入ったため、梱包が今日の午前までかかります。配送の時間は変わりません。",
-        "初めてのお客さまからの注文が3件ありました。担当者を決めて、お礼のメールを送ると丁寧です。",
+        "初めてのお客さまからの注文が3件ありました。担当者を決めて、お礼のメールをお送りしてはいかがでしょうか。",
       ],
     },
   },
@@ -501,10 +502,10 @@ export const chatTexts = defineTexts<ChatTexts>({
     create: "新对话",
     back: "返回组件",
     groups: { today: "今天", yesterday: "昨天", earlier: "上周" },
-    questions: "跳转到提问",
+    questions: "提问目录",
     greeting: "今天想先处理什么？",
     greetingNote:
-      "我会查阅公司内部的资料、邮件和日程来协助你。发送或提交前，一定会先请你确认。",
+      "我可以帮你查公司的资料、邮件和日程，需要发送或提交前都会先找你确认。",
     thinking: "正在思考",
     stopped: "已停止生成",
     again: "重新生成",
@@ -513,28 +514,28 @@ export const chatTexts = defineTexts<ChatTexts>({
     attach: "添加文件",
     example: "演示",
     exampleNote:
-      "当前为界面演示，回复与语音识别均为预设内容，不会录音或对外发送数据。",
+      "这是界面演示，回复和语音识别都是预先写好的，不会录音，也不会发送任何数据。",
     models: [
       ["standard", "标准", "适合日常工作"],
-      ["fast", "快速", "简短问题即时响应"],
-      ["deep", "深度思考", "复杂问题推理更充分"],
+      ["fast", "快速", "回答更快，适合简单问题"],
+      ["deep", "推理", "思考更细致，适合复杂问题"],
     ],
     room: {
       conversation: "历史对话",
       files: "附件",
       instructions: "系统指令",
-      low: "当前对话较长，开启新对话可获得更快响应。",
+      low: "对话比较长了，换个新对话回复会更快。",
     },
-    returned: "已回退到所选检查点",
+    returned: "已退回到这一步",
     undo: "撤销",
     starters: [
-      ["minutes", "请整理本周会议的决定事项"],
-      ["trip", "请估算下周去上海出差的费用"],
+      ["minutes", "整理一下本周会议定下来的事"],
+      ["trip", "帮我算算下周去上海出差的费用"],
       ["mails", "哪些客户的邮件还没有回复？"],
       ["rooms", "周五下午有空的会议室吗？"],
     ],
     scripts: {
-      请整理本周会议的决定事项: {
+      整理一下本周会议定下来的事: {
         steps: [
           {
             plan: "正在查找本周的会议纪要",
@@ -543,17 +544,17 @@ export const chatTexts = defineTexts<ChatTexts>({
             ms: 1500,
           },
           {
-            plan: "正在整理决定事项",
-            result: "整理出五项决定",
+            plan: "正在整理会上定下的事",
+            result: "整理出会上定下的五件事",
             ms: 1900,
           },
           {
-            plan: "正在对照日程确认负责人和期限",
-            result: "已对照日程确认负责人和期限",
+            plan: "正在对照日程确认负责人和截止时间",
+            result: "已对照日程确认负责人和截止时间",
             ms: 1400,
           },
         ],
-        text: "本周的会议一共定了五件事，按紧急程度排列如下。\n\n- **重新提交报价**由王建国负责，12 月 28 日前完成，维护费用要单独列出。[1]\n- **展会的场地**由李思敏预订，需要在年内打电话确认。[2]\n- **客户咨询**从 1 月起统一由销售部受理。[1]\n- **前台值班**改为每周轮换。[3]\n- **下次策划会**定在 1 月 13 日上午十点。[2]\n\n报价和场地必须在年内处理，其余三件过完年再推进也来得及。",
+        text: "本周的会议一共定了五件事，按紧急程度排列如下。\n\n- **重新提交报价**由王建国负责，12 月 28 日前完成，维护费用要单独列出。[1]\n- **展会的场地**由李思敏预订，需要在年内打电话确认。[2]\n- **客户咨询**从 1 月起统一由销售部受理。[1]\n- **前台值班**改为每周轮换。[3]\n- **下次策划会**定在 1 月 13 日上午十点。[2]\n\n报价和场地必须在年内处理，其余三件元旦后再推进也来得及。",
         sources: [
           {
             title: "12 月 21 日销售会会议纪要",
@@ -573,30 +574,30 @@ export const chatTexts = defineTexts<ChatTexts>({
             excerpt: "从 1 月起，前台值班每周轮换一次。",
           },
         ],
-        next: ["请通知王建国和李思敏", "请把期限加到日程里"],
+        next: ["通知一下王建国和李思敏", "把截止时间加到日程里"],
       },
-      请通知王建国和李思敏: {
-        text: "给两位的邮件已经写好。给王建国的写明了 12 月 28 日的报价，给李思敏的写明了年内要打的场地电话。",
+      通知一下王建国和李思敏: {
+        text: "给他们两人的邮件都拟好了：提醒王建国 12 月 28 日前提交报价，提醒李思敏年内打电话订场地。",
         approval: {
           request: "可以给王建国和李思敏发送邮件吗？",
           facts: [
             ["收件人", "王建国、李思敏"],
-            ["主题", "本周会议确定的期限"],
+            ["主题", "本周会议待办与截止时间"],
           ],
           allow: "发送",
           refuse: "暂不发送",
           allowed: "邮件已发送",
-          refused: "邮件没有发送",
-          then: { text: "已经发给两位。到期前一天，我会再提醒一次。" },
+          refused: "邮件未发送",
+          then: { text: "已经发给他们两人了，截止前一天我会再提醒一次。" },
           instead: {
             text: "邮件留在草稿里。有想修改的地方，直接告诉我就好。",
           },
         },
       },
-      请把期限加到日程里: {
+      把截止时间加到日程里: {
         text: "已添加两条日程：12 月 28 日下午五点提交报价，12 月 25 日中午十二点打电话预订场地。两条都会提前一小时提醒。",
       },
-      请估算下周去上海出差的费用: {
+      帮我算算下周去上海出差的费用: {
         steps: [
           {
             plan: "正在查看出差日程",
@@ -610,12 +611,12 @@ export const chatTexts = defineTexts<ChatTexts>({
           },
           {
             plan: "正在核对住宿标准",
-            result: "住宿标准为每晚 500 元",
+            result: "住宿每晚最多报销 500 元",
             detail: "所有职级的标准相同。",
             ms: 1300,
           },
         ],
-        text: "两天一晚，预计一共 **约 1,820 元**。\n\n- 高铁往返约 1,120 元。\n- 住宿标准是每晚 500 元。[1]\n- 市内交通两天约 200 元。\n\n年底车票紧张，最好今天就订好。",
+        text: "两天一晚，预计一共 **约 1,820 元**。\n\n- 高铁往返约 1,120 元。\n- 住宿每晚最多报销 500 元。[1]\n- 市内交通两天约 200 元。\n\n年底车票紧张，最好今天就订好。",
         sources: [
           {
             title: "差旅费管理办法",
@@ -623,9 +624,9 @@ export const chatTexts = defineTexts<ChatTexts>({
             excerpt: "住宿费按实际金额报销，每晚不超过 500 元。",
           },
         ],
-        next: ["请起草出差申请", "如果当天往返，要多少钱？"],
+        next: ["起草一份出差申请", "如果当天往返，要多少钱？"],
       },
-      请起草出差申请: {
+      起草一份出差申请: {
         steps: [
           {
             plan: "正在填写日期和费用",
@@ -671,21 +672,21 @@ export const chatTexts = defineTexts<ChatTexts>({
           allow: "发送",
           refuse: "暂不发送",
           allowed: "回复已发送",
-          refused: "回复没有发送",
+          refused: "回复未发送",
           then: {
             text: "已回复陈宇，新的送货日期也写进了仓库的日程。\n\n另外两位分别需要发票和报价，先处理哪一个？",
-            next: ["请给赵一帆重新开发票", "请给周可欣做报价"],
+            next: ["给赵一帆重新开发票", "给周可欣做份报价"],
           },
           instead: {
             text: "回复留在草稿里。想改哪一句，直接告诉我就好。",
           },
         },
       },
-      请给赵一帆重新开发票: {
+      给赵一帆重新开发票: {
         text: "11 月的发票已按原来的编号重新开具，日期是今天。发送之前请再核对一遍内容。",
         file: { name: "发票_赵一帆_11月.pdf", bytes: 126_000 },
       },
-      请给周可欣做报价: {
+      给周可欣做份报价: {
         text: "按上次的单价做好了 20 件的报价，总价 **9,600 元**，有效期 30 天。",
         file: { name: "报价单_周可欣_20件.pdf", bytes: 118_000 },
       },
@@ -720,15 +721,15 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
     },
     withFiles: {
-      text: "当前为界面演示，不会读取所选文件，文件与输入内容也不会发送到任何服务器。",
-      next: ["请估算下周去上海出差的费用", "周五下午有空的会议室吗？"],
+      text: "这是界面演示，不会读取你选的文件，文件和输入内容也不会发到服务器。",
+      next: ["帮我算算下周去上海出差的费用", "周五下午有空的会议室吗？"],
     },
     unknown: {
-      text: "当前为界面演示，仅支持回答预设问题，输入内容不会发送到任何服务器。\n\n选择下方问题，可查看智能体从检索到作答的完整流程。",
-      next: ["请估算下周去上海出差的费用", "周五下午有空的会议室吗？"],
+      text: "这是界面演示，只能回答预设好的问题，你输入的内容不会发到服务器。\n\n可以点选下面的问题，体验智能体查资料和回复的完整过程。",
+      next: ["帮我算算下周去上海出差的费用", "周五下午有空的会议室吗？"],
     },
     heeded: {
-      text: "已将你输入的内容作为回答记录。\n\n当前为界面演示，后续回复未做预设；真实环境中，智能体会据此调整后续方案。",
+      text: "已记下你的要求。\n\n不过这是界面演示，自由输入没有预设后续回复；在实际使用中，智能体会按你的要求接着处理。",
     },
     saved: [
       {
@@ -737,7 +738,7 @@ export const chatTexts = defineTexts<ChatTexts>({
         when: "today",
         turns: [
           {
-            question: "请准备一下，把元旦放假的安排通知给客户。",
+            question: "帮我准备一下给客户的元旦放假通知。",
             files: [{ name: "客户名单_12月.xlsx", bytes: 84_000 }],
             answer: {
               steps: [
@@ -790,7 +791,7 @@ export const chatTexts = defineTexts<ChatTexts>({
         when: "yesterday",
         turns: [
           {
-            question: "收到了三份维护报价，请比较一下哪份更合适。",
+            question: "收到了三份维护报价，帮我对比一下哪份更合适。",
             files: [
               { name: "维护报价_01.pdf", bytes: 212_000 },
               { name: "维护报价_02.pdf", bytes: 187_000 },
@@ -819,7 +820,7 @@ export const chatTexts = defineTexts<ChatTexts>({
           {
             question: "如果夜间报修只有去年的一半呢？",
             answer: {
-              text: "如果是两次，第一份一年合计约 5.4 万元，和第二份持平。价格虽然一样，但第二份不会随次数增加，做预算更省心。",
+              text: "减半就是两次，那样第一份算下来也是 5.4 万元左右，跟第二份一样。既然花一样的钱，还是选第二份更省心，多修几次也不加价，做预算更稳妥。",
             },
           },
         ],
@@ -846,19 +847,19 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
       {
         id: "hotel",
-        title: "住宿标准",
+        title: "出差住宿报销标准",
         when: "earlier",
         turns: [
           {
             question: "出差住宿有金额上限吗？",
             before: {
-              question: "请说一下出差的费用标准。",
+              question: "公司的出差报销标准是什么？",
               answer: {
                 text: "交通费和住宿费按实际金额报销，另有每天 100 元的补贴。想进一步了解哪一项，可以告诉我。",
               },
             },
             answer: {
-              text: "每晚最多报销 **500 元**。如果会超出，请在出发前请上级批准。[1]",
+              text: "每晚最多报销 **500 元**。如果会超标，出发前需要先找上级审批。[1]",
               sources: [
                 {
                   title: "差旅费管理办法",
@@ -875,7 +876,7 @@ export const chatTexts = defineTexts<ChatTexts>({
       title: "每天早上的订单情况",
       questions: [
         "昨天的订单怎么样？",
-        "请说一下昨天的订单情况。",
+        "看看昨天的订单情况",
         "昨天有多少订单，有需要留意的吗？",
       ],
       report: (orders, more) =>
@@ -885,7 +886,7 @@ export const chatTexts = defineTexts<ChatTexts>({
         "有一件商品库存不足，正在向仓库确认到货日期，有消息会马上告诉你。",
         "有两位客户希望修改数量。\n\n- **第一笔**从 30 件改为 50 件，库存足够。\n- **第二笔**从 10 件改为 8 件，还没有发货。\n\n上午联系客户的话，两笔都赶得上今天发货。",
         "下午来了一批大订单，打包要到今天上午才能完成，送货时间不受影响。",
-        "有三笔订单来自新客户。安排好负责人后，发一封感谢邮件会更周到。",
+        "有三笔是新客户的单子，定好谁负责跟进之后，可以发封感谢邮件联系一下。",
       ],
     },
   },
@@ -903,12 +904,12 @@ export const chatTexts = defineTexts<ChatTexts>({
     thinking: "Thinking",
     stopped: "Stopped generating",
     again: "Try again",
-    waits: "Needs input",
+    waits: "Waiting for you",
     works: "Working",
     attach: "Attach file",
     example: "Demo",
     exampleNote:
-      "Interactive demo with prewritten replies and speech. Nothing is recorded or sent.",
+      "Demo with scripted replies and voice input. Nothing is recorded or sent.",
     models: [
       ["standard", "Standard", "For everyday tasks"],
       ["fast", "Fast", "Quick answers to short questions"],
@@ -939,17 +940,17 @@ export const chatTexts = defineTexts<ChatTexts>({
             ms: 1500,
           },
           {
-            plan: "Extracting key decisions",
-            result: "Extracted 5 decisions",
+            plan: "Pulling out the decisions",
+            result: "Found 5 decisions",
             ms: 1900,
           },
           {
-            plan: "Verifying owners and due dates in calendar",
-            result: "Verified owners and due dates",
+            plan: "Checking owners and due dates on the calendar",
+            result: "Confirmed owners and due dates",
             ms: 1400,
           },
         ],
-        text: "Five decisions came out of this week’s meetings, ordered by urgency.\n\n- **Revised quote**: Emma owns this, due Dec 28, with maintenance broken out as a separate line item.[1]\n- **Trade show venue**: James will call to place a hold before the holidays.[2]\n- **Customer inquiries**: Routing moves entirely to Sales starting in January.[1]\n- **Front-desk coverage**: Switches to a weekly rotation.[3]\n- **Next planning meeting**: Scheduled for Jan 13 at 10:00 AM.[2]\n\nThe quote and venue hold need to happen before year-end; the other three can wait until January.",
+        text: "Five decisions came out of this week’s meetings, most urgent first:\n\n- **Revised quote**: Emma is sending this by Dec 28, with maintenance listed as a separate line item.[1]\n- **Trade show venue**: James will call to hold the space before the holidays.[2]\n- **Customer inquiries**: Sales will handle all incoming questions starting in January.[1]\n- **Front-desk coverage**: Moves to a weekly rotation in January.[3]\n- **Next planning meeting**: Set for Jan 13 at 10:00 AM.[2]\n\nOnly the quote and the venue call need to wrap up before year-end. The rest start in January.",
         sources: [
           {
             title: "Sales meeting, Dec 21",
@@ -1031,11 +1032,11 @@ export const chatTexts = defineTexts<ChatTexts>({
         steps: [
           {
             plan: "Filling in travel dates and estimated costs",
-            result: "Populated dates and cost breakdown",
+            result: "Filled in dates and estimated costs",
             ms: 2200,
           },
         ],
-        text: "The draft is ready. I left the business purpose blank—fill that in before submitting it to your manager.",
+        text: "The draft is ready. I left the business purpose blank, so please fill that in before sending it to your manager.",
         file: { name: "Travel request Boston.docx", bytes: 38_000 },
       },
       "What would a same-day trip cost?": {
@@ -1046,13 +1047,13 @@ export const chatTexts = defineTexts<ChatTexts>({
           "I’ll cross-check this week’s incoming emails against sent replies, then rank the unanswered threads by urgency. If anyone asked about a delivery date, I’ll check the warehouse schedule before proposing a response.",
         steps: [
           {
-            plan: "Scanning this week’s inbox",
+            plan: "Checking this week’s emails",
             result: "Checked 46 incoming emails",
             ms: 1700,
           },
           {
-            plan: "Matching against sent replies",
-            result: "Found 3 unanswered threads",
+            plan: "Checking for sent replies",
+            result: "Found 3 unanswered emails",
             ms: 1500,
           },
           {
@@ -1096,7 +1097,7 @@ export const chatTexts = defineTexts<ChatTexts>({
         file: { name: "Quote Ines Duarte 20 units.pdf", bytes: 118_000 },
       },
       "Is there a meeting room free on Friday afternoon?": {
-        text: "Two rooms are open on Friday afternoon.\n\n- **2nd floor room**: free 2:00–4:00 PM, seats 8.\n- **4th floor room**: free 3:00–6:00 PM, seats 20.\n\nPick a room and duration below to book, or type a different request in the composer.",
+        text: "Two rooms are open on Friday afternoon.\n\n- **2nd floor room**: free 2:00–4:00 PM, seats 8.\n- **4th floor room**: free 3:00–6:00 PM, seats 20.\n\nPick a room and length below to book it, or reply if you need a different time.",
         inquiry: {
           questions: [
             {
@@ -1134,21 +1135,21 @@ export const chatTexts = defineTexts<ChatTexts>({
       },
     },
     withFiles: {
-      text: "This is an interactive demo, so attached files aren’t read or uploaded anywhere.",
+      text: "Files aren’t read or uploaded in this demo.",
       next: [
         "Estimate the cost of next week’s trip to Boston",
         "Is there a meeting room free on Friday afternoon?",
       ],
     },
     unknown: {
-      text: "This is an interactive demo with prewritten responses. Nothing you typed was sent anywhere.\n\nTry one of the prompts below to see a full agent workflow.",
+      text: "This demo only covers the sample questions, so I don’t have a reply for that.\n\nTry one of the prompts below.",
       next: [
         "Estimate the cost of next week’s trip to Boston",
         "Is there a meeting room free on Friday afternoon?",
       ],
     },
     heeded: {
-      text: "Got it—I’ve recorded your message as the response.\n\nThis demo doesn’t have scripted follow-ups past this point, though a live agent would adapt its plan from here.",
+      text: "Got it, thanks.\n\nThat’s as far as this scripted thread goes. In real use, the assistant would take your reply and continue from here.",
     },
     saved: [
       {
@@ -1164,7 +1165,7 @@ export const chatTexts = defineTexts<ChatTexts>({
               steps: [
                 {
                   plan: "",
-                  result: "Extracted 42 customer contacts from spreadsheet",
+                  result: "Read 42 customer contacts from the spreadsheet",
                   ms: 6000,
                 },
                 {
@@ -1222,10 +1223,10 @@ export const chatTexts = defineTexts<ChatTexts>({
             ],
             answer: {
               steps: [
-                { plan: "", result: "Parsed all 3 quote PDFs", ms: 8000 },
+                { plan: "", result: "Read all 3 quote PDFs", ms: 8000 },
                 {
                   plan: "",
-                  result: "Normalized coverage hours and exclusions",
+                  result: "Compared coverage hours and exclusions",
                   detail: "Quote 3 bills replacement parts separately.",
                   ms: 11_000,
                 },
@@ -1252,7 +1253,7 @@ export const chatTexts = defineTexts<ChatTexts>({
           {
             question: "What if after-hours calls drop by half?",
             answer: {
-              text: "At two calls per year, Quote 1 comes out to roughly $5,400—even with Quote 2. Quote 2 is still more predictable for budgeting since flat-rate coverage caps your downside.",
+              text: "At two calls a year, Quote 1 comes to roughly $5,400, the same as Quote 2. Quote 2 is still easier to budget for, since the flat rate protects you if you end up needing more calls.",
             },
           },
         ],
@@ -1318,10 +1319,10 @@ export const chatTexts = defineTexts<ChatTexts>({
         `We received **${orders} orders**, ${more === 0 ? "matching the previous business day" : more > 0 ? `up ${more} from the previous business day` : `down ${-more} from the previous business day`}.`,
       remarks: [
         "All shipments are on schedule with no rush requests.",
-        "One SKU is running low. I’m checking restock ETA with the warehouse and will update you shortly.",
+        "One item is running low. I’m checking with the warehouse on when the next shipment arrives and will let you know shortly.",
         "Two customers requested quantity changes:\n\n- **Order 1**: increased from 30 to 50 units (stock available).\n- **Order 2**: reduced from 10 to 8 units (not yet shipped).\n\nIf an account rep confirms this morning, both can still ship today.",
-        "A large batch of orders arrived late afternoon, so packing wraps up late this morning. Delivery windows are unaffected.",
-        "Three orders came from first-time accounts. Once reps are assigned, a quick welcome note is worth sending.",
+        "A big batch of orders came in late yesterday afternoon, so packing won’t finish until closer to noon. Deliveries will still arrive on time.",
+        "Three orders came from first-time customers. Once reps are assigned, they may want to send a quick welcome note.",
       ],
     },
   },

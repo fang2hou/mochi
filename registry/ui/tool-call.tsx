@@ -64,7 +64,7 @@ export function ToolCallDetail({
         input: "입력",
         output: "결과",
         error: "오류",
-        waiting: "결과를 기다리고 있습니다",
+        waiting: "결과를 기다리는 중",
       },
       en: {
         input: "Input",
