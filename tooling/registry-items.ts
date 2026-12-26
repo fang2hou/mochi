@@ -1,6 +1,6 @@
 import { brand } from "./brand";
 import { partNotes } from "./parts";
-import { type PlexFont, plexFonts } from "./plex-fonts";
+import { type PlexFont, plexFonts, plexWeights } from "./plex-fonts";
 import { importsOf, resolveSibling } from "./registry-contracts";
 import { presetNames, presets } from "./theme-presets";
 
@@ -40,7 +40,6 @@ export interface RegistryInput {
   readonly files: ReadonlyMap<string, string>;
   readonly demos: ReadonlyMap<string, DemoMeta>;
   readonly versions: Readonly<Record<string, string>>;
-  readonly fontFiles: readonly string[];
 }
 
 const providedByTheProject = new Set(["react", "react-dom"]);
@@ -51,12 +50,22 @@ const sheetItems: Readonly<
   "fonts.css": {
     title: "Fonts",
     description:
-      "M PLUS 1p in three weights with its license in public/fonts, plus the stylesheet declaring it for Japanese and English.",
+      "Outfit in three weights with its license, plus the stylesheet declaring it for Latin letters and digits in every language.",
+  },
+  "fonts-ja.css": {
+    title: "Fonts for Japanese",
+    description:
+      "M PLUS 1 in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
   },
   "fonts-zh.css": {
     title: "Fonts for Chinese",
     description:
       "IBM Plex Sans SC in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
+  },
+  "fonts-zh-hant.css": {
+    title: "Fonts for Traditional Chinese",
+    description:
+      "IBM Plex Sans TC in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
   },
   "fonts-ko.css": {
     title: "Fonts for Korean",
@@ -85,19 +94,24 @@ const sheetItems: Readonly<
 const themeSheets = ["tokens.css", "base.css"];
 
 const fontFolder = "preview/public/fonts";
-const isBinary = (file: string) => file.endsWith(".woff2");
+const latinSheet = "fonts.css";
+const isFontSheet = (sheet: string) => /^fonts(-|\.)/.test(sheet);
+// The folders of the files that `make-fonts.py` makes.
+const madeFonts: Readonly<Record<string, readonly string[]>> = {
+  [latinSheet]: ["outfit"],
+  "fonts-ja.css": ["m-plus-1", "m-plus-1p"],
+};
 
 // The shadcn CLI reads registry files as text, so the font files themselves are fetched with curl.
-const fontDocs = (files: readonly string[]) =>
-  [
-    "The font files are binary and do not come with this item. Fetch them into public/fonts:",
-    ...files
-      .filter(isBinary)
-      .map(
-        (file) =>
-          `curl -fsSL --create-dirs -o public/fonts/${file} https://raw.githubusercontent.com/${repository}/main/${fontFolder}/${file}`,
-      ),
+function madeDocs(folders: readonly string[]) {
+  const top = `${repository.split("/")[1]}-main`;
+  const depth = `${top}/${fontFolder}`.split("/").length;
+  return [
+    "The font files are binary and do not come with this item. Unpack them from the repository into public/fonts:",
+    "mkdir -p public/fonts",
+    `curl -fsSL https://codeload.github.com/${repository}/tar.gz/main | tar -xz -C public/fonts --strip-components=${depth} ${folders.map((folder) => `${top}/${fontFolder}/${folder}`).join(" ")}`,
   ].join("\n");
+}
 
 // Unpacked rather than installed: the package reports from build servers when its install script runs.
 function plexDocs(font: PlexFont, versions: RegistryInput["versions"]) {
@@ -107,7 +121,9 @@ function plexDocs(font: PlexFont, versions: RegistryInput["versions"]) {
     `The font files are binary and do not come with this item. Unpack them from the official package into ${folder}:`,
     `mkdir -p ${folder}`,
     `curl -fsSL https://registry.npmjs.org/${font.package}/-/${file} | tar -xz -C ${folder} --strip-components=5 package/fonts/split/woff2/hinted`,
-    `find ${folder} -type f ! -name "*-Regular-*" ! -name "*-Medium-*" ! -name "*-Bold-*" ! -name OFL.txt -delete`,
+    `find ${folder} -type f ${Object.keys(plexWeights)
+      .map((style) => `! -name "*-${style}-*"`)
+      .join(" ")} ! -name OFL.txt -delete`,
   ].join("\n");
 }
 
@@ -211,6 +227,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
       const known = sheetItems[sheet];
       const demo = input.demos.get(name);
       const plex = plexFonts.find((font) => font.sheet === sheet);
+      const made = madeFonts[sheet];
       return {
         name,
         type: "registry:ui",
@@ -219,33 +236,26 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
           ? purposeOf(name)
           : { description: known.description }),
         ...(demo === undefined ? {} : { categories: [demo.group] }),
-        ...(sheet === "fonts.css"
-          ? { docs: fontDocs(input.fontFiles) }
+        ...(isFontSheet(sheet) && sheet !== latinSheet
+          ? { registryDependencies: [address(itemNameOf(latinSheet))] }
+          : isFontSheet(sheet)
+            ? {}
+            : { registryDependencies: [address("theme")] }),
+        ...(made !== undefined
+          ? { docs: madeDocs(made) }
           : plex !== undefined
             ? { docs: plexDocs(plex, input.versions) }
-            : { registryDependencies: [address("theme")] }),
-        files:
-          sheet === "fonts.css"
-            ? [
-                uiFile(sheet),
-                ...input.fontFiles
-                  .filter((file) => !isBinary(file))
-                  .map((file): RegistryFile => ({
-                    path: `${fontFolder}/${file}`,
-                    type: "registry:file",
-                    target: `~/public/fonts/${file}`,
-                  })),
-              ]
-            : plex !== undefined
-              ? [
-                  uiFile(sheet),
-                  {
-                    path: `${fontFolder}/${plex.folder}/OFL.txt`,
-                    type: "registry:file",
-                    target: `~/public/fonts/${plex.folder}/OFL.txt`,
-                  },
-                ]
-              : [uiFile(sheet)],
+            : {}),
+        files: [
+          uiFile(sheet),
+          ...(made ?? (plex === undefined ? [] : [plex.folder])).map(
+            (folder): RegistryFile => ({
+              path: `${fontFolder}/${folder}/OFL.txt`,
+              type: "registry:file",
+              target: `~/public/fonts/${folder}/OFL.txt`,
+            }),
+          ),
+        ],
       };
     });
 

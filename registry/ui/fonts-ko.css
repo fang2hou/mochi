@@ -4,11 +4,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-00.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-00.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2023, U+2044, U+2047-2049, U+2070, U+2075-2079, U+2080, U+2085-2089,
@@ -21,11 +21,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-01.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-01.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+FF03-FF05, U+FF07, U+FF0A-FF0B, U+FF0D-FF19, U+FF1B, U+FF1D, U+FF20-FF5B,
@@ -36,11 +36,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-02.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-02.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D723-D728, U+D72A-D733, U+D735-D748, U+D74A-D74F, U+D752-D753,
@@ -53,11 +53,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-03.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-03.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D105-D12F, U+D132-D133, U+D135-D137, U+D139-D13F, U+D141-D142, U+D144,
@@ -69,11 +69,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-04.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-04.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D04B-D04F, U+D051-D057, U+D059-D06B, U+D06D-D06F, U+D071-D073,
@@ -86,11 +86,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-05.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-05.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CFA2-CFC3, U+CFC5-CFDF, U+CFE2-CFE3, U+CFE5-CFE7, U+CFE9-CFF4,
@@ -102,11 +102,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-06.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-06.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CEF0-CEF3, U+CEF6, U+CEF9-CEFF, U+CF01-CF03, U+CF05-CF07, U+CF09-CF0F,
@@ -119,11 +119,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-07.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-07.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CE3C-CE57, U+CE5A-CE5B, U+CE5D-CE5F, U+CE61-CE67, U+CE6A, U+CE6C,
@@ -136,11 +136,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-08.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-08.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CD92-CD93, U+CD96-CD97, U+CD99-CD9B, U+CD9D-CDA3, U+CDA6-CDA8,
@@ -152,11 +152,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-09.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-09.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CCEF-CD07, U+CD0A-CD0B, U+CD0D-CD1A, U+CD1C, U+CD1E-CD2B, U+CD2D-CD5B,
@@ -167,11 +167,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-10.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-10.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CC3F-CC43, U+CC46-CC47, U+CC49-CC4B, U+CC4D-CC53, U+CC55-CC58,
@@ -184,11 +184,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-11.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-11.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CB91-CBD3, U+CBD5-CBE3, U+CBE5-CC0B, U+CC0E-CC0F, U+CC11-CC13,
@@ -200,11 +200,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-12.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-12.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range: U+CAF4-CB47, U+CB4A-CB90;
 }
@@ -213,11 +213,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-13.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-13.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D679-D68B, U+D68E-D69E, U+D6A0, U+D6A2-D6A7, U+D6A9-D6C3, U+D6C6-D6C7,
@@ -229,11 +229,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-14.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-14.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CA4A-CA4B, U+CA4E-CA4F, U+CA51-CA53, U+CA55-CA5B, U+CA5D-CA60,
@@ -245,11 +245,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-15.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-15.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C996-C997, U+C99A-C99C, U+C99E-C9BF, U+C9C2-C9C3, U+C9C5-C9C7,
@@ -262,11 +262,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-16.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-16.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C8E9-C8F4, U+C8F6-C8FB, U+C8FE-C8FF, U+C901-C903, U+C905-C90B,
@@ -278,11 +278,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-17.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-17.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C841-C84B, U+C84D-C86F, U+C872-C873, U+C875-C877, U+C879-C87F,
@@ -293,11 +293,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-18.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-18.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C779-C77B, U+C77E-C782, U+C786, U+C78B, U+C78D, U+C78F, U+C792-C793,
@@ -311,11 +311,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-19.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-19.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C6BB-C6BF, U+C6C2, U+C6C4, U+C6C6-C6CB, U+C6CE-C6CF, U+C6D1-C6D3,
@@ -330,11 +330,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-20.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-20.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C5F5-C5FB, U+C5FE, U+C602-C605, U+C607, U+C609-C60F, U+C611-C61A,
@@ -349,11 +349,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-21.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-21.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C517-C527, U+C52A-C52B, U+C52D-C52F, U+C531-C538, U+C53A, U+C53C,
@@ -369,11 +369,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-22.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-22.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C475-C4EF, U+C4F2-C4F3, U+C4F5-C4F7, U+C4F9-C4FF, U+C502-C50B, U+C50D-C516;
@@ -383,11 +383,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-23.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-23.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C3D0-C3D7, U+C3DA-C3DB, U+C3DD-C3DE, U+C3E1-C3EC, U+C3EE-C3F3,
@@ -398,11 +398,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-24.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-24.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D5BC-D5C7, U+D5CA-D5CB, U+D5CD-D5CF, U+D5D1-D5D7, U+D5D9-D5DA, U+D5DC,
@@ -416,11 +416,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-25.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-25.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C32B-C367, U+C36A-C36B, U+C36D-C36F, U+C371-C377, U+C37A-C37B,
@@ -431,11 +431,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-26.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-26.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C26A-C26B, U+C26D-C26F, U+C271-C273, U+C275-C27B, U+C27E-C287,
@@ -450,11 +450,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-27.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-27.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C1BC-C1C3, U+C1C5-C1DF, U+C1E1-C1FB, U+C1FD-C203, U+C205-C20C, U+C20E,
@@ -466,11 +466,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-28.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-28.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C101-C11B, U+C11F, U+C121-C123, U+C125-C12B, U+C12E, U+C132-C137,
@@ -484,11 +484,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-29.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-29.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C049-C057, U+C059-C05B, U+C05D-C05F, U+C061-C067, U+C069-C08F,
@@ -501,11 +501,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-30.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-30.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BFA7-BFAF, U+BFB1-BFC4, U+BFC6-BFCB, U+BFCE-BFCF, U+BFD1-BFD3,
@@ -516,11 +516,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-31.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-31.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range: U+BF07, U+BF09-BF3F, U+BF41-BF4F, U+BF52-BF54, U+BF56-BFA6;
 }
@@ -529,11 +529,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-32.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-32.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BE56, U+BE58, U+BE5C-BE5F, U+BE62-BE63, U+BE65-BE67, U+BE69-BE74,
@@ -545,11 +545,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-33.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-33.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BDB0-BDD3, U+BDD5-BDEF, U+BDF1-BE0B, U+BE0D-BE0F, U+BE11-BE13,
@@ -560,11 +560,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-34.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-34.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BD03, U+BD06, U+BD08, U+BD0A-BD0F, U+BD11-BD22, U+BD25-BD47, U+BD49-BD58,
@@ -576,11 +576,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-35.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-35.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D507, U+D509-D50B, U+D50D-D513, U+D515-D53B, U+D53E-D53F, U+D541-D543,
@@ -593,11 +593,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-36.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-36.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BC4E-BC83, U+BC86-BC87, U+BC89-BC8B, U+BC8D-BC93, U+BC96, U+BC98,
@@ -610,11 +610,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-37.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-37.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BB90-BBA3, U+BBA5-BBAB, U+BBAD-BBBF, U+BBC1-BBF7, U+BBFA-BBFB,
@@ -628,11 +628,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-38.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-38.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BAE6-BAFB, U+BAFD-BB17, U+BB19-BB33, U+BB37, U+BB39-BB3A, U+BB3D-BB43,
@@ -644,11 +644,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-39.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-39.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BA30-BA37, U+BA3A-BA3B, U+BA3D-BA3F, U+BA41-BA47, U+BA49-BA4A, U+BA4C,
@@ -661,11 +661,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-40.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-40.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B96E-B973, U+B976-B977, U+B979-B97B, U+B97D-B983, U+B986, U+B988,
@@ -678,11 +678,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-41.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-41.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B8BF-B8CB, U+B8CD-B8E0, U+B8E2-B8E7, U+B8EA-B8EB, U+B8ED-B8EF,
@@ -694,11 +694,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-42.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-42.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B80D-B80F, U+B811-B817, U+B81A, U+B81C-B823, U+B826-B827, U+B829-B82B,
@@ -710,11 +710,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-43.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-43.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B74D-B75F, U+B761-B763, U+B765-B774, U+B776-B77B, U+B77E-B77F,
@@ -727,11 +727,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-44.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-44.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B6A7-B6AA, U+B6AC-B6B0, U+B6B2-B6EF, U+B6F1-B727, U+B72A-B72B,
@@ -742,11 +742,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-45.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-45.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B605-B60F, U+B612-B617, U+B619-B624, U+B626-B69B, U+B69E-B6A3, U+B6A5-B6A6;
@@ -756,11 +756,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-46.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-46.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D464-D477, U+D47A-D47B, U+D47D-D47F, U+D481-D487, U+D489-D48A, U+D48C,
@@ -771,11 +771,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-47.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-47.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B55F, U+B562-B583, U+B585-B59F, U+B5A2-B5A3, U+B5A5-B5A7, U+B5A9-B5B2,
@@ -786,11 +786,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-48.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-48.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B4A5-B4B6, U+B4B8-B4BF, U+B4C1-B4C7, U+B4C9-B4DB, U+B4DE-B4DF,
@@ -804,11 +804,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-49.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-49.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B3F8-B3FB, U+B3FD-B40F, U+B411-B417, U+B419-B41B, U+B41D-B41F,
@@ -820,11 +820,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-50.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-50.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B342-B353, U+B356-B357, U+B359-B35B, U+B35D-B35E, U+B360-B363, U+B366,
@@ -837,11 +837,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-51.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-51.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B27C-B283, U+B285-B28F, U+B292-B293, U+B295-B297, U+B29A-B29F,
@@ -855,11 +855,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-52.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-52.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B1D6-B1E7, U+B1E9-B1FC, U+B1FE-B203, U+B206-B207, U+B209-B20B,
@@ -870,11 +870,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-53.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-53.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B120-B122, U+B126-B127, U+B129-B12B, U+B12D-B133, U+B136, U+B138,
@@ -887,11 +887,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-54.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-54.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B05F-B07B, U+B07E-B07F, U+B081-B083, U+B085-B08B, U+B08D-B097, U+B09B,
@@ -905,11 +905,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-55.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-55.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AFAC-AFB7, U+AFBA-AFBB, U+AFBD-AFBF, U+AFC1-AFC6, U+AFCA-AFCC,
@@ -922,11 +922,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-56.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-56.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AF03-AF07, U+AF09-AF2B, U+AF2E-AF33, U+AF35-AF3B, U+AF3E-AF40,
@@ -937,11 +937,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-57.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-57.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D3BF-D3C7, U+D3CA-D3CF, U+D3D1-D3EB, U+D3EE-D3EF, U+D3F1-D3F3,
@@ -952,11 +952,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-58.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-58.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AE56-AE5B, U+AE5E-AE60, U+AE62-AE64, U+AE66-AE67, U+AE69-AE6B,
@@ -968,11 +968,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-59.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-59.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AD9C-ADA3, U+ADA5-ADBF, U+ADC1-ADC3, U+ADC5-ADC7, U+ADC9-ADD2,
@@ -986,11 +986,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-60.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-60.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+ACE2-ACE3, U+ACE5-ACE6, U+ACE9-ACEF, U+ACF2, U+ACF4, U+ACF7-ACFB,
@@ -1004,11 +1004,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-61.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-61.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AC25-AC2C, U+AC2E, U+AC30, U+AC32-AC37, U+AC39-AC3F, U+AC41-AC4C,
@@ -1022,11 +1022,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-62.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-62.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AC02-AC03, U+AC05-AC06, U+AC09-AC0F, U+AC17-AC18, U+AC1B, U+AC1E-AC1F,
@@ -1037,11 +1037,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-63.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-63.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+338C-339C, U+339F-33A0, U+33A2-33CA, U+33CF-33D0, U+33D3, U+33D6, U+33D8,
@@ -1052,11 +1052,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-64.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-64.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+3136, U+3138, U+313A-3140, U+3143-3144, U+3150, U+3152, U+3154-3156,
@@ -1068,11 +1068,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-65.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-65.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range: U+3003, U+3013-3019, U+301C, U+3133, U+3135;
 }
@@ -1081,11 +1081,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-66.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-66.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2541-254B, U+25A4-25A9, U+25C1, U+25C9, U+25CE, U+25D0-25D1, U+25E6,
@@ -1096,11 +1096,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-67.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-67.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2479-2487, U+249C-24D1, U+24D3-24D7, U+24D9-24E9, U+24EB-24F4,
@@ -1111,11 +1111,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-68.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-68.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D2FF, U+D302-D304, U+D306-D30B, U+D30F, U+D311-D313, U+D315-D31B, U+D31E,
@@ -1129,11 +1129,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-69.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-69.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+215B-215E, U+2162-2169, U+2170-2179, U+2195-2199, U+21D2, U+21D4, U+2200,
@@ -1147,11 +1147,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-70.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-70.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+00A2-00A5, U+00AC, U+00B1-00B3, U+00B6, U+00B9, U+00BC-00BE, U+00F7,
@@ -1164,11 +1164,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-71.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-71.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+02DA, U+2160, U+2194, U+3132, U+3146, U+3149, U+339D, U+AC2D, U+ADC8,
@@ -1183,11 +1183,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-72.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-72.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2466, U+25A1, U+25A3, U+261C, U+3151, U+3157, U+AE14, U+AE6C, U+AEC0,
@@ -1201,11 +1201,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-73.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-73.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2032, U+2465, U+2642, U+3153, U+AC20, U+ACF6, U+AD90, U+AF5D, U+AF80,
@@ -1220,11 +1220,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-74.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-74.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+20A9, U+20AC, U+2190, U+24D8, U+2502, U+2514, U+2592, U+25C7-25C8, U+2663,
@@ -1240,11 +1240,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-75.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-75.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2161, U+2228, U+2299, U+2464, U+2517, U+2640, U+AC07, U+AC1A, U+AC40,
@@ -1260,11 +1260,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-76.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-76.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2103, U+2463, U+25C6, U+25CB, U+266C, U+3001, U+300A, U+314F, U+AC2F,
@@ -1281,11 +1281,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-77.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-77.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+223C, U+25B3, U+25B7, U+25BD, U+25CF, U+266A, U+3002, U+300B, U+33A1,
@@ -1303,11 +1303,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-78.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-78.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+00B0, U+2193, U+2462, U+260E, U+261E, U+300E-300F, U+314D, U+AC89, U+AC9C,
@@ -1326,11 +1326,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-79.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-79.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D257-D27F, U+D281-D29B, U+D29D-D29F, U+D2A1-D2AB, U+D2AD-D2B7,
@@ -1342,11 +1342,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-80.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-80.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2460-2461, U+25A0, U+3010-3011, U+314A, U+314C, U+AD49, U+AE0B, U+AE0D,
@@ -1365,11 +1365,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-81.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-81.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0024, U+0060, U+2191, U+2606, U+300C-300D, U+3131, U+3134, U+3139,
@@ -1389,11 +1389,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-82.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-82.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+00D7, U+2192, U+25BC, U+3000, U+3137, U+3145, U+315C, U+AC13, U+AC71,
@@ -1413,11 +1413,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-83.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-83.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2022, U+203B, U+25C0, U+2605, U+2661, U+3147, U+318D, U+ACAA, U+ACBC,
@@ -1437,11 +1437,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-84.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-84.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2665, U+3160, U+AC12, U+AC14, U+AC16, U+AC81, U+AD34, U+ADE0, U+AE54,
@@ -1461,11 +1461,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-85.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-85.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+005E, U+25B2, U+25B6, U+314E, U+AC24, U+ACE1, U+ACE4, U+AE68, U+AF2D,
@@ -1485,11 +1485,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-86.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-86.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+003C-003D, U+2026, U+24D2, U+314B, U+AC11, U+ACF3, U+AD74, U+AD81, U+ADF9,
@@ -1509,11 +1509,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-87.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-87.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0023, U+0025, U+005F, U+00A9, U+AC08, U+AC78, U+ACA8, U+ACAC, U+ACE8,
@@ -1533,11 +1533,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-88.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-88.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0026, U+002B, U+003E, U+0040, U+007E, U+AC01, U+AC19, U+AC1D, U+ACA0,
@@ -1557,11 +1557,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-89.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-89.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0048, U+007C, U+AC10, U+AC15, U+AC74, U+AC80, U+AC83, U+ACC4, U+AD11,
@@ -1581,11 +1581,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-90.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-90.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D1B4, U+D1B6-D1F3, U+D1F5-D22B, U+D22E-D22F, U+D231-D233, U+D235-D23B,
@@ -1596,11 +1596,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-91.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-91.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0039, U+0049, U+004D-004E, U+AC04, U+AC1C, U+AC70, U+AC8C, U+ACBD, U+ACF5,
@@ -1620,11 +1620,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-92.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-92.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0020-0022, U+0027-002A, U+002C-0038, U+003A-003B, U+003F, U+0041-0047,
@@ -1637,11 +1637,11 @@
   font-family: "IBM Plex Sans KR";
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Regular-93.woff2")
+  src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Text-93.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2002-2007, U+2009-200A, U+2012, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7,
@@ -1655,8 +1655,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-00.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2023, U+2044, U+2047-2049, U+2070, U+2075-2079, U+2080, U+2085-2089,
@@ -1672,8 +1672,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-01.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+FF03-FF05, U+FF07, U+FF0A-FF0B, U+FF0D-FF19, U+FF1B, U+FF1D, U+FF20-FF5B,
@@ -1687,8 +1687,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-02.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D723-D728, U+D72A-D733, U+D735-D748, U+D74A-D74F, U+D752-D753,
@@ -1704,8 +1704,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-03.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D105-D12F, U+D132-D133, U+D135-D137, U+D139-D13F, U+D141-D142, U+D144,
@@ -1720,8 +1720,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-04.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D04B-D04F, U+D051-D057, U+D059-D06B, U+D06D-D06F, U+D071-D073,
@@ -1737,8 +1737,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-05.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CFA2-CFC3, U+CFC5-CFDF, U+CFE2-CFE3, U+CFE5-CFE7, U+CFE9-CFF4,
@@ -1753,8 +1753,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-06.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CEF0-CEF3, U+CEF6, U+CEF9-CEFF, U+CF01-CF03, U+CF05-CF07, U+CF09-CF0F,
@@ -1770,8 +1770,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-07.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CE3C-CE57, U+CE5A-CE5B, U+CE5D-CE5F, U+CE61-CE67, U+CE6A, U+CE6C,
@@ -1787,8 +1787,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-08.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CD92-CD93, U+CD96-CD97, U+CD99-CD9B, U+CD9D-CDA3, U+CDA6-CDA8,
@@ -1803,8 +1803,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-09.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CCEF-CD07, U+CD0A-CD0B, U+CD0D-CD1A, U+CD1C, U+CD1E-CD2B, U+CD2D-CD5B,
@@ -1818,8 +1818,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-10.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CC3F-CC43, U+CC46-CC47, U+CC49-CC4B, U+CC4D-CC53, U+CC55-CC58,
@@ -1835,8 +1835,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-11.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CB91-CBD3, U+CBD5-CBE3, U+CBE5-CC0B, U+CC0E-CC0F, U+CC11-CC13,
@@ -1851,8 +1851,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-12.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range: U+CAF4-CB47, U+CB4A-CB90;
 }
@@ -1864,8 +1864,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-13.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D679-D68B, U+D68E-D69E, U+D6A0, U+D6A2-D6A7, U+D6A9-D6C3, U+D6C6-D6C7,
@@ -1880,8 +1880,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-14.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CA4A-CA4B, U+CA4E-CA4F, U+CA51-CA53, U+CA55-CA5B, U+CA5D-CA60,
@@ -1896,8 +1896,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-15.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C996-C997, U+C99A-C99C, U+C99E-C9BF, U+C9C2-C9C3, U+C9C5-C9C7,
@@ -1913,8 +1913,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-16.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C8E9-C8F4, U+C8F6-C8FB, U+C8FE-C8FF, U+C901-C903, U+C905-C90B,
@@ -1929,8 +1929,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-17.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C841-C84B, U+C84D-C86F, U+C872-C873, U+C875-C877, U+C879-C87F,
@@ -1944,8 +1944,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-18.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C779-C77B, U+C77E-C782, U+C786, U+C78B, U+C78D, U+C78F, U+C792-C793,
@@ -1962,8 +1962,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-19.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C6BB-C6BF, U+C6C2, U+C6C4, U+C6C6-C6CB, U+C6CE-C6CF, U+C6D1-C6D3,
@@ -1981,8 +1981,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-20.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C5F5-C5FB, U+C5FE, U+C602-C605, U+C607, U+C609-C60F, U+C611-C61A,
@@ -2000,8 +2000,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-21.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C517-C527, U+C52A-C52B, U+C52D-C52F, U+C531-C538, U+C53A, U+C53C,
@@ -2020,8 +2020,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-22.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C475-C4EF, U+C4F2-C4F3, U+C4F5-C4F7, U+C4F9-C4FF, U+C502-C50B, U+C50D-C516;
@@ -2034,8 +2034,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-23.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C3D0-C3D7, U+C3DA-C3DB, U+C3DD-C3DE, U+C3E1-C3EC, U+C3EE-C3F3,
@@ -2049,8 +2049,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-24.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D5BC-D5C7, U+D5CA-D5CB, U+D5CD-D5CF, U+D5D1-D5D7, U+D5D9-D5DA, U+D5DC,
@@ -2067,8 +2067,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-25.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C32B-C367, U+C36A-C36B, U+C36D-C36F, U+C371-C377, U+C37A-C37B,
@@ -2082,8 +2082,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-26.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C26A-C26B, U+C26D-C26F, U+C271-C273, U+C275-C27B, U+C27E-C287,
@@ -2101,8 +2101,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-27.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C1BC-C1C3, U+C1C5-C1DF, U+C1E1-C1FB, U+C1FD-C203, U+C205-C20C, U+C20E,
@@ -2117,8 +2117,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-28.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C101-C11B, U+C11F, U+C121-C123, U+C125-C12B, U+C12E, U+C132-C137,
@@ -2135,8 +2135,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-29.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C049-C057, U+C059-C05B, U+C05D-C05F, U+C061-C067, U+C069-C08F,
@@ -2152,8 +2152,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-30.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BFA7-BFAF, U+BFB1-BFC4, U+BFC6-BFCB, U+BFCE-BFCF, U+BFD1-BFD3,
@@ -2167,8 +2167,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-31.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range: U+BF07, U+BF09-BF3F, U+BF41-BF4F, U+BF52-BF54, U+BF56-BFA6;
 }
@@ -2180,8 +2180,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-32.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BE56, U+BE58, U+BE5C-BE5F, U+BE62-BE63, U+BE65-BE67, U+BE69-BE74,
@@ -2196,8 +2196,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-33.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BDB0-BDD3, U+BDD5-BDEF, U+BDF1-BE0B, U+BE0D-BE0F, U+BE11-BE13,
@@ -2211,8 +2211,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-34.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BD03, U+BD06, U+BD08, U+BD0A-BD0F, U+BD11-BD22, U+BD25-BD47, U+BD49-BD58,
@@ -2227,8 +2227,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-35.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D507, U+D509-D50B, U+D50D-D513, U+D515-D53B, U+D53E-D53F, U+D541-D543,
@@ -2244,8 +2244,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-36.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BC4E-BC83, U+BC86-BC87, U+BC89-BC8B, U+BC8D-BC93, U+BC96, U+BC98,
@@ -2261,8 +2261,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-37.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BB90-BBA3, U+BBA5-BBAB, U+BBAD-BBBF, U+BBC1-BBF7, U+BBFA-BBFB,
@@ -2279,8 +2279,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-38.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BAE6-BAFB, U+BAFD-BB17, U+BB19-BB33, U+BB37, U+BB39-BB3A, U+BB3D-BB43,
@@ -2295,8 +2295,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-39.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BA30-BA37, U+BA3A-BA3B, U+BA3D-BA3F, U+BA41-BA47, U+BA49-BA4A, U+BA4C,
@@ -2312,8 +2312,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-40.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B96E-B973, U+B976-B977, U+B979-B97B, U+B97D-B983, U+B986, U+B988,
@@ -2329,8 +2329,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-41.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B8BF-B8CB, U+B8CD-B8E0, U+B8E2-B8E7, U+B8EA-B8EB, U+B8ED-B8EF,
@@ -2345,8 +2345,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-42.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B80D-B80F, U+B811-B817, U+B81A, U+B81C-B823, U+B826-B827, U+B829-B82B,
@@ -2361,8 +2361,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-43.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B74D-B75F, U+B761-B763, U+B765-B774, U+B776-B77B, U+B77E-B77F,
@@ -2378,8 +2378,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-44.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B6A7-B6AA, U+B6AC-B6B0, U+B6B2-B6EF, U+B6F1-B727, U+B72A-B72B,
@@ -2393,8 +2393,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-45.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B605-B60F, U+B612-B617, U+B619-B624, U+B626-B69B, U+B69E-B6A3, U+B6A5-B6A6;
@@ -2407,8 +2407,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-46.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D464-D477, U+D47A-D47B, U+D47D-D47F, U+D481-D487, U+D489-D48A, U+D48C,
@@ -2422,8 +2422,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-47.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B55F, U+B562-B583, U+B585-B59F, U+B5A2-B5A3, U+B5A5-B5A7, U+B5A9-B5B2,
@@ -2437,8 +2437,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-48.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B4A5-B4B6, U+B4B8-B4BF, U+B4C1-B4C7, U+B4C9-B4DB, U+B4DE-B4DF,
@@ -2455,8 +2455,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-49.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B3F8-B3FB, U+B3FD-B40F, U+B411-B417, U+B419-B41B, U+B41D-B41F,
@@ -2471,8 +2471,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-50.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B342-B353, U+B356-B357, U+B359-B35B, U+B35D-B35E, U+B360-B363, U+B366,
@@ -2488,8 +2488,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-51.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B27C-B283, U+B285-B28F, U+B292-B293, U+B295-B297, U+B29A-B29F,
@@ -2506,8 +2506,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-52.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B1D6-B1E7, U+B1E9-B1FC, U+B1FE-B203, U+B206-B207, U+B209-B20B,
@@ -2521,8 +2521,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-53.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B120-B122, U+B126-B127, U+B129-B12B, U+B12D-B133, U+B136, U+B138,
@@ -2538,8 +2538,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-54.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B05F-B07B, U+B07E-B07F, U+B081-B083, U+B085-B08B, U+B08D-B097, U+B09B,
@@ -2556,8 +2556,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-55.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AFAC-AFB7, U+AFBA-AFBB, U+AFBD-AFBF, U+AFC1-AFC6, U+AFCA-AFCC,
@@ -2573,8 +2573,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-56.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AF03-AF07, U+AF09-AF2B, U+AF2E-AF33, U+AF35-AF3B, U+AF3E-AF40,
@@ -2588,8 +2588,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-57.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D3BF-D3C7, U+D3CA-D3CF, U+D3D1-D3EB, U+D3EE-D3EF, U+D3F1-D3F3,
@@ -2603,8 +2603,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-58.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AE56-AE5B, U+AE5E-AE60, U+AE62-AE64, U+AE66-AE67, U+AE69-AE6B,
@@ -2619,8 +2619,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-59.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AD9C-ADA3, U+ADA5-ADBF, U+ADC1-ADC3, U+ADC5-ADC7, U+ADC9-ADD2,
@@ -2637,8 +2637,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-60.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+ACE2-ACE3, U+ACE5-ACE6, U+ACE9-ACEF, U+ACF2, U+ACF4, U+ACF7-ACFB,
@@ -2655,8 +2655,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-61.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AC25-AC2C, U+AC2E, U+AC30, U+AC32-AC37, U+AC39-AC3F, U+AC41-AC4C,
@@ -2673,8 +2673,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-62.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AC02-AC03, U+AC05-AC06, U+AC09-AC0F, U+AC17-AC18, U+AC1B, U+AC1E-AC1F,
@@ -2688,8 +2688,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-63.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+338C-339C, U+339F-33A0, U+33A2-33CA, U+33CF-33D0, U+33D3, U+33D6, U+33D8,
@@ -2703,8 +2703,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-64.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+3136, U+3138, U+313A-3140, U+3143-3144, U+3150, U+3152, U+3154-3156,
@@ -2719,8 +2719,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-65.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range: U+3003, U+3013-3019, U+301C, U+3133, U+3135;
 }
@@ -2732,8 +2732,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-66.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2541-254B, U+25A4-25A9, U+25C1, U+25C9, U+25CE, U+25D0-25D1, U+25E6,
@@ -2747,8 +2747,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-67.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2479-2487, U+249C-24D1, U+24D3-24D7, U+24D9-24E9, U+24EB-24F4,
@@ -2762,8 +2762,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-68.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D2FF, U+D302-D304, U+D306-D30B, U+D30F, U+D311-D313, U+D315-D31B, U+D31E,
@@ -2780,8 +2780,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-69.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+215B-215E, U+2162-2169, U+2170-2179, U+2195-2199, U+21D2, U+21D4, U+2200,
@@ -2798,8 +2798,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-70.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+00A2-00A5, U+00AC, U+00B1-00B3, U+00B6, U+00B9, U+00BC-00BE, U+00F7,
@@ -2815,8 +2815,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-71.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+02DA, U+2160, U+2194, U+3132, U+3146, U+3149, U+339D, U+AC2D, U+ADC8,
@@ -2834,8 +2834,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-72.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2466, U+25A1, U+25A3, U+261C, U+3151, U+3157, U+AE14, U+AE6C, U+AEC0,
@@ -2852,8 +2852,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-73.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2032, U+2465, U+2642, U+3153, U+AC20, U+ACF6, U+AD90, U+AF5D, U+AF80,
@@ -2871,8 +2871,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-74.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+20A9, U+20AC, U+2190, U+24D8, U+2502, U+2514, U+2592, U+25C7-25C8, U+2663,
@@ -2891,8 +2891,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-75.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2161, U+2228, U+2299, U+2464, U+2517, U+2640, U+AC07, U+AC1A, U+AC40,
@@ -2911,8 +2911,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-76.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2103, U+2463, U+25C6, U+25CB, U+266C, U+3001, U+300A, U+314F, U+AC2F,
@@ -2932,8 +2932,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-77.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+223C, U+25B3, U+25B7, U+25BD, U+25CF, U+266A, U+3002, U+300B, U+33A1,
@@ -2954,8 +2954,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-78.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+00B0, U+2193, U+2462, U+260E, U+261E, U+300E-300F, U+314D, U+AC89, U+AC9C,
@@ -2977,8 +2977,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-79.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D257-D27F, U+D281-D29B, U+D29D-D29F, U+D2A1-D2AB, U+D2AD-D2B7,
@@ -2993,8 +2993,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-80.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2460-2461, U+25A0, U+3010-3011, U+314A, U+314C, U+AD49, U+AE0B, U+AE0D,
@@ -3016,8 +3016,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-81.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0024, U+0060, U+2191, U+2606, U+300C-300D, U+3131, U+3134, U+3139,
@@ -3040,8 +3040,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-82.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+00D7, U+2192, U+25BC, U+3000, U+3137, U+3145, U+315C, U+AC13, U+AC71,
@@ -3064,8 +3064,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-83.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2022, U+203B, U+25C0, U+2605, U+2661, U+3147, U+318D, U+ACAA, U+ACBC,
@@ -3088,8 +3088,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-84.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2665, U+3160, U+AC12, U+AC14, U+AC16, U+AC81, U+AD34, U+ADE0, U+AE54,
@@ -3112,8 +3112,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-85.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+005E, U+25B2, U+25B6, U+314E, U+AC24, U+ACE1, U+ACE4, U+AE68, U+AF2D,
@@ -3136,8 +3136,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-86.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+003C-003D, U+2026, U+24D2, U+314B, U+AC11, U+ACF3, U+AD74, U+AD81, U+ADF9,
@@ -3160,8 +3160,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-87.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0023, U+0025, U+005F, U+00A9, U+AC08, U+AC78, U+ACA8, U+ACAC, U+ACE8,
@@ -3184,8 +3184,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-88.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0026, U+002B, U+003E, U+0040, U+007E, U+AC01, U+AC19, U+AC1D, U+ACA0,
@@ -3208,8 +3208,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-89.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0048, U+007C, U+AC10, U+AC15, U+AC74, U+AC80, U+AC83, U+ACC4, U+AD11,
@@ -3232,8 +3232,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-90.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D1B4, U+D1B6-D1F3, U+D1F5-D22B, U+D22E-D22F, U+D231-D233, U+D235-D23B,
@@ -3247,8 +3247,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-91.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0039, U+0049, U+004D-004E, U+AC04, U+AC1C, U+AC70, U+AC8C, U+ACBD, U+ACF5,
@@ -3271,8 +3271,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-92.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0020-0022, U+0027-002A, U+002C-0038, U+003A-003B, U+003F, U+0041-0047,
@@ -3288,8 +3288,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Medium-93.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2002-2007, U+2009-200A, U+2012, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7,
@@ -3303,8 +3303,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-00.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2023, U+2044, U+2047-2049, U+2070, U+2075-2079, U+2080, U+2085-2089,
@@ -3320,8 +3320,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-01.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+FF03-FF05, U+FF07, U+FF0A-FF0B, U+FF0D-FF19, U+FF1B, U+FF1D, U+FF20-FF5B,
@@ -3335,8 +3335,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-02.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D723-D728, U+D72A-D733, U+D735-D748, U+D74A-D74F, U+D752-D753,
@@ -3352,8 +3352,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-03.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D105-D12F, U+D132-D133, U+D135-D137, U+D139-D13F, U+D141-D142, U+D144,
@@ -3368,8 +3368,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-04.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D04B-D04F, U+D051-D057, U+D059-D06B, U+D06D-D06F, U+D071-D073,
@@ -3385,8 +3385,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-05.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CFA2-CFC3, U+CFC5-CFDF, U+CFE2-CFE3, U+CFE5-CFE7, U+CFE9-CFF4,
@@ -3401,8 +3401,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-06.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CEF0-CEF3, U+CEF6, U+CEF9-CEFF, U+CF01-CF03, U+CF05-CF07, U+CF09-CF0F,
@@ -3418,8 +3418,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-07.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CE3C-CE57, U+CE5A-CE5B, U+CE5D-CE5F, U+CE61-CE67, U+CE6A, U+CE6C,
@@ -3435,8 +3435,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-08.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CD92-CD93, U+CD96-CD97, U+CD99-CD9B, U+CD9D-CDA3, U+CDA6-CDA8,
@@ -3451,8 +3451,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-09.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CCEF-CD07, U+CD0A-CD0B, U+CD0D-CD1A, U+CD1C, U+CD1E-CD2B, U+CD2D-CD5B,
@@ -3466,8 +3466,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-10.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CC3F-CC43, U+CC46-CC47, U+CC49-CC4B, U+CC4D-CC53, U+CC55-CC58,
@@ -3483,8 +3483,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-11.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CB91-CBD3, U+CBD5-CBE3, U+CBE5-CC0B, U+CC0E-CC0F, U+CC11-CC13,
@@ -3499,8 +3499,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-12.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range: U+CAF4-CB47, U+CB4A-CB90;
 }
@@ -3512,8 +3512,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-13.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D679-D68B, U+D68E-D69E, U+D6A0, U+D6A2-D6A7, U+D6A9-D6C3, U+D6C6-D6C7,
@@ -3528,8 +3528,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-14.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+CA4A-CA4B, U+CA4E-CA4F, U+CA51-CA53, U+CA55-CA5B, U+CA5D-CA60,
@@ -3544,8 +3544,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-15.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C996-C997, U+C99A-C99C, U+C99E-C9BF, U+C9C2-C9C3, U+C9C5-C9C7,
@@ -3561,8 +3561,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-16.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C8E9-C8F4, U+C8F6-C8FB, U+C8FE-C8FF, U+C901-C903, U+C905-C90B,
@@ -3577,8 +3577,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-17.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C841-C84B, U+C84D-C86F, U+C872-C873, U+C875-C877, U+C879-C87F,
@@ -3592,8 +3592,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-18.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C779-C77B, U+C77E-C782, U+C786, U+C78B, U+C78D, U+C78F, U+C792-C793,
@@ -3610,8 +3610,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-19.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C6BB-C6BF, U+C6C2, U+C6C4, U+C6C6-C6CB, U+C6CE-C6CF, U+C6D1-C6D3,
@@ -3629,8 +3629,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-20.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C5F5-C5FB, U+C5FE, U+C602-C605, U+C607, U+C609-C60F, U+C611-C61A,
@@ -3648,8 +3648,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-21.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C517-C527, U+C52A-C52B, U+C52D-C52F, U+C531-C538, U+C53A, U+C53C,
@@ -3668,8 +3668,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-22.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C475-C4EF, U+C4F2-C4F3, U+C4F5-C4F7, U+C4F9-C4FF, U+C502-C50B, U+C50D-C516;
@@ -3682,8 +3682,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-23.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C3D0-C3D7, U+C3DA-C3DB, U+C3DD-C3DE, U+C3E1-C3EC, U+C3EE-C3F3,
@@ -3697,8 +3697,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-24.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D5BC-D5C7, U+D5CA-D5CB, U+D5CD-D5CF, U+D5D1-D5D7, U+D5D9-D5DA, U+D5DC,
@@ -3715,8 +3715,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-25.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C32B-C367, U+C36A-C36B, U+C36D-C36F, U+C371-C377, U+C37A-C37B,
@@ -3730,8 +3730,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-26.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C26A-C26B, U+C26D-C26F, U+C271-C273, U+C275-C27B, U+C27E-C287,
@@ -3749,8 +3749,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-27.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C1BC-C1C3, U+C1C5-C1DF, U+C1E1-C1FB, U+C1FD-C203, U+C205-C20C, U+C20E,
@@ -3765,8 +3765,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-28.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C101-C11B, U+C11F, U+C121-C123, U+C125-C12B, U+C12E, U+C132-C137,
@@ -3783,8 +3783,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-29.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+C049-C057, U+C059-C05B, U+C05D-C05F, U+C061-C067, U+C069-C08F,
@@ -3800,8 +3800,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-30.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BFA7-BFAF, U+BFB1-BFC4, U+BFC6-BFCB, U+BFCE-BFCF, U+BFD1-BFD3,
@@ -3815,8 +3815,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-31.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range: U+BF07, U+BF09-BF3F, U+BF41-BF4F, U+BF52-BF54, U+BF56-BFA6;
 }
@@ -3828,8 +3828,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-32.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BE56, U+BE58, U+BE5C-BE5F, U+BE62-BE63, U+BE65-BE67, U+BE69-BE74,
@@ -3844,8 +3844,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-33.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BDB0-BDD3, U+BDD5-BDEF, U+BDF1-BE0B, U+BE0D-BE0F, U+BE11-BE13,
@@ -3859,8 +3859,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-34.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BD03, U+BD06, U+BD08, U+BD0A-BD0F, U+BD11-BD22, U+BD25-BD47, U+BD49-BD58,
@@ -3875,8 +3875,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-35.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D507, U+D509-D50B, U+D50D-D513, U+D515-D53B, U+D53E-D53F, U+D541-D543,
@@ -3892,8 +3892,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-36.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BC4E-BC83, U+BC86-BC87, U+BC89-BC8B, U+BC8D-BC93, U+BC96, U+BC98,
@@ -3909,8 +3909,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-37.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BB90-BBA3, U+BBA5-BBAB, U+BBAD-BBBF, U+BBC1-BBF7, U+BBFA-BBFB,
@@ -3927,8 +3927,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-38.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BAE6-BAFB, U+BAFD-BB17, U+BB19-BB33, U+BB37, U+BB39-BB3A, U+BB3D-BB43,
@@ -3943,8 +3943,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-39.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+BA30-BA37, U+BA3A-BA3B, U+BA3D-BA3F, U+BA41-BA47, U+BA49-BA4A, U+BA4C,
@@ -3960,8 +3960,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-40.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B96E-B973, U+B976-B977, U+B979-B97B, U+B97D-B983, U+B986, U+B988,
@@ -3977,8 +3977,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-41.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B8BF-B8CB, U+B8CD-B8E0, U+B8E2-B8E7, U+B8EA-B8EB, U+B8ED-B8EF,
@@ -3993,8 +3993,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-42.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B80D-B80F, U+B811-B817, U+B81A, U+B81C-B823, U+B826-B827, U+B829-B82B,
@@ -4009,8 +4009,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-43.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B74D-B75F, U+B761-B763, U+B765-B774, U+B776-B77B, U+B77E-B77F,
@@ -4026,8 +4026,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-44.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B6A7-B6AA, U+B6AC-B6B0, U+B6B2-B6EF, U+B6F1-B727, U+B72A-B72B,
@@ -4041,8 +4041,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-45.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B605-B60F, U+B612-B617, U+B619-B624, U+B626-B69B, U+B69E-B6A3, U+B6A5-B6A6;
@@ -4055,8 +4055,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-46.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D464-D477, U+D47A-D47B, U+D47D-D47F, U+D481-D487, U+D489-D48A, U+D48C,
@@ -4070,8 +4070,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-47.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B55F, U+B562-B583, U+B585-B59F, U+B5A2-B5A3, U+B5A5-B5A7, U+B5A9-B5B2,
@@ -4085,8 +4085,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-48.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B4A5-B4B6, U+B4B8-B4BF, U+B4C1-B4C7, U+B4C9-B4DB, U+B4DE-B4DF,
@@ -4103,8 +4103,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-49.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B3F8-B3FB, U+B3FD-B40F, U+B411-B417, U+B419-B41B, U+B41D-B41F,
@@ -4119,8 +4119,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-50.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B342-B353, U+B356-B357, U+B359-B35B, U+B35D-B35E, U+B360-B363, U+B366,
@@ -4136,8 +4136,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-51.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B27C-B283, U+B285-B28F, U+B292-B293, U+B295-B297, U+B29A-B29F,
@@ -4154,8 +4154,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-52.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B1D6-B1E7, U+B1E9-B1FC, U+B1FE-B203, U+B206-B207, U+B209-B20B,
@@ -4169,8 +4169,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-53.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B120-B122, U+B126-B127, U+B129-B12B, U+B12D-B133, U+B136, U+B138,
@@ -4186,8 +4186,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-54.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+B05F-B07B, U+B07E-B07F, U+B081-B083, U+B085-B08B, U+B08D-B097, U+B09B,
@@ -4204,8 +4204,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-55.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AFAC-AFB7, U+AFBA-AFBB, U+AFBD-AFBF, U+AFC1-AFC6, U+AFCA-AFCC,
@@ -4221,8 +4221,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-56.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AF03-AF07, U+AF09-AF2B, U+AF2E-AF33, U+AF35-AF3B, U+AF3E-AF40,
@@ -4236,8 +4236,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-57.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D3BF-D3C7, U+D3CA-D3CF, U+D3D1-D3EB, U+D3EE-D3EF, U+D3F1-D3F3,
@@ -4251,8 +4251,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-58.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AE56-AE5B, U+AE5E-AE60, U+AE62-AE64, U+AE66-AE67, U+AE69-AE6B,
@@ -4267,8 +4267,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-59.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AD9C-ADA3, U+ADA5-ADBF, U+ADC1-ADC3, U+ADC5-ADC7, U+ADC9-ADD2,
@@ -4285,8 +4285,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-60.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+ACE2-ACE3, U+ACE5-ACE6, U+ACE9-ACEF, U+ACF2, U+ACF4, U+ACF7-ACFB,
@@ -4303,8 +4303,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-61.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AC25-AC2C, U+AC2E, U+AC30, U+AC32-AC37, U+AC39-AC3F, U+AC41-AC4C,
@@ -4321,8 +4321,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-62.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+AC02-AC03, U+AC05-AC06, U+AC09-AC0F, U+AC17-AC18, U+AC1B, U+AC1E-AC1F,
@@ -4336,8 +4336,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-63.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+338C-339C, U+339F-33A0, U+33A2-33CA, U+33CF-33D0, U+33D3, U+33D6, U+33D8,
@@ -4351,8 +4351,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-64.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+3136, U+3138, U+313A-3140, U+3143-3144, U+3150, U+3152, U+3154-3156,
@@ -4367,8 +4367,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-65.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range: U+3003, U+3013-3019, U+301C, U+3133, U+3135;
 }
@@ -4380,8 +4380,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-66.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2541-254B, U+25A4-25A9, U+25C1, U+25C9, U+25CE, U+25D0-25D1, U+25E6,
@@ -4395,8 +4395,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-67.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2479-2487, U+249C-24D1, U+24D3-24D7, U+24D9-24E9, U+24EB-24F4,
@@ -4410,8 +4410,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-68.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D2FF, U+D302-D304, U+D306-D30B, U+D30F, U+D311-D313, U+D315-D31B, U+D31E,
@@ -4428,8 +4428,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-69.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+215B-215E, U+2162-2169, U+2170-2179, U+2195-2199, U+21D2, U+21D4, U+2200,
@@ -4446,8 +4446,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-70.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+00A2-00A5, U+00AC, U+00B1-00B3, U+00B6, U+00B9, U+00BC-00BE, U+00F7,
@@ -4463,8 +4463,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-71.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+02DA, U+2160, U+2194, U+3132, U+3146, U+3149, U+339D, U+AC2D, U+ADC8,
@@ -4482,8 +4482,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-72.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2466, U+25A1, U+25A3, U+261C, U+3151, U+3157, U+AE14, U+AE6C, U+AEC0,
@@ -4500,8 +4500,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-73.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2032, U+2465, U+2642, U+3153, U+AC20, U+ACF6, U+AD90, U+AF5D, U+AF80,
@@ -4519,8 +4519,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-74.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+20A9, U+20AC, U+2190, U+24D8, U+2502, U+2514, U+2592, U+25C7-25C8, U+2663,
@@ -4539,8 +4539,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-75.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2161, U+2228, U+2299, U+2464, U+2517, U+2640, U+AC07, U+AC1A, U+AC40,
@@ -4559,8 +4559,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-76.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2103, U+2463, U+25C6, U+25CB, U+266C, U+3001, U+300A, U+314F, U+AC2F,
@@ -4580,8 +4580,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-77.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+223C, U+25B3, U+25B7, U+25BD, U+25CF, U+266A, U+3002, U+300B, U+33A1,
@@ -4602,8 +4602,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-78.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+00B0, U+2193, U+2462, U+260E, U+261E, U+300E-300F, U+314D, U+AC89, U+AC9C,
@@ -4625,8 +4625,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-79.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D257-D27F, U+D281-D29B, U+D29D-D29F, U+D2A1-D2AB, U+D2AD-D2B7,
@@ -4641,8 +4641,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-80.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2460-2461, U+25A0, U+3010-3011, U+314A, U+314C, U+AD49, U+AE0B, U+AE0D,
@@ -4664,8 +4664,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-81.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0024, U+0060, U+2191, U+2606, U+300C-300D, U+3131, U+3134, U+3139,
@@ -4688,8 +4688,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-82.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+00D7, U+2192, U+25BC, U+3000, U+3137, U+3145, U+315C, U+AC13, U+AC71,
@@ -4712,8 +4712,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-83.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2022, U+203B, U+25C0, U+2605, U+2661, U+3147, U+318D, U+ACAA, U+ACBC,
@@ -4736,8 +4736,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-84.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2665, U+3160, U+AC12, U+AC14, U+AC16, U+AC81, U+AD34, U+ADE0, U+AE54,
@@ -4760,8 +4760,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-85.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+005E, U+25B2, U+25B6, U+314E, U+AC24, U+ACE1, U+ACE4, U+AE68, U+AF2D,
@@ -4784,8 +4784,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-86.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+003C-003D, U+2026, U+24D2, U+314B, U+AC11, U+ACF3, U+AD74, U+AD81, U+ADF9,
@@ -4808,8 +4808,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-87.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0023, U+0025, U+005F, U+00A9, U+AC08, U+AC78, U+ACA8, U+ACAC, U+ACE8,
@@ -4832,8 +4832,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-88.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0026, U+002B, U+003E, U+0040, U+007E, U+AC01, U+AC19, U+AC1D, U+ACA0,
@@ -4856,8 +4856,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-89.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0048, U+007C, U+AC10, U+AC15, U+AC74, U+AC80, U+AC83, U+ACC4, U+AD11,
@@ -4880,8 +4880,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-90.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+D1B4, U+D1B6-D1F3, U+D1F5-D22B, U+D22E-D22F, U+D231-D233, U+D235-D23B,
@@ -4895,8 +4895,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-91.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0039, U+0049, U+004D-004E, U+AC04, U+AC1C, U+AC70, U+AC8C, U+ACBD, U+ACF5,
@@ -4919,8 +4919,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-92.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+0020-0022, U+0027-002A, U+002C-0038, U+003A-003B, U+003F, U+0041-0047,
@@ -4936,8 +4936,8 @@
   src: url("/fonts/ibm-plex-sans-kr/IBMPlexSansKR-Bold-93.woff2")
     format("woff2");
   size-adjust: 104.6%;
-  ascent-override: 102.8%;
-  descent-override: 30.6%;
+  ascent-override: 102.77%;
+  descent-override: 30.59%;
   line-gap-override: 8.6%;
   unicode-range:
     U+2002-2007, U+2009-200A, U+2012, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7,

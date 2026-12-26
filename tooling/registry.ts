@@ -43,10 +43,6 @@ problems.push(
   ...sceneProblems(await sources("preview/scenes", "*"), new Set(demos.keys())),
 );
 
-const fontFiles: string[] = [];
-for await (const name of new Glob("*").scan(join(root, "preview/public/fonts")))
-  fontFiles.push(name);
-
 const manifest = (await Bun.file(join(root, "package.json")).json()) as {
   readonly dependencies: Readonly<Record<string, string>>;
   readonly devDependencies: Readonly<Record<string, string>>;
@@ -55,7 +51,6 @@ const items = buildItems({
   files,
   demos,
   versions: { ...manifest.devDependencies, ...manifest.dependencies },
-  fontFiles: fontFiles.sort(),
 });
 const skill = skillPages({ items, files, demos: demoSources });
 problems.push(...skill.problems);

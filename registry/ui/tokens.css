@@ -166,12 +166,20 @@
     );
     --surface-radius-sheet: calc(var(--radius-sheet) * var(--squircle-extent));
 
-    --font-body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    /* Latin letters and digits are Outfit in every language. Quotes, dashes and the ellipsis are too, but only where no
+       Chinese or Japanese stands, which writes the same signs as wide as an ideograph. */
+    --font-body:
+      "Outfit", "M PLUS 1", "M PLUS 1p", "Hiragino Sans", "Yu Gothic UI",
+      sans-serif;
+    --font-body-latin: "Outfit Punctuation", var(--font-body);
     --font-body-zh:
-      "IBM Plex Sans SC", "PingFang SC", "Microsoft YaHei UI",
+      "Outfit", "IBM Plex Sans SC", "PingFang SC", "Microsoft YaHei UI",
       "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    --font-body-zh-hant:
+      "Outfit", "IBM Plex Sans TC", "PingFang TC", "Microsoft JhengHei UI",
+      "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif;
     --font-body-ko:
-      "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+      "Outfit", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
       "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
 
     /* Sizes used in one place only, such as the large figures, stay with their rule. */

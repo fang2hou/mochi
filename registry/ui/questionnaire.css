@@ -83,7 +83,7 @@
   .ui-questionnaire__words.ui-textarea {
     border-radius: 0;
     background: none;
-    font-weight: 500;
+    font-weight: 400;
     --textarea-padding: 0;
     --scroll-fade-color: var(--color-surface);
   }

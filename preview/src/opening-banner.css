@@ -120,15 +120,15 @@
 }
 
 .pv-banner__title > p {
-  padding-top: 26px;
+  padding-top: 27px;
   color: var(--color-text-strong);
   font-size: var(--text-4xl);
   font-weight: 700;
-  line-height: 34px;
+  line-height: 32px;
 }
 
 .pv-banner__title .pv-flavours {
-  margin-top: 25px;
+  margin-top: 26px;
 }
 
 .pv-banner__start {

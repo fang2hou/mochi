@@ -57,7 +57,7 @@
     padding: 0;
     color: var(--color-text);
     font-size: var(--text-lg);
-    line-height: 22px;
+    line-height: 24px;
   }
 
   .ui-popover--padded > .ui-popover__description {

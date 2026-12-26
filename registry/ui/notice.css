@@ -32,7 +32,6 @@
   .ui-notice__text {
     flex: 1;
     min-width: 0;
-    font-weight: 500;
     overflow-wrap: anywhere;
   }
 

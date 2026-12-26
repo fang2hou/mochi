@@ -16,6 +16,7 @@
       "devDependencies": {
         "@ibm/plex-sans-kr": "1.1.0",
         "@ibm/plex-sans-sc": "1.1.0",
+        "@ibm/plex-sans-tc": "1.1.1",
         "@types/bun": "1.5.0",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
@@ -43,6 +44,8 @@
     "@ibm/plex-sans-kr": ["@ibm/plex-sans-kr@1.1.0", "", { "dependencies": { "@ibm/telemetry-js": "^1.6.1" }, "hasInstallScript": true }, "sha512-oGwlBC7BYvcvOvs7d8SoumXJwNO3rjbplteyeYI7zgQmEWI+4qLdRhI/zBUO4Ioo55YymSMiMtRPqAAPZBrJqA=="],
 
     "@ibm/plex-sans-sc": ["@ibm/plex-sans-sc@1.1.0", "", { "dependencies": { "@ibm/telemetry-js": "^1.8.0" }, "hasInstallScript": true }, "sha512-IkhORwgw/CrsUss7uW9Rj6KKSsGQoIyIaNWjjju/7sV7SYS3yk0c/DgZN/leIG3Co5lN/X4Or/sQaL+SdvmSIg=="],
+
+    "@ibm/plex-sans-tc": ["@ibm/plex-sans-tc@1.1.1", "", { "dependencies": { "@ibm/telemetry-js": "^1.6.1" }, "hasInstallScript": true }, "sha512-pM4DfRkKL4Vqrew/GDrqfXe1sqAcLuYR49Xks0yCAVQHhoMna0yJ5sV3KfC542h455oAK3XrH9CtSd0sfq+u9Q=="],
 
     "@ibm/telemetry-js": ["@ibm/telemetry-js@1.12.0", "", { "bin": { "ibmtelemetry": "dist/collect.js" } }, "sha512-tNgmk2k8loNDTnPInlu7yMP9YOCr9UMwSnXN7SCEsGIV8xHfTawhXlDnp1PV0Lbv+2GoLQKSgkShlJeGPi4jTg=="],
 

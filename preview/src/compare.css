@@ -41,7 +41,7 @@
   color: var(--color-success);
   font-size: var(--text-xs);
   font-weight: 700;
-  line-height: 20px;
+  line-height: 18px;
 }
 
 .pv-verdict[data-wrong] .pv-verdict__word {
