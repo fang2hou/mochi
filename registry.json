@@ -1427,7 +1427,7 @@
     {
       "name": "feedback",
       "type": "registry:ui",
-      "title": "Feedback",
+      "title": "Action feedback",
       "description": "A button whose work takes time: the turning mark and the drawn check appear inside it, and its edge glows once (FeedbackButton, useFeedback).",
       "categories": ["display"],
       "dependencies": [],
