@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "プレゼンス", zh: "出场与退场", en: "Presence" },
+  title: { ja: "プレゼンス", zh: "显隐过渡", en: "Presence" },
   group: "motion",
   order: 1,
 };

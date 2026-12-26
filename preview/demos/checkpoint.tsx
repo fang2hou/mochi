@@ -15,7 +15,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "戻れる地点", zh: "检查点", en: "Checkpoint" },
+  title: { ja: "チェックポイント", zh: "检查点", en: "Checkpoint" },
   group: "agents",
   order: 16,
 };

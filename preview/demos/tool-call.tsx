@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ツールの利用", zh: "工具调用", en: "Tool call" },
+  title: { ja: "ツール呼び出し", zh: "工具调用", en: "Tool call" },
   group: "agents",
   order: 9,
 };

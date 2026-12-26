@@ -8,7 +8,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "コード", zh: "代码块", en: "Code block" },
+  title: { ja: "コードブロック", zh: "代码块", en: "Code block" },
   group: "agents",
   order: 17,
 };

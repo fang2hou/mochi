@@ -17,7 +17,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "フィードバック", zh: "操作反馈", en: "Feedback" },
+  title: { ja: "フィードバック", zh: "操作反馈", en: "Action feedback" },
   group: "display",
   order: 10,
 };

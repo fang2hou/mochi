@@ -20,7 +20,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "カレンダー", zh: "月历", en: "Calendar" },
+  title: { ja: "カレンダー", zh: "日历", en: "Calendar" },
   group: "time",
   order: 3,
 };

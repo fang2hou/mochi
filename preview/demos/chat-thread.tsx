@@ -26,7 +26,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "会話のスレッド", zh: "对话流", en: "Chat thread" },
+  title: { ja: "チャットスレッド", zh: "对话流", en: "Chat thread" },
   group: "agents",
   order: 0,
 };

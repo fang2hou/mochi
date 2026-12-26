@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "変更したファイル", zh: "文件改动", en: "File changes" },
+  title: { ja: "ファイル変更", zh: "文件变更", en: "File changes" },
   group: "agents",
   order: 15,
 };

@@ -8,7 +8,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "会話の残り容量", zh: "对话空间", en: "Context meter" },
+  title: { ja: "コンテキストメーター", zh: "上下文用量", en: "Context meter" },
   group: "agents",
   order: 4,
 };

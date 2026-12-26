@@ -1,4 +1,4 @@
-.pv-scene--inline-meta .ui-description-list {
+.pv-scene--metadata .ui-description-list {
   gap: 10px 24px;
   color: var(--color-text-strong);
   font-size: 22px;
@@ -6,16 +6,16 @@
   white-space: nowrap;
 }
 
-.pv-scene--inline-meta dd {
+.pv-scene--metadata dd {
   font-weight: 700;
 }
 
-.pv-scene--inline-meta .ui-text-morph {
+.pv-scene--metadata .ui-text-morph {
   isolation: isolate;
 }
 
 /* What has just changed lies on gold for a moment. */
-.pv-scene--inline-meta .ui-text-morph::before {
+.pv-scene--metadata .ui-text-morph::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -27,12 +27,12 @@
   transition: opacity 320ms var(--ease);
 }
 
-.pv-scene--inline-meta[data-beat="1"] .ui-text-morph::before {
+.pv-scene--metadata[data-beat="1"] .ui-text-morph::before {
   opacity: 1;
 }
 
 @container pv-scene (width < 220px) {
-  .pv-scene--inline-meta .ui-description-list {
+  .pv-scene--metadata .ui-description-list {
     gap: 6px 10px;
     font-size: 14px;
     line-height: 24px;

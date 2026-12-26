@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "送信待ち", zh: "待发消息", en: "Message queue" },
+  title: { ja: "メッセージキュー", zh: "待发队列", en: "Message queue" },
   group: "agents",
   order: 25,
 };

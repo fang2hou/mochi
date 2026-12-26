@@ -24,7 +24,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "メッセージの入力", zh: "消息输入框", en: "Composer" },
+  title: { ja: "コンポーザー", zh: "消息输入框", en: "Composer" },
   group: "agents",
   order: 2,
 };

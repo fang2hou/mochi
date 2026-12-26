@@ -12,7 +12,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "確認の質問", zh: "提问确认", en: "Questionnaire" },
+  title: { ja: "質問フォーム", zh: "提问表单", en: "Questionnaire" },
   group: "agents",
   order: 14,
 };

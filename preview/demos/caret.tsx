@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "キャレット", zh: "文字光标", en: "Caret" },
+  title: { ja: "キャレット", zh: "输入光标", en: "Caret" },
   group: "motion",
   order: 2,
 };

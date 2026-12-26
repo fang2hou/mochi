@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "モデルの選択", zh: "模型选择", en: "Model picker" },
+  title: { ja: "モデルピッカー", zh: "模型选择器", en: "Model picker" },
   group: "agents",
   order: 3,
 };

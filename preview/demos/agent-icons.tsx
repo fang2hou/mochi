@@ -21,7 +21,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "エージェントのアイコン", zh: "智能体图标", en: "Agent icons" },
+  title: { ja: "エージェントアイコン", zh: "智能体图标", en: "Agent icons" },
   group: "agents",
   order: 27,
 };

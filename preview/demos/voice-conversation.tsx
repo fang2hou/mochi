@@ -14,7 +14,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "音声での会話", zh: "语音对话", en: "Voice conversation" },
+  title: { ja: "音声会話", zh: "语音对话", en: "Voice conversation" },
   group: "agents",
   order: 21,
 };
