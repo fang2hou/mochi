@@ -38,26 +38,30 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    basicNote: "ふだんは線のアイコンを使い、lucide-react から選びます。",
-    filled: "塗り",
+    basicNote:
+      "通常はアウトラインアイコンを使い、lucide-react から import します。",
+    filled: "塗りつぶし",
     filledNote:
-      "塗りはオンになっているものの印で、lucide-extended-react から選びます。",
-    duotone: "2トーン",
+      "有効（オン）の状態を表すときに使い、lucide-extended-react から import します。",
+    duotone: "デュオトーン",
     duotoneNote:
-      "空の画面のような広く静かな場所に20px以上で使い、ライトの画面でいちばん映えます。同じく lucide-extended-react から選びます。",
+      "エンプティステートなどの広い余白がある箇所に 20 px 以上で使い、ライトモードで最も映えます。lucide-extended-react から import します。",
     off: "オフ",
     on: "オン",
     sizes: "サイズ",
     sizesNote:
-      "線の太さは大きさに合わせて変わり、どの大きさでも同じ濃さに見えます。",
-    optical: "見た目の大きさ",
-    opticalNote: "輪郭が小さい図柄を、隣と同じ大きさに見えるまで広げます。",
+      "サイズに応じて線幅を自動調整するため、どのサイズでも視覚的な濃さが揃います。",
+    optical: "視覚サイズの補正",
+    opticalNote:
+      "opticalScale prop で余白の多い図柄を拡大し、隣接するアイコンと見た目の大きさを揃えます。",
     before: "補正前",
     after: "補正後",
-    own: "独自の図形",
-    ownNote: "Lucide にない、もっとしっかりした形が要るときに使います。",
-    scene: "録音の操作",
-    sceneNote: "アイコンはボタンに直接置き、色のついた四角には載せません。",
+    own: "専用グリフ",
+    ownNote:
+      "一時停止や停止など、Lucide にない塗りつぶし形状のグリフを提供します。",
+    scene: "録音コントロール",
+    sceneNote:
+      "アイコンは色付きの背景タイルで囲まず、ボタン内に直接配置します。",
     stop: "録音を終了",
     pause: "一時停止",
     mic: "マイクを確認",
