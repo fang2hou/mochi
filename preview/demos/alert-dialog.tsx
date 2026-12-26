@@ -23,20 +23,21 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "確認ダイアログ", zh: "确认对话框", en: "Alert dialog" },
+  title: { ja: "アラートダイアログ", zh: "确认对话框", en: "Alert dialog" },
   group: "overlays",
   order: 2,
 };
 
 const texts = defineTexts({
   ja: {
-    danger: "取り返しのつかない操作",
-    warning: "注意が必要な操作",
-    locked: "処理中は閉じない",
-    lockedNote: "処理が終わるまで、ダイアログは閉じず、ボタンも押せません。",
-    confirm: "確認を一行で",
+    danger: "破壊的な操作の確認",
+    warning: "警告を伴う操作の確認",
+    locked: "処理中のロック",
+    lockedNote:
+      "locked prop が有効な間はダイアログを閉じられず、ボタンも無効になります。",
+    confirm: "ConfirmDialog による確認",
     confirmNote:
-      "フォーカスは初めにキャンセルに置かれ、背景をクリックしても閉じません。",
+      "初期フォーカスはキャンセルボタンに置かれ、バックドロップをクリックしても閉じません。",
     end: "会議を終了",
     endTitle: "会議を終了しますか？",
     endText: "録音を止めて、議事録の作成を始めます。",
@@ -49,8 +50,9 @@ const texts = defineTexts({
     overwriteTitle: "ほかの人の変更を上書きしますか？",
     overwriteText: "3分前に、別の参加者がこのメモを書き換えています。",
     overwriteIt: "上書きする",
-    parts: "部品を組み合わせる",
-    partsNote: "AlertDialog の各部品で、自由に組み立てられます。",
+    parts: "サブコンポーネントの組み合わせ",
+    partsNote:
+      "AlertDialog のサブコンポーネントを組み合わせて構成をカスタマイズできます。",
     discard: "下書きを破棄",
     discardTitle: "下書きを破棄しますか？",
     discardText: "書きかけのメモは保存されていません。",
