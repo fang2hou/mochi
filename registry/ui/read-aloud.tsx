@@ -132,7 +132,7 @@ export function ReadAloud({
         <IconButton
           label={text.stop}
           size="compact"
-          tone="plain"
+          tone="secondary"
           className="ui-read-aloud__stop"
           {...presenceProps(closing)}
           onClick={() => {
@@ -140,7 +140,7 @@ export function ReadAloud({
             onStateChange("stopped");
           }}
         >
-          <StopGlyph size={14} />
+          <StopGlyph size={16} />
         </IconButton>
       )}
       {region}
