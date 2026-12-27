@@ -62,7 +62,7 @@ export function drawSelection(
   layer.replaceChildren(
     ...lines.map((line, index) => {
       const mark = page.createElement("span");
-      mark.className = "ui-round-selection__line";
+      mark.className = "ui-selection-drawing__line";
       Object.assign(mark.style, {
         left: `${line.left}px`,
         top: `${line.top}px`,

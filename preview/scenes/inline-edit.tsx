@@ -1,8 +1,6 @@
 import { MousePointer2 } from "lucide-react";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
-import "../../registry/ui/inline-edit.css";
-import "../../registry/ui/selection-drawing.css";
 import "./inline-edit.css";
 
 export const texts = defineTexts({
@@ -19,7 +17,7 @@ export default function InlineEditScene() {
       <div className="pv-heading">
         <strong>
           <span className="pv-heading__chosen">
-            <span className="ui-round-selection__line" />
+            <span className="pv-heading__ground" />
             {t.chosen}
           </span>
           {t.rest}
