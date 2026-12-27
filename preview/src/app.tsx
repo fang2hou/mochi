@@ -62,6 +62,7 @@ const chatCode = pageCode(
   "chat-supplier",
   "chat-trip",
   "chat-meeting",
+  "chat-shopping",
 );
 
 function Navigation() {

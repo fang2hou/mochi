@@ -1,0 +1,11 @@
+.pv-scene--parcel-track .ui-parcel-track {
+  width: 230px;
+  zoom: 1.2;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--parcel-track .ui-parcel-track {
+    width: calc(100% - 24px);
+    zoom: 1;
+  }
+}

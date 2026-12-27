@@ -792,6 +792,26 @@ const id = toast.add({
     use: "People asked to a meeting: whether each can, the local time there, and later the answers.",
     not: "picking people (`combobox`), or a general list of records (`list`).",
   },
+  "ranked-choice": {
+    use: "Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback.",
+    not: "options told only by how they differ (`alternatives`), or a long list of results (`list`, `data-table`).",
+  },
+  comparison: {
+    use: "Two or three things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so.",
+    not: "rows of data to sort or select (`data-table`), or facts about one thing (`metadata`).",
+  },
+  "price-offers": {
+    use: "One thing at several shops with shipping, tax, coupons and points, the lowest total first.",
+    not: "ways to pay (`payment-method`), or plans of a service (`alternatives`).",
+  },
+  "order-summary": {
+    use: "What is bought and every part of its sum before one pays, also with the total from before a change.",
+    not: "a paid ticket or room (`booking-card`), or figures of a report (`stat-tile`).",
+  },
+  "parcel-track": {
+    use: "Where a parcel is, as four or five steps on a quiet line; also cancelled.",
+    not: "the steps of an agent (`agent-steps`), or a share of work done (`progress`).",
+  },
   "booking-card": {
     use: "A booked ticket or room with its way, number, and price; also held or cancelled.",
     not: "asking for permission to book (`approval`), or a preview on hover (`preview-card`).",

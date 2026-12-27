@@ -2,6 +2,11 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "parcel-track": "Suivi de colis",
+    "order-summary": "Récapitulatif de commande",
+    "price-offers": "Offres de prix",
+    comparison: "Comparatif",
+    "ranked-choice": "Choix pondéré",
     "booking-card": "Carte de réservation",
     "attendee-list": "Liste des participants",
     availability: "Disponibilités",

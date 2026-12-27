@@ -41,7 +41,16 @@ export interface Inquiry {
 // What the agent has prepared and the user goes through: a claim, a form. `chat-works.tsx` has the parts.
 export interface Work {
   readonly kind:
-    "expenses" | "supplier" | "trip" | "bookings" | "meeting" | "answers";
+    | "expenses"
+    | "supplier"
+    | "trip"
+    | "bookings"
+    | "meeting"
+    | "answers"
+    | "shopping"
+    | "order"
+    | "parcel"
+    | "redirect";
   // What the user has said is not to be in it.
   readonly without?: readonly string[];
   // What was decided in an earlier work, as `{hotel}`.

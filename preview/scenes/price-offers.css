@@ -1,0 +1,15 @@
+.pv-scene--price-offers .ui-price-offers {
+  width: 250px;
+  zoom: 1.1;
+}
+
+.pv-scene--price-offers .ui-badge {
+  display: none;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--price-offers .ui-price-offers {
+    width: calc(100% - 20px);
+    zoom: 1;
+  }
+}

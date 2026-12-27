@@ -32,6 +32,11 @@ import { MessageQueue } from "../registry/ui/message-queue";
 import { ModelPicker } from "../registry/ui/model-picker";
 import { Plan } from "../registry/ui/plan";
 import { Questionnaire } from "../registry/ui/questionnaire";
+import { Comparison } from "../registry/ui/comparison";
+import { OrderSummary } from "../registry/ui/order-summary";
+import { ParcelTrack } from "../registry/ui/parcel-track";
+import { PriceOffers } from "../registry/ui/price-offers";
+import { RankedChoice } from "../registry/ui/ranked-choice";
 import { ReadAloud } from "../registry/ui/read-aloud";
 import { Reasoning } from "../registry/ui/reasoning";
 import { type ReviewItem, ReviewStrip } from "../registry/ui/review-strip";
@@ -656,6 +661,129 @@ export const agents = {
           ))}
         </ol>
       </section>
+    ),
+    act: "none",
+  },
+  "ranked-choice": {
+    mochi: ({ turn }) => (
+      <RankedChoice
+        label="Lamps"
+        counting={turn % 2 === 0 ? ["small"] : ["bright"]}
+        onCountingChange={nothing}
+        criteria={[
+          { id: "bright", label: "Brighter" },
+          { id: "small", label: "Smaller" },
+        ]}
+        items={[
+          {
+            value: "arm",
+            label: "Long Arm",
+            scores: { bright: 1, small: 0.2 },
+          },
+          { value: "clip", label: "Clip", scores: { bright: 0.2, small: 1 } },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <button type="button">Brighter</button>
+        <button type="button">Smaller</button>
+        <BaseRadioGroup aria-label="Lamps" value="arm">
+          {(turn % 2 === 0 ? ["clip", "arm"] : ["arm", "clip"]).map((each) => (
+            <BaseRadio.Root key={each} value={each}>
+              {each}
+            </BaseRadio.Root>
+          ))}
+        </BaseRadioGroup>
+      </div>
+    ),
+    act: "none",
+  },
+  comparison: {
+    mochi: ({ turn }) => (
+      <Comparison
+        label="Lamps"
+        current={turn % 2 === 0 ? "arm" : "clip"}
+        items={[
+          { id: "arm", label: "Long Arm" },
+          { id: "clip", label: "Clip" },
+        ]}
+        rows={[
+          { id: "price", label: "Price", values: { arm: "$64", clip: "$29" } },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <table>
+        <tbody>
+          <tr>
+            <th>Price</th>
+            <td data-current={turn % 2 === 0}>$64</td>
+            <td data-current={turn % 2 === 1}>$29</td>
+          </tr>
+        </tbody>
+      </table>
+    ),
+    act: "none",
+  },
+  "price-offers": {
+    mochi: ({ turn }) => (
+      <PriceOffers
+        label="Shops"
+        format={String}
+        value={turn % 2 === 0 ? "a" : "b"}
+        onValueChange={nothing}
+        offers={[
+          { value: "a", shop: "Homewell", price: 45 },
+          { value: "b", shop: "Lamp Store", price: 42 },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseRadioGroup aria-label="Shops" value={turn % 2 === 0 ? "a" : "b"}>
+        <BaseRadio.Root value="b">Lamp Store 42</BaseRadio.Root>
+        <BaseRadio.Root value="a">Homewell 45</BaseRadio.Root>
+      </BaseRadioGroup>
+    ),
+  },
+  "order-summary": {
+    mochi: ({ turn }) => (
+      <OrderSummary
+        items={[{ id: "lamp", name: "Lamp", amount: "$42" }]}
+        parts={[["Shipping", "$3"]]}
+        total={turn % 2 === 0 ? "$45" : "$51"}
+      />
+    ),
+    bare: ({ turn }) => (
+      <dl>
+        <dt>Lamp</dt>
+        <dd>$42</dd>
+        <dt>Total</dt>
+        <dd>{turn % 2 === 0 ? "$45" : "$51"}</dd>
+      </dl>
+    ),
+    act: "none",
+  },
+  "parcel-track": {
+    mochi: ({ turn }) => (
+      <ParcelTrack
+        label="Parcel"
+        current={turn % 2 === 0 ? "packed" : "way"}
+        steps={[
+          { id: "packed", label: "Packed" },
+          { id: "way", label: "On its way" },
+          { id: "there", label: "Delivered" },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <ol>
+        {["Packed", "On its way", "Delivered"].map((each, at) => (
+          <li key={each} aria-current={at === turn % 2 ? "step" : undefined}>
+            {each}
+          </li>
+        ))}
+      </ol>
     ),
     act: "none",
   },

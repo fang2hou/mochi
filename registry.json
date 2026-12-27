@@ -74,6 +74,7 @@
         "fang2hou/mochi/column-layout",
         "fang2hou/mochi/combobox",
         "fang2hou/mochi/command",
+        "fang2hou/mochi/comparison",
         "fang2hou/mochi/composer",
         "fang2hou/mochi/composer-keys",
         "fang2hou/mochi/content-transition",
@@ -97,6 +98,7 @@
         "fang2hou/mochi/elapsed-minutes",
         "fang2hou/mochi/elapsed-time",
         "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/end-prices",
         "fang2hou/mochi/error-banner",
         "fang2hou/mochi/error-boundary",
         "fang2hou/mochi/error-reports",
@@ -142,6 +144,7 @@
         "fang2hou/mochi/notice",
         "fang2hou/mochi/number-field",
         "fang2hou/mochi/option-list",
+        "fang2hou/mochi/order-summary",
         "fang2hou/mochi/page",
         "fang2hou/mochi/page-header",
         "fang2hou/mochi/page-slots",
@@ -149,6 +152,7 @@
         "fang2hou/mochi/panel-group",
         "fang2hou/mochi/panel-line",
         "fang2hou/mochi/panel-sizes",
+        "fang2hou/mochi/parcel-track",
         "fang2hou/mochi/part",
         "fang2hou/mochi/payment-card",
         "fang2hou/mochi/payment-card-fields",
@@ -168,11 +172,14 @@
         "fang2hou/mochi/presence",
         "fang2hou/mochi/press",
         "fang2hou/mochi/preview-card",
+        "fang2hou/mochi/price-offers",
         "fang2hou/mochi/progress",
         "fang2hou/mochi/prose",
         "fang2hou/mochi/questionnaire",
         "fang2hou/mochi/questionnaire-state",
         "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/ranked-choice",
+        "fang2hou/mochi/ranking",
         "fang2hou/mochi/read-aloud",
         "fang2hou/mochi/reasoning",
         "fang2hou/mochi/remembered",
@@ -1826,6 +1833,33 @@
       ]
     },
     {
+      "name": "comparison",
+      "type": "registry:ui",
+      "title": "Comparison",
+      "description": "Two or three things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/comparison.tsx",
+          "type": "registry:ui",
+          "target": "@ui/comparison.tsx"
+        },
+        {
+          "path": "registry/ui/comparison.css",
+          "type": "registry:ui",
+          "target": "@ui/comparison.css"
+        }
+      ]
+    },
+    {
       "name": "composer",
       "type": "registry:ui",
       "title": "Composer",
@@ -2377,6 +2411,20 @@
           "path": "registry/ui/empty-state.css",
           "type": "registry:ui",
           "target": "@ui/empty-state.css"
+        }
+      ]
+    },
+    {
+      "name": "end-prices",
+      "type": "registry:ui",
+      "title": "end-prices",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/end-prices.ts",
+          "type": "registry:ui",
+          "target": "@ui/end-prices.ts"
         }
       ]
     },
@@ -3470,6 +3518,32 @@
       ]
     },
     {
+      "name": "order-summary",
+      "type": "registry:ui",
+      "title": "Order summary",
+      "description": "What is bought and every part of its sum before one pays, also with the total from before a change.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/order-summary.tsx",
+          "type": "registry:ui",
+          "target": "@ui/order-summary.tsx"
+        },
+        {
+          "path": "registry/ui/order-summary.css",
+          "type": "registry:ui",
+          "target": "@ui/order-summary.css"
+        }
+      ]
+    },
+    {
       "name": "page",
       "type": "registry:ui",
       "title": "Page",
@@ -3626,6 +3700,32 @@
           "path": "registry/ui/panel-sizes.ts",
           "type": "registry:ui",
           "target": "@ui/panel-sizes.ts"
+        }
+      ]
+    },
+    {
+      "name": "parcel-track",
+      "type": "registry:ui",
+      "title": "Parcel track",
+      "description": "Where a parcel is, as four or five steps on a quiet line; also cancelled.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/parcel-track.tsx",
+          "type": "registry:ui",
+          "target": "@ui/parcel-track.tsx"
+        },
+        {
+          "path": "registry/ui/parcel-track.css",
+          "type": "registry:ui",
+          "target": "@ui/parcel-track.css"
         }
       ]
     },
@@ -4058,6 +4158,35 @@
       ]
     },
     {
+      "name": "price-offers",
+      "type": "registry:ui",
+      "title": "Price offers",
+      "description": "One thing at several shops with shipping, tax, coupons and points, the lowest total first.",
+      "categories": ["agents"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/end-prices",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/price-offers.tsx",
+          "type": "registry:ui",
+          "target": "@ui/price-offers.tsx"
+        },
+        {
+          "path": "registry/ui/price-offers.css",
+          "type": "registry:ui",
+          "target": "@ui/price-offers.css"
+        }
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
@@ -4184,6 +4313,56 @@
           "path": "registry/ui/radio-group.css",
           "type": "registry:ui",
           "target": "@ui/radio-group.css"
+        }
+      ]
+    },
+    {
+      "name": "ranked-choice",
+      "type": "registry:ui",
+      "title": "Ranked choice",
+      "description": "Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback.",
+      "categories": ["agents"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/ranking",
+        "fang2hou/mochi/skeleton",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/toggle",
+        "fang2hou/mochi/toggle-group",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/ranked-choice.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ranked-choice.tsx"
+        },
+        {
+          "path": "registry/ui/ranked-choice.css",
+          "type": "registry:ui",
+          "target": "@ui/ranked-choice.css"
+        }
+      ]
+    },
+    {
+      "name": "ranking",
+      "type": "registry:ui",
+      "title": "ranking",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/ranking.ts",
+          "type": "registry:ui",
+          "target": "@ui/ranking.ts"
         }
       ]
     },

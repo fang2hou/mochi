@@ -4,11 +4,13 @@ import {
   Luggage,
   type LucideIcon,
   ReceiptText,
+  ShoppingBag,
 } from "lucide-react";
 import type { Script } from "./chat-script";
 import { expenseTexts } from "./expense-texts";
 import { type SiteLanguage, type Texts, textsIn } from "./language";
 import { meetingTexts } from "./meeting-texts";
+import { shoppingTexts } from "./shopping-texts";
 import { supplierTexts } from "./supplier-texts";
 import { tripTexts } from "./trip-texts";
 
@@ -36,6 +38,7 @@ const scene =
   });
 
 const scenes = [
+  scene("shopping", ShoppingBag, shoppingTexts),
   scene("trip", Luggage, tripTexts),
   scene("meeting", CalendarSearch, meetingTexts),
   scene("expenses", ReceiptText, expenseTexts),

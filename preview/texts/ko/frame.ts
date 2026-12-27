@@ -2,6 +2,11 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "parcel-track": "배송 조회",
+    "order-summary": "주문 요약",
+    "price-offers": "판매처별 가격",
+    comparison: "비교표",
+    "ranked-choice": "우선순위 선택",
     "booking-card": "예약 카드",
     "attendee-list": "참석자 목록",
     availability: "가능 시간표",

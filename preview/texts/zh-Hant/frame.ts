@@ -2,6 +2,11 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "parcel-track": "包裹追蹤",
+    "order-summary": "訂單明細",
+    "price-offers": "通路比價",
+    comparison: "比較表",
+    "ranked-choice": "偏好排序",
     "booking-card": "預訂卡片",
     "attendee-list": "與會者名單",
     availability: "空檔時段",
