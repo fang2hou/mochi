@@ -371,7 +371,7 @@ function Checkout() {
         }}
       >
         <span>{t.total}</span>
-        <strong style={{ fontSize: "var(--text-3xl)" }}>{t.sum}</strong>
+        <strong style={{ fontSize: "var(--text-title)" }}>{t.sum}</strong>
       </div>
       <FeedbackButton
         tone="primary"

@@ -100,8 +100,8 @@
     opacity: 1;
     scale: 1.5 1;
     transition:
-      opacity var(--duration-press) var(--ease-out),
-      scale var(--duration-press) var(--ease-out);
+      opacity var(--duration-press) var(--ease-arrive),
+      scale var(--duration-press) var(--ease-arrive);
   }
 
   .ui-panel-line[data-panels="vertical"][data-drawn] > .ui-panel-line__grip {
@@ -110,7 +110,7 @@
 
   .ui-panel-line:focus-visible > .ui-panel-line__grip {
     opacity: 1;
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 2px;
   }
 }

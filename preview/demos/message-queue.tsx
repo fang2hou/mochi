@@ -121,7 +121,7 @@ function WithComposer() {
           minHeight: 20,
           margin: "var(--space-6) 0 0",
           color: "var(--color-text-2)",
-          fontSize: "var(--text-sm)",
+          fontSize: "var(--text-note)",
           lineHeight: "20px",
         }}
       >

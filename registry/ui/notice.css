@@ -9,7 +9,7 @@
     min-height: 48px;
     padding: var(--space-5) var(--space-8);
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 

@@ -4,7 +4,7 @@ import {
   listCommand,
   themeImports,
 } from "../../../tooling/agent-setup";
-import { brand, installCommand } from "../../../tooling/brand";
+import { brand, installCommand, setupCommand } from "../../../tooling/brand";
 import { block, repositoryAddress, skillAgents } from "../../src/agent-prompt";
 import { perAgent } from "../../src/agent-setup-texts";
 import type { FurtherTexts } from "../../src/define-texts";
@@ -84,25 +84,34 @@ mochi는 Base UI와 순수 CSS로 만든 React 19 컴포넌트 라이브러리�
 mochi는 React 19, TypeScript, 그리고 CSS import를 지원하는 번들러(Vite, Next.js 등)가 필요합니다. 이 폴더에 아직 React 앱이 없다면 먼저 물어본 뒤 아래 명령어로 앱을 만들고 패키지를 설치하세요.
 ${block(createCommand(manager))}
 
-2. 컴포넌트 경로 설정
+2. mochi 추가
+Tailwind CSS v4를 쓰는 프로젝트라면 A를, 아니라면 B를 따르세요.
+
+A. Tailwind CSS v4를 쓰는 경우
+프로젝트 루트에서 아래 명령어를 실행하세요. 스크립트가 컴포넌트를 추가하고, Tailwind를 불러오는 스타일시트와 연결하며, AGENTS.md에 구분 표시가 된 디자인 규칙 블록을 추가합니다. components.json은 없을 때만 새로 만들고, 스크립트 자체 파일은 프로젝트에 남기지 않습니다.
+${block(setupCommand(manager, "button"))}
+- 기본적으로 페이지의 글꼴, 글자 크기, 스크롤 방식은 그대로 유지됩니다. 새 앱이라면 mochi 스타일을 페이지 전체에 적용할지 먼저 물어보고, 적용하기로 하면 --page를 붙이세요.
+- 제가 AGENTS.md나 CLAUDE.md를 수정하지 않기를 원하면 --no-agents를 붙이세요.
+- 스크립트가 마지막에 출력하는 안내를 보여 주고, 그 내용을 적용하기 전에 먼저 물어보세요. tokens.css나 base.css를 직접 import하지 마세요.
+
+B. Tailwind CSS v4를 쓰지 않는 경우
 프로젝트 루트에 components.json이 없다면 아래 내용으로 만드세요. 컴포넌트는 aliases에 지정한 폴더에 들어갑니다(소스 폴더 구조가 다르면 src/ui를 프로젝트에 맞게 바꾸세요).
 ${block(componentsJson, "json")}
-components.json이 이미 있다면 건드리지 말고, 3단계에서 --path src/mochi를 넘긴 뒤 아래 import 경로도 그에 맞춰 바꾸세요.
-
-3. 첫 컴포넌트와 기본 스타일 설치
+components.json이 이미 있다면 건드리지 말고, 아래 명령어에 --path src/mochi를 넘긴 뒤 import 경로도 그에 맞춰 바꾸세요.
 ${block(`${installCommand(manager, "button")} --yes`)}
-앱의 진입점 파일(src/main.tsx, Next.js라면 app/layout.tsx)에서 토큰과 기본 스타일을 한 번 불러오세요. Tailwind를 쓰는 프로젝트라면 Tailwind 뒤에, 앱 자체 스타일시트보다는 앞에 두어야 합니다.
+앱의 진입점 파일(src/main.tsx, Next.js라면 app/layout.tsx)에서 토큰과 기본 스타일을 한 번 불러오세요. Tailwind v3를 쓰는 프로젝트라면 Tailwind 뒤에, 앱 자체 스타일시트보다는 앞에 두어야 합니다.
 ${block(themeImports, "ts")}
-<html>의 lang 속성을 앱 UI 언어에 맞게 지정하세요.
 
-4. 스킬 설치
+어느 쪽이든 <html>의 lang 속성을 앱 UI 언어에 맞게 지정하세요.
+
+3. 스킬 설치
 mochi 스킬이 이미 설치되어 있으면 아래 명령어가 기존 파일을 덮어쓰므로 먼저 물어보세요. 사용 중인 에이전트에 맞는 명령어를 실행하세요.
 - Claude Code: ${claude.skill}
 - Codex: ${codex.skill}
 - 기타 에이전트: ${other.skill} --agent <name> --yes
   <name> 값은 ${skillAgents} 목록에서 확인하세요.
 
-5. shadcn MCP 서버 연결
+4. shadcn MCP 서버 연결
 shadcn MCP 서버는 GitHub에서 mochi를 바로 읽어 오므로 components.json에 별도 레지스트리를 등록할 필요가 없습니다. 이미 shadcn 서버가 설정되어 있다면 그대로 두세요.
 - Claude Code: ${claude.mcp}
 - Codex: ${codex.mcp}
@@ -111,9 +120,9 @@ shadcn MCP 서버는 GitHub에서 mochi를 바로 읽어 오므로 components.js
 ${block(other.mcp, "json")}
   OpenCode처럼 다른 설정 형식을 쓰는 도구라면 해당 문서의 안내에 따라 같은 서버를 추가하세요.
 
-6. 동작 확인
+5. 동작 확인
 - ${listCommand(manager)} 명령어를 실행해 mochi 컴포넌트 목록이 나오는지 확인하세요.
-- 4단계에서 안내된 폴더에 SKILL.md가 있는지 확인하세요.
+- 3단계에서 안내된 폴더에 SKILL.md가 있는지 확인하세요.
 - 타입 검사와 프로덕션 빌드를 실행해 모두 통과하는지 확인하세요.
 - MCP 서버를 쓰기 위해 재시작이나 승인이 필요하면 알려 주세요. 이미 켜져 있다면 ${brand.repository}에서 dialog를 조회해 동작을 확인하세요.
 

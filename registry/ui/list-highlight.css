@@ -72,7 +72,7 @@
 
   .ui-list-highlight[data-pressed] {
     transition-duration: var(--duration-press);
-    transition-timing-function: var(--ease-out);
+    transition-timing-function: var(--ease-arrive);
 
     @media (prefers-reduced-motion: no-preference) {
       scale: var(--press-scale);

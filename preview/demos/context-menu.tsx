@@ -136,11 +136,11 @@ function Basic() {
           maxWidth: "100%",
           height: 140,
           border: "1px dashed var(--color-border-strong)",
-          borderColor: open ? "var(--color-accent)" : undefined,
+          borderColor: open ? "var(--color-accent-ink)" : undefined,
           borderRadius: "var(--surface-radius-control)",
           cornerShape: "squircle",
           color: "var(--color-text-3)",
-          fontSize: "var(--text-sm)",
+          fontSize: "var(--text-note)",
         }}
       >
         {t.here}

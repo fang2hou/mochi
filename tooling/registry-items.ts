@@ -77,6 +77,11 @@ const sheetItems: Readonly<
     description:
       "Maps the variables of stock shadcn components (--background, --primary, --radius, …) to the tokens.",
   },
+  "tailwind.css": {
+    title: "Tailwind",
+    description:
+      "Tokens and base styles for a project with Tailwind v4, whose utilities know the tokens: bg-surface, text-note, rounded-card. The item setup installs and connects it.",
+  },
   ...Object.fromEntries(
     presetNames.map((name) => {
       const { title, about, asTheyCome } = presets[name];
@@ -269,6 +274,23 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
     files: themeSheets.filter((sheet) => names.has(sheet)).map(uiFile),
   };
 
+  // All its files name their place, so the CLI takes it without a components.json.
+  const setup: RegistryItem = {
+    name: "setup",
+    type: "registry:item",
+    title: "Setup for Tailwind",
+    description:
+      "A script that adds parts to a project with Tailwind v4, connects them with its sheet and leaves a note for its agents. It removes itself when it is done.",
+    files: [
+      {
+        path: "registry/setup/mochi.mjs",
+        type: "registry:file",
+        target: "~/mochi.mjs",
+      },
+    ],
+    docs: "Now run it with Bun or Node; it adds the parts you name, connects them with Tailwind and removes itself:\nbun mochi.mjs button card\nnode mochi.mjs button card",
+  };
+
   const optional = new Set(Object.keys(sheetItems).map(itemNameOf));
   const parts = [...components, ...sheets, theme].sort((a, b) =>
     a.name.localeCompare(b.name),
@@ -282,7 +304,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
       .filter((item) => !optional.has(item.name))
       .map((item) => address(item.name)),
   };
-  return [all, ...parts];
+  return [all, setup, ...parts];
 }
 
 export function registryJson(items: readonly RegistryItem[]): string {

@@ -13,7 +13,7 @@
   font-size: 17px;
   line-height: 30px;
   translate: 0 -36px;
-  transition: translate 900ms var(--ease-in-out);
+  transition: translate 900ms var(--ease-move);
 }
 
 .pv-notes > .ui-scroll-area__fade {
@@ -28,7 +28,7 @@
 .pv-notes .ui-scroll-area__thumb {
   height: 56px;
   translate: 0 16px;
-  transition: translate 900ms var(--ease-in-out);
+  transition: translate 900ms var(--ease-move);
 }
 
 .pv-scene--scroll-area[data-beat="1"] {

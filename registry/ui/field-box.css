@@ -20,7 +20,7 @@
     background: var(--color-field);
     --line-color: var(--field-line);
     color: var(--color-text-3);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     cursor: text;
     transition:
@@ -38,7 +38,7 @@
     --field-height: 32px;
     --holder-inset: var(--control-inset);
     padding: 0 var(--space-5);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -47,7 +47,7 @@
     --holder-radius: var(--radius-button-compact);
     --holder-inset: var(--control-inset);
     padding: 0 var(--space-4);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
   }
 
@@ -58,7 +58,7 @@
   }
 
   .ui-field-box:is(:has(:focus), [data-popup-open]) {
-    --line-color: var(--color-accent);
+    --line-color: var(--color-accent-ink);
     --line-width: 1.5px;
     --line-fade: var(--fade-in);
     transition-duration: var(--duration-fade-in);
@@ -184,7 +184,7 @@
   }
 
   .ui-field-trigger:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 2px;
   }
 

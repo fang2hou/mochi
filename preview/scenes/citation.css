@@ -28,7 +28,7 @@
   overflow: hidden;
   transition:
     opacity 240ms var(--ease),
-    translate 420ms var(--ease-out);
+    translate 420ms var(--ease-arrive);
 }
 
 .pv-scene--source[data-beat="1"] .pv-origin {

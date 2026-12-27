@@ -24,7 +24,7 @@
 
 /* The steam over the cup. */
 .pv-brewing svg:not(:nth-child(3)) {
-  animation: pv-steam 2.4s var(--ease-in-out) infinite alternate;
+  animation: pv-steam 2.4s var(--ease-move) infinite alternate;
 }
 
 .pv-brewing svg:nth-child(2) {

@@ -55,7 +55,7 @@
     color-mix(in srgb, var(--surface-color) 0%, transparent) 100%
   );
   opacity: var(--foot-edge, 0);
-  transition: opacity var(--duration-press) var(--ease-out);
+  transition: opacity var(--duration-press) var(--ease-arrive);
   pointer-events: none;
 }
 

@@ -6,7 +6,7 @@
     flex-wrap: wrap;
     gap: var(--space-4);
     min-width: 0;
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -32,7 +32,7 @@
   }
 
   .ui-alternatives__item[data-checked] {
-    --line-color: var(--color-accent);
+    --line-color: var(--color-accent-ink);
     --line-width: 1.5px;
 
     background: var(--color-accent-tint);
@@ -46,7 +46,7 @@
   }
 
   .ui-alternatives__item:focus-visible::before {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 2px;
   }
 
@@ -57,7 +57,7 @@
   .ui-alternatives__label {
     min-width: 0;
     color: var(--color-text-strong);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     font-weight: 700;
   }

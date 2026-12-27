@@ -12,7 +12,7 @@
   white-space: nowrap;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 3px
     no-repeat;
-  transition: background-size 320ms var(--ease-out);
+  transition: background-size 320ms var(--ease-arrive);
 }
 
 .pv-scene--toggle-group:is([data-beat="2"], [data-beat="3"])

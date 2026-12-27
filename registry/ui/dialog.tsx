@@ -96,7 +96,8 @@ export function useEasedHeight<Target extends HTMLElement>(
             duration: milliseconds(
               style.getPropertyValue("--duration-screen") || "240ms",
             ),
-            easing: style.getPropertyValue("--ease-out").trim() || "ease-out",
+            easing:
+              style.getPropertyValue("--ease-arrive").trim() || "ease-out",
           },
         );
         const done = () => {

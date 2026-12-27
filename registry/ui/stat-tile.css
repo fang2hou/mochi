@@ -17,7 +17,7 @@
     min-width: 0;
     padding: var(--space-6) min(var(--space-7), 8%) var(--space-5);
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -38,7 +38,7 @@
   }
 
   .ui-stat-tile__note {
-    font-size: var(--text-2xs);
+    font-size: var(--text-tiny);
     font-weight: 500;
     white-space: normal;
   }
@@ -81,18 +81,18 @@
 
   .ui-stat-tile__value {
     color: var(--color-text);
-    font-size: var(--text-3xl);
+    font-size: var(--text-title);
   }
 
   .ui-stat-tile[data-wrap] .ui-stat-tile__value {
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 16px;
     white-space: normal;
   }
 
   .ui-stat-tile[data-primary],
   .ui-stat-tile[data-primary] .ui-stat-tile__value {
-    color: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 
   .ui-stat-tile[data-primary]:not([data-wrap]) .ui-stat-tile__value {

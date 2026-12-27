@@ -9,7 +9,7 @@ import {
   listCommand,
   themeImports,
 } from "./agent-setup";
-import { installCommand } from "./brand";
+import { installCommand, setupCommand } from "./brand";
 import {
   defaultManager,
   packageManagers,
@@ -45,6 +45,17 @@ test("the MCP server is started by the package manager", () => {
   ]);
 });
 
+test("the README and the skill name the command of the setup", async () => {
+  const page = await Bun.file(
+    join(import.meta.dir, "../skill/references/tailwind.md"),
+  ).text();
+  for (const manager of packageManagers) {
+    const command = setupCommand(manager, "button", "card");
+    expect(readme).toContain(command);
+    expect(page).toContain(command);
+  }
+});
+
 test("the README says the same as the home page", () => {
   const prompt = agentPrompt("en", defaultManager);
   expect(readme).toContain(prompt);
@@ -75,6 +86,7 @@ test("the prompt has every command in every language, for the chosen manager", (
   const blocks = (prompt: string) => prompt.match(/^```[\s\S]*?^```$/gm);
   for (const manager of packageManagers) {
     const commands = [
+      setupCommand(manager, "button"),
       createCommand(manager),
       listCommand(manager),
       ...Object.values(agentCommands(manager)).flatMap(({ skill, mcp }) => [

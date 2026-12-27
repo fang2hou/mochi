@@ -211,7 +211,7 @@ function Commenting() {
           margin: 0,
           padding: "0 var(--space-6)",
           color: "var(--color-text-2)",
-          fontSize: "var(--text-sm)",
+          fontSize: "var(--text-note)",
           whiteSpace: "pre-wrap",
         }}
       >

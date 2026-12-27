@@ -321,7 +321,7 @@ export function letterTransition(
     const timing: KeyframeAnimationOptions = {
       duration: tokenMs("--duration-screen", document),
       easing:
-        getComputedStyle(root).getPropertyValue("--ease-in-out").trim() ||
+        getComputedStyle(root).getPropertyValue("--ease-move").trim() ||
         "ease-in-out",
       fill: "both",
     };

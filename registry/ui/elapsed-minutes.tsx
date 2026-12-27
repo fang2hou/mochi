@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps } from "react";
 import { classes } from "./part";
 import { formatMinutes } from "./time-format";

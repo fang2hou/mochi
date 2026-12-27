@@ -55,7 +55,7 @@
 
   /* The selected item gives way together with the ground it stands on. */
   .ui-selection-indicator[data-pressed] {
-    transition: --ground-press var(--duration-press) var(--ease-out);
+    transition: --ground-press var(--duration-press) var(--ease-arrive);
 
     @media (prefers-reduced-motion: no-preference) {
       --ground-press: var(--press-scale);

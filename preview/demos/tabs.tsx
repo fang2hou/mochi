@@ -344,7 +344,7 @@ function BesideActions() {
               marginInlineEnd: "auto",
               opacity: chosen ? 1 : 0,
               transition:
-                "grid-template-columns var(--duration-screen) var(--ease-in-out), opacity var(--fade-in)",
+                "grid-template-columns var(--duration-screen) var(--ease-move), opacity var(--fade-in)",
             }}
           >
             <div

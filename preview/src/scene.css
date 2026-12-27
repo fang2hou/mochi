@@ -40,7 +40,7 @@
 
 /* When the page comes to rest, it stops in the middle of a breath instead of leaping back to its beginning. */
 .pv-tile__stage .ui-voice-avatar[data-paused] .ui-voice-avatar__breath {
-  animation: ui-voice-avatar-breath 2400ms var(--ease-in-out) infinite alternate;
+  animation: ui-voice-avatar-breath 2400ms var(--ease-move) infinite alternate;
 }
 
 .pv-scene__pointer {

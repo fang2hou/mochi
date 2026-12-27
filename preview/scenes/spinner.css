@@ -2,7 +2,7 @@
   --spinner-round: 1600ms;
   width: 96px;
   height: 96px;
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 @container pv-scene (width < 220px) {

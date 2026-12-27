@@ -46,7 +46,12 @@ import { AnchoredPopover } from "./anchored-popover";
     }}
   >
     <strong>Comment</strong>
-    <span style={{ color: "var(--color-text-3)", fontSize: "var(--text-sm)" }}>
+    <span
+      style={{
+        color: "var(--color-text-3)",
+        fontSize: "var(--text-note)",
+      }}
+    >
       Focus lands right here after the menu closes.
     </span>
   </div>

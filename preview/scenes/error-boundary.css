@@ -58,7 +58,7 @@
   background: var(--color-sunken);
   transform-origin: bottom;
   scale: 1 0;
-  transition: scale 420ms var(--ease-out);
+  transition: scale 420ms var(--ease-arrive);
 }
 
 .pv-panes__chart > :nth-child(2) {

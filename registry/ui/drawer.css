@@ -86,7 +86,7 @@
       var(--drawer-swipe-movement-x, 0px),
       var(--drawer-swipe-movement-y, 0px)
     );
-    transition: transform var(--duration-screen) var(--ease-out);
+    transition: transform var(--duration-screen) var(--ease-arrive);
     will-change: transform;
   }
 
@@ -233,7 +233,7 @@
     transition-duration: calc(
       var(--drawer-swipe-strength, 1) * var(--duration-screen)
     );
-    transition-timing-function: var(--ease-in-out);
+    transition-timing-function: var(--ease-move);
   }
 
   .ui-drawer[data-swiping] {
@@ -275,7 +275,7 @@
   .ui-drawer__title {
     grid-column: 1;
     margin: 0;
-    font-size: var(--text-3xl);
+    font-size: var(--text-title);
     line-height: 28px;
     font-weight: 700;
   }
@@ -284,7 +284,7 @@
     grid-column: 1;
     margin: 0;
     color: var(--color-text-2);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
   }
 

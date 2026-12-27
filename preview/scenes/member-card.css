@@ -15,6 +15,6 @@
 
   .pv-scene--member-card .ui-card-wallet__pocket > .ui-button {
     padding-inline: var(--space-3);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
   }
 }

@@ -186,7 +186,7 @@ function Meeting({
       <DateLabel at={start} />
       <span
         className="ui-tabular"
-        style={{ color: "var(--color-text-2)", fontSize: "var(--text-sm)" }}
+        style={{ color: "var(--color-text-2)", fontSize: "var(--text-note)" }}
       >
         {formatClock(start)}〜{formatClock(end)}
       </span>

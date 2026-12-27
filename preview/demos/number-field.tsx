@@ -294,11 +294,14 @@ function RoomCost() {
         }}
       >
         <span
-          style={{ color: "var(--color-text-2)", fontSize: "var(--text-sm)" }}
+          style={{ color: "var(--color-text-2)", fontSize: "var(--text-note)" }}
         >
           {t.sum}
         </span>
-        <strong className="ui-tabular" style={{ fontSize: "var(--text-2xl)" }}>
+        <strong
+          className="ui-tabular"
+          style={{ fontSize: "var(--text-subtitle)" }}
+        >
           {((people ?? 0) * (price ?? 0)).toLocaleString()} {t.yen}
         </strong>
       </p>

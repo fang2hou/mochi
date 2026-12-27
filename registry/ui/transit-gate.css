@@ -48,18 +48,18 @@
     left: calc(50% - 26px - var(--passes) / 2);
     width: 52px;
     filter: drop-shadow(0 0 1px var(--color-border-hold));
-    animation: ui-transit-gate-arrive 420ms var(--ease-out);
+    animation: ui-transit-gate-arrive 420ms var(--ease-arrive);
   }
 
   /* The next one comes from the left, it does not walk back. */
   .ui-transit-gate[data-state="open"] .ui-transit-gate__passenger {
     translate: var(--passes) 0;
     animation: none;
-    transition: translate 1100ms var(--ease-in-out);
+    transition: translate 1100ms var(--ease-move);
   }
 
   .ui-transit-gate[data-state="refused"] .ui-transit-gate__passenger {
-    animation: ui-transit-gate-refuse 420ms var(--ease-out);
+    animation: ui-transit-gate-refuse 420ms var(--ease-arrive);
   }
 
   @keyframes ui-transit-gate-arrive {
@@ -129,14 +129,14 @@
     min-width: 0;
     margin: 0;
     color: var(--color-text-2);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     font-variant-numeric: tabular-nums;
   }
 
   .ui-transit-gate__text > strong {
     color: var(--color-text-strong);
-    font-size: var(--text-2xl);
+    font-size: var(--text-subtitle);
     line-height: 26px;
   }
 
@@ -152,6 +152,6 @@
   /* Held to the light: its upper edge lies over the reader. */
   .ui-transit-gate[data-state="touching"] .ui-transit-gate__card {
     translate: 0 -40px;
-    transition: translate 260ms var(--ease-out);
+    transition: translate 260ms var(--ease-arrive);
   }
 }

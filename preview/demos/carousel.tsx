@@ -150,37 +150,49 @@ function Basic() {
       <CarouselContent>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[0]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[0]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[0]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[1]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[1]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[1]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[2]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[2]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[2]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[3]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[3]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[3]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[4]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[4]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[4]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[5]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[5]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[5]}</p>
           </Surface>
         </CarouselItem>
@@ -248,7 +260,7 @@ function OneAtATime() {
               style={{
                 minHeight: 56,
                 margin: "0 0 20px",
-                fontSize: "var(--text-2xl)",
+                fontSize: "var(--text-subtitle)",
                 lineHeight: "28px",
               }}
             >
@@ -272,7 +284,7 @@ function OneAtATime() {
               style={{
                 minHeight: 56,
                 margin: "0 0 20px",
-                fontSize: "var(--text-2xl)",
+                fontSize: "var(--text-subtitle)",
                 lineHeight: "28px",
               }}
             >
@@ -296,7 +308,7 @@ function OneAtATime() {
               style={{
                 minHeight: 56,
                 margin: "0 0 20px",
-                fontSize: "var(--text-2xl)",
+                fontSize: "var(--text-subtitle)",
                 lineHeight: "28px",
               }}
             >
@@ -327,37 +339,49 @@ function WithCount() {
       <CarouselContent>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[0]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[0]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[0]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[1]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[1]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[1]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[2]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[2]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[2]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[3]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[3]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[3]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[4]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[4]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[4]}</p>
           </Surface>
         </CarouselItem>
         <CarouselItem>
           <Surface tone="subtle" radius="section" style={{ padding: 20 }}>
-            <strong style={{ fontSize: "var(--text-lg)" }}>{t.rooms[5]}</strong>
+            <strong style={{ fontSize: "var(--text-heading)" }}>
+              {t.rooms[5]}
+            </strong>
             <p style={{ margin: "56px 0 0" }}>{t.floors[5]}</p>
           </Surface>
         </CarouselItem>
@@ -411,7 +435,7 @@ function Controlled() {
         <CarouselContent>
           <CarouselItem>
             <Surface tone="subtle" radius="section" style={{ padding: 24 }}>
-              <strong style={{ fontSize: "var(--text-lg)" }}>
+              <strong style={{ fontSize: "var(--text-heading)" }}>
                 {t.steps[0]}
               </strong>
               <p style={{ margin: "var(--space-4) 0 0" }}>{t.stepTexts[0]}</p>
@@ -419,7 +443,7 @@ function Controlled() {
           </CarouselItem>
           <CarouselItem>
             <Surface tone="subtle" radius="section" style={{ padding: 24 }}>
-              <strong style={{ fontSize: "var(--text-lg)" }}>
+              <strong style={{ fontSize: "var(--text-heading)" }}>
                 {t.steps[1]}
               </strong>
               <p style={{ margin: "var(--space-4) 0 0" }}>{t.stepTexts[1]}</p>
@@ -427,7 +451,7 @@ function Controlled() {
           </CarouselItem>
           <CarouselItem>
             <Surface tone="subtle" radius="section" style={{ padding: 24 }}>
-              <strong style={{ fontSize: "var(--text-lg)" }}>
+              <strong style={{ fontSize: "var(--text-heading)" }}>
                 {t.steps[2]}
               </strong>
               <p style={{ margin: "var(--space-4) 0 0" }}>{t.stepTexts[2]}</p>

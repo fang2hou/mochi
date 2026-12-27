@@ -2,7 +2,7 @@
 
 @layer components {
   .ui-pagination {
-    --page-text: var(--text-md);
+    --page-text: var(--text-body);
     --page-digit: calc(var(--page-text) * 0.66);
     --page-slot: max(
       28px,
@@ -26,7 +26,7 @@
   }
 
   .ui-pagination--compact {
-    --page-text: var(--text-xs);
+    --page-text: var(--text-label);
     --page-step: 32px;
 
     line-height: 18px;

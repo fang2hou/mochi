@@ -14,7 +14,7 @@
   max-height: none;
   margin-block-start: 6px;
   overflow: hidden;
-  transition: height 320ms var(--ease-out);
+  transition: height 320ms var(--ease-arrive);
 }
 
 .pv-scene--combobox[data-beat="1"] .ui-option-popup {

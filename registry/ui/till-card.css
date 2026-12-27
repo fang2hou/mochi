@@ -93,7 +93,7 @@
   }
 
   .ui-till-card__card:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 2px;
   }
 
@@ -126,7 +126,7 @@
     translate: 0 -102%;
     visibility: hidden;
     transition:
-      translate 260ms var(--ease-in-out),
+      translate 260ms var(--ease-move),
       visibility 0s 260ms;
   }
 
@@ -146,7 +146,7 @@
     margin-block-start: var(--space-4);
     color: var(--color-text-strong);
     /* On a narrow card the number stays within the slip. */
-    font-size: min(var(--text-xl), 5.4cqw);
+    font-size: min(var(--text-lead), 5.4cqw);
     font-weight: 500;
     letter-spacing: 0.02em;
     white-space: nowrap;
@@ -155,7 +155,7 @@
   .ui-till-card__note {
     margin: 0;
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     text-align: center;
   }

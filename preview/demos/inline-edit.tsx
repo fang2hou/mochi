@@ -92,7 +92,7 @@ function Title() {
       style={{
         display: "flex",
         width: 420,
-        fontSize: "var(--text-2xl)",
+        fontSize: "var(--text-subtitle)",
         lineHeight: "28px",
         fontWeight: 700,
       }}

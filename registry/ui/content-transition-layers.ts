@@ -55,7 +55,7 @@ export function layerStage(): LayerStage {
     const page = next.ownerDocument;
     const isFirst = fades.size === 0;
     const easing =
-      getComputedStyle(next).getPropertyValue("--ease-in-out").trim() ||
+      getComputedStyle(next).getPropertyValue("--ease-move").trim() ||
       "ease-in-out";
     const duration = tokenMs(
       still() ? "--duration-fade-out" : "--duration-screen",
@@ -128,7 +128,7 @@ export function layerStage(): LayerStage {
         id: glideId,
         duration: tokenMs("--duration-screen", next.ownerDocument),
         easing:
-          getComputedStyle(next).getPropertyValue("--ease-in-out").trim() ||
+          getComputedStyle(next).getPropertyValue("--ease-move").trim() ||
           "ease-in-out",
       };
       for (const layer of [old, next])

@@ -21,7 +21,7 @@
   background: linear-gradient(var(--color-selection) 0 0) 0 / 100% 100%
     no-repeat;
   color: var(--color-on-selection);
-  transition: background-size 420ms var(--ease-in-out);
+  transition: background-size 420ms var(--ease-move);
 }
 
 .pv-scene--anchored-popover[data-beat="1"] mark {

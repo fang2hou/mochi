@@ -147,7 +147,7 @@ const tile = {
   placeItems: "center",
   width: 180,
   height: 72,
-  fontSize: "var(--text-sm)",
+  fontSize: "var(--text-note)",
   fontWeight: 700,
 } as const;
 
@@ -264,7 +264,7 @@ function Invitation() {
           style={{
             margin: 0,
             color: "var(--color-text-strong)",
-            fontSize: "var(--text-xl)",
+            fontSize: "var(--text-lead)",
             lineHeight: "24px",
           }}
         >

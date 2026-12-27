@@ -10,7 +10,7 @@
     --surface-color: var(--color-surface);
     background: var(--surface-color);
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -26,7 +26,7 @@
 
   .ui-file-changes__title {
     color: var(--color-text-strong);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     font-weight: 700;
   }
 
@@ -72,7 +72,7 @@
   }
 
   button.ui-file-changes__row:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: -2px;
   }
 
@@ -88,7 +88,7 @@
 
   .ui-file-changes__chevron {
     rotate: -90deg;
-    transition: rotate var(--duration-screen) var(--ease-in-out);
+    transition: rotate var(--duration-screen) var(--ease-move);
   }
 
   [data-panel-open] > .ui-file-changes__chevron {
@@ -130,7 +130,7 @@
     display: flex;
     flex: none;
     gap: var(--space-4);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-weight: 700;
   }

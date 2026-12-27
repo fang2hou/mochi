@@ -14,7 +14,7 @@
   }
 
   .ui-progress--accent {
-    --progress-fill: var(--color-accent);
+    --progress-fill: var(--color-accent-ink);
   }
 
   .ui-progress--warning {
@@ -46,7 +46,7 @@
 
   .ui-progress__fill[data-indeterminate] {
     width: 40%;
-    animation: ui-progress-travel 1.6s var(--ease-in-out) infinite;
+    animation: ui-progress-travel 1.6s var(--ease-move) infinite;
   }
 
   @keyframes ui-progress-travel {
@@ -62,7 +62,7 @@
   .ui-progress__label {
     min-width: 0;
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     font-weight: 700;
   }
@@ -70,7 +70,7 @@
   .ui-progress__value {
     grid-column: 2;
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
   }
 

@@ -9,7 +9,7 @@
     min-width: 0;
     height: 24px;
     overflow: hidden;
-    color: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 
   .ui-audio-visualizer__lines {

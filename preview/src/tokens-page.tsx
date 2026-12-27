@@ -99,13 +99,13 @@ const families = [
 const linePattern =
   /^--color-(border|check|scrollbar|knob|switch|skeleton)|-line$|-border$/;
 const inkPattern =
-  /^--color-(text|code|(accent|danger|warning|success|info|ai)(-strong|-pressed)?$)/;
+  /^--color-(text|code|(accent|danger|warning|success|info|ai)(-ink|-strong|-pressed)?$)/;
 const semanticPattern = /^--color-(accent|danger|warning|success|ai)/;
 
 // Grounds with letters of their own.
 const lettersOn: Readonly<Record<string, string>> = {
   "--color-thumb": "--color-on-thumb",
-  "--color-accent": "--color-on-solid",
+  "--color-accent-ink": "--color-on-solid",
   "--color-danger-solid": "--color-on-danger-solid",
   "--color-accent-tint": "--color-on-accent-tint",
   "--color-info-tint": "--color-info",
@@ -544,9 +544,9 @@ function Shadows({ tokens }: TokensProps) {
 
 const curves = [
   "--ease",
-  "--ease-out",
-  "--ease-in",
-  "--ease-in-out",
+  "--ease-arrive",
+  "--ease-leave",
+  "--ease-move",
   "--spring-snappy",
 ];
 

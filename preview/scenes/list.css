@@ -36,7 +36,7 @@
 .pv-documents .pv-scene__pointer {
   inset-block-start: 38px;
   inset-inline-end: 44px;
-  transition: translate 420ms var(--ease-in-out);
+  transition: translate 420ms var(--ease-move);
 }
 
 .pv-scene--list[data-beat="1"] .pv-scene__pointer {

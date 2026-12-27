@@ -14,7 +14,7 @@
     corner-shape: squircle;
     background: var(--surface-color);
     color: var(--color-text);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 20px;
   }
 
@@ -116,7 +116,7 @@
   .ui-code-command .ui-scroll-area__lane:focus-visible {
     border-radius: var(--radius-button-tiny);
     corner-shape: squircle;
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: -2px;
   }
 }

@@ -176,7 +176,7 @@ const dot = {
   height: 28,
   borderRadius: "var(--radius-button-compact)",
   cornerShape: "squircle",
-  background: "var(--color-accent)",
+  background: "var(--color-accent-ink)",
 } as const;
 
 function LeadAndTrail() {
