@@ -20,7 +20,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `member-link`: Links a member card to an account by its number: groups and checks the digits while typing, and says in place whether it was found, is linked elsewhere, is unknown, or can’t be checked right now. Your app looks the number up and opens the camera. Not for: a payment card number (`payment-card-fields`).
 - `number-field`: A number with steps and a unit. Not for: numeric strings like ZIP codes (`input`), or approximate values (`slider`).
 - `payment-card`: Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. While the number is unknown, the marks of the networks in `accepted` stand in a row in one color; the recognized one gets its colors. Pass your own marks with `marks`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).
-- `payment-method`: One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along, in one color until hovered or selected (`markTone`); pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: plain options (`radio-group`), or processing a payment.
+- `payment-method`: One list of ways to pay whose selected row opens in place with what it needs. `kind` gives a row its name, icon, group, and place by what is common in the locale; `lastUsed` puts one first; the rest wait behind one more line, in groups when they are many. Pass the brand’s mark from `payment-marks`, `payment-marks-japan`, `payment-marks-china`, or `payment-marks-us` with `mark`; it stays in one color until hovered or selected (`markTone`). These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: plain options (`radio-group`), or processing a payment.
 - `radio-group`: One of 2 to 5 options that need a sentence each. Not for: single-word options (`segmented-control`).
 - `redeem-code`: One field for a promo or gift code: reads it however it was pasted, shows what it gives or why it fails in the same place, and never clears what was typed. Not for: a one-time code (`code-input`).
 - `search-field`: Search or filter input with a clear button.
@@ -174,6 +174,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `bar-code`: Encodes text as Code 128 and returns the bars as one SVG path.
 - `beside`: Finds the next item for arrow-key navigation across items that wrap over multiple rows.
 - `card-face`: The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back. Not for: a content card (`card`).
+- `chat-flow`: Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.
 - `column-layout`: Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.
@@ -208,7 +209,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `payment-marks-japan`: Marks of PayPay, Rakuten Pay, d Barai, au PAY, Merpay, FamiPay, iD, QUICPay, Rakuten Edy, nanaco, and of the carriers docomo, au, and SoftBank in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: decoration, or a way to pay you don’t offer.
 - `payment-marks-us`: Marks of Shop Pay, Venmo, Cash App Pay, Klarna, and Affirm in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: decoration, or a way to pay you don’t offer.
 - `payment-number`: Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.
-- `payment-order`: Sorts payment methods by what is common in the region of a locale.
+- `payment-order`: Sorts payment methods by what is common in the region of a locale, and parts them into groups.
 - `plate-motion`: Springs for a background sliding along a row that can redirect at any time.
 - `point-marks`: Marks of the Japanese point programs Ponta, d POINT, Rakuten Point, and V Point in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real point service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: decoration, or a program you don’t take part in.
 - `postal-code`: The digits, the hyphen, and the caret of `postal-code-field` after a keystroke.
@@ -233,6 +234,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `soft-plates`: Animates list highlight surfaces in the browser along the path computed by `soft-ground`.
 - `soft-shape`: Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.
 - `spinner-film`: The frames of the kneaded `spinner` as one path, so a transform alone plays them.
+- `steady-text`: Works out how much of a text that comes in lumps is to be shown, for `use-steady-text`.
 - `success-glow`: Subtle edge glow on a custom control after its checkmark draws: call `successGlow(control, { after })` in the press handler. Configured with `--glow-color`, `--glow-spread`, and `--glow-duration`. Not for: `feedback`, `checkbox`, and `toast`, which include it; background value changes, initial render, errors, or decoration.
 - `text-diff`: Computes shared characters and per-character interpolation paths between two strings, even mid-transition.
 - `till-card`: The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several in a pocket and draws one out.
@@ -246,6 +248,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `use-count-up`: Counts a figure to its new value without rendering per frame.
 - `use-follow-end`: Follows growing content at the end of a `scroll-area` until the user scrolls up.
 - `use-now`: Live current time for timers and counters.
+- `use-steady-text`: Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.
 - `use-takeover`: Focus management for a mode that replaces the current view: claims focus, closes on Escape, and restores focus.
 - `use-wake-lock`: Keeps the screen awake while something has to be scanned.
 - `voice-look`: Eye and mouth geometry for `voice-avatar` across states, including blink and smile timing.
