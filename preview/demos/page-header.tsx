@@ -20,7 +20,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "ページヘッダー", zh: "页头", en: "Page header" },
   group: "layout",
-  order: 11,
 };
 
 export const texts = defineTexts({

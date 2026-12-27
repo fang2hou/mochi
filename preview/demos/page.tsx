@@ -35,7 +35,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "ページ", zh: "页面布局", en: "Page" },
   group: "layout",
-  order: 10,
 };
 
 export const texts = defineTexts({

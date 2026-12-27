@@ -17,8 +17,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "メタデータ", zh: "元信息", en: "Metadata" },
-  group: "display",
-  order: 12,
+  group: "content",
 };
 
 export const texts = defineTexts({

@@ -18,7 +18,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "表示アニメーション", zh: "出入场过渡", en: "Presence" },
   group: "motion",
-  order: 1,
 };
 
 export const texts = defineTexts({

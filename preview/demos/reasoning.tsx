@@ -12,7 +12,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "思考過程", zh: "思考过程", en: "Reasoning" },
   group: "agents",
-  order: 8,
 };
 
 export const texts = defineTexts({

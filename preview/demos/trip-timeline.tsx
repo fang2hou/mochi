@@ -13,8 +13,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "旅程タイムライン", zh: "行程时间轴", en: "Trip timeline" },
-  group: "agents",
-  order: 31,
+  group: "evidence",
 };
 
 export const texts = defineTexts({

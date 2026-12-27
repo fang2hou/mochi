@@ -33,7 +33,6 @@ export interface DemoTitles {
 export interface DemoMeta {
   readonly title: DemoTitles;
   readonly group: string;
-  readonly order: number;
 }
 
 export interface RegistryInput {
@@ -155,13 +154,12 @@ export function demoMetaOf(source: string): DemoMeta | undefined {
   const field = (name: string) =>
     new RegExp(`\\b${name}:\\s*"([^"]+)"`).exec(literal)?.[1];
   const [ja, zh, en, group] = ["ja", "zh", "en", "group"].map(field);
-  const order = Number(/\border:\s*(-?[\d.]+)/.exec(literal)?.[1] ?? 0);
   return ja === undefined ||
     zh === undefined ||
     en === undefined ||
     group === undefined
     ? undefined
-    : { title: { ja, zh, en }, group, order };
+    : { title: { ja, zh, en }, group };
 }
 
 // Tools for agents search the name and the description, so each part says there what it is for.

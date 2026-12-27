@@ -45,8 +45,7 @@ export const meta: DemoMeta = {
     zh: "积分与礼品卡抵扣",
     en: "Checkout savings",
   },
-  group: "display",
-  order: 16,
+  group: "shopping",
 };
 
 export const texts = defineTexts({

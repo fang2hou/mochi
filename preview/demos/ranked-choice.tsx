@@ -12,8 +12,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "ランキング選択", zh: "偏好排序", en: "Ranked choice" },
-  group: "agents",
-  order: 37,
+  group: "evidence",
 };
 
 export const texts = defineTexts({

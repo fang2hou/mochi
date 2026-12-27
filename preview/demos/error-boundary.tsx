@@ -12,8 +12,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "エラーバウンダリ", zh: "错误边界", en: "Error boundary" },
-  group: "layout",
-  order: 16,
+  group: "feedback",
 };
 
 export const texts = defineTexts({

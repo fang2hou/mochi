@@ -25,7 +25,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "アラートダイアログ", zh: "确认对话框", en: "Alert dialog" },
   group: "overlays",
-  order: 2,
 };
 
 export const texts = defineTexts({

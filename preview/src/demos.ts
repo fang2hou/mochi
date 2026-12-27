@@ -16,7 +16,6 @@ export { groupNames, groups, type DemoGroup } from "./groups";
 export interface DemoMeta {
   readonly title: Texts<string>;
   readonly group: DemoGroup;
-  readonly order: number;
 }
 
 export interface Demo extends Omit<DemoEntry, "title"> {

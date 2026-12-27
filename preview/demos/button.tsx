@@ -28,8 +28,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "ボタン", zh: "按钮", en: "Button" },
-  group: "basics",
-  order: 1,
+  group: "actions",
 };
 
 export const texts = defineTexts({

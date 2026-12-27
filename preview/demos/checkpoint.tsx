@@ -17,7 +17,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "チェックポイント", zh: "检查点", en: "Checkpoint" },
   group: "agents",
-  order: 16,
 };
 
 export const texts = defineTexts({

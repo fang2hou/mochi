@@ -32,7 +32,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "サーフェス", zh: "容器", en: "Surface" },
   group: "layout",
-  order: 1,
 };
 
 export const texts = defineTexts({

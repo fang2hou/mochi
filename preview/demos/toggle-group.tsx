@@ -21,8 +21,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "トグルグループ", zh: "切换按钮组", en: "Toggle group" },
-  group: "inputs",
-  order: 17,
+  group: "actions",
 };
 
 export const texts = defineTexts({

@@ -31,8 +31,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "セレクト", zh: "选择器", en: "Select" },
-  group: "inputs",
-  order: 7,
+  group: "forms",
 };
 
 export const texts = defineTexts({

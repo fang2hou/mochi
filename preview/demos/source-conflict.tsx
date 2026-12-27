@@ -13,8 +13,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "情報の食い違い", zh: "来源冲突", en: "Source conflict" },
-  group: "agents",
-  order: 36,
+  group: "evidence",
 };
 
 export const texts = defineTexts({

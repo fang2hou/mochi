@@ -34,8 +34,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "コマンドパレット", zh: "命令面板", en: "Command palette" },
-  group: "overlays",
-  order: 13,
+  group: "actions",
 };
 
 export const texts = defineTexts({

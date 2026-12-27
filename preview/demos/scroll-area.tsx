@@ -23,7 +23,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "スクロールエリア", zh: "滚动区域", en: "Scroll area" },
   group: "layout",
-  order: 3,
 };
 
 export const texts = defineTexts({

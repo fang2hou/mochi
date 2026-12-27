@@ -21,8 +21,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "マーカー", zh: "对话标记", en: "Marker" },
-  group: "agents",
-  order: 19,
+  group: "conversation",
 };
 
 export const texts = defineTexts({

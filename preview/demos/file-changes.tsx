@@ -12,7 +12,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "ファイル変更", zh: "文件变更", en: "File changes" },
   group: "agents",
-  order: 15,
 };
 
 export const texts = defineTexts({

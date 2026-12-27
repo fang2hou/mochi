@@ -19,7 +19,6 @@ export const meta: DemoMeta = {
     en: "Selection indicator",
   },
   group: "motion",
-  order: 20,
 };
 
 export const texts = defineTexts({

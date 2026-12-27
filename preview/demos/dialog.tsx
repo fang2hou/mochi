@@ -78,7 +78,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "ダイアログ", zh: "对话框", en: "Dialog" },
   group: "overlays",
-  order: 1,
 };
 
 export const texts = defineTexts({

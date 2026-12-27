@@ -20,7 +20,6 @@ export const meta: DemoMeta = {
     en: "Content transition",
   },
   group: "motion",
-  order: 2,
 };
 
 interface ExchangeTexts {

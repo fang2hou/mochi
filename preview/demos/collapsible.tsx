@@ -19,7 +19,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "折りたたみ", zh: "折叠面板", en: "Collapsible" },
   group: "layout",
-  order: 5,
 };
 
 export const texts = defineTexts({

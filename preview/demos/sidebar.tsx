@@ -34,8 +34,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "サイドバー", zh: "侧边栏", en: "Sidebar" },
-  group: "layout",
-  order: 8,
+  group: "navigation",
 };
 
 export const texts = defineTexts({

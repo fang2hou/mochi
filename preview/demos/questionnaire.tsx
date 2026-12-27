@@ -14,7 +14,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "質問フォーム", zh: "追问表单", en: "Questionnaire" },
   group: "agents",
-  order: 14,
 };
 
 export const texts = defineTexts({

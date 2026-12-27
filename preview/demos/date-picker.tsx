@@ -12,7 +12,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "日付ピッカー", zh: "日期选择器", en: "Date picker" },
   group: "time",
-  order: 4,
 };
 
 export const texts = defineTexts({

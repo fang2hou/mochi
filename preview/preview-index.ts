@@ -77,7 +77,6 @@ function index() {
       .sort(
         (a, b) =>
           groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group) ||
-          a.order - b.order ||
           a.name.localeCompare(b.name),
       ),
     items,

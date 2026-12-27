@@ -16,7 +16,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "空き状況", zh: "空闲时段", en: "Availability" },
   group: "time",
-  order: 6,
 };
 
 export const texts = defineTexts({

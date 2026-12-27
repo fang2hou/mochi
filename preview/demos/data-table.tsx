@@ -16,8 +16,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "データテーブル", zh: "数据表格", en: "Data table" },
-  group: "layout",
-  order: 9.5,
+  group: "content",
 };
 
 export const texts = defineTexts({

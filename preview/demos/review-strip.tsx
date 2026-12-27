@@ -16,8 +16,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "確認バー", zh: "核对条", en: "Review strip" },
-  group: "agents",
-  order: 29,
+  group: "evidence",
 };
 
 export const texts = defineTexts({

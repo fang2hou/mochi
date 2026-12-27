@@ -23,7 +23,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "ポップオーバー", zh: "气泡卡片", en: "Popover" },
   group: "overlays",
-  order: 3,
 };
 
 export const texts = defineTexts({

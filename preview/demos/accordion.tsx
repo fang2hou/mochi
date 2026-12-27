@@ -19,7 +19,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "アコーディオン", zh: "手风琴", en: "Accordion" },
   group: "layout",
-  order: 6,
 };
 
 export const texts = defineTexts({

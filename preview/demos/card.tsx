@@ -30,7 +30,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "カード", zh: "卡片", en: "Card" },
   group: "layout",
-  order: 2,
 };
 
 export const texts = defineTexts({

@@ -18,7 +18,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "リサイズフレーム", zh: "可调尺寸框", en: "Resizable frame" },
   group: "layout",
-  order: 18,
 };
 
 export const texts = defineTexts({

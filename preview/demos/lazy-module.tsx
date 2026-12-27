@@ -19,7 +19,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "遅延読み込み", zh: "懒加载", en: "Lazy loading" },
   group: "motion",
-  order: 3,
 };
 
 export const texts = defineTexts({

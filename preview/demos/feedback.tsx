@@ -18,8 +18,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "フィードバック", zh: "操作反馈", en: "Action feedback" },
-  group: "display",
-  order: 10,
+  group: "feedback",
 };
 
 export const texts = defineTexts({

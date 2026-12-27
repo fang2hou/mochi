@@ -25,8 +25,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "メッセージ入力欄", zh: "消息输入框", en: "Composer" },
-  group: "agents",
-  order: 2,
+  group: "conversation",
 };
 
 export const texts = defineTexts({

@@ -43,7 +43,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "リサイズパネル", zh: "分割面板", en: "Resizable panels" },
   group: "layout",
-  order: 17,
 };
 
 export const texts = defineTexts({

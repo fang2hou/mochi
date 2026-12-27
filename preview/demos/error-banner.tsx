@@ -10,8 +10,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "エラーバナー", zh: "错误提示条", en: "Error banner" },
-  group: "display",
-  order: 11,
+  group: "feedback",
 };
 
 export const texts = defineTexts({

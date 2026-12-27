@@ -29,8 +29,7 @@ export const meta: DemoMeta = {
     zh: "分段控制器",
     en: "Segmented control",
   },
-  group: "inputs",
-  order: 14,
+  group: "forms",
 };
 
 export const texts = defineTexts({
