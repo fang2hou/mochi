@@ -13,7 +13,16 @@
     zoom: 1;
   }
 
-  .pv-scene--price-offers .ui-price-offers__more {
+  .pv-scene--price-offers :is(.ui-price-offers__more, .ui-price-offers__check) {
     display: none;
+  }
+
+  .pv-scene--price-offers .ui-price-offers__item {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--space-5);
+  }
+
+  .pv-scene--price-offers :is(.ui-price-offers__shop, .ui-price-offers__end) {
+    font-size: var(--text-xs);
   }
 }
