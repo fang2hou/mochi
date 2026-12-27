@@ -219,7 +219,7 @@ function Day({ day, leaving, opened, onOpen, tightMinutes }: DayProps) {
       inert={leaving}
     >
       <div className="ui-trip-timeline__inner">
-        <div className="ui-trip-timeline__label" aria-hidden>
+        <div className="ui-trip-timeline__label ui-chrome" aria-hidden>
           {day.label}
         </div>
         <ol className="ui-trip-timeline__stops">

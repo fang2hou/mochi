@@ -304,7 +304,7 @@
   .ui-availability__time,
   .ui-availability__without {
     overflow: hidden;
-    padding-inline: var(--space-1);
+    padding-inline: var(--space-2);
     text-overflow: ellipsis;
   }
 
