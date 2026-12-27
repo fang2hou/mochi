@@ -1,9 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import {
   alongWith,
+  askingAt,
   changeOfTurns,
   endOf,
   followsAfter,
+  goalOf,
   isEndHidden,
   keptAt,
   type Movement,
@@ -60,10 +62,34 @@ describe("content that becomes shorter", () => {
   });
 });
 
-test("what opens is followed in the same frame, what is there at once is not", () => {
-  expect(alongWith(3, 0)).toBe(3);
-  expect(alongWith(18, 10)).toBe(18);
-  expect(alongWith(200, 0)).toBe(4);
+test("what opens is followed in the same frame, a line of text is not", () => {
+  expect(alongWith([1, 3, 7])).toBe(7);
+  expect(alongWith([1, 3])).toBe(0);
+  expect(alongWith([24, 24, 24])).toBe(0);
+  expect(alongWith([1, 3, 200])).toBe(0);
+});
+
+test("a card that asks rests where one has to act, or at its end where both are seen", () => {
+  const card = { view: 500, content: 2000 };
+  expect(askingAt(card, { top: 1200, room: 80 })).toBe(1120);
+  expect(askingAt(card, { top: 1700, room: 80 })).toBe(1500);
+});
+
+describe("a place that is being written", () => {
+  const card = { view: 500, content: 2000 };
+
+  test("stays in the lower part of the view, and the end does not count", () => {
+    expect(goalOf(card, 1000)).toBe(650);
+  });
+
+  test("never leads past the end", () => {
+    expect(goalOf(card, 1990)).toBe(1500);
+    expect(goalOf(card, undefined)).toBe(1500);
+  });
+
+  test("leaves a question at the top", () => {
+    expect(goalOf({ ...card, turnTop: 700 }, 1000)).toBe(700);
+  });
 });
 
 describe("following", () => {

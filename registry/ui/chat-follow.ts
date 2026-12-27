@@ -29,10 +29,41 @@ export const keptAt = (sizes: ThreadSizes, top: number): number | undefined => {
   return isRoomSeen ? (sizes.kept ?? top) : undefined;
 };
 
-// How much of a growth is followed in the same frame. What opens grows a little more in every frame, and the view goes
-// along with it as one movement; what is there at once is left to the glide.
-export const alongWith = (grown: number, before: number): number =>
-  Math.min(grown, before * 2 + 4);
+// Below the place that is being written, as a share of the view: a bar at the foot of a card and some lines.
+const roomToWrite = 0.3;
+
+// Where a person has to do something in a part that may be higher than the view: its upper edge, with `room` above it.
+export interface AskedPlace {
+  readonly top: number;
+  readonly room: number;
+}
+
+// It is in full view, and otherwise as much of what comes below as there is room for.
+export const askingAt = (
+  sizes: ThreadSizes,
+  { top, room }: AskedPlace,
+): number => Math.min(endOf(sizes), Math.max(0, Math.round(top - room)));
+
+// Where the view goes while it follows. An agent may write in the middle of something that has its height already; then
+// it is the lower edge of that place that counts, and not the end.
+export const goalOf = (
+  sizes: ThreadSizes,
+  written: number | undefined,
+): number => {
+  const end = endOf(sizes);
+  if (written === undefined) return end;
+  const seen = Math.round(written - sizes.view * (1 - roomToWrite));
+  return Math.min(end, Math.max(seen, sizes.turnTop ?? 0, 0));
+};
+
+// How much of a growth is followed in the same frame, as one movement with it. Only what opens grows so: from almost
+// nothing, a little more in every frame. A line of text is there at once.
+export const alongWith = (steps: readonly number[]): number => {
+  const [first = 0] = steps;
+  const [before = 0, last = 0] = steps.slice(-2);
+  const opens = steps.length > 2 && first <= 6 && last <= before * 2 + 2;
+  return opens ? last : 0;
+};
 
 // Safari bounces at both ends and reports places that do not exist.
 export const withinReach = (top: number, lowest: number): number =>
@@ -78,7 +109,7 @@ export const followsAfter = (
   end: number,
 ): boolean => to >= end - nearEnd || (to >= from && following);
 
-const lineAndActions = 64;
+const lineAndActions = 100;
 
 // The last line is out of sight. The empty room below it does not count.
 export const isEndHidden = (

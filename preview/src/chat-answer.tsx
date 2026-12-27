@@ -26,6 +26,7 @@ import { Reasoning } from "../../registry/ui/reasoning";
 import { AgentSteps, type AgentStepState } from "../../registry/ui/agent-steps";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
 import { SourceList, InlineCitation } from "../../registry/ui/citation";
+import { useSteadyText } from "../../registry/ui/use-steady-text";
 import { formatClock } from "../../registry/ui/time-format";
 import { useUiLocale } from "../../registry/ui/ui-text";
 import { blocksOf, type Piece } from "./answer-text";
@@ -209,7 +210,9 @@ export const ChatAnswer = memo(function ChatAnswer({
   const { thoughts, steps, sources = [], approval, inquiry, work } = script;
   const Work = work && works[work.kind];
   const running = isRunning(turn);
-  const text = answerOf(turn);
+  const arrived = phase === "thinking" ? 0 : turn.shown;
+  const shown = useSteadyText(script.text.slice(0, arrived), running);
+  const text = answerOf(turn, shown.length);
   const isWhole = phase === "finished";
   const isThinking = phase === "thinking";
   const isSettled = turn.decision !== undefined || turn.answers !== undefined;

@@ -53,6 +53,7 @@
         "fang2hou/mochi/carousel-stops",
         "fang2hou/mochi/chart",
         "fang2hou/mochi/chart-shape",
+        "fang2hou/mochi/chat-flow",
         "fang2hou/mochi/chat-follow",
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/chat-thread",
@@ -198,6 +199,7 @@
         "fang2hou/mochi/spinner-film",
         "fang2hou/mochi/stable-width-text",
         "fang2hou/mochi/stat-tile",
+        "fang2hou/mochi/steady-text",
         "fang2hou/mochi/sub-agent",
         "fang2hou/mochi/success-glow",
         "fang2hou/mochi/suggestion",
@@ -231,6 +233,7 @@
         "fang2hou/mochi/use-follow-end",
         "fang2hou/mochi/use-now",
         "fang2hou/mochi/use-scale-correction",
+        "fang2hou/mochi/use-steady-text",
         "fang2hou/mochi/use-takeover",
         "fang2hou/mochi/voice-avatar",
         "fang2hou/mochi/voice-conversation",
@@ -1280,6 +1283,21 @@
       ]
     },
     {
+      "name": "chat-flow",
+      "type": "registry:ui",
+      "title": "chat-flow",
+      "description": "Works out how the view of chat-thread moves: one even speed that follows how fast text comes.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/chat-flow.ts",
+          "type": "registry:ui",
+          "target": "@ui/chat-flow.ts"
+        }
+      ]
+    },
+    {
       "name": "chat-follow",
       "type": "registry:ui",
       "title": "chat-follow",
@@ -1301,6 +1319,7 @@
       "description": "Manages chat-thread scroll: auto-follow, release, and anchor.",
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/chat-flow",
         "fang2hou/mochi/chat-follow",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/theme"
@@ -4706,6 +4725,21 @@
       ]
     },
     {
+      "name": "steady-text",
+      "type": "registry:ui",
+      "title": "steady-text",
+      "description": "Works out how much of a text that comes in lumps is to be shown, for use-steady-text.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/steady-text.ts",
+          "type": "registry:ui",
+          "target": "@ui/steady-text.ts"
+        }
+      ]
+    },
+    {
       "name": "sub-agent",
       "type": "registry:ui",
       "title": "Subagent",
@@ -5482,6 +5516,25 @@
           "path": "registry/ui/use-scale-correction.ts",
           "type": "registry:ui",
           "target": "@ui/use-scale-correction.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-steady-text",
+      "type": "registry:ui",
+      "title": "use-steady-text",
+      "description": "Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/steady-text",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-steady-text.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-steady-text.ts"
         }
       ]
     },

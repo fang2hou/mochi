@@ -807,6 +807,9 @@ const id = toast.add({
   "chat-scroll": {
     use: "Manages `chat-thread` scroll: auto-follow, release, and anchor.",
   },
+  "chat-flow": {
+    use: "Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.",
+  },
   "chat-follow": {
     use: "Calculates `chat-thread` scroll targets from element dimensions.",
   },
@@ -857,6 +860,12 @@ const id = toast.add({
   },
   "activity-row": {
     use: "Shared row primitive for agent activity (icon, label, time, and expandable details) used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.",
+  },
+  "steady-text": {
+    use: "Works out how much of a text that comes in lumps is to be shown, for `use-steady-text`.",
+  },
+  "use-steady-text": {
+    use: "Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.",
   },
   "use-follow-end": {
     use: "Follows growing content at the end of a `scroll-area` until the user scrolls up.",

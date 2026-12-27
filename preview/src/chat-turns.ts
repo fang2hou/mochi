@@ -161,10 +161,10 @@ export function stoppedAt(turn: AgentTurn, now: number): AgentTurn {
   };
 }
 
-export const answerOf = (turn: AgentTurn): string =>
+export const answerOf = (turn: AgentTurn, shown = turn.shown): string =>
   turn.phase === "thinking" || turn.phase === "working"
     ? ""
-    : begunText(turn.script.text, turn.shown);
+    : begunText(turn.script.text, shown);
 
 interface Asked {
   readonly turn: UserTurn;
