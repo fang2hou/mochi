@@ -83,7 +83,7 @@
 
 @container pv-scene (width < 220px) {
   .pv-scene--alert-dialog .ui-dialog {
-    --ui-dialog-width: 148px;
+    --ui-dialog-width: 172px;
     --ui-dialog-padding: 12px;
     --ui-dialog-radius: calc(20px * var(--squircle-extent));
   }

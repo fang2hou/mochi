@@ -32,11 +32,10 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -1px -7px;
-  border-radius: calc(12px * var(--squircle-extent));
+  inset: 0;
+  border-radius: var(--radius-button);
   corner-shape: squircle;
   background: var(--color-accent-chip);
-  box-shadow: var(--shadow-floating);
   opacity: 0;
   scale: 0.95;
   transition:
@@ -44,7 +43,6 @@
     scale 420ms var(--spring-gentle);
 }
 
-/* The chosen one stands a little higher than the others: its ground goes over the edge of the list, its words stay in line. */
 .pv-levels__one[data-chosen] {
   color: var(--color-on-accent-fill);
 }

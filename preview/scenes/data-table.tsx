@@ -53,12 +53,12 @@ export default function DataTableScene() {
       <div className="pv-ledger">
         <DataTable
           columns={[
-            { id: "customer", header: t.customer, primary: true },
+            { id: "customer", header: t.customer, primary: true, size: 152 },
             {
               id: "amount",
               header: t.amount,
               numeric: true,
-              size: 120,
+              size: 116,
               cell: ({ text }) => text,
             },
           ]}

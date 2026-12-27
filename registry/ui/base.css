@@ -526,7 +526,7 @@
      when `press.ts` says so, which knows what in it is pressed for itself. */
   .ui-press.ui-press:is(
       [data-held],
-      :active:not(.ui-press-whole, :has(.ui-press:active))
+      :active:not(.ui-press-whole, :has(:is(.ui-press, .ui-press-apart):active))
     ):not(:disabled, [data-disabled], [data-readonly]) {
     transition-duration: var(--duration-press);
     transition-timing-function: var(--ease-out);

@@ -10,6 +10,7 @@ import {
   seenAt,
   type Spot,
 } from "./text-diff";
+import { type Step, together } from "./together";
 
 const highlightName = "ui-text-morph";
 
@@ -231,6 +232,19 @@ export interface LetterTransition {
   readonly end: () => void;
 }
 
+let waiting: Step[] = [];
+
+// All texts that change in one update are measured together, before the next paint.
+function withOthers(step: Step) {
+  waiting.push(step);
+  if (waiting.length > 1) return;
+  queueMicrotask(() => {
+    const steps = waiting;
+    waiting = [];
+    together(steps);
+  });
+}
+
 export function letterTransition(
   root: HTMLElement,
   text: HTMLElement,
@@ -249,11 +263,14 @@ export function letterTransition(
         readonly scale: number;
       }
     | undefined;
+  // What was seen before a change that has not been measured yet.
+  let next: SeenText | undefined;
 
   const written = () =>
     text.firstChild instanceof Text ? text.firstChild : undefined;
 
   const end = () => {
+    next = undefined;
     if (running === undefined) return;
     const { animations, ranges } = running;
     running = undefined;
@@ -264,6 +281,7 @@ export function letterTransition(
   };
 
   const seen = () => {
+    if (next !== undefined) return next;
     if (root.getClientRects().length === 0) return undefined;
     if (running === undefined) return measure(root, stage, written());
     const share = running.clock.effect?.getComputedTiming().progress ?? 1;
@@ -282,13 +300,23 @@ export function letterTransition(
 
   const pass = (before: SeenText, inPlace = false) => {
     end();
+    if (still()) return;
+    next = before;
+    withOthers(() => {
+      if (next !== before) return undefined;
+      next = undefined;
+      return begin(before, inPlace);
+    });
+  };
+
+  const begin = (before: SeenText, inPlace: boolean): Step | undefined => {
     const now = written();
     const covered = coveredLetters();
     // Letters filled by the light of `ShimmerText` cannot be covered; they change at once.
     const filled =
       getComputedStyle(text).getPropertyValue("-webkit-text-fill-color") ===
       "rgba(0, 0, 0, 0)";
-    if (covered === undefined || filled || still()) return;
+    if (covered === undefined || filled) return undefined;
     const after = measure(root, stage, now);
     const timing: KeyframeAnimationOptions = {
       duration: tokenMs("--duration-screen", document),
@@ -303,84 +331,94 @@ export function letterTransition(
     const wider = inLine ? 0 : before.width - after.width;
     const higher = inLine ? 0 : before.height - after.height;
     const cut = before.cut || after.cut;
-    const clock = root.animate(
-      {
-        ...(!isSame(wider, 0) && {
-          marginInlineEnd: [`${wider}px`, "0px"],
-        }),
-        ...(!isSame(higher, 0) && {
-          marginBlockEnd: [`${higher}px`, "0px"],
-        }),
-      },
-      { ...timing, composite: "add" },
-    );
-    const whole = [clock];
-    // A title that has room for both texts must neither cut off the letters that go nor
-    // give way to the room that is still that of the old text.
-    if (!cut)
-      whole.push(
-        root.animate(
-          {
-            overflow: ["visible", "visible"],
-            flexShrink: ["0", "0"],
-            maxWidth: ["none", "none"],
-          },
-          timing,
-        ),
+    return () => {
+      const clock = root.animate(
+        {
+          ...(!isSame(wider, 0) && {
+            marginInlineEnd: [`${wider}px`, "0px"],
+          }),
+          ...(!isSame(higher, 0) && {
+            marginBlockEnd: [`${higher}px`, "0px"],
+          }),
+        },
+        { ...timing, composite: "add" },
       );
-    // A text that is centred or at the end of its room glides with it, and its letters are counted from there.
-    const drift = isSame(wider, 0)
-      ? 0
-      : (after.left - stage.getBoundingClientRect().left) / after.scale;
+      const whole = [clock];
+      // A title that has room for both texts must neither cut off the letters that go nor
+      // give way to the room that is still that of the old text.
+      if (!cut)
+        whole.push(
+          root.animate(
+            {
+              overflow: ["visible", "visible"],
+              flexShrink: ["0", "0"],
+              maxWidth: ["none", "none"],
+            },
+            timing,
+          ),
+        );
+      return () => {
+        // A text that is centred or at the end of its room glides with it, and its letters are counted from there.
+        const drift = isSame(wider, 0)
+          ? 0
+          : (after.left - stage.getBoundingClientRect().left) / after.scale;
 
-    const passage = passageTo(before.passage, after.passage.letters, {
-      drift,
-      inPlace,
-    });
-    const then = { color: before.color, fontWeight: before.weight };
-    // A letter that stays but looks different now loses its old look over the new one.
-    const turned =
-      before.color === after.color && before.weight === after.weight
-        ? []
-        : passage.letters
-            .filter(({ from }) => from.ink === 1)
-            .map((letter) => ({ ...letter, to: { ...letter.to, ink: 0 } }));
-    const animations = [
-      ...drawLetters(stage, passage.leaving, then, timing, { drift }),
-      ...drawLetters(stage, passage.letters, {}, timing, { drift }),
-      ...drawLetters(stage, turned, then, timing, { drift }),
-    ];
+        const passage = passageTo(before.passage, after.passage.letters, {
+          drift,
+          inPlace,
+        });
+        return () => {
+          const then = { color: before.color, fontWeight: before.weight };
+          // A letter that stays but looks different now loses its old look over the new one.
+          const turned =
+            before.color === after.color && before.weight === after.weight
+              ? []
+              : passage.letters
+                  .filter(({ from }) => from.ink === 1)
+                  .map((letter) => ({
+                    ...letter,
+                    to: { ...letter.to, ink: 0 },
+                  }));
+          const animations = [
+            ...drawLetters(stage, passage.leaving, then, timing, { drift }),
+            ...drawLetters(stage, passage.letters, {}, timing, { drift }),
+            ...drawLetters(stage, turned, then, timing, { drift }),
+          ];
 
-    // Safari seeks a highlight in text that cannot be marked in the next text that can, and hides that one instead.
-    text.classList.add("ui-content");
-    const ranges: Range[] = [];
-    let place = 0;
-    for (const letter of passage.letters) {
-      if (now !== undefined && moves(letter)) {
-        const range = document.createRange();
-        range.setStart(now, place);
-        range.setEnd(now, place + letter.text.length);
-        covered.add(range);
-        ranges.push(range);
-      }
-      place += letter.text.length;
-    }
+          // Safari seeks a highlight in text that cannot be marked in the next text that can, and hides that one instead.
+          text.classList.add("ui-content");
+          const ranges: Range[] = [];
+          let place = 0;
+          for (const letter of passage.letters) {
+            if (now !== undefined && moves(letter)) {
+              const range = document.createRange();
+              range.setStart(now, place);
+              range.setEnd(now, place + letter.text.length);
+              covered.add(range);
+              ranges.push(range);
+            }
+            place += letter.text.length;
+          }
 
-    running = {
-      passage,
-      clock,
-      animations: [...animations, ...whole],
-      ranges,
-      cut,
-      color: after.color,
-      weight: after.weight,
-      scale: after.scale,
-      room: (share) => ({
-        width: after.width + wider * (1 - share),
-        height: after.height + higher * (1 - share),
-      }),
+          running = {
+            passage,
+            clock,
+            animations: [...animations, ...whole],
+            ranges,
+            cut,
+            color: after.color,
+            weight: after.weight,
+            scale: after.scale,
+            room: (share) => ({
+              width: after.width + wider * (1 - share),
+              height: after.height + higher * (1 - share),
+            }),
+          };
+          clock.onfinish = end;
+          return undefined;
+        };
+      };
     };
-    clock.onfinish = end;
   };
 
   const arrive = (before: SeenText) => {

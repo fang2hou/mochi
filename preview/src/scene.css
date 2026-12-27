@@ -12,6 +12,12 @@
   transition: background-color 480ms var(--ease);
 }
 
+/* In the narrowest tile a scene is laid out as in a wider one and drawn smaller, so its words have their room
+   in every language. */
+:where(.pv-opening[data-below~="400"]) .pv-scene {
+  zoom: 0.8;
+}
+
 .pv-scene[data-ground="desk"] {
   --surface-color: var(--color-desk);
 }

@@ -149,6 +149,9 @@ test("a scene without a part, a sheet without a scene and a scene that loads a d
   expect(problems({ "c.tsx": "" })).toHaveLength(1);
   expect(problems({ "b.css": "" })).toHaveLength(1);
   expect(problems({ "a.tsx": 'import A from "../demos/a";' })).toHaveLength(1);
+  const both = { "a.tsx": "", "b.tsx": "", "a.css": ".pv-one {}" };
+  expect(problems({ ...both, "b.css": ".pv-one > i {}" })).toHaveLength(1);
+  expect(problems({ ...both, "b.css": ".pv-two {}" })).toEqual([]);
 });
 
 test("only values from React, Motion and Base UI ask for the client directive", () => {

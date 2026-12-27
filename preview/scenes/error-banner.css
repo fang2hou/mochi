@@ -52,4 +52,13 @@
   .pv-mail .ui-button {
     padding-inline: 10px;
   }
+
+  .pv-mail:lang(fr) .ui-button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+
+  .pv-mail:lang(ko) {
+    font-size: 13px;
+  }
 }

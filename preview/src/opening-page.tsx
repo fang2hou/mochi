@@ -90,7 +90,7 @@ function Tiles({ demos: shown }: { readonly demos: readonly Demo[] }) {
 }
 
 // Where the sheets of what stands on the page change.
-const widths = [960, 820, 760, 640, 480, 320] as const;
+const widths = [960, 820, 760, 640, 480, 400, 320] as const;
 
 export function OpeningPage() {
   const t = useTexts(openingTexts);

@@ -1,0 +1,23 @@
+.pv-scene--member-link .ui-member-link {
+  width: min(82cqw, 320px);
+}
+
+/* The end of the number, where it is found. */
+@container pv-scene (width < 220px) {
+  .pv-scene--member-link .ui-member-link {
+    width: 206px;
+    translate: calc((100cqw - 100%) / 2 - 14px) 6px;
+  }
+
+  .pv-scene--member-link
+    :is(
+      .ui-member-link__head,
+      .ui-member-link__answer,
+      .ui-member-link__count,
+      .ui-icon-button,
+      .ui-field__label,
+      .ui-field__message
+    ) {
+    display: none;
+  }
+}

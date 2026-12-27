@@ -24,7 +24,7 @@
 
 @container pv-scene (width < 220px) {
   .pv-drinks {
-    --option-cell-width: 44px;
+    --option-cell-width: 60px;
     inset-block-end: 10px;
     inset-inline: 12px;
     gap: 4px;
