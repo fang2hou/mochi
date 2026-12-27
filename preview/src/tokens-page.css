@@ -77,8 +77,7 @@
   gap: var(--space-4);
 }
 
-.pv-token__value,
-.pv-type__font {
+.pv-token__value {
   color: var(--color-text-muted);
   font-size: var(--text-label);
   font-weight: 400;
@@ -122,13 +121,12 @@
   grid-column: 4;
 }
 
-.pv-type__font {
-  display: block;
-  white-space: nowrap;
-}
-
 .pv-type :is(th, td) {
   vertical-align: baseline;
+}
+
+.pv-type :is(th, td):not(:first-child) {
+  padding-inline-start: var(--space-5);
 }
 
 .pv-type .pv-token {

@@ -324,17 +324,17 @@ const typeSamples: Readonly<
     font: "--font-body-latin",
     words: (
       <>
-        Compte <b>rendu</b>
+        Point <b>clé</b>
       </>
     ),
-    plain: "Compte rendu",
+    plain: "Point clé",
     text: "Notez l’essentiel dès la réunion : décisions prises, tâches prévues et échéances. À la relecture, chacun perçoit aussitôt qui s’occupe de chaque sujet.",
   },
   en: {
     font: "--font-body-latin",
     words: (
       <>
-        Meeting <b>notes</b>
+        Due <b>dates</b>
       </>
     ),
     plain: "Meeting notes",
@@ -355,14 +355,14 @@ const specimens: readonly (readonly [
   ["ko", [400, 700]],
 ];
 
-/** The font of the letters and, in a language with a script of its own, the one of that script. */
-function fontNames(language: SampleLanguage, tokens: Tokens) {
+/** In a language with a script of its own, the font of that script and not the one of the Latin letters. */
+function fontName(language: SampleLanguage, tokens: Tokens) {
   const names = (tokens.get(typeSamples[language].font) ?? "")
     .split(",")
     .map((name) => name.trim().replaceAll('"', ""))
     .filter((name) => name !== "Outfit Punctuation");
   const latin = language === "en" || language === "fr";
-  return names.slice(0, latin ? 1 : 2);
+  return names[latin ? 0 : 1] ?? "";
 }
 
 const fontInUse = (
@@ -372,7 +372,7 @@ const fontInUse = (
   text: string,
 ): FontInUse => ({
   lang: language,
-  family: fontNames(language, tokens).at(-1) ?? "",
+  family: fontName(language, tokens),
   stack: tokens.get(typeSamples[language].font) ?? "",
   weights,
   text,
@@ -388,7 +388,7 @@ function Specimens({ tokens }: TokensProps) {
     >
       {specimens.map(([language, weights]) => (
         <figure key={language} className="pv-font">
-          <figcaption>{fontNames(language, tokens).at(-1)}</figcaption>
+          <figcaption>{fontName(language, tokens)}</figcaption>
           {weights.map((weight) => (
             <div key={weight} className="pv-font__weight" data-weight={weight}>
               <span className="pv-token__value">{weight}</span>
@@ -429,9 +429,6 @@ function Type({ tokens }: TokensProps) {
                 {uiLanguages.map(([language, name]) => (
                   <TableHead key={language}>
                     <FontSample lang={language}>{name}</FontSample>
-                    <span className="pv-type__font">
-                      {fontNames(language, tokens).join(" + ")}
-                    </span>
                   </TableHead>
                 ))}
               </TableRow>
@@ -730,7 +727,7 @@ export function TokensPage() {
           <>
             <ThemesSection />
             <Colours tokens={tokens} />
-            <Later height={1167} narrow={2042}>
+            <Later height={1143} narrow={2034}>
               <Type tokens={tokens} />
             </Later>
             <Later height={317} narrow={477}>
