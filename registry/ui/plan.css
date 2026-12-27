@@ -43,7 +43,7 @@
     }
   }
 
-  .ui-plan__head:active {
+  .ui-plan__head:is(:active, [data-held]) {
     background: var(--color-fill);
   }
 

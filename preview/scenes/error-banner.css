@@ -22,7 +22,6 @@
 
 .pv-mail [data-held] {
   --press-scale: 0.92;
-  --press-shade: var(--button-pressed);
 }
 
 /* The second try goes through. */

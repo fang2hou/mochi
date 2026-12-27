@@ -88,12 +88,12 @@
   }
 
   .ui-accordion[data-variant]
-    .ui-accordion__trigger:active:not([data-disabled]) {
+    .ui-accordion__trigger:is(:active, [data-held]):not([data-disabled]) {
     background: var(--color-fill);
   }
 
   .ui-accordion[data-variant="surfaces"]
-    .ui-accordion__trigger:active:not([data-disabled]) {
+    .ui-accordion__trigger:is(:active, [data-held]):not([data-disabled]) {
     background: var(--color-tag-hover);
   }
 

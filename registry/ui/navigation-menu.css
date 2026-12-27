@@ -87,7 +87,7 @@
     .ui-navigation-menu__name,
     .ui-navigation-menu__fold,
     .ui-navigation-menu__link
-  ):active {
+  ):is(:active, [data-held]) {
     background: var(--color-control-hover);
   }
 

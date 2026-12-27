@@ -6,7 +6,8 @@ const leastScale = 0.9;
 export const pressScale = (width: number, height: number): number =>
   Math.max(leastScale, 1 - givePx / Math.max(width, height, 1));
 
-// For `className` of a control that can be pressed; the rule is in `base.css`.
+// For `className` of a control that can be pressed; the rule is in `base.css`. A sheet that changes more of it under a
+// press asks for `:is(:active, [data-held])`, for `:active` alone is over before a short tap is seen.
 export const pressClass = "ui-press";
 
 // For a label that answers for the control in it: a press anywhere on it, by mouse, finger or space bar, marks both of
@@ -26,7 +27,8 @@ function pressedAt(target: Pick<Element, "closest">): readonly HTMLElement[] {
     const control = target.closest<HTMLElement>(
       `.${pressClass}, .${pressApartClass}`,
     );
-    return control === null || control.classList.contains(pressApartClass)
+    return control === null ||
+      control.matches(`.${pressApartClass}, :disabled, ${locked}`)
       ? []
       : [control];
   }
@@ -56,19 +58,48 @@ function reportRestingBox(control: HTMLElement) {
 }
 
 const beforeHoldMs = 50;
-const leastHeldMs = 90;
+const leastHeldMs = 60;
+const longestFrameMs = 34;
 const scrollPx = 8;
 
-// Marks the controls and returns how to let them go, which waits until the press could be seen.
-function hold(controls: readonly HTMLElement[]) {
-  const since = performance.now();
-  for (const control of controls) control.setAttribute("data-held", "");
-  const release = () => {
-    for (const control of controls) control.removeAttribute("data-held");
+type Holdable = Pick<Element, "setAttribute" | "removeAttribute">;
+
+// The latest press of each control: the end of an earlier one must not let go of it.
+const holders = new WeakMap<Holdable, object>();
+
+// Marks the controls and returns how to let them go, which waits until the press could be seen. A tap of a touchpad is
+// over before the first frame, and its click may hold up the next ones, so only the time of painted frames counts. What
+// is left of a press after the hand has gone is `data-held="after"`, which also a control shows that its own click has
+// disabled.
+export function hold(controls: readonly Holdable[]) {
+  const holder = {};
+  let shownMs = 0;
+  let isOver = false;
+  const mark = (value: string) => {
+    for (const control of controls)
+      if (holders.get(control) === holder)
+        control.setAttribute("data-held", value);
   };
+  const release = () => {
+    for (const control of controls) {
+      if (holders.get(control) !== holder) continue;
+      holders.delete(control);
+      control.removeAttribute("data-held");
+    }
+  };
+  const show = (before: number) => {
+    requestAnimationFrame((now) => {
+      shownMs += Math.min(now - before, longestFrameMs);
+      if (shownMs < leastHeldMs) show(now);
+      else if (isOver) release();
+    });
+  };
+  for (const control of controls) holders.set(control, holder);
+  mark("");
+  requestAnimationFrame(show);
   const releaseOnceSeen = () => {
-    const left = leastHeldMs - (performance.now() - since);
-    if (left > 0) setTimeout(release, left);
+    isOver = true;
+    if (shownMs < leastHeldMs) mark("after");
     else release();
   };
   return { release, releaseOnceSeen };
@@ -78,8 +109,8 @@ function hold(controls: readonly HTMLElement[]) {
 function holdUnderMouse(controls: readonly HTMLElement[], page: Document) {
   const ends = ["pointerup", "pointercancel", "dragend"];
   const { release, releaseOnceSeen } = hold(controls);
-  const end = () => {
-    if (controls.length > 1) releaseOnceSeen();
+  const end = ({ type }: Event) => {
+    if (type === "pointerup") releaseOnceSeen();
     else release();
     for (const type of ends) page.removeEventListener(type, end, true);
   };

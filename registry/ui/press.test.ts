@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { pressScale, strayRepeats } from "./press";
+import { hold, pressScale, strayRepeats } from "./press";
 
 const given = (width: number, height: number) =>
   Math.max(width, height) * (1 - pressScale(width, height));
@@ -27,4 +27,37 @@ test("a double click on a text still selects it", () => {
   strays(1, true);
   expect(strays(1, false)).toBe(false);
   expect(strays(2, false)).toBe(false);
+});
+
+test("a tap is held for the time of painted frames, and its end does not cut the next one short", () => {
+  let next: FrameRequestCallback[] = [];
+  let now = 0;
+  const frame = (ms: number) => {
+    now += ms;
+    const steps = next;
+    next = [];
+    for (const step of steps) step(now);
+  };
+  const marks = new Map<string, string>();
+  const control = {
+    setAttribute: (name: string, value: string) => void marks.set(name, value),
+    removeAttribute: (name: string) => void marks.delete(name),
+  };
+  const held = () => marks.get("data-held");
+  const before = globalThis.requestAnimationFrame;
+  globalThis.requestAnimationFrame = (step) => next.push(step);
+  try {
+    hold([control]).releaseOnceSeen();
+    frame(16);
+    frame(500);
+    expect(held()).toBe("after");
+    const second = hold([control]);
+    for (let count = 0; count < 5; count += 1) frame(30);
+    expect(held()).toBe("");
+    second.releaseOnceSeen();
+    expect(held()).toBeUndefined();
+    expect(next).toHaveLength(0);
+  } finally {
+    globalThis.requestAnimationFrame = before;
+  }
 });

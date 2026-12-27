@@ -35,7 +35,7 @@
     }
   }
 
-  .ui-address-path__piece:active:not(:disabled) {
+  .ui-address-path__piece:is(:active, [data-held]):not(:disabled) {
     --press-shade: 8%;
   }
 
