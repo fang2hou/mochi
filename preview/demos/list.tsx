@@ -482,11 +482,11 @@ function Documents() {
                     <ListText title={title} />
                     <ListCell className="ui-tabular">{date}</ListCell>
                     <ListCell>{owner}</ListCell>
-                    <span>
+                    <ListCell>
                       <Badge size="row" tone={tone}>
                         {state}
                       </Badge>
-                    </span>
+                    </ListCell>
                   </ListRow>
                   <ListRowActions>
                     <IconButton label={t.move} tone="plain" size="compact">

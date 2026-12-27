@@ -32,7 +32,7 @@
 
   .ui-ranked-choice__because > .ui-icon {
     flex: none;
-    margin-top: 3px;
+    margin-top: calc((1lh - 16px) / 2);
     color: var(--color-ai);
   }
 
@@ -206,7 +206,7 @@
   }
 
   .ui-ranked-choice__check {
-    margin-top: 3px;
+    margin-top: calc((1lh - 16px) / 2);
   }
 
   .ui-ranked-choice__pending {

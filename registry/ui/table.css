@@ -34,6 +34,16 @@
     font-weight: 400;
   }
 
+  /* In the middle of its line, for on the baseline the point before its word would let it hang from there. */
+  .ui-table__cell > .ui-badge {
+    margin-block: calc((var(--leading-note) - 20px) / 2);
+    vertical-align: top;
+  }
+
+  .ui-table__cell > .ui-badge--row {
+    margin-block: calc((var(--leading-note) - 24px) / 2);
+  }
+
   @media (width < 600px) {
     .ui-table__head,
     .ui-table__cell {

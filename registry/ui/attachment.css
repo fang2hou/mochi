@@ -167,6 +167,11 @@
     max-width: 50%;
   }
 
+  /* A bar has no baseline to stand on. */
+  .ui-attachment--compact .ui-attachment__detail:has(> .ui-progress) {
+    align-self: center;
+  }
+
   .ui-attachment--compact .ui-attachment__detail > .ui-progress {
     min-width: 40px;
   }

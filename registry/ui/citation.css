@@ -137,10 +137,7 @@
       column-gap: var(--space-4);
       margin-block-end: calc((var(--ink-under) - var(--ink-over)) * 1em);
       padding-block: 0;
-    }
-
-    /* The middle of Hangul lies higher than that of ideographs, so the pixel that the even height adds below would show. */
-    .ui-source-list__lines.ui-ink-box:lang(ko) {
+      /* What an even height adds would all lie below the line. */
       block-size: auto;
     }
 

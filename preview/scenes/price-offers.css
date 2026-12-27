@@ -17,6 +17,15 @@
     display: none;
   }
 
+  /* The name is the only line left. */
+  .pv-scene--price-offers .ui-price-offers__lines {
+    padding-block: 0;
+  }
+
+  .pv-scene--price-offers .ui-price-offers__name {
+    margin-block: 0;
+  }
+
   .pv-scene--price-offers .ui-price-offers__item {
     padding-inline: var(--space-5);
   }

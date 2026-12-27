@@ -112,7 +112,7 @@
     justify-items: end;
     min-width: calc(16px + var(--space-3));
     height: 24px;
-    margin-block: -2px;
+    margin-block: calc((1lh - 24px) / 2);
     margin-inline-start: var(--space-4);
     color: var(--color-text-3);
   }
@@ -225,7 +225,7 @@
   }
 
   .ui-agent-field__note > .ui-icon {
-    margin-top: 2px;
+    margin-top: calc((1lh - 16px) / 2);
     color: var(--color-text-3);
   }
 

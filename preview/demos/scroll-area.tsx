@@ -303,11 +303,11 @@ function Projects() {
                   <ListCell>{t.day(index + 3)}</ListCell>
                   <ListCell>{teams[index % 3]}</ListCell>
                   <ListCell>{active ? t.sent : t.arranging}</ListCell>
-                  <span>
+                  <ListCell>
                     <Badge size="row" tone={active ? "success" : "neutral"}>
                       {active ? t.active : t.preparing}
                     </Badge>
-                  </span>
+                  </ListCell>
                 </ListRow>
               </ListItem>
             );

@@ -23,6 +23,7 @@ import { restless } from "./restless";
 import { restlessSteps } from "./restless-steps";
 import { inkOfRows, rowsOf, unevenRows } from "./row-ink";
 import { squareGrounds } from "./square-grounds";
+import { almostCentred, showHoverGrounds, turnParts } from "./true-middle";
 import { unsteadyCard, unsteadySteps } from "./steady-thread";
 import { unparallelCorners } from "./parallel-corners";
 import { detoursOf, type RingFrame } from "./ring-ways";
@@ -39,6 +40,8 @@ const patienceMs = 15_000;
 const limitMs = 240_000;
 const watchedFrames = 16;
 const narrowWidths = [390, 470, 700];
+// One script of ideographs, in the sizes of a finger, and one of capitals, in those of a mouse.
+const measuredMiddles = ["ja", "en"];
 // Where a control glows at the edge of something that clips, or right beside another one.
 const glowing = ["", "code-block", "approval", "terminal", "feedback"];
 
@@ -146,6 +149,27 @@ const browser = await (
   process.exit(1);
 });
 
+// As wide as on a desk and as on a phone, with every ground under the pointer, as it stands and with every switch and
+// fold turned. The page is made narrow and not the window, which would take several times as long.
+async function lookAtMiddles(
+  page: Page,
+  isTouched: boolean,
+  report: (problem: string) => void,
+) {
+  const look = async (width: string) => {
+    await page.evaluate((next) => {
+      document.body.style.width = next;
+    }, width);
+    for (const row of await page.evaluate(almostCentred)) report(row);
+  };
+  await page.evaluate(showHoverGrounds, isTouched);
+  await look("");
+  await look("390px");
+  await page.evaluate(turnParts);
+  await look("390px");
+  await look("");
+}
+
 async function visit(language: string, tab: number) {
   const own = routes.filter((_, index) => index % tabsPerLanguage === tab);
   const stand = (route: string) =>
@@ -192,6 +216,13 @@ async function visit(language: string, tab: number) {
           report(part);
         atRest = false;
       }
+      // Last, for it leaves the parts turned. The tiles are looked at on their own, and a list of props has no rows.
+      if (
+        route !== "" &&
+        !route.endsWith("/props") &&
+        measuredMiddles.includes(language)
+      )
+        await lookAtMiddles(page, language === "ja", report);
     } catch {
       report("The page does not appear");
     }
@@ -298,6 +329,9 @@ async function lookAtTiles(language: string) {
           ...(await page.evaluate(cutLabels)),
           ...(await page.evaluate(cutCorners)),
           ...(await page.evaluate(bareNames)),
+          ...(measuredMiddles.includes(language)
+            ? await page.evaluate(almostCentred)
+            : []),
         ];
         for (const problem of found)
           if (before.includes(problem))
