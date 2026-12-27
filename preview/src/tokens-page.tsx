@@ -232,7 +232,7 @@ function Swatch({ name, value, tokens }: SwatchProps) {
 }
 
 const heightOf = (swatches: number, inRow: number) =>
-  Math.ceil(swatches / inRow) * 166 + 16;
+  Math.ceil(swatches / inRow) * 166 + 32;
 
 function Colours({ tokens }: TokensProps) {
   const t = useTexts(tokenTexts);
@@ -650,7 +650,7 @@ export function TokensPage() {
           <>
             <ThemesSection />
             <Colours tokens={tokens} />
-            <Later height={818} narrow={1106}>
+            <Later height={863} narrow={1151}>
               <Type tokens={tokens} />
             </Later>
             <Later height={317} narrow={477}>
