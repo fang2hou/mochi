@@ -9,6 +9,7 @@ import { brokenTiles } from "./broken-tiles";
 import { serveSite } from "./built-site";
 import { crossingWords } from "./crossing-words";
 import { cutFields } from "./cut-fields";
+import { cutLabels } from "./cut-labels";
 import { cutLights, holdLights } from "./cut-light";
 import { flashesOver } from "./flashes";
 import { offCentre } from "./ink-centre";
@@ -289,7 +290,10 @@ async function lookAtTiles(language: string) {
       let before: readonly string[] = [];
       for (let look = 0; look < 5; look += 1) {
         await page.waitForTimeout(400);
-        const found = await page.evaluate(brokenTiles);
+        const found = [
+          ...(await page.evaluate(brokenTiles)),
+          ...(await page.evaluate(cutLabels)),
+        ];
         for (const problem of found)
           if (before.includes(problem))
             problems.add(`#/ (${language}, ${width} px): ${problem}`);

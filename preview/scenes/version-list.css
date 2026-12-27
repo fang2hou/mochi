@@ -1,5 +1,5 @@
 .pv-scene--version-list .ui-version-list {
-  width: 280px;
+  width: min(320px, 100cqw - 20px);
 }
 
 .pv-scene--version-list .ui-version-list__item {

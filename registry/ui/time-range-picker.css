@@ -32,6 +32,17 @@
     width: 180px;
   }
 
+  /* The longest durations in the larger letters of a finger. */
+  @media (pointer: coarse) {
+    .ui-time-range:not([data-long-units]) {
+      width: 252px;
+    }
+
+    .ui-time-range:not([data-long-units]) > .ui-time-column--end {
+      width: 168px;
+    }
+  }
+
   .ui-time-column__name {
     display: flex;
     flex: none;
