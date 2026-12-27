@@ -8,7 +8,7 @@
   white-space: nowrap;
 }
 
-.pv-scene--shimmer-text .ui-shimmer-text:lang(en) {
+.pv-scene--shimmer-text .ui-shimmer-text:is(:lang(en), :lang(fr), :lang(ko)) {
   font-size: 48px;
 }
 
@@ -17,7 +17,7 @@
     font-size: 42px;
   }
 
-  .pv-scene--shimmer-text .ui-shimmer-text:lang(en) {
+  .pv-scene--shimmer-text .ui-shimmer-text:is(:lang(en), :lang(fr), :lang(ko)) {
     font-size: 25px;
   }
 }

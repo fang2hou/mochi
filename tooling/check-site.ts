@@ -3,6 +3,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { completeLanguages } from "../preview/src/languages";
+import { brokenTiles } from "./broken-tiles";
 import { serveSite } from "./built-site";
 import { cutFields } from "./cut-fields";
 import { cutLights, holdLights } from "./cut-light";
@@ -196,6 +197,46 @@ async function lookForLeaks() {
   standing.delete("tiles");
 }
 
+// Two tiles in a row on a small phone and on a wide one, and three on a desk, with the larger letters of a finger. At rest and while every scene plays.
+async function lookAtTiles(language: string) {
+  const name = `tiles ${language}`;
+  standing.set(name, `the tiles of the opening page (${language})`);
+  const page = await browser.newPage({ hasTouch: true });
+  try {
+    await page.goto(`${site.address}?lang=${language}#/`);
+    await page.waitForSelector(".pv-tile", { timeout: patienceMs });
+    await page.addStyleTag({
+      content: ".pv-tile__stage { content-visibility: visible !important; }",
+    });
+    for (const width of [360, 470, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      // On a busy machine a tile may be passed before it has been asked for.
+      do await page.evaluate(passTiles);
+      while (!(await page.evaluate(areTilesThere)));
+      await page.evaluate(() => {
+        for (const tile of document.querySelectorAll(".pv-tile"))
+          tile.dispatchEvent(
+            new PointerEvent("pointerover", { bubbles: true }),
+          );
+      });
+      // What is on its way passes over edges, so only what is found twice running counts.
+      let before: readonly string[] = [];
+      for (let look = 0; look < 5; look += 1) {
+        await page.waitForTimeout(400);
+        const found = await page.evaluate(brokenTiles);
+        for (const problem of found)
+          if (before.includes(problem))
+            problems.add(`#/ (${language}, ${width} px): ${problem}`);
+        before = found;
+      }
+    }
+  } catch (error) {
+    problems.add(`#/ (${language}): The tiles stop. ${String(error)}`);
+  }
+  await page.close();
+  standing.delete(name);
+}
+
 async function watchSteps() {
   const page = await browser.newPage();
   standing.set("steps", "the steps of a run on the opening page");
@@ -304,6 +345,7 @@ await Promise.all(
   ),
 );
 await Promise.all([lookForLeaks(), watchSteps(), lookForFlashes()]);
+await Promise.all(completeLanguages.map(lookAtTiles));
 await Promise.all([...glowing.map(lookAtLights), watchThreads()]);
 await browser.close();
 await site.stop();
