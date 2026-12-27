@@ -1,0 +1,69 @@
+@property --carousel-at {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* The neighbours run out over both sides. */
+.pv-scene--carousel {
+  --carousel-at: 1;
+
+  transition: --carousel-at 600ms var(--spring-snappy);
+}
+
+.pv-scene--carousel[data-beat="1"] {
+  --carousel-at: 2;
+}
+
+.pv-rooms {
+  --room-width: 176px;
+
+  position: absolute;
+  inset-block: 30px 58px;
+  inset-inline-start: calc(50% - var(--room-width) / 2);
+  display: flex;
+  gap: 12px;
+  translate: calc(var(--carousel-at) * (var(--room-width) + 12px) * -1) 0;
+}
+
+.pv-rooms__card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--room-width);
+  padding: 18px 20px;
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--text-sm);
+}
+
+.pv-rooms__card > strong {
+  color: var(--color-text-strong);
+  font-size: var(--text-2xl);
+}
+
+.pv-scene--carousel > .ui-carousel__dots {
+  position: absolute;
+  inset-block-end: 22px;
+  inset-inline: 0;
+  justify-content: center;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-rooms {
+    --room-width: 118px;
+
+    inset-block: 18px 40px;
+  }
+
+  .pv-rooms__card {
+    padding: 12px 14px;
+  }
+
+  .pv-scene--carousel > .ui-carousel__dots {
+    inset-block-end: 10px;
+  }
+}
