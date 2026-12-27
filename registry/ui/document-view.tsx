@@ -239,6 +239,7 @@ export function DocumentPlace({
   box,
   className,
   style,
+  children,
   ...rest
 }: DocumentPlaceProps) {
   const { place, point } = use(LightingContext);
@@ -259,6 +260,10 @@ export function DocumentPlace({
       data-lit={place === id || undefined}
       onPointerMove={point && (() => point(id))}
       onPointerLeave={point && (() => point(undefined))}
-    />
+    >
+      {children !== undefined && (
+        <span className="ui-document-place__words">{children}</span>
+      )}
+    </span>
   );
 }

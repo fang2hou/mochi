@@ -142,6 +142,11 @@
     isolation: auto;
   }
 
+  /* A box of their own, apart from the stroke, or Safari before 27 takes their width too small. */
+  .ui-document-place__words {
+    display: inline-block;
+  }
+
   /* The stroke of a marker: drawn from the start of the words to their end, and gone where it lies. */
   .ui-document-place::before {
     content: "";

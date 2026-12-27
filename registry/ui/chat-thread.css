@@ -48,7 +48,8 @@
     position: relative;
     max-width: calc(var(--chat-width, 720px) + 16px);
     margin-inline: auto;
-    padding-block: var(--space-12) var(--space-10);
+    /* Room at the end: a new line comes up out of the fade while the view flows after it. */
+    padding-block: var(--space-12) calc(var(--space-12) + var(--space-16));
     padding-inline-start: 16px;
   }
 

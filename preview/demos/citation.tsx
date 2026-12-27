@@ -130,7 +130,7 @@ function Basic() {
   const t = useTexts(texts);
   const policy: Source = t.sources[0]!;
   return (
-    <p style={{ margin: 0 }}>
+    <p style={{ width: 480, margin: 0 }}>
       {t.first}
       <InlineCitation number={1} source={policy} />
       {t.end}

@@ -180,6 +180,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `announcement`: Polite screen reader live-region announcement for state changes without visible text. Not for: errors (`error-banner`) or toasts (`toast`), which already announce.
 - `beside`: Finds the next item for arrow-key navigation across items that wrap over multiple rows.
 - `card-face`: The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back. Not for: a content card (`card`).
+- `chat-flow`: Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.
 - `column-layout`: Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.
@@ -227,6 +228,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `soft-plates`: Animates list highlight surfaces in the browser along the path computed by `soft-ground`.
 - `soft-shape`: Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.
 - `spinner-film`: The frames of the kneaded `spinner` as one path, so a transform alone plays them.
+- `steady-text`: Works out how much of a text that comes in lumps is to be shown, for `use-steady-text`.
 - `success-glow`: Subtle edge glow on a custom control after its checkmark draws: call `successGlow(control, { after })` in the press handler. Configured with `--glow-color`, `--glow-spread`, and `--glow-duration`. Not for: `feedback`, `checkbox`, and `toast`, which include it; background value changes, initial render, errors, or decoration.
 - `text-diff`: Computes shared characters and per-character interpolation paths between two strings, even mid-transition.
 - `time-format`: Locale-aware clock times, durations, and dates.
@@ -239,6 +241,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `use-count-up`: Counts a figure to its new value without rendering per frame.
 - `use-follow-end`: Follows growing content at the end of a `scroll-area` until the user scrolls up.
 - `use-now`: Live current time for timers and counters.
+- `use-steady-text`: Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.
 - `use-takeover`: Focus management for a mode that replaces the current view: claims focus, closes on Escape, and restores focus.
 - `voice-look`: Eye and mouth geometry for `voice-avatar` across states, including blink and smile timing.
 - `voice-motion`: Voice-driven motion: the level as a number or a per-frame function, its rise and fall, and the spring of the avatar’s shape.
