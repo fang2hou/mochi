@@ -121,7 +121,7 @@
     --touch-inline: calc(var(--control-inset) * -1 - var(--press-edge, 0px));
   }
 
-  .ui-toolbar__button:active:not([data-disabled]) {
+  .ui-toolbar__button:is(:active, [data-held]):not([data-disabled]) {
     --press-shade: 8%;
   }
 

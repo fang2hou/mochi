@@ -30,7 +30,7 @@
     }
   }
 
-  .ui-search-field__clear:active {
+  .ui-search-field__clear:is(:active, [data-held]) {
     background: var(--color-tag-hover);
   }
 }

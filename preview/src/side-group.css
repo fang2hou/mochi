@@ -45,7 +45,7 @@
   }
 }
 
-.pv-side-group__button:active {
+.pv-side-group__button:is(:active, [data-held]) {
   --press-shade: 6%;
 }
 

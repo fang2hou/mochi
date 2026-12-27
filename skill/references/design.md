@@ -110,7 +110,7 @@ Content that is exchanged in one place is part of this: the old fades out while 
 - Right: `<TextMorph text={t.going(count)} />`
 - Wrong: `{view === "month" ? <Months /> : <Teams />}` alone, where one frame shows the months and the next the teams; a delay on the new content until the old one is gone.
 
-A pressed control gives way as one body: plate, line, icon and letters shrink together by about 3 px, whatever its size, and spring back, while the focus ring, the neighbors and an open menu stand still. A control of your own takes `pressClass` from `press` and leaves `scale` and `transition` to it. Its shade goes one way, from rest over hover to pressed: the tone sets `--press-ink`, the states only raise `--press-shade`.
+A pressed control gives way as one body: plate, line, icon and letters shrink together by about 3 px, whatever its size, and spring back, while the focus ring, the neighbors and an open menu stand still. A control of your own takes `pressClass` from `press` and leaves `scale` and `transition` to it. Its shade goes one way, from rest over hover to pressed: the tone sets `--press-ink`, the states only raise `--press-shade`. Write the pressed state as `:is(:active, [data-held])`: a tap of a touchpad is over before `:active` is painted, and `press` keeps `data-held` until it was seen.
 
 - Right: ``<button className={`my-tile ${pressClass}`}>``
 - Wrong: `:active { transform: scale(0.95); }`, which redraws the letters at every step and takes more from a wide control than from a small one; a plate that moves under a label that stands still.

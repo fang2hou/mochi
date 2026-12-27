@@ -9,10 +9,6 @@
   min-width: 96px;
 }
 
-.pv-buttons > [data-held] {
-  --press-shade: var(--button-pressed);
-}
-
 .pv-buttons:lang(fr) {
   zoom: 1.35;
 }

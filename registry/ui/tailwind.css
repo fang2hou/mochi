@@ -197,7 +197,7 @@
     }
   }
 
-  .ui-hover-fade:active {
+  .ui-hover-fade:is(:active, [data-held]) {
     transition-duration: var(--duration-press);
   }
 
@@ -337,11 +337,18 @@
   }
 
   /* A button on a card that can be pressed itself does not press the card. A label with `ui-press-whole` gives way only
-     when `press.ts` says so, which knows what in it is pressed for itself. */
+     when `press.ts` says so, which knows what in it is pressed for itself. A short press is shown to its end, also when
+     its click has disabled the control. */
   .ui-press.ui-press:is(
-      [data-held],
-      :active:not(.ui-press-whole, :has(:is(.ui-press, .ui-press-apart):active))
-    ):not(:disabled, [data-disabled], [data-readonly]) {
+      [data-held="after"],
+      :is(
+        [data-held],
+        :active:not(
+          .ui-press-whole,
+          :has(:is(.ui-press, .ui-press-apart):active)
+        )
+      ):not(:disabled, [data-disabled], [data-readonly])
+    ) {
     transition-duration: var(--duration-press);
     transition-timing-function: var(--ease-arrive);
 

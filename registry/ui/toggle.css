@@ -88,7 +88,7 @@
     }
   }
 
-  .ui-toggle:active:not([data-disabled]) {
+  .ui-toggle:is(:active, [data-held]):not([data-disabled]) {
     --press-shade: 8%;
   }
 

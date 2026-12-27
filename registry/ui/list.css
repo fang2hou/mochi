@@ -145,7 +145,7 @@
   }
 
   .ui-list__item
-    > .ui-list__row.ui-list__row:is(a, button):active:not(
+    > .ui-list__row.ui-list__row:is(a, button):is(:active, [data-held]):not(
       [data-selected],
       .ui-highlight-row
     ) {
@@ -172,7 +172,9 @@
     }
   }
 
-  .ui-list__row:is(a, button)[data-selected]:active:not(:disabled) {
+  .ui-list__row:is(a, button)[data-selected]:is(:active, [data-held]):not(
+      :disabled
+    ) {
     --press-shade: 8%;
   }
 

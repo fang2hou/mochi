@@ -440,7 +440,10 @@
   }
 
   @media (hover: none) {
-    .ui-sidebar__item:active:not([aria-current], .ui-sidebar__list *) {
+    .ui-sidebar__item:is(:active, [data-held]):not(
+        [aria-current],
+        .ui-sidebar__list *
+      ) {
       background: var(--color-control-hover);
     }
   }

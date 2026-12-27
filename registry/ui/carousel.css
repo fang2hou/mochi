@@ -141,7 +141,7 @@
     }
   }
 
-  .ui-carousel__dot:active {
+  .ui-carousel__dot:is(:active, [data-held]) {
     background: var(--color-control-hover);
   }
 

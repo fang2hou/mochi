@@ -101,6 +101,10 @@ const hoversAnywhere = ({ selector, around }: Rule) =>
 const changesInk = ({ selector, body }: Rule) =>
   /:hover|:active|\[data-held/.test(selector) && /--press-ink\s*:/.test(body);
 
+// `:active` is over before a tap of a touchpad is seen; `press.ts` keeps `data-held` until it was.
+const missesTaps = ({ selector }: Rule) =>
+  selector.includes(":active") && !selector.includes("[data-held]");
+
 // How far from the name of a class the others of the same element are looked for.
 const nearby = 120;
 
@@ -293,6 +297,10 @@ export function contractProblems(
         if (hoversAnywhere(rule))
           problems.push(
             `${name}: "${rule.selector}" must stand in @media (hover: hover)`,
+          );
+        if (missesTaps(rule))
+          problems.push(
+            `${name}: "${rule.selector}" must say :is(:active, [data-held]), or a short tap is not seen`,
           );
         if (waitsForEmptiness(rule))
           problems.push(

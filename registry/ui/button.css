@@ -36,8 +36,8 @@
     }
   }
 
-  .ui-button:active:not(:disabled, [data-disabled]),
-  .ui-icon-button:active:not(:disabled, [data-disabled]) {
+  .ui-button:is(:active, [data-held]):not(:disabled, [data-disabled]),
+  .ui-icon-button:is(:active, [data-held]):not(:disabled, [data-disabled]) {
     --press-shade: var(--button-pressed);
   }
 
@@ -365,7 +365,10 @@
     transition-delay: 0ms;
   }
 
-  .ui-icon-button[data-tooltip]:active:not(:disabled, [data-disabled])::after {
+  .ui-icon-button[data-tooltip]:is(:active, [data-held]):not(
+      :disabled,
+      [data-disabled]
+    )::after {
     transition: scale var(--duration-press) var(--ease-arrive);
 
     @media (prefers-reduced-motion: no-preference) {
