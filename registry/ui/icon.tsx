@@ -22,6 +22,8 @@ interface IconProps {
   readonly icon: LucideIcon;
   readonly size?: IconSize;
   readonly opticalScale?: number;
+  // Beside two lines or more: it stands on a quiet ground as high as they are, like an `Avatar` in the same list.
+  readonly sign?: boolean;
   // The colour of a maker or a product, as they give it, a list for a gradient from top to bottom, or `"theme"` for what
   // has none. It shows on the ground of what is chosen, no further from what was given than it takes to be seen there.
   readonly color?: IconColor;
@@ -70,7 +72,8 @@ function Gradient({
 
 export function Icon({
   icon: Glyph,
-  size = 16,
+  sign = false,
+  size = sign ? 20 : 16,
   opticalScale = 1,
   color,
   className,
@@ -93,6 +96,7 @@ export function Icon({
       }}
       className={classes(
         [
+          sign && "ui-icon--sign",
           tint !== undefined &&
             (stops === undefined ? "ui-icon--tinted" : "ui-icon--gradient"),
           className,

@@ -264,6 +264,8 @@ interface Listed {
   readonly locale: string | undefined;
   readonly isDisabled: boolean;
   readonly lastUsed: string | undefined;
+  // One row has a second line, so every icon of the list has its ground.
+  readonly hasSigns: boolean;
 }
 
 const Listed = createContext<Listed>({
@@ -271,6 +273,7 @@ const Listed = createContext<Listed>({
   locale: undefined,
   isDisabled: false,
   lastUsed: undefined,
+  hasSigns: false,
 });
 
 // The heading above it says the kind already.
@@ -324,7 +327,12 @@ export function PaymentMethod({
       <label
         className={`ui-payment-method__head ui-touch ui-hover-fade ${pressWholeClass}`}
       >
-        <span className="ui-payment-method__mark">
+        <span
+          className={classes(
+            "ui-payment-method__mark",
+            (list.hasSigns || line !== undefined) && "ui-holds-sign",
+          )}
+        >
           {mark ?? (
             <Icon
               icon={(kind && iconOfKind[kind]) ?? iconOfGroup[group]}
@@ -423,14 +431,19 @@ export function PaymentMethodList({
   const groups = others.length > isMany ? inGroups(others, kindOf) : [];
   const hidden = others.find(({ props }) => props.value === value);
   const [open, setOpen] = useState(hidden !== undefined);
+  const hasSigns = methods.some(
+    ({ props: { note, kind, value: own } }) =>
+      note !== undefined || own === lastUsed || isCarrier(kind),
+  );
   const listed = useMemo(
     () => ({
       chosen: value,
       locale: givenLocale,
       isDisabled: disabled,
       lastUsed,
+      hasSigns,
     }),
-    [value, givenLocale, disabled, lastUsed],
+    [value, givenLocale, disabled, lastUsed, hasSigns],
   );
   return (
     <Listed value={listed}>

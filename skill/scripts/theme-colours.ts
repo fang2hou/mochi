@@ -217,6 +217,7 @@ export const letters: readonly Pair[] = [
   ),
   ...across(["text"], ["tag-hover", "control-hover", "control"], grounds),
   ...across(["text", "text-2"], ["choice-hover", "choice-pressed"], grounds),
+  ...across(["text-2"], ["sign-ground"], [...grounds, "accent-tint"]),
   ...across(["text", "text-2"], ["accent-tint", "sunken"]),
   ["text-strong", "sunken"],
   ...across(["on-solid"], ["accent-ink", "accent-pressed", ...roles]),

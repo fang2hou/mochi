@@ -199,7 +199,7 @@ export function OrderSaving({
             `ui-order-saving__head--pressed ui-touch ${pressWholeClass}`,
         )}
       >
-        <span className="ui-order-saving__mark">{mark}</span>
+        <span className="ui-order-saving__mark ui-holds-sign">{mark}</span>
         <span className="ui-order-saving__text ui-ink-box" id={names}>
           <span className="ui-order-saving__name">{name}</span>
           {note !== undefined && (
