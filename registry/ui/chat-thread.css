@@ -56,6 +56,12 @@
     flex: none;
   }
 
+  /* Reduced motion makes every change a very short transition, and the script needs its room in the same frame. */
+  .ui-chat-thread__column,
+  .ui-chat-thread__room {
+    transition-property: none;
+  }
+
   .ui-chat-thread__item {
     position: relative;
     min-width: 0;
