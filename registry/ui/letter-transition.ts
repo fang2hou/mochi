@@ -68,24 +68,21 @@ function doesGapLead(stage: HTMLElement): boolean {
   return gapLeads;
 }
 
-function measure(
-  root: HTMLElement,
-  stage: HTMLElement,
+// Where each letter of a text stands, counted from `origin`.
+export function lettersIn(
   text: Text | undefined,
-): SeenText {
-  const box = root.getBoundingClientRect();
-  // In a text of several lines the first may begin further in than the box of them all.
-  const origin = stage.getBoundingClientRect();
-  const style = getComputedStyle(root);
-  // A control that is being pressed is smaller than its layout.
-  const scale = box.width / Number.parseFloat(style.width) || 1;
+  origin: DOMRect,
+  scale: number,
+  style: CSSStyleDeclaration,
+  stage: HTMLElement,
+): readonly Letter[] {
   const range = document.createRange();
   const isSet =
     style.getPropertyValue("text-autospace") === "normal" && doesGapLead(stage);
   const gap = isSet ? Number.parseFloat(style.fontSize) * autospace : 0;
   let end = 0;
   let last = { text: "", top: 0 };
-  const letters = lettersOf(text?.data ?? "").map((letter): Letter => {
+  return lettersOf(text?.data ?? "").map((letter): Letter => {
     if (text !== undefined) range.setStart(text, end);
     end += letter.length;
     if (text !== undefined) range.setEnd(text, end);
@@ -107,6 +104,20 @@ function measure(
       to: spot,
     };
   });
+}
+
+function measure(
+  root: HTMLElement,
+  stage: HTMLElement,
+  text: Text | undefined,
+): SeenText {
+  const box = root.getBoundingClientRect();
+  // In a text of several lines the first may begin further in than the box of them all.
+  const origin = stage.getBoundingClientRect();
+  const style = getComputedStyle(root);
+  // A control that is being pressed is smaller than its layout.
+  const scale = box.width / Number.parseFloat(style.width) || 1;
+  const letters = lettersIn(text, origin, scale, style, stage);
   return {
     passage: { letters, leaving: [] },
     width: box.width / scale,
@@ -132,11 +143,14 @@ function movedBy(x: number, y: number, { letters, leaving }: Passage): Passage {
 const isSame = (one: number, other: number) => Math.abs(one - other) < 0.05;
 
 // Letters that go the same way side by side are one piece, drawn together as in the text.
-function piecesOf(letters: readonly Letter[]): readonly (readonly Letter[])[] {
+function piecesOf(
+  letters: readonly Letter[],
+  isDrawn: (letter: Letter) => boolean,
+): readonly (readonly Letter[])[] {
   const pieces: Letter[][] = [];
   let last: Letter | undefined;
   for (const letter of letters) {
-    if (!moves(letter)) {
+    if (!isDrawn(letter)) {
       last = undefined;
       continue;
     }
@@ -153,6 +167,43 @@ function piecesOf(letters: readonly Letter[]): readonly (readonly Letter[])[] {
     last = letter;
   }
   return pieces;
+}
+
+type Look = Readonly<Partial<Record<"color" | "fontWeight", string>>>;
+
+export function drawLetters(
+  stage: HTMLElement,
+  letters: readonly Letter[],
+  look: Look,
+  timing: KeyframeAnimationOptions,
+  isDrawn = moves,
+): readonly Animation[] {
+  return piecesOf(letters, isDrawn)
+    .filter((piece) => piece.some(({ text }) => text.trim() !== ""))
+    .flatMap((piece) => {
+      const [first] = piece;
+      if (first === undefined) return [];
+      const { from, to, height } = first;
+      const element = document.createElement("span");
+      element.textContent = piece.map((letter) => letter.text).join("");
+      Object.assign(element.style, {
+        left: `${to.x}px`,
+        top: `${to.y}px`,
+        lineHeight: `${height}px`,
+        ...look,
+      });
+      stage.append(element);
+      return element.animate(
+        [
+          {
+            translate: `${from.x - to.x}px ${from.y - to.y}px`,
+            opacity: from.ink,
+          },
+          { translate: "0px 0px", opacity: to.ink },
+        ],
+        timing,
+      );
+    });
 }
 
 export interface LetterTransition {
@@ -240,35 +291,10 @@ export function letterTransition(
             .filter(({ from }) => from.ink === 1)
             .map((letter) => ({ ...letter, to: { ...letter.to, ink: 0 } }));
     const animations = [
-      ...piecesOf(passage.leaving).map((piece) => ({ piece, look: then })),
-      ...piecesOf(passage.letters).map((piece) => ({ piece, look: {} })),
-      ...piecesOf(turned).map((piece) => ({ piece, look: then })),
-    ]
-      .filter(({ piece }) => piece.some(({ text }) => text.trim() !== ""))
-      .flatMap(({ piece, look }) => {
-        const [first] = piece;
-        if (first === undefined) return [];
-        const { from, to, height } = first;
-        const element = document.createElement("span");
-        element.textContent = piece.map((letter) => letter.text).join("");
-        Object.assign(element.style, {
-          left: `${to.x}px`,
-          top: `${to.y}px`,
-          lineHeight: `${height}px`,
-          ...look,
-        });
-        stage.append(element);
-        return element.animate(
-          [
-            {
-              translate: `${from.x - to.x}px ${from.y - to.y}px`,
-              opacity: from.ink,
-            },
-            { translate: "0px 0px", opacity: to.ink },
-          ],
-          timing,
-        );
-      });
+      ...drawLetters(stage, passage.leaving, then, timing),
+      ...drawLetters(stage, passage.letters, {}, timing),
+      ...drawLetters(stage, turned, then, timing),
+    ];
 
     // What stands around the text glides along with its end; in running text it could be pushed into another line.
     const inLine = getComputedStyle(root).display === "inline";

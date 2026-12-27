@@ -6,6 +6,7 @@ import {
   type Passage,
   passageTo,
   seenAt,
+  shortDiff,
   textDiff,
 } from "./text-diff";
 
@@ -142,4 +143,21 @@ test("a gap stands between an ideograph and a digit or a Latin letter alone", ()
   ))
     expect(isSpaced(one ?? "", other ?? "")).toBe(false);
   expect(isSpaced("", "月")).toBe(false);
+});
+
+test("a short form keeps the letters its name has in the same order", () => {
+  const kept = (short: string, name: string) => {
+    const [from, to] = [lettersOf(short), lettersOf(name)];
+    const forth = shortDiff(from, to).kept;
+    const back = shortDiff(to, from).kept;
+    expect(back).toEqual(forth.map(([at, next]) => [next, at]));
+    return forth.map(([, at]) => at);
+  };
+  expect(kept("日", "日本語")).toEqual([0]);
+  expect(kept("En", "English")).toEqual([0, 1]);
+  expect(kept("Mon", "Monday")).toEqual([0, 1, 2]);
+  expect(kept("Dept.", "Department")).toEqual([0, 1, 2, 5]);
+  expect(kept("设置", "设置中心")).toEqual([0, 1]);
+  expect(kept("一", "Montag")).toEqual([]);
+  expect(kept("Mails", "Inbox")).toEqual([]);
 });

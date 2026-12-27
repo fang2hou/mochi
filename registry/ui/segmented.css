@@ -1,5 +1,43 @@
 @layer theme, base, components, utilities;
 
+/* Registered, so that the script gives them one way and nothing is worked out in its frames. */
+@property --segments-wish {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --segment-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --segment-closer {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --name-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --name-tuck {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* How far a name stands there in full, from 0 to 1. */
+@property --name-open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 @layer components {
   .ui-segmented {
     --segment-track: 36px;
@@ -40,7 +78,7 @@
     grid-auto-columns: 1fr;
   }
 
-  .ui-segmented__row[data-widths="own"]:has(
+  .ui-segmented__row:is([data-widths="own"], [data-shorten="others"]):has(
       > .ui-selection-indicator:not([data-laid])
     ) {
     grid-auto-columns: auto;
@@ -149,6 +187,112 @@
     }
   }
 
+  /* A row whose names go short may be narrower than its names, down to their short forms. */
+  .ui-segmented:has(> [data-shorten]) {
+    flex: 0 1 auto;
+    min-width: min(var(--segments-least, 0px) + 2 * var(--control-inset), 100%);
+    min-height: var(--segment-track);
+  }
+
+  /* Under reduced motion every change passes for a transition, and what is read behind it would be the old size. */
+  .ui-segmented:has(> [data-shorten]),
+  .ui-segmented__row[data-shorten],
+  .ui-segmented__names,
+  .ui-segmented__names > * {
+    transition: none;
+  }
+
+  /* Both forms of a name lie at its start. Cut off is only what reaches into the room beside it. */
+  .ui-segmented__names {
+    --name-room: var(--space-4);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: max-content;
+    justify-content: start;
+    box-sizing: content-box;
+    width: var(--name-width);
+    margin-inline: calc(-1 * (var(--name-room) + var(--name-tuck)))
+      calc(-1 * var(--name-room));
+    padding-inline: var(--name-room);
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .ui-segmented__name,
+  .ui-segmented__short {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  .ui-segmented__names > .ui-segmented__passage {
+    left: var(--name-room);
+  }
+
+  [data-form="full"] > .ui-segmented__names > .ui-segmented__short,
+  [data-form="short"] > .ui-segmented__names > .ui-segmented__name:not(svg),
+  .ui-segmented__names[data-passing]
+    > :is(.ui-segmented__name, .ui-segmented__short) {
+    opacity: 0;
+  }
+
+  .ui-segmented[data-fitted] > [data-measuring] .ui-segmented__names {
+    width: max-content;
+    margin-inline: calc(-1 * var(--name-room));
+  }
+
+  /* In HTML from a server the sheet alone says which form is shown; the other one takes no room. */
+  .ui-segmented__item:not([data-form]) {
+    & > .ui-segmented__names {
+      width: auto;
+    }
+
+    & > .ui-segmented__names > .ui-segmented__short {
+      position: absolute;
+      opacity: 0;
+    }
+
+    [data-shorten="all"] > & > .ui-segmented__names,
+    [data-shorten="others"]
+      > &:not([data-checked], [data-active], [data-selected])
+      > .ui-segmented__names {
+      --name-open: 0;
+
+      & > .ui-segmented__name {
+        position: absolute;
+        opacity: 0;
+      }
+
+      & > .ui-segmented__short {
+        position: static;
+        opacity: 1;
+      }
+
+      &:not(:has(> .ui-segmented__short)) {
+        --name-tuck: var(--segment-gap);
+      }
+    }
+
+    @media (hover: none) {
+      [data-shorten="all"]
+        > &:is([data-checked], [data-active], [data-selected])
+        > .ui-segmented__names {
+        --name-open: 1;
+        --name-tuck: 0px;
+
+        & > .ui-segmented__name {
+          position: static;
+          opacity: 1;
+        }
+
+        & > .ui-segmented__short {
+          position: absolute;
+          opacity: 0;
+        }
+      }
+    }
+  }
+
   .ui-segmented--fill {
     display: grid;
     width: auto;
@@ -223,7 +367,9 @@
     }
   }
 
-  .ui-segmented__item:is([data-checked], [data-active], [data-selected]) {
+  .ui-segmented__item:is([data-checked], [data-active], [data-selected]):not(
+      [data-arriving]
+    ) {
     font-weight: 700;
   }
 

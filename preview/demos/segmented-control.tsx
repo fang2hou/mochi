@@ -1,5 +1,10 @@
 import { Columns3, LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "../../registry/ui/resizable";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import {
   type DemoMeta,
@@ -28,6 +33,16 @@ const texts = defineTexts({
     sizesNote: "高さは40px、36px、32pxの3段階です。",
     icons: "アイコンとラベル",
     iconOnly: "アイコンのみ",
+    shortNames: "短い名前",
+    shortIcons: "アイコンに短縮",
+    shortening: "短縮のしかた",
+    weekday: "曜日",
+    monday: "月曜日",
+    tuesday: "火曜日",
+    wednesday: "水曜日",
+    mon: "月",
+    tue: "火",
+    wed: "水",
     counts: "件数付き",
     loading: "件数の読み込み中",
     disabled: "無効",
@@ -60,6 +75,16 @@ const texts = defineTexts({
     sizesNote: "高度分别为 40、36、32 px。",
     icons: "图标与文字",
     iconOnly: "纯图标",
+    shortNames: "短名称",
+    shortIcons: "缩短为图标",
+    shortening: "缩短方式",
+    weekday: "星期",
+    monday: "星期一",
+    tuesday: "星期二",
+    wednesday: "星期三",
+    mon: "一",
+    tue: "二",
+    wed: "三",
     counts: "带数量",
     loading: "数量加载中",
     disabled: "禁用",
@@ -92,6 +117,16 @@ const texts = defineTexts({
     sizesNote: "Segmented controls come in 40, 36, and 32 px heights.",
     icons: "With icons",
     iconOnly: "Icon only",
+    shortNames: "Short names",
+    shortIcons: "Shortened to icons",
+    shortening: "When names shorten",
+    weekday: "Weekday",
+    monday: "Monday",
+    tuesday: "Tuesday",
+    wednesday: "Wednesday",
+    mon: "Mon",
+    tue: "Tue",
+    wed: "Wed",
     counts: "With counts",
     loading: "Loading counts",
     disabled: "Disabled",
@@ -203,6 +238,95 @@ function IconOnly() {
       value={view}
       onValueChange={setView}
     />
+  );
+}
+
+function ShortNames() {
+  const t = useTexts(texts);
+  const [day, setDay] = useState("monday");
+  return (
+    <SegmentedControl
+      shorten="all"
+      label={t.weekday}
+      options={[
+        { value: "monday", label: t.monday, short: t.mon },
+        { value: "tuesday", label: t.tuesday, short: t.tue },
+        { value: "wednesday", label: t.wednesday, short: t.wed },
+      ]}
+      value={day}
+      onValueChange={setDay}
+    />
+  );
+}
+
+function ShortIcons() {
+  const t = useTexts(texts);
+  const [view, setView] = useState("list");
+  return (
+    <SegmentedControl
+      shorten="others"
+      widths="own"
+      label={t.view}
+      options={[
+        { value: "list", label: t.list, short: List },
+        { value: "grid", label: t.grid, short: LayoutGrid },
+        { value: "board", label: t.board, short: Columns3 },
+      ]}
+      value={view}
+      onValueChange={setView}
+    />
+  );
+}
+
+function Shortening() {
+  const t = useTexts(texts);
+  const [day, setDay] = useState("monday");
+  const options = [
+    { value: "monday", label: t.monday, short: t.mon },
+    { value: "tuesday", label: t.tuesday, short: t.tue },
+    { value: "wednesday", label: t.wednesday, short: t.wed },
+  ];
+  return (
+    <ResizablePanelGroup style={{ height: 336 }}>
+      <ResizablePanel
+        defaultSize={300}
+        minSize={140}
+        style={{ padding: "var(--space-6)" }}
+      >
+        <Variants by="shorten" wide>
+          <SegmentedControl
+            shorten="never"
+            label={t.weekday}
+            options={options}
+            value={day}
+            onValueChange={setDay}
+          />
+          <SegmentedControl
+            shorten="auto"
+            label={t.weekday}
+            options={options}
+            value={day}
+            onValueChange={setDay}
+          />
+          <SegmentedControl
+            shorten="others"
+            label={t.weekday}
+            options={options}
+            value={day}
+            onValueChange={setDay}
+          />
+          <SegmentedControl
+            shorten="all"
+            label={t.weekday}
+            options={options}
+            value={day}
+            onValueChange={setDay}
+          />
+        </Variants>
+      </ResizablePanel>
+      <ResizableHandle />
+      <ResizablePanel minSize={40} />
+    </ResizablePanelGroup>
   );
 }
 
@@ -350,6 +474,9 @@ export default function SegmentedControlDemo() {
       <Example title={t.basic} note={t.basicNote} of={Basic} />
       <Example title={t.icons} of={WithIcons} />
       <Example title={t.iconOnly} of={IconOnly} />
+      <Example title={t.shortNames} of={ShortNames} />
+      <Example title={t.shortIcons} of={ShortIcons} />
+      <Example title={t.shortening} of={Shortening} />
       <Example title={t.counts} of={Counts} />
       <Example title={t.sizes} note={t.sizesNote} of={Sizes} />
       <Example title={t.loading} of={Loading} />

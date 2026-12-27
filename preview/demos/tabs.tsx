@@ -1,4 +1,15 @@
+import {
+  FileText,
+  ListChecks,
+  MessageSquareText,
+  StickyNote,
+} from "lucide-react";
 import { useState } from "react";
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "../../registry/ui/resizable";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../../registry/ui/tabs";
 import {
   Example,
@@ -23,6 +34,11 @@ const texts = defineTexts({
       "左右キーでタブを切り替え、Tab キーでパネル内のコンテンツへ進みます。",
     switch: "表示の切り替え",
     withDisabled: "無効なタブ",
+    shortNames: "短い名前",
+    shortIcons: "アイコンに短縮",
+    shortening: "短縮のしかた",
+    listShort: "確認",
+    talkShort: "文字",
     scene: "サイドパネル",
     sceneNote:
       "fill を指定するとタブが幅いっぱいに広がります。枠の右下をドラッグして幅を変えられます。",
@@ -45,6 +61,11 @@ const texts = defineTexts({
     basicNote: "按左右方向键切换标签，按 Tab 键时整排标签只占一次焦点。",
     switch: "切换视图",
     withDisabled: "禁用单个标签",
+    shortNames: "短名称",
+    shortIcons: "缩短为图标",
+    shortening: "缩短方式",
+    listShort: "清单",
+    talkShort: "记录",
     scene: "侧边面板",
     sceneNote: "标签撑满容器；拖拽右下角可调整宽度。",
     info: "会议信息",
@@ -66,6 +87,11 @@ const texts = defineTexts({
       "Press Tab once to focus the tab list, then use the arrow keys to switch tabs.",
     switch: "Switch view",
     withDisabled: "Disabled tab",
+    shortNames: "Short names",
+    shortIcons: "Shortened to icons",
+    shortening: "When names shorten",
+    listShort: "List",
+    talkShort: "Script",
     scene: "Side panel",
     sceneNote:
       "Tabs fill the panel width; drag the bottom-right corner to resize.",
@@ -128,6 +154,97 @@ function Sizes() {
   );
 }
 
+function ShortNames() {
+  const t = useTexts(texts);
+  return (
+    <Tabs defaultValue="digest" style={{ width: 420 }}>
+      <TabsList label={t.switch} shorten="all" widths="own">
+        <TabsTab value="list" short={t.listShort}>
+          {t.list}
+        </TabsTab>
+        <TabsTab value="digest">{t.digest}</TabsTab>
+        <TabsTab value="talk" short={t.talkShort}>
+          {t.talk}
+        </TabsTab>
+        <TabsTab value="memo">{t.memo}</TabsTab>
+      </TabsList>
+      <TabsPanel value="list">{t.listText}</TabsPanel>
+      <TabsPanel value="digest">{t.digestText}</TabsPanel>
+      <TabsPanel value="talk">{t.talkText}</TabsPanel>
+      <TabsPanel value="memo">{t.memoText}</TabsPanel>
+    </Tabs>
+  );
+}
+
+function ShortIcons() {
+  const t = useTexts(texts);
+  return (
+    <Tabs defaultValue="digest" style={{ width: 420 }}>
+      <TabsList label={t.switch} shorten="others" widths="own">
+        <TabsTab value="list" short={ListChecks}>
+          {t.list}
+        </TabsTab>
+        <TabsTab value="digest" short={FileText}>
+          {t.digest}
+        </TabsTab>
+        <TabsTab value="talk" short={MessageSquareText}>
+          {t.talk}
+        </TabsTab>
+        <TabsTab value="memo" short={StickyNote}>
+          {t.memo}
+        </TabsTab>
+      </TabsList>
+      <TabsPanel value="list">{t.listText}</TabsPanel>
+      <TabsPanel value="digest">{t.digestText}</TabsPanel>
+      <TabsPanel value="talk">{t.talkText}</TabsPanel>
+      <TabsPanel value="memo">{t.memoText}</TabsPanel>
+    </Tabs>
+  );
+}
+
+function ShorteningTabs({
+  shorten,
+}: {
+  readonly shorten: "never" | "auto" | "others" | "all";
+}) {
+  const t = useTexts(texts);
+  return (
+    <Tabs defaultValue="digest" style={{ width: "100%" }}>
+      <TabsList label={t.switch} shorten={shorten} widths="own">
+        <TabsTab value="list" short={t.listShort}>
+          {t.list}
+        </TabsTab>
+        <TabsTab value="digest">{t.digest}</TabsTab>
+        <TabsTab value="talk" short={t.talkShort}>
+          {t.talk}
+        </TabsTab>
+        <TabsTab value="memo">{t.memo}</TabsTab>
+      </TabsList>
+    </Tabs>
+  );
+}
+
+function Shortening() {
+  return (
+    <ResizablePanelGroup style={{ height: 336 }}>
+      <ResizablePanel
+        defaultSize={300}
+        minSize={180}
+        style={{ padding: "var(--space-6)" }}
+      >
+        <Variants by="shorten" wide>
+          <ShorteningTabs shorten="never" />
+          <ShorteningTabs shorten="auto" />
+          <ShorteningTabs shorten="others" />
+          <ShorteningTabs shorten="all" />
+        </Variants>
+      </ResizablePanel>
+      <ResizableHandle />
+      <ResizablePanel minSize={40} />
+    </ResizablePanelGroup>
+  );
+}
+
 function Disabled() {
   const t = useTexts(texts);
   return (
@@ -184,6 +301,9 @@ export default function TabsDemo() {
     <Examples>
       <Example title={t.basic} note={t.basicNote} of={Basic} />
       <Example title={t.sizes} of={Sizes} />
+      <Example title={t.shortNames} of={ShortNames} />
+      <Example title={t.shortIcons} of={ShortIcons} />
+      <Example title={t.shortening} of={Shortening} />
       <Example title={t.withDisabled} of={Disabled} />
       <Example title={t.scene} note={t.sceneNote} of={SidePanel} />
     </Examples>

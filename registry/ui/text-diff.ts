@@ -216,6 +216,14 @@ export function textDiff(
       other.at + to,
     ]),
   );
+  return { kept, gaps: gapsBetween(kept, old, next) };
+}
+
+function gapsBetween(
+  kept: readonly Span[],
+  old: readonly string[],
+  next: readonly string[],
+): readonly Gap[] {
   const gaps: Gap[] = [];
   let [from, to] = [0, 0];
   for (const [oldAt, nextAt] of [...kept, [old.length, next.length] as const]) {
@@ -227,7 +235,39 @@ export function textDiff(
       });
     [from, to] = [oldAt + 1, nextAt + 1];
   }
-  return { kept, gaps };
+  return gaps;
+}
+
+// How a short form turns into its name: every letter of it that the name has in the same order stays, the earliest of
+// each, unless that is less than half of it, for then the two have only met by chance.
+export function shortDiff(
+  old: readonly string[],
+  next: readonly string[],
+): TextDiff {
+  const isWiden = old.length <= next.length;
+  const [short, name] = isWiden ? [old, next] : [next, old];
+  const best = Array.from({ length: short.length + 1 }, () =>
+    Array.from({ length: name.length + 1 }, () => 0),
+  );
+  const bestAt = (a: number, b: number) => best[a]?.[b] ?? 0;
+  const same = (a: number, b: number) =>
+    short[a] === name[b] && !unread.test(short[a] ?? "");
+  for (let a = short.length - 1; a >= 0; a--)
+    for (let b = name.length - 1; b >= 0; b--) {
+      const row = best[a];
+      if (row !== undefined)
+        row[b] = same(a, b)
+          ? bestAt(a + 1, b + 1) + 1
+          : Math.max(bestAt(a + 1, b), bestAt(a, b + 1));
+    }
+  const held: Span[] = [];
+  const read = short.filter((letter) => !unread.test(letter)).length;
+  if (bestAt(0, 0) * 2 >= read)
+    for (let a = 0, b = 0; a < short.length && b < name.length;)
+      if (same(a, b)) held.push(isWiden ? [a++, b++] : [b++, a++]);
+      else if (bestAt(a + 1, b) > bestAt(a, b + 1)) a++;
+      else b++;
+  return { kept: held, gaps: gapsBetween(held, old, next) };
 }
 
 export interface Spot {
@@ -277,13 +317,49 @@ const isStill = ({ from, to }: Letter) =>
 
 export const moves = (letter: Letter): boolean => !isStill(letter);
 
+// Where the place of a letter in one text lies in the other: between the same two letters that both have, and before the
+// first or after the last of them as far from it. So nothing that comes or goes crosses a letter that stays.
+function placeIn(
+  pairs: readonly (readonly [Letter, Letter])[],
+  letter: Letter,
+): number {
+  const { x } = letter.to;
+  const before = pairs.findLast(([own]) => own.to.x <= x);
+  const after = pairs.find(([own]) => own.to.x > x);
+  if (before === undefined || after === undefined) {
+    const [own, other] = before ?? after ?? [letter, letter];
+    return x + other.to.x - own.to.x;
+  }
+  const start = before[0].to.x + before[0].width;
+  const end = after[0].to.x;
+  const from = before[1].to.x + before[1].width;
+  const share = end > start ? (x - start) / (end - start) : 0;
+  return from + share * (after[1].to.x - from);
+}
+
 // Goes on from what is seen: a letter that is going and is wanted again turns round, and whatever one letter of a place
 // loses in ink another one gains in the same moment, so the place is never empty.
-export function passageTo(seen: Passage, next: readonly Letter[]): Passage {
-  const { kept, gaps } = textDiff(
+export function passageTo(
+  seen: Passage,
+  next: readonly Letter[],
+  diff = textDiff,
+): Passage {
+  const { kept, gaps } = diff(
     seen.letters.map(({ text }) => text),
     next.map(({ text }) => text),
   );
+  // Where a name opens, all moves along the line.
+  const isName = diff === shortDiff;
+  const parts = isName ? 0 : parting;
+  const pairs = isName
+    ? kept
+        .flatMap(([old, at]): readonly (readonly [Letter, Letter])[] => {
+          const [one, other] = [seen.letters[old], next[at]];
+          return one && other ? [[one, other]] : [];
+        })
+        .toSorted(([one], [other]) => one.to.x - other.to.x)
+    : [];
+  const pairsBack = pairs.map(([one, other]) => [other, one] as const);
   const letters = [...next];
   const leaving = seen.leaving.map((letter) => ({
     ...letter,
@@ -294,8 +370,8 @@ export function passageTo(seen: Passage, next: readonly Letter[]): Passage {
       ...letter,
       from: letter.to,
       to: {
-        x: letter.to.x,
-        y: letter.to.y - way * parting * letter.height,
+        x: placeIn(pairs, letter),
+        y: letter.to.y - way * parts * letter.height,
         ink: 0,
       },
     });
@@ -305,8 +381,8 @@ export function passageTo(seen: Passage, next: readonly Letter[]): Passage {
     letters[at] = {
       ...letter,
       from: back?.from ?? {
-        x: letter.to.x,
-        y: letter.to.y + way * parting * letter.height,
+        x: placeIn(pairsBack, letter),
+        y: letter.to.y + way * parts * letter.height,
         ink: 0,
       },
     };

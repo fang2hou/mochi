@@ -5,21 +5,36 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import type { LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Icon } from "./icon";
+import type { SegmentShortening } from "./segment-forms";
 import { segmentRowClass, type SegmentWidths } from "./segment-layout";
+import { segmentIconSize, SegmentName } from "./segment-name";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionIndicator } from "./selection-indicator";
 import { Skeleton } from "./skeleton";
 
-export interface SegmentedOption<Value extends string> {
+interface OptionBase<Value extends string> {
   readonly value: Value;
   readonly label: string;
-  // Before the label, or in its place with `iconOnly`.
-  readonly icon?: LucideIcon;
   readonly count?: number | "loading";
   readonly disabled?: boolean;
 }
 
-export interface SegmentedControlProps<Value extends string> {
+interface OptionWithText {
+  // Before the label, or in its place with `iconOnly`.
+  readonly icon?: LucideIcon;
+  // What `shorten` may leave of the label: a shorter text, or an icon, which also stays beside the full label.
+  readonly short?: string;
+}
+
+interface OptionWithIcon {
+  readonly icon?: undefined;
+  readonly short: LucideIcon;
+}
+
+export type SegmentedOption<Value extends string> = OptionBase<Value> &
+  (OptionWithText | OptionWithIcon);
+
+interface ControlBase<Value extends string> {
   readonly label: string;
   readonly options: readonly SegmentedOption<Value>[];
   readonly value: Value | undefined;
@@ -29,11 +44,25 @@ export interface SegmentedControlProps<Value extends string> {
   readonly fill?: boolean;
   // Each item as wide as its own name instead of the widest: for names of clearly unequal length.
   readonly widths?: SegmentWidths;
-  readonly iconOnly?: boolean;
   readonly disabled?: boolean;
   readonly className?: string;
   readonly style?: CSSProperties;
 }
+
+interface ControlWithNames {
+  readonly iconOnly?: false;
+  // Which options stand there in their short form until they are pointed at or have the focus: as many as the room asks
+  // for, all but the chosen one, or all.
+  readonly shorten?: SegmentShortening;
+}
+
+interface ControlWithIcons {
+  readonly iconOnly: true;
+  readonly shorten?: undefined;
+}
+
+export type SegmentedControlProps<Value extends string> = ControlBase<Value> &
+  (ControlWithNames | ControlWithIcons);
 
 export function SegmentedControl<Value extends string>({
   label,
@@ -43,11 +72,13 @@ export function SegmentedControl<Value extends string>({
   size,
   fill,
   widths,
+  shorten,
   iconOnly = false,
   disabled = false,
   className,
   style,
 }: SegmentedControlProps<Value>) {
+  const shortening = shorten === "never" ? undefined : shorten;
   return (
     <RadioGroup<Value | null>
       className={segmentedClass({ size, fill, className })}
@@ -59,8 +90,12 @@ export function SegmentedControl<Value extends string>({
         if (next !== null) onValueChange(next);
       }}
     >
-      <div className={segmentRowClass} data-widths={widths}>
-        <SelectionIndicator />
+      <div
+        className={segmentRowClass}
+        data-widths={widths}
+        data-shorten={shortening}
+      >
+        <SelectionIndicator key={shortening} />
         {options.map((option) => (
           <Radio.Root
             key={option.value}
@@ -72,15 +107,20 @@ export function SegmentedControl<Value extends string>({
             className={segmentClass()}
           >
             {option.icon !== undefined && (
-              <Icon icon={option.icon} size={size === "compact" ? 14 : 16} />
+              <Icon icon={option.icon} size={segmentIconSize(size)} />
             )}
-            {!iconOnly && (
-              <span
-                className="ui-segmented__label ui-bold-room"
-                data-text={option.label}
-              >
-                {option.label}
-              </span>
+            {iconOnly ? (
+              option.short !== undefined &&
+              typeof option.short !== "string" && (
+                <Icon icon={option.short} size={segmentIconSize(size)} />
+              )
+            ) : (
+              <SegmentName
+                name={option.label}
+                short={option.short}
+                shorten={shorten}
+                size={size}
+              />
             )}
             {option.count === "loading" ? (
               <Skeleton width={8} height={8} line={18} />

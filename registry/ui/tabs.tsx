@@ -8,18 +8,28 @@ import {
   type RefObject,
   use,
   useLayoutEffect,
+  useMemo,
   useRef,
 } from "react";
 import { layerClass } from "./content-transition";
 import { type LayerStage, layerStage } from "./content-transition-layers";
 import { plainText } from "./option-list";
 import { classes } from "./part";
+import type { SegmentShortening } from "./segment-forms";
+import { SegmentName, type SegmentShort } from "./segment-name";
 import { segmentRowClass, type SegmentWidths } from "./segment-layout";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionIndicator } from "./selection-indicator";
 import "./tabs.css";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
+
+interface ListLook {
+  readonly size?: SegmentedSize | undefined;
+  readonly shorten?: SegmentShortening | undefined;
+}
+
+const ListContext = createContext<ListLook>({});
 
 const StageContext = createContext<RefObject<LayerStage | null> | undefined>(
   undefined,
@@ -70,6 +80,9 @@ export interface TabsListProps extends Styled<
   readonly fill?: boolean;
   // Each item as wide as its own name instead of the widest: for names of clearly unequal length.
   readonly widths?: SegmentWidths;
+  // Which tabs stand there in their short form until they are pointed at or have the focus: as many as the room asks for,
+  // all but the chosen one, or all.
+  readonly shorten?: SegmentShortening;
   // Lists with the same name on different screens let the background glide from one to the other.
   readonly thumbGroup?: string;
 }
@@ -79,12 +92,15 @@ export function TabsList({
   size,
   fill,
   widths,
+  shorten,
   thumbGroup,
   activateOnFocus = true,
   className,
   children,
   ...rest
 }: TabsListProps) {
+  const shortening = shorten === "never" ? undefined : shorten;
+  const look = useMemo(() => ({ size, shorten }), [size, shorten]);
   return (
     <BaseTabs.List
       className={segmentedClass({ size, fill, className })}
@@ -92,26 +108,40 @@ export function TabsList({
       activateOnFocus={activateOnFocus}
       {...rest}
     >
-      <div className={segmentRowClass} data-widths={widths}>
-        <SelectionIndicator group={thumbGroup} />
-        {children}
+      <div
+        className={segmentRowClass}
+        data-widths={widths}
+        data-shorten={shortening}
+      >
+        <SelectionIndicator key={shortening} group={thumbGroup} />
+        <ListContext value={look}>{children}</ListContext>
       </div>
     </BaseTabs.List>
   );
 }
 
-export type TabsTabProps = Styled<ComponentProps<typeof BaseTabs.Tab>>;
+interface TabWithName {
+  readonly short?: undefined;
+}
 
-export function TabsTab({ className, children, ...rest }: TabsTabProps) {
+interface TabWithShortName {
+  readonly children: string;
+  // What `shorten` may leave of the name: a shorter text, or an icon, which also stays beside the full name.
+  readonly short: SegmentShort;
+}
+
+export type TabsTabProps = Styled<ComponentProps<typeof BaseTabs.Tab>> &
+  (TabWithName | TabWithShortName);
+
+export function TabsTab({ short, className, children, ...rest }: TabsTabProps) {
+  const { size, shorten } = use(ListContext);
   const text = plainText(children);
   return (
     <BaseTabs.Tab className={segmentClass(className)} {...rest}>
       {text === undefined ? (
         children
       ) : (
-        <span className="ui-segmented__label ui-bold-room" data-text={text}>
-          {text}
-        </span>
+        <SegmentName name={text} short={short} shorten={shorten} size={size} />
       )}
     </BaseTabs.Tab>
   );

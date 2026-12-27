@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import {
   arrivalMs,
   type Course,
@@ -17,6 +17,14 @@ import {
   segmentRowClass,
   showSegment,
 } from "./segment-layout";
+import {
+  isShortening,
+  type RowPlaces,
+  type RowReason,
+  type RowWay,
+  SegmentMovement,
+} from "./segment-movement";
+import { SegmentPointer } from "./segment-pointer";
 import { GroundRide, SlidingGround } from "./sliding-ground";
 import { type Step, together, watchSize } from "./together";
 import "./selection-indicator.css";
@@ -80,32 +88,60 @@ function measure(track: HTMLElement, items: readonly HTMLElement[]) {
   return places;
 }
 
-function fittedPlace(
-  { top, height }: Place,
-  { start, end, letters }: FittedSegment,
-): Place {
+const lettersIn = ({ start, end, letters }: FittedSegment): Stretch => {
   const middle = (start + end) / 2;
-  return {
-    stretch: { start, end },
-    letters: { start: middle - letters / 2, end: middle + letters / 2 },
-    top,
-    height,
-  };
+  return { start: middle - letters / 2, end: middle + letters / 2 };
+};
+
+function fittedPlace({ top, height }: Place, fitted: FittedSegment): Place {
+  const { start, end } = fitted;
+  return { stretch: { start, end }, letters: lettersIn(fitted), top, height };
 }
 
-function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
+const placesIn = ({ items, places, height }: RowPlaces) =>
+  new Map(
+    items.flatMap((item, index): readonly [HTMLElement, Place][] => {
+      const place = places[index];
+      if (place === undefined) return [];
+      const { start, end } = place;
+      const letters = lettersIn(place);
+      return [[item, { stretch: { start, end }, letters, top: 0, height }]];
+    }),
+  );
+
+const labelPart = ":is(.ui-segmented__name, .ui-segmented__short)";
+
+// The letters that stand in for a name on its way are not its text.
+const isOfPassage = ({ target }: MutationRecord) =>
+  target instanceof Element && target.matches(".ui-segmented__passage");
+
+function slideThumb(
+  track: HTMLElement,
+  thumb: HTMLElement,
+  ride: GroundRide,
+  isHydrated: boolean,
+) {
   const ground = new SlidingGround(thumb, ride);
   const row = segmentRow(track);
   let places: ReadonlyMap<HTMLElement, Place> = new Map();
   let chosen: HTMLElement | null = null;
   let target: Stretch | undefined;
   let viewWidth = window.innerWidth;
+  // The way of the items themselves, where names go short and open.
+  let way: RowWay | undefined;
+  // When the ground lies under the chosen item, which is bold from then on.
+  let arrival = 0;
 
   // Each item takes the ink of the ground as far as the ground lies under its letters.
   const inkAlong = (course: Course) => {
     const frames = courseFrames(course);
-    return [...places].flatMap(([item, { letters }]) => {
-      const covers = frames.map((at) => coverOf(at, letters));
+    const step = course.ms / (frames.length - 1);
+    const rows = way && frames.map((_, frame) => way?.at(frame * step));
+    return [...places].flatMap(([item, { letters }], index) => {
+      const covers = frames.map((at, frame) => {
+        const place = rows?.[frame]?.[index];
+        return coverOf(at, place ? lettersIn(place) : letters);
+      });
       const [first] = covers;
       if (covers.every((cover) => cover === first)) return [];
       return item.animate(
@@ -124,7 +160,7 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
       item.style.setProperty("--ground-cover", item === chosen ? "100%" : "0%");
   };
 
-  const place = (glides: boolean) => {
+  const place = (glides: boolean, isNew = false) => {
     const at = chosen === null ? undefined : places.get(chosen);
     thumb.hidden = at === undefined;
     if (chosen === null || at === undefined) {
@@ -140,25 +176,72 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     const scale = pressScale(stretch.end - stretch.start, height);
     style.setProperty("--press-scale", scale.toFixed(4));
     target = stretch;
-    ground.place(stretch, glides, (course) => [
-      ...inkAlong(course),
-      ...plainUntilArrival(
-        item,
-        [...places.keys()].find((other) => other !== item),
-        arrivalMs(course, stretch),
-      ),
-    ]);
+    const now = performance.now();
+    const isArriving = isNew || now < arrival;
+    const index = [...places.keys()].indexOf(item);
+    arrival = 0;
+    const { ms = 0, at: rowAt } = way ?? {};
+    const along = rowAt && {
+      ms,
+      at: (passed: number) => rowAt(passed)[index] ?? stretch,
+    };
+    ground.place(
+      stretch,
+      glides,
+      (course, own) => {
+        if (!isArriving) return inkAlong(course);
+        const left = arrivalMs(own, stretch);
+        arrival = now + left;
+        return [
+          ...inkAlong(course),
+          ...plainUntilArrival(
+            item,
+            [...places.keys()].find((other) => other !== item),
+            left,
+          ),
+        ];
+      },
+      along,
+    );
     inkAtRest();
   };
 
-  // Gives the items their room, finds where they are, and writes what `done` has to write.
-  const measureItems = (isRenamed: boolean, done: () => void): Step => {
-    const items = [...track.children].filter(
+  const itemsNow = () =>
+    [...track.children].filter(
       (child): child is HTMLElement =>
         child instanceof HTMLElement &&
         child !== thumb &&
         !(child instanceof HTMLInputElement),
     );
+
+  const shortens = isShortening(track);
+  const pointer = shortens
+    ? new SegmentPointer(track, () => answer("asked"))
+    : undefined;
+  const movement =
+    pointer &&
+    new SegmentMovement(track, pointer, isHydrated, () => answer("resized"));
+
+  const movedStep = (reason: RowReason, isNew = false): Step | undefined => {
+    const glides = viewWidth === window.innerWidth;
+    viewWidth = window.innerWidth;
+    const request = { items: itemsNow(), chosen, reason, glides };
+    return movement?.fit(request, (row) => {
+      places = placesIn(row);
+      way = row.way;
+      place(glides && (isNew || ride.moving || way !== undefined), isNew);
+      keepInView(isNew);
+    });
+  };
+
+  const answer = (reason: RowReason) => {
+    const step = movedStep(reason);
+    if (step) together([step]);
+  };
+
+  // Gives the items their room, finds where they are, and writes what `done` has to write.
+  const measureItems = (isRenamed: boolean, done: () => void): Step => {
+    const items = itemsNow();
     return row.fit(items, isRenamed, (fitted) => {
       const known = items.flatMap((item, index) => {
         const [before, now] = [places.get(item), fitted?.[index]];
@@ -186,6 +269,8 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
 
   // In a window of another width the thumb stands in its new place at once.
   const layOutStep = (isRenamed: boolean): Step => {
+    const moved = movedStep(isRenamed ? "renamed" : "resized");
+    if (moved) return moved;
     const turned = viewWidth !== window.innerWidth;
     viewWidth = window.innerWidth;
     return measureItems(isRenamed, () => {
@@ -202,9 +287,14 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     if (next === chosen) return;
     const appears = thumb.hidden;
     chosen = next;
+    const moved = movedStep("asked", !appears);
+    if (moved) {
+      together([moved]);
+      return;
+    }
     together([
       measureItems(true, () => {
-        place(!appears);
+        place(!appears, !appears);
         keepInView(!appears);
       }),
     ]);
@@ -218,11 +308,20 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
 
   const resize = watchSize(() => layOutStep(false)());
   // The items of a fitted row have the width it gave them, so a new name shows in its text, before the next paint.
-  const names = new MutationObserver(layOut);
+  const names = new MutationObserver((records) => {
+    if (!records.every(isOfPassage)) layOut();
+  });
   // A font that arrives shows in the size of a label alone. In the next frame, for they are larger than what has just
   // called.
   let frame = 0;
-  const labels = new ResizeObserver(() => {
+  const sizes = new WeakMap<Element, number>();
+  const labels = new ResizeObserver((entries) => {
+    const changed = entries.filter(({ target, contentRect: { width } }) => {
+      const before = sizes.get(target);
+      sizes.set(target, width);
+      return before !== width && before !== undefined;
+    });
+    if (shortens && changed.length === 0) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(layOut);
   });
@@ -256,7 +355,10 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
           subtree: true,
         });
       else resize.observe(child);
-      for (const label of child.children) labels.observe(label);
+      for (const label of child.children)
+        if (!label.matches(".ui-segmented__names")) labels.observe(label);
+      for (const name of child.querySelectorAll(labelPart))
+        labels.observe(name);
       changes.observe(child, { attributeFilter: [...selectedBy, "data-held"] });
     }
   };
@@ -270,8 +372,12 @@ function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
     names.disconnect();
     labels.disconnect();
     changes.disconnect();
+    pointer?.stop();
+    movement?.stop();
   };
 }
+
+const neverChanges = () => () => undefined;
 
 export interface SelectionIndicatorProps {
   // Tracks with the same name on different screens hand the background over to each other.
@@ -282,6 +388,13 @@ export interface SelectionIndicatorProps {
 // finds the selected item by itself.
 export function SelectionIndicator({ group }: SelectionIndicatorProps) {
   const thumb = useRef<HTMLSpanElement>(null);
+  const isHydrated = useSyncExternalStore(
+    neverChanges,
+    () => false,
+    () => true,
+  );
+  // Asked while the page of a server comes to life: what it shows then is where the row begins.
+  const wasServed = useRef(isHydrated);
   useLayoutEffect(() => {
     const track = thumb.current?.parentElement;
     if (!track || thumb.current === null) return undefined;
@@ -289,6 +402,7 @@ export function SelectionIndicator({ group }: SelectionIndicatorProps) {
       track,
       thumb.current,
       group === undefined ? new GroundRide(thumbFeel) : sharedRide(group),
+      wasServed.current,
     );
   }, [group]);
   return <span ref={thumb} className="ui-selection-indicator" aria-hidden />;

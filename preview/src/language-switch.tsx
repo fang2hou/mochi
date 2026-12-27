@@ -1,7 +1,6 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { ChevronDown } from "lucide-react";
-import type { CSSProperties } from "react";
 import { Icon } from "../../registry/ui/icon";
 import {
   Menu,
@@ -10,6 +9,8 @@ import {
   MenuRadioItem,
   MenuTrigger,
 } from "../../registry/ui/menu";
+import { classes } from "../../registry/ui/part";
+import { segmentRowClass } from "../../registry/ui/segment-layout";
 import { segmentClass, segmentedClass } from "../../registry/ui/segmented";
 import { SelectionIndicator } from "../../registry/ui/selection-indicator";
 import { defineTexts, languages, menuLanguages, useTexts } from "./language";
@@ -37,27 +38,42 @@ const em = 1000;
 interface DrawnNameProps {
   readonly language: SiteLanguage;
   readonly firstAlone?: boolean;
+  readonly className?: string;
 }
 
-// Where the switch is short, the sheet makes the box as wide as the first part, and the rest stands out of it.
-function DrawnName({ language, firstAlone = false }: DrawnNameProps) {
+function DrawnName({
+  language,
+  firstAlone = false,
+  className,
+}: DrawnNameProps) {
   const { first, rest, firstWidth, width } = languageNames[language];
   const shown = firstAlone ? firstWidth : width;
-  const style = {
-    "--name-width": shown / em,
-    "--first-width": firstWidth / em,
-  } as CSSProperties;
   return (
     <svg
-      className="pv-language-name"
+      className={classes("pv-language-name", className)}
       viewBox={`0 0 ${shown} ${em}`}
       preserveAspectRatio="xMinYMid slice"
-      style={style}
+      style={{ width: `${shown / em}em` }}
       aria-hidden
     >
       <path d={first} />
       {firstAlone ? null : <path className="pv-language-name__rest" d={rest} />}
     </svg>
+  );
+}
+
+// The two forms of a name as the row of segments knows them, drawn: the rest comes and goes with `--name-open`.
+function OpeningName({ language }: { readonly language: SiteLanguage }) {
+  const { firstWidth } = languageNames[language];
+  return (
+    <span className="ui-segmented__names">
+      <DrawnName language={language} className="ui-segmented__name" />
+      <span
+        className="ui-segmented__short"
+        style={{ width: `${firstWidth / em}em` }}
+      />
+      <span className="ui-segmented__passage" />
+    </span>
   );
 }
 
@@ -91,7 +107,10 @@ export function LanguageSwitch({
           if (next !== null) onChoose(next);
         }}
       >
-        <div className="pv-languages">
+        <div
+          className={touch ? "pv-languages" : segmentRowClass}
+          data-shorten={touch ? undefined : "all"}
+        >
           <SelectionIndicator />
           {languages.map((language) => (
             <Radio.Root
@@ -101,9 +120,13 @@ export function LanguageSwitch({
               render={<button type="button" />}
               aria-label={languageNames[language].name}
               lang={languageTags[language]}
-              className={segmentClass("pv-languages__name")}
+              className={segmentClass()}
             >
-              <DrawnName language={language} />
+              {touch ? (
+                <DrawnName language={language} />
+              ) : (
+                <OpeningName language={language} />
+              )}
             </Radio.Root>
           ))}
           {menuLanguages.length === 0 ? null : (
