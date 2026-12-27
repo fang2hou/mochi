@@ -16,7 +16,7 @@ import { StarLink } from "./repository-link";
 import { useRoom } from "./room";
 import { fullRows } from "./row-sums";
 import { samePlace } from "./same-place";
-import { openingTexts } from "./texts";
+import { frameTexts, openingTexts } from "./texts";
 import { Tile } from "./tile";
 import "./opening-page.css";
 
@@ -96,6 +96,7 @@ const widths = [960, 820, 760, 640, 480, 400, 320] as const;
 
 export function OpeningPage() {
   const t = useTexts(openingTexts);
+  const { closing } = useTexts(frameTexts);
   const language = useLanguage();
   const names = useTexts(groupNames);
   const page = useRef<HTMLDivElement>(null);
@@ -127,7 +128,7 @@ export function OpeningPage() {
         ))}
         <footer className="pv-opening__end">
           <p>
-            <JointedText text={t.closing} hasBrand />
+            <JointedText text={closing} hasBrand />
           </p>
           <StarLink withStar />
         </footer>
