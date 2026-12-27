@@ -12,7 +12,7 @@ export default {
     named: "Titre personnalisé",
     scene: "Avancement pas à pas",
     again: "Rejouer",
-    title: "Arrivée des nouveaux collaborateurs",
+    title: "Arrivée des recrues",
     check: "Confirmer l’équipe d’affectation des trois arrivants",
     order: "Demander les ordinateurs et les badges aux services généraux",
     account: "Créer les accès aux outils internes",
