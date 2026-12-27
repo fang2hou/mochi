@@ -70,7 +70,7 @@ const sheetItems: Readonly<
   "fonts-ko.css": {
     title: "Fonts for Korean",
     description:
-      "IBM Plex Sans KR in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
+      "LINE Seed KR in regular and bold with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
   },
   "shadcn-bridge.css": {
     title: "Bridge for stock shadcn components",
@@ -100,6 +100,7 @@ const isFontSheet = (sheet: string) => /^fonts(-|\.)/.test(sheet);
 const madeFonts: Readonly<Record<string, readonly string[]>> = {
   [latinSheet]: ["outfit"],
   "fonts-ja.css": ["m-plus-1p"],
+  "fonts-ko.css": ["line-seed-kr"],
 };
 
 // The shadcn CLI reads registry files as text, so the font files themselves are fetched with curl.

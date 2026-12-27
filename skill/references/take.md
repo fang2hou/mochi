@@ -89,7 +89,7 @@ Add only the languages the product displays. Uninstalled languages fall back to 
 | Japanese                        | `fonts-ja`      | `fonts-ja.css`          | 3 MB hosted, subsets loaded on demand  |
 | Simplified Chinese              | `fonts-zh`      | `fonts-zh.css`          | 17 MB hosted, subsets loaded on demand |
 | Traditional Chinese             | `fonts-zh-hant` | `fonts-zh-hant.css`     | 13 MB hosted, subsets loaded on demand |
-| Korean                          | `fonts-ko`      | `fonts-ko.css`          | 3 MB hosted, subsets loaded on demand  |
+| Korean                          | `fonts-ko`      | `fonts-ko.css`          | 2 MB hosted, subsets loaded on demand  |
 
 `fonts` covers Latin characters and digits for every language. Each CJK item includes it automatically; import `fonts.css` alongside the language stylesheet.
 

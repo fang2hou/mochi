@@ -2,13 +2,15 @@
 # requires-python = ">=3.13"
 # dependencies = ["brotli==1.2.1", "fonttools==4.69.1"]
 # ///
-"""Makes the files of Outfit and M PLUS 1p and the two sheets that declare them, from the sources named here."""
+"""Makes the files of Outfit, M PLUS 1p and LINE Seed KR and the sheets that declare them, from the sources named here."""
 
 import hashlib
 import re
 import shutil
 import urllib.request
+import zipfile
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 
 from fontTools.subset import Options, Subsetter
@@ -23,16 +25,17 @@ sheets = root / "registry/ui"
 google = "https://raw.githubusercontent.com/google/fonts"
 outfit_at = f"{google}/c6f965a0afa8fa6ceb9909884fc9a6c035b5a29f/ofl/outfit"
 mplus1p_at = f"{google}/d714b17ce2379f06daf6295617f961df605dccb5/ofl/mplus1p"
-slices_at = (
-    "https://raw.githubusercontent.com/googlefonts/nam-files/"
-    "533d55837754572ad40588fc1821c21adbf65b3e/slices/japanese_default.txt"
-)
+seed_at = "https://seed.line.me/src/images/fonts/LINE_Seed_Sans_KR.zip"
+seed_licence_at = "https://raw.githubusercontent.com/line/seed/0564884c67ebdb3b31e90e2106c2d061f953b6a0"
+slices_at = "https://raw.githubusercontent.com/googlefonts/nam-files/533d55837754572ad40588fc1821c21adbf65b3e/slices"
 hashes = {
     "Outfit[wght].ttf": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade",
     "MPLUS1p-Regular.ttf": "2f294ad496432b1608f070d310e3aa2adcf1de4af429f4901df97ec4bd361ed1",
     "MPLUS1p-Medium.ttf": "28b2f52a40ae988064810b71d67e127df75a16e08d7df4e192d1006e4075394f",
     "MPLUS1p-Bold.ttf": "76eb077b0a31ca33ca40238e47da5a17e2786741607cec09678d7d2e5ab1afc1",
+    "LINE_Seed_Sans_KR.zip": "bfc3d5f737a47be1d9fc6cc971d8f78c7b6688f327501b522071f306dcdcf3e1",
     "japanese_default.txt": "3032f27de94485ab2885c14b927b35d12e31a281ad4eb287b9ec28fe45b8509d",
+    "korean_default.txt": "100b9a96251ce947eb4475e84a94de9d12ef6cd4b2662f516f2c42014e64807b",
 }
 
 styles = {"Regular": 400, "Medium": 500, "Bold": 700}
@@ -42,12 +45,20 @@ outfit_weights = {"Regular": 392, "Medium": 474, "Bold": 650}
 
 # The line every font of the library keeps, in percent of the size. The browser scales it with `size-adjust`.
 line = {"ascent-override": 107.5, "descent-override": 32, "line-gap-override": 9}
+# LINE Seed KR has no weight between regular and bold, and the outlines of the two do not match, so none can be made.
+# Without a 500 the browser takes regular for it, and what is chosen, at 700, still differs from what is not.
+seed_styles = {"Regular": "Rg", "Bold": "Bd"}
+# A syllable is then 0.932 em wide with the room around it, and its middle lies on that of the capitals of Outfit.
+seed_size = 1.056
 # How high the capitals of M PLUS 1p and Plex are, in em. Those of Outfit are lower, and the less the bolder it is.
 capitals = 0.73
 
 # Signs that Chinese and Japanese write too, as wide as an ideograph: they come from the font of the script.
 shared_signs = {0xB7, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026, 0x2713}
 shared_signs |= set(range(0x2190, 0x2200))
+
+# Signs of its own and small pictures, which are for the emoji of the system.
+pictures = {*range(0xE000, 0xF900), *range(0x1F300, 0x1FB00)}
 
 digits = "zero one two three four five six seven eight nine".split()
 
@@ -181,8 +192,23 @@ def make_outfit() -> set[int]:
     return letters - signs
 
 
-def japanese_slices() -> list[set[int]]:
-    text = source(slices_at, "japanese_default.txt").read_text()
+@dataclass(frozen=True)
+class Script:
+    """A font whose files are cut into slices, of which a page loads those it needs."""
+
+    family: str
+    prefix: str
+    folder: str
+    sheet: str
+    files: dict[str, Path]
+    slices: str
+    features: tuple[str, ...]
+    licence_at: str
+    size: float = 1
+
+
+def frequent_slices(name: str) -> list[set[int]]:
+    text = source(f"{slices_at}/{name}", name).read_text()
     # The last ones are the most frequent.
     return [
         {int(each) for each in re.findall(r"codepoints: (\d+)", block)}
@@ -190,41 +216,84 @@ def japanese_slices() -> list[set[int]]:
     ]
 
 
-mplus_features = ["ccmp", "kern", "locl", "mark", "mkmk", "vert", "vkna", "vrt2"]
-
-
-def cut(style: str, file: Path, folder: Path, slices: list[set[int]]) -> None:
+def cut(script: Script, style: str, folder: Path, slices: list[set[int]]) -> None:
     for number, own in enumerate(slices):
-        font = TTFont(file, recalcTimestamp=False)
-        write(font, own, mplus_features, folder / f"MPLUS1p-{style}-{number:03}.woff2")
+        font = TTFont(script.files[style], recalcTimestamp=False)
+        file = folder / f"{script.prefix}-{style}-{number:03}.woff2"
+        write(font, own, list(script.features), file)
 
 
-def make_mplus(latin: set[int]) -> None:
-    files = {
-        style: source(f"{mplus1p_at}/MPLUS1p-{style}.ttf", f"MPLUS1p-{style}.ttf")
-        for style in styles
+def make_script(script: Script, latin: set[int]) -> None:
+    folder = empty(fonts / script.folder)
+    has = {
+        each
+        for each in TTFont(script.files["Regular"]).getBestCmap()
+        if each >= 0x20
     }
-    folder = empty(fonts / "m-plus-1p")
-    has = {each for each in TTFont(files["Regular"]).getBestCmap() if each >= 0x20}
-    has -= latin
-    slices = [own for each in japanese_slices() if (own := each & has)]
+    has -= latin | pictures
+    slices = [own for each in frequent_slices(script.slices) if (own := each & has)]
     rest = has.difference(*slices)
     signs = {each for each in rest if each >= 0x2000}
     slices = [own for own in (rest - signs, signs) if own] + slices
-    with ProcessPoolExecutor(len(styles)) as pool:
+    with ProcessPoolExecutor(len(script.files)) as pool:
         for done in [
-            pool.submit(cut, style, file, folder, slices)
-            for style, file in files.items()
+            pool.submit(cut, script, style, folder, slices) for style in script.files
         ]:
             done.result()
     faces = [
-        face("M PLUS 1p", style, f"m-plus-1p/MPLUS1p-{style}-{number:03}.woff2", own)
-        for style in styles
+        face(
+            script.family,
+            style,
+            f"{script.folder}/{script.prefix}-{style}-{number:03}.woff2",
+            own,
+            script.size,
+        )
+        for style in script.files
         for number, own in enumerate(slices)
     ]
-    licence(mplus1p_at, folder)
-    sheet("fonts-ja.css", faces)
+    licence(script.licence_at, folder)
+    sheet(script.sheet, faces)
+
+
+def mplus() -> Script:
+    return Script(
+        family="M PLUS 1p",
+        prefix="MPLUS1p",
+        folder="m-plus-1p",
+        sheet="fonts-ja.css",
+        files={
+            style: source(f"{mplus1p_at}/MPLUS1p-{style}.ttf", f"MPLUS1p-{style}.ttf")
+            for style in styles
+        },
+        slices="japanese_default.txt",
+        features=("ccmp", "kern", "locl", "mark", "mkmk", "vert", "vkna", "vrt2"),
+        licence_at=mplus1p_at,
+    )
+
+
+def seed() -> Script:
+    packed = source(seed_at, "LINE_Seed_Sans_KR.zip")
+    files: dict[str, Path] = {}
+    with zipfile.ZipFile(packed) as archive:
+        for style, short in seed_styles.items():
+            files[style] = cache / f"LINESeedKR-{short}.ttf"
+            files[style].write_bytes(
+                archive.read(f"LINE_SeedKR_2023.09.06/TTF/LINESeedKR-{short}.ttf")
+            )
+    return Script(
+        family="LINE Seed KR",
+        prefix="LINESeedKR",
+        folder="line-seed-kr",
+        sheet="fonts-ko.css",
+        files=files,
+        slices="korean_default.txt",
+        features=("kern", "locl"),
+        licence_at=seed_licence_at,
+        size=seed_size,
+    )
 
 
 if __name__ == "__main__":
-    make_mplus(make_outfit())
+    latin = make_outfit()
+    for script in (mplus(), seed()):
+        make_script(script, latin)

@@ -1,7 +1,7 @@
 import { mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { layerOrder } from "./registry-contracts";
-import { type PlexFont, plexFonts, plexWeights } from "./plex-fonts";
+import { type PlexFont, plexFonts, plexLine, plexWeights } from "./plex-fonts";
 
 const root = join(import.meta.dir, "..");
 
@@ -42,7 +42,7 @@ async function writeFont(font: PlexFont) {
   font-weight: ${weight};
   font-display: swap;
   src: url("/fonts/${font.folder}/${file}") format("woff2");
-${font.metrics.map((line) => `  ${line};\n`).join("")}  unicode-range: ${range.trim()};
+${plexLine.map((line) => `  ${line};\n`).join("")}  unicode-range: ${range.trim()};
 }`);
       if (!font.inPreview) continue;
       copies.push(Bun.write(join(target, file), Bun.file(join(source, file))));
