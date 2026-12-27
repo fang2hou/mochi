@@ -332,6 +332,16 @@
   padding-top: var(--space-3);
 }
 
+/* While the page moves its examples are still as wide as before or already as wide as after, and the list goes over them. */
+[data-moving] .pv-places::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto calc(var(--space-12) * -1);
+  height: 100dvh;
+  background: var(--color-surface);
+}
+
 .pv-places__label {
   padding-inline: var(--space-5);
 }

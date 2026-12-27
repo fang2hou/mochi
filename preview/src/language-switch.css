@@ -39,31 +39,74 @@
 .pv-languages__more.pv-languages__more {
   align-items: center;
   padding: 0;
-  background-color: light-dark(var(--color-tag-hover), var(--color-tag));
 }
 
 .pv-languages__more[aria-expanded="true"] {
   --track-ink: var(--color-text);
-  --press-shade: 6%;
 }
 
-@media (hover: hover) {
-  .pv-languages__more:hover {
-    --press-shade: 6%;
-  }
+/* While the menu is open the names lie folded behind the globe, and the row is as wide as the globe alone. Nothing is laid
+   out for it: the ground of the row is a box of its own, and the names go to the globe by a transform. */
+.pv-languages__track.ui-segmented {
+  --fold: var(--duration-screen) var(--ease-in-out);
+  --globe-width: var(--item-width);
+  --step: calc(var(--item-width) + var(--control-gap));
+
+  background: none;
 }
 
-.pv-languages__more:active {
-  --press-shade: 14%;
+.pv-languages--touch.ui-segmented {
+  --globe-width: 44px;
+  --item-width: calc((100cqi - var(--globe-width)) / 3 - var(--control-gap));
+
+  container-type: inline-size;
 }
 
-.pv-languages__arrow {
+.pv-languages__ground {
+  position: absolute;
+  z-index: -1;
+  inset-block: calc(var(--control-inset) * -1);
+  inset-inline-end: calc(var(--control-inset) * -1);
+  width: calc(100% + 2 * var(--control-inset));
+  border-radius: var(--holder-corner);
+  corner-shape: squircle;
+  background: var(--color-track);
+  transition: width var(--fold);
+}
+
+[data-folded] > .pv-languages__ground {
+  width: calc(var(--globe-width) + 2 * var(--control-inset));
+}
+
+.pv-languages__names,
+.pv-languages__track .ui-selection-indicator {
+  --way: calc(
+    (3 - var(--place)) * var(--step) -
+      (var(--item-width) - var(--globe-width)) / 2
+  );
+
+  transition:
+    translate var(--fold),
+    opacity var(--fold);
+}
+
+.pv-languages--touch .pv-languages__names {
   display: grid;
-  transition: rotate var(--duration-screen) var(--ease-in-out);
+  justify-items: center;
 }
 
-.pv-languages__more[aria-expanded="true"] > .pv-languages__arrow {
-  rotate: 180deg;
+[data-folded] :is(.pv-languages__names, .ui-selection-indicator) {
+  opacity: 0;
+  translate: var(--way);
+  transition:
+    translate var(--fold),
+    opacity var(--duration-fade-out) var(--ease);
+}
+
+/* Folded they are gone for the keyboard and for a screen reader too. */
+[data-folded] [role="radio"] {
+  visibility: hidden;
+  transition: visibility 0s var(--duration-screen);
 }
 
 /* While the menu is open no name opens on the way to it, for the menu hangs on the row. */
@@ -74,7 +117,32 @@
 }
 
 .pv-languages__menu.ui-menu {
-  width: 160px;
+  width: 192px;
+}
+
+/* Two and two they are relatives. */
+.pv-languages__menu .ui-menu__item:nth-child(odd):not(:first-child) {
+  --neighbour-block: calc(var(--menu-gap) + var(--space-2));
+
+  margin-block-start: var(--space-2);
+}
+
+.pv-language-sign {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-button-tiny);
+  corner-shape: squircle;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.pv-language-sign > svg {
+  height: 1em;
+  overflow: visible;
+  fill: currentColor;
+  font-size: 13px;
 }
 
 .pv-languages__menu .pv-language-name {
@@ -112,7 +180,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pv-languages__arrow {
+  .pv-languages__track
+    :is(
+      .pv-languages__ground,
+      .pv-languages__names,
+      .ui-selection-indicator,
+      [role="radio"]
+    ) {
     transition: none;
   }
 }
