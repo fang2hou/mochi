@@ -17,7 +17,8 @@ Files: `select.tsx`. Comes with: `field-box`, `icon`, `option-list`, `part`, `po
 - `SelectValue`: `className?: string`; plus the props of Base UI `Select.Value`
 - `SelectContent`: `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `columns?: OptionColumnsProps`, `container?: PortalContainer`, `className?: string`; plus the props of Base UI `Select.Popup`
   - `columns`: The menu becomes a table: each item brings one of its `cells` for every name.
-- `SelectItem`: `className?: string`, `icon?: LucideIcon`, `tag?: ReactNode`, `description?: ReactNode`, `cells?: readonly string[]`; plus the props of Base UI `Select.Item`
+- `SelectItem`: `className?: string`, `icon?: LucideIcon`, `iconColor?: IconColor`, `tag?: ReactNode`, `description?: ReactNode`, `cells?: readonly string[]`; plus the props of Base UI `Select.Item`
+  - `iconColor`: The colour of a maker or a product, which its icon has while the option is chosen.
   - `tag`: A badge or a short text after the label.
   - `description`: A second line under the label.
   - `cells`: One figure for each column of the head.

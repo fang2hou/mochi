@@ -8,6 +8,9 @@ export const filled = {
   stroke: "none",
 } as const;
 
+// The orange of the brand guidelines in github.com/anthropics/skills.
+export const claudeColor = "#d97757";
+
 export const ClaudeMark = createLucideIcon("claude-mark", [
   [
     "path",

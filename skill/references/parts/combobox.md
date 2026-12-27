@@ -24,7 +24,8 @@ Files: `combobox.tsx`, `combobox.css`. Comes with: `field-box`, `icon`, `option-
   - `search`: Puts a search field with this placeholder over the options.
   - `empty`: Said when nothing matches.
   - `footer`: Stays under the options, for a button that creates what was not found.
-- `ComboboxItem`: `className?: string`, `icon?: LucideIcon`, `tag?: ReactNode`, `description?: ReactNode`; plus the props of Base UI `Combobox.Item`
+- `ComboboxItem`: `className?: string`, `icon?: LucideIcon`, `iconColor?: IconColor`, `tag?: ReactNode`, `description?: ReactNode`; plus the props of Base UI `Combobox.Item`
+  - `iconColor`: The colour of a maker or a product, which its icon has while the option is chosen.
   - `tag`: A badge or a short text after the label.
   - `description`: A second line under the label.
 - `ComboboxGroup`: `className?: string`; plus the props of Base UI `Combobox.Group`

@@ -151,13 +151,18 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `glow-bounds`: Measures how far `success-glow` can extend on each side of a control.
 - `ground-arrival`: Tracks a sliding background frame by frame: how much of an item’s text it overlaps and when it arrives to turn the selected item bold.
 - `header-layout`: Calculates navigation placement in `page-header` based on measured item widths.
+- `icon-tint`: Turns the color of a maker into the numbers by which `icon` keeps it visible on any ground.
 - `is-composing`: Checks if a key press is part of IME composition before handling Enter or Escape.
 - `letter-transition`: Renders `text-morph` character transitions while keeping the full text intact in the DOM.
 - `plate-motion`: Springs for a background sliding along a row that can redirect at any time.
 - `press`: Classes and scale for press feedback on a custom control (`pressClass`, `pressScale`), or on a label and its control together (`pressWholeClass`). Not for: `button`, `toggle`, `menu`, `list`, and other components that include it.
 - `questionnaire-state`: Tracks question completion, form payload, formatted answer summary, and next-question navigation.
 - `run-state`: Whether agent steps are running, done, or failed.
+- `segment-forms`: Decides which names of a `tabs` or `segmented-control` row are shortened, and how wide each item is.
 - `segment-layout`: Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.
+- `segment-movement`: Moves a `tabs` or `segmented-control` row between short and full names on one curve.
+- `segment-name`: The full and the short form of a name in `tabs` and `segmented-control`.
+- `segment-pointer`: Tells which item of a `tabs` or `segmented-control` row is hovered or focused.
 - `sliding-ground`: Single element that slides along a row to any width via transforms, preserves corner radius, and redirects smoothly from its current position and velocity.
 - `soft-ground`: Precomputes list highlight motion: the subtle active-row background, the hover background it overlaps, and the row at a given Y offset.
 - `soft-plates`: Animates list highlight surfaces in the browser along the path computed by `soft-ground`.

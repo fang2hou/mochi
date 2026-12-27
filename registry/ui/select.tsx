@@ -141,6 +141,7 @@ export interface SelectItemProps
 
 export function SelectItem({
   icon,
+  iconColor,
   tag,
   description,
   cells,
@@ -152,6 +153,7 @@ export function SelectItem({
     <BaseSelect.Item className={optionClass(className)} {...rest}>
       <OptionRow
         icon={icon}
+        iconColor={iconColor}
         tag={tag}
         description={description}
         cells={cells}

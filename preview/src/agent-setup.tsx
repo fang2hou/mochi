@@ -33,7 +33,7 @@ import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { StableWidthText } from "../../registry/ui/stable-width-text";
-import { ClaudeMark, CodexMark } from "./agent-marks";
+import { claudeColor, ClaudeMark, CodexMark } from "./agent-marks";
 import { agentPrompt } from "./agent-prompt";
 import { agentSetupTexts } from "./agent-setup-texts";
 import { CopyCommand } from "./copy-command";
@@ -170,6 +170,7 @@ export function AgentSetup() {
               value: id,
               label: names[id],
               icon: marks[id],
+              iconColor: id === "claude" ? claudeColor : undefined,
             }))}
             widths="own"
             value={agent}

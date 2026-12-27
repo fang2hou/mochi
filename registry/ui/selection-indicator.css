@@ -1,6 +1,7 @@
 @layer theme, base, components, utilities;
 
-/* How much of an item lies on the thumb, where the thumb is and how long against its rest, and the ink off it. */
+/* How much of an item lies on the thumb, where the thumb is and how long against its rest, how far it is
+   pressed, and the ink off it. */
 @property --ground-cover {
   syntax: "<percentage>";
   inherits: true;
@@ -14,6 +15,12 @@
 }
 
 @property --ground-stretch {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --ground-press {
   syntax: "<number>";
   inherits: false;
   initial-value: 1;
@@ -34,22 +41,24 @@
     z-index: 0;
     top: 0;
     left: 0;
-    transform: translateX(var(--ground-shift)) scaleX(var(--ground-stretch));
+    /* The press is a part of it: beside a `scale` that runs by itself Safari holds back the way of the ground. */
+    transform: scale(var(--ground-press)) translateX(var(--ground-shift))
+      scaleX(var(--ground-stretch));
     border-radius: calc(var(--thumb-radius) / var(--ground-stretch)) /
       var(--thumb-radius);
     corner-shape: squircle;
     background: var(--color-thumb);
     pointer-events: none;
-    transition: scale var(--duration-release) var(--spring-release);
+    transition: --ground-press var(--duration-release) var(--spring-release);
     will-change: transform;
   }
 
   /* The selected item gives way together with the ground it stands on. */
   .ui-selection-indicator[data-pressed] {
-    transition: scale var(--duration-press) var(--ease-out);
+    transition: --ground-press var(--duration-press) var(--ease-out);
 
     @media (prefers-reduced-motion: no-preference) {
-      scale: var(--press-scale);
+      --ground-press: var(--press-scale);
     }
   }
 

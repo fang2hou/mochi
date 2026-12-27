@@ -70,24 +70,21 @@ function doesGapLead(stage: HTMLElement): boolean {
   return gapLeads;
 }
 
-function measure(
-  root: HTMLElement,
-  stage: HTMLElement,
+// Where each letter of a text stands, counted from `origin`.
+export function lettersIn(
   text: Text | undefined,
-): SeenText {
-  const box = root.getBoundingClientRect();
-  // In a text of several lines the first may begin further in than the box of them all.
-  const origin = stage.getBoundingClientRect();
-  const style = getComputedStyle(root);
-  // A control that is being pressed is smaller than its layout.
-  const scale = box.width / Number.parseFloat(style.width) || 1;
+  origin: DOMRect,
+  scale: number,
+  style: CSSStyleDeclaration,
+  stage: HTMLElement,
+): readonly Letter[] {
   const range = document.createRange();
   const isSet =
     style.getPropertyValue("text-autospace") === "normal" && doesGapLead(stage);
   const gap = isSet ? Number.parseFloat(style.fontSize) * autospace : 0;
   let end = 0;
   let last = { text: "", top: 0 };
-  const letters = lettersOf(text?.data ?? "").map((letter): Letter => {
+  return lettersOf(text?.data ?? "").map((letter): Letter => {
     if (text !== undefined) range.setStart(text, end);
     end += letter.length;
     if (text !== undefined) range.setEnd(text, end);
@@ -109,6 +106,20 @@ function measure(
       to: spot,
     };
   });
+}
+
+function measure(
+  root: HTMLElement,
+  stage: HTMLElement,
+  text: Text | undefined,
+): SeenText {
+  const box = root.getBoundingClientRect();
+  // In a text of several lines the first may begin further in than the box of them all.
+  const origin = stage.getBoundingClientRect();
+  const style = getComputedStyle(root);
+  // A control that is being pressed is smaller than its layout.
+  const scale = box.width / Number.parseFloat(style.width) || 1;
+  const letters = lettersIn(text, origin, scale, style, stage);
   return {
     passage: { letters, leaving: [] },
     width: box.width / scale,
@@ -135,11 +146,14 @@ function movedBy(x: number, y: number, { letters, leaving }: Passage): Passage {
 const isSame = (one: number, other: number) => Math.abs(one - other) < 0.05;
 
 // Letters that go the same way side by side are one piece, drawn together as in the text.
-function piecesOf(letters: readonly Letter[]): readonly (readonly Letter[])[] {
+function piecesOf(
+  letters: readonly Letter[],
+  isDrawn: (letter: Letter) => boolean,
+): readonly (readonly Letter[])[] {
   const pieces: Letter[][] = [];
   let last: Letter | undefined;
   for (const letter of letters) {
-    if (!moves(letter)) {
+    if (!isDrawn(letter)) {
       last = undefined;
       continue;
     }
@@ -156,6 +170,55 @@ function piecesOf(letters: readonly Letter[]): readonly (readonly Letter[])[] {
     last = letter;
   }
   return pieces;
+}
+
+type Look = Readonly<Partial<Record<"color" | "fontWeight", string>>>;
+
+interface DrawnLetters {
+  // As in `PassageWay`: the place the letters are counted from glides by this much.
+  readonly drift?: number;
+  readonly isDrawn?: (letter: Letter) => boolean;
+}
+
+export function drawLetters(
+  stage: HTMLElement,
+  letters: readonly Letter[],
+  look: Look,
+  timing: KeyframeAnimationOptions,
+  { drift = 0, isDrawn = moves }: DrawnLetters = {},
+): readonly Animation[] {
+  return piecesOf(letters, isDrawn)
+    .filter((piece) => piece.some(({ text }) => text.trim() !== ""))
+    .flatMap((piece) => {
+      const [first] = piece;
+      if (first === undefined) return [];
+      const { from, to, height } = first;
+      const element = document.createElement("span");
+      element.textContent = piece.map((letter) => letter.text).join("");
+      Object.assign(element.style, {
+        left: `${to.x}px`,
+        top: `${to.y}px`,
+        lineHeight: `${height}px`,
+        ...look,
+      });
+      stage.append(element);
+      return element.animate(
+        [
+          {
+            // In the same frame as the glide it makes up for, which is one of the layout.
+            ...(drift !== 0 && { left: `${from.x}px` }),
+            translate: `${drift === 0 ? from.x - to.x : 0}px ${from.y - to.y}px`,
+            opacity: from.ink,
+          },
+          {
+            ...(drift !== 0 && { left: `${to.x}px` }),
+            translate: "0px 0px",
+            opacity: to.ink,
+          },
+        ],
+        timing,
+      );
+    });
 }
 
 export interface LetterTransition {
@@ -283,41 +346,10 @@ export function letterTransition(
             .filter(({ from }) => from.ink === 1)
             .map((letter) => ({ ...letter, to: { ...letter.to, ink: 0 } }));
     const animations = [
-      ...piecesOf(passage.leaving).map((piece) => ({ piece, look: then })),
-      ...piecesOf(passage.letters).map((piece) => ({ piece, look: {} })),
-      ...piecesOf(turned).map((piece) => ({ piece, look: then })),
-    ]
-      .filter(({ piece }) => piece.some(({ text }) => text.trim() !== ""))
-      .flatMap(({ piece, look }) => {
-        const [first] = piece;
-        if (first === undefined) return [];
-        const { from, to, height } = first;
-        const element = document.createElement("span");
-        element.textContent = piece.map((letter) => letter.text).join("");
-        Object.assign(element.style, {
-          left: `${to.x}px`,
-          top: `${to.y}px`,
-          lineHeight: `${height}px`,
-          ...look,
-        });
-        stage.append(element);
-        return element.animate(
-          [
-            {
-              // In the same frame as the glide it makes up for, which is one of the layout.
-              ...(drift !== 0 && { left: `${from.x}px` }),
-              translate: `${drift === 0 ? from.x - to.x : 0}px ${from.y - to.y}px`,
-              opacity: from.ink,
-            },
-            {
-              ...(drift !== 0 && { left: `${to.x}px` }),
-              translate: "0px 0px",
-              opacity: to.ink,
-            },
-          ],
-          timing,
-        );
-      });
+      ...drawLetters(stage, passage.leaving, then, timing, { drift }),
+      ...drawLetters(stage, passage.letters, {}, timing, { drift }),
+      ...drawLetters(stage, turned, then, timing, { drift }),
+    ];
 
     // Safari seeks a highlight in text that cannot be marked in the next text that can, and hides that one instead.
     text.classList.add("ui-content");

@@ -195,6 +195,21 @@ const id = toast.add({
   "column-layout": {
     use: "Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.",
   },
+  "icon-tint": {
+    use: "Turns the color of a maker into the numbers by which `icon` keeps it visible on any ground.",
+  },
+  "segment-forms": {
+    use: "Decides which names of a `tabs` or `segmented-control` row are shortened, and how wide each item is.",
+  },
+  "segment-movement": {
+    use: "Moves a `tabs` or `segmented-control` row between short and full names on one curve.",
+  },
+  "segment-name": {
+    use: "The full and the short form of a name in `tabs` and `segmented-control`.",
+  },
+  "segment-pointer": {
+    use: "Tells which item of a `tabs` or `segmented-control` row is hovered or focused.",
+  },
   "segment-layout": {
     use: "Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.",
   },

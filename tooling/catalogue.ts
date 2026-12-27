@@ -185,6 +185,37 @@ function importedDeclaration(
     : declarationOf(name, { ...place, source: sibling }, seen);
 }
 
+// One of several shapes: a prop that only some of them take can be left out.
+function eitherOf(shapes: readonly Shape[]): readonly Prop[] {
+  const names = new Set(
+    shapes.flatMap(({ props }) => props.map(({ name }) => name)),
+  );
+  return [...names].flatMap((name): Prop[] => {
+    const all = shapes.map(({ props }) =>
+      props.find((prop) => prop.name === name),
+    );
+    const taken = all.filter(
+      (prop) => prop !== undefined && prop.type !== "undefined",
+    );
+    const [first] = taken;
+    if (first === undefined) return [];
+    const types = new Set(
+      taken.flatMap((prop) => topLevelParts(prop?.type ?? "", "|")),
+    );
+    types.delete("undefined");
+    if (types.delete("true") && types.delete("false")) types.add("boolean");
+    const note = taken.find((prop) => prop?.note !== undefined)?.note;
+    return [
+      {
+        ...first,
+        ...(note !== undefined && { note }),
+        type: [...types].join(" | "),
+        required: all.every((prop) => prop?.required === true),
+      },
+    ];
+  });
+}
+
 function shapeOfType(type: string, place: Place, seen: number): Shape {
   const props: Prop[] = [];
   const rest: string[] = [];
@@ -197,6 +228,17 @@ function shapeOfType(type: string, place: Place, seen: number): Shape {
     if (piece.startsWith("{")) {
       props.push(...membersOf(piece.slice(1, matching(piece, 0))));
       continue;
+    }
+    if (piece.startsWith("(")) {
+      const choices = topLevelParts(piece.slice(1, matching(piece, 0)), "|");
+      const shapes = choices.map((each) => shapeOfType(each, place, seen + 1));
+      if (
+        choices.length > 1 &&
+        shapes.every(({ rest }) => rest === undefined)
+      ) {
+        props.push(...eitherOf(shapes));
+        continue;
+      }
     }
     const name = /^[A-Z]\w*/.exec(piece)?.[0];
     const declared =

@@ -62,6 +62,12 @@ class Edge {
     this.#path = undefined;
   }
 
+  // Its place and its target are counted from elsewhere now; the next aim goes on from there at the same speed.
+  shift(by: number) {
+    this.position += by;
+    this.target = Number.NaN;
+  }
+
   // The new way begins at the position and the velocity of the last frame, and its time runs on from that frame.
   aim(target: number, now: number, { duration, bounce }: Feel) {
     if (target === this.target) return;
@@ -136,6 +142,12 @@ export class PlateMotion {
     this.#top.aim(top, now, this.#feel);
     this.#bottom.aim(bottom, now, this.#feel);
     this.moving = true;
+  }
+
+  shift({ top, bottom }: Span) {
+    this.#top.shift(top);
+    this.#bottom.shift(bottom);
+    this.#chaser += (top + bottom) / 2;
   }
 
   advance(now: number) {

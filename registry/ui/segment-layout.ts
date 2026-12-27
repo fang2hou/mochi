@@ -42,6 +42,17 @@ export interface SegmentFit {
   readonly scrolls: boolean;
 }
 
+// With all the room given up that it can spare.
+export const leastWidth = ({
+  width,
+  padding,
+  gaps,
+  gapCount,
+}: SegmentName): number =>
+  width -
+  2 * Math.max(0, padding - leastPadding) -
+  Math.max(0, gaps - gapCount * leastGap);
+
 const sum = (values: readonly number[]) =>
   values.reduce((all, value) => all + value, 0);
 
@@ -147,15 +158,15 @@ export function fitNames(
   return { places, scrolls };
 }
 
-const widthsOf = (row: HTMLElement): SegmentWidths =>
+export const widthsOf = (row: HTMLElement): SegmentWidths =>
   row.dataset["widths"] === "own" ? "own" : "equal";
 
 const lengthOf = (value: string) => Number.parseFloat(value) || 0;
 
-type NameRoom = Omit<SegmentName, "width">;
+export type NameRoom = Omit<SegmentName, "width">;
 
 // All that the sheet says of an item. What it gave up of its gaps is not in them.
-function roomOf(item: HTMLElement, closer: number): NameRoom {
+export function roomOf(item: HTMLElement, closer: number): NameRoom {
   const style = getComputedStyle(item);
   const shown = [...item.children].filter(
     (child) => child.getClientRects().length > 0,

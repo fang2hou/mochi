@@ -74,6 +74,7 @@
         "fang2hou/mochi/ground-arrival",
         "fang2hou/mochi/header-layout",
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/icon-tint",
         "fang2hou/mochi/inline-edit",
         "fang2hou/mochi/input",
         "fang2hou/mochi/is-composing",
@@ -122,7 +123,11 @@
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/search-field",
+        "fang2hou/mochi/segment-forms",
         "fang2hou/mochi/segment-layout",
+        "fang2hou/mochi/segment-movement",
+        "fang2hou/mochi/segment-name",
+        "fang2hou/mochi/segment-pointer",
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/segmented-control",
         "fang2hou/mochi/select",
@@ -1762,7 +1767,10 @@
       "description": "Renders any Lucide icon at five sizes with matched stroke widths. Use lucide-react outlines by default; use lucide-extended-react filled icons for active states (pressedIcon on toggle) and duotone icons for large, subtle spots like an empty-state (20 px and up, best in light mode).",
       "categories": ["basics"],
       "dependencies": ["lucide-react@^1.91.0"],
-      "registryDependencies": ["fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/icon-tint",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/icon.tsx",
@@ -1773,6 +1781,21 @@
           "path": "registry/ui/icon.css",
           "type": "registry:ui",
           "target": "@ui/icon.css"
+        }
+      ]
+    },
+    {
+      "name": "icon-tint",
+      "type": "registry:ui",
+      "title": "icon-tint",
+      "description": "Turns the color of a maker into the numbers by which icon keeps it visible on any ground.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/icon-tint.ts",
+          "type": "registry:ui",
+          "target": "@ui/icon-tint.ts"
         }
       ]
     },
@@ -2881,6 +2904,24 @@
       ]
     },
     {
+      "name": "segment-forms",
+      "type": "registry:ui",
+      "title": "segment-forms",
+      "description": "Decides which names of a tabs or segmented-control row are shortened, and how wide each item is.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/segment-layout",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/segment-forms.ts",
+          "type": "registry:ui",
+          "target": "@ui/segment-forms.ts"
+        }
+      ]
+    },
+    {
       "name": "segment-layout",
       "type": "registry:ui",
       "title": "segment-layout",
@@ -2896,6 +2937,67 @@
           "path": "registry/ui/segment-layout.ts",
           "type": "registry:ui",
           "target": "@ui/segment-layout.ts"
+        }
+      ]
+    },
+    {
+      "name": "segment-movement",
+      "type": "registry:ui",
+      "title": "segment-movement",
+      "description": "Moves a tabs or segmented-control row between short and full names on one curve.",
+      "dependencies": ["motion@^14.14.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/crossfade",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/letter-transition",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/segment-forms",
+        "fang2hou/mochi/segment-layout",
+        "fang2hou/mochi/segment-pointer",
+        "fang2hou/mochi/text-diff",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/segment-movement.ts",
+          "type": "registry:ui",
+          "target": "@ui/segment-movement.ts"
+        }
+      ]
+    },
+    {
+      "name": "segment-name",
+      "type": "registry:ui",
+      "title": "segment-name",
+      "description": "The full and the short form of a name in tabs and segmented-control.",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/segment-forms",
+        "fang2hou/mochi/segmented",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/segment-name.tsx",
+          "type": "registry:ui",
+          "target": "@ui/segment-name.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segment-pointer",
+      "type": "registry:ui",
+      "title": "segment-pointer",
+      "description": "Tells which item of a tabs or segmented-control row is hovered or focused.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/segment-pointer.ts",
+          "type": "registry:ui",
+          "target": "@ui/segment-pointer.ts"
         }
       ]
     },
@@ -2931,7 +3033,9 @@
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/segment-forms",
         "fang2hou/mochi/segment-layout",
+        "fang2hou/mochi/segment-name",
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/skeleton",
@@ -2980,6 +3084,8 @@
         "fang2hou/mochi/plate-motion",
         "fang2hou/mochi/press",
         "fang2hou/mochi/segment-layout",
+        "fang2hou/mochi/segment-movement",
+        "fang2hou/mochi/segment-pointer",
         "fang2hou/mochi/sliding-ground",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together"
@@ -3134,6 +3240,7 @@
       "registryDependencies": [
         "fang2hou/mochi/badge",
         "fang2hou/mochi/field-box",
+        "fang2hou/mochi/icon",
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/select",
         "fang2hou/mochi/theme"
@@ -3520,9 +3627,12 @@
       "registryDependencies": [
         "fang2hou/mochi/content-transition",
         "fang2hou/mochi/content-transition-layers",
+        "fang2hou/mochi/icon",
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/segment-forms",
         "fang2hou/mochi/segment-layout",
+        "fang2hou/mochi/segment-name",
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/theme"

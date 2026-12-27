@@ -97,7 +97,17 @@
     }
   }
 
+  .ui-option {
+    --tint-ground: var(--color-accent-tint);
+  }
+
+  .ui-option .ui-icon--tinted {
+    transition: color var(--fade-out);
+  }
+
   .ui-option[data-selected]:not([data-disabled]) {
+    --tint-share: 100%;
+
     background: var(--color-accent-tint);
     color: var(--color-on-accent-tint);
     font-weight: 700;
