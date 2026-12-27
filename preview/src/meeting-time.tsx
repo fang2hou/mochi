@@ -8,6 +8,7 @@ import {
 import { Availability } from "../../registry/ui/availability";
 import { listNames, missingAt } from "../../registry/ui/availability-times";
 import { Button } from "../../registry/ui/button";
+import { ContentTransition } from "../../registry/ui/content-transition";
 import {
   DrawnCheck,
   FeedbackButton,
@@ -239,7 +240,20 @@ export function MeetingTime({
           disabled={delivered}
         />
       </div>
-      {isWhole && (
+      <ContentTransition
+        value={proposals.map(({ start }) => start).join()}
+        loading={!isWhole}
+        skeleton={
+          <Alternatives
+            className="pv-meeting__coming"
+            label={t.proposals}
+            items={items}
+            value={null}
+            inert
+            aria-hidden
+          />
+        }
+      >
         <Alternatives
           label={t.proposals}
           items={items}
@@ -252,7 +266,7 @@ export function MeetingTime({
             if (chosen !== undefined) take(chosen);
           }}
         />
-      )}
+      </ContentTransition>
       <Availability
         days={weekDays}
         from={weekFrom}

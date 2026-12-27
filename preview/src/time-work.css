@@ -42,6 +42,11 @@
   }
 }
 
+/* The room of the proposals until the last calendar is there: their own boxes, still without words. */
+.pv-meeting__coming .ui-alternatives__item > * {
+  visibility: hidden;
+}
+
 /* Facts beside each other, apart by room and not by a mark. */
 .pv-facts {
   display: flex;
