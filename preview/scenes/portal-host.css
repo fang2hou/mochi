@@ -1,11 +1,14 @@
 /* A part of a page has come out of it into a small window, which lies over the corner of the large one; its place in the
-   page is empty. What opens in the small window opens there. */
+   page is empty. What opens in the small window opens there. The browser puts a bar on such a window, with the address of
+   the page, the way back to its tab and the cross; it is dark on either side. */
 .pv-scene--portal-host {
   --small-width: 220px;
-  --small-height: 132px;
+  --small-height: 112px;
+  --bar-height: 26px;
   --place-top: 46px;
   --place-start: calc(50cqi - 150px);
   --way: 138px;
+  --way-down: 13px;
 }
 
 .pv-big-window {
@@ -74,12 +77,16 @@
 }
 
 .pv-small-window {
+  inset-block-start: calc(var(--place-top) - var(--bar-height));
+  height: calc(var(--small-height) + var(--bar-height));
   overflow: clip;
-  translate: var(--way) -6px;
+  translate: var(--way) var(--way-down);
   background: light-dark(var(--color-surface), var(--color-popover));
   box-shadow: var(--shadow-popover);
   transition:
     translate 640ms var(--ease-in-out),
+    inset-block-start 640ms var(--ease-in-out),
+    height 640ms var(--ease-in-out),
     box-shadow 640ms var(--ease-in-out);
 }
 
@@ -92,40 +99,72 @@
   corner-shape: inherit;
 }
 
+/* Back in the page it has no bar. */
 .pv-scene--portal-host[data-beat="1"] .pv-small-window {
+  inset-block-start: var(--place-top);
+  height: var(--small-height);
   translate: 0;
   box-shadow: none;
   transition-duration: 420ms;
 }
 
-.pv-small-window > span {
+.pv-small-window__page {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--small-height);
+}
+
+.pv-small-window__bar {
+  position: absolute;
+  inset: auto 0 var(--small-height);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--bar-height);
+  padding-inline: 12px 8px;
+  background: var(--color-tooltip);
+  color: var(--color-on-tooltip);
+}
+
+.pv-small-window__bar > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pv-small-window__page > span {
   position: absolute;
   inset-block-start: 14px;
-  inset-inline-start: 16px;
+  inset-inline-start: 12px;
   color: var(--color-text-2);
   font-size: 13px;
   line-height: 20px;
 }
 
-.pv-small-window > strong {
+.pv-small-window__page > strong {
   position: absolute;
   inset-block-start: 38px;
-  inset-inline-start: 15px;
+  inset-inline-start: 11px;
   color: var(--color-text-strong);
   font-size: 28px;
   line-height: 40px;
 }
 
-.pv-small-window > .ui-button {
+.pv-small-window__page > .ui-button {
   position: absolute;
-  inset-block-start: 10px;
-  inset-inline-end: 10px;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
 }
 
-.pv-small-window > .ui-menu {
+.pv-small-window__page > .ui-menu {
   position: absolute;
-  inset-block-start: 48px;
-  inset-inline-end: 10px;
+  inset-block-start: 42px;
+  inset-inline-end: 8px;
   width: 96px;
   min-width: 0;
   max-height: none;
@@ -139,10 +178,12 @@
 @container pv-scene (height < 160px) {
   .pv-scene--portal-host > * {
     --small-width: 196px;
-    --small-height: 98px;
-    --place-top: 30px;
+    --small-height: 88px;
+    --bar-height: 22px;
+    --place-top: 32px;
     --place-start: calc(50cqi - 158px);
     --way: 120px;
+    --way-down: 6px;
   }
 
   .pv-big-window {
@@ -160,15 +201,26 @@
   }
 
   .pv-big-window__lines,
-  .pv-small-window > span,
+  .pv-small-window__page > span,
   .pv-small-window .ui-menu__item:last-child {
     display: none;
   }
 
-  .pv-small-window > strong {
+  .pv-small-window__page > strong {
     inset-block-start: 29px;
     inset-inline-start: 12px;
     font-size: 24px;
+  }
+}
+
+@container pv-scene (width < 330px) and (height < 160px) {
+  .pv-scene--portal-host > * {
+    --place-start: calc(50cqi - 127px);
+    --way: 60px;
+  }
+
+  .pv-big-window {
+    inset-inline-end: calc(50cqi - 104px);
   }
 }
 
@@ -177,9 +229,11 @@
   .pv-scene--portal-host > * {
     --small-width: 112px;
     --small-height: 88px;
+    --bar-height: 22px;
     --place-top: 32px;
     --place-start: calc(50cqi - 70px);
     --way: 34px;
+    --way-down: 6px;
   }
 
   .pv-big-window {
@@ -191,17 +245,17 @@
     padding: 8px;
   }
 
-  .pv-small-window > .ui-button {
+  .pv-small-window__page > .ui-button {
     display: none;
   }
 
-  .pv-small-window > strong {
+  .pv-small-window__page > strong {
     inset-block-start: 6px;
     font-size: 24px;
     line-height: 32px;
   }
 
-  .pv-small-window > .ui-menu {
+  .pv-small-window__page > .ui-menu {
     inset-block-start: 42px;
     inset-inline: 8px;
     width: auto;

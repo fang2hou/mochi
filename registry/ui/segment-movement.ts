@@ -23,13 +23,7 @@ import {
   widthsOf,
 } from "./segment-layout";
 import type { SegmentPointer } from "./segment-pointer";
-import {
-  type Letter,
-  passageTo,
-  type Passage,
-  seenAt,
-  shortDiff,
-} from "./text-diff";
+import { type Letter, passageTo, type Passage, seenAt } from "./text-diff";
 import type { Step } from "./together";
 
 const lengthOf = (value: string) => Number.parseFloat(value) || 0;
@@ -510,7 +504,7 @@ export class SegmentMovement {
         : seenAt(this.#progress(), passage);
     const to = lettersOf(label, isOpen);
     return from.letters.length + to.length > 0
-      ? passageTo(from, to, shortDiff)
+      ? passageTo(from, to, { isName: true })
       : undefined;
   }
 
@@ -613,7 +607,7 @@ export class SegmentMovement {
         label?.setAttribute("data-passing", "");
         const look = { fontWeight: weights[index] ?? "" };
         return [passage.leaving, passage.letters].flatMap((letters) =>
-          drawLetters(stage, letters, look, timing, () => true),
+          drawLetters(stage, letters, look, timing, { isDrawn: () => true }),
         );
       }),
     );

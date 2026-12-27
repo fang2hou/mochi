@@ -27,7 +27,7 @@ export function StableWidthText({
       className={classes("ui-stable-width-text", className)}
       data-align={align}
     >
-      <TextMorph text={current} sharedRef={sharedRef} />
+      <TextMorph text={current} sharedRef={sharedRef} inPlace />
       {[...new Set(variants)].map((text) => (
         <span key={text} className="ui-stable-width-text__room" aria-hidden>
           {text}

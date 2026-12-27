@@ -135,6 +135,38 @@ test("an interrupted sentence goes or returns whole", () => {
   expect(back.letters.every(({ from }) => from.ink === 0.5)).toBe(true);
 });
 
+const shifted = (text: string, by: number) =>
+  written(text).map((letter) => {
+    const spot = { ...letter.to, x: letter.to.x + by };
+    return { ...letter, from: spot, to: spot };
+  });
+
+test("in place no letter goes along the line, also when it turns round", () => {
+  let passage: Passage = { letters: written("保存"), leaving: [] };
+  for (const [text, by] of [
+    ["正在保存", -width],
+    ["保存", 0],
+    ["已保存", -width / 2],
+  ] as const) {
+    passage = passageTo(seenAt(0.5, passage), shifted(text, by), {
+      inPlace: true,
+    });
+    for (const { from, to } of [...passage.letters, ...passage.leaving])
+      expect(from.x).toBe(to.x);
+  }
+});
+
+test("letters that come and go make up for a place that glides", () => {
+  const drift = 15;
+  const { letters, leaving } = passageTo(
+    { letters: written("保存"), leaving: [] },
+    written("完了"),
+    { drift },
+  );
+  for (const { from, to } of [...letters, ...leaving])
+    expect(from.x - to.x).toBe(drift);
+});
+
 test("a gap stands between an ideograph and a digit or a Latin letter alone", () => {
   for (const [one, other] of ["0月", "月2", "Aの", "ーB"].map(lettersOf))
     expect(isSpaced(one ?? "", other ?? "")).toBe(true);

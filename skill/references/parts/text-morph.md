@@ -12,12 +12,13 @@ Files: `text-morph.tsx`, `text-morph.css`. Comes with: `letter-transition`, `par
 
 ## Components
 
-- `TextMorph`: `text: string`, `sharedRef?: RefObject<SeenText | null>`; plus the props of `<span>` and `render`
+- `TextMorph`: `text: string`, `sharedRef?: RefObject<SeenText | null>`, `inPlace?: boolean`; plus the props of `<span>` and `render`
   - `sharedRef`: One ref for all the places a text may move between, such as a row that turns into a button: its letters go on there.
+  - `inPlace`: For a text in a room of its own that keeps its width: letters only go up and down, and none slides along the line.
 
 ## Types
 
-- `SeenText`: `{ cut: boolean; passage: Passage; color: string; weight: string; left: number; top: number; width: number; height: number }`
+- `SeenText`: `{ cut: boolean; passage: Passage; color: string; weight: string; left: number; top: number; scale: number; width: number; height: number }`
 
 ## Sample
 

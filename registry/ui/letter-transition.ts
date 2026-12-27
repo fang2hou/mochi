@@ -39,6 +39,8 @@ export interface SeenText extends Room {
   // Where in the window its places are counted from.
   readonly left: number;
   readonly top: number;
+  // How much smaller it is drawn than it is laid out.
+  readonly scale: number;
 }
 
 // The share of the em that `text-autospace` sets between a digit or a Latin letter and an ideograph.
@@ -127,6 +129,7 @@ function measure(
     weight: style.fontWeight,
     left: origin.left,
     top: origin.top,
+    scale,
   };
 }
 
@@ -171,12 +174,18 @@ function piecesOf(
 
 type Look = Readonly<Partial<Record<"color" | "fontWeight", string>>>;
 
+interface DrawnLetters {
+  // As in `PassageWay`: the place the letters are counted from glides by this much.
+  readonly drift?: number;
+  readonly isDrawn?: (letter: Letter) => boolean;
+}
+
 export function drawLetters(
   stage: HTMLElement,
   letters: readonly Letter[],
   look: Look,
   timing: KeyframeAnimationOptions,
-  isDrawn = moves,
+  { drift = 0, isDrawn = moves }: DrawnLetters = {},
 ): readonly Animation[] {
   return piecesOf(letters, isDrawn)
     .filter((piece) => piece.some(({ text }) => text.trim() !== ""))
@@ -196,10 +205,16 @@ export function drawLetters(
       return element.animate(
         [
           {
-            translate: `${from.x - to.x}px ${from.y - to.y}px`,
+            // In the same frame as the glide it makes up for, which is one of the layout.
+            ...(drift !== 0 && { left: `${from.x}px` }),
+            translate: `${drift === 0 ? from.x - to.x : 0}px ${from.y - to.y}px`,
             opacity: from.ink,
           },
-          { translate: "0px 0px", opacity: to.ink },
+          {
+            ...(drift !== 0 && { left: `${to.x}px` }),
+            translate: "0px 0px",
+            opacity: to.ink,
+          },
         ],
         timing,
       );
@@ -210,7 +225,7 @@ export interface LetterTransition {
   // What the eye sees at this moment, asked for before the page changes.
   readonly seen: () => SeenText | undefined;
   // The text has changed: its letters go on from there.
-  readonly pass: (seen: SeenText) => void;
+  readonly pass: (seen: SeenText, inPlace?: boolean) => void;
   // The same, for a text that stood in another element until now.
   readonly arrive: (seen: SeenText) => void;
   readonly end: () => void;
@@ -231,6 +246,7 @@ export function letterTransition(
         readonly cut: boolean;
         readonly color: string;
         readonly weight: string;
+        readonly scale: number;
       }
     | undefined;
 
@@ -258,12 +274,13 @@ export function letterTransition(
       cut: running.cut,
       color: running.color,
       weight: running.weight,
+      scale: running.scale,
       left,
       top,
     };
   };
 
-  const pass = (before: SeenText) => {
+  const pass = (before: SeenText, inPlace = false) => {
     end();
     const now = written();
     const covered = coveredLetters();
@@ -273,7 +290,6 @@ export function letterTransition(
       "rgba(0, 0, 0, 0)";
     if (covered === undefined || filled || still()) return;
     const after = measure(root, stage, now);
-    const passage = passageTo(before.passage, after.passage.letters);
     const timing: KeyframeAnimationOptions = {
       duration: tokenMs("--duration-screen", document),
       easing:
@@ -281,20 +297,6 @@ export function letterTransition(
         "ease-in-out",
       fill: "both",
     };
-
-    const then = { color: before.color, fontWeight: before.weight };
-    // A letter that stays but looks different now loses its old look over the new one.
-    const turned =
-      before.color === after.color && before.weight === after.weight
-        ? []
-        : passage.letters
-            .filter(({ from }) => from.ink === 1)
-            .map((letter) => ({ ...letter, to: { ...letter.to, ink: 0 } }));
-    const animations = [
-      ...drawLetters(stage, passage.leaving, then, timing),
-      ...drawLetters(stage, passage.letters, {}, timing),
-      ...drawLetters(stage, turned, then, timing),
-    ];
 
     // What stands around the text glides along with its end; in running text it could be pushed into another line.
     const inLine = getComputedStyle(root).display === "inline";
@@ -312,10 +314,11 @@ export function letterTransition(
       },
       { ...timing, composite: "add" },
     );
+    const whole = [clock];
     // A title that has room for both texts must neither cut off the letters that go nor
     // give way to the room that is still that of the old text.
     if (!cut)
-      animations.push(
+      whole.push(
         root.animate(
           {
             overflow: ["visible", "visible"],
@@ -325,6 +328,28 @@ export function letterTransition(
           timing,
         ),
       );
+    // A text that is centred or at the end of its room glides with it, and its letters are counted from there.
+    const drift = isSame(wider, 0)
+      ? 0
+      : (after.left - stage.getBoundingClientRect().left) / after.scale;
+
+    const passage = passageTo(before.passage, after.passage.letters, {
+      drift,
+      inPlace,
+    });
+    const then = { color: before.color, fontWeight: before.weight };
+    // A letter that stays but looks different now loses its old look over the new one.
+    const turned =
+      before.color === after.color && before.weight === after.weight
+        ? []
+        : passage.letters
+            .filter(({ from }) => from.ink === 1)
+            .map((letter) => ({ ...letter, to: { ...letter.to, ink: 0 } }));
+    const animations = [
+      ...drawLetters(stage, passage.leaving, then, timing, { drift }),
+      ...drawLetters(stage, passage.letters, {}, timing, { drift }),
+      ...drawLetters(stage, turned, then, timing, { drift }),
+    ];
 
     // Safari seeks a highlight in text that cannot be marked in the next text that can, and hides that one instead.
     text.classList.add("ui-content");
@@ -344,11 +369,12 @@ export function letterTransition(
     running = {
       passage,
       clock,
-      animations: [...animations, clock],
+      animations: [...animations, ...whole],
       ranges,
       cut,
       color: after.color,
       weight: after.weight,
+      scale: after.scale,
       room: (share) => ({
         width: after.width + wider * (1 - share),
         height: after.height + higher * (1 - share),
