@@ -8,7 +8,7 @@ Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 bunx --bun shadcn@latest add fang2hou/mochi/code-input
 ```
 
-Files: `code-input.tsx`, `code-input.css`. Comes with: `code-text`, `feedback`, `is-composing`, `part`, `rest-unseen`, `spinner`, `success-glow`, `ui-text`. npm: `@base-ui/react@^1.10.0`.
+Files: `code-input.tsx`, `code-input.css`. Comes with: `code-text`, `feedback`, `glide`, `is-composing`, `part`, `rest-unseen`, `spinner`, `success-glow`, `ui-text`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

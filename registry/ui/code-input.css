@@ -4,6 +4,8 @@
   .ui-code-input {
     --code-radius: var(--radius-button-group);
     --glow-color: var(--color-success);
+    --code-flip: 400ms;
+    --code-lies: calc((var(--code-count) - 1) * var(--code-step) + 280ms);
 
     position: relative;
     width: fit-content;
@@ -19,14 +21,31 @@
     gap: var(--space-3);
   }
 
-  .ui-code-input__cell {
-    display: flex;
+  .ui-code-input__place {
+    --code-over: calc(var(--code-nth) * var(--code-step));
+    --code-back: calc(60ms + var(--code-nth) * 25ms);
+    --code-ease: cubic-bezier(0.4, 0, 0.15, 1);
+    /* A box stands on its edge after this share of the time of `--code-ease`. */
+    --code-edge: 0.331;
+    --code-turn-over:
+      transform var(--code-flip) var(--code-ease) var(--code-over),
+      visibility 0s calc(var(--code-over) + var(--code-flip) * var(--code-edge));
+    --code-turn-back:
+      transform 280ms var(--code-ease) var(--code-back),
+      visibility 0s calc(var(--code-back) + 280ms * var(--code-edge));
+
+    position: relative;
     flex: 0 1 auto;
-    align-items: center;
-    justify-content: center;
     width: 40px;
     min-width: 0;
     height: 48px;
+  }
+
+  .ui-code-input__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
     border-radius: var(--code-radius);
     corner-shape: squircle;
     background: var(--color-field);
@@ -37,7 +56,121 @@
     font-variant-numeric: tabular-nums;
     transition:
       background-color var(--fade-out),
-      color var(--fade-out);
+      color var(--fade-out),
+      var(--code-turn-back);
+  }
+
+  .ui-code-input__back {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--code-radius);
+    corner-shape: squircle;
+    background: var(--color-success);
+    visibility: hidden;
+    transition: var(--code-turn-back);
+  }
+
+  /* Each face turns by itself and with a depth of its own, so nothing around them has to keep a space in three
+     dimensions, which a clip or a filter of a page would make flat. They change places on the edge by `visibility`,
+     for Safari does not always hide the back of a face. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-code-input__back {
+      transform: perspective(260px) rotateY(-180deg);
+    }
+
+    .ui-code-input[data-sealed] .ui-code-input__cell {
+      transform: perspective(260px) rotateY(180deg);
+      backface-visibility: hidden;
+      visibility: hidden;
+      transition: var(--code-turn-over);
+    }
+
+    .ui-code-input[data-sealed] .ui-code-input__back {
+      transform: perspective(260px) rotateY(0deg);
+      visibility: visible;
+      transition: var(--code-turn-over);
+    }
+  }
+
+  /* One surface over all of them. Its edge follows the boxes that lie already, so the gaps close behind it. */
+  .ui-code-input__seal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    border-radius: var(--code-radius);
+    corner-shape: squircle;
+    background: var(--color-success);
+    color: var(--color-on-solid);
+    clip-path: inset(0 100% 0 0 round 8px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--fade-out),
+      visibility 0s var(--duration-fade-out),
+      clip-path 0s var(--duration-fade-out);
+  }
+
+  .ui-code-input__seal[data-beside] {
+    inset-inline-end: calc(20px + var(--space-3));
+  }
+
+  .ui-code-input[data-sealed] .ui-code-input__seal {
+    clip-path: inset(0 round 8px);
+    opacity: 1;
+    visibility: visible;
+    transition: clip-path calc(var(--code-count) * var(--code-step)) linear
+      calc(var(--code-flip) * 0.8);
+  }
+
+  .ui-code-input__seal > .ui-drawn-check {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    /* The room beside the drawn line, or the line and the word would not stand in the middle. */
+    margin-inline-start: -3.5px;
+    opacity: 0;
+  }
+
+  .ui-code-input[data-sealed] .ui-code-input__seal > .ui-drawn-check {
+    opacity: 1;
+    transition: opacity 0s var(--code-lies);
+  }
+
+  .ui-code-input__seal > .ui-drawn-check path {
+    animation: none;
+  }
+
+  .ui-code-input__word {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 24px;
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  .ui-code-input[data-sealed] .ui-drawn-check path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 260ms var(--ease-out) var(--code-lies);
+  }
+
+  .ui-code-input[data-sealed] .ui-code-input__word {
+    opacity: 1;
+    transition: opacity 260ms var(--ease) var(--code-lies);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-code-input[data-feedback]
+      :is(
+        .ui-code-input__seal,
+        .ui-code-input__seal > .ui-drawn-check,
+        .ui-drawn-check path,
+        .ui-code-input__word
+      ) {
+      transition: none;
+    }
   }
 
   /* The field itself: over the cells, and nothing in it is painted. */
@@ -78,7 +211,7 @@
     .ui-code-input:hover:not(
         [data-disabled],
         [data-feedback="working"],
-        [data-feedback="done"]
+        [data-sealed]
       )
       .ui-code-input__cell {
       --line-color: var(--color-border-hover);
@@ -173,8 +306,8 @@
     transition: opacity var(--fade-out);
   }
 
-  .ui-code-input:is([data-feedback="working"], [data-feedback="done"])
-    .ui-code-input__sign:has(> :nth-child(2))
+  .ui-code-input[data-feedback="working"]
+    .ui-code-input__sign:has(> .ui-spinner)
     > .ui-code-input__dash {
     opacity: 0;
   }
@@ -183,16 +316,6 @@
     from {
       opacity: 0;
     }
-  }
-
-  .ui-code-input[data-feedback="done"] .ui-code-input__sign {
-    color: var(--color-success);
-  }
-
-  .ui-code-input[data-feedback="done"] .ui-code-input__cell {
-    --line-color: var(--color-success);
-    background: var(--color-success-tint);
-    color: var(--color-success);
   }
 
   .ui-code-input[data-invalid] .ui-code-input__cell,

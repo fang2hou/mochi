@@ -1503,6 +1503,7 @@
       "registryDependencies": [
         "fang2hou/mochi/code-text",
         "fang2hou/mochi/feedback",
+        "fang2hou/mochi/glide",
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/part",
         "fang2hou/mochi/rest-unseen",
