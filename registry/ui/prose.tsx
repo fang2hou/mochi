@@ -1,0 +1,91 @@
+"use client";
+
+import type { ComponentProps, MouseEvent } from "react";
+import { still } from "./glide";
+import { classes } from "./part";
+import { ScrollArea } from "./scroll-area";
+import { useUiText } from "./ui-text";
+import "./prose.css";
+
+export type ProseSize = "regular" | "compact";
+
+export interface ProseProps extends ComponentProps<"div"> {
+  // `compact` is the size of the messages in a chat and of a note inside an app.
+  readonly size?: ProseSize;
+}
+
+const litMs = 1600;
+
+// A link to a place in the same text, such as a footnote, goes there without touching the address, which may be that
+// of a router. The place takes the focus and is lit for a moment.
+function goWithin(event: MouseEvent<HTMLDivElement>) {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey) return;
+  const link =
+    event.target instanceof Element ? event.target.closest("a") : null;
+  const href = link?.getAttribute("href");
+  if (!href?.startsWith("#") || href.length < 2) return;
+  const place = event.currentTarget.querySelector<HTMLElement>(
+    `#${CSS.escape(decodeURIComponent(href.slice(1)))}`,
+  );
+  if (place === null) return;
+  event.preventDefault();
+  if (place.tabIndex < 0) place.tabIndex = -1;
+  place.focus({ preventScroll: true });
+  place.scrollIntoView({
+    block: "nearest",
+    behavior: still() ? "instant" : "smooth",
+  });
+  place.toggleAttribute("data-lit", true);
+  window.setTimeout(() => place.removeAttribute("data-lit"), litMs);
+}
+
+// Running text of plain elements, as a Markdown renderer writes them. What has a class of its own keeps its look, so
+// other parts can stand between the paragraphs.
+export function Prose({
+  size = "regular",
+  className,
+  onClick,
+  ...rest
+}: ProseProps) {
+  return (
+    <div
+      className={classes("ui-prose ui-content", className)}
+      data-size={size}
+      {...rest}
+      onClick={(event) => {
+        onClick?.(event);
+        goWithin(event);
+      }}
+    />
+  );
+}
+
+export interface ProseTableProps extends ComponentProps<"table"> {
+  // What it shows, for a screen reader.
+  readonly label?: string;
+}
+
+// For `table` in a Markdown renderer: a table too wide for the text scrolls by itself.
+export function ProseTable({ label, className, ...rest }: ProseTableProps) {
+  const text = useUiText(
+    {
+      ja: { table: "表" },
+      zh: { table: "表格" },
+      "zh-Hant": { table: "表格" },
+      ko: { table: "표" },
+      fr: { table: "Tableau" },
+      en: { table: "Table" },
+    },
+    { table: label },
+  );
+  return (
+    <ScrollArea
+      horizontal
+      role="group"
+      aria-label={text.table}
+      className="ui-prose__scroll"
+    >
+      <table className={classes("ui-prose__table", className)} {...rest} />
+    </ScrollArea>
+  );
+}

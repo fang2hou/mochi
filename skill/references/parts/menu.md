@@ -12,6 +12,7 @@ Files: `menu.tsx`, `menu.css`. Comes with: `floating-placement`, `icon`, `part`,
 
 ## Components
 
+- `InMenubarContext`
 - `Menu`: `children?: ReactNode`; plus the props of Base UI `Menu.Root`
 - `MenuTrigger`: plus the props of Base UI `Menu.Trigger`
 - `MenuContent`: `className?: string`, `label?: string`, `container?: PortalContainer`, `positionerClassName?: string`; plus the props of Base UI `Menu.Popup`, `Placement`

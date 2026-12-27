@@ -34,6 +34,11 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | compare records by columns             | `table`                                                           | `list`                              |
 | know where a page lies, and go up      | `breadcrumb`                                                      | a back button alone                 |
 | go through a long list page by page    | `pagination`                                                      | `segmented-control`                 |
+| see how figures change or compare      | `chart`; in a tile or a row its `Sparkline`                       | a `table` alone, a picture          |
+| look through a few items side by side  | `carousel`                                                        | a row that moves by itself          |
+| find the way through a website         | `navigation-menu`                                                 | `menubar`, `menu`                   |
+| reach every command of an editor       | `menubar`                                                         | `navigation-menu`                   |
+| read an article or a long answer       | `prose`                                                           | a rule for each `p` and `ul`        |
 | talk with an agent over many turns     | `chat-thread` with `message` in it                                | `scroll-area` with code to scroll   |
 | start without knowing what to ask      | `suggestion`                                                      | an example as a placeholder         |
 | know a date or a state in the talk     | `marker`                                                          | a `message`, a `badge`              |
@@ -80,6 +85,8 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
   </PageBody>
 </Page>
 ```
+
+- **A picture, map or video that keeps its shape** has no part, for CSS says it in one line: `style={{ aspectRatio: "16 / 9" }}`, on an `img` with `objectFit: "cover"` beside it.
 
 ## How large a dialog
 

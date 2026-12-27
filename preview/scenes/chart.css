@@ -1,0 +1,49 @@
+/* It stands on the lower edge, which its bars run into. */
+.pv-orders {
+  position: absolute;
+  inset-block: 26px -16px;
+  inset-inline: 32px;
+  padding: 16px 22px 0;
+}
+
+.pv-orders__title,
+.pv-orders__figure {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.pv-orders__figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
+}
+
+.pv-orders__figure > strong {
+  color: var(--color-text-strong);
+  font-size: 28px;
+  line-height: 34px;
+}
+
+/* The best day in gold, the way one would mark it by hand. */
+.pv-orders .ui-chart__bar:not([data-point="4"]) {
+  --chart-color: var(--color-fill) !important;
+}
+
+.pv-orders .ui-chart__bar[data-point="4"] {
+  --chart-color: var(--color-accent-fill) !important;
+}
+
+.pv-orders .ui-chart__rule:not([data-zero]) {
+  display: none;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-orders {
+    inset-block-start: 14px;
+    inset-inline: 14px;
+    padding: 12px 14px 0;
+  }
+}

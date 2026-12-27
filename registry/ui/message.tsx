@@ -21,6 +21,7 @@ import { ToggleIcon } from "./toggle-icon";
 import { ThumbsDownFilledIcon, ThumbsUpFilledIcon } from "./thumb-icons";
 import { useUiText } from "./ui-text";
 import "./rest-unseen";
+import "./prose.css";
 import "./message.css";
 
 export type MessageFrom = "user" | "agent";
@@ -146,7 +147,8 @@ export function MessageContent({
         if (ref) ref.current = element;
         return undefined;
       }}
-      className={classes("ui-message__content ui-content", className)}
+      className={classes("ui-message__content ui-prose ui-content", className)}
+      data-size="compact"
     >
       {isEmpty && streaming ? (
         <p>

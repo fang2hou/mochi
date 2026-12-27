@@ -87,6 +87,7 @@ const families = [
   ["info", /^--color-info/],
   ["ai", /^--color-ai/],
   ["code", /^--color-code/],
+  ["series", /^--color-series/],
   ["lines", /^--color-(border|check|scrollbar)/],
   [
     "controls",

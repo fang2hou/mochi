@@ -31,6 +31,10 @@
         "fang2hou/mochi/calendar-days",
         "fang2hou/mochi/card",
         "fang2hou/mochi/caret",
+        "fang2hou/mochi/carousel",
+        "fang2hou/mochi/carousel-stops",
+        "fang2hou/mochi/chart",
+        "fang2hou/mochi/chart-shape",
         "fang2hou/mochi/chat-follow",
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/chat-thread",
@@ -99,12 +103,14 @@
         "fang2hou/mochi/marked-text",
         "fang2hou/mochi/marker",
         "fang2hou/mochi/menu",
+        "fang2hou/mochi/menubar",
         "fang2hou/mochi/message",
         "fang2hou/mochi/message-editor",
         "fang2hou/mochi/message-queue",
         "fang2hou/mochi/metadata",
         "fang2hou/mochi/meter",
         "fang2hou/mochi/model-picker",
+        "fang2hou/mochi/navigation-menu",
         "fang2hou/mochi/notice",
         "fang2hou/mochi/number-field",
         "fang2hou/mochi/option-list",
@@ -125,6 +131,7 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/preview-card",
         "fang2hou/mochi/progress",
+        "fang2hou/mochi/prose",
         "fang2hou/mochi/questionnaire",
         "fang2hou/mochi/questionnaire-state",
         "fang2hou/mochi/radio-group",
@@ -731,6 +738,100 @@
           "path": "registry/ui/caret.css",
           "type": "registry:ui",
           "target": "@ui/caret.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of equal items one swipes through, on native scrolling with snap points. itemWidth sets the least width, so as many fit as there is room for, and peek how much of the next one shows. Add CarouselControls, or CarouselPrevious, CarouselNext, CarouselDots, and CarouselCount separately; they hide when everything fits. It never plays by itself.",
+      "categories": ["layout"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/carousel-stops",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/scroll-fade",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        },
+        {
+          "path": "registry/ui/carousel.css",
+          "type": "registry:ui",
+          "target": "@ui/carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel-stops",
+      "type": "registry:ui",
+      "title": "carousel-stops",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/carousel-stops.ts",
+          "type": "registry:ui",
+          "target": "@ui/carousel-stops.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Bars, lines, areas, a share of a whole (PieChart), and a small Sparkline for a tile or a table row. config names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; loading and empty keep the height.",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/chart-shape",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        },
+        {
+          "path": "registry/ui/chart.css",
+          "type": "registry:ui",
+          "target": "@ui/chart.css"
+        }
+      ]
+    },
+    {
+      "name": "chart-shape",
+      "type": "registry:ui",
+      "title": "chart-shape",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/chart-shape.ts",
+          "type": "registry:ui",
+          "target": "@ui/chart-shape.ts"
         }
       ]
     },
@@ -2358,6 +2459,32 @@
       ]
     },
     {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "All commands of a desktop-like app, such as an editor, in a row of menus. While one is open, the pointer and the arrow keys open its neighbor. The rows are those of menu under names like MenubarItem.",
+      "categories": ["overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        },
+        {
+          "path": "registry/ui/menubar.css",
+          "type": "registry:ui",
+          "target": "@ui/menubar.css"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
@@ -2371,6 +2498,7 @@
         "fang2hou/mochi/feedback",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/prose",
         "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/thumb-icons",
@@ -2521,6 +2649,40 @@
           "path": "registry/ui/model-picker.css",
           "type": "registry:ui",
           "target": "@ui/model-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation menu",
+      "description": "The head of a website: links and names that open panels of links. All panels are one surface that glides to its next place and size. Where the names do not fit, the same items fold into a drawer by themselves. columns on the content, icon and description on a link, active for the current page; pass a router link through render.",
+      "categories": ["layout"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/floating-placement",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        },
+        {
+          "path": "registry/ui/navigation-menu.css",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.css"
         }
       ]
     },
@@ -2975,6 +3137,33 @@
           "path": "registry/ui/progress.css",
           "type": "registry:ui",
           "target": "@ui/progress.css"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. size=\"compact\" is the size of chat messages, which use the same rules. Give ProseTable to the renderer for table, so that wide tables scroll.",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/prose.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prose.tsx"
+        },
+        {
+          "path": "registry/ui/prose.css",
+          "type": "registry:ui",
+          "target": "@ui/prose.css"
         }
       ]
     },
