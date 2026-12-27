@@ -52,7 +52,7 @@ export function OpeningBanner() {
           </p>
           <Flavours />
         </div>
-        <div ref={mochi} className="pv-banner__mochi" aria-hidden>
+        <div ref={mochi} className="pv-banner__mochi" data-own-way aria-hidden>
           <svg
             viewBox={`0 0 ${mochiWidth} ${mochiHeight}`}
             preserveAspectRatio="none"
