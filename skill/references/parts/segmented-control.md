@@ -8,19 +8,26 @@ Not for: full content panels (`tabs`), or multi-select (`toggle-group`).
 npx shadcn@latest add fang2hou/mochi/segmented-control
 ```
 
-Files: `segmented-control.tsx`. Comes with: `icon`, `segment-layout`, `segmented`, `selection-indicator`, `skeleton`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `segmented-control.tsx`. Comes with: `icon`, `segment-forms`, `segment-layout`, `segment-name`, `segmented`, `selection-indicator`, `skeleton`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 
-- `SegmentedControl`: `label: string`, `options: readonly SegmentedOption<Value>[]`, `value: Value | undefined`, `onValueChange: (value: Value) => void`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `iconOnly?: boolean`, `disabled?: boolean`, `className?: string`, `style?: CSSProperties`
+- `SegmentedControl`: `label: string`, `options: readonly SegmentedOption<Value>[]`, `value: Value | undefined`, `onValueChange: (value: Value) => void`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `disabled?: boolean`, `className?: string`, `style?: CSSProperties`, `iconOnly?: boolean`, `shorten?: SegmentShortening`
   - `fill`: Takes the whole width instead of what the labels need.
   - `widths`: Each item as wide as its own name instead of the widest: for names of clearly unequal length.
+  - `shorten`: Which options stand there in their short form until they are pointed at or have the focus: as many as the room asks for, all but the chosen one, or all.
 
 ## Types
 
-- `SegmentedOption`: `{ value: Value; label: string; icon?: LucideIcon; count?: number | "loading"; disabled?: boolean }`
+- `SegmentedOption`: `OptionBase<Value> & (OptionWithText | OptionWithIcon | OptionWithShortIcon)`
+- `OptionBase`: `{ value: Value; label: string; count?: number | "loading"; disabled?: boolean }`
+- `OptionWithText`: `{ icon?: undefined; iconColor?: undefined; short?: string }`
+- `OptionWithIcon`: `{ icon: LucideIcon | undefined; iconColor?: IconColor | undefined; short?: string }`
+- `IconColor`: `#${string}`
+- `OptionWithShortIcon`: `{ icon?: undefined; iconColor?: IconColor | undefined; short: LucideIcon }`
 - `SegmentedSize`: `"large" | "regular" | "compact"`
 - `SegmentWidths`: `"equal" | "own"`
+- `SegmentShortening`: `"never" | "auto" | "others" | "all"`
 
 ## Sample
 

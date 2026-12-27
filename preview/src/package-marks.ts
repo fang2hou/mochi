@@ -1,5 +1,6 @@
 import { createLucideIcon, type LucideIcon } from "lucide-react";
 import type { PackageManager } from "../../tooling/package-managers";
+import type { IconColor } from "../../registry/ui/icon";
 import { filled } from "./agent-marks";
 
 // Drawn here after the shapes one knows them by, on whole pixels at 16 px and as heavy as the marks of the agents.
@@ -47,6 +48,14 @@ const BunMark = createLucideIcon("bun-mark", [
     },
   ],
 ]);
+
+// As their makers give them: the logos of github.com/npm/logos, the logo of pnpm.io and the press kit of bun.com, whose
+// pink is still a colour on white, where its cream would be brown.
+export const managerColors: Readonly<Record<PackageManager, IconColor>> = {
+  npm: "#cb3837",
+  pnpm: "#f9ad00",
+  bun: "#f472b6",
+};
 
 export const managerMarks: Readonly<Record<PackageManager, LucideIcon>> = {
   npm: NpmMark,

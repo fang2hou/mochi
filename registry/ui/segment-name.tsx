@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Icon } from "./icon";
+import { Icon, type IconColor } from "./icon";
 import type { SegmentShortening } from "./segment-forms";
 import type { SegmentedSize } from "./segmented";
 
@@ -12,6 +12,7 @@ export const segmentIconSize = (size: SegmentedSize | undefined) =>
 interface SegmentNameProps {
   readonly name: string;
   readonly short?: SegmentShort | undefined;
+  readonly iconColor?: IconColor | undefined;
   readonly shorten?: SegmentShortening | undefined;
   readonly size?: SegmentedSize | undefined;
 }
@@ -21,6 +22,7 @@ interface SegmentNameProps {
 export function SegmentName({
   name,
   short,
+  iconColor,
   shorten = "never",
   size,
 }: SegmentNameProps) {
@@ -28,7 +30,9 @@ export function SegmentName({
     short === undefined || typeof short === "string" ? undefined : short;
   return (
     <>
-      {icon && <Icon icon={icon} size={segmentIconSize(size)} />}
+      {icon && (
+        <Icon icon={icon} size={segmentIconSize(size)} color={iconColor} />
+      )}
       {short === undefined || shorten === "never" ? (
         <span className="ui-segmented__label ui-bold-room" data-text={name}>
           {name}

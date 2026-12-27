@@ -8,21 +8,27 @@ Not for: choosing a value (`segmented-control`), or navigating between pages (li
 npx shadcn@latest add fang2hou/mochi/tabs
 ```
 
-Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transition-layers`, `option-list`, `part`, `segment-layout`, `segmented`, `selection-indicator`. npm: `@base-ui/react@^1.10.0`.
+Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transition-layers`, `icon`, `option-list`, `part`, `segment-forms`, `segment-layout`, `segment-name`, `segmented`, `selection-indicator`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 
 - `Tabs`: `value?: Value`, `defaultValue?: Value`, `onValueChange?: (value: Value) => void`, `className?: string`; plus the props of Base UI `Tabs.Root`
-- `TabsList`: `label: string`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `thumbGroup?: string`, `className?: string`; plus the props of Base UI `Tabs.List`
+- `TabsList`: `label: string`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `shorten?: SegmentShortening`, `thumbGroup?: string`, `className?: string`; plus the props of Base UI `Tabs.List`
   - `widths`: Each item as wide as its own name instead of the widest: for names of clearly unequal length.
+  - `shorten`: Which tabs stand there in their short form until they are pointed at or have the focus: as many as the room asks for, all but the chosen one, or all.
   - `thumbGroup`: Lists with the same name on different screens let the background glide from one to the other.
-- `TabsTab`: `className?: string`; plus the props of Base UI `Tabs.Tab`
+- `TabsTab`: `className?: string`, `short?: SegmentShort`, `iconColor?: IconColor`, `children?: string`; plus the props of Base UI `Tabs.Tab`
+  - `short`: What `shorten` may leave of the name: a shorter text, or an icon, which also stays beside the full name.
+  - `iconColor`: The colour of a maker or a product, which the icon has while the tab is chosen. An `Icon` in the content of a tab takes it as its `color`.
 - `TabsPanel`: `className?: string`; plus the props of Base UI `Tabs.Panel`
 
 ## Types
 
 - `SegmentedSize`: `"large" | "regular" | "compact"`
 - `SegmentWidths`: `"equal" | "own"`
+- `SegmentShortening`: `"never" | "auto" | "others" | "all"`
+- `SegmentShort`: `string | LucideIcon`
+- `IconColor`: `#${string}`
 
 ## Sample
 

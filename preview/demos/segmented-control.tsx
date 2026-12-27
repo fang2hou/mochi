@@ -1,4 +1,11 @@
-import { Columns3, LayoutGrid, List } from "lucide-react";
+import {
+  Columns3,
+  FileText,
+  LayoutGrid,
+  List,
+  Presentation,
+  Table2,
+} from "lucide-react";
 import { useState } from "react";
 import {
   ResizableHandle,
@@ -43,6 +50,11 @@ const texts = defineTexts({
     mon: "月",
     tue: "火",
     wed: "水",
+    iconColors: "アイコンの色",
+    app: "アプリ",
+    docs: "文書",
+    sheets: "表",
+    slides: "スライド",
     counts: "件数付き",
     loading: "件数の読み込み中",
     disabled: "無効",
@@ -85,6 +97,11 @@ const texts = defineTexts({
     mon: "一",
     tue: "二",
     wed: "三",
+    iconColors: "图标颜色",
+    app: "应用",
+    docs: "文档",
+    sheets: "表格",
+    slides: "幻灯片",
     counts: "带数量",
     loading: "数量加载中",
     disabled: "禁用",
@@ -127,6 +144,11 @@ const texts = defineTexts({
     mon: "Mon",
     tue: "Tue",
     wed: "Wed",
+    iconColors: "Icon colors",
+    app: "App",
+    docs: "Docs",
+    sheets: "Sheets",
+    slides: "Slides",
     counts: "With counts",
     loading: "Loading counts",
     disabled: "Disabled",
@@ -330,6 +352,38 @@ function Shortening() {
   );
 }
 
+function IconColors() {
+  const t = useTexts(texts);
+  const [app, setApp] = useState("docs");
+  return (
+    <SegmentedControl
+      label={t.app}
+      options={[
+        {
+          value: "docs",
+          label: t.docs,
+          icon: FileText,
+          iconColor: "#2f80ed",
+        },
+        {
+          value: "sheets",
+          label: t.sheets,
+          icon: Table2,
+          iconColor: "#1f9d61",
+        },
+        {
+          value: "slides",
+          label: t.slides,
+          icon: Presentation,
+          iconColor: "#f2994a",
+        },
+      ]}
+      value={app}
+      onValueChange={setApp}
+    />
+  );
+}
+
 function Counts() {
   const t = useTexts(texts);
   const [state, setState] = useState("all");
@@ -474,6 +528,7 @@ export default function SegmentedControlDemo() {
       <Example title={t.basic} note={t.basicNote} of={Basic} />
       <Example title={t.icons} of={WithIcons} />
       <Example title={t.iconOnly} of={IconOnly} />
+      <Example title={t.iconColors} of={IconColors} />
       <Example title={t.shortNames} of={ShortNames} />
       <Example title={t.shortIcons} of={ShortIcons} />
       <Example title={t.shortening} of={Shortening} />

@@ -1,6 +1,6 @@
 import { Check, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Icon } from "./icon";
+import { Icon, type IconColor } from "./icon";
 import { classes } from "./part";
 import { popMotion } from "./presence";
 import { ScrollArea } from "./scroll-area";
@@ -51,6 +51,8 @@ export function OptionScroll({ header, children }: OptionScrollProps) {
 
 export interface OptionFaceProps {
   readonly icon?: LucideIcon;
+  // The colour of a maker or a product, which its icon has while the option is chosen.
+  readonly iconColor?: IconColor;
   // A badge or a short text after the label.
   readonly tag?: ReactNode;
   // A second line under the label.
@@ -68,6 +70,7 @@ interface OptionRowProps extends OptionFaceProps {
 
 export function OptionRow({
   icon,
+  iconColor,
   tag,
   description,
   cells,
@@ -78,7 +81,7 @@ export function OptionRow({
   return (
     <>
       {cells !== undefined && check}
-      {icon !== undefined && <Icon icon={icon} />}
+      {icon !== undefined && <Icon icon={icon} color={iconColor} />}
       <span className="ui-option__text ui-ink-box">
         <span className="ui-option__line">
           <span className="ui-option__label ui-bold-room" data-text={text}>

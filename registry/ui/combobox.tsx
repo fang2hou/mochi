@@ -333,6 +333,7 @@ export interface ComboboxItemProps
 
 export function ComboboxItem({
   icon,
+  iconColor,
   tag,
   description,
   className,
@@ -343,6 +344,7 @@ export function ComboboxItem({
     <BaseCombobox.Item className={optionClass(className)} {...rest}>
       <OptionRow
         icon={icon}
+        iconColor={iconColor}
         tag={tag}
         description={description}
         text={plainText(children)}

@@ -313,6 +313,8 @@
     --touch-block: min(var(--control-inset) * -1, (100% - 44px) / 2);
     --touch-inline: calc(var(--control-gap) / -2);
     --segment-gap: var(--space-3);
+    --tint-ground: var(--color-thumb);
+    --tint-share: var(--ground-cover, 0%);
 
     position: relative;
     display: inline-flex;

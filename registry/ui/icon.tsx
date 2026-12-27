@@ -1,6 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
+import { type IconColor, tintStyle } from "./icon-tint";
 import "./icon.css";
+
+export type { IconColor } from "./icon-tint";
 
 export type IconSize = 12 | 14 | 16 | 20 | 24;
 
@@ -19,6 +22,9 @@ interface IconProps {
   readonly icon: LucideIcon;
   readonly size?: IconSize;
   readonly opticalScale?: number;
+  // The colour of a maker or a product, as they give it. It shows on the ground of what is chosen, no further from what
+  // was given than it takes to be seen there.
+  readonly color?: IconColor;
   readonly className?: string;
   readonly style?: CSSProperties;
 }
@@ -27,6 +33,7 @@ export function Icon({
   icon: Glyph,
   size = 16,
   opticalScale = 1,
+  color,
   className,
   style,
 }: IconProps) {
@@ -36,8 +43,16 @@ export function Icon({
       size={size}
       strokeWidth={strokeBySize[size]}
       absoluteStrokeWidth
-      style={opticalScale === 1 ? style : { scale: opticalScale, ...style }}
-      className={classes(className)}
+      style={{
+        ...(opticalScale !== 1 && { scale: opticalScale }),
+        ...(color !== undefined && tintStyle(color)),
+        ...style,
+      }}
+      className={classes(
+        color === undefined
+          ? className
+          : ["ui-icon--tinted", className].filter(Boolean).join(" "),
+      )}
     />
   );
 }

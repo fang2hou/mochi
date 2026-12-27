@@ -4,7 +4,7 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import type { LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
-import { Icon } from "./icon";
+import { Icon, type IconColor } from "./icon";
 import type { SegmentShortening } from "./segment-forms";
 import { segmentRowClass, type SegmentWidths } from "./segment-layout";
 import { segmentIconSize, SegmentName } from "./segment-name";
@@ -20,19 +20,28 @@ interface OptionBase<Value extends string> {
 }
 
 interface OptionWithText {
-  // Before the label, or in its place with `iconOnly`.
-  readonly icon?: LucideIcon;
+  readonly icon?: undefined;
+  readonly iconColor?: undefined;
   // What `shorten` may leave of the label: a shorter text, or an icon, which also stays beside the full label.
   readonly short?: string;
 }
 
 interface OptionWithIcon {
+  // Before the label, or in its place with `iconOnly`.
+  readonly icon: LucideIcon | undefined;
+  // The colour of a maker or a product, which its icon has while the option is chosen.
+  readonly iconColor?: IconColor | undefined;
+  readonly short?: string;
+}
+
+interface OptionWithShortIcon {
   readonly icon?: undefined;
+  readonly iconColor?: IconColor | undefined;
   readonly short: LucideIcon;
 }
 
 export type SegmentedOption<Value extends string> = OptionBase<Value> &
-  (OptionWithText | OptionWithIcon);
+  (OptionWithText | OptionWithIcon | OptionWithShortIcon);
 
 interface ControlBase<Value extends string> {
   readonly label: string;
@@ -107,17 +116,26 @@ export function SegmentedControl<Value extends string>({
             className={segmentClass()}
           >
             {option.icon !== undefined && (
-              <Icon icon={option.icon} size={segmentIconSize(size)} />
+              <Icon
+                icon={option.icon}
+                size={segmentIconSize(size)}
+                color={option.iconColor}
+              />
             )}
             {iconOnly ? (
               option.short !== undefined &&
               typeof option.short !== "string" && (
-                <Icon icon={option.short} size={segmentIconSize(size)} />
+                <Icon
+                  icon={option.short}
+                  size={segmentIconSize(size)}
+                  color={option.iconColor}
+                />
               )
             ) : (
               <SegmentName
                 name={option.label}
                 short={option.short}
+                iconColor={option.iconColor}
                 shorten={shorten}
                 size={size}
               />

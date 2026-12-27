@@ -2,6 +2,7 @@
 
 import { type CSSProperties, useRef } from "react";
 import type { LucideIcon } from "lucide-react";
+import type { IconColor } from "./icon";
 import { Badge } from "./badge";
 import type { FieldSize } from "./field-box";
 import type {
@@ -21,6 +22,8 @@ export interface SimpleSelectOption<Value extends string> {
   readonly value: Value;
   readonly label: string;
   readonly icon?: LucideIcon;
+  // The colour of a maker or a product, which its icon has while the option is chosen.
+  readonly iconColor?: IconColor;
   readonly tag?: string;
   readonly description?: string;
   readonly disabled?: boolean;
@@ -109,6 +112,7 @@ export function SimpleSelect<Value extends string>({
             value={option.value}
             disabled={option.disabled}
             icon={option.icon}
+            iconColor={option.iconColor}
             description={option.description}
             cells={option.cells}
             tag={

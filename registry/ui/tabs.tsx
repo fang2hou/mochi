@@ -14,6 +14,7 @@ import {
 import { layerClass } from "./content-transition";
 import { type LayerStage, layerStage } from "./content-transition-layers";
 import { plainText } from "./option-list";
+import type { IconColor } from "./icon";
 import { classes } from "./part";
 import type { SegmentShortening } from "./segment-forms";
 import { SegmentName, type SegmentShort } from "./segment-name";
@@ -122,18 +123,28 @@ export function TabsList({
 
 interface TabWithName {
   readonly short?: undefined;
+  readonly iconColor?: undefined;
 }
 
 interface TabWithShortName {
   readonly children: string;
   // What `shorten` may leave of the name: a shorter text, or an icon, which also stays beside the full name.
   readonly short: SegmentShort;
+  // The colour of a maker or a product, which the icon has while the tab is chosen. An `Icon` in the content of a tab
+  // takes it as its `color`.
+  readonly iconColor?: IconColor | undefined;
 }
 
 export type TabsTabProps = Styled<ComponentProps<typeof BaseTabs.Tab>> &
   (TabWithName | TabWithShortName);
 
-export function TabsTab({ short, className, children, ...rest }: TabsTabProps) {
+export function TabsTab({
+  short,
+  iconColor,
+  className,
+  children,
+  ...rest
+}: TabsTabProps) {
   const { size, shorten } = use(ListContext);
   const text = plainText(children);
   return (
@@ -141,7 +152,13 @@ export function TabsTab({ short, className, children, ...rest }: TabsTabProps) {
       {text === undefined ? (
         children
       ) : (
-        <SegmentName name={text} short={short} shorten={shorten} size={size} />
+        <SegmentName
+          name={text}
+          short={short}
+          iconColor={iconColor}
+          shorten={shorten}
+          size={size}
+        />
       )}
     </BaseTabs.Tab>
   );

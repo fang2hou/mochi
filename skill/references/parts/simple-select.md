@@ -8,7 +8,7 @@ Not for: options needing custom layout (`select`).
 npx shadcn@latest add fang2hou/mochi/simple-select
 ```
 
-Files: `simple-select.tsx`. Comes with: `badge`, `field-box`, `option-list`, `select`. npm: `lucide-react@^1.91.0`.
+Files: `simple-select.tsx`. Comes with: `badge`, `field-box`, `icon`, `option-list`, `select`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -18,7 +18,8 @@ Files: `simple-select.tsx`. Comes with: `badge`, `field-box`, `option-list`, `se
 
 ## Types
 
-- `SimpleSelectOption`: `{ value: Value; label: string; icon?: LucideIcon; tag?: string; description?: string; disabled?: boolean; cells?: readonly string[] }`
+- `SimpleSelectOption`: `{ value: Value; label: string; icon?: LucideIcon; iconColor?: IconColor; tag?: string; description?: string; disabled?: boolean; cells?: readonly string[] }`
+- `IconColor`: `#${string}`
 - `OptionColumnsProps`: `{ unit?: string; names: readonly string[] }`
 - `FieldSize`: `"large" | "regular" | "small" | "compact"`
 - `OptionSide`: `"top" | "bottom" | "left" | "right"`

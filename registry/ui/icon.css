@@ -6,6 +6,55 @@
     display: block;
   }
 
+  /* A part with a choice says on what ground the icon of the chosen one stands, `--tint-ground`, and how far the choice
+     has come, `--tint-share`. On a light ground the colour keeps its hue and gives up light until it has 3 to 1 there,
+     on a deep one it is mixed with white for it, and one that has it stays as it is. */
+  .ui-icon--tinted {
+    --ground-light: 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    --is-deep: clamp(0, (0.18 - (var(--ground-light))) * 100000, 1);
+    --kept-light: max(
+      var(--is-deep),
+      min(
+        1,
+        max(0, (var(--ground-light) + 0.05) / 3.03 - 0.05) / var(--tint-light)
+      )
+    );
+    --added-white: var(--is-deep) *
+      clamp(
+        0,
+        ((var(--ground-light) + 0.05) * 3.03 - 0.05 - var(--tint-light)) /
+          max(1 - var(--tint-light), 0.0001),
+        1
+      );
+    --icon-tint: color(
+      from var(--tint-ground, var(--color-surface)) srgb-linear
+        calc(
+          var(--tint-red) * var(--kept-light) * (1 - var(--added-white)) +
+            var(--added-white)
+        )
+        calc(
+          var(--tint-green) * var(--kept-light) * (1 - var(--added-white)) +
+            var(--added-white)
+        )
+        calc(
+          var(--tint-blue) * var(--kept-light) * (1 - var(--added-white)) +
+            var(--added-white)
+        )
+    );
+
+    color: color-mix(
+      in srgb,
+      var(--icon-tint) var(--tint-share, 0%),
+      currentColor
+    );
+  }
+
+  @media (forced-colors: active) {
+    .ui-icon--tinted {
+      color: inherit;
+    }
+  }
+
   /* The second tone of a duotone icon, which its package draws as a thin film of the first. */
   .ui-icon > [opacity] {
     fill: var(--color-accent-tint);

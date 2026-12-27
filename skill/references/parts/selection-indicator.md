@@ -8,7 +8,7 @@ Not for: `tabs` and `segmented-control` (built in).
 npx shadcn@latest add fang2hou/mochi/selection-indicator
 ```
 
-Files: `selection-indicator.tsx`, `selection-indicator.css`. Comes with: `ground-arrival`, `plate-motion`, `press`, `segment-layout`, `sliding-ground`, `together`.
+Files: `selection-indicator.tsx`, `selection-indicator.css`. Comes with: `ground-arrival`, `plate-motion`, `press`, `segment-layout`, `segment-movement`, `segment-pointer`, `sliding-ground`, `together`.
 
 ## Components
 

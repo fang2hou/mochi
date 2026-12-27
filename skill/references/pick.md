@@ -6,7 +6,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 
 | Somebody has to…                       | Take                                                              | Not                                 |
 | -------------------------------------- | ----------------------------------------------------------------- | ----------------------------------- |
-| choose one of 2 to 4 words             | `segmented-control`                                               | `select`, `tabs`                    |
+| choose one of 2 to 4 words             | `segmented-control`, with `shorten` where room is short           | `select`, `tabs`                    |
 | choose one of 2 to 5 sentences         | `radio-group` with `FormControlLabel`                             | `segmented-control`                 |
 | choose one of 5 to 20                  | `select`, or `simple-select` from an array                        | `<select>`, `menu`                  |
 | find one of many                       | `combobox`                                                        | `select`                            |
