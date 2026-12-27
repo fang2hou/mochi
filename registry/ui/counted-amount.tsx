@@ -11,12 +11,15 @@ export interface CountedAmountProps {
   readonly currency?: string;
   readonly locale?: string;
   readonly value: number;
+  // As in `formatMoney`: a round sum without its cents.
+  readonly short?: boolean;
   readonly className?: string;
 }
 
 // A sum of money, or a count, that goes to its new value through those between them.
 export function CountedAmount({
   value,
+  short = false,
   currency,
   locale: givenLocale,
   className,
@@ -29,6 +32,7 @@ export function CountedAmount({
     return formatMoney(cents === 0 ? sum : Number(sum.toFixed(2)), {
       currency,
       locale,
+      short,
     });
   };
   useCountUp(figure, value, write);

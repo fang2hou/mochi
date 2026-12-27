@@ -18,6 +18,8 @@ export default {
     giftName: "禮物卡",
     giftNote: "餘額 $500",
     pay: "付款 {amount}",
+    country: "TW",
+    method: "card",
     currency: "TWD",
     total: 1280,
     coupon: 100,

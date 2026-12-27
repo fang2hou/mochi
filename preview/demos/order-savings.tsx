@@ -15,9 +15,14 @@ import {
   PaymentMethod,
   PaymentMethodList,
 } from "../../registry/ui/payment-method";
-import { ApplePayMark } from "../../registry/ui/payment-marks";
+import {
+  ApplePayMark,
+  GooglePayMark,
+  PayPalMark,
+} from "../../registry/ui/payment-marks";
 import {
   AlipayMark,
+  ECnyMark,
   WeChatPayMark,
 } from "../../registry/ui/payment-marks-china";
 import { PayPayMark } from "../../registry/ui/payment-marks-japan";
@@ -63,6 +68,8 @@ export const texts = defineTexts({
     giftName: "ギフトカード",
     giftNote: "残高¥3,000",
     pay: "{amount}を支払う",
+    country: "JP",
+    method: "card",
     currency: "JPY",
     total: 4800,
     coupon: 500,
@@ -87,8 +94,10 @@ export const texts = defineTexts({
     pointsName: "云杉积分",
     pointsNote: "可用 2,300 分",
     giftName: "礼品卡",
-    giftNote: "余额 ¥60",
+    giftNote: "余额 ¥60.00",
     pay: "支付 {amount}",
+    country: "CN",
+    method: "wechat-pay",
     currency: "CNY",
     total: 128,
     coupon: 15,
@@ -114,8 +123,10 @@ export const texts = defineTexts({
     pointsName: "Juniper Points",
     pointsNote: "Balance 1,240",
     giftName: "Gift card",
-    giftNote: "Balance $30",
+    giftNote: "Balance $30.00",
     pay: "Pay {amount}",
+    country: "US",
+    method: "card",
     currency: "USD",
     total: 64,
     coupon: 8,
@@ -130,12 +141,13 @@ export const texts = defineTexts({
 function Checkout() {
   const t = useTexts(texts);
   const locale = useUiLocale();
+  const country: string = t.country;
   const [code, setCode] = useState("WINTER-24");
   const [codeState, setCodeState] = useState<RedeemState>("done");
   const [usesPoints, setUsesPoints] = useState(true);
   const [points, setPoints] = useState(t.points);
   const [usesGift, setUsesGift] = useState(true);
-  const [method, setMethod] = useState("card");
+  const [method, setMethod] = useState(t.method);
   const { state, run } = useFeedback();
   const rule = { balance: t.points, worth: t.pointWorth, step: t.pointStep };
   const coupon = codeState === "done" ? t.coupon : 0;
@@ -200,18 +212,39 @@ function Checkout() {
       </OrderSavings>
       <PaymentMethodList value={method} onValueChange={setMethod} shown={2}>
         <PaymentMethod value="card" kind="card" />
-        <PaymentMethod
-          value="apple-pay"
-          kind="apple-pay"
-          mark={<ApplePayMark />}
-        />
-        <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />} />
-        <PaymentMethod value="alipay" kind="alipay" mark={<AlipayMark />} />
-        <PaymentMethod
-          value="wechat-pay"
-          kind="wechat-pay"
-          mark={<WeChatPayMark />}
-        />
+        {country === "CN" && (
+          <PaymentMethod
+            value="wechat-pay"
+            kind="wechat-pay"
+            mark={<WeChatPayMark />}
+          />
+        )}
+        {country === "CN" && (
+          <PaymentMethod value="alipay" kind="alipay" mark={<AlipayMark />} />
+        )}
+        {country === "CN" && (
+          <PaymentMethod value="e-cny" kind="e-cny" mark={<ECnyMark />} />
+        )}
+        {country === "JP" && (
+          <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />} />
+        )}
+        {country !== "CN" && (
+          <PaymentMethod
+            value="apple-pay"
+            kind="apple-pay"
+            mark={<ApplePayMark />}
+          />
+        )}
+        {country !== "CN" && (
+          <PaymentMethod
+            value="google-pay"
+            kind="google-pay"
+            mark={<GooglePayMark />}
+          />
+        )}
+        {(country === "US" || country === "FR") && (
+          <PaymentMethod value="paypal" kind="paypal" mark={<PayPalMark />} />
+        )}
       </PaymentMethodList>
       <FeedbackButton
         tone="primary"

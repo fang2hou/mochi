@@ -18,6 +18,8 @@ export default {
     giftName: "기프트카드",
     giftNote: "잔액 ₩20,000",
     pay: "{amount} 결제",
+    country: "KR",
+    method: "card",
     currency: "KRW",
     total: 38000,
     coupon: 3000,

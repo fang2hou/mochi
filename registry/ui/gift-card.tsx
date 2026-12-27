@@ -179,6 +179,8 @@ export function GiftCard({
     givenLocale,
   );
   const isUsed = balance < amount;
+  // Both sums are written in one form.
+  const isRound = Number.isInteger(balance) && Number.isInteger(amount);
   return (
     <TillCard {...rest} className={classes("ui-gift-card", className)}>
       <Drawing look={look} />
@@ -207,7 +209,7 @@ export function GiftCard({
             <span className="ui-gift-card__of ui-tabular">
               {words.of.replace(
                 "{amount}",
-                formatMoney(amount, { currency, locale }),
+                formatMoney(amount, { currency, locale, short: isRound }),
               )}
             </span>
           )}
@@ -216,6 +218,7 @@ export function GiftCard({
           <CountedAmount
             className="ui-gift-card__figure"
             value={balance}
+            short={isRound}
             currency={currency}
             locale={locale}
           />
