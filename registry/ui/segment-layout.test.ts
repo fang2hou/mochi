@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import {
   fitNames,
+  isSegment,
   scrollToSegment,
   type SegmentName,
   type SegmentWidths,
@@ -88,4 +89,14 @@ test("a chosen item that can be read stays, and one that is cut comes into view"
   expect(to(420, 100)).toBe(200);
   expect(to(100, 90)).toBe(64);
   expect(to(0, 40)).toBe(0);
+});
+
+test("what passes on the focus beside an open menu is no item of the row", () => {
+  const child = (...selectors: readonly string[]) => ({
+    matches: (asked: string) =>
+      asked.split(", ").some((each) => selectors.includes(each)),
+  });
+  expect(isSegment(child("button"))).toBe(true);
+  expect(isSegment(child("input"))).toBe(false);
+  expect(isSegment(child("span", "[data-base-ui-focus-guard]"))).toBe(false);
 });

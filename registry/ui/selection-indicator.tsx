@@ -13,6 +13,7 @@ import { thumbFeel } from "./plate-motion";
 import { pressScale } from "./press";
 import {
   type FittedSegment,
+  isSegment,
   segmentRow,
   segmentRowClass,
   showSegment,
@@ -209,9 +210,7 @@ function slideThumb(
   const itemsNow = () =>
     [...track.children].filter(
       (child): child is HTMLElement =>
-        child instanceof HTMLElement &&
-        child !== thumb &&
-        !(child instanceof HTMLInputElement),
+        child instanceof HTMLElement && child !== thumb && isSegment(child),
     );
 
   const shortens = isShortening(track);
@@ -326,16 +325,25 @@ function slideThumb(
     frame = requestAnimationFrame(layOut);
   });
   const changes = new MutationObserver((records) => {
-    if (records.some(({ type }) => type === "childList")) {
+    const items = itemsNow();
+    const isSame =
+      items.length === watched.length &&
+      items.every((item, index) => item === watched[index]);
+    if (!isSame) {
       watch();
       layOut();
-    } else if (records.some(({ target }) => target === track)) layOut();
+    } else if (
+      records.some(({ attributeName }) => attributeName === "data-widths")
+    )
+      layOut();
     choose();
     press();
   });
   const fitted = track.classList.contains(segmentRowClass);
+  let watched: readonly HTMLElement[] = [];
   // Both are called before the next paint, so the background never lags a frame behind the label.
   const watch = () => {
+    watched = itemsNow();
     resize.disconnect();
     names.disconnect();
     labels.disconnect();
@@ -345,8 +353,7 @@ function slideThumb(
       childList: true,
       attributeFilter: ["data-widths"],
     });
-    for (const child of track.children) {
-      if (child === thumb || child instanceof HTMLInputElement) continue;
+    for (const child of watched) {
       // A width that the row gave itself is no reason to measure it again.
       if (fitted)
         names.observe(child, {

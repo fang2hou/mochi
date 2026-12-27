@@ -1,5 +1,5 @@
-// The languages of the site, all in this one place. The first ones stand in the switch, the further ones in the menu
-// beside it as soon as their texts are written.
+// The languages of the site, all in this one place. The first ones stand in the switch, the further ones come into the
+// menu beside it as soon as their texts are written.
 export const languages = ["ja", "zh", "en"] as const;
 
 export type Language = (typeof languages)[number];
@@ -22,6 +22,22 @@ export const completeLanguages: readonly SiteLanguage[] = [
   ...languages,
   ...furtherWritten,
 ];
+
+// The languages that share each of the three places of the switch.
+export const rowPlaces: readonly (readonly SiteLanguage[])[] = [
+  ["ja", "ko", "fr"],
+  ["zh", "zh-Hant"],
+  ["en"],
+];
+
+// A language that is chosen drives out the one in its own place and leaves the other places as they are.
+export const rowWith = (
+  row: readonly SiteLanguage[],
+  chosen: SiteLanguage,
+): readonly SiteLanguage[] =>
+  row.map((shown, place) =>
+    rowPlaces[place]?.includes(chosen) ? chosen : shown,
+  );
 
 // Chinese and Japanese put nothing between two sentences.
 export const spacesSentences = (language: SiteLanguage) =>

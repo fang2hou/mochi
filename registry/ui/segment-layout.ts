@@ -4,6 +4,12 @@ import type { Step } from "./together";
 // Lies in the track of `segmented`, holds the thumb and the items, and is what scrolls.
 export const segmentRowClass = "ui-segmented__row";
 
+// Beside a button whose menu is open Base UI puts elements into the row that nobody sees and that only pass on the focus.
+// Neither they nor the fields of a form are items.
+export const isSegment = (child: {
+  readonly matches: (selectors: string) => boolean;
+}): boolean => !child.matches("input, [data-base-ui-focus-guard]");
+
 // Beside the chosen item so much of its neighbour stays in view that the row is seen to go on.
 const peekPx = 36;
 // So far from the edge the letters of an item are clear of the fade.

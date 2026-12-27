@@ -15,6 +15,8 @@ export interface SegmentForms {
   readonly full: SegmentName;
   // Only where it is narrower than the full name.
   readonly short?: SegmentName | undefined;
+  // No choice but the button of a menu, say: there is no name to open.
+  readonly isButton?: boolean;
 }
 
 export interface SegmentAsk {
@@ -197,6 +199,13 @@ export function fitForms(
     "own",
   );
 }
+
+// Under a pointer on such a button the names close and the row becomes as short as it is at rest. Held as wide as it
+// was, it would leave the button all the room of the names.
+export const isHeldAt = (
+  names: readonly SegmentForms[],
+  pointed: number,
+): boolean => names[pointed] !== undefined && !names[pointed].isButton;
 
 export interface HeldRow {
   readonly open: readonly boolean[];

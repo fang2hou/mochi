@@ -3,6 +3,7 @@ import {
   fitForms,
   fittingOpen,
   heldUnder,
+  isHeldAt,
   type SegmentAsk,
   type SegmentForms,
   wishedLength,
@@ -101,4 +102,10 @@ test("under a resting pointer an item only grows, wherever the way is cut short"
     const share = random();
     now = now.map((width, at) => width + ((widths[at] ?? 0) - width) * share);
   }
+});
+
+test("a row is held under a name and not under a button of another kind", () => {
+  const names = [item(90, 40), item(60), { ...item(34), isButton: true }];
+  const held = [-1, 0, 1, 2].map((pointed) => isHeldAt(names, pointed));
+  expect(held).toEqual([false, true, true, false]);
 });
