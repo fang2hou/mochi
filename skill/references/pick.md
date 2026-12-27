@@ -29,6 +29,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | see its properties                     | `metadata` in a line, `chip`, or a column                         | words joined by `·`                 |
 | open one of several records            | `list`                                                            | `table` with a link in each row     |
 | compare records by columns             | `table`                                                           | `list`                              |
+| know where a page lies, and go up      | `breadcrumb`                                                      | a back button alone                 |
 | talk with an agent over many turns     | `chat-thread` with `message` in it                                | `scroll-area` with code to scroll   |
 | start without knowing what to ask      | `suggestion`                                                      | an example as a placeholder         |
 | know a date or a state in the talk     | `marker`                                                          | a `message`, a `badge`              |

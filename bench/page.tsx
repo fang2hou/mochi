@@ -7,6 +7,7 @@ import { inputs } from "./inputs";
 import { overlays } from "./overlays";
 import { display } from "./display";
 import { agents } from "./agents";
+import { records } from "./records";
 import "../registry/ui/tokens.css";
 import "../registry/ui/base.css";
 
@@ -16,6 +17,7 @@ const cases: Cases = {
   ...overlays,
   ...display,
   ...agents,
+  ...records,
 };
 const calmFrames = 3;
 const patienceMs = 1500;

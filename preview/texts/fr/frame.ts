@@ -55,6 +55,7 @@ export default {
     accordion: "Accordéon",
     toolbar: "Barre d’outils",
     sidebar: "Barre latérale",
+    breadcrumb: "Fil d’Ariane",
     table: "Tableau",
     list: "Liste",
     page: "Page",

@@ -55,6 +55,7 @@ export default {
     accordion: "摺疊面板",
     toolbar: "工具列",
     sidebar: "側邊欄",
+    breadcrumb: "麵包屑",
     table: "表格",
     list: "列表",
     page: "頁面",

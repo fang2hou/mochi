@@ -55,6 +55,7 @@ export default {
     accordion: "아코디언",
     toolbar: "도구 모음",
     sidebar: "사이드바",
+    breadcrumb: "브레드크럼",
     table: "테이블",
     list: "리스트",
     page: "페이지 레이아웃",

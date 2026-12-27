@@ -23,6 +23,7 @@
         "fang2hou/mochi/avatar",
         "fang2hou/mochi/avatar-initials",
         "fang2hou/mochi/badge",
+        "fang2hou/mochi/breadcrumb",
         "fang2hou/mochi/button",
         "fang2hou/mochi/button-pair",
         "fang2hou/mochi/button-pair-layout",
@@ -50,6 +51,7 @@
         "fang2hou/mochi/context-use",
         "fang2hou/mochi/copy-button",
         "fang2hou/mochi/crossfade",
+        "fang2hou/mochi/crumb-fold",
         "fang2hou/mochi/date-label",
         "fang2hou/mochi/date-picker",
         "fang2hou/mochi/dialog",
@@ -529,6 +531,38 @@
           "path": "registry/ui/badge.css",
           "type": "registry:ui",
           "target": "@ui/badge.css"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "The path from the top level to the current page. Write every level: what does not fit folds in the middle into a menu by itself, and the current page (BreadcrumbPage) truncates last. Pass a router link through render on BreadcrumbLink.",
+      "categories": ["layout"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/crumb-fold",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/tooltip",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.tsx"
+        },
+        {
+          "path": "registry/ui/breadcrumb.css",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.css"
         }
       ]
     },
@@ -1156,6 +1190,20 @@
           "path": "registry/ui/crossfade.ts",
           "type": "registry:ui",
           "target": "@ui/crossfade.ts"
+        }
+      ]
+    },
+    {
+      "name": "crumb-fold",
+      "type": "registry:ui",
+      "title": "crumb-fold",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/crumb-fold.ts",
+          "type": "registry:ui",
+          "target": "@ui/crumb-fold.ts"
         }
       ]
     },
