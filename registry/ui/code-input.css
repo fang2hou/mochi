@@ -14,10 +14,12 @@
     corner-shape: squircle;
   }
 
-  /* The sign of a password manager lies at the end of the field, as wide as a box: behind the boxes and on none. */
+  /* The sign of a password manager lies up to 46 px before the end of the field: behind the boxes and on none. */
   .ui-code-input[data-source="authenticator"] {
-    max-width: calc(100% - 40px);
-    margin-inline-end: 40px;
+    --code-sign-room: 54px;
+
+    max-width: calc(100% - var(--code-sign-room));
+    margin-inline-end: var(--code-sign-room);
   }
 
   .ui-code-input__cells {
@@ -259,7 +261,7 @@
   }
 
   .ui-code-input[data-source="authenticator"] > .ui-code-input__field {
-    width: calc(100% + 40px);
+    width: calc(100% + var(--code-sign-room));
   }
 
   .ui-code-input__field[data-mask] {
