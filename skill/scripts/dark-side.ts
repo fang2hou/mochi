@@ -1,13 +1,13 @@
 import {
   contrast,
+  distance,
   hexOfOklch,
   luminance,
-  oklabOf,
   oklchOf,
   type Oklch,
   type Rgba,
   rgbaOf,
-} from "./theme-colours";
+} from "./colour-math";
 
 // The dark value of a colour, from its light one and what it is there for. Its hue stays. Its lightness goes as far as
 // it has to and no further, and its chroma gives way where the screen has less.
@@ -30,6 +30,8 @@ const livelyFrom = (hue: number) =>
 // A step between two grounds looks smaller in the dark than its contrast says.
 const deeperStep = 1.3;
 const mostChromaOfGround = 0.055;
+// A line is thin, so it keeps a little more, or the red one and the orange one look the same.
+const mostChromaOfLine = 0.065;
 const dimmed = 0.95;
 const isBright = 0.75;
 // White letters of this contrast glare.
@@ -79,7 +81,13 @@ export function darkOf(hex: string, role: DarkRole, paper: Paper): string {
     const step = own ** deeperStep;
     const isColouredLine = role === "edge" && was.chroma >= colourOfLine;
     return moved(
-      { ...was, chroma: Math.min(was.chroma, mostChromaOfGround) },
+      {
+        ...was,
+        chroma: Math.min(
+          was.chroma,
+          role === "edge" ? mostChromaOfLine : mostChromaOfGround,
+        ),
+      },
       base,
       lighterThanPage(
         isColouredLine ? Math.max(step, leastForColouredLine) : step,
@@ -106,22 +114,19 @@ export function darkOf(hex: string, role: DarkRole, paper: Paper): string {
     );
   }
   const clear = clearOnPage[role] ?? least;
+  const reached = (rgba: Rgba) => seen(rgba) && contrast(rgba, page) >= clear;
+  if (role === "mark" && reached(light)) return hex;
   return moved(
     was,
     Math.max(
       role === "text" ? base : was.lightness,
       role === "mark" ? 0 : livelyFrom(was.hue),
     ),
-    (rgba) => seen(rgba) && contrast(rgba, page) >= clear,
+    reached,
   );
 }
 
-export function distance(one: Rgba, other: Rgba): number {
-  const [first, second] = [oklabOf(one), oklabOf(other)];
-  return Math.hypot(...first.map((each, at) => each - (second[at] ?? 0)));
-}
-
-export const toldApart = 0.04;
+export const toldApart = 0.03;
 
 // Two colours that can be told apart in the light and no longer in the dark.
 export function grownAlike<Name>(

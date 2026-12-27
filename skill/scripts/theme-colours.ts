@@ -2,7 +2,41 @@
 // place it has in tokens.css, its lightness and its share of colour, and takes on the hues of the theme. Then every
 // pair of letters and ground is measured, and what cannot be read moves in lightness until it can.
 
-export type Rgba = readonly [number, number, number, number];
+import {
+  apart,
+  between,
+  clamp,
+  contrast,
+  distance,
+  encoded,
+  hexOf,
+  hexOfOklch,
+  linear,
+  oklabOf,
+  type Oklch,
+  oklchOf,
+  over,
+  type Rgba,
+  rgbaOf,
+  round,
+  turn,
+} from "./colour-math";
+import { darkOf, type DarkRole, isInk } from "./dark-side";
+
+export {
+  apart,
+  contrast,
+  distance,
+  hexOf,
+  hexOfOklch,
+  luminance,
+  type Oklch,
+  oklabOf,
+  oklchOf,
+  over,
+  type Rgba,
+  rgbaOf,
+} from "./colour-math";
 
 export const sides = ["light", "dark"] as const;
 export type Side = (typeof sides)[number];
@@ -24,131 +58,6 @@ export interface Theme {
   readonly gold: Tokens;
   // Shadows and the light after a success.
   readonly effects: ReadonlyMap<string, string>;
-}
-
-const linear = (channel: number) => {
-  const value = channel / 255;
-  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-};
-const encoded = (value: number) =>
-  255 *
-  (value <= 0.0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055);
-
-export function hexOf([red, green, blue, alpha]: Rgba): string {
-  const channels =
-    alpha < 1 ? [red, green, blue, alpha * 255] : [red, green, blue];
-  return `#${channels.map((each) => Math.round(each).toString(16).padStart(2, "0")).join("")}`;
-}
-
-export function rgbaOf(hex: string): Rgba {
-  const short = /^#[\da-f]{3}$/i.test(hex);
-  const pairs = short
-    ? [...hex.slice(1)].map((each) => each + each)
-    : (/^#(?:[\da-f]{6}|[\da-f]{8})$/i.test(hex) &&
-        hex.slice(1).match(/../g)) ||
-      [];
-  if (pairs.length === 0) throw new Error(`${hex} is no color in hex`);
-  const [red = 0, green = 0, blue = 0, alpha = 255] = pairs.map((pair) =>
-    Number.parseInt(pair, 16),
-  );
-  return [red, green, blue, alpha / 255];
-}
-
-export function over(top: Rgba, ground: Rgba): Rgba {
-  const alpha = top[3];
-  const mix = (index: 0 | 1 | 2) =>
-    top[index] * alpha + ground[index] * (1 - alpha);
-  return [mix(0), mix(1), mix(2), 1];
-}
-
-export const luminance = ([red, green, blue]: Rgba) =>
-  0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);
-
-export function contrast(first: Rgba, second: Rgba): number {
-  const [one, other] = [luminance(first), luminance(second)];
-  return (Math.max(one, other) + 0.05) / (Math.min(one, other) + 0.05);
-}
-
-export interface Oklch {
-  readonly lightness: number;
-  readonly chroma: number;
-  readonly hue: number;
-}
-
-export function oklabOf(colour: Rgba): readonly [number, number, number] {
-  const [red, green, blue] = [
-    linear(colour[0]),
-    linear(colour[1]),
-    linear(colour[2]),
-  ];
-  const long = Math.cbrt(
-    0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue,
-  );
-  const middle = Math.cbrt(
-    0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue,
-  );
-  const short = Math.cbrt(
-    0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue,
-  );
-  return [
-    0.2104542553 * long + 0.793617785 * middle - 0.0040720468 * short,
-    1.9779984951 * long - 2.428592205 * middle + 0.4505937099 * short,
-    0.0259040371 * long + 0.7827717662 * middle - 0.808675766 * short,
-  ];
-}
-
-const round = (hue: number) => ((hue % 360) + 360) % 360;
-// The short way from one hue to another.
-const turn = (from: number, to: number) => round(to - from + 180) - 180;
-export const apart = (one: number, other: number) => Math.abs(turn(one, other));
-const between = (from: number, to: number, share: number) =>
-  from + turn(from, to) * share;
-const clamp = (value: number, least: number, most: number) =>
-  Math.min(Math.max(value, least), most);
-
-export function oklchOf(colour: Rgba): Oklch {
-  const [lightness, a, b] = oklabOf(colour);
-  return {
-    lightness,
-    chroma: Math.hypot(a, b),
-    hue: round((Math.atan2(b, a) * 180) / Math.PI),
-  };
-}
-
-function channelsOf({ lightness, chroma, hue }: Oklch) {
-  const angle = (hue * Math.PI) / 180;
-  const a = chroma * Math.cos(angle);
-  const b = chroma * Math.sin(angle);
-  const long = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const middle = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const short = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [
-    4.0767416621 * long - 3.3077115913 * middle + 0.2309699292 * short,
-    -1.2684380046 * long + 2.6097574011 * middle - 0.3413193965 * short,
-    -0.0041960863 * long - 0.7034186147 * middle + 1.707614701 * short,
-  ] as const;
-}
-
-const onScreen = (colour: Oklch) =>
-  channelsOf(colour).every((each) => each >= -0.0005 && each <= 1.0005);
-
-// As much of the wished chroma as a screen has at this lightness and hue.
-function strongest(colour: Oklch): Oklch {
-  if (onScreen(colour)) return colour;
-  let [least, most] = [0, colour.chroma];
-  for (let step = 0; step < 16; step++) {
-    const chroma = (least + most) / 2;
-    if (onScreen({ ...colour, chroma })) least = chroma;
-    else most = chroma;
-  }
-  return { ...colour, chroma: least };
-}
-
-export function hexOfOklch(colour: Oklch, alpha = 1): string {
-  const [red, green, blue] = channelsOf(
-    strongest({ ...colour, lightness: clamp(colour.lightness, 0, 1) }),
-  ).map((each) => encoded(clamp(each, 0, 1)));
-  return hexOf([red ?? 0, green ?? 0, blue ?? 0, alpha]);
 }
 
 const readTokens = (css: string): Tokens =>
@@ -583,6 +492,8 @@ export const difference = (one: Rgba, other: Rgba): number =>
   );
 
 export const leastDifference = 0.1;
+// Both are bright there, so it takes more.
+const leastInTheDark = 0.2;
 
 const dangerDepths = {
   light: [
@@ -610,8 +521,8 @@ function keepDangerApart(
   // Beside an ink the hue is enough, and ink and gold stays as it is.
   if (hueSeen(plan.main.chroma) === 0) return;
   const main = colour(page, "accent-ink", side);
-  if (difference(main, colour(page, "danger-solid", side)) >= leastDifference)
-    return;
+  const least = side === "dark" ? leastInTheDark : leastDifference;
+  if (difference(main, colour(page, "danger-solid", side)) >= least) return;
   const { hue } = plan.roles.danger;
   const [best] = dangerDepths[side]
     .map(([lightness, chroma]) => hexOfOklch({ lightness, chroma, hue }))
@@ -621,6 +532,12 @@ function keepDangerApart(
     );
   if (best === undefined) return;
   const isDeep = oklchOf(rgbaOf(best)).lightness < 0.6;
+  const pressed = page.get("danger-pressed");
+  if (pressed !== undefined)
+    page.set("danger-pressed", {
+      ...pressed,
+      [side]: "var(--color-text-strong)",
+    });
   page.set("danger-solid", { ...solid, [side]: best });
   page.set("on-danger-solid", {
     ...ink,
@@ -662,15 +579,6 @@ const seriesDepths = {
 } as const;
 const seriesChroma = 0.105;
 const amber = 72;
-
-function distance(one: Rgba, other: Rgba): number {
-  const [first, second] = [oklabOf(one), oklabOf(other)];
-  return Math.hypot(
-    first[0] - second[0],
-    first[1] - second[1],
-    first[2] - second[2],
-  );
-}
 
 // The colours of a chart: first the main one, then that of the highlight, then each time the one that every eye tells
 // best from those before it. Red is left to danger, and none is so loud that it says more than the others.
@@ -751,6 +659,80 @@ function dyeSeries(
       ...hand.page?.[name],
     });
   }
+}
+
+// What takes its dark value from its light one, by the method of `dark-side.ts`; the grounds come from the template.
+const darkRoles: Readonly<Record<string, DarkRole>> = {
+  "danger-line": "edge",
+  "warning-line": "edge",
+  "ai-line": "edge",
+  "danger-solid": "control",
+  "danger-sign": "sign",
+  "warning-sign": "sign",
+  "success-sign": "sign",
+  "ai-strong": "sign",
+  "accent-ink": "text",
+  danger: "text",
+  warning: "text",
+  success: "text",
+  ai: "text",
+};
+// The plates of a strong notice, on which the ring of the focus has to be seen.
+const onPlates = across(["accent-ink"], ["warning-deep", "danger-deep"]);
+const pressedAbove = 0.055;
+const roomForOrange = 0.06;
+
+function workOutDark(
+  page: Map<string, Readonly<Record<Side, string>>>,
+  plan: Plan,
+  hand: Hand,
+): void {
+  const at = (name: string, side: Side) =>
+    over(colour(page, name, side), colour(page, "surface", side));
+  const set = (name: string, dark: string) => {
+    const own = page.get(name);
+    if (own !== undefined && hand.page?.[name]?.dark === undefined)
+      page.set(name, { ...own, dark });
+  };
+  for (const [name, role] of Object.entries(darkRoles)) {
+    // An ink becomes cream, which the template has.
+    if (name === "accent-ink" && isInk(plan.main)) continue;
+    const under =
+      role === "text"
+        ? letters
+        : role === "sign"
+          ? edges
+          : across([name], role === "control" ? ["popover"] : []);
+    const grounds = under
+      .filter(([ink]) => ink === name)
+      .map(([, on, below = "surface"]) =>
+        over(colour(page, on, "dark"), at(below, "dark")),
+      );
+    set(
+      name,
+      darkOf(hexOf(at(name, "light")), role, {
+        light: at("surface", "light"),
+        dark: [at("surface", "dark"), ...grounds],
+      }),
+    );
+  }
+  if (isInk(plan.main)) return;
+  // Without the difference of red and green a bright green is an orange, so it makes room, and orange can step aside.
+  const own = oklchOf(colour(page, "accent-ink", "dark"));
+  if (own.hue >= 110 && own.hue < 175)
+    set(
+      "accent-ink",
+      hexOfOklch({ ...own, lightness: own.lightness - roomForOrange }),
+    );
+  readable(page, "accent-ink", "dark", [
+    [letters, leastForLetters],
+    [onPlates, leastForEdges],
+  ]);
+  const main = oklchOf(colour(page, "accent-ink", "dark"));
+  set(
+    "accent-pressed",
+    hexOfOklch({ ...main, lightness: main.lightness + pressedAbove }),
+  );
 }
 
 const besideMain = 0.06;
@@ -904,6 +886,7 @@ export function themeOf(
     ]),
   );
   quietBesideRed(page, plan, hand);
+  workOutDark(page, plan, hand);
   for (const side of sides)
     for (const name of inOrder)
       readable(page, name, side, [

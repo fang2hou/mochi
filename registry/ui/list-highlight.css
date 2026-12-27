@@ -46,7 +46,7 @@
   .ui-list-highlight--hover {
     --highlight-dyed: color-mix(
       in srgb,
-      var(--highlight-hover, var(--color-control-hover))
+      var(--highlight-hover, var(--color-list-hover))
         calc(var(--highlight-own) * 100%),
       var(--highlight-current, var(--color-accent-tint))
     );

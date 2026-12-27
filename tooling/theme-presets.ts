@@ -50,5 +50,12 @@ export const presets: Readonly<Record<PresetName, Preset>> = {
     title: "Black sesame",
     about: "Black and white with a breath of warmth.",
     decisions: { main: "#262524", highlight: "#cbc8c3", warmth: 0.3 },
+    // Without a hue the chosen row has to be deeper, and the one under the pointer lighter, to be told apart.
+    hand: {
+      page: {
+        "accent-tint": { light: "#d6d4d0" },
+        "list-hover": { light: "var(--color-row-hover)" },
+      },
+    },
   },
 };
