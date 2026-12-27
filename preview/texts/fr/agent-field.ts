@@ -19,7 +19,8 @@ export default {
     amount: "Montant",
     amountValue: "42,80 €",
     amountOther: "42,30 €",
-    amountAsks: "Un pli masque un chiffre. La somme des lignes donne 42,80 €.",
+    amountAsks:
+      "La ligne du total et le paiement par carte sur le ticket ne concordent pas. La somme des lignes donne 42,80 €, comme le paiement par carte.",
     amountNote: "Correspond au détail",
     street: "Rue",
     streetValue: "42 rue de Gerland",

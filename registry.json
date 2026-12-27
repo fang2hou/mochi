@@ -12,6 +12,22 @@
         "fang2hou/mochi/accordion",
         "fang2hou/mochi/action-bar",
         "fang2hou/mochi/activity-row",
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-agreement",
+        "fang2hou/mochi/address-building",
+        "fang2hou/mochi/address-china",
+        "fang2hou/mochi/address-field",
+        "fang2hou/mochi/address-files",
+        "fang2hou/mochi/address-filled",
+        "fang2hou/mochi/address-japan",
+        "fang2hou/mochi/address-list",
+        "fang2hou/mochi/address-movement",
+        "fang2hou/mochi/address-panel",
+        "fang2hou/mochi/address-path",
+        "fang2hou/mochi/address-places",
+        "fang2hou/mochi/address-postal-code",
+        "fang2hou/mochi/address-root",
+        "fang2hou/mochi/address-texts",
         "fang2hou/mochi/agent-field",
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/agent-steps",
@@ -28,6 +44,7 @@
         "fang2hou/mochi/avatar",
         "fang2hou/mochi/avatar-initials",
         "fang2hou/mochi/badge",
+        "fang2hou/mochi/beside",
         "fang2hou/mochi/booking-card",
         "fang2hou/mochi/breadcrumb",
         "fang2hou/mochi/button",
@@ -37,6 +54,11 @@
         "fang2hou/mochi/calendar-days",
         "fang2hou/mochi/card",
         "fang2hou/mochi/caret",
+        "fang2hou/mochi/carousel",
+        "fang2hou/mochi/carousel-stops",
+        "fang2hou/mochi/chart",
+        "fang2hou/mochi/chart-shape",
+        "fang2hou/mochi/chat-flow",
         "fang2hou/mochi/chat-follow",
         "fang2hou/mochi/chat-latest",
         "fang2hou/mochi/chat-scroll",
@@ -109,12 +131,14 @@
         "fang2hou/mochi/marked-text",
         "fang2hou/mochi/marker",
         "fang2hou/mochi/menu",
+        "fang2hou/mochi/menubar",
         "fang2hou/mochi/message",
         "fang2hou/mochi/message-editor",
         "fang2hou/mochi/message-queue",
         "fang2hou/mochi/metadata",
         "fang2hou/mochi/meter",
         "fang2hou/mochi/model-picker",
+        "fang2hou/mochi/navigation-menu",
         "fang2hou/mochi/notice",
         "fang2hou/mochi/number-field",
         "fang2hou/mochi/option-list",
@@ -131,11 +155,15 @@
         "fang2hou/mochi/pointer-drag",
         "fang2hou/mochi/popover",
         "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/postal-code",
+        "fang2hou/mochi/postal-code-field",
+        "fang2hou/mochi/postal-icon",
         "fang2hou/mochi/presence",
         "fang2hou/mochi/press",
         "fang2hou/mochi/preview-card",
         "fang2hou/mochi/progress",
         "fang2hou/mochi/proposed-change",
+        "fang2hou/mochi/prose",
         "fang2hou/mochi/questionnaire",
         "fang2hou/mochi/questionnaire-state",
         "fang2hou/mochi/radio-group",
@@ -182,6 +210,7 @@
         "fang2hou/mochi/spinner-film",
         "fang2hou/mochi/stable-width-text",
         "fang2hou/mochi/stat-tile",
+        "fang2hou/mochi/steady-text",
         "fang2hou/mochi/sub-agent",
         "fang2hou/mochi/success-glow",
         "fang2hou/mochi/suggestion",
@@ -214,11 +243,13 @@
         "fang2hou/mochi/trip-gaps",
         "fang2hou/mochi/trip-timeline",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-address",
         "fang2hou/mochi/use-audio-level",
         "fang2hou/mochi/use-auto-height",
         "fang2hou/mochi/use-follow-end",
         "fang2hou/mochi/use-now",
         "fang2hou/mochi/use-scale-correction",
+        "fang2hou/mochi/use-steady-text",
         "fang2hou/mochi/use-takeover",
         "fang2hou/mochi/version-list",
         "fang2hou/mochi/voice-avatar",
@@ -308,6 +339,372 @@
           "path": "registry/ui/activity-row.css",
           "type": "registry:ui",
           "target": "@ui/activity-row.css"
+        }
+      ]
+    },
+    {
+      "name": "address",
+      "type": "registry:ui",
+      "title": "address",
+      "description": "Types for an address, AddressSource, and AddressCountry, plus addressLines and formatAddress for writing an address as on an envelope or on one line.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/locale", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/address.ts",
+          "type": "registry:ui",
+          "target": "@ui/address.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-agreement",
+      "type": "registry:ui",
+      "title": "address-agreement",
+      "description": "Decides whether the postal code and the places of address-field belong together, and which one follows the other.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-agreement.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-agreement.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-building",
+      "type": "registry:ui",
+      "title": "address-building",
+      "description": "Renders the optional building and room field inside Address.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address-filled",
+        "fang2hou/mochi/address-root",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-building.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-building.tsx"
+        }
+      ]
+    },
+    {
+      "name": "address-china",
+      "type": "registry:ui",
+      "title": "address-china",
+      "description": "Country definition for mainland China in address-field, supporting pinyin and pinyin-initial search without bundled place names.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-china.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-china.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-field",
+      "type": "registry:ui",
+      "title": "Address field",
+      "description": "A postal address as on an envelope: postal code, places and number on one line, and building, with data from source for japan or china.",
+      "categories": ["inputs"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address-building",
+        "fang2hou/mochi/address-places",
+        "fang2hou/mochi/address-postal-code",
+        "fang2hou/mochi/address-root",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "address-files",
+      "type": "registry:ui",
+      "title": "address-files",
+      "description": "Builds an address source for country from per-prefecture data files loaded on demand through load.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-files.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-files.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-filled",
+      "type": "registry:ui",
+      "title": "address-filled",
+      "description": "Captures browser autofill values for address levels that do not have a dedicated text input of their own.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/address-filled.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-filled.tsx"
+        },
+        {
+          "path": "registry/ui/address-filled.css",
+          "type": "registry:ui",
+          "target": "@ui/address-filled.css"
+        }
+      ]
+    },
+    {
+      "name": "address-japan",
+      "type": "registry:ui",
+      "title": "address-japan",
+      "description": "Country definition for Japan in address-field, supporting seven-digit postal codes and kana or romaji search without bundled place names.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-japan.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-japan.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-list",
+      "type": "registry:ui",
+      "title": "address-list",
+      "description": "Builds an AddressSource via addressList(country, load) from app-loaded places, providing search and postal code lookup.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-list.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-list.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-movement",
+      "type": "registry:ui",
+      "title": "address-movement",
+      "description": "Moves a chosen place name from the panel up into the path row of address-places.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-movement.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-movement.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-panel",
+      "type": "registry:ui",
+      "title": "address-panel",
+      "description": "Renders the panel below address-places with the pressable place names of the active level.",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/option-list",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/skeleton",
+        "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-panel.tsx"
+        },
+        {
+          "path": "registry/ui/address-panel.css",
+          "type": "registry:ui",
+          "target": "@ui/address-panel.css"
+        }
+      ]
+    },
+    {
+      "name": "address-path",
+      "type": "registry:ui",
+      "title": "address-path",
+      "description": "Renders the chosen place pieces inside address-places as pressable items in a row.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-movement",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-address"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-path.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-path.tsx"
+        },
+        {
+          "path": "registry/ui/address-path.css",
+          "type": "registry:ui",
+          "target": "@ui/address-path.css"
+        }
+      ]
+    },
+    {
+      "name": "address-places",
+      "type": "registry:ui",
+      "title": "address-places",
+      "description": "Renders the inline row of chosen places and street number inside Address, or places alone when number={false}.",
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-filled",
+        "fang2hou/mochi/address-panel",
+        "fang2hou/mochi/address-path",
+        "fang2hou/mochi/address-root",
+        "fang2hou/mochi/address-texts",
+        "fang2hou/mochi/anchored-popover",
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/beside",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/field-box",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/shimmer-text",
+        "fang2hou/mochi/spinner",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-places.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-places.tsx"
+        },
+        {
+          "path": "registry/ui/address-places.css",
+          "type": "registry:ui",
+          "target": "@ui/address-places.css"
+        }
+      ]
+    },
+    {
+      "name": "address-postal-code",
+      "type": "registry:ui",
+      "title": "address-postal-code",
+      "description": "Renders the postal code inside Address, with what is said about it and the choice between several codes.",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-filled",
+        "fang2hou/mochi/address-root",
+        "fang2hou/mochi/address-texts",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/postal-code-field",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-address"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-postal-code.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-postal-code.tsx"
+        },
+        {
+          "path": "registry/ui/address-postal-code.css",
+          "type": "registry:ui",
+          "target": "@ui/address-postal-code.css"
+        }
+      ]
+    },
+    {
+      "name": "address-root",
+      "type": "registry:ui",
+      "title": "address-root",
+      "description": "Provides the state and actions of Address to its compound parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-filled",
+        "fang2hou/mochi/address-texts",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-address"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-root.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-root.tsx"
+        },
+        {
+          "path": "registry/ui/address-root.css",
+          "type": "registry:ui",
+          "target": "@ui/address-root.css"
+        }
+      ]
+    },
+    {
+      "name": "address-texts",
+      "type": "registry:ui",
+      "title": "address-texts",
+      "description": "The words the parts of address-field share, in every language.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/locale", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/address-texts.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-texts.ts"
         }
       ]
     },
@@ -714,6 +1111,21 @@
       ]
     },
     {
+      "name": "beside",
+      "type": "registry:ui",
+      "title": "beside",
+      "description": "Finds the next item for arrow-key navigation across items that wrap over multiple rows.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/beside.ts",
+          "type": "registry:ui",
+          "target": "@ui/beside.ts"
+        }
+      ]
+    },
+    {
       "name": "booking-card",
       "type": "registry:ui",
       "title": "Booking card",
@@ -934,6 +1346,115 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of equal items one swipes through, on native scrolling with snap points. itemWidth sets the least width, so as many fit as there is room for, and peek how much of the next one shows. Add CarouselControls, or CarouselPrevious, CarouselNext, CarouselDots, and CarouselCount separately; they hide when everything fits. It never plays by itself.",
+      "categories": ["layout"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/carousel-stops",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/scroll-fade",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        },
+        {
+          "path": "registry/ui/carousel.css",
+          "type": "registry:ui",
+          "target": "@ui/carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel-stops",
+      "type": "registry:ui",
+      "title": "carousel-stops",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/carousel-stops.ts",
+          "type": "registry:ui",
+          "target": "@ui/carousel-stops.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Bars, lines, areas, a share of a whole (PieChart), and a small Sparkline for a tile or a table row. config names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; loading and empty keep the height.",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/chart-shape",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        },
+        {
+          "path": "registry/ui/chart.css",
+          "type": "registry:ui",
+          "target": "@ui/chart.css"
+        }
+      ]
+    },
+    {
+      "name": "chart-shape",
+      "type": "registry:ui",
+      "title": "chart-shape",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/chart-shape.ts",
+          "type": "registry:ui",
+          "target": "@ui/chart-shape.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-flow",
+      "type": "registry:ui",
+      "title": "chat-flow",
+      "description": "Works out how the view of chat-thread moves: one even speed that follows how fast text comes.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/chat-flow.ts",
+          "type": "registry:ui",
+          "target": "@ui/chat-flow.ts"
+        }
+      ]
+    },
+    {
       "name": "chat-follow",
       "type": "registry:ui",
       "title": "chat-follow",
@@ -969,6 +1490,7 @@
       "description": "Manages chat-thread scroll: auto-follow, release, and anchor.",
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/chat-flow",
         "fang2hou/mochi/chat-follow",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/theme"
@@ -1719,6 +2241,7 @@
         "fang2hou/mochi/document-camera",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text"
@@ -2640,6 +3163,32 @@
       ]
     },
     {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "All commands of a desktop-like app, such as an editor, in a row of menus. While one is open, the pointer and the arrow keys open its neighbor. The rows are those of menu under names like MenubarItem.",
+      "categories": ["overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        },
+        {
+          "path": "registry/ui/menubar.css",
+          "type": "registry:ui",
+          "target": "@ui/menubar.css"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
@@ -2653,6 +3202,7 @@
         "fang2hou/mochi/feedback",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/prose",
         "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/thumb-icons",
@@ -2803,6 +3353,40 @@
           "path": "registry/ui/model-picker.css",
           "type": "registry:ui",
           "target": "@ui/model-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation menu",
+      "description": "The head of a website: links and names that open panels of links. All panels are one surface that glides to its next place and size. Where the names do not fit, the same items fold into a drawer by themselves. columns on the content, icon and description on a link, active for the current page; pass a router link through render.",
+      "categories": ["layout"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/floating-placement",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        },
+        {
+          "path": "registry/ui/navigation-menu.css",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.css"
         }
       ]
     },
@@ -3172,6 +3756,72 @@
       ]
     },
     {
+      "name": "postal-code",
+      "type": "registry:ui",
+      "title": "postal-code",
+      "description": "The digits, the hyphen, and the caret of postal-code-field after a keystroke.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/postal-code.ts",
+          "type": "registry:ui",
+          "target": "@ui/postal-code.ts"
+        }
+      ]
+    },
+    {
+      "name": "postal-code-field",
+      "type": "registry:ui",
+      "title": "postal-code-field",
+      "description": "Standalone postal code input with 〒, numeric keyboard, automatic hyphen, full-width digit normalization, and paste support, without looking anything up.",
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-japan",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/field-box",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/postal-code",
+        "fang2hou/mochi/postal-icon",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/postal-code-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/postal-code-field.tsx"
+        },
+        {
+          "path": "registry/ui/postal-code-field.css",
+          "type": "registry:ui",
+          "target": "@ui/postal-code-field.css"
+        }
+      ]
+    },
+    {
+      "name": "postal-icon",
+      "type": "registry:ui",
+      "title": "postal-icon",
+      "description": "Renders the 〒 postal mark with a stroke matching the icon set, for use with Icon.",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/postal-icon.ts",
+          "type": "registry:ui",
+          "target": "@ui/postal-icon.ts"
+        }
+      ]
+    },
+    {
       "name": "presence",
       "type": "registry:ui",
       "title": "Presence",
@@ -3289,6 +3939,33 @@
           "path": "registry/ui/proposed-change.css",
           "type": "registry:ui",
           "target": "@ui/proposed-change.css"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. size=\"compact\" is the size of chat messages, which use the same rules. Give ProseTable to the renderer for table, so that wide tables scroll.",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/prose.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prose.tsx"
+        },
+        {
+          "path": "registry/ui/prose.css",
+          "type": "registry:ui",
+          "target": "@ui/prose.css"
         }
       ]
     },
@@ -4351,6 +5028,21 @@
       ]
     },
     {
+      "name": "steady-text",
+      "type": "registry:ui",
+      "title": "steady-text",
+      "description": "Works out how much of a text that comes in lumps is to be shown, for use-steady-text.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/steady-text.ts",
+          "type": "registry:ui",
+          "target": "@ui/steady-text.ts"
+        }
+      ]
+    },
+    {
       "name": "sub-agent",
       "type": "registry:ui",
       "title": "Subagent",
@@ -5143,6 +5835,25 @@
       ]
     },
     {
+      "name": "use-address",
+      "type": "registry:ui",
+      "title": "use-address",
+      "description": "Manages address state across levels, postal lookup and place search, stale or failed requests, and mismatches between postal code and places.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-agreement",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-address.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-address.ts"
+        }
+      ]
+    },
+    {
       "name": "use-audio-level",
       "type": "registry:ui",
       "title": "use-audio-level",
@@ -5218,6 +5929,25 @@
           "path": "registry/ui/use-scale-correction.ts",
           "type": "registry:ui",
           "target": "@ui/use-scale-correction.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-steady-text",
+      "type": "registry:ui",
+      "title": "use-steady-text",
+      "description": "Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/steady-text",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-steady-text.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-steady-text.ts"
         }
       ]
     },

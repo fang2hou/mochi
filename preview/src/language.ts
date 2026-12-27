@@ -14,8 +14,8 @@ import { hasTexts, textsFor, keepOnly } from "./further-texts";
 import {
   isWrittenLanguage,
   languageOfBrowser,
-  languages,
   languagesInMenu,
+  rowFrom,
   rowWith,
   type SiteLanguage,
 } from "./languages";
@@ -28,10 +28,7 @@ const storageKey = "preview-language";
 const rowKey = "preview-language-row";
 const addressKey = "lang";
 
-export const offered: readonly SiteLanguage[] = [
-  ...languages,
-  ...languagesInMenu(location.search),
-];
+export const offered = languagesInMenu(location.search);
 
 const isOffered = (value: string | null): value is SiteLanguage =>
   offered.some((language) => language === value);
@@ -58,10 +55,7 @@ function startingLanguage(): SiteLanguage {
 
 const starting = startingLanguage();
 
-const startingRow = [
-  ...(remembered(rowKey) ?? "").split(" ").filter(isOffered),
-  starting,
-].reduce<readonly SiteLanguage[]>(rowWith, languages);
+const startingRow = rowWith(rowFrom(remembered(rowKey)), starting);
 
 // Nothing to wait for in a language whose texts come with the code.
 export const startingTexts = isWrittenLanguage(starting)

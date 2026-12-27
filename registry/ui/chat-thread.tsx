@@ -62,6 +62,10 @@ export interface ChatThreadProps extends Omit<
 }
 
 // The scrolling conversation. What is new in it is read out by the messages themselves, so the thread stays silent.
+// A part that writes into something that has its height already says where, by `data-writing` on what is being written or
+// still to be: the view follows the first such place in the last message instead of the end.
+// A part that may be higher than the view and asks for something says where, by `data-asking`: the view comes to rest with
+// that place in sight, below its `scroll-margin-top`, and stays there whatever the person does in it.
 export function ChatThread({
   children,
   footer,
@@ -148,6 +152,9 @@ export function ChatThread({
       onPlace: setPlace,
     });
   }, [away]);
+  useEffect(() => {
+    if (streaming) scroll.current?.begin();
+  }, [streaming]);
   useImperativeHandle(
     actionsRef,
     () => ({

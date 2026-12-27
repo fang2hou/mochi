@@ -1,0 +1,38 @@
+# carousel
+
+A row of equal items one swipes through, on native scrolling with snap points. `itemWidth` sets the least width, so as many fit as there is room for, and `peek` how much of the next one shows. Add `CarouselControls`, or `CarouselPrevious`, `CarouselNext`, `CarouselDots`, and `CarouselCount` separately; they hide when everything fits. It never plays by itself.
+
+Not for: content everyone has to see (stack it, or use `card`s in a grid), or sibling views (`tabs`).
+
+```sh
+bunx --bun shadcn@latest add fang2hou/mochi/carousel
+```
+
+Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `carousel-stops`, `glide`, `icon`, `part`, `press`, `scroll-fade`, `text-morph`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.
+
+## Components
+
+- `Carousel`: `label?: string`, `index?: number`, `defaultIndex?: number`, `onIndexChange?: (index: number) => void`, `itemWidth?: number`, `gap?: number`, `peek?: number`; plus the props of `<section>`
+  - `label`: What it holds, for a screen reader.
+  - `index`: The first item in view, from 0 on.
+  - `itemWidth`: The least width of an item: as many stand side by side as there is room for. Without it one fills the room.
+  - `peek`: How much of the next item shows, so one sees that there is more.
+- `CarouselContent`: plus the props of `<div>`
+- `CarouselItem`: plus the props of `<div>`
+- `CarouselPrevious`: `size?: ButtonSize`, `tone?: IconButtonTone`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`; plus the props of Base UI `Button`
+- `CarouselNext`: `size?: ButtonSize`, `tone?: IconButtonTone`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`; plus the props of Base UI `Button`
+- `CarouselDots`: plus the props of `<div>`
+- `CarouselCount`: plus the props of `<span>`
+- `CarouselControls`: plus the props of `<div>`
+
+## Sample
+
+```tsx
+<Carousel label="Meeting rooms" itemWidth={240}>
+  <CarouselContent>
+    <CarouselItem>…</CarouselItem>
+    <CarouselItem>…</CarouselItem>
+  </CarouselContent>
+  <CarouselControls />
+</Carousel>
+```

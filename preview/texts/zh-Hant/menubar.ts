@@ -1,0 +1,31 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "基本用法",
+    basicNote: "當一個選單開啟時，移動指標或按左右方向鍵會立即切換到相鄰選單。",
+    choices: "核取與單選項目",
+    disabled: "停用",
+    commands: "文件指令",
+    file: "檔案",
+    edit: "編輯",
+    view: "檢視",
+    zoom: "縮放",
+    help: "說明",
+    newDocument: "新增文件",
+    open: "開啟…",
+    export: "匯出",
+    plainText: "純文字",
+    print: "列印…",
+    undo: "復原",
+    redo: "重做",
+    cut: "剪下",
+    copy: "複製",
+    paste: "貼上",
+    shortcuts: "鍵盤快速鍵",
+    contact: "聯絡支援",
+    ruler: "尺規",
+    outline: "大綱",
+    pageSize: "頁面大小",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/menubar")>;

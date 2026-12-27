@@ -49,18 +49,21 @@ LATIN = {
     "tracking": -0.004,
 }
 
+SIMPLIFIED = {
+    "first": 1,
+    "tag": "zh-Hans",
+    "font": "IBMPlexSansSC-Medium.otf",
+    "size": 0.97,
+    "middle": 0.38,
+    "tracking": 0.03,
+    "heavier": ("IBMPlexSansSC-SemiBold.otf", 0.5),
+}
+
 NAMES = {
     "ja": Name("日本語", 1, "ja", "MPLUS1p-Medium.ttf", size=1, middle=0.355, tracking=0.02),
-    "zh": Name(
-        "中文",
-        1,
-        "zh-Hans",
-        "IBMPlexSansSC-Medium.otf",
-        size=0.97,
-        middle=0.38,
-        tracking=0.03,
-        heavier=("IBMPlexSansSC-SemiBold.otf", 0.5),
-    ),
+    "zh": Name("中文", **SIMPLIFIED),
+    # In the menu, beside 繁體中文.
+    "zh-Hans": Name("简体中文", **SIMPLIFIED),
     "en": Name("English", 2, "en", **LATIN),
     "ko": Name(
         "한국어",

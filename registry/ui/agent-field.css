@@ -5,7 +5,7 @@
     --agent-field-label: 96px;
 
     scroll-margin-block: var(--space-8);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--radius-button);
     corner-shape: squircle;
     font-size: var(--text-sm);
     line-height: 20px;
@@ -20,17 +20,21 @@
     --touch-block: 0px;
     --touch-inline: 0px;
 
-    display: grid;
-    grid-template-columns: var(--agent-field-label) minmax(0, 1fr) auto;
-    align-items: baseline;
+    --holder-height: 36px;
+    --holder-radius: var(--radius-button);
+    --holder-inset: 6px;
+
+    display: flex;
+    align-items: center;
     gap: var(--space-4);
     width: 100%;
-    min-height: 36px;
+    min-height: var(--holder-height);
     margin: 0;
-    padding: var(--space-4) var(--space-6);
+    padding: var(--holder-inset);
+    padding-inline-start: var(--space-6);
     border: 0;
-    border-radius: inherit;
-    corner-shape: inherit;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
     background: none;
     color: var(--color-text);
     font: inherit;
@@ -56,7 +60,22 @@
     outline-offset: -2px;
   }
 
+  .ui-agent-field__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Label and value share a baseline here, for beside the badge, which is higher, they would hang from its top. */
+  .ui-agent-field__pair {
+    display: grid;
+    grid-template-columns: var(--agent-field-label) minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-4);
+    font-size: var(--text-md);
+  }
+
   .ui-agent-field__name {
+    font-size: var(--text-sm);
     color: var(--color-text-3);
   }
 
@@ -81,10 +100,18 @@
 
   .ui-agent-field__state {
     display: grid;
-    align-self: center;
+    flex: none;
     justify-items: end;
-    min-width: 16px;
+    min-width: calc(16px + var(--space-3));
     color: var(--color-text-3);
+  }
+
+  .ui-agent-field__state > .ui-badge {
+    border-radius: var(--inner-radius);
+  }
+
+  .ui-agent-field__state > :is(.ui-icon, .ui-drawn-check) {
+    margin-inline-end: var(--space-3);
   }
 
   .ui-agent-field__state > .ui-drawn-check {

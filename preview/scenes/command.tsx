@@ -35,7 +35,7 @@ export default function CommandScene() {
   const at = [0, 0, 1, 2][beat];
   return (
     <Scene name="command" beat={beat} ground="desk">
-      <div className="ui-command">
+      <div className="ui-command ui-lined">
         <div className="ui-command__head">
           <span className="ui-command__lead">
             <Icon icon={Search} size={20} />

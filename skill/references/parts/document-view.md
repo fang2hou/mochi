@@ -8,17 +8,18 @@ Not for: a file viewer for PDFs, or sources of an answer (`citation`).
 bunx --bun shadcn@latest add fang2hou/mochi/document-view
 ```
 
-Files: `document-view.tsx`, `document-view.css`. Comes with: `button`, `document-camera`, `icon`, `part`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `document-view.tsx`, `document-view.css`. Comes with: `button`, `document-camera`, `icon`, `part`, `scroll-fade`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `DocumentView`: `label: string`, `children: ReactNode`, `place?: string`, `onPlacePoint?: (place: string | undefined) => void`, `zoom?: DocumentZoom`, `defaultZoom?: DocumentZoom`, `onZoomChange?: (zoom: DocumentZoom) => void`, `magnification?: number`, `hideZoom?: boolean`, `closeLabel?: string`, `wholeLabel?: string`; plus the props of `<figure>`
+- `DocumentView`: `label: string`, `children: ReactNode`, `place?: string`, `onPlacePoint?: (place: string | undefined) => void`, `zoom?: DocumentZoom`, `defaultZoom?: DocumentZoom`, `onZoomChange?: (zoom: DocumentZoom) => void`, `magnification?: number`, `keepsLine?: boolean`, `hideZoom?: boolean`, `closeLabel?: string`, `wholeLabel?: string`; plus the props of `<figure>`
   - `label`: Which document it is, for a screen reader.
   - `children`: A `DocumentPage`, a picture or anything else, with a `DocumentPlace` for everything that can light up.
-  - `place`: The id of the place that is lit.
+  - `place`: The id of the place that is lit. Where one value stands twice on the page, both are lit and both stay in view.
   - `onPlacePoint`: The pointer rests on a place, or has left it.
   - `zoom`: Up close it goes to the lit place; without one the page is whole.
   - `magnification`: How many times its size the page has up close.
+  - `keepsLine`: Up close the words before the place stay in view with it, and the page comes only as close as they allow: for a form, where the name of a value stands before it.
   - `hideZoom`: Leaves out the button that changes between the two.
 - `DocumentPage`: `shape?: "sheet" | "slip"`; plus the props of `<div>`
   - `shape`: A sheet, or the narrow strip that comes out of a till.

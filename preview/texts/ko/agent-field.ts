@@ -19,7 +19,7 @@ export default {
     amountValue: "38,000원",
     amountOther: "33,000원",
     amountAsks:
-      "접힌 자국 때문에 숫자 하나가 흐릿합니다. 항목 합계는 38,000원입니다.",
+      "영수증의 합계란과 카드 결제 금액이 일치하지 않습니다. 항목 합계는 카드 결제 금액과 같은 38,000원입니다.",
     amountNote: "항목 합계와 일치",
     street: "도로명 주소",
     streetValue: "산업로 215",

@@ -94,8 +94,16 @@ export default {
           {
             id: "phone",
             label: "公司總機",
-            value: "04-2355-0142",
+            value: "04-2355-0148",
             document: "contract",
+            ask: {
+              flag: "內容不一致",
+              why: "合約表格與頁尾的最後一碼不一致，哪一個才是正確的？",
+              readings: [
+                { value: "04-2355-0148", note: "合約表格" },
+                { value: "04-2355-0143", note: "合約頁尾" },
+              ],
+            },
           },
           {
             id: "mail",
@@ -130,10 +138,6 @@ export default {
             label: "專線電話",
             value: "04-2355-0178",
             document: "contract",
-            ask: {
-              why: "掃描檔最後一碼不易辨識。",
-              readings: [{ value: "04-2355-0178" }, { value: "04-2355-0173" }],
-            },
           },
           {
             id: "contactMail",
@@ -273,12 +277,13 @@ export default {
           ["register", "核准文號"],
           ["founded", "核准設立日期"],
           ["state", "登記縣市"],
-          ["tax", "統一編號"],
           ["street", "公司所在地"],
           ["city", "縣市鄉鎮"],
           ["zip", "郵遞區號"],
           ["country", "國家或地區"],
+          ["tax", "統一編號"],
         ],
+        again: ["tax", "42613590"],
         foot: "核發日期：2026年11月30日",
       },
       {
@@ -311,7 +316,6 @@ export default {
           ["direct", "專線"],
           ["contactMail", "聯絡信箱"],
           ["orders", "訂單信箱"],
-          ["phone", "代表號"],
           ["mail", "公司信箱"],
           ["website", "網站"],
           ["currency", "結算幣別"],
@@ -320,7 +324,9 @@ export default {
           ["freight", "運費條件"],
           ["start", "生效日期"],
           ["renewal", "續約週期"],
+          ["phone", "代表號"],
         ],
+        again: ["phone", "04-2355-0143"],
         foot: "簽署日期：2026年12月14日",
       },
     ],
@@ -335,7 +341,7 @@ export default {
     rejectedNote: "財政部稅籍登記資料中查無此統一編號，表單尚未儲存。",
     rejectedAsk: {
       flag: "退回",
-      why: "稅籍登記資料中沒有這個統一編號的公司。掃描檔裡的 8 也可能是 3。",
+      why: "稅籍登記資料中沒有這個統一編號的公司。同一份證明的頁尾裡，表格中的 8 印為 3。",
       readings: [
         { value: "42613590", note: "查得：杉嶼紙業股份有限公司" },
         { value: "42618590", note: "查無資料" },
@@ -362,7 +368,7 @@ export default {
             ms: 1700,
           },
         ],
-        text: "表單已經填好了。36 個欄位中有 31 個與文件完全相符；另外五項需要你確認，其中三項與 2023 年的舊檔不同、一項字跡模糊，還有一項在兩份文件上的記載不一致。",
+        text: "表單已經填好了。36 個欄位中有 31 個與文件完全相符；另外五項需要你確認，其中三項與 2023 年的舊檔不同、一項電話號碼印了兩種版本，還有一項在兩份文件上的記載不一致。",
         work: { kind: "supplier" },
       },
       registered: {

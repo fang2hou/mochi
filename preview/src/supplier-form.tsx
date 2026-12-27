@@ -7,7 +7,7 @@ import {
   CollapsibleTrigger,
 } from "../../registry/ui/collapsible";
 import { ContentTransition } from "../../registry/ui/content-transition";
-import { DocumentView } from "../../registry/ui/document-view";
+import { DocumentPlace, DocumentView } from "../../registry/ui/document-view";
 import {
   DrawnCheck,
   FeedbackButton,
@@ -21,7 +21,7 @@ import {
 } from "../../registry/ui/review-strip";
 import type { WorkProps } from "./chat-works";
 import { useTexts } from "./language";
-import { Paper, Printed, WornPrint } from "./paper";
+import { Paper } from "./paper";
 import {
   type SupplierField,
   type SupplierPaper,
@@ -45,12 +45,23 @@ interface SupplierPageProps {
 }
 
 function SupplierPage({ paper, fields }: SupplierPageProps) {
+  const { again } = paper;
   return (
     <Paper
       shape="sheet"
       heading={paper.heading}
       head={<strong>{paper.issuer}</strong>}
-      foot={paper.foot}
+      foot={
+        <>
+          {again !== undefined && (
+            <p className="pv-paper__again">
+              <span>{fields.get(again[0])?.label}</span>{" "}
+              <DocumentPlace id={again[0]}>{again[1]}</DocumentPlace>
+            </p>
+          )}
+          <p>{paper.foot}</p>
+        </>
+      }
     >
       <p className="pv-paper__intro">{paper.intro}</p>
       <dl className="pv-paper__rows pv-paper__rows--facts">
@@ -58,9 +69,9 @@ function SupplierPage({ paper, fields }: SupplierPageProps) {
           <div key={id}>
             <dt>{label}</dt>
             <dd>
-              <Printed id={id}>
-                {printed ?? fields.get(id)?.value ?? ""}
-              </Printed>
+              <DocumentPlace id={id}>
+                {printed ?? fields.get(id)?.value}
+              </DocumentPlace>
             </dd>
           </div>
         ))}
@@ -148,16 +159,6 @@ export function SupplierForm({
     t.papers[0]!;
   // Only what stands on this paper can light up on it.
   const place = documentOf(pointed) === paper.id ? pointed : current;
-  const worn = Object.fromEntries(
-    asking
-      .filter(({ id }) => id !== "terms")
-      .map(({ id, ask }) => [
-        id,
-        [...(ask?.readings ?? [])]
-          .map(({ value }) => value)
-          .toSorted((one) => (one === fields.get(id)?.value ? -1 : 1)),
-      ]),
-  );
   const fieldOf = (field: SupplierField) => {
     const { id, ask, before, document } = field;
     return (
@@ -258,17 +259,16 @@ export function SupplierForm({
                 animateHeight={false}
                 className="pv-work__paper"
               >
-                <WornPrint value={worn}>
-                  <DocumentView
-                    label={paper.heading}
-                    place={place}
-                    defaultZoom="close"
-                    magnification={1.1}
-                    onPlacePoint={setPointed}
-                  >
-                    <SupplierPage paper={paper} fields={fields} />
-                  </DocumentView>
-                </WornPrint>
+                <DocumentView
+                  label={paper.heading}
+                  place={place}
+                  defaultZoom="close"
+                  magnification={1.1}
+                  keepsLine
+                  onPlacePoint={setPointed}
+                >
+                  <SupplierPage paper={paper} fields={fields} />
+                </DocumentView>
               </ContentTransition>
               <div className="pv-work__side">
                 <div className="pv-work__fields">{asking.map(fieldOf)}</div>

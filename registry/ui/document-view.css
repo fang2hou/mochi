@@ -1,5 +1,29 @@
 @layer theme, base, components, utilities;
 
+@property --document-fade-top {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --document-fade-right {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --document-fade-bottom {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --document-fade-left {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @layer components {
   .ui-document-view {
     --line-color: var(--color-border);
@@ -17,6 +41,37 @@
     overflow: clip;
     border-radius: inherit;
     corner-shape: inherit;
+    /* Where the page goes on, it fades at the edge, whatever is on it. */
+    mask-image:
+      linear-gradient(
+        to bottom,
+        rgb(0 0 0 / calc(1 - var(--document-fade-top))),
+        #000 40px
+      ),
+      linear-gradient(
+        to left,
+        rgb(0 0 0 / calc(1 - var(--document-fade-right))),
+        #000 24px
+      ),
+      linear-gradient(
+        to top,
+        rgb(0 0 0 / calc(1 - var(--document-fade-bottom))),
+        #000 40px
+      ),
+      linear-gradient(
+        to right,
+        rgb(0 0 0 / calc(1 - var(--document-fade-left))),
+        #000 24px
+      );
+    mask-composite: intersect;
+  }
+
+  .ui-document-view__frame[data-travels] {
+    transition:
+      --document-fade-top var(--duration-gentle) var(--ease-in-out),
+      --document-fade-right var(--duration-gentle) var(--ease-in-out),
+      --document-fade-bottom var(--duration-gentle) var(--ease-in-out),
+      --document-fade-left var(--duration-gentle) var(--ease-in-out);
   }
 
   /* Paper in a dark room is not as bright as a lamp. */
@@ -39,7 +94,7 @@
     transform-origin: 0 0;
   }
 
-  .ui-document-view__page[data-travels] {
+  .ui-document-view__frame[data-travels] > .ui-document-view__page {
     transition: transform var(--duration-gentle) var(--ease-in-out);
   }
 
@@ -85,6 +140,11 @@
   .ui-document-place[data-laid] {
     position: absolute;
     isolation: auto;
+  }
+
+  /* A box of their own, apart from the stroke, or Safari before 27 takes their width too small. */
+  .ui-document-place__words {
+    display: inline-block;
   }
 
   /* The stroke of a marker: drawn from the start of the words to their end, and gone where it lies. */

@@ -64,6 +64,7 @@ The words of the site and of the texts built into the components, for Korean fro
 | `inline-edit`          | 인라인 편집                        |                                                 |
 | `search-field`         | 검색 필드                          |                                                 |
 | `number-field`         | 숫자 필드                          |                                                 |
+| `address-field`        | 주소 필드                          |                                                 |
 | `select`               | 셀렉트                             |                                                 |
 | `simple-select`        | 데이터 셀렉트                      |                                                 |
 | `combobox`             | 콤보박스                           |                                                 |

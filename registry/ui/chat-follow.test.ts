@@ -1,9 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import {
+  alongWith,
+  askingAt,
   changeOfTurns,
   endOf,
   followsAfter,
+  goalOf,
   isEndHidden,
+  keptAt,
   type Movement,
   mayMove,
   roomBelow,
@@ -33,6 +37,58 @@ describe("a new question", () => {
   test("leaves a conversation without one as it is", () => {
     expect(roomBelow({ view: 600, content: 200 })).toBe(0);
     expect(endOf({ view: 600, content: 200 })).toBe(0);
+  });
+});
+
+describe("content that becomes shorter", () => {
+  const closed = { view: 600, content: 1800 };
+
+  test("leaves the view where it is, with room below", () => {
+    const kept = keptAt(closed, 1400);
+    expect(kept).toBe(1400);
+    expect(endOf({ ...closed, kept })).toBe(1400);
+    expect(roomBelow({ ...closed, kept })).toBe(200);
+  });
+
+  test("is made up for by what comes next", () => {
+    const next = { ...closed, content: 2100, kept: 1400 };
+    expect(keptAt(next, 1400)).toBeUndefined();
+    expect(endOf({ ...next, kept: undefined })).toBe(1500);
+  });
+
+  test("keeps its room until the reader has scrolled past it", () => {
+    expect(keptAt({ ...closed, kept: 1400 }, 1300)).toBe(1400);
+    expect(keptAt({ ...closed, kept: 1400 }, 1200)).toBeUndefined();
+  });
+});
+
+test("what opens is followed in the same frame, a line of text is not", () => {
+  expect(alongWith([1, 3, 7])).toBe(7);
+  expect(alongWith([1, 3])).toBe(0);
+  expect(alongWith([24, 24, 24])).toBe(0);
+  expect(alongWith([1, 3, 200])).toBe(0);
+});
+
+test("a card that asks rests where one has to act, or at its end where both are seen", () => {
+  const card = { view: 500, content: 2000 };
+  expect(askingAt(card, { top: 1200, room: 80 })).toBe(1120);
+  expect(askingAt(card, { top: 1700, room: 80 })).toBe(1500);
+});
+
+describe("a place that is being written", () => {
+  const card = { view: 500, content: 2000 };
+
+  test("stays in the lower part of the view, and the end does not count", () => {
+    expect(goalOf(card, 1000)).toBe(650);
+  });
+
+  test("never leads past the end", () => {
+    expect(goalOf(card, 1990)).toBe(1500);
+    expect(goalOf(card, undefined)).toBe(1500);
+  });
+
+  test("leaves a question at the top", () => {
+    expect(goalOf({ ...card, turnTop: 700 }, 1000)).toBe(700);
   });
 });
 

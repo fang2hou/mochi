@@ -48,12 +48,19 @@
     position: relative;
     max-width: calc(var(--chat-width, 720px) + 16px);
     margin-inline: auto;
-    padding-block: var(--space-12) var(--space-10);
+    /* Room at the end: a new line comes up out of the fade while the view flows after it. */
+    padding-block: var(--space-12) calc(var(--space-12) + var(--space-16));
     padding-inline-start: 16px;
   }
 
   .ui-chat-thread__room {
     flex: none;
+  }
+
+  /* Reduced motion makes every change a very short transition, and the script needs its room in the same frame. */
+  .ui-chat-thread__column,
+  .ui-chat-thread__room {
+    transition-property: none;
   }
 
   .ui-chat-thread__item {

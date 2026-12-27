@@ -94,8 +94,16 @@ export default {
           {
             id: "phone",
             label: "Standard",
-            value: "04 65 71 01 42",
+            value: "04 65 71 01 48",
             document: "contract",
+            ask: {
+              flag: "Écart",
+              why: "Le dernier chiffre diffère entre le tableau et le pied de page du contrat. Lequel est le bon ?",
+              readings: [
+                { value: "04 65 71 01 48", note: "Tableau du contrat" },
+                { value: "04 65 71 01 43", note: "Pied de page" },
+              ],
+            },
           },
           {
             id: "mail",
@@ -130,13 +138,6 @@ export default {
             label: "Ligne directe",
             value: "04 65 71 01 78",
             document: "contract",
-            ask: {
-              why: "Le dernier chiffre est peu lisible sur le scan.",
-              readings: [
-                { value: "04 65 71 01 78" },
-                { value: "04 65 71 01 73" },
-              ],
-            },
           },
           {
             id: "contactMail",
@@ -277,12 +278,13 @@ export default {
           ["register", "N° de gestion"],
           ["founded", "Date d’immatriculation"],
           ["state", "Greffe"],
-          ["tax", "N° TVA"],
           ["street", "Siège social"],
           ["city", "Commune"],
           ["zip", "Code postal"],
           ["country", "Pays"],
+          ["tax", "N° TVA"],
         ],
+        again: ["tax", "FR 72 509413276"],
         foot: "Délivré le 30 novembre 2026",
       },
       {
@@ -316,7 +318,6 @@ export default {
           ["direct", "Ligne directe"],
           ["contactMail", "E-mail"],
           ["orders", "Commandes"],
-          ["phone", "Standard"],
           ["mail", "Secrétariat"],
           ["website", "Site web"],
           ["currency", "Devise"],
@@ -325,7 +326,9 @@ export default {
           ["freight", "Livraison"],
           ["start", "Prise d’effet"],
           ["renewal", "Reconduction"],
+          ["phone", "Standard"],
         ],
+        again: ["phone", "04 65 71 01 43"],
         foot: "Signé le 14 décembre 2026",
       },
     ],
@@ -342,7 +345,7 @@ export default {
       "Ce numéro de TVA ne figure pas au répertoire Sirene de l’Insee. Rien n’a été enregistré.",
     rejectedAsk: {
       flag: "Rejeté",
-      why: "Aucune société ne porte ce numéro au répertoire Sirene. Sur le scan, le 8 ressemble à un 3.",
+      why: "Aucune société ne porte ce numéro au répertoire Sirene. Le pied de page du même certificat indique un 3 là où le tableau porte un 8.",
       readings: [
         {
           value: "FR 72 509413276",
@@ -378,7 +381,7 @@ export default {
               ms: 1700,
             },
           ],
-          text: "La fiche est remplie. 31 champs sur 36 concordent avec les documents. J’ai besoin de vous pour les cinq restants : trois ont changé depuis 2023, un est difficile à lire et un diffère entre deux pièces.",
+          text: "La fiche est remplie. 31 champs sur 36 concordent avec les documents. J’ai besoin de vous pour les cinq restants : trois ont changé depuis 2023, un numéro de téléphone est imprimé en deux versions et un diffère entre deux pièces.",
           work: { kind: "supplier" },
         },
       registered: {
