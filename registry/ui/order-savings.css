@@ -1,0 +1,188 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-order-savings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Its ends stand under those of what is written in the rows. */
+  .ui-order-savings__line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin: 0;
+    padding-inline: var(--space-6);
+    color: var(--color-text);
+    font-size: var(--text-md);
+    line-height: 28px;
+    white-space: nowrap;
+  }
+
+  .ui-order-savings__line > strong {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-order-savings__total {
+    font-weight: 500;
+  }
+
+  .ui-order-savings__pay {
+    color: var(--color-text-strong);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+  }
+
+  .ui-order-savings__rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .ui-order-saving {
+    --row-inset: var(--space-2);
+
+    padding: var(--row-inset);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-control);
+  }
+
+  .ui-order-saving__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+    border-radius: calc(
+      var(--surface-radius-control) - var(--row-inset) * var(--squircle-offset)
+    );
+    corner-shape: squircle;
+  }
+
+  .ui-order-saving__head--pressed {
+    --touch-block: calc(var(--row-inset) * -1);
+    --touch-inline: calc(var(--row-inset) * -1);
+
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ui-order-saving:not([data-disabled])
+      > .ui-order-saving__head--pressed:hover {
+      background: var(--color-choice-hover);
+    }
+  }
+
+  .ui-order-saving:not([data-disabled])
+    > .ui-order-saving__head--pressed[data-held] {
+    background: var(--color-choice-pressed);
+  }
+
+  .ui-order-saving[data-disabled] > .ui-order-saving__head {
+    cursor: default;
+  }
+
+  .ui-order-saving[data-disabled]
+    :is(.ui-order-saving__mark, .ui-order-saving__text) {
+    opacity: 0.55;
+  }
+
+  .ui-order-saving__mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: 28px;
+    color: var(--color-text-2);
+  }
+
+  .ui-order-saving__mark > :is(svg:not(.ui-icon), img) {
+    max-width: 44px;
+    max-height: 28px;
+  }
+
+  .ui-order-saving__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-order-saving__name {
+    overflow: hidden;
+    color: var(--color-text-strong);
+    font-size: var(--text-md);
+    line-height: 22px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-order-saving__note {
+    overflow: hidden;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-order-saving__sums {
+    flex: none;
+    align-items: end;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .ui-order-saving__sums:not([data-off]) {
+    width: 0;
+  }
+
+  .ui-order-saving__off {
+    min-height: 22px;
+    color: var(--color-success);
+    font-size: var(--text-md);
+    line-height: 22px;
+    font-weight: 700;
+  }
+
+  .ui-order-saving__left {
+    min-height: 18px;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .ui-order-saving__panel > .ui-collapsible__content {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+
+  /* The line for what went wrong is the room below. */
+  .ui-order-saving__panel
+    > .ui-collapsible__content:has(> .ui-redeem-code:last-child) {
+    padding-block-end: 0;
+  }
+
+  .ui-points-amount {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .ui-points-amount__row {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .ui-points-amount__field {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-points-amount__row > .ui-button {
+    flex: none;
+  }
+}

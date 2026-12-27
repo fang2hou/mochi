@@ -1,0 +1,224 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-till-card,
+  .ui-card-wallet {
+    --card-height: calc(100cqw * 54 / 85.6);
+    --slip-height: 156px;
+    /* As far as the slip goes on behind the card, whose lower corners are round. */
+    --slip-behind: var(--surface-radius-section);
+    --draw: 560ms
+      linear(
+        0,
+        0.026,
+        0.098,
+        0.204,
+        0.33,
+        0.462,
+        0.588,
+        0.7,
+        0.795,
+        0.871,
+        0.928,
+        0.968,
+        0.994,
+        1.009,
+        1.016,
+        1.018,
+        1.016,
+        1.012,
+        1.008,
+        1.004,
+        1.001,
+        1
+      );
+
+    width: 100%;
+    max-width: 360px;
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  :is(.ui-till-card, .ui-card-wallet)[data-format="qr"] {
+    --slip-height: 272px;
+  }
+
+  .ui-till-card[data-noted],
+  .ui-card-wallet[data-noted] {
+    --slip-height: 178px;
+  }
+
+  :is(.ui-till-card, .ui-card-wallet)[data-format="qr"][data-noted] {
+    --slip-height: 294px;
+  }
+
+  .ui-till-card__stage {
+    position: relative;
+    height: var(--card-height);
+    transition: height var(--draw);
+  }
+
+  .ui-till-card[data-open] > .ui-till-card__stage {
+    height: calc(var(--card-height) + var(--slip-height));
+  }
+
+  .ui-till-card__card {
+    --touch-block: 0px;
+    --touch-inline: 0px;
+
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    display: block;
+    height: var(--card-height);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--surface-radius-section);
+    corner-shape: squircle;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    outline-offset: 2px;
+  }
+
+  .ui-till-card__card > .ui-card-face {
+    max-width: none;
+  }
+
+  /* Cuts off what is still under the card, and leaves the shadow of the slip at its sides. */
+  .ui-till-card__room {
+    position: absolute;
+    inset: calc(var(--card-height) - var(--slip-behind)) 0 auto;
+    height: calc(var(--slip-behind) + var(--slip-height));
+    clip-path: inset(0 -20px -20px);
+    pointer-events: none;
+  }
+
+  .ui-till-card__slip {
+    position: absolute;
+    inset: 0 var(--space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(var(--slip-behind) + var(--space-10)) 0 var(--space-6);
+    border-radius: 0 0 var(--surface-radius-control)
+      var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-floating);
+    pointer-events: auto;
+    translate: 0 -102%;
+    visibility: hidden;
+    transition:
+      translate 260ms var(--ease-in-out),
+      visibility 0s 260ms;
+  }
+
+  .ui-till-card[data-open] .ui-till-card__slip {
+    translate: 0 0;
+    visibility: visible;
+    transition: translate var(--draw);
+  }
+
+  /* The quiet zone a scanner needs is at least ten bars wide. */
+  .ui-till-card__code {
+    container-type: inline-size;
+    width: calc(100% - var(--space-10) * 2);
+  }
+
+  .ui-till-card__number.ui-button {
+    margin-block-start: var(--space-4);
+    color: var(--color-text-strong);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .ui-till-card__note {
+    margin: 0;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    text-align: center;
+  }
+
+  /* Of each card the head is seen. */
+  .ui-card-wallet {
+    --head: max(56px, 17cqw);
+    --pocket: 60px;
+    --others-at: 0px;
+    --others: var(--cards);
+
+    max-width: 376px;
+  }
+
+  .ui-card-wallet[data-drawn] {
+    --others-at: calc(
+      (100cqw - var(--space-8)) * 54 / 85.6 + var(--slip-height) +
+        var(--space-8)
+    );
+    --others: calc(var(--cards) - 1);
+  }
+
+  .ui-card-wallet__stage {
+    --pocket-at: calc(var(--others-at) + var(--others) * var(--head));
+
+    position: relative;
+    height: calc(var(--pocket-at) + var(--pocket));
+    transition: height var(--draw);
+  }
+
+  .ui-card-wallet__cards {
+    position: absolute;
+    inset: 0 var(--space-4) calc(var(--pocket) / 2);
+    clip-path: inset(-24px -24px 0);
+  }
+
+  .ui-card-wallet__cards > .ui-till-card {
+    position: absolute;
+    inset: 0 0 auto;
+    width: auto;
+    max-width: none;
+    translate: 0 calc(var(--others-at) + var(--card-behind) * var(--head));
+    transition: translate var(--draw);
+    pointer-events: none;
+  }
+
+  .ui-card-wallet__cards .ui-till-card__card {
+    pointer-events: auto;
+  }
+
+  .ui-card-wallet__cards > .ui-till-card[data-open] {
+    translate: 0 0;
+  }
+
+  /* The slip waits until its card is out of the pocket. */
+  .ui-card-wallet__cards > .ui-till-card[data-open] .ui-till-card__slip {
+    transition-delay: 180ms;
+  }
+
+  .ui-card-wallet__pocket {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--pocket);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-floating);
+    translate: 0 var(--pocket-at);
+    transition: translate var(--draw);
+  }
+
+  @media (forced-colors: active) {
+    .ui-till-card__slip {
+      forced-color-adjust: none;
+    }
+  }
+}

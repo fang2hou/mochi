@@ -1,0 +1,281 @@
+"use client";
+
+import { Ticket, X } from "lucide-react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { IconButton } from "./button";
+import { ContentTransition } from "./content-transition";
+import { FeedbackButton } from "./feedback";
+import { Field, FieldLabel, FieldMessage } from "./field";
+import { Icon } from "./icon";
+import { Input } from "./input";
+import { classes } from "./part";
+import {
+  readRedeemCode,
+  type RedeemCodeRule,
+  writeRedeemCode,
+} from "./redeem-text";
+import { formatElapsed } from "./time-format";
+import { useNow } from "./use-now";
+import { useUiLocale, useUiText } from "./ui-text";
+import "./redeem-code.css";
+
+export type { RedeemCodeRule } from "./redeem-text";
+
+const redeemTexts = {
+  ja: {
+    label: "クーポンまたはギフトコード",
+    apply: "適用",
+    remove: "取り消す",
+    used: "このコードはすでに使用されています。",
+    expired: "このコードは有効期限が切れています。",
+    unfit: "この注文には使えないコードです。",
+    missing: "コードが見つかりません。入力内容をご確認ください。",
+    blocked:
+      "入力回数が上限に達しました。{time}待ってからもう一度お試しください。",
+  },
+  zh: {
+    label: "兑换码",
+    apply: "兑换",
+    remove: "移除",
+    used: "该兑换码已被使用。",
+    expired: "该兑换码已过期。",
+    unfit: "该兑换码不适用于当前订单。",
+    missing: "未找到该兑换码，请核对输入内容。",
+    blocked: "尝试次数过多，请在 {time} 后重试。",
+  },
+  "zh-Hant": {
+    label: "優惠或禮物卡兌換碼",
+    apply: "套用",
+    remove: "移除",
+    used: "此兌換碼已使用過。",
+    expired: "此兌換碼已過期。",
+    unfit: "此訂單不適用這組兌換碼。",
+    missing: "找不到這組兌換碼，請確認輸入內容。",
+    blocked: "嘗試次數過多，請於 {time} 後再試。",
+  },
+  ko: {
+    label: "프로모션 또는 기프트카드 코드",
+    apply: "적용",
+    remove: "삭제",
+    used: "이미 사용한 코드입니다.",
+    expired: "유효기간이 지난 코드입니다.",
+    unfit: "이 주문에는 사용할 수 없는 코드입니다.",
+    missing: "코드를 찾을 수 없습니다. 입력한 내용을 확인해 주세요.",
+    blocked: "입력 횟수를 초과했습니다. {time} 뒤에 다시 시도해 주세요.",
+  },
+  fr: {
+    label: "Code promo ou cadeau",
+    apply: "Appliquer",
+    remove: "Retirer",
+    used: "Ce code a déjà été utilisé.",
+    expired: "Ce code a expiré.",
+    unfit: "Ce code ne s’applique pas à cette commande.",
+    missing: "Code introuvable. Vérifiez la saisie.",
+    blocked: "Trop de tentatives. Réessayez dans {time}.",
+  },
+  en: {
+    label: "Promo or gift code",
+    apply: "Apply",
+    remove: "Remove",
+    used: "This code has already been used.",
+    expired: "This code has expired.",
+    unfit: "This code doesn’t apply to this order.",
+    missing: "We couldn’t find that code. Check what you entered.",
+    blocked: "Too many attempts. Try again in {time}.",
+  },
+};
+
+type RedeemText = keyof (typeof redeemTexts)["en"];
+
+export type RedeemState =
+  | "idle"
+  | "checking"
+  | "done"
+  | "used"
+  | "expired"
+  | "unfit"
+  | "missing"
+  | "blocked";
+
+export interface RedeemCodeProps extends Omit<
+  ComponentProps<"div">,
+  "onChange" | "children"
+> {
+  // As it stands in the field. It stays there whatever comes of it.
+  readonly value: string;
+  readonly onValueChange: (value: string) => void;
+  readonly state: RedeemState;
+  // With the code as it was meant: without gaps, in capitals.
+  readonly onRedeem: (code: string) => void;
+  readonly onRemove?: () => void;
+  readonly rule?: RedeemCodeRule;
+  // What one gets, once it is `done`.
+  readonly gain?: ReactNode;
+  // Says more than the usual sentence, such as from which sum the code holds.
+  readonly message?: string;
+  // Until when nobody can try, in milliseconds, for `blocked`.
+  readonly blockedUntil?: number;
+  readonly placeholder?: string;
+  readonly disabled?: boolean;
+  // Off where a heading beside it says the same; it is still read out.
+  readonly showLabel?: boolean;
+  readonly texts?: Readonly<Partial<Record<RedeemText, string>>>;
+}
+
+function Wait({
+  until,
+  sentence,
+}: {
+  readonly until: number;
+  readonly sentence: string;
+}) {
+  const left = Math.max(0, until - useNow(1000));
+  const [before = "", after = ""] = sentence.split("{time}");
+  const time = formatElapsed(left, useUiLocale());
+  return (
+    <p className="ui-redeem-code__wait">
+      {before}
+      <span className="ui-redeem-code__time ui-tabular">{time}</span>
+      {after}
+    </p>
+  );
+}
+
+// One field for a code of any kind, and what came of it in the same place.
+export function RedeemCode({
+  value,
+  onValueChange,
+  state,
+  onRedeem,
+  onRemove,
+  rule = {},
+  gain,
+  message,
+  blockedUntil,
+  placeholder,
+  disabled = false,
+  showLabel = true,
+  texts,
+  className,
+  ...rest
+}: RedeemCodeProps) {
+  const words = useUiText(redeemTexts, texts);
+  const field = useRef<HTMLInputElement>(null);
+  const [wasRemoved, setWasRemoved] = useState(false);
+  const isDone = state === "done";
+  const isBlocked = state === "blocked";
+  const code = readRedeemCode(value, rule);
+  const error =
+    message ??
+    (state === "used" ||
+    state === "expired" ||
+    state === "unfit" ||
+    state === "missing"
+      ? words[state]
+      : undefined);
+  const hasError = !isDone && state !== "idle" && error !== undefined;
+  const tidy = (text: string) =>
+    writeRedeemCode(readRedeemCode(text, rule), rule);
+  const redeem = () => {
+    if (code === "" || state === "checking" || isBlocked) return;
+    if (tidy(value) !== value) onValueChange(tidy(value));
+    onRedeem(code);
+  };
+  useEffect(() => {
+    if (!wasRemoved || isDone) return;
+    setWasRemoved(false);
+    field.current?.focus();
+  }, [wasRemoved, isDone]);
+  return (
+    <div
+      {...rest}
+      className={classes("ui-redeem-code", className)}
+      data-state={state}
+    >
+      <Field invalid={hasError} disabled={disabled || isBlocked}>
+        <FieldLabel {...(!showLabel && { className: "ui-spoken" })}>
+          {words.label}
+        </FieldLabel>
+        <ContentTransition value={isDone} animateHeight={false}>
+          {isDone ? (
+            <div className="ui-redeem-code__done ui-lined ui-holder">
+              <Icon icon={Ticket} size={20} />
+              <span className="ui-redeem-code__code">{tidy(value)}</span>
+              {gain !== undefined && (
+                <strong className="ui-redeem-code__gain">{gain}</strong>
+              )}
+              {onRemove !== undefined && (
+                <IconButton
+                  label={words.remove}
+                  size="compact"
+                  tone="plain"
+                  tooltipAlign="end"
+                  className="ui-redeem-code__remove"
+                  onClick={() => {
+                    setWasRemoved(true);
+                    onRemove();
+                  }}
+                >
+                  <Icon icon={X} size={16} />
+                </IconButton>
+              )}
+            </div>
+          ) : (
+            <div className="ui-redeem-code__row">
+              <Input
+                ref={field}
+                size="large"
+                inputClassName="ui-redeem-code__field"
+                autoCapitalize="characters"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="done"
+                placeholder={placeholder}
+                value={value}
+                readOnly={state === "checking"}
+                onChange={(event) => onValueChange(event.currentTarget.value)}
+                onPaste={(event) => {
+                  const {
+                    value: before,
+                    selectionStart,
+                    selectionEnd,
+                  } = event.currentTarget;
+                  const isWhole =
+                    (selectionEnd ?? 0) - (selectionStart ?? 0) ===
+                    before.length;
+                  if (!isWhole) return;
+                  event.preventDefault();
+                  onValueChange(tidy(event.clipboardData.getData("text")));
+                }}
+                onBlur={() => {
+                  if (tidy(value) !== value) onValueChange(tidy(value));
+                }}
+                onEnter={redeem}
+              />
+              <FeedbackButton
+                tone="ghost"
+                className="ui-redeem-code__apply"
+                feedback={state === "checking" ? "working" : "idle"}
+                disabled={disabled || isBlocked || code === ""}
+                onClick={redeem}
+              >
+                {words.apply}
+              </FeedbackButton>
+            </div>
+          )}
+        </ContentTransition>
+        {isBlocked ? (
+          <Wait until={blockedUntil ?? 0} sentence={words.blocked} />
+        ) : (
+          <FieldMessage {...(hasError && { error })} />
+        )}
+      </Field>
+    </div>
+  );
+}

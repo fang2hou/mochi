@@ -1,0 +1,77 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-redeem-code {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ui-redeem-code__row {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .ui-redeem-code__field:not(:placeholder-shown) {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .ui-redeem-code__apply.ui-button {
+    flex: none;
+    height: 40px;
+  }
+
+  .ui-redeem-code__done {
+    --holder-height: 40px;
+    --holder-radius: var(--surface-radius-control);
+    --holder-inset: 6px;
+    --line-color: transparent;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    height: 40px;
+    padding-inline: var(--space-6) var(--holder-inset);
+    border-radius: var(--holder-radius);
+    corner-shape: squircle;
+    background: var(--color-success-tint);
+    color: var(--color-success);
+    font-size: var(--text-md);
+    line-height: 22px;
+    white-space: nowrap;
+  }
+
+  .ui-redeem-code__code {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    text-overflow: ellipsis;
+  }
+
+  .ui-redeem-code__gain {
+    flex: none;
+    font-weight: 700;
+  }
+
+  .ui-redeem-code__remove.ui-icon-button {
+    flex: none;
+    border-radius: var(--inner-radius);
+    color: inherit;
+  }
+
+  .ui-redeem-code__wait {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  .ui-redeem-code__time {
+    white-space: nowrap;
+  }
+}

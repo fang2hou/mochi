@@ -1,0 +1,8 @@
+.pv-scene--member-card .ui-card-wallet {
+  width: min(84cqw, 300px);
+}
+
+/* The pocket stands at the lower edge, so the card that comes out has the room above it. */
+.pv-scene--member-card {
+  align-items: start;
+}

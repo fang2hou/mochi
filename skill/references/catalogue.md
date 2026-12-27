@@ -17,10 +17,12 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `field`: A label, description, and error message for one control; `Fieldset` for a group. Not for: controls with inline labels (`checkbox`, `radio-group`, `switch`).
 - `inline-edit`: Read-first text edited in place, such as a title or name. Not for: a form (`input` in a `field`).
 - `input`: One line of text. Not for: search (`search-field`), numbers (`number-field`), or edit-in-place titles (`inline-edit`).
+- `member-link`: Links a member card to an account by its number: groups and checks the digits while typing, and says in place whether it was found, is linked elsewhere, is unknown, or can’t be checked right now. Your app looks the number up and opens the camera. Not for: a payment card number (`payment-card-fields`).
 - `number-field`: A number with steps and a unit. Not for: numeric strings like ZIP codes (`input`), or approximate values (`slider`).
 - `payment-card`: Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. While the number is unknown, the marks of the networks in `accepted` stand in a row in one color; the recognized one gets its colors. Pass your own marks with `marks`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).
 - `payment-method`: One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along, in one color until hovered or selected (`markTone`); pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: plain options (`radio-group`), or processing a payment.
 - `radio-group`: One of 2 to 5 options that need a sentence each. Not for: single-word options (`segmented-control`).
+- `redeem-code`: One field for a promo or gift code: reads it however it was pasted, shows what it gives or why it fails in the same place, and never clears what was typed. Not for: a one-time code (`code-input`).
 - `search-field`: Search or filter input with a clear button.
 - `segmented-control`: One of 2 to 4 visible short options, like a view, mode, or period. Not for: full content panels (`tabs`), or multi-select (`toggle-group`).
 - `select`: One or more of 5 to 20 known options, composed as JSX. Not for: 2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).
@@ -56,9 +58,12 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `chip`: An attribute, topic, or tag alongside others. Not for: status (`badge`) or filter buttons (`toggle`).
 - `error-banner`: Section-level error message and next step. Not for: informational callouts (`notice`), or field errors (`field`).
 - `feedback`: Async action button showing an inline spinner, animated checkmark, and single border pulse (`FeedbackButton`, `useFeedback`). Not for: background page loading (`skeleton`, `progress`).
+- `gift-card`: Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `amount-choice` the sums. Not for: a promo code (`redeem-code`).
 - `kbd`: Displays a key or shortcut inline or at row end.
+- `member-card`: Member card of a points program or a single shop: points and their value, level and progress, or stamps to collect. A press draws its barcode or QR code out from under it; several go into the `CardWallet` of `till-card`. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: a bank card (`payment-card`), or a copy of a real program’s card, whose design is protected.
 - `metadata`: Single-line facts or counts distinguished by spacing and weight (`InlineMeta`, `InlineCounts`), or two-column key-value pairs (`DescriptionList`). Not for: status (`badge`), aligned multi-row columns (`list`, `table`), or headline page metrics (`stat-tile`).
 - `meter`: Share of a fixed limit, like storage or quota. Not for: progress (`progress`).
+- `order-savings`: Points, gift cards, and codes taken off an order one after another, each with what it takes off and what is left to pay; `PointsAmount` uses a part of the points. Stands between the order summary and `payment-method`. Not for: calculating prices on a server; `takeOff` in `order-sums` is for display.
 - `progress`: Task completion progress. Not for: usage against a quota (`meter`), or indeterminate work (`spinner`).
 - `prose`: Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll. Not for: interface text, or a message in a chat (`message` includes it).
 - `separator`: Divider between groups where spacing isn’t enough. Not for: dividers between inline facts (use spacing, color, or `chip`), or under a page header.
@@ -164,7 +169,9 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `address-postal-code`: Renders the postal code inside `Address`, with what is said about it and the choice between several codes.
 - `address-root`: Provides the state and actions of `Address` to its compound parts.
 - `address-texts`: The words the parts of `address-field` share, in every language.
+- `amount-choice`: Round amounts of money to choose from, used by `transit-card` and for gift cards.
 - `announcement`: Polite screen reader live-region announcement for state changes without visible text. Not for: errors (`error-banner`) or toasts (`toast`), which already announce.
+- `bar-code`: Encodes text as Code 128 and returns the bars as one SVG path.
 - `beside`: Finds the next item for arrow-key navigation across items that wrap over multiple rows.
 - `card-face`: The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back. Not for: a content card (`card`).
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
@@ -173,7 +180,9 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `composer-keys`: Checks if a key press submits a message: plain Enter only, never during IME composition.
 - `context-use`: Calculates context usage ratio, low-context thresholds, and locale-formatted counts.
 - `copy-button`: Button that copies text to the clipboard and shows a checkmark, icon-only or with a label.
+- `counted-amount`: An amount or a count that counts to its new value.
 - `crossfade`: Shared crossfade curve for in-place transitions where outgoing and incoming opacities always sum to 1.
+- `digits-input`: A field for a grouped number that keeps the caret in place while typing.
 - `drawer-pull`: Turns a pull further than open into the stretch of a `drawer`, with growing resistance up to a limit.
 - `elapsed-minutes`: Live whole minutes elapsed since a given time.
 - `error-reports`: Dispatches errors caught by `error-boundary`.
@@ -187,7 +196,9 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `icon-tint`: Turns the color or gradient of a maker into the numbers by which `icon` keeps it visible on any ground.
 - `is-composing`: Checks if a key press is part of IME composition before handling Enter or Escape.
 - `letter-transition`: Renders `text-morph` character transitions while keeping the full text intact in the DOM.
+- `member-number`: Checks the length and check digit of a member number and groups its digits.
 - `money-format`: Formats an amount in its currency and locale, optionally signed or without cents.
+- `order-sums`: Works out what each saving takes off an order and how many points it can use.
 - `payment-card-fields`: Fields for card number, expiry, security code, and name (`PaymentCardFields`), or together with the card (`PaymentCardForm`). Groups digits by network; stores and sends nothing. Not for: a production checkout: card data belongs in the hosted fields of your payment provider.
 - `payment-code`: QR code for paying by phone, with the time left and a button for a new one once it has expired.
 - `payment-marks`: Marks of Visa, Mastercard, JCB, UnionPay, American Express, Diners Club, Discover, Apple Pay, Google Pay, PayPal, PayPay, Alipay, and WeChat Pay in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). They come with `payment-card` and `payment-method`; import single ones to show what a shop accepts. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: decoration, or a way to pay you don’t offer.
@@ -199,8 +210,10 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `postal-icon`: Renders the 〒 postal mark with a stroke matching the icon set, for use with `Icon`.
 - `press`: Classes and scale for press feedback on a custom control (`pressClass`, `pressScale`), or on a label and its control together (`pressWholeClass`). Not for: `button`, `toggle`, `menu`, `list`, and other components that include it.
 - `questionnaire-state`: Tracks question completion, form payload, formatted answer summary, and next-question navigation.
+- `redeem-text`: Reads a code however it was typed: spaces, hyphens, lowercase, full-width characters, and look-alikes.
 - `rest-unseen`: Pauses every endless `ui-` animation while it is out of view; imported beside the sheet that has one.
 - `run-state`: Whether agent steps are running, done, or failed.
+- `scan-code`: Barcode (Code 128) or QR code for a scanner, dark on light in either color scheme. Not for: a payment code that expires (`payment-code`).
 - `seen`: Runs something only while an element (`whileSeen`) or the tab (`whilePageSeen`) can be seen.
 - `segment-forms`: Decides which names of a `tabs` or `segmented-control` row are shortened, and how wide each item is.
 - `segment-layout`: Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.
@@ -216,6 +229,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `spinner-film`: The frames of the kneaded `spinner` as one path, so a transform alone plays them.
 - `success-glow`: Subtle edge glow on a custom control after its checkmark draws: call `successGlow(control, { after })` in the press handler. Configured with `--glow-color`, `--glow-spread`, and `--glow-duration`. Not for: `feedback`, `checkbox`, and `toast`, which include it; background value changes, initial render, errors, or decoration.
 - `text-diff`: Computes shared characters and per-character interpolation paths between two strings, even mid-transition.
+- `till-card`: The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several in a pocket and draws one out.
 - `time-format`: Locale-aware clock times, durations, and dates.
 - `toggle-icon`: Crossfades an outline icon to its filled state in place, for custom buttons with `aria-pressed`: `<ToggleIcon off={…} on={…} />`. Not for: a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.
 - `transcript`: Live voice transcript: finalized words at full contrast, interim or unspoken words muted.
@@ -227,5 +241,6 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `use-follow-end`: Follows growing content at the end of a `scroll-area` until the user scrolls up.
 - `use-now`: Live current time for timers and counters.
 - `use-takeover`: Focus management for a mode that replaces the current view: claims focus, closes on Escape, and restores focus.
+- `use-wake-lock`: Keeps the screen awake while something has to be scanned.
 - `voice-look`: Eye and mouth geometry for `voice-avatar` across states, including blink and smile timing.
 - `voice-motion`: Voice-driven motion: the level as a number or a per-frame function, its rise and fall, and the spring of the avatar’s shape.

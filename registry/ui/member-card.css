@@ -1,0 +1,148 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-member-card .ui-card-face__side > * {
+    position: absolute;
+    right: 7cqw;
+    left: 7cqw;
+  }
+
+  /* All of it is seen while the card stands in a pocket behind others. */
+  .ui-member-card__head {
+    top: 4.6cqw;
+    display: flex;
+    align-items: center;
+    gap: 2.4cqw;
+    height: 7.8cqw;
+    font-size: 4.5cqw;
+    line-height: 7.8cqw;
+    white-space: nowrap;
+  }
+
+  .ui-member-card__mark {
+    display: grid;
+    flex: none;
+    place-items: center start;
+    width: 10cqw;
+    height: 7.2cqw;
+  }
+
+  .ui-member-card__mark > :is(svg, img) {
+    width: auto;
+    max-width: 100%;
+    height: 7.2cqw;
+  }
+
+  .ui-member-card__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+  }
+
+  .ui-member-card__level {
+    flex: none;
+    color: var(--face-ink-2);
+    font-size: 3.9cqw;
+    font-weight: 500;
+  }
+
+  .ui-member-card__points {
+    top: 19cqw;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-member-card__label {
+    color: var(--face-ink-2);
+    font-size: 3.5cqw;
+    line-height: 5cqw;
+    font-weight: 500;
+  }
+
+  .ui-member-card__sum {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3cqw;
+    line-height: 13cqw;
+    white-space: nowrap;
+  }
+
+  .ui-member-card__figure {
+    font-size: 11.4cqw;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .ui-member-card__worth {
+    color: var(--face-ink-2);
+    font-size: 4.2cqw;
+    font-weight: 500;
+  }
+
+  .ui-member-card__stamps {
+    top: 16.4cqw;
+    display: grid;
+    grid-template-columns: repeat(5, 12.8cqw);
+    justify-content: space-between;
+    row-gap: 2.4cqw;
+  }
+
+  .ui-member-card__stamp {
+    display: grid;
+    place-items: center;
+    height: 12.8cqw;
+    border-radius: 50%;
+    background: var(--face-dent);
+    transition: background-color var(--face-change);
+  }
+
+  .ui-member-card__stamp > svg {
+    width: 9.8cqw;
+    scale: 0.4;
+    opacity: 0;
+    transition:
+      scale var(--duration-lively) var(--spring-lively),
+      opacity var(--fade-in);
+  }
+
+  .ui-member-card__stamp[data-got] > svg {
+    scale: 1;
+    opacity: 1;
+  }
+
+  .ui-member-card__foot {
+    bottom: 5.4cqw;
+    display: flex;
+    flex-direction: column;
+    gap: 2.2cqw;
+  }
+
+  .ui-member-card__track {
+    display: block;
+    height: 1.6cqw;
+    overflow: hidden;
+    border-radius: var(--radius-bar);
+    background: var(--face-dent);
+  }
+
+  .ui-member-card__track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--face-ink-2);
+    transition: translate 900ms var(--ease-in-out);
+  }
+
+  .ui-member-card__note {
+    overflow: hidden;
+    color: var(--face-ink-2);
+    font-size: 3.7cqw;
+    line-height: 5.4cqw;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

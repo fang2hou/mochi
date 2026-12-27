@@ -8,12 +8,10 @@ Not for: a bank card (`payment-card`), or a copy of a real transit card, whose d
 bunx --bun shadcn@latest add fang2hou/mochi/transit-card
 ```
 
-Files: `transit-card.tsx`, `transit-card.css`. Comes with: `card-face`, `icon`, `list`, `money-format`, `part`, `press`, `radio-group`, `small-mochi`, `text-morph`, `time-format`, `ui-text`, `use-count-up`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `transit-card.tsx`, `transit-card.css`. Comes with: `amount-choice`, `card-face`, `counted-amount`, `icon`, `list`, `money-format`, `part`, `small-mochi`, `text-morph`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `CountedAmount`: `value: number`, `className?: string`, `currency: string`, `locale?: string`
-  - `currency`: A code such as `JPY` or `EUR`.
 - `TransitCard`: `balance: number`, `trip?: TransitTrip`, `name?: string`, `mark?: ReactNode`, `balanceLabel?: string`, `ridingLabel?: string`, `color?: string`, `selected?: boolean`, `tilt?: boolean`, `color?: string`, `selected?: boolean`, `tilt?: boolean`, `currency: string`, `locale?: string`; plus the props of `<div>`
   - `trip`: The line on the card is this trip: it begins where one got on and ends where one got off.
   - `mark`: The sign of whoever gives out the card. The cards of real networks are protected, so none is drawn here.

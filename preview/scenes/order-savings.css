@@ -1,0 +1,9 @@
+.pv-scene--order-savings .ui-order-savings {
+  width: min(88cqw, 340px);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--order-savings .ui-order-saving__mark {
+    display: none;
+  }
+}

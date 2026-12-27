@@ -1,0 +1,175 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-gift-card .ui-card-face__side > :not(.ui-gift-card__drawing) {
+    position: absolute;
+    right: 7cqw;
+    left: 7cqw;
+  }
+
+  .ui-gift-card__drawing {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--face-dent);
+    transition: fill var(--face-change);
+  }
+
+  .ui-gift-card__drawing[data-look="ribbon"] > circle {
+    fill: var(--face-shade);
+  }
+
+  .ui-gift-card__drawing[data-look="mochi"] > svg {
+    position: absolute;
+    right: 7cqw;
+    bottom: 17cqw;
+    width: 25cqw;
+  }
+
+  .ui-gift-card__drawing[data-look="mochi"] > svg + svg {
+    right: 27cqw;
+    width: 16cqw;
+  }
+
+  .ui-gift-card__head {
+    top: 4.6cqw;
+    display: flex;
+    align-items: center;
+    gap: 2.4cqw;
+    height: 7.8cqw;
+    font-size: 4.5cqw;
+    line-height: 7.8cqw;
+    white-space: nowrap;
+  }
+
+  .ui-gift-card__mark {
+    display: grid;
+    flex: none;
+    place-items: center start;
+    width: 10cqw;
+    height: 7.2cqw;
+  }
+
+  .ui-gift-card__mark > :is(svg, img) {
+    width: auto;
+    max-width: 100%;
+    height: 7.2cqw;
+  }
+
+  .ui-gift-card__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+  }
+
+  .ui-gift-card__letter {
+    top: 16.6cqw;
+    display: flex;
+    flex-direction: column;
+    padding-inline-end: 30cqw;
+  }
+
+  .ui-gift-card__message {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 4.4cqw;
+    line-height: 6.2cqw;
+    font-weight: 500;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .ui-gift-card__from {
+    overflow: hidden;
+    color: var(--face-ink-2);
+    font-size: 3.5cqw;
+    line-height: 5.4cqw;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ui-gift-card__foot {
+    bottom: 5.6cqw;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ui-gift-card__label {
+    display: flex;
+    gap: 1.4cqw;
+    white-space: nowrap;
+    color: var(--face-ink-2);
+    font-size: 3.5cqw;
+    line-height: 5cqw;
+    font-weight: 500;
+  }
+
+  .ui-gift-card__sum {
+    display: flex;
+    align-items: baseline;
+    gap: 2.4cqw;
+    line-height: 12cqw;
+    white-space: nowrap;
+  }
+
+  .ui-gift-card__figure {
+    font-size: 10.6cqw;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .ui-gift-card__until {
+    color: var(--face-ink-2);
+    font-size: 3.7cqw;
+    font-weight: 500;
+    margin-inline-start: auto;
+  }
+
+  /* What is left of the gift, as the line the card stands on. */
+  .ui-gift-card__left {
+    bottom: 4.2cqw;
+    display: block;
+    height: 1.4cqw;
+    overflow: hidden;
+    border-radius: var(--radius-bar);
+    background: var(--face-dent);
+    opacity: 0;
+    transition: opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-gift-card__left[data-used] {
+    opacity: 1;
+  }
+
+  .ui-gift-card__left::before {
+    content: "";
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--face-ink-2);
+    translate: calc((var(--left) - 1) * 100%) 0;
+    transition: translate 900ms var(--ease-in-out);
+  }
+
+  .ui-gift-looks.ui-radio-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .ui-gift-looks__look {
+    display: block;
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    cursor: pointer;
+    outline-offset: 2px;
+  }
+
+  .ui-gift-looks__look .ui-card-face {
+    width: 100%;
+  }
+}
