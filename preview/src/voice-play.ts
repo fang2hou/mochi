@@ -3,7 +3,7 @@ import type {
   VoiceCaption,
   VoiceState,
 } from "../../registry/ui/voice-conversation";
-
+import { type SiteLanguage, spacesSentences } from "./languages";
 import {
   type Heard,
   heardAfter,
@@ -119,14 +119,14 @@ const cutOff = (text: string) =>
 
 export class TalkPlay extends Play<TalkShown> {
   readonly #script: VoiceScript;
-  readonly #language: string;
+  readonly #language: SiteLanguage;
   readonly #events: TalkEvents;
   #turn = 0;
   // What of the answer has been said so far.
   #said = "";
   #heard = 0;
 
-  constructor(script: VoiceScript, language: string, events: TalkEvents) {
+  constructor(script: VoiceScript, language: SiteLanguage, events: TalkEvents) {
     super({ state: "connecting", caption: undefined, muted: false });
     this.#script = script;
     this.#language = language;
@@ -166,7 +166,7 @@ export class TalkPlay extends Play<TalkShown> {
   }
 
   get #gap() {
-    return this.#language === "en" ? " " : "";
+    return spacesSentences(this.#language) ? " " : "";
   }
 
   #answered(text: string) {

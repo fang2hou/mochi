@@ -21,7 +21,7 @@ export const meta: DemoMeta = {
   order: 24,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     scene: "回答の読み上げ",

@@ -24,7 +24,7 @@ export const meta: DemoMeta = {
   order: 8,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     name: "名前",
@@ -56,6 +56,13 @@ const texts = defineTexts({
     times: "回数",
     minutes: "時間（分）",
     cost: "費用",
+    costs: {
+      oct: "¥12,400",
+      nov: "¥14,900",
+      dec: "¥11,350",
+      twoMonths: "¥27,300",
+      threeMonths: "¥38,650",
+    },
   },
   zh: {
     basic: "基本用法",
@@ -88,6 +95,13 @@ const texts = defineTexts({
     times: "次数",
     minutes: "时长（分钟）",
     cost: "费用",
+    costs: {
+      oct: "¥12,400",
+      nov: "¥14,900",
+      dec: "¥11,350",
+      twoMonths: "¥27,300",
+      threeMonths: "¥38,650",
+    },
   },
   en: {
     basic: "Basic",
@@ -121,6 +135,13 @@ const texts = defineTexts({
     times: "Meetings",
     minutes: "Minutes",
     cost: "Cost",
+    costs: {
+      oct: "¥12,400",
+      nov: "¥14,900",
+      dec: "¥11,350",
+      twoMonths: "¥27,300",
+      threeMonths: "¥38,650",
+    },
   },
 });
 
@@ -171,19 +192,19 @@ function Figures() {
         <TableRow>
           <TableHead scope="row">{t.oct}</TableHead>
           <TableCell numeric>42</TableCell>
-          <TableCell numeric>¥12,400</TableCell>
+          <TableCell numeric>{t.costs.oct}</TableCell>
         </TableRow>
         <TableRow>
           <TableHead scope="row">{t.nov}</TableHead>
           <TableCell numeric>51</TableCell>
-          <TableCell numeric>¥14,900</TableCell>
+          <TableCell numeric>{t.costs.nov}</TableCell>
         </TableRow>
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableHead scope="row">{t.total}</TableHead>
           <TableCell numeric>93</TableCell>
-          <TableCell numeric>¥27,300</TableCell>
+          <TableCell numeric>{t.costs.twoMonths}</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
@@ -197,15 +218,15 @@ function Highlighted() {
       <TableBody>
         <TableRow>
           <TableHead scope="row">{t.oct}</TableHead>
-          <TableCell numeric>¥12,400</TableCell>
+          <TableCell numeric>{t.costs.oct}</TableCell>
         </TableRow>
         <TableRow highlighted>
           <TableHead scope="row">{t.nov}</TableHead>
-          <TableCell numeric>¥14,900</TableCell>
+          <TableCell numeric>{t.costs.nov}</TableCell>
         </TableRow>
         <TableRow>
           <TableHead scope="row">{t.dec}</TableHead>
-          <TableCell numeric>¥11,350</TableCell>
+          <TableCell numeric>{t.costs.dec}</TableCell>
         </TableRow>
       </TableBody>
     </Table>
@@ -226,11 +247,11 @@ function WithCaption() {
       <TableBody>
         <TableRow>
           <TableHead scope="row">{t.oct}</TableHead>
-          <TableCell numeric>¥12,400</TableCell>
+          <TableCell numeric>{t.costs.oct}</TableCell>
         </TableRow>
         <TableRow>
           <TableHead scope="row">{t.nov}</TableHead>
-          <TableCell numeric>¥14,900</TableCell>
+          <TableCell numeric>{t.costs.nov}</TableCell>
         </TableRow>
       </TableBody>
     </Table>
@@ -289,19 +310,19 @@ function InCard() {
             <TableHead scope="row">{t.oct}</TableHead>
             <TableCell numeric>42</TableCell>
             <TableCell numeric>1,860</TableCell>
-            <TableCell numeric>¥12,400</TableCell>
+            <TableCell numeric>{t.costs.oct}</TableCell>
           </TableRow>
           <TableRow>
             <TableHead scope="row">{t.nov}</TableHead>
             <TableCell numeric>51</TableCell>
             <TableCell numeric>2,240</TableCell>
-            <TableCell numeric>¥14,900</TableCell>
+            <TableCell numeric>{t.costs.nov}</TableCell>
           </TableRow>
           <TableRow highlighted>
             <TableHead scope="row">{t.dec}</TableHead>
             <TableCell numeric>38</TableCell>
             <TableCell numeric>1,705</TableCell>
-            <TableCell numeric>¥11,350</TableCell>
+            <TableCell numeric>{t.costs.dec}</TableCell>
           </TableRow>
         </TableBody>
         <TableFooter>
@@ -309,7 +330,7 @@ function InCard() {
             <TableHead scope="row">{t.total}</TableHead>
             <TableCell numeric>131</TableCell>
             <TableCell numeric>5,805</TableCell>
-            <TableCell numeric>¥38,650</TableCell>
+            <TableCell numeric>{t.costs.threeMonths}</TableCell>
           </TableRow>
         </TableFooter>
       </Table>

@@ -139,6 +139,11 @@
       padding-block: 0;
     }
 
+    /* Hangul reaches further down, so the pixel that the even height adds below would show. */
+    .ui-source-list__lines.ui-ink-box:lang(ko) {
+      block-size: auto;
+    }
+
     .ui-source-list__lines.ui-ink-box > * {
       margin-block: 0;
     }

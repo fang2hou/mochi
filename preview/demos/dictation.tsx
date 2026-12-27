@@ -19,7 +19,7 @@ export const meta: DemoMeta = {
   order: 20,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     asking: "マイクの許可待ち",

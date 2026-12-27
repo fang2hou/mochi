@@ -15,7 +15,7 @@ export const meta: DemoMeta = {
   order: 8,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     one: "基本",
     disabled: "無効",
@@ -46,6 +46,12 @@ const texts = defineTexts({
     people: "人数",
     plan: "契約プラン",
     nextBill: "次回の請求",
+    prices: {
+      light: "¥980",
+      standard: "¥2,400",
+      team: "¥7,800",
+      enterprise: "¥24,000",
+    },
   },
   zh: {
     one: "基本用法",
@@ -76,6 +82,12 @@ const texts = defineTexts({
     people: "人数",
     plan: "套餐",
     nextBill: "下次账单",
+    prices: {
+      light: "¥980",
+      standard: "¥2,400",
+      team: "¥7,800",
+      enterprise: "¥24,000",
+    },
   },
   en: {
     one: "Basic",
@@ -107,6 +119,12 @@ const texts = defineTexts({
     people: "Seats",
     plan: "Plan",
     nextBill: "Next bill",
+    prices: {
+      light: "¥980",
+      standard: "¥2,400",
+      team: "¥7,800",
+      enterprise: "¥24,000",
+    },
   },
 });
 
@@ -231,18 +249,18 @@ function Sizes() {
 function Plans() {
   const t = useTexts(texts);
   const plans = [
-    { value: "light", label: t.light, cells: ["¥980", "10 GB", t.p3] },
+    { value: "light", label: t.light, cells: [t.prices.light, "10 GB", t.p3] },
     {
       value: "standard",
       label: t.standard,
       tag: t.usual,
-      cells: ["¥2,400", "100 GB", t.p20],
+      cells: [t.prices.standard, "100 GB", t.p20],
     },
-    { value: "team", label: t.team, cells: ["¥7,800", "500 GB", t.p100] },
+    { value: "team", label: t.team, cells: [t.prices.team, "500 GB", t.p100] },
     {
       value: "enterprise",
       label: t.enterprise,
-      cells: ["¥24,000", "2 TB", t.unlimited],
+      cells: [t.prices.enterprise, "2 TB", t.unlimited],
     },
   ];
   const [plan, setPlan] = useState("standard");

@@ -28,7 +28,7 @@ export const meta: DemoMeta = {
   order: 2,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     danger: "取り消せない操作",
     warning: "注意が必要な操作",

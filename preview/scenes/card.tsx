@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./card.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { trip: "秋の社員旅行", when: "10月18日　箱根" },
   zh: { trip: "秋日团建", when: "10 月 18 日　莫干山" },
   en: { trip: "Fall trip", when: "Oct 18, Lake Tahoe" },

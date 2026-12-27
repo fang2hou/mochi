@@ -4,7 +4,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/inline-edit.css";
 import "./inline-edit.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { chosen: "夏", rest: "の花火", note: "6月12日に作成" },
   zh: { chosen: "夏天", rest: "去海边", note: "6 月 12 日创建" },
   en: { chosen: "Summer", rest: " trip", note: "Created on June 12" },

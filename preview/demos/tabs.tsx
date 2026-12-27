@@ -15,7 +15,7 @@ export const meta: DemoMeta = {
   order: 15,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     sizes: "サイズ",
     basic: "基本",

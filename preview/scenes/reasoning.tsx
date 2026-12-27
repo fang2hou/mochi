@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./reasoning.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     took: "思考時間",
     thought: "全部で12名。\n6名席をふたつ、\nつなげてもらおう。",

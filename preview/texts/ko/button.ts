@@ -1,0 +1,60 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "기본",
+    tones: "톤",
+    tonesNote:
+      "가장 중요한 동작 하나에만 primary를 쓰고, 나머지에는 차분한 톤을 사용합니다.",
+    onColour: "색상 배경 위",
+    onColourNote:
+      "색이 깔린 배경 위에 흰색 버튼을 놓을 때는 surface를 사용하세요.",
+    withIcon: "아이콘과 함께 사용",
+    iconOnly: "아이콘 단독",
+    iconOnlyNote: "접근성 이름과 호버 툴팁이 표시되도록 label을 전달하세요.",
+    iconTones: "아이콘 버튼 톤",
+    link: "링크로 사용",
+    linkNote: "다른 페이지로 이동할 때는 render prop에 <a> 태그를 전달합니다.",
+    pressed: "눌린 상태",
+    disabled: "비활성화",
+    loading: "불러오는 중",
+    loadingNote:
+      "불러오는 중 상태와 완료 상태로 바뀌어도 버튼 너비는 흔들리지 않고 유지됩니다.",
+    sizes: "크기",
+    sizesNote:
+      "높이는 36px, 32px, 28px, 24px 네 가지이며 모서리 둥글기도 크기에 맞춰 조절됩니다.",
+    iconSizes: "아이콘 버튼 크기",
+    saveIt: "저장",
+    backToDraft: "초안으로 되돌리기",
+    cancelIt: "취소",
+    details: "자세히 보기",
+    later: "나중에",
+    sort: "정렬",
+    remove: "삭제",
+    revoke: "권한 해제",
+    leave: "나가기",
+    overwrite: "덮어쓰기",
+    review: "검토하기",
+    summary: "요약 작성",
+    start: "회의 시작",
+    addItem: "항목 추가",
+    next: "계속",
+    guide: "가이드 읽기",
+    settings: "설정",
+    pin: "고정",
+    edit: "수정",
+    scene: "다이얼로그 하단 버튼",
+    sceneNote:
+      "다이얼로그 하단에서는 버튼들이 너비를 고르게 나눠 가지며, primary는 하나만 둡니다.",
+    exportMinutes: "회의록 내보내기",
+    close: "닫기",
+    sceneText:
+      "결정 사항과 할 일을 참석자 전원에게 바로 공유할 수 있게 정리해 내보냅니다.",
+    more: "더보기",
+    polish: "요약 다듬기",
+    exportIt: "내보내기",
+    advice: "사용 가이드",
+    adviceDo: "가장 중요한 동작 하나에만 primary를 사용합니다.",
+    adviceDont: "primary 버튼 두 개를 나란히 배치하지 않습니다.",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/button")>;

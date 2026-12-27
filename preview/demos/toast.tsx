@@ -23,7 +23,7 @@ export const meta: DemoMeta = {
   order: 9,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     promise: "非同期処理の通知",

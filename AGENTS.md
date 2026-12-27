@@ -4,26 +4,28 @@ mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distrib
 
 ## Commands
 
-| Command                    | What it does                                                                                                                      |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `mise run install`         | Install dependencies and turn on the pre-push hook                                                                                |
-| `mise run dev`             | The preview with hot reload; `PORT=…` chooses the port                                                                            |
-| `mise run serve`           | Build the preview and serve the static result                                                                                     |
-| `mise run check`           | `bun lint`, `bun fmt --check`, `bun check`, `bun test`, registry, themes, design, `check:examples` and `check:site`, side by side |
-| `mise run fonts`           | Write the font sheets of IBM Plex and copy their files into the preview                                                           |
-| `mise run fonts:make`      | Make the files of Outfit and M PLUS 1p and their sheets anew; needed only when a decision about them changes                      |
-| `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                                               |
-| `mise run themes`          | Write the sheets of the themes from `tokens.css` and their decisions                                                              |
-| `mise run review <folder>` | Look for breaches of the design in source                                                                                         |
-| `mise run check:site`      | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine                               |
-| `mise run check:examples`  | Compile the code of every example as it is copied from the preview                                                                |
-| `mise run publish`         | `check:site` for `main`, then put it on the site; `--dry-run` does all but the push                                               |
+| Command                    | What it does                                                                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mise run install`         | Install dependencies and turn on the pre-push hook                                                                                               |
+| `mise run dev`             | The preview with hot reload; `PORT=…` chooses the port                                                                                           |
+| `mise run serve`           | Build the preview and serve the static result                                                                                                    |
+| `mise run check`           | `bun lint`, `bun fmt --check`, `bun check`, `bun test`, registry, themes, design, `check:examples`, `check:texts` and `check:site`, side by side |
+| `mise run fonts`           | Write the font sheets of IBM Plex and copy their files into the preview                                                                          |
+| `mise run fonts:make`      | Make the files of Outfit and M PLUS 1p and their sheets anew; needed only when a decision about them changes                                     |
+| `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                                                              |
+| `mise run themes`          | Write the sheets of the themes from `tokens.css` and their decisions                                                                             |
+| `mise run review <folder>` | Look for breaches of the design in source                                                                                                        |
+| `mise run check:site`      | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine                                              |
+| `mise run check:examples`  | Compile the code of every example as it is copied from the preview                                                                               |
+| `mise run check:texts`     | Name the texts a further language lacks                                                                                                          |
+| `mise run publish`         | `check:site` for `main`, then put it on the site; `--dry-run` does all but the push                                                              |
 
 Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. No GitHub workflow, no tags, no releases. A tool's defaults stand; an override needs a one-sentence reason in the pull request.
 
 ## Layout
 
 - `registry/ui/`: one flat folder with every component, hook and helper, and `tokens.css`, `base.css`, `fonts.css`, `fonts-ja.css`, `fonts-zh.css`, `fonts-zh-hant.css`, `fonts-ko.css`, `shadcn-bridge.css`.
+- `preview/texts/`: the texts of the further languages.
 - `preview/`: the Vite app. `preview/demos/<name>.tsx` is one demo per component; `preview/scenes/<name>.tsx` is what its tile on the opening page shows; `preview/src` is the frame, `preview/example-code.ts` makes the code of the examples.
 - `tooling/`: the registry generator and its contract check.
 - `brand/`: the letters of the name. They are outlines from the font Tokyo Matcha by Khurasan Studio, free for personal and commercial use; the font itself is neither here nor on the site. `mochi.vectorcraft` is the source, one artboard per ground, and the SVGs are its export: `vectorcraft-cli run --in brand/mochi.vectorcraft --cmd document.export --params '{"path":"brand/mochi.svg","range":"all","includeArtboardFill":false,"svg":{"decimals":2}}'`. `tooling/brand.ts` holds the paths of `mochi-letters.svg`; bring a change there by hand.
@@ -159,7 +161,7 @@ The registry check enforces the ones it can; the others hold all the same.
 
 **Demos and registry**
 
-- `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component. The title is given in `ja`, `zh` and `en`; the group is one of `basics`, `inputs`, `overlays`, `display`, `layout`, `time`, `motion`, `agents`. Texts go through `defineTexts` and `useTexts`.
+- `preview/demos/<name>.tsx` exports `meta = { title, group, order }` and a default component. The title is given in `ja`, `zh` and `en`; the group is one of `basics`, `inputs`, `overlays`, `display`, `layout`, `time`, `motion`, `agents`. Texts go through `export const texts = defineTexts({…})` and `useTexts`.
 - The default component returns `<Examples>` with one `<Example title={t.disabled} of={Disabled} />` for each thing a reader would look for: a plain title of a few words, a `note` of one sentence only where the example does not say it itself. `button.tsx` is the model. Pages with `DemoSection` and `DemoRow` are still to be brought over; new ones do not use them.
 - The order: the most ordinary use, variants, states, sizes, scenes, and last `<Advice>` with `DemoDo` and `DemoDont` in turn: every two share a frame, and its halves share their rows, so stages and texts are level whatever they hold. Between them the examples show every size, tone and state.
 - An example is a function of its own in the demo file, and the build makes the code below it from exactly this function: imports from `./ui/…`, the texts written out in the language of the page, `export` before it, and any constant, type or function of the file it uses. So write it as one would in a project: state inside, values written out, no array and `.map` to save typing, no helper shared only for brevity, no `pv-` class, nothing from `../src` but `useTexts` and `Variants`. What it needs of layout is a short `style` with the tokens.
@@ -170,11 +172,13 @@ The registry check enforces the ones it can; the others hold all the same.
 - The parts and npm packages an example imports and the install command of its page does not bring stand in one line at the foot of its frame, with the commands for them. `preview/missing-parts.ts` works them out from the imports and the registry; nobody writes them by hand.
 - The stage centres the example. `ground="desk"` is for what is a white surface itself, `flush` for what fills a window. A width is written as `style={{ width: 360 }}`; the page narrows it where there is less room.
 - `mise run check:examples` compiles the code of every example in every language as a new Vite project would, and names the one that does not stand on its own.
-- The preview speaks Japanese, Simplified Chinese and English, frame and samples alike. Each language is written natively, with its own names and dates, without markers that the content is made up.
+- The preview speaks Japanese, Simplified Chinese, English and Korean, frame and samples alike. Each language is written natively, with its own names, dates and money, without markers that the content is made up. What a sample needs of a country, such as `¥12,400`, stands in its texts and not in its code.
+- Japanese, Chinese and English stand together in `defineTexts` and come with the code. A further language has one file per page, `preview/texts/<language>/<name>.ts`, `scenes/<name>.ts` for the tile, and `frame`, `opening`, `tokens` and `chat`, each of the type `FurtherTexts<typeof import(…)>`. The constants in it have the names they have beside the English, which are therefore exported; in a demo and a scene the constant is always `texts`, elsewhere its name is there once. A text that is missing is English, a list is given whole. Only who chose the language loads its files, each with the code of its page (`further-texts.ts`), and the code of the examples comes with them.
+- To add a language: its name in `languages.ts`, with `isWritten: false`, its drawn name (below), `preview/texts/<language>.ts` as `ko.ts` is, and the files. `bun tooling/check-texts.ts` lists what is missing, `?languages=all` shows what is there. `isWritten: true` puts it into the menu, the choice by the browser, `check:texts`, which then fails for a missing text, and `check:site`. A new text needs all complete languages at once.
 - The languages of the site stand in `preview/src/languages.ts` alone; one of the menu appears once `isWritten` is true there, or all of them with `?languages=all` in the address. Their names are outlines in `language-names.ts`, written by `uv run tooling/language-names.py <folder of fonts>`, which holds the corrections by eye. Never edit them by hand.
 - The name, the mark, the install address and the address of the site live in `tooling/brand.ts`, the title and description of the page in `preview/src/head-texts.ts`.
 - The commands per agent live in `tooling/agent-setup.ts`, the prompt to hand over in `preview/src/agent-prompt.ts`, the form each package manager gives a command in `tooling/package-managers.ts`. The README repeats them for bun and a test compares them. On the site every command is written for the one manager that was chosen (`usePackageManager`); none names a runner itself. A command stands there only after it was run, and an agent only when its own documentation agrees.
-- A tile of the opening page shows a scene, `preview/scenes/<name>.tsx` with its sheet beside it, made for this one part: one moment, the most telling one, at natural size or larger, never a list of variants or a small page. It is centred with air or runs out over an edge on purpose, unlike the tiles beside it, with real words of office life in the three languages and one small detail that gives it a feeling. A part without a scene still shows its examples there, small.
+- A tile of the opening page shows a scene, `preview/scenes/<name>.tsx` with its sheet beside it, made for this one part: one moment, the most telling one, at natural size or larger, never a list of variants or a small page. It is centred with air or runs out over an edge on purpose, unlike the tiles beside it, with real words of office life in every language and one small detail that gives it a feeling. A part without a scene still shows its examples there, small.
 - A scene returns `<Scene name ground>` with the real parts in it. What opens in a portal stands open with the classes of the part, for the part itself would take the focus, listen to Escape and place itself by the window. Grounds are the four of `Scene`, and gold is on one tile in six at most.
 - A scene is still at rest. `useBeats(180, 700)` gives the beat it is in while it plays its moment once, 0.6 to 2 s, under the pointer, with the focus, or under a finger when all of it has come into view; everything between the beats is a transition in its sheet, so no script runs per frame. What lives by moving has a slow animation, which the tile holds still out of view. Under reduced motion nothing plays.
 - Where the tile is narrow, `@container pv-scene (width < 220px)` leaves something out or crops it on purpose. A scene loads no demo and belongs to a part; the registry check reads both.

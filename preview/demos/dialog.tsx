@@ -81,7 +81,7 @@ export const meta: DemoMeta = {
   order: 1,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     sizes: "サイズ",
     sizesNote: "モバイル画面では large、wide、full は全画面表示になります。",

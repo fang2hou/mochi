@@ -26,7 +26,7 @@ export const meta: DemoMeta = {
   order: 9,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     cities: [
       "札幌市",

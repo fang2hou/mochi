@@ -6,7 +6,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/audio-visualizer.css";
 import "./dictation.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     words: ["田中さんに", "遅れると", "伝えて"],
     stop: "中止",

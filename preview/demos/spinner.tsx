@@ -23,7 +23,7 @@ export const meta: DemoMeta = {
   order: 6,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     sizes: "サイズ",
     leading: "ボタンの先頭",

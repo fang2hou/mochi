@@ -31,7 +31,7 @@ export const meta: DemoMeta = {
   order: 0,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     live: "質問から回答まで",

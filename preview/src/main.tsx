@@ -14,14 +14,18 @@ import "../../registry/ui/fonts-zh.css";
 import "../../registry/ui/fonts-ko.css";
 import "./preview.css";
 import { App } from "./app";
-import { LanguageProvider } from "./language";
+import { LanguageProvider, startingTexts } from "./language";
 
 const root = document.getElementById("root");
 if (root === null) throw new Error("The page has no #root");
-createRoot(root).render(
-  <StrictMode>
-    <LanguageProvider>
-      <App />
-    </LanguageProvider>
-  </StrictMode>,
-);
+const app = createRoot(root);
+const render = () =>
+  app.render(
+    <StrictMode>
+      <LanguageProvider>
+        <App />
+      </LanguageProvider>
+    </StrictMode>,
+  );
+if (startingTexts === undefined) render();
+else void startingTexts.then(render);

@@ -4,6 +4,12 @@
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": ["vite/client"]
   },
-  "include": ["registry/ui", "preview/src", "preview/demos", "preview/scenes"],
+  "include": [
+    "registry/ui",
+    "preview/src",
+    "preview/demos",
+    "preview/scenes",
+    "preview/texts"
+  ],
   "exclude": ["**/*.test.ts", "**/*.test.tsx"]
 }

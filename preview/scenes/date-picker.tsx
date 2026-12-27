@@ -5,7 +5,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/popover.css";
 import "./date-picker.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: "締め切り",
   zh: "截止日期",
   en: "Due date",

@@ -1,0 +1,36 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "기본",
+    basicNote: "위아래 방향키로 1씩, Shift를 누른 채로는 10씩 값을 조절합니다.",
+    unit: "단위 표시",
+    limits: "최솟값, 최댓값, 증감 단위",
+    money: "금액 입력",
+    moneyNote:
+      "가격처럼 단위가 큰 숫자를 직접 입력할 때는 증감 버튼을 숨기는 편이 깔끔합니다.",
+    percent: "백분율",
+    sizes: "크기",
+    empty: "비어 있는 상태",
+    disabled: "비활성화",
+    readOnly: "읽기 전용",
+    invalid: "입력 오류",
+    over: "최대 수용 인원은 30명입니다",
+    time: "소요 시간",
+    minutes: "분",
+    people: "인원",
+    amount: "금액",
+    rate: "비율",
+    limit: "상한",
+    noLimit: "제한 없음",
+    items: "개",
+    scene: "팀 워크숍 예산 계산",
+    persons: "명",
+    upTo: "최대 30명까지 가능",
+    price: 35000,
+    perPerson: "1인당 비용",
+    yen: "원",
+    sum: "합계",
+    sign: "₩",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/number-field")>;

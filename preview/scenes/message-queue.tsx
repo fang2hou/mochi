@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./message-queue.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: ["参加者にメールする", "お弁当を頼む", "会議室を取る"],
   zh: ["给大家发通知", "订十份盒饭", "借一间会议室"],
   en: ["Email everyone", "Order lunch", "Book a room"],

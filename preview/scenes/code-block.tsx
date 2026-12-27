@@ -7,7 +7,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/code-block.css";
 import "./code-block.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { copy: "コピー", what: "おやつ", where: "3階" },
   zh: { copy: "复制", what: "下午茶", where: "三楼" },
   en: { copy: "Copy", what: "Tea", where: "Lobby" },

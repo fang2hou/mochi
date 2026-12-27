@@ -5,7 +5,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./empty-state.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     done: "全部片づきました。ひと息どうぞ。",
     short: "ひと息どうぞ。",

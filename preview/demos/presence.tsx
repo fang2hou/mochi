@@ -21,7 +21,7 @@ export const meta: DemoMeta = {
   order: 1,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     own: "カスタムパネルの開閉",
     ownNote:

@@ -48,7 +48,7 @@ export function SuggestionList({
       ja: { label: "質問の候補" },
       zh: { label: "推荐提问" },
       "zh-Hant": { label: "提問建議" },
-      ko: { label: "추천 질문" },
+      ko: { label: "추천 프롬프트" },
       en: { label: "Suggestions" },
     },
     { label },

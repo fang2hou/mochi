@@ -4,6 +4,7 @@ import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { type LazyModule, lazyModule } from "../../registry/ui/lazy-module";
 import { Notice } from "../../registry/ui/notice";
+import { textsOfPage } from "./further-texts";
 import { useTexts } from "./language";
 import { frameTexts } from "./texts";
 
@@ -59,10 +60,12 @@ function Unloaded() {
 
 export const pageCode = <Props = object,>(
   load: () => Promise<Module<Props>>,
+  // The file of its texts in a further language.
+  page?: string,
 ): LazyModule<ComponentType<Props>> =>
   lazyModule(() =>
-    load().then(
-      (module) => module.default,
+    Promise.all([load(), page === undefined ? null : textsOfPage(page)]).then(
+      ([module]) => module.default,
       (error: unknown) => {
         console.error(error);
         return Unloaded;

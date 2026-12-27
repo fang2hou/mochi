@@ -8,7 +8,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./accordion.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     badge: "社員証を忘れた",
     badgeAnswer: "受付で借ります。",

@@ -5,7 +5,7 @@ import { Scene, useBeats } from "../src/scene";
 import { TypedText } from "../src/typed-text";
 import "./field.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     label: "メール",
     hint: "確認メールが届きます",

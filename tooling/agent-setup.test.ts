@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
+import { Glob } from "bun";
 import { join } from "node:path";
 import { agentPrompt } from "../preview/src/agent-prompt";
-import { languages } from "../preview/src/languages";
 import {
   agentCommands,
   componentsJson,
@@ -58,6 +58,19 @@ test("the README says the same as the home page", () => {
     expect(byHand).toContain(`\`${runner} shadcn@latest …\``);
 });
 
+// By its path alone, for its types belong to the page.
+const textsFolder = join(import.meta.dir, "../preview/texts");
+const furtherPrompts = await Promise.all(
+  [...new Glob("*/opening.ts").scanSync(textsFolder)].map(async (file) => {
+    const { default: page } = (await import(join(textsFolder, file))) as {
+      readonly default: {
+        readonly prompts: (commands: object) => string;
+      };
+    };
+    return page.prompts;
+  }),
+);
+
 test("the prompt has every command in every language, for the chosen manager", () => {
   const blocks = (prompt: string) => prompt.match(/^```[\s\S]*?^```$/gm);
   for (const manager of packageManagers) {
@@ -69,8 +82,14 @@ test("the prompt has every command in every language, for the chosen manager", (
         mcp,
       ]),
     ];
-    for (const language of languages) {
-      const prompt = agentPrompt(language, manager);
+    for (const prompt of [
+      agentPrompt("ja", manager),
+      agentPrompt("zh", manager),
+      agentPrompt("en", manager),
+      ...furtherPrompts.map((write) =>
+        write({ manager, ...agentCommands(manager) }),
+      ),
+    ]) {
       expect(blocks(prompt)).toEqual(blocks(agentPrompt("en", manager)));
       for (const command of commands) expect(prompt).toContain(command);
     }

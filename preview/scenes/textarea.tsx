@@ -4,7 +4,7 @@ import { Scene, useBeats } from "../src/scene";
 import { TypedText } from "../src/typed-text";
 import "./textarea.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     note: "おつかれさま！\nお菓子あります",
     more: "\nご自由にどうぞ",

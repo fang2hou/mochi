@@ -35,7 +35,7 @@ export const meta: DemoMeta = {
   order: 2,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote: "通常は lucide-react のアウトラインアイコンを使います。",

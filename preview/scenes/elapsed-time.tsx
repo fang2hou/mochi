@@ -6,7 +6,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene } from "../src/scene";
 import "./elapsed-time.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: "コーヒーを淹れています",
   zh: "正在冲泡咖啡",
   en: "Coffee is brewing",

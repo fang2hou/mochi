@@ -3,7 +3,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/caret.css";
 import "./caret.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { before: "は", last: "い" },
   zh: { before: "早", last: "安" },
   en: { before: "H", last: "i" },

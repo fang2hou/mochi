@@ -16,7 +16,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./sidebar.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     inbox: "受信箱",
     today: "今日の予定",

@@ -25,7 +25,7 @@ interface MeterTexts {
   readonly fullNote: string;
 }
 
-const texts = defineTexts<MeterTexts>({
+export const texts = defineTexts<MeterTexts>({
   ja: {
     statesNote:
       "ホバーまたはクリックで内訳が開き、80%でオレンジ、95%で赤に変わります。",

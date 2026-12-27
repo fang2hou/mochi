@@ -8,7 +8,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./action-bar.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     rows: ["経費の精算", "名刺の追加", "備品の注文", "郵便の受け取り"],
     dates: ["12月8日", "12月5日", "12月4日", "12月1日"],

@@ -36,7 +36,7 @@ export const meta: DemoMeta = {
   order: 5,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     sideTitle: "表示方向",

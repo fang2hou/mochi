@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./radio-group.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     post: ["普通郵便", "3日ほどで届きます"],
     fast: ["速達", "明日の午前に届きます"],

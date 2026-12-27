@@ -17,7 +17,7 @@ export const meta: DemoMeta = {
   order: 14,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote: "質問が1問だけなら、確認画面を挟まずそのまま送信します。",

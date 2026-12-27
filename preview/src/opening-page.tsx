@@ -95,6 +95,7 @@ const widths = [960, 820, 760, 640, 480, 320] as const;
 export function OpeningPage() {
   const t = useTexts(openingTexts);
   const language = useLanguage();
+  const names = useTexts(groupNames);
   const page = useRef<HTMLDivElement>(null);
   useRoom(page, widths);
   const place = useRef<Step>(undefined);
@@ -118,7 +119,7 @@ export function OpeningPage() {
         </section>
         {groups.map((group) => (
           <section key={group} className="pv-opening__section">
-            <h2 className="ui-chrome">{groupNames[language][group]}</h2>
+            <h2 className="ui-chrome">{names[group]}</h2>
             <Tiles demos={demos.filter((demo) => demo.group === group)} />
           </section>
         ))}

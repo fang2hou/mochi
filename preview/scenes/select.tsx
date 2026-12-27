@@ -7,7 +7,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./select.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: ["さくらの間", "もみじの間", "けやきの間"],
   zh: ["银杏会议室", "樱花会议室", "翠竹会议室"],
   en: ["Maple room", "Cedar room", "Birch room"],

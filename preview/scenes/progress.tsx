@@ -6,7 +6,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./progress.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { file: "四半期報告.pdf", left: ["残り40秒", "残り25秒", "残り10秒"] },
   zh: {
     file: "季度报告.pdf",

@@ -4,7 +4,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/agent-steps.css";
 import "./agent-steps.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     before: ["招待を送りました", "名簿を整えました", "席を決めました"],
     now: "名札を印刷中",

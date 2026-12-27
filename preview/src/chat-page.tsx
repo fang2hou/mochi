@@ -74,6 +74,7 @@ import { type ChatTexts, chatTexts, type SuggestionIcon } from "./chat-texts";
 import { type AgentTurn, isRunning, isWaiting, type Turn } from "./chat-turns";
 import { useDictation, useReading, useTalk } from "./chat-voice";
 import { useLanguage, useTexts } from "./language";
+import { spacesSentences } from "./languages";
 import "./chat-page.css";
 
 const starterIcons: Readonly<Record<SuggestionIcon, LucideIcon>> = {
@@ -313,7 +314,9 @@ function Writer({ chat, field, onSend, onStop, onQueue, onTalk }: WriterProps) {
     clear();
   };
   const before =
-    text === "" || language !== "en" || /\s$/.test(text) ? text : `${text} `;
+    text === "" || !spacesSentences(language) || /\s$/.test(text)
+      ? text
+      : `${text} `;
   return (
     <Composer
       ref={field}

@@ -20,7 +20,7 @@ export const meta: DemoMeta = {
   order: 16,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     withReturn: "戻るボタン付き",
     scene: "前の時点に戻す",

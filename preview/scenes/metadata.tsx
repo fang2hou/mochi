@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./metadata.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     when: ["日時", "金曜 18:00", "金曜 19:00"],
     where: ["場所", "駅前の居酒屋"],

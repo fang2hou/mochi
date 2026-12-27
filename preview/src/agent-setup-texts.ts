@@ -1,10 +1,10 @@
 import type { AgentId } from "../../tooling/agent-setup";
 import { brand } from "../../tooling/brand";
-import { defineTexts } from "./language";
+import { defineTexts } from "./define-texts";
 
 type PerAgent = Readonly<Record<AgentId, string>>;
 
-const perAgent = (notes: PerAgent) => (agent: AgentId) => notes[agent];
+export const perAgent = (notes: PerAgent) => (agent: AgentId) => notes[agent];
 
 export const agentSetupTexts = defineTexts({
   ja: {

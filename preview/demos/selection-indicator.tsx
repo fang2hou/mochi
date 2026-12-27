@@ -22,7 +22,7 @@ export const meta: DemoMeta = {
   order: 20,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     own: "基本",
     ownNote:

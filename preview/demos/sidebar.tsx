@@ -38,7 +38,7 @@ export const meta: DemoMeta = {
   order: 8,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote: "current を指定した項目が選択状態になります。",

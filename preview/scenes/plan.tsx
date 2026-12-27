@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./plan.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     title: "オフィス移転",
     steps: ["業者を決める", "荷造りをする", "住所を知らせる"],

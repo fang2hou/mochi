@@ -103,7 +103,7 @@ export function MessageQueue({
         save: "儲存",
       },
       ko: {
-        label: "전송 대기 메시지",
+        label: "전송 대기열",
         edit: "수정",
         remove: "삭제",
         sendNow: "지금 보내기",

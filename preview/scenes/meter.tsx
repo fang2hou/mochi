@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./meter.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { name: "写真の保存容量", left: "残り5GB", little: "残り1GB" },
   zh: { name: "相册空间", left: "还剩 5 GB", little: "只剩 1 GB" },
   en: { name: "Photo storage", left: "5 GB left", little: "1 GB left" },

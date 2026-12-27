@@ -22,7 +22,7 @@ export const meta: DemoMeta = {
   order: 5,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     groups: "基本",
     counted: "件数付き",

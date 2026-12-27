@@ -14,14 +14,17 @@ export function JointedText({ text }: JointedTextProps) {
   return (
     <span className="pv-jointed">
       {clausesOf(text).map((clause, place) => (
-        <span key={place} className="pv-jointed__clause">
-          {piecesOf(clause, language).map((piece, index) => (
-            <Fragment key={index}>
-              {index > 0 && <wbr />}
-              {piece}
-            </Fragment>
-          ))}
-        </span>
+        <Fragment key={place}>
+          <span className="pv-jointed__clause">
+            {piecesOf(clause.trimEnd(), language).map((piece, index) => (
+              <Fragment key={index}>
+                {index > 0 && <wbr />}
+                {piece}
+              </Fragment>
+            ))}
+          </span>
+          {clause.endsWith(" ") && " "}
+        </Fragment>
       ))}
     </span>
   );

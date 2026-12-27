@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./skeleton.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     mark: "森",
     name: "森 葵",

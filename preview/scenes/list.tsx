@@ -5,7 +5,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./list.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: [
     ["来期の事業計画", "佐藤さんが今朝更新"],
     ["オフィスの移転", "昨日"],

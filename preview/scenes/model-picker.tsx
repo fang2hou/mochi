@@ -7,7 +7,7 @@ import "../../registry/ui/menu.css";
 import "../../registry/ui/model-picker.css";
 import "./model-picker.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     levels: [
       ["はやい", "すぐに答えます"],

@@ -18,7 +18,7 @@ export const meta: DemoMeta = {
   order: 1,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     withIcon: "アイコン付き",
@@ -53,6 +53,7 @@ const texts = defineTexts({
     nextTerm: "来期の体制について",
     addAgenda: "議題を追加",
     add: "追加",
+    sign: "¥",
   },
   zh: {
     basic: "基本用法",
@@ -87,6 +88,7 @@ const texts = defineTexts({
     nextTerm: "下一季度的分工",
     addAgenda: "添加议题",
     add: "添加",
+    sign: "¥",
   },
   en: {
     basic: "Basic",
@@ -123,6 +125,7 @@ const texts = defineTexts({
     nextTerm: "Next quarter’s team roles",
     addAgenda: "Add item",
     add: "Add",
+    sign: "¥",
   },
 });
 
@@ -157,7 +160,7 @@ function WithUnit() {
       inputMode="numeric"
       aria-label={t.budget}
       defaultValue="1,280,000"
-      leading="¥"
+      leading={t.sign}
       trailing={t.tax}
       inputClassName="ui-tabular"
       style={{ width: 280 }}

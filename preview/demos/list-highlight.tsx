@@ -15,7 +15,7 @@ export const meta: DemoMeta = {
   order: 21,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     current: "選択項目のあるリスト",
     currentNote: "選択中の行とホバー中の行の背景をまとめて表示します。",

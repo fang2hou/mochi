@@ -5,7 +5,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./search-field.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     word: "名刺",
     files: ["名刺デザイン", "名刺用の写真", "名刺の領収書"],

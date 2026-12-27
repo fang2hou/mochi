@@ -20,7 +20,7 @@ import { CopyCommandWithChoice } from "./copy-command";
 import { DemoBoundary } from "./demo-boundary";
 import { Code } from "./demo";
 import { demos, type Demo } from "./demos";
-import { useLanguage, useTexts } from "./language";
+import { textsIn, useLanguage, useTexts } from "./language";
 import { loadsAhead, nothingToLoad } from "./loading";
 import { pageCode } from "./page-code";
 import { usePackageManager } from "./package-manager";
@@ -132,7 +132,7 @@ function PartHead({ demo, view }: PartHeadProps) {
         <TextMorph
           render={<h1 />}
           className="pv-top__title"
-          text={demo.title[language]}
+          text={textsIn(demo.title, language)}
         />
         <TextMorph
           render={<code />}

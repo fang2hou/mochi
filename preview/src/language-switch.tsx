@@ -17,7 +17,7 @@ import { languageNames } from "./language-names";
 import type { SiteLanguage } from "./languages";
 import "./language-switch.css";
 
-const texts = defineTexts({
+export const switchTexts = defineTexts({
   ja: { more: "その他の言語" },
   zh: { more: "其他语言" },
   en: { more: "More languages" },
@@ -75,7 +75,7 @@ export function LanguageSwitch({
   chosen,
   onChoose,
 }: LanguageSwitchProps) {
-  const { more } = useTexts(texts);
+  const { more } = useTexts(switchTexts);
   const inMenu = menuLanguages.find((language) => language === chosen);
   return (
     <Menu>

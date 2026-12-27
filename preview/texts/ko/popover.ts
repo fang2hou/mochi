@@ -1,0 +1,40 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "기본",
+    side: "방향",
+    align: "정렬",
+    emptyText: "빈 상태",
+    sidesNote: "",
+    top: "위",
+    bottom: "아래",
+    left: "왼쪽",
+    right: "오른쪽",
+    start: "시작",
+    center: "가운데",
+    end: "끝",
+    notices: "알림",
+    two: "새 회의록 2건이 정리되었습니다.",
+    padded: "내부 여백",
+    paddedNote:
+      "텍스트나 폼 컨트롤을 넣을 때는 padded를 지정하세요. 기본 여백은 메뉴형 목록에 맞춘 4px입니다.",
+    view: "표시 설정",
+    viewText: "최근 며칠 동안의 활동을 표시할지 정합니다.",
+    days: "표시 기간(일)",
+    apply: "적용",
+    none: "새 알림 없음",
+    noneText: "통화가 끝나면 여기에 회의록이 올라옵니다.",
+    grows: "방향 고정",
+    growsNote:
+      "내용이 늘어나도 팝오버 방향이 반대쪽으로 뒤집히지 않도록 lockSide를 설정합니다.",
+    addGuests: "참석자 추가",
+    guests: "참석자",
+    oneMore: "한 명 더 추가",
+    sato: "김서연",
+    tanaka: "박지훈",
+    suzuki: "이수빈",
+    takahashi: "정우진",
+    ito: "최유진",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/popover")>;

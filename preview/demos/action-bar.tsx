@@ -17,7 +17,7 @@ export const meta: DemoMeta = {
   order: 15,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     centred: "基本",
     centredNote: "framed を指定すると、バー全体を1つの枠にまとめます。",

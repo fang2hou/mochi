@@ -9,7 +9,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./page-header.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { title: "新人研修", draft: "下書き", open: "公開中", publish: "公開" },
   zh: { title: "新人培训", draft: "草稿", open: "已发布", publish: "发布" },
   en: { title: "Goals", draft: "Draft", open: "Shared", publish: "Share" },

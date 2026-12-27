@@ -18,7 +18,7 @@ export const meta: DemoMeta = {
   order: 1,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     compared: "ありとなしの比較",
     corners: "拡縮中も角丸を保つ",

@@ -22,7 +22,7 @@ import {
   versionShown,
   waitOf,
 } from "./chat-turns";
-import { type Language, useLanguage } from "./language";
+import { type SiteLanguage, textsIn, useLanguage } from "./language";
 
 export interface Chat {
   readonly id: string;
@@ -53,11 +53,8 @@ const beforeNextMs = 600;
 const today = new Date(2026, 11, 24, 8, 30);
 
 // As many letters as each script needs to read at the same pace.
-const lettersPerTick: Readonly<Record<Language, number>> = {
-  ja: 2,
-  zh: 2,
-  en: 5,
-};
+const lettersPerTick = (language: SiteLanguage) =>
+  /^(?:ja|zh|ko)/.test(language) ? 2 : 5;
 
 const workdays: readonly number[] = (() => {
   const days: number[] = [];
@@ -419,7 +416,7 @@ export function useChatAgent(): readonly [
 ] {
   const language = useLanguage();
   const [agent] = useState(() =>
-    createChatAgent(chatTexts[language], lettersPerTick[language]),
+    createChatAgent(textsIn(chatTexts, language), lettersPerTick(language)),
   );
   useEffect(() => agent.close, [agent]);
   return [useSyncExternalStore(agent.subscribe, agent.chats), agent];

@@ -35,7 +35,7 @@ export function Checkpoint({
       ja: { return: "ここに戻る" },
       zh: { return: "回到这里" },
       "zh-Hant": { return: "回到這裡" },
-      ko: { return: "여기로 돌아가기" },
+      ko: { return: "이 지점으로 되돌리기" },
       en: { return: "Restore" },
     },
     { return: returnLabel },

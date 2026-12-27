@@ -8,7 +8,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./message.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { words: "できました！", good: "いいね" },
   zh: { words: "方案做好啦！", good: "赞" },
   en: { words: "It’s ready!", good: "Good" },

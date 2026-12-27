@@ -15,7 +15,7 @@ export const meta: DemoMeta = {
   order: 10,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     scene: "ストリーミング出力",
     sceneNote:

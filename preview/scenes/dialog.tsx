@@ -4,7 +4,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/dialog.css";
 import "./dialog.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     title: "全員に送りますか？",
     text: "128名にメールが届きます。",

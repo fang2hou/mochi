@@ -37,7 +37,7 @@ interface ExchangeTexts {
   readonly below: string;
 }
 
-const texts = defineTexts<ExchangeTexts>({
+export const texts = defineTexts<ExchangeTexts>({
   ja: {
     loading: "読み込み中のスケルトン",
     loadingNote: "時間がかかるときだけ、同じ形のスケルトンを表示します。",

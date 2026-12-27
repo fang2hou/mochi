@@ -4,7 +4,7 @@ import { Scene, useBeats } from "../src/scene";
 import { TypedText } from "../src/typed-text";
 import "./input.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: ["佐藤 ", "佐藤 あ", "佐藤 あおい", "佐藤 葵"],
   zh: ["林晓", "林晓w", "林晓wen", "林晓雯"],
   en: ["Emma F", "Emma Fi", "Emma Fiel", "Emma Field"],

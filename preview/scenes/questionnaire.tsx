@@ -5,7 +5,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/questionnaire.css";
 import "./questionnaire.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     ask: "差し入れは何にする？",
     one: "ドーナツ",

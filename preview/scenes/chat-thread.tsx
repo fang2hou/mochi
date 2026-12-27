@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./chat-thread.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     before: "開店は11時半です。",
     question: "雨でも行ける？",

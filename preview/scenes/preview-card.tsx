@@ -9,7 +9,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./preview-card.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     text: ["領収書は", "田中さん", "まで。"],
     short: "田中",

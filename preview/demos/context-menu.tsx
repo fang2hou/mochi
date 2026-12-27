@@ -41,7 +41,7 @@ export const meta: DemoMeta = {
   order: 7,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     radio: "単一選択",
     sort: "並び順",

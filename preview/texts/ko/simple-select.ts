@@ -1,0 +1,41 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    one: "기본",
+    disabled: "비활성화",
+    sizes: "크기",
+    notChosen: "플레이스홀더",
+    noOptions: "선택 가능한 항목 없음",
+    place: "장소",
+    choosePlace: "장소 선택",
+    noPlace: "선택할 수 있는 장소가 없습니다",
+    north: "서관 3층 회의실",
+    south: "동관 1층 라운지",
+    online: "온라인 화상 회의",
+    scene: "요금제 비교 선택",
+    sceneNote:
+      "옵션 배열에 열 데이터를 함께 넘기면 인원수, 저장 공간, 요금 같은 수치를 줄 맞춰 보여 줄 수 있습니다.",
+    light: "스타터",
+    standard: "스탠다드",
+    usual: "기본",
+    team: "팀",
+    enterprise: "엔터프라이즈",
+    p3: "3명",
+    p20: "20명",
+    p100: "100명",
+    unlimited: "무제한",
+    perMonth: "월 요금",
+    price: "요금",
+    storage: "저장 공간",
+    people: "사용 인원",
+    plan: "요금제",
+    nextBill: "다음 결제 금액",
+    prices: {
+      light: "₩9,900",
+      standard: "₩24,000",
+      team: "₩79,000",
+      enterprise: "₩240,000",
+    },
+  },
+} satisfies FurtherTexts<typeof import("../../demos/simple-select")>;

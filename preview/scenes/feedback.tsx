@@ -5,7 +5,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./feedback.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: "申請する",
   zh: "提交申请",
   en: "Send request",

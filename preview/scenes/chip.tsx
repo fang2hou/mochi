@@ -6,7 +6,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./chip.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: ["佐藤", "高橋", "中村", "森"],
   zh: ["晓雯", "陈宇", "思远", "吴磊"],
   en: ["Emma", "Oscar", "Sofia", "James"],

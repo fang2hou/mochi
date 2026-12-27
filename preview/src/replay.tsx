@@ -3,7 +3,7 @@ import { Button } from "../../registry/ui/button";
 import { DemoRow } from "./demo";
 import { defineTexts, useTexts } from "./language";
 
-const texts = defineTexts({
+export const replayTexts = defineTexts({
   ja: { again: "もう一度再生" },
   zh: { again: "重新播放" },
   en: { again: "Play again" },
@@ -24,7 +24,7 @@ export function useStage(last: number, ms: number): number {
 
 // A scene that plays by itself, with a button that starts it anew.
 export function Replay({ children }: { readonly children: ReactNode }) {
-  const t = useTexts(texts);
+  const t = useTexts(replayTexts);
   const [round, setRound] = useState(0);
   return (
     <>

@@ -22,7 +22,7 @@ export const meta: DemoMeta = {
   order: 6,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     surfaces: "基本",
     disabled: "無効",

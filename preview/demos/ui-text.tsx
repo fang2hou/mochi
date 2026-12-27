@@ -21,7 +21,7 @@ export const meta: DemoMeta = {
   order: 3,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     reload: "再読み込み",
     each: "対応言語",
