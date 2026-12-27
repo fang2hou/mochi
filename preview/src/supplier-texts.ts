@@ -400,8 +400,18 @@ export const supplierTexts = defineTexts<SupplierTexts>({
       flag: "照合エラー",
       why: "公表サイトのデータに該当する番号がありません。同じ証明書のフッターでは、表の「8」が「3」と印字されています。",
       readings: [
-        { value: "T3180001062418", note: "該当あり：株式会社青葉紙業" },
-        { value: "T8180001062418", note: "該当なし" },
+        {
+          value: "T3180001062418",
+          note: "該当あり：株式会社青葉紙業",
+          source: "証明書のフッター",
+          fits: true,
+        },
+        {
+          value: "T8180001062418",
+          note: "該当なし",
+          source: "証明書の表",
+          fits: false,
+        },
       ],
     },
     scripts: {
@@ -803,8 +813,18 @@ export const supplierTexts = defineTexts<SupplierTexts>({
       flag: "未通过",
       why: "税务局登记名录中没有这个号码对应的企业。同一份证明的页脚中，表格里的 8 印为 3。",
       readings: [
-        { value: "913304026971413275", note: "查到企业为青禾纸业有限公司" },
-        { value: "913304026971418275", note: "未查到对应企业" },
+        {
+          value: "913304026971413275",
+          note: "查到企业为青禾纸业有限公司",
+          source: "营业执照页脚",
+          fits: true,
+        },
+        {
+          value: "913304026971418275",
+          note: "未查到对应企业",
+          source: "营业执照表格",
+          fits: false,
+        },
       ],
     },
     scripts: {
@@ -1197,8 +1217,18 @@ export const supplierTexts = defineTexts<SupplierTexts>({
       flag: "Rejected",
       why: "IRS TIN matching has no record of a company under this EIN. The footer of the same certificate prints a 3 where the table has an 8.",
       readings: [
-        { value: "93-0413276", note: "Match: Alder Paper Co." },
-        { value: "93-0418276", note: "No match" },
+        {
+          value: "93-0413276",
+          note: "Match: Alder Paper Co.",
+          source: "Certificate footer",
+          fits: true,
+        },
+        {
+          value: "93-0418276",
+          note: "No match",
+          source: "Certificate table",
+          fits: false,
+        },
       ],
     },
     scripts: {

@@ -343,8 +343,18 @@ export default {
       flag: "退回",
       why: "稅籍登記資料中沒有這個統一編號的公司。同一份證明的頁尾裡，表格中的 8 印為 3。",
       readings: [
-        { value: "42613590", note: "查得：杉嶼紙業股份有限公司" },
-        { value: "42618590", note: "查無資料" },
+        {
+          value: "42613590",
+          note: "查得：杉嶼紙業股份有限公司",
+          source: "證明頁尾",
+          fits: true,
+        },
+        {
+          value: "42618590",
+          note: "查無資料",
+          source: "證明表格",
+          fits: false,
+        },
       ],
     },
     scripts: {

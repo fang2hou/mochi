@@ -19,6 +19,17 @@ export const texts = defineTexts({
     readings: "読み取り候補の選択",
     readingsNote:
       "判断がつかない項目には readings で候補を渡します。クリックひとつで値が確定し、編集が閉じます。",
+    long: "長い番号の比較",
+    longNote: "長い番号は桁ごとに区切って表示し、異なる数字を強調します。",
+    tax: "登録番号",
+    taxValue: "T8180001062418",
+    taxOther: "T3180001062418",
+    taxAsks:
+      "この番号での登録が見当たりません。証明書のフッターには別の数字が印字されています。",
+    found: "登録あり",
+    notFound: "登録なし",
+    footer: "証明書のフッター",
+    table: "証明書の表",
     changed: "登録情報の更新",
     changedNote:
       "before と source を渡すと、以前の登録値と新しい値の抽出元を並べて表示します。",
@@ -58,6 +69,16 @@ export const texts = defineTexts({
   zh: {
     readings: "从候选值中选择",
     readingsNote: "智能体拿不准时传入 readings，点击任一候选项即可采纳并收起。",
+    long: "分组比对长编号",
+    longNote: "长编号会分段显示，并标出存在差异的数字。",
+    tax: "纳税人识别号",
+    taxValue: "913304026971418275",
+    taxOther: "913304026971413275",
+    taxAsks: "未查到该编号对应的企业，营业执照页脚印的是另一个数字。",
+    found: "已查到登记",
+    notFound: "未查到登记",
+    footer: "营业执照页脚",
+    table: "营业执照表格",
     changed: "对比变更内容",
     changedNote: "通过 before 和 source 展示原有记录以及新值的出处。",
     certain: "已确定的值",
@@ -96,6 +117,18 @@ export const texts = defineTexts({
     readings: "Pick from likely readings",
     readingsNote:
       "Pass readings when the agent isn't sure. Clicking one accepts it and closes the field.",
+    long: "Compare long numbers",
+    longNote:
+      "Long numbers are shown in groups, with the differing digit highlighted.",
+    tax: "EIN",
+    taxValue: "93-0418276",
+    taxOther: "93-0413276",
+    taxAsks:
+      "No company is registered under this number. The certificate footer shows a different digit.",
+    found: "Found in registry",
+    notFound: "Not in registry",
+    footer: "Certificate footer",
+    table: "Certificate table",
     changed: "Flag a changed value",
     changedNote:
       "Pass before and source to show the previous value and where the new one came from.",
@@ -147,8 +180,37 @@ function Readings() {
       correction={correction}
       asks={t.amountAsks}
       readings={[
-        { value: t.amountValue, note: t.amountNote },
+        { value: t.amountValue, note: t.amountNote, fits: true },
         { value: t.amountOther },
+      ]}
+      checked={checked}
+      defaultOpen
+      onCheck={(next) => {
+        setCorrection(next);
+        setChecked(true);
+      }}
+      onReopen={() => {
+        setCorrection(undefined);
+        setChecked(false);
+      }}
+      style={{ width: 420 }}
+    />
+  );
+}
+
+function LongNumber() {
+  const t = useTexts(texts);
+  const [checked, setChecked] = useState(false);
+  const [correction, setCorrection] = useState<string>();
+  return (
+    <AgentField
+      label={t.tax}
+      value={t.taxValue}
+      correction={correction}
+      asks={t.taxAsks}
+      readings={[
+        { value: t.taxOther, note: t.found, source: t.footer, fits: true },
+        { value: t.taxValue, note: t.notFound, source: t.table, fits: false },
       ]}
       checked={checked}
       defaultOpen
@@ -286,6 +348,7 @@ export default function AgentFieldDemo() {
   return (
     <Examples>
       <Example title={t.readings} note={t.readingsNote} of={Readings} />
+      <Example title={t.long} note={t.longNote} of={LongNumber} />
       <Example title={t.changed} note={t.changedNote} of={ChangedValue} />
       <Example title={t.certain} note={t.certainNote} of={Certain} />
       <Example title={t.empty} of={Empty} />

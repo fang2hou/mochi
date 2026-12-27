@@ -144,6 +144,7 @@
         "fang2hou/mochi/navigation-menu",
         "fang2hou/mochi/notice",
         "fang2hou/mochi/number-field",
+        "fang2hou/mochi/number-groups",
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/order-summary",
         "fang2hou/mochi/page",
@@ -743,6 +744,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/input",
         "fang2hou/mochi/metadata",
+        "fang2hou/mochi/number-groups",
         "fang2hou/mochi/part",
         "fang2hou/mochi/presence",
         "fang2hou/mochi/press",
@@ -3515,6 +3517,20 @@
           "path": "registry/ui/number-field.css",
           "type": "registry:ui",
           "target": "@ui/number-field.css"
+        }
+      ]
+    },
+    {
+      "name": "number-groups",
+      "type": "registry:ui",
+      "title": "number-groups",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/number-groups.ts",
+          "type": "registry:ui",
+          "target": "@ui/number-groups.ts"
         }
       ]
     },

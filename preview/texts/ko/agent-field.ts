@@ -5,6 +5,17 @@ export default {
     readings: "후보 값 고르기",
     readingsNote:
       "에이전트가 하나로 정하지 못할 때 readings로 후보를 넘깁니다. 하나를 누르면 바로 반영되고 닫힙니다.",
+    long: "긴 번호 끊어 비교하기",
+    longNote: "긴 번호는 읽기 쉽게 끊어 표시하고, 서로 다른 숫자를 강조합니다.",
+    tax: "사업자등록번호",
+    taxValue: "125-81-48276",
+    taxOther: "125-81-43276",
+    taxAsks:
+      "이 번호로 등록된 기업이 없습니다. 증명서 바닥글에는 다른 숫자가 적혀 있습니다.",
+    found: "등록 확인됨",
+    notFound: "조회 결과 없음",
+    footer: "증명서 바닥글",
+    table: "증명서 표",
     changed: "변경된 값 확인",
     changedNote: "before에는 기존 값을, source에는 새 값의 출처를 넘깁니다.",
     certain: "확실한 값",

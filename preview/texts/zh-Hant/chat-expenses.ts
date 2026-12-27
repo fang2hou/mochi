@@ -133,7 +133,7 @@ export default {
             flag: "內容不一致",
             why: "收據的合計欄與信用卡金額不一致。品項加總為 NT$680，與信用卡金額相符。",
             readings: [
-              { value: "680", note: "信用卡（與品項相符）" },
+              { value: "680", note: "信用卡（與品項相符）", fits: true },
               { value: "630", note: "收據合計欄" },
             ],
           },

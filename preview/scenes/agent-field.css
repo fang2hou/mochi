@@ -19,11 +19,11 @@
   }
 
   .pv-scene--agent-field
-    :is(.ui-agent-field__name, .ui-agent-field__asks > .ui-icon) {
+    :is(
+      .ui-agent-field__name,
+      .ui-agent-field__asks,
+      .ui-agent-field__state:has(.ui-badge)
+    ) {
     display: none;
-  }
-
-  .pv-scene--agent-field .ui-agent-field__line {
-    grid-template-columns: minmax(0, 1fr) auto;
   }
 }

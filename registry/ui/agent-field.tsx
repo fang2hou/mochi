@@ -1,8 +1,9 @@
 "use client";
 
-import { Check, Undo2 } from "lucide-react";
+import { Check, Undo2, X } from "lucide-react";
 import {
   type ComponentProps,
+  type CSSProperties,
   type ReactNode,
   useEffect,
   useId,
@@ -20,8 +21,9 @@ import {
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { Input } from "./input";
-import { DescriptionList } from "./metadata";
+import { DescriptionList, InlineMeta } from "./metadata";
 import { still } from "./glide";
+import { differencesOf, groupsOf, widthOf } from "./number-groups";
 import { classes } from "./part";
 import { tokenMs } from "./presence";
 import { pressClass } from "./press";
@@ -34,8 +36,12 @@ const mostLooks = 16;
 
 export interface Reading {
   readonly value: string;
-  // What this choice means, in a few words.
+  // What this choice means or what is known of it, in a few words.
   readonly note?: string;
+  // Where it is written.
+  readonly source?: string;
+  // Whether the note speaks for it or against it: a check or a cross stands before the note.
+  readonly fits?: boolean;
 }
 
 export interface AgentFieldProps extends Omit<
@@ -55,7 +61,7 @@ export interface AgentFieldProps extends Omit<
   readonly source?: ReactNode;
   // What stood there before the agent changed it.
   readonly before?: string;
-  // The likely values where the agent could not decide. One press takes one of them.
+  // The likely values where the agent could not decide, the likeliest first. One press takes one of them.
   readonly readings?: readonly Reading[];
   // Leaves out the field to write in, where only the readings make sense.
   readonly onlyReadings?: boolean;
@@ -74,6 +80,98 @@ export interface AgentFieldProps extends Omit<
   readonly acceptLabel?: string;
   readonly saveLabel?: string;
   readonly reopenLabel?: string;
+}
+
+// Its groups stand apart by a margin, so a number is copied without spaces.
+function Written({ text }: { readonly text: string }) {
+  const groups = groupsOf(text);
+  if (groups.length === 1) return <TextMorph text={text} />;
+  return (
+    <span className="ui-agent-field__groups">
+      {groups.map((group, at) => (
+        <TextMorph key={at} className="ui-agent-field__group" text={group} />
+      ))}
+    </span>
+  );
+}
+
+interface ComparedProps {
+  readonly text: string;
+  readonly differences: ReadonlySet<number>;
+}
+
+function Compared({ text, differences }: ComparedProps) {
+  let place = -1;
+  return (
+    <span className="ui-agent-field__groups">
+      {groupsOf(text).map((group, at) => (
+        <span key={at} className="ui-agent-field__group">
+          {differences.size === 0
+            ? group
+            : [...group].map((letter, index) => {
+                if (letter !== " ") place += 1;
+                return letter !== " " && differences.has(place) ? (
+                  <mark key={index} className="ui-agent-field__difference">
+                    {letter}
+                  </mark>
+                ) : (
+                  letter
+                );
+              })}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+interface ReadingsProps {
+  readonly readings: readonly Reading[];
+  readonly onTake: (value: string) => void;
+}
+
+// Values that part in a digit stand below each other, place under place. Others stand side by side where all have room.
+function Readings({ readings, onTake }: ReadingsProps) {
+  const differences = differencesOf(readings.map(({ value }) => value));
+  const widest = (textOf: (reading: Reading) => string) =>
+    Math.max(...readings.map((reading) => widthOf(textOf(reading))));
+  return (
+    <div
+      className="ui-agent-field__readings"
+      data-compared={differences.size > 0 || undefined}
+      style={
+        {
+          "--readings": readings.length,
+          "--reading-value": widest(({ value }) => value),
+          "--reading-note": widest(
+            ({ note = "", source = "", fits }) =>
+              `${note}${source}${fits === undefined ? "" : "——"}`,
+          ),
+        } as CSSProperties
+      }
+    >
+      {readings.map(({ value, note, source, fits }) => {
+        const known = [note, source].filter((each) => each !== undefined);
+        return (
+          <Button
+            key={value}
+            tone="ghost"
+            className="ui-agent-field__reading"
+            onClick={() => onTake(value)}
+          >
+            <Compared text={value} differences={differences} />
+            {known.length > 0 && (
+              <span className="ui-agent-field__note" data-fits={fits}>
+                {fits !== undefined && (
+                  <Icon icon={fits ? Check : X} size={14} />
+                )}
+                <InlineMeta uniform items={known} />
+              </span>
+            )}
+          </Button>
+        );
+      })}
+    </div>
+  );
 }
 
 // One value that an agent filled in. It is one quiet line, and opens for whoever wants to know where it comes from, to
@@ -244,36 +342,34 @@ export function AgentField({
     ...(source === undefined ? [] : [[text.source, source] as const]),
   ];
   const line = (
-    <>
-      <span className="ui-agent-field__text ui-ink-box">
-        <span className="ui-agent-field__pair">
-          <span id={labelId} className="ui-agent-field__name">
-            {label}
-          </span>{" "}
-          <span className="ui-agent-field__value ui-typed">
-            {shown === "" ? (
-              <span className="ui-agent-field__empty">{text.empty}</span>
-            ) : (
-              <TextMorph text={shown} />
-            )}
-          </span>
+    <span className="ui-agent-field__text ui-ink-box">
+      <span className="ui-agent-field__pair">
+        <span id={labelId} className="ui-agent-field__name">
+          {label}
         </span>
-      </span>{" "}
-      <span className="ui-agent-field__state">
-        {asksNow ? (
-          <Badge tone={isOpen ? "accent" : "neutral"} size="row">
-            {text.flag}
-          </Badge>
-        ) : checked ? (
-          <>
-            <span className="ui-spoken">
-              {isCorrected ? text.corrected : text.checked}
-            </span>
-            {first ? <Icon icon={Check} /> : <DrawnCheck size={16} />}
-          </>
-        ) : null}
+        <span className="ui-agent-field__state">
+          {asksNow ? (
+            <Badge tone={isOpen ? "accent" : "neutral"} size="row">
+              {text.flag}
+            </Badge>
+          ) : checked ? (
+            <>
+              <span className="ui-spoken">
+                {isCorrected ? text.corrected : text.checked}
+              </span>
+              {first ? <Icon icon={Check} /> : <DrawnCheck size={16} />}
+            </>
+          ) : null}
+        </span>{" "}
+        <span className="ui-agent-field__value ui-typed">
+          {shown === "" ? (
+            <span className="ui-agent-field__empty">{text.empty}</span>
+          ) : (
+            <Written text={shown} />
+          )}
+        </span>
       </span>
-    </>
+    </span>
   );
   return (
     <div
@@ -315,25 +411,7 @@ export function AgentField({
               )}
               {facts.length > 0 && <DescriptionList items={facts} />}
               <div ref={actions} className="ui-agent-field__actions">
-                {hasReadings && (
-                  <div className="ui-agent-field__readings">
-                    {readings.map((reading) => (
-                      <Button
-                        key={reading.value}
-                        tone="ghost"
-                        className="ui-agent-field__reading"
-                        onClick={() => check(reading.value)}
-                      >
-                        <span>{reading.value}</span>
-                        {reading.note !== undefined && (
-                          <span className="ui-agent-field__note">
-                            {reading.note}
-                          </span>
-                        )}
-                      </Button>
-                    ))}
-                  </div>
-                )}
+                {hasReadings && <Readings readings={readings} onTake={check} />}
                 {!(onlyReadings && hasReadings) && (
                   <div className="ui-agent-field__own">
                     {!onlyReadings && (
@@ -350,7 +428,7 @@ export function AgentField({
                     {checked && !isChanged ? (
                       onReopen !== undefined && (
                         <Button
-                          tone="quiet"
+                          tone="secondary"
                           leading={<Icon icon={Undo2} />}
                           onClick={onReopen}
                         >
@@ -359,7 +437,7 @@ export function AgentField({
                       )
                     ) : (
                       <Button
-                        tone={hasReadings && !isChanged ? "quiet" : "primary"}
+                        tone={written === "" ? "secondary" : "primary"}
                         disabled={written === ""}
                         onClick={() => check(written)}
                       >

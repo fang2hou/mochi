@@ -133,7 +133,7 @@ export default {
             flag: "Écart",
             why: "La ligne du total et le paiement par carte sur le ticket ne concordent pas. La somme des lignes donne 42,80 €, comme le paiement par carte.",
             readings: [
-              { value: "42.8", note: "Carte (somme des lignes)" },
+              { value: "42.8", note: "Carte (somme des lignes)", fits: true },
               { value: "42.3", note: "Ligne total du ticket" },
             ],
           },

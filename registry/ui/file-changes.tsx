@@ -194,7 +194,7 @@ export function FileChanges({
       className={classes("ui-file-changes ui-lined", className)}
     >
       <div className="ui-file-changes__head">
-        <span className="ui-file-changes__title">{heading}</span>
+        <span className="ui-file-changes__title ui-shortened">{heading}</span>
         <Lines {...linesOf(files)} />
       </div>
       <Branch nodes={fileTreeOf(files)} depth={0} onOpenFile={onOpenFile} />

@@ -30,6 +30,9 @@ interface Lettered {
 // it has one.
 async function spell([sample, selector]: readonly [string, string]) {
   const seen = { opacityProperty: true, visibilityProperty: true };
+  // The ground of a marked letter is no ink.
+  for (const mark of document.querySelectorAll("mark"))
+    mark.style.background = "none";
   for (const row of document.querySelectorAll(selector)) {
     const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
