@@ -1,0 +1,513 @@
+import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
+import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
+import { Select as BaseSelect } from "@base-ui/react/select";
+import type { ReactNode } from "react";
+import { AgentSteps } from "../registry/ui/agent-steps";
+import { Approval } from "../registry/ui/approval";
+import { Attachment } from "../registry/ui/attachment";
+import { AudioVisualizer } from "../registry/ui/audio-visualizer";
+import { ChatThread, ChatThreadItem } from "../registry/ui/chat-thread";
+import { Checkpoint } from "../registry/ui/checkpoint";
+import { InlineCitation } from "../registry/ui/citation";
+import { Composer } from "../registry/ui/composer";
+import { ContextMeter } from "../registry/ui/context-meter";
+import { Dictation } from "../registry/ui/dictation";
+import { FileChanges } from "../registry/ui/file-changes";
+import { Conversation, Message, MessageContent } from "../registry/ui/message";
+import { EditableContent } from "../registry/ui/message-editor";
+import { MessageQueue } from "../registry/ui/message-queue";
+import { ModelPicker } from "../registry/ui/model-picker";
+import { Plan } from "../registry/ui/plan";
+import { Questionnaire } from "../registry/ui/questionnaire";
+import { ReadAloud } from "../registry/ui/read-aloud";
+import { Reasoning } from "../registry/ui/reasoning";
+import { SubAgent } from "../registry/ui/sub-agent";
+import { Suggestion, SuggestionList } from "../registry/ui/suggestion";
+import { Terminal } from "../registry/ui/terminal";
+import { ToolCall } from "../registry/ui/tool-call";
+import { VoiceAvatar } from "../registry/ui/voice-avatar";
+import { VoiceConversation } from "../registry/ui/voice-conversation";
+import type { Cases } from "./case";
+
+const nothing = () => undefined;
+const quiet = () => 0;
+const steps = [
+  { id: "export", state: "done", text: "Exported 48 rows", durationMs: 6200 },
+  { id: "compare", state: "done", text: "Compared them", durationMs: 14_300 },
+  { id: "find", state: "done", text: "Found two gaps", durationMs: 4100 },
+] as const;
+const models = [
+  { value: "standard", label: "Standard", note: "For most things" },
+  { value: "fast", label: "Fast", note: "Short answers" },
+  { value: "deep", label: "Deep", note: "Thinks longer" },
+] as const;
+
+function Opens({
+  title,
+  open = false,
+  children,
+}: {
+  readonly title: string;
+  readonly open?: boolean;
+  readonly children: ReactNode;
+}) {
+  return (
+    <BaseCollapsible.Root defaultOpen={open}>
+      <BaseCollapsible.Trigger>{title}</BaseCollapsible.Trigger>
+      <BaseCollapsible.Panel>{children}</BaseCollapsible.Panel>
+    </BaseCollapsible.Root>
+  );
+}
+
+function Steps() {
+  return (
+    <ol>
+      {steps.map((step) => (
+        <li key={step.id}>{step.text}</li>
+      ))}
+    </ol>
+  );
+}
+
+function Card({
+  name,
+  children,
+}: {
+  readonly name: string;
+  readonly children: ReactNode;
+}) {
+  return (
+    <BasePreviewCard.Root>
+      <BasePreviewCard.Trigger render={<button type="button" />}>
+        {name}
+      </BasePreviewCard.Trigger>
+      <BasePreviewCard.Portal>
+        <BasePreviewCard.Positioner>
+          <BasePreviewCard.Popup>{children}</BasePreviewCard.Popup>
+        </BasePreviewCard.Positioner>
+      </BasePreviewCard.Portal>
+    </BasePreviewCard.Root>
+  );
+}
+
+export const agents = {
+  "agent-steps": {
+    mochi: ({ turn }) => (
+      <AgentSteps durationMs={38_000 + turn * 1000} steps={steps} />
+    ),
+    bare: ({ turn }) => (
+      <Opens title={`Worked for ${38 + turn} s`}>
+        <Steps />
+      </Opens>
+    ),
+  },
+  approval: {
+    mochi: ({ turn }) => (
+      <Approval
+        request={`Send the mail ${turn}?`}
+        facts={[["To", "Sato"]]}
+        onDecide={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <section>
+        <p>Send the mail {turn}?</p>
+        <dl>
+          <dt>To</dt>
+          <dd>Sato</dd>
+        </dl>
+        <input aria-label="Reply" />
+        <button type="button">Deny</button>
+        <button type="button">Allow</button>
+      </section>
+    ),
+    act: "none",
+  },
+  attachment: {
+    mochi: ({ turn }) => (
+      <Attachment
+        name="contract.pdf"
+        bytes={842_000 + turn * 1000}
+        onOpen={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <button type="button">
+        <span>contract.pdf</span>
+        <span>{842 + turn} KB</span>
+      </button>
+    ),
+  },
+  "audio-visualizer": {
+    mochi: () => <AudioVisualizer level={quiet} style={{ width: 160 }} />,
+    bare: () => <canvas width={160} height={32} />,
+    act: "none",
+  },
+  "chat-thread": {
+    mochi: ({ turn }) => (
+      <div style={{ height: 280 }}>
+        <ChatThread>
+          <ChatThreadItem message="question" startsTurn>
+            <p>When is it due?</p>
+          </ChatThreadItem>
+          <ChatThreadItem message="answer">
+            <p>On the {turn + 1}st.</p>
+          </ChatThreadItem>
+        </ChatThread>
+      </div>
+    ),
+    bare: ({ turn }) => (
+      <div style={{ height: 280, overflow: "auto" }} role="log">
+        <div>
+          <p>When is it due?</p>
+        </div>
+        <div>
+          <p>On the {turn + 1}st.</p>
+        </div>
+      </div>
+    ),
+    act: "none",
+  },
+  checkpoint: {
+    mochi: ({ turn }) => (
+      <Checkpoint name={`Draft ${turn}`} at="14:32" onReturn={nothing} />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <span>Draft {turn}</span>
+        <span>14:32</span>
+        <button type="button">Return</button>
+      </div>
+    ),
+    act: "none",
+  },
+  citation: {
+    mochi: ({ turn }) => (
+      <InlineCitation
+        number={turn + 1}
+        source={{ title: "Travel policy", place: "Handbook" }}
+      />
+    ),
+    bare: ({ turn }) => <Card name={`${turn + 1}`}>Travel policy</Card>,
+    act: "hover",
+  },
+  composer: {
+    mochi: ({ turn }) => (
+      <Composer placeholder={`Write ${turn}`} onSend={nothing} />
+    ),
+    bare: ({ turn }) => (
+      <form>
+        <textarea aria-label="Message" placeholder={`Write ${turn}`} />
+        <button type="submit">Send</button>
+      </form>
+    ),
+    act: "type",
+  },
+  "context-meter": {
+    mochi: ({ turn }) => (
+      <ContextMeter
+        used={84_000 + turn * 1000}
+        limit={200_000}
+        parts={[["Files", 32_000]]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <Card name={`${42 + turn} %`}>
+        <p>Files 32,000</p>
+      </Card>
+    ),
+    act: "hover",
+  },
+  dictation: {
+    mochi: ({ turn }) => (
+      <Dictation
+        phase="listening"
+        level={quiet}
+        hasText={turn % 2 === 1}
+        onAccept={nothing}
+        onCancel={nothing}
+        onRetry={nothing}
+      />
+    ),
+    bare: () => (
+      <div>
+        <button type="button">Cancel</button>
+        <canvas width={320} height={32} />
+        <button type="button">Accept</button>
+      </div>
+    ),
+    act: "none",
+  },
+  "file-changes": {
+    mochi: ({ turn }) => (
+      <FileChanges
+        files={[
+          { path: "site/form.tsx", added: 38 + turn, removed: 12 },
+          { path: "site/form.css", added: 9, removed: 4 },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <Opens title="2 files" open>
+        <ul>
+          <li>site/form.tsx +{38 + turn} −12</li>
+          <li>site/form.css +9 −4</li>
+        </ul>
+      </Opens>
+    ),
+  },
+  message: {
+    mochi: ({ turn }) => (
+      <Conversation>
+        <Message from="user">
+          <MessageContent>When is it due? {turn}</MessageContent>
+        </Message>
+      </Conversation>
+    ),
+    bare: ({ turn }) => (
+      <div role="log">
+        <div>
+          <p>When is it due? {turn}</p>
+        </div>
+      </div>
+    ),
+    act: "none",
+  },
+  "message-editor": {
+    mochi: ({ turn }) => (
+      <Message from="user">
+        <EditableContent text={`When is it due? ${turn}`} onSend={nothing} />
+      </Message>
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <p>When is it due? {turn}</p>
+        <button type="button">Edit</button>
+      </div>
+    ),
+    act: "none",
+  },
+  "message-queue": {
+    mochi: ({ turn }) => (
+      <MessageQueue
+        messages={[{ id: "1", text: `And the hotel? ${turn}` }]}
+        onEdit={nothing}
+        onRemove={nothing}
+        onSendNow={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <ul>
+        <li>
+          And the hotel? {turn}
+          <button type="button">Edit</button>
+          <button type="button">Remove</button>
+          <button type="button">Send now</button>
+        </li>
+      </ul>
+    ),
+    act: "none",
+  },
+  "model-picker": {
+    mochi: ({ turn }) => (
+      <ModelPicker
+        models={models}
+        model={turn % 2 === 1 ? "fast" : "standard"}
+        onModelChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseSelect.Root
+        value={turn % 2 === 1 ? "fast" : "standard"}
+        items={models}
+        onValueChange={nothing}
+      >
+        <BaseSelect.Trigger aria-label="Model">
+          <BaseSelect.Value />
+        </BaseSelect.Trigger>
+        <BaseSelect.Portal>
+          <BaseSelect.Positioner>
+            <BaseSelect.Popup>
+              {models.map((model) => (
+                <BaseSelect.Item key={model.value} value={model.value}>
+                  <BaseSelect.ItemText>{model.label}</BaseSelect.ItemText>
+                </BaseSelect.Item>
+              ))}
+            </BaseSelect.Popup>
+          </BaseSelect.Positioner>
+        </BaseSelect.Portal>
+      </BaseSelect.Root>
+    ),
+  },
+  plan: {
+    mochi: ({ turn }) => <Plan title={`Plan ${turn}`} steps={steps} />,
+    bare: ({ turn }) => (
+      <Opens title={`Plan ${turn}`} open>
+        <Steps />
+      </Opens>
+    ),
+  },
+  questionnaire: {
+    mochi: ({ turn }) => (
+      <Questionnaire
+        questions={[
+          {
+            id: "format",
+            question: `Which format? ${turn}`,
+            kind: "single",
+            options: [
+              { value: "page", label: "A page" },
+              { value: "slides", label: "Slides" },
+            ],
+          },
+        ]}
+        onSubmit={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <form>
+        <fieldset>
+          <legend>Which format? {turn}</legend>
+          <label>
+            <input type="radio" name="format" />A page
+          </label>
+          <label>
+            <input type="radio" name="format" />
+            Slides
+          </label>
+          <input aria-label="Something else" />
+        </fieldset>
+        <button type="submit">Send</button>
+      </form>
+    ),
+    act: "none",
+  },
+  "read-aloud": {
+    mochi: ({ turn }) => (
+      <ReadAloud
+        state={turn % 2 === 1 ? "playing" : "stopped"}
+        onStateChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <button type="button">{turn % 2 === 1 ? "Pause" : "Read"}</button>
+    ),
+  },
+  reasoning: {
+    mochi: ({ turn }) => (
+      <Reasoning durationMs={11_800 + turn * 1000}>Two gaps.</Reasoning>
+    ),
+    bare: ({ turn }) => (
+      <Opens title={`Thought for ${11 + turn} s`}>Two gaps.</Opens>
+    ),
+  },
+  "sub-agent": {
+    mochi: ({ turn }) => (
+      <SubAgent
+        name="Venue"
+        text={`Looked at ${turn} rooms`}
+        state="done"
+        durationMs={8700}
+        steps={steps}
+        result="Room 3 is free."
+      />
+    ),
+    bare: ({ turn }) => (
+      <Opens title={`Venue: looked at ${turn} rooms`}>
+        <Steps />
+        <p>Room 3 is free.</p>
+      </Opens>
+    ),
+  },
+  suggestion: {
+    mochi: ({ turn }) => (
+      <SuggestionList onSend={nothing}>
+        <Suggestion>{`Who is late? ${turn}`}</Suggestion>
+        <Suggestion>Remind them</Suggestion>
+      </SuggestionList>
+    ),
+    bare: ({ turn }) => (
+      <ul>
+        <li>
+          <button type="button">Who is late? {turn}</button>
+        </li>
+        <li>
+          <button type="button">Remind them</button>
+        </li>
+      </ul>
+    ),
+  },
+  terminal: {
+    mochi: ({ turn }) => (
+      <Terminal
+        command="ledger import expenses.csv"
+        output={`Imported ${turn} rows`}
+        state="done"
+        text="Imported the expenses"
+        durationMs={5500}
+        exitCode={0}
+      />
+    ),
+    bare: ({ turn }) => (
+      <Opens title="Imported the expenses">
+        <pre>Imported {turn} rows</pre>
+      </Opens>
+    ),
+  },
+  "tool-call": {
+    mochi: ({ turn }) => (
+      <ToolCall
+        state="done"
+        text="Looked up the contacts"
+        durationMs={1400 + turn * 1000}
+        input={[["Company", "Aoba"]]}
+        output="Two people"
+      />
+    ),
+    bare: ({ turn }) => (
+      <Opens title={`Looked up the contacts, ${1 + turn} s`}>
+        <p>Company: Aoba</p>
+        <p>Two people</p>
+      </Opens>
+    ),
+  },
+  "voice-avatar": {
+    mochi: ({ turn }) => (
+      <VoiceAvatar
+        state={turn % 2 === 1 ? "thinking" : "listening"}
+        level={quiet}
+        size={96}
+      />
+    ),
+    bare: () => (
+      <svg width={96} viewBox="0 0 96 96">
+        <circle cx="48" cy="48" r="40" />
+      </svg>
+    ),
+    act: "none",
+  },
+  "voice-conversation": {
+    mochi: ({ turn }) => (
+      <VoiceConversation
+        state="listening"
+        level={quiet}
+        muted={turn % 2 === 1}
+        onMutedChange={nothing}
+        onInterrupt={nothing}
+        onEnd={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <section>
+        <svg width={96} viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="40" />
+        </svg>
+        <button type="button" aria-pressed={turn % 2 === 1}>
+          Mute
+        </button>
+        <button type="button">End</button>
+      </section>
+    ),
+    act: "none",
+  },
+} satisfies Cases;
