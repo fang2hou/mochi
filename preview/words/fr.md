@@ -64,6 +64,7 @@ The words of the site and of the texts built into the components, for French fro
 | `inline-edit`          | Édition en ligne                               |                                                      |
 | `search-field`         | Recherche                                      |                                                      |
 | `number-field`         | Champ numérique                                |                                                      |
+| `address-field`        | Champ d’adresse                                |                                                      |
 | `select`               | Liste déroulante                               |                                                      |
 | `simple-select`        | Sélecteur simple                               |                                                      |
 | `combobox`             | Combobox                                       |                                                      |

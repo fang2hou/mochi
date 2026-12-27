@@ -1,0 +1,9 @@
+.pv-scene--transit-card .ui-transit-card {
+  width: min(84cqw, 134cqh);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--transit-card .ui-transit-card {
+    width: 90cqw;
+  }
+}

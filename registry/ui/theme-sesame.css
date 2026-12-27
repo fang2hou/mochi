@@ -71,6 +71,11 @@
     --color-code-string: light-dark(#236647, #98d4b1);
     --color-code-constant: light-dark(#005f98, #91c5ea);
     --color-code-name: light-dark(#003344, #b8dfec);
+    --color-series-1: light-dark(#262524, #e4e3e1);
+    --color-series-2: light-dark(#8c4e1a, #da9665);
+    --color-series-3: light-dark(#8981c8, #b4adf7);
+    --color-series-4: light-dark(#005884, #3682b2);
+    --color-series-5: light-dark(#2b9171, #6dcdab);
     --color-popover: light-dark(var(--color-surface), #282625);
     --color-field: light-dark(var(--color-surface), #121111);
     --color-control: light-dark(var(--color-surface), #eee9e20b);

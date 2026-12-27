@@ -46,6 +46,12 @@ The repository is public: no account, token or GitHub CLI is needed. The shadcn 
 5. Give the page its height, or `Page` has none: `#root { height: 100%; }`. The body does not scroll; a `ScrollArea` does.
 6. Set the language: `<html lang="ja">`. The parts bring their own texts in Japanese, Chinese, Korean, French and English and follow it. Dates and calendars follow any tag, region included (`en-GB`, `de`, `zh-TW`); the words of the parts are English in every other language. Under server rendering put `UiTextProvider` around the app too.
 
+## Marks of payment services
+
+These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.
+
+`payment-card` and `payment-method` bring the marks of `payment-marks`: simple drawings from open icon libraries, and one drawn for mochi, all on one white plate. The licence of a drawing gives no right to the brand, and the marks mean no connection or endorsement. Pass the official files with `marks` (card) and `mark` (row of the list); some brands give theirs only to shops that offer the service. Show only what the shop really accepts, and keep the name of a wallet beside its sign. Where each drawing comes from stands in [THIRD_PARTY_NOTICES.md](https://github.com/fang2hou/mochi/blob/main/preview/public/THIRD_PARTY_NOTICES.md).
+
 ## Add parts
 
 The commands of this skill are written with `bunx`. Use the package manager of the project, which its lock file names; one the user asks for goes first:

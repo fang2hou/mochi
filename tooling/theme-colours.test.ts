@@ -7,6 +7,7 @@ import {
   goldEdges,
   goldLetters,
   inkAndGold,
+  leastBetweenSeries,
   leastDifference,
   leastForEdges,
   leastForLetters,
@@ -85,4 +86,19 @@ test("beside a red main colour information and days off leave red to danger", ()
       );
     }
   }
+});
+
+test("every eye tells the series of a chart apart", () => {
+  for (const { name, onPage } of looks)
+    for (const side of sides) {
+      const series = [1, 2, 3, 4, 5].map((each) =>
+        colour(onPage, `series-${each}`, side),
+      );
+      const alike = series.flatMap((one, at) =>
+        series
+          .slice(at + 1)
+          .filter((other) => difference(one, other) < leastBetweenSeries),
+      );
+      expect([name, side, alike]).toEqual([name, side, []]);
+    }
 });

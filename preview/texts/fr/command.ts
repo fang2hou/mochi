@@ -48,9 +48,10 @@ export default {
     cities: ["Lyon", "Nantes", "Bordeaux", "Lille", "Toulouse", "Rennes"],
     chosen: "Dernière exécution",
     none: "Aucune pour l’instant",
+    keywordsHint: "Essayez « règlement »",
     keywordsOf: {
       members: ["équipe", "personnes", "collaborateurs"],
-      invoices: ["paiement", "comptabilité", "reçu"],
+      invoices: ["règlement", "comptabilité", "reçu"],
       theme: ["mode sombre", "couleur", "thème"],
       calendar: ["agenda", "planning", "date"],
     },

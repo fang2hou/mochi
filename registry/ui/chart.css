@@ -1,0 +1,545 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-chart {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-chart__body {
+    position: relative;
+  }
+
+  .ui-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-8);
+    margin: 0 0 var(--space-7);
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-chart__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 500;
+  }
+
+  .ui-chart__frame {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  /* The scale is as wide as its longest figure, which all of them are laid over. */
+  .ui-chart__frame[data-axes] {
+    grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr);
+    padding-block-start: 9px;
+  }
+
+  .ui-chart__scale {
+    display: grid;
+    padding-inline-end: var(--space-5);
+  }
+
+  .ui-chart__scale > span {
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: end;
+    height: 0;
+    color: var(--color-text-3);
+    line-height: 0;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .ui-chart__plot {
+    position: relative;
+    min-width: 0;
+    border-radius: var(--radius-tag);
+    outline: none;
+    touch-action: pan-y;
+  }
+
+  .ui-chart__plot:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  .ui-chart__rule {
+    position: absolute;
+    inset-inline: 0;
+    border-block-start: 1px solid var(--color-border);
+    pointer-events: none;
+  }
+
+  .ui-chart__rule[data-zero] {
+    border-color: var(--color-border-hover);
+  }
+
+  .ui-chart__empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--color-text-2);
+    font-size: var(--text-md);
+    line-height: 22px;
+    text-align: center;
+  }
+
+  .ui-chart__empty > div {
+    padding: var(--space-2) var(--space-6);
+    background: var(--surface-color, var(--color-surface));
+  }
+
+  .ui-chart__alone {
+    position: absolute;
+    inset-block-end: calc(100% + var(--space-2));
+    inset-inline-start: 50%;
+    color: var(--color-text-strong);
+    font-weight: 700;
+    translate: -50% 0;
+  }
+
+  .ui-chart__names {
+    position: relative;
+    grid-column: 2;
+    height: 18px;
+    margin-block-start: var(--space-4);
+    color: var(--color-text-3);
+    white-space: nowrap;
+  }
+
+  .ui-chart__tick {
+    position: absolute;
+    translate: -50% 0;
+    transition: color var(--fade-out);
+  }
+
+  .ui-chart__tick[data-end="start"] {
+    translate: 0 0;
+  }
+
+  .ui-chart__tick[data-end="end"] {
+    translate: -100% 0;
+  }
+
+  .ui-chart__tick[data-active] {
+    color: var(--color-text-strong);
+  }
+
+  .ui-chart__sizer {
+    display: block;
+    width: max-content;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  .ui-chart__names > .ui-chart__sizer {
+    position: absolute;
+  }
+
+  /* One ground of two tones, its grain, tells a series as well as its colour does. */
+  .ui-chart__bar,
+  .ui-chart__swatch {
+    --chart-deep: color-mix(
+      in oklab,
+      var(--chart-color),
+      var(--surface-color, var(--color-surface)) 34%
+    );
+
+    background-color: var(--chart-color);
+  }
+
+  [data-grain="1"]:is(.ui-chart__bar, .ui-chart__swatch) {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--chart-deep) 0 3px,
+      transparent 3px 7px
+    );
+  }
+
+  [data-grain="2"]:is(.ui-chart__bar, .ui-chart__swatch) {
+    background-image: radial-gradient(
+      circle,
+      var(--chart-deep) 1.6px,
+      transparent 2px
+    );
+    background-size: 7px 7px;
+  }
+
+  [data-grain="3"]:is(.ui-chart__bar, .ui-chart__swatch) {
+    background-image: repeating-linear-gradient(
+      var(--chart-deep) 0 3px,
+      transparent 3px 7px
+    );
+  }
+
+  [data-grain="4"]:is(.ui-chart__bar, .ui-chart__swatch) {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--chart-deep) 0 1.5px,
+      transparent 1.5px 6px
+    );
+  }
+
+  .ui-chart__bar {
+    --bar-corner: calc(5px * var(--squircle-extent));
+
+    position: absolute;
+    /* A gap between neighbours, and never wider than looks like a bar. */
+    border-inline: 1px solid transparent;
+    border-radius: var(--bar-corner) var(--bar-corner) 0 0;
+    corner-shape: squircle;
+    background-clip: padding-box;
+    transition: opacity var(--fade-out);
+    pointer-events: none;
+  }
+
+  .ui-chart__bar[data-below] {
+    border-radius: 0 0 var(--bar-corner) var(--bar-corner);
+  }
+
+  .ui-chart__bar[data-stacked] {
+    border-block-start: 2px solid transparent;
+    border-radius: calc(3px * var(--squircle-extent));
+  }
+
+  .ui-chart__bar[data-aside] {
+    opacity: 0.55;
+  }
+
+  .ui-chart__swatch {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: calc(4px * var(--squircle-extent));
+    corner-shape: squircle;
+  }
+
+  .ui-chart__sign {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 20px;
+    height: 14px;
+    color: var(--chart-color);
+  }
+
+  .ui-chart__sign::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    border-block-start: 2px solid;
+  }
+
+  .ui-chart__mark {
+    position: relative;
+    display: block;
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+    stroke: var(--chart-under, var(--surface-color, var(--color-surface)));
+    stroke-width: 4;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    overflow: visible;
+  }
+
+  .ui-chart__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .ui-chart__stroke {
+    fill: none;
+    stroke: var(--chart-color);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ui-chart__ground-top {
+    stop-color: var(--chart-color);
+    stop-opacity: 0.24;
+  }
+
+  .ui-chart__ground-foot {
+    stop-color: var(--chart-color);
+    stop-opacity: 0.02;
+  }
+
+  .ui-chart__point {
+    position: absolute;
+    color: var(--chart-color);
+    translate: -50% 50%;
+    pointer-events: none;
+  }
+
+  /* As wide as the plot, so its own share of the way is a share of the plot and the browser moves it alone. */
+  .ui-chart__rail {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition:
+      opacity var(--fade-out),
+      translate var(--duration-screen) var(--ease-out);
+    pointer-events: none;
+  }
+
+  .ui-chart__rail--tip {
+    z-index: var(--layer-raised);
+  }
+
+  .ui-chart__rail[data-shown] {
+    opacity: 1;
+  }
+
+  .ui-chart__rail[data-fresh],
+  .ui-chart__rail[data-fresh] :is(.ui-chart__tip, .ui-chart__level) {
+    transition: none;
+  }
+
+  .ui-chart__cursor {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-inline-start: 1px solid var(--color-border-hold);
+  }
+
+  .ui-chart__cursor[data-form="bar"] {
+    border: 0;
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    background: var(--color-row-hover);
+    translate: -50% 0;
+  }
+
+  .ui-chart__level {
+    position: absolute;
+    inset: 0;
+    color: var(--chart-color);
+    transition:
+      opacity var(--fade-out),
+      translate var(--duration-screen) var(--ease-out);
+  }
+
+  .ui-chart__level[data-missing] {
+    opacity: 0;
+  }
+
+  .ui-chart__hit {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    translate: -50% 50%;
+    scale: 1.3;
+  }
+
+  /* On the other side of the line in the second half, so it never leaves the plot. */
+  .ui-chart__tip {
+    --surface-color: var(--color-popover);
+
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    gap: var(--space-1);
+    width: max-content;
+    min-width: 132px;
+    padding: var(--space-4) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--surface-color);
+    box-shadow: var(--shadow-floating);
+    color: var(--color-text-2);
+    translate: 14px 0;
+    transition: translate var(--duration-screen) var(--ease-out);
+  }
+
+  .ui-chart__tip[data-before] {
+    translate: calc(-100% - 14px) 0;
+  }
+
+  .ui-chart__tip-name {
+    color: var(--color-text-strong);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ui-chart__tip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    white-space: nowrap;
+  }
+
+  .ui-chart__tip-row > strong {
+    margin-inline-start: auto;
+    padding-inline-start: var(--space-7);
+    box-sizing: content-box;
+    color: var(--color-text-strong);
+    font-weight: 700;
+    text-align: end;
+  }
+
+  .ui-chart__tip-row[data-total] {
+    margin-block-start: var(--space-1);
+    padding-block-start: var(--space-2);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .ui-pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-10) var(--space-16);
+  }
+
+  .ui-pie__ring {
+    position: relative;
+    flex: none;
+    max-width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .ui-pie__ring > svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .ui-pie__slice {
+    fill: var(--chart-color);
+    stroke: var(--surface-color, var(--color-surface));
+    stroke-width: 3;
+    stroke-linejoin: round;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-pie__slice[data-aside] {
+    opacity: 0.4;
+  }
+
+  .ui-pie__grain {
+    fill: var(--surface-color, var(--color-surface));
+    stroke: none;
+    opacity: 0.34;
+  }
+
+  .ui-pie__none {
+    fill: var(--color-fill-quiet);
+  }
+
+  .ui-pie__middle {
+    position: absolute;
+    inset: 18%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-2);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .ui-pie__middle > strong {
+    color: var(--color-text-strong);
+    font-size: var(--text-3xl);
+    line-height: 28px;
+  }
+
+  .ui-pie__parts {
+    flex: 1 1 200px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    max-width: 320px;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    list-style: none;
+  }
+
+  .ui-pie__part {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    column-gap: var(--space-5);
+    padding-block: var(--space-3);
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-pie__part > .ui-chart__swatch {
+    align-self: center;
+  }
+
+  .ui-pie__part[data-aside] {
+    opacity: 0.55;
+  }
+
+  .ui-pie__amount {
+    color: var(--color-text-3);
+    text-align: end;
+  }
+
+  .ui-pie__part > strong {
+    min-width: 3.4em;
+    color: var(--color-text-strong);
+    font-weight: 700;
+    text-align: end;
+  }
+
+  .ui-sparkline {
+    --chart-color: var(--color-series-1);
+
+    display: inline-block;
+    width: 96px;
+    height: 28px;
+    vertical-align: middle;
+  }
+
+  :is(.ui-gold-ground, .ui-surface-area[data-tone="accent"]) .ui-sparkline {
+    --chart-color: currentColor;
+    --chart-under: transparent;
+  }
+
+  /* Room for the dot at the end and half the width of the line. */
+  .ui-sparkline__plot {
+    position: relative;
+    display: block;
+    height: 100%;
+    margin-inline: 1px 4px;
+    border-block: 4px solid transparent;
+  }
+
+  .ui-sparkline:has(.ui-chart__bar) > .ui-sparkline__plot {
+    margin: 0;
+    border: 0;
+  }
+
+  .ui-sparkline .ui-chart__bar {
+    --bar-corner: calc(2px * var(--squircle-extent));
+  }
+
+  .ui-sparkline .ui-chart__mark {
+    width: 7px;
+    height: 7px;
+  }
+}

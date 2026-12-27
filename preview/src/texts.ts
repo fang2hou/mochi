@@ -33,6 +33,8 @@ export const frameTexts = defineTexts({
     required: "必須",
     alsoTakes: "そのまま渡せる Props",
     code: "コードを表示",
+    marksNotice:
+      "このページの内容は表示例であり、実際の決済サービスではありません。各マークはそれぞれの権利者のものであるため、本番環境では各ブランドの規定に沿って公式のマークを使ってください。",
     onThisPage: "目次",
     wholeCode: (rows: number) => `全${rows}行を表示`,
     foldCode: "コードを折りたたむ",
@@ -78,6 +80,8 @@ export const frameTexts = defineTexts({
     required: "必填",
     alsoTakes: "其余属性继承自",
     code: "查看代码",
+    marksNotice:
+      "本页所示仅为示例，并非真实支付服务。各标识归对应品牌方所有，上线前请替换为官方标识并遵守各品牌规范。",
     onThisPage: "本页目录",
     wholeCode: (rows: number) => `展开全部 ${rows} 行`,
     foldCode: "收起代码",
@@ -122,6 +126,8 @@ export const frameTexts = defineTexts({
     required: "Required",
     alsoTakes: "Also accepts props from",
     code: "View code",
+    marksNotice:
+      "These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
     onThisPage: "On this page",
     wholeCode: (rows: number) => `Show all ${rows} lines`,
     foldCode: "Collapse code",

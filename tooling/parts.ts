@@ -71,6 +71,81 @@ import { Icon } from "./icon";
     use: "Filtering many options by typing; multi-select renders chips.",
     not: "fewer than about 10 options (`select`).",
   },
+  "address-field": {
+    use: "A postal address as on an envelope: postal code, places and number on one line, and building, with data from `source` for `japan` or `china`.",
+    not: "a single place name from a list (`combobox`), or a free-form address (`textarea`).",
+    sample: `const places = addressFiles(japan, async (name) => {
+  const answer = await fetch("/addresses/" + name + ".json");
+  return answer.json();
+});
+
+<AddressField
+  country={japan}
+  source={places}
+  value={address}
+  onValueChange={setAddress}
+/>`,
+  },
+  "postal-code-field": {
+    use: "Standalone postal code input with 〒, numeric keyboard, automatic hyphen, full-width digit normalization, and paste support, without looking anything up.",
+  },
+  "postal-code": {
+    use: "The digits, the hyphen, and the caret of `postal-code-field` after a keystroke.",
+  },
+  "postal-icon": {
+    use: "Renders the 〒 postal mark with a stroke matching the icon set, for use with `Icon`.",
+  },
+  address: {
+    use: "Types for an address, `AddressSource`, and `AddressCountry`, plus `addressLines` and `formatAddress` for writing an address as on an envelope or on one line.",
+  },
+  "address-japan": {
+    use: "Country definition for Japan in `address-field`, supporting seven-digit postal codes and kana or romaji search without bundled place names.",
+  },
+  "address-china": {
+    use: "Country definition for mainland China in `address-field`, supporting pinyin and pinyin-initial search without bundled place names.",
+  },
+  "address-files": {
+    use: "Builds an address `source` for `country` from per-prefecture data files loaded on demand through `load`.",
+  },
+  "address-list": {
+    use: "Builds an `AddressSource` via `addressList(country, load)` from app-loaded places, providing search and postal code lookup.",
+  },
+  "address-agreement": {
+    use: "Decides whether the postal code and the places of `address-field` belong together, and which one follows the other.",
+  },
+  "use-address": {
+    use: "Manages address state across levels, postal lookup and place search, stale or failed requests, and mismatches between postal code and places.",
+  },
+  "address-texts": {
+    use: "The words the parts of `address-field` share, in every language.",
+  },
+  "address-root": {
+    use: "Provides the state and actions of `Address` to its compound parts.",
+  },
+  "address-postal-code": {
+    use: "Renders the postal code inside `Address`, with what is said about it and the choice between several codes.",
+  },
+  "address-places": {
+    use: "Renders the inline row of chosen places and street number inside `Address`, or places alone when `number={false}`.",
+  },
+  "address-building": {
+    use: "Renders the optional building and room field inside `Address`.",
+  },
+  "address-filled": {
+    use: "Captures browser autofill values for address levels that do not have a dedicated text input of their own.",
+  },
+  "address-path": {
+    use: "Renders the chosen place pieces inside `address-places` as pressable items in a row.",
+  },
+  "address-panel": {
+    use: "Renders the panel below `address-places` with the pressable place names of the active level.",
+  },
+  "address-movement": {
+    use: "Moves a chosen place name from the panel up into the path row of `address-places`.",
+  },
+  beside: {
+    use: "Finds the next item for arrow-key navigation across items that wrap over multiple rows.",
+  },
   checkbox: {
     use: "Opt-in agreement or multi-select list items submitted with a form.",
     not: "settings that apply immediately (`switch`).",
@@ -387,6 +462,72 @@ const id = toast.add({
     use: "Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (`3 / 20`) where the numbers do not fit. `link` renders pages as anchors.",
     not: "a few views (`tabs`), or a table that brings its own (`data-table`).",
     sample: `<Pagination page={page} pageCount={24} onPageChange={setPage} />`,
+  },
+  chart: {
+    use: "Bars, lines, areas, a share of a whole (`PieChart`), and a small `Sparkline` for a tile or a table row. `config` names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; `loading` and `empty` keep the height.",
+    not: "one figure (`stat-tile`), one share of a limit (`meter`, `circular-progress`), or exact comparison of many values (`table`). For more than five series, group the smallest.",
+    sample: `<BarChart
+  label="Sales by month"
+  data={[
+    { month: new Date(2026, 0, 1), online: 120, shops: 160 },
+    { month: new Date(2026, 1, 1), online: 142, shops: 158 },
+  ]}
+  xKey="month"
+  xFormat={{ month: "short" }}
+  config={{ online: { label: "Online" }, shops: { label: "Shops" } }}
+/>`,
+  },
+  carousel: {
+    use: "A row of equal items one swipes through, on native scrolling with snap points. `itemWidth` sets the least width, so as many fit as there is room for, and `peek` how much of the next one shows. Add `CarouselControls`, or `CarouselPrevious`, `CarouselNext`, `CarouselDots`, and `CarouselCount` separately; they hide when everything fits. It never plays by itself.",
+    not: "content everyone has to see (stack it, or use `card`s in a grid), or sibling views (`tabs`).",
+    sample: `<Carousel label="Meeting rooms" itemWidth={240}>
+  <CarouselContent>
+    <CarouselItem>…</CarouselItem>
+    <CarouselItem>…</CarouselItem>
+  </CarouselContent>
+  <CarouselControls />
+</Carousel>`,
+  },
+  "navigation-menu": {
+    use: "The head of a website: links and names that open panels of links. All panels are one surface that glides to its next place and size. Where the names do not fit, the same items fold into a `drawer` by themselves. `columns` on the content, `icon` and `description` on a link, `active` for the current page; pass a router link through `render`.",
+    not: "the navigation of an app (`sidebar`), commands (`menu`, `menubar`), or sibling views (`tabs`).",
+    sample: `<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+      <NavigationMenuContent columns={2}>
+        <NavigationMenuLink href="/calendar" description="Meetings and rooms">
+          Calendar
+        </NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/pricing">Pricing</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>`,
+  },
+  menubar: {
+    use: "All commands of a desktop-like app, such as an editor, in a row of menus. While one is open, the pointer and the arrow keys open its neighbor. The rows are those of `menu` under names like `MenubarItem`.",
+    not: "a single menu (`menu`), a website’s navigation (`navigation-menu`), or frequent actions as icons (`toolbar`).",
+    sample: `<Menubar aria-label="Commands">
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        New document
+        <MenubarShortcut>⌘N</MenubarShortcut>
+      </MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>`,
+  },
+  prose: {
+    use: 'Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll.',
+    not: "interface text, or a message in a chat (`message` includes it).",
+    sample: `<Prose>
+  <Markdown components={{ table: ProseTable }}>{article}</Markdown>
+</Prose>`,
   },
   resizable: {
     use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",
@@ -751,5 +892,53 @@ const id = toast.add({
   },
   "error-reports": {
     use: "Dispatches errors caught by `error-boundary`.",
+  },
+  "payment-card": {
+    use: 'Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. The mark of the network comes along; pass your own with `marks`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.',
+    not: "collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).",
+  },
+  "payment-card-fields": {
+    use: "Fields for card number, expiry, security code, and name (`PaymentCardFields`), or together with the card (`PaymentCardForm`). Groups digits by network; stores and sends nothing.",
+    not: "a production checkout: card data belongs in the hosted fields of your payment provider.",
+  },
+  "payment-method": {
+    use: "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along; pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "plain options (`radio-group`), or processing a payment.",
+  },
+  "payment-code": {
+    use: "QR code for paying by phone, with the time left and a button for a new one once it has expired.",
+  },
+  "payment-number": {
+    use: "Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.",
+  },
+  "payment-marks": {
+    use: "Simple marks of Visa, Mastercard, JCB, UnionPay, American Express, Apple Pay, Google Pay, Alipay, WeChat Pay, and PayPay on one white plate, from open icon libraries or drawn here. They come with `payment-card` and `payment-method`; import single ones to show what a shop accepts. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a way to pay you don’t offer.",
+  },
+  "payment-order": {
+    use: "Sorts payment methods by what is common in the region of a locale.",
+  },
+  "soft-code": {
+    use: "Turns a QR matrix into one SVG path with rounded, merging modules.",
+  },
+  "transit-card": {
+    use: "Rechargeable travel card with a balance that counts and the current trip as a line on the card; `TransitTrips` lists recent trips and `TransitTopUp` offers amounts. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "a bank card (`payment-card`), or a copy of a real transit card, whose design is protected.",
+  },
+  "transit-gate": {
+    use: "The moment of touching a ticket gate: a card held to the reader, its answer, and the way opening. Your app sets `state`.",
+  },
+  "card-face": {
+    use: "The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back.",
+    not: "a content card (`card`).",
+  },
+  "small-mochi": {
+    use: "The mochi as a small passenger, used by `transit-card` and `transit-gate`.",
+  },
+  "money-format": {
+    use: "Formats an amount in its currency and locale, optionally signed or without cents.",
+  },
+  "use-count-up": {
+    use: "Counts a figure to its new value without rendering per frame.",
   },
 };

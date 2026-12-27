@@ -13,6 +13,14 @@
   min-width: 0;
 }
 
+.pv-examples__marks {
+  max-width: 680px;
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
 /* Marks the end of the last example, without a gap of its own. */
 .pv-examples__end {
   height: 1px;
@@ -330,6 +338,16 @@
   min-width: 0;
   max-height: calc(100dvh - 144px);
   padding-top: var(--space-3);
+}
+
+/* While the page moves its examples are still as wide as before or already as wide as after, and the list goes over them. */
+[data-moving] .pv-places::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto calc(var(--space-12) * -1);
+  height: 100dvh;
+  background: var(--color-surface);
 }
 
 .pv-places__label {

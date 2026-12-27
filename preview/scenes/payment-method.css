@@ -1,0 +1,23 @@
+/* The third way is only hinted at. */
+.pv-scene--payment-method .ui-payment-method-list {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline: 18px;
+  width: auto;
+  white-space: nowrap;
+}
+
+.pv-scene--payment-method .ui-payment-method {
+  overflow: hidden;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--payment-method .ui-payment-method-list {
+    inset-block-start: 12px;
+    inset-inline: 12px;
+  }
+
+  .pv-scene--payment-method .ui-payment-method__mark:not(:has(.ui-card-face)) {
+    width: 20px;
+  }
+}

@@ -46,3 +46,24 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
+
+## Marks of payment services
+
+The marks in `registry/ui/payment-marks.tsx` are simple drawings for examples. The names and marks belong to the owners of the brands: a licence of a drawing gives no right to them. mochi has no connection with the owners, and none of them endorses it. Whoever goes live puts in the official marks by the rules of each brand.
+
+The drawings lie on one white plate of this library, without the grounds they have in their sources; coordinates are rounded. Sources and licences were read on 27 December 2026.
+
+| Mark             | Source of the drawing                                                     | Licence of the drawing | Version   |
+| ---------------- | ------------------------------------------------------------------------- | ---------------------- | --------- |
+| Visa             | <https://github.com/simple-icons/simple-icons>, `visa.svg`                | CC0 1.0                | 16.41.0   |
+| Mastercard       | <https://github.com/gilbarbara/logos>, `mastercard.svg`, without the word | CC0 1.0                | `875d71c` |
+| JCB              | <https://github.com/activemerchant/payment_icons>, `jcb.svg`              | MIT                    | `3a96c59` |
+| UnionPay         | <https://github.com/gilbarbara/logos>, `unionpay.svg`                     | CC0 1.0                | `875d71c` |
+| American Express | <https://github.com/gilbarbara/logos>, `amex.svg`                         | CC0 1.0                | `875d71c` |
+| Apple Pay        | <https://github.com/gilbarbara/logos>, `apple-pay.svg`                    | CC0 1.0                | `875d71c` |
+| Google Pay       | <https://github.com/gilbarbara/logos>, `google-pay.svg`                   | CC0 1.0                | `875d71c` |
+| Alipay           | <https://github.com/simple-icons/simple-icons>, `alipay.svg`              | CC0 1.0                | 16.41.0   |
+| WeChat Pay       | <https://github.com/activemerchant/payment_icons>, `wechatpay.svg`        | MIT                    | `3a96c59` |
+| PayPay           | Drawn for mochi, after no file                                            | MIT, as mochi          |           |
+
+payment_icons is under the MIT License above: Copyright 2015 Shopify Inc

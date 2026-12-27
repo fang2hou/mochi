@@ -1,0 +1,13 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-small-mochi {
+    display: block;
+    overflow: visible;
+    fill: var(--color-knob);
+  }
+
+  .ui-small-mochi > circle {
+    fill: oklch(from var(--color-ink) min(l, 0.34) c h);
+  }
+}

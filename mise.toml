@@ -17,6 +17,15 @@ run = [
   "bun fmt registry/ui/fonts.css registry/ui/fonts-ja.css registry/ui/fonts-ko.css",
 ]
 
+[tasks.addresses]
+description = "Write the sample addresses anew: all postal codes of Japan from Japan Post, and the divisions of China"
+tools = { uv = "0.14.0" }
+run = [
+  "bun tooling/addresses.ts",
+  "uv run tooling/addresses-china.py",
+  "bun fmt preview/public/addresses",
+]
+
 [tasks.dev]
 description = "Run the preview: PORT=5199 mise run dev"
 depends = ["fonts"]

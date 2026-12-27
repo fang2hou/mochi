@@ -9,6 +9,9 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { useEffect, useRef } from "react";
+import type { AddressSource } from "../registry/ui/address";
+import { AddressField } from "../registry/ui/address-field";
+import { japan } from "../registry/ui/address-japan";
 import { Calendar } from "../registry/ui/calendar";
 import { attachTextareaCaret } from "../registry/ui/caret";
 import { Checkbox } from "../registry/ui/checkbox";
@@ -41,6 +44,15 @@ import { Switch } from "../registry/ui/switch";
 import { Textarea } from "../registry/ui/textarea";
 import { TimeRangePicker } from "../registry/ui/time-range-picker";
 import type { Cases, Turn } from "./case";
+import { PaymentCard } from "../registry/ui/payment-card";
+import { emptyCard, PaymentCardForm } from "../registry/ui/payment-card-fields";
+import { PaymentCode } from "../registry/ui/payment-code";
+import {
+  PaymentMethod,
+  PaymentMethodList,
+} from "../registry/ui/payment-method";
+import { TransitCard } from "../registry/ui/transit-card";
+import { TransitGate } from "../registry/ui/transit-gate";
 
 const isOdd = (turn: number) => turn % 2 === 1;
 const nothing = () => undefined;
@@ -48,6 +60,9 @@ const periods = ["day", "week", "month"] as const;
 const periodAt = (turn: number) => periods[turn % 3] ?? "day";
 const options = periods.map((value) => ({ value, label: value }));
 const cities = ["Kyoto", "Osaka", "Sapporo", "Tokyo"];
+const places: AddressSource = {
+  children: () => Promise.resolve(cities.map((name) => ({ name }))),
+};
 
 function BareSelect({ turn }: Turn) {
   return (
@@ -105,6 +120,34 @@ const halfHour = 1_800_000;
 const morning = new Date(2026, 11, 17, 10).getTime();
 
 export const inputs = {
+  "address-field": {
+    mochi: ({ turn }) => (
+      <AddressField country={japan} source={places} label={`Address ${turn}`} />
+    ),
+    bare: ({ turn }) => (
+      <BaseField.Root>
+        <BaseField.Label>Address {turn}</BaseField.Label>
+        <BaseCombobox.Root items={cities}>
+          <BaseCombobox.Input />
+          <BaseCombobox.Portal>
+            <BaseCombobox.Positioner>
+              <BaseCombobox.Popup>
+                <BaseCombobox.List>
+                  {(city: string) => (
+                    <BaseCombobox.Item key={city} value={city}>
+                      {city}
+                    </BaseCombobox.Item>
+                  )}
+                </BaseCombobox.List>
+              </BaseCombobox.Popup>
+            </BaseCombobox.Positioner>
+          </BaseCombobox.Portal>
+        </BaseCombobox.Root>
+      </BaseField.Root>
+    ),
+    act: "type",
+    target: "[role=combobox]",
+  },
   calendar: {
     mochi: ({ turn }) => (
       <Calendar value={`2026-12-${10 + (turn % 9)}`} onChange={nothing} />
@@ -406,5 +449,113 @@ export const inputs = {
         ))}
       </div>
     ),
+  },
+  "payment-card": {
+    mochi: ({ turn }) => (
+      <PaymentCard number={isOdd(turn) ? "42424" : "4242"} name="Emma Clark" />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <span>{isOdd(turn) ? "4242 4" : "4242"}</span>
+        <span>Emma Clark</span>
+      </div>
+    ),
+    act: "none",
+  },
+  "payment-card-fields": {
+    mochi: ({ turn }) => (
+      <PaymentCardForm
+        value={{ ...emptyCard, number: isOdd(turn) ? "42424" : "4242" }}
+        onValueChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        {[isOdd(turn) ? "4242 4" : "4242", "", "", ""].map((value, field) => (
+          <BaseField.Root key={field}>
+            <BaseField.Label>Field</BaseField.Label>
+            <BaseInput value={value} onValueChange={nothing} />
+          </BaseField.Root>
+        ))}
+      </div>
+    ),
+    act: "type",
+  },
+  "payment-code": {
+    mochi: ({ turn }) => (
+      <PaymentCode
+        value={`https://example.com/pay/${turn % 2}`}
+        since={morning}
+        until={morning}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <svg viewBox="0 0 25 25">
+          <path d={`M0 0h${1 + (turn % 2)}v1H0z`} />
+        </svg>
+        <span>04:59</span>
+      </div>
+    ),
+    act: "none",
+  },
+  "payment-method": {
+    mochi: ({ turn }) => (
+      <PaymentMethodList
+        value={isOdd(turn) ? "card" : "bank"}
+        onValueChange={nothing}
+      >
+        <PaymentMethod value="card" kind="card">
+          Card
+        </PaymentMethod>
+        <PaymentMethod value="bank" kind="bank">
+          Bank
+        </PaymentMethod>
+      </PaymentMethodList>
+    ),
+    bare: ({ turn }) => (
+      <BaseRadioGroup value={isOdd(turn) ? "card" : "bank"}>
+        {["card", "bank"].map((value) => (
+          <div key={value}>
+            <label>
+              <BaseRadio.Root value={value} />
+              {value}
+            </label>
+            {value === (isOdd(turn) ? "card" : "bank") && <div>{value}</div>}
+          </div>
+        ))}
+      </BaseRadioGroup>
+    ),
+  },
+  "transit-card": {
+    mochi: ({ turn }) => (
+      <TransitCard
+        balance={isOdd(turn) ? 5242 : 5420}
+        currency="JPY"
+        trip={{ from: "Omotesando", to: "Shibuya" }}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <span>{isOdd(turn) ? "¥5,242" : "¥5,420"}</span>
+        <span>Omotesando</span>
+        <span>Shibuya</span>
+      </div>
+    ),
+    act: "none",
+  },
+  "transit-gate": {
+    mochi: ({ turn }) => (
+      <TransitGate state={isOdd(turn) ? "open" : "closed"} text="Welcome">
+        <span>Card</span>
+      </TransitGate>
+    ),
+    bare: ({ turn }) => (
+      <div data-state={isOdd(turn) ? "open" : "closed"}>
+        <p>Welcome</p>
+        <span>Card</span>
+      </div>
+    ),
+    act: "none",
   },
 } satisfies Cases;

@@ -1,0 +1,147 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* The room for the longest level. What is seen in it is as high as its names. */
+  .ui-address-panel.ui-address-panel {
+    display: flex;
+    flex-direction: column;
+    width: max(var(--anchor-width), min(280px, var(--available-width)));
+    height: min(308px, var(--available-height));
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .ui-address-panel.ui-address-panel[data-side="top"] {
+    justify-content: flex-end;
+  }
+
+  .ui-address-panel__list {
+    --surface-color: var(--color-popover);
+
+    height: min(var(--panel-content, 100%) + var(--space-3) * 2, 100%);
+    border-radius: var(--radius-button-group);
+    corner-shape: squircle;
+    background: var(--surface-color);
+    box-shadow: var(--shadow-popover);
+    overflow: clip;
+    container-type: inline-size;
+    pointer-events: auto;
+  }
+
+  .ui-address-panel__list[data-settled] {
+    transition: height var(--duration-release) var(--ease-out);
+  }
+
+  .ui-address-panel__stage,
+  .ui-address-panel__scroll {
+    height: 100%;
+  }
+
+  .ui-address-panel__scroll {
+    --scroll-fade-top: 28px;
+    --scroll-fade-bottom: 28px;
+    --scroll-track-inset: -14px;
+  }
+
+  .ui-address-panel__scroll > .ui-scroll-area__viewport {
+    padding: var(--space-3);
+  }
+
+  .ui-address-group {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .ui-address-group + .ui-address-group {
+    margin-top: var(--space-3);
+  }
+
+  .ui-address-group__heading {
+    padding: var(--space-2) var(--space-5) 0;
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  .ui-address-group__names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--menu-gap);
+    min-width: 0;
+  }
+
+  .ui-address-group--rows > .ui-address-group__names {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  /* Where there is room the headings stand beside their names, and all of a country fits on one page. */
+  @container (width >= 440px) {
+    .ui-address-group:not(.ui-address-group--rows, .ui-address-group--told):has(
+        > .ui-address-group__heading
+      ) {
+      grid-template-columns: 104px minmax(0, 1fr);
+    }
+
+    .ui-address-group:not(.ui-address-group--rows, .ui-address-group--told)
+      > .ui-address-group__heading {
+      padding-block: calc((34px - 18px) / 2);
+    }
+  }
+
+  .ui-address-choice {
+    --neighbour-inline: var(--menu-gap);
+    --touch-inline: calc(var(--menu-gap) / -2);
+
+    gap: var(--space-4);
+    min-height: 34px;
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--text-md);
+    line-height: 22px;
+  }
+
+  .ui-address-group--rows .ui-address-choice {
+    --neighbour-inline: 0px;
+    --touch-inline: 0px;
+  }
+
+  .ui-address-choice__above {
+    color: var(--color-text-2);
+    font-weight: 400;
+  }
+
+  .ui-address-choice[data-by-hand] {
+    color: var(--color-text-2);
+    font-weight: 400;
+  }
+
+  .ui-address-choice__name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-address-panel__notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-address-panel__outline {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: var(--menu-gap) var(--space-10);
+    padding: var(--space-3) var(--space-8);
+  }
+}

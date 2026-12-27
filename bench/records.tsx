@@ -1,4 +1,7 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
+import { Menu as BaseMenu } from "@base-ui/react/menu";
+import { Menubar as BaseMenubar } from "@base-ui/react/menubar";
+import { NavigationMenu as BaseNavigation } from "@base-ui/react/navigation-menu";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -6,6 +9,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
 } from "../registry/ui/breadcrumb";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselControls,
+  CarouselItem,
+} from "../registry/ui/carousel";
+import { BarChart } from "../registry/ui/chart";
 import { CodeInput } from "../registry/ui/code-input";
 import {
   Command,
@@ -15,7 +25,23 @@ import {
   CommandList,
 } from "../registry/ui/command";
 import { DataTable } from "../registry/ui/data-table";
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+} from "../registry/ui/menubar";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "../registry/ui/navigation-menu";
 import { Pagination } from "../registry/ui/pagination";
+import { Prose } from "../registry/ui/prose";
 import type { Cases } from "./case";
 
 const nothing = () => undefined;
@@ -25,6 +51,7 @@ const billColumns = [
   { id: "name", header: "Name", primary: true },
   { id: "sum", header: "Sum", numeric: true },
 ];
+const sales = { sum: { label: "Sum" } } as const;
 const pageNumbers = [1, 2, 3, 4, 5] as const;
 
 export const records: Cases = {
@@ -174,5 +201,153 @@ export const records: Cases = {
     ),
     act: "press",
     target: "button:nth-of-type(3)",
+  },
+  chart: {
+    mochi: ({ turn }) => (
+      <BarChart
+        data={bills.map((bill) => ({ ...bill, sum: bill.sum + turn }))}
+        config={sales}
+        xKey="name"
+      />
+    ),
+    bare: ({ turn }) => (
+      <svg viewBox="0 0 30 40" role="img" aria-label="Sum">
+        {bills.map(({ id, sum }, index) => (
+          <rect
+            key={id}
+            x={index * 10}
+            y={0}
+            width={8}
+            height={sum * 8 + turn}
+          />
+        ))}
+      </svg>
+    ),
+    act: "hover",
+    target: "[role=slider], svg",
+  },
+  carousel: {
+    mochi: ({ turn }) => (
+      <Carousel label={`Places ${turn}`} itemWidth={160}>
+        <CarouselContent>
+          {places.map((place) => (
+            <CarouselItem key={place}>{place}</CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselControls />
+      </Carousel>
+    ),
+    bare: ({ turn }) => (
+      <section aria-label={`Places ${turn}`}>
+        <div style={{ display: "flex", overflowX: "auto" }}>
+          {places.map((place) => (
+            <div key={place} style={{ flex: "0 0 160px" }}>
+              {place}
+            </div>
+          ))}
+        </div>
+        <button type="button">Previous</button>
+        <button type="button">Next</button>
+      </section>
+    ),
+    act: "press",
+    target: "button:last-of-type",
+  },
+  menubar: {
+    mochi: ({ turn }) => (
+      <Menubar>
+        <MenubarMenu>
+          <MenubarTrigger>File {turn}</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>Open</MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+        <MenubarMenu>
+          <MenubarTrigger>Edit</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>Undo</MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+      </Menubar>
+    ),
+    bare: ({ turn }) => (
+      <BaseMenubar>
+        {[`File ${turn}`, "Edit"].map((name, index) => (
+          <BaseMenu.Root key={index === 0 ? "file" : "edit"}>
+            <BaseMenu.Trigger>{name}</BaseMenu.Trigger>
+            <BaseMenu.Portal>
+              <BaseMenu.Positioner>
+                <BaseMenu.Popup>
+                  <BaseMenu.Item>Open</BaseMenu.Item>
+                </BaseMenu.Popup>
+              </BaseMenu.Positioner>
+            </BaseMenu.Portal>
+          </BaseMenu.Root>
+        ))}
+      </BaseMenubar>
+    ),
+    act: "press",
+  },
+  "navigation-menu": {
+    mochi: ({ turn }) => (
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Product {turn}</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#calendar">Calendar</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink href="#pricing">Pricing</NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    ),
+    bare: ({ turn }) => (
+      <BaseNavigation.Root>
+        <BaseNavigation.List>
+          <BaseNavigation.Item>
+            <BaseNavigation.Trigger>Product {turn}</BaseNavigation.Trigger>
+            <BaseNavigation.Content>
+              <BaseNavigation.Link href="#calendar">
+                Calendar
+              </BaseNavigation.Link>
+            </BaseNavigation.Content>
+          </BaseNavigation.Item>
+          <BaseNavigation.Item>
+            <BaseNavigation.Link href="#pricing">Pricing</BaseNavigation.Link>
+          </BaseNavigation.Item>
+        </BaseNavigation.List>
+        <BaseNavigation.Portal>
+          <BaseNavigation.Positioner>
+            <BaseNavigation.Popup>
+              <BaseNavigation.Viewport />
+            </BaseNavigation.Popup>
+          </BaseNavigation.Positioner>
+        </BaseNavigation.Portal>
+      </BaseNavigation.Root>
+    ),
+    act: "press",
+  },
+  prose: {
+    mochi: ({ turn }) => (
+      <Prose>
+        <h2>Notes {turn}</h2>
+        <p>
+          The room is <a href="#free">free</a> on Friday.
+        </p>
+      </Prose>
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <h2>Notes {turn}</h2>
+        <p>
+          The room is <a href="#free">free</a> on Friday.
+        </p>
+      </div>
+    ),
+    act: "hover",
+    target: "a",
   },
 };

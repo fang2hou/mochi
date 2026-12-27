@@ -1,0 +1,43 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    checkout: "結帳付款",
+    checkoutNote:
+      "點選後會原地展開對應內容，並依語系將當地常用的付款方式排在前面。",
+    basic: "基本用法",
+    marks: "品牌標誌",
+    marksNote:
+      "常見付款方式會自動帶入對應標誌；若需單獨使用，可從 payment-marks 匯入。",
+    code: "付款 QR Code",
+    codeNote: "until 設定有效期限，使用者點擊重新產生時會觸發 onRenew。",
+    expiredCode: "已過期的 QR Code",
+    order: "依語系排序",
+    orderNote: "設為 byLocale={false} 可維持自訂的排列順序。",
+    disabled: "停用狀態",
+    total: "總計",
+    sum: "NT$1,280",
+    pay: "付款 NT$1,280",
+    savedName: "Visa 末四碼 4242",
+    savedNote: "08/29 到期",
+    addCard: "新增卡片",
+    scan: "使用手機掃描",
+    scanNote: "開啟支付 App 掃描條碼即可完成付款。",
+    openApp: "請在裝置上確認付款。",
+    bankNote: "下單後將提供轉帳帳號，請於 3 天內完成匯款。",
+    phone: "手機號碼",
+    phoneSample: "0912-345-678",
+    phoneNote: "繳費代碼將以簡訊傳送，請至超商機台或櫃檯繳費。",
+    bankTime: "約 1 至 2 個營業日入帳",
+    cashTime: "請於 3 天內繳費",
+    ownName: "青禾支付",
+    ownNote: "餘額 NT$2,500",
+    unavailable: "此訂單不適用",
+    advice: "保持清單精簡",
+    adviceDo: "優先列出常用付款方式，其餘收合起來。",
+    adviceDont: "不要一次攤開所有付款方式。",
+    ownMark: "自訂標誌",
+    ownMarkNote: "mark 可傳入任何圖示或圖片，取代預設標誌。",
+    title: "付款方式",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/payment-method")>;
