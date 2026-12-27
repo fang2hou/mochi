@@ -191,15 +191,32 @@ export function resolveSibling(
   return [base, `${base}.tsx`, `${base}.ts`].find((name) => names.has(name));
 }
 
+const classesOf = (sheet: string) =>
+  new Set(
+    [...sheet.matchAll(/\.(pv-[a-z0-9_-]+)/g)]
+      .map(([, name = ""]) => name)
+      .filter((name) => !name.startsWith("pv-scene")),
+  );
+
 // The scenes of the opening page: each belongs to a part with a demo and leaves the page of its examples alone, which
-// would be loaded with it.
+// would be loaded with it. All of them stand on one page, so no two sheets lay out the same class.
 export function sceneProblems(
   files: ReadonlyMap<string, string>,
   parts: ReadonlySet<string>,
 ): readonly string[] {
+  const owners = new Map<string, string>();
   return [...files].flatMap(([file, source]) => {
     const name = file.replace(/\.(?:tsx|css)$/, "");
     const problems: string[] = [];
+    if (file.endsWith(".css"))
+      for (const each of classesOf(source)) {
+        const owner = owners.get(each);
+        if (owner === undefined) owners.set(each, file);
+        else
+          problems.push(
+            `preview/scenes/${file}: ${owner} has the class ${each} too`,
+          );
+      }
     if (!parts.has(name))
       problems.push(`preview/scenes/${file}: there is no part ${name}`);
     else if (!files.has(`${name}.tsx`))

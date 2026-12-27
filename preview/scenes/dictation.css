@@ -57,6 +57,11 @@
   color: var(--color-accent);
 }
 
+.pv-spoken:lang(fr) {
+  font-size: 23px;
+  line-height: 32px;
+}
+
 @container pv-scene (width < 220px) {
   .pv-spoken {
     inset-block-start: 14px;
@@ -72,5 +77,10 @@
 
   .pv-listening > :first-child {
     display: none;
+  }
+
+  .pv-spoken:lang(fr) {
+    font-size: 15px;
+    line-height: 24px;
   }
 }

@@ -19,7 +19,7 @@ export default function MenubarScene() {
   const at = [2, 0, 1][beat];
   return (
     <Scene name="menubar" beat={beat} ground="sunken">
-      <div className="pv-window">
+      <div className="pv-editor">
         <div className="ui-menubar">
           {t.menus.map((menu, index) => (
             <span

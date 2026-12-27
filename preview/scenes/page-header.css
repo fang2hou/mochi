@@ -43,6 +43,12 @@
   width: 40%;
 }
 
+@container pv-scene (width < 340px) {
+  .pv-course .ui-page-title__tail:lang(fr) {
+    display: none;
+  }
+}
+
 @container pv-scene (width < 220px) {
   .pv-course > .ui-page-header {
     min-height: 64px;

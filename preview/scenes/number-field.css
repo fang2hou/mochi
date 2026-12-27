@@ -21,6 +21,10 @@
   scale: 0.9;
 }
 
+.pv-scene--number-field .ui-number-field:lang(fr) {
+  zoom: 1.3;
+}
+
 @container pv-scene (width < 280px) {
   .pv-scene--number-field .ui-number-field {
     zoom: 1.3;
@@ -35,5 +39,9 @@
 
   .pv-scene--number-field .ui-number-field__unit {
     display: none;
+  }
+
+  .pv-scene--number-field .ui-number-field:lang(fr) {
+    zoom: 1.2;
   }
 }

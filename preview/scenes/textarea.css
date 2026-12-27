@@ -26,4 +26,9 @@
     margin-block-start: 20px;
     zoom: 1;
   }
+
+  .pv-scene--textarea .ui-textarea:is(:lang(ko), :lang(zh-Hant)) {
+    width: calc(100% - 12px);
+    zoom: 0.92;
+  }
 }

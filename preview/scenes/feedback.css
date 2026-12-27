@@ -2,7 +2,15 @@
   zoom: 2;
 }
 
+.pv-scene--feedback .ui-button:lang(fr) {
+  zoom: 1.3;
+}
+
 @container pv-scene (width < 220px) {
+  .pv-scene--feedback .ui-button:lang(fr) {
+    zoom: 0.9;
+  }
+
   .pv-scene--feedback .ui-button {
     zoom: 1.15;
   }

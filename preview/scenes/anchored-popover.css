@@ -68,4 +68,8 @@
     padding-inline-start: 10px;
     font-size: 14px;
   }
+
+  .pv-parcel:is(:lang(fr), :lang(ko)) {
+    font-size: 13px;
+  }
 }
