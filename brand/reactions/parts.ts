@@ -6,50 +6,102 @@ import {
   oval,
   type Oval,
   pathOf,
-  type Point,
 } from "../../registry/ui/soft-shape";
+import { eyePath, mouthPath } from "../../registry/ui/voice-look";
 import { signs } from "./signs";
 
 export const canvas = 128;
-export const ink = "#362717";
-export const paper = "#ffffff";
 
 export interface Flavour {
   readonly dough: string;
-  readonly shade: string;
-  readonly rim: string;
+  // The deeper tone along the edge, and the one at the foot.
+  readonly edge: string;
+  readonly foot: string;
+  readonly ink: string;
 }
 
-// The rice cake and the doughs of the themes, each with a rim that holds it on white.
+// As `voice-avatar.css` works them out for each theme in the light, and for the white one on the dark side.
 export const flavours = {
-  plain: { dough: "#fffcf5", shade: "#ecdfc6", rim: "#7d5c33" },
-  honey: { dough: "#fad47c", shade: "#e9b248", rim: "#8a5a12" },
-  matcha: { dough: "#a9c96a", shade: "#8aad49", rim: "#48651d" },
-  strawberry: { dough: "#ffd3d9", shade: "#f5abb7", rim: "#a8405a" },
-  soda: { dough: "#d6e8fb", shade: "#aecbec", rim: "#3f6596" },
+  gold: { dough: "#ffd257", edge: "#f6bb44", foot: "#efae38", ink: "#3e2c18" },
+  blue: { dough: "#8dcff6", edge: "#71bde9", foot: "#66b3df", ink: "#1c3666" },
+  strawberry: {
+    dough: "#fdadb3",
+    edge: "#ef969e",
+    foot: "#e58c94",
+    ink: "#5e2026",
+  },
+  matcha: {
+    dough: "#c2d27a",
+    edge: "#b2bf5a",
+    foot: "#a9b44e",
+    ink: "#274102",
+  },
+  sesame: {
+    dough: "#cbc5bc",
+    edge: "#b9b2a9",
+    foot: "#afa89f",
+    ink: "#262524",
+  },
+  white: { dough: "#faf3e3", edge: "#e9d9bb", foot: "#e6d4b2", ink: "#3e2c18" },
+  // `--color-warning-sign` of the dark side, and `--color-warning` there and in the light.
+  // The red of a sign that says danger, on the dark side.
+  red: { dough: "#f5695e", edge: "#dd544b", foot: "#c5413a", ink: "#5e2026" },
+  // The second series of a chart: the brown of what is baked.
+  baked: { dough: "#c08d4a", edge: "#b07d3b", foot: "#a3722d", ink: "#3e2c18" },
 } as const satisfies Record<string, Flavour>;
 
-export const rim = 5;
-const bodyPieces = 40;
-const smallPieces = 20;
+export const shine = "#faf3e3";
 
 const number = (value: number) => Number(value.toFixed(2)).toString();
 
-export const at = (x: number, y: number, art: string, turn = 0) =>
-  `<g transform="translate(${number(x)} ${number(y)})${turn === 0 ? "" : ` rotate(${number(turn)})`}">${art}</g>`;
+export interface Turn {
+  readonly x?: number;
+  readonly y?: number;
+  readonly turn?: number;
+  readonly wide?: number;
+  readonly tall?: number;
+}
 
-export const filled = (d: string, fill: string) =>
-  `<path d="${d}" fill="${fill}"/>`;
+export const placed = (
+  { x = 0, y = 0, turn = 0, wide = 1, tall = wide }: Turn,
+  art: string,
+) =>
+  `<g transform="translate(${number(x)} ${number(y)}) rotate(${number(turn)}) scale(${wide.toFixed(4)} ${tall.toFixed(4)})">${art}</g>`;
 
-export const line = (d: string, colour: string, width: number) =>
+export const shape = (d: string) => `<path d="${d}"/>`;
+
+export const string = (d: string, width: number, colour = "currentColor") =>
   `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${number(width)}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-// The same thing twice, the lower one as the rim of the upper one.
-const rimmed = (d: string, fill: string, colour: string, width: number) =>
-  `<path d="${d}" fill="${fill}" stroke="${colour}" stroke-width="${number(width * 2)}" stroke-linejoin="round" paint-order="stroke"/>`;
+// A closed curve through points of one's own.
+export function through(
+  ...points: readonly (readonly [number, number])[]
+): string {
+  const curve: Curve = (turn) => {
+    const at = Math.round((turn * points.length) / (2 * Math.PI));
+    const [x, y] = points[at % points.length] ?? [0, 0];
+    return { x, y };
+  };
+  return pathOf(curve, points.length);
+}
 
-export const thing = (d: string, fill: string, colour: string, width = rim) =>
-  rimmed(d, fill, colour, width);
+// The light of the mochi on the site, for any form: an even body, and a soft shade that stays close to the edge and is
+// broadest at the foot. What is turned is turned inside, so the light always comes from above.
+export function dough(
+  form: string,
+  { dough: body, edge, foot }: Flavour,
+  depth = 6,
+): string {
+  const id = `dough-${body.slice(1)}-${number(depth).replace(".", "-")}`;
+  return `<filter id="${id}" filterUnits="userSpaceOnUse" x="-32" y="-32" width="192" height="192" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="${number(depth * 0.42)}"/><feComponentTransfer result="within"><feFuncA type="linear" slope="1.8" intercept="-0.8"/></feComponentTransfer><feFlood flood-color="${edge}"/><feComposite in2="within" operator="out" result="around"/><feOffset in="SourceAlpha" dy="${number(-depth)}"/><feGaussianBlur stdDeviation="${number(depth * 0.42)}" result="above"/><feFlood flood-color="${foot}"/><feComposite in2="above" operator="out" result="below"/><feMerge result="shade"><feMergeNode in="around"/><feMergeNode in="below"/></feMerge><feComposite in="shade" in2="SourceAlpha" operator="in" result="shaded"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shaded"/></feMerge></filter><g filter="url(#${id})" fill="${body}" color="${body}">${form}</g>`;
+}
+
+// A glint along the upper left of every stroke, where there is no room for the arc.
+export function glinting(form: string): string {
+  return `<filter id="glint" filterUnits="userSpaceOnUse" x="-32" y="-32" width="192" height="192" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feComponentTransfer result="core"><feFuncA type="linear" slope="7" intercept="-5"/></feComponentTransfer><feOffset dx="1.8" dy="2.2" result="moved"/><feFlood flood-color="${shine}"/><feComposite in2="core" operator="in"/><feComposite in2="moved" operator="out"/><feGaussianBlur stdDeviation="0.4"/></filter><g filter="url(#glint)">${form}</g>`;
+}
+
+const pieces = 40;
 
 export interface Stand {
   readonly x: number;
@@ -58,108 +110,70 @@ export interface Stand {
   readonly tall: number;
 }
 
-export const standing =
-  ({ x, foot, wide, tall }: Stand): Curve =>
-  (turn) => {
-    const point = mochi({
-      wide: wide / mochiWidth,
-      tall: tall / mochiHeight,
-      out: 0,
-    })(turn);
+export const outline = ({ x, foot, wide, tall }: Stand, out = 0): string => {
+  const curve = mochi({
+    wide: wide / mochiWidth,
+    tall: tall / mochiHeight,
+    out,
+  });
+  return pathOf((turn) => {
+    const point = curve(turn);
     return { x: point.x - mochiWidth / 2 + x, y: point.y - mochiHeight + foot };
-  };
-
-// A closed curve through points of one's own, evenly many for each.
-export const through = (...points: readonly (readonly [number, number])[]) => {
-  const curve: Curve = (turn) => {
-    const [x, y] = points[
-      Math.round((turn * points.length) / (2 * Math.PI)) % points.length
-    ] ?? [0, 0];
-    return { x, y };
-  };
-  return pathOf(curve, points.length);
+  }, pieces);
 };
 
-let clips = 0;
+export const standing = (stand: Stand) => shape(outline(stand, 0));
 
-export function within(d: string, art: string): string {
-  const id = `c${clips++}`;
-  return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${art}</g>`;
+// An arc and a dot along the outline, at the places they have on the site.
+export function gloss(stand: Stand, size = 1): string {
+  const d = outline(stand, -7.5 * size);
+  const part = (length: number, from: number) =>
+    `<path d="${d}" pathLength="100" fill="none" stroke="${shine}" stroke-width="${number(6 * size)}" stroke-linecap="round" stroke-dasharray="${length} ${100 - length}" stroke-dashoffset="${-from}"/>`;
+  return part(7, 86) + part(0.01, 80.6);
 }
 
-// Dough with its shade at the foot: all of it in the shade, and the same form a little higher in the light.
-export function dough(
-  d: string,
-  { dough: light, shade, rim: edge }: Flavour,
-  lift = 7,
-): string {
-  return (
-    rimmed(d, shade, edge, rim) + within(d, at(0, -lift, filled(d, light)))
-  );
-}
+export const shining = (d: string, width = 6) => string(d, width, shine);
 
 export const body = (stand: Stand, flavour: Flavour) =>
-  dough(pathOf(standing(stand), bodyPieces), flavour, stand.tall * 0.12);
+  dough(standing(stand), flavour) + gloss(stand);
 
-// Dough that was pulled into a string.
-export const rope = (
-  d: string,
-  width: number,
-  { dough: light, shade, rim: edge }: Flavour,
-) =>
-  line(d, edge, width + rim * 2) +
-  line(d, shade, width) +
-  at(-1, -3, line(d, light, width - 7));
+const eyes = {
+  open: { wide: 7.5, over: 5.4, under: 5 },
+  shut: { wide: 9.6, over: -1.2, under: 3.4 },
+  smiling: { wide: 9.8, over: 4.4, under: -2.2 },
+} as const satisfies Record<string, Oval>;
 
-const drop = (middle: Point, form: Oval, fill: string) =>
-  filled(pathOf(oval(middle, form), smallPieces), fill);
+const mouths = {
+  smile: { wide: 7, over: -0.6, under: 2.4 },
+  open: { wide: 8.8, over: 1.8, under: 5 },
+} as const satisfies Record<string, Oval>;
 
-export type Eyes = "open" | "happy" | "shut" | "tight" | "pleading";
-export type Mouth = "smile" | "open" | "small" | "sad" | "none";
-
-export interface Face {
-  readonly x: number;
-  readonly y: number;
-  readonly size: number;
-  readonly eyes: Eyes;
-  readonly mouth: Mouth;
-  readonly apart?: number;
-  readonly turn?: number;
+export interface Face extends Turn {
+  readonly eyes: keyof typeof eyes | "none";
+  readonly mouth: keyof typeof mouths;
+  readonly flavour: Flavour;
 }
 
-function eye(kind: Eyes, side: -1 | 1): string {
-  switch (kind) {
-    case "open":
-      return drop({ x: 0, y: 0 }, { wide: 10, over: 7, under: 7 }, ink);
-    case "happy":
-      return line("M-7 3.5Q0 -8 7 3.5", ink, 5);
-    case "shut":
-      return line("M-7 -2Q0 6 7 -2", ink, 5);
-    case "tight":
-      return line(`M${-5 * side} -6L${5 * side} 0L${-5 * side} 6`, ink, 5);
-    case "pleading":
-      return (
-        drop({ x: 0, y: 0 }, { wide: 21, over: 12, under: 12 }, ink) +
-        drop({ x: -3.5, y: -4.5 }, { wide: 9, over: 4.5, under: 4.5 }, paper) +
-        drop({ x: 4, y: 5 }, { wide: 5, over: 2.5, under: 2.5 }, paper)
-      );
-  }
-}
-
-const mouths: Readonly<Record<Mouth, string>> = {
-  smile: line("M-6 0Q0 6 6 0", ink, 4.5),
-  open: filled("M-9 -2Q0 1 9 -2Q9 11 0 11Q-9 11 -9 -2Z", ink),
-  small: line("M-3 1Q0 -1.5 3 1", ink, 4.5),
-  sad: line("M-6 3Q0 -4 6 3", ink, 4.5),
-  none: "",
-};
-
-export const face = ({ x, y, size, eyes, mouth, apart = 17, turn = 0 }: Face) =>
-  at(
-    x,
-    y,
-    `<g transform="scale(${number(size)})">${at(-apart, 0, eye(eyes, -1))}${at(apart, 0, eye(eyes, 1))}${at(0, 9, mouths[mouth])}</g>`,
+// The face of the site, by the middle between its eyes.
+export const face = ({ eyes: eye, mouth, flavour, ...turn }: Face) =>
+  placed(
     turn,
+    `<g transform="translate(-50 -39.5)" fill="${flavour.ink}">${[
+      ...(eye === "none"
+        ? []
+        : [eyePath("left", eyes[eye], 0), eyePath("right", eyes[eye], 0)]),
+      mouthPath(mouths[mouth]),
+    ]
+      .map(shape)
+      .join("")}</g>`,
+  );
+
+export const bead = (x: number, y: number, radius: number) =>
+  shape(
+    pathOf(
+      oval({ x, y }, { wide: radius * 2, over: radius, under: radius }),
+      20,
+    ),
   );
 
 export type Sign = keyof typeof signs;
@@ -171,18 +185,17 @@ export interface Place {
   readonly tall: number;
 }
 
-// A sign fills its place with its ink. Its light edge holds it on a dark ground.
-export function sign(
-  name: Sign,
-  { x, y, wide, tall }: Place,
-  colour: string,
-  edge = 5,
-): string {
+// By its ink it fills its place, in the colour around it.
+export function sign(name: Sign, { x, y, wide, tall }: Place): string {
   const { path, wide: from, tall: high } = signs[name];
-  const across = wide / from;
-  const down = tall / high;
-  return `<g transform="translate(${number(x)} ${number(y)}) scale(${across.toFixed(5)} ${down.toFixed(5)})"><path d="${path}" fill="${colour}" stroke="${paper}" stroke-width="${number((edge * 2) / Math.sqrt(across * down))}" stroke-linejoin="round" paint-order="stroke"/></g>`;
+  return `<path d="${path}" transform="translate(${number(x)} ${number(y)}) scale(${(wide / from).toFixed(5)} ${(tall / high).toFixed(5)})"/>`;
 }
+
+export const painted = (colour: string, art: string) =>
+  `<g fill="${colour}" color="${colour}">${art}</g>`;
+
+export const within = (name: string, form: string, art: string) =>
+  `<clipPath id="${name}">${form}</clipPath><g clip-path="url(#${name})">${art}</g>`;
 
 export const picture = (art: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${canvas} ${canvas}" width="${canvas}" height="${canvas}">${art}</svg>`;
