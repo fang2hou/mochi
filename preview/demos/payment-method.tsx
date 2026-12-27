@@ -10,7 +10,6 @@ import {
 } from "../../registry/ui/payment-card-fields";
 import { PaymentCode } from "../../registry/ui/payment-code";
 import {
-  AlipayMark,
   AmexMark,
   ApplePayMark,
   DinersMark,
@@ -19,11 +18,14 @@ import {
   JcbMark,
   MastercardMark,
   PayPalMark,
-  PayPayMark,
   UnionPayMark,
   VisaMark,
-  WeChatPayMark,
 } from "../../registry/ui/payment-marks";
+import {
+  AlipayMark,
+  WeChatPayMark,
+} from "../../registry/ui/payment-marks-china";
+import { PayPayMark } from "../../registry/ui/payment-marks-japan";
 import {
   PaymentMethod,
   PaymentMethodList,
@@ -54,7 +56,7 @@ export const texts = defineTexts({
     basic: "基本",
     marks: "ブランドマーク",
     marksNote:
-      "A row with a known kind shows its mark automatically. Standalone marks come from payment-marks.",
+      "用意されている支払い方法の行にはマークが自動で付きます。マークを単体で使うにはpayment-marksから読み込みます。",
     code: "QRコード",
     codeNote:
       "untilに有効期限を指定します。再発行が押されるとonRenewが呼ばれます。",
@@ -86,11 +88,11 @@ export const texts = defineTexts({
     ownMark: "独自のマーク",
     ownMarkNote:
       "標準のマークの代わりに、任意のアイコンや画像をmarkに渡せます。",
-    markForms: "Symbol or full mark",
-    markTones: "Brand colors or a single color",
-    listTones: "Mark colors in the list",
+    markForms: "シンボルのみと文字付き",
+    markTones: "ブランドカラーと単色",
+    listTones: "リストでのマークの色",
     listTonesNote:
-      "By default, marks take on their colors on hover and when selected. markTone keeps one version.",
+      "標準ではホバー時と選択中のみ色が付きます。markToneでブランドカラーまたは単色に固定できます。",
     title: "支払い方法",
   },
   zh: {
@@ -99,7 +101,7 @@ export const texts = defineTexts({
     basic: "基础用法",
     marks: "品牌标识",
     marksNote:
-      "A row with a known kind shows its mark automatically. Standalone marks come from payment-marks.",
+      "已知类型的支付方式自带标识，单独使用时可从 payment-marks 引入。",
     code: "付款二维码",
     codeNote: "until 指定过期时刻，用户点击刷新时触发 onRenew。",
     expiredCode: "过期二维码",
@@ -129,11 +131,11 @@ export const texts = defineTexts({
     adviceDont: "不要把所有支付方式一次全部铺开。",
     ownMark: "自定义标识",
     ownMarkNote: "mark 可传入任意图标或图片来替换默认标识。",
-    markForms: "Symbol or full mark",
-    markTones: "Brand colors or a single color",
-    listTones: "Mark colors in the list",
+    markForms: "图形与完整标识",
+    markTones: "品牌色与单色",
+    listTones: "列表中的标识颜色",
     listTonesNote:
-      "By default, marks take on their colors on hover and when selected. markTone keeps one version.",
+      "标识默认在悬停或选中时显示品牌色，传入 markTone 可固定为品牌色或单色。",
     title: "支付方式",
   },
   en: {
@@ -143,7 +145,7 @@ export const texts = defineTexts({
     basic: "Basic",
     marks: "Brand marks",
     marksNote:
-      "A row with a known kind shows its mark automatically. Standalone marks come from payment-marks.",
+      "Known payment methods include their mark automatically. Standalone marks come from payment-marks.",
     code: "QR code",
     codeNote:
       "until sets when the code expires, and onRenew runs when the user asks for a fresh one.",
@@ -176,10 +178,10 @@ export const texts = defineTexts({
     ownMark: "Custom mark",
     ownMarkNote: "mark accepts any icon or image in place of the default mark.",
     markForms: "Symbol or full mark",
-    markTones: "Brand colors or a single color",
-    listTones: "Mark colors in the list",
+    markTones: "Brand colors or single color",
+    listTones: "Mark colors in a list",
     listTonesNote:
-      "By default, marks take on their colors on hover and when selected. markTone keeps one version.",
+      "By default, marks show their brand colors on hover and when selected. Pass markTone to keep them always in color or in a single color.",
     title: "Payment method",
   },
 });

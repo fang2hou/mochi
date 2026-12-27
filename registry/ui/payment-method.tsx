@@ -21,15 +21,10 @@ import {
 } from "./collapsible";
 import { Icon } from "./icon";
 import { classes } from "./part";
-import {
-  AlipayMark,
-  ApplePayMark,
-  GooglePayMark,
-  type PaymentMarkTone,
-  PayPalMark,
-  PayPayMark,
-  WeChatPayMark,
-} from "./payment-marks";
+import type { PaymentMarkTone } from "./payment-mark";
+import { ApplePayMark, GooglePayMark, PayPalMark } from "./payment-marks";
+import { AlipayMark, WeChatPayMark } from "./payment-marks-china";
+import { PayPayMark } from "./payment-marks-japan";
 import { type PaymentMethodKind, usualFirst } from "./payment-order";
 import { pressClass, pressWholeClass } from "./press";
 import { RadioGroup } from "./radio-group";

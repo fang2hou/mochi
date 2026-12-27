@@ -8,7 +8,7 @@ Not for: collecting card data (use your payment provider’s hosted fields, and 
 bunx --bun shadcn@latest add fang2hou/mochi/payment-card
 ```
 
-Files: `payment-card.tsx`, `payment-card.css`. Comes with: `card-face`, `part`, `payment-marks`, `payment-number`, `text-morph`, `ui-text`.
+Files: `payment-card.tsx`, `payment-card.css`. Comes with: `card-face`, `part`, `payment-mark`, `payment-marks`, `payment-number`, `text-morph`, `ui-text`.
 
 ## Components
 

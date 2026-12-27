@@ -3,11 +3,8 @@
 import { type CSSProperties, useEffect, useState } from "react";
 import { CardFace, type CardFaceProps, type CardLook } from "./card-face";
 import { classes } from "./part";
-import {
-  type NetworkMarks,
-  networkMarks,
-  type PaymentMarkTone,
-} from "./payment-marks";
+import type { PaymentMarkTone } from "./payment-mark";
+import { type NetworkMarks, networkMarks } from "./payment-marks";
 import {
   networkOf,
   networkRules,

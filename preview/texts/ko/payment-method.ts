@@ -8,7 +8,7 @@ export default {
     basic: "기본 사용법",
     marks: "브랜드 로고",
     marksNote:
-      "A row with a known kind shows its mark automatically. Standalone marks come from payment-marks.",
+      "내장된 종류의 항목에는 로고가 자동으로 붙습니다. 로고만 따로 쓸 때는 payment-marks에서 가져오세요.",
     code: "QR 코드",
     codeNote:
       "until로 만료 시각을 정하고, 사용자가 재발급을 누르면 onRenew가 실행됩니다.",
@@ -41,11 +41,11 @@ export default {
     ownMark: "자체 로고",
     ownMarkNote:
       "mark로 기본 로고 대신 원하는 아이콘이나 이미지를 넣을 수 있습니다.",
-    markForms: "Symbol or full mark",
-    markTones: "Brand colors or a single color",
-    listTones: "Mark colors in the list",
+    markForms: "심볼과 전체 로고",
+    markTones: "브랜드 색상과 단색",
+    listTones: "목록의 로고 색상",
     listTonesNote:
-      "By default, marks take on their colors on hover and when selected. markTone keeps one version.",
+      "기본적으로 마우스를 올리거나 선택할 때만 브랜드 색상이 나타나며, markTone으로 컬러나 단색을 고정할 수 있습니다.",
     title: "결제 수단",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-method")>;
