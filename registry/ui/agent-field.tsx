@@ -29,6 +29,9 @@ import { TextMorph } from "./text-morph";
 import { useUiText } from "./ui-text";
 import "./agent-field.css";
 
+const lookMs = 60;
+const mostLooks = 16;
+
 export interface Reading {
   readonly value: string;
   // What this choice means, in a few words.
@@ -216,15 +219,22 @@ export function AgentField({
     actions.current
       ?.querySelector<HTMLElement>("button:not([disabled])")
       ?.focus({ preventScroll: true });
-    // Its place is known once it and the one before it have their heights.
-    const timer = window.setTimeout(
-      () =>
+    // Its place is known once it and what is around it stand still: a conversation may be on its way to its end.
+    let timer = 0;
+    let looks = 0;
+    let last = Number.NaN;
+    const look = () => {
+      const top = field.current?.getBoundingClientRect().top ?? 0;
+      looks += 1;
+      if (Math.abs(top - last) < 1 || looks > mostLooks)
         field.current?.scrollIntoView({
           block: "nearest",
           behavior: still() ? "instant" : "smooth",
-        }),
-      tokenMs("--duration-screen", document),
-    );
+        });
+      else timer = window.setTimeout(look, lookMs);
+      last = top;
+    };
+    timer = window.setTimeout(look, tokenMs("--duration-screen", document));
     return () => window.clearTimeout(timer);
   }, [isOpen, takesFocus]);
 
