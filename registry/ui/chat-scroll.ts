@@ -338,6 +338,11 @@ export function followChat({
       lastFrame = 0;
       return;
     }
+    // Before `settle` hears of it. Counted from there, what has become shorter would count twice.
+    if (isCutShort(place())) {
+      makeRoom();
+      moveTo(at);
+    }
     keepPlace();
     lookForBars(now);
     const to = goal();
