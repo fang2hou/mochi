@@ -874,7 +874,7 @@ export function SidebarItem({
   }, [current]);
   return usePart(
     "a",
-    `ui-sidebar__item ui-highlight-row ui-neighbour ${pressClass}`,
+    `ui-sidebar__item ui-holder ui-highlight-row ui-neighbour ${pressClass}`,
     {
       href,
       "aria-current": current ? "page" : undefined,

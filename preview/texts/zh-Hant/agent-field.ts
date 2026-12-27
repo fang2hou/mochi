@@ -16,7 +16,8 @@ export default {
     amount: "金額",
     amountValue: "NT$680",
     amountOther: "NT$630",
-    amountAsks: "摺痕剛好壓到一個數字，品項加總為 NT$680。",
+    amountAsks:
+      "收據的合計欄與信用卡金額不一致。品項加總為 NT$680，與信用卡金額相符。",
     amountNote: "與明細加總相符",
     street: "街道地址",
     streetValue: "工業區三十八路215號",

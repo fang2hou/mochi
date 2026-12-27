@@ -36,6 +36,19 @@ const down = (frame: number, page: number, middle: number) =>
     ? (frame - page) / 2
     : inPage(frame, page, frame / 2 - middle);
 
+// The box around all of them, if there are any.
+export function around(boxes: readonly Box[]): Box | undefined {
+  if (boxes.length === 0) return undefined;
+  const x = Math.min(...boxes.map((box) => box.x));
+  const y = Math.min(...boxes.map((box) => box.y));
+  return {
+    x,
+    y,
+    width: Math.max(...boxes.map((box) => box.x + box.width)) - x,
+    height: Math.max(...boxes.map((box) => box.y + box.height)) - y,
+  };
+}
+
 // How the page lies in its frame: whole and in the middle, or so close that the place can be read. With `keepsLine` it
 // comes only as close as the words before the place allow, which stay in view with it.
 export function cameraFor(
@@ -60,6 +73,7 @@ export function cameraFor(
             keepsLine
               ? (frame.width - margin * 3) / (place.x + place.width)
               : (frame.width * widest) / Math.max(place.width, 1),
+            (frame.height * widest) / Math.max(place.height, 1),
           ),
         );
   const spot = place ?? { x: 0, y: 0, ...page };

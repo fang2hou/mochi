@@ -14,7 +14,7 @@ import {
   useState,
 } from "react";
 import { IconButton } from "./button";
-import { cameraFor, hiddenAround } from "./document-camera";
+import { around, cameraFor, hiddenAround } from "./document-camera";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { fadeShown } from "./scroll-fade";
@@ -42,7 +42,7 @@ export interface DocumentViewProps extends Omit<
   readonly label: string;
   // A `DocumentPage`, a picture or anything else, with a `DocumentPlace` for everything that can light up.
   readonly children: ReactNode;
-  // The id of the place that is lit.
+  // The id of the place that is lit. Where one value stands twice on the page, both are lit and both stay in view.
   readonly place?: string;
   // The pointer rests on a place, or has left it.
   readonly onPlacePoint?: (place: string | undefined) => void;
@@ -101,24 +101,27 @@ export function DocumentView({
       const [box, sheet] = [frame.current, page.current];
       if (box === null || sheet === null || sheet.offsetWidth === 0)
         return undefined;
-      const spot =
+      const spots =
         target === undefined
-          ? null
-          : sheet.querySelector(`[data-place="${CSS.escape(target)}"]`);
+          ? []
+          : [
+              ...sheet.querySelectorAll(`[data-place="${CSS.escape(target)}"]`),
+            ].map((spot) => spot.getBoundingClientRect());
       const drawn = sheet.getBoundingClientRect();
       const scale = drawn.width / sheet.offsetWidth;
-      const lit = spot?.getBoundingClientRect();
       const room = { width: box.clientWidth, height: box.clientHeight };
       const size = { width: sheet.offsetWidth, height: sheet.offsetHeight };
       const camera = cameraFor(
         room,
         size,
-        lit && {
-          x: (lit.x - drawn.x) / scale,
-          y: (lit.y - drawn.y) / scale,
-          width: lit.width / scale,
-          height: lit.height / scale,
-        },
+        around(
+          spots.map(({ x, y, width, height }) => ({
+            x: (x - drawn.x) / scale,
+            y: (y - drawn.y) / scale,
+            width: width / scale,
+            height: height / scale,
+          })),
+        ),
         magnification,
         keepsLine,
       );
