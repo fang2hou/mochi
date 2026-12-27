@@ -659,6 +659,7 @@
   --color-control-hover: var(--color-control-hover);
   --color-choice-hover: var(--color-choice-hover);
   --color-choice-pressed: var(--color-choice-pressed);
+  --color-quiet-press: var(--color-quiet-press);
   --color-check-border: var(--color-check-border);
   --color-check-locked: var(--color-check-locked);
   --color-accent-pressed: var(--color-accent-pressed);
@@ -689,8 +690,10 @@
   --color-switch-hover: var(--color-switch-hover);
   --color-on-solid: var(--color-on-solid);
   --color-danger-solid: var(--color-danger-solid);
+  --color-danger-pressed: var(--color-danger-pressed);
   --color-on-danger-solid: var(--color-on-danger-solid);
   --color-day-off: var(--color-day-off);
+  --color-list-hover: var(--color-list-hover);
   --color-fill-quiet: var(--color-fill-quiet);
   --color-on-accent-tint: var(--color-on-accent-tint);
   --color-accent-chip: var(--color-accent-chip);

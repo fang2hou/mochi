@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { darkOf, grownAlike } from "../skill/scripts/dark-side";
 import {
   colour,
   contrast,
@@ -7,7 +8,7 @@ import {
   oklchOf,
   rgbaOf,
 } from "../skill/scripts/theme-colours";
-import { onDark } from "./on-dark";
+
 import { plain } from "./token-colours";
 
 const files = [
@@ -24,7 +25,7 @@ const whiteByTheBrand = ["visa"];
 const fields = ["jcb", "unionPay", "amex", "shopPay", "dBarai", "iD"];
 
 // A field whose sign is bright, beside which it has to stay deep.
-const underBright = ["#004098"];
+const underBright = new Map([["#004098", "#1752ac"]]);
 
 const page = colour(plain.page, "surface", "dark");
 
@@ -73,20 +74,32 @@ for (const { name, paints } of marks) {
   });
 
   if (brandsOwn.includes(name)) continue;
-  test(`${name}: its colours on dark are those of onDark`, () => {
-    const ours = paints.filter(({ light }) => light !== "#fff");
-    const worked = onDark(
-      [...new Set(ours.map(({ light }) => light))],
-      page,
-      name === "vPoint" ? underBright : [],
-    );
-    for (const { light, dark } of ours) {
-      if (light === dark && fields.includes(name)) continue;
-      expect([light, dark]).toEqual([light, worked.get(light) ?? ""]);
-      expect(contrast(rgbaOf(dark), page)).toBeGreaterThan(
-        name === "vPoint" ? 2.35 : 3.1,
-      );
+  test(`${name}: its colours on dark are those of the method`, () => {
+    for (const { light, dark } of paints) {
+      if (light === "#fff" || (light === dark && fields.includes(name)))
+        continue;
+      if (underBright.has(light)) {
+        expect(dark).toBe(underBright.get(light) ?? "");
+        continue;
+      }
+      expect([light, dark]).toEqual([
+        light,
+        darkOf(light, "mark", { dark: [page] }),
+      ]);
+      expect(contrast(rgbaOf(dark), page)).toBeGreaterThan(3.1);
     }
+  });
+
+  test(`${name}: what differs in the light differs in the dark`, () => {
+    expect(
+      grownAlike(
+        paints.map(({ light, dark }) => ({
+          name: light,
+          light: rgbaOf(light),
+          dark: rgbaOf(dark),
+        })),
+      ),
+    ).toEqual([]);
   });
 }
 

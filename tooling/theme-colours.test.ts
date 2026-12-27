@@ -72,6 +72,19 @@ test("the button that deletes is not taken for a main button with a colour", () 
   expect(coloured.length).toBe(7);
 });
 
+test("in the dark every eye tells warning and success from a main colour", () => {
+  for (const { name, onPage } of looks)
+    for (const role of ["warning", "success"])
+      expect([
+        name,
+        role,
+        difference(
+          colour(onPage, "accent-ink", "dark"),
+          colour(onPage, role, "dark"),
+        ) >= 0.06,
+      ]).toEqual([name, role, true]);
+});
+
 test("beside a red main colour the days off leave red to danger", () => {
   for (const main of ["#d02a47", "#c8102e", "#ff0000"]) {
     const { page } = themeOf(plain, { main, warmth: 0.5 });

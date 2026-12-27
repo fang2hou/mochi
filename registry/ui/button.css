@@ -94,17 +94,26 @@
   }
 
   .ui-button--ghost {
+    --press-ink: var(--color-quiet-press);
+    --button-hover: 9%;
+    --button-pressed: 21%;
     background: var(--color-control);
     --press-line: var(--color-border-strong);
     color: var(--color-text);
   }
 
   .ui-button--quiet {
+    --press-ink: var(--color-quiet-press);
+    --button-hover: 9%;
+    --button-pressed: 21%;
     background: var(--color-fill-quiet);
     color: var(--color-text);
   }
 
   .ui-button--plain {
+    --press-ink: var(--color-quiet-press);
+    --button-hover: 9%;
+    --button-pressed: 21%;
     background: none;
     color: var(--color-text);
   }
@@ -117,7 +126,7 @@
   }
 
   .ui-button--danger {
-    --press-ink: var(--color-text-strong);
+    --press-ink: var(--color-danger-pressed);
     --button-hover: 12%;
     --button-pressed: 24%;
     background: var(--color-danger-solid);
@@ -150,6 +159,9 @@
   }
 
   .ui-button--surface {
+    --press-ink: var(--color-quiet-press);
+    --button-hover: 9%;
+    --button-pressed: 21%;
     background: light-dark(var(--color-surface), var(--color-fill));
     color: var(--color-text);
   }
@@ -192,16 +204,25 @@
   }
 
   .ui-icon-button--quiet {
+    --press-ink: var(--color-quiet-press);
+    --button-hover: 9%;
+    --button-pressed: 21%;
     background: var(--color-fill-quiet);
     color: var(--color-text);
   }
 
   .ui-icon-button--plain {
+    --press-ink: var(--color-quiet-press);
+    --button-hover: 9%;
+    --button-pressed: 21%;
     background: none;
     color: var(--color-text-2);
   }
 
   .ui-icon-button--ghost {
+    --press-ink: var(--color-quiet-press);
+    --button-hover: 9%;
+    --button-pressed: 21%;
     background: var(--color-control);
     --press-line: var(--color-border-strong);
     color: var(--color-text);
@@ -213,7 +234,7 @@
   }
 
   .ui-icon-button--danger {
-    --press-ink: var(--color-text-strong);
+    --press-ink: var(--color-danger-pressed);
     --button-hover: 12%;
     --button-pressed: 24%;
     background: var(--color-danger-solid);

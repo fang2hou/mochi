@@ -56,6 +56,11 @@ bun <this skill>/scripts/theme.ts --main '#1f3b57' --highlight '#f3d07d' --warmt
 Import it as above. The rest follows by calculation, in OKLCH:
 
 - Every token keeps the lightness it has in `tokens.css` and takes the hues of the theme. What could not be read then moves in lightness until letters reach a contrast of 4.5 and edges 3, on both sides. So a pale main color comes out darker on the button than it was given.
+- The dark side of the main color, of danger, warning, success and AI, of their signs and of their lines is worked out from the light one, by `scripts/dark-side.ts`:
+  - The hue stays; only lightness and chroma move, so red stays red and does not turn pink.
+  - The lightness goes as far as it has to: 4.5 for letters on every ground of theirs and 6 on the page, 6 for signs, about 2.2 for the line of a notice. Orange and gold are never deeper than 0.76 and green 0.74, or they turn brown and dull.
+  - Black turns light and keeps its rank among the inks. Large grounds have little chroma.
+  - Two colors that can be told apart in the light can be told apart in the dark.
 - Danger stays red, warning orange to yellow, success green, AI blue. Each moves out of the way of the main color and of one another. Where the main color is a red or a green, the button that deletes goes deeper too, and warning and success step aside in lightness as far as they stay readable.
 - Information has no color of its own, it is ink. Beside a red main color danger goes toward wine, and the days off in a calendar are a quieter ink instead of red.
 - The main color paints the main button, links and what is chosen; the highlight is only ever a ground. It may be a neighbor of the main color or its opposite. A pale, clear one looks best.

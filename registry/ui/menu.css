@@ -77,7 +77,7 @@
   .ui-menu__item:is([data-highlighted], [data-popup-open]):not(
       [data-disabled]
     ) {
-    background: var(--color-fill);
+    background: light-dark(var(--color-row-hover), var(--color-fill));
   }
 
   .ui-menu__item:focus-visible {

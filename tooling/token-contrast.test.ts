@@ -1,7 +1,9 @@
 import { expect, test } from "bun:test";
+import { grownAlike } from "../skill/scripts/dark-side";
 import {
   colour,
   contrast,
+  distance,
   edges,
   goldEdges,
   goldLetters,
@@ -14,7 +16,40 @@ import {
 } from "../skill/scripts/theme-colours";
 import { looks, plain } from "./token-colours";
 
+// Each group holds what stands side by side and is told apart by its colour.
+const roles = ["danger", "warning", "success", "ai"];
+const groups = [
+  ["accent-ink", ...roles],
+  ["accent-ink", "danger-solid"],
+  ["accent-tint", ...roles.map((role) => `${role}-tint`)],
+  ["danger-sign", "warning-sign", "success-sign", "ai-strong"],
+  ["danger-line", "warning-line", "ai-line"],
+];
+
 for (const { name, onPage, onGold, inGold } of looks) {
+  test(`${name}: what differs in the light differs in the dark`, () => {
+    for (const group of groups)
+      expect(
+        grownAlike(
+          group.map((token) => ({
+            name: token,
+            light: colour(onPage, token, "light"),
+            dark: colour(onPage, token, "dark"),
+          })),
+        ),
+      ).toEqual([]);
+  });
+
+  test(`${name}: the chosen row is not taken for the one under the pointer`, () => {
+    for (const hover of ["row-hover", "list-hover"])
+      expect(
+        distance(
+          colour(onPage, "accent-tint", "light"),
+          colour(onPage, hover, "light"),
+        ),
+      ).toBeGreaterThan(0.03);
+  });
+
   for (const side of sides) {
     test(`${name}: letters can be read, ${side}`, () => {
       expect(tooLow(onPage, letters, side, leastForLetters)).toEqual([]);
