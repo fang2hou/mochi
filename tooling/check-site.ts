@@ -367,9 +367,9 @@ await Promise.all([
   ...completeLanguages.flatMap((language) => [
     measureRows(language, "agent-field"),
     measureRows(language, "chat"),
-    narrow(language),
   ]),
 ]);
+await Promise.all(completeLanguages.map(narrow));
 await Promise.all([...glowing.map(lookAtLights), watchThreads()]);
 await browser.close();
 await site.stop();
