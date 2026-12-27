@@ -1,7 +1,18 @@
 // Runs in the page: names the scroll areas whose fades do not begin at the edge where their content is cut off.
-export function looseFades(): string[] {
+export async function looseFades(): Promise<string[]> {
   const allowed = 0.1;
-  return [...document.querySelectorAll(".ui-scroll-area")].flatMap((area) => {
+  const areas = [...document.querySelectorAll(".ui-scroll-area")];
+  // Reduced motion makes every change a very short transition, and the fades may be there before the content is. One in a
+  // tile out of view may stand still for good, so the wait has an end.
+  const isMoving = () =>
+    areas.some((area) =>
+      area
+        .getAnimations({ subtree: true })
+        .some((each) => each instanceof CSSTransition),
+    );
+  for (let frame = 0; frame < 60 && isMoving(); frame += 1)
+    await new Promise(requestAnimationFrame);
+  return areas.flatMap((area) => {
     const edges = (["top", "bottom"] as const).flatMap((side) => {
       const fade = area.querySelector(
         `:scope > .ui-scroll-area__fade--${side}`,
