@@ -4,7 +4,7 @@
 
 .pv-themes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
   gap: var(--space-10) var(--space-8);
 }
 
@@ -23,16 +23,27 @@
   flex: 1;
 }
 
+/* Side by side only where both samples have room beside the controls. */
 .pv-maker {
-  display: grid;
-  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: var(--space-16);
 }
 
+.pv-maker > * {
+  min-width: 0;
+}
+
 .pv-maker__controls {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-10);
+  display: grid;
+  flex: 1 1 320px;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(260px, 40%)), 1fr)
+  );
+  align-items: start;
+  gap: var(--space-10) var(--space-8);
 }
 
 .pv-maker__pairings {
@@ -61,7 +72,8 @@
 
 .pv-maker__sides {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 999 1 600px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 292px), 1fr));
   gap: var(--space-8);
 }
 
@@ -86,26 +98,14 @@
   max-height: 260px;
 }
 
-/* A strip to push along where the samples do not stand beside one another. */
-@media (width < 900px) {
-  .pv-maker {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pv-maker__controls {
-    max-width: 420px;
-  }
+/* A strip to push along where two samples do not stand side by side. */
+:where(.pv-page[data-below~="600"]) .pv-themes {
+  display: flex;
+  flex-flow: row;
+  gap: var(--space-6);
+  width: max-content;
 }
 
-@media (width < 760px) {
-  .pv-strip :is(.pv-themes, .pv-maker__sides) {
-    display: flex;
-    flex-flow: row;
-    gap: var(--space-6);
-    width: max-content;
-  }
-
-  .pv-strip :is(.pv-themes, .pv-maker__sides) > div {
-    width: 292px;
-  }
+:where(.pv-page[data-below~="600"]) .pv-theme {
+  width: 292px;
 }

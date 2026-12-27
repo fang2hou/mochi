@@ -138,7 +138,11 @@
   }
 }
 
-@media (width < 760px) {
+.pv-tokens-skeleton__room {
+  container-type: inline-size;
+}
+
+@container (width < 600px) {
   .pv-tokens-skeleton__themes {
     display: flex;
     gap: var(--space-6);

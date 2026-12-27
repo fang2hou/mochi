@@ -157,18 +157,20 @@ function TokensShape() {
       <div className="pv-page">
         <div className="pv-section">
           <Skeleton width={72} height={14} line="var(--leading-title)" />
-          <div className="pv-themes pv-tokens-skeleton__themes">
-            {[0, 1, 2, 3, 4, 5].map((theme) => (
-              <div key={theme} className="pv-tokens-skeleton__theme">
-                <div className="pv-tokens-skeleton__piece">
-                  <Skeleton width="52%" height={14} line={40} />
-                  <Skeleton height={60} radius="button" />
-                  <SkeletonShape shape="text" count={3} />
-                  <Skeleton height={36} radius="button" />
+          <div className="pv-tokens-skeleton__room">
+            <div className="pv-themes pv-tokens-skeleton__themes">
+              {[0, 1, 2, 3, 4, 5].map((theme) => (
+                <div key={theme} className="pv-tokens-skeleton__theme">
+                  <div className="pv-tokens-skeleton__piece">
+                    <Skeleton width="52%" height={14} line={40} />
+                    <Skeleton height={60} radius="button" />
+                    <SkeletonShape shape="text" count={3} />
+                    <Skeleton height={36} radius="button" />
+                  </div>
+                  <Skeleton height={64} radius="button" />
                 </div>
-                <Skeleton height={64} radius="button" />
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
