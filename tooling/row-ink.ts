@@ -1,7 +1,11 @@
 import type { Page } from "playwright-core";
 
-export const boxes =
-  ":is(.ui-agent-field__line, .ui-collapsible__trigger, .ui-badge, .ui-button)";
+const inRows = ".ui-badge, .ui-button";
+// Where rows with a badge stand, and which they are.
+export const rowsOf = {
+  "agent-field": `:is(.ui-agent-field__line, ${inRows})`,
+  chat: `:is(.ui-sidebar__item, ${inRows})`,
+};
 // With what the rounding of the numbers adds.
 const allowed = 0.51;
 
@@ -122,7 +126,7 @@ export interface RowInk {
 export async function inkOfRows(
   page: Page,
   sample: string,
-  selector = boxes,
+  selector: string,
 ): Promise<RowInk[]> {
   const scale = await page.evaluate(() => devicePixelRatio);
   const found: RowInk[] = [];

@@ -13,7 +13,7 @@ import { looseFades } from "./loose-fades";
 import { markedNames } from "./marked-names";
 import { restless } from "./restless";
 import { restlessSteps } from "./restless-steps";
-import { inkOfRows, unevenRows } from "./row-ink";
+import { inkOfRows, rowsOf, unevenRows } from "./row-ink";
 import { squareGrounds } from "./square-grounds";
 import { unsteadyCard, unsteadySteps } from "./steady-thread";
 import { unparallelCorners } from "./parallel-corners";
@@ -202,18 +202,20 @@ async function lookForLeaks() {
 }
 
 // Label, value and badge of a row are painted around one middle, in the font of every language.
-async function measureRows(language: string) {
-  const route = "agent-field";
+async function measureRows(language: string, route: keyof typeof rowsOf) {
   const page = await browser.newPage({
     reducedMotion: "reduce",
     deviceScaleFactor: 3,
   });
-  standing.set(`rows ${language}`, `the rows of #/${route} (${language})`);
+  standing.set(
+    `rows ${route} ${language}`,
+    `the rows of #/${route} (${language})`,
+  );
   try {
     await page.goto(`${site.address}?lang=${language}#/${route}`);
     await page.waitForFunction(isThere, route, { timeout: patienceMs });
     await page.evaluate(() => document.fonts.ready);
-    const rows = await inkOfRows(page, inkSampleOf(language));
+    const rows = await inkOfRows(page, inkSampleOf(language), rowsOf[route]);
     if (rows.length === 0) problems.add(`#/${route} (${language}): No rows`);
     for (const problem of unevenRows(rows))
       problems.add(`#/${route} (${language}): ${problem}`);
@@ -223,7 +225,7 @@ async function measureRows(language: string) {
     );
   }
   await page.close();
-  standing.delete(`rows ${language}`);
+  standing.delete(`rows ${route} ${language}`);
 }
 
 async function watchSteps() {
@@ -337,7 +339,10 @@ await Promise.all([
   lookForLeaks(),
   watchSteps(),
   lookForFlashes(),
-  ...completeLanguages.map(measureRows),
+  ...completeLanguages.flatMap((language) => [
+    measureRows(language, "agent-field"),
+    measureRows(language, "chat"),
+  ]),
 ]);
 await Promise.all([...glowing.map(lookAtLights), watchThreads()]);
 await browser.close();
