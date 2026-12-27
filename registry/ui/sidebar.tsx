@@ -864,33 +864,39 @@ export function SidebarItem({
     if (current && item) reveal(item, !arrived.current);
     arrived.current = true;
   }, [current]);
-  return usePart("a", `ui-sidebar__item ui-highlight-row ${pressClass}`, {
-    href,
-    "aria-current": current ? "page" : undefined,
-    ...rest,
-    render:
-      render ?? (href === undefined ? <button type="button" /> : undefined),
-    onClick: (event: MouseEvent<HTMLAnchorElement>) => {
-      onClick?.(event);
-      const elsewhere = event.metaKey || event.ctrlKey || event.shiftKey;
-      if (narrow && !elsewhere) setOpen(false);
-    },
-    children: (
-      <>
-        {icon !== undefined && <Icon icon={icon} />}
-        <span className="ui-sidebar__words">
-          <span
-            ref={label}
-            className="ui-sidebar__label ui-bold-room"
-            data-text={plainText(children)}
-          >
-            {children}
+  return usePart(
+    "a",
+    `ui-sidebar__item ui-highlight-row ui-neighbour ${pressClass}`,
+    {
+      href,
+      "aria-current": current ? "page" : undefined,
+      ...rest,
+      render:
+        render ?? (href === undefined ? <button type="button" /> : undefined),
+      onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+        onClick?.(event);
+        const elsewhere = event.metaKey || event.ctrlKey || event.shiftKey;
+        if (narrow && !elsewhere) setOpen(false);
+      },
+      children: (
+        <>
+          {icon !== undefined && <Icon icon={icon} />}
+          <span className="ui-sidebar__words">
+            <span
+              ref={label}
+              className="ui-sidebar__label ui-bold-room"
+              data-text={plainText(children)}
+            >
+              {children}
+            </span>
+            {trailing !== undefined && (
+              <span className="ui-sidebar__trailing ui-tabular">
+                {trailing}
+              </span>
+            )}
           </span>
-          {trailing !== undefined && (
-            <span className="ui-sidebar__trailing ui-tabular">{trailing}</span>
-          )}
-        </span>
-      </>
-    ),
-  } as PartProps<"a">);
+        </>
+      ),
+    } as PartProps<"a">,
+  );
 }

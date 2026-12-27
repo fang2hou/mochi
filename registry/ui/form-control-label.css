@@ -2,6 +2,7 @@
 
 @layer components {
   .ui-form-control-label {
+    --neighbour-block: calc(var(--menu-gap) - var(--choice-over, -3px));
     --touch-block: calc(var(--space-4) / -2);
     --touch-inline: 0px;
 
@@ -62,6 +63,7 @@
         :has([data-disabled], [data-readonly])
       )::after {
       background-color: var(--color-choice-hover);
+      transition: background-color var(--fade-in);
     }
   }
 

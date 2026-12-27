@@ -137,7 +137,7 @@ export function ToolbarIconButton({
           label={label}
           tone="plain"
           size="small"
-          className={classes("ui-toolbar__tool", className)}
+          className={classes("ui-toolbar__tool ui-neighbour", className)}
         >
           <Icon icon={icon} />
         </IconButton>
@@ -162,7 +162,11 @@ export function ToolbarButton({
 }: ToolbarButtonProps) {
   return (
     <Primitive.Button
-      className={classes("ui-toolbar__button", pressClass, className)}
+      className={classes(
+        "ui-toolbar__button ui-neighbour",
+        pressClass,
+        className,
+      )}
       {...rest}
     >
       {leading}
@@ -178,7 +182,11 @@ export function ToolbarLink({
 }: Part<typeof Primitive.Link>) {
   return (
     <Primitive.Link
-      className={classes("ui-toolbar__button", pressClass, className)}
+      className={classes(
+        "ui-toolbar__button ui-neighbour",
+        pressClass,
+        className,
+      )}
       {...rest}
     />
   );

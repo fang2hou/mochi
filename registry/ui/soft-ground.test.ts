@@ -185,6 +185,26 @@ test("the ground under the pointer is free beside the other one and gone below i
   expect(uncovered(lying(0, 34), goal, 0.2).room).toBe(0.2);
 });
 
+test("on its way below the chosen ground it goes in and never comes out again", () => {
+  const goal = rowFrom(34);
+  for (const from of [0, 68]) {
+    const { states } = groundCourse(lying(34, from), {
+      current: goal,
+      rows: 0,
+      hover: goal,
+    });
+    let most = 1;
+    const seen = states.flatMap((state) => {
+      const { room, shown, span } = uncovered(state, goal, most);
+      most = room;
+      if (shown === 0) return [];
+      return from === 0 ? goal.top - span.top : span.bottom - goal.bottom;
+    });
+    const out = seen.slice(1).map((now, index) => now - (seen[index] ?? 0));
+    expect(Math.max(...out)).toBeLessThan(0.01);
+  }
+});
+
 test("at its goal a ground has its own size", () => {
   const size = { radius: 10, across: 228, width: 228 };
   expect(groundShape(rowFrom(120), rowFrom(120), size)).toEqual({

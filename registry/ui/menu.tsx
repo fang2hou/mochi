@@ -163,7 +163,7 @@ const itemClass = (tone: MenuItemTone, className: string | undefined) =>
   classes(
     "ui-menu__item",
     tone === "danger" && "ui-menu__item--danger",
-    "ui-hover-fade",
+    "ui-hover-fade ui-neighbour",
     pressClass,
     className,
   );
@@ -260,7 +260,7 @@ export function MenuRadioItem({
       className={classes(
         "ui-menu__item",
         "ui-menu__item--choice",
-        "ui-hover-fade",
+        "ui-hover-fade ui-neighbour",
         pressClass,
         className,
       )}

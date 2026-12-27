@@ -87,14 +87,9 @@
     border-radius: var(--inner-radius);
   }
 
+  /* Not by `:hover` as well: after an arrow key two options would have a ground. */
   .ui-option[data-highlighted]:not([data-disabled]) {
     background: var(--color-row-hover);
-  }
-
-  @media (hover: hover) {
-    .ui-option:hover:not([data-disabled]) {
-      background: var(--color-row-hover);
-    }
   }
 
   .ui-option {

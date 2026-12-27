@@ -93,6 +93,7 @@
   }
 
   .ui-calendar__day {
+    --neighbour-inline: var(--menu-gap);
     --touch-block: calc(var(--menu-gap) / -2);
     --touch-inline: calc(var(--menu-gap) / -2);
 

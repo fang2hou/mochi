@@ -153,7 +153,10 @@ export function SourceList({
               {href === undefined ? (
                 <span className="ui-source-list__row">{content}</span>
               ) : (
-                <a className={`ui-source-list__row ${pressClass}`} href={href}>
+                <a
+                  className={`ui-source-list__row ui-neighbour ${pressClass}`}
+                  href={href}
+                >
                   {content}
                 </a>
               )}

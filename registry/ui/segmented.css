@@ -310,6 +310,7 @@
   }
 
   .ui-segmented__item {
+    --neighbour-block: 0px;
     --touch-block: min(var(--control-inset) * -1, (100% - 44px) / 2);
     --touch-inline: calc(var(--control-gap) / -2);
     --segment-gap: var(--space-3);
@@ -334,6 +335,10 @@
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
+  }
+
+  .ui-segmented__row > .ui-segmented__item {
+    --neighbour-inline: var(--control-gap);
   }
 
   .ui-segmented__item > * {

@@ -228,7 +228,7 @@ function TimeColumn({
             aria-label={slot.spoken}
             aria-selected={slot.value === selected}
             tabIndex={index === focusIndex ? 0 : -1}
-            className="ui-time-column__slot ui-hover-fade ui-tabular ui-touch"
+            className="ui-time-column__slot ui-hover-fade ui-tabular ui-touch ui-neighbour"
             onClick={() => {
               setActive(index);
               onSelect(slot.value);

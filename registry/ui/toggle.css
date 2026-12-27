@@ -4,6 +4,7 @@
   .ui-toggle {
     --toggle-height: 36px;
     --toggle-line: transparent;
+    --neighbour-block: 0px;
 
     position: relative;
     display: inline-flex;

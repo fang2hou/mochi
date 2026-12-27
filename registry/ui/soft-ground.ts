@@ -378,7 +378,8 @@ export function uncovered(
     shown: clamp(room / 0.04),
   };
   if (room === 1) return { ...look, span: hover };
-  const out = room * smooth(room / 0.4) * height;
+  // No further out than its own edge, or it would jump back when the drawing in begins.
+  const out = Math.min(room, free) * smooth(room / 0.4) * height;
   const span =
     under > over
       ? {

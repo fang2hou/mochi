@@ -63,6 +63,7 @@
   }
 
   .ui-time-column__slot {
+    --neighbour-block: var(--space-1);
     --touch-block: calc(var(--space-1) / -2);
     --touch-inline: 0px;
 

@@ -47,7 +47,7 @@ export function Toggle<Value extends string>({
     <BaseToggle<Value>
       aria-label={label}
       className={classes(
-        "ui-toggle ui-hover-fade",
+        "ui-toggle ui-hover-fade ui-neighbour",
         pressClass,
         `ui-toggle--${tone}`,
         `ui-toggle--${size}`,

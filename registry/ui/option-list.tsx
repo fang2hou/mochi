@@ -13,7 +13,7 @@ export const optionPopupClass = (className?: string) =>
   classes("ui-option-popup ui-chrome ui-holder", popMotion, className);
 
 export const optionClass = (className?: string) =>
-  classes("ui-option ui-hover-fade ui-touch", className);
+  classes("ui-option ui-hover-fade ui-touch ui-neighbour", className);
 
 // Names the figures in the cells of the rows below it.
 export interface OptionColumnsProps {
