@@ -1,5 +1,8 @@
 const formats = new Map<string, Intl.NumberFormat>();
 
+// Its cents are in no price and no purse, though the browser would write them.
+const wholeCurrencies = new Set(["TWD"]);
+
 function formatOf(locale: string, currency: string, whole: boolean) {
   const key = `${locale} ${currency} ${whole}`;
   const known = formats.get(key);
@@ -9,6 +12,7 @@ function formatOf(locale: string, currency: string, whole: boolean) {
     currency,
     currencyDisplay: "narrowSymbol",
     ...(whole && { minimumFractionDigits: 0 }),
+    ...(wholeCurrencies.has(currency) && { maximumFractionDigits: 0 }),
   });
   formats.set(key, format);
   return format;

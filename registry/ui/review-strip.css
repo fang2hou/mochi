@@ -1,0 +1,89 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-review-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-6);
+    min-height: 36px;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-review-strip__marks {
+    display: flex;
+    /* Without this much room the marks have a line of their own. */
+    flex: 999 1 200px;
+    min-width: 0;
+    height: 20px;
+    gap: 2px;
+    overflow: clip;
+  }
+
+  /* A window on a bar that is as high as the strip and stands in the ground up to its state, so its end stays round. */
+  .ui-review-strip__mark {
+    flex: 1 1 0;
+    min-width: 1px;
+    max-width: 10px;
+    height: 100%;
+    overflow: clip;
+  }
+
+  .ui-review-strip__mark[data-begins] {
+    margin-inline-start: var(--space-2);
+  }
+
+  .ui-review-strip__mark > span {
+    display: block;
+    height: 28px;
+    border-radius: var(--radius-bar);
+    background: var(--color-border-hold);
+    translate: 0 16px;
+    transition:
+      translate var(--duration-gentle) var(--spring-gentle),
+      background-color var(--duration-screen) var(--ease);
+  }
+
+  .ui-review-strip__mark[data-state="open"] > span {
+    background: var(--color-accent);
+    translate: 0 8px;
+  }
+
+  .ui-review-strip__mark[data-current] > span {
+    translate: 0 13px;
+  }
+
+  .ui-review-strip__mark[data-state="open"][data-current] > span {
+    background: var(--color-accent-fill);
+    translate: 0 1px;
+  }
+
+  .ui-review-strip__end {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: 28px;
+  }
+
+  .ui-review-strip__count {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-review-strip__count > .ui-drawn-check {
+    color: var(--color-success);
+  }
+
+  .ui-review-strip__steps {
+    display: flex;
+    flex: none;
+    gap: var(--group-gap);
+  }
+}

@@ -12,6 +12,8 @@ export interface WorkStep {
   readonly result: string;
   readonly detail?: string;
   readonly ms: number;
+  // It comes to an end, but not to a good one; the next step goes on all the same.
+  readonly failed?: boolean;
 }
 
 export interface SentFile {
@@ -36,6 +38,32 @@ export interface Inquiry {
   readonly then: Script;
 }
 
+// What the agent has prepared and the user goes through: a claim, a form. `chat-works.tsx` has the parts.
+export interface Work {
+  readonly kind:
+    | "expenses"
+    | "supplier"
+    | "trip"
+    | "bookings"
+    | "meeting"
+    | "answers"
+    | "shopping"
+    | "order"
+    | "parcel"
+    | "redirect"
+    | "material"
+    | "recording"
+    | "proposal";
+  // What the user has said is not to be in it.
+  readonly without?: readonly string[];
+  // What was decided in an earlier work, as `{hotel}`.
+  readonly given?: Figures;
+  // It shows what has been done, and nothing in it waits for the user.
+  readonly isResult?: boolean;
+  // It goes on by itself at first. Its part says so with `waits` in what it keeps, once the user is needed.
+  readonly goesOn?: boolean;
+}
+
 // What the agent does and says to one question; `answer-text.ts` tells how `text` is written.
 export interface Script {
   readonly text: string;
@@ -46,5 +74,28 @@ export interface Script {
   readonly file?: SentFile;
   readonly approval?: Request;
   readonly inquiry?: Inquiry;
+  readonly work?: Work;
+  // What the user sends along with the question.
+  readonly sends?: readonly SentFile[];
   readonly next?: readonly string[];
+}
+
+// What a work came to, such as its sum, stands in the scripts after it as `{sum}`.
+export type Figures = Readonly<Record<string, string>>;
+
+export function withFigures<Part>(part: Part, figures: Figures): Part {
+  const filled = (value: unknown): unknown => {
+    if (typeof value === "string")
+      return value.replace(
+        /\{(\w+)\}/g,
+        (all, name: string) => figures[name] ?? all,
+      );
+    if (Array.isArray(value)) return value.map(filled);
+    return typeof value === "object" && value !== null
+      ? Object.fromEntries(
+          Object.entries(value).map(([key, each]) => [key, filled(each)]),
+        )
+      : value;
+  };
+  return filled(part) as Part;
 }

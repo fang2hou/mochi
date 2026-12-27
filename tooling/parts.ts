@@ -768,6 +768,82 @@ const id = toast.add({
     use: "Files changed by an agent, grouped by folder with lines added and removed.",
     not: "a folder’s file list (`list`) or message attachments (`attachment`).",
   },
+  "agent-field": {
+    use: "One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it.",
+    not: "a field the user fills in alone (`input` in a `field`), or open questions before the work (`questionnaire`).",
+  },
+  "review-strip": {
+    use: "Progress and previous/next steps through the few values that need a look in a long form. `useReview` holds what is checked for the `agent-field`s below.",
+    not: "progress of a running task (`progress`), or steps of the agent (`agent-steps`).",
+  },
+  "document-view": {
+    use: "A receipt, form, or scan with places that light up and move closer, such as the source of an `agent-field`.",
+    not: "a file viewer for PDFs, or sources of an answer (`citation`).",
+  },
+  "trip-timeline": {
+    use: "A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes.",
+    not: "steps of an agent (`agent-steps`), or a calendar (`calendar`).",
+  },
+  alternatives: {
+    use: "Two or three ways to do the same thing, each told by how it differs from the chosen one, with the reason an agent gives for it. A press takes it at once.",
+    not: "settings of a form (`radio-group`), or a long list to search (`combobox`).",
+  },
+  "attendee-list": {
+    use: "People asked to a meeting: whether each can, the local time there, and later the answers.",
+    not: "picking people (`combobox`), or a general list of records (`list`).",
+  },
+  "ranked-choice": {
+    use: "Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback.",
+    not: "options told only by how they differ (`alternatives`), or a long list of results (`list`, `data-table`).",
+  },
+  comparison: {
+    use: "Two or three things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so.",
+    not: "rows of data to sort or select (`data-table`), or facts about one thing (`metadata`).",
+  },
+  "price-offers": {
+    use: "One thing at several shops with shipping, tax, coupons and points, the lowest total first.",
+    not: "ways to pay (`payment-method`), or plans of a service (`alternatives`).",
+  },
+  "order-summary": {
+    use: "What is bought and every part of its sum before one pays, also with the total from before a change.",
+    not: "a paid ticket or room (`booking-card`), or figures of a report (`stat-tile`).",
+  },
+  "parcel-track": {
+    use: "Where a parcel is, as four or five steps on a quiet line; also cancelled.",
+    not: "the steps of an agent (`agent-steps`), or a share of work done (`progress`).",
+  },
+  "booking-card": {
+    use: "A booked ticket or room with its way, number, and price; also held or cancelled.",
+    not: "asking for permission to book (`approval`), or a preview on hover (`preview-card`).",
+  },
+  recording: {
+    use: "A recording with its wave, its words, and marks for the moments that count; also while it is still being turned into text, and with parts nobody could understand.",
+    not: "the voice of somebody speaking now (`audio-visualizer`), or reading an answer aloud (`read-aloud`).",
+  },
+  "finding-list": {
+    use: "What an agent took from a document or a recording, a fact per line, each leading to its place in a `document-view` or `recording`.",
+    not: "the numbered sources of an answer (`citation`), or values to be checked (`agent-field`).",
+  },
+  "source-conflict": {
+    use: "Two sources that contradict each other, side by side in their own words, for the user to decide.",
+    not: "choosing between ways to do something (`alternatives`), or questions before the work (`questionnaire`).",
+  },
+  "traced-text": {
+    use: "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches.",
+    not: "small source numbers in an answer (`citation`), or single values (`agent-field`).",
+  },
+  "proposed-change": {
+    use: "A change an agent proposes in running text, to accept or keep as is in its place, and a bar for several that belong together.",
+    not: "changed files (`file-changes`), or permission for an action (`approval`).",
+  },
+  "version-list": {
+    use: "The versions of a text, to look at and restore.",
+    not: "points of a conversation (`checkpoint`), or versions of a sent message (`message-editor`).",
+  },
+  availability: {
+    use: "Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone.",
+    not: "a single date (`calendar`), or a start and end time for one person (`time-range-picker`).",
+  },
   checkpoint: {
     use: "Restore point between two turns in a conversation.",
     not: "date dividers (`date-label`).",
@@ -939,5 +1015,62 @@ const id = toast.add({
   },
   "use-count-up": {
     use: "Counts a figure to its new value without rendering per frame.",
+  },
+  "member-card": {
+    use: "Member card of a points program or a single shop: points and their value, level and progress, or stamps to collect. A press draws its barcode or QR code out from under it; several go into the `CardWallet` of `till-card`. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "a bank card (`payment-card`), or a copy of a real program’s card, whose design is protected.",
+  },
+  "card-pattern": {
+    use: "Quiet drawings for the `background` of a `member-card`, in the tones of its color: coffee beans, leaves, waves, wrapped sweets, and cinema seats. They settle as the card comes out.",
+  },
+  "member-link": {
+    use: "Links a member card to an account by its number: groups and checks the digits while typing, and says in place whether it was found, is linked elsewhere, is unknown, or can’t be checked right now. Your app looks the number up and opens the camera.",
+    not: "a payment card number (`payment-card-fields`).",
+  },
+  "gift-card": {
+    use: "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `amount-choice` the sums.",
+    not: "a promo code (`redeem-code`).",
+  },
+  "redeem-code": {
+    use: "One field for a promo or gift code: reads it however it was pasted, shows what it gives or why it fails in the same place, and never clears what was typed.",
+    not: "a one-time code (`code-input`).",
+  },
+  "order-savings": {
+    use: "Points, gift cards, and codes taken off an order one after another, each with what it takes off and what is left to pay; `PointsAmount` uses a part of the points. Stands between the order summary and `payment-method`.",
+    not: "calculating prices on a server; `takeOff` in `order-sums` is for display.",
+  },
+  "order-code": {
+    use: "The row of a promo or gift code in `order-savings`: the field of `redeem-code` until a code holds, then the code with what it takes off and a button to take it back.",
+  },
+  "till-card": {
+    use: "The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several and draws one out; with an `action` they stand in a pocket, without one the last lies there whole.",
+  },
+  "scan-code": {
+    use: "Barcode (Code 128) or QR code for a scanner, dark on light in either color scheme.",
+    not: "a payment code that expires (`payment-code`).",
+  },
+  "bar-code": {
+    use: "Encodes text as Code 128 and returns the bars as one SVG path.",
+  },
+  "amount-choice": {
+    use: "Round amounts of money to choose from, used by `transit-card` and for gift cards.",
+  },
+  "counted-amount": {
+    use: "An amount or a count that counts to its new value.",
+  },
+  "digits-input": {
+    use: "A field for a grouped number that keeps the caret in place while typing.",
+  },
+  "member-number": {
+    use: "Checks the length and check digit of a member number and groups its digits.",
+  },
+  "redeem-text": {
+    use: "Reads a code however it was typed: spaces, hyphens, lowercase, full-width characters, and look-alikes.",
+  },
+  "order-sums": {
+    use: "Works out what each saving takes off an order and how many points it can use.",
+  },
+  "use-wake-lock": {
+    use: "Keeps the screen awake while something has to be scanned.",
   },
 };

@@ -73,7 +73,10 @@
   /* Lower than the line of the largest figure, which alone places the baseline. */
   .ui-stat-tile__value,
   .ui-stat-tile__unit {
+    min-width: 0;
     line-height: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .ui-stat-tile__value {

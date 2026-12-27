@@ -15,6 +15,7 @@
     justify-content: center;
     gap: var(--space-3);
     flex: none;
+    max-width: 100%;
     margin: 0;
     border: 1px solid var(--press-line);
     border-radius: var(--radius-button);
@@ -22,6 +23,7 @@
     font: inherit;
     font-weight: 700;
     text-decoration: none;
+    text-wrap-style: var(--title-wrap);
     white-space: nowrap;
     cursor: pointer;
   }

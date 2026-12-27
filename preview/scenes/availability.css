@@ -1,0 +1,36 @@
+.pv-scene--availability .ui-availability {
+  --day-least: 0px;
+  --hour: 34px;
+
+  width: 100%;
+  padding-inline: 12px;
+}
+
+.pv-scene--availability .ui-availability__week {
+  display: block;
+}
+
+.pv-scene--availability
+  :is(
+    .ui-availability__legend,
+    .ui-availability__hours,
+    .ui-availability__heads
+  ) {
+  display: none;
+}
+
+/* A column is narrower than a time and its end, so they stand one below the other. */
+.pv-scene--availability .ui-availability__time {
+  padding-inline: 0;
+  white-space: normal;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--availability .ui-availability {
+    --hour: 32px;
+  }
+
+  .pv-scene--availability .ui-availability__who {
+    padding-inline: 4px 0;
+  }
+}

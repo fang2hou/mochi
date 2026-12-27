@@ -1,0 +1,21 @@
+.pv-scene--comparison .ui-comparison {
+  width: 230px;
+  zoom: 1.15;
+}
+
+.pv-scene--comparison .ui-comparison__table :is(td, th) {
+  transition: background-color var(--duration-screen) var(--ease);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--comparison .ui-comparison {
+    width: calc(100% - 20px);
+    zoom: 1;
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .pv-scene--comparison .ui-comparison__table tr > :nth-child(n) {
+    padding: var(--space-1) var(--space-2);
+  }
+}

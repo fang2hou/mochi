@@ -1,0 +1,231 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-ranked-choice {
+    display: grid;
+    gap: var(--space-6);
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    container: ui-ranked-choice / inline-size;
+  }
+
+  .ui-ranked-choice__criteria {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .ui-ranked-choice__counting {
+    color: var(--color-text-2);
+  }
+
+  .ui-ranked-choice__because {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--text-md);
+    line-height: 22px;
+  }
+
+  .ui-ranked-choice__because > .ui-icon {
+    flex: none;
+    margin-top: 3px;
+    color: var(--color-ai);
+  }
+
+  .ui-ranked-choice__list {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .ui-ranked-choice__item {
+    --duration-release: var(--duration-gentle);
+    --spring-release: var(--spring-gentle);
+    --touch-block: calc(var(--space-4) / -2);
+    --touch-inline: 0px;
+    --option-ground: light-dark(var(--color-surface), var(--color-subtle));
+
+    display: flex;
+    gap: var(--space-6);
+    min-width: 0;
+    padding: var(--space-6);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background:
+      linear-gradient(var(--color-control), var(--color-control)),
+      var(--option-ground);
+    color: var(--color-text);
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .ui-ranked-choice__item[data-checked] {
+    --line-color: var(--color-accent);
+    --line-width: 1.5px;
+
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+  }
+
+  @media (hover: hover) {
+    .ui-ranked-choice__item:hover:not([data-disabled], [data-checked]) {
+      --line-color: var(--color-border-hold);
+    }
+  }
+
+  .ui-ranked-choice__item:focus-visible::before {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .ui-ranked-choice__item[data-disabled] {
+    cursor: default;
+  }
+
+  .ui-ranked-choice__picture {
+    flex: none;
+    width: 72px;
+    height: 72px;
+  }
+
+  .ui-ranked-choice__picture > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ui-ranked-choice__body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) 16px;
+    align-content: start;
+    gap: var(--space-3) var(--space-6);
+    min-width: 0;
+  }
+
+  .ui-ranked-choice__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+
+  /* Where there is no room beside the name, the badge goes under it and the price stays. */
+  .ui-ranked-choice__name {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    min-width: 0;
+  }
+
+  .ui-ranked-choice__name > .ui-badge {
+    align-self: center;
+  }
+
+  .ui-ranked-choice__label,
+  .ui-ranked-choice__price {
+    color: var(--color-text-strong);
+    font-size: var(--text-md);
+    line-height: 22px;
+    font-weight: 700;
+  }
+
+  .ui-ranked-choice__price {
+    flex: none;
+  }
+
+  .ui-ranked-choice__item[data-checked]
+    :is(.ui-ranked-choice__label, .ui-ranked-choice__price) {
+    color: inherit;
+  }
+
+  .ui-ranked-choice__more {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: var(--space-2);
+  }
+
+  /* The room behind the strand is what the best one could have; each piece grows by what its criterion adds. */
+  .ui-ranked-choice__strand {
+    display: flex;
+    height: 8px;
+    margin-block: var(--space-1);
+    border-radius: var(--radius-bar);
+    background: var(--color-track);
+    overflow: clip;
+    contain: strict;
+  }
+
+  .ui-ranked-choice__strand > span {
+    flex: none;
+    width: calc(var(--share) * 100%);
+    border-inline-end: 1.5px solid var(--option-ground);
+    background: var(--color-border-hold);
+    transition:
+      width var(--duration-gentle) var(--spring-snappy),
+      background-color var(--duration-screen) var(--ease);
+  }
+
+  .ui-ranked-choice__item[data-checked] .ui-ranked-choice__strand > span {
+    border-color: var(--color-accent-tint);
+  }
+
+  .ui-ranked-choice__strand > span[data-counts] {
+    background: var(--color-accent);
+  }
+
+  .ui-ranked-choice__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    color: var(--color-text-3);
+  }
+
+  .ui-ranked-choice__facts > [data-counts] {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-ranked-choice__item[data-checked]
+    :is(.ui-ranked-choice__facts, .ui-ranked-choice__facts > [data-counts]) {
+    color: inherit;
+  }
+
+  .ui-ranked-choice__drawback {
+    color: var(--color-text-3);
+  }
+
+  .ui-ranked-choice__item[data-checked] .ui-ranked-choice__drawback {
+    color: inherit;
+  }
+
+  .ui-ranked-choice__check {
+    margin-top: 3px;
+  }
+
+  .ui-ranked-choice__pending {
+    display: flex;
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .ui-ranked-choice__pending > div {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    gap: var(--space-4);
+  }
+
+  @container ui-ranked-choice (width < 420px) {
+    .ui-ranked-choice__picture {
+      width: 52px;
+      height: 52px;
+    }
+  }
+}

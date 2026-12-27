@@ -1,0 +1,30 @@
+.pv-scene--source-conflict .ui-source-conflict {
+  width: 280px;
+}
+
+.pv-scene--source-conflict .ui-source-conflict__sides {
+  grid-template-columns: 1fr 1fr;
+}
+
+@container pv-scene (width < 300px) {
+  .pv-scene--source-conflict .ui-source-conflict {
+    width: calc(100% - 20px);
+  }
+
+  .pv-scene--source-conflict .ui-source-conflict__side {
+    padding: 8px;
+  }
+
+  .pv-scene--source-conflict .ui-source-conflict__source {
+    gap: 4px;
+  }
+
+  .pv-scene--source-conflict .ui-source-conflict__value {
+    font-size: var(--text-lg);
+    white-space: nowrap;
+  }
+
+  .pv-scene--source-conflict .ui-source-conflict__foot {
+    display: none;
+  }
+}

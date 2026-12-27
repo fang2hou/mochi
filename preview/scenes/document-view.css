@@ -1,0 +1,34 @@
+.pv-scene--document-view .ui-document-view {
+  --line-color: transparent;
+
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: none;
+}
+
+.pv-scene--document-view .ui-document-page {
+  text-align: center;
+}
+
+.pv-scene--document-view dl {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+
+.pv-scene--document-view dl > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pv-scene--document-view dl > div:last-child {
+  padding-top: 8px;
+  border-top: 1px dashed var(--color-border-strong);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.pv-scene--document-view dd {
+  margin: 0;
+}

@@ -1,7 +1,13 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { still } from "../../registry/ui/glide";
 import type { Answers } from "../../registry/ui/questionnaire-state";
-import type { Script, SentFile } from "./chat-script";
+import { chatScenes, scriptsOfScenes } from "./chat-scenes";
+import {
+  type Figures,
+  type Script,
+  type SentFile,
+  withFigures,
+} from "./chat-script";
 import {
   type ChatTexts,
   chatTexts,
@@ -27,7 +33,9 @@ import { type SiteLanguage, textsIn, useLanguage } from "./language";
 export interface Chat {
   readonly id: string;
   readonly title: string;
-  readonly when: SavedChat["when"];
+  readonly when: SavedChat["when"] | "scenes";
+  // What the works in it have come to.
+  readonly figures?: Figures;
   readonly turns: readonly Turn[];
   // Working days that are not loaded yet.
   readonly earlierDays: number;
@@ -140,6 +148,18 @@ function savedChats(t: ChatTexts): readonly Chat[] {
   return first === undefined ? [daily] : [first, daily, ...others];
 }
 
+// Each scene waits as a conversation in which nothing has been said yet.
+const sceneChats = (language: SiteLanguage): readonly Chat[] =>
+  chatScenes(language).map(({ id, title }) => ({
+    id,
+    title,
+    when: "scenes",
+    turns: [],
+    earlierDays: 0,
+    loading: false,
+    queue: [],
+  }));
+
 export const newId = () => crypto.randomUUID();
 
 export interface ChatAgent {
@@ -175,6 +195,17 @@ export interface ChatAgent {
     words?: string,
   ) => void;
   readonly answer: (id: string, answers: Answers) => void;
+  // What the part of a work wants to find again when it comes back into view.
+  readonly keep: (id: string, turn: string, kept: unknown) => void;
+  // The work is handed over, and the agent goes on with the script of this name.
+  readonly deliver: (
+    id: string,
+    turn: string,
+    script: string,
+    figures: Figures,
+  ) => void;
+  // The conversation from its beginning.
+  readonly restart: (id: string) => void;
   readonly loadEarlier: (id: string) => void;
   // Leaves out what came after the turn; the function brings it back.
   readonly returnTo: (id: string, turn: string) => () => void;
@@ -182,8 +213,11 @@ export interface ChatAgent {
 }
 
 // Plays prepared answers the way an agent sends real ones, in as many conversations at once as one likes.
-function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
-  let chats = savedChats(t);
+function createChatAgent(language: SiteLanguage): ChatAgent {
+  const t = textsIn(chatTexts, language);
+  const letters = lettersPerTick(language);
+  const scripts = { ...t.scripts, ...scriptsOfScenes(language) };
+  let chats = [...sceneChats(language), ...savedChats(t)];
   const listeners = new Set<() => void>();
   const timers = new Map<string, number>();
 
@@ -218,7 +252,10 @@ function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
   const answerWith = (id: string, script: Script) => {
     change(id, (chat) => ({
       ...chat,
-      turns: [...chat.turns, newAnswer(newId(), script, Date.now())],
+      turns: [
+        ...chat.turns,
+        newAnswer(newId(), withFigures(script, chat.figures ?? {}), Date.now()),
+      ],
     }));
     run(id);
   };
@@ -247,11 +284,12 @@ function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
     begin(id, text === "" ? (files[0]?.name ?? "") : text);
     const answers = isWaiting(lastOf(id));
     if (answers)
-      changeLast(id, (turn) =>
-        turn.script.approval === undefined
+      changeLast(id, (turn) => {
+        if (turn.script.work !== undefined) return turn;
+        return turn.script.approval === undefined
           ? { ...turn, answers: {} }
-          : { ...turn, decision: "refused", decidedAt: Date.now() },
-      );
+          : { ...turn, decision: "refused", decidedAt: Date.now() };
+      });
     const question: Turn = { id: newId(), from: "user", text, files };
     change(id, (chat) => ({ ...chat, turns: [...chat.turns, question] }));
     return answers;
@@ -261,10 +299,19 @@ function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
     files: readonly SentFile[],
     answers = false,
   ): Script =>
-    t.scripts[text] ??
+    scripts[text] ??
     (files.length > 0 ? t.withFiles : answers ? t.heeded : t.unknown);
-  const send = (id: string, text: string, files: readonly SentFile[]) =>
+  const send = (id: string, text: string, given: readonly SentFile[]) => {
+    const files = given.length > 0 ? given : (scripts[text]?.sends ?? []);
     answerWith(id, scriptFor(text, files, ask(id, text, files)));
+  };
+  const changeTurn = (id: string, turn: string, next: Partial<AgentTurn>) =>
+    change(id, (chat) => ({
+      ...chat,
+      turns: chat.turns.map((each) =>
+        each.id === turn && each.from === "agent" ? { ...each, ...next } : each,
+      ),
+    }));
   const removeQueued = (id: string, message: string) =>
     change(id, (chat) => ({
       ...chat,
@@ -368,7 +415,33 @@ function createChatAgent(t: ChatTexts, letters: number): ChatAgent {
       if (last?.from !== "agent" || last.script.inquiry === undefined) return;
       const { then } = last.script.inquiry;
       changeLast(id, (turn) => ({ ...turn, answers }));
+      const chosen = Object.entries(answers).flatMap(([question, given]) => {
+        const [first] = given.chosen;
+        return first === undefined ? [] : [[question, first] as const];
+      });
+      change(id, (chat) => ({
+        ...chat,
+        figures: { ...chat.figures, ...Object.fromEntries(chosen) },
+      }));
       answerWith(id, then);
+    },
+    keep: (id, turn, kept) => changeTurn(id, turn, { kept }),
+    deliver: (id, turn, name, figures) => {
+      const script = scripts[name];
+      if (script === undefined) return;
+      if (isRunning(lastOf(id)))
+        changeLast(id, (last) => stoppedAt(last, Date.now()));
+      changeTurn(id, turn, { delivered: true });
+      change(id, (chat) => ({
+        ...chat,
+        figures: { ...chat.figures, ...figures },
+      }));
+      answerWith(id, script);
+    },
+    restart: (id) => {
+      window.clearTimeout(timers.get(id));
+      timers.delete(id);
+      change(id, (chat) => ({ ...chat, turns: [], queue: [], figures: {} }));
     },
     loadEarlier: (id) => {
       const chat = chats.find((each) => each.id === id);
@@ -415,9 +488,7 @@ export function useChatAgent(): readonly [
   agent: ChatAgent,
 ] {
   const language = useLanguage();
-  const [agent] = useState(() =>
-    createChatAgent(textsIn(chatTexts, language), lettersPerTick(language)),
-  );
+  const [agent] = useState(() => createChatAgent(language));
   useEffect(() => agent.close, [agent]);
   return [useSyncExternalStore(agent.subscribe, agent.chats), agent];
 }

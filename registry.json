@@ -28,18 +28,26 @@
         "fang2hou/mochi/address-postal-code",
         "fang2hou/mochi/address-root",
         "fang2hou/mochi/address-texts",
+        "fang2hou/mochi/agent-field",
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/agent-steps",
         "fang2hou/mochi/alert-dialog",
+        "fang2hou/mochi/alternatives",
+        "fang2hou/mochi/amount-choice",
         "fang2hou/mochi/anchored-popover",
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/approval",
         "fang2hou/mochi/attachment",
+        "fang2hou/mochi/attendee-list",
         "fang2hou/mochi/audio-visualizer",
+        "fang2hou/mochi/availability",
+        "fang2hou/mochi/availability-times",
         "fang2hou/mochi/avatar",
         "fang2hou/mochi/avatar-initials",
         "fang2hou/mochi/badge",
+        "fang2hou/mochi/bar-code",
         "fang2hou/mochi/beside",
+        "fang2hou/mochi/booking-card",
         "fang2hou/mochi/breadcrumb",
         "fang2hou/mochi/button",
         "fang2hou/mochi/button-pair",
@@ -48,6 +56,7 @@
         "fang2hou/mochi/calendar-days",
         "fang2hou/mochi/card",
         "fang2hou/mochi/card-face",
+        "fang2hou/mochi/card-pattern",
         "fang2hou/mochi/caret",
         "fang2hou/mochi/carousel",
         "fang2hou/mochi/carousel-stops",
@@ -55,6 +64,7 @@
         "fang2hou/mochi/chart-shape",
         "fang2hou/mochi/chat-flow",
         "fang2hou/mochi/chat-follow",
+        "fang2hou/mochi/chat-latest",
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/chat-thread",
         "fang2hou/mochi/checkbox",
@@ -68,6 +78,7 @@
         "fang2hou/mochi/column-layout",
         "fang2hou/mochi/combobox",
         "fang2hou/mochi/command",
+        "fang2hou/mochi/comparison",
         "fang2hou/mochi/composer",
         "fang2hou/mochi/composer-keys",
         "fang2hou/mochi/content-transition",
@@ -76,6 +87,7 @@
         "fang2hou/mochi/context-meter",
         "fang2hou/mochi/context-use",
         "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/counted-amount",
         "fang2hou/mochi/crossfade",
         "fang2hou/mochi/crumb-fold",
         "fang2hou/mochi/data-rows",
@@ -84,11 +96,15 @@
         "fang2hou/mochi/date-picker",
         "fang2hou/mochi/dialog",
         "fang2hou/mochi/dictation",
+        "fang2hou/mochi/digits-input",
+        "fang2hou/mochi/document-camera",
+        "fang2hou/mochi/document-view",
         "fang2hou/mochi/drawer",
         "fang2hou/mochi/drawer-pull",
         "fang2hou/mochi/elapsed-minutes",
         "fang2hou/mochi/elapsed-time",
         "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/end-prices",
         "fang2hou/mochi/error-banner",
         "fang2hou/mochi/error-boundary",
         "fang2hou/mochi/error-reports",
@@ -98,11 +114,13 @@
         "fang2hou/mochi/file-changes",
         "fang2hou/mochi/file-name",
         "fang2hou/mochi/file-tree",
+        "fang2hou/mochi/finding-list",
         "fang2hou/mochi/floating-placement",
         "fang2hou/mochi/form-control-label",
         "fang2hou/mochi/frame-handle",
         "fang2hou/mochi/frame-nudge",
         "fang2hou/mochi/frame-size",
+        "fang2hou/mochi/gift-card",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/glow-bounds",
         "fang2hou/mochi/ground-arrival",
@@ -121,6 +139,9 @@
         "fang2hou/mochi/locale",
         "fang2hou/mochi/marked-text",
         "fang2hou/mochi/marker",
+        "fang2hou/mochi/member-card",
+        "fang2hou/mochi/member-link",
+        "fang2hou/mochi/member-number",
         "fang2hou/mochi/menu",
         "fang2hou/mochi/menubar",
         "fang2hou/mochi/message",
@@ -133,7 +154,12 @@
         "fang2hou/mochi/navigation-menu",
         "fang2hou/mochi/notice",
         "fang2hou/mochi/number-field",
+        "fang2hou/mochi/number-groups",
         "fang2hou/mochi/option-list",
+        "fang2hou/mochi/order-code",
+        "fang2hou/mochi/order-savings",
+        "fang2hou/mochi/order-summary",
+        "fang2hou/mochi/order-sums",
         "fang2hou/mochi/page",
         "fang2hou/mochi/page-header",
         "fang2hou/mochi/page-slots",
@@ -141,6 +167,7 @@
         "fang2hou/mochi/panel-group",
         "fang2hou/mochi/panel-line",
         "fang2hou/mochi/panel-sizes",
+        "fang2hou/mochi/parcel-track",
         "fang2hou/mochi/part",
         "fang2hou/mochi/payment-card",
         "fang2hou/mochi/payment-card-fields",
@@ -166,19 +193,30 @@
         "fang2hou/mochi/presence",
         "fang2hou/mochi/press",
         "fang2hou/mochi/preview-card",
+        "fang2hou/mochi/price-offers",
         "fang2hou/mochi/progress",
+        "fang2hou/mochi/proposed-change",
         "fang2hou/mochi/prose",
         "fang2hou/mochi/questionnaire",
         "fang2hou/mochi/questionnaire-state",
         "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/ranked-choice",
+        "fang2hou/mochi/ranking",
         "fang2hou/mochi/read-aloud",
         "fang2hou/mochi/reasoning",
+        "fang2hou/mochi/recording",
+        "fang2hou/mochi/recording-moments",
+        "fang2hou/mochi/redeem-code",
+        "fang2hou/mochi/redeem-text",
         "fang2hou/mochi/remembered",
         "fang2hou/mochi/resizable",
         "fang2hou/mochi/resizable-frame",
         "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/review-state",
+        "fang2hou/mochi/review-strip",
         "fang2hou/mochi/run-in-background",
         "fang2hou/mochi/run-state",
+        "fang2hou/mochi/scan-code",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/search-field",
@@ -207,6 +245,7 @@
         "fang2hou/mochi/soft-ground",
         "fang2hou/mochi/soft-plates",
         "fang2hou/mochi/soft-shape",
+        "fang2hou/mochi/source-conflict",
         "fang2hou/mochi/spinner",
         "fang2hou/mochi/spinner-film",
         "fang2hou/mochi/stable-width-text",
@@ -221,11 +260,14 @@
         "fang2hou/mochi/tabs",
         "fang2hou/mochi/terminal",
         "fang2hou/mochi/text-diff",
+        "fang2hou/mochi/text-difference",
         "fang2hou/mochi/text-match",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/thread-path",
         "fang2hou/mochi/thumb-icons",
+        "fang2hou/mochi/till-card",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/time-range-picker",
         "fang2hou/mochi/time-slots",
@@ -237,9 +279,12 @@
         "fang2hou/mochi/tool-call",
         "fang2hou/mochi/toolbar",
         "fang2hou/mochi/tooltip",
+        "fang2hou/mochi/traced-text",
         "fang2hou/mochi/transcript",
         "fang2hou/mochi/transit-card",
         "fang2hou/mochi/transit-gate",
+        "fang2hou/mochi/trip-gaps",
+        "fang2hou/mochi/trip-timeline",
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-address",
         "fang2hou/mochi/use-audio-level",
@@ -250,6 +295,8 @@
         "fang2hou/mochi/use-scale-correction",
         "fang2hou/mochi/use-steady-text",
         "fang2hou/mochi/use-takeover",
+        "fang2hou/mochi/use-wake-lock",
+        "fang2hou/mochi/version-list",
         "fang2hou/mochi/voice-avatar",
         "fang2hou/mochi/voice-conversation",
         "fang2hou/mochi/voice-look",
@@ -707,6 +754,44 @@
       ]
     },
     {
+      "name": "agent-field",
+      "type": "registry:ui",
+      "title": "Agent field",
+      "description": "One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/number-groups",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/agent-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/agent-field.tsx"
+        },
+        {
+          "path": "registry/ui/agent-field.css",
+          "type": "registry:ui",
+          "target": "@ui/agent-field.css"
+        }
+      ]
+    },
+    {
       "name": "agent-icons",
       "type": "registry:ui",
       "title": "Agent icons",
@@ -771,6 +856,64 @@
           "path": "registry/ui/alert-dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alternatives",
+      "type": "registry:ui",
+      "title": "Alternatives",
+      "description": "Two or three ways to do the same thing, each told by how it differs from the chosen one, with the reason an agent gives for it. A press takes it at once.",
+      "categories": ["agents"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alternatives.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alternatives.tsx"
+        },
+        {
+          "path": "registry/ui/alternatives.css",
+          "type": "registry:ui",
+          "target": "@ui/alternatives.css"
+        }
+      ]
+    },
+    {
+      "name": "amount-choice",
+      "type": "registry:ui",
+      "title": "amount-choice",
+      "description": "Round amounts of money to choose from, used by transit-card and for gift cards.",
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/amount-choice.tsx",
+          "type": "registry:ui",
+          "target": "@ui/amount-choice.tsx"
+        },
+        {
+          "path": "registry/ui/amount-choice.css",
+          "type": "registry:ui",
+          "target": "@ui/amount-choice.css"
         }
       ]
     },
@@ -874,6 +1017,36 @@
       ]
     },
     {
+      "name": "attendee-list",
+      "type": "registry:ui",
+      "title": "Attendee list",
+      "description": "People asked to a meeting: whether each can, the local time there, and later the answers.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/attendee-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/attendee-list.tsx"
+        },
+        {
+          "path": "registry/ui/attendee-list.css",
+          "type": "registry:ui",
+          "target": "@ui/attendee-list.css"
+        }
+      ]
+    },
+    {
       "name": "audio-visualizer",
       "type": "registry:ui",
       "title": "Audio visualizer",
@@ -897,6 +1070,56 @@
           "path": "registry/ui/audio-visualizer.css",
           "type": "registry:ui",
           "target": "@ui/audio-visualizer.css"
+        }
+      ]
+    },
+    {
+      "name": "availability",
+      "type": "registry:ui",
+      "title": "Availability",
+      "description": "Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone.",
+      "categories": ["time"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/availability-times",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/pointer-drag",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/time-slots",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/availability.tsx",
+          "type": "registry:ui",
+          "target": "@ui/availability.tsx"
+        },
+        {
+          "path": "registry/ui/availability.css",
+          "type": "registry:ui",
+          "target": "@ui/availability.css"
+        }
+      ]
+    },
+    {
+      "name": "availability-times",
+      "type": "registry:ui",
+      "title": "availability-times",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-slots"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/availability-times.ts",
+          "type": "registry:ui",
+          "target": "@ui/availability-times.ts"
         }
       ]
     },
@@ -961,6 +1184,21 @@
       ]
     },
     {
+      "name": "bar-code",
+      "type": "registry:ui",
+      "title": "bar-code",
+      "description": "Encodes text as Code 128 and returns the bars as one SVG path.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/bar-code.ts",
+          "type": "registry:ui",
+          "target": "@ui/bar-code.ts"
+        }
+      ]
+    },
+    {
       "name": "beside",
       "type": "registry:ui",
       "title": "beside",
@@ -972,6 +1210,35 @@
           "path": "registry/ui/beside.ts",
           "type": "registry:ui",
           "target": "@ui/beside.ts"
+        }
+      ]
+    },
+    {
+      "name": "booking-card",
+      "type": "registry:ui",
+      "title": "Booking card",
+      "description": "A booked ticket or room with its way, number, and price; also held or cancelled.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/booking-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/booking-card.tsx"
+        },
+        {
+          "path": "registry/ui/booking-card.css",
+          "type": "registry:ui",
+          "target": "@ui/booking-card.css"
         }
       ]
     },
@@ -1167,6 +1434,26 @@
       ]
     },
     {
+      "name": "card-pattern",
+      "type": "registry:ui",
+      "title": "card-pattern",
+      "description": "Quiet drawings for the background of a member-card, in the tones of its color: coffee beans, leaves, waves, wrapped sweets, and cinema seats. They settle as the card comes out.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/card-pattern.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card-pattern.tsx"
+        },
+        {
+          "path": "registry/ui/card-pattern.css",
+          "type": "registry:ui",
+          "target": "@ui/card-pattern.css"
+        }
+      ]
+    },
+    {
       "name": "caret",
       "type": "registry:ui",
       "title": "Caret",
@@ -1315,6 +1602,20 @@
       ]
     },
     {
+      "name": "chat-latest",
+      "type": "registry:ui",
+      "title": "chat-latest",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/chat-latest.ts",
+          "type": "registry:ui",
+          "target": "@ui/chat-latest.ts"
+        }
+      ]
+    },
+    {
       "name": "chat-scroll",
       "type": "registry:ui",
       "title": "chat-scroll",
@@ -1343,6 +1644,7 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
+        "fang2hou/mochi/chat-latest",
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
@@ -1647,6 +1949,33 @@
       ]
     },
     {
+      "name": "comparison",
+      "type": "registry:ui",
+      "title": "Comparison",
+      "description": "Two or three things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/comparison.tsx",
+          "type": "registry:ui",
+          "target": "@ui/comparison.tsx"
+        },
+        {
+          "path": "registry/ui/comparison.css",
+          "type": "registry:ui",
+          "target": "@ui/comparison.css"
+        }
+      ]
+    },
+    {
       "name": "composer",
       "type": "registry:ui",
       "title": "Composer",
@@ -1832,6 +2161,27 @@
           "path": "registry/ui/copy-button.css",
           "type": "registry:ui",
           "target": "@ui/copy-button.css"
+        }
+      ]
+    },
+    {
+      "name": "counted-amount",
+      "type": "registry:ui",
+      "title": "counted-amount",
+      "description": "An amount or a count that counts to its new value.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-count-up"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/counted-amount.tsx",
+          "type": "registry:ui",
+          "target": "@ui/counted-amount.tsx"
         }
       ]
     },
@@ -2047,6 +2397,69 @@
       ]
     },
     {
+      "name": "digits-input",
+      "type": "registry:ui",
+      "title": "digits-input",
+      "description": "A field for a grouped number that keeps the caret in place while typing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/payment-number",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/digits-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/digits-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "document-camera",
+      "type": "registry:ui",
+      "title": "document-camera",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/document-camera.ts",
+          "type": "registry:ui",
+          "target": "@ui/document-camera.ts"
+        }
+      ]
+    },
+    {
+      "name": "document-view",
+      "type": "registry:ui",
+      "title": "Document view",
+      "description": "A receipt, form, or scan with places that light up and move closer, such as the source of an agent-field.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/document-camera",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-fade",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/document-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/document-view.tsx"
+        },
+        {
+          "path": "registry/ui/document-view.css",
+          "type": "registry:ui",
+          "target": "@ui/document-view.css"
+        }
+      ]
+    },
+    {
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
@@ -2155,6 +2568,20 @@
           "path": "registry/ui/empty-state.css",
           "type": "registry:ui",
           "target": "@ui/empty-state.css"
+        }
+      ]
+    },
+    {
+      "name": "end-prices",
+      "type": "registry:ui",
+      "title": "end-prices",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/end-prices.ts",
+          "type": "registry:ui",
+          "target": "@ui/end-prices.ts"
         }
       ]
     },
@@ -2360,6 +2787,31 @@
       ]
     },
     {
+      "name": "finding-list",
+      "type": "registry:ui",
+      "title": "Finding list",
+      "description": "What an agent took from a document or a recording, a fact per line, each leading to its place in a document-view or recording.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/finding-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/finding-list.tsx"
+        },
+        {
+          "path": "registry/ui/finding-list.css",
+          "type": "registry:ui",
+          "target": "@ui/finding-list.css"
+        }
+      ]
+    },
+    {
       "name": "floating-placement",
       "type": "registry:ui",
       "title": "floating-placement",
@@ -2546,6 +2998,40 @@
           "path": "registry/ui/frame-size.ts",
           "type": "registry:ui",
           "target": "@ui/frame-size.ts"
+        }
+      ]
+    },
+    {
+      "name": "gift-card",
+      "type": "registry:ui",
+      "title": "Gift card",
+      "description": "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. GiftCardLookChoice offers the designs, amount-choice the sums.",
+      "categories": ["display"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/card-face",
+        "fang2hou/mochi/counted-amount",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/payment-icons",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/small-mochi",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/till-card",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/gift-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/gift-card.tsx"
+        },
+        {
+          "path": "registry/ui/gift-card.css",
+          "type": "registry:ui",
+          "target": "@ui/gift-card.css"
         }
       ]
     },
@@ -2759,7 +3245,8 @@
         "fang2hou/mochi/glide",
         "fang2hou/mochi/presence",
         "fang2hou/mochi/text-diff",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
       ],
       "files": [
         {
@@ -2892,6 +3379,88 @@
           "path": "registry/ui/marker.css",
           "type": "registry:ui",
           "target": "@ui/marker.css"
+        }
+      ]
+    },
+    {
+      "name": "member-card",
+      "type": "registry:ui",
+      "title": "Member card",
+      "description": "Member card of a points program or a single shop: points and their value, level and progress, or stamps to collect. A press draws its barcode or QR code out from under it; several go into the CardWallet of till-card. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/counted-amount",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/payment-icons",
+        "fang2hou/mochi/small-mochi",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/till-card",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/member-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-card.tsx"
+        },
+        {
+          "path": "registry/ui/member-card.css",
+          "type": "registry:ui",
+          "target": "@ui/member-card.css"
+        }
+      ]
+    },
+    {
+      "name": "member-link",
+      "type": "registry:ui",
+      "title": "Link a member card",
+      "description": "Links a member card to an account by its number: groups and checks the digits while typing, and says in place whether it was found, is linked elsewhere, is unknown, or can’t be checked right now. Your app looks the number up and opens the camera.",
+      "categories": ["inputs"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/digits-input",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/field-box",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/member-number",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/payment-icons",
+        "fang2hou/mochi/payment-number",
+        "fang2hou/mochi/spinner",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/member-link.tsx",
+          "type": "registry:ui",
+          "target": "@ui/member-link.tsx"
+        },
+        {
+          "path": "registry/ui/member-link.css",
+          "type": "registry:ui",
+          "target": "@ui/member-link.css"
+        }
+      ]
+    },
+    {
+      "name": "member-number",
+      "type": "registry:ui",
+      "title": "member-number",
+      "description": "Checks the length and check digit of a member number and groups its digits.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/member-number.ts",
+          "type": "registry:ui",
+          "target": "@ui/member-number.ts"
         }
       ]
     },
@@ -3223,6 +3792,20 @@
       ]
     },
     {
+      "name": "number-groups",
+      "type": "registry:ui",
+      "title": "number-groups",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/number-groups.ts",
+          "type": "registry:ui",
+          "target": "@ui/number-groups.ts"
+        }
+      ]
+    },
+    {
       "name": "option-list",
       "type": "registry:ui",
       "title": "option-list",
@@ -3244,6 +3827,110 @@
           "path": "registry/ui/option-list.css",
           "type": "registry:ui",
           "target": "@ui/option-list.css"
+        }
+      ]
+    },
+    {
+      "name": "order-code",
+      "type": "registry:ui",
+      "title": "order-code",
+      "description": "The row of a promo or gift code in order-savings: the field of redeem-code until a code holds, then the code with what it takes off and a button to take it back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/order-savings",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/payment-icons",
+        "fang2hou/mochi/redeem-code",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/order-code.tsx",
+          "type": "registry:ui",
+          "target": "@ui/order-code.tsx"
+        },
+        {
+          "path": "registry/ui/order-code.css",
+          "type": "registry:ui",
+          "target": "@ui/order-code.css"
+        }
+      ]
+    },
+    {
+      "name": "order-savings",
+      "type": "registry:ui",
+      "title": "Checkout savings",
+      "description": "Points, gift cards, and codes taken off an order one after another, each with what it takes off and what is left to pay; PointsAmount uses a part of the points. Stands between the order summary and payment-method.",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/counted-amount",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/number-field",
+        "fang2hou/mochi/order-sums",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/slider",
+        "fang2hou/mochi/switch",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/order-savings.tsx",
+          "type": "registry:ui",
+          "target": "@ui/order-savings.tsx"
+        },
+        {
+          "path": "registry/ui/order-savings.css",
+          "type": "registry:ui",
+          "target": "@ui/order-savings.css"
+        }
+      ]
+    },
+    {
+      "name": "order-summary",
+      "type": "registry:ui",
+      "title": "Order summary",
+      "description": "What is bought and every part of its sum before one pays, also with the total from before a change.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/order-summary.tsx",
+          "type": "registry:ui",
+          "target": "@ui/order-summary.tsx"
+        },
+        {
+          "path": "registry/ui/order-summary.css",
+          "type": "registry:ui",
+          "target": "@ui/order-summary.css"
+        }
+      ]
+    },
+    {
+      "name": "order-sums",
+      "type": "registry:ui",
+      "title": "order-sums",
+      "description": "Works out what each saving takes off an order and how many points it can use.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/order-sums.ts",
+          "type": "registry:ui",
+          "target": "@ui/order-sums.ts"
         }
       ]
     },
@@ -3408,6 +4095,32 @@
       ]
     },
     {
+      "name": "parcel-track",
+      "type": "registry:ui",
+      "title": "Parcel track",
+      "description": "Where a parcel is, as four or five steps on a quiet line; also cancelled.",
+      "categories": ["agents"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/parcel-track.tsx",
+          "type": "registry:ui",
+          "target": "@ui/parcel-track.tsx"
+        },
+        {
+          "path": "registry/ui/parcel-track.css",
+          "type": "registry:ui",
+          "target": "@ui/parcel-track.css"
+        }
+      ]
+    },
+    {
       "name": "part",
       "type": "registry:ui",
       "title": "part",
@@ -3458,6 +4171,7 @@
       "description": "Fields for card number, expiry, security code, and name (PaymentCardFields), or together with the card (PaymentCardForm). Groups digits by network; stores and sends nothing.",
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/digits-input",
         "fang2hou/mochi/field",
         "fang2hou/mochi/field-box",
         "fang2hou/mochi/input",
@@ -3940,6 +4654,35 @@
       ]
     },
     {
+      "name": "price-offers",
+      "type": "registry:ui",
+      "title": "Price offers",
+      "description": "One thing at several shops with shipping, tax, coupons and points, the lowest total first.",
+      "categories": ["agents"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/end-prices",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/price-offers.tsx",
+          "type": "registry:ui",
+          "target": "@ui/price-offers.tsx"
+        },
+        {
+          "path": "registry/ui/price-offers.css",
+          "type": "registry:ui",
+          "target": "@ui/price-offers.css"
+        }
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
@@ -3961,6 +4704,38 @@
           "path": "registry/ui/progress.css",
           "type": "registry:ui",
           "target": "@ui/progress.css"
+        }
+      ]
+    },
+    {
+      "name": "proposed-change",
+      "type": "registry:ui",
+      "title": "Proposed change",
+      "description": "A change an agent proposes in running text, to accept or keep as is in its place, and a bar for several that belong together.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/text-difference",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/proposed-change.tsx",
+          "type": "registry:ui",
+          "target": "@ui/proposed-change.tsx"
+        },
+        {
+          "path": "registry/ui/proposed-change.css",
+          "type": "registry:ui",
+          "target": "@ui/proposed-change.css"
         }
       ]
     },
@@ -4070,6 +4845,56 @@
       ]
     },
     {
+      "name": "ranked-choice",
+      "type": "registry:ui",
+      "title": "Ranked choice",
+      "description": "Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback.",
+      "categories": ["agents"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/ranking",
+        "fang2hou/mochi/skeleton",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/toggle",
+        "fang2hou/mochi/toggle-group",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/ranked-choice.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ranked-choice.tsx"
+        },
+        {
+          "path": "registry/ui/ranked-choice.css",
+          "type": "registry:ui",
+          "target": "@ui/ranked-choice.css"
+        }
+      ]
+    },
+    {
+      "name": "ranking",
+      "type": "registry:ui",
+      "title": "ranking",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/ranking.ts",
+          "type": "registry:ui",
+          "target": "@ui/ranking.ts"
+        }
+      ]
+    },
+    {
       "name": "read-aloud",
       "type": "registry:ui",
       "title": "Read aloud",
@@ -4124,6 +4949,102 @@
           "path": "registry/ui/reasoning.css",
           "type": "registry:ui",
           "target": "@ui/reasoning.css"
+        }
+      ]
+    },
+    {
+      "name": "recording",
+      "type": "registry:ui",
+      "title": "Recording",
+      "description": "A recording with its wave, its words, and marks for the moments that count; also while it is still being turned into text, and with parts nobody could understand.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/recording-moments",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/recording.tsx",
+          "type": "registry:ui",
+          "target": "@ui/recording.tsx"
+        },
+        {
+          "path": "registry/ui/recording.css",
+          "type": "registry:ui",
+          "target": "@ui/recording.css"
+        }
+      ]
+    },
+    {
+      "name": "recording-moments",
+      "type": "registry:ui",
+      "title": "recording-moments",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/recording-moments.ts",
+          "type": "registry:ui",
+          "target": "@ui/recording-moments.ts"
+        }
+      ]
+    },
+    {
+      "name": "redeem-code",
+      "type": "registry:ui",
+      "title": "Redeem code",
+      "description": "One field for a promo or gift code: reads it however it was pasted, shows what it gives or why it fails in the same place, and never clears what was typed.",
+      "categories": ["inputs"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/payment-icons",
+        "fang2hou/mochi/redeem-text",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-now"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/redeem-code.tsx",
+          "type": "registry:ui",
+          "target": "@ui/redeem-code.tsx"
+        },
+        {
+          "path": "registry/ui/redeem-code.css",
+          "type": "registry:ui",
+          "target": "@ui/redeem-code.css"
+        }
+      ]
+    },
+    {
+      "name": "redeem-text",
+      "type": "registry:ui",
+      "title": "redeem-text",
+      "description": "Reads a code however it was typed: spaces, hyphens, lowercase, full-width characters, and look-alikes.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/redeem-text.ts",
+          "type": "registry:ui",
+          "target": "@ui/redeem-text.ts"
         }
       ]
     },
@@ -4221,6 +5142,51 @@
       ]
     },
     {
+      "name": "review-state",
+      "type": "registry:ui",
+      "title": "review-state",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/review-state.ts",
+          "type": "registry:ui",
+          "target": "@ui/review-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "review-strip",
+      "type": "registry:ui",
+      "title": "Review strip",
+      "description": "Progress and previous/next steps through the few values that need a look in a long form. useReview holds what is checked for the agent-fields below.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/review-state",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/review-strip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/review-strip.tsx"
+        },
+        {
+          "path": "registry/ui/review-strip.css",
+          "type": "registry:ui",
+          "target": "@ui/review-strip.css"
+        }
+      ]
+    },
+    {
       "name": "run-in-background",
       "type": "registry:ui",
       "title": "run-in-background",
@@ -4249,6 +5215,32 @@
           "path": "registry/ui/run-state.ts",
           "type": "registry:ui",
           "target": "@ui/run-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "scan-code",
+      "type": "registry:ui",
+      "title": "scan-code",
+      "description": "Barcode (Code 128) or QR code for a scanner, dark on light in either color scheme.",
+      "dependencies": ["uqr@^0.1.3"],
+      "registryDependencies": [
+        "fang2hou/mochi/bar-code",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/soft-code",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/scan-code.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scan-code.tsx"
+        },
+        {
+          "path": "registry/ui/scan-code.css",
+          "type": "registry:ui",
+          "target": "@ui/scan-code.css"
         }
       ]
     },
@@ -4877,6 +5869,34 @@
       ]
     },
     {
+      "name": "source-conflict",
+      "type": "registry:ui",
+      "title": "Source conflict",
+      "description": "Two sources that contradict each other, side by side in their own words, for the user to decide.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/source-conflict.tsx",
+          "type": "registry:ui",
+          "target": "@ui/source-conflict.tsx"
+        },
+        {
+          "path": "registry/ui/source-conflict.css",
+          "type": "registry:ui",
+          "target": "@ui/source-conflict.css"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -5213,6 +6233,20 @@
       ]
     },
     {
+      "name": "text-difference",
+      "type": "registry:ui",
+      "title": "text-difference",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/text-difference.ts",
+          "type": "registry:ui",
+          "target": "@ui/text-difference.ts"
+        }
+      ]
+    },
+    {
       "name": "text-match",
       "type": "registry:ui",
       "title": "text-match",
@@ -5367,6 +6401,20 @@
       ]
     },
     {
+      "name": "thread-path",
+      "type": "registry:ui",
+      "title": "thread-path",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/thread-path.ts",
+          "type": "registry:ui",
+          "target": "@ui/thread-path.ts"
+        }
+      ]
+    },
+    {
       "name": "thumb-icons",
       "type": "registry:ui",
       "title": "thumb-icons",
@@ -5377,6 +6425,37 @@
           "path": "registry/ui/thumb-icons.ts",
           "type": "registry:ui",
           "target": "@ui/thumb-icons.ts"
+        }
+      ]
+    },
+    {
+      "name": "till-card",
+      "type": "registry:ui",
+      "title": "till-card",
+      "description": "The shared behavior of member-card and gift-card: a slip with the code comes out from under the card, and the screen stays awake. CardWallet holds several and draws one out; with an action they stand in a pocket, without one the last lies there whole.",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/card-face",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/member-number",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/scan-code",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-wake-lock"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/till-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/till-card.tsx"
+        },
+        {
+          "path": "registry/ui/till-card.css",
+          "type": "registry:ui",
+          "target": "@ui/till-card.css"
         }
       ]
     },
@@ -5631,6 +6710,38 @@
       ]
     },
     {
+      "name": "traced-text",
+      "type": "registry:ui",
+      "title": "Traced text",
+      "description": "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/marked-text",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/thread-path",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/traced-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/traced-text.tsx"
+        },
+        {
+          "path": "registry/ui/traced-text.css",
+          "type": "registry:ui",
+          "target": "@ui/traced-text.css"
+        }
+      ]
+    },
+    {
       "name": "transcript",
       "type": "registry:ui",
       "title": "transcript",
@@ -5656,21 +6767,20 @@
       "title": "Travel card",
       "description": "Rechargeable travel card with a balance that counts and the current trip as a line on the card; TransitTrips lists recent trips and TransitTopUp offers amounts. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
       "categories": ["display"],
-      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/amount-choice",
         "fang2hou/mochi/card-face",
+        "fang2hou/mochi/counted-amount",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/list",
         "fang2hou/mochi/money-format",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/press",
-        "fang2hou/mochi/radio-group",
         "fang2hou/mochi/small-mochi",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-count-up"
+        "fang2hou/mochi/ui-text"
       ],
       "files": [
         {
@@ -5707,6 +6817,56 @@
           "path": "registry/ui/transit-gate.css",
           "type": "registry:ui",
           "target": "@ui/transit-gate.css"
+        }
+      ]
+    },
+    {
+      "name": "trip-gaps",
+      "type": "registry:ui",
+      "title": "trip-gaps",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-slots"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/trip-gaps.ts",
+          "type": "registry:ui",
+          "target": "@ui/trip-gaps.ts"
+        }
+      ]
+    },
+    {
+      "name": "trip-timeline",
+      "type": "registry:ui",
+      "title": "Trip timeline",
+      "description": "A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/trip-gaps",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/trip-timeline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/trip-timeline.tsx"
+        },
+        {
+          "path": "registry/ui/trip-timeline.css",
+          "type": "registry:ui",
+          "target": "@ui/trip-timeline.css"
         }
       ]
     },
@@ -5870,6 +7030,51 @@
           "path": "registry/ui/use-takeover.ts",
           "type": "registry:ui",
           "target": "@ui/use-takeover.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-wake-lock",
+      "type": "registry:ui",
+      "title": "use-wake-lock",
+      "description": "Keeps the screen awake while something has to be scanned.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/seen", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/use-wake-lock.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-wake-lock.ts"
+        }
+      ]
+    },
+    {
+      "name": "version-list",
+      "type": "registry:ui",
+      "title": "Version list",
+      "description": "The versions of a text, to look at and restore.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/version-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/version-list.tsx"
+        },
+        {
+          "path": "registry/ui/version-list.css",
+          "type": "registry:ui",
+          "target": "@ui/version-list.css"
         }
       ]
     },

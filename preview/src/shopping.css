@@ -1,0 +1,146 @@
+.pv-shopping {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+}
+
+.pv-shopping h4 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-md);
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.pv-shopping .ui-notice {
+  margin: var(--space-6) 0 0;
+}
+
+.pv-shopping__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-2);
+}
+
+.pv-shopping__part,
+.pv-shopping__place {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.pv-shopping__history {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-text-2);
+}
+
+.pv-shopping__history > .ui-sparkline {
+  flex: none;
+  width: 72px;
+  height: 28px;
+}
+
+.pv-shopping__thing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.pv-shopping__thing > .pv-grinder {
+  flex: none;
+  width: 132px;
+}
+
+.pv-shopping__choices {
+  display: grid;
+  flex: 1;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.pv-shopping__choices .ui-number-field {
+  width: 132px;
+}
+
+.pv-shopping__address {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.pv-shopping__marks {
+  color: var(--color-text-3);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.pv-shopping__bought {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.pv-shopping__bought > .pv-grinder {
+  flex: none;
+  width: 64px;
+}
+
+.pv-shopping__lines {
+  min-width: 0;
+  color: var(--color-text-2);
+}
+
+.pv-shopping__lines > strong {
+  color: var(--color-text-strong);
+  font-size: var(--text-md);
+}
+
+.pv-shopping__quiet {
+  color: var(--color-text-2);
+}
+
+.pv-shopping__changes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--group-gap);
+}
+
+.pv-shopping__recolour {
+  padding-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@container pv-work (width < 560px) {
+  .pv-shopping__changes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pv-shopping__thing > .pv-grinder {
+    width: 88px;
+  }
+
+  .pv-shopping__thing {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+  }
+}
+
+@container pv-work (width < 560px) {
+  .pv-shopping .ui-notice__actions {
+    grid-auto-flow: row;
+    width: 100%;
+  }
+}
+
+/* Side by side the two names do not fit on a phone in every language. */
+@media (width < 480px) {
+  .pv-shopping__asks .ui-dialog__footer {
+    grid-auto-flow: row;
+  }
+}

@@ -114,6 +114,8 @@
   }
 
   .ui-payment-method__name {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
     font-size: var(--text-md);
     line-height: 22px;
     font-weight: 500;

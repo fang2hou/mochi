@@ -11,7 +11,7 @@ export function SmallMochi({ className, ...rest }: ComponentProps<"svg">) {
     <svg
       aria-hidden
       {...rest}
-      className={classes("ui-small-mochi", className)}
+      className={classes("ui-small-mochi ui-chrome", className)}
       viewBox={`0 0 ${mochiWidth} ${mochiHeight}`}
     >
       <path d={outline} />

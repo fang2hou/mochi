@@ -1,0 +1,31 @@
+.pv-scene--traced-text .ui-traced-text {
+  width: 188px;
+  min-height: 118px;
+  zoom: 1.15;
+}
+
+.pv-scene--traced-text .ui-statement-source__quote > mark {
+  display: inline-block;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--traced-text .ui-traced-text {
+    width: calc(100% - 32px);
+    font-size: 13px;
+    line-height: 20px;
+    zoom: 1;
+  }
+
+  .pv-scene--traced-text .ui-statement-source__head {
+    display: none;
+  }
+
+  .pv-scene--traced-text .ui-statement-source {
+    padding: 8px 10px;
+  }
+
+  .pv-scene--traced-text .ui-statement-source__quote {
+    font-size: 13px;
+    line-height: 20px;
+  }
+}

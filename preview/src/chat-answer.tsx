@@ -33,6 +33,7 @@ import { blocksOf, type Piece } from "./answer-text";
 import type { ChatAgent } from "./chat-agent";
 import type { Evidence, Inquiry, Request, Script } from "./chat-script";
 import { chatTexts } from "./chat-texts";
+import { works } from "./chat-works";
 import { type AgentTurn, answerOf, isRunning } from "./chat-turns";
 import { useTexts } from "./language";
 
@@ -80,7 +81,7 @@ function Steps({ turn }: { readonly turn: AgentTurn }) {
   // Whoever stops the agent knows why; only what it did until then is left.
   const steps = turn.phase === "stopped" ? all.slice(0, turn.stepsDone) : all;
   const stateOf = (at: number): AgentStepState => {
-    if (at < turn.stepsDone) return "done";
+    if (at < turn.stepsDone) return steps[at]?.failed ? "failed" : "done";
     return at > turn.stepsDone ? "waiting" : "running";
   };
   return steps.length === 0 ? null : (
@@ -89,7 +90,7 @@ function Steps({ turn }: { readonly turn: AgentTurn }) {
       durationMs={turn.workedMs}
       steps={steps.map((step, at) => {
         const state = stateOf(at);
-        const isDone = state === "done";
+        const isDone = state === "done" || state === "failed";
         return {
           id: String(at),
           state,
@@ -206,7 +207,8 @@ export const ChatAnswer = memo(function ChatAnswer({
   const t = useTexts(chatTexts);
   const [rating, setRating] = useState<Rating>();
   const { script, phase } = turn;
-  const { thoughts, steps, sources = [], approval, inquiry } = script;
+  const { thoughts, steps, sources = [], approval, inquiry, work } = script;
+  const Work = work && works[work.kind];
   const running = isRunning(turn);
   const arrived = phase === "thinking" ? 0 : turn.shown;
   const shown = useSteadyText(script.text.slice(0, arrived), running);
@@ -256,6 +258,18 @@ export const ChatAnswer = memo(function ChatAnswer({
               inquiry={inquiry}
               answers={turn.answers}
               onAnswer={(answers) => agent.answer(chat, answers)}
+            />
+          )}
+          {work !== undefined && Work !== undefined && (
+            <Work
+              work={work}
+              kept={turn.kept}
+              onKeep={(kept) => agent.keep(chat, turn.id, kept)}
+              delivered={turn.delivered === true}
+              isLast={isLast}
+              onDeliver={(next, figures) =>
+                agent.deliver(chat, turn.id, next, figures)
+              }
             />
           )}
         </Afterword>

@@ -23,6 +23,7 @@ test("a clause keeps the mark that ends it, and the bracket after that", () => {
     "a tactile kit",
   ]);
   expect(clausesOf("「はい。」と答える")).toEqual(["「はい。」と答える"]);
+  expect(clausesOf("列車を変更（返金）")).toEqual(["列車を変更", "（返金）"]);
   expect(clausesOf("버튼 3개. 바로 쓰세요.")).toEqual([
     "버튼 3개. ",
     "바로 쓰세요.",
