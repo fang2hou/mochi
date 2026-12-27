@@ -1,10 +1,11 @@
 import { FileSpreadsheet, FileText, type LucideIcon, Mic } from "lucide-react";
 import { useMemo } from "react";
 import { formatElapsed } from "../../registry/ui/time-format";
+import { DocumentPlace } from "../../registry/ui/document-view";
 import { useUiLocale } from "../../registry/ui/ui-text";
 import { withFigures } from "./chat-script";
 import { useTexts } from "./language";
-import { Paper, Printed } from "./paper";
+import { Paper } from "./paper";
 import {
   type DocumentId,
   type ItemId,
@@ -93,7 +94,9 @@ export function SourcePaper({ document, words }: SourcePaperProps) {
             <div key={item}>
               <dt>{t.items[item]}</dt>
               <dd>
-                <Printed id={item}>{money.write(t.prices[item])}</Printed>
+                <DocumentPlace id={item}>
+                  {money.write(t.prices[item])}
+                </DocumentPlace>
               </dd>
             </div>
           ))}
@@ -114,7 +117,7 @@ export function SourcePaper({ document, words }: SourcePaperProps) {
           return (
             <p key={id}>
               {before}
-              <Printed id={id}>{said}</Printed>
+              <DocumentPlace id={id}>{said}</DocumentPlace>
               {after}
             </p>
           );
