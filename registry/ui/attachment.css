@@ -81,16 +81,19 @@
   }
 
   .ui-attachment[data-state="failed"] > .ui-attachment__icon {
+    background: var(--color-danger-fill);
     color: var(--color-danger);
   }
 
   /* The same room above, below and before it. */
-  .ui-attachment__picture {
+  .ui-attachment__picture,
+  .ui-attachment > .ui-icon--sign {
     --picture-inset: 6px;
+    --size-sign: calc(var(--attachment-height) - var(--picture-inset) * 2);
 
     flex: none;
-    width: calc(var(--attachment-height) - var(--picture-inset) * 2);
-    height: calc(var(--attachment-height) - var(--picture-inset) * 2);
+    width: var(--size-sign);
+    height: var(--size-sign);
     margin-inline-start: calc(var(--picture-inset) - var(--attachment-inset));
     border-radius: calc(8px * var(--squircle-extent));
     corner-shape: squircle;

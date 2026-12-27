@@ -290,14 +290,19 @@ export function NavigationMenuContent({
   const inside = <PanelContext value>{children}</PanelContext>;
   return isFolded ? (
     <CollapsiblePanel>
-      <div className={classes("ui-navigation-menu__links", className)}>
+      <div
+        className={classes(
+          "ui-navigation-menu__links ui-even-signs",
+          className,
+        )}
+      >
         {inside}
       </div>
     </CollapsiblePanel>
   ) : (
     <Base.Content
       className={classes(
-        "ui-navigation-menu__links ui-navigation-menu__content",
+        "ui-navigation-menu__links ui-navigation-menu__content ui-even-signs",
         className,
       )}
       style={{ "--navigation-columns": columns, ...style } as CSSProperties}
@@ -339,7 +344,14 @@ export function NavigationMenuLink({
   const names = classes(look, "ui-neighbour", className);
   const inside = isInPanel ? (
     <>
-      {icon !== undefined && <Icon icon={icon} size={20} />}
+      {icon !== undefined && (
+        <Icon
+          icon={icon}
+          size={20}
+          sign={description !== undefined}
+          className="ui-sign-room"
+        />
+      )}
       <span className="ui-navigation-menu__text ui-ink-box">
         <span className="ui-navigation-menu__title">{children}</span>
         {description !== undefined && (

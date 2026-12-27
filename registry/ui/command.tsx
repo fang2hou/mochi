@@ -22,7 +22,12 @@ import { Dialog, DialogContent, type DialogProps, DialogTitle } from "./dialog";
 import { Icon } from "./icon";
 import { isComposing } from "./is-composing";
 import { Shortcut } from "./kbd";
-import { optionClass, OptionScroll, plainText } from "./option-list";
+import {
+  optionClass,
+  OptionIcon,
+  OptionScroll,
+  plainText,
+} from "./option-list";
 import { classes } from "./part";
 import { useRemembered } from "./remembered";
 import { Skeleton } from "./skeleton";
@@ -488,7 +493,13 @@ export function CommandItem({
   if (!isHere || (!isFound && !isLeft)) return null;
   const face = (
     <>
-      {icon !== undefined && <Icon icon={icon} className="ui-command__icon" />}
+      {icon !== undefined && (
+        <OptionIcon
+          icon={icon}
+          isBesideLines={description !== undefined}
+          className="ui-command__icon"
+        />
+      )}
       <span className="ui-option__text ui-ink-box">
         <span className="ui-command__name">{children}</span>
         {description !== undefined && (

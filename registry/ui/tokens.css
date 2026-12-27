@@ -65,6 +65,8 @@
     --color-row-hover: light-dark(#f2efe7, #f8e7d111);
     --color-tag: light-dark(#edeae2, #f8e7d11f);
     --color-tag-hover: light-dark(#ddd9cf, #f8e7d130);
+    /* `--color-tag` as a film, which the ground of a row shines through on hover and on gold. */
+    --color-sign-ground: light-dark(#69500d1f, #f8e7d11f);
     --color-control-hover: light-dark(#e0dcd3, #f8e7d124);
     --color-choice-hover: light-dark(#413b3312, #ded8ce12);
     --color-choice-pressed: light-dark(#413b3326, #ded8ce1e);
@@ -143,6 +145,7 @@
     --radius-sheet: 46px;
     --radius-full: 9999px;
 
+    --size-sign: 36px;
     --squircle-extent: 1.85;
     /* How much a radius grows with each pixel of distance, so that two corners, one inside the other, stay parallel. */
     --squircle-offset: 1.75;

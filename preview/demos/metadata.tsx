@@ -136,7 +136,7 @@ function InAList() {
         {documents.map(([title, ...facts]) => (
           <ListItem key={title}>
             <ListRow render={<div />}>
-              <Icon icon={FileText} size={20} />
+              <Icon icon={FileText} sign />
               <ListText
                 title={title}
                 description={<InlineMeta items={facts} />}

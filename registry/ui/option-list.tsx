@@ -70,6 +70,32 @@ interface OptionRowProps extends OptionFaceProps {
   readonly text: string | undefined;
 }
 
+interface OptionIconProps {
+  readonly icon: LucideIcon;
+  readonly color?: IconColor;
+  readonly isBesideLines: boolean;
+  readonly className?: string;
+}
+
+export function OptionIcon({
+  icon,
+  color,
+  isBesideLines,
+  className,
+}: OptionIconProps) {
+  return (
+    <Icon
+      icon={icon}
+      size={isBesideLines ? 20 : 16}
+      color={color}
+      className={classes(
+        isBesideLines && "ui-option__icon--beside-lines",
+        className,
+      )}
+    />
+  );
+}
+
 export function OptionRow({
   icon,
   iconColor,
@@ -83,7 +109,13 @@ export function OptionRow({
   return (
     <>
       {cells !== undefined && check}
-      {icon !== undefined && <Icon icon={icon} color={iconColor} />}
+      {icon !== undefined && (
+        <OptionIcon
+          icon={icon}
+          color={iconColor}
+          isBesideLines={description !== undefined}
+        />
+      )}
       <span className="ui-option__text ui-ink-box">
         <span className="ui-option__line">
           <span className="ui-option__label ui-bold-room" data-text={text}>

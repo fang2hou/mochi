@@ -190,7 +190,7 @@ export function Attachment({
       {thumbnail === undefined ? (
         <Icon
           icon={icons[kind]}
-          size={size === "regular" ? 20 : 16}
+          sign={size === "regular"}
           className="ui-attachment__icon"
         />
       ) : (

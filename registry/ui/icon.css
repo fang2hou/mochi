@@ -6,6 +6,25 @@
     display: block;
   }
 
+  /* Beside two lines or more. As large as an avatar, so signs, pictures and avatars of a list are one column. A part
+     whose sign comes from outside takes `ui-holds-sign` around it. In `ui-even-signs` an icon with `ui-sign-room`
+     gets the ground too as soon as one row has it. A colour of a maker is weighed against the ground of the row and not
+     against this one, so it does not show here. */
+  .ui-icon--sign,
+  .ui-holds-sign > .ui-icon,
+  .ui-even-signs:has(.ui-icon--sign, .ui-holds-sign) .ui-sign-room {
+    --tint-share: 0%;
+
+    box-sizing: border-box;
+    width: var(--size-sign);
+    height: var(--size-sign);
+    padding: calc((var(--size-sign) - 20px) / 2);
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: var(--color-sign-ground);
+    stroke-width: 2.1;
+  }
+
   /* A part with a choice says on what ground the icon of the chosen one stands, `--tint-ground`, and how far the choice
      has come, `--tint-share`. On a light ground the colour keeps its hue and gives up light until it has 3 to 1 there,
      on a deep one it is mixed with white for it, and one that has it stays as it is. The stops of a gradient go

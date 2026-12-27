@@ -36,7 +36,7 @@ export default function ListScene() {
         {rows.map(([title, note], index) => (
           <ListItem key={title}>
             <ListRow data-lit={index === at ? "" : undefined}>
-              <Icon icon={FileText} size={24} />
+              <Icon icon={FileText} sign />
               <ListText title={title} description={note} />
             </ListRow>
           </ListItem>

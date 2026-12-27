@@ -214,7 +214,7 @@ export function TransitTrips({
         <ListItem key={id}>
           <ListRow render={<div />}>
             <span className="ui-transit-trips__kind">
-              <Icon icon={kindIcons[kind]} size={20} />
+              <Icon icon={kindIcons[kind]} sign />
             </span>
             <span className="ui-transit-trips__text ui-ink-box">
               <span className="ui-transit-trips__way">

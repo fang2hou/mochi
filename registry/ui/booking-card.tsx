@@ -111,7 +111,7 @@ export function BookingCard({
     >
       <div className="ui-booking-card__main">
         <div className="ui-booking-card__head">
-          <Icon icon={icon} size={20} />
+          <Icon icon={icon} sign={note !== undefined} size={20} />
           <div className="ui-booking-card__lines ui-ink-box">
             <strong className="ui-booking-card__title">{title}</strong>
             {note !== undefined && (

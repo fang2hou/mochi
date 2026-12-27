@@ -57,6 +57,7 @@
     --color-row-hover: light-dark(#f2efe7, #f8e7d111);
     --color-tag: light-dark(#edeae2, #f8e7d11f);
     --color-tag-hover: light-dark(#ddd9cf, #f8e7d130);
+    --color-sign-ground: light-dark(#69500d1f, #f8e7d11f);
     --color-control-hover: light-dark(#e0dcd3, #f8e7d124);
     --color-choice-hover: light-dark(#413b3312, #ded8ce12);
     --color-choice-pressed: light-dark(#413b3326, #ded8ce1e);
