@@ -173,16 +173,16 @@ test("one name is found in the ways it is written", async () => {
 });
 
 test("a number goes behind the name it was typed with", () => {
-  const level = [{ name: "中央" }, { name: "1条通" }, { name: "塚越" }];
+  const level = [{ name: "神宮前" }, { name: "1条通" }, { name: "神南" }];
   expect(withNumber(level, "3")).toEqual({ number: "3" });
-  expect(withNumber(level, "中央３")).toEqual({
-    place: { name: "中央" },
+  expect(withNumber(level, "神宮前３")).toEqual({
+    place: { name: "神宮前" },
     number: "3",
   });
   expect(withNumber(level, "1")).toBeUndefined();
-  expect(withNumber(level, "中")).toBeUndefined();
-  const path = [{ name: "埼玉県" }, { name: "蕨市" }, { name: "中央" }];
-  expect(withoutPlaces(path, "中央3-5-1")).toBe("3-5-1");
-  expect(withoutPlaces(path, "埼玉県蕨市中央3-5-1")).toBe("3-5-1");
-  expect(withoutPlaces(path, "中央通り3")).toBe("中央通り3");
+  expect(withNumber(level, "神")).toBeUndefined();
+  const path = [{ name: "東京都" }, { name: "渋谷区" }, { name: "神宮前" }];
+  expect(withoutPlaces(path, "神宮前1-2-3")).toBe("1-2-3");
+  expect(withoutPlaces(path, "東京都渋谷区神宮前1-2-3")).toBe("1-2-3");
+  expect(withoutPlaces(path, "神宮前通り3")).toBe("神宮前通り3");
 });

@@ -50,7 +50,7 @@ const texts = {
 };
 
 export interface PostalCodeFieldProps {
-  // As the country writes it: "335-0004".
+  // As the country writes it: "150-0001".
   readonly value?: string;
   readonly defaultValue?: string;
   // Also with a code that is not whole yet.

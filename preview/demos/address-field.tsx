@@ -43,7 +43,7 @@ export const texts = defineTexts({
   ja: {
     basic: "日本の住所",
     basicNote:
-      "335-0004のように郵便番号を入力するか地名から選択し、同じ行の町域のすぐ後ろに番地を続けて入力します。",
+      "150-0001のように郵便番号を入力するか地名から選択し、同じ行の町域のすぐ後ろに番地を続けて入力します。",
     china: "中国本土の住所",
     chinaNote:
       "初期設定では郵便番号欄を表示せず、「hangzhou」や「hz」のようなピンインや頭文字でも地域を検索できます。",
@@ -86,7 +86,7 @@ export const texts = defineTexts({
     town: "町域",
     adviceDoCode:
       "郵便番号は1つの入力欄でハイフンの有無や半角と全角を問わず受け付け、入力完了と同時に住所を引き当てます。",
-    codeHint: "例：335-0004",
+    codeHint: "例：150-0001",
     adviceDontCode:
       "郵便番号を2つの入力欄に分けたり、入力後に住所検索ボタンを別途押させたりしないようにします。",
     code: "郵便番号",
@@ -94,7 +94,7 @@ export const texts = defineTexts({
   },
   zh: {
     basic: "日本地址",
-    basicNote: "输入 335-0004 等邮编或按地名选择，即可在同一行紧接着填写番地。",
+    basicNote: "输入 150-0001 等邮编或按地名选择，即可在同一行紧接着填写番地。",
     china: "中国大陆地址",
     chinaNote:
       "默认不要求填写邮政编码，支持输入“hangzhou”或“hz”等拼音与首字母查找地区。",
@@ -137,7 +137,7 @@ export const texts = defineTexts({
     town: "町域",
     adviceDoCode:
       "用单个输入框接收邮政编码，兼容带或不带连字符以及半角和全角数字，并在输完后立即自动查询。",
-    codeHint: "例如 335-0004",
+    codeHint: "例如 150-0001",
     adviceDontCode:
       "不要将邮政编码拆成两个输入框，也不要让用户在输入后再额外点击查询按钮。",
     code: "邮政编码",
@@ -146,7 +146,7 @@ export const texts = defineTexts({
   en: {
     basic: "Japanese address",
     basicNote:
-      "Type a code such as 335-0004 or choose the places by name; write the number right after the district on the same line.",
+      "Type a code such as 150-0001 or choose the places by name; write the number right after the district on the same line.",
     china: "Mainland China address",
     chinaNote:
       "No postal code is asked for by default; pinyin and initials such as “hangzhou” or “hz” find a place.",
@@ -189,7 +189,7 @@ export const texts = defineTexts({
     town: "District",
     adviceDoCode:
       "Accept the postal code in a single field, with or without a hyphen and in half-width or full-width digits, and look it up right away.",
-    codeHint: "Example: 335-0004",
+    codeHint: "Example: 150-0001",
     adviceDontCode:
       "Do not split the postal code into two boxes or make users press a separate search button.",
     code: "Postal code",
@@ -503,8 +503,8 @@ export default function AddressFieldDemo() {
               gap: "var(--space-4)",
             }}
           >
-            <Input aria-label={t.code} placeholder="335" />
-            <Input aria-label={t.code} placeholder="0004" />
+            <Input aria-label={t.code} placeholder="150" />
+            <Input aria-label={t.code} placeholder="0001" />
             <Button tone="secondary">{t.lookUp}</Button>
           </div>
         </DemoDont>

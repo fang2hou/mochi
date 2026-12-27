@@ -475,7 +475,7 @@ export function useAddress({
   const isFar = (path: AddressPath) =>
     path.length >= country.leastLevels || isAtEnd(path);
 
-  // A number that is typed on behind a name belongs behind it: 中央3 is 中央 and 3.
+  // A number that is typed on behind a name belongs behind it: 神宮前3 is 神宮前 and 3.
   const goesToNumber = (text: string) => {
     const { path, street } = latest.current;
     const places = loaded?.key === key ? loaded.places : undefined;

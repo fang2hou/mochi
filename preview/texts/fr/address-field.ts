@@ -4,7 +4,7 @@ export default {
   texts: {
     basic: "Adresse au Japon",
     basicNote:
-      "Saisissez un code comme 335-0004 ou choisissez les lieux par leur nom ; le numéro s’écrit juste après le quartier, sur la même ligne.",
+      "Saisissez un code comme 150-0001 ou choisissez les lieux par leur nom ; le numéro s’écrit juste après le quartier, sur la même ligne.",
     china: "Adresse en Chine continentale",
     chinaNote:
       "Aucun code postal n’est demandé par défaut ; le pinyin et les initiales comme « hangzhou » ou « hz » permettent de trouver un lieu.",
@@ -48,7 +48,7 @@ export default {
     town: "Quartier",
     adviceDoCode:
       "Acceptez le code postal dans un seul champ, avec ou sans tiret, en chiffres demi-chasse ou pleine chasse, et lancez la recherche aussitôt.",
-    codeHint: "Exemple : 335-0004",
+    codeHint: "Exemple : 150-0001",
     adviceDontCode:
       "Ne coupez pas le code postal en deux champs et n’imposez pas de cliquer en plus sur un bouton de recherche.",
     code: "Code postal",

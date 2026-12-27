@@ -361,7 +361,7 @@ export function linesOf(
   };
 }
 
-// The places are named once: 中央3-5-1 behind 中央 is 3-5-1.
+// The places are named once: 神宮前1-2-3 behind 神宮前 is 1-2-3.
 export function withoutPlaces(path: AddressPath, street: string): string {
   const text = plain(street).trimStart();
   const names = path.map(({ name }) => name);
@@ -376,7 +376,7 @@ export function withoutPlaces(path: AddressPath, street: string): string {
   return street;
 }
 
-// The text of a level that ends in a number: 3 or 中央3. A name may begin with a numeral itself, or go on with one.
+// The text of a level that ends in a number: 3 or 神宮前3. A name may begin with a numeral itself, or go on with one.
 export function withNumber(
   places: readonly AddressPlace[],
   text: string,

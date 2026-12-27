@@ -8,15 +8,15 @@ const typed = (text: string, caret = text.length, before = "") => {
 };
 
 test("the hyphen comes by itself and the caret stays behind its digit", () => {
-  expect(typed("335")).toBe("335|");
-  expect(typed("3350")).toBe("335-0|");
-  expect(typed("〒３３５－０００４")).toBe("335-0004|");
-  expect(typed("3359-0004", 4)).toBe("335-9|000");
-  expect(typed("3350004", 3, "335-0004")).toBe("335|-0004");
-  expect(typed("33-0004", 2, "335-0004")).toBe("33|0-004");
+  expect(typed("150")).toBe("150|");
+  expect(typed("1500")).toBe("150-0|");
+  expect(typed("〒１５０－０００１")).toBe("150-0001|");
+  expect(typed("1509-0001", 4)).toBe("150-9|000");
+  expect(typed("1500001", 3, "150-0001")).toBe("150|-0001");
+  expect(typed("15-0001", 2, "150-0001")).toBe("15|0-001");
 });
 
 test("one digit too many changes nothing", () => {
-  expect(typed("335-00041", 9, "335-0004")).toBe("335-0004|");
-  expect(typed("3359-0004", 4, "335-0004")).toBe("335|-0004");
+  expect(typed("150-00011", 9, "150-0001")).toBe("150-0001|");
+  expect(typed("1509-0001", 4, "150-0001")).toBe("150|-0001");
 });
