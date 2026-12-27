@@ -32,6 +32,19 @@ Light and dark are chosen as before ([take](take.md)); a theme has both sides.
 
 Each sheet has a class of its own name, for `<html>` or any element: `<section class="ui-theme-strawberry">`. The class wins over what holds for the page, and what opens from a part inside (menu, select, popover, tooltip) goes along. Dialogs, drawers and toasts keep the theme of the page. Without a class the sheet imported last holds for the page, so put the class on `<html>` as soon as there are two, `ui-theme-ink` for ink and gold. A remembered choice is put there by a small script in the head, before the first paint.
 
+## Change it while the page is open
+
+Change the class on `<html>`, for the theme as for `dark` and `light`, and end the transitions this starts, in the same step. Otherwise every control fades by itself, some after the others, and the browser works out their styles in each frame:
+
+```ts
+document.documentElement.classList.replace("ui-theme-ink", "ui-theme-matcha");
+for (const animation of document.getAnimations())
+  if (animation instanceof CSSTransition && !animation.currentTime)
+    animation.finish();
+```
+
+For a soft change put both into the callback of one `document.startViewTransition`. Read no color back in between, and add nothing to the page to do so.
+
 ## Make one
 
 Three decisions are enough: the main color, the highlight and the warmth of the paper, from -1 (cool) to 1 (warm). Try them on the tokens page of the site and copy the sheet, or write it here from the `tokens.css` of the project:

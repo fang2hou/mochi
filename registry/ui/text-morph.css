@@ -21,7 +21,7 @@
   }
 
   /* The text itself never leaves the page. While its letters are on their way, those that pass stand in for them. */
-  ::highlight(ui-text-morph) {
+  .ui-text-morph > .ui-content::highlight(ui-text-morph) {
     color: transparent;
   }
 }

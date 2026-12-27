@@ -259,7 +259,7 @@ const partsBase = `@layer base {
     -webkit-touch-callout: default;
   }
 
-  ${ui}::selection,
+  ${ui}:where(:not(:root))::selection,
   ${ui} *::selection {
     background-color: var(--color-selection);
     color: var(--color-on-selection);

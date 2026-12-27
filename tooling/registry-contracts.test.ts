@@ -142,6 +142,20 @@ test("a sheet that decides by itself what can be marked is named", () => {
   expect(sheet("a.css", `.ui-a ${none}`)).toHaveLength(1);
 });
 
+test("a rule that has the whole page worked out anew is named", () => {
+  const sheet = (selector: string) =>
+    contractProblems(
+      new Map([["a.css", `${layerOrder}\n${selector} { color: red; }`]]),
+    );
+  expect(sheet(":where(:not(:root))::selection")).toEqual([]);
+  expect(sheet(".ui-a ::highlight(ui-a)")).toEqual([]);
+  expect(sheet(".ui-a > :nth-child(2)")).toEqual([]);
+  expect(sheet(".ui-a > :nth-child(2) > .ui-b")).toEqual([]);
+  expect(sheet("::selection")).toHaveLength(1);
+  expect(sheet("::highlight(ui-a)")).toHaveLength(1);
+  expect(sheet(".ui-a tr:nth-child(n) > :first-child")).toHaveLength(1);
+});
+
 test("a scene without a part, a sheet without a scene and a scene that loads a demo are named", () => {
   const parts = new Set(["a", "b"]);
   const problems = (files: Readonly<Record<string, string>>) =>
