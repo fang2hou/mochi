@@ -13,7 +13,7 @@ export default {
   openingTexts: {
     line: "Des composants React au toucher moelleux.",
     ground:
-      "Un kit UI aux gestes immédiats et aux transitions soignées, pensé pour la nouvelle génération d’apps d’agents.",
+      "Réponse immédiate, transitions soignées : un kit UI pensé pour l’ère des applications agentiques.",
     start: "Premiers pas",
     folder: "Configurer le dossier des composants",
     folderNote:
