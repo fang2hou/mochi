@@ -1,6 +1,7 @@
 import { Star } from "lucide-react";
 import { Button, IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
+import { Tooltip } from "../../registry/ui/tooltip";
 import { repositoryAddress } from "./agent-prompt";
 import { GitHubMark } from "./github-mark";
 import { useTexts } from "./language";
@@ -32,27 +33,31 @@ export function RepositoryButton() {
 const star = <Icon icon={Star} color="theme" className="pv-gilding__star" />;
 
 export function StarButton() {
-  const { starName, starWink } = useTexts(frameTexts);
+  const { starName, closing } = useTexts(frameTexts);
   return (
-    <IconButton
-      {...link}
-      className="pv-gilding pv-head__star"
-      label={starWink}
-      aria-label={starName}
-      tone="plain"
-    >
-      {star}
-    </IconButton>
+    <Tooltip label={closing}>
+      <IconButton
+        {...link}
+        className="pv-gilding pv-head__star"
+        label={starName}
+        tooltip={false}
+        tone="plain"
+      >
+        <Icon icon={GitHubMark} />
+        {star}
+      </IconButton>
+    </Tooltip>
   );
 }
 
 interface StarLinkProps {
+  // At the end of the page, where the sentence above it says what the tooltip would.
   readonly withStar?: boolean;
 }
 
 export function StarLink({ withStar = false }: StarLinkProps) {
-  const { star: name, starName } = useTexts(frameTexts);
-  return (
+  const { star: name, starName, closing } = useTexts(frameTexts);
+  const button = (
     <Button
       {...link}
       tone="secondary"
@@ -64,4 +69,5 @@ export function StarLink({ withStar = false }: StarLinkProps) {
       {name}
     </Button>
   );
+  return withStar ? button : <Tooltip label={closing}>{button}</Tooltip>;
 }

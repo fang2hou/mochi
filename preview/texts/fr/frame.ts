@@ -196,7 +196,7 @@ export default {
     repository: "Dépôt GitHub",
     star: "Étoile",
     starName: "Étoile pour mochi sur GitHub",
-    starWink: "L’étoile sur le gâteau de riz",
+    closing: "Faire découvrir mochi à plus de monde",
   },
   groupNames: {
     actions: "Actions",
