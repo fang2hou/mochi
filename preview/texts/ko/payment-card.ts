@@ -10,7 +10,7 @@ export default {
       "호스티드 필드는 카드 번호를 외부에 노출하지 않습니다. 필드가 알려 주는 브랜드와 포커스 위치만 network와 focus로 넘기세요.",
     networks: "카드 브랜드",
     networksNote:
-      "앞자리 번호로 브랜드를 판별해 카드 색상, 숫자 간격, 보안 코드 자릿수를 맞춥니다.",
+      "앞자리 번호로 브랜드를 판별해 카드 색상, 숫자 간격, 보안 코드 자릿수를 맞춥니다. 로고의 권리는 각 소유자에게 있으며 브랜드를 나타내는 용도로만 쓰입니다.",
     code: "보안 코드",
     codeNote:
       'focus="code"가 되면 카드가 뒤집힙니다. Amex는 보안 코드가 앞면에 표시됩니다.',
@@ -22,7 +22,8 @@ export default {
     list: "목록에 넣기",
     listNote: 'size="mini"는 목록 한 줄에 들어가는 작은 크기입니다.',
     custom: "색상과 로고 지정",
-    customNote: "공식 브랜드 로고는 각 카드사에서 받아 marks로 전달합니다.",
+    customNote:
+      "payment-marks의 로고 대신 자체 이미지를 marks로 넘길 수 있습니다.",
     errors: "오류 표시",
     numberError: "카드 번호를 확인해 주세요",
     expiryError: "유효기간이 지난 카드입니다",

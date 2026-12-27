@@ -1,6 +1,6 @@
 # payment-card
 
-Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. Network logos aren’t bundled: get them from the brand owners and pass them with `marks`.
+Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. The name of the network stands in plain letters; for its mark pass `networkMarks` of `payment-marks`, or your own, with `marks`.
 
 Not for: collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).
 
@@ -38,10 +38,12 @@ Files: `payment-card.tsx`, `payment-card.css`. Comes with: `card-face`, `part`, 
 import { PaymentCard } from "./payment-card";
 
 <PaymentCard
-  number="••••••••••••••••"
-  network="mastercard"
+  network="visa"
+  last4="4242"
   name="Emma Clark"
-  focus="expiry"
-  style={{ width: 340 }}
+  expiry="0829"
+  color="var(--color-accent-fill)"
+  marks={{ visa: mark }}
+  style={{ width: 300 }}
 />;
 ```

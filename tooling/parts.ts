@@ -639,7 +639,7 @@ const id = toast.add({
     use: "Dispatches errors caught by `error-boundary`.",
   },
   "payment-card": {
-    use: 'Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. Network logos aren’t bundled: get them from the brand owners and pass them with `marks`.',
+    use: 'Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. The name of the network stands in plain letters; for its mark pass `networkMarks` of `payment-marks`, or your own, with `marks`.',
     not: "collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).",
   },
   "payment-card-fields": {
@@ -647,7 +647,7 @@ const id = toast.add({
     not: "a production checkout: card data belongs in the hosted fields of your payment provider.",
   },
   "payment-method": {
-    use: "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. Provider logos aren’t bundled: pass them with `mark`.",
+    use: "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. A row has a plain icon; for the mark of a service pass one of `payment-marks`, or your own, with `mark`.",
     not: "plain options (`radio-group`), or processing a payment.",
   },
   "payment-code": {
@@ -655,6 +655,10 @@ const id = toast.add({
   },
   "payment-number": {
     use: "Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.",
+  },
+  "payment-marks": {
+    use: "The marks of Visa, Mastercard, JCB, UnionPay, American Express, Apple Pay, Google Pay, Alipay, WeChat Pay, and PayPay as their owners draw them, for `marks` of `payment-card` (`networkMarks`) and `mark` of `payment-method`. They belong to their owners, are not under the MIT License, only name a way to pay, and mean no connection or endorsement; follow the rules of each brand.",
+    not: "decoration, a way to pay you don’t offer, or a changed mark: keep shape, colors, and proportions.",
   },
   "payment-order": {
     use: "Sorts payment methods by what is common in the region of a locale.",

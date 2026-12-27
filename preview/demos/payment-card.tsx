@@ -7,6 +7,7 @@ import {
   emptyCard,
   PaymentCardForm,
 } from "../../registry/ui/payment-card-fields";
+import { networkMarks } from "../../registry/ui/payment-marks";
 import {
   Advice,
   DemoDo,
@@ -35,7 +36,7 @@ export const texts = defineTexts({
       "ホスト型フィールドからはカード番号を取得できないため、判別されたブランドとフォーカス中の項目をnetworkとfocusに渡します。",
     networks: "カードブランド",
     networksNote:
-      "カード番号からブランドを判別し、色合い、桁の区切り、セキュリティコードの桁数を切り替えます。",
+      "カード番号からブランドを判別し、色合い、桁の区切り、セキュリティコードの桁数を切り替えます。各マークはそれぞれの権利者に帰属し、ブランドを示すためにのみ使われます。",
     code: "セキュリティコード",
     codeNote:
       'focus="code"でカードが裏返ります。Amexのみコードが表面にあります。',
@@ -47,7 +48,8 @@ export const texts = defineTexts({
     list: "リスト表示",
     listNote: 'リストの行に収めるにはsize="mini"を使います。',
     custom: "色とマークの変更",
-    customNote: "公式のブランドロゴは各社から取得し、marksで渡します。",
+    customNote:
+      "payment-marksのマークの代わりに、独自のアイコンや画像をmarksに渡せます。",
     errors: "エラー表示",
     numberError: "カード番号を確認してください",
     expiryError: "このカードは有効期限が切れています",
@@ -71,7 +73,7 @@ export const texts = defineTexts({
       "托管输入框不会暴露卡号，将它返回的卡组织和当前聚焦字段传给 network 和 focus 即可。",
     networks: "卡组织",
     networksNote:
-      "组件根据卡号识别卡组织，自动切换卡面色调、号段分隔与安全码位数。",
+      "组件根据卡号识别卡组织，自动切换卡面色调、号段分隔与安全码位数。各标识归对应品牌方所有，仅用于标明卡组织。",
     code: "安全码",
     codeNote: '传入 focus="code" 时卡面翻转至背面；运通卡的安全码印在正面。',
     saved: "已保存的卡",
@@ -82,7 +84,7 @@ export const texts = defineTexts({
     list: "列表项",
     listNote: 'size="mini" 适合嵌入列表行内。',
     custom: "自定义颜色与标识",
-    customNote: "如需使用官方卡组织标识，请向对应品牌方获取后通过 marks 传入。",
+    customNote: "marks 除传入 payment-marks 中的标识外，也可使用自定义图案。",
     errors: "校验错误",
     numberError: "请核对卡号",
     expiryError: "该卡已过期",
@@ -106,7 +108,7 @@ export const texts = defineTexts({
       "Hosted fields keep the card number private. Pass the detected network and active field via network and focus.",
     networks: "Networks",
     networksNote:
-      "The network is detected from the number and sets the card’s tone, digit grouping, and code length.",
+      "The network is detected from the number and sets the card’s tone, digit grouping, and code length. The marks belong to their owners and only identify the network.",
     code: "Security code",
     codeNote:
       'focus="code" flips the card over, except on Amex where the code stays on the front.',
@@ -119,7 +121,7 @@ export const texts = defineTexts({
     listNote: 'size="mini" fits inside a list row.',
     custom: "Custom color and mark",
     customNote:
-      "Official network logos aren’t bundled. Get them from the brand owners and pass them via marks.",
+      "marks accepts custom artwork in place of the marks from payment-marks.",
     errors: "Errors",
     numberError: "Check the card number",
     expiryError: "This card has expired",
@@ -143,7 +145,11 @@ function CardForm() {
   const pay = () => new Promise<void>((done) => setTimeout(done, 1200));
   return (
     <div style={{ display: "grid", gap: "var(--space-8)", width: 720 }}>
-      <PaymentCardForm value={card} onValueChange={setCard} />
+      <PaymentCardForm
+        card={{ marks: networkMarks }}
+        value={card}
+        onValueChange={setCard}
+      />
       <FeedbackButton
         tone="primary"
         feedback={state}
@@ -165,6 +171,7 @@ function HostedFields() {
       name={t.holder}
       focus="expiry"
       style={{ width: 340 }}
+      marks={networkMarks}
     />
   );
 }
@@ -172,38 +179,50 @@ function HostedFields() {
 function Networks() {
   const t = useTexts(texts);
   return (
-    <Variants by="number" wide>
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        gap: "var(--space-12)",
+      }}
+    >
       <PaymentCard
         number="4242424242424242"
         name={t.holder}
         expiry="0829"
         style={{ width: 272 }}
+        marks={networkMarks}
       />
       <PaymentCard
         number="5555555555554444"
         name={t.holder}
         expiry="0829"
         style={{ width: 272 }}
+        marks={networkMarks}
       />
       <PaymentCard
         number="3566002020360505"
         name={t.holder}
         expiry="0829"
         style={{ width: 272 }}
+        marks={networkMarks}
       />
       <PaymentCard
         number="6205500000000000004"
         name={t.holder}
         expiry="0829"
         style={{ width: 272 }}
+        marks={networkMarks}
       />
       <PaymentCard
         number="378282246310005"
         name={t.holder}
         expiry="0829"
         style={{ width: 272 }}
+        marks={networkMarks}
       />
-    </Variants>
+    </div>
   );
 }
 
@@ -219,6 +238,7 @@ function SecurityCode() {
         code="123"
         focus="code"
         style={{ width: 272 }}
+        marks={networkMarks}
       />
       <PaymentCard
         network="amex"
@@ -228,6 +248,7 @@ function SecurityCode() {
         code="1234"
         focus="code"
         style={{ width: 272 }}
+        marks={networkMarks}
       />
     </Variants>
   );
@@ -242,6 +263,7 @@ function Saved() {
       name={t.holder}
       expiry="0829"
       style={{ width: 300 }}
+      marks={networkMarks}
     />
   );
 }
@@ -256,6 +278,7 @@ function Selected() {
       expiry="0829"
       selected
       style={{ width: 300 }}
+      marks={networkMarks}
     />
   );
 }
@@ -270,6 +293,7 @@ function ExpiredCard() {
       expiry="0326"
       expired
       style={{ width: 300 }}
+      marks={networkMarks}
     />
   );
 }
@@ -285,8 +309,14 @@ function Sizes() {
         name={t.holder}
         expiry="0829"
         style={{ width: 300 }}
+        marks={networkMarks}
       />
-      <PaymentCard size="mini" network="visa" last4="4242" />
+      <PaymentCard
+        size="mini"
+        network="visa"
+        last4="4242"
+        marks={networkMarks}
+      />
     </Variants>
   );
 }
@@ -297,13 +327,25 @@ function InList() {
     <List style={{ width: 380 }}>
       <ListItem>
         <ListRow render={<div />}>
-          <PaymentCard size="mini" network="visa" last4="4242" selected />
+          <PaymentCard
+            size="mini"
+            network="visa"
+            last4="4242"
+            selected
+            marks={networkMarks}
+          />
           <ListText title={t.work} description={t.expires} />
         </ListRow>
       </ListItem>
       <ListItem>
         <ListRow render={<div />}>
-          <PaymentCard size="mini" network="mastercard" last4="4444" expired />
+          <PaymentCard
+            size="mini"
+            network="mastercard"
+            last4="4444"
+            expired
+            marks={networkMarks}
+          />
           <ListText title={t.private} description={t.ended} />
           <Badge tone="danger">{t.expiredBadge}</Badge>
         </ListRow>
@@ -343,6 +385,7 @@ function WithErrors() {
   });
   return (
     <PaymentCardForm
+      card={{ marks: networkMarks }}
       value={card}
       onValueChange={setCard}
       errors={{ number: t.numberError, expiry: t.expiryError }}
@@ -374,6 +417,7 @@ export default function PaymentCardDemo() {
             name={t.holder}
             expiry="0829"
             tilt={false}
+            marks={networkMarks}
           />
         </DemoDo>
         <DemoDont note={t.adviceDont}>
@@ -382,6 +426,7 @@ export default function PaymentCardDemo() {
             name={t.holder}
             expiry="0829"
             tilt={false}
+            marks={networkMarks}
           />
         </DemoDont>
       </Advice>

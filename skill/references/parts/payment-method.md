@@ -1,6 +1,6 @@
 # payment-method
 
-One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. Provider logos aren’t bundled: pass them with `mark`.
+One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. A row has a plain icon; for the mark of a service pass one of `payment-marks`, or your own, with `mark`.
 
 Not for: plain options (`radio-group`), or processing a payment.
 
@@ -14,7 +14,7 @@ Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `i
 
 - `PaymentMethod`: `value: string`, `kind?: PaymentMethodKind`, `name?: ReactNode`, `note?: ReactNode`, `mark?: ReactNode`, `trailing?: ReactNode`, `disabled?: boolean`, `children?: ReactNode`; plus the props of `<div>`
   - `kind`: Gives it its name, its icon and its place in the list. Without it `name` and `mark` say what it is.
-  - `mark`: The mark as its owner hands it out to shops, or a `PaymentCard` in `mini`. None of theirs comes with the library.
+  - `mark`: A mark of `payment-marks`, one of your own, or a `PaymentCard` in `mini`. Without it stands a plain icon.
   - `trailing`: At the end of the row, such as a badge.
   - `children`: What it needs. It opens in the row once the row is chosen.
 - `PaymentMethodList`: `value: string | undefined`, `onValueChange: (value: string) => void`, `shown?: number`, `byLocale?: boolean`, `locale?: string`, `label?: string`, `moreLabel?: string`, `disabled?: boolean`, `children: ReactNode`; plus the props of `<div>`
@@ -29,14 +29,10 @@ Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `i
 ## Sample
 
 ```tsx
-import { PaymentCard } from "./payment-card";
+import { ApplePayMark } from "./payment-marks";
 import { PaymentMethod } from "./payment-method";
 
-<PaymentMethod
-  value="saved"
-  kind="saved"
-  mark={<PaymentCard size="mini" network="visa" last4="4242" />}
-  name="Visa ending 4242"
-  note="Expires 08/29"
-/>;
+<PaymentMethod value="apple-pay" kind="apple-pay" mark={<ApplePayMark />}>
+  Confirm the payment on your device.
+</PaymentMethod>;
 ```

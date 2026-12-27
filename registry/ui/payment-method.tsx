@@ -144,7 +144,7 @@ export interface PaymentMethodProps extends Omit<
   readonly kind?: PaymentMethodKind;
   readonly name?: ReactNode;
   readonly note?: ReactNode;
-  // The mark as its owner hands it out to shops, or a `PaymentCard` in `mini`. None of theirs comes with the library.
+  // A mark of `payment-marks`, one of your own, or a `PaymentCard` in `mini`. Without it stands a plain icon.
   readonly mark?: ReactNode;
   // At the end of the row, such as a badge.
   readonly trailing?: ReactNode;

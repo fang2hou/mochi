@@ -17,8 +17,8 @@ export type { PaymentNetwork } from "./payment-number";
 
 export type PaymentCardPart = "number" | "name" | "expiry" | "code";
 
-// The artwork of the networks, which each of them gives to the shops that take its cards. Without it the card says the
-// name in its own letters.
+// The marks of the networks: `networkMarks` of `payment-marks`, or your own. Without one the card says the name in its
+// own letters.
 export type NetworkMarks = Readonly<Partial<Record<PaymentNetwork, ReactNode>>>;
 
 export interface PaymentCardProps

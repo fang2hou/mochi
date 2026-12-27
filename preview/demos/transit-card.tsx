@@ -156,7 +156,12 @@ function Trip() {
   const arrived = touches % 2 === 1;
   return (
     <div
-      style={{ display: "grid", justifyItems: "center", gap: "var(--space-8)" }}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "var(--space-8)",
+      }}
     >
       <Button tone="secondary" onClick={() => setTouches(touches + 1)}>
         {arrived ? t.enter : t.exit}
@@ -191,7 +196,12 @@ function Gate() {
   };
   return (
     <div
-      style={{ display: "grid", justifyItems: "center", gap: "var(--space-8)" }}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "var(--space-8)",
+      }}
     >
       <Button
         tone="primary"

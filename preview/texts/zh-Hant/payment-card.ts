@@ -10,7 +10,7 @@ export default {
       "託管欄位不會公開完整卡號，請將金流商回傳的發卡組織與目前聚焦欄位傳入 network 與 focus。",
     networks: "發卡組織",
     networksNote:
-      "元件會依卡號自動判斷發卡組織，並對應調整卡面色調、卡號分組與安全碼長度。",
+      "元件會依卡號自動判斷發卡組織，並對應調整卡面色調、卡號分組與安全碼長度。標誌歸各權利人所有，僅用於標示發卡組織。",
     code: "安全碼",
     codeNote:
       '傳入 focus="code" 時卡片會翻至背面；美國運通卡的安全碼則位於正面。',
@@ -22,7 +22,7 @@ export default {
     list: "用於清單",
     listNote: 'size="mini" 適合放入清單列中。',
     custom: "自訂顏色與標誌",
-    customNote: "請向各發卡組織取得官方標誌，再透過 marks 傳入。",
+    customNote: "marks 可傳入自訂圖樣，取代 payment-marks 的標誌。",
     errors: "錯誤狀態",
     numberError: "請確認卡號是否正確",
     expiryError: "此卡片已過期",

@@ -1,4 +1,12 @@
+import type { ReactNode } from "react";
 import { PaymentCard } from "../../registry/ui/payment-card";
+import {
+  AlipayMark,
+  ApplePayMark,
+  networkMarks,
+  PayPayMark,
+  WeChatPayMark,
+} from "../../registry/ui/payment-marks";
 import {
   PaymentMethod,
   type PaymentMethodKind,
@@ -18,6 +26,13 @@ export const texts = defineTexts({
   },
 });
 
+const wallets: Readonly<Record<string, ReactNode>> = {
+  "apple-pay": <ApplePayMark />,
+  paypay: <PayPayMark />,
+  alipay: <AlipayMark />,
+  "wechat-pay": <WeChatPayMark />,
+};
+
 const nothing = () => undefined;
 
 export default function PaymentMethodScene() {
@@ -32,10 +47,21 @@ export default function PaymentMethodScene() {
       >
         <PaymentMethod
           value="saved"
-          mark={<PaymentCard size="mini" network="visa" last4="4242" />}
+          mark={
+            <PaymentCard
+              size="mini"
+              network="visa"
+              last4="4242"
+              marks={networkMarks}
+            />
+          }
           name={t.saved}
         />
-        <PaymentMethod value="wallet" kind={t.wallet as PaymentMethodKind} />
+        <PaymentMethod
+          value="wallet"
+          kind={t.wallet as PaymentMethodKind}
+          mark={wallets[t.wallet]}
+        />
         <PaymentMethod value="cash" kind="cash" name={t.cash} />
       </PaymentMethodList>
     </Scene>

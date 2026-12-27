@@ -1,4 +1,5 @@
 import { PaymentCard } from "../../registry/ui/payment-card";
+import { networkMarks } from "../../registry/ui/payment-marks";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./payment-card.css";
@@ -20,6 +21,7 @@ export default function PaymentCardScene() {
         name={t.holder}
         expiry="0829"
         code={"123".slice(0, Math.max(0, beat - 1))}
+        marks={networkMarks}
         tilt={false}
         {...(beat > 0 && { focus: "code" })}
       />

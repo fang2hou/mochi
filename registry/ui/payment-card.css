@@ -78,6 +78,11 @@
     height: 8.4cqw;
   }
 
+  /* On its plate a mark is as large as it is without one. */
+  .ui-payment-card__mark .ui-payment-mark {
+    height: 11.6cqw;
+  }
+
   .ui-payment-card__word {
     display: block;
     font-size: 5.8cqw;
@@ -294,7 +299,7 @@
 
   .ui-payment-card[data-focus="code"] .ui-payment-card__frame {
     --x: 72.6cqw;
-    --y: 18.4cqw;
+    --y: 19.6cqw;
     --w: 23.4cqw;
     --h: 9cqw;
   }
@@ -315,7 +320,7 @@
 
   .ui-payment-card[data-code-in-front] .ui-payment-card__code {
     position: absolute;
-    top: 19.9cqw;
+    top: 21.1cqw;
     right: 7.2cqw;
     width: calc(var(--step) * 4);
     height: 6cqw;
@@ -357,7 +362,7 @@
 
   .ui-payment-card__ending {
     right: 5px;
-    bottom: 3px;
+    bottom: 2px;
     font-size: var(--text-2xs);
     line-height: 14px;
     font-weight: 700;
@@ -383,5 +388,16 @@
   .ui-payment-card[data-size="mini"] .ui-payment-card__mark :is(svg, img) {
     max-width: 26px;
     height: 10px;
+  }
+
+  .ui-payment-card[data-size="mini"]
+    .ui-payment-card__mark:has(.ui-payment-mark) {
+    top: 3px;
+    left: 4px;
+    height: 13px;
+  }
+
+  .ui-payment-card[data-size="mini"] .ui-payment-card__mark .ui-payment-mark {
+    height: 13px;
   }
 }
