@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-scan-code {
+    display: block;
+    max-width: 100%;
+    margin-inline: auto;
+    fill: oklch(from var(--color-ink) min(l, 0.28) c h);
+    forced-color-adjust: none;
+  }
+
+  .ui-scan-code[data-format="bar"] {
+    width: calc(
+      round(down, 100cqw / var(--code-modules), 0.5px) * var(--code-modules)
+    );
+    min-width: min(100%, calc(var(--code-modules) * 1px));
+    height: 84px;
+    shape-rendering: crispEdges;
+  }
+
+  .ui-scan-code[data-format="qr"] {
+    width: 196px;
+    aspect-ratio: 1;
+  }
+}

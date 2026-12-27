@@ -44,6 +44,18 @@ import { Switch } from "../registry/ui/switch";
 import { Textarea } from "../registry/ui/textarea";
 import { TimeRangePicker } from "../registry/ui/time-range-picker";
 import type { Cases, Turn } from "./case";
+import { AmountChoice } from "../registry/ui/amount-choice";
+import { CountedAmount } from "../registry/ui/counted-amount";
+import { DigitsInput } from "../registry/ui/digits-input";
+import { GiftCard } from "../registry/ui/gift-card";
+import { CardPattern } from "../registry/ui/card-pattern";
+import { MemberCard } from "../registry/ui/member-card";
+import { MemberLink } from "../registry/ui/member-link";
+import { OrderCode } from "../registry/ui/order-code";
+import { OrderSaving, OrderSavings } from "../registry/ui/order-savings";
+import { RedeemCode } from "../registry/ui/redeem-code";
+import { ScanCode } from "../registry/ui/scan-code";
+import { CardWallet, TillCard } from "../registry/ui/till-card";
 import { PaymentCard } from "../registry/ui/payment-card";
 import { emptyCard, PaymentCardForm } from "../registry/ui/payment-card-fields";
 import { PaymentCode } from "../registry/ui/payment-code";
@@ -557,5 +569,200 @@ export const inputs = {
       </div>
     ),
     act: "none",
+  },
+  "amount-choice": {
+    mochi: ({ turn }) => (
+      <AmountChoice
+        label="Amount"
+        sums={[10, 20]}
+        value={isOdd(turn) ? 10 : 20}
+        onValueChange={nothing}
+        currency="USD"
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseRadioGroup value={isOdd(turn) ? 10 : 20}>
+        <BaseRadio.Root value={10}>$10</BaseRadio.Root>
+        <BaseRadio.Root value={20}>$20</BaseRadio.Root>
+      </BaseRadioGroup>
+    ),
+  },
+  "counted-amount": {
+    mochi: ({ turn }) => <CountedAmount value={100 + (turn % 2)} />,
+    bare: ({ turn }) => <span>{100 + (turn % 2)}</span>,
+    act: "none",
+  },
+  "digits-input": {
+    mochi: ({ turn }) => (
+      <DigitsInput
+        value={isOdd(turn) ? "1234" : "123"}
+        format={(digits) => digits}
+        read={(text) => text}
+        onDigits={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseInput value={isOdd(turn) ? "1234" : "123"} onValueChange={nothing} />
+    ),
+    act: "type",
+  },
+  "gift-card": {
+    mochi: ({ turn }) => (
+      <GiftCard
+        look="ribbon"
+        number="0000482610573926"
+        amount={50}
+        balance={isOdd(turn) ? 30 : 50}
+        currency="USD"
+      />
+    ),
+    bare: ({ turn }) => (
+      <button type="button">Gift card ${isOdd(turn) ? 30 : 50}</button>
+    ),
+  },
+  "card-pattern": {
+    act: "none",
+    mochi: ({ turn }) => <CardPattern kind={isOdd(turn) ? "beans" : "waves"} />,
+    bare: ({ turn }) => (
+      <svg viewBox="0 0 100 63">
+        <path d={isOdd(turn) ? "M0 0h9v9z" : "M0 0h8v8z"} />
+      </svg>
+    ),
+  },
+  "member-card": {
+    mochi: ({ turn }) => (
+      <MemberCard
+        name="Points"
+        number="000012345678901"
+        points={isOdd(turn) ? 740 : 750}
+      />
+    ),
+    bare: ({ turn }) => (
+      <button type="button">Points {isOdd(turn) ? 740 : 750}</button>
+    ),
+  },
+  "member-link": {
+    mochi: ({ turn }) => (
+      <MemberLink
+        name="Points"
+        value={isOdd(turn) ? "0000123" : "0000"}
+        rule={{ digits: 15 }}
+        state="idle"
+        onValueChange={nothing}
+        onCheck={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseField.Root>
+        <BaseField.Label>Number</BaseField.Label>
+        <BaseInput
+          value={isOdd(turn) ? "0000 123" : "0000"}
+          onValueChange={nothing}
+        />
+      </BaseField.Root>
+    ),
+    act: "type",
+  },
+  "order-code": {
+    mochi: ({ turn }) => (
+      <OrderCode
+        name="Promo code"
+        value="WINTER24"
+        state={isOdd(turn) ? "done" : "idle"}
+        off={8}
+        left={56}
+        onValueChange={nothing}
+        onRedeem={nothing}
+        onRemove={nothing}
+      />
+    ),
+    bare: ({ turn }) =>
+      isOdd(turn) ? (
+        <p>
+          WINTER24 -$8 <button type="button">Remove</button>
+        </p>
+      ) : (
+        <BaseField.Root>
+          <BaseField.Label>Promo code</BaseField.Label>
+          <BaseInput value="WINTER24" onValueChange={nothing} />
+          <button type="button">Apply</button>
+        </BaseField.Root>
+      ),
+    act: "none",
+  },
+  "order-savings": {
+    mochi: ({ turn }) => (
+      <OrderSavings total={64} left={isOdd(turn) ? 34 : 64} currency="USD">
+        <OrderSaving
+          mark="G"
+          name="Gift card"
+          off={isOdd(turn) ? 30 : 0}
+          left={34}
+          used={isOdd(turn)}
+          onUsedChange={nothing}
+        />
+      </OrderSavings>
+    ),
+    bare: ({ turn }) => (
+      <section>
+        <p>Total $64</p>
+        <label>
+          Gift card <BaseSwitch.Root checked={isOdd(turn)} />
+        </label>
+        <p>Left ${isOdd(turn) ? 34 : 64}</p>
+      </section>
+    ),
+  },
+  "redeem-code": {
+    mochi: ({ turn }) => (
+      <RedeemCode
+        value={isOdd(turn) ? "ABCD" : "ABC"}
+        state="idle"
+        onValueChange={nothing}
+        onRedeem={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseField.Root>
+        <BaseField.Label>Code</BaseField.Label>
+        <BaseInput
+          value={isOdd(turn) ? "ABCD" : "ABC"}
+          onValueChange={nothing}
+        />
+        <button type="button">Apply</button>
+      </BaseField.Root>
+    ),
+    act: "type",
+  },
+  "scan-code": {
+    mochi: ({ turn }) => <ScanCode value={`00001234${turn % 2}`} />,
+    bare: ({ turn }) => (
+      <svg viewBox="0 0 90 1">
+        <path d={`M0 0h${1 + (turn % 2)}v1H0z`} />
+      </svg>
+    ),
+    act: "none",
+  },
+  "till-card": {
+    mochi: ({ turn }) => (
+      <CardWallet
+        value={isOdd(turn) ? "one" : undefined}
+        onValueChange={nothing}
+      >
+        <TillCard value="one" number="000012345678901">
+          One
+        </TillCard>
+        <TillCard value="two" number="000098765432109">
+          Two
+        </TillCard>
+      </CardWallet>
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <button type="button">One</button>
+        {isOdd(turn) && <span>0000 1234 5678 901</span>}
+        <button type="button">Two</button>
+      </div>
+    ),
   },
 } satisfies Cases;

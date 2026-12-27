@@ -37,6 +37,8 @@ export function offCentre(sample: string): string[] {
     // A last line without words, such as a bar, says nothing about letters.
     if (last && !lines.lastElementChild?.contains(last.parent)) return [];
     if (!mark?.height || !first || !last || !top || !bottom) return [];
+    // Lines wholly below what comes before them have no mark beside them.
+    if (top >= mark.bottom) return [];
     const over = measured(first.parent);
     const inkTop =
       top + over.fontBoundingBoxAscent - over.actualBoundingBoxAscent;

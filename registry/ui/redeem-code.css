@@ -1,0 +1,97 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-redeem-code {
+    width: 100%;
+    min-width: 0;
+    container: ui-redeem-code / inline-size;
+  }
+
+  .ui-redeem-code__row {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .ui-redeem-code__field:not(:placeholder-shown) {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .ui-redeem-code__apply.ui-button {
+    flex: none;
+    height: 40px;
+  }
+
+  /* The field keeps the room of a whole code. */
+  @container ui-redeem-code (width < 280px) {
+    .ui-redeem-code__row {
+      flex-direction: column;
+    }
+  }
+
+  .ui-redeem-code__done {
+    --holder-height: 40px;
+    --holder-radius: var(--surface-radius-control);
+    --holder-inset: 6px;
+    --line-color: transparent;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 40px;
+    padding-inline: var(--space-6) var(--holder-inset);
+    border-radius: var(--holder-radius);
+    corner-shape: squircle;
+    background: var(--color-success-tint);
+    color: var(--color-success);
+    font-size: var(--text-md);
+    line-height: 22px;
+    white-space: nowrap;
+  }
+
+  .ui-redeem-code__words {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: var(--space-4);
+    min-width: 0;
+    padding-block: 9px;
+  }
+
+  .ui-redeem-code__code {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    text-overflow: ellipsis;
+  }
+
+  .ui-redeem-code__gain {
+    font-weight: 700;
+  }
+
+  .ui-redeem-code__remove {
+    flex: none;
+  }
+
+  .ui-redeem-code__done > .ui-redeem-code__remove.ui-icon-button {
+    border-radius: var(--inner-radius);
+    color: inherit;
+  }
+
+  .ui-redeem-code__wait {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+  }
+
+  .ui-redeem-code__time {
+    white-space: nowrap;
+  }
+}

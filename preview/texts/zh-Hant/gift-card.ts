@@ -1,0 +1,32 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    received: "收到的禮物卡",
+    receivedNote: "點一下禮物卡會展開條碼，也能和會員卡一起收進 CardWallet。",
+    partly: "部分扣款",
+    give: "贈送禮物卡",
+    looks: "卡面款式",
+    looksNote: "color 會同時改變卡面底色與插圖配色。",
+    withPin: "附帶 PIN 碼",
+    withPinNote: "codeNote 可在卡號下方加一行補充資訊。",
+    advice: "標示剩餘餘額",
+    adviceDo: "結帳前就能在卡面上看清餘額與有效期限。",
+    adviceDont: "只寫原始面額，看不出裡面還剩多少錢。",
+    shop: "新南書局",
+    giver: "品妤",
+    message: "生日快樂，挑本喜歡的書慢慢讀。",
+    until: "效期至 2027 年 12 月 31 日",
+    pay: "付款 $380",
+    startOver: "重新開始",
+    giveTitle: "寄送禮物卡",
+    amountLabel: "面額",
+    messageLabel: "留言",
+    toCheckout: "前往結帳",
+    pin: "PIN 碼 4826",
+    currency: "TWD",
+    amount: 1000,
+    purchase: 380,
+    sums: [300, 500, 1000, 2000],
+  },
+} satisfies FurtherTexts<typeof import("../../demos/gift-card")>;
