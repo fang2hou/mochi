@@ -69,7 +69,7 @@ const texts = defineTexts<ExchangeTexts>({
   zh: {
     loading: "加载中",
     loadingNote:
-      "加载较慢时才显示传入的 skeleton 骨架屏，数据很快返回时不会闪一下。",
+      "加载较慢时才显示传入的 skeleton 骨架屏，数据快速返回时不会闪烁。",
     reload: "重新加载",
     swap: "内容过渡",
     swapNote: "切换时淡入淡出并平滑调整高度，快速连点也不会生硬跳变。",

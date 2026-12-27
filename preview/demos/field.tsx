@@ -76,7 +76,7 @@ const texts = defineTexts({
     optionalField: "选填项",
     disabled: "禁用",
     oneLine: "说明与错误共用一行",
-    oneLineNote: "错误提示直接替换说明文字，不会把下面的内容顶下去。",
+    oneLineNote: "错误提示直接替换说明文字，不会挤动下方内容。",
     space: "空间名称",
     sales: "销售部",
     taken: "已存在同名空间",

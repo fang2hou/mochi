@@ -75,7 +75,7 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "给当前项加上 current 属性，选中背景就会自动滑过去。",
+    basicNote: "给当前项加上 current 属性，选中背景会自动滑动到位。",
     grouped: "分组",
     counted: "带数量",
     framed: "头部与底部固定区",

@@ -89,7 +89,7 @@ const texts = defineTexts({
     columns: "多列与表头",
     rowActions: "行内操作",
     columnsNote: "表头与行共用同一套列定义。",
-    rowActionsNote: "右侧为操作按钮留出固定空间，不会盖住文字。",
+    rowActionsNote: "右侧为操作按钮留出固定空间，不会遮挡文字。",
     actions: "带操作的列表",
     actionsNote: "操作按钮不遮挡文字，删除时整行平滑收起。",
     choosing: "选择",

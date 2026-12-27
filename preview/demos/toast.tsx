@@ -70,8 +70,8 @@ const texts = defineTexts({
     summarise: "生成摘要",
     stack: "单独使用 ToastStack",
     stackNote:
-      "ToastStack 可以不套 Provider 单独渲染；如果外层有 Provider，会自动合并到同一个队列。",
-    imperativeNote: "鼠标移上去会暂停倒计时，向右或向下滑动可关掉。",
+      "ToastStack 可以不包裹 Provider 单独渲染；如果外层有 Provider，会自动合并到同一队列。",
+    imperativeNote: "鼠标悬停时暂停倒计时，向右或向下滑动可关闭。",
     declarative: "声明式用法",
     declarativeNote: "组件渲染期间会一直显示，适合需要持续提醒的错误。",
     copied: "已复制链接",

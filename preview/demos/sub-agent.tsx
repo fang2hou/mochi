@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "サブエージェント", zh: "子智能体", en: "Subagent" },
+  title: { ja: "サブエージェント", zh: "子 Agent", en: "Subagent" },
   group: "agents",
   order: 11,
 };
@@ -52,7 +52,7 @@ const texts = defineTexts({
   },
   zh: {
     basic: "已完成",
-    basicNote: "任务完成后收成一行摘要，点击可展开查看步骤和汇报。",
+    basicNote: "任务完成后收起为一行摘要，点击可展开查看步骤和汇报。",
     open: "默认展开",
     running: "进行中",
     failed: "失败",

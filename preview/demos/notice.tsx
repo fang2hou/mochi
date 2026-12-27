@@ -63,7 +63,7 @@ const texts = defineTexts({
     notSaved: "文档已在其他地方更新，当前修改尚未保存",
     payment: "扣款未成功",
     withActions: "带操作",
-    withActionsNote: "放不下时操作按钮自动换到下方。",
+    withActionsNote: "空间不足时，操作按钮自动换到下方。",
     offline: "当前离线",
     offlineText: "恢复连接后，更改会自动保存。",
     close: "关闭",

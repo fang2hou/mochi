@@ -80,7 +80,7 @@ const texts = defineTexts({
     copyLink: "复制链接",
     edit: "编辑",
     scene: "文件列表",
-    sceneNote: "在任意一行上点右键，就能打开对应文件的操作菜单。",
+    sceneNote: "在任意一行上点击右键，即可打开对应文件的操作菜单。",
     file1: "启动会纪要",
     file2: "下一季度计划备忘",
     file3: "客户访谈汇总",

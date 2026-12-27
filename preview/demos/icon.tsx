@@ -86,7 +86,7 @@ const texts = defineTexts({
     ownNote:
       "提供 Lucide 没有的实心暂停（PauseGlyph）和实心停止（StopGlyph）两个图标。",
     scene: "录音操作",
-    sceneNote: "图标直接放进按钮，不要在外面再垫一层彩色背景。",
+    sceneNote: "图标直接放入按钮内，不要在外部叠加彩色背景。",
     stop: "结束录音",
     pause: "暂停",
     mic: "检查麦克风",
