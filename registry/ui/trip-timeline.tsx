@@ -241,7 +241,9 @@ function Day({ day, leaving, opened, onOpen, tightMinutes }: DayProps) {
               added={!initial.has(item.id)}
               moved={moved.has(item.id)}
               // The next one begins as this one ends, and says so itself.
-              endsQuietly={stops.some(({ start }) => start === item.end)}
+              endsQuietly={(goes ? shown.map((each) => each.item) : stops).some(
+                ({ start }) => start === item.end,
+              )}
               open={opened === item.id}
               onOpenChange={(next) => onOpen(next ? item.id : null)}
             />

@@ -25,6 +25,7 @@ import {
 import type { TimeRange } from "../../registry/ui/time-slots";
 import { useUiLocale } from "../../registry/ui/ui-text";
 import type { WorkProps } from "./chat-works";
+import { JointedText } from "./jointed-text";
 import { useTexts } from "./language";
 import { meetingTexts, type MeetingTexts } from "./meeting-texts";
 import {
@@ -320,7 +321,7 @@ export function MeetingTime({
               disabled={range === undefined || isTaken}
               onClick={press}
             >
-              {isUpdate ? t.update : t.send}
+              <JointedText text={isUpdate ? t.update : t.send} />
             </FeedbackButton>
           )}
         </div>

@@ -25,6 +25,7 @@
     min-width: 0;
     transition:
       grid-template-rows var(--duration-gentle) var(--ease-in-out),
+      margin-top var(--duration-gentle) var(--ease-in-out),
       opacity var(--duration-screen) var(--ease);
   }
 
@@ -33,11 +34,13 @@
   }
 
   .ui-trip-timeline__day[data-leaving] {
+    margin-top: 0;
     grid-template-rows: minmax(0, 0fr);
     opacity: 0;
   }
 
   .ui-trip-timeline__inner {
+    container: ui-trip-day / inline-size;
     min-width: 0;
     min-height: 0;
   }
@@ -355,6 +358,33 @@
     .ui-trip-timeline__left {
     color: var(--color-warning);
     font-weight: 700;
+  }
+
+  /* The name keeps its words whole, so the price goes below it. */
+  @container ui-trip-day (width < 312px) {
+    .ui-trip-timeline__line {
+      flex-wrap: wrap;
+      row-gap: 0;
+      position: relative;
+    }
+
+    .ui-trip-timeline__lines {
+      flex-basis: 100%;
+    }
+
+    .ui-trip-timeline__line:has(> .ui-trip-timeline__chevron) {
+      padding-inline-end: calc(var(--space-4) * 2 + 16px);
+    }
+
+    .ui-trip-timeline .ui-trip-timeline__price:last-child {
+      margin-inline-end: 0;
+    }
+
+    .ui-trip-timeline__chevron {
+      position: absolute;
+      inset-inline-end: var(--space-4);
+      top: calc(50% - 8px);
+    }
   }
 
   @container ui-trip-timeline (width >= 520px) {

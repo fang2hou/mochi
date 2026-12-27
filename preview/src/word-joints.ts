@@ -2,10 +2,10 @@
 // often a word the dictionary of a browser has cut in two.
 const beginning = /^[\p{Script=Han}\p{Script=Katakana}ー]{2}/u;
 
-// The clauses of a text, each with the mark that ends it, and in Korean with the space after that.
+// The clauses of a text, each with the mark that ends it, what stands in brackets as one of its own, and in Korean with the space after that.
 export function clausesOf(text: string): readonly string[] {
   return text.split(
-    /(?<=[、。，；：！？—])(?![、。，；：！？—」』）])|(?<=\p{Script=Hangul}[.?!] )/u,
+    /(?<=[、。，；：！？—])(?![、。，；：！？—」』）])|(?<=.)(?=（)|(?<=\p{Script=Hangul}[.?!] )/u,
   );
 }
 
