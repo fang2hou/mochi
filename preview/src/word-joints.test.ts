@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { clausesOf, piecesOf } from "./word-joints";
+import { clausesOf, phrasesOf, piecesOf } from "./word-joints";
 
 test("a text breaks between its words, never before a particle or a lone letter", () => {
   expect(piecesOf("フローティングパネル", "ja")).toEqual([
@@ -32,4 +32,21 @@ test("a clause keeps the mark that ends it, and the bracket after that", () => {
 
 test("a text in Latin letters keeps the breaks it has", () => {
   expect(piecesOf("Segmented control", "en")).toEqual(["Segmented control"]);
+});
+
+test("running text also breaks after a particle and a mark", () => {
+  expect(phrasesOf("6人で予約して", "ja")).toEqual(["6人で", "予約して"]);
+  expect(phrasesOf("見て。急ぎの用件", "ja")).toEqual([
+    "見て。",
+    "急ぎの",
+    "用件",
+  ]);
+  expect(phrasesOf("共有の受信箱を見て", "ja")).toEqual([
+    "共有の",
+    "受信箱を",
+    "見て",
+  ]);
+  expect(phrasesOf("またお会いできる日を楽しみに。", "ja").at(-1)).toBe(
+    "楽しみに。",
+  );
 });

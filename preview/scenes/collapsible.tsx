@@ -4,6 +4,7 @@ import {
   CollapsibleTrigger,
 } from "../../registry/ui/collapsible";
 import { defineTexts, useTexts } from "../src/language";
+import { PhrasedText } from "../src/phrased-text";
 import { Scene, useBeats } from "../src/scene";
 import "./collapsible.css";
 
@@ -34,14 +35,20 @@ export default function CollapsibleScene() {
   return (
     <Scene name="collapsible" beat={beat} ground="desk">
       <div className="pv-thanks">
-        <p>{t.first}</p>
+        <p>
+          <PhrasedText text={t.first} />
+        </p>
         <Collapsible open={beat === 1}>
           <CollapsibleTrigger>{t.more}</CollapsibleTrigger>
           <CollapsiblePanel>
-            <p>{t.rest}</p>
+            <p>
+              <PhrasedText text={t.rest} />
+            </p>
           </CollapsiblePanel>
         </Collapsible>
-        <p>{t.last}</p>
+        <p>
+          <PhrasedText text={t.last} />
+        </p>
       </div>
     </Scene>
   );

@@ -1,13 +1,14 @@
 import { Prose } from "../../registry/ui/prose";
 import { defineTexts, useTexts } from "../src/language";
+import { PhrasedText } from "../src/phrased-text";
 import { Scene, useBeats } from "../src/scene";
 import "./prose.css";
 
 export const texts = defineTexts({
   ja: {
     title: "時間どおりに終わる会議",
-    text: "会議のあとで何が変わっていればよいかを一文で書きます。",
-    mark: "会議のあとで何が変わっていればよいか",
+    text: "会議のあとで何が変わっていれば\u200bよいかを一文で書きます。",
+    mark: "会議のあとで何が変わっていれば\u200bよいか",
   },
   zh: {
     title: "准时结束的会议",
@@ -30,9 +31,11 @@ export default function ProseScene() {
       <Prose className="pv-page-of-text">
         <h2>{t.title}</h2>
         <p>
-          {before}
-          <mark>{t.mark}</mark>
-          {after}
+          <PhrasedText text={before} />
+          <mark>
+            <PhrasedText text={t.mark} />
+          </mark>
+          <PhrasedText text={after} />
         </p>
       </Prose>
     </Scene>

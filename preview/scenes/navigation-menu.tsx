@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { Icon } from "../../registry/ui/icon";
 import { defineTexts, useTexts } from "../src/language";
+import { PhrasedText } from "../src/phrased-text";
 import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/navigation-menu.css";
 import "./navigation-menu.css";
@@ -47,7 +48,9 @@ export default function NavigationMenuScene() {
         {t.items.map((item, index) => (
           <div key={item} className="ui-navigation-menu__link">
             <Icon icon={icons[index] ?? BookOpen} size={20} />
-            <span className="ui-navigation-menu__title">{item}</span>
+            <span className="ui-navigation-menu__title">
+              <PhrasedText text={item} />
+            </span>
           </div>
         ))}
       </div>

@@ -20,3 +20,27 @@ export function piecesOf(clause: string, language: string): readonly string[] {
   }
   return pieces;
 }
+
+const afterParticle = /(?<=[をがはにのも])(?=\p{Script=Han})|(?<=を)(?=\p{L})/u;
+const afterMark = /(?<=[、。，；：！？])(?![、。，；：！？—」』）”])/u;
+
+// The pieces of running text, which is seldom so short that a longer one fits: a line may break after a particle
+// and after a mark too, for Safari keeps what follows a mark with it. Two ideographs in Japanese are one word, also
+// where the dictionary of a browser cuts them.
+export function phrasesOf(text: string, language: string): readonly string[] {
+  const phrases: string[] = [];
+  for (const piece of piecesOf(text, language)) {
+    const last = phrases.at(-1);
+    if (
+      language === "ja" &&
+      last !== undefined &&
+      /\p{Script=Han}$/u.test(last) &&
+      /^\p{Script=Han}/u.test(piece)
+    )
+      phrases[phrases.length - 1] = last + piece;
+    else phrases.push(piece);
+  }
+  return phrases
+    .flatMap((phrase) => phrase.split(afterMark))
+    .flatMap((phrase) => phrase.split(afterParticle));
+}
