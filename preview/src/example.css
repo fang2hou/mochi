@@ -404,6 +404,8 @@
     margin-inline-start: calc(var(--space-5) * -1);
     padding-block: var(--space-3);
     background: var(--color-surface);
+    /* It sticks below the padding of the viewport, where the page would show above it. */
+    box-shadow: 0 calc(var(--scroll-reach-block) * -1) var(--color-surface);
   }
 
   .pv-places::after {

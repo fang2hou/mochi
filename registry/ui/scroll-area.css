@@ -5,6 +5,9 @@
     --scroll-fade-color: var(--surface-color, var(--color-surface));
     --scroll-fade-top: 48px;
     --scroll-fade-bottom: 56px;
+    /* How far the viewport reaches out of the area. The fades take it from here too, so they stay on its edges. */
+    --scroll-reach-block: 0px;
+    --scroll-reach-inline: 0px;
     position: relative;
     isolation: isolate;
     display: flex;
@@ -51,7 +54,7 @@
     position: absolute;
     z-index: 2;
     right: 0;
-    left: 0;
+    left: calc(var(--scroll-reach-inline) * -1);
     opacity: 0;
     pointer-events: none;
     will-change: opacity;
@@ -68,7 +71,7 @@
   }
 
   .ui-scroll-area__fade--top {
-    top: 0;
+    top: calc(var(--scroll-reach-block) * -1);
     height: var(--scroll-fade-top);
     background: linear-gradient(
       to bottom,
@@ -85,7 +88,7 @@
   }
 
   .ui-scroll-area__fade--bottom {
-    bottom: 0;
+    bottom: calc(var(--scroll-reach-block) * -1);
     height: var(--scroll-fade-bottom);
     background: linear-gradient(
       to top,
