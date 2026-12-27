@@ -63,7 +63,11 @@ export function AccordionTrigger({
   return (
     <Primitive.Header className="ui-accordion__header">
       <Primitive.Trigger
-        className={classes("ui-accordion__trigger", pressClass, className)}
+        className={classes(
+          "ui-accordion__trigger ui-neighbour",
+          pressClass,
+          className,
+        )}
         {...rest}
       >
         {leading}

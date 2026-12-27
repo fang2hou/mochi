@@ -106,6 +106,10 @@
   }
 
   .ui-list[data-divided] > .ui-list__item > .ui-list__row {
+    --neighbour-block: calc(var(--space-2) + 1px);
+  }
+
+  .ui-list[data-divided] > .ui-list__item > .ui-list__row {
     --touch-block: calc(var(--space-2) * -1 - 0.5px);
     --touch-inline: calc(var(--space-2) * -1);
   }

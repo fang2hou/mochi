@@ -39,7 +39,7 @@ const sinking: Keyframe = { opacity: 0, scale: "0.94 0.5" };
 const sinksByPx = 5;
 
 // Fainter than this, the ground under the pointer does not travel to the next row but comes up there.
-const plainlySeen = 0.3;
+const barelySeen = 0.1;
 
 const near = (a: Span, b: Span) =>
   Math.abs(a.top - b.top) < 0.01 && Math.abs(a.bottom - b.bottom) < 0.01;
@@ -291,7 +291,8 @@ export function softPlates(track: HTMLElement, plates: Plates) {
     });
   };
 
-  // The plate under the pointer slides from row to row, and comes up in its place where it was not seen close by.
+  // The plate under the pointer slides from row to row, also from far away while it still fades: gone at once it would
+  // flash.
   const aim = (change: () => void) => {
     const before = hovered();
     const outside = pointed === undefined;
@@ -305,13 +306,11 @@ export function softPlates(track: HTMLElement, plates: Plates) {
       if (before !== undefined) leaveHover(look);
     } else if (
       (before === undefined || (outside && pointed !== undefined)) &&
-      !near(state.hover, row)
+      !near(state.hover, row) &&
+      hoverOpacity() < barelySeen
     ) {
-      const way = Math.abs(middleOf(state.hover) - middleOf(row));
-      if (way >= 2 * heightOf(row) || hoverOpacity() < plainlySeen) {
-        state = { ...state, hover: resting(row) };
-        dropHover();
-      }
+      state = { ...state, hover: resting(row) };
+      dropHover();
     }
     showHover();
   };

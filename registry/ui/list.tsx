@@ -202,7 +202,7 @@ export function ListRow({
     "aria-busy": busy || undefined,
   };
   const name = classes(
-    "ui-list__row",
+    "ui-list__row ui-neighbour",
     highlight && "ui-highlight-row",
     pressClass,
   );

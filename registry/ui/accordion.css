@@ -44,6 +44,7 @@
   }
 
   .ui-accordion__trigger {
+    --neighbour-block: 0px;
     --touch-block: calc(var(--space-2) * -1);
     --touch-inline: 0px;
 
@@ -64,6 +65,13 @@
     font-weight: 700;
     text-align: start;
     cursor: pointer;
+  }
+
+  .ui-accordion[data-variant="lines"]
+    > .ui-accordion__item
+    + .ui-accordion__item
+    .ui-accordion__trigger {
+    --neighbour-block: calc(var(--space-2) * 2);
   }
 
   @media (hover: hover) {

@@ -25,4 +25,8 @@ export const segmentedClass = ({
   );
 
 export const segmentClass = (className?: string) =>
-  classes("ui-segmented__item ui-hover-fade", pressClass, className);
+  classes(
+    "ui-segmented__item ui-hover-fade ui-neighbour",
+    pressClass,
+    className,
+  );

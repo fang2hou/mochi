@@ -24,6 +24,7 @@
   }
 
   .ui-toggle-group--joined > .ui-toggle {
+    --neighbour-inline: var(--control-gap);
     --touch-block: calc(var(--control-inset) * -1);
     --touch-inline: calc(var(--control-gap) / -2);
 

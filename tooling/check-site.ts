@@ -5,6 +5,7 @@ import { chromium, type Page, webkit } from "playwright-core";
 import { completeLanguages } from "../preview/src/languages";
 import { serveSite } from "./built-site";
 import { cutLights, holdLights } from "./cut-light";
+import { flashesOver } from "./flashes";
 import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
 import { markedNames } from "./marked-names";
@@ -221,12 +222,40 @@ async function lookAtLights(route: string) {
   standing.delete(`light ${route}`);
 }
 
+// A select without a choice: no gold lies over the ground under the pointer.
+async function lookForFlashes() {
+  const page = await browser.newPage();
+  standing.set("flashes", "the pointer over a select");
+  const trigger = '[data-example="placeholder"] .ui-field-trigger';
+  try {
+    await page.goto(`${site.address}#/select/placeholder`);
+    const own = page.locator(trigger).first();
+    await own.waitFor({ timeout: patienceMs });
+    await page.waitForFunction(isThere, "select", { timeout: patienceMs });
+    await own.scrollIntoViewIfNeeded();
+    const found = [...(await flashesOver(page, trigger))];
+    // By a key, after which every row that takes the focus has its ring too.
+    await own.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForSelector(".ui-option-popup[data-open]", {
+      timeout: patienceMs,
+    });
+    await page.waitForTimeout(300);
+    found.push(...(await flashesOver(page, ".ui-option")));
+    for (const flash of found) problems.add(`#/select: ${flash}`);
+  } catch {
+    problems.add("#/select: The pointer finds no select");
+  }
+  await page.close();
+  standing.delete("flashes");
+}
+
 await Promise.all(
   completeLanguages.flatMap((language) =>
     Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
-await Promise.all([lookForLeaks(), watchSteps()]);
+await Promise.all([lookForLeaks(), watchSteps(), lookForFlashes()]);
 await Promise.all(glowing.map(lookAtLights));
 await browser.close();
 await site.stop();

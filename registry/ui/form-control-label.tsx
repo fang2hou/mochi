@@ -30,7 +30,9 @@ export function FormControlLabel({
     <label
       className={classes(
         `ui-form-control-label ui-touch ${pressWholeClass}`,
-        card && `ui-form-control-label--card ui-lined ${pressClass}`,
+        card
+          ? `ui-form-control-label--card ui-lined ${pressClass}`
+          : "ui-neighbour",
         controlAtEnd && "ui-form-control-label--end",
         className,
       )}

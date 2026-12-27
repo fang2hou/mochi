@@ -253,7 +253,7 @@ test("on the chosen row the ground waits for the chosen one, also when the point
   expect(hover.shown).toBe(false);
 });
 
-test("back in the list while it fades, it goes on close by and comes up anew far away", () => {
+test("back in the list while it fades, it goes on from its place, and once gone it comes up anew", () => {
   const { plates, rows, hover, wait } = list();
   const middleOf = (index: number) => index * 34 + 16;
   plates.point(rows[5]);
@@ -266,5 +266,11 @@ test("back in the list while it fades, it goes on close by and comes up anew far
   plates.point(undefined);
   wait(20);
   plates.point(rows[2]);
-  expect(hover.middle).toBeCloseTo(middleOf(2), 0);
+  expect(hover.middle).toBeCloseTo(middleOf(6), 0);
+  wait(300);
+  plates.point(undefined);
+  wait(20);
+  hover.opacity = 0;
+  plates.point(rows[9]);
+  expect(hover.middle).toBeCloseTo(middleOf(9), 0);
 });

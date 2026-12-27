@@ -381,6 +381,44 @@
     isolation: isolate;
   }
 
+  /* A row of a list or an item of a track, whose ground follows the pointer. It takes in the gap to the one before it,
+     square at the corners: where nothing answers in between, the ground would go out on the way from one to the next and
+     come up again. With the focus ring, which `::before` carries, the area is `::after`: a menu gives the focus to the row
+     under the pointer, and one that lost its area by that would hand the pointer back. */
+  :where(.ui-neighbour) {
+    --neighbour-block: var(--menu-gap);
+    --neighbour-inline: 0px;
+    /* The next one comes up faster than the one left goes, or at the speed of a hand no ground would ever be all there. */
+    --ease: linear;
+    --duration-fade-in: var(--duration-press);
+    --fade-in: var(--duration-fade-in) var(--ease);
+    --fade-out: var(--duration-fade-out) var(--ease);
+  }
+
+  .ui-neighbour[data-highlighted] {
+    --fade-out: var(--fade-in);
+  }
+
+  @media (hover: hover) {
+    .ui-neighbour:hover {
+      --fade-out: var(--fade-in);
+    }
+  }
+
+  .ui-neighbour:not(:focus-visible)::before,
+  .ui-neighbour:focus-visible:not([data-tooltip])::after {
+    --neighbour-edge: calc(var(--press-edge, 0px) * -1);
+
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: calc(var(--neighbour-edge) - var(--neighbour-block))
+      var(--neighbour-edge);
+    inset-inline: calc(var(--neighbour-edge) - var(--neighbour-inline))
+      var(--neighbour-edge);
+    border-radius: 0;
+  }
+
   /* What answers a finger: 44 px where there is room, but beside the control only half the gap to a neighbour. A part
      whose controls stand closer or freer sets `--touch-block` and `--touch-inline`, the insets of the area, itself. */
   @media (pointer: coarse) {
