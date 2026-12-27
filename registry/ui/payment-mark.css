@@ -1,0 +1,43 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* What a mark is in says by `--mark-color` how much of its colours shows: 0 or 1. */
+  .ui-payment-mark {
+    display: block;
+    flex: none;
+    width: auto;
+    height: 32px;
+    overflow: visible;
+    fill: currentColor;
+  }
+
+  .ui-payment-mark[data-tone="color"] {
+    --mark-color: 1;
+  }
+
+  .ui-payment-mark[data-tone="mono"] {
+    --mark-color: 0;
+  }
+
+  .ui-payment-mark__color {
+    opacity: var(--mark-color, 1);
+    transition: opacity 200ms var(--ease);
+  }
+
+  /* It lies under the colours until they have come in whole, so that nothing shines through on the way. */
+  .ui-payment-mark__mono {
+    opacity: calc(1 - var(--mark-color, 1));
+    transition: opacity 0s;
+    transition-delay: calc(var(--mark-color, 1) * 200ms);
+  }
+
+  @media (forced-colors: active) {
+    .ui-payment-mark__color {
+      opacity: 0;
+    }
+
+    .ui-payment-mark__mono {
+      opacity: 1;
+    }
+  }
+}

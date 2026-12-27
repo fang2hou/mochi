@@ -1,0 +1,81 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-payment-code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8) var(--space-10);
+  }
+
+  .ui-payment-code__plate {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 176px;
+    aspect-ratio: 1;
+    padding: var(--space-8);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-knob);
+  }
+
+  .ui-payment-code__plate > * {
+    grid-area: 1 / 1;
+  }
+
+  .ui-payment-code__drawing {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: oklch(from var(--color-ink) min(l, 0.32) c h);
+    transition: opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-payment-code[data-over] .ui-payment-code__drawing {
+    opacity: 0.12;
+  }
+
+  .ui-payment-code__renew {
+    opacity: 0;
+    transition: opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-payment-code[data-over] .ui-payment-code__renew {
+    opacity: 1;
+  }
+
+  .ui-payment-code__side {
+    display: flex;
+    flex: 1 1 160px;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .ui-payment-code__time {
+    margin: 0;
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-payment-code__time > strong {
+    color: var(--color-text-strong);
+  }
+
+  .ui-payment-code__track {
+    display: block;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--radius-bar);
+    background: var(--color-track);
+  }
+
+  .ui-payment-code__track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+  }
+}

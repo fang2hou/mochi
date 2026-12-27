@@ -5,6 +5,9 @@ export default {
     "review-strip": "검토 막대",
     "agent-field": "에이전트 필드",
     "document-view": "문서 보기",
+    "payment-card": "결제 카드",
+    "payment-method": "결제 수단",
+    "transit-card": "교통카드",
     button: "버튼",
     icon: "아이콘",
     "ui-text": "다국어 지원",
@@ -154,6 +157,8 @@ export default {
     required: "필수",
     alsoTakes: "전달받는 요소 props",
     code: "코드 보기",
+    marksNotice:
+      "이 페이지의 내용은 예시이며 실제 결제 서비스가 아닙니다. 로고의 권리는 각 소유자에게 있으며, 실제 서비스에 적용하기 전에 각 브랜드의 규정에 따라 공식 로고로 교체하세요.",
     onThisPage: "이 페이지 목차",
     wholeCode: (rows) => `${rows}줄 전체 보기`,
     foldCode: "코드 접기",
