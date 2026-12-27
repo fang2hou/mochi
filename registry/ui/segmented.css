@@ -195,8 +195,8 @@
   }
 
   /* Under reduced motion every change passes for a transition, and what is read behind it would be the old size. */
-  .ui-segmented:has(> [data-shorten]),
-  .ui-segmented__row[data-shorten],
+  .ui-segmented,
+  .ui-segmented__row,
   .ui-segmented__names,
   .ui-segmented__names > * {
     transition: none;
