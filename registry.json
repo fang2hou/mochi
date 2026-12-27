@@ -152,6 +152,7 @@
         "fang2hou/mochi/model-picker",
         "fang2hou/mochi/money-format",
         "fang2hou/mochi/navigation-menu",
+        "fang2hou/mochi/no-login",
         "fang2hou/mochi/notice",
         "fang2hou/mochi/number-field",
         "fang2hou/mochi/number-groups",
@@ -1805,7 +1806,9 @@
       "registryDependencies": [
         "fang2hou/mochi/code-text",
         "fang2hou/mochi/feedback",
+        "fang2hou/mochi/glide",
         "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/no-login",
         "fang2hou/mochi/part",
         "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/spinner",
@@ -3428,6 +3431,7 @@
         "fang2hou/mochi/field-box",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/member-number",
+        "fang2hou/mochi/no-login",
         "fang2hou/mochi/part",
         "fang2hou/mochi/payment-icons",
         "fang2hou/mochi/payment-number",
@@ -3732,6 +3736,20 @@
           "path": "registry/ui/navigation-menu.css",
           "type": "registry:ui",
           "target": "@ui/navigation-menu.css"
+        }
+      ]
+    },
+    {
+      "name": "no-login",
+      "type": "registry:ui",
+      "title": "no-login",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/no-login.ts",
+          "type": "registry:ui",
+          "target": "@ui/no-login.ts"
         }
       ]
     },
@@ -5011,6 +5029,7 @@
         "fang2hou/mochi/field",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/input",
+        "fang2hou/mochi/no-login",
         "fang2hou/mochi/part",
         "fang2hou/mochi/payment-icons",
         "fang2hou/mochi/redeem-text",

@@ -15,6 +15,7 @@ import {
   type MemberNumberRule,
   memberNumberState,
 } from "./member-number";
+import { noLogin } from "./no-login";
 import { classes } from "./part";
 import { MemberCardIcon } from "./payment-icons";
 import { digitsOf } from "./payment-number";
@@ -180,6 +181,7 @@ export function MemberLink({
       <Field invalid={error !== undefined} disabled={disabled}>
         <FieldLabel>{words.number}</FieldLabel>
         <DigitsInput
+          {...noLogin}
           size={size}
           value={value}
           format={(number) => groupMemberNumber(number, rule.groups)}

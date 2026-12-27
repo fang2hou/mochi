@@ -627,23 +627,23 @@
     "css": 4.4
   },
   "code-input": {
-    "nodes": 16,
+    "nodes": 32,
     "listeners": 1,
     "observers": 1,
-    "mountRenders": 4,
+    "mountRenders": 5,
     "mountCommits": 1,
     "mountForced": 3,
     "updateRenders": 4,
     "updateCommits": 1,
     "updateStyled": 0,
     "updateForced": 0,
-    "actRenders": 30,
+    "actRenders": 27,
     "actForced": 10,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 7.6,
-    "css": 3.5
+    "js": 7.9,
+    "css": 4
   },
   "collapsible": {
     "nodes": 7,

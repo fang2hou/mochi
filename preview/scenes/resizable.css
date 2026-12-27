@@ -33,10 +33,11 @@
   opacity: 1;
 }
 
+/* As wide as its longest phrase at least: from there on the line pushes it out over the edge. */
 .pv-split__note {
   flex: 1;
   align-content: center;
-  min-width: 0;
+  min-width: 146px;
   margin: 0;
   padding: 0 18px 0 20px;
   background: var(--color-desk);
@@ -55,7 +56,6 @@
   }
 }
 
-/* The note no longer breaks its lines anew: the line pushes it out over the edge. */
 @container pv-scene (width < 220px) {
   .pv-split {
     --pv-names: 76px;
@@ -69,7 +69,7 @@
   }
 
   .pv-split__note {
-    min-width: 100px;
+    min-width: 124px;
     padding: 0 8px 0 14px;
     font-size: 14px;
     line-height: 22px;

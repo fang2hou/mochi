@@ -19,9 +19,12 @@ import {
   codeGroups,
   codeOf,
   pasteCode,
+  placeUnder,
 } from "./code-text";
 import { DrawnCheck, type Feedback } from "./feedback";
+import { still } from "./glide";
 import { isComposing } from "./is-composing";
+import { noLogin } from "./no-login";
 import { classes } from "./part";
 import { Spinner } from "./spinner";
 import { successGlow } from "./success-glow";
@@ -42,6 +45,8 @@ const texts: UiTexts<"label" | "working" | "done"> = {
   en: { label: "Verification code", working: "Checking", done: "Confirmed" },
 };
 
+// Password managers stay away (`no-login`). Where the codes come from the authenticator in one, let it in again with
+// `data-1p-ignore={undefined}` and the like.
 export interface CodeInputProps extends Omit<
   ComponentProps<typeof BaseInput>,
   | "value"
@@ -61,7 +66,7 @@ export interface CodeInputProps extends Omit<
   // Called with the last character that was missing.
   readonly onValueComplete?: (value: string) => void;
   readonly validationType?: CodeCharacters;
-  // Shows dots, for a code one keeps.
+  // Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
   readonly mask?: boolean;
   // The code was wrong: all of it is selected, so the next character begins a new one.
   readonly invalid?: boolean;
@@ -79,7 +84,12 @@ interface Marked {
   readonly end: number;
 }
 
-const checkDrawnMs = 340;
+// One box after the other turns over, and before the last one lies the check is drawn. `code-input.css` has the lengths.
+const stepMs = (length: number) => (length > 6 ? 40 : 45);
+const sealedMs = (length: number) => (length - 1) * stepMs(length) + 590;
+const crossFadeMs = 200;
+
+const check = <DrawnCheck />;
 
 const setNative = (field: HTMLInputElement, text: string) => {
   Object.getOwnPropertyDescriptor(
@@ -131,7 +141,13 @@ export function CodeInput({
   const code = codeOf(value ?? own, validationType, length);
   const shown =
     draft === undefined ? code : codeOf(draft, validationType, length);
-  const isBusy = feedback === "working" || feedback === "done";
+  const isDone = feedback === "done";
+  // A code that is changed afterwards is no longer the one that was right.
+  const [right, setRight] = useState(isDone ? code : undefined);
+  if (isDone ? right === undefined : right !== undefined)
+    setRight(isDone ? code : undefined);
+  const isSealed = isDone && (right === undefined || right === code);
+  const isBusy = feedback === "working" || isSealed;
 
   // The caret of a code lies on a character and not before it: what one types takes its place.
   const moveTo = useCallback(
@@ -168,14 +184,26 @@ export function CodeInput({
     if (invalid && isFocused) field.current?.select();
   }, [invalid, isFocused]);
 
+  const seal = useRef<HTMLSpanElement>(null);
+  const wasSealed = useRef(isSealed);
   useEffect(() => {
-    if (feedback === "done" && isTyped.current && root.current !== null)
+    if (wasSealed.current !== isSealed && still())
+      seal.current?.animate(
+        {
+          opacity: isSealed ? [0, 1] : [1, 0],
+          visibility: ["visible", "visible"],
+        },
+        crossFadeMs,
+      );
+    wasSealed.current = isSealed;
+    if (!isSealed) return;
+    if (isTyped.current && root.current !== null)
       successGlow(root.current, {
-        after: checkDrawnMs,
-        holds: '[data-feedback="done"]',
+        after: still() ? crossFadeMs : sealedMs(length),
+        holds: "[data-sealed]",
       });
-    if (feedback === "done") isTyped.current = false;
-  }, [feedback]);
+    isTyped.current = false;
+  }, [isSealed, length]);
 
   const enter = (next: string, caret: number) => {
     setMoved({ to: caret });
@@ -234,24 +262,35 @@ export function CodeInput({
   };
 
   // A press goes to the cell under it, a double press takes the whole code.
-  const click = ({ clientX, detail, currentTarget }: MouseEvent) => {
+  const goUnder = ({ clientX, detail }: MouseEvent) => {
     if (detail > 1) {
-      (currentTarget as HTMLInputElement).select();
+      field.current?.select();
       return;
     }
-    const cells = root.current?.querySelectorAll(".ui-code-input__cell") ?? [];
-    let index = [...cells].findIndex(
-      (cell) => clientX < cell.getBoundingClientRect().right,
-    );
-    if (index < 0) index = length;
-    if (!invalid) moveTo(index);
+    const cells = root.current?.querySelectorAll(".ui-code-input__place") ?? [];
+    const ends = [...cells].map((cell) => cell.getBoundingClientRect().right);
+    if (!invalid) moveTo(placeUnder(clientX, ends));
+  };
+
+  // The browser would put its caret behind the text, which is not where the cells are, and the ring would set off for
+  // there until the button is let go. A finger has no time between the two, and its tap opens the keyboard.
+  const isTouch = useRef(false);
+  const pressDown = (event: MouseEvent) => {
+    if (event.button !== 0 || isTouch.current || disabled) return;
+    event.preventDefault();
+    field.current?.focus({ preventScroll: true });
+    goUnder(event);
+  };
+
+  const keepHidden = (event: ClipboardEvent) => {
+    if (mask) event.preventDefault();
   };
 
   const active = Math.min(marked.start, length - 1);
   const isWide = marked.end - marked.start > 1;
   useLayoutEffect(() => {
     const cells = root.current?.querySelectorAll<HTMLElement>(
-      ".ui-code-input__cell",
+      ".ui-code-input__place",
     );
     const cell = cells?.[active];
     if (cell === undefined || root.current === null) return;
@@ -265,7 +304,6 @@ export function CodeInput({
     <span className="ui-code-input__sign" data-split={isSplit || undefined}>
       {isSplit && <span className="ui-code-input__dash" />}
       {feedback === "working" && <Spinner size={16} />}
-      {feedback === "done" && <DrawnCheck size={20} />}
     </span>
   );
   let first = 0;
@@ -273,7 +311,18 @@ export function CodeInput({
     <div
       ref={root}
       className={classes("ui-code-input", className)}
-      style={style}
+      style={
+        {
+          "--code-count": length,
+          "--code-step": `${stepMs(length)}ms`,
+          ...style,
+        } as CSSProperties
+      }
+      onPointerDown={({ pointerType }) => {
+        isTouch.current = pointerType === "touch";
+      }}
+      onMouseDown={pressDown}
+      data-sealed={isSealed || undefined}
       data-focused={(isFocused && !isBusy && (invalid || !isWide)) || undefined}
       data-invalid={invalid || undefined}
       data-disabled={disabled || undefined}
@@ -288,9 +337,11 @@ export function CodeInput({
         aria-label={text.label}
         aria-invalid={invalid || undefined}
         minLength={length}
+        {...noLogin}
         {...rest}
         ref={field}
-        type={mask ? "password" : "text"}
+        type="text"
+        data-mask={mask || undefined}
         className="ui-code-input__field"
         value={draft ?? code}
         disabled={disabled}
@@ -312,7 +363,11 @@ export function CodeInput({
           enter(next, next.length);
         }}
         onPaste={paste}
-        onClick={click}
+        onClick={(event) => {
+          if (isTouch.current) goUnder(event);
+        }}
+        onCopy={keepHidden}
+        onCut={keepHidden}
         onKeyDown={(event) => {
           onKeyDown?.(event);
           if (!event.defaultPrevented) press(event);
@@ -347,31 +402,37 @@ export function CodeInput({
                 return (
                   <span
                     key={index}
-                    className="ui-code-input__cell ui-lined"
-                    data-marked={
-                      (isFocused &&
-                        isWide &&
-                        !invalid &&
-                        !isBusy &&
-                        index >= marked.start &&
-                        index < marked.end) ||
-                      undefined
-                    }
+                    className="ui-code-input__place"
+                    style={{ "--code-nth": index } as CSSProperties}
                   >
-                    {letter !== undefined && (
-                      <span
-                        key={letter}
-                        className="ui-code-input__letter"
-                        data-dot={mask || undefined}
-                        style={
-                          {
-                            "--code-turn": Math.max(0, index - newFrom),
-                          } as CSSProperties
-                        }
-                      >
-                        {mask ? "" : letter}
-                      </span>
-                    )}
+                    <span
+                      className="ui-code-input__cell ui-lined"
+                      data-marked={
+                        (isFocused &&
+                          isWide &&
+                          !invalid &&
+                          !isBusy &&
+                          index >= marked.start &&
+                          index < marked.end) ||
+                        undefined
+                      }
+                    >
+                      {letter !== undefined && (
+                        <span
+                          key={letter}
+                          className="ui-code-input__letter"
+                          data-dot={mask || undefined}
+                          style={
+                            {
+                              "--code-turn": Math.max(0, index - newFrom),
+                            } as CSSProperties
+                          }
+                        >
+                          {mask ? "" : letter}
+                        </span>
+                      )}
+                    </span>
+                    <span className="ui-code-input__back" />
                   </span>
                 );
               })}
@@ -384,10 +445,18 @@ export function CodeInput({
             <span className="ui-code-input__caret" />
           )}
         </span>
+        <span
+          ref={seal}
+          className="ui-code-input__seal"
+          data-beside={(!isSplit && feedback !== undefined) || undefined}
+        >
+          {check}
+          <span className="ui-code-input__word">{text.done}</span>
+        </span>
       </div>
       <span className="ui-spoken" role="status">
         {feedback === "working" && text.working}
-        {feedback === "done" && text.done}
+        {isSealed && text.done}
       </span>
     </div>
   );

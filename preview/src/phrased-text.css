@@ -1,0 +1,4 @@
+.pv-phrased {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

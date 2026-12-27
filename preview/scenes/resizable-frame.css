@@ -21,7 +21,7 @@
 }
 
 .pv-scene--resizable-frame:is([data-beat="2"], [data-beat="3"]) .pv-pulled {
-  --frame-width: 196px;
+  --frame-width: 208px;
   transition: width 700ms var(--spring-release);
 }
 
@@ -41,6 +41,6 @@
   }
 
   .pv-scene--resizable-frame:is([data-beat="2"], [data-beat="3"]) .pv-pulled {
-    --frame-width: 156px;
+    --frame-width: 166px;
   }
 }
