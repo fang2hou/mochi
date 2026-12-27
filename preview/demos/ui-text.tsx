@@ -61,6 +61,7 @@ export const texts = defineTexts({
 const own = {
   ja: { close: "閉じる", previousMonth: "前の月", retry: "もう一度試す" },
   zh: { close: "关闭", previousMonth: "上个月", retry: "重试" },
+  "zh-Hant": { close: "關閉", previousMonth: "上個月", retry: "再試一次" },
   ko: { close: "닫기", previousMonth: "이전 달", retry: "다시 시도" },
   fr: {
     close: "Fermer",
@@ -104,6 +105,15 @@ function FourLanguages() {
       <UiTextProvider language="zh">
         <div
           lang="zh"
+          style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}
+        >
+          <Sample />
+        </div>
+      </UiTextProvider>
+      <span>繁體中文</span>
+      <UiTextProvider language="zh-Hant">
+        <div
+          lang="zh-Hant"
           style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}
         >
           <Sample />
@@ -154,6 +164,7 @@ function Switching() {
       >
         <Toggle value="ja">日本語</Toggle>
         <Toggle value="zh">中文</Toggle>
+        <Toggle value="zh-Hant">繁體中文</Toggle>
         <Toggle value="ko">한국어</Toggle>
         <Toggle value="fr">Français</Toggle>
         <Toggle value="en">English</Toggle>

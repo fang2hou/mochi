@@ -86,7 +86,8 @@
 }
 
 .pv-type__font {
-  margin-inline-start: var(--space-4);
+  display: block;
+  white-space: nowrap;
 }
 
 .pv-type :is(th, td) {
@@ -105,7 +106,7 @@
 
 .pv-type__texts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-12);
 }
 
@@ -267,10 +268,6 @@
 
   .pv-type__texts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pv-type {
-    min-width: 760px;
   }
 
   .pv-motion__controls {

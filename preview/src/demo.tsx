@@ -19,9 +19,13 @@ export type { DemoMeta } from "./demos";
 export { defineTexts, useLanguage, useTexts } from "./language";
 export type { Language, Texts } from "./language";
 
-export const uiLanguages: readonly (readonly [UiLanguage, string])[] = [
+export const uiLanguages: readonly (readonly [
+  UiLanguage | "zh-Hant",
+  string,
+])[] = [
   ["ja", "日本語"],
   ["zh", "中文"],
+  ["zh-Hant", "繁體中文"],
   ["ko", "한국어"],
   ["fr", "Français"],
   ["en", "English"],

@@ -5,7 +5,7 @@ export default {
     reload: "Actualiser",
     each: "Langues intégrées",
     eachNote:
-      "Les libellés natifs des composants existent en anglais, japonais, chinois et coréen, avec les formats de date associés.",
+      "Les libellés natifs des composants existent en français, anglais, japonais, chinois et coréen, avec les formats de date associés.",
     change: "Choisir la langue",
     changeNote:
       "Enveloppez l’application dans UiTextProvider pour fixer la langue globale, ou remplacez un libellé précis par prop.",

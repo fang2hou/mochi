@@ -247,7 +247,7 @@ function Colours({ tokens }: TokensProps) {
 
 const typeSamples: Readonly<
   Record<
-    UiLanguage,
+    UiLanguage | "zh-Hant",
     { readonly font: string; readonly words: ReactNode; readonly text: string }
   >
 > = {
@@ -268,6 +268,15 @@ const typeSamples: Readonly<
       </>
     ),
     text: "会上定下的事项当场整理成简短纪要，日后翻阅时，负责人与截止时间一目了然。",
+  },
+  "zh-Hant": {
+    font: "--font-body-zh-hant",
+    words: (
+      <>
+        會議<b>紀錄</b>
+      </>
+    ),
+    text: "開會時用幾行字把重要決議寫清楚。會後看紀錄的人馬上就能知道每項工作由誰負責，什麼時候到期。",
   },
   ko: {
     font: "--font-body-ko",
@@ -299,12 +308,16 @@ const typeSamples: Readonly<
 };
 
 /** The font of the letters and, in a language with a script of its own, the one of that script. */
-function fontNames(language: UiLanguage, tokens: TokensProps["tokens"]) {
+function fontNames(
+  language: UiLanguage | "zh-Hant",
+  tokens: TokensProps["tokens"],
+) {
   const names = (tokens.get(typeSamples[language].font) ?? "")
     .split(",")
     .map((name) => name.trim().replaceAll('"', ""))
     .filter((name) => name !== "Outfit Punctuation");
-  return names.slice(0, language === "en" ? 1 : 2).join(" + ");
+  const latin = language === "en" || language === "fr";
+  return names.slice(0, latin ? 1 : 2).join(" + ");
 }
 
 function Type({ tokens }: TokensProps) {
@@ -312,7 +325,7 @@ function Type({ tokens }: TokensProps) {
   return (
     <DemoSection title={t.type} note={t.typeNote}>
       <Wide>
-        <Table fixed className="pv-type">
+        <Table className="pv-type">
           <colgroup>
             <col style={{ width: 136 }} />
           </colgroup>
