@@ -196,7 +196,7 @@ const id = toast.add({
     use: "Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.",
   },
   "icon-tint": {
-    use: "Turns the color of a maker into the numbers by which `icon` keeps it visible on any ground.",
+    use: "Turns the color or gradient of a maker into the numbers by which `icon` keeps it visible on any ground.",
   },
   "segment-forms": {
     use: "Decides which names of a `tabs` or `segmented-control` row are shortened, and how wide each item is.",

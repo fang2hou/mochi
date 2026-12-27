@@ -17,6 +17,6 @@ Also exports: `segmentIconSize`.
 ## Types
 
 - `SegmentShort`: `string | LucideIcon`
-- `IconColor`: `#${string}`
+- `IconColor`: `Hex | readonly [Hex, Hex, ...Hex[]] | "theme"`
 - `SegmentShortening`: `"never" | "auto" | "others" | "all"`
 - `SegmentedSize`: `"large" | "regular" | "compact"`

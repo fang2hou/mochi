@@ -1,4 +1,5 @@
 import { createLucideIcon } from "lucide-react";
+import type { IconColor } from "../../registry/ui/icon";
 
 // From lobehub/lobe-icons, see THIRD_PARTY_NOTICES.md. Filled marks in the colour of the text, drawn by `Icon` like any
 // other. The one of Codex is a dense shape and a little smaller, so that it weighs as much as its neighbours.
@@ -9,7 +10,10 @@ export const filled = {
 } as const;
 
 // The orange of the brand guidelines in github.com/anthropics/skills.
-export const claudeColor = "#d97757";
+export const claudeColor: IconColor = "#d97757";
+
+// The gradient of the cloud in the app icon of Codex, from top to bottom.
+export const codexColor: IconColor = ["#b1a7ff", "#7a9dff", "#3941ff"];
 
 export const ClaudeMark = createLucideIcon("claude-mark", [
   [

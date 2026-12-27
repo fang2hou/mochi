@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
-import type { CSSProperties } from "react";
-import { type IconColor, tintStyle } from "./icon-tint";
+import { type CSSProperties, useId } from "react";
+import { type IconColor, type IconTint, tintOf } from "./icon-tint";
 import "./icon.css";
 
 export type { IconColor } from "./icon-tint";
@@ -22,11 +22,50 @@ interface IconProps {
   readonly icon: LucideIcon;
   readonly size?: IconSize;
   readonly opticalScale?: number;
-  // The colour of a maker or a product, as they give it. It shows on the ground of what is chosen, no further from what
-  // was given than it takes to be seen there.
+  // The colour of a maker or a product, as they give it, a list for a gradient from top to bottom, or `"theme"` for what
+  // has none. It shows on the ground of what is chosen, no further from what was given than it takes to be seen there.
   readonly color?: IconColor;
   readonly className?: string;
   readonly style?: CSSProperties;
+}
+
+function Gradient({
+  id,
+  stops,
+}: {
+  readonly id: string;
+  readonly stops: NonNullable<IconTint["stops"]>;
+}) {
+  const last = stops.length - 1;
+  return (
+    <linearGradient
+      id={id}
+      gradientUnits="userSpaceOnUse"
+      x1="0"
+      x2="0"
+      y1="2"
+      y2="22"
+    >
+      {stops === "theme" ? (
+        <>
+          <stop className="ui-icon__stop ui-icon__stop--theme" />
+          <stop
+            className="ui-icon__stop ui-icon__stop--theme ui-icon__stop--deep"
+            offset="1"
+          />
+        </>
+      ) : (
+        stops.map((style, index) => (
+          <stop
+            key={index}
+            className="ui-icon__stop"
+            offset={index / last}
+            style={style}
+          />
+        ))
+      )}
+    </linearGradient>
+  );
 }
 
 export function Icon({
@@ -37,6 +76,9 @@ export function Icon({
   className,
   style,
 }: IconProps) {
+  const id = useId();
+  const tint = color === undefined ? undefined : tintOf(color);
+  const stops = tint?.stops;
   return (
     <Glyph
       aria-hidden
@@ -45,15 +87,22 @@ export function Icon({
       absoluteStrokeWidth
       style={{
         ...(opticalScale !== 1 && { scale: opticalScale }),
-        ...(color !== undefined && tintStyle(color)),
+        ...tint?.style,
+        ...(stops !== undefined && { "--icon-paint": `url("#${id}")` }),
         ...style,
       }}
       className={classes(
-        color === undefined
-          ? className
-          : ["ui-icon--tinted", className].filter(Boolean).join(" "),
+        [
+          tint !== undefined &&
+            (stops === undefined ? "ui-icon--tinted" : "ui-icon--gradient"),
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ") || undefined,
       )}
-    />
+    >
+      {stops !== undefined && <Gradient id={id} stops={stops} />}
+    </Glyph>
   );
 }
 

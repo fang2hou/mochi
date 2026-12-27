@@ -19,7 +19,7 @@ Files: `simple-select.tsx`. Comes with: `badge`, `field-box`, `icon`, `option-li
 ## Types
 
 - `SimpleSelectOption`: `{ value: Value; label: string; icon?: LucideIcon; iconColor?: IconColor; tag?: string; description?: string; disabled?: boolean; cells?: readonly string[] }`
-- `IconColor`: `#${string}`
+- `IconColor`: `Hex | readonly [Hex, Hex, ...Hex[]] | "theme"`
 - `OptionColumnsProps`: `{ unit?: string; names: readonly string[] }`
 - `FieldSize`: `"large" | "regular" | "small" | "compact"`
 - `OptionSide`: `"top" | "bottom" | "left" | "right"`

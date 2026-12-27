@@ -151,7 +151,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `glow-bounds`: Measures how far `success-glow` can extend on each side of a control, and makes the mask with which it runs out.
 - `ground-arrival`: Tracks a sliding background frame by frame: how much of an item’s text it overlaps and when it arrives to turn the selected item bold.
 - `header-layout`: Calculates navigation placement in `page-header` based on measured item widths.
-- `icon-tint`: Turns the color of a maker into the numbers by which `icon` keeps it visible on any ground.
+- `icon-tint`: Turns the color or gradient of a maker into the numbers by which `icon` keeps it visible on any ground.
 - `is-composing`: Checks if a key press is part of IME composition before handling Enter or Escape.
 - `letter-transition`: Renders `text-morph` character transitions while keeping the full text intact in the DOM.
 - `plate-motion`: Springs for a background sliding along a row that can redirect at any time.

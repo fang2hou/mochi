@@ -28,7 +28,7 @@ Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transi
 - `SegmentWidths`: `"equal" | "own"`
 - `SegmentShortening`: `"never" | "auto" | "others" | "all"`
 - `SegmentShort`: `string | LucideIcon`
-- `IconColor`: `#${string}`
+- `IconColor`: `Hex | readonly [Hex, Hex, ...Hex[]] | "theme"`
 
 ## Sample
 

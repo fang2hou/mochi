@@ -33,7 +33,7 @@ import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { StableWidthText } from "../../registry/ui/stable-width-text";
-import { claudeColor, ClaudeMark, CodexMark } from "./agent-marks";
+import { claudeColor, ClaudeMark, codexColor, CodexMark } from "./agent-marks";
 import { agentPrompt } from "./agent-prompt";
 import { agentSetupTexts } from "./agent-setup-texts";
 import { CopyCommand } from "./copy-command";
@@ -47,6 +47,12 @@ const marks = {
   claude: ClaudeMark,
   codex: CodexMark,
   other: AgentFilledIcon,
+} as const;
+
+const colors = {
+  claude: claudeColor,
+  codex: codexColor,
+  other: "theme",
 } as const;
 
 function CopyPromptButton({
@@ -170,7 +176,7 @@ export function AgentSetup() {
               value: id,
               label: names[id],
               icon: marks[id],
-              iconColor: id === "claude" ? claudeColor : undefined,
+              iconColor: colors[id],
             }))}
             widths="own"
             value={agent}

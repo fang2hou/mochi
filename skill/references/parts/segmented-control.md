@@ -23,7 +23,7 @@ Files: `segmented-control.tsx`. Comes with: `icon`, `segment-forms`, `segment-la
 - `OptionBase`: `{ value: Value; label: string; count?: number | "loading"; disabled?: boolean }`
 - `OptionWithText`: `{ icon?: undefined; iconColor?: undefined; short?: string }`
 - `OptionWithIcon`: `{ icon: LucideIcon | undefined; iconColor?: IconColor | undefined; short?: string }`
-- `IconColor`: `#${string}`
+- `IconColor`: `Hex | readonly [Hex, Hex, ...Hex[]] | "theme"`
 - `OptionWithShortIcon`: `{ icon?: undefined; iconColor?: IconColor | undefined; short: LucideIcon }`
 - `SegmentedSize`: `"large" | "regular" | "compact"`
 - `SegmentWidths`: `"equal" | "own"`
