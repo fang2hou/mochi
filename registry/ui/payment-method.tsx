@@ -245,6 +245,7 @@ const isCarrier = (kind: PaymentMethodKind | undefined) =>
 
 function useMethodWords(kind: PaymentMethodKind | undefined, value: string) {
   const { locale, lastUsed } = use(Listed);
+  const isGrouped = use(IsGrouped);
   const words = useUiText(methodTexts, undefined, locale);
   const language = languageOf(useUiLocale(locale));
   return {
@@ -252,7 +253,7 @@ function useMethodWords(kind: PaymentMethodKind | undefined, value: string) {
     note:
       lastUsed === value
         ? words.lastUsed
-        : isCarrier(kind)
+        : isCarrier(kind) && !isGrouped
           ? words.carrier
           : undefined,
   };
@@ -271,6 +272,9 @@ const Listed = createContext<Listed>({
   isDisabled: false,
   lastUsed: undefined,
 });
+
+// The heading above it says the kind already.
+const IsGrouped = createContext(false);
 
 export interface PaymentMethodProps extends Omit<
   ComponentProps<"div">,
@@ -501,7 +505,7 @@ function Group({
       >
         {name}
       </span>
-      {children}
+      <IsGrouped value>{children}</IsGrouped>
     </div>
   );
 }
