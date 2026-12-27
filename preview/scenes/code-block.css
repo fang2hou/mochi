@@ -26,7 +26,10 @@
   font-style: normal;
 }
 
-.pv-tea [data-marked] {
+.pv-tea code > [data-marked] {
+  margin-inline: 8px;
+  padding-inline: 8px;
+  border-radius: var(--radius-tag);
   background: var(--color-accent-tint);
   color: var(--color-on-accent-tint);
 }
@@ -54,5 +57,10 @@
 
   .pv-tea code > span {
     padding-inline: 12px;
+  }
+
+  .pv-tea code > [data-marked] {
+    margin-inline: 6px;
+    padding-inline: 6px;
   }
 }

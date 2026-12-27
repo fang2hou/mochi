@@ -169,6 +169,20 @@ test("a scene without a part, a sheet without a scene and a scene that loads a d
   expect(problems({ ...both, "b.css": ".pv-two {}" })).toEqual([]);
 });
 
+test("a selection drawn in a scene has round corners", () => {
+  const problems = (body: string) =>
+    sceneProblems(
+      new Map([
+        ["a.tsx", ""],
+        ["a.css", `.pv-one { ${body} }`],
+      ]),
+      new Set(["a"]),
+    );
+  const ground = "background: var(--color-selection);";
+  expect(problems(ground)).toHaveLength(1);
+  expect(problems(`border-radius: var(--radius-tag); ${ground}`)).toEqual([]);
+});
+
 test("only values from React, Motion and Base UI ask for the client directive", () => {
   expect(needsClientDirective('import { useState } from "react";')).toBe(true);
   expect(

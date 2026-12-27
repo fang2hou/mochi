@@ -1,33 +1,35 @@
+/* As high as the field at rest, which so stands in the middle and grows from its upper edge down. */
+.pv-note {
+  width: 196px;
+  height: calc(2 * var(--leading-body) + 18px);
+  zoom: 1.4;
+}
+
 .pv-scene--textarea .ui-textarea {
   --surface-color: var(--color-field);
   --line-color: var(--color-accent-ink);
   --line-width: 1.5px;
-  align-self: start;
-  width: 196px;
-  margin-block-start: 26px;
   background: var(--surface-color);
-  zoom: 1.4;
 }
 
 /* The field gets its new line softly; the letters are written into it afterwards. */
 .pv-scene--textarea .ui-textarea__scroll {
-  height: 59px;
+  height: calc(2 * var(--textarea-line) + 15px);
   max-height: none;
   transition: height var(--duration-screen) var(--ease-arrive);
 }
 
 .pv-scene--textarea:not([data-beat="0"]) .ui-textarea__scroll {
-  height: 81px;
+  height: calc(3 * var(--textarea-line) + 15px);
 }
 
 @container pv-scene (width < 220px) {
-  .pv-scene--textarea .ui-textarea {
+  .pv-note {
     width: calc(100% - 24px);
-    margin-block-start: 20px;
     zoom: 1;
   }
 
-  .pv-scene--textarea .ui-textarea:is(:lang(ko), :lang(zh-Hant)) {
+  .pv-note:is(:lang(ko), :lang(zh-Hant)) {
     width: calc(100% - 12px);
     zoom: 0.92;
   }

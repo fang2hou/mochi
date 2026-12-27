@@ -4,20 +4,46 @@
   inset-inline: 32px;
 }
 
-/* The pen draws over the words once more. */
+/* The pen draws over the words once more, with a tip as round as the corners. */
 .pv-page-of-text mark {
-  background: linear-gradient(var(--color-accent-tint) 0 0) no-repeat;
-  background-size: 100% 100%;
+  background-color: var(--color-accent-tint);
   color: var(--color-on-accent-tint);
 }
 
 .pv-scene--prose[data-beat="1"] mark {
+  --ink: var(--color-accent-tint);
+  --tip: var(--radius-tag);
+
+  background:
+    linear-gradient(var(--ink) 0 0), linear-gradient(var(--ink) 0 0),
+    radial-gradient(circle at 0 100%, var(--ink) var(--tip), transparent 0),
+    radial-gradient(circle at 0 0, var(--ink) var(--tip), transparent 0);
+  background-position:
+    0 0,
+    100% 50%,
+    100% 0,
+    100% 100%;
+  background-size:
+    calc(100% - var(--tip) + 1px) 100%,
+    var(--tip) calc(100% - var(--tip) * 2 + 1px),
+    var(--tip) var(--tip),
+    var(--tip) var(--tip);
+  background-repeat: no-repeat;
   animation: pv-pen 800ms var(--ease-move);
 }
 
 @keyframes pv-pen {
   from {
-    background-size: 0% 100%;
+    background-position:
+      0 0,
+      0 50%,
+      0 0,
+      0 100%;
+    background-size:
+      0% 100%,
+      var(--tip) calc(100% - var(--tip) * 2 + 1px),
+      var(--tip) var(--tip),
+      var(--tip) var(--tip);
   }
 }
 
