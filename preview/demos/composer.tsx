@@ -122,7 +122,8 @@ const texts = defineTexts({
     queued: "表格单位统一用万元。",
     draft: "把去年的数字也列出来。",
     dictate: "语音输入",
-    dictateNote: "通过 voice 在发送按钮旁放语音按钮，识别出的文字可改完再发。",
+    dictateNote:
+      "通过 voice 在发送按钮旁添加语音按钮，识别出的文字可修改后发送。",
     spoken: "帮我找一间周五下午有空的会议室。",
     row: "替换底部行",
     rowNote: "录音时通过 row 替换底部工具栏，识别中的临时字词显示为浅色。",

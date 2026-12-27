@@ -36,7 +36,7 @@ const texts = defineTexts({
     sceneNote: "输出时自动滚到底部，往回翻看时暂停滚动。",
     failed: "失败",
     done: "已完成",
-    doneNote: "命令执行完后自动收成一行，点击可查看终端输出。",
+    doneNote: "命令执行完成后自动收起为一行，点击可查看终端输出。",
     running: "进行中",
     again: "重新播放",
     quiet: "无输出",

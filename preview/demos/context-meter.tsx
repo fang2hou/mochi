@@ -47,8 +47,8 @@ const texts = defineTexts<MeterTexts>({
     conversation: "历史对话",
     files: "附件",
     instructions: "预设指令",
-    lowNote: "删掉用不上的附件，能腾出更多对话空间。",
-    fullNote: "下次回复起会自动压缩早期对话，重要信息建议开新对话继续聊。",
+    lowNote: "移除不需要的附件，可腾出更多对话空间。",
+    fullNote: "下次回复起会自动压缩早期对话，重要信息建议开启新对话。",
   },
   en: {
     statesNote:

@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "エージェントステップ", zh: "智能体步骤", en: "Agent steps" },
+  title: { ja: "エージェントステップ", zh: "Agent 步骤", en: "Agent steps" },
   group: "agents",
   order: 7,
 };
@@ -43,7 +43,7 @@ const texts = defineTexts({
   },
   zh: {
     basic: "已完成",
-    basicNote: "完成后自动收成一行，点击可展开查看步骤。",
+    basicNote: "完成后自动收起为一行，点击可展开查看步骤。",
     running: "进行中",
     failed: "失败",
     list: "只显示步骤列表",

@@ -103,7 +103,7 @@ export function Composer({
         drop: "ここにドロップして添付",
       },
       zh: {
-        label: "发给智能体的消息",
+        label: "发给 Agent 的消息",
         placeholder: "输入消息或指令",
         send: "发送",
         stop: "停止",

@@ -89,7 +89,7 @@ const texts = defineTexts({
     noneText: "会议结束后，生成的纪要会显示在这里。",
     grows: "展开后内容变高",
     growsNote:
-      "加上 lockSide 后，内容变高时面板会留在原来弹出的那一侧，不会跳到对面。",
+      "加上 lockSide 后，内容变高时面板仍留在弹出的一侧，不会翻到另一侧。",
     addGuests: "添加参会人",
     guests: "参会人",
     oneMore: "再加一人",

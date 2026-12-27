@@ -39,10 +39,10 @@ const texts = defineTexts({
   },
   zh: {
     own: "自定义按钮组",
-    ownNote: "给当前项加上 data-selected，高亮背景就会自动滑过去。",
+    ownNote: "给当前项加上 data-selected，高亮背景会自动滑动到位。",
     across: "跨页面",
     acrossNote:
-      "给不同页面的按钮组设置相同的 group，切换页面时高亮会从原来的位置滑过来。",
+      "给不同页面的按钮组设置相同的 group，切换页面时高亮会从原位置滑到新位置。",
     none: "无选中项",
     switch: "切换页面",
     meetings: "会议",

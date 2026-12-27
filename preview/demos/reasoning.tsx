@@ -32,7 +32,7 @@ const texts = defineTexts({
   },
   zh: {
     basic: "已完成",
-    basicNote: "思考结束后自动收成一行，点击可展开查看完整过程。",
+    basicNote: "思考结束后自动收起为一行，点击可展开查看完整过程。",
     nothing: "无展开内容",
     thinking: "正在思考",
     scene: "实时思考过程",

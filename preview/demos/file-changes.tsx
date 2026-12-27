@@ -36,7 +36,7 @@ const texts = defineTexts({
     basic: "基本用法",
     basicNote: "点击文件夹可收起；没有设置打开操作时，文件名不可点击。",
     open: "打开文件",
-    openNote: "点击文件名后怎么展示，由应用自行处理。",
+    openNote: "点击文件名后的展示方式由应用自行处理。",
     opened: "打开的文件",
     nothing: "还没有打开文件。",
     title: "自定义标题",

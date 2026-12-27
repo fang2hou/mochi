@@ -114,10 +114,10 @@ ${block(themeImports, "ts")}
 把 <html> 的 lang 属性设成产品界面的语言。
 
 4. 安装 Skill
-如果项目里已经装过 mochi 的 Skill，运行命令会直接覆盖，执行前先跟我确认。按你对应的智能体选择命令：
+如果项目里已经装过 mochi 的 Skill，运行命令会直接覆盖，执行前先跟我确认。按你对应的 Agent 选择命令：
 - Claude Code：${claude.skill}
 - Codex：${codex.skill}
-- 其他智能体：${other.skill} --agent <名称> --yes
+- 其他 Agent：${other.skill} --agent <名称> --yes
   <名称> 从 ${skillAgents} 里查。
 
 5. 配置 MCP
@@ -125,7 +125,7 @@ shadcn 的 MCP 服务器会直接从 GitHub 读取 mochi 的组件列表，不�
 - Claude Code：${claude.mcp}
 - Codex：${codex.mcp}
   这条命令会写入项目目录外的 ~/.codex/config.toml，运行前先跟我确认。
-- 其他智能体：如果支持 mcpServers 配置，把下面的内容合并进配置文件，保留原有的其他服务器。
+- 其他 Agent：如果支持 mcpServers 配置，把下面的内容合并进配置文件，保留原有的其他服务器。
 ${block(other.mcp, "json")}
   如果配置格式不同（比如 OpenCode），参照它的官方文档添加同一个服务器。
 
@@ -133,7 +133,7 @@ ${block(other.mcp, "json")}
 - 运行 ${listCommand(manager)} 能正常列出组件。
 - 第 4 步输出的目录里有 SKILL.md。
 - 类型检查和构建都能通过。
-- MCP 服务器可能要重启智能体并由我授权后才生效。把需要我做的操作告诉我；生效后，用它在 ${brand.repository} 里搜一下 dialog。
+- MCP 服务器可能要重启 Agent 并由我授权后才生效。把需要我做的操作告诉我；生效后，用它在 ${brand.repository} 里搜一下 dialog。
 
 最后帮我汇总一下新建或改动了哪些文件、哪些地方没动，以及还需要我配合做什么。之后用 mochi 写界面前，先读一遍这个 Skill。`,
 

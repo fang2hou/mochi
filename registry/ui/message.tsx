@@ -82,8 +82,8 @@ export function Message({
         agent: "エージェント",
         writing: "回答を作成しています",
       },
-      zh: { user: "你", agent: "智能体", writing: "正在生成回答" },
-      "zh-Hant": { user: "你", agent: "AI 代理", writing: "正在產生回覆" },
+      zh: { user: "你", agent: "Agent", writing: "正在生成回答" },
+      "zh-Hant": { user: "你", agent: "Agent", writing: "正在產生回覆" },
       ko: {
         user: "나",
         agent: "에이전트",

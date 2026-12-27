@@ -80,9 +80,9 @@ const texts = defineTexts({
     pip: "画中画小窗",
     follows: "在 iframe 内自动生效",
     followsNote:
-      "下面是嵌在 iframe 里的内容，浮层默认就会渲染在 iframe 内部，不需要包一层 PortalHost。",
+      "下方是嵌在 iframe 内的内容，浮层默认渲染在 iframe 内部，无需包裹 PortalHost。",
     pipNote:
-      "把界面移进画中画小窗后，菜单、文字提示和对话框都会在小窗里弹出，不会跑回主窗口。",
+      "把界面移入画中画小窗后，菜单、文字提示和对话框都会在小窗内弹出，不会回到主窗口。",
     elapsed: "已用时间",
     elapsedText: "会议已进行 24 分钟。",
     end: "结束会议",
