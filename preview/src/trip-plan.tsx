@@ -25,6 +25,7 @@ import {
 import { TripTimeline } from "../../registry/ui/trip-timeline";
 import { useUiLocale } from "../../registry/ui/ui-text";
 import type { WorkProps } from "./chat-works";
+import { JointedText } from "./jointed-text";
 import { useTexts } from "./language";
 import { type TripTexts, tripTexts } from "./trip-texts";
 import {
@@ -257,7 +258,11 @@ export function TripPlan({
                     focusNext(".ui-trip-timeline button");
                   }}
                 >
-                  {t.takeTrain(formatClock(outbound[before].start, locale))}
+                  <JointedText
+                    text={t.takeTrain(
+                      formatClock(outbound[before].start, locale),
+                    )}
+                  />
                 </Button>
               </>
             ),
@@ -303,7 +308,12 @@ export function TripPlan({
       className="pv-work pv-time-work ui-lined"
       aria-label={t.title}
     >
-      <TripTimeline days={days} open={open} onOpenChange={setOpen} />
+      <TripTimeline
+        days={days}
+        open={open}
+        onOpenChange={setOpen}
+        data-asking={(isChange && !delivered) || undefined}
+      />
       <p className="pv-time-work__note">
         {isChange ? t.changeNote : t.until(money.write(rides))}
       </p>
@@ -349,7 +359,9 @@ export function TripPlan({
               disabled={isGone || isBefore}
               onClick={press}
             >
-              {isChange ? t.change(refunded) : t.book(money.write(cost))}
+              <JointedText
+                text={isChange ? t.change(refunded) : t.book(money.write(cost))}
+              />
             </FeedbackButton>
           )}
         </div>

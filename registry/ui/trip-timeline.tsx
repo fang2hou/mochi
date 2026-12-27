@@ -241,7 +241,9 @@ function Day({ day, leaving, opened, onOpen, tightMinutes }: DayProps) {
               added={!initial.has(item.id)}
               moved={moved.has(item.id)}
               // The next one begins as this one ends, and says so itself.
-              endsQuietly={stops.some(({ start }) => start === item.end)}
+              endsQuietly={(goes ? shown.map((each) => each.item) : stops).some(
+                ({ start }) => start === item.end,
+              )}
               open={opened === item.id}
               onOpenChange={(next) => onOpen(next ? item.id : null)}
             />
@@ -279,8 +281,13 @@ function Stop({
   const canOpen = stop.children !== undefined && stop.children !== null;
   const line = (
     <>
-      <span className="ui-trip-timeline__title">
-        <TextMorph text={stop.title} />
+      <span className="ui-trip-timeline__lines ui-ink-box">
+        <span className="ui-trip-timeline__title">
+          <TextMorph text={stop.title} />
+        </span>{" "}
+        {stop.note !== undefined && (
+          <span className="ui-trip-timeline__note">{stop.note}</span>
+        )}
       </span>{" "}
       {stop.price !== undefined && (
         <span className="ui-trip-timeline__price">
@@ -291,9 +298,6 @@ function Stop({
         <span className="ui-trip-timeline__chevron">
           <Icon icon={ChevronDown} />
         </span>
-      )}{" "}
-      {stop.note !== undefined && (
-        <span className="ui-trip-timeline__note">{stop.note}</span>
       )}
     </>
   );
@@ -381,7 +385,10 @@ function Gap({ gap, added, warning }: GapProps) {
         }
       >
         <span className="ui-trip-timeline__strand" aria-hidden />
-        <div className="ui-trip-timeline__spare">
+        <div
+          className="ui-trip-timeline__spare"
+          data-asking={(isTight && Boolean(warning)) || undefined}
+        >
           <span className="ui-trip-timeline__left">
             {isTight && <Icon icon={TriangleAlert} size={14} />}
             <TextMorph text={textIn(gapWords, locale)[state](time)} />

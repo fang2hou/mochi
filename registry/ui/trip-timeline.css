@@ -25,6 +25,7 @@
     min-width: 0;
     transition:
       grid-template-rows var(--duration-gentle) var(--ease-in-out),
+      margin-top var(--duration-gentle) var(--ease-in-out),
       opacity var(--duration-screen) var(--ease);
   }
 
@@ -33,11 +34,13 @@
   }
 
   .ui-trip-timeline__day[data-leaving] {
+    margin-top: 0;
     grid-template-rows: minmax(0, 0fr);
     opacity: 0;
   }
 
   .ui-trip-timeline__inner {
+    container: ui-trip-day / inline-size;
     min-width: 0;
     min-height: 0;
   }
@@ -54,9 +57,10 @@
     font-weight: 700;
   }
 
+  /* The words are inset, so the ground of a stop ends on the edge of everything around it. */
   .ui-trip-timeline__stops {
     margin: 0;
-    padding: 0;
+    padding: 0 var(--space-4);
     list-style: none;
   }
 
@@ -190,18 +194,19 @@
     align-self: end;
   }
 
-  .ui-trip-timeline__what {
+  .ui-trip-timeline__what,
+  .ui-trip-timeline__spare {
     min-width: 0;
+    padding-inline-start: var(--space-2);
   }
 
   .ui-trip-timeline__line {
     --touch-block: 0px;
     --touch-inline: 0px;
 
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    align-items: baseline;
-    column-gap: var(--space-4);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
     width: 100%;
     margin: 0;
     padding: 3px 0;
@@ -232,8 +237,12 @@
     outline-offset: -2px;
   }
 
-  .ui-trip-timeline__title {
+  .ui-trip-timeline__lines {
+    flex: 1;
     min-width: 0;
+  }
+
+  .ui-trip-timeline__title {
     color: var(--color-text-strong);
     font-size: var(--text-md);
     line-height: 22px;
@@ -241,13 +250,20 @@
   }
 
   .ui-trip-timeline__price {
+    flex: none;
     font-size: var(--text-md);
     line-height: 22px;
   }
 
+  /* Under each other, also where only some of the stops open. */
+  .ui-trip-timeline:has(.ui-trip-timeline__chevron)
+    .ui-trip-timeline__price:last-child {
+    margin-inline-end: calc(16px + var(--space-4));
+  }
+
   .ui-trip-timeline__chevron {
     display: grid;
-    align-self: center;
+    flex: none;
     color: var(--color-text-3);
     transition: rotate var(--duration-screen) var(--ease-in-out);
   }
@@ -257,8 +273,11 @@
   }
 
   .ui-trip-timeline__note {
-    grid-column: 1 / -1;
     color: var(--color-text-3);
+  }
+
+  .ui-trip-timeline__what > .ui-collapsible__panel {
+    margin-inline: calc(var(--space-4) * -1);
   }
 
   .ui-trip-timeline__what > .ui-collapsible__panel > * {
@@ -305,13 +324,20 @@
     opacity: 0;
   }
 
+  .ui-trip-timeline__time,
+  .ui-trip-timeline__price,
+  .ui-trip-timeline__left {
+    white-space: nowrap;
+  }
+
+  /* Where one has to act, the stop before it stays in view. */
   .ui-trip-timeline__spare {
+    scroll-margin-block: 176px;
     display: flex;
     flex-direction: column;
     align-items: start;
     justify-content: center;
     gap: var(--space-4);
-    min-width: 0;
     padding-block: 1px;
     color: var(--color-text-3);
   }
@@ -332,6 +358,33 @@
     .ui-trip-timeline__left {
     color: var(--color-warning);
     font-weight: 700;
+  }
+
+  /* The name keeps its words whole, so the price goes below it. */
+  @container ui-trip-day (width < 312px) {
+    .ui-trip-timeline__line {
+      flex-wrap: wrap;
+      row-gap: 0;
+      position: relative;
+    }
+
+    .ui-trip-timeline__lines {
+      flex-basis: 100%;
+    }
+
+    .ui-trip-timeline__line:has(> .ui-trip-timeline__chevron) {
+      padding-inline-end: calc(var(--space-4) * 2 + 16px);
+    }
+
+    .ui-trip-timeline .ui-trip-timeline__price:last-child {
+      margin-inline-end: 0;
+    }
+
+    .ui-trip-timeline__chevron {
+      position: absolute;
+      inset-inline-end: var(--space-4);
+      top: calc(50% - 8px);
+    }
   }
 
   @container ui-trip-timeline (width >= 520px) {
