@@ -43,7 +43,8 @@
     transition: background-color var(--duration-screen) var(--ease);
   }
 
-  /* 5 px above and below the switch, which is a little higher than the line, or a little lower when it is small. */
+  /* On one line 5 px above and below the switch, which is a little higher than the line, or a little lower when it is
+     small. Above and below a longer text it leaves the same room. */
   .ui-form-control-label:has(.ui-switch) {
     --choice-over: calc(var(--space-3) * -1);
   }
@@ -156,6 +157,11 @@
     flex: none;
     align-items: center;
     height: 22px;
+  }
+
+  /* A switch belongs to the whole text, a box or a circle to the line it is read with. */
+  .ui-form-control-label__control:has(.ui-switch) {
+    align-self: center;
   }
 
   .ui-form-control-label__text {
