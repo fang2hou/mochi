@@ -84,6 +84,11 @@ export function Alternatives({
     >
       {items.map((item) => {
         const isChosen = item.value === chosen;
+        const isLone =
+          !item.recommended &&
+          [item.note, item.differences, item.reason, item.gone].every(
+            (each) => each === undefined,
+          );
         return (
           <Radio.Root
             key={item.value}
@@ -93,6 +98,7 @@ export function Alternatives({
             aria-describedby={`${id}-${item.value}-more`}
             className={`ui-alternatives__item ui-lined ui-chrome ${pressClass}`}
             data-gone={item.gone === undefined ? undefined : ""}
+            data-lone={isLone || undefined}
           >
             <span className="ui-alternatives__head">
               <span

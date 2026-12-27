@@ -31,6 +31,8 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 - Right: `align-items: baseline` on the row, `align-self: center` on its icon.
 - Wrong: `align-items: center` around `<strong>128</strong> 件`, which lets the small 件 float at half the height of the figure.
 
+A text or an icon alone in a box, a tile or a plate stands in its middle in both directions, measured by its ink and not by its line box. Top left is only for several lines; a tile that would be alone in its row fills that row.
+
 ## Icons and gaps
 
 **5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon. One place differs: the mark at the head of a `preview-card`, where an `Avatar` around the icon stands in for a picture. Outline (`lucide-react`) is the rule. Filled (`lucide-extended-react`) says that something is on, as `pressedIcon` of a `Toggle`; duotone, from the same package, is for a large, quiet place such as an empty state, from 20 px up and best in the light. An agent and what AI wrote have the signs in `agent-icons`, never stars, a brain or a robot.

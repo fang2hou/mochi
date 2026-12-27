@@ -1,5 +1,4 @@
 .pv-scene--alternatives .ui-alternatives {
-  grid-template-columns: minmax(0, 1fr);
   width: 210px;
   zoom: 1.2;
 }

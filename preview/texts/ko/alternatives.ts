@@ -32,5 +32,12 @@ export default {
     millNote: "고객사에서 25분",
     soldOut: "매진",
     millCheaper: "−₩35,000",
+    lone: "이름만 있는 항목",
+    sendTo: "배송지",
+    home: "집",
+    homeAddress: "서울특별시 마포구 성미산로 42, 302호",
+    friend: "지은",
+    friendAddress: "경기도 성남시 분당구 정자일로 156, 804호",
+    otherAddress: "새 배송지 입력",
   },
 } satisfies FurtherTexts<typeof import("../../demos/alternatives")>;

@@ -2,8 +2,8 @@
 
 @layer components {
   .ui-alternatives {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-4);
     min-width: 0;
     font-size: var(--text-sm);
@@ -17,6 +17,7 @@
     --touch-inline: calc(var(--space-4) / -2);
 
     display: flex;
+    flex: 1 1 184px;
     flex-direction: column;
     min-width: 0;
     padding: var(--space-4) var(--space-6);
@@ -73,6 +74,27 @@
 
   .ui-alternatives__head > svg {
     flex: none;
+  }
+
+  /* Its name alone stands in the middle, and the tick beside it moves nothing. */
+  .ui-alternatives__item[data-lone] {
+    justify-content: center;
+  }
+
+  .ui-alternatives__item[data-lone] > .ui-alternatives__head {
+    position: relative;
+    justify-content: center;
+    padding-inline: calc(16px + var(--space-4));
+    text-align: center;
+  }
+
+  .ui-alternatives__item[data-lone] > .ui-alternatives__head > svg {
+    position: absolute;
+    inset-inline-end: 0;
+  }
+
+  .ui-alternatives__item[data-lone] > .ui-alternatives__more {
+    display: none;
   }
 
   .ui-alternatives__badge {

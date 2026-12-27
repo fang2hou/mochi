@@ -32,5 +32,12 @@ export default {
     millNote: "距客戶 25 分鐘",
     soldOut: "已滿房",
     millCheaper: "−NT$600",
+    lone: "僅含名稱的選項",
+    sendTo: "收件地址",
+    home: "住家",
+    homeAddress: "台北市大安區仁愛路四段112巷8號5樓",
+    friend: "筱涵",
+    friendAddress: "新北市板橋區文化路一段268號11樓之2",
+    otherAddress: "其他地址",
   },
 } satisfies FurtherTexts<typeof import("../../demos/alternatives")>;

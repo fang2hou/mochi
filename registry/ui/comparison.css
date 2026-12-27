@@ -32,6 +32,10 @@
     vertical-align: bottom;
   }
 
+  .ui-comparison__table tr > :not(:first-child) {
+    text-align: center;
+  }
+
   .ui-comparison__table tr > :first-child {
     width: 24%;
     padding-inline-start: 0;
@@ -67,7 +71,7 @@
     display: block;
     width: 48px;
     height: 48px;
-    margin-bottom: var(--space-3);
+    margin: 0 auto var(--space-3);
   }
 
   .ui-comparison__picture > * {
@@ -138,6 +142,12 @@
 
     .ui-comparison__table thead td {
       display: none;
+    }
+
+    /* Here the name has a plate of its own. */
+    .ui-comparison__table thead th {
+      align-content: center;
+      padding-block: var(--space-4);
     }
 
     .ui-comparison__table :is(thead, tbody > tr:last-child) > [data-current],

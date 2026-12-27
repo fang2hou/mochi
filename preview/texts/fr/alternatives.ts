@@ -32,5 +32,12 @@ export default {
     millNote: "À 25 min du client",
     soldOut: "Complet",
     millCheaper: "−30 €",
+    lone: "Option sans description",
+    sendTo: "Adresse",
+    home: "Domicile",
+    homeAddress: "14 rue des Martyrs, 75009 Paris",
+    friend: "Clara",
+    friendAddress: "28 rue de la République, 69002 Lyon",
+    otherAddress: "Autre adresse",
   },
 } satisfies FurtherTexts<typeof import("../../demos/alternatives")>;

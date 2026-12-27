@@ -347,6 +347,7 @@ await Promise.all([
     measureRows(language, "chat"),
     measureRows(language, "ranked-choice"),
     measureRows(language, "price-offers"),
+    measureRows(language, "alternatives"),
     measureRows(language, "parcel-track"),
   ]),
 ]);
