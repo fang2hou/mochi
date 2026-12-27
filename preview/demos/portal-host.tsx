@@ -50,7 +50,7 @@ export const meta: DemoMeta = {
   order: 11,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     pip: "ピクチャーインピクチャー",
     follows: "iframe 内で使う",

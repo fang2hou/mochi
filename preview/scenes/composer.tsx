@@ -7,7 +7,7 @@ import { Scene, useBeats } from "../src/scene";
 import { TypedText } from "../src/typed-text";
 import "./composer.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { half: "金曜の夜、", whole: "金曜の夜、6人で予約して", attach: "添付" },
   zh: { half: "帮我订周五晚", whole: "帮我订周五晚六人桌", attach: "附件" },
   en: { half: "Book a table", whole: "Book a table for six", attach: "Attach" },

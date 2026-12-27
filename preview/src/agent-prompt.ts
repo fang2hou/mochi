@@ -7,20 +7,21 @@ import {
 } from "../../tooling/agent-setup";
 import { brand, installCommand } from "../../tooling/brand";
 import type { PackageManager } from "../../tooling/package-managers";
-import type { Language, Texts } from "./language";
+import { defineTexts, textsIn } from "./define-texts";
+import type { SiteLanguage } from "./languages";
 
-const repositoryAddress = `https://github.com/${brand.repository}`;
-const skillAgents =
+export const repositoryAddress = `https://github.com/${brand.repository}`;
+export const skillAgents =
   "https://github.com/vercel-labs/skills/blob/main/docs/agents.md";
 
-const block = (code: string, language = "sh") =>
+export const block = (code: string, language = "sh") =>
   `\`\`\`${language}\n${code}\n\`\`\``;
 
 interface Commands extends ReturnType<typeof agentCommands> {
   readonly manager: PackageManager;
 }
 
-const prompts: Texts<(commands: Commands) => string> = {
+export const prompts = defineTexts<(commands: Commands) => string>({
   ja: ({
     manager,
     claude,
@@ -194,7 +195,7 @@ ${block(other.mcp, "json")}
 - If I need to restart or approve the MCP server before it works, tell me. If it is already active, test it by looking up dialog in ${brand.repository}.
 
 When you finish, list the files you created or changed, anything you skipped, and any steps left for me. Always read the mochi skill before building UI with mochi.`,
-};
+});
 
-export const agentPrompt = (language: Language, manager: PackageManager) =>
-  prompts[language]({ manager, ...agentCommands(manager) });
+export const agentPrompt = (language: SiteLanguage, manager: PackageManager) =>
+  textsIn(prompts, language)({ manager, ...agentCommands(manager) });

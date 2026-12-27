@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readdir, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import { examplesOf } from "../preview/example-code";
+import { examplesOfPage } from "../preview/example-code";
 
 // Compiles the code of every example as a new project would: the parts in `ui` beside it, and nothing of the preview.
 const root = join(import.meta.dir, "..");
@@ -42,7 +42,7 @@ try {
   const written = await Promise.all(
     pages.map(async (page) => {
       const file = join(demoFolder, page);
-      const examples = await examplesOf(file, await Bun.file(file).text());
+      const examples = await examplesOfPage(file);
       const paths: string[] = [];
       for (const { id, code } of examples)
         for (const [language, text] of Object.entries(code)) {

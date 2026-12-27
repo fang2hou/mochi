@@ -43,7 +43,7 @@ interface ApprovalTexts {
   readonly by: string;
 }
 
-const texts = defineTexts<ApprovalTexts>({
+export const texts = defineTexts<ApprovalTexts>({
   ja: {
     allowed: "許可したあと",
     allowedAlways: "今後も許可したあと",

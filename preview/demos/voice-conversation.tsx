@@ -19,7 +19,7 @@ export const meta: DemoMeta = {
   order: 21,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     scene: "会話の流れ",

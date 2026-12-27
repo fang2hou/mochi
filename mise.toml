@@ -80,6 +80,10 @@ run = "bun tooling/themes.ts --check"
 description = "Compile the code of every example as it is copied from the preview"
 run = "bun tooling/check-examples.ts"
 
+[tasks."check:texts"]
+description = "Name the texts a further language lacks; one that stands in the menu has to be complete"
+run = "bun tooling/check-texts.ts"
+
 [tasks."check:design"]
 hide = true
 run = "bun skill/scripts/review.ts registry/ui"

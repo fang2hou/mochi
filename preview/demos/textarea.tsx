@@ -15,7 +15,7 @@ export const meta: DemoMeta = {
   order: 2,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     memo: "先方は来月の導入を希望している。\n見積もりは2案で提出し、保守の範囲を分けて書く。\n次回は開発チームも同席する。",

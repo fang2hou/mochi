@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./read-aloud.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: ["明日は", "晴れ、", "洗濯", "日和です。"],
   zh: ["明天", "放晴，", "适合", "出去走走。"],
   en: ["Sunny ", "tomorrow, ", "take ", "a walk."],

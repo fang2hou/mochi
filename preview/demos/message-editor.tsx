@@ -22,7 +22,7 @@ export const meta: DemoMeta = {
   order: 26,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "インライン編集",
     basicNote: "Enter で再送信、Esc でキャンセルします。",

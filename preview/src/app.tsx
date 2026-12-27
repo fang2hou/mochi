@@ -41,7 +41,7 @@ import {
   type Demo,
 } from "./demos";
 import { headTexts } from "./head-texts";
-import { useLanguage, useLanguageChoice, useTexts } from "./language";
+import { textsIn, useLanguage, useLanguageChoice, useTexts } from "./language";
 import { LanguageSwitch } from "./language-switch";
 import { loadsAhead, loadWhenIdle, nothingToLoad } from "./loading";
 import { Mark, Wordmark } from "./mark";
@@ -55,15 +55,16 @@ import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
 import { TokensPage } from "./tokens-page";
 
-const chatCode = pageCode(() => import("./chat-page"));
+const chatCode = pageCode(() => import("./chat-page"), "chat");
 
 function Navigation() {
   const [route] = useRoute().split("/");
   const current = demos.find((demo) => demo.name === route);
   const t = useTexts(frameTexts);
   const language = useLanguage();
+  const names = useTexts(groupNames);
   const [word, setWord] = useState("");
-  const shown = findDemos(word);
+  const shown = findDemos(word, language);
   const searching = word.trim() !== "";
   const { setOpen } = useSidebar();
 
@@ -75,7 +76,7 @@ function Navigation() {
       trailing={<code>{demo.name}</code>}
       {...loadsAhead(demo.code)}
     >
-      {demo.title[language]}
+      {textsIn(demo.title, language)}
     </SidebarItem>
   );
 
@@ -138,7 +139,7 @@ function Navigation() {
               </SidebarItem>
             </SidebarGroup>
             {groups.map((group) => (
-              <SidebarGroup key={group} heading={groupNames[language][group]}>
+              <SidebarGroup key={group} heading={names[group]}>
                 {shown.filter((demo) => demo.group === group).map(linkTo)}
               </SidebarGroup>
             ))}
@@ -277,7 +278,7 @@ export function App() {
   const Samples = useLazyModule(current?.code ?? nothingToLoad);
   useEffect(() => loadWhenIdle([propsCode, chatCode]), []);
   useEffect(() => {
-    const { title, description } = headTexts[language];
+    const { title, description } = textsIn(headTexts, language);
     document.title = title;
     document
       .querySelector("meta[name=description]")

@@ -35,7 +35,7 @@ interface MorphTexts {
   readonly tool: string;
 }
 
-const texts = defineTexts<MorphTexts>({
+export const texts = defineTexts<MorphTexts>({
   ja: {
     figures: "数値の更新",
     figuresNote: "変わらない桁はその場に残し、変わった数字だけを入れ替えます。",

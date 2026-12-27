@@ -15,7 +15,7 @@ export const meta: DemoMeta = {
   order: 2,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     caret: "基本",
     caretNote: "幅2pxの文字カーソルです。入力内容に合わせて枠が伸びます。",

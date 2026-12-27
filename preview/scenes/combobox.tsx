@@ -7,7 +7,7 @@ import { Scene, useBeats } from "../src/scene";
 import { TypedText } from "../src/typed-text";
 import "./combobox.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     first: "東",
     word: "東京",

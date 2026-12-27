@@ -1,19 +1,21 @@
 import { execFile } from "node:child_process";
+import { existsSync, readdirSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { promisify } from "node:util";
 import type { Plugin } from "vite";
 import type { RegistryItem } from "../tooling/registry-items";
 import { missingPackages, missingParts } from "./missing-parts";
+import { keyOf, laidOver } from "./src/define-texts";
 import {
   declared,
+  defaultOf,
   dedent,
   edited,
   importLines,
   initOf,
   isCallOf,
-  type Language,
   languages,
   lineStartOf,
   names,
@@ -40,7 +42,7 @@ export interface ExampleSource {
   readonly id: string;
   // Right behind the name of the element, where the build adds what it has found out.
   readonly at: number;
-  readonly code: Readonly<Record<Language, string>>;
+  readonly code: Readonly<Record<string, string>>;
 }
 
 const kebab = (name: string) =>
@@ -158,6 +160,7 @@ async function formatted(
 export async function examplesOf(
   file: string,
   source: string,
+  further: Readonly<Record<string, unknown>> = {},
 ): Promise<readonly ExampleSource[]> {
   const statements = parse(file, source);
   const elements: Node[] = [];
@@ -171,7 +174,17 @@ export async function examplesOf(
     });
   if (elements.length === 0) return [];
 
-  const texts = await textsOf(file, source, statements);
+  const written = await textsOf(file, source, statements);
+  const texts: Readonly<Record<string, unknown>> = {
+    ...written,
+    ...Object.fromEntries(
+      Object.entries(further).map(([language, each]) => [
+        language,
+        laidOver(written["en"], each),
+      ]),
+    ),
+  };
+  const languagesOfCode = [...languages, ...Object.keys(further)];
   const imports = statements.filter(
     (each) => each.type === "ImportDeclaration",
   );
@@ -239,7 +252,7 @@ export async function examplesOf(
       return sheet === undefined || classes.some((one) => sheet.has(one));
     });
     const id = kebab(name);
-    for (const language of languages) {
+    for (const language of languagesOfCode) {
       const parts = own
         .filter((each) => picked.has(each))
         .map((each) => {
@@ -286,56 +299,127 @@ export async function examplesOf(
     return { id, at: nodeOf(element["name"])!.end };
   });
 
-  const written = await formatted(codes);
+  const formattedCodes = await formatted(codes);
   return found.map(({ id, at }) => ({
     id,
     at,
     code: Object.fromEntries(
-      languages.map((language) => [
+      languagesOfCode.map((language) => [
         language,
-        written.get(`${language}/${id}.tsx`)!,
+        formattedCodes.get(`${language}/${id}.tsx`)!,
       ]),
-    ) as Record<Language, string>,
+    ),
   }));
 }
 
-// Gives every Example its name in the address, its code in each language and the parts and npm packages it needs besides those of the page.
-export async function withExampleCode(
+export const textsFolder = join(import.meta.dirname, "texts");
+
+// The languages that have a folder of texts, written or on the way.
+export const furtherFolders = (): readonly string[] =>
+  existsSync(textsFolder)
+    ? readdirSync(textsFolder, { withFileTypes: true })
+        .filter((each) => each.isDirectory())
+        .map(({ name }) => name)
+    : [];
+
+// The examples of a page with their code in every language there is a text in.
+export async function examplesOfPage(
+  file: string,
+): Promise<readonly ExampleSource[]> {
+  const page = basename(file, ".tsx");
+  const further = await Promise.all(
+    furtherFolders().map(async (language) => {
+      const path = join(textsFolder, language, `${page}.ts`);
+      if (!existsSync(path)) return [];
+      const { texts } = await defaultOf(path, await readFile(path, "utf8"));
+      return [[language, texts] as const];
+    }),
+  );
+  return examplesOf(
+    file,
+    await readFile(file, "utf8"),
+    Object.fromEntries(further.flat()),
+  );
+}
+
+// Gives every Example its name in the address, its code and the parts and npm packages it needs besides those of the page.
+export function withExampleCode(
   file: string,
   source: string,
+  examples: readonly ExampleSource[],
   items: readonly RegistryItem[],
-): Promise<string> {
+): string {
   let result = source;
-  const examples = await examplesOf(file, source);
+  const page = basename(file, ".tsx");
   for (const { id, at, code } of examples.toSorted((a, b) => b.at - a.at)) {
-    const page = basename(file, ".tsx");
+    const { en: english = "" } = code;
     const needs = {
-      parts: missingParts(code.en, page, items),
-      packages: missingPackages(code.en, page, items),
+      parts: missingParts(english, page, items),
+      packages: missingPackages(english, page, items),
     };
-    result = `${result.slice(0, at)} id="${id}" code={${JSON.stringify(code)}} needs={${JSON.stringify(needs)}}${result.slice(at)}`;
+    const own = {
+      ...Object.fromEntries(languages.map((each) => [each, code[each]])),
+      key: `${keyOf(page, "code")}.${id}`,
+    };
+    result = `${result.slice(0, at)} id="${id}" code={${JSON.stringify(own)}} needs={${JSON.stringify(needs)}}${result.slice(at)}`;
   }
   return result;
 }
+
+// The code of the examples in a further language comes with its texts, so nobody loads it in another one.
+export const withCodeOfTexts = (
+  source: string,
+  language: string,
+  examples: readonly ExampleSource[],
+) =>
+  `${source.replace(/^export default /m, "const page = ")}
+export default { ...page, code: ${JSON.stringify(
+    Object.fromEntries(examples.map(({ id, code }) => [id, code[language]])),
+  )} };`;
 
 export function exampleCode(
   demoFolder: string,
   registryItems: () => readonly RegistryItem[],
 ): Plugin {
   let items: readonly RegistryItem[] | undefined;
+  const pages = new Map<string, Promise<readonly ExampleSource[]>>();
+  const examplesIn = (file: string) => {
+    const known = pages.get(file) ?? examplesOfPage(file);
+    pages.set(file, known);
+    return known;
+  };
   return {
     name: "example-code",
     enforce: "pre",
     watchChange() {
       items = undefined;
+      pages.clear();
     },
-    transform: (source, id) =>
-      id.startsWith(demoFolder) &&
-      basename(id).endsWith(".tsx") &&
-      source.includes("<Example ")
-        ? withExampleCode(id, source, (items ??= registryItems())).then(
-            (code) => ({ code, map: null }),
-          )
-        : undefined,
+    async transform(source, id) {
+      if (id.startsWith(textsFolder)) {
+        const [language = "", name = ""] = relative(textsFolder, id).split("/");
+        const demo = join(demoFolder, name.replace(/\.ts$/, ".tsx"));
+        if (name === "" || !existsSync(demo)) return undefined;
+        this.addWatchFile(demo);
+        const code = withCodeOfTexts(source, language, await examplesIn(demo));
+        return { code, map: null };
+      }
+      if (
+        !id.startsWith(demoFolder) ||
+        !id.endsWith(".tsx") ||
+        !source.includes("<Example ")
+      )
+        return undefined;
+      const examples = await examplesIn(id);
+      return {
+        code: withExampleCode(
+          id,
+          source,
+          examples,
+          (items ??= registryItems()),
+        ),
+        map: null,
+      };
+    },
   };
 }

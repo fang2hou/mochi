@@ -28,7 +28,7 @@ export const meta: DemoMeta = {
   order: 3,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     optionalField: "任意項目",
@@ -48,6 +48,8 @@ const texts = defineTexts({
     validation: "バリデーション",
     validationNote: "フォーカスが外れたときに検証します。",
     postalWrong: "郵便番号は7桁の数字で入力してください",
+    postalDigits: 7,
+    postalExample: "100-0001",
     postal: "郵便番号",
     postalHelp: "ハイフンはなくてもかまいません",
     plan: "契約プラン",
@@ -89,6 +91,8 @@ const texts = defineTexts({
     validation: "失焦校验",
     validationNote: "",
     postalWrong: "请输入 7 位数字邮政编码",
+    postalDigits: 7,
+    postalExample: "100-0001",
     postal: "邮政编码",
     postalHelp: "连字符可省略",
     plan: "套餐",
@@ -131,6 +135,8 @@ const texts = defineTexts({
     validation: "Validation",
     validationNote: "This field validates when it loses focus.",
     postalWrong: "Enter a valid 7-digit postal code",
+    postalDigits: 7,
+    postalExample: "100-0001",
     postal: "Postal code",
     postalHelp: "Dashes are optional",
     plan: "Plan",
@@ -206,15 +212,16 @@ function Validation() {
   return (
     <Field
       validationMode="onBlur"
-      validate={(value) =>
-        typeof value === "string" && /^\d{3}-?\d{4}$/u.test(value)
+      validate={(value) => {
+        const digits = String(value).replace("-", "");
+        return /^\d+$/u.test(digits) && digits.length === t.postalDigits
           ? null
-          : t.postalWrong
-      }
+          : t.postalWrong;
+      }}
       style={{ width: 280 }}
     >
       <FieldLabel>{t.postal}</FieldLabel>
-      <Input inputMode="numeric" placeholder="100-0001" />
+      <Input inputMode="numeric" placeholder={t.postalExample} />
       <FieldMessage>{t.postalHelp}</FieldMessage>
     </Field>
   );

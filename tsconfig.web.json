@@ -9,6 +9,7 @@
     "preview/src",
     "preview/demos",
     "preview/scenes",
+    "preview/texts",
     "bench"
   ],
   "exclude": ["**/*.test.ts", "**/*.test.tsx"]

@@ -26,7 +26,7 @@ export const meta: DemoMeta = {
   order: 15,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     sizes: "サイズ",
     basic: "基本",
@@ -37,7 +37,7 @@ const texts = defineTexts({
     shortNames: "短い名前",
     shortIcons: "アイコンに短縮",
     shortening: "短縮のしかた",
-    listShort: "確認",
+    listShort: "リスト",
     talkShort: "文字",
     scene: "サイドパネル",
     sceneNote:
@@ -63,7 +63,7 @@ const texts = defineTexts({
     withDisabled: "禁用单个标签",
     shortNames: "短名称",
     shortIcons: "缩短为图标",
-    shortening: "缩短方式",
+    shortening: "何时缩短",
     listShort: "清单",
     talkShort: "记录",
     scene: "侧边面板",

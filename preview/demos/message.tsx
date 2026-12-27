@@ -28,7 +28,7 @@ export const meta: DemoMeta = {
   order: 1,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     withActions: "アクション付き",
     writing: "作成中",

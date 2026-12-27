@@ -4,7 +4,7 @@ import "../../registry/ui/panel-line.css";
 import "../../registry/ui/resizable.css";
 import "./resizable.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     notes: ["花さんの誕生日会", "備品の追加注文", "新しい座席表"],
     note: "7時に屋上で。本人には内緒です。",

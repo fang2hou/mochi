@@ -12,7 +12,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/menu.css";
 import "./portal-host.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { rest: "休憩", later: ["5分延長", "10分延長"], more: "延長" },
   zh: { rest: "休息", later: ["加 5 分钟", "加 10 分钟"], more: "延长" },
   en: { rest: "Break", later: ["5 minutes", "10 minutes"], more: "Add" },

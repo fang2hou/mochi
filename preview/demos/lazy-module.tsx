@@ -22,7 +22,7 @@ export const meta: DemoMeta = {
   order: 3,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     lazy: "ホバー時の先読み",
     lazyNote:

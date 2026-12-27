@@ -16,7 +16,7 @@ import { DemoBoundary } from "./demo-boundary";
 import type { Demo } from "./demos";
 import { ExamplesAlone } from "./example";
 import { JointedText } from "./jointed-text";
-import { useLanguage } from "./language";
+import { textsIn, useLanguage } from "./language";
 import { nothingToLoad } from "./loading";
 import { isAtRest, onRest } from "./rest";
 import { SceneSkeleton, TileSkeleton } from "./page-skeletons";
@@ -160,7 +160,7 @@ export function Tile({ demo, style }: TileProps): ReactNode {
         }}
       >
         <strong>
-          <JointedText text={demo.title[language]} />
+          <JointedText text={textsIn(demo.title, language)} />
         </strong>
         <code>{demo.name}</code>
         <Icon icon={ArrowRight} size={16} />

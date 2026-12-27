@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./segmented-control.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { label: "期間", day: "日", week: "週", month: "月" },
   zh: { label: "范围", day: "日", week: "周", month: "月" },
   en: { label: "Range", day: "Day", week: "Week", month: "Month" },

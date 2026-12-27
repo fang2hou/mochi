@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./slider.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { length: "会議の長さ", minutes: "分" },
   zh: { length: "会议时长", minutes: "分钟" },
   en: { length: "Meeting length", minutes: "min" },

@@ -142,7 +142,7 @@ export const openingTexts = defineTexts({
   ja: {
     line: "もっちり心地いい、React コンポーネント。",
     ground:
-      "指先に吸い付く操作感となめらかな動き。エージェント時代に寄り添う、しなやかな UI キット。",
+      "指先に吸い付く操作感となめらかな動き。新時代のエージェントアプリをつくる UI キット。",
     start: "クイックスタート",
     folder: "components.json を作成する",
     folderNote:
@@ -158,7 +158,7 @@ export const openingTexts = defineTexts({
   },
   zh: {
     line: "手感软糯的 React 组件。",
-    ground: "交互跟手，过渡细腻，为新时代 Agent 应用提供的软糯 UI 套件。",
+    ground: "交互跟手，过渡细腻，为新时代 Agent 应用提供的 UI 套件。",
     start: "快速上手",
     folder: "创建 components.json",
     folderNote: "放在项目根目录，指定 shadcn CLI 安装组件源码的路径。",
@@ -173,7 +173,7 @@ export const openingTexts = defineTexts({
   en: {
     line: "React components with a soft touch.",
     ground:
-      "Responsive feel, fluid motion—a tactile UI kit built for modern agent apps.",
+      "Responsive feel, fluid motion—a UI kit built for modern agent apps.",
     start: "Get started",
     folder: "Configure component paths",
     folderNote:

@@ -26,7 +26,7 @@ import { painted } from "./code-block";
 import { DemoCompare } from "./compare";
 import { Code } from "./demo";
 import { demos } from "virtual:preview-index";
-import { useLanguage, useTexts, type Texts } from "./language";
+import { useTexts, type Texts } from "./language";
 import { usePackageManager } from "./package-manager";
 import { useRoute } from "./route";
 import { frameTexts } from "./texts";
@@ -211,6 +211,8 @@ function Section({ id, title, note, children }: SectionProps) {
   );
 }
 
+const noCode: Texts<string> = { ja: "", zh: "", en: "" };
+
 interface ExampleProps {
   readonly title: string;
   readonly note?: string;
@@ -236,7 +238,7 @@ export function Example({
   code,
   needs,
 }: ExampleProps) {
-  const language = useLanguage();
+  const whole = useTexts(code ?? noCode);
   const stage = (
     <div
       className="pv-example__stage"
@@ -251,9 +253,7 @@ export function Example({
     <Section id={id} title={title} note={note}>
       <div className="pv-example__frame ui-lined">
         {stage}
-        {code && (
-          <ExampleCode code={code[language]} fileName={`src/${id}.tsx`} />
-        )}
+        {code && <ExampleCode code={whole} fileName={`src/${id}.tsx`} />}
         {needs && needs.parts.length + needs.packages.length > 0 && (
           <Needs {...needs} />
         )}

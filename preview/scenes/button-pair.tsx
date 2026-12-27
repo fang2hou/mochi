@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./button-pair.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { lunch: "お昼、一緒にどう？", no: "また今度", yes: "行く" },
   zh: { lunch: "中午一起吃饭？", no: "下次吧", yes: "好啊" },
   en: { lunch: "Lunch together?", no: "Later", yes: "I’m in" },

@@ -10,7 +10,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./table.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     month: "月",
     orders: "受注",

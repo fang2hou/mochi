@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./button.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { approve: "承認", later: "あとで" },
   zh: { approve: "批准", later: "稍后" },
   en: { approve: "Approve", later: "Later" },

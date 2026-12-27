@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./sub-agent.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: ["宿を探す", "切符を取る"],
   zh: ["找酒店", "订车票"],
   en: ["Book hotel", "Get tickets"],

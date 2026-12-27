@@ -13,7 +13,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/menu.css";
 import "./menu.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     file: "見積書.pdf",
     more: "その他",

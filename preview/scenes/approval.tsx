@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./approval.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     ask: "請求書を送りますか？",
     yes: "送る",

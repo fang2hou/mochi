@@ -10,7 +10,7 @@ import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import type { UiLanguage } from "../../registry/ui/ui-text";
 import { CodeBlock } from "./code-block";
-import { useLanguage, useTexts, type Texts } from "./language";
+import { textsIn, useLanguage, useTexts, type Texts } from "./language";
 import { frameTexts } from "./texts";
 
 export { DemoCompare, DemoDo, DemoDont } from "./compare";
@@ -80,7 +80,7 @@ export function DemoSection({
       <div className="pv-section__body">{children}</div>
       {code === undefined ? null : (
         <CollapsiblePanel framed className="pv-section__code">
-          <CodeBlock code={code[language]} />
+          <CodeBlock code={textsIn(code, language)} />
         </CollapsiblePanel>
       )}
     </Collapsible>

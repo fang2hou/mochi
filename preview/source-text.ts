@@ -327,6 +327,18 @@ export function importLines(
   });
 }
 
+// What a file exports by default, worked out without the rest of the page. Types are all it may import.
+export async function defaultOf(
+  file: string,
+  source: string,
+): Promise<Readonly<Record<string, unknown>>> {
+  const { code } = await transformWithOxc(source, file);
+  const module = (await import(
+    `data:text/javascript,${encodeURIComponent(code)}`
+  )) as { readonly default: Readonly<Record<string, unknown>> };
+  return module.default;
+}
+
 export async function textsOf(
   file: string,
   source: string,
@@ -338,14 +350,10 @@ export async function textsOf(
       ? nodesOf(call?.["arguments"])[0]
       : undefined;
     if (given === undefined) continue;
-    const { code } = await transformWithOxc(
-      `export default (${source.slice(given.start, given.end)});`,
+    return defaultOf(
       file.replace(/\.tsx$/, ".texts.ts"),
+      `export default (${source.slice(given.start, given.end)});`,
     );
-    const module = (await import(
-      `data:text/javascript,${encodeURIComponent(code)}`
-    )) as { readonly default: Readonly<Record<string, unknown>> };
-    return module.default;
   }
   return {};
 }

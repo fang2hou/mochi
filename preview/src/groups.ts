@@ -1,3 +1,5 @@
+import { defineTexts } from "./define-texts";
+
 export const groups = [
   "basics",
   "inputs",
@@ -11,9 +13,7 @@ export const groups = [
 
 export type DemoGroup = (typeof groups)[number];
 
-export const groupNames: Readonly<
-  Record<"ja" | "zh" | "en", Readonly<Record<DemoGroup, string>>>
-> = {
+export const groupNames = defineTexts<Readonly<Record<DemoGroup, string>>>({
   ja: {
     basics: "基本",
     inputs: "入力",
@@ -44,4 +44,4 @@ export const groupNames: Readonly<
     motion: "Motion",
     agents: "AI agents",
   },
-};
+});

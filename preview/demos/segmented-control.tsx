@@ -32,7 +32,7 @@ export const meta: DemoMeta = {
   order: 14,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote: "",
@@ -53,7 +53,7 @@ const texts = defineTexts({
     iconColors: "アイコンの色",
     app: "アプリ",
     docs: "文書",
-    sheets: "表",
+    sheets: "表計算",
     slides: "スライド",
     counts: "件数付き",
     loading: "件数の読み込み中",
@@ -89,7 +89,7 @@ const texts = defineTexts({
     iconOnly: "纯图标",
     shortNames: "短名称",
     shortIcons: "缩短为图标",
-    shortening: "缩短方式",
+    shortening: "何时缩短",
     weekday: "星期",
     monday: "星期一",
     tuesday: "星期二",

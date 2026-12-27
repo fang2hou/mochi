@@ -29,7 +29,7 @@ interface SourceTexts {
   readonly sources: readonly Source[];
 }
 
-const texts = defineTexts<SourceTexts>({
+export const texts = defineTexts<SourceTexts>({
   ja: {
     basic: "文中の出典番号",
     list: "出典の一覧",

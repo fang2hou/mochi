@@ -22,7 +22,7 @@ export const meta: DemoMeta = {
   order: 2,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote: "秒が進んでも表示幅は変わりません。",

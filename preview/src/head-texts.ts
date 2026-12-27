@@ -1,11 +1,11 @@
-import type { Texts } from "./language";
+import { defineTexts } from "./define-texts";
 
 interface HeadTexts {
   readonly title: string;
   readonly description: (components: number) => string;
 }
 
-export const headTexts: Texts<HeadTexts> = {
+export const headTexts = defineTexts<HeadTexts>({
   ja: {
     title: "mochi - もちもちの UI コンポーネント集",
     description: (components) =>
@@ -21,4 +21,4 @@ export const headTexts: Texts<HeadTexts> = {
     description: () =>
       "Over 100 React 19 components on Base UI and plain CSS, from forms to AI chat. Copy the source into your project with the shadcn CLI—no Tailwind needed.",
   },
-};
+});

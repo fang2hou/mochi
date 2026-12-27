@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./list-highlight.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { day: ["朝会", "昼休み", "おやつ"] },
   zh: { day: ["早会", "午饭", "下午茶"] },
   en: { day: ["Stand-up", "Lunch", "Coffee"] },

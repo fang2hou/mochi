@@ -13,7 +13,7 @@ export const meta: DemoMeta = {
   order: 17,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     longCommand: "長いコマンド",

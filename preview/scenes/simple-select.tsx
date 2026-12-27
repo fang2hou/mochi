@@ -11,7 +11,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./simple-select.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     sizes: ["M", "L"],
     drinks: [

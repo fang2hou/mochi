@@ -40,7 +40,7 @@ type Pair = [string, string];
 type Row = [string, string, string];
 type Months = [string, string, string, string, string, string];
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     textShape: "テキスト段落",

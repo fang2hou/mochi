@@ -5,7 +5,7 @@ export const languages = ["ja", "zh", "en"] as const;
 export type Language = (typeof languages)[number];
 
 const furtherLanguages = [
-  { language: "ko", isWritten: false },
+  { language: "ko", isWritten: true },
   { language: "zh-Hant", isWritten: false },
   { language: "fr", isWritten: false },
 ] as const;
@@ -14,12 +14,25 @@ export type FurtherLanguage = (typeof furtherLanguages)[number]["language"];
 
 export type SiteLanguage = Language | FurtherLanguage;
 
+export const furtherWritten: readonly FurtherLanguage[] = furtherLanguages
+  .filter(({ isWritten }) => isWritten)
+  .map(({ language }) => language);
+
+export const completeLanguages: readonly SiteLanguage[] = [
+  ...languages,
+  ...furtherWritten,
+];
+
+// Chinese and Japanese put nothing between two sentences.
+export const spacesSentences = (language: SiteLanguage) =>
+  !/^(?:ja|zh)/.test(language);
+
 // `?languages=all` in the address shows those without texts too, to look at the switch.
 export const languagesInMenu = (search: string): readonly FurtherLanguage[] => {
   const all = new URLSearchParams(search).get("languages") === "all";
-  return furtherLanguages
-    .filter(({ isWritten }) => isWritten || all)
-    .map(({ language }) => language);
+  return all
+    ? furtherLanguages.map(({ language }) => language)
+    : furtherWritten;
 };
 
 export const isWrittenLanguage = (

@@ -1,5 +1,5 @@
 import type { ThemeName } from "./theme";
-import { defineTexts, type Texts } from "./language";
+import { defineTexts } from "./language";
 import type { PairingName } from "./theme-pairings";
 
 interface ThemeWords {
@@ -7,7 +7,7 @@ interface ThemeWords {
   readonly about: string;
 }
 
-export const themeWords: Texts<Readonly<Record<ThemeName, ThemeWords>>> = {
+export const themeWords = defineTexts<Readonly<Record<ThemeName, ThemeWords>>>({
   ja: {
     ink: { name: "墨と金", about: "セピアの墨色に、アクセントの金色。" },
     technology: { name: "テクノロジー", about: "涼しい白に、澄んだ青。" },
@@ -53,9 +53,9 @@ export const themeWords: Texts<Readonly<Record<ThemeName, ThemeWords>>> = {
       about: "Choose your colors and warmth to generate a full palette.",
     },
   },
-};
+});
 
-export const pairingWords: Texts<Readonly<Record<PairingName, string>>> = {
+export const pairingWords = defineTexts<Readonly<Record<PairingName, string>>>({
   ja: {
     yuzu: "柚子",
     indigo: "藍染",
@@ -77,7 +77,7 @@ export const pairingWords: Texts<Readonly<Record<PairingName, string>>> = {
     hojicha: "Hojicha",
     azuki: "Azuki",
   },
-};
+});
 
 export const themeTexts = defineTexts({
   ja: {

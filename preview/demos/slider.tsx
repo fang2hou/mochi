@@ -14,7 +14,7 @@ export const meta: DemoMeta = {
   order: 13,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     withValue: "ラベルと現在値",

@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./number-field.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { label: "人数", unit: "名" },
   zh: { label: "人数", unit: "人" },
   en: { label: "Attendees", unit: "people" },

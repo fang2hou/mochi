@@ -14,7 +14,7 @@ export const meta: DemoMeta = {
   order: 3,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "モデルのみ",
     effort: "モデルと思考時間",

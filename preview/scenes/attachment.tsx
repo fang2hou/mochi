@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./attachment.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { photo: "花見.jpg", file: "会場の見積.pdf" },
   zh: { photo: "春游合影.jpg", file: "场地报价.pdf" },
   en: { photo: "Picnic.jpg", file: "Venue quote.pdf" },

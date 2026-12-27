@@ -26,7 +26,7 @@ export const meta: DemoMeta = {
   order: 3,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     shrinking: "内容が収まるとき",
     coloured: "色付きの背景",

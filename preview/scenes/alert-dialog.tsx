@@ -6,7 +6,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/dialog.css";
 import "./alert-dialog.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { title: "写真12枚を削除？", cancel: "キャンセル", remove: "削除" },
   zh: { title: "删除 12 张照片？", cancel: "取消", remove: "删除" },
   en: { title: "Delete 12 photos?", cancel: "Cancel", remove: "Delete" },

@@ -6,7 +6,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./toggle-group.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     word: "ありがとう",
     group: "文字の書式",

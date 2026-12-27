@@ -7,7 +7,7 @@ import {
 } from "virtual:preview-index";
 import type { LazyModule } from "../../registry/ui/lazy-module";
 import type { DemoGroup } from "./groups";
-import type { Texts } from "./language";
+import { type SiteLanguage, type Texts, textsIn } from "./language";
 import { pageCode } from "./page-code";
 
 export { componentCount } from "virtual:preview-index";
@@ -19,7 +19,8 @@ export interface DemoMeta {
   readonly order: number;
 }
 
-export interface Demo extends DemoEntry {
+export interface Demo extends Omit<DemoEntry, "title"> {
+  readonly title: Texts<string>;
   readonly code: LazyModule<ComponentType>;
   // What its tile on the opening page shows; without one the tile shows the page of the examples.
   readonly scene: LazyModule<ComponentType> | undefined;
@@ -41,8 +42,13 @@ export const demos: readonly Demo[] = entries.map((entry) => {
   const scene = scenes[`../scenes/${entry.name}.tsx`];
   return {
     ...entry,
-    code: pageCode(loaders[`../demos/${entry.name}.tsx`] ?? missing),
-    scene: scene === undefined ? undefined : pageCode(scene),
+    title: { ...entry.title, key: `titles.${entry.name}` },
+    code: pageCode(
+      loaders[`../demos/${entry.name}.tsx`] ?? missing,
+      entry.name,
+    ),
+    scene:
+      scene === undefined ? undefined : pageCode(scene, `scenes/${entry.name}`),
     item: items.find((item) => item.name === entry.name),
   };
 });
@@ -50,11 +56,14 @@ export const demos: readonly Demo[] = entries.map((entry) => {
 const plain = (text: string) => text.toLowerCase().replaceAll(/[\s-]/g, "");
 
 // By the name in any of the languages or in the code; names that begin with the word come first.
-export function findDemos(word: string): readonly Demo[] {
+export function findDemos(
+  word: string,
+  language: SiteLanguage,
+): readonly Demo[] {
   const needle = plain(word);
   if (needle === "") return demos;
-  const names = (demo: Demo) =>
-    [demo.name, ...Object.values(demo.title)].map(plain);
+  const names = ({ name, title }: Demo) =>
+    [name, title.ja, title.zh, title.en, textsIn(title, language)].map(plain);
   const rank = (demo: Demo) =>
     names(demo).some((name) => name.startsWith(needle)) ? 0 : 1;
   return demos

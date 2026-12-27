@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./checkbox.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { room: "会議室の予約", slides: "資料の印刷", invite: "案内を送る" },
   zh: { room: "订会议室", slides: "打印资料", invite: "发出邀请" },
   en: { room: "Book the room", slides: "Print slides", invite: "Send invites" },

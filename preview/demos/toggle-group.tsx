@@ -25,7 +25,7 @@ export const meta: DemoMeta = {
   order: 17,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote: "選べるのは1つだけで、もう一度クリックすると選択が外れます。",

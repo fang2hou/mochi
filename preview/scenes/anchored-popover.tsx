@@ -6,7 +6,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/popover.css";
 import "./anchored-popover.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     text: ["見本は", "水曜", "です。"],
     more: ["受付で預かり、", "棚に並べます。"],

@@ -35,7 +35,7 @@ export const meta: DemoMeta = {
   order: 7,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     placeholder: "プレースホルダー",

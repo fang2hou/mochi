@@ -127,7 +127,7 @@ export function Composer({
         stop: "중지",
         queue: "대기열에 추가",
         talk: "음성 대화 시작",
-        drop: "여기에 놓아 파일 첨부",
+        drop: "여기에 파일을 놓아 첨부",
       },
       en: {
         label: "Message",

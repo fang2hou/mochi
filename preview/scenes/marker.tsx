@@ -4,7 +4,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./marker.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { before: "また明日！", day: "今日", after: "おはよう！" },
   zh: { before: "明天见！", day: "今天", after: "早上好！" },
   en: { before: "See you tomorrow!", day: "Today", after: "Good morning!" },

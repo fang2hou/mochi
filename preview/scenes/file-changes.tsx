@@ -6,7 +6,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/file-changes.css";
 import "./file-changes.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { edited: "料金表.csv", added: "お知らせ.md" },
   zh: { edited: "价目表.csv", added: "通知.md" },
   en: { edited: "prices.csv", added: "notice.md" },

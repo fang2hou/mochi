@@ -46,7 +46,7 @@ export const meta: DemoMeta = {
   order: 17,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     beside: "左右に分割",
     besideNote:

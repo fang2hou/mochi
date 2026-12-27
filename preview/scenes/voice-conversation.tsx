@@ -4,7 +4,7 @@ import { usePageRests } from "../src/rest";
 import { Scene, useBeats } from "../src/scene";
 import "./voice-conversation.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: ["来週の", "出張なんだけど…"],
   zh: ["下周我要", "去趟杭州……"],
   en: ["So, about ", "next week…"],

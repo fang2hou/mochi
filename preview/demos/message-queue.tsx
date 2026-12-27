@@ -15,7 +15,7 @@ export const meta: DemoMeta = {
   order: 25,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote: "送信待ちのメッセージを編集、取り消し、今すぐ送信できます。",

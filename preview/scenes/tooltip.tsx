@@ -6,7 +6,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/tooltip.css";
 import "./tooltip.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { reply: "返信", archive: "アーカイブ", star: "スター", remove: "削除" },
   zh: { reply: "回复", archive: "归档", star: "标记", remove: "删除" },
   en: { reply: "Reply", archive: "Archive", star: "Star", remove: "Delete" },

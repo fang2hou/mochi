@@ -16,7 +16,7 @@ export const meta: DemoMeta = {
   order: 6,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote: "上下キーで1ずつ、Shift + 上下キーで10ずつ増減します。",
@@ -44,8 +44,10 @@ const texts = defineTexts({
     persons: "名",
     upTo: "定員は30名です",
     perPerson: "1名あたりの料金",
+    price: 4800,
     yen: "円",
     sum: "合計",
+    sign: "¥",
   },
   zh: {
     basic: "基本用法",
@@ -73,8 +75,10 @@ const texts = defineTexts({
     persons: "人",
     upTo: "最多可容纳 30 人",
     perPerson: "每人费用",
+    price: 4800,
     yen: "元",
     sum: "合计",
+    sign: "¥",
   },
   en: {
     basic: "Basic",
@@ -103,8 +107,10 @@ const texts = defineTexts({
     persons: "people",
     upTo: "Up to 30 people",
     perPerson: "Price per person",
+    price: 4800,
     yen: "USD",
     sum: "Total",
+    sign: "¥",
   },
 });
 
@@ -149,7 +155,7 @@ function Money() {
       label={t.amount}
       defaultValue={128000}
       step={1000}
-      leading="¥"
+      leading={t.sign}
       steppers={false}
       style={{ width: 184 }}
     />
@@ -255,7 +261,7 @@ function Invalid() {
 function RoomCost() {
   const t = useTexts(texts);
   const [people, setPeople] = useState<number | null>(8);
-  const [price, setPrice] = useState<number | null>(4800);
+  const [price, setPrice] = useState<number | null>(t.price);
   return (
     <div style={{ display: "grid", gap: "var(--space-8)", width: 320 }}>
       <Field>

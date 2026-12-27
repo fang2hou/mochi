@@ -1,0 +1,30 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "기본",
+    row: "가로 배열",
+    withText: "설명 포함",
+    cards: "카드형",
+    cardsNote: "",
+    oneDisabled: "특정 항목 비활성화",
+    disabled: "비활성화",
+    scene: "배송 방법 선택",
+    fee: "배송비",
+    free: "무료",
+    yen: "₩3,000",
+    range: "알림 범위",
+    all: "모든 업데이트",
+    mine: "멘션과 내 글의 답변만",
+    none: "받지 않음",
+    digest: "하루 한 번 요약 알림",
+    language: "언어",
+    delivery: "배송 방법",
+    standard: "일반 배송",
+    standardNote: "영업일 기준 3일에서 5일 안에 도착하며 무료입니다.",
+    express: "빠른 배송",
+    expressNote: "다음 영업일에 도착하며 배송비는 3,000원입니다.",
+    pickup: "매장 직접 수령",
+    pickupNote: "준비가 완료되면 이메일로 바로 안내해 드립니다.",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/radio-group")>;

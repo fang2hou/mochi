@@ -7,7 +7,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./collapsible.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     first: "先日はありがとう\nございました。",
     more: "続きを読む",

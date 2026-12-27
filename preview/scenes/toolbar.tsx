@@ -16,7 +16,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./toolbar.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     bar: "書式",
     bold: "太字",

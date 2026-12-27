@@ -6,11 +6,13 @@ import {
   use,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
+import { type Texts, textsIn } from "./define-texts";
+import { hasTexts, textsFor, keepOnly } from "./further-texts";
 import {
   isWrittenLanguage,
-  type Language,
   languageOfBrowser,
   languages,
   languagesInMenu,
@@ -18,9 +20,8 @@ import {
 } from "./languages";
 import { afterPaint } from "./loading";
 
-export { type Language, languages } from "./languages";
-
-export type Texts<Text> = Readonly<Record<Language, Text>>;
+export { defineTexts, type Texts, textsIn } from "./define-texts";
+export { type Language, languages, type SiteLanguage } from "./languages";
 
 const storageKey = "preview-language";
 const addressKey = "lang";
@@ -33,8 +34,8 @@ const isOffered = (value: string | null): value is SiteLanguage =>
   offered.some((language) => language === value);
 
 // English stands in for a language without texts.
-const writtenFor = (language: SiteLanguage): Language =>
-  isWrittenLanguage(language) ? language : "en";
+const writtenFor = (language: SiteLanguage): SiteLanguage =>
+  hasTexts(language) ? language : "en";
 
 function remembered(): string | null {
   try {
@@ -53,6 +54,11 @@ function startingLanguage(): SiteLanguage {
 }
 
 const starting = startingLanguage();
+
+// Nothing to wait for in a language whose texts come with the code.
+export const startingTexts = isWrittenLanguage(starting)
+  ? undefined
+  : textsFor(starting);
 
 function show(language: SiteLanguage) {
   document.documentElement.lang = writtenFor(language);
@@ -88,16 +94,25 @@ const ChoiceContext = createContext<LanguageChoice>({
 export function LanguageProvider({ children }: PropsWithChildren) {
   const [chosen, setChosen] = useState(starting);
   const [language, setLanguage] = useState(starting);
+  const last = useRef(starting);
   useLayoutEffect(() => {
     show(language);
+    if (last.current === language) keepOnly(language);
   }, [language]);
   const choice = useMemo(
     () => ({
       chosen,
       choose: (next: SiteLanguage) => {
+        last.current = next;
         setChosen(next);
         remember(next);
-        afterPaint(() => startTransition(() => setLanguage(next)));
+        const follow = () => {
+          if (last.current === next) startTransition(() => setLanguage(next));
+        };
+        afterPaint(() => {
+          if (isWrittenLanguage(next)) follow();
+          else void textsFor(next).then(follow);
+        });
       },
     }),
     [chosen],
@@ -111,17 +126,7 @@ export function LanguageProvider({ children }: PropsWithChildren) {
 
 export const useLanguageChoice = (): LanguageChoice => use(ChoiceContext);
 
-export const useLanguage = (): Language => use(LanguageContext);
+export const useLanguage = (): SiteLanguage => use(LanguageContext);
 
-// The shape comes from the Japanese text, so a key missing in another language does not compile.
-export function defineTexts<Text>(texts: {
-  readonly ja: Text;
-  readonly zh: NoInfer<Text>;
-  readonly en: NoInfer<Text>;
-}): Texts<Text> {
-  return texts;
-}
-
-export function useTexts<Text>(texts: Texts<Text>): Text {
-  return texts[useLanguage()];
-}
+export const useTexts = <Text>(texts: Texts<Text>): Text =>
+  textsIn(texts, useLanguage());

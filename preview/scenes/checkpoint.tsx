@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./checkpoint.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     before: "表紙を青にしました",
     name: "初稿",

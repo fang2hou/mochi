@@ -5,7 +5,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./message-editor.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     words: ["会議は", "木曜", "金曜", ""],
     cancel: "キャンセル",

@@ -3,6 +3,7 @@ import { defineConfig } from "vite";
 import { exampleCode } from "./example-code";
 import { demoFolder, previewIndex, registryItems } from "./preview-index";
 import { sampleCode } from "./sample-code";
+import { textKeys } from "./text-keys";
 
 const port = Number(process.env["PORT"] ?? 5173);
 
@@ -13,6 +14,7 @@ export default defineConfig({
   plugins: [
     exampleCode(demoFolder, registryItems),
     sampleCode(demoFolder),
+    textKeys(import.meta.dirname),
     react(),
     previewIndex(),
   ],

@@ -5,7 +5,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/toast.css";
 import "./toast.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { copied: "コピーしました", saved: "保存しました" },
   zh: { copied: "已复制链接", saved: "纪要已保存" },
   en: { copied: "Link copied", saved: "Notes saved" },

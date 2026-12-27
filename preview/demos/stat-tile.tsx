@@ -16,7 +16,7 @@ export const meta: DemoMeta = {
   order: 13,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "基本",
     main: "強調表示",
@@ -34,6 +34,7 @@ const texts = defineTexts({
     hours: "時間",
     cost: "費用",
     toggle: "読み込み状態を切り替え",
+    spent: "¥12,400",
   },
   zh: {
     basic: "基本用法",
@@ -52,6 +53,7 @@ const texts = defineTexts({
     hours: "小时",
     cost: "费用",
     toggle: "切换加载状态",
+    spent: "¥12,400",
   },
   en: {
     basic: "Basic",
@@ -71,6 +73,7 @@ const texts = defineTexts({
     hours: "hours",
     cost: "Cost",
     toggle: "Toggle loading",
+    spent: "¥12,400",
   },
 });
 
@@ -115,7 +118,7 @@ function LongValue() {
     <Card style={{ width: 620 }}>
       <StatGroup>
         <StatTile label={t.made} value="128" unit={t.items} />
-        <StatTile label={t.cost} value="¥12,400" wrap />
+        <StatTile label={t.cost} value={t.spent} wrap />
       </StatGroup>
     </Card>
   );
@@ -162,11 +165,7 @@ function Month() {
             value={loaded ? "46.5" : undefined}
             unit={t.hours}
           />
-          <StatTile
-            label={t.cost}
-            value={loaded ? "¥12,400" : undefined}
-            wrap
-          />
+          <StatTile label={t.cost} value={loaded ? t.spent : undefined} wrap />
         </StatGroup>
       </Card>
       <Button tone="ghost" size="small" onClick={() => setLoaded(!loaded)}>

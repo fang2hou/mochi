@@ -15,7 +15,7 @@ export const meta: DemoMeta = {
   order: 8,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     basic: "完了",
     basicNote: "1行にまとまり、クリックすると展開できます。",

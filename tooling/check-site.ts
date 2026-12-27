@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
-import { languages } from "../preview/src/languages";
+import { completeLanguages } from "../preview/src/languages";
 import { serveSite } from "./built-site";
 import { cutLights, holdLights } from "./cut-light";
 import { offCentre } from "./ink-centre";
@@ -15,8 +15,10 @@ import { unparallelCorners } from "./parallel-corners";
 // Opens every page of the built preview in every language and names whatever goes wrong there.
 const root = join(import.meta.dir, "..");
 // A letter as high and as deep as most of its script; Latin ones stand on the baseline.
-const inkSamples = { ja: "国", zh: "国", en: "H" } as const;
-const tabsPerLanguage = 4;
+const inkSampleOf = (language: string) =>
+  /^(?:ja|zh)/.test(language) ? "国" : language === "ko" ? "한" : "H";
+// As many at once however many languages there are, for a crowd of pages runs out of patience.
+const tabsPerLanguage = Math.max(1, Math.floor(12 / completeLanguages.length));
 const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
 const limitMs = 240_000;
@@ -122,7 +124,7 @@ const browser = await (
   process.exit(1);
 });
 
-async function visit(language: (typeof languages)[number], tab: number) {
+async function visit(language: string, tab: number) {
   const own = routes.filter((_, index) => index % tabsPerLanguage === tab);
   const stand = (route: string) =>
     standing.set(`${language} ${tab}`, `#/${route} (${language})`);
@@ -149,7 +151,7 @@ async function visit(language: (typeof languages)[number], tab: number) {
       await page.waitForFunction(isThere, route, { timeout: patienceMs });
       const broken = page.locator("[data-broken]");
       if ((await broken.count()) > 0) report(await broken.first().innerText());
-      for (const lines of await page.evaluate(offCentre, inkSamples[language]))
+      for (const lines of await page.evaluate(offCentre, inkSampleOf(language)))
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
@@ -220,7 +222,7 @@ async function lookAtLights(route: string) {
 }
 
 await Promise.all(
-  languages.flatMap((language) =>
+  completeLanguages.flatMap((language) =>
     Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
@@ -232,6 +234,6 @@ await site.stop();
 for (const problem of [...problems].sort()) console.error(problem);
 const seconds = Math.round((performance.now() - start) / 1000);
 console.log(
-  `${routes.length * languages.length} pages, ${problems.size} problems, ${seconds} s`,
+  `${routes.length * completeLanguages.length} pages, ${problems.size} problems, ${seconds} s`,
 );
 process.exit(problems.size === 0 ? 0 : 1);

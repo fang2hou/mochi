@@ -3,7 +3,7 @@ import { defineTexts, useTexts } from "../src/language";
 import { Scene } from "../src/scene";
 import "./shimmer-text.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: { work: "翻訳中" },
   zh: { work: "翻译中" },
   en: { work: "Translating" },

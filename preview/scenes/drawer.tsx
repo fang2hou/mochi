@@ -3,7 +3,7 @@ import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/drawer.css";
 import "./drawer.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     title: "出張の経費",
     items: [

@@ -16,7 +16,8 @@ const around = ["en", "ja", "zh", "ko"] as const;
 const Greeting = () => useUiText(greetings).hello;
 
 export default function UiTextScene() {
-  const own = around.indexOf(useLanguage());
+  const shown = useLanguage();
+  const own = around.findIndex((language) => language === shown);
   const beat = useBeats(700, 700, 900);
   return (
     <Scene name="ui-text" beat={beat} ground="desk">

@@ -30,7 +30,7 @@ export const meta: DemoMeta = {
   order: 4,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     app: "要素を指定して開く",
     appNote:

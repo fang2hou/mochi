@@ -4,7 +4,7 @@ import { Scene, useBeats } from "../src/scene";
 import "./avatar.css";
 
 // Six, two on either side of the face, and six.
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: "佐藤 高橋 中村 渡辺 小林 加藤 吉田 山本 森 清水 井上 木村 斎藤 岡田 藤田 石川",
   zh: "晓雯 陈宇 思远 吴磊 嘉欣 子涵 雨桐 建国 文静 志强 海燕 俊杰 若琳 天佑 丽华 一鸣",
   en: "MR OC ID SW JT AK LP NB EF HV RG TS CD YM BW PL",

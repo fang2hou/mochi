@@ -14,7 +14,7 @@ export const meta: DemoMeta = {
   order: 4,
 };
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     emptyTitle: "未入力",
     hint: "会議名を入力",

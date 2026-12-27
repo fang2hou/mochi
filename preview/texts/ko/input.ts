@@ -1,0 +1,41 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "기본",
+    withIcon: "아이콘 포함",
+    withUnit: "단위 표시",
+    withButton: "버튼 포함",
+    passwordField: "비밀번호",
+    emailWrong: "seoyeon@",
+    mail: "seoyeon@example.com",
+    number: "회의 ID",
+    sizesNote:
+      "높이는 40px, 36px, 32px, 28px 네 가지이며 모서리 둥글기도 크기에 비례합니다.",
+    scene: "Enter 키로 항목 추가",
+    sizes: "크기",
+    meeting: "회의 이름",
+    review: "분기 실적 리뷰",
+    enterName: "회의 이름을 입력하세요",
+    invalid: "입력 오류",
+    readOnly: "읽기 전용",
+    disabled: "비활성화",
+    email: "이메일 주소",
+    room: "회의실",
+    room2: "제2회의실",
+    budget: "예산",
+    tax: "부가세 포함",
+    password: "비밀번호",
+    hide: "숨기기",
+    show: "표시",
+    invite: "초대 링크",
+    copy: "복사",
+    sceneNote:
+      "Enter를 누르면 항목이 추가되며, 한글 조합을 확정할 때 누르는 Enter는 무시됩니다.",
+    lastTime: "지난 회의 할 일 점검",
+    nextTerm: "다음 분기 담당 업무 배정",
+    addAgenda: "안건 추가",
+    add: "추가",
+    sign: "₩",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/input")>;

@@ -4,7 +4,7 @@ import "../../registry/ui/preview-card.css";
 import "../../registry/ui/citation.css";
 import "./citation.css";
 
-const texts = defineTexts({
+export const texts = defineTexts({
   ja: {
     said: "忘年会は12月18日",
     title: "忘年会の案内",
