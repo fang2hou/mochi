@@ -148,6 +148,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `context-use`: Calculates context usage ratio, low-context thresholds, and locale-formatted counts.
 - `copy-button`: Button that copies text to the clipboard and shows a checkmark, icon-only or with a label.
 - `crossfade`: Shared crossfade curve for in-place transitions where outgoing and incoming opacities always sum to 1.
+- `drawer-pull`: Turns a pull further than open into the stretch of a `drawer`, with growing resistance up to a limit.
 - `elapsed-minutes`: Live whole minutes elapsed since a given time.
 - `error-reports`: Dispatches errors caught by `error-boundary`.
 - `file-name`: File type, formatted size, and middle-truncated filename preserving the extension.

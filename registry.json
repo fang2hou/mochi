@@ -62,6 +62,7 @@
         "fang2hou/mochi/dialog",
         "fang2hou/mochi/dictation",
         "fang2hou/mochi/drawer",
+        "fang2hou/mochi/drawer-pull",
         "fang2hou/mochi/elapsed-minutes",
         "fang2hou/mochi/elapsed-time",
         "fang2hou/mochi/empty-state",
@@ -1487,6 +1488,7 @@
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
+        "fang2hou/mochi/drawer-pull",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
@@ -1503,6 +1505,21 @@
           "path": "registry/ui/drawer.css",
           "type": "registry:ui",
           "target": "@ui/drawer.css"
+        }
+      ]
+    },
+    {
+      "name": "drawer-pull",
+      "type": "registry:ui",
+      "title": "drawer-pull",
+      "description": "Turns a pull further than open into the stretch of a drawer, with growing resistance up to a limit.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/drawer-pull.ts",
+          "type": "registry:ui",
+          "target": "@ui/drawer-pull.ts"
         }
       ]
     },
