@@ -1,7 +1,7 @@
 "use client";
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
-import { Building2, ChevronDown, CreditCard, Store } from "lucide-react";
+import { ChevronDown, CreditCard, type LucideIcon } from "lucide-react";
 import {
   Children,
   createContext,
@@ -21,14 +21,27 @@ import {
 } from "./collapsible";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import {
+  BankTransferIcon,
+  CashOnDeliveryIcon,
+  ContactlessIcon,
+  ConvenienceStoreIcon,
+  GiftCardIcon,
+  PayLaterIcon,
+  PhoneBillIcon,
+  WalletIcon,
+} from "./payment-icons";
 import type { PaymentMarkTone } from "./payment-mark";
-import { ApplePayMark, GooglePayMark, PayPalMark } from "./payment-marks";
-import { AlipayMark, WeChatPayMark } from "./payment-marks-china";
-import { PayPayMark } from "./payment-marks-japan";
-import { type PaymentMethodKind, usualFirst } from "./payment-order";
+import {
+  groupOf,
+  inGroups,
+  type PaymentMethodGroup,
+  type PaymentMethodKind,
+  usualFirst,
+} from "./payment-order";
 import { pressClass, pressWholeClass } from "./press";
 import { RadioGroup } from "./radio-group";
-import { useUiLocale, useUiText } from "./ui-text";
+import { languageOf, type UiLanguage, useUiLocale, useUiText } from "./ui-text";
 import "./payment-method.css";
 
 export type { PaymentMethodKind } from "./payment-order";
@@ -42,6 +55,15 @@ const methodTexts = {
     wechatPay: "WeChat Pay",
     bank: "銀行振込",
     cash: "コンビニ決済",
+    wallet: "Wallets",
+    contactless: "Tap to pay",
+    carrier: "Phone bill",
+    later: "Pay later",
+    other: "Store, bank and other",
+    lastUsed: "Used last time",
+    eCny: "e-CNY",
+    cashOnDelivery: "Cash on delivery",
+    giftCard: "Gift card",
   },
   zh: {
     label: "支付方式",
@@ -51,6 +73,15 @@ const methodTexts = {
     wechatPay: "微信支付",
     bank: "银行转账",
     cash: "门店付款",
+    wallet: "Wallets",
+    contactless: "Tap to pay",
+    carrier: "Phone bill",
+    later: "Pay later",
+    other: "Store, bank and other",
+    lastUsed: "Used last time",
+    eCny: "e-CNY",
+    cashOnDelivery: "Cash on delivery",
+    giftCard: "Gift card",
   },
   "zh-Hant": {
     label: "付款方式",
@@ -60,6 +91,15 @@ const methodTexts = {
     wechatPay: "微信支付",
     bank: "銀行轉帳",
     cash: "超商代碼繳費",
+    wallet: "Wallets",
+    contactless: "Tap to pay",
+    carrier: "Phone bill",
+    later: "Pay later",
+    other: "Store, bank and other",
+    lastUsed: "Used last time",
+    eCny: "e-CNY",
+    cashOnDelivery: "Cash on delivery",
+    giftCard: "Gift card",
   },
   ko: {
     label: "결제 수단",
@@ -69,6 +109,15 @@ const methodTexts = {
     wechatPay: "WeChat Pay",
     bank: "계좌이체",
     cash: "편의점 결제",
+    wallet: "Wallets",
+    contactless: "Tap to pay",
+    carrier: "Phone bill",
+    later: "Pay later",
+    other: "Store, bank and other",
+    lastUsed: "Used last time",
+    eCny: "e-CNY",
+    cashOnDelivery: "Cash on delivery",
+    giftCard: "Gift card",
   },
   fr: {
     label: "Moyen de paiement",
@@ -78,6 +127,15 @@ const methodTexts = {
     wechatPay: "WeChat Pay",
     bank: "Virement bancaire",
     cash: "Espèces en magasin",
+    wallet: "Wallets",
+    contactless: "Tap to pay",
+    carrier: "Phone bill",
+    later: "Pay later",
+    other: "Store, bank and other",
+    lastUsed: "Used last time",
+    eCny: "e-CNY",
+    cashOnDelivery: "Cash on delivery",
+    giftCard: "Gift card",
   },
   en: {
     label: "Payment method",
@@ -87,56 +145,131 @@ const methodTexts = {
     wechatPay: "WeChat Pay",
     bank: "Bank transfer",
     cash: "Cash at a store",
+    wallet: "Wallets",
+    contactless: "Tap to pay",
+    carrier: "Phone bill",
+    later: "Pay later",
+    other: "Store, bank and other",
+    lastUsed: "Used last time",
+    eCny: "e-CNY",
+    cashOnDelivery: "Cash on delivery",
+    giftCard: "Gift card",
   },
 };
 
-const usualMarks: Readonly<Record<PaymentMethodKind, ReactNode>> = {
-  saved: <Icon icon={CreditCard} size={20} />,
-  card: <Icon icon={CreditCard} size={20} />,
-  "apple-pay": <ApplePayMark />,
-  "google-pay": <GooglePayMark />,
-  paypal: <PayPalMark />,
-  paypay: <PayPayMark />,
-  alipay: <AlipayMark />,
-  "wechat-pay": <WeChatPayMark />,
-  bank: <Icon icon={Building2} size={20} />,
-  cash: <Icon icon={Store} size={20} />,
+const iconOfKind: Readonly<Partial<Record<PaymentMethodKind, LucideIcon>>> = {
+  bank: BankTransferIcon,
+  cash: ConvenienceStoreIcon,
+  "cash-on-delivery": CashOnDeliveryIcon,
+  "gift-card": GiftCardIcon,
 };
 
-function useMethodName(kind: PaymentMethodKind | undefined) {
-  const words = useUiText(methodTexts, undefined, use(Listed).locale);
+const iconOfGroup: Readonly<Record<PaymentMethodGroup, LucideIcon>> = {
+  card: CreditCard,
+  wallet: WalletIcon,
+  contactless: ContactlessIcon,
+  carrier: PhoneBillIcon,
+  later: PayLaterIcon,
+  other: WalletIcon,
+};
+
+const brandNames: Readonly<Partial<Record<PaymentMethodKind, string>>> = {
+  "apple-pay": "Apple Pay",
+  "google-pay": "Google Pay",
+  paypal: "PayPal",
+  "amazon-pay": "Amazon Pay",
+  paypay: "PayPay",
+  "rakuten-pay": "Rakuten Pay",
+  "d-barai": "d Barai",
+  "au-pay": "au PAY",
+  merpay: "Merpay",
+  famipay: "FamiPay",
+  "shop-pay": "Shop Pay",
+  venmo: "Venmo",
+  "cash-app-pay": "Cash App Pay",
+  id: "iD",
+  quicpay: "QUICPay",
+  "rakuten-edy": "Rakuten Edy",
+  nanaco: "nanaco",
+  docomo: "docomo",
+  au: "au",
+  softbank: "SoftBank",
+  klarna: "Klarna",
+  affirm: "Affirm",
+};
+
+const namesAtHome: typeof brandNames = {
+  "rakuten-pay": "楽天ペイ",
+  "d-barai": "d払い",
+  merpay: "メルペイ",
+  "rakuten-edy": "楽天Edy",
+  docomo: "ドコモ",
+  softbank: "ソフトバンク",
+};
+
+type Words = (typeof methodTexts)["en"];
+
+function nameOf(
+  kind: PaymentMethodKind | undefined,
+  words: Words,
+  language: UiLanguage,
+) {
   switch (kind) {
-    case "apple-pay":
-      return "Apple Pay";
-    case "google-pay":
-      return "Google Pay";
-    case "paypal":
-      return "PayPal";
-    case "paypay":
-      return "PayPay";
     case "alipay":
       return words.alipay;
     case "wechat-pay":
       return words.wechatPay;
+    case "e-cny":
+      return words.eCny;
     case "bank":
       return words.bank;
     case "cash":
       return words.cash;
-    default:
+    case "cash-on-delivery":
+      return words.cashOnDelivery;
+    case "phone-bill":
+      return words.carrier;
+    case "gift-card":
+      return words.giftCard;
+    case undefined:
+    case "saved":
+    case "card":
       return words.card;
+    default:
+      return (language === "ja" && namesAtHome[kind]) || brandNames[kind];
   }
+}
+
+const isCarrier = (kind: PaymentMethodKind | undefined) =>
+  kind !== "phone-bill" && kind !== undefined && groupOf(kind) === "carrier";
+
+function useMethodWords(kind: PaymentMethodKind | undefined, value: string) {
+  const { locale, lastUsed } = use(Listed);
+  const words = useUiText(methodTexts, undefined, locale);
+  const language = languageOf(useUiLocale(locale));
+  return {
+    name: nameOf(kind, words, language),
+    note:
+      lastUsed === value
+        ? words.lastUsed
+        : isCarrier(kind)
+          ? words.carrier
+          : undefined,
+  };
 }
 
 interface Listed {
   readonly chosen: string | undefined;
   readonly locale: string | undefined;
   readonly isDisabled: boolean;
+  readonly lastUsed: string | undefined;
 }
 
 const Listed = createContext<Listed>({
   chosen: undefined,
   locale: undefined,
   isDisabled: false,
+  lastUsed: undefined,
 });
 
 export interface PaymentMethodProps extends Omit<
@@ -144,11 +277,12 @@ export interface PaymentMethodProps extends Omit<
   "children"
 > {
   readonly value: string;
-  // Gives it its name, its icon and its place in the list. Without it `name` and `mark` say what it is.
+  // Gives it its name, its icon, its group and its place in the list. Without it `name` and `mark` say what it is.
   readonly kind?: PaymentMethodKind;
   readonly name?: ReactNode;
   readonly note?: ReactNode;
-  // An icon or image of your own, or a `PaymentCard` in `mini`, in place of the usual one of the kind.
+  // The mark of the brand from `payment-marks` and its neighbours, a `PaymentCard` in `mini`, or an image of your own.
+  // Without it stands the icon of the group.
   readonly mark?: ReactNode;
   // At the end of the row, such as a badge.
   readonly trailing?: ReactNode;
@@ -171,7 +305,9 @@ export function PaymentMethod({
 }: PaymentMethodProps) {
   const list = use(Listed);
   const isChosen = list.chosen === value;
-  const usualName = useMethodName(kind);
+  const usual = useMethodWords(kind, value);
+  const line = note ?? usual.note;
+  const group = groupOf(kind ?? "card");
   const names = useId();
   return (
     <Collapsible
@@ -185,12 +321,17 @@ export function PaymentMethod({
         className={`ui-payment-method__head ui-touch ui-hover-fade ${pressWholeClass}`}
       >
         <span className="ui-payment-method__mark">
-          {mark ?? usualMarks[kind ?? "card"]}
+          {mark ?? (
+            <Icon
+              icon={(kind && iconOfKind[kind]) ?? iconOfGroup[group]}
+              size={20}
+            />
+          )}
         </span>
         <span className="ui-payment-method__text ui-ink-box" id={names}>
-          <span className="ui-payment-method__name">{name ?? usualName}</span>
-          {note !== undefined && (
-            <span className="ui-payment-method__note">{note}</span>
+          <span className="ui-payment-method__name">{name ?? usual.name}</span>
+          {line !== undefined && (
+            <span className="ui-payment-method__note">{line}</span>
           )}
         </span>
         {trailing !== undefined && (
@@ -225,6 +366,8 @@ export interface PaymentMethodListProps extends Omit<
   readonly shown?: number;
   // Off for an order of your own.
   readonly byLocale?: boolean;
+  // The `value` of the one used last time. It stands first and says so.
+  readonly lastUsed?: string;
   readonly locale?: string;
   readonly label?: string;
   readonly moreLabel?: string;
@@ -235,9 +378,14 @@ export interface PaymentMethodListProps extends Omit<
   readonly children: ReactNode;
 }
 
+// So many that one looks for a kind first.
+const isMany = 5;
+
 const isMethod = (child: ReactNode): child is MethodElement =>
   isValidElement<Partial<PaymentMethodProps>>(child) &&
   child.props.value !== undefined;
+
+const kindOf = ({ props }: MethodElement) => props.kind;
 
 // One list of the ways to pay, with those that are usual in the country first.
 export function PaymentMethodList({
@@ -245,6 +393,7 @@ export function PaymentMethodList({
   onValueChange,
   shown = 4,
   byLocale = true,
+  lastUsed,
   locale: givenLocale,
   label,
   moreLabel,
@@ -258,18 +407,26 @@ export function PaymentMethodList({
   const words = useUiText(methodTexts, { label, more: moreLabel }, givenLocale);
   const methods = useMemo(() => {
     const given = Children.toArray(children).filter(isMethod);
-    return byLocale
-      ? usualFirst(given, ({ props }) => props.kind, locale)
-      : given;
-  }, [children, byLocale, locale]);
+    const ordered = byLocale ? usualFirst(given, kindOf, locale) : given;
+    return ordered.toSorted(
+      (a, b) =>
+        Number(b.props.value === lastUsed) - Number(a.props.value === lastUsed),
+    );
+  }, [children, byLocale, locale, lastUsed]);
   // One more line for a single way to pay would save nothing.
   const cut = methods.length > shown + 1 ? shown : methods.length;
   const others = methods.slice(cut);
+  const groups = others.length > isMany ? inGroups(others, kindOf) : [];
   const hidden = others.find(({ props }) => props.value === value);
   const [open, setOpen] = useState(hidden !== undefined);
   const listed = useMemo(
-    () => ({ chosen: value, locale: givenLocale, isDisabled: disabled }),
-    [value, givenLocale, disabled],
+    () => ({
+      chosen: value,
+      locale: givenLocale,
+      isDisabled: disabled,
+      lastUsed,
+    }),
+    [value, givenLocale, disabled, lastUsed],
   );
   return (
     <Listed value={listed}>
@@ -309,7 +466,13 @@ export function PaymentMethodList({
               </span>
             </CollapsibleTrigger>
             <CollapsiblePanel className="ui-payment-method-list__rest">
-              {others}
+              {groups.length > 1
+                ? groups.map(([group, own]) => (
+                    <Group key={group} name={words[group]}>
+                      {own}
+                    </Group>
+                  ))
+                : others}
             </CollapsiblePanel>
           </Collapsible>
         )}
@@ -318,7 +481,36 @@ export function PaymentMethodList({
   );
 }
 
-function MethodName({ kind, name }: Pick<PaymentMethodProps, "kind" | "name">) {
-  const usualName = useMethodName(kind);
-  return name ?? usualName;
+function Group({
+  name,
+  children,
+}: {
+  readonly name: string;
+  readonly children: ReactNode;
+}) {
+  const id = useId();
+  return (
+    <div
+      role="group"
+      aria-labelledby={id}
+      className="ui-payment-method-list__group"
+    >
+      <span
+        id={id}
+        className="ui-payment-method-list__heading ui-label ui-chrome"
+      >
+        {name}
+      </span>
+      {children}
+    </div>
+  );
+}
+
+function MethodName({
+  kind,
+  name,
+  value,
+}: Pick<PaymentMethodProps, "kind" | "name" | "value">) {
+  const usual = useMethodWords(kind, value);
+  return name ?? usual.name;
 }

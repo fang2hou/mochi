@@ -870,7 +870,7 @@ const id = toast.add({
     not: "a production checkout: card data belongs in the hosted fields of your payment provider.",
   },
   "payment-method": {
-    use: "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along, in one color until hovered or selected (`markTone`); pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    use: "One list of ways to pay whose selected row opens in place with what it needs. `kind` gives a row its name, icon, group, and place by what is common in the locale; `lastUsed` puts one first; the rest wait behind one more line, in groups when they are many. Pass the brand’s mark from `payment-marks`, `payment-marks-japan`, `payment-marks-china`, or `payment-marks-us` with `mark`; it stays in one color until hovered or selected (`markTone`). These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
     not: "plain options (`radio-group`), or processing a payment.",
   },
   "payment-code": {
@@ -906,7 +906,7 @@ const id = toast.add({
     use: "Icons for what has no brand: convenience store, bank transfer, cash on delivery, phone bill, gift card, member card, redeem code, wallet, contactless, and pay later. Draw them with `icon`.",
   },
   "payment-order": {
-    use: "Sorts payment methods by what is common in the region of a locale.",
+    use: "Sorts payment methods by what is common in the region of a locale, and parts them into groups.",
   },
   "soft-code": {
     use: "Turns a QR matrix into one SVG path with rounded, merging modules.",
