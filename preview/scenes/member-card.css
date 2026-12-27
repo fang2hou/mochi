@@ -6,3 +6,15 @@
 .pv-scene--member-card {
   align-items: start;
 }
+
+/* So the last name is seen whole. */
+@container pv-scene (width < 220px) {
+  .pv-scene--member-card .ui-card-wallet {
+    --head: 40px;
+  }
+
+  .pv-scene--member-card .ui-card-wallet__pocket > .ui-button {
+    padding-inline: var(--space-3);
+    font-size: var(--text-xs);
+  }
+}

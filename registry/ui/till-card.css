@@ -145,7 +145,8 @@
   .ui-till-card__number.ui-button {
     margin-block-start: var(--space-4);
     color: var(--color-text-strong);
-    font-size: var(--text-xl);
+    /* On a narrow card the number stays within the slip. */
+    font-size: min(var(--text-xl), 5.4cqw);
     font-weight: 500;
     letter-spacing: 0.02em;
     white-space: nowrap;

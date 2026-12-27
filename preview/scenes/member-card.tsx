@@ -59,7 +59,11 @@ export default function MemberCardScene() {
         value={beat === 1 ? "market" : undefined}
         onValueChange={nothing}
         action={
-          <Button tone="plain" leading={<Icon icon={Link} size={16} />}>
+          <Button
+            tone="plain"
+            size="small"
+            leading={<Icon icon={Link} size={16} />}
+          >
             {t.link}
           </Button>
         }
