@@ -175,12 +175,12 @@ export function TillCard({
               {children}
             </CardFace>
           </button>
-          <div className={`ui-till-card__room ${pressApartClass}`}>
-            <div
-              id={slip}
-              className="ui-till-card__slip light ui-lined"
-              inert={!isOpen}
-            >
+          <div
+            id={slip}
+            className={`ui-till-card__slip light ui-lined ${pressApartClass}`}
+            inert={!isOpen}
+          >
+            <div className="ui-till-card__sheet">
               <div className="ui-till-card__code">
                 <ScanCode value={code} format={format} />
               </div>

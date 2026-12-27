@@ -6,7 +6,7 @@
     --card-height: calc(100cqw * 54 / 85.6);
     --slip-height: 156px;
     /* As far as the slip goes on behind the card, whose lower corners are round. */
-    --slip-behind: calc(var(--surface-radius-section) * 2);
+    --slip-behind: calc(var(--face-radius) * 2);
     --draw: 560ms
       linear(
         0,
@@ -67,7 +67,7 @@
     position: absolute;
     inset: 0 0 auto;
     height: var(--card-height);
-    border-radius: var(--surface-radius-section);
+    border-radius: var(--face-radius);
     corner-shape: squircle;
   }
 
@@ -83,7 +83,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--surface-radius-section);
+    border-radius: var(--face-radius);
     corner-shape: squircle;
     background: none;
     color: inherit;
@@ -101,39 +101,38 @@
     max-width: none;
   }
 
-  /* Cuts off what is still under the card, and leaves the shadow of the slip at its sides. */
-  .ui-till-card__room {
-    position: absolute;
-    inset: calc(var(--card-height) - var(--slip-behind)) 0 auto;
-    height: calc(var(--slip-behind) + var(--slip-height));
-    clip-path: inset(0 -20px -20px);
-    pointer-events: none;
-  }
-
+  /* It grows out from under the card and is not moved: a phone may lose the clip around a layer that moves. Its upper
+     edge always lies behind the card, below the round corners there. */
   .ui-till-card__slip {
     position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: calc(var(--slip-behind) + var(--space-10)) 0 var(--space-6);
-    border-radius: 0 0 var(--surface-radius-section)
-      var(--surface-radius-section);
+    inset: calc(var(--card-height) - var(--slip-behind)) 0 auto;
+    height: var(--slip-behind);
+    overflow: hidden;
+    border-radius: 0 0 var(--face-radius) var(--face-radius);
     corner-shape: squircle;
     background: var(--color-surface);
     box-shadow: var(--shadow-floating);
-    pointer-events: auto;
-    translate: 0 -102%;
     visibility: hidden;
     transition:
-      translate 260ms var(--ease-move),
+      height 260ms var(--ease-move),
       visibility 0s 260ms;
   }
 
   .ui-till-card[data-open] .ui-till-card__slip {
-    translate: 0 0;
+    height: calc(var(--slip-behind) + var(--slip-height));
     visibility: visible;
-    transition: translate var(--draw);
+    transition: height var(--draw);
+  }
+
+  /* What is written on it hangs from its lower edge and comes out with it. */
+  .ui-till-card__sheet {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: var(--slip-height);
+    padding-block: var(--space-10) var(--space-6);
   }
 
   /* The quiet zone a scanner needs is at least ten bars wide. */
@@ -268,7 +267,7 @@
     align-items: center;
     justify-content: center;
     height: var(--pocket);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--face-radius);
     corner-shape: squircle;
     background: var(--color-surface);
     box-shadow: var(--shadow-floating);
