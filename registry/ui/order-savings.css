@@ -7,6 +7,7 @@
     gap: var(--space-6);
     width: 100%;
     min-width: 0;
+    container: ui-order-savings / inline-size;
   }
 
   /* Its ends stand under those of what is written in the rows. */
@@ -128,6 +129,19 @@
     line-height: 18px;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  /* The words need the room more than the sign, and the unit of the points stands in the note. */
+  @container ui-order-savings (width < 340px) {
+    .ui-order-saving__mark,
+    .ui-points-amount__field .ui-number-field__unit {
+      display: none;
+    }
+
+    .ui-order-saving__text
+      > :is(.ui-order-saving__name, .ui-order-saving__note) {
+      white-space: normal;
+    }
   }
 
   .ui-order-saving__sums {

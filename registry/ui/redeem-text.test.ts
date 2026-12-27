@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { readRedeemCode, writeRedeemCode } from "./redeem-text";
+import { readRedeemCode, tidyRedeemCode, writeRedeemCode } from "./redeem-text";
 
 const alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
@@ -20,4 +20,10 @@ test("the groups come back", () => {
   expect(writeRedeemCode("MOCH7K2P9XW4", { groups: [4, 4, 4] })).toBe(
     "MOCH-7K2P-9XW4",
   );
+});
+
+test("a code of another form stays as it was written", () => {
+  const rule = { groups: [4, 4, 4] };
+  expect(tidyRedeemCode(" winter-24 ", rule)).toBe("WINTER-24");
+  expect(tidyRedeemCode("moch 7k2p 9xw4", rule)).toBe("MOCH-7K2P-9XW4");
 });

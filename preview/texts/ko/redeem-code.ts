@@ -14,9 +14,8 @@ export default {
       "코드가 적용되지 않는 이유를 알리고 입력한 코드는 그대로 남겨 둡니다.",
     adviceDont:
       "유효하지 않다는 말만 띄우고 입력창을 비우면 처음부터 다시 입력해야 합니다.",
-    gain: "3,000원 할인",
-    tooSmall:
-      "40,000원 이상 주문 시 사용할 수 있습니다. 2,000원 더 담아 주세요.",
+    gain: "₩3,000 할인",
+    tooSmall: "₩40,000 이상 주문 시 사용할 수 있습니다. ₩2,000 더 담아 주세요.",
     vague: "유효하지 않은 코드입니다.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/redeem-code")>;

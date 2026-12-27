@@ -18,7 +18,7 @@ import { classes } from "./part";
 import {
   readRedeemCode,
   type RedeemCodeRule,
-  writeRedeemCode,
+  tidyRedeemCode,
 } from "./redeem-text";
 import { formatElapsed } from "./time-format";
 import { useNow } from "./use-now";
@@ -180,8 +180,7 @@ export function RedeemCode({
       ? words[state]
       : undefined);
   const hasError = !isDone && state !== "idle" && error !== undefined;
-  const tidy = (text: string) =>
-    writeRedeemCode(readRedeemCode(text, rule), rule);
+  const tidy = (text: string) => tidyRedeemCode(text, rule);
   const redeem = () => {
     if (code === "" || state === "checking" || isBlocked) return;
     if (tidy(value) !== value) onValueChange(tidy(value));

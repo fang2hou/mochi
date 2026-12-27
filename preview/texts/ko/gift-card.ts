@@ -19,7 +19,7 @@ export default {
     giver: "서연",
     message: "생일 축하해, 좋은 책 만나길",
     until: "2027. 12. 31.까지",
-    pay: "18,000원 결제",
+    pay: "₩18,000 결제",
     startOver: "다시 시작",
     giveTitle: "기프트카드 보내기",
     amountLabel: "금액",

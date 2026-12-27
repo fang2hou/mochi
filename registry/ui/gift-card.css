@@ -172,4 +172,11 @@
   .ui-gift-looks__look .ui-card-face {
     width: 100%;
   }
+
+  @media (forced-colors: active) {
+    .ui-gift-card__figure {
+      forced-color-adjust: none;
+      color: CanvasText;
+    }
+  }
 }

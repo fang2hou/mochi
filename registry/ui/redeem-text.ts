@@ -27,18 +27,22 @@ export function readRedeemCode(
     .join("");
 }
 
+// In its groups where it has as many letters as they take together.
 export function writeRedeemCode(
   code: string,
   { groups }: RedeemCodeRule = {},
 ): string {
-  if (groups === undefined) return code;
-  const parts: string[] = [];
+  if (!groups || groups.reduce((sum, size) => sum + size, 0) !== code.length)
+    return code;
   let at = 0;
-  for (const size of groups) {
-    if (at >= code.length) break;
-    parts.push(code.slice(at, at + size));
-    at += size;
-  }
-  if (at < code.length) parts.push(code.slice(at));
-  return parts.join("-");
+  return groups.map((size) => code.slice(at, (at += size))).join("-");
+}
+
+// What stands in the field once it has been typed: a code in its usual form, anything else as somebody wrote it.
+export function tidyRedeemCode(text: string, rule: RedeemCodeRule = {}) {
+  const code = readRedeemCode(text, rule);
+  const written = writeRedeemCode(code, rule);
+  return written === code
+    ? text.normalize("NFKC").trim().toUpperCase()
+    : written;
 }

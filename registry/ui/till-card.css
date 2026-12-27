@@ -217,6 +217,11 @@
   }
 
   @media (forced-colors: active) {
+    .ui-till-card__card:not(:focus-visible) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+
     .ui-till-card__slip {
       forced-color-adjust: none;
     }
