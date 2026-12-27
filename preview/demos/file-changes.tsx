@@ -106,7 +106,7 @@ function Openable() {
         style={{
           margin: 0,
           color: "var(--color-text-2)",
-          fontSize: "var(--text-sm)",
+          fontSize: "var(--text-note)",
         }}
         aria-live="polite"
       >

@@ -20,7 +20,7 @@
   }
 
   .pv-scene--source-conflict .ui-source-conflict__value {
-    font-size: var(--text-lg);
+    font-size: var(--text-heading);
     white-space: nowrap;
   }
 

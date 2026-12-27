@@ -7,9 +7,9 @@
   zoom: 2;
   translate: 0 calc(var(--away) * 27px);
   transition:
-    translate 620ms var(--ease-in-out),
-    scale 620ms var(--ease-in-out),
-    opacity 620ms var(--ease-in-out);
+    translate 620ms var(--ease-move),
+    scale 620ms var(--ease-move),
+    opacity 620ms var(--ease-move);
 }
 
 .pv-scene--date-label .ui-date-label[data-away="1"] {

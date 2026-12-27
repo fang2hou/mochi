@@ -55,19 +55,19 @@
     --code-touch: calc(var(--code-over) + 270ms);
     --code-touch-next: calc(var(--code-touch) + var(--code-step));
     --code-join:
-      inset-inline-start 110ms var(--ease-in-out) var(--code-touch),
-      border-start-start-radius 85ms var(--ease-in-out) var(--code-touch),
-      border-end-start-radius 85ms var(--ease-in-out) var(--code-touch),
-      inset-inline-end 110ms var(--ease-in-out) var(--code-touch-next),
-      border-start-end-radius 85ms var(--ease-in-out) var(--code-touch-next),
-      border-end-end-radius 85ms var(--ease-in-out) var(--code-touch-next);
+      inset-inline-start 110ms var(--ease-move) var(--code-touch),
+      border-start-start-radius 85ms var(--ease-move) var(--code-touch),
+      border-end-start-radius 85ms var(--ease-move) var(--code-touch),
+      inset-inline-end 110ms var(--ease-move) var(--code-touch-next),
+      border-start-end-radius 85ms var(--ease-move) var(--code-touch-next),
+      border-end-end-radius 85ms var(--ease-move) var(--code-touch-next);
     --code-leave: calc(var(--code-nth) * 25ms);
     --code-leave-next: calc(var(--code-leave) + 25ms);
     --code-part:
-      inset-inline-start 90ms var(--ease-out) var(--code-leave),
+      inset-inline-start 90ms var(--ease-arrive) var(--code-leave),
       border-start-start-radius 90ms var(--ease) calc(var(--code-leave) + 20ms),
       border-end-start-radius 90ms var(--ease) calc(var(--code-leave) + 20ms),
-      inset-inline-end 90ms var(--ease-out) var(--code-leave-next),
+      inset-inline-end 90ms var(--ease-arrive) var(--code-leave-next),
       border-start-end-radius 90ms var(--ease)
         calc(var(--code-leave-next) + 20ms),
       border-end-end-radius 90ms var(--ease) calc(var(--code-leave-next) + 20ms);
@@ -109,7 +109,7 @@
     corner-shape: squircle;
     background: var(--color-field);
     color: var(--color-text-strong);
-    font-size: var(--text-3xl);
+    font-size: var(--text-title);
     font-weight: 500;
     line-height: 28px;
     font-variant-numeric: tabular-nums;
@@ -179,7 +179,7 @@
   }
 
   .ui-code-input__word {
-    font-size: var(--text-lg);
+    font-size: var(--text-heading);
     font-weight: 700;
     line-height: 24px;
     white-space: nowrap;
@@ -189,7 +189,7 @@
 
   .ui-code-input[data-sealed] .ui-drawn-check path {
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset 260ms var(--ease-out) var(--code-lies);
+    transition: stroke-dashoffset 260ms var(--ease-arrive) var(--code-lies);
   }
 
   .ui-code-input[data-sealed] .ui-code-input__word {
@@ -323,7 +323,7 @@
   .ui-code-input__letter {
     /* What is pasted comes in one after another: every one starts at once, and each takes a little longer. */
     animation: ui-code-input-come
-      calc(var(--duration-fade-in) + var(--code-turn) * 40ms) var(--ease-out);
+      calc(var(--duration-fade-in) + var(--code-turn) * 40ms) var(--ease-arrive);
   }
 
   .ui-code-input__letter[data-dot] {
@@ -355,7 +355,7 @@
     width: var(--code-cell, 40px);
     border-radius: var(--code-radius);
     corner-shape: squircle;
-    --line-color: var(--color-accent);
+    --line-color: var(--color-accent-ink);
     --line-width: 1.5px;
     opacity: 0;
     translate: var(--code-at, 0);
@@ -374,7 +374,7 @@
     width: 2px;
     height: 22px;
     border-radius: 1px;
-    background: var(--color-accent);
+    background: var(--color-accent-ink);
     animation: ui-code-input-blink 1.1s step-end infinite;
   }
 
@@ -433,7 +433,7 @@
   }
 
   .ui-code-input[data-invalid] .ui-code-input__cells {
-    animation: ui-code-input-refuse 320ms var(--ease-out);
+    animation: ui-code-input-refuse 320ms var(--ease-arrive);
   }
 
   @keyframes ui-code-input-refuse {

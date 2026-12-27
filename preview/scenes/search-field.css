@@ -18,7 +18,7 @@
   list-style: none;
   transition:
     opacity 240ms var(--ease),
-    translate 240ms var(--ease-out);
+    translate 240ms var(--ease-arrive);
 }
 
 .pv-search li {

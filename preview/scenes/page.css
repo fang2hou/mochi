@@ -32,7 +32,7 @@
 .pv-window__head > :last-child {
   width: 32px;
   height: 14px;
-  background: var(--color-accent);
+  background: var(--color-accent-ink);
 }
 
 .pv-window > .ui-page__body {
@@ -63,7 +63,7 @@
 .pv-window .ui-surface-area {
   height: 52px;
   border-radius: calc(12px * var(--squircle-extent));
-  transition: translate 700ms var(--ease-in-out);
+  transition: translate 700ms var(--ease-move);
 }
 
 .pv-scene--page[data-beat="1"] .ui-surface-area {

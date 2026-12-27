@@ -30,7 +30,7 @@
     box-shadow: var(--shadow-compact);
     translate: var(--toast-swipe-movement-x) var(--ui-toast-y);
     transition:
-      translate var(--duration-screen) var(--ease-out),
+      translate var(--duration-screen) var(--ease-arrive),
       opacity var(--fade-in);
   }
 
@@ -52,7 +52,7 @@
   .ui-toast[data-ending-style] {
     opacity: 0;
     transition:
-      translate var(--duration-fade-out) var(--ease-in),
+      translate var(--duration-fade-out) var(--ease-leave),
       opacity var(--fade-out);
   }
 
@@ -73,7 +73,7 @@
   }
 
   .ui-toast:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 2px;
   }
 
@@ -108,7 +108,7 @@
     min-width: 0;
     padding: 5px 0;
     overflow-wrap: anywhere;
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 

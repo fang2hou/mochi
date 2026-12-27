@@ -126,6 +126,6 @@ The colors as they come are ink and gold. Others are items to add, `theme-matcha
 
 ## Beside other things
 
-- **Tailwind v4**: utilities override the parts, `<Button className="w-48" />`. Some token names are Tailwind's too (`--text-sm` is 13px here); import the theme later so that ours hold. Its `dark:` follows the system only; where the project sets the class, add `@custom-variant dark (&:where(.dark, .dark *));` to its sheet. `bg-[var(--color-…)]` turns by itself.
+- **Tailwind v4**: utilities override the parts, `<Button className="w-48" />`. Some token names are Tailwind's too (`--text-note` is 13px here); import the theme later so that ours hold. Its `dark:` follows the system only; where the project sets the class, add `@custom-variant dark (&:where(.dark, .dark *));` to its sheet. `bg-[var(--color-…)]` turns by itself.
 - **Stock shadcn parts**: `add fang2hou/mochi/shadcn-bridge --path src/mochi`, and import `shadcn-bridge.css` after the project's global sheet.
 - **Next.js**: files that need it begin with `"use client"`.

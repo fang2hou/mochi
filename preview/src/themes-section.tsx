@@ -99,7 +99,7 @@ function Maker() {
           label={t.main}
           value={decisions.main}
           onValueChange={(main) => change({ main })}
-          used={used("accent")}
+          used={used("accent-ink")}
         />
         <ColourField
           label={t.highlight}

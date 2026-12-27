@@ -73,7 +73,7 @@ function Vertical() {
         gap: "var(--space-6)",
         height: 20,
         color: "var(--color-text-2)",
-        fontSize: "var(--text-sm)",
+        fontSize: "var(--text-note)",
       }}
     >
       <span>{t.twelve}</span>

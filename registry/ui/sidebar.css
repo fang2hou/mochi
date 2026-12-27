@@ -63,7 +63,7 @@
     width: calc(var(--sidebar-room) * var(--sidebar-size));
     min-width: 0;
     min-height: 0;
-    transition: --sidebar-room var(--duration-screen) var(--ease-in-out);
+    transition: --sidebar-room var(--duration-screen) var(--ease-move);
   }
 
   .ui-sidebar-place:not([data-stand="beside"]) {
@@ -100,8 +100,8 @@
     corner-shape: squircle;
     transform: translateX(var(--sidebar-way));
     transition:
-      --sidebar-in var(--duration-screen) var(--ease-in-out),
-      --sidebar-lift var(--duration-screen) var(--ease-in-out),
+      --sidebar-in var(--duration-screen) var(--ease-move),
+      --sidebar-lift var(--duration-screen) var(--ease-move),
       --sidebar-ground 0s var(--duration-screen);
   }
 
@@ -128,8 +128,8 @@
 
     will-change: transform;
     transition:
-      --sidebar-in var(--duration-screen) var(--ease-out),
-      --sidebar-lift var(--duration-screen) var(--ease-out);
+      --sidebar-in var(--duration-screen) var(--ease-arrive),
+      --sidebar-lift var(--duration-screen) var(--ease-arrive);
   }
 
   /* It leaves as it is, and turns into a sheet only once nobody sees it. */
@@ -139,7 +139,7 @@
 
     visibility: hidden;
     transition:
-      --sidebar-in var(--duration-screen) var(--ease-in-out),
+      --sidebar-in var(--duration-screen) var(--ease-move),
       --sidebar-lift 0s var(--duration-screen),
       --sidebar-ground 0s var(--duration-screen),
       visibility 0s var(--duration-screen);
@@ -153,7 +153,7 @@
   /* Called from nowhere to stand beside the page, it is never a sheet. */
   .ui-sidebar-place[data-stand="beside"][data-stood="hidden"]
     > .ui-sidebar-sheet {
-    transition: --sidebar-in var(--duration-screen) var(--ease-in-out);
+    transition: --sidebar-in var(--duration-screen) var(--ease-move);
   }
 
   .ui-sidebar-place:not([data-stand="beside"])
@@ -305,7 +305,7 @@
     margin: 0 0 var(--space-1);
     padding: 0 var(--space-5);
     color: var(--color-text-3);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-weight: 700;
   }
@@ -323,7 +323,7 @@
     corner-shape: squircle;
     background: none;
     font: inherit;
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: var(--sidebar-row);
     text-align: start;
     text-decoration: none;
@@ -376,7 +376,7 @@
   }
 
   .ui-sidebar__item:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: -2px;
   }
 
@@ -415,7 +415,7 @@
         var(--highlight-cover),
       var(--color-text-muted)
     );
-    font-size: var(--text-2xs);
+    font-size: var(--text-tiny);
     font-weight: 400;
   }
 
@@ -428,7 +428,7 @@
     margin: 0;
     padding: var(--space-3) var(--space-5);
     color: var(--color-text-3);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
   }
 

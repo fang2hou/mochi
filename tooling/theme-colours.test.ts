@@ -66,7 +66,7 @@ test("the button that deletes is not taken for a main button with a colour", () 
         name,
         side,
         difference(
-          colour(onPage, "accent", side),
+          colour(onPage, "accent-ink", side),
           colour(onPage, "danger-solid", side),
         ) >= leastDifference,
       ]).toEqual([name, side, true]);

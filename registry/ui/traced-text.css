@@ -6,7 +6,7 @@
   .ui-traced-text {
     position: relative;
     min-width: 0;
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 24px;
   }
 
@@ -33,7 +33,7 @@
 
   .ui-traced-text__threads > path {
     stroke-dasharray: 1;
-    animation: ui-thread-run 620ms var(--ease-in-out) both;
+    animation: ui-thread-run 620ms var(--ease-move) both;
   }
 
   @keyframes ui-thread-run {
@@ -95,7 +95,7 @@
   }
 
   .ui-statement:focus-visible > .ui-statement__words {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 1px;
   }
 
@@ -111,7 +111,7 @@
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
     background: var(--color-fill-quiet);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -154,7 +154,7 @@
   .ui-statement-source__quote {
     margin: 0;
     color: var(--color-text-2);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 24px;
   }
 

@@ -320,7 +320,7 @@ function Guests() {
         style={{
           margin: "var(--space-4) var(--space-6) 0",
           color: "var(--color-text-2)",
-          fontSize: "var(--text-sm)",
+          fontSize: "var(--text-note)",
         }}
       >
         {t.sendTo(guests.length)}

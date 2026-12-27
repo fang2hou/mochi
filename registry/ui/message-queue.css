@@ -17,8 +17,8 @@
     padding-block-end: var(--group-gap);
     interpolate-size: allow-keywords;
     transition:
-      height var(--duration-screen) var(--ease-in-out),
-      padding-block var(--duration-screen) var(--ease-in-out),
+      height var(--duration-screen) var(--ease-move),
+      padding-block var(--duration-screen) var(--ease-move),
       opacity var(--duration-screen) var(--ease);
   }
 
@@ -54,7 +54,7 @@
     corner-shape: squircle;
     background: var(--color-control);
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 

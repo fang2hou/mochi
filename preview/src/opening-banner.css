@@ -124,7 +124,7 @@
 .pv-banner__title > p {
   padding-top: 27px;
   color: var(--color-text-strong);
-  font-size: var(--text-4xl);
+  font-size: var(--text-page);
   font-weight: 700;
   line-height: 32px;
 }
@@ -193,7 +193,7 @@
 
   .pv-banner__title > p {
     padding-top: 20px;
-    font-size: var(--text-3xl);
+    font-size: var(--text-title);
     line-height: 28px;
   }
 

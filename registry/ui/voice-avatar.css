@@ -3,7 +3,7 @@
 @layer components {
   .ui-voice-avatar {
     --face-unit: calc(var(--face-size, 200px) / 100);
-    --face-change: var(--duration-screen) var(--ease-in-out);
+    --face-change: var(--duration-screen) var(--ease-move);
 
     position: relative;
     container-type: inline-size;
@@ -42,7 +42,7 @@
 
   /* As quiet as somebody who sits beside one. */
   .ui-voice-avatar__breath {
-    animation: ui-voice-avatar-breath 2400ms var(--ease-in-out) infinite
+    animation: ui-voice-avatar-breath 2400ms var(--ease-move) infinite
       alternate;
   }
 

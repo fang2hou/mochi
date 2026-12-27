@@ -10,7 +10,7 @@
     align-items: flex-start;
     gap: var(--space-4);
     color: var(--color-text);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     cursor: pointer;
   }
@@ -191,7 +191,7 @@
 
   .ui-form-control-label__description {
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
   }
 
@@ -211,13 +211,13 @@
   /* What is chosen turns gold at the same pace, also while a short press is still held. */
   .ui-form-control-label--card.ui-press.ui-press[data-held][data-held] {
     transition:
-      scale var(--duration-press) var(--ease-out),
+      scale var(--duration-press) var(--ease-arrive),
       var(--choice-gold);
   }
 
   .ui-form-control-label--card:has([data-checked]) {
     background: var(--color-accent-tint);
-    --line-color: var(--color-accent);
+    --line-color: var(--color-accent-ink);
     --line-width: 1.5px;
   }
 
@@ -231,7 +231,7 @@
     .ui-form-control-label--card:has([data-checked]):hover:not(
         :has([data-disabled], [data-readonly])
       ) {
-      --line-color: var(--color-accent);
+      --line-color: var(--color-accent-ink);
       --line-width: 2px;
     }
   }

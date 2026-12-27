@@ -8,7 +8,7 @@
 /* The track goes on beyond both edges of the tile. */
 .pv-length {
   --knob: 36px;
-  --glide: 900ms var(--ease-in-out);
+  --glide: 900ms var(--ease-move);
   --knob-at: calc(var(--knob) / 2 + (100% - var(--knob)) * var(--share));
   position: relative;
   width: calc(100% + 24px);

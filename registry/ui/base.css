@@ -34,7 +34,7 @@
   body {
     background: var(--color-desk);
     color: var(--color-text);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
@@ -245,7 +245,7 @@
   }
 
   .ui-label {
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-weight: 700;
     color: var(--color-text-3);
@@ -527,7 +527,7 @@
   }
 
   .ui-press:focus-visible::before {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: inherit;
   }
 
@@ -538,7 +538,7 @@
       :active:not(.ui-press-whole, :has(:is(.ui-press, .ui-press-apart):active))
     ):not(:disabled, [data-disabled], [data-readonly]) {
     transition-duration: var(--duration-press);
-    transition-timing-function: var(--ease-out);
+    transition-timing-function: var(--ease-arrive);
 
     @media (prefers-reduced-motion: no-preference) {
       scale: var(--press-scale);
@@ -546,7 +546,7 @@
     }
 
     &::before {
-      transition: scale var(--duration-press) var(--ease-out);
+      transition: scale var(--duration-press) var(--ease-arrive);
 
       @media (prefers-reduced-motion: no-preference) {
         scale: calc(1 / var(--press-scale));

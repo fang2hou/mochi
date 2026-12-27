@@ -26,7 +26,7 @@
 
 .pv-trip__sun {
   fill: var(--color-accent-fill);
-  transition: translate 900ms var(--ease-out);
+  transition: translate 900ms var(--ease-arrive);
 }
 
 .pv-trip__far {
@@ -34,7 +34,7 @@
 }
 
 .pv-trip__near {
-  fill: light-dark(var(--color-accent), var(--color-accent-tint));
+  fill: light-dark(var(--color-accent-ink), var(--color-accent-tint));
 }
 
 .pv-scene--card[data-beat="1"] {

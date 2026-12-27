@@ -213,7 +213,7 @@ Each component imports its own stylesheet automatically.
 
 ### Using with Tailwind v4
 
-All stylesheets declare Tailwind v4's cascade layer order (`@layer theme, base, components, utilities;`), so utility classes override component styles cleanly (`<Button className="w-48" />`). Import `tokens.css` and `base.css` **after** Tailwind's stylesheet so shared variable names (`--color-accent`, `--color-border`, `--text-sm`, `--ease-out`) resolve to mochi's scale (`text-sm` = `13px`).
+All stylesheets declare Tailwind v4's cascade layer order (`@layer theme, base, components, utilities;`), so utility classes override component styles cleanly (`<Button className="w-48" />`). Import `tokens.css` and `base.css` **after** Tailwind's stylesheet so shared variable names (`--color-accent-ink`, `--color-border`, `--text-note`, `--ease-arrive`) resolve to mochi's scale (`text-sm` = `13px`).
 
 ### Using alongside stock shadcn/ui
 

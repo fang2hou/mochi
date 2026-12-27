@@ -591,7 +591,7 @@ function NumberAlone() {
       >
         <strong>{t.market}</strong>
         <span>
-          <span style={{ display: "block", fontSize: "var(--text-xs)" }}>
+          <span style={{ display: "block", fontSize: "var(--text-label)" }}>
             {t.numberOnly}
           </span>
           <span className="ui-tabular">

@@ -11,7 +11,7 @@
     background: var(--surface-color);
     --line-color: var(--color-border-strong);
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -19,7 +19,7 @@
   .ui-questionnaire__stage {
     margin: -4px;
     overflow: clip;
-    transition: height var(--duration-screen) var(--ease-in-out);
+    transition: height var(--duration-screen) var(--ease-move);
   }
 
   .ui-questionnaire__content {
@@ -30,7 +30,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    animation: ui-questionnaire-in var(--duration-screen) var(--ease-out);
+    animation: ui-questionnaire-in var(--duration-screen) var(--ease-arrive);
     --page-from: -12px;
   }
 
@@ -50,7 +50,7 @@
   .ui-questionnaire__title {
     margin: 0;
     color: var(--color-text-strong);
-    font-size: var(--text-lg);
+    font-size: var(--text-heading);
     line-height: 24px;
     font-weight: 700;
     text-wrap-style: var(--title-wrap);
@@ -60,7 +60,7 @@
   .ui-questionnaire__count {
     flex: none;
     color: var(--color-text-3);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
   }
 
   .ui-questionnaire__note {
@@ -75,7 +75,7 @@
   }
 
   .ui-questionnaire__own:has(.ui-textarea__input:focus) {
-    --line-color: var(--color-accent);
+    --line-color: var(--color-accent-ink);
     --line-width: 1.5px;
   }
 
@@ -149,7 +149,7 @@
 
   .ui-questionnaire__asked {
     color: var(--color-text-3);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
   }
 

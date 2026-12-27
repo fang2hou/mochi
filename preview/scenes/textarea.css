@@ -1,6 +1,6 @@
 .pv-scene--textarea .ui-textarea {
   --surface-color: var(--color-field);
-  --line-color: var(--color-accent);
+  --line-color: var(--color-accent-ink);
   --line-width: 1.5px;
   align-self: start;
   width: 196px;
@@ -13,7 +13,7 @@
 .pv-scene--textarea .ui-textarea__scroll {
   height: 59px;
   max-height: none;
-  transition: height 240ms var(--ease-out);
+  transition: height 240ms var(--ease-arrive);
 }
 
 .pv-scene--textarea:not([data-beat="0"]) .ui-textarea__scroll {

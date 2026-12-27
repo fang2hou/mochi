@@ -68,10 +68,10 @@
 
   .ui-document-view__frame[data-travels] {
     transition:
-      --document-fade-top var(--duration-gentle) var(--ease-in-out),
-      --document-fade-right var(--duration-gentle) var(--ease-in-out),
-      --document-fade-bottom var(--duration-gentle) var(--ease-in-out),
-      --document-fade-left var(--duration-gentle) var(--ease-in-out);
+      --document-fade-top var(--duration-gentle) var(--ease-move),
+      --document-fade-right var(--duration-gentle) var(--ease-move),
+      --document-fade-bottom var(--duration-gentle) var(--ease-move),
+      --document-fade-left var(--duration-gentle) var(--ease-move);
   }
 
   /* Paper in a dark room is not as bright as a lamp. */
@@ -95,7 +95,7 @@
   }
 
   .ui-document-view__frame[data-travels] > .ui-document-view__page {
-    transition: transform var(--duration-gentle) var(--ease-in-out);
+    transition: transform var(--duration-gentle) var(--ease-move);
   }
 
   .ui-document-view__zoom {
@@ -112,7 +112,7 @@
     background: var(--color-surface);
     box-shadow: var(--shadow-raised);
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -173,7 +173,7 @@
     transform: none;
     transition:
       opacity var(--duration-press) linear,
-      transform var(--duration-screen) var(--ease-out);
+      transform var(--duration-screen) var(--ease-arrive);
   }
 
   /* Over a picture the marker lets it show through. */

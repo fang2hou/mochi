@@ -27,7 +27,7 @@
   }
 
   .ui-calendar__title {
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     white-space: nowrap;
     unicode-bidi: plaintext;
@@ -60,12 +60,12 @@
 
   .ui-calendar__days[data-direction="back"] {
     --calendar-shift: -12px;
-    animation: ui-calendar-in var(--duration-screen) var(--ease-out);
+    animation: ui-calendar-in var(--duration-screen) var(--ease-arrive);
   }
 
   .ui-calendar__days[data-direction="forward"] {
     --calendar-shift: 12px;
-    animation: ui-calendar-in var(--duration-screen) var(--ease-out);
+    animation: ui-calendar-in var(--duration-screen) var(--ease-arrive);
   }
 
   .ui-calendar__days[data-direction="back"]:dir(rtl) {
@@ -87,7 +87,7 @@
     display: grid;
     place-items: center;
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-weight: 700;
   }
@@ -107,7 +107,7 @@
     background: none;
     color: var(--color-text);
     font: inherit;
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     cursor: pointer;
   }
@@ -133,7 +133,7 @@
 
   .ui-calendar__day[aria-pressed="true"] {
     --press-ink: var(--color-accent-pressed);
-    background: var(--color-accent);
+    background: var(--color-accent-ink);
     color: var(--color-on-solid);
     font-weight: 700;
   }
@@ -149,7 +149,7 @@
   }
 
   .ui-calendar__day:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 1px;
   }
 }

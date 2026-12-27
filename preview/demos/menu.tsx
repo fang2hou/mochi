@@ -525,7 +525,7 @@ function InAList() {
             className="ui-tabular"
             style={{
               color: "var(--color-text-3)",
-              fontSize: "var(--text-xs)",
+              fontSize: "var(--text-label)",
             }}
           >
             {note.updated}

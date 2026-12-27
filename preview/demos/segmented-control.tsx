@@ -488,7 +488,7 @@ function BesideContent() {
             whiteSpace: "nowrap",
             opacity: searching ? 0 : 1,
             transition:
-              "max-width var(--duration-screen) var(--ease-in-out), opacity var(--fade-out)",
+              "max-width var(--duration-screen) var(--ease-move), opacity var(--fade-out)",
           }}
         >
           {t.projects}
@@ -503,7 +503,7 @@ function BesideContent() {
             overflowClipMargin: 4,
             opacity: searching ? 1 : 0,
             transition:
-              "flex-basis var(--duration-screen) var(--ease-in-out), opacity var(--fade-in)",
+              "flex-basis var(--duration-screen) var(--ease-move), opacity var(--fade-in)",
           }}
         >
           <SearchField size="regular" label={t.search} placeholder={t.search} />

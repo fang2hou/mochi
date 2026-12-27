@@ -43,7 +43,7 @@
     margin: 0;
     overflow: hidden;
     color: var(--color-text-strong);
-    font-size: var(--text-3xl);
+    font-size: var(--text-title);
     line-height: 28px;
     font-weight: 700;
     white-space: nowrap;
@@ -51,14 +51,14 @@
   }
 
   .ui-card--large .ui-card__title {
-    font-size: var(--text-4xl);
+    font-size: var(--text-page);
     line-height: 32px;
   }
 
   .ui-card__description {
     margin: 0;
     color: var(--color-text-2);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 

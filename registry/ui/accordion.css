@@ -60,7 +60,7 @@
     background: none;
     color: var(--color-text-strong);
     font: inherit;
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     font-weight: 700;
     text-align: start;
@@ -98,7 +98,7 @@
   }
 
   .ui-accordion__trigger:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: -2px;
   }
 
@@ -116,7 +116,7 @@
     display: grid;
     flex: none;
     color: var(--color-text-3);
-    transition: rotate var(--duration-screen) var(--ease-in-out);
+    transition: rotate var(--duration-screen) var(--ease-move);
   }
 
   .ui-accordion__trigger[data-panel-open] > .ui-accordion__chevron {
@@ -129,7 +129,7 @@
     height: var(--accordion-panel-height);
     overflow: hidden;
     transition:
-      height var(--duration-screen) var(--ease-in-out),
+      height var(--duration-screen) var(--ease-move),
       opacity var(--duration-screen) var(--ease);
   }
 

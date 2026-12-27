@@ -19,13 +19,13 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 - Right: a bar with `padding: 4px; border-radius: var(--radius-button-group)` around regular buttons.
 - Wrong: the same radius outside and inside.
 
-A card with a wide button at its foot has one padding on every side and takes its corner from the button: the class `ui-encloses` with `--enclosed-inset: 12px; padding: var(--enclosed-inset); border-radius: var(--enclosing-radius)`. On paper its line is neutral; only a warning or an error tints it, and what is chosen has `--color-accent`.
+A card with a wide button at its foot has one padding on every side and takes its corner from the button: the class `ui-encloses` with `--enclosed-inset: 12px; padding: var(--enclosed-inset); border-radius: var(--enclosing-radius)`. On paper its line is neutral; only a warning or an error tints it, and what is chosen has `--color-accent-ink`.
 
 A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px). Inside one holder with a ground, such as a toolbar, a joined `ToggleGroup` or a `SegmentedControl`, the gap between the controls equals that inset (`--control-gap`). Neighbors of one group without a shared ground, such as chips, badges, names and plain buttons in a row, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand. A small button in a bar whose text may run over several lines, such as a `Notice`, has 16 px at the sides and at least 10 px above and below.
 
 **4. Only tokens paint (P).** No color, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on that of the button that deletes `--color-on-danger-solid`, on the thumb of a selection `--color-on-thumb`.
 
-- Right: `color: var(--color-text-2);`; `background: var(--color-accent); color: var(--color-on-solid);`
+- Right: `color: var(--color-text-2);`; `background: var(--color-accent-ink); color: var(--color-on-solid);`
 - Wrong: `color: #666;`, `text-gray-500`; `color: var(--color-surface);`
 
 Text of different sizes in one line stands on one baseline: a figure and its unit, a label and its count, a title and its note. Only what is not text, such as an icon, a badge, an avatar or a button, is centered beside it.
@@ -73,7 +73,7 @@ A button that stops something always has a ground, for its bare square looks lik
 
 A button that deletes says so by its word and an icon, `Trash2` in `leading`, and not by its red alone: a theme may have a red main color, and not every eye tells red from green.
 
-**10. Gold is light only (P in part).** Gold is the highlight of the colors as they come; in another [theme](themes.md) the rule is the same for its highlight. `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent`, which is the cream of paper in the dark. The light that passes over words at work (`ShimmerText`) is white, never gold.
+**10. Gold is light only (P in part).** Gold is the highlight of the colors as they come; in another [theme](themes.md) the rule is the same for its highlight. `--color-accent-tint`, `--color-accent-fill` and `--color-accent-line` are the ground and the line behind what is selected or pressed, not the look of a button at rest. Text, icons and solid fills are ink, `--color-accent-ink`, which is the cream of paper in the dark. The light that passes over words at work (`ShimmerText`) is white, never gold.
 
 Gold has two strengths in the dark. Small things shine and have dark letters: `--color-accent-fill` and `--color-accent-chip` with `--color-on-accent-fill`. Wide grounds are deep and have light letters: `--color-accent-tint` with `--color-on-accent-tint`. On a wide gold ground the controls stay in its family, never neutral gray; `Surface tone="accent"` does it, and a ground of your own takes the class `ui-gold-ground`.
 
@@ -164,7 +164,7 @@ A box that opens grows downwards from an upper edge that stands still. Its headi
 - Right: `<ScrollArea>…</ScrollArea>`
 - Wrong: `overflow-y: auto`; a fade of your own that is switched on by `data-more-above` or at the first scrolled pixel.
 
-**20. Everything works by keyboard, and the focus shows (P in part).** Own controls have `:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }`.
+**20. Everything works by keyboard, and the focus shows (P in part).** Own controls have `:focus-visible { outline: 2px solid var(--color-accent-ink); outline-offset: 2px; }`.
 
 - Right: `<Button onClick={…}>`, or `render` when it has to be a link.
 - Wrong: `<div onClick={…}>`; `outline: none` alone.
@@ -189,7 +189,7 @@ What one presses is interface, with everything in it, and so are the names that 
 - Right: `<IconButton label="閉じる"><Icon icon={X} /></IconButton>`
 - Wrong: `<Input placeholder="メールアドレス" />` with nothing else.
 
-A tap never zooms the page, and two fingers always can. `base.css` gives every field letters of at least 16 px under a finger and the root `touch-action: manipulation`; nothing is wider than the screen. The `--text-…` tokens grow under a finger too, `--text-md` to the 16 px of a field, so what is read beside a field is as large as what is written in it; take the token and never a size of your own.
+A tap never zooms the page, and two fingers always can. `base.css` gives every field letters of at least 16 px under a finger and the root `touch-action: manipulation`; nothing is wider than the screen. The `--text-…` tokens grow under a finger too, `--text-body` to the 16 px of a field, so what is read beside a field is as large as what is written in it; take the token and never a size of your own.
 
 - Right: `<meta name="viewport" content="width=device-width, initial-scale=1" />`
 - Wrong: `user-scalable=no` or `maximum-scale=1`, which take the zoom from those who need it.

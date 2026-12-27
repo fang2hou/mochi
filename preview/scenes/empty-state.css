@@ -32,7 +32,7 @@
 }
 
 .pv-scene--empty-state[data-beat="1"] .ui-empty-state__icon {
-  animation: pv-tray-hops 640ms var(--ease-in-out);
+  animation: pv-tray-hops 640ms var(--ease-move);
 }
 
 @container pv-scene (width < 220px) {

@@ -112,8 +112,8 @@
     transform-origin: 0 0;
     translate: calc(var(--at) * var(--step) * -1) 0;
     transition:
-      translate 420ms var(--ease-in-out),
-      scale 420ms var(--ease-in-out),
+      translate 420ms var(--ease-move),
+      scale 420ms var(--ease-move),
       opacity 160ms var(--ease);
   }
 
@@ -202,7 +202,7 @@
     font-weight: 500;
     transform-origin: 0 50%;
     transition:
-      scale 320ms var(--ease-in-out),
+      scale 320ms var(--ease-move),
       opacity var(--duration-screen) var(--ease);
   }
 
@@ -224,7 +224,7 @@
     left: 0;
     width: var(--step);
     translate: calc(var(--at) * var(--step) + var(--group) * var(--gap)) 0;
-    transition: translate 320ms var(--ease-in-out);
+    transition: translate 320ms var(--ease-move);
   }
 
   .ui-payment-card__digit {
@@ -246,7 +246,7 @@
     background: var(--face-dent);
     transition:
       background-color var(--fade-out),
-      scale 240ms var(--ease-out),
+      scale 240ms var(--ease-arrive),
       opacity 160ms var(--ease);
     transition-delay: inherit;
   }
@@ -492,7 +492,7 @@
   .ui-payment-card__ending {
     right: 5px;
     bottom: 2px;
-    font-size: var(--text-2xs);
+    font-size: var(--text-tiny);
     line-height: 14px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;

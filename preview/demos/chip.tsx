@@ -157,7 +157,7 @@ function SavingState() {
           display: "inline-flex",
           alignItems: "center",
           gap: "var(--space-5)",
-          fontSize: "var(--text-xl)",
+          fontSize: "var(--text-lead)",
         }}
       >
         <strong>{t.title}</strong>

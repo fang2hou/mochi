@@ -23,13 +23,13 @@
   align-items: baseline;
   gap: var(--space-6);
   color: var(--color-text-strong);
-  font-size: var(--text-3xl);
+  font-size: var(--text-title);
   line-height: 28px;
   font-weight: 700;
 }
 
 .pv-time-work__sum > :first-child {
-  font-size: var(--text-md);
+  font-size: var(--text-body);
 }
 
 .pv-time-work__note {
@@ -75,7 +75,7 @@
   align-items: center;
   gap: var(--space-3);
   color: var(--color-text-strong);
-  font-size: var(--text-sm);
+  font-size: var(--text-note);
   font-weight: 700;
 }
 
@@ -94,7 +94,7 @@
 
 .pv-meeting__subject {
   color: var(--color-text-strong);
-  font-size: var(--text-md);
+  font-size: var(--text-body);
   line-height: 22px;
   font-weight: 700;
 }
@@ -112,6 +112,6 @@
 
 .pv-meeting__when {
   color: var(--color-text-strong);
-  font-size: var(--text-md);
+  font-size: var(--text-body);
   line-height: 22px;
 }

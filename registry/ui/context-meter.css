@@ -14,7 +14,7 @@
     background: none;
     color: var(--color-text-2);
     font: inherit;
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     font-weight: 700;
     text-decoration: none;

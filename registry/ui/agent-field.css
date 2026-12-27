@@ -7,7 +7,7 @@
     scroll-margin-block: var(--space-8);
     border-radius: var(--radius-button);
     corner-shape: squircle;
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     transition: background-color var(--fade-out);
   }
@@ -56,21 +56,21 @@
   }
 
   button.ui-agent-field__line:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: -2px;
   }
 
   .ui-agent-field__text {
     flex: 1;
     min-width: 0;
-    font-size: var(--text-md);
+    font-size: var(--text-body);
   }
 
   .ui-agent-field__name {
     display: inline-grid;
     width: var(--agent-field-label);
     margin-inline-end: var(--space-2);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     color: var(--color-text-3);
   }
 
@@ -80,7 +80,7 @@
     display: inline-grid;
     justify-items: start;
     max-width: 100%;
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     overflow-wrap: anywhere;
   }
 
@@ -163,8 +163,8 @@
   .ui-agent-field__readings {
     --reading-room: calc(
       max(
-          var(--reading-value) * var(--text-md),
-          var(--reading-note) * var(--text-xs)
+          var(--reading-value) * var(--text-body),
+          var(--reading-note) * var(--text-label)
         ) +
         2 * var(--space-6) + 2px
     );
@@ -219,7 +219,7 @@
     display: flex;
     gap: var(--space-2);
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-weight: 400;
   }

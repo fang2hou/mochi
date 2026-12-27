@@ -22,7 +22,7 @@
 .pv-lunch > .ui-separator {
   margin-block: 18px;
   border-color: var(--color-border-hold);
-  transition: scale 640ms var(--ease-out);
+  transition: scale 640ms var(--ease-arrive);
 }
 
 /* The line is drawn anew from its middle. */

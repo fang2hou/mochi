@@ -7,7 +7,7 @@
     align-items: center;
     gap: 0 var(--space-6);
     min-height: 36px;
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -46,7 +46,7 @@
   }
 
   .ui-review-strip__mark[data-state="open"] > span {
-    background: var(--color-accent);
+    background: var(--color-accent-ink);
     translate: 0 8px;
   }
 

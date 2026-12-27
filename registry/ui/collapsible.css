@@ -14,7 +14,7 @@
     background: none;
     color: var(--color-text-2);
     font: inherit;
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     font-weight: 700;
     text-align: start;
@@ -33,7 +33,7 @@
   }
 
   .ui-collapsible__trigger:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: -2px;
   }
 
@@ -47,7 +47,7 @@
     flex: none;
     color: var(--color-text-3);
     rotate: -90deg;
-    transition: rotate var(--duration-screen) var(--ease-in-out);
+    transition: rotate var(--duration-screen) var(--ease-move);
   }
 
   .ui-collapsible__trigger[data-panel-open] > .ui-collapsible__chevron {
@@ -72,7 +72,7 @@
     height: var(--collapsible-panel-height);
     overflow: hidden;
     transition:
-      height var(--duration-screen) var(--ease-in-out),
+      height var(--duration-screen) var(--ease-move),
       opacity var(--duration-screen) var(--ease);
   }
 
@@ -95,7 +95,7 @@
     corner-shape: squircle;
     background: var(--color-fill-quiet);
     transition:
-      height var(--duration-screen) var(--ease-in-out),
+      height var(--duration-screen) var(--ease-move),
       margin-block-end var(--panel-half) var(--ease),
       opacity calc(var(--panel-half) * 1.5) var(--ease)
         calc(var(--panel-half) / 2);
@@ -111,8 +111,8 @@
 
   .ui-collapsible__panel[data-framed][data-ending-style] {
     transition:
-      height var(--duration-screen) var(--ease-in-out),
-      margin-block-end var(--panel-half) var(--ease-in) var(--panel-half),
+      height var(--duration-screen) var(--ease-move),
+      margin-block-end var(--panel-half) var(--ease-leave) var(--panel-half),
       opacity calc(var(--panel-half) * 1.4) var(--ease);
   }
 

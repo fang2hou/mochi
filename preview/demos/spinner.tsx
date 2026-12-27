@@ -128,7 +128,7 @@ function Enlarged() {
   return (
     <Spinner
       size={24}
-      style={{ width: 72, height: 72, color: "var(--color-accent)" }}
+      style={{ width: 72, height: 72, color: "var(--color-accent-ink)" }}
     />
   );
 }

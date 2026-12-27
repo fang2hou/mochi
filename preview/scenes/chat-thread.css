@@ -7,7 +7,7 @@
   flex-direction: column;
   gap: 16px;
   white-space: nowrap;
-  transition: translate 480ms var(--ease-in-out);
+  transition: translate 480ms var(--ease-move);
 }
 
 .pv-rainy .ui-message {
@@ -53,8 +53,8 @@
   height: 9px;
   margin-inline-start: 8px;
   border-radius: var(--radius-full);
-  background: var(--color-accent);
-  animation: pv-next-word 1200ms var(--ease-in-out) infinite alternate;
+  background: var(--color-accent-ink);
+  animation: pv-next-word 1200ms var(--ease-move) infinite alternate;
 }
 
 .pv-scene--chat-thread:not([data-beat="0"])

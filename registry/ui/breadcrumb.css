@@ -6,7 +6,7 @@
     grid-template-columns: minmax(0, auto);
     justify-content: start;
     min-width: 0;
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
   }
 
@@ -93,7 +93,7 @@
   }
 
   .ui-breadcrumb__link:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 0;
   }
 

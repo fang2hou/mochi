@@ -102,7 +102,7 @@
   }
 
   .ui-card-face__lean {
-    transition: transform 320ms var(--ease-out);
+    transition: transform 320ms var(--ease-arrive);
   }
 
   /* It gathers itself, swings a little past its other side and lies down. */
@@ -170,7 +170,7 @@
   }
 
   .ui-card-face[data-selected] .ui-card-face__side {
-    --line-color: var(--color-accent);
+    --line-color: var(--color-accent-ink);
     --line-width: 2px;
   }
 

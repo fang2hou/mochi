@@ -63,7 +63,7 @@
     corner-shape: squircle;
   }
 
-  /* `--ease-in-out` over two widths of the window, cut in two: the light goes out on the left and at once comes in anew
+  /* `--ease-move` over two widths of the window, cut in two: the light goes out on the left and at once comes in anew
      from the right. */
   @keyframes ui-skeleton-shimmer {
     from {
@@ -88,7 +88,7 @@
 
   /* For the content that takes the place of a skeleton. */
   .ui-data-in {
-    animation: ui-data-in var(--duration-screen) var(--ease-out) backwards;
+    animation: ui-data-in var(--duration-screen) var(--ease-arrive) backwards;
   }
 
   @keyframes ui-data-in {

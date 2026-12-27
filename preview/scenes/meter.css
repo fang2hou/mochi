@@ -15,7 +15,7 @@
 .pv-scene--meter .ui-meter__fill {
   corner-shape: inherit;
   transition:
-    width 900ms var(--ease-in-out),
+    width 900ms var(--ease-move),
     background-color 480ms var(--ease) 240ms;
 }
 

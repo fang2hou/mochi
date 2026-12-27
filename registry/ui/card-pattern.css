@@ -12,7 +12,7 @@
 
   /* Two layers that come to rest one after the other as the card comes out. */
   .ui-card-pattern__layer {
-    transition: translate var(--draw, 560ms var(--ease-out));
+    transition: translate var(--draw, 560ms var(--ease-arrive));
   }
 
   .ui-till-card:not([data-open]) .ui-card-pattern__layer {

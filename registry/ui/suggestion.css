@@ -30,7 +30,7 @@
     min-height: 36px;
     padding: 7px var(--space-6);
     gap: var(--space-4);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     font-weight: 500;
     line-height: 20px;
     text-align: start;

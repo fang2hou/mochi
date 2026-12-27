@@ -20,7 +20,7 @@
   }
 
   .pv-scene--version-list .ui-version-list__name:lang(fr) {
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
   }
 
   .pv-scene--version-list .ui-version-list__item > :is(.ui-badge, .ui-button) {
