@@ -11,6 +11,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Inputs
 
 - `checkbox`: Opt-in agreement or multi-select list items submitted with a form. Not for: settings that apply immediately (`switch`).
+- `code-input`: One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 - `combobox`: Filtering many options by typing; multi-select renders chips. Not for: fewer than about 10 options (`select`).
 - `field`: A label, description, and error message for one control; `Fieldset` for a group. Not for: controls with inline labels (`checkbox`, `radio-group`, `switch`).
 - `inline-edit`: Read-first text edited in place, such as a title or name. Not for: a form (`input` in a `field`).

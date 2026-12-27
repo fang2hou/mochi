@@ -52,6 +52,17 @@ import { Icon } from "./icon";
     use: "One or more of 5 to 20 known options, composed as JSX.",
     not: "2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).",
   },
+  "code-input": {
+    use: "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes.",
+    not: "numbers that mean an amount (`number-field`), or passwords (`input`).",
+    sample: `<CodeInput
+  value={code}
+  onValueChange={setCode}
+  onValueComplete={verify}
+  invalid={isWrong}
+  feedback={feedback}
+/>`,
+  },
   "simple-select": {
     use: "Data-driven `select` from an options array, with aligned columns of metrics.",
     not: "options needing custom layout (`select`).",

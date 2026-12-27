@@ -57,6 +57,7 @@ export default {
     sidebar: "사이드바",
     breadcrumb: "브레드크럼",
     pagination: "페이지네이션",
+    "code-input": "인증번호 입력",
     table: "테이블",
     list: "리스트",
     page: "페이지 레이아웃",

@@ -10,6 +10,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | choose one of 2 to 5 sentences         | `radio-group` with `FormControlLabel`                             | `segmented-control`                 |
 | choose one of 5 to 20                  | `select`, or `simple-select` from an array                        | `<select>`, `menu`                  |
 | find one of many                       | `combobox`                                                        | `select`                            |
+| type a code from a message             | `code-input`                                                      | an `input` for each digit           |
 | turn a setting on, at once             | `switch` in a `FormControlLabel` with `controlAtEnd`              | `checkbox`                          |
 | agree, or pick several, then send      | `checkbox` in a `FormControlLabel`                                | `switch`                            |
 | keep a filter pressed                  | `toggle`, `toggle-group`                                          | `chip`, `badge`                     |

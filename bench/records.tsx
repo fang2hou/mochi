@@ -5,6 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
 } from "../registry/ui/breadcrumb";
+import { CodeInput } from "../registry/ui/code-input";
 import { Pagination } from "../registry/ui/pagination";
 import type { Cases } from "./case";
 
@@ -45,6 +46,23 @@ export const records: Cases = {
     ),
     act: "hover",
     target: "a",
+  },
+  "code-input": {
+    mochi: ({ turn }) => (
+      <CodeInput length={6} defaultValue="48" id={`${turn}`} />
+    ),
+    bare: ({ turn }) => (
+      <input
+        id={`${turn}`}
+        aria-label="Code"
+        autoComplete="one-time-code"
+        inputMode="numeric"
+        maxLength={6}
+        defaultValue="48"
+      />
+    ),
+    act: "type",
+    target: "input",
   },
   pagination: {
     mochi: ({ turn }) => (

@@ -436,6 +436,25 @@
     "js": 10.4,
     "css": 4.4
   },
+  "code-input": {
+    "nodes": 16,
+    "listeners": 1,
+    "observers": 1,
+    "mountRenders": 4,
+    "mountCommits": 1,
+    "mountForced": 3,
+    "updateRenders": 4,
+    "updateCommits": 1,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 30,
+    "actForced": 10,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 7.6,
+    "css": 3.5
+  },
   "collapsible": {
     "nodes": 7,
     "listeners": 0,

@@ -57,6 +57,7 @@ export default {
     sidebar: "Barre latérale",
     breadcrumb: "Fil d’Ariane",
     pagination: "Pagination",
+    "code-input": "Saisie de code",
     table: "Tableau",
     list: "Liste",
     page: "Page",

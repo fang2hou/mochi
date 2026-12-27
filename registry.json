@@ -39,6 +39,8 @@
         "fang2hou/mochi/chip",
         "fang2hou/mochi/citation",
         "fang2hou/mochi/code-block",
+        "fang2hou/mochi/code-input",
+        "fang2hou/mochi/code-text",
         "fang2hou/mochi/collapsible",
         "fang2hou/mochi/column-layout",
         "fang2hou/mochi/combobox",
@@ -917,6 +919,51 @@
           "path": "registry/ui/code-block.css",
           "type": "registry:ui",
           "target": "@ui/code-block.css"
+        }
+      ]
+    },
+    {
+      "name": "code-input",
+      "type": "registry:ui",
+      "title": "Code input",
+      "description": "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in onValueComplete and pass feedback while checking and once it was right; with invalid, the next character starts a new code. mask hides a PIN, and groups splits longer codes.",
+      "categories": ["inputs"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/code-text",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/spinner",
+        "fang2hou/mochi/success-glow",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-input.tsx"
+        },
+        {
+          "path": "registry/ui/code-input.css",
+          "type": "registry:ui",
+          "target": "@ui/code-input.css"
+        }
+      ]
+    },
+    {
+      "name": "code-text",
+      "type": "registry:ui",
+      "title": "code-text",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/code-text.ts",
+          "type": "registry:ui",
+          "target": "@ui/code-text.ts"
         }
       ]
     },
