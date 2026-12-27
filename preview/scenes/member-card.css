@@ -1,5 +1,9 @@
 .pv-scene--member-card .ui-card-wallet {
+  --head: 44px;
+
   width: min(84cqw, 300px);
+  /* So the corners of the first card stand clear of those of the tile. */
+  margin-block-start: 10px;
 }
 
 /* The pocket stands at the lower edge, so the card that comes out has the room above it. */
@@ -10,7 +14,7 @@
 /* So the last name is seen whole. */
 @container pv-scene (width < 220px) {
   .pv-scene--member-card .ui-card-wallet {
-    --head: 40px;
+    --head: 36px;
   }
 
   .pv-scene--member-card .ui-card-wallet__pocket > .ui-button {

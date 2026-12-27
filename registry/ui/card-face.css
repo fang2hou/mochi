@@ -1,6 +1,13 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /* A card is one thing at every size, so its corners grow with its width. */
+  .ui-card-face,
+  .ui-till-card,
+  .ui-card-wallet {
+    --face-radius: calc(4.6cqw * var(--squircle-extent));
+  }
+
   .ui-card-face {
     /* As pale as paper until somebody gives it a colour. A pale one of its own would lose its hue in a browser. */
     --face-color: var(--color-accent-line);
@@ -66,7 +73,6 @@
       )
     );
     --face-change: 420ms var(--ease);
-    --face-radius: var(--surface-radius-section);
 
     position: relative;
     display: block;
@@ -87,7 +93,6 @@
   }
 
   .ui-card-face[data-size="mini"] {
-    --face-radius: var(--radius-button-tiny);
     flex: none;
     width: 52px;
     max-width: none;

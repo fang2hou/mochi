@@ -14,8 +14,10 @@
 @container pv-scene (width < 220px) {
   .pv-scene--payment-method .ui-payment-method-list {
     inset-block-start: 12px;
-    inset-inline: 12px;
-    zoom: 0.75;
+    inset-inline: 12px auto;
+    width: calc((100% - 24px) / 0.75);
+    transform: scale(0.75);
+    transform-origin: 0 0;
     white-space: normal;
   }
 
