@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
+import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import { PaymentCard } from "../../registry/ui/payment-card";
 import {
@@ -10,21 +11,64 @@ import {
 } from "../../registry/ui/payment-card-fields";
 import { PaymentCode } from "../../registry/ui/payment-code";
 import {
-  AlipayMark,
+  BankTransferIcon,
+  CashOnDeliveryIcon,
+  ConvenienceStoreIcon,
+  GiftCardIcon,
+  MemberCardIcon,
+  PhoneBillIcon,
+  RedeemCodeIcon,
+} from "../../registry/ui/payment-icons";
+import {
+  AmazonPayMark,
   AmexMark,
   ApplePayMark,
+  DinersMark,
+  DiscoverMark,
   GooglePayMark,
   JcbMark,
   MastercardMark,
-  PayPayMark,
+  PayPalMark,
   UnionPayMark,
   VisaMark,
-  WeChatPayMark,
 } from "../../registry/ui/payment-marks";
+import {
+  AlipayMark,
+  ECnyMark,
+  WeChatPayMark,
+} from "../../registry/ui/payment-marks-china";
+import {
+  AuMark,
+  AuPayMark,
+  DBaraiMark,
+  DocomoMark,
+  EdyMark,
+  FamiPayMark,
+  IdMark,
+  MerpayMark,
+  NanacoMark,
+  PayPayMark,
+  QuicPayMark,
+  RakutenPayMark,
+  SoftBankMark,
+} from "../../registry/ui/payment-marks-japan";
+import {
+  AffirmMark,
+  CashAppPayMark,
+  KlarnaMark,
+  ShopPayMark,
+  VenmoMark,
+} from "../../registry/ui/payment-marks-us";
 import {
   PaymentMethod,
   PaymentMethodList,
 } from "../../registry/ui/payment-method";
+import {
+  DPointMark,
+  PontaMark,
+  RakutenPointMark,
+  VPointMark,
+} from "../../registry/ui/point-marks";
 import {
   Advice,
   DemoDo,
@@ -49,14 +93,13 @@ export const texts = defineTexts({
     checkoutNote:
       "選択した支払い方法がその場で開き、地域でよく使われる方法が先に並びます。",
     basic: "基本",
-    marks: "ブランドマーク",
+    marks: "カードと各国共通のマーク",
     marksNote:
-      "用意されている支払い方法の行にはマークが自動で付きます。マークを単体で使うにはpayment-marksから読み込みます。",
+      "payment-marksから読み込み、シンボルを行のmarkに渡します。指定しない行にはブランドなしのアイコンが表示されます。",
     code: "QRコード",
     codeNote:
       "untilに有効期限を指定します。再発行が押されるとonRenewが呼ばれます。",
     expiredCode: "期限切れのQRコード",
-    order: "地域ごとの並び順",
     orderNote: "指定した順番をそのまま使うにはbyLocale={false}を渡します。",
     disabled: "無効状態",
     total: "合計",
@@ -83,19 +126,43 @@ export const texts = defineTexts({
     ownMark: "独自のマーク",
     ownMarkNote:
       "標準のマークの代わりに、任意のアイコンや画像をmarkに渡せます。",
+    markForms: "シンボルのみと文字付き",
+    markTones: "ブランドカラーと単色",
+    listTones: "リストでのマークの色",
+    listTonesNote:
+      "標準ではホバー時と選択中のみ色が付きます。markToneでブランドカラーまたは単色に固定できます。",
+    inJapan: "日本",
+    inJapanNote:
+      "残りが5つを超えると、「その他の支払い方法」にまとめられます。",
+    inChina: "中国",
+    inUnitedStates: "アメリカ",
+    lastUsed: "前回の支払い方法を先頭に出す",
+    lastUsedNote: "前回使った支払い方法のvalueをlastUsedに渡します。",
+    marksInJapan: "日本のマーク",
+    marksInChina: "中国のマーク",
+    marksInUnitedStates: "アメリカのマーク",
+    pointMarks: "日本のポイントサービス",
+    withoutBrand: "ブランドなしのアイコン",
+    withoutBrandNote: "payment-iconsから読み込みます。",
+    store: "コンビニ決済",
+    transfer: "銀行振込",
+    onDelivery: "代金引換",
+    phoneBill: "キャリア決済",
+    giftCard: "ギフトカード",
+    memberCard: "会員カード",
+    redeemCode: "引き換えコード",
     title: "支払い方法",
   },
   zh: {
     checkout: "收银台",
     checkoutNote: "选中的方式会在原地展开，当前地区常用的支付方式排在前面。",
     basic: "基础用法",
-    marks: "品牌标识",
+    marks: "银行卡与国际标识",
     marksNote:
-      "已知类型的支付方式自带标识，单独使用时可从 payment-marks 引入。",
+      "从 payment-marks 引入标识并通过 mark 传给列表项，没有标识时会显示通用图标。",
     code: "付款二维码",
     codeNote: "until 指定过期时刻，用户点击刷新时触发 onRenew。",
     expiredCode: "过期二维码",
-    order: "按地区排序",
     orderNote: "设为 byLocale={false} 可保留传入时的排列顺序。",
     disabled: "禁用状态",
     total: "合计",
@@ -121,6 +188,30 @@ export const texts = defineTexts({
     adviceDont: "不要把所有支付方式一次全部铺开。",
     ownMark: "自定义标识",
     ownMarkNote: "mark 可传入任意图标或图片来替换默认标识。",
+    markForms: "图形与完整标识",
+    markTones: "品牌色与单色",
+    listTones: "列表中的标识颜色",
+    listTonesNote:
+      "标识默认在悬停或选中时显示品牌色，传入 markTone 可固定为品牌色或单色。",
+    inJapan: "日本",
+    inJapanNote: "其余方式超过 5 种时，会收纳到“更多支付方式”中。",
+    inChina: "中国",
+    inUnitedStates: "美国",
+    lastUsed: "上次使用置顶",
+    lastUsedNote: "将上次所用支付方式的 value 传给 lastUsed。",
+    marksInJapan: "日本支付标识",
+    marksInChina: "中国支付标识",
+    marksInUnitedStates: "美国支付标识",
+    pointMarks: "日本积分标识",
+    withoutBrand: "通用图标",
+    withoutBrandNote: "可从 payment-icons 引入。",
+    store: "便利店",
+    transfer: "银行转账",
+    onDelivery: "货到付款",
+    phoneBill: "话费代扣",
+    giftCard: "礼品卡",
+    memberCard: "会员卡",
+    redeemCode: "兑换码",
     title: "支付方式",
   },
   en: {
@@ -128,15 +219,14 @@ export const texts = defineTexts({
     checkoutNote:
       "The selected method opens in place, with common options for the locale listed first.",
     basic: "Basic",
-    marks: "Brand marks",
+    marks: "Card and international marks",
     marksNote:
-      "Known payment methods include their mark automatically. Standalone marks come from payment-marks.",
+      "Import marks from payment-marks and pass the symbol to a row with mark. Without one, the row shows a plain icon.",
     code: "QR code",
     codeNote:
       "until sets when the code expires, and onRenew runs when the user asks for a fresh one.",
     expiredCode: "Expired QR code",
-    order: "Order by locale",
-    orderNote: "Pass byLocale={false} to keep the order you supply.",
+    orderNote: "Pass byLocale={false} to keep your own order.",
     disabled: "Disabled",
     total: "Total",
     sum: "£48.00",
@@ -162,6 +252,31 @@ export const texts = defineTexts({
     adviceDont: "Don’t list every method upfront.",
     ownMark: "Custom mark",
     ownMarkNote: "mark accepts any icon or image in place of the default mark.",
+    markForms: "Symbol or full mark",
+    markTones: "Brand colors or single color",
+    listTones: "Mark colors in a list",
+    listTonesNote:
+      "By default, marks show their brand colors on hover and when selected. Pass markTone to keep them always in color or in a single color.",
+    inJapan: "Japan",
+    inJapanNote:
+      "When more than five methods remain, they are grouped under “More ways to pay”.",
+    inChina: "China",
+    inUnitedStates: "United States",
+    lastUsed: "Last used first",
+    lastUsedNote: "Pass the last-used method’s value to lastUsed.",
+    marksInJapan: "Marks in Japan",
+    marksInChina: "Marks in China",
+    marksInUnitedStates: "Marks in the United States",
+    pointMarks: "Point programs in Japan",
+    withoutBrand: "Plain icons",
+    withoutBrandNote: "Import them from payment-icons.",
+    store: "Convenience store",
+    transfer: "Bank transfer",
+    onDelivery: "Cash on delivery",
+    phoneBill: "Phone bill",
+    giftCard: "Gift card",
+    memberCard: "Membership card",
+    redeemCode: "Redeem code",
     title: "Payment method",
   },
 });
@@ -202,19 +317,34 @@ function Checkout() {
         <PaymentMethod value="card" kind="card" name={t.addCard}>
           <PaymentCardForm value={card} onValueChange={setCard} />
         </PaymentMethod>
-        <PaymentMethod value="apple-pay" kind="apple-pay">
+        <PaymentMethod
+          value="apple-pay"
+          kind="apple-pay"
+          mark={<ApplePayMark />}
+        >
           {t.openApp}
         </PaymentMethod>
-        <PaymentMethod value="google-pay" kind="google-pay">
+        <PaymentMethod
+          value="google-pay"
+          kind="google-pay"
+          mark={<GooglePayMark />}
+        >
           {t.openApp}
         </PaymentMethod>
-        <PaymentMethod value="paypay" kind="paypay">
+        <PaymentMethod value="paypal" kind="paypal" mark={<PayPalMark />}>
+          {t.openApp}
+        </PaymentMethod>
+        <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />}>
           {code}
         </PaymentMethod>
-        <PaymentMethod value="alipay" kind="alipay">
+        <PaymentMethod value="alipay" kind="alipay" mark={<AlipayMark />}>
           {code}
         </PaymentMethod>
-        <PaymentMethod value="wechat-pay" kind="wechat-pay">
+        <PaymentMethod
+          value="wechat-pay"
+          kind="wechat-pay"
+          mark={<WeChatPayMark />}
+        >
           {code}
         </PaymentMethod>
         <PaymentMethod value="bank" kind="bank" note={t.bankTime}>
@@ -276,22 +406,220 @@ function BrandMarks() {
       style={{
         display: "flex",
         flexWrap: "wrap",
+        alignItems: "center",
         justifyContent: "center",
-        gap: "var(--space-8)",
-        maxWidth: 360,
+        gap: "var(--space-10) var(--space-12)",
+        maxWidth: 520,
       }}
     >
-      <VisaMark aria-label="Visa" />
-      <MastercardMark aria-label="Mastercard" />
-      <JcbMark aria-label="JCB" />
-      <UnionPayMark aria-label="UnionPay" />
-      <AmexMark aria-label="American Express" />
-      <ApplePayMark aria-label="Apple Pay" />
-      <GooglePayMark aria-label="Google Pay" />
-      <AlipayMark aria-label="Alipay" />
-      <WeChatPayMark aria-label="WeChat Pay" />
-      <PayPayMark aria-label="PayPay" />
+      <VisaMark form="full" aria-label="Visa" />
+      <MastercardMark form="full" aria-label="Mastercard" />
+      <JcbMark form="full" aria-label="JCB" />
+      <UnionPayMark form="full" aria-label="UnionPay" />
+      <AmexMark form="full" aria-label="American Express" />
+      <DinersMark form="full" aria-label="Diners Club" />
+      <DiscoverMark form="full" aria-label="Discover" />
+      <ApplePayMark form="full" aria-label="Apple Pay" />
+      <GooglePayMark form="full" aria-label="Google Pay" />
+      <PayPalMark form="full" aria-label="PayPal" />
+      <AmazonPayMark form="full" aria-label="Amazon Pay" />
     </div>
+  );
+}
+
+function MarksInJapan() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "var(--space-10) var(--space-12)",
+        maxWidth: 520,
+      }}
+    >
+      <PayPayMark form="full" aria-label="PayPay" />
+      <RakutenPayMark form="full" aria-label="Rakuten Pay" />
+      <DBaraiMark form="full" aria-label="d Barai" />
+      <AuPayMark form="full" aria-label="au PAY" />
+      <MerpayMark form="full" aria-label="Merpay" />
+      <FamiPayMark form="full" aria-label="FamiPay" />
+      <IdMark form="full" aria-label="iD" />
+      <QuicPayMark form="full" aria-label="QUICPay" />
+      <EdyMark form="full" aria-label="Rakuten Edy" />
+      <NanacoMark form="full" aria-label="nanaco" />
+      <DocomoMark form="full" aria-label="docomo" />
+      <AuMark form="full" aria-label="au" />
+      <SoftBankMark form="full" aria-label="SoftBank" />
+    </div>
+  );
+}
+
+function MarksInChina() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "var(--space-10) var(--space-12)",
+        maxWidth: 520,
+      }}
+    >
+      <AlipayMark form="full" aria-label="Alipay" />
+      <WeChatPayMark form="full" aria-label="WeChat Pay" />
+      <ECnyMark form="full" aria-label="e-CNY" />
+    </div>
+  );
+}
+
+function MarksInUnitedStates() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "var(--space-10) var(--space-12)",
+        maxWidth: 520,
+      }}
+    >
+      <ShopPayMark form="full" aria-label="Shop Pay" />
+      <VenmoMark form="full" aria-label="Venmo" />
+      <CashAppPayMark form="full" aria-label="Cash App Pay" />
+      <KlarnaMark form="full" aria-label="Klarna" />
+      <AffirmMark form="full" aria-label="Affirm" />
+    </div>
+  );
+}
+
+function PointMarks() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "var(--space-10) var(--space-12)",
+        maxWidth: 520,
+      }}
+    >
+      <PontaMark form="full" aria-label="Ponta" />
+      <DPointMark form="full" aria-label="d POINT" />
+      <RakutenPointMark form="full" aria-label="Rakuten Point" />
+      <VPointMark form="full" aria-label="V Point" />
+    </div>
+  );
+}
+
+function WithoutBrand() {
+  const t = useTexts(texts);
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "auto 1fr auto 1fr",
+        alignItems: "center",
+        gap: "var(--space-8) var(--space-5)",
+        width: 380,
+      }}
+    >
+      <Icon icon={ConvenienceStoreIcon} size={20} />
+      {t.store}
+      <Icon icon={BankTransferIcon} size={20} />
+      {t.transfer}
+      <Icon icon={CashOnDeliveryIcon} size={20} />
+      {t.onDelivery}
+      <Icon icon={PhoneBillIcon} size={20} />
+      {t.phoneBill}
+      <Icon icon={GiftCardIcon} size={20} />
+      {t.giftCard}
+      <Icon icon={MemberCardIcon} size={20} />
+      {t.memberCard}
+      <Icon icon={RedeemCodeIcon} size={20} />
+      {t.redeemCode}
+    </div>
+  );
+}
+
+function MarkForms() {
+  return (
+    <Variants by="form">
+      <PayPayMark form="compact" aria-label="PayPay" />
+      <PayPayMark form="full" aria-label="PayPay" />
+    </Variants>
+  );
+}
+
+function MarkTones() {
+  return (
+    <Variants by="tone">
+      <MastercardMark tone="color" aria-label="Mastercard" />
+      <MastercardMark tone="mono" aria-label="Mastercard" />
+    </Variants>
+  );
+}
+
+function ListTones() {
+  const [method, setMethod] = useState("apple-pay");
+  return (
+    <Variants by="markTone" wide>
+      <PaymentMethodList
+        markTone="auto"
+        value={method}
+        onValueChange={setMethod}
+      >
+        <PaymentMethod
+          value="apple-pay"
+          kind="apple-pay"
+          mark={<ApplePayMark />}
+        />
+        <PaymentMethod
+          value="google-pay"
+          kind="google-pay"
+          mark={<GooglePayMark />}
+        />
+        <PaymentMethod value="paypal" kind="paypal" mark={<PayPalMark />} />
+      </PaymentMethodList>
+      <PaymentMethodList
+        markTone="color"
+        value={method}
+        onValueChange={setMethod}
+      >
+        <PaymentMethod
+          value="apple-pay"
+          kind="apple-pay"
+          mark={<ApplePayMark />}
+        />
+        <PaymentMethod
+          value="google-pay"
+          kind="google-pay"
+          mark={<GooglePayMark />}
+        />
+        <PaymentMethod value="paypal" kind="paypal" mark={<PayPalMark />} />
+      </PaymentMethodList>
+      <PaymentMethodList
+        markTone="mono"
+        value={method}
+        onValueChange={setMethod}
+      >
+        <PaymentMethod
+          value="apple-pay"
+          kind="apple-pay"
+          mark={<ApplePayMark />}
+        />
+        <PaymentMethod
+          value="google-pay"
+          kind="google-pay"
+          mark={<GooglePayMark />}
+        />
+        <PaymentMethod value="paypal" kind="paypal" mark={<PayPalMark />} />
+      </PaymentMethodList>
+    </Variants>
   );
 }
 
@@ -362,35 +690,141 @@ function ExpiredCode() {
   );
 }
 
-function ByLocale() {
+function InJapan() {
   const [method, setMethod] = useState("card");
   return (
-    <Variants by="locale" wide>
-      <PaymentMethodList
-        locale="ja"
-        shown={3}
-        value={method}
-        onValueChange={setMethod}
-      >
-        <PaymentMethod value="card" kind="card" />
-        <PaymentMethod value="google-pay" kind="google-pay" />
-        <PaymentMethod value="wechat-pay" kind="wechat-pay" />
-        <PaymentMethod value="paypay" kind="paypay" />
-        <PaymentMethod value="cash" kind="cash" />
-      </PaymentMethodList>
-      <PaymentMethodList
-        locale="zh-CN"
-        shown={3}
-        value={method}
-        onValueChange={setMethod}
-      >
-        <PaymentMethod value="card" kind="card" />
-        <PaymentMethod value="google-pay" kind="google-pay" />
-        <PaymentMethod value="wechat-pay" kind="wechat-pay" />
-        <PaymentMethod value="alipay" kind="alipay" />
-        <PaymentMethod value="cash" kind="cash" />
-      </PaymentMethodList>
-    </Variants>
+    <PaymentMethodList
+      locale="ja"
+      value={method}
+      onValueChange={setMethod}
+      style={{ width: 420 }}
+    >
+      <PaymentMethod value="card" kind="card" />
+      <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />} />
+      <PaymentMethod
+        value="amazon-pay"
+        kind="amazon-pay"
+        mark={<AmazonPayMark />}
+      />
+      <PaymentMethod
+        value="rakuten-pay"
+        kind="rakuten-pay"
+        mark={<RakutenPayMark />}
+      />
+      <PaymentMethod
+        value="apple-pay"
+        kind="apple-pay"
+        mark={<ApplePayMark />}
+      />
+      <PaymentMethod value="d-barai" kind="d-barai" mark={<DBaraiMark />} />
+      <PaymentMethod value="au-pay" kind="au-pay" mark={<AuPayMark />} />
+      <PaymentMethod value="merpay" kind="merpay" mark={<MerpayMark />} />
+      <PaymentMethod
+        value="google-pay"
+        kind="google-pay"
+        mark={<GooglePayMark />}
+      />
+      <PaymentMethod value="famipay" kind="famipay" mark={<FamiPayMark />} />
+      <PaymentMethod value="id" kind="id" mark={<IdMark />} />
+      <PaymentMethod value="quicpay" kind="quicpay" mark={<QuicPayMark />} />
+      <PaymentMethod
+        value="rakuten-edy"
+        kind="rakuten-edy"
+        mark={<EdyMark />}
+      />
+      <PaymentMethod value="nanaco" kind="nanaco" mark={<NanacoMark />} />
+      <PaymentMethod value="docomo" kind="docomo" mark={<DocomoMark />} />
+      <PaymentMethod value="au" kind="au" mark={<AuMark />} />
+      <PaymentMethod value="softbank" kind="softbank" mark={<SoftBankMark />} />
+      <PaymentMethod value="cash" kind="cash" />
+      <PaymentMethod value="bank" kind="bank" />
+      <PaymentMethod value="cash-on-delivery" kind="cash-on-delivery" />
+    </PaymentMethodList>
+  );
+}
+
+function InChina() {
+  const [method, setMethod] = useState("wechat-pay");
+  return (
+    <PaymentMethodList
+      locale="zh-CN"
+      value={method}
+      onValueChange={setMethod}
+      style={{ width: 420 }}
+    >
+      <PaymentMethod
+        value="wechat-pay"
+        kind="wechat-pay"
+        mark={<WeChatPayMark />}
+      />
+      <PaymentMethod value="alipay" kind="alipay" mark={<AlipayMark />} />
+      <PaymentMethod value="card" kind="card" />
+      <PaymentMethod value="e-cny" kind="e-cny" mark={<ECnyMark />} />
+      <PaymentMethod value="bank" kind="bank" />
+    </PaymentMethodList>
+  );
+}
+
+function InUnitedStates() {
+  const [method, setMethod] = useState("card");
+  return (
+    <PaymentMethodList
+      locale="en-US"
+      value={method}
+      onValueChange={setMethod}
+      style={{ width: 420 }}
+    >
+      <PaymentMethod value="card" kind="card" />
+      <PaymentMethod
+        value="apple-pay"
+        kind="apple-pay"
+        mark={<ApplePayMark />}
+      />
+      <PaymentMethod value="paypal" kind="paypal" mark={<PayPalMark />} />
+      <PaymentMethod
+        value="google-pay"
+        kind="google-pay"
+        mark={<GooglePayMark />}
+      />
+      <PaymentMethod value="shop-pay" kind="shop-pay" mark={<ShopPayMark />} />
+      <PaymentMethod value="venmo" kind="venmo" mark={<VenmoMark />} />
+      <PaymentMethod
+        value="cash-app-pay"
+        kind="cash-app-pay"
+        mark={<CashAppPayMark />}
+      />
+      <PaymentMethod
+        value="amazon-pay"
+        kind="amazon-pay"
+        mark={<AmazonPayMark />}
+      />
+      <PaymentMethod value="klarna" kind="klarna" mark={<KlarnaMark />} />
+      <PaymentMethod value="affirm" kind="affirm" mark={<AffirmMark />} />
+      <PaymentMethod value="gift-card" kind="gift-card" />
+      <PaymentMethod value="bank" kind="bank" />
+    </PaymentMethodList>
+  );
+}
+
+function LastUsed() {
+  const [method, setMethod] = useState("merpay");
+  return (
+    <PaymentMethodList
+      locale="ja"
+      lastUsed="merpay"
+      value={method}
+      onValueChange={setMethod}
+      style={{ width: 420 }}
+    >
+      <PaymentMethod value="card" kind="card" />
+      <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />} />
+      <PaymentMethod
+        value="rakuten-pay"
+        kind="rakuten-pay"
+        mark={<RakutenPayMark />}
+      />
+      <PaymentMethod value="merpay" kind="merpay" mark={<MerpayMark />} />
+    </PaymentMethodList>
   );
 }
 
@@ -404,7 +838,13 @@ function Disabled() {
       style={{ width: 420 }}
     >
       <PaymentMethod value="card" kind="card" />
-      <PaymentMethod value="cash" kind="cash" note={t.unavailable} disabled />
+      <PaymentMethod
+        value="google-pay"
+        kind="google-pay"
+        mark={<GooglePayMark />}
+        note={t.unavailable}
+        disabled
+      />
     </PaymentMethodList>
   );
 }
@@ -422,18 +862,41 @@ export default function PaymentMethodDemo() {
         of={Checkout}
       />
       <Example title={t.basic} of={Basic} />
+      <Example title={t.inJapan} note={t.inJapanNote} of={InJapan} />
+      <Example title={t.inChina} note={t.orderNote} of={InChina} />
+      <Example title={t.inUnitedStates} of={InUnitedStates} />
+      <Example title={t.lastUsed} note={t.lastUsedNote} of={LastUsed} />
       <Example title={t.marks} note={t.marksNote} of={BrandMarks} />
+      <Example title={t.marksInJapan} of={MarksInJapan} />
+      <Example title={t.marksInChina} of={MarksInChina} />
+      <Example title={t.marksInUnitedStates} of={MarksInUnitedStates} />
+      <Example title={t.pointMarks} of={PointMarks} />
+      <Example
+        title={t.withoutBrand}
+        note={t.withoutBrandNote}
+        of={WithoutBrand}
+      />
+      <Example title={t.markForms} of={MarkForms} />
+      <Example title={t.markTones} of={MarkTones} />
+      <Example title={t.listTones} note={t.listTonesNote} of={ListTones} />
       <Example title={t.ownMark} note={t.ownMarkNote} of={OwnMark} />
       <Example title={t.code} note={t.codeNote} of={QrCode} />
       <Example title={t.expiredCode} of={ExpiredCode} />
-      <Example title={t.order} note={t.orderNote} of={ByLocale} />
       <Example title={t.disabled} of={Disabled} />
       <Advice title={t.advice}>
         <DemoDo note={t.adviceDo}>
           <PaymentMethodList value={short} onValueChange={setShort} shown={3}>
             <PaymentMethod value="card" kind="card" />
-            <PaymentMethod value="apple-pay" kind="apple-pay" />
-            <PaymentMethod value="google-pay" kind="google-pay" />
+            <PaymentMethod
+              value="apple-pay"
+              kind="apple-pay"
+              mark={<ApplePayMark />}
+            />
+            <PaymentMethod
+              value="google-pay"
+              kind="google-pay"
+              mark={<GooglePayMark />}
+            />
             <PaymentMethod value="bank" kind="bank" />
             <PaymentMethod value="cash" kind="cash" />
           </PaymentMethodList>
@@ -441,11 +904,23 @@ export default function PaymentMethodDemo() {
         <DemoDont note={t.adviceDont}>
           <PaymentMethodList value={long} onValueChange={setLong} shown={9}>
             <PaymentMethod value="card" kind="card" />
-            <PaymentMethod value="apple-pay" kind="apple-pay" />
-            <PaymentMethod value="google-pay" kind="google-pay" />
-            <PaymentMethod value="paypay" kind="paypay" />
-            <PaymentMethod value="alipay" kind="alipay" />
-            <PaymentMethod value="wechat-pay" kind="wechat-pay" />
+            <PaymentMethod
+              value="apple-pay"
+              kind="apple-pay"
+              mark={<ApplePayMark />}
+            />
+            <PaymentMethod
+              value="google-pay"
+              kind="google-pay"
+              mark={<GooglePayMark />}
+            />
+            <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />} />
+            <PaymentMethod value="alipay" kind="alipay" mark={<AlipayMark />} />
+            <PaymentMethod
+              value="wechat-pay"
+              kind="wechat-pay"
+              mark={<WeChatPayMark />}
+            />
             <PaymentMethod value="bank" kind="bank" />
             <PaymentMethod value="cash" kind="cash" />
           </PaymentMethodList>

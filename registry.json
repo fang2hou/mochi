@@ -158,12 +158,18 @@
         "fang2hou/mochi/payment-card",
         "fang2hou/mochi/payment-card-fields",
         "fang2hou/mochi/payment-code",
+        "fang2hou/mochi/payment-icons",
+        "fang2hou/mochi/payment-mark",
         "fang2hou/mochi/payment-marks",
+        "fang2hou/mochi/payment-marks-china",
+        "fang2hou/mochi/payment-marks-japan",
+        "fang2hou/mochi/payment-marks-us",
         "fang2hou/mochi/payment-method",
         "fang2hou/mochi/payment-number",
         "fang2hou/mochi/payment-order",
         "fang2hou/mochi/plan",
         "fang2hou/mochi/plate-motion",
+        "fang2hou/mochi/point-marks",
         "fang2hou/mochi/pointer-drag",
         "fang2hou/mochi/popover",
         "fang2hou/mochi/portal-host",
@@ -3767,12 +3773,13 @@
       "name": "payment-card",
       "type": "registry:ui",
       "title": "Payment card",
-      "description": "Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (last4); size=\"mini\" for a list row. The mark of the network comes along; pass your own with marks. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+      "description": "Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (last4); size=\"mini\" for a list row. While the number is unknown, the marks of the networks in accepted stand in a row in one color; the recognized one gets its colors. Pass your own marks with marks. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
       "categories": ["inputs"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/card-face",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/payment-mark",
         "fang2hou/mochi/payment-marks",
         "fang2hou/mochi/payment-number",
         "fang2hou/mochi/text-morph",
@@ -3852,13 +3859,48 @@
       ]
     },
     {
+      "name": "payment-icons",
+      "type": "registry:ui",
+      "title": "payment-icons",
+      "description": "Icons for what has no brand: convenience store, bank transfer, cash on delivery, phone bill, gift card, member card, redeem code, wallet, contactless, and pay later. Draw them with icon.",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/payment-icons.ts",
+          "type": "registry:ui",
+          "target": "@ui/payment-icons.ts"
+        }
+      ]
+    },
+    {
+      "name": "payment-mark",
+      "type": "registry:ui",
+      "title": "payment-mark",
+      "description": "What every brand’s mark is drawn with: its two forms, and its colors or shades of the text color. Needed only to add a brand of your own.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/payment-mark.tsx",
+          "type": "registry:ui",
+          "target": "@ui/payment-mark.tsx"
+        },
+        {
+          "path": "registry/ui/payment-mark.css",
+          "type": "registry:ui",
+          "target": "@ui/payment-mark.css"
+        }
+      ]
+    },
+    {
       "name": "payment-marks",
       "type": "registry:ui",
       "title": "payment-marks",
-      "description": "Simple marks of Visa, Mastercard, JCB, UnionPay, American Express, Apple Pay, Google Pay, Alipay, WeChat Pay, and PayPay on one white plate, from open icon libraries or drawn here. They come with payment-card and payment-method; import single ones to show what a shop accepts. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+      "description": "Marks of Visa, Mastercard, JCB, UnionPay, American Express, Diners Club, Discover, Apple Pay, Google Pay, PayPal, and Amazon Pay in the brands’ own shapes: the symbol or the full mark (form), in brand colors or in one color (tone). Import the ones a shop accepts; the others cost nothing. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/part",
+        "fang2hou/mochi/payment-mark",
         "fang2hou/mochi/payment-number",
         "fang2hou/mochi/theme"
       ],
@@ -3867,11 +3909,60 @@
           "path": "registry/ui/payment-marks.tsx",
           "type": "registry:ui",
           "target": "@ui/payment-marks.tsx"
-        },
+        }
+      ]
+    },
+    {
+      "name": "payment-marks-china",
+      "type": "registry:ui",
+      "title": "payment-marks-china",
+      "description": "Marks of Alipay, WeChat Pay, and e-CNY in the brands’ own shapes: the symbol or the full mark (form), in brand colors or in one color (tone). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/payment-mark",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
         {
-          "path": "registry/ui/payment-marks.css",
+          "path": "registry/ui/payment-marks-china.tsx",
           "type": "registry:ui",
-          "target": "@ui/payment-marks.css"
+          "target": "@ui/payment-marks-china.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payment-marks-japan",
+      "type": "registry:ui",
+      "title": "payment-marks-japan",
+      "description": "Marks of PayPay, Rakuten Pay, d Barai, au PAY, Merpay, FamiPay, iD, QUICPay, Rakuten Edy, nanaco, and of the carriers docomo, au, and SoftBank in the brands’ own shapes: the symbol or the full mark (form), in brand colors or in one color (tone). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/payment-mark",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/payment-marks-japan.tsx",
+          "type": "registry:ui",
+          "target": "@ui/payment-marks-japan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payment-marks-us",
+      "type": "registry:ui",
+      "title": "payment-marks-us",
+      "description": "Marks of Shop Pay, Venmo, Cash App Pay, Klarna, and Affirm in the brands’ own shapes: the symbol or the full mark (form), in brand colors or in one color (tone). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/payment-mark",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/payment-marks-us.tsx",
+          "type": "registry:ui",
+          "target": "@ui/payment-marks-us.tsx"
         }
       ]
     },
@@ -3879,14 +3970,15 @@
       "name": "payment-method",
       "type": "registry:ui",
       "title": "Payment method",
-      "description": "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along; pass your own with mark. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+      "description": "One list of ways to pay whose selected row opens in place with what it needs. kind gives a row its name, icon, group, and place by what is common in the locale; lastUsed puts one first; the rest wait behind one more line, in groups when they are many. Pass the brand’s mark from payment-marks, payment-marks-japan, payment-marks-china, or payment-marks-us with mark; it stays in one color until hovered or selected (markTone). These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/collapsible",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/payment-marks",
+        "fang2hou/mochi/payment-icons",
+        "fang2hou/mochi/payment-mark",
         "fang2hou/mochi/payment-order",
         "fang2hou/mochi/press",
         "fang2hou/mochi/radio-group",
@@ -3925,7 +4017,7 @@
       "name": "payment-order",
       "type": "registry:ui",
       "title": "payment-order",
-      "description": "Sorts payment methods by what is common in the region of a locale.",
+      "description": "Sorts payment methods by what is common in the region of a locale, and parts them into groups.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [
@@ -3982,6 +4074,24 @@
           "path": "registry/ui/plate-motion.ts",
           "type": "registry:ui",
           "target": "@ui/plate-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "point-marks",
+      "type": "registry:ui",
+      "title": "point-marks",
+      "description": "Marks of the Japanese point programs Ponta, d POINT, Rakuten Point, and V Point in the brands’ own shapes: the symbol or the full mark (form), in brand colors or in one color (tone). Import only the ones you need. These are examples, not a real point service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/payment-mark",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/point-marks.tsx",
+          "type": "registry:ui",
+          "target": "@ui/point-marks.tsx"
         }
       ]
     },

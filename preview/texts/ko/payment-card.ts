@@ -37,5 +37,8 @@ export default {
     advice: "필요한 정보만 보여 주기",
     adviceDo: "저장된 카드는 끝 네 자리만 표시합니다.",
     adviceDont: "저장된 카드의 전체 번호를 다시 노출하지 마세요.",
+    accepted: "지원 브랜드",
+    acceptedNote:
+      "카드 번호로 브랜드가 판별되기 전까지 accepted에 넘긴 브랜드 로고를 나란히 보여 주며, 빈 배열을 넘기면 숨깁니다.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-card")>;

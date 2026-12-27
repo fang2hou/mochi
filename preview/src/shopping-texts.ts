@@ -247,7 +247,7 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     arrival: "お届け予定",
     payWith: "支払い方法",
     card: { name: "Visa 末尾4242", note: "有効期限 2029年8月" },
-    pays: ["paypay", "cash"],
+    pays: ["paypay", "rakuten-pay"],
     pointsLater: (amount) => `お届け後に${amount}相当のポイントが付きます。`,
     buy: (name, shop, sum) => `${name}を${shop}から${sum}で購入`,
     needsAddress: "先にお届け先の住所を入力してください。",

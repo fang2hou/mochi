@@ -21,6 +21,17 @@
     transition: background-color 180ms var(--ease);
   }
 
+  .ui-payment-method-list:is([data-mark-tone="auto"], [data-mark-tone="mono"])
+    .ui-payment-method__mark {
+    --mark-color: 0;
+  }
+
+  .ui-payment-method-list[data-mark-tone="auto"]
+    .ui-payment-method[data-chosen]
+    .ui-payment-method__mark {
+    --mark-color: 1;
+  }
+
   .ui-payment-method[data-chosen] {
     --line-color: var(--color-accent);
     --line-width: 1.5px;
@@ -47,6 +58,12 @@
       > .ui-payment-method__head:hover {
       background: var(--color-choice-hover);
     }
+
+    .ui-payment-method-list[data-mark-tone="auto"]
+      .ui-payment-method__head:hover
+      > .ui-payment-method__mark {
+      --mark-color: 1;
+    }
   }
 
   .ui-payment-method:not([data-disabled])
@@ -63,6 +80,13 @@
     opacity: 0.55;
   }
 
+  .ui-payment-method-list
+    .ui-payment-method[data-disabled]
+    > .ui-payment-method__head
+    > .ui-payment-method__mark {
+    --mark-color: 0;
+  }
+
   /* As wide as a small card, so that the names of all rows stand under one another. */
   .ui-payment-method__mark {
     display: grid;
@@ -76,6 +100,12 @@
   .ui-payment-method__mark > :is(svg:not(.ui-icon), img) {
     max-width: 52px;
     max-height: 32px;
+  }
+
+  /* A filled sign weighs more than an icon of lines. */
+  .ui-payment-method:not([data-chosen])
+    .ui-payment-method__mark:has(> .ui-payment-mark) {
+    color: var(--color-text-3);
   }
 
   .ui-payment-method__text {
@@ -168,5 +198,16 @@
     flex-direction: column;
     gap: var(--space-3);
     padding-block: var(--space-3) 0;
+  }
+
+  .ui-payment-method-list__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .ui-payment-method-list__heading {
+    color: var(--color-text-3);
   }
 }

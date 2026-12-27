@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { CardFace, type CardFaceProps, type CardLook } from "./card-face";
 import { classes } from "./part";
+import type { PaymentMarkTone } from "./payment-mark";
 import { type NetworkMarks, networkMarks } from "./payment-marks";
 import {
   networkOf,
@@ -34,6 +35,10 @@ export interface PaymentCardProps
   readonly network?: PaymentNetwork;
   // Your own in place of those that come along, all of them or some.
   readonly marks?: NetworkMarks;
+  // By itself the marks stand in one quiet colour until the number names one of them.
+  readonly markTone?: PaymentMarkTone;
+  // Those you take. They stand in a row until the number says which it is; `[]` for none.
+  readonly accepted?: readonly PaymentNetwork[];
   // Where the form is being filled in. The card turns over for a code on its back.
   readonly focus?: PaymentCardPart;
   readonly expired?: boolean;
@@ -45,6 +50,13 @@ export interface PaymentCardProps
 
 const hidden = "•";
 const shortNumber = 16;
+const usuallyAccepted: readonly PaymentNetwork[] = [
+  "visa",
+  "mastercard",
+  "jcb",
+  "amex",
+  "unionpay",
+];
 
 const cardTexts = {
   ja: {
@@ -117,7 +129,7 @@ function Digits({
         <span
           key={at}
           className="ui-payment-card__place"
-          style={{ "--at": at, "--group": group } as React.CSSProperties}
+          style={{ "--at": at, "--group": group } as CSSProperties}
         >
           <Digit digit={text[at]} wait={Math.max(0, at - before)} />
         </span>
@@ -152,6 +164,75 @@ function Chip() {
   );
 }
 
+interface MarksProps {
+  readonly known: PaymentNetwork | undefined;
+  readonly accepted: readonly PaymentNetwork[];
+  readonly marks: NetworkMarks | undefined;
+}
+
+// The one the number belongs to goes from its place in the row to the end of it, grows and gets its lettering there.
+function Marks({ known, accepted, marks }: MarksProps) {
+  const [change, setChange] = useState<{
+    readonly to: PaymentNetwork | undefined;
+    // It is still seen while it goes.
+    readonly from?: PaymentNetwork | undefined;
+    readonly way?: "travel" | "swap";
+  }>({ to: known });
+  if (known !== change.to)
+    setChange({
+      to: known,
+      from: change.to,
+      way: change.to === undefined ? "travel" : "swap",
+    });
+  const [hasRow, setHasRow] = useState(false);
+  if (!hasRow && known === undefined && accepted.length > 0) setHasRow(true);
+  const row = hasRow ? accepted : [];
+  const named = [known, change.from].filter((network) => network !== undefined);
+  const all = [...new Set([...row, ...named])];
+  return (
+    <span
+      className="ui-payment-card__marks"
+      data-way={change.way}
+      data-known={known === undefined ? undefined : ""}
+    >
+      {all.map((network) => {
+        const { Mark, of } = networkMarks[network];
+        const { width, sign } = of.full;
+        const own = marks?.[network];
+        const at = row.indexOf(network);
+        const place = {
+          "--at": at < 0 ? 0 : row.length - 1 - at,
+          ...(own === undefined &&
+            sign !== undefined && {
+              "--width": width / 48,
+              "--grow": sign.scale,
+              "--x": sign.x / 48,
+              "--y": sign.y / 48,
+            }),
+        } as CSSProperties;
+        return (
+          <span
+            key={network}
+            className="ui-payment-card__network"
+            data-known={network === known ? "" : undefined}
+            data-extra={at < 0 || undefined}
+            style={place}
+          >
+            {hasRow && (
+              <span className="ui-payment-card__sign">{own ?? <Mark />}</span>
+            )}
+            {named.includes(network) && (
+              <span className="ui-payment-card__full">
+                {own ?? <Mark form="full" />}
+              </span>
+            )}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 // A payment card of our own drawing. It shows what a form beside it is told, or a card that is saved. It keeps nothing
 // and sends nothing: card data belongs into the fields of the payment provider, which tell their network and focus.
 export function PaymentCard({
@@ -162,6 +243,8 @@ export function PaymentCard({
   code = "",
   network: given,
   marks,
+  markTone = "auto",
+  accepted = usuallyAccepted,
   focus,
   expired = false,
   color,
@@ -190,7 +273,6 @@ export function PaymentCard({
   const codeInFront = rule.codeLength === 4;
   const [named, setNamed] = useState(network);
   if (network !== undefined && network !== named) setNamed(network);
-  const mark = named && (marks?.[named] ?? networkMarks[named]);
   const ending = shown.length >= usual ? shown.slice(-4) : "";
   const shared = {
     ...rest,
@@ -206,16 +288,20 @@ export function PaymentCard({
     className: classes("ui-payment-card", className),
     "data-network": network,
     "data-expired": expired || undefined,
+    "data-mark-tone": markTone,
   } as const;
   const style = color === undefined ? {} : { color };
 
+  const MiniMark = networkMarks[named ?? "visa"].Mark;
   if (size === "mini")
     return (
       <CardFace {...shared} {...style}>
-        {mark === undefined ? (
+        {named === undefined ? (
           <Chip />
         ) : (
-          <span className="ui-payment-card__mark">{mark}</span>
+          <span className="ui-payment-card__mark">
+            {marks?.[named] ?? <MiniMark />}
+          </span>
         )}
         <span className="ui-payment-card__ending">{ending}</span>
       </CardFace>
@@ -251,16 +337,15 @@ export function PaymentCard({
     >
       <span className="ui-payment-card__frame" data-for="front" />
       <Chip />
-      <span
-        className="ui-payment-card__mark"
-        data-known={network === undefined ? undefined : ""}
-      >
-        <span key={named}>{mark}</span>
-      </span>
+      <Marks
+        known={network}
+        accepted={last4 === undefined ? accepted : []}
+        marks={marks}
+      />
       {codeInFront && codeDigits}
       <span
         className="ui-payment-card__number"
-        style={{ "--count": count } as React.CSSProperties}
+        style={{ "--count": count } as CSSProperties}
         data-long={count > shortNumber || undefined}
       >
         <Digits

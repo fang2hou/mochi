@@ -1,5 +1,5 @@
 export type PaymentNetwork =
-  "visa" | "mastercard" | "jcb" | "unionpay" | "amex";
+  "visa" | "mastercard" | "jcb" | "unionpay" | "amex" | "diners" | "discover";
 
 export interface NetworkRule {
   readonly name: string;
@@ -62,6 +62,31 @@ export const networkRules: Readonly<Record<PaymentNetwork, NetworkRule>> = {
     lengths: [15],
     groups: [4, 6, 5],
     codeLength: 4,
+    checked: true,
+  },
+  diners: {
+    name: "Diners Club",
+    ranges: [
+      [300, 305],
+      [3095, 3095],
+      [36, 36],
+      [38, 39],
+    ],
+    lengths: [14, 16, 17, 18, 19],
+    groups: [4, 6, 4, 5],
+    codeLength: 3,
+    checked: true,
+  },
+  discover: {
+    name: "Discover",
+    ranges: [
+      [6011, 6011],
+      [644, 649],
+      [65, 65],
+    ],
+    lengths: [16, 17, 18, 19],
+    groups: fours,
+    codeLength: 3,
     checked: true,
   },
 };

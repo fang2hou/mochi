@@ -36,5 +36,8 @@ export default {
     advice: "只顯示必要資訊",
     adviceDo: "已儲存的卡片只顯示末四碼。",
     adviceDont: "不要再次顯示完整卡號。",
+    accepted: "支援的發卡組織",
+    acceptedNote:
+      "辨識出卡號前會並排顯示 accepted 指定的發卡組織標誌；傳入空陣列則不顯示。",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-card")>;

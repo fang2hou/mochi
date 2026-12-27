@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { type AddressEntry, addressList } from "../../registry/ui/address-list";
 import {
   type AddressCountry,
@@ -25,8 +25,18 @@ import { Notice } from "../../registry/ui/notice";
 import { NumberField } from "../../registry/ui/number-field";
 import { OrderSummary } from "../../registry/ui/order-summary";
 import { PaymentCard } from "../../registry/ui/payment-card";
+import { ApplePayMark, GooglePayMark } from "../../registry/ui/payment-marks";
+import {
+  AlipayMark,
+  WeChatPayMark,
+} from "../../registry/ui/payment-marks-china";
+import {
+  PayPayMark,
+  RakutenPayMark,
+} from "../../registry/ui/payment-marks-japan";
 import {
   PaymentMethod,
+  type PaymentMethodKind,
   PaymentMethodList,
 } from "../../registry/ui/payment-method";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
@@ -52,6 +62,15 @@ import { WorkFoot } from "./work-foot";
 import { useWorkMoney } from "./work-money";
 import "./agent-work.css";
 import "./shopping.css";
+
+const payMarks: Readonly<Partial<Record<PaymentMethodKind, ReactNode>>> = {
+  "apple-pay": <ApplePayMark />,
+  "google-pay": <GooglePayMark />,
+  alipay: <AlipayMark />,
+  "wechat-pay": <WeChatPayMark />,
+  paypay: <PayPayMark />,
+  "rakuten-pay": <RakutenPayMark />,
+};
 
 const askingMs = 1500;
 const afterDoneMs = 900;
@@ -329,7 +348,12 @@ export function ShoppingOrder({
             note={t.card.note}
           />
           {t.pays.map((each) => (
-            <PaymentMethod key={each} value={each} kind={each} />
+            <PaymentMethod
+              key={each}
+              value={each}
+              kind={each}
+              mark={payMarks[each]}
+            />
           ))}
         </PaymentMethodList>
       </div>
