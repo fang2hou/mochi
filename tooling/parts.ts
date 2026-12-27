@@ -175,6 +175,9 @@ const id = toast.add({
     use: "Edge panel for details or lists while keeping page context; a bottom sheet on mobile.",
     not: "prompts (`alert-dialog`) or short tasks (`dialog`).",
   },
+  "drawer-pull": {
+    use: "Turns a pull further than open into the stretch of a `drawer`, with growing resistance up to a limit.",
+  },
   "portal-host": {
     use: "Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window.",
     not: "an ordinary page; nothing is needed there.",
