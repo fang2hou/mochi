@@ -680,7 +680,6 @@ const darkRoles: Readonly<Record<string, DarkRole>> = {
 // The plates of a strong notice, on which the ring of the focus has to be seen.
 const onPlates = across(["accent-ink"], ["warning-deep", "danger-deep"]);
 const pressedAbove = 0.055;
-const roomForOrange = 0.06;
 
 function workOutDark(
   page: Map<string, Readonly<Record<Side, string>>>,
@@ -717,13 +716,6 @@ function workOutDark(
     );
   }
   if (isInk(plan.main)) return;
-  // Without the difference of red and green a bright green is an orange, so it makes room, and orange can step aside.
-  const own = oklchOf(colour(page, "accent-ink", "dark"));
-  if (own.hue >= 110 && own.hue < 175)
-    set(
-      "accent-ink",
-      hexOfOklch({ ...own, lightness: own.lightness - roomForOrange }),
-    );
   readable(page, "accent-ink", "dark", [
     [letters, leastForLetters],
     [onPlates, leastForEdges],
@@ -737,6 +729,7 @@ function workOutDark(
 
 const besideMain = 0.06;
 const furthest = 0.06;
+const strongestOrange = 0.17;
 
 // Where hue tells nothing, for eyes that do not tell red from green, warning and success step aside in lightness, as far
 // as they can still be read and no further than the look bears.
@@ -757,20 +750,29 @@ function stepAside(
     value: own[side],
     apart: difference(main, colour(page, role, side)),
   };
+  const isBetter = (value: string) => {
+    const far = difference(main, rgbaOf(value));
+    page.set(role, { ...own, [side]: value });
+    if (
+      far > best.apart &&
+      pairs.every((pair) => ratioOf(page, pair, side) >= leastForLetters)
+    )
+      best = { value, apart: far };
+  };
+  // At night a stronger orange differs from a green at the same lightness, and stays an orange.
+  if (side === "dark" && role === "warning")
+    for (
+      let chroma = was.chroma + 0.005;
+      chroma <= strongestOrange && best.apart < besideMain;
+      chroma += 0.005
+    )
+      isBetter(hexOfOklch({ ...was, chroma }));
   for (let step = 1; step * 0.005 <= furthest; step++)
     for (const way of [-1, 1]) {
       if (best.apart >= besideMain) break;
-      const value = hexOfOklch({
-        ...was,
-        lightness: was.lightness + way * step * 0.005,
-      });
-      const far = difference(main, rgbaOf(value));
-      page.set(role, { ...own, [side]: value });
-      if (
-        far > best.apart &&
-        pairs.every((pair) => ratioOf(page, pair, side) >= leastForLetters)
-      )
-        best = { value, apart: far };
+      isBetter(
+        hexOfOklch({ ...was, lightness: was.lightness + way * step * 0.005 }),
+      );
     }
   page.set(role, { ...own, [side]: best.value });
 }
