@@ -282,6 +282,7 @@ export function AgentField({
       className={classes("ui-agent-field", className)}
       data-state={checked ? "checked" : asksNow ? "open" : "sure"}
       data-shown={isOpen || undefined}
+      data-asking={(isOpen && asksNow) || undefined}
       // Not on entering: a field that scrolls in under a resting pointer is not pointed at.
       onPointerMove={onPoint && (() => onPoint(true))}
       onPointerLeave={onPoint && (() => onPoint(false))}
