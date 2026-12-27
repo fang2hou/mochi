@@ -187,6 +187,9 @@
 
     .ui-order-saving__head {
       display: grid;
+      /* All the room is the first line's, so it stands in the middle while the second is folded and stays where it is
+         when that opens. */
+      grid-template-rows: minmax(36px, 1fr) auto;
       grid-template-columns: 52px minmax(0, 1fr) auto;
       row-gap: 0;
     }
@@ -203,7 +206,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: var(--space-4);
-      block-size: 26px;
+      block-size: calc(var(--leading-body) + var(--space-2));
       padding-block: var(--space-2) 0;
       transition: block-size var(--duration-screen) var(--ease);
     }

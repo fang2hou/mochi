@@ -322,6 +322,11 @@
   list-style: none;
 }
 
+/* A chip in a line of text would make the line higher below than above. */
+.pv-example__needs :is(li, a) {
+  display: flex;
+}
+
 .pv-example__needs a .pv-code {
   background: var(--color-surface);
 }

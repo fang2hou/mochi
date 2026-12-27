@@ -33,7 +33,7 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 - Right: `align-items: baseline` on the row, `align-self: center` on its icon.
 - Wrong: `align-items: center` around `<strong>128</strong> 件`, which lets the small 件 float at half the height of the figure.
 
-A text or an icon alone in a box, a tile or a plate stands in its middle in both directions, measured by its ink and not by its line box. Top left is only for several lines; a tile that would be alone in its row fills that row. Where such a tile is chosen, its ground and its line say so, without a tick.
+A text or an icon alone in a box, a tile or a plate stands in its middle in both directions, measured by its ink and not by its line box. A row is laid out from the top left, clearly, or it is truly centered, and never almost: sign, words and control share one middle line, that of the ground one sees, at rest, hovered, chosen, closed and open. A folded second line leaves no gap and takes no share of a `min-height`. Top left is only for several lines; a tile that would be alone in its row fills that row. Where such a tile is chosen, its ground and its line say so, without a tick.
 
 A single value, tick, badge or button at the end of a row stands in the middle of the whole height of the lines beside it, also when they wrap, and not on the first of them. In a card with a picture and many lines the price belongs to the name and stays on its line.
 

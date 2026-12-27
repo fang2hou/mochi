@@ -115,6 +115,10 @@
     line-height: var(--leading-note);
   }
 
+  .ui-statement-source:has(> :only-child) {
+    padding-block: var(--space-5);
+  }
+
   .ui-statement-source__head {
     display: flex;
     align-items: baseline;
@@ -174,7 +178,7 @@
 
   .ui-statement-source__reason > .ui-icon {
     flex: none;
-    margin-top: 2px;
+    margin-top: calc((1lh - 16px) / 2);
     color: var(--color-ai);
   }
 

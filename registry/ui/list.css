@@ -365,6 +365,22 @@
     text-overflow: ellipsis;
   }
 
+  /* In the middle of its line, for on the baseline the point before its word would let it hang from there. */
+  .ui-list__cell > .ui-badge {
+    --cell-leading: var(--leading-body);
+
+    margin-block: calc((var(--cell-leading) - 20px) / 2);
+    vertical-align: top;
+  }
+
+  .ui-list__cell > .ui-badge--row {
+    margin-block: calc((var(--cell-leading) - 24px) / 2);
+  }
+
+  .ui-list[data-size="compact"] .ui-list__cell > .ui-badge {
+    --cell-leading: var(--leading-note);
+  }
+
   .ui-list__title {
     color: var(--color-text-strong);
     font-weight: 700;
