@@ -8,6 +8,7 @@ import { buriedTooltips } from "./buried-tooltips";
 import { brokenTiles } from "./broken-tiles";
 import { serveSite } from "./built-site";
 import { crossingWords } from "./crossing-words";
+import { cutCorners } from "./cut-corners";
 import { cutFields } from "./cut-fields";
 import { cutLabels } from "./cut-labels";
 import { cutLights, holdLights } from "./cut-light";
@@ -293,6 +294,7 @@ async function lookAtTiles(language: string) {
         const found = [
           ...(await page.evaluate(brokenTiles)),
           ...(await page.evaluate(cutLabels)),
+          ...(await page.evaluate(cutCorners)),
         ];
         for (const problem of found)
           if (before.includes(problem))

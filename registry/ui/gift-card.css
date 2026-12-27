@@ -163,7 +163,7 @@
 
   .ui-gift-looks__look {
     display: block;
-    border-radius: var(--radius-button-tiny);
+    border-radius: calc(3px * var(--squircle-extent));
     corner-shape: squircle;
     cursor: pointer;
     outline-offset: 2px;

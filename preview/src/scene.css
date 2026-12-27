@@ -13,9 +13,12 @@
 }
 
 /* In the narrowest tile a scene is laid out as in a wider one and drawn smaller, so its words have their room
-   in every language. */
+   in every language. Not by `zoom`: Safari takes that off the units of a container twice. */
 :where(.pv-opening[data-below~="400"]) .pv-scene {
-  zoom: 0.8;
+  width: 125%;
+  height: 125%;
+  transform: scale(0.8);
+  transform-origin: 0 0;
 }
 
 .pv-scene[data-ground="desk"] {
