@@ -25,3 +25,12 @@
     zoom: 1;
   }
 }
+
+/* The taller rows of a finger, the third of them still readable in the narrow tile. */
+@media (pointer: coarse) {
+  @container pv-scene (width < 220px) {
+    .pv-room-choice {
+      zoom: 0.95;
+    }
+  }
+}

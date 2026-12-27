@@ -60,7 +60,7 @@
 
 @container pv-scene (width < 220px) {
   .pv-documents.ui-list {
-    inset: 14px -120px auto 14px;
+    inset: 10px -120px auto 14px;
   }
 
   .pv-documents .pv-scene__pointer {

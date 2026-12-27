@@ -5,6 +5,15 @@
   rotate: -3deg;
 }
 
+/* The lines of a finger are taller, and the seat is still whole. */
+@media (pointer: coarse) {
+  .pv-scene--booking-card .ui-booking-card {
+    width: 312px;
+    margin-top: 10px;
+    zoom: 0.92;
+  }
+}
+
 .pv-scene--booking-card .ui-booking-card__main {
   transition: translate 420ms var(--spring-gentle);
 }
@@ -16,7 +25,13 @@
 
 @container pv-scene (width < 220px) {
   .pv-scene--booking-card .ui-booking-card {
-    width: 250px;
-    margin-inline-start: 72px;
+    width: 272px;
+    margin-top: 10px;
+    margin-inline-start: 80px;
+    zoom: 0.9;
+  }
+
+  .pv-scene--booking-card .ui-booking-card__time + span {
+    display: none;
   }
 }
