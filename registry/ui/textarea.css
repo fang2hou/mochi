@@ -5,8 +5,6 @@
     --surface-color: var(--color-field);
     --textarea-line: 22px;
     --textarea-padding: 7.5px 10.5px;
-    --scroll-fade-top: 20px;
-    --scroll-fade-bottom: 20px;
 
     flex-direction: column;
     align-items: stretch;
@@ -43,6 +41,11 @@
     overflow: hidden;
   }
 
+  .ui-textarea > .ui-textarea__scroll {
+    --scroll-fade-top: 20px;
+    --scroll-fade-bottom: 20px;
+  }
+
   /* Keeps the line with the caret clear of the fades. */
   .ui-textarea__scroll > .ui-scroll-area__viewport {
     scroll-padding-block: 24px;
@@ -50,7 +53,8 @@
 
   .ui-textarea__scroll > .ui-scroll-area__viewport {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    /* As high as the text also where that is higher than the view: a field that hides what is over would shrink to it. */
+    grid-template: minmax(max-content, auto) / minmax(0, 1fr);
   }
 
   .ui-textarea__scroll:not([data-scrollable]) {

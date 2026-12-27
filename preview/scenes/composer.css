@@ -17,9 +17,13 @@
 .pv-ask__words {
   position: absolute;
   inset-block-start: 12px;
-  inset-inline-start: 16px;
+  inset-inline: 16px;
   font-size: var(--text-md);
   line-height: 22px;
+}
+
+.pv-ask__words > .pv-typed {
+  white-space: pre-wrap;
 }
 
 .pv-ask .ui-composer__send {

@@ -15,7 +15,7 @@
   display: none;
 }
 
-@container pv-scene (height < 160px) {
+@container pv-scene (height < 170px) {
   .pv-slot.ui-time-range {
     zoom: 0.94;
   }

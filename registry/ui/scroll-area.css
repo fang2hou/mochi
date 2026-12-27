@@ -60,10 +60,20 @@
     will-change: opacity;
   }
 
+  /* A fade with a layer of its own gives one to the box that clips it. Safari goes on painting the words in that box
+     into the page when what lies around it gets a layer too, and then they are covered. */
+  .ui-scroll-area:not([data-scrollable], [data-scrollable-x])
+    > .ui-scroll-area__fade {
+    visibility: hidden;
+    will-change: auto;
+  }
+
   /* The distance scrolled says how much of a fade shows. The transition only rounds off a leap: a turn of the
      wheel, a flick, rows that come or go. */
   .ui-scroll-area[data-laid] > .ui-scroll-area__fade {
-    transition: opacity var(--fade-in);
+    transition:
+      opacity var(--fade-in),
+      visibility var(--fade-in);
   }
 
   .ui-scroll-area[data-laid][data-scrolling] > .ui-scroll-area__fade {

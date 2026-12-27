@@ -1,4 +1,5 @@
-// Runs in the page: names the scroll areas whose fades do not begin at the edge where their content is cut off.
+// Runs in the page: names the scroll areas whose fades do not begin at the edge where their content is cut off, and those
+// with nothing to scroll whose fades keep a layer, for which Safari loses the words of a field.
 export async function looseFades(): Promise<string[]> {
   const allowed = 0.1;
   const areas = [...document.querySelectorAll(".ui-scroll-area")];
@@ -12,7 +13,16 @@ export async function looseFades(): Promise<string[]> {
     );
   for (let frame = 0; frame < 60 && isMoving(); frame += 1)
     await new Promise(requestAnimationFrame);
-  return areas.flatMap((area) => {
+  const layered = areas
+    .filter(
+      (area) =>
+        !area.matches("[data-scrollable], [data-scrollable-x]") &&
+        [...area.querySelectorAll(":scope > .ui-scroll-area__fade")].some(
+          (fade) => getComputedStyle(fade).willChange === "opacity",
+        ),
+    )
+    .map((area) => `${area.className}: a fade with nothing behind it`);
+  const loose = areas.flatMap((area) => {
     const edges = (["top", "bottom"] as const).flatMap((side) => {
       const fade = area.querySelector(
         `:scope > .ui-scroll-area__fade--${side}`,
@@ -31,4 +41,5 @@ export async function looseFades(): Promise<string[]> {
         ]
       : [];
   });
+  return [...layered, ...loose];
 }

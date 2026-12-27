@@ -57,7 +57,7 @@
   .pv-site__panel {
     inset-block-start: 52px;
     inset-inline-start: 12px;
-    width: 150px;
+    width: 172px;
   }
 
   .pv-site__panel[data-open="0"] {

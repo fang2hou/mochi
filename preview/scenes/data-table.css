@@ -3,12 +3,17 @@
   position: absolute;
   inset-block-start: 20px;
   inset-inline: 22px;
+  zoom: 0.9;
+}
+
+.pv-ledger :is(.ui-table__head, .ui-table__cell) {
+  padding-inline: 8px;
 }
 
 @container pv-scene (width < 220px) {
   .pv-ledger {
     inset-block-start: 12px;
     inset-inline: 10px;
-    zoom: 0.8;
+    zoom: 0.66;
   }
 }
