@@ -8,7 +8,7 @@ Not for: a payment card number (`payment-card-fields`).
 bunx --bun shadcn@latest add fang2hou/mochi/member-link
 ```
 
-Files: `member-link.tsx`, `member-link.css`. Comes with: `button`, `collapsible`, `digits-input`, `feedback`, `field`, `field-box`, `icon`, `member-number`, `part`, `payment-icons`, `payment-number`, `spinner`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `member-link.tsx`, `member-link.css`. Comes with: `button`, `collapsible`, `digits-input`, `feedback`, `field`, `field-box`, `icon`, `member-number`, `no-login`, `part`, `payment-icons`, `payment-number`, `spinner`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

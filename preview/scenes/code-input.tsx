@@ -14,7 +14,7 @@ const codes = ["482913", "", "482", "482913", "482913"] as const;
 // The code comes out of a message, the rest of it at once, and is right.
 export default function CodeInputScene() {
   const t = useTexts(texts);
-  const beat = useBeats(260, 420, 640, 700);
+  const beat = useBeats(560, 420, 640, 1100);
   return (
     <Scene name="code-input" beat={beat} ground="desk">
       <CodeInput

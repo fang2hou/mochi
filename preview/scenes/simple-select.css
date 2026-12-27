@@ -1,6 +1,6 @@
 /* The list opens upwards here, for the figures and their names are what sets it apart. */
 .pv-drinks {
-  --option-cell-width: 52px;
+  --option-cell-width: 56px;
   position: absolute;
   inset-block-end: 14px;
   inset-inline: 20px;

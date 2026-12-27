@@ -14,6 +14,7 @@ import { FeedbackButton } from "./feedback";
 import { Field, FieldLabel, FieldMessage } from "./field";
 import { Icon } from "./icon";
 import { Input } from "./input";
+import { noLogin } from "./no-login";
 import { classes } from "./part";
 import { RedeemCodeIcon } from "./payment-icons";
 import {
@@ -251,6 +252,7 @@ export function RedeemCode({
                 ref={field}
                 size="large"
                 inputClassName="ui-redeem-code__field"
+                {...noLogin}
                 autoCapitalize="characters"
                 autoCorrect="off"
                 spellCheck={false}

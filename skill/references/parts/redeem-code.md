@@ -8,7 +8,7 @@ Not for: a one-time code (`code-input`).
 bunx --bun shadcn@latest add fang2hou/mochi/redeem-code
 ```
 
-Files: `redeem-code.tsx`, `redeem-code.css`. Comes with: `button`, `content-transition`, `feedback`, `field`, `icon`, `input`, `part`, `payment-icons`, `redeem-text`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.
+Files: `redeem-code.tsx`, `redeem-code.css`. Comes with: `button`, `content-transition`, `feedback`, `field`, `icon`, `input`, `no-login`, `part`, `payment-icons`, `redeem-text`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
