@@ -19,6 +19,23 @@
     min-height: 40px;
   }
 
+  /* Every mark takes the room of the longest one, so all names begin on one edge. */
+  .ui-attendee-list:has(.ui-avatar[data-letters="2"]) {
+    --attendee-letters: 2;
+  }
+
+  .ui-attendee-list:has(.ui-avatar[data-letters="3"]) {
+    --attendee-letters: 3;
+  }
+
+  .ui-attendee-list:has(.ui-avatar[data-letters="4"]) {
+    --attendee-letters: 4.25;
+  }
+
+  .ui-attendee-list__person > .ui-avatar {
+    --avatar-letters: var(--attendee-letters, 0);
+  }
+
   .ui-attendee-list__lines {
     flex: 1;
     min-width: 0;
@@ -38,6 +55,7 @@
     margin-inline-start: var(--space-2);
     color: var(--color-text);
     font-weight: 500;
+    white-space: nowrap;
   }
 
   .ui-attendee-list__state {

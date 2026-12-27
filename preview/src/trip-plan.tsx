@@ -303,7 +303,12 @@ export function TripPlan({
       className="pv-work pv-time-work ui-lined"
       aria-label={t.title}
     >
-      <TripTimeline days={days} open={open} onOpenChange={setOpen} />
+      <TripTimeline
+        days={days}
+        open={open}
+        onOpenChange={setOpen}
+        data-asking={(isChange && !delivered) || undefined}
+      />
       <p className="pv-time-work__note">
         {isChange ? t.changeNote : t.until(money.write(rides))}
       </p>

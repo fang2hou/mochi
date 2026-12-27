@@ -218,7 +218,11 @@ export function MeetingTime({
   const nameOf = (id: string) => t.people[id as PersonId].short;
   return (
     <section className="pv-work pv-time-work ui-lined" aria-label={t.title}>
-      <div className="pv-meeting__head">
+      <div
+        className="pv-meeting__head"
+        // From the start, for the proposals below it come only with the last calendar.
+        data-asking={!delivered || undefined}
+      >
         <span className="pv-meeting__subject">{t.subject}</span>
         <SegmentedControl
           label={t.length}

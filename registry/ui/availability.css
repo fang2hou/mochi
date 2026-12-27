@@ -65,7 +65,8 @@
   }
 
   .ui-availability__there[data-night]:has(> .ui-icon) {
-    padding-top: 4px;
+    align-items: center;
+    padding-top: 0;
     border-start-start-radius: var(--radius-button-tiny);
     border-start-end-radius: var(--radius-button-tiny);
     corner-shape: squircle;
@@ -261,10 +262,12 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     overflow: clip;
     background-color: var(--color-accent);
     color: var(--color-on-solid);
     font-weight: 700;
+    text-align: center;
     white-space: nowrap;
     cursor: grab;
     touch-action: none;
