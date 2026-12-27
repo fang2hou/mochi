@@ -4,7 +4,7 @@ export function unparallelCorners(): string[] {
   // Further in than any control of a holder, a corner belongs to the control alone.
   const near = 8;
   const pieces =
-    ":is(.ui-press, .ui-touch, .ui-holder, .ui-selection-indicator):not([role='radio'], [role='checkbox'], [role='switch'])";
+    ":is(.ui-press, .ui-touch, .ui-holder, .ui-badge, .ui-selection-indicator):not([role='radio'], [role='checkbox'], [role='switch'])";
   const corners = [
     ["left", "top", "borderTopLeftRadius"],
     ["right", "top", "borderTopRightRadius"],

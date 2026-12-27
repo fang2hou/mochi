@@ -208,7 +208,9 @@ export function ActivityRow({
   const carried = useRef<SeenText>(null);
   const line = (
     <span className="ui-activity-row__text">
-      <span className="ui-spoken">{states[state]} </span>
+      <span className="ui-beside-words">
+        <span className="ui-spoken">{states[state]} </span>
+      </span>
       {lead !== undefined && (
         <>
           <span className="ui-activity-row__lead">{lead}</span>{" "}
@@ -229,9 +231,11 @@ export function ActivityRow({
         : since !== undefined &&
           state === "running" && <RunClock since={since} />}
       {detail !== undefined && (
-        <span className="ui-activity-row__chevron">
-          <Icon icon={ChevronDown} size={14} />
-        </span>
+        <Icon
+          icon={ChevronDown}
+          size={14}
+          className="ui-activity-row__chevron"
+        />
       )}
     </span>
   );

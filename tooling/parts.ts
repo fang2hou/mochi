@@ -768,6 +768,18 @@ const id = toast.add({
     use: "Files changed by an agent, grouped by folder with lines added and removed.",
     not: "a folder’s file list (`list`) or message attachments (`attachment`).",
   },
+  "agent-field": {
+    use: "One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it.",
+    not: "a field the user fills in alone (`input` in a `field`), or open questions before the work (`questionnaire`).",
+  },
+  "review-strip": {
+    use: "Progress and previous/next steps through the few values that need a look in a long form. `useReview` holds what is checked for the `agent-field`s below.",
+    not: "progress of a running task (`progress`), or steps of the agent (`agent-steps`).",
+  },
+  "document-view": {
+    use: "A receipt, form, or scan with places that light up and move closer, such as the source of an `agent-field`.",
+    not: "a file viewer for PDFs, or sources of an answer (`citation`).",
+  },
   checkpoint: {
     use: "Restore point between two turns in a conversation.",
     not: "date dividers (`date-label`).",

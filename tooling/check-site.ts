@@ -4,7 +4,9 @@ import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { completeLanguages } from "../preview/src/languages";
 import { brokenTiles } from "./broken-tiles";
+import { buriedTooltips } from "./buried-tooltips";
 import { serveSite } from "./built-site";
+import { crossingWords } from "./crossing-words";
 import { cutFields } from "./cut-fields";
 import { cutLights, holdLights } from "./cut-light";
 import { flashesOver } from "./flashes";
@@ -12,8 +14,11 @@ import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
 import { looseFades } from "./loose-fades";
 import { markedNames } from "./marked-names";
+import { narrowLines } from "./narrow-lines";
 import { restless } from "./restless";
 import { restlessSteps } from "./restless-steps";
+import { inkOfRows, rowsOf, unevenRows } from "./row-ink";
+import { squareGrounds } from "./square-grounds";
 import { unsteadyCard, unsteadySteps } from "./steady-thread";
 import { unparallelCorners } from "./parallel-corners";
 
@@ -28,6 +33,7 @@ const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
 const limitMs = 240_000;
 const watchedFrames = 16;
+const narrowWidths = [390, 470, 700];
 // Where a control glows at the edge of something that clips, or right beside another one.
 const glowing = ["", "code-block", "approval", "terminal", "feedback"];
 
@@ -44,6 +50,8 @@ const routes = [
   "",
   "tokens",
   "chat",
+  "chat/expenses",
+  "chat/supplier",
   ...parts.flatMap((part) =>
     existsSync(join(root, `registry/ui/${part}.tsx`))
       ? [part, `${part}/props`]
@@ -160,7 +168,11 @@ async function visit(language: string, tab: number) {
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
+      for (const each of await page.evaluate(buriedTooltips)) report(each);
+      for (const each of await page.evaluate(squareGrounds)) report(each);
       for (const fade of await page.evaluate(looseFades)) report(fade);
+      for (const line of await page.evaluate(narrowLines)) report(line);
+      for (const words of await page.evaluate(crossingWords)) report(words);
       for (const field of await page.evaluate(cutFields)) report(field);
       // Safari rounds lengths in its own way, above all under a zoom, so it is the one where a part may never settle.
       if (inSafari) {
@@ -195,6 +207,53 @@ async function lookForLeaks() {
   }
   await page.close();
   standing.delete("tiles");
+}
+
+// Label, value and badge of a row are painted around one middle, in the font of every language.
+async function measureRows(language: string, route: keyof typeof rowsOf) {
+  const page = await browser.newPage({
+    reducedMotion: "reduce",
+    deviceScaleFactor: 3,
+  });
+  standing.set(
+    `rows ${route} ${language}`,
+    `the rows of #/${route} (${language})`,
+  );
+  try {
+    await page.goto(`${site.address}?lang=${language}#/${route}`);
+    await page.waitForFunction(isThere, route, { timeout: patienceMs });
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await inkOfRows(page, inkSampleOf(language), rowsOf[route]);
+    if (rows.length === 0) problems.add(`#/${route} (${language}): No rows`);
+    for (const problem of unevenRows(rows))
+      problems.add(`#/${route} (${language}): ${problem}`);
+  } catch (error) {
+    problems.add(
+      `#/${route} (${language}): The rows cannot be measured. ${String(error)}`,
+    );
+  }
+  await page.close();
+  standing.delete(`rows ${route} ${language}`);
+}
+
+// The longest values stand in the field of an agent, and it is narrow first.
+async function narrow(language: string) {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  standing.set(`narrow ${language}`, `narrow #/agent-field (${language})`);
+  try {
+    await page.goto(`${site.address}?lang=${language}#/agent-field`);
+    await page.waitForFunction(isThere, "agent-field", { timeout: patienceMs });
+    for (const width of narrowWidths) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(100);
+      for (const words of await page.evaluate(crossingWords))
+        problems.add(`#/agent-field (${language}, ${width} px): ${words}`);
+    }
+  } catch {
+    problems.add(`#/agent-field (${language}): The narrow page does not load`);
+  }
+  await page.close();
+  standing.delete(`narrow ${language}`);
 }
 
 // Two tiles in a row on a small phone and on a wide one, and three on a desk, with the larger letters of a finger. At rest and while every scene plays.
@@ -345,6 +404,13 @@ await Promise.all(
   ),
 );
 await Promise.all([lookForLeaks(), watchSteps(), lookForFlashes()]);
+await Promise.all(
+  completeLanguages.flatMap((language) => [
+    measureRows(language, "agent-field"),
+    measureRows(language, "chat"),
+    narrow(language),
+  ]),
+);
 await Promise.all(completeLanguages.map(lookAtTiles));
 await Promise.all([...glowing.map(lookAtLights), watchThreads()]);
 await browser.close();

@@ -2,6 +2,7 @@ import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import type { ReactNode } from "react";
+import { AgentField } from "../registry/ui/agent-field";
 import { AgentSteps } from "../registry/ui/agent-steps";
 import { Approval } from "../registry/ui/approval";
 import { Attachment } from "../registry/ui/attachment";
@@ -12,6 +13,11 @@ import { InlineCitation } from "../registry/ui/citation";
 import { Composer } from "../registry/ui/composer";
 import { ContextMeter } from "../registry/ui/context-meter";
 import { Dictation } from "../registry/ui/dictation";
+import {
+  DocumentPage,
+  DocumentPlace,
+  DocumentView,
+} from "../registry/ui/document-view";
 import { FileChanges } from "../registry/ui/file-changes";
 import { Conversation, Message, MessageContent } from "../registry/ui/message";
 import { EditableContent } from "../registry/ui/message-editor";
@@ -21,6 +27,7 @@ import { Plan } from "../registry/ui/plan";
 import { Questionnaire } from "../registry/ui/questionnaire";
 import { ReadAloud } from "../registry/ui/read-aloud";
 import { Reasoning } from "../registry/ui/reasoning";
+import { type ReviewItem, ReviewStrip } from "../registry/ui/review-strip";
 import { SubAgent } from "../registry/ui/sub-agent";
 import { Suggestion, SuggestionList } from "../registry/ui/suggestion";
 import { Terminal } from "../registry/ui/terminal";
@@ -89,6 +96,12 @@ function Card({
     </BasePreviewCard.Root>
   );
 }
+
+const reviewItems: readonly ReviewItem[] = [
+  { id: "shop", asks: false },
+  { id: "date", asks: true },
+  { id: "total", asks: true },
+];
 
 export const agents = {
   "agent-steps": {
@@ -507,6 +520,78 @@ export const agents = {
         </button>
         <button type="button">End</button>
       </section>
+    ),
+    act: "none",
+  },
+  "agent-field": {
+    mochi: ({ turn }) => (
+      <AgentField
+        label="Total"
+        value={`$${40 + turn}.60`}
+        asks="The two totals differ."
+        readings={[{ value: "$43.60" }, { value: "$48.60" }]}
+        onCheck={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseCollapsible.Root>
+        <BaseCollapsible.Trigger>
+          Total <strong>{`$${40 + turn}.60`}</strong>
+        </BaseCollapsible.Trigger>
+        <BaseCollapsible.Panel>
+          <p>The two totals differ.</p>
+          <button type="button">$43.60</button>
+          <button type="button">$48.60</button>
+        </BaseCollapsible.Panel>
+      </BaseCollapsible.Root>
+    ),
+  },
+  "review-strip": {
+    mochi: ({ turn }) => (
+      <ReviewStrip
+        items={reviewItems}
+        checks={{}}
+        current={turn % 2 === 0 ? "date" : "total"}
+        onCurrentChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        {reviewItems.map(({ id }) => (
+          <button
+            key={id}
+            type="button"
+            aria-current={id === (turn % 2 === 0 ? "date" : "total")}
+          >
+            {id}
+          </button>
+        ))}
+        <span>2 to check</span>
+        <button type="button">Previous</button>
+        <button type="button">Next</button>
+      </div>
+    ),
+    act: "none",
+  },
+  "document-view": {
+    mochi: ({ turn }) => (
+      <div style={{ width: 320, height: 240 }}>
+        <DocumentView label="Receipt" place={turn % 2 === 0 ? "date" : "total"}>
+          <DocumentPage>
+            <DocumentPlace id="date">4 March</DocumentPlace>
+            <DocumentPlace id="total">$43.60</DocumentPlace>
+          </DocumentPage>
+        </DocumentView>
+      </div>
+    ),
+    bare: ({ turn }) => (
+      <div style={{ width: 320, height: 240, overflow: "hidden" }}>
+        <article>
+          <span data-shown={turn % 2 === 0}>4 March</span>
+          <span data-shown={turn % 2 === 1}>$43.60</span>
+        </article>
+        <button type="button">Closer</button>
+      </div>
     ),
     act: "none",
   },

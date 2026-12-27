@@ -2,6 +2,9 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "review-strip": "覆核進度列",
+    "agent-field": "代理欄位",
+    "document-view": "文件檢視",
     "payment-card": "付款卡",
     "payment-method": "付款方式",
     "member-card": "會員卡",

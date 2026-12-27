@@ -30,7 +30,7 @@ export function Chip({
     children: (
       <>
         {leading}
-        <span className="ui-tabular">{children}</span>
+        <span className="ui-tabular ui-shortened">{children}</span>
         {trailing}
       </>
     ),
