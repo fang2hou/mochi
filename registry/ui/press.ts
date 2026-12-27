@@ -163,7 +163,38 @@ function begin(event: PointerEvent | KeyboardEvent) {
   else holdUnderFinger(controls, page, event);
 }
 
+const field =
+  'input, textarea, [contenteditable]:not([contenteditable="false"])';
+
+const isInterface = (element: Element) =>
+  getComputedStyle(element).getPropertyValue("-webkit-user-select") === "none";
+
+// Whether this press would select a text nearby although the row of quick presses it belongs to is about a control. The
+// control may have moved away since, or be disabled, so that the press meets a text: the first of the row counts too.
+export function strayRepeats() {
+  let beganOnInterface = false;
+  return (count: number, onInterface: boolean): boolean => {
+    if (count <= 1) beganOnInterface = onInterface;
+    return count > 1 && (beganOnInterface || onInterface);
+  };
+}
+
+function keepRepeatsFromSelecting(page: Document) {
+  const strays = strayRepeats();
+  page.addEventListener(
+    "mousedown",
+    (event) => {
+      const target = event.composedPath()[0];
+      if (event.button !== 0 || !(target instanceof Element)) return;
+      if (strays(event.detail, isInterface(target)) && !target.closest(field))
+        event.preventDefault();
+    },
+    { capture: true },
+  );
+}
+
 export function watchPresses(page: Document): void {
+  keepRepeatsFromSelecting(page);
   for (const type of ["pointerdown", "keydown"] as const)
     page.addEventListener(type, begin, { capture: true, passive: true });
   // Safari on a phone matches `:active` only on a page that listens to touches.
