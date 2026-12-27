@@ -405,6 +405,74 @@ async function lookForFlashes() {
   standing.delete("flashes");
 }
 
+// Where the boxes of a code are, once they stand still and a press on each would reach the code.
+async function boxesAtRest(root: Element, patience: number) {
+  const until = performance.now() + patience;
+  await document.fonts.ready;
+  let before = "";
+  let still = 0;
+  while (performance.now() < until) {
+    const boxes = [...root.querySelectorAll(".ui-code-input__place")].map(
+      (box) => {
+        const { x, y, width, height } = box.getBoundingClientRect();
+        return { left: x, x: x + width / 2, y: y + height / 2 };
+      },
+    );
+    const now = JSON.stringify(boxes);
+    const areReached =
+      boxes.length > 0 &&
+      boxes.every(({ x, y }) => root.contains(document.elementFromPoint(x, y)));
+    still = areReached && now === before ? still + 1 : 0;
+    if (still === 10) return boxes;
+    before = now;
+    await new Promise(requestAnimationFrame);
+  }
+  throw new Error(
+    `The boxes do not come to rest in view within ${patience / 1000} s`,
+  );
+}
+
+// Listens from the moment it returns, so no press comes before it. `frames` ends after the last press or its patience.
+function watchRing(
+  root: Element,
+  {
+    presses,
+    patience,
+  }: { readonly presses: number; readonly patience: number },
+) {
+  const ring = root.querySelector(".ui-code-input__ring");
+  if (ring === null) throw new Error("The code has no ring");
+  const seen: RingFrame[] = [];
+  const until = performance.now() + patience;
+  let press = -1;
+  let last = Infinity;
+  const count = () => {
+    press += 1;
+    last = performance.now();
+  };
+  root.addEventListener("pointerdown", count, true);
+  const frames = new Promise<RingFrame[]>((done, fail) => {
+    const look = () => {
+      seen.push({ press, at: ring.getBoundingClientRect().left });
+      const isOver = press >= presses - 1 && performance.now() >= last + 500;
+      const isLate = performance.now() >= until;
+      if (!isOver && !isLate) return void requestAnimationFrame(look);
+      root.removeEventListener("pointerdown", count, true);
+      if (isOver) done(seen);
+      else
+        fail(
+          new Error(
+            `Only ${press + 1} of ${presses} presses reached the code within ${patience / 1000} s`,
+          ),
+        );
+    };
+    look();
+  });
+  // Nobody asks for it before the presses are made.
+  frames.catch(() => undefined);
+  return { frames };
+}
+
 // The boxes of a code pressed one after the other, also while the ring is still on its way.
 async function followRing() {
   const page = await browser.newPage();
@@ -415,43 +483,16 @@ async function followRing() {
     const code = page.locator('[data-example="hidden-digits"] .ui-code-input');
     await code.waitFor({ timeout: patienceMs });
     await code.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
-    const boxes = await code
-      .locator(".ui-code-input__place")
-      .evaluateAll((all) =>
-        all.map((box) => {
-          const { x, y, width, height } = box.getBoundingClientRect();
-          return { left: x, x: x + width / 2, y: y + height / 2 };
-        }),
-      );
     for (const [holdMs, pauseMs] of [
       [30, 40],
       [80, 160],
     ] as const) {
       const order = [0, 2, 0, 1];
-      const frames = code.evaluate(
-        (root, presses) =>
-          new Promise<RingFrame[]>((done) => {
-            const ring = root.querySelector(".ui-code-input__ring");
-            const seen: RingFrame[] = [];
-            let press = -1;
-            let last = Infinity;
-            const count = () => {
-              press += 1;
-              last = performance.now();
-            };
-            root.addEventListener("pointerdown", count, true);
-            const look = () => {
-              seen.push({ press, at: ring?.getBoundingClientRect().left ?? 0 });
-              if (press < presses - 1 || performance.now() < last + 500)
-                return void requestAnimationFrame(look);
-              root.removeEventListener("pointerdown", count, true);
-              done(seen);
-            };
-            look();
-          }),
-        order.length,
-      );
+      const boxes = await code.evaluate(boxesAtRest, patienceMs);
+      const watch = await code.evaluateHandle(watchRing, {
+        presses: order.length,
+        patience: patienceMs,
+      });
       for (const index of order) {
         const box = boxes[index];
         if (box === undefined) continue;
@@ -462,14 +503,17 @@ async function followRing() {
         await page.waitForTimeout(pauseMs);
       }
       const goals = order.map((index) => boxes[index]?.left ?? 0);
-      const detours = detoursOf(await frames, goals);
+      const detours = detoursOf(
+        await watch.evaluate(({ frames }) => frames),
+        goals,
+      );
       if (detours.length > 0)
         problems.add(
           `${place}: The ring goes away from the pressed box in ${detours.length} frames`,
         );
     }
   } catch (error) {
-    problems.add(`${place}: The ring is not found. ${String(error)}`);
+    problems.add(`${place}: The ring cannot be followed. ${String(error)}`);
   }
   await page.close();
   standing.delete("ring");
