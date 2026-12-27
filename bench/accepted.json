@@ -37,25 +37,6 @@
     "js": 0.3,
     "css": 0.7
   },
-  "agent-field": {
-    "nodes": 12,
-    "listeners": 0,
-    "observers": 1,
-    "mountRenders": 11,
-    "mountCommits": 1,
-    "mountForced": 0,
-    "updateRenders": 11,
-    "updateCommits": 1,
-    "updateStyled": 45,
-    "updateForced": 1,
-    "actRenders": 28,
-    "actForced": 6,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 11.4,
-    "css": 5.6
-  },
   "address-field": {
     "nodes": 36,
     "listeners": 7,
@@ -74,6 +55,25 @@
     "restWork": 0,
     "js": 27.3,
     "css": 10.5
+  },
+  "agent-field": {
+    "nodes": 12,
+    "listeners": 0,
+    "observers": 1,
+    "mountRenders": 11,
+    "mountCommits": 1,
+    "mountForced": 0,
+    "updateRenders": 11,
+    "updateCommits": 1,
+    "updateStyled": 45,
+    "updateForced": 1,
+    "actRenders": 28,
+    "actForced": 6,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 11.4,
+    "css": 5.6
   },
   "agent-icons": {
     "nodes": 4,
@@ -300,7 +300,7 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 2.7,
+    "js": 3.3,
     "css": 2.3
   },
   "calendar": {

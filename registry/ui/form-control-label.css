@@ -182,6 +182,7 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .ui-form-control-label__label {

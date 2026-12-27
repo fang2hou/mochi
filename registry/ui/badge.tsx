@@ -29,7 +29,7 @@ export function Badge({
     children: (
       <>
         {leading}
-        <span className="ui-tabular">{children}</span>
+        <span className="ui-tabular ui-shortened">{children}</span>
       </>
     ),
   };

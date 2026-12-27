@@ -256,6 +256,7 @@
   }
 
   .ui-data-table__card {
+    overflow-wrap: anywhere;
     padding: var(--space-6) var(--data-edge);
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
@@ -298,6 +299,7 @@
 
   .ui-data-table__pairs dt {
     flex: none;
+    max-width: 60%;
     color: var(--color-text-2);
   }
 

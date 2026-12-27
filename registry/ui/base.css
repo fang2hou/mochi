@@ -331,6 +331,15 @@
     height: 0;
   }
 
+  /* Words in one line that end in an ellipsis where they have no room. Clipped at the sides alone, for letters reach over
+     the line. */
+  .ui-shortened {
+    min-width: 0;
+    overflow-x: clip;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   /* What holds a control inside itself. It says its height, its radius and its inset; the control in it takes
      `--inner-radius`, which keeps the two curves parallel. No corner is rounder than half the height, whatever radius
      it was given, so the outer one is counted as it is drawn. The inset itself is a transparent border: borders fall

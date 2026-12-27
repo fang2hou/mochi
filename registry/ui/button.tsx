@@ -1,7 +1,7 @@
 "use client";
 
 import { Button as BaseButton } from "@base-ui/react/button";
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import "./button.css";
@@ -33,6 +33,9 @@ export interface ButtonProps extends BaseButtonProps {
   readonly className?: string;
 }
 
+const isWords = (children: ReactNode) =>
+  Children.toArray(children).every((child) => typeof child === "string");
+
 export function Button({
   tone,
   size = "regular",
@@ -54,7 +57,11 @@ export function Button({
       {...rest}
     >
       {leading}
-      {children}
+      {isWords(children) ? (
+        <span className="ui-shortened">{children}</span>
+      ) : (
+        children
+      )}
       {trailing}
     </BaseButton>
   );
