@@ -4,7 +4,7 @@ import {
   listCommand,
   themeImports,
 } from "../../../tooling/agent-setup";
-import { brand, installCommand } from "../../../tooling/brand";
+import { brand, installCommand, setupCommand } from "../../../tooling/brand";
 import { block, repositoryAddress, skillAgents } from "../../src/agent-prompt";
 import { perAgent } from "../../src/agent-setup-texts";
 import type { FurtherTexts } from "../../src/define-texts";
@@ -85,25 +85,34 @@ Règles de base
 mochi nécessite React 19, TypeScript et un bundler qui prend en charge les imports CSS (comme Vite ou Next.js). S’il n’y a pas encore d’application React dans ce dossier, demandez-moi confirmation avant d’en créer une avec cette commande puis d’installer les dépendances avec le gestionnaire de paquets :
 ${block(createCommand(manager))}
 
-2. Configurer le dossier des composants
+2. Ajouter mochi
+Suivez A si le projet utilise Tailwind CSS v4, sinon B.
+
+A. Avec Tailwind CSS v4
+Exécutez cette commande à la racine du projet. Le script ajoute le composant, le relie à la feuille de style qui importe Tailwind et ajoute un bloc balisé de règles de design dans AGENTS.md. Il crée components.json uniquement s’il n’existe pas encore et ne laisse aucun fichier à lui dans le projet.
+${block(setupCommand(manager, "button"))}
+- La page conserve sa police, sa taille de texte et son défilement. Pour une nouvelle application, demandez-moi si mochi doit styliser toute la page ; si oui, ajoutez --page.
+- Si je ne souhaite pas modifier AGENTS.md ou CLAUDE.md, ajoutez --no-agents.
+- Montrez-moi les notes affichées par le script à la fin et demandez-moi confirmation avant de les appliquer. N’importez pas tokens.css ni base.css vous-même.
+
+B. Sans Tailwind CSS v4
 S’il n’y a pas de fichier components.json à la racine du projet, créez-le avec ce contenu. Les composants sont copiés dans le dossier défini sous aliases (adaptez src/ui si le projet place ses sources ailleurs) :
 ${block(componentsJson, "json")}
-Si components.json existe déjà, ne le modifiez pas, passez --path src/mochi à l’étape 3 et mettez à jour les chemins d’import ci-dessous en conséquence.
-
-3. Installer un premier composant et les styles de base
+Si components.json existe déjà, ne le modifiez pas, passez --path src/mochi à la commande ci-dessous et mettez à jour les chemins d’import en conséquence.
 ${block(`${installCommand(manager, "button")} --yes`)}
-Importez une seule fois les tokens et les styles de base dans le fichier d’entrée de l’application (src/main.tsx, ou app/layout.tsx sous Next.js), après Tailwind si le projet l’utilise et avant les feuilles de style propres à l’application :
+Importez une seule fois les tokens et les styles de base dans le fichier d’entrée de l’application (src/main.tsx, ou app/layout.tsx sous Next.js), après Tailwind v3 si le projet l’utilise et avant les feuilles de style propres à l’application :
 ${block(themeImports, "ts")}
-Renseignez l’attribut lang sur la balise <html> selon la langue de l’interface.
 
-4. Installer le skill
+Dans les deux cas, renseignez l’attribut lang sur la balise <html> selon la langue de l’interface.
+
+3. Installer le skill
 Si le skill mochi est déjà installé, cette commande le remplace : demandez-moi confirmation au préalable. Exécutez la commande correspondant à votre agent :
 - Claude Code : ${claude.skill}
 - Codex : ${codex.skill}
 - Autres agents : ${other.skill} --agent <name> --yes
 Cherchez la valeur de <name> dans ${skillAgents}.
 
-5. Connecter le serveur MCP de shadcn
+4. Connecter le serveur MCP de shadcn
 Le serveur MCP de shadcn lit mochi directement depuis GitHub ; components.json n’a donc pas besoin d’entrée de registre personnalisée. Si un serveur shadcn est déjà configuré, laissez-le tel quel.
 - Claude Code : ${claude.mcp}
 - Codex : ${codex.mcp}
@@ -112,9 +121,9 @@ Cette commande modifie ~/.codex/config.toml hors du projet : demandez-moi conf
 ${block(other.mcp, "json")}
 Si votre outil utilise un autre format de configuration (comme OpenCode), suivez sa documentation pour ajouter ce même serveur.
 
-6. Vérifier que tout fonctionne
+5. Vérifier que tout fonctionne
 - Exécutez ${listCommand(manager)} et vérifiez que la commande liste bien les composants de mochi.
-- Vérifiez que SKILL.md est présent dans le dossier affiché à l’étape 4.
+- Vérifiez que SKILL.md est présent dans le dossier affiché à l’étape 3.
 - Lancez la vérification des types et un build de production, et assurez-vous que les deux réussissent.
 - Dites-moi si je dois redémarrer l’outil ou approuver le serveur MCP pour l’activer. S’il est déjà actif, testez-le en cherchant dialog dans ${brand.repository}.
 

@@ -277,7 +277,7 @@ function Plans() {
       <div style={{ display: "grid" }}>
         <strong>{t.plan}</strong>
         <span
-          style={{ color: "var(--color-text-2)", fontSize: "var(--text-sm)" }}
+          style={{ color: "var(--color-text-2)", fontSize: "var(--text-note)" }}
         >
           {t.nextBill} {chosen?.cells[0]}
         </span>

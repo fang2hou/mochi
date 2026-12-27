@@ -26,7 +26,7 @@
   opacity: 0.6;
   transition:
     opacity 320ms var(--ease),
-    translate 420ms var(--ease-in-out);
+    translate 420ms var(--ease-move);
 }
 
 .pv-scene--checkpoint[data-beat="1"] .ui-button {

@@ -7,7 +7,7 @@
 .pv-shopping h4 {
   margin: 0;
   color: var(--color-text-strong);
-  font-size: var(--text-md);
+  font-size: var(--text-body);
   line-height: 22px;
   font-weight: 700;
 }
@@ -72,7 +72,7 @@
 
 .pv-shopping__marks {
   color: var(--color-text-3);
-  font-size: var(--text-xs);
+  font-size: var(--text-label);
   line-height: 18px;
 }
 
@@ -94,7 +94,7 @@
 
 .pv-shopping__lines > strong {
   color: var(--color-text-strong);
-  font-size: var(--text-md);
+  font-size: var(--text-body);
 }
 
 .pv-shopping__quiet {

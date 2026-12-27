@@ -8,7 +8,7 @@
   --card-foreground: var(--color-text);
   --popover: var(--color-popover);
   --popover-foreground: var(--color-text);
-  --primary: var(--color-accent);
+  --primary: var(--color-accent-ink);
   --primary-foreground: var(--color-on-solid);
   --secondary: var(--color-fill);
   --secondary-foreground: var(--color-text-strong);
@@ -19,7 +19,7 @@
   --destructive: var(--color-danger);
   --border: var(--color-border);
   --input: var(--color-border-strong);
-  --ring: var(--color-accent);
+  --ring: var(--color-accent-ink);
   --radius: var(--radius-tool);
   --chart-1: var(--color-series-1);
   --chart-2: var(--color-series-2);
@@ -28,10 +28,10 @@
   --chart-5: var(--color-series-5);
   --sidebar: var(--color-desk);
   --sidebar-foreground: var(--color-text);
-  --sidebar-primary: var(--color-accent);
+  --sidebar-primary: var(--color-accent-ink);
   --sidebar-primary-foreground: var(--color-on-solid);
   --sidebar-accent: var(--color-row-hover);
   --sidebar-accent-foreground: var(--color-text-strong);
   --sidebar-border: var(--color-border);
-  --sidebar-ring: var(--color-accent);
+  --sidebar-ring: var(--color-accent-ink);
 }

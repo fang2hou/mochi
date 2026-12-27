@@ -155,7 +155,7 @@ function InAList() {
           display: "block",
           padding: "var(--space-5) var(--space-6)",
           color: "var(--color-text-2)",
-          fontSize: "var(--text-sm)",
+          fontSize: "var(--text-note)",
         }}
       />
     </Surface>

@@ -33,13 +33,13 @@
   .ui-dictation__voice > * {
     grid-area: 1 / 1;
     min-width: 0;
-    transition: opacity var(--duration-screen) var(--ease-in-out);
+    transition: opacity var(--duration-screen) var(--ease-move);
   }
 
   .ui-dictation__asking,
   .ui-dictation__end {
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     /* Two lines are as high as the buttons, so the row does not grow with them. */
     line-height: 16px;
     text-wrap-style: var(--title-wrap);
@@ -58,7 +58,7 @@
   .ui-dictation:not([data-phase="asking"]) .ui-dictation__asking {
     visibility: hidden;
     transition:
-      opacity var(--duration-screen) var(--ease-in-out),
+      opacity var(--duration-screen) var(--ease-move),
       visibility 0s var(--duration-screen);
   }
 
@@ -67,7 +67,7 @@
     flex: none;
     min-width: 5ch;
     color: var(--color-text-2);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     text-align: end;
   }

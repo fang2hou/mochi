@@ -4,7 +4,7 @@ import {
   listCommand,
   themeImports,
 } from "../../../tooling/agent-setup";
-import { brand, installCommand } from "../../../tooling/brand";
+import { brand, installCommand, setupCommand } from "../../../tooling/brand";
 import { block, repositoryAddress, skillAgents } from "../../src/agent-prompt";
 import { perAgent } from "../../src/agent-setup-texts";
 import type { FurtherTexts } from "../../src/define-texts";
@@ -80,25 +80,34 @@ mochi 是基於 Base UI 與原生 CSS 打造的 React 19 元件庫，透過 shad
 mochi 需要 React 19、TypeScript，以及支援匯入 CSS 的打包工具（如 Vite 或 Next.js）。若此資料夾內尚未建立 React 應用程式，請先詢問我，經確認後再用以下指令建立專案並安裝相依套件：
 ${block(createCommand(manager))}
 
-2. 設定元件路徑
+2. 加入 mochi
+若專案使用 Tailwind CSS v4，請依 A 操作；否則請依 B 操作。
+
+A. 使用 Tailwind CSS v4
+請在專案根目錄執行下方指令。腳本會加入元件、串接匯入 Tailwind 的樣式表，並在 AGENTS.md 加入一段標記好的設計規範區塊。僅在沒有 components.json 時才會建立該檔案，且不會在專案中留下腳本自身的檔案。
+${block(setupCommand(manager, "button"))}
+- 頁面預設會保留原有的字型、字級與捲動方式。若是新建立的應用程式，請先詢問我是否要讓 mochi 套用整頁樣式；若需要請加上 --page。
+- 若我不希望修改 AGENTS.md 或 CLAUDE.md，請加上 --no-agents。
+- 請將腳本最後印出的提示顯示給我看，並先詢問我再依提示處理。請勿自行匯入 tokens.css 或 base.css。
+
+B. 未使用 Tailwind CSS v4
 若專案根目錄尚無 components.json，請以下方內容建立。元件會放在 aliases 指定的資料夾（若專案原始碼不在 src，請自行調整 src/ui 路徑）：
 ${block(componentsJson, "json")}
-若 components.json 已經存在，請保留原檔不要修改，並在步驟 3 加上 --path src/mochi，同時配合調整後續的匯入路徑。
-
-3. 安裝第一個元件與基礎樣式
+若 components.json 已經存在，請保留原檔不要修改，並在下方指令加上 --path src/mochi，同時配合調整後續的匯入路徑。
 ${block(`${installCommand(manager, "button")} --yes`)}
-在應用程式的進入點檔案（例如 src/main.tsx，Next.js 則為 app/layout.tsx）匯入一次設計 token 與基礎樣式；若專案有使用 Tailwind，請放在 Tailwind 之後、專案自有樣式表之前：
+在應用程式的進入點檔案（例如 src/main.tsx，Next.js 則為 app/layout.tsx）匯入一次設計 token 與基礎樣式；若專案有使用 Tailwind v3，請放在 Tailwind 之後、專案自有樣式表之前：
 ${block(themeImports, "ts")}
-將 <html> 的 lang 屬性設為應用程式實際使用的介面語系。
 
-4. 安裝 Skill
+無論採用哪種方式，都請將 <html> 的 lang 屬性設為應用程式實際使用的介面語系。
+
+3. 安裝 Skill
 若先前已安裝過 mochi Skill，執行此指令會覆蓋舊檔，請先詢問我。請依你所屬的 Agent 執行對應指令：
 - Claude Code：${claude.skill}
 - Codex：${codex.skill}
 - 其他 Agent：${other.skill} --agent <name> --yes
 請在 ${skillAgents} 查詢對應的 <name>。
 
-5. 連接 shadcn MCP 伺服器
+4. 連接 shadcn MCP 伺服器
 shadcn MCP 伺服器會直接從 GitHub 讀取 mochi，因此不需要在 components.json 額外設定自訂 registry。若環境中已設定過 shadcn 伺服器，請維持現狀。
 - Claude Code：${claude.mcp}
 - Codex：${codex.mcp}
@@ -107,9 +116,9 @@ shadcn MCP 伺服器會直接從 GitHub 讀取 mochi，因此不需要在 compon
 ${block(other.mcp, "json")}
 若採用其他設定格式（如 OpenCode），請依照該工具的文件加入相同的伺服器。
 
-6. 驗證設定結果
+5. 驗證設定結果
 - 執行 ${listCommand(manager)}，確認能列出 mochi 的元件清單。
-- 確認步驟 4 輸出的資料夾內存在 SKILL.md。
+- 確認步驟 3 輸出的資料夾內存在 SKILL.md。
 - 執行型別檢查與正式環境建置（production build），確認兩者皆順利通過。
 - 若需要重新啟動工具或手動核准 MCP 伺服器才能生效，請提醒我；若伺服器已啟用，請嘗試在 ${brand.repository} 中查詢 dialog 元件作為測試。
 

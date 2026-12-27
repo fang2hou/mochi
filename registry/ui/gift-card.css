@@ -152,7 +152,7 @@
     border-radius: inherit;
     background: var(--face-ink-2);
     translate: calc((var(--left) - 1) * 100%) 0;
-    transition: translate 900ms var(--ease-in-out);
+    transition: translate 900ms var(--ease-move);
   }
 
   .ui-gift-looks.ui-radio-group {

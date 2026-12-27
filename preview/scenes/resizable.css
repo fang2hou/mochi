@@ -15,7 +15,7 @@
   padding: 0 16px 0 20px;
   font-size: 15px;
   line-height: 26px;
-  transition: width 900ms var(--ease-in-out);
+  transition: width 900ms var(--ease-move);
 }
 
 .pv-split__notes > span {

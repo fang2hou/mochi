@@ -2,7 +2,7 @@
 
 @layer components {
   .ui-meter {
-    --meter-fill: var(--color-accent);
+    --meter-fill: var(--color-accent-ink);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     /* As wide as the place it stands in or as it is told, and in a row it gives way before the words beside it. */
@@ -48,7 +48,7 @@
   .ui-meter__label {
     min-width: 0;
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     font-weight: 700;
   }
@@ -56,7 +56,7 @@
   .ui-meter__value {
     grid-column: 2;
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
   }
 }

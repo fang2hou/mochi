@@ -14,7 +14,7 @@
     background: var(--color-tag);
     color: var(--color-text-2);
     font-family: inherit;
-    font-size: var(--text-2xs);
+    font-size: var(--text-tiny);
     line-height: 16px;
     font-weight: 700;
     white-space: nowrap;

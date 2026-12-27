@@ -400,7 +400,7 @@ function OtherWords() {
           </CommandItem>
         </CommandList>
       </Command>
-      <p style={{ margin: "var(--space-6) 0 0", fontSize: "var(--text-sm)" }}>
+      <p style={{ margin: "var(--space-6) 0 0", fontSize: "var(--text-note)" }}>
         {t.chosen}: {chosen}
       </p>
     </div>

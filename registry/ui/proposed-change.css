@@ -32,7 +32,7 @@
     display: grid;
     gap: var(--space-3);
     min-width: 0;
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 24px;
     animation: ui-change-comes var(--duration-screen) var(--ease);
   }
@@ -47,7 +47,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2) var(--space-6);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -80,7 +80,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-5) var(--space-8);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -92,7 +92,7 @@
   .ui-change-summary__title {
     display: block;
     color: var(--color-text-strong);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
   }
 
@@ -126,7 +126,7 @@
   }
 
   .ui-change-summary__place:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 2px;
   }
 

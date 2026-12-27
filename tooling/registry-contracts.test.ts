@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import {
+  clientCalls,
   contractProblems,
   importsOf,
   layerOrder,
@@ -168,4 +169,16 @@ test("only values from React, Motion and Base UI ask for the client directive", 
   expect(
     needsClientDirective('import type { LucideIcon } from "lucide-react";'),
   ).toBe(false);
+});
+
+test("a part drawn on a server calls nothing of a client file", () => {
+  const files = new Map([
+    ["card.tsx", 'import { classes } from "./part";\n'],
+    ["part.ts", 'import { useNow } from "./now";\n'],
+    ["now.ts", '"use client";\n'],
+    ["list.tsx", 'import { Row, type rowOf } from "./row";\n'],
+    ["row.tsx", '"use client";\n'],
+  ]);
+  expect(clientCalls("card.tsx", files)).toEqual(["useNow of now.ts"]);
+  expect(clientCalls("list.tsx", files)).toEqual([]);
 });

@@ -183,7 +183,7 @@ function OnDark() {
       style={{
         padding: "var(--space-8) var(--space-12)",
         borderRadius: "var(--surface-radius-control)",
-        background: "var(--color-accent)",
+        background: "var(--color-accent-ink)",
         color: "var(--color-on-solid)",
         fontWeight: 700,
       }}
@@ -214,7 +214,7 @@ function Large() {
   return (
     <span
       style={{
-        fontSize: "var(--text-4xl)",
+        fontSize: "var(--text-page)",
         fontWeight: 700,
         lineHeight: "32px",
       }}

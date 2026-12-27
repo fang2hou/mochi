@@ -207,7 +207,7 @@ export const leastForLetters = 4.5;
 export const leastForEdges = 3;
 
 export const letters: readonly Pair[] = [
-  ...across([...words, "accent", ...roles], grounds),
+  ...across([...words, "accent-ink", ...roles], grounds),
   ...across(words, ["field"]),
   ...across(["text-muted"], ["surface", "desk"]),
   ...across(
@@ -218,7 +218,7 @@ export const letters: readonly Pair[] = [
   ...across(["text"], ["tag-hover", "control-hover", "control"], grounds),
   ...across(["text", "text-2"], ["choice-hover", "choice-pressed"], grounds),
   ...across(["text", "text-2"], ["accent-tint", "sunken"]),
-  ...across(["on-solid"], ["accent", "accent-pressed", ...roles]),
+  ...across(["on-solid"], ["accent-ink", "accent-pressed", ...roles]),
   ["on-danger-solid", "danger-solid"],
   ["on-thumb", "thumb"],
   ["on-accent-tint", "accent-tint"],
@@ -255,16 +255,16 @@ const seriesGrounds = ["surface", "subtle", "popover"] as const;
 
 // The edge of a control, a thumb and the ring of the focus.
 export const edges: readonly Pair[] = [
-  ...across(["accent", "check-border", "danger"], [...grounds, "field"]),
+  ...across(["accent-ink", "check-border", "danger"], [...grounds, "field"]),
   ...across(["switch"], grounds),
-  ...across(["accent", "text-muted", "switch"], ["choice-hover"], grounds),
+  ...across(["accent-ink", "text-muted", "switch"], ["choice-hover"], grounds),
   ...across(
     ["accent-pressed", "text-3", "switch"],
     ["choice-pressed"],
     grounds,
   ),
   ["knob", "switch"],
-  ["accent", "accent-tint"],
+  ["accent-ink", "accent-tint"],
   ...across(
     ["series-1", "series-2", "series-3", "series-4", "series-5"],
     seriesGrounds,
@@ -272,7 +272,7 @@ export const edges: readonly Pair[] = [
 ];
 
 export const goldLetters: readonly Pair[] = [
-  ...across([...words, "accent"], ["surface", "accent-tint"]),
+  ...across([...words, "accent-ink"], ["surface", "accent-tint"]),
   ...across(["text-strong", "text", "text-2"], ["fill", "track", "tag"]),
   ...across(
     ["text", "text-2"],
@@ -284,7 +284,7 @@ export const goldLetters: readonly Pair[] = [
   ["on-accent-fill", "accent-chip"],
 ];
 
-export const goldEdges = across(["accent", "check-border"], ["surface"]);
+export const goldEdges = across(["accent-ink", "check-border"], ["surface"]);
 
 export function ratioOf(
   tokens: Tokens,
@@ -319,7 +319,7 @@ function familyOf(name: string, side: Side): Family {
     (each) => name === each || name.startsWith(`${each}-`),
   );
   if (role !== undefined) return role;
-  if (/^accent(?:-pressed)?$/.test(name)) return "main";
+  if (/^accent-(?:ink|pressed)$/.test(name)) return "main";
   if (/^(?:accent-|hit|info)/.test(name)) return "highlight";
   if (name.startsWith("code-") && name !== "code-comment") return "code";
   if (side === "dark" && name === "ink") return "main";
@@ -612,7 +612,7 @@ function keepDangerApart(
   if (hand.page?.["danger-solid"]?.[side] !== undefined) return;
   // Beside an ink the hue is enough, and ink and gold stays as it is.
   if (hueSeen(plan.main.chroma) === 0) return;
-  const main = colour(page, "accent", side);
+  const main = colour(page, "accent-ink", side);
   if (difference(main, colour(page, "danger-solid", side)) >= leastDifference)
     return;
   const { hue } = plan.roles.danger;
@@ -665,7 +665,7 @@ function quietBesideRed(
     hexOfOklch({ lightness: 0.93, chroma: 0.012, hue }),
     "var(--color-accent-chip)",
   );
-  set("on-info-fill", "var(--color-accent)", "var(--color-on-accent-fill)");
+  set("on-info-fill", "var(--color-accent-ink)", "var(--color-on-accent-fill)");
   set("info", "var(--color-text-2)", "var(--color-text-2)");
   set("info-line", "var(--color-border-strong)", "var(--color-border-strong)");
 }
@@ -715,7 +715,7 @@ function seriesOf(
     .filter(({ rgba }) =>
       under.every((ground) => contrast(rgba, ground) >= leastForEdges),
     );
-  const chosen = [colour(tokens, "accent", side)];
+  const chosen = [colour(tokens, "accent-ink", side)];
   while (chosen.length < seriesCount) {
     const wish = wishes[chosen.length];
     let best = { rgba: chosen[0]!, score: Number.NEGATIVE_INFINITY };
@@ -785,7 +785,7 @@ function stepAside(
   const own = page.get(role);
   if (own === undefined || hand.page?.[role]?.[side] !== undefined) return;
   if (hueSeen(plan.main.chroma) === 0) return;
-  const main = colour(page, "accent", side);
+  const main = colour(page, "accent-ink", side);
   const was = oklchOf(colour(page, role, side));
   const pairs = letters.filter(([ink, on]) => ink === role || on === role);
   let best = {
@@ -856,7 +856,7 @@ const inOrder = [
   "text-3",
   "text-muted",
   "check-border",
-  "accent",
+  "accent-ink",
   "accent-pressed",
   "knob",
   "switch",
@@ -882,7 +882,7 @@ const inOrder = [
 
 // What a theme may have to correct on the ground of its highlight. All of them write it, or the sheet of one theme would
 // speak for another beside it.
-const alsoInGold = ["accent", "check-border", "on-accent-fill"];
+const alsoInGold = ["accent-ink", "check-border", "on-accent-fill"];
 
 export type Corrections = Readonly<
   Record<string, Partial<Readonly<Record<Side, string>>>>

@@ -13,7 +13,7 @@
     gap: var(--space-6);
     max-width: 640px;
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 

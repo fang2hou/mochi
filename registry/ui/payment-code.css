@@ -56,7 +56,7 @@
   .ui-payment-code__time {
     margin: 0;
     color: var(--color-text-2);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -76,6 +76,6 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--color-accent);
+    background: var(--color-accent-ink);
   }
 }

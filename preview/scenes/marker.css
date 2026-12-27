@@ -27,7 +27,7 @@
 /* A new day: its line is drawn from the middle, and then somebody says good morning. */
 .pv-next-day > .ui-marker::before,
 .pv-next-day > .ui-marker::after {
-  transition: scale 520ms var(--ease-out);
+  transition: scale 520ms var(--ease-arrive);
 }
 
 .pv-next-day > .ui-marker::before {
@@ -41,7 +41,7 @@
 .pv-next-day > .ui-message:last-child {
   transition:
     opacity 280ms var(--ease),
-    translate 420ms var(--ease-out);
+    translate 420ms var(--ease-arrive);
 }
 
 .pv-scene--marker[data-beat="1"] {

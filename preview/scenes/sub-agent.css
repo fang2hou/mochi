@@ -13,7 +13,7 @@
   stroke-width: 1.5px;
   stroke-linecap: round;
   stroke-dasharray: 0.5;
-  transition: stroke-dashoffset 420ms var(--ease-out);
+  transition: stroke-dashoffset 420ms var(--ease-arrive);
 }
 
 .pv-sent-out > div {

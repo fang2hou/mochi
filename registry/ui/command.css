@@ -64,7 +64,7 @@
     background: none;
     color: var(--color-text);
     font: inherit;
-    font-size: var(--text-lg);
+    font-size: var(--text-heading);
     line-height: 24px;
     text-overflow: ellipsis;
     outline: none;
@@ -114,7 +114,7 @@
 
   .ui-command .ui-command__item {
     border-radius: var(--command-row-radius);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
   }
 
@@ -139,7 +139,7 @@
   .ui-command__empty {
     padding: 48px var(--space-8);
     color: var(--color-text-2);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     text-align: center;
   }

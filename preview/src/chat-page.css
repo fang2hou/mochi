@@ -27,7 +27,7 @@
     margin: 0;
     overflow: hidden;
     color: var(--color-text-strong);
-    font-size: var(--text-lg);
+    font-size: var(--text-heading);
     line-height: 24px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -51,7 +51,7 @@
   }
 
   .pv-talk__written {
-    transition: opacity var(--duration-screen) var(--ease-in-out);
+    transition: opacity var(--duration-screen) var(--ease-move);
   }
 
   .pv-talk__written[data-away] {
@@ -65,7 +65,7 @@
   .pv-talk__spoken {
     position: relative;
     display: flex;
-    transition: opacity var(--duration-screen) var(--ease-in-out);
+    transition: opacity var(--duration-screen) var(--ease-move);
   }
 
   .pv-talk__spoken[data-closing] {
@@ -82,7 +82,7 @@
     flex: none;
     margin: 0 16px var(--space-5);
     color: var(--color-text-3);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     text-align: center;
     text-wrap-style: var(--title-wrap);
@@ -97,7 +97,7 @@
     margin-inline-start: auto;
     padding-inline-start: var(--space-6);
     color: var(--color-text-3);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
   }
 
   .pv-talk-questions__text {
@@ -125,21 +125,21 @@
 
   .pv-talk-start__greeting {
     color: var(--color-text-strong);
-    font-size: var(--text-4xl);
+    font-size: var(--text-page);
     line-height: 32px;
   }
 
   .pv-talk-start__note {
     margin-bottom: var(--space-8);
     color: var(--color-text-2);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
   }
 
   .pv-talk-start__heading {
     margin: var(--space-8) 0 0;
     color: var(--color-text-strong);
-    font-size: var(--text-lg);
+    font-size: var(--text-heading);
     line-height: 24px;
   }
 

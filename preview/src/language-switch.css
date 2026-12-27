@@ -4,7 +4,7 @@
   height: 1em;
   overflow: visible;
   fill: currentColor;
-  font-size: var(--text-md);
+  font-size: var(--text-body);
 }
 
 :is(.pv-languages--short, .pv-languages--touch) .pv-language-name {
@@ -48,7 +48,7 @@
 /* While the menu is open the names lie folded behind the globe, and the row is as wide as the globe alone. Nothing is laid
    out for it: the ground of the row is a box of its own, and the names go to the globe by a transform. */
 .pv-languages__track.ui-segmented {
-  --fold: var(--duration-screen) var(--ease-in-out);
+  --fold: var(--duration-screen) var(--ease-move);
   --globe-width: var(--item-width);
   --step: calc(var(--item-width) + var(--control-gap));
 
@@ -153,7 +153,7 @@
   --item-width: 32px;
 
   flex: none;
-  font-size: var(--text-md);
+  font-size: var(--text-body);
 }
 
 .pv-languages--short .ui-segmented__item {

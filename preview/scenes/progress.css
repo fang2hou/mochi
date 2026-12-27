@@ -38,7 +38,7 @@
 }
 
 .pv-upload .ui-progress__fill {
-  transition: translate 700ms var(--ease-out);
+  transition: translate 700ms var(--ease-arrive);
 }
 
 @container pv-scene (width < 220px) {

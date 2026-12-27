@@ -251,7 +251,7 @@ function useRowGlide(
     if (before === undefined || before.place !== place || still()) return;
     const timing = {
       duration: glideMs,
-      easing: getComputedStyle(own).getPropertyValue("--ease-out") || "ease",
+      easing: getComputedStyle(own).getPropertyValue("--ease-arrive") || "ease",
     };
     for (const element of elements) {
       const id = element.dataset["row"] ?? "";

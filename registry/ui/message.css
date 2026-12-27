@@ -15,13 +15,13 @@
     gap: var(--space-4);
     min-width: 0;
     color: var(--color-text);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 24px;
   }
 
   .ui-message[data-from="user"] {
     align-items: flex-end;
-    animation: ui-message-in var(--duration-screen) var(--ease-out);
+    animation: ui-message-in var(--duration-screen) var(--ease-arrive);
   }
 
   .ui-message[data-from="user"] > .ui-attachment-list {
@@ -64,8 +64,8 @@
     height: 8px;
     margin-inline: 6px -14px;
     border-radius: var(--radius-full);
-    background: var(--color-accent);
-    animation: ui-message-pulse 1200ms var(--ease-in-out) infinite alternate;
+    background: var(--color-accent-ink);
+    animation: ui-message-pulse 1200ms var(--ease-move) infinite alternate;
   }
 
   .ui-message > .ui-source-list {

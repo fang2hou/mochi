@@ -12,7 +12,7 @@
 }
 
 .pv-scene--prose[data-beat="1"] mark {
-  animation: pv-pen 800ms var(--ease-in-out);
+  animation: pv-pen 800ms var(--ease-move);
 }
 
 @keyframes pv-pen {

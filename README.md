@@ -40,7 +40,19 @@ mochi requires React 19, TypeScript, and a bundler that supports CSS imports (li
 bunx create-vite@latest . --template react-ts --no-interactive
 ```
 
-2. Configure component paths
+2. Add mochi
+Use A if the project uses Tailwind CSS v4, otherwise B.
+
+A. With Tailwind CSS v4
+Run this in the project root. The script adds the component, connects it to the stylesheet that imports Tailwind, and adds a marked block of design rules to AGENTS.md. It creates components.json only if there is none, and leaves no file of its own behind.
+```sh
+bunx mochi@https://mochi.fang2hou.com/setup.tgz button
+```
+- The page keeps its own font, text size, and scrolling. For a new app, ask me whether mochi should style the whole page; if so, add --page.
+- If I do not want AGENTS.md or CLAUDE.md changed, add --no-agents.
+- Show me the notes the script prints at the end, and ask before acting on them. Do not import tokens.css or base.css yourself.
+
+B. Without Tailwind CSS v4
 If there is no components.json in the project root, create one with this content. Components go into the folder set under aliases (change src/ui if this project puts source files elsewhere):
 ```json
 {
@@ -63,27 +75,26 @@ If there is no components.json in the project root, create one with this content
   }
 }
 ```
-If components.json already exists, leave it alone, pass --path src/mochi in step 3, and update the import paths below to match.
-
-3. Install a first component and base styles
+If components.json already exists, leave it alone, pass --path src/mochi to the command below, and update the import paths to match.
 ```sh
 bunx --bun shadcn@latest add fang2hou/mochi/button --yes
 ```
-Import the tokens and base styles once in the app's entry file (src/main.tsx, or app/layout.tsx in Next.js), after Tailwind if the project uses it and before the app's own stylesheets:
+Import the tokens and base styles once in the app's entry file (src/main.tsx, or app/layout.tsx in Next.js), after Tailwind v3 if the project uses it and before the app's own stylesheets:
 ```ts
 import "./ui/tokens.css";
 import "./ui/base.css";
 ```
-Set the lang attribute on <html> to match the app's UI language.
 
-4. Install the skill
+In both cases, set the lang attribute on <html> to match the app's UI language.
+
+3. Install the skill
 If the mochi skill is already installed, this command replaces it, so ask me first. Run the command for your agent:
 - Claude Code: bunx skills add fang2hou/mochi --agent claude-code --yes
 - Codex: bunx skills add fang2hou/mochi --agent codex --yes
 - Other agents: bunx skills add fang2hou/mochi --agent <name> --yes
   Look up <name> in https://github.com/vercel-labs/skills/blob/main/docs/agents.md.
 
-5. Connect the shadcn MCP server
+4. Connect the shadcn MCP server
 The shadcn MCP server reads mochi directly from GitHub, so components.json does not need a custom registry entry. If a shadcn server is already configured, keep it as is.
 - Claude Code: claude mcp add --scope project shadcn -- bunx --bun shadcn@latest mcp
 - Codex: codex mcp add shadcn -- bunx --bun shadcn@latest mcp
@@ -101,9 +112,9 @@ The shadcn MCP server reads mochi directly from GitHub, so components.json does 
 ```
   If you use a different config format (like OpenCode), follow its docs to add the same server.
 
-6. Check that everything works
+5. Check that everything works
 - Run bunx --bun shadcn@latest list fang2hou/mochi and confirm it lists mochi's components.
-- Confirm SKILL.md exists in the folder printed in step 4.
+- Confirm SKILL.md exists in the folder printed in step 3.
 - Run type checking and a production build, and make sure both pass.
 - If I need to restart or approve the MCP server before it works, tell me. If it is already active, test it by looking up dialog in fang2hou/mochi.
 
@@ -208,12 +219,28 @@ Each component imports its own stylesheet automatically.
 - **Japanese, Chinese, and Korean fonts** are separate registry items that include `fonts` automatically, so projects only add what they need: `fonts-ja` (M PLUS 1p, 3 MB in 360 unicode-range subsets), `fonts-zh` (IBM Plex Sans SC, 17 MB in 648), `fonts-zh-hant` (IBM Plex Sans TC, 13 MB in 618), and `fonts-ko` (LINE Seed KR, 2 MB in 188). Browsers only download the subsets used on screen. Import the stylesheet alongside `fonts.css` and run the printed commands. Without these items, text falls back to the OS system font.
 - **Language attributes.** Set `lang` on `<html>` and on any inline span in another language (`<span lang="zh">李晓明</span>`) so font selection, line breaking, and spacing adapt automatically.
 - **Built-in localization.** Component UI strings ship in Japanese, Simplified and Traditional Chinese, Korean, French, and English. Components read `<html lang>` by default, or `UiTextProvider` from `ui-text` (recommended for SSR), and every string can be overridden via props.
-- **Next.js.** Files that use React hooks, context, or Base UI include `"use client";`. `Icon` is a server-safe component, so Server Components can pass Lucide icons to it directly.
+- **Next.js.** Files that need the browser start with `"use client";`. All others, such as `Card`, `Badge`, `Notice`, `Table`, and `Icon`, also render in Server Components.
 - **Icons.** Components use outline icons from `lucide-react` by default. `Icon` also supports `lucide-extended-react` (`bun add lucide-extended-react`): filled icons for active toggle states (`pressedIcon` on `Toggle`) and duotone icons at `20px` and above for quiet display areas like `EmptyState`. AI-specific icons (`AgentIcon`, `SubAgentIcon`, `ThinkingIcon`, `VoiceIcon`) ship in the `agent-icons` item.
 
 ### Using with Tailwind v4
 
-All stylesheets declare Tailwind v4's cascade layer order (`@layer theme, base, components, utilities;`), so utility classes override component styles cleanly (`<Button className="w-48" />`). Import `tokens.css` and `base.css` **after** Tailwind's stylesheet so shared variable names (`--color-accent`, `--color-border`, `--text-sm`, `--ease-out`) resolve to mochi's scale (`text-sm` = `13px`).
+If your project uses Tailwind v4, one command replaces the manual steps above, whether the project is new or already uses stock shadcn/ui:
+
+```sh
+bunx mochi@https://mochi.fang2hou.com/setup.tgz button card
+pnpm dlx https://mochi.fang2hou.com/setup.tgz button card
+npx --allow-remote=root https://mochi.fang2hou.com/setup.tgz button card
+```
+
+It adds the components you name, connects them to the stylesheet that imports Tailwind, and adds a short marked block of design rules to `AGENTS.md` (skip with `--no-agents`). It runs straight from mochi.fang2hou.com, leaves no file of its own behind, never overwrites your files, and is safe to run again.
+
+By default, your page keeps its own font, text size, and scrolling. Add `--page` to let mochi style the whole page, which suits a new app.
+
+Every token then has a utility that follows themes and light or dark mode, with editor completion: `bg-surface`, `text-text-2`, `border-border`, `rounded-card`, `shadow-floating`, `duration-press`. Tailwind's own names keep Tailwind's values: `text-sm` is `14px`, and mochi's sizes are named by role (`text-note`, `text-body`, `text-title`). All stylesheets declare Tailwind's cascade layer order, so utilities override component styles (`<Button className="w-48" />`).
+
+See [the Tailwind page](skill/references/tailwind.md) for the full mapping, the `dark:` variant, and `cn()`.
+
+**Upgrading from an earlier version:** the tokens for text sizes, easing curves, and the main accent color have new names, such as `--text-note` and `--color-accent-ink`. Before you add or update components, with or without Tailwind, run `bunx mochi@https://mochi.fang2hou.com/setup.tgz rename` ([all names](skill/references/tailwind.md#names)).
 
 ### Using alongside stock shadcn/ui
 

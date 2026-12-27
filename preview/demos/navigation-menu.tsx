@@ -134,7 +134,7 @@ function SiteHead() {
         width: "100%",
       }}
     >
-      <strong style={{ fontSize: "var(--text-lg)" }}>{t.brand}</strong>
+      <strong style={{ fontSize: "var(--text-heading)" }}>{t.brand}</strong>
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
@@ -247,7 +247,7 @@ function NarrowPlace() {
         width: 200,
       }}
     >
-      <strong style={{ fontSize: "var(--text-lg)" }}>{t.brand}</strong>
+      <strong style={{ fontSize: "var(--text-heading)" }}>{t.brand}</strong>
       <NavigationMenu style={{ display: "grid", justifyItems: "end" }}>
         <NavigationMenuList>
           <NavigationMenuItem>

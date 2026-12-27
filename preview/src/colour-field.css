@@ -4,7 +4,7 @@
 
 .pv-colour .ui-field-box__control {
   font-family: var(--pv-mono);
-  font-size: var(--text-sm);
+  font-size: var(--text-note);
 }
 
 /* The colour lies under the line, up to the outer edge of the same box: one shape with one corner. A child cut to the
@@ -43,7 +43,7 @@
 }
 
 .pv-colour__pick:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-ink);
   outline-offset: 2px;
 }
 

@@ -153,7 +153,7 @@ function MeetingGuests() {
         <span
           style={{
             color: "var(--color-text-3)",
-            fontSize: "var(--text-xs)",
+            fontSize: "var(--text-label)",
             lineHeight: "18px",
           }}
         >

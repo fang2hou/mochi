@@ -12,10 +12,10 @@ export function importsOf(source: string): readonly string[] {
 export const clientDirective = '"use client";';
 
 const clientImport =
-  /(?:^|\n)import\s+(?!type\s)([^;]*?)\s+from\s*["'](?:react|react-dom|motion\/react|@base-ui\/react\/[^"']+)["']/g;
+  /(?:^|\n)import\s+(?!type\s)([^;]*?)\s+from\s*["'](?:react|react-dom|motion\/react|@base-ui\/react\/(?!use-render["'])[^"']+)["']/g;
 
 // Hooks, context and Base UI parts run in the browser only; a type or a namespace of types does not count, nor does
-// `useId`, which React has on the server as well.
+// `useId`, which React has on the server as well, nor `useRender`, which leaves its hooks out there.
 export function needsClientDirective(source: string): boolean {
   return [...source.matchAll(clientImport)].some((match) => {
     const clause = match[1] ?? "";
@@ -33,6 +33,36 @@ export function needsClientDirective(source: string): boolean {
         )
     );
   });
+}
+
+const siblingImport =
+  /(?:^|\n)import\s+(?!type\s)\{([^}]*)\}\s*from\s*["'](\.\/[^"']+)["']/g;
+
+// A server can draw a component of a client file, but neither call a function of it nor read a value. Names what a file
+// without the directive takes from one with it, also by way of a helper.
+export function clientCalls(
+  file: string,
+  files: ReadonlyMap<string, string>,
+  seen = new Set<string>(),
+): readonly string[] {
+  const source = files.get(file) ?? "";
+  if (seen.has(file) || source.startsWith(clientDirective)) return [];
+  seen.add(file);
+  const names = new Set(files.keys());
+  return [...source.matchAll(siblingImport)].flatMap(
+    ([, clause = "", specifier = ""]) => {
+      const sibling = resolveSibling(specifier, names);
+      if (sibling === undefined) return [];
+      if (!files.get(sibling)?.startsWith(clientDirective))
+        return clientCalls(sibling, files, seen);
+      return clause
+        .split(",")
+        .map((each) => each.trim())
+        .filter((each) => each !== "" && !each.startsWith("type "))
+        .filter((each) => !/^[A-Z]+[a-z]/.test(each))
+        .map((each) => `${each} of ${sibling}`);
+    },
+  );
 }
 
 interface Rule {
@@ -174,7 +204,8 @@ function waitsForEmptiness({ body }: Rule): boolean {
 const isEndless = ({ body }: Rule) =>
   /(?:^|[\s;])animation(?:-iteration-count)?:[^;]*\binfinite\b/.test(body);
 
-// What can be marked is decided by the classes in `base.css` alone. A state in which something is dragged may say it too.
+// What can be marked is decided by the classes in `base.css` alone, which `tailwind.css` repeats. A state in which something is dragged may say it too.
+const decideMarking = new Set(["base.css", "tailwind.css"]);
 const decidesMarking = ({ selector, body }: Rule) =>
   !selector.startsWith("@") &&
   !selector.includes("[data-swiping]") &&
@@ -250,7 +281,7 @@ export function contractProblems(
           problems.push(
             `${name}: "${rule.selector}" waits until its place is empty; let the old and the new overlap`,
           );
-        if (name !== "base.css" && decidesMarking(rule))
+        if (!decideMarking.has(name) && decidesMarking(rule))
           problems.push(
             `${name}: "${rule.selector}" must leave what can be marked to ui-chrome, ui-word and ui-content`,
           );
@@ -293,6 +324,11 @@ export function contractProblems(
       problems.push(
         `${name}: the first line must be ${clientDirective} because it uses hooks, context or Base UI`,
       );
+    if (!isTest(name) && name.endsWith(".tsx"))
+      for (const each of clientCalls(name, files))
+        problems.push(
+          `${name}: a server cannot use ${each}; the first line must be ${clientDirective}`,
+        );
     const sheet = name.replace(/\.tsx?$/, ".css");
     if (
       !isTest(name) &&

@@ -157,7 +157,7 @@ function reviewCss(css: string, report: Report): void {
           at,
           "gold",
           text,
-          "var(--color-accent): gold is a ground or a line, never text",
+          "var(--color-accent-ink): gold is a ground or a line, never text",
         );
       if (/^border(?:-[a-z]+)*-radius$/.test(property)) {
         const full =
@@ -216,7 +216,7 @@ function reviewCss(css: string, report: Report): void {
           at,
           "focus",
           text,
-          "a :focus-visible rule: outline: 2px solid var(--color-accent)",
+          "a :focus-visible rule: outline: 2px solid var(--color-accent-ink)",
         );
       if (
         /^transition(?:-property)?$/.test(property) &&
@@ -315,7 +315,7 @@ function reviewCode(code: string, report: Report): void {
         list.index + outline.index,
         "focus",
         outline[0],
-        "focus-visible:outline-2 focus-visible:outline-[var(--color-accent)]",
+        "focus-visible:outline-2 focus-visible:outline-[var(--color-accent-ink)]",
       );
   }
   for (const tag of code.matchAll(

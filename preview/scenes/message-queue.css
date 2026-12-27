@@ -8,10 +8,10 @@
 
 .pv-errands > .ui-message-queue__item {
   transition:
-    height 420ms var(--ease-in-out),
-    padding 420ms var(--ease-in-out),
+    height 420ms var(--ease-move),
+    padding 420ms var(--ease-move),
     opacity 240ms var(--ease),
-    translate 420ms var(--ease-in-out);
+    translate 420ms var(--ease-move);
 }
 
 .pv-errands > .ui-message-queue__item:not(:first-child, [data-leaving] + *) {

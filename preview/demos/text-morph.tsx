@@ -105,7 +105,7 @@ export const texts = defineTexts<MorphTexts>({
 
 const figure = {
   color: "var(--color-text-strong)",
-  fontSize: "var(--text-xl)",
+  fontSize: "var(--text-lead)",
   fontWeight: 700,
 } as const;
 

@@ -62,7 +62,7 @@
 }
 
 .pv-scene--alert-dialog .ui-button--ghost {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-ink);
   outline-offset: 2px;
 }
 
@@ -74,7 +74,7 @@
 .pv-scene--alert-dialog .pv-scene__pointer {
   inset-block-end: 8px;
   inset-inline-start: 74px;
-  transition: translate 520ms var(--ease-in-out);
+  transition: translate 520ms var(--ease-move);
 }
 
 .pv-scene--alert-dialog[data-beat="1"] .pv-scene__pointer {

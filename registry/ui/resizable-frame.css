@@ -148,7 +148,7 @@
   }
 
   .ui-resizable-frame__ring {
-    stroke: var(--color-accent);
+    stroke: var(--color-accent-ink);
     stroke-width: 2px;
     opacity: 0;
   }
@@ -166,14 +166,14 @@
 
     & .ui-resizable-frame__grip {
       transition:
-        scale var(--duration-press) var(--ease-out),
-        background-color var(--duration-press) var(--ease-out);
+        scale var(--duration-press) var(--ease-arrive),
+        background-color var(--duration-press) var(--ease-arrive);
     }
   }
 
   .ui-resizable-frame__handle:focus-visible {
     & > span.ui-resizable-frame__grip {
-      outline: 2px solid var(--color-accent);
+      outline: 2px solid var(--color-accent-ink);
       outline-offset: 2px;
     }
 
@@ -193,7 +193,7 @@
     background: var(--color-tooltip);
     box-shadow: var(--shadow-popover);
     color: var(--color-on-tooltip);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-weight: 700;
     white-space: nowrap;

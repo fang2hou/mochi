@@ -29,7 +29,7 @@
 }
 
 .pv-map__pin {
-  fill: var(--color-accent);
+  fill: var(--color-accent-ink);
   stroke: none;
 }
 
@@ -60,9 +60,9 @@
   corner-shape: squircle;
   box-shadow: 0 0 0 24px var(--color-surface);
   transition:
-    inset 480ms var(--ease-in-out),
-    border-radius 480ms var(--ease-in-out),
-    box-shadow 480ms var(--ease-in-out);
+    inset 480ms var(--ease-move),
+    border-radius 480ms var(--ease-move),
+    box-shadow 480ms var(--ease-move);
 }
 
 .pv-scene--lazy-module[data-beat="2"] .pv-map__plates > div::after {

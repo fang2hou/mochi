@@ -9,7 +9,7 @@
 
     container: ui-trip-timeline / inline-size;
     min-width: 0;
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -24,8 +24,8 @@
     grid-template-rows: minmax(0, 1fr);
     min-width: 0;
     transition:
-      grid-template-rows var(--duration-gentle) var(--ease-in-out),
-      margin-top var(--duration-gentle) var(--ease-in-out),
+      grid-template-rows var(--duration-gentle) var(--ease-move),
+      margin-top var(--duration-gentle) var(--ease-move),
       opacity var(--duration-screen) var(--ease);
   }
 
@@ -52,7 +52,7 @@
   .ui-trip-timeline__label {
     margin-bottom: var(--space-4);
     color: var(--color-text-strong);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     font-weight: 700;
   }
@@ -70,19 +70,19 @@
   .ui-trip-timeline__stop,
   .ui-trip-timeline__gap {
     min-height: calc(var(--trip-minutes) * var(--trip-minute));
-    transition: min-height var(--duration-gentle) var(--ease-in-out);
+    transition: min-height var(--duration-gentle) var(--ease-move);
   }
 
   .ui-trip-timeline__row {
     display: grid;
     grid-template-rows: minmax(0, 1fr);
     transition:
-      grid-template-rows var(--duration-gentle) var(--ease-in-out),
+      grid-template-rows var(--duration-gentle) var(--ease-move),
       opacity var(--duration-screen) var(--ease);
   }
 
   .ui-trip-timeline__row[data-added] {
-    animation: ui-trip-row-in var(--duration-gentle) var(--ease-in-out);
+    animation: ui-trip-row-in var(--duration-gentle) var(--ease-move);
   }
 
   .ui-trip-timeline__row[data-leaving] {
@@ -233,7 +233,7 @@
   }
 
   button.ui-trip-timeline__line:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: -2px;
   }
 
@@ -244,14 +244,14 @@
 
   .ui-trip-timeline__title {
     color: var(--color-text-strong);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     font-weight: 700;
   }
 
   .ui-trip-timeline__price {
     flex: none;
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
   }
 
@@ -265,7 +265,7 @@
     display: grid;
     flex: none;
     color: var(--color-text-3);
-    transition: rotate var(--duration-screen) var(--ease-in-out);
+    transition: rotate var(--duration-screen) var(--ease-move);
   }
 
   [data-panel-open] > .ui-trip-timeline__chevron {

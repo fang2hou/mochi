@@ -37,7 +37,7 @@
   background: var(--color-ink);
   fill: var(--color-on-hit);
   mask: linear-gradient(90deg, transparent 38%, #000 62%) 50% 0 / 300% 100%;
-  transition: mask-position 820ms var(--ease-in-out);
+  transition: mask-position 820ms var(--ease-move);
 }
 
 .pv-town--night > circle {

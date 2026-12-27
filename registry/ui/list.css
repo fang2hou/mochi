@@ -32,9 +32,9 @@
     flex: none;
     interpolate-size: allow-keywords;
     transition:
-      height var(--duration-screen) var(--ease-in-out),
-      padding-block var(--duration-screen) var(--ease-in-out),
-      margin-block var(--duration-screen) var(--ease-in-out),
+      height var(--duration-screen) var(--ease-move),
+      padding-block var(--duration-screen) var(--ease-move),
+      margin-block var(--duration-screen) var(--ease-move),
       opacity var(--duration-screen) var(--ease);
   }
 
@@ -59,11 +59,11 @@
   .ui-list > .ui-list__item[data-leaving] {
     transition:
       height calc(var(--duration-screen) - var(--duration-pop-out))
-        var(--ease-in-out) var(--duration-pop-out),
+        var(--ease-move) var(--duration-pop-out),
       padding-block calc(var(--duration-screen) - var(--duration-pop-out))
-        var(--ease-in-out) var(--duration-pop-out),
+        var(--ease-move) var(--duration-pop-out),
       margin-block calc(var(--duration-screen) - var(--duration-pop-out))
-        var(--ease-in-out) var(--duration-pop-out),
+        var(--ease-move) var(--duration-pop-out),
       opacity var(--duration-pop-out) var(--ease);
     height: 0;
     padding-block: 0;
@@ -95,7 +95,7 @@
     corner-shape: squircle;
     background: none;
     font: inherit;
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     text-align: start;
     text-decoration: none;
@@ -116,7 +116,7 @@
 
   .ui-list[data-size="compact"] > .ui-list__item > .ui-list__row {
     min-height: 40px;
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
   }
 
@@ -177,7 +177,7 @@
   }
 
   .ui-list__row:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: -2px;
   }
 
@@ -348,7 +348,7 @@
         var(--highlight-cover),
       var(--color-text-muted)
     );
-    font-size: var(--text-2xs);
+    font-size: var(--text-tiny);
     font-weight: 400;
   }
 
@@ -381,7 +381,7 @@
 
   .ui-list__description {
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
   }
 
@@ -390,7 +390,7 @@
     height: 36px;
     padding-inline: calc(var(--space-6) + var(--space-2));
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-weight: 700;
     white-space: nowrap;
@@ -416,7 +416,7 @@
     position: relative;
     padding: var(--space-2) var(--space-6);
     color: var(--color-text-3);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-weight: 700;
   }
@@ -512,7 +512,7 @@
     /* It begins faintly, or it would strike out the heading that fades. */
     & .ui-list-label::after {
       opacity: 1;
-      transition: opacity var(--duration-screen) var(--ease-in);
+      transition: opacity var(--duration-screen) var(--ease-leave);
     }
 
     & .ui-list__text[data-counted]::before {

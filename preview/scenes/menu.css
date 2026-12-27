@@ -37,5 +37,5 @@
 .pv-scene--menu .pv-scene__pointer {
   inset-block-start: 22px;
   inset-inline-end: 40px;
-  transition: translate 300ms var(--ease-in-out);
+  transition: translate 300ms var(--ease-move);
 }

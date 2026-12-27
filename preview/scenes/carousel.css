@@ -37,12 +37,12 @@
   corner-shape: squircle;
   background: var(--color-surface);
   color: var(--color-text-2);
-  font-size: var(--text-sm);
+  font-size: var(--text-note);
 }
 
 .pv-rooms__card > strong {
   color: var(--color-text-strong);
-  font-size: var(--text-2xl);
+  font-size: var(--text-subtitle);
 }
 
 .pv-scene--carousel > .ui-carousel__dots {

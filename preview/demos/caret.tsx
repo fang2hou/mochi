@@ -57,7 +57,7 @@ function Basic() {
         borderRadius: "var(--surface-radius-control)",
         cornerShape: "squircle",
         boxShadow: focused
-          ? "inset 0 0 0 1.5px var(--color-accent)"
+          ? "inset 0 0 0 1.5px var(--color-accent-ink)"
           : "inset 0 0 0 1px var(--color-border-strong)",
       }}
     >

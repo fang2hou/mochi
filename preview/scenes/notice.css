@@ -41,7 +41,7 @@
 }
 
 .pv-scene--notice[data-beat="1"] .ui-notice__icon {
-  animation: pv-warns 640ms var(--ease-in-out);
+  animation: pv-warns 640ms var(--ease-move);
 }
 
 @container pv-scene (width < 220px) {

@@ -23,7 +23,7 @@
 
   .ui-slider__label {
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-weight: 700;
   }
@@ -31,7 +31,7 @@
   .ui-slider__value {
     margin-inline-start: auto;
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     font-weight: 700;
   }
@@ -67,7 +67,7 @@
 
   .ui-slider__fill {
     border-radius: inherit;
-    background: var(--color-accent);
+    background: var(--color-accent-ink);
   }
 
   .ui-slider__thumb {
@@ -77,7 +77,7 @@
     corner-shape: squircle;
     background: var(--color-knob);
     box-shadow:
-      inset 0 0 0 1.5px var(--color-accent),
+      inset 0 0 0 1.5px var(--color-accent-ink),
       var(--shadow-floating);
     outline: none;
     transition: scale 200ms var(--spring-snappy);
@@ -99,7 +99,7 @@
   }
 
   .ui-slider__thumb:has(:focus-visible) {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 2px;
   }
 
@@ -107,7 +107,7 @@
   .ui-slider:not([data-dragging]) :is(.ui-slider__thumb, .ui-slider__fill) {
     transition:
       scale 200ms var(--spring-snappy),
-      inset-inline-start 160ms var(--ease-out),
-      width 160ms var(--ease-out);
+      inset-inline-start 160ms var(--ease-arrive),
+      width 160ms var(--ease-arrive);
   }
 }

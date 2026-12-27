@@ -70,7 +70,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .pv-flavour.pv-flavour:is(:active, [data-held]) .pv-flavour__mochi {
     transform: scale(1.07, 0.82);
-    transition: transform var(--duration-press) var(--ease-out);
+    transition: transform var(--duration-press) var(--ease-arrive);
   }
 }
 

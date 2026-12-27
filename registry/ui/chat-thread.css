@@ -35,7 +35,7 @@
   }
 
   .ui-chat-thread__view:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: -2px;
   }
 

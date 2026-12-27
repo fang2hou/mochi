@@ -139,7 +139,7 @@
     place-items: center;
     height: 28px;
     margin-inline-end: var(--space-5);
-    color: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 
   .ui-dialog__icon:empty {
@@ -161,13 +161,13 @@
   .ui-dialog__title {
     margin: 0;
     color: var(--color-text);
-    font-size: var(--text-3xl);
+    font-size: var(--text-title);
     line-height: 28px;
     font-weight: 700;
   }
 
   .ui-dialog__title--large {
-    font-size: var(--text-4xl);
+    font-size: var(--text-page);
     line-height: 32px;
   }
 
@@ -200,7 +200,7 @@
     transition: none;
     margin: 0;
     color: var(--color-text-2);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
   }
 

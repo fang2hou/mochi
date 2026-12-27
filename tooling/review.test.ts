@@ -64,12 +64,12 @@ test("finds a stop button without a ground", () => {
 
 test("leaves alone what only looks like it", () => {
   const sheet = `/* color: #333 */
-    :root { --color-accent: #123456; }
+    :root { --color-accent-ink: #123456; }
     .dark { --background: #111; }
     .dot { border-radius: 50%; mask-image: linear-gradient(#000, #0000); }
     .panel { border-radius: var(--surface-radius-card); corner-shape: squircle; }
     .field { outline: none; }
-    .field:focus-visible { outline: 2px solid var(--color-accent); }`;
+    .field:focus-visible { outline: 2px solid var(--color-accent-ink); }`;
   expect(rules("a.css", sheet)).toEqual([]);
   const code = `// a · b
     type Size = "a" | "b";

@@ -251,7 +251,7 @@
     height: 100%;
     border-radius: inherit;
     background: var(--face-ink-2);
-    transition: translate 900ms var(--ease-in-out);
+    transition: translate 900ms var(--ease-move);
   }
 
   .ui-member-card__note {

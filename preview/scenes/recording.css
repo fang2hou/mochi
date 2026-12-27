@@ -14,7 +14,7 @@
 .pv-scene__tape
   :is(.ui-recording__part[data-part="played"], .ui-recording__needle),
 .pv-scene__tape .ui-recording__part[data-part="played"] > span {
-  transition: translate 340ms var(--ease-in-out);
+  transition: translate 340ms var(--ease-move);
 }
 
 @container pv-scene (width < 310px) {

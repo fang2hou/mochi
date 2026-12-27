@@ -34,7 +34,7 @@
   }
 
   .ui-carousel__frame:has(> .ui-carousel__view:focus-visible) {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 0;
   }
 
@@ -130,7 +130,7 @@
     border-radius: var(--radius-bar);
     background: color-mix(
       in oklab,
-      var(--color-accent) calc(var(--near) * 100%),
+      var(--color-accent-ink) calc(var(--near) * 100%),
       var(--color-border-hold)
     );
   }
@@ -146,13 +146,13 @@
   }
 
   .ui-carousel__dot:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 0;
   }
 
   .ui-carousel__count {
     color: var(--color-text-2);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     font-variant-numeric: tabular-nums;
   }

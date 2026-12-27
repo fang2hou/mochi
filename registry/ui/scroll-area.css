@@ -77,7 +77,7 @@
   }
 
   .ui-scroll-area[data-laid][data-scrolling] > .ui-scroll-area__fade {
-    transition: opacity var(--duration-press) var(--ease-out);
+    transition: opacity var(--duration-press) var(--ease-arrive);
   }
 
   .ui-scroll-area__fade--top {

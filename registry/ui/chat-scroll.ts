@@ -265,7 +265,7 @@ export function followChat({
     let block: Element | undefined = all[low];
     for (let depth = 0; block !== undefined && depth < maxDepth; depth++) {
       if (offsetOf(block) >= 0) break;
-      const inner = [...block.children].find(isBelow);
+      const inner: Element | undefined = [...block.children].find(isBelow);
       if (inner === undefined || inner.matches("svg")) break;
       block = inner;
     }

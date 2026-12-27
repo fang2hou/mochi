@@ -12,7 +12,7 @@
   display: grid;
   grid-template-columns: 1fr;
   transition:
-    grid-template-columns 320ms var(--ease-in-out),
+    grid-template-columns 320ms var(--ease-move),
     opacity 240ms var(--ease);
 }
 
@@ -24,9 +24,9 @@
 .pv-guests__one:nth-child(2) > .ui-chip {
   overflow: hidden;
   transition:
-    scale 120ms var(--ease-out),
-    padding 320ms var(--ease-in-out),
-    margin 320ms var(--ease-in-out);
+    scale 120ms var(--ease-arrive),
+    padding 320ms var(--ease-move),
+    margin 320ms var(--ease-move);
 }
 
 .pv-scene--chip[data-beat="1"] .pv-guests__one:nth-child(2) > .ui-chip {

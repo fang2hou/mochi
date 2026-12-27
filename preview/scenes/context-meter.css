@@ -10,7 +10,7 @@
 .pv-room-left > .ui-preview-card__trigger.ui-context-meter {
   height: auto;
   padding: 0;
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 /* The figure stands in the ring there, not beside it. */

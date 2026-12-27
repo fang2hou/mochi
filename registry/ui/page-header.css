@@ -108,7 +108,7 @@
     margin: 0;
     overflow: hidden;
     color: var(--color-text-strong);
-    font-size: var(--text-3xl);
+    font-size: var(--text-title);
     line-height: 28px;
     font-weight: 700;
     white-space: nowrap;
@@ -129,8 +129,8 @@
     background: var(--color-field);
     box-shadow:
       0 0 0 3px var(--color-field),
-      0 0 0 4.5px var(--color-accent);
-    font-size: var(--text-3xl);
+      0 0 0 4.5px var(--color-accent-ink);
+    font-size: var(--text-title);
     line-height: 28px;
     font-weight: 700;
   }

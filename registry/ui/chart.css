@@ -6,7 +6,7 @@
     width: 100%;
     margin: 0;
     color: var(--color-text-2);
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 18px;
     font-variant-numeric: tabular-nums;
   }
@@ -67,7 +67,7 @@
   }
 
   .ui-chart__plot:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 4px;
   }
 
@@ -88,7 +88,7 @@
     display: grid;
     place-items: center;
     color: var(--color-text-2);
-    font-size: var(--text-md);
+    font-size: var(--text-body);
     line-height: 22px;
     text-align: center;
   }
@@ -295,7 +295,7 @@
     opacity: 0;
     transition:
       opacity var(--fade-out),
-      translate var(--duration-screen) var(--ease-out);
+      translate var(--duration-screen) var(--ease-arrive);
     pointer-events: none;
   }
 
@@ -333,7 +333,7 @@
     color: var(--chart-color);
     transition:
       opacity var(--fade-out),
-      translate var(--duration-screen) var(--ease-out);
+      translate var(--duration-screen) var(--ease-arrive);
   }
 
   .ui-chart__level[data-missing] {
@@ -367,7 +367,7 @@
     box-shadow: var(--shadow-floating);
     color: var(--color-text-2);
     translate: 14px 0;
-    transition: translate var(--duration-screen) var(--ease-out);
+    transition: translate var(--duration-screen) var(--ease-arrive);
   }
 
   .ui-chart__tip[data-before] {
@@ -459,7 +459,7 @@
 
   .ui-pie__middle > strong {
     color: var(--color-text-strong);
-    font-size: var(--text-3xl);
+    font-size: var(--text-title);
     line-height: 28px;
   }
 
@@ -471,7 +471,7 @@
     margin: 0;
     padding: 0;
     color: var(--color-text);
-    font-size: var(--text-sm);
+    font-size: var(--text-note);
     line-height: 20px;
     list-style: none;
   }

@@ -10,6 +10,7 @@ import {
   type DemoMeta,
 } from "./registry-items";
 import { skillPages, strayPages } from "./skill";
+import { tailwindSheet } from "./tailwind";
 
 const root = join(import.meta.dir, "..");
 const mode = process.argv[2];
@@ -22,6 +23,11 @@ async function sources(folder: string, pattern: string) {
 }
 
 const files = await sources("registry/ui", "*");
+const tailwind = tailwindSheet(
+  files.get("tokens.css") ?? "",
+  files.get("base.css") ?? "",
+);
+files.set("tailwind.css", tailwind);
 const problems = [...contractProblems(files)];
 
 const demos = new Map<string, DemoMeta>();
@@ -67,9 +73,11 @@ async function formatted(path: string, text: string) {
 }
 
 const outputs = await Promise.all(
-  [["registry.json", registryJson(items)] as const, ...skill.pages].map(
-    async ([path, text]) => [path, await formatted(path, text)] as const,
-  ),
+  [
+    ["registry.json", registryJson(items)] as const,
+    ["registry/ui/tailwind.css", tailwind] as const,
+    ...skill.pages,
+  ].map(async ([path, text]) => [path, await formatted(path, text)] as const),
 );
 const strays = strayPages(root, skill.pages);
 

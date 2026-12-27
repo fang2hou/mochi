@@ -23,17 +23,17 @@
     inset-block-start: 0;
     inset-inline: 6px;
     width: auto;
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 16px;
   }
 
   .pv-scene--trip-timeline .ui-trip-timeline__title {
-    font-size: var(--text-xs);
+    font-size: var(--text-label);
     line-height: 16px;
   }
   .pv-scene--trip-timeline .ui-trip-timeline__left:lang(fr) {
     margin-inline-end: -8px;
-    font-size: var(--text-2xs);
+    font-size: var(--text-tiny);
   }
 
   .pv-scene--trip-timeline .ui-trip-timeline__left:lang(fr) > .ui-icon {

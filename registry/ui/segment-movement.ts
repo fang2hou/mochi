@@ -553,7 +553,7 @@ export class SegmentMovement {
     const page = this.#row.ownerDocument;
     const easing =
       getComputedStyle(page.documentElement)
-        .getPropertyValue("--ease-in-out")
+        .getPropertyValue("--ease-move")
         .trim() || "linear";
     return {
       ms: tokenMs("--duration-screen", page) * part,

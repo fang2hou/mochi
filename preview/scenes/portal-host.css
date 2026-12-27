@@ -84,10 +84,10 @@
   background: light-dark(var(--color-surface), var(--color-popover));
   box-shadow: var(--shadow-popover);
   transition:
-    translate 640ms var(--ease-in-out),
-    inset-block-start 640ms var(--ease-in-out),
-    height 640ms var(--ease-in-out),
-    box-shadow 640ms var(--ease-in-out);
+    translate 640ms var(--ease-move),
+    inset-block-start 640ms var(--ease-move),
+    height 640ms var(--ease-move),
+    box-shadow 640ms var(--ease-move);
 }
 
 .pv-small-window::after {

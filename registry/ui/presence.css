@@ -9,8 +9,8 @@
     opacity: 0;
     translate: var(--pop-shift-x) var(--pop-shift-y);
     transition:
-      opacity var(--duration-pop-out) var(--ease-in),
-      translate var(--duration-pop-out) var(--ease-in);
+      opacity var(--duration-pop-out) var(--ease-leave),
+      translate var(--duration-pop-out) var(--ease-leave);
   }
 
   .ui-pop[data-side="top"] {
@@ -35,7 +35,7 @@
     opacity: 1;
     translate: 0 0;
     transition-duration: var(--duration-pop-in);
-    transition-timing-function: var(--ease-out);
+    transition-timing-function: var(--ease-arrive);
   }
 
   @starting-style {

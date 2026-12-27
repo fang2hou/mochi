@@ -7,7 +7,7 @@
 .pv-tokens__family h4 {
   margin: 0;
   color: var(--color-text-2);
-  font-size: var(--text-sm);
+  font-size: var(--text-note);
   line-height: 20px;
 }
 
@@ -33,7 +33,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--surface-radius-control);
   corner-shape: squircle;
-  font-size: var(--text-3xl);
+  font-size: var(--text-title);
   font-weight: 700;
 }
 
@@ -46,7 +46,7 @@
 
 .pv-swatch strong {
   color: var(--color-text-strong);
-  font-size: var(--text-sm);
+  font-size: var(--text-note);
   line-height: 20px;
 }
 
@@ -57,12 +57,12 @@
   gap: var(--space-4);
   min-height: 24px;
   color: var(--color-text-3);
-  font-size: var(--text-xs);
+  font-size: var(--text-label);
 }
 
 .pv-swatch__contrast {
   color: var(--color-text-3);
-  font-size: var(--text-xs);
+  font-size: var(--text-label);
   line-height: 18px;
 }
 
@@ -80,7 +80,7 @@
 .pv-token__value,
 .pv-type__font {
   color: var(--color-text-muted);
-  font-size: var(--text-xs);
+  font-size: var(--text-label);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
@@ -113,7 +113,7 @@
 .pv-type__texts p {
   margin: 0;
   color: var(--color-text);
-  font-size: var(--text-md);
+  font-size: var(--text-body);
   line-height: 24px;
 }
 
@@ -168,7 +168,7 @@
   align-items: flex-start;
   gap: var(--space-2);
   color: var(--color-text-2);
-  font-size: var(--text-xs);
+  font-size: var(--text-label);
   line-height: 18px;
 }
 
@@ -223,7 +223,7 @@
   width: 40px;
   height: 40px;
   fill: none;
-  stroke: var(--color-accent);
+  stroke: var(--color-accent-ink);
   stroke-width: 6;
   stroke-linecap: round;
 }
@@ -253,7 +253,7 @@
     min(var(--radius-button-group), 18px) - 4px * var(--squircle-offset)
   );
   corner-shape: squircle;
-  background: var(--color-accent);
+  background: var(--color-accent-ink);
   transition-property: left;
 }
 

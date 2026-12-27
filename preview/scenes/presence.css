@@ -36,7 +36,7 @@
   translate: 0 -14px;
   transition:
     opacity 480ms var(--ease),
-    translate 560ms var(--ease-out);
+    translate 560ms var(--ease-arrive);
 }
 
 .pv-scene--presence[data-beat="1"] .pv-desk-things > :nth-child(2) > svg {

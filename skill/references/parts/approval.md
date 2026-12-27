@@ -8,7 +8,7 @@ Not for: confirming a user-triggered action (`alert-dialog`).
 bunx --bun shadcn@latest add fang2hou/mochi/approval
 ```
 
-Files: `approval.tsx`, `approval.css`. Comes with: `announcement`, `button`, `composer-keys`, `content-transition`, `feedback`, `icon`, `metadata`, `part`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `approval.tsx`, `approval.css`. Comes with: `announcement`, `button`, `composer-keys`, `content-transition`, `feedback`, `icon`, `metadata`, `part`, `textarea`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
