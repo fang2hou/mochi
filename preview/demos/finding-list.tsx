@@ -110,7 +110,7 @@ function FromDocument() {
           </p>
         </DocumentPage>
       </DocumentView>
-      <Attachment size="compact" name={t.lease} />
+      <Attachment size="compact" name={t.lease} style={{ width: "100%" }} />
       <FindingList
         label={t.found}
         current={place}

@@ -445,7 +445,6 @@ export function ProposalPaper({
                 <IconButton
                   label={t.adjust(t.sections[section])}
                   size="compact"
-                  tone="plain"
                   tooltipAlign="end"
                   aria-expanded={open === heading}
                   onClick={() =>
