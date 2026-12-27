@@ -2,8 +2,16 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "review-strip": "Barre de relecture",
+    "agent-field": "Champ agent",
+    "document-view": "Vue document",
     "payment-card": "Carte de paiement",
     "payment-method": "Moyen de paiement",
+    "member-card": "Carte de fidélité",
+    "member-link": "Associer une carte de fidélité",
+    "gift-card": "Carte cadeau",
+    "redeem-code": "Utiliser un code",
+    "order-savings": "Points et carte cadeau",
     "transit-card": "Carte de transport",
     button: "Bouton",
     icon: "Icône",

@@ -768,6 +768,18 @@ const id = toast.add({
     use: "Files changed by an agent, grouped by folder with lines added and removed.",
     not: "a folder’s file list (`list`) or message attachments (`attachment`).",
   },
+  "agent-field": {
+    use: "One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it.",
+    not: "a field the user fills in alone (`input` in a `field`), or open questions before the work (`questionnaire`).",
+  },
+  "review-strip": {
+    use: "Progress and previous/next steps through the few values that need a look in a long form. `useReview` holds what is checked for the `agent-field`s below.",
+    not: "progress of a running task (`progress`), or steps of the agent (`agent-steps`).",
+  },
+  "document-view": {
+    use: "A receipt, form, or scan with places that light up and move closer, such as the source of an `agent-field`.",
+    not: "a file viewer for PDFs, or sources of an answer (`citation`).",
+  },
   checkpoint: {
     use: "Restore point between two turns in a conversation.",
     not: "date dividers (`date-label`).",
@@ -939,5 +951,62 @@ const id = toast.add({
   },
   "use-count-up": {
     use: "Counts a figure to its new value without rendering per frame.",
+  },
+  "member-card": {
+    use: "Member card of a points program or a single shop: points and their value, level and progress, or stamps to collect. A press draws its barcode or QR code out from under it; several go into the `CardWallet` of `till-card`. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "a bank card (`payment-card`), or a copy of a real program’s card, whose design is protected.",
+  },
+  "card-pattern": {
+    use: "Quiet drawings for the `background` of a `member-card`, in the tones of its color: coffee beans, leaves, waves, wrapped sweets, and cinema seats. They settle as the card comes out.",
+  },
+  "member-link": {
+    use: "Links a member card to an account by its number: groups and checks the digits while typing, and says in place whether it was found, is linked elsewhere, is unknown, or can’t be checked right now. Your app looks the number up and opens the camera.",
+    not: "a payment card number (`payment-card-fields`).",
+  },
+  "gift-card": {
+    use: "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `amount-choice` the sums.",
+    not: "a promo code (`redeem-code`).",
+  },
+  "redeem-code": {
+    use: "One field for a promo or gift code: reads it however it was pasted, shows what it gives or why it fails in the same place, and never clears what was typed.",
+    not: "a one-time code (`code-input`).",
+  },
+  "order-savings": {
+    use: "Points, gift cards, and codes taken off an order one after another, each with what it takes off and what is left to pay; `PointsAmount` uses a part of the points. Stands between the order summary and `payment-method`.",
+    not: "calculating prices on a server; `takeOff` in `order-sums` is for display.",
+  },
+  "order-code": {
+    use: "The row of a promo or gift code in `order-savings`: the field of `redeem-code` until a code holds, then the code with what it takes off and a button to take it back.",
+  },
+  "till-card": {
+    use: "The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several and draws one out; with an `action` they stand in a pocket, without one the last lies there whole.",
+  },
+  "scan-code": {
+    use: "Barcode (Code 128) or QR code for a scanner, dark on light in either color scheme.",
+    not: "a payment code that expires (`payment-code`).",
+  },
+  "bar-code": {
+    use: "Encodes text as Code 128 and returns the bars as one SVG path.",
+  },
+  "amount-choice": {
+    use: "Round amounts of money to choose from, used by `transit-card` and for gift cards.",
+  },
+  "counted-amount": {
+    use: "An amount or a count that counts to its new value.",
+  },
+  "digits-input": {
+    use: "A field for a grouped number that keeps the caret in place while typing.",
+  },
+  "member-number": {
+    use: "Checks the length and check digit of a member number and groups its digits.",
+  },
+  "redeem-text": {
+    use: "Reads a code however it was typed: spaces, hyphens, lowercase, full-width characters, and look-alikes.",
+  },
+  "order-sums": {
+    use: "Works out what each saving takes off an order and how many points it can use.",
+  },
+  "use-wake-lock": {
+    use: "Keeps the screen awake while something has to be scanned.",
   },
 };

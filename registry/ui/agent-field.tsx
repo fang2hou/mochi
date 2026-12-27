@@ -1,0 +1,456 @@
+"use client";
+
+import { Check, Undo2, X } from "lucide-react";
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+import { AgentIcon } from "./agent-icons";
+import { Badge } from "./badge";
+import { Button } from "./button";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "./collapsible";
+import { DrawnCheck } from "./feedback";
+import { Icon } from "./icon";
+import { Input } from "./input";
+import { DescriptionList, InlineMeta } from "./metadata";
+import { still } from "./glide";
+import { differencesOf, groupsOf, widthOf } from "./number-groups";
+import { classes } from "./part";
+import { tokenMs } from "./presence";
+import { pressClass } from "./press";
+import { TextMorph } from "./text-morph";
+import { useUiText } from "./ui-text";
+import "./agent-field.css";
+
+const lookMs = 60;
+const mostLooks = 16;
+
+export interface Reading {
+  readonly value: string;
+  // What this choice means or what is known of it, in a few words.
+  readonly note?: string;
+  // Where it is written.
+  readonly source?: string;
+  // Whether the note speaks for it or against it: a check or a cross stands before the note.
+  readonly fits?: boolean;
+}
+
+export interface AgentFieldProps extends Omit<
+  ComponentProps<"div">,
+  "children" | "ref"
+> {
+  readonly label: string;
+  // What the agent filled in. Empty where it found nothing.
+  readonly value: string;
+  // What the person put in its place.
+  readonly correction?: string;
+  // Why it needs a look, in one or two sentences. Without it the agent is certain and the field stays calm.
+  readonly asks?: string;
+  // The word on the badge of a field that asks, such as "Changed".
+  readonly flag?: string;
+  // Where the value comes from: the document and the place in it.
+  readonly source?: ReactNode;
+  // What stood there before the agent changed it.
+  readonly before?: string;
+  // The likely values where the agent could not decide, the likeliest first. One press takes one of them.
+  readonly readings?: readonly Reading[];
+  // Leaves out the field to write in, where only the readings make sense.
+  readonly onlyReadings?: boolean;
+  readonly checked?: boolean;
+  // `correction` is missing where the value stays as the agent filled it in. Without it the field cannot be opened.
+  readonly onCheck?: (correction: string | undefined) => void;
+  // Takes the check and the correction back.
+  readonly onReopen?: () => void;
+  readonly open?: boolean;
+  readonly defaultOpen?: boolean;
+  readonly onOpenChange?: (open: boolean) => void;
+  // As it opens, the focus goes to its first button: the field before it has just been checked.
+  readonly takesFocus?: boolean;
+  // The pointer or the focus is on the field, for `place` of a `DocumentView`.
+  readonly onPoint?: (pointed: boolean) => void;
+  readonly acceptLabel?: string;
+  readonly saveLabel?: string;
+  readonly reopenLabel?: string;
+}
+
+// Its groups stand apart by a margin, so a number is copied without spaces.
+function Written({ text }: { readonly text: string }) {
+  const groups = groupsOf(text);
+  if (groups.length === 1) return <TextMorph text={text} />;
+  return (
+    <span className="ui-agent-field__groups">
+      {groups.map((group, at) => (
+        <TextMorph key={at} className="ui-agent-field__group" text={group} />
+      ))}
+    </span>
+  );
+}
+
+interface ComparedProps {
+  readonly text: string;
+  readonly differences: ReadonlySet<number>;
+}
+
+function Compared({ text, differences }: ComparedProps) {
+  let place = -1;
+  return (
+    <span className="ui-agent-field__groups">
+      {groupsOf(text).map((group, at) => (
+        <span key={at} className="ui-agent-field__group">
+          {differences.size === 0
+            ? group
+            : [...group].map((letter, index) => {
+                if (letter !== " ") place += 1;
+                return letter !== " " && differences.has(place) ? (
+                  <mark key={index} className="ui-agent-field__difference">
+                    {letter}
+                  </mark>
+                ) : (
+                  letter
+                );
+              })}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+interface ReadingsProps {
+  readonly readings: readonly Reading[];
+  readonly onTake: (value: string) => void;
+}
+
+// Values that part in a digit stand below each other, place under place. Others stand side by side where all have room.
+function Readings({ readings, onTake }: ReadingsProps) {
+  const differences = differencesOf(readings.map(({ value }) => value));
+  const widest = (textOf: (reading: Reading) => string) =>
+    Math.max(...readings.map((reading) => widthOf(textOf(reading))));
+  return (
+    <div
+      className="ui-agent-field__readings"
+      data-compared={differences.size > 0 || undefined}
+      style={
+        {
+          "--readings": readings.length,
+          "--reading-value": widest(({ value }) => value),
+          "--reading-note": widest(
+            ({ note = "", source = "", fits }) =>
+              `${note}${source}${fits === undefined ? "" : "——"}`,
+          ),
+        } as CSSProperties
+      }
+    >
+      {readings.map(({ value, note, source, fits }) => {
+        const known = [note, source].filter((each) => each !== undefined);
+        return (
+          <Button
+            key={value}
+            tone="ghost"
+            className="ui-agent-field__reading"
+            onClick={() => onTake(value)}
+          >
+            <Compared text={value} differences={differences} />
+            {known.length > 0 && (
+              <span className="ui-agent-field__note" data-fits={fits}>
+                {fits !== undefined && (
+                  <Icon icon={fits ? Check : X} size={14} />
+                )}
+                <InlineMeta uniform items={known} />
+              </span>
+            )}
+          </Button>
+        );
+      })}
+    </div>
+  );
+}
+
+// One value that an agent filled in. It is one quiet line, and opens for whoever wants to know where it comes from, to
+// accept it or to put it right.
+export function AgentField({
+  label,
+  value,
+  correction,
+  asks,
+  flag,
+  source,
+  before,
+  readings = [],
+  onlyReadings = false,
+  checked = false,
+  onCheck,
+  onReopen,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  takesFocus = false,
+  onPoint,
+  acceptLabel,
+  saveLabel,
+  reopenLabel,
+  className,
+  ...rest
+}: AgentFieldProps) {
+  const text = useUiText(
+    {
+      ja: {
+        flag: "要確認",
+        checked: "確認済み",
+        corrected: "修正済み",
+        empty: "未入力",
+        source: "抽出元",
+        before: "変更前",
+        filled: "自動入力",
+        accept: "確定",
+        save: "保存",
+        other: "別の値を入力",
+        reopen: "戻す",
+      },
+      zh: {
+        flag: "待核对",
+        checked: "已核对",
+        corrected: "已修改",
+        empty: "空",
+        source: "来源",
+        before: "原值",
+        filled: "自动填入",
+        accept: "确认",
+        save: "保存",
+        other: "输入其他内容",
+        reopen: "撤销",
+      },
+      "zh-Hant": {
+        flag: "待確認",
+        checked: "已確認",
+        corrected: "已修正",
+        empty: "空白",
+        source: "來源",
+        before: "原資料",
+        filled: "填入值",
+        accept: "採用",
+        save: "儲存",
+        other: "輸入其他內容",
+        reopen: "復原",
+      },
+      ko: {
+        flag: "확인 필요",
+        checked: "확인됨",
+        corrected: "수정됨",
+        empty: "비어 있음",
+        source: "출처",
+        before: "기존 정보",
+        filled: "자동 입력값",
+        accept: "확인",
+        save: "저장",
+        other: "직접 입력",
+        reopen: "되돌리기",
+      },
+      fr: {
+        flag: "À vérifier",
+        checked: "Vérifié",
+        corrected: "Corrigé",
+        empty: "Vide",
+        source: "Source",
+        before: "Avant",
+        filled: "Saisi",
+        accept: "Valider",
+        save: "Enregistrer",
+        other: "Saisir une autre valeur",
+        reopen: "Annuler",
+      },
+      en: {
+        flag: "Check",
+        checked: "Checked",
+        corrected: "Corrected",
+        empty: "Empty",
+        source: "Source",
+        before: "Previous",
+        filled: "Filled in",
+        accept: "Accept",
+        save: "Save",
+        other: "Enter another value",
+        reopen: "Undo",
+      },
+    },
+    { flag, accept: acceptLabel, save: saveLabel, reopen: reopenLabel },
+  );
+  const shown = correction ?? value;
+  const hasReadings = readings.length > 0 && !checked;
+  const asksNow = asks !== undefined && !checked;
+  // With readings to choose from the field is for anything else and begins empty.
+  const begins = hasReadings ? "" : shown;
+  const [draft, setDraft] = useState(begins);
+  const [last, setLast] = useState(begins);
+  if (begins !== last) {
+    setLast(begins);
+    setDraft(begins);
+  }
+  const written = draft.trim();
+  const isChanged = written !== "" && written !== shown;
+  const isCorrected = correction !== undefined && correction !== value;
+  const [first] = useState(checked);
+  const [own, setOwn] = useState(defaultOpen);
+  const isOpen = onCheck !== undefined && (open ?? own);
+  const labelId = useId();
+  const field = useRef<HTMLDivElement>(null);
+  const actions = useRef<HTMLDivElement>(null);
+  const change = (next: boolean) => {
+    setOwn(next);
+    onOpenChange?.(next);
+  };
+  const check = (next: string) => {
+    setOwn(false);
+    onCheck?.(next === value ? undefined : next);
+  };
+
+  useEffect(() => {
+    if (!isOpen || !takesFocus) return undefined;
+    actions.current
+      ?.querySelector<HTMLElement>("button:not([disabled])")
+      ?.focus({ preventScroll: true });
+    // Its place is known once it and what is around it stand still: a conversation may be on its way to its end.
+    let timer = 0;
+    let looks = 0;
+    let last = Number.NaN;
+    const look = () => {
+      const top = field.current?.getBoundingClientRect().top ?? 0;
+      looks += 1;
+      if (Math.abs(top - last) < 1 || looks > mostLooks)
+        field.current?.scrollIntoView({
+          block: "nearest",
+          behavior: still() ? "instant" : "smooth",
+        });
+      else timer = window.setTimeout(look, lookMs);
+      last = top;
+    };
+    timer = window.setTimeout(look, tokenMs("--duration-screen", document));
+    return () => window.clearTimeout(timer);
+  }, [isOpen, takesFocus]);
+
+  const facts = [
+    ...(isCorrected ? [[text.filled, value] as const] : []),
+    ...(before === undefined ? [] : [[text.before, before] as const]),
+    ...(source === undefined ? [] : [[text.source, source] as const]),
+  ];
+  const line = (
+    <span className="ui-agent-field__text ui-ink-box">
+      <span className="ui-agent-field__pair">
+        <span id={labelId} className="ui-agent-field__name">
+          {label}
+        </span>
+        <span className="ui-agent-field__state">
+          {asksNow ? (
+            <Badge tone={isOpen ? "accent" : "neutral"} size="row">
+              {text.flag}
+            </Badge>
+          ) : checked ? (
+            <>
+              <span className="ui-spoken">
+                {isCorrected ? text.corrected : text.checked}
+              </span>
+              {first ? <Icon icon={Check} /> : <DrawnCheck size={16} />}
+            </>
+          ) : null}
+        </span>{" "}
+        <span className="ui-agent-field__value ui-typed">
+          {shown === "" ? (
+            <span className="ui-agent-field__empty">{text.empty}</span>
+          ) : (
+            <Written text={shown} />
+          )}
+        </span>
+      </span>
+    </span>
+  );
+  return (
+    <div
+      {...rest}
+      ref={field}
+      className={classes("ui-agent-field", className)}
+      data-state={checked ? "checked" : asksNow ? "open" : "sure"}
+      data-shown={isOpen || undefined}
+      data-asking={(isOpen && asksNow) || undefined}
+      // Not on entering: a field that scrolls in under a resting pointer is not pointed at.
+      onPointerMove={onPoint && (() => onPoint(true))}
+      onPointerLeave={onPoint && (() => onPoint(false))}
+    >
+      {onCheck === undefined ? (
+        <div className="ui-agent-field__line ui-holder">{line}</div>
+      ) : (
+        <Collapsible open={isOpen} onOpenChange={change}>
+          <CollapsibleTrigger
+            render={
+              <button
+                type="button"
+                className={`ui-agent-field__line ui-holder ${pressClass}`}
+              />
+            }
+          >
+            {line}
+          </CollapsibleTrigger>
+          <CollapsiblePanel className="ui-agent-field__panel">
+            <div
+              className="ui-agent-field__body"
+              role="group"
+              aria-labelledby={labelId}
+            >
+              {asksNow && (
+                <p className="ui-agent-field__asks">
+                  <Icon icon={AgentIcon} size={14} />
+                  <span>{asks}</span>
+                </p>
+              )}
+              {facts.length > 0 && <DescriptionList items={facts} />}
+              <div ref={actions} className="ui-agent-field__actions">
+                {hasReadings && <Readings readings={readings} onTake={check} />}
+                {!(onlyReadings && hasReadings) && (
+                  <div className="ui-agent-field__own">
+                    {!onlyReadings && (
+                      <Input
+                        aria-label={hasReadings ? text.other : label}
+                        placeholder={hasReadings ? text.other : undefined}
+                        value={draft}
+                        onValueChange={setDraft}
+                        onEnter={() => {
+                          if (written !== "") check(written);
+                        }}
+                      />
+                    )}
+                    {checked && !isChanged ? (
+                      onReopen !== undefined && (
+                        <Button
+                          tone="secondary"
+                          leading={<Icon icon={Undo2} />}
+                          onClick={onReopen}
+                        >
+                          {text.reopen}
+                        </Button>
+                      )
+                    ) : (
+                      <Button
+                        tone={written === "" ? "secondary" : "primary"}
+                        disabled={written === ""}
+                        onClick={() => check(written)}
+                      >
+                        {isChanged || hasReadings ? text.save : text.accept}
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </CollapsiblePanel>
+        </Collapsible>
+      )}
+    </div>
+  );
+}

@@ -8,6 +8,8 @@ export default {
     create: "새 대화",
     back: "컴포넌트로 돌아가기",
     groups: { today: "오늘", yesterday: "어제", earlier: "지난주" },
+    scenes: "시나리오",
+    restart: "처음부터 다시",
     questions: "메시지로 이동",
     greeting: "오늘 어떤 일을 도와드릴까요?",
     greetingNote:

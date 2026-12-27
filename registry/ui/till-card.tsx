@@ -1,0 +1,298 @@
+"use client";
+
+import { Copy } from "lucide-react";
+import {
+  Children,
+  type ComponentProps,
+  createContext,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+  use,
+  useId,
+  useMemo,
+  useState,
+} from "react";
+import { CardFace, type CardFaceProps, type CardLook } from "./card-face";
+import { FeedbackButton, useFeedback } from "./feedback";
+import { Icon } from "./icon";
+import { groupMemberNumber } from "./member-number";
+import { classes } from "./part";
+import { pressApartClass, pressClass } from "./press";
+import { ScanCode, type ScanCodeFormat } from "./scan-code";
+import { useUiText } from "./ui-text";
+import { useWakeLock } from "./use-wake-lock";
+import "./till-card.css";
+
+const tillTexts = {
+  ja: {
+    copy: "番号をコピー",
+    copied: "コピーしました",
+    wallet: "カードウォレット",
+  },
+  zh: { copy: "复制卡号", copied: "已复制", wallet: "卡包" },
+  "zh-Hant": { copy: "複製卡號", copied: "已複製", wallet: "卡夾" },
+  ko: { copy: "번호 복사", copied: "복사됨", wallet: "카드 지갑" },
+  fr: {
+    copy: "Copier le numéro",
+    copied: "Copié",
+    wallet: "Portefeuille de cartes",
+  },
+  en: { copy: "Copy number", copied: "Copied", wallet: "Card wallet" },
+};
+
+interface Wallet {
+  readonly value: string | undefined;
+  readonly onValueChange: (value: string | undefined) => void;
+}
+
+const Wallet = createContext<Wallet | undefined>(undefined);
+
+interface Place {
+  // How many of the cards in the stack stand behind this one.
+  readonly behind: number;
+  // The last one where there is no pocket: nothing covers it.
+  readonly isWhole: boolean;
+}
+
+const Place = createContext<Place | undefined>(undefined);
+
+export interface TillCode {
+  readonly number: string;
+  // What the code says where that is not the number itself.
+  readonly code?: string;
+  readonly format?: ScanCodeFormat;
+  // How the digits below it stand together.
+  readonly groups?: readonly number[];
+}
+
+export interface TillCardProps
+  extends
+    Omit<CardFaceProps, "back" | "turned" | "size" | "tilt">,
+    Omit<CardLook, "tilt">,
+    TillCode {
+  // Names it in a `CardWallet`.
+  readonly value?: string;
+  readonly open?: boolean;
+  readonly defaultOpen?: boolean;
+  readonly onOpenChange?: (open: boolean) => void;
+  // A line below the number, such as a PIN or when the code changes.
+  readonly codeNote?: ReactNode;
+  readonly copyLabel?: string;
+  readonly copiedLabel?: string;
+}
+
+function CodeNumber({
+  number,
+  groups,
+  copyLabel,
+  copiedLabel,
+}: Pick<TillCardProps, "number" | "groups" | "copyLabel" | "copiedLabel">) {
+  const words = useUiText(tillTexts, { copy: copyLabel, copied: copiedLabel });
+  const { state, run } = useFeedback();
+  const written = /^\d+$/.test(number)
+    ? groupMemberNumber(number, groups)
+    : number;
+  return (
+    <FeedbackButton
+      tone="ghost"
+      size="small"
+      className="ui-till-card__number ui-tabular"
+      aria-label={`${written} ${words.copy}`}
+      feedback={state}
+      doneLabel={words.copied}
+      trailing={<Icon icon={Copy} size={14} />}
+      onClick={() =>
+        void run(async () => navigator.clipboard.writeText(number))
+      }
+    >
+      {written}
+    </FeedbackButton>
+  );
+}
+
+// A card at the till. A press draws a slip with its code out from under it, so the name and what is on the card stay in
+// view beside the code. In a `CardWallet` it rises out of the pocket first.
+export function TillCard({
+  value,
+  open: givenOpen,
+  defaultOpen = false,
+  onOpenChange,
+  number,
+  code = number,
+  format = "bar",
+  groups,
+  codeNote,
+  copyLabel,
+  copiedLabel,
+  className,
+  style,
+  children,
+  ...rest
+}: TillCardProps) {
+  const wallet = use(Wallet);
+  const place = use(Place);
+  const [ownOpen, setOwnOpen] = useState(defaultOpen);
+  const slip = useId();
+  const isOpen =
+    wallet === undefined
+      ? (givenOpen ?? ownOpen)
+      : value !== undefined && wallet.value === value;
+  const change = (next: boolean) => {
+    setOwnOpen(next);
+    onOpenChange?.(next);
+    wallet?.onValueChange(next ? value : undefined);
+  };
+  useWakeLock(isOpen);
+  return (
+    <div
+      className={classes("ui-till-card", className)}
+      style={{
+        ...style,
+        ...(place !== undefined && { "--card-behind": place.behind }),
+      }}
+      data-open={isOpen || undefined}
+      data-seen={place === undefined || place.isWhole || isOpen || undefined}
+      data-format={format}
+      data-noted={codeNote !== undefined || undefined}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !isOpen) return;
+        event.stopPropagation();
+        change(false);
+      }}
+    >
+      <div className="ui-till-card__stage">
+        {/* Card and slip are one body and give way together. */}
+        <div className={`ui-till-card__body ${pressClass}`}>
+          <button
+            type="button"
+            className="ui-till-card__card ui-touch"
+            aria-expanded={isOpen}
+            aria-controls={slip}
+            onClick={() => change(!isOpen)}
+          >
+            <CardFace {...rest} tilt={false}>
+              {children}
+            </CardFace>
+          </button>
+          <div className={`ui-till-card__room ${pressApartClass}`}>
+            <div
+              id={slip}
+              className="ui-till-card__slip light ui-lined"
+              inert={!isOpen}
+            >
+              <div className="ui-till-card__code">
+                <ScanCode value={code} format={format} />
+              </div>
+              <CodeNumber
+                number={number}
+                {...(groups && { groups })}
+                {...(copyLabel !== undefined && { copyLabel })}
+                {...(copiedLabel !== undefined && { copiedLabel })}
+              />
+              {codeNote !== undefined && (
+                <p className="ui-till-card__note">{codeNote}</p>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export interface CardWalletProps extends Omit<
+  ComponentProps<"div">,
+  "children" | "defaultValue"
+> {
+  // The card that has been drawn out.
+  readonly value?: string | undefined;
+  readonly defaultValue?: string;
+  readonly onValueChange?: (value: string | undefined) => void;
+  // On the front of the pocket, such as a button that links one more card. Without it there is no pocket, and the last
+  // card lies there whole.
+  readonly action?: ReactNode;
+  readonly label?: string;
+  // `MemberCard`, `GiftCard` or `TillCard` elements, each directly and with a `value`. Of a card behind others only what
+  // has `data-head` is seen.
+  readonly children: ReactNode;
+}
+
+// Cards one behind the other, of which the heads are seen. The one that is pressed rises out with its code, and the
+// others go down with the pocket and stay within reach.
+export function CardWallet({
+  value: givenValue,
+  defaultValue,
+  onValueChange,
+  action,
+  label,
+  className,
+  style,
+  children,
+  ...rest
+}: CardWalletProps) {
+  const words = useUiText(tillTexts, { wallet: label });
+  const [ownValue, setOwnValue] = useState(defaultValue);
+  const value = onValueChange === undefined ? ownValue : givenValue;
+  const wallet = useMemo<Wallet>(
+    () => ({
+      value,
+      onValueChange: (next) => {
+        setOwnValue(next);
+        onValueChange?.(next);
+      },
+    }),
+    [value, onValueChange],
+  );
+  const cards = Children.toArray(children);
+  const valueOf = (card: ReactNode) =>
+    (card as { readonly props?: { readonly value?: string } }).props?.value;
+  const drawn = cards.findIndex(
+    (card) => value !== undefined && valueOf(card) === value,
+  );
+  const last =
+    action === undefined
+      ? cards.findLastIndex((_, at) => at !== drawn)
+      : undefined;
+  const drawnCard = cards[drawn] as
+    { readonly props: Pick<TillCardProps, "format" | "codeNote"> } | undefined;
+  return (
+    <Wallet value={wallet}>
+      <div
+        role="group"
+        aria-label={words.wallet}
+        {...rest}
+        className={classes("ui-card-wallet", className)}
+        style={{ ...style, "--cards": cards.length } as CSSProperties}
+        data-drawn={drawn >= 0 || undefined}
+        data-format={drawnCard?.props.format}
+        data-bare={action === undefined || undefined}
+        data-noted={drawnCard?.props.codeNote !== undefined || undefined}
+        onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+          rest.onKeyDown?.(event);
+          if (event.key === "Escape" && drawn >= 0)
+            wallet.onValueChange(undefined);
+        }}
+      >
+        <div className="ui-card-wallet__stage">
+          <div className="ui-card-wallet__cards">
+            {cards.map((card, at) => (
+              <Place
+                key={valueOf(card) ?? at}
+                value={{
+                  behind: drawn >= 0 && at > drawn ? at - 1 : at,
+                  isWhole: at === last,
+                }}
+              >
+                {card}
+              </Place>
+            ))}
+          </div>
+          {action !== undefined && (
+            <div className="ui-card-wallet__pocket ui-lined">{action}</div>
+          )}
+        </div>
+      </div>
+    </Wallet>
+  );
+}

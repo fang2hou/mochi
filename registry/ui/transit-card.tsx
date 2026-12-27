@@ -1,6 +1,5 @@
 "use client";
 
-import { Radio as BaseRadio } from "@base-ui/react/radio";
 import {
   ArrowRight,
   type LucideIcon,
@@ -8,24 +7,18 @@ import {
   ShoppingBag,
   TrainFront,
 } from "lucide-react";
-import {
-  type ComponentProps,
-  type CSSProperties,
-  type ReactNode,
-  useRef,
-} from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { AmountChoice } from "./amount-choice";
 import { CardFace, type CardFaceProps, type CardLook } from "./card-face";
 import { Icon } from "./icon";
 import { List, ListItem, ListRow } from "./list";
+import { CountedAmount } from "./counted-amount";
 import { formatMoney } from "./money-format";
 import { classes } from "./part";
-import { pressClass } from "./press";
-import { RadioGroup } from "./radio-group";
 import { SmallMochi } from "./small-mochi";
 import { TextMorph } from "./text-morph";
 import { formatDate } from "./time-format";
 import { useUiLocale, useUiText } from "./ui-text";
-import { useCountUp } from "./use-count-up";
 import "./transit-card.css";
 
 const transitTexts = {
@@ -89,40 +82,6 @@ export interface TransitMoney {
   // A code such as `JPY` or `EUR`.
   readonly currency: string;
   readonly locale?: string;
-}
-
-interface AmountProps extends TransitMoney {
-  readonly value: number;
-  readonly className?: string;
-}
-
-// A sum of money that counts to its new value.
-export function CountedAmount({
-  value,
-  currency,
-  locale: givenLocale,
-  className,
-}: AmountProps) {
-  const locale = useUiLocale(givenLocale);
-  const figure = useRef<HTMLSpanElement>(null);
-  const cents = Number.isInteger(value) ? 0 : 2;
-  const write = (sum: number) =>
-    formatMoney(cents === 0 ? sum : Number(sum.toFixed(2)), {
-      currency,
-      locale,
-    });
-  useCountUp(figure, value, write);
-  const text = write(value);
-  return (
-    <span className={classes("ui-tabular", className)}>
-      <span key={text} className="ui-spoken">
-        {text}
-      </span>
-      <span ref={figure} aria-hidden>
-        {text}
-      </span>
-    </span>
-  );
 }
 
 export interface TransitTrip {
@@ -322,24 +281,16 @@ export function TransitTopUp({
   );
   return (
     <div {...rest} className={classes("ui-transit-top-up", className)}>
-      <RadioGroup<number>
-        aria-label={words.sums}
-        className="ui-transit-top-up__sums"
-        disabled={disabled}
+      <AmountChoice
+        label={words.sums}
+        sums={sums}
         value={value}
-        onValueChange={(next) => onValueChange(next)}
-      >
-        {sums.map((sum) => (
-          <BaseRadio.Root
-            key={sum}
-            value={sum}
-            disabled={disabled || balance + sum > most}
-            className={`ui-transit-top-up__sum ui-lined ui-tabular ${pressClass}`}
-          >
-            {formatMoney(sum, { currency, locale, short: true })}
-          </BaseRadio.Root>
-        ))}
-      </RadioGroup>
+        onValueChange={onValueChange}
+        most={most - balance}
+        disabled={disabled}
+        currency={currency}
+        locale={locale}
+      />
       <p className="ui-transit-top-up__after">
         <span>{words.after}</span>
         <strong>

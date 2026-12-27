@@ -13,6 +13,9 @@ export const pressClass = "ui-press";
 // them with `data-held`, and one that is disabled or read only marks neither.
 export const pressWholeClass = "ui-press-whole";
 
+// For a part of a pressed body that answers to no press itself, such as the slip under a card.
+export const pressApartClass = "ui-press-apart";
+
 const toggles = ':is([role="radio"], [role="checkbox"], [role="switch"])';
 const locked = ":is([data-disabled], [data-readonly])";
 
@@ -20,8 +23,12 @@ const locked = ":is([data-disabled], [data-readonly])";
 function pressedAt(target: Pick<Element, "closest">): readonly HTMLElement[] {
   const whole = target.closest<HTMLElement>(`.${pressWholeClass}`);
   if (whole === null) {
-    const control = target.closest<HTMLElement>(`.${pressClass}`);
-    return control === null ? [] : [control];
+    const control = target.closest<HTMLElement>(
+      `.${pressClass}, .${pressApartClass}`,
+    );
+    return control === null || control.classList.contains(pressApartClass)
+      ? []
+      : [control];
   }
   // A button or a link in the text of the label is pressed for itself.
   const inner = target.closest<HTMLElement>(`.${pressClass}, button, a`);

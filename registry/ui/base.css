@@ -322,6 +322,24 @@
     white-space: nowrap;
   }
 
+  /* Around what lies out of the flow in a line of words. Safari before 27 leaves the gap between digits and ideographs
+     out of the width of a line that holds more than words, pictures and empty boxes, and its end falls into a second
+     line. */
+  .ui-beside-words {
+    display: inline-block;
+    width: 0;
+    height: 0;
+  }
+
+  /* Words in one line that end in an ellipsis where they have no room. Clipped at the sides alone, for letters reach over
+     the line. */
+  .ui-shortened {
+    min-width: 0;
+    overflow-x: clip;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   /* What holds a control inside itself. It says its height, its radius and its inset; the control in it takes
      `--inner-radius`, which keeps the two curves parallel. No corner is rounder than half the height, whatever radius
      it was given, so the outer one is counted as it is drawn. The inset itself is a transparent border: borders fall
@@ -508,7 +526,7 @@
      when `press.ts` says so, which knows what in it is pressed for itself. */
   .ui-press.ui-press:is(
       [data-held],
-      :active:not(.ui-press-whole, :has(.ui-press:active))
+      :active:not(.ui-press-whole, :has(:is(.ui-press, .ui-press-apart):active))
     ):not(:disabled, [data-disabled], [data-readonly]) {
     transition-duration: var(--duration-press);
     transition-timing-function: var(--ease-out);

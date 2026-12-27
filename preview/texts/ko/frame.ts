@@ -2,8 +2,16 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "review-strip": "검토 막대",
+    "agent-field": "에이전트 필드",
+    "document-view": "문서 보기",
     "payment-card": "결제 카드",
     "payment-method": "결제 수단",
+    "member-card": "멤버십 카드",
+    "member-link": "멤버십 카드 연동",
+    "gift-card": "기프트카드",
+    "redeem-code": "코드 적용",
+    "order-savings": "결제 시 포인트와 기프트카드",
     "transit-card": "교통카드",
     button: "버튼",
     icon: "아이콘",
