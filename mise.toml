@@ -84,6 +84,10 @@ run = "bun tooling/check-examples.ts"
 hide = true
 run = "bun skill/scripts/review.ts registry/ui"
 
+[tasks.perf]
+description = "Measure what the parts changed against origin/main cost beside the bare ones; mise run perf [parts] | --all | --pages, with --accept to write the limits"
+run = "bun tooling/perf.ts"
+
 [tasks."check:site"]
 description = "Build the preview and open every page of it in Chrome, or in Safari's engine with --webkit"
 depends = ["build"]

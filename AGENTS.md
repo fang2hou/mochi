@@ -15,6 +15,7 @@ mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distrib
 | `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                                               |
 | `mise run themes`          | Write the sheets of the themes from `tokens.css` and their decisions                                                              |
 | `mise run review <folder>` | Look for breaches of the design in source                                                                                         |
+| `mise run perf`            | What the changed parts cost beside bare Base UI or HTML; `mise run perf <part>` for one, `--all` for every part                   |
 | `mise run check:site`      | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine                               |
 | `mise run check:examples`  | Compile the code of every example as it is copied from the preview                                                                |
 | `mise run publish`         | `check:site` for `main`, then put it on the site; `--dry-run` does all but the push                                               |
@@ -181,14 +182,21 @@ The registry check enforces the ones it can; the others hold all the same.
 - Where the tile is narrow, `@container pv-scene (width < 220px)` leaves something out or crops it on purpose. A scene loads no demo and belongs to a part; the registry check reads both.
 - `registry.json` is worked out from the files: one item per file in `registry/ui`, its npm packages and its other items from the imports, title and group from the demo's `meta`, the description from `tooling/parts.ts`. A component exports nothing extra for it.
 
+## What a part costs
+
+- Run `mise run perf` when the behaviour or the style of a component has changed, not for texts, pages or documents. It takes less than a minute and is neither in `mise run check` nor in the hook of the push. It measures the parts changed against `origin/main` and holds those that import them to their limits. `--all` measures every part in about two minutes and is only run by hand. `--pages` builds the preview and lets the opening page, the chat and the tokens page come to rest: no layout, no new style, and nothing that moves out of view.
+- `bench/` has a case for each part: the same thing with ours and bare, one prop that changes and one action. The times are for comparing, on this machine and today. The counts hardly change from run to run and have a limit in `bench/accepted.json`, with a fifth of room.
+- Over a limit, look first for what has been added and take it out. Where the part needs it, `mise run perf <part> --accept` writes the new value, and the pull request says why. When a part has become clearly cheaper, accept that too, or the room is used up unseen.
+
 ## Adding a component
 
 1. Write `registry/ui/<name>.tsx` and `<name>.css` under the contracts above. Import what you need from the neighbours by name.
 2. Write `preview/demos/<name>.tsx`; it appears in the preview by itself.
 3. Look at it in the preview, light and dark: at rest, hover, pressed, focus, open, disabled, and the motion in both directions.
 4. Write its purpose, and what it is not for, in `tooling/parts.ts`; a part with a demo needs it.
-5. `mise run registry`, then `mise run check`.
-6. A new npm package goes into `package.json`; the generator takes its version from there.
+5. Write its case in `bench/`, then `mise run perf <name> --accept`.
+6. `mise run registry`, then `mise run check`.
+7. A new npm package goes into `package.json`; the generator takes its version from there.
 
 ## Working rules
 
