@@ -28,27 +28,40 @@ export function RepositoryButton() {
   );
 }
 
+// An outline that turns gold as a whole under the pointer, with the focus and under a finger of the `pv-gilding` around it.
+const star = <Icon icon={Star} color="theme" className="pv-gilding__star" />;
+
+export function StarButton() {
+  const { starName, starWink } = useTexts(frameTexts);
+  return (
+    <IconButton
+      {...link}
+      className="pv-gilding pv-head__star"
+      label={starWink}
+      aria-label={starName}
+      tone="plain"
+    >
+      {star}
+    </IconButton>
+  );
+}
+
 interface StarLinkProps {
-  // An outline that turns gold as a whole under the pointer, with the focus and under a finger.
   readonly withStar?: boolean;
 }
 
 export function StarLink({ withStar = false }: StarLinkProps) {
-  const { star, starName } = useTexts(frameTexts);
+  const { star: name, starName } = useTexts(frameTexts);
   return (
     <Button
       {...link}
       tone="secondary"
       aria-label={starName}
-      className="pv-star-link"
+      className="pv-gilding"
       leading={<Icon icon={GitHubMark} />}
-      trailing={
-        withStar ? (
-          <Icon icon={Star} color="theme" className="pv-star-link__star" />
-        ) : null
-      }
+      trailing={withStar ? star : null}
     >
-      {star}
+      {name}
     </Button>
   );
 }

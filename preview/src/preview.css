@@ -95,6 +95,11 @@
   gap: var(--group-gap);
 }
 
+.pv-head__brand {
+  display: flex;
+  align-items: center;
+}
+
 .pv-head__navigation {
   display: flex;
   align-items: center;

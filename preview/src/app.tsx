@@ -46,7 +46,7 @@ import { LanguageSwitch } from "./language-switch";
 import { loadsAhead, loadWhenIdle, nothingToLoad } from "./loading";
 import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
-import { RepositoryButton } from "./repository-link";
+import { RepositoryButton, StarButton } from "./repository-link";
 import { FrameSkeleton, PageSkeleton } from "./page-skeletons";
 import { chatCode, codeFor, pageName, pageOf, propsCode } from "./pages";
 import { PartPage } from "./part-page";
@@ -247,10 +247,13 @@ function Head({ navigation }: HeadProps) {
         {navigation === undefined ? null : (
           <div className="pv-head__navigation">{navigation}</div>
         )}
-        <a className={`pv-brand ${pressClass}`} href="#/">
-          <Mark size={28} />
-          <Wordmark />
-        </a>
+        <div className="pv-head__brand">
+          <a className={`pv-brand ${pressClass}`} href="#/">
+            <Mark size={28} />
+            <Wordmark />
+          </a>
+          <StarButton />
+        </div>
       </div>
       <div className="pv-head__end">
         <div className="pv-head__tools">

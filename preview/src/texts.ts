@@ -51,6 +51,7 @@ export const frameTexts = defineTexts({
     repository: "GitHub リポジトリ",
     star: "スター",
     starName: "スター、GitHub で mochi にスターをつける",
+    starWink: "星ひとつでよく伸びます",
   },
   zh: {
     navigation: "组件",
@@ -100,6 +101,7 @@ export const frameTexts = defineTexts({
     repository: "GitHub 仓库",
     star: "Star",
     starName: "Star，在 GitHub 上给 mochi 点 Star",
+    starWink: "给小点心点颗星",
   },
   en: {
     navigation: "Components",
@@ -150,6 +152,7 @@ export const frameTexts = defineTexts({
     repository: "GitHub repository",
     star: "Star",
     starName: "Star mochi on GitHub",
+    starWink: "No dough needed, just a star",
   },
 });
 

@@ -196,6 +196,7 @@ export default {
     repository: "GitHub 저장소",
     star: "스타",
     starName: "스타, GitHub에서 mochi에 스타 주기",
+    starWink: "찰떡이면 별 하나 콕",
   },
   groupNames: {
     actions: "액션",
