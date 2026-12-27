@@ -54,6 +54,19 @@ test("a hover that a finger would leave behind and a control without its touch c
   expect(sheet(".ui-b { cursor: pointer; }")).toHaveLength(1);
 });
 
+test("an animation without end that never rests is named", () => {
+  const part = (code: string) =>
+    contractProblems(
+      new Map([
+        ["a.tsx", `${code}import "./a.css";`],
+        ["a.css", `${layerOrder}\n.ui-a { animation: turn 1s infinite; }`],
+        ["rest-unseen.ts", ""],
+      ]),
+    );
+  expect(part('import "./rest-unseen";\n')).toEqual([]);
+  expect(part("")).toHaveLength(1);
+});
+
 test("an ink that changes with the state of its control is named", () => {
   const sheet = (rules: string) =>
     contractProblems(

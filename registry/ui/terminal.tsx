@@ -14,6 +14,7 @@ import type { RunState } from "./run-state";
 import { ScrollArea } from "./scroll-area";
 import { useUiText } from "./ui-text";
 import { useFollowEnd } from "./use-follow-end";
+import "./rest-unseen";
 import "./terminal.css";
 
 interface TerminalContent {

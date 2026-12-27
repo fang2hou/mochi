@@ -1,5 +1,5 @@
 import { Volume2 } from "lucide-react";
-import { Icon } from "../../registry/ui/icon";
+import { IconPieces } from "../src/icon-pieces";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./read-aloud.css";
@@ -17,7 +17,7 @@ export default function ReadAloudScene() {
   return (
     <Scene name="read-aloud" beat={beat}>
       <div className="pv-read">
-        <Icon icon={Volume2} size={24} />
+        <IconPieces icon={Volume2} size={36} pieces={3} />
         <p>
           {words.map((word, index) => (
             <span

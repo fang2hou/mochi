@@ -166,6 +166,10 @@ function waitsForEmptiness({ body }: Rule): boolean {
   );
 }
 
+// It would keep the page busy where nobody can see it.
+const isEndless = ({ body }: Rule) =>
+  /(?:^|[\s;])animation(?:-iteration-count)?:[^;]*\binfinite\b/.test(body);
+
 // What can be marked is decided by the classes in `base.css` alone. A state in which something is dragged may say it too.
 const decidesMarking = ({ selector, body }: Rule) =>
   !selector.startsWith("@") &&
@@ -246,6 +250,11 @@ export function contractProblems(
           );
       }
     if (!isCode(name)) continue;
+    const rules = rulesOf(files.get(name.replace(/\.tsx?$/, ".css")) ?? "");
+    if (rules.some(isEndless) && !importsOf(source).includes("./rest-unseen"))
+      problems.push(
+        `${name}: its sheet has an animation without end; import "./rest-unseen" beside it`,
+      );
     for (const specifier of importsOf(source)) {
       if (specifier.startsWith("../") || specifier.startsWith("/"))
         problems.push(`${name}: "${specifier}" leaves the folder`);

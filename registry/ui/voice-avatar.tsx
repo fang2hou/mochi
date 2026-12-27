@@ -24,10 +24,12 @@ import {
 import {
   easedLevel,
   everyFrame,
+  type FrameLoop,
   levelNow,
   type Loudness,
   sprung,
 } from "./voice-motion";
+import "./rest-unseen";
 import "./voice-avatar.css";
 
 export type { VoiceState } from "./voice-look";
@@ -153,9 +155,11 @@ export function VoiceAvatar({
   // For the first paint alone. The frames draw from then on, and React never sees another value.
   const [first] = useState(() => poseOf(state, isDeaf, 0));
   const asked = useRef({ state, level, isDeaf });
+  const loop = useRef<FrameLoop>(undefined);
   useLayoutEffect(() => {
     asked.current = { state, level, isDeaf };
-  });
+    loop.current?.wake();
+  }, [state, level, isDeaf]);
   const draw = useCallback((pose: Pose, withHalo: boolean) => {
     move(body.current, drawn.body(pose));
     move(shadow.current, drawn.shadow(pose));
@@ -170,7 +174,8 @@ export function VoiceAvatar({
     else if (still()) draw(poseOf(state, isDeaf, stillVoice), true);
   }, [draw, state, isDeaf, paused]);
   useEffect(() => {
-    if (paused || still()) return undefined;
+    const seen = body.current;
+    if (paused || seen === null || still()) return undefined;
     const live = livelyEyes(Math.random);
     let was = asked.current.state;
     let since = 0;
@@ -179,20 +184,20 @@ export function VoiceAvatar({
     let voice = 0;
     let look = first.look;
     let before = "";
-    return everyFrame((passed) => {
-      const { state: now, isDeaf: deaf } = asked.current;
+    loop.current = everyFrame(seen, (passed) => {
+      const { state: now, isDeaf: deaf, level: loud } = asked.current;
       since = now === was ? since + passed : 0;
       was = now;
       const speaks = now === "speaking";
       const listens = now === "listening" && !deaf;
-      const heard = speaks || listens ? levelNow(asked.current.level) : 0;
+      const heard = speaks || listens ? levelNow(loud) : 0;
       voice = easedLevel(voice, heard, passed);
       if (voice < 0.002) voice = 0;
       const stand = standsNow(now, deaf) + voice * (speaks ? -0.07 : 0.05);
       tall = sprung(tall, stand, passed);
       wide = sprung(wide, 1 + voice * (speaks ? 0.02 : 0.07), passed);
       const awake = now !== "connecting" && !deaf;
-      const { lids, joy } = live(performance.now(), now, awake);
+      const { lids, joy, stillFor } = live(performance.now(), now, awake);
       look = followed(
         look,
         lookOf({ state: now, deaf, voice, joy, since }),
@@ -200,10 +205,13 @@ export function VoiceAvatar({
       );
       const pose = { tall: tall.at, wide: wide.at, voice, look, lids };
       const next = JSON.stringify(pose);
-      if (next === before) return;
+      if (next === before)
+        return typeof loud === "function" || since < haloFadesMs ? 0 : stillFor;
       before = next;
       draw(pose, listens || since < haloFadesMs);
+      return 0;
     });
+    return loop.current.stop;
   }, [draw, first, paused]);
   return (
     <div

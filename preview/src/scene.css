@@ -24,11 +24,17 @@
   --surface-color: var(--color-accent-tint);
 }
 
-/* What lives by moving rests as long as nobody sees it. */
-.pv-tile__stage:not([data-live]) .pv-scene *,
-.pv-tile__stage:not([data-live]) .pv-scene *::before,
-.pv-tile__stage:not([data-live]) .pv-scene *::after {
-  animation-play-state: paused;
+/* What lives by moving rests as long as nobody sees it, or touches the page. Said with weight, for every `animation` of a
+   scene sets the state anew. */
+.pv-tile__stage:not([data-live]) *,
+.pv-tile__stage:not([data-live]) *::before,
+.pv-tile__stage:not([data-live]) *::after {
+  animation-play-state: paused !important;
+}
+
+/* When the page comes to rest, it stops in the middle of a breath instead of leaping back to its beginning. */
+.pv-tile__stage .ui-voice-avatar[data-paused] .ui-voice-avatar__breath {
+  animation: ui-voice-avatar-breath 2400ms var(--ease-in-out) infinite alternate;
 }
 
 .pv-scene__pointer {

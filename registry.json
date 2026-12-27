@@ -118,11 +118,13 @@
         "fang2hou/mochi/reasoning",
         "fang2hou/mochi/remembered",
         "fang2hou/mochi/resizable",
+        "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/run-in-background",
         "fang2hou/mochi/run-state",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/search-field",
+        "fang2hou/mochi/seen",
         "fang2hou/mochi/segment-forms",
         "fang2hou/mochi/segment-layout",
         "fang2hou/mochi/segment-movement",
@@ -146,6 +148,7 @@
         "fang2hou/mochi/soft-plates",
         "fang2hou/mochi/soft-shape",
         "fang2hou/mochi/spinner",
+        "fang2hou/mochi/spinner-film",
         "fang2hou/mochi/stable-width-text",
         "fang2hou/mochi/stat-tile",
         "fang2hou/mochi/sub-agent",
@@ -447,6 +450,7 @@
       "registryDependencies": [
         "fang2hou/mochi/glide",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/seen",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/voice-motion"
       ],
@@ -665,7 +669,10 @@
       "description": "Visual text cursor for a custom editor.",
       "categories": ["motion"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/caret.ts",
@@ -1326,6 +1333,7 @@
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
+        "fang2hou/mochi/seen",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/ui-text"
@@ -1439,6 +1447,7 @@
       "registryDependencies": [
         "fang2hou/mochi/button",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/spinner",
         "fang2hou/mochi/success-glow",
@@ -2089,6 +2098,7 @@
         "fang2hou/mochi/feedback",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/thumb-icons",
         "fang2hou/mochi/toggle-icon",
@@ -2609,7 +2619,11 @@
       "description": "Task completion progress.",
       "categories": ["display"],
       "dependencies": ["@base-ui/react@^1.10.0"],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/progress.tsx",
@@ -2802,6 +2816,26 @@
       ]
     },
     {
+      "name": "rest-unseen",
+      "type": "registry:ui",
+      "title": "rest-unseen",
+      "description": "Pauses every endless ui- animation while it is out of view; imported beside the sheet that has one.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/rest-unseen.ts",
+          "type": "registry:ui",
+          "target": "@ui/rest-unseen.ts"
+        },
+        {
+          "path": "registry/ui/rest-unseen.css",
+          "type": "registry:ui",
+          "target": "@ui/rest-unseen.css"
+        }
+      ]
+    },
+    {
       "name": "run-in-background",
       "type": "registry:ui",
       "title": "run-in-background",
@@ -2900,6 +2934,21 @@
           "path": "registry/ui/search-field.css",
           "type": "registry:ui",
           "target": "@ui/search-field.css"
+        }
+      ]
+    },
+    {
+      "name": "seen",
+      "type": "registry:ui",
+      "title": "seen",
+      "description": "Runs something only while an element (whileSeen) or the tab (whilePageSeen) can be seen.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/seen.ts",
+          "type": "registry:ui",
+          "target": "@ui/seen.ts"
         }
       ]
     },
@@ -3145,7 +3194,11 @@
       "description": "Short active-status text with a soft white shimmer sweep while work runs; customize color via --shimmer-color.",
       "categories": ["motion"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/shimmer-text.tsx",
@@ -3260,7 +3313,11 @@
       "description": "Loading placeholder bar sized to a single word, image, or button.",
       "categories": ["display"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/skeleton.tsx",
@@ -3405,6 +3462,8 @@
       "registryDependencies": [
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/spinner-film",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -3417,6 +3476,21 @@
           "path": "registry/ui/spinner.css",
           "type": "registry:ui",
           "target": "@ui/spinner.css"
+        }
+      ]
+    },
+    {
+      "name": "spinner-film",
+      "type": "registry:ui",
+      "title": "spinner-film",
+      "description": "The frames of the kneaded spinner as one path, so a transform alone plays them.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/spinner-film.ts",
+          "type": "registry:ui",
+          "target": "@ui/spinner-film.ts"
         }
       ]
     },
@@ -3661,6 +3735,7 @@
         "fang2hou/mochi/activity-row",
         "fang2hou/mochi/code-block",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/run-state",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/theme",
@@ -4192,7 +4267,7 @@
       "title": "use-now",
       "description": "Live current time for timers and counters.",
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/theme"],
+      "registryDependencies": ["fang2hou/mochi/seen", "fang2hou/mochi/theme"],
       "files": [
         {
           "path": "registry/ui/use-now.ts",
@@ -4242,6 +4317,7 @@
       "registryDependencies": [
         "fang2hou/mochi/glide",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/soft-shape",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/voice-look",
@@ -4321,7 +4397,7 @@
       "title": "voice-motion",
       "description": "Voice-driven motion: the level as a number or a per-frame function, its rise and fall, and the spring of the avatar’s shape.",
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/theme"],
+      "registryDependencies": ["fang2hou/mochi/seen", "fang2hou/mochi/theme"],
       "files": [
         {
           "path": "registry/ui/voice-motion.ts",

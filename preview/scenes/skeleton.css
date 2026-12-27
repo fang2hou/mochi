@@ -34,7 +34,7 @@
   opacity: 0;
 }
 
-.pv-arriving .ui-skeleton::before {
+.pv-arriving .ui-skeleton__bar::before {
   animation-duration: 3.2s;
 }
 

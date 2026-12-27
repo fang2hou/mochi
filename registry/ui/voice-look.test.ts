@@ -91,3 +91,27 @@ test("a look arrives and then rests", () => {
   for (let at = 0; at < 120; at++) look = followed(look, to, frame);
   expect(look).toEqual(to);
 });
+
+test("who sleeps for as long as nothing changes misses no blink and no smile", () => {
+  const seen = (sleeps: boolean) => {
+    const live = livelyEyes(row(11));
+    let blinking = false;
+    let smiling = false;
+    const found = { blinks: 0, smiles: 0, asked: 0 };
+    for (let now = 0; now < 5 * 60_000;) {
+      const { lids, joy, stillFor } = live(now, "speaking", true);
+      const shut = lids[0] > 0;
+      if (shut && !blinking) found.blinks += 1;
+      if (joy === 1 && !smiling) found.smiles += 1;
+      blinking = shut;
+      smiling = joy === 1;
+      found.asked += 1;
+      now += sleeps ? Math.max(frame, stillFor) : frame;
+    }
+    return found;
+  };
+  const [awake, asleep] = [seen(false), seen(true)];
+  expect(Math.abs(asleep.blinks - awake.blinks)).toBeLessThanOrEqual(3);
+  expect(Math.abs(asleep.smiles - awake.smiles)).toBeLessThanOrEqual(2);
+  expect(asleep.asked).toBeLessThan(awake.asked / 5);
+});

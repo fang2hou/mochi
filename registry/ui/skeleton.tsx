@@ -1,7 +1,14 @@
 "use client";
 
-import { type ComponentProps, type CSSProperties, useEffect } from "react";
+import {
+  type ComponentProps,
+  type CSSProperties,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from "react";
 import { classes } from "./part";
+import "./rest-unseen";
 import "./skeleton.css";
 
 export interface SkeletonProps extends Omit<
@@ -16,6 +23,23 @@ export interface SkeletonProps extends Omit<
   readonly radius?: "text" | "tag" | "button" | "full";
 }
 
+// How far the slanted light is ahead to the left, for each pixel further down.
+const slant = 0.1763;
+const unplaced = new Set<HTMLElement>();
+
+// All bars that have come together are measured before the first is written to, so the page is laid out once for them.
+function placeAll() {
+  const places = [...unplaced].map(
+    (bar) => [bar, bar.getBoundingClientRect()] as const,
+  );
+  unplaced.clear();
+  for (const [bar, { left, top, height }] of places)
+    bar.style.setProperty(
+      "--skeleton-from",
+      `${Math.round(left + (top + height / 2) * slant)}px`,
+    );
+}
+
 export function Skeleton({
   width = "100%",
   height = 10,
@@ -25,6 +49,12 @@ export function Skeleton({
   style,
   ...rest
 }: SkeletonProps) {
+  const bar = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    if (bar.current === null) return;
+    if (unplaced.size === 0) queueMicrotask(placeAll);
+    unplaced.add(bar.current);
+  }, []);
   // The bar is drawn inside the line: margins around it would collapse between two lines and pull them together.
   const size = {
     width: typeof width === "number" ? `${width}px` : width,
@@ -37,7 +67,9 @@ export function Skeleton({
       {...rest}
       className={classes("ui-skeleton", `ui-skeleton--${radius}`, className)}
       style={{ ...size, ...style }}
-    />
+    >
+      <span ref={bar} className="ui-skeleton__bar" />
+    </span>
   );
 }
 

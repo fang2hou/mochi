@@ -3,7 +3,7 @@ import { IconButton } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
-import "../../registry/ui/audio-visualizer.css";
+import { VoiceWave } from "../src/voice-wave";
 import "./dictation.css";
 
 const texts = defineTexts({
@@ -20,10 +20,10 @@ const texts = defineTexts({
   },
 });
 
-const lines = Array.from(
-  { length: 40 },
-  (_, index) => 0.55 + 0.45 * Math.sin(index * 1.9) * Math.cos(index * 0.7),
-);
+const lines = Array.from({ length: 40 }, (_, index) => ({
+  share: 0.55 + 0.45 * Math.sin(index * 1.9) * Math.cos(index * 0.7),
+  delayMs: index * -370,
+}));
 
 export default function DictationScene() {
   const t = useTexts(texts);
@@ -46,22 +46,15 @@ export default function DictationScene() {
         <IconButton label={t.stop} tone="plain" size="small" tooltip={false}>
           <Icon icon={X} />
         </IconButton>
-        <span className="ui-audio-visualizer">
-          <svg className="ui-audio-visualizer__lines" width={200} height={24}>
-            {lines.map((share, index) => (
-              <line
-                key={index}
-                x1={index * 5 + 2.5}
-                x2={index * 5 + 2.5}
-                y1={2}
-                y2={22}
-                style={{
-                  scale: `1 ${share.toFixed(3)}`,
-                  animationDelay: `${index * -370}ms`,
-                }}
-              />
-            ))}
-          </svg>
+        <span className="pv-listening__wave">
+          <VoiceWave
+            lines={lines}
+            step={5}
+            thick={2.5}
+            reach={10}
+            quiet={0.4}
+            waveMs={900}
+          />
         </span>
         <span className="ui-tabular">0:07</span>
         <IconButton

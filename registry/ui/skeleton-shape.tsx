@@ -54,6 +54,7 @@ export function SkeletonGroup({
     for (const light of group.current?.getAnimations({ subtree: true }) ?? [])
       if (
         light instanceof CSSAnimation &&
+        light.playState === "running" &&
         light.animationName === "ui-skeleton-shimmer"
       )
         light.startTime = 0;

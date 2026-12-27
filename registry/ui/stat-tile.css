@@ -99,6 +99,10 @@
   .ui-stat-tile__figure > .ui-skeleton {
     align-self: center;
     --skeleton-base: color-mix(in srgb, currentColor 16%, transparent);
-    --skeleton-shine: color-mix(in srgb, currentColor 8%, transparent);
+    --skeleton-over: color-mix(
+      in srgb,
+      var(--surface-color, var(--color-surface)) 50%,
+      transparent
+    );
   }
 }

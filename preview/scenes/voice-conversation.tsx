@@ -1,5 +1,6 @@
 import { VoiceAvatar } from "../../registry/ui/voice-avatar";
 import { defineTexts, useTexts } from "../src/language";
+import { usePageRests } from "../src/rest";
 import { Scene, useBeats } from "../src/scene";
 import "./voice-conversation.css";
 
@@ -14,6 +15,7 @@ const voice = () => 0.35 + 0.3 * Math.sin(performance.now() / 130);
 export default function VoiceConversationScene() {
   const [first, more] = useTexts(texts);
   const beat = useBeats(500, 900);
+  const rests = usePageRests();
   return (
     <Scene name="voice-conversation" beat={beat}>
       <div className="pv-heard">
@@ -21,6 +23,7 @@ export default function VoiceConversationScene() {
           state="listening"
           level={beat === 0 ? 0 : voice}
           size={124}
+          paused={rests}
         />
         <p>
           {first}

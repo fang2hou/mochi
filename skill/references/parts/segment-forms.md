@@ -3,7 +3,7 @@
 Decides which names of a `tabs` or `segmented-control` row are shortened, and how wide each item is.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/segment-forms
+bunx --bun shadcn@latest add fang2hou/mochi/segment-forms
 ```
 
 Files: `segment-forms.ts`. Comes with: `segment-layout`.

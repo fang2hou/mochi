@@ -1,3 +1,4 @@
+import "./rest-unseen";
 import "./caret.css";
 
 export interface CaretPosition {

@@ -8,7 +8,7 @@ Not for: static callouts (`badge`, `notice`), or long-form body text.
 bunx --bun shadcn@latest add fang2hou/mochi/shimmer-text
 ```
 
-Files: `shimmer-text.tsx`, `shimmer-text.css`. Comes with: `part`.
+Files: `shimmer-text.tsx`, `shimmer-text.css`. Comes with: `part`, `rest-unseen`.
 
 ## Components
 

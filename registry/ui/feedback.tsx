@@ -13,6 +13,7 @@ import { classes } from "./part";
 import { ShimmerText } from "./shimmer-text";
 import { Spinner } from "./spinner";
 import { useUiText } from "./ui-text";
+import "./rest-unseen";
 import "./feedback.css";
 
 export type Feedback = "idle" | "working" | "done";

@@ -8,7 +8,7 @@ Not for: text blocks, lists, tables, cards, or charts (`skeleton-shape`), or but
 bunx --bun shadcn@latest add fang2hou/mochi/skeleton
 ```
 
-Files: `skeleton.tsx`, `skeleton.css`. Comes with: `part`.
+Files: `skeleton.tsx`, `skeleton.css`. Comes with: `part`, `rest-unseen`.
 
 ## Components
 

@@ -46,28 +46,15 @@
   line-height: 20px;
 }
 
-.pv-listening > .ui-audio-visualizer {
+.pv-listening__wave {
+  display: flex;
   flex: 1;
-}
-
-.pv-listening .ui-audio-visualizer__lines > line {
-  animation: pv-listening 900ms var(--ease-in-out) infinite alternate;
-}
-
-@keyframes pv-listening {
-  from {
-    transform: scaleY(0.4);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pv-listening .ui-audio-visualizer__lines {
-    visibility: visible;
-  }
-
-  .pv-listening .ui-audio-visualizer__lines > line {
-    animation: none;
-  }
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 24px;
+  overflow: hidden;
+  color: var(--color-accent);
 }
 
 @container pv-scene (width < 220px) {

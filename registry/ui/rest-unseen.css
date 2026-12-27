@@ -1,0 +1,9 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  [data-unseen],
+  [data-unseen]::before,
+  [data-unseen]::after {
+    animation-play-state: paused !important;
+  }
+}

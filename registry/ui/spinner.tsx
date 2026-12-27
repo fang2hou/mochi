@@ -1,9 +1,13 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import type { IconSize } from "./icon";
 import { classes } from "./part";
+import "./rest-unseen";
+import { centre, filmBox, filmPath } from "./spinner-film";
 import "./spinner.css";
 
-export interface SpinnerProps extends Omit<ComponentProps<"svg">, "children"> {
+const film = filmPath();
+
+export interface SpinnerProps extends Omit<ComponentProps<"span">, "children"> {
   readonly size?: IconSize;
   // Only where no words beside it say what is being waited for.
   readonly label?: string;
@@ -13,29 +17,28 @@ export function Spinner({
   size = 16,
   label,
   className,
+  style,
   ...rest
 }: SpinnerProps) {
   return (
-    <svg
+    <span
       {...(label === undefined
         ? { "aria-hidden": true }
         : { role: "progressbar", "aria-label": label })}
       {...rest}
       className={classes("ui-icon", "ui-spinner", className)}
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
+      style={{ "--spinner-size": `${size}px`, ...style } as CSSProperties}
     >
-      <circle className="ui-spinner__track" cx="12" cy="12" r="9" />
-      <g className="ui-spinner__turn">
-        <circle
-          className="ui-spinner__dough"
-          cx="12"
-          cy="12"
-          r="9"
-          pathLength={100}
-        />
-      </g>
-    </svg>
+      <svg className="ui-spinner__track" viewBox="0 0 24 24">
+        <circle cx={centre} cy={centre} r="9" />
+      </svg>
+      <span className="ui-spinner__turn">
+        <span className="ui-spinner__dough">
+          <svg viewBox={filmBox}>
+            <path d={film} />
+          </svg>
+        </span>
+      </span>
+    </span>
   );
 }

@@ -3,9 +3,11 @@
 import { type ComponentProps, useEffect, useLayoutEffect, useRef } from "react";
 import { still } from "./glide";
 import { classes } from "./part";
+import { whileSeen } from "./seen";
 import {
   easedLevel,
   everyFrame,
+  type FrameLoop,
   levelNow,
   type Loudness,
 } from "./voice-motion";
@@ -44,12 +46,16 @@ export function AudioVisualizer({
 }: AudioVisualizerProps) {
   const root = useRef<HTMLSpanElement>(null);
   const asked = useRef(level);
+  const loop = useRef<FrameLoop>(undefined);
   useLayoutEffect(() => {
     asked.current = level;
-  });
+    loop.current?.wake();
+  }, [level]);
   useEffect(() => {
-    const lines = root.current?.querySelectorAll<SVGLineElement>("line") ?? [];
-    const bar = root.current?.querySelector<HTMLElement>(
+    const element = root.current;
+    if (element === null) return undefined;
+    const lines = element.querySelectorAll<SVGLineElement>("line");
+    const bar = element.querySelector<HTMLElement>(
       ".ui-audio-visualizer__fill",
     );
     const fill = (now: number) => {
@@ -59,19 +65,24 @@ export function AudioVisualizer({
     if (still()) {
       const show = () => fill(levelNow(asked.current));
       show();
-      const timer = window.setInterval(show, slowMs);
-      return () => window.clearInterval(timer);
+      return whileSeen(element, () => {
+        const timer = window.setInterval(show, slowMs);
+        return () => window.clearInterval(timer);
+      });
     }
     const heard: { at: number; level: number }[] = [];
     const shown: number[] = [];
     let clock = 0;
     let now = 0;
-    return everyFrame((passed) => {
+    loop.current = everyFrame(element, (passed) => {
       clock += passed;
-      now = easedLevel(now, levelNow(asked.current), passed);
+      const loud = levelNow(asked.current);
+      now = easedLevel(now, loud, passed);
+      if (Math.abs(now - loud) < 0.0001) now = loud;
       heard.unshift({ at: clock, level: now });
       while ((heard.at(-1)?.at ?? clock) < clock - delayMs * (half + 4))
         heard.pop();
+      const isEven = heard.every((each) => each.level === now);
       let entry = 0;
       for (let away = 0; away <= half; away++) {
         const then = clock - away * delayMs;
@@ -86,7 +97,9 @@ export function AudioVisualizer({
           if (line) line.style.transform = `scaleY(${size.toFixed(3)})`;
         }
       }
+      return isEven && typeof asked.current !== "function" ? Infinity : 0;
     });
+    return loop.current.stop;
   }, []);
   return (
     <span

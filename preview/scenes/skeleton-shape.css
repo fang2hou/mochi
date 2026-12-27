@@ -10,7 +10,7 @@
   gap: 12px;
 }
 
-.pv-scene--skeleton-shape .ui-skeleton::before {
+.pv-scene--skeleton-shape .ui-skeleton__bar::before {
   animation-duration: 3.2s;
 }
 
