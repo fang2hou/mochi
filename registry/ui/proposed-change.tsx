@@ -121,7 +121,9 @@ export function ChangedText({
           <Fragment key={index}>
             {follows && " "}
             <Piece>
-              <span className="ui-spoken">{text[piece.kind]} </span>
+              <span className="ui-beside-words">
+                <span className="ui-spoken">{text[piece.kind]} </span>
+              </span>
               {piece.text}
             </Piece>
           </Fragment>

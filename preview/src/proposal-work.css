@@ -37,7 +37,7 @@
 
 .pv-proposal__head {
   display: flex;
-  align-items: start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
 }
@@ -115,21 +115,14 @@
 
 .pv-proposal__row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
 }
 
-/* The value takes what the name leaves and stands at its end, so it needs no width of its own: Safari on a phone has
-   counted a date without the gaps between its digits and characters, and broken it. */
 .pv-proposal__row > :last-child {
-  flex: 1 0 auto;
-  text-align: end;
+  flex: none;
   white-space: nowrap;
-}
-
-.pv-proposal__row > :last-child > .ui-text-morph {
-  display: block;
 }
 
 .pv-proposal__total {

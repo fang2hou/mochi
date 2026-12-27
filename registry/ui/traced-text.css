@@ -47,12 +47,14 @@
   }
 
   .ui-statement {
-    --touch-block: 0px;
-    --touch-inline: 0px;
-
     border-radius: var(--radius-tag);
     outline: none;
     cursor: pointer;
+  }
+
+  /* A sentence answers where it stands. An area out of the flow would add nothing and narrow it in Safari before 27. */
+  .ui-statement.ui-touch::before {
+    content: none;
   }
 
   .ui-statement__words {

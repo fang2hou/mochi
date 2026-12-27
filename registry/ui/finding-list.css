@@ -19,6 +19,12 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
+  /* Said outright, or Safari before 27 keeps the height of two lines when the list gets wider and one is enough. */
+  .ui-finding-list__item,
+  .ui-finding-list__row {
+    grid-auto-rows: max-content;
+  }
+
   .ui-finding-list__item {
     display: grid;
     grid-column: 1 / -1;
@@ -82,13 +88,26 @@
   }
 
   .ui-finding-list__place {
-    white-space: nowrap;
     display: inline-flex;
     grid-column: -2;
     justify-self: end;
-    align-items: center;
-    gap: var(--space-2);
+    align-items: baseline;
+    align-self: center;
+    height: 22px;
     color: var(--color-text-3);
+    line-height: 22px;
+    white-space: nowrap;
+  }
+
+  /* An empty letter of the size of the text: in the middle of the row, and beside one line on its baseline. */
+  .ui-finding-list__place::before {
+    content: "\200b";
+    font-size: var(--text-md);
+  }
+
+  .ui-finding-list__place > .ui-icon {
+    align-self: center;
+    margin-inline-end: var(--space-2);
   }
 
   .ui-finding-list__row[aria-pressed="true"]
