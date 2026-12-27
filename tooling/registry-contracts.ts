@@ -14,7 +14,8 @@ export const clientDirective = '"use client";';
 const clientImport =
   /(?:^|\n)import\s+(?!type\s)([^;]*?)\s+from\s*["'](?:react|react-dom|motion\/react|@base-ui\/react\/[^"']+)["']/g;
 
-// Hooks, context and Base UI parts run in the browser only; a type or a namespace of types does not count.
+// Hooks, context and Base UI parts run in the browser only; a type or a namespace of types does not count, nor does
+// `useId`, which React has on the server as well.
 export function needsClientDirective(source: string): boolean {
   return [...source.matchAll(clientImport)].some((match) => {
     const clause = match[1] ?? "";
@@ -26,7 +27,10 @@ export function needsClientDirective(source: string): boolean {
       named
         .split(",")
         .map((each) => each.trim())
-        .some((each) => each !== "" && !each.startsWith("type "))
+        .some(
+          (each) =>
+            each !== "" && each !== "useId" && !each.startsWith("type "),
+        )
     );
   });
 }

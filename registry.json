@@ -1797,7 +1797,7 @@
       "name": "icon-tint",
       "type": "registry:ui",
       "title": "icon-tint",
-      "description": "Turns the color of a maker into the numbers by which icon keeps it visible on any ground.",
+      "description": "Turns the color or gradient of a maker into the numbers by which icon keeps it visible on any ground.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [

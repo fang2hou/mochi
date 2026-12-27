@@ -160,6 +160,7 @@ test("only values from React, Motion and Base UI ask for the client directive", 
     needsClientDirective('import { Menu } from "@base-ui/react/menu";'),
   ).toBe(true);
   expect(needsClientDirective('import type { Ref } from "react";')).toBe(false);
+  expect(needsClientDirective('import { useId } from "react";')).toBe(false);
   expect(needsClientDirective('import { type Ref } from "react";')).toBe(false);
   expect(
     needsClientDirective('import type { LucideIcon } from "lucide-react";'),

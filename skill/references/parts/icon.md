@@ -13,14 +13,14 @@ Files: `icon.tsx`, `icon.css`. Comes with: `icon-tint`. npm: `lucide-react@^1.91
 ## Components
 
 - `Icon`: `icon: LucideIcon`, `size?: IconSize`, `opticalScale?: number`, `color?: IconColor`, `className?: string`, `style?: CSSProperties`
-  - `color`: The colour of a maker or a product, as they give it. It shows on the ground of what is chosen, no further from what was given than it takes to be seen there.
+  - `color`: The colour of a maker or a product, as they give it, a list for a gradient from top to bottom, or `"theme"` for what has none. It shows on the ground of what is chosen, no further from what was given than it takes to be seen there.
 - `PauseGlyph`: `size?: IconSize`, `className?: string`, `style?: CSSProperties`
 - `StopGlyph`: `size?: IconSize`, `className?: string`, `style?: CSSProperties`
 
 ## Types
 
 - `IconSize`: `12 | 14 | 16 | 20 | 24`
-- `IconColor`: `#${string}`
+- `IconColor`: `Hex | readonly [Hex, Hex, ...Hex[]] | "theme"`
 
 ## Sample
 

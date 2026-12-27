@@ -8,8 +8,10 @@
 
   /* A part with a choice says on what ground the icon of the chosen one stands, `--tint-ground`, and how far the choice
      has come, `--tint-share`. On a light ground the colour keeps its hue and gives up light until it has 3 to 1 there,
-     on a deep one it is mixed with white for it, and one that has it stays as it is. */
-  .ui-icon--tinted {
+     on a deep one it is mixed with white for it, and one that has it stays as it is. The stops of a gradient go
+     by the light of the whole. */
+  .ui-icon--tinted,
+  .ui-icon__stop {
     --ground-light: 0.2126 * r + 0.7152 * g + 0.0722 * b;
     --is-deep: clamp(0, (0.18 - (var(--ground-light))) * 100000, 1);
     --kept-light: max(
@@ -41,7 +43,9 @@
             var(--added-white)
         )
     );
+  }
 
+  .ui-icon--tinted {
     color: color-mix(
       in srgb,
       var(--icon-tint) var(--tint-share, 0%),
@@ -49,9 +53,68 @@
     );
   }
 
+  .ui-icon--gradient {
+    stroke: var(--icon-paint);
+  }
+
+  .ui-icon--gradient [fill="currentColor"] {
+    fill: var(--icon-paint);
+  }
+
+  .ui-icon__stop {
+    stop-color: color-mix(
+      in srgb,
+      var(--icon-tint) var(--tint-share, 0%),
+      currentColor
+    );
+  }
+
+  /* The highlight of the theme, light above and deep below, as the mochi has it, with 3 to 1 for the two together. The
+     ground brings its light along as the alpha of a black: so one colour knows both, `--of-ground` and, times
+     `--in-full`, the chroma of the highlight. Yellow turns to amber as it gets deeper. In a and b, for a browser may
+     forget the hue of a pale colour. */
+  .ui-icon__stop--theme {
+    --tint-step: 0.07;
+    --in-full: 2 * alpha;
+    --of-ground: (2 * alpha - 1);
+    --is-deep: clamp(0, (0.18 - var(--of-ground)) * 100000, 1);
+    --on-light: pow(max(0.001, (var(--of-ground) + 0.05) / 3.25 - 0.05), 1 / 3);
+    --on-deep: max(0.79, pow((var(--of-ground) + 0.05) * 3.25 - 0.05, 1 / 3));
+    --chroma: max(hypot(a, b), 0.0001);
+    --honey: clamp(0, (a * 0.07 + b * 0.998) / var(--chroma) * 6 - 4.9, 1) *
+      clamp(0, (var(--chroma) * var(--in-full) - 0.01) * 60, 1);
+    --turn: (0.1 - var(--tint-step)) * 90deg * var(--honey);
+    --fuller: min(var(--in-full) * 2, 0.15 / var(--chroma));
+    --icon-tint: oklab(
+      from
+        color-mix(
+          in oklab,
+          var(--color-accent-fill),
+          color(
+            from var(--tint-ground, var(--color-surface)) srgb-linear 0 0 0 /
+              calc(0.2126 * r + 0.7152 * g + 0.0722 * b)
+          )
+        )
+        calc(
+          var(--on-light) * (1 - var(--is-deep)) + var(--on-deep) *
+            var(--is-deep) + var(--tint-step)
+        )
+        calc((a * cos(var(--turn)) + b * sin(var(--turn))) * var(--fuller))
+        calc((b * cos(var(--turn)) - a * sin(var(--turn))) * var(--fuller)) / 1
+    );
+  }
+
+  .ui-icon__stop--deep {
+    --tint-step: -0.07;
+  }
+
   @media (forced-colors: active) {
     .ui-icon--tinted {
       color: inherit;
+    }
+
+    .ui-icon__stop {
+      stop-color: currentColor;
     }
   }
 
