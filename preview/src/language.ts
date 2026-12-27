@@ -16,6 +16,7 @@ import {
   languageOfBrowser,
   languages,
   languagesInMenu,
+  rowFrom,
   rowWith,
   type SiteLanguage,
 } from "./languages";
@@ -58,10 +59,7 @@ function startingLanguage(): SiteLanguage {
 
 const starting = startingLanguage();
 
-const startingRow = [
-  ...(remembered(rowKey) ?? "").split(" ").filter(isOffered),
-  starting,
-].reduce<readonly SiteLanguage[]>(rowWith, languages);
+const startingRow = rowWith(rowFrom(remembered(rowKey)), starting);
 
 // Nothing to wait for in a language whose texts come with the code.
 export const startingTexts = isWrittenLanguage(starting)
