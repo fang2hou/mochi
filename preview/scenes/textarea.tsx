@@ -19,16 +19,17 @@ export const texts = defineTexts({
 export default function TextareaScene() {
   const t = useTexts(texts);
   const beat = useBeats(260, 1400);
-  const text =
-    beat === 2 ? t.note + t.more : beat === 1 ? `${t.note}\n` : t.note;
+  const text = beat === 2 ? t.note + t.more : t.note;
   return (
     <Scene name="textarea" beat={beat}>
-      <Textarea
-        minRows={2}
-        value={text}
-        readOnly
-        cover={<TypedText text={text} />}
-      />
+      <div className="pv-note">
+        <Textarea
+          minRows={2}
+          value={text}
+          readOnly
+          cover={<TypedText text={text} />}
+        />
+      </div>
     </Scene>
   );
 }

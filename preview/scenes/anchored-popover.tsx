@@ -36,7 +36,7 @@ export default function AnchoredPopoverScene() {
       <p className="pv-parcel">
         {before}
         <mark>
-          {word}
+          <span className="pv-parcel__word">{word}</span>
           <span
             className="ui-popover ui-pop"
             data-side="bottom"

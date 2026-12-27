@@ -30,7 +30,13 @@ export function brokenTiles(): readonly string[] {
       const parent = frames.find(
         (each) => each.element === element.parentElement,
       );
-      if (isPainted(style) && box.width > 40 && box.height > 18) {
+      // A ground in a line goes along with its words and is no box, whatever lies around both its lines.
+      if (
+        isPainted(style) &&
+        style.display !== "inline" &&
+        box.width > 40 &&
+        box.height > 18
+      ) {
         if (parent !== undefined && leaves(box, parent.box))
           say("a ground reaches out of its box", element);
         if (Number(style.zIndex) < 0) continue;

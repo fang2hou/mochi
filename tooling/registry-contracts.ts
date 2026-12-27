@@ -237,6 +237,9 @@ const classesOf = (sheet: string) =>
       .filter((name) => !name.startsWith("pv-scene")),
   );
 
+const marksWords = (body: string) =>
+  /background[\w-]*:[^;]*var\(--color-selection\)/.test(body);
+
 // The scenes of the opening page: each belongs to a part with a demo and leaves the page of its examples alone, which
 // would be loaded with it. All of them stand on one page, so no two sheets lay out the same class.
 export function sceneProblems(
@@ -256,6 +259,12 @@ export function sceneProblems(
             `preview/scenes/${file}: ${owner} has the class ${each} too`,
           );
       }
+    if (file.endsWith(".css"))
+      for (const { selector, body } of rulesOf(source))
+        if (marksWords(body) && !body.includes("border-radius:"))
+          problems.push(
+            `preview/scenes/${file}: "${selector}" paints a selection without round corners; take var(--radius-tag)`,
+          );
     if (!parts.has(name))
       problems.push(`preview/scenes/${file}: there is no part ${name}`);
     else if (!files.has(`${name}.tsx`))
