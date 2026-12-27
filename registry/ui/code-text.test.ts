@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { codeGroups, codeOf, pasteCode } from "./code-text";
+import { codeGroups, codeOf, pasteCode, placeUnder } from "./code-text";
 
 test("a code is taken out of what was typed or copied", () => {
   expect(codeOf("482 913", "numeric", 6)).toBe("482913");
@@ -25,4 +25,11 @@ test("the groups have room for every character", () => {
   expect(codeGroups(4)).toEqual([4]);
   expect(codeGroups(8, [4])).toEqual([4, 4]);
   expect(codeGroups(5, [3, 3])).toEqual([3, 2]);
+});
+
+test("a press belongs to the box under it, and beyond the last one to the end", () => {
+  const ends = [40, 86, 132, 178];
+  expect([20, 40, 60, 110, 177, 300].map((x) => placeUnder(x, ends))).toEqual([
+    0, 1, 1, 2, 3, 4,
+  ]);
 });

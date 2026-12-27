@@ -252,6 +252,10 @@
     appearance: none;
   }
 
+  .ui-code-input__field[data-mask] {
+    -webkit-text-security: disc;
+  }
+
   .ui-code-input__field::selection {
     background-color: transparent;
     color: transparent;

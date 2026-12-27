@@ -50,3 +50,9 @@ export function codeGroups(
   if (left > 0) groups.push(left);
   return groups;
 }
+
+// The box a press belongs to, from where each of them ends: the gap belongs to the one after it.
+export function placeUnder(x: number, ends: readonly number[]): number {
+  const place = ends.findIndex((end) => x < end);
+  return place < 0 ? ends.length : place;
+}

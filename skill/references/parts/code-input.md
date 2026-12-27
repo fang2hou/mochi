@@ -8,14 +8,14 @@ Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 bunx --bun shadcn@latest add fang2hou/mochi/code-input
 ```
 
-Files: `code-input.tsx`, `code-input.css`. Comes with: `code-text`, `feedback`, `glide`, `is-composing`, `part`, `rest-unseen`, `spinner`, `success-glow`, `ui-text`. npm: `@base-ui/react@^1.10.0`.
+Files: `code-input.tsx`, `code-input.css`. Comes with: `code-text`, `feedback`, `glide`, `is-composing`, `no-login`, `part`, `rest-unseen`, `spinner`, `success-glow`, `ui-text`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 
 - `CodeInput`: `length?: number`, `groups?: readonly number[]`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `onValueComplete?: (value: string) => void`, `validationType?: CodeCharacters`, `mask?: boolean`, `invalid?: boolean`, `feedback?: Feedback`, `label?: string`, `workingLabel?: string`, `doneLabel?: string`, `className?: string`, `style?: CSSProperties`; plus the props of Base UI `Input`
   - `groups`: How many characters stand together, such as `[3, 3]`.
   - `onValueComplete`: Called with the last character that was missing.
-  - `mask`: Shows dots, for a code one keeps.
+  - `mask`: Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
   - `invalid`: The code was wrong: all of it is selected, so the next character begins a new one.
   - `feedback`: Checking the code, and the code was right.
 

@@ -19,10 +19,12 @@ import {
   codeGroups,
   codeOf,
   pasteCode,
+  placeUnder,
 } from "./code-text";
 import { DrawnCheck, type Feedback } from "./feedback";
 import { still } from "./glide";
 import { isComposing } from "./is-composing";
+import { noLogin } from "./no-login";
 import { classes } from "./part";
 import { Spinner } from "./spinner";
 import { successGlow } from "./success-glow";
@@ -43,6 +45,8 @@ const texts: UiTexts<"label" | "working" | "done"> = {
   en: { label: "Verification code", working: "Checking", done: "Confirmed" },
 };
 
+// Password managers stay away (`no-login`). Where the codes come from the authenticator in one, let it in again with
+// `data-1p-ignore={undefined}` and the like.
 export interface CodeInputProps extends Omit<
   ComponentProps<typeof BaseInput>,
   | "value"
@@ -62,7 +66,7 @@ export interface CodeInputProps extends Omit<
   // Called with the last character that was missing.
   readonly onValueComplete?: (value: string) => void;
   readonly validationType?: CodeCharacters;
-  // Shows dots, for a code one keeps.
+  // Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
   readonly mask?: boolean;
   // The code was wrong: all of it is selected, so the next character begins a new one.
   readonly invalid?: boolean;
@@ -258,17 +262,28 @@ export function CodeInput({
   };
 
   // A press goes to the cell under it, a double press takes the whole code.
-  const click = ({ clientX, detail, currentTarget }: MouseEvent) => {
+  const goUnder = ({ clientX, detail }: MouseEvent) => {
     if (detail > 1) {
-      (currentTarget as HTMLInputElement).select();
+      field.current?.select();
       return;
     }
     const cells = root.current?.querySelectorAll(".ui-code-input__place") ?? [];
-    let index = [...cells].findIndex(
-      (cell) => clientX < cell.getBoundingClientRect().right,
-    );
-    if (index < 0) index = length;
-    if (!invalid) moveTo(index);
+    const ends = [...cells].map((cell) => cell.getBoundingClientRect().right);
+    if (!invalid) moveTo(placeUnder(clientX, ends));
+  };
+
+  // The browser would put its caret behind the text, which is not where the cells are, and the ring would set off for
+  // there until the button is let go. A finger has no time between the two, and its tap opens the keyboard.
+  const isTouch = useRef(false);
+  const pressDown = (event: MouseEvent) => {
+    if (event.button !== 0 || isTouch.current || disabled) return;
+    event.preventDefault();
+    field.current?.focus({ preventScroll: true });
+    goUnder(event);
+  };
+
+  const keepHidden = (event: ClipboardEvent) => {
+    if (mask) event.preventDefault();
   };
 
   const active = Math.min(marked.start, length - 1);
@@ -303,6 +318,10 @@ export function CodeInput({
           ...style,
         } as CSSProperties
       }
+      onPointerDown={({ pointerType }) => {
+        isTouch.current = pointerType === "touch";
+      }}
+      onMouseDown={pressDown}
       data-sealed={isSealed || undefined}
       data-focused={(isFocused && !isBusy && (invalid || !isWide)) || undefined}
       data-invalid={invalid || undefined}
@@ -318,9 +337,11 @@ export function CodeInput({
         aria-label={text.label}
         aria-invalid={invalid || undefined}
         minLength={length}
+        {...noLogin}
         {...rest}
         ref={field}
-        type={mask ? "password" : "text"}
+        type="text"
+        data-mask={mask || undefined}
         className="ui-code-input__field"
         value={draft ?? code}
         disabled={disabled}
@@ -342,7 +363,11 @@ export function CodeInput({
           enter(next, next.length);
         }}
         onPaste={paste}
-        onClick={click}
+        onClick={(event) => {
+          if (isTouch.current) goUnder(event);
+        }}
+        onCopy={keepHidden}
+        onCut={keepHidden}
         onKeyDown={(event) => {
           onKeyDown?.(event);
           if (!event.defaultPrevented) press(event);

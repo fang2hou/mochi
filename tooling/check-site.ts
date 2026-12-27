@@ -22,6 +22,7 @@ import { inkOfRows, rowsOf, unevenRows } from "./row-ink";
 import { squareGrounds } from "./square-grounds";
 import { unsteadyCard, unsteadySteps } from "./steady-thread";
 import { unparallelCorners } from "./parallel-corners";
+import { detoursOf, type RingFrame } from "./ring-ways";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
 const root = join(import.meta.dir, "..");
@@ -404,12 +405,87 @@ async function lookForFlashes() {
   standing.delete("flashes");
 }
 
+// The boxes of a code pressed one after the other, also while the ring is still on its way.
+async function followRing() {
+  const page = await browser.newPage();
+  standing.set("ring", "the ring of a code");
+  const place = "#/code-input/hidden-digits";
+  try {
+    await page.goto(`${site.address}${place}`);
+    const code = page.locator('[data-example="hidden-digits"] .ui-code-input');
+    await code.waitFor({ timeout: patienceMs });
+    await code.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    const boxes = await code
+      .locator(".ui-code-input__place")
+      .evaluateAll((all) =>
+        all.map((box) => {
+          const { x, y, width, height } = box.getBoundingClientRect();
+          return { left: x, x: x + width / 2, y: y + height / 2 };
+        }),
+      );
+    for (const [holdMs, pauseMs] of [
+      [30, 40],
+      [80, 160],
+    ] as const) {
+      const order = [0, 2, 0, 1];
+      const frames = code.evaluate(
+        (root, presses) =>
+          new Promise<RingFrame[]>((done) => {
+            const ring = root.querySelector(".ui-code-input__ring");
+            const seen: RingFrame[] = [];
+            let press = -1;
+            let last = Infinity;
+            const count = () => {
+              press += 1;
+              last = performance.now();
+            };
+            root.addEventListener("pointerdown", count, true);
+            const look = () => {
+              seen.push({ press, at: ring?.getBoundingClientRect().left ?? 0 });
+              if (press < presses - 1 || performance.now() < last + 500)
+                return void requestAnimationFrame(look);
+              root.removeEventListener("pointerdown", count, true);
+              done(seen);
+            };
+            look();
+          }),
+        order.length,
+      );
+      for (const index of order) {
+        const box = boxes[index];
+        if (box === undefined) continue;
+        await page.mouse.move(box.x, box.y, { steps: 3 });
+        await page.mouse.down();
+        await page.waitForTimeout(holdMs);
+        await page.mouse.up();
+        await page.waitForTimeout(pauseMs);
+      }
+      const goals = order.map((index) => boxes[index]?.left ?? 0);
+      const detours = detoursOf(await frames, goals);
+      if (detours.length > 0)
+        problems.add(
+          `${place}: The ring goes away from the pressed box in ${detours.length} frames`,
+        );
+    }
+  } catch (error) {
+    problems.add(`${place}: The ring is not found. ${String(error)}`);
+  }
+  await page.close();
+  standing.delete("ring");
+}
+
 await Promise.all(
   completeLanguages.flatMap((language) =>
     Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
-await Promise.all([lookForLeaks(), watchSteps(), lookForFlashes()]);
+await Promise.all([
+  lookForLeaks(),
+  watchSteps(),
+  lookForFlashes(),
+  followRing(),
+]);
 await Promise.all(
   completeLanguages.flatMap((language) => [
     measureRows(language, "agent-field"),
