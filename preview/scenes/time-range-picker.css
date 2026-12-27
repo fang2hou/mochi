@@ -15,11 +15,23 @@
   display: none;
 }
 
+@media (pointer: coarse) {
+  .pv-slot.ui-time-range {
+    zoom: 1.2;
+  }
+}
+
+@container pv-scene (width < 330px) {
+  .pv-slot.ui-time-range {
+    zoom: 1.05;
+  }
+}
+
 @container pv-scene (height < 170px) {
   .pv-slot.ui-time-range {
     gap: 4px;
     width: 236px;
-    zoom: 0.94;
+    zoom: 0.76;
   }
 
   .pv-slot > .ui-time-column--start {
@@ -36,5 +48,11 @@
 
   .pv-slot .ui-time-column__name {
     padding-inline: 8px;
+  }
+}
+
+@container pv-scene (width < 200px) {
+  .pv-slot.ui-time-range {
+    zoom: 0.67;
   }
 }
