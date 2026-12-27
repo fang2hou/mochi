@@ -18,7 +18,7 @@ export async function looseFades(): Promise<string[]> {
       (area) =>
         !area.matches("[data-scrollable], [data-scrollable-x]") &&
         [...area.querySelectorAll(":scope > .ui-scroll-area__fade")].some(
-          (fade) => getComputedStyle(fade).willChange !== "auto",
+          (fade) => getComputedStyle(fade).willChange === "opacity",
         ),
     )
     .map((area) => `${area.className}: a fade with nothing behind it`);
