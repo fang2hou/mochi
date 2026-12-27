@@ -183,7 +183,7 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ],
           },
           amount: {
-            why: "折り目で百の位が読めません。明細の合計は3,880円です。",
+            why: "折り目で百の位がはっきり読めません。明細の合計は3,880円です。",
             readings: [
               { value: "3880", note: "明細の合計と一致" },
               { value: "3380" },
@@ -429,7 +429,7 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ],
           },
           amount: {
-            why: "折痕挡住了一位数字，明细相加为 128 元。",
+            why: "折痕穿过一位数字，明细相加为 128 元。",
             readings: [{ value: "128", note: "与明细一致" }, { value: "123" }],
           },
         },

@@ -13,6 +13,7 @@ import { looseFades } from "./loose-fades";
 import { markedNames } from "./marked-names";
 import { restless } from "./restless";
 import { restlessSteps } from "./restless-steps";
+import { squareGrounds } from "./square-grounds";
 import { unparallelCorners } from "./parallel-corners";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
@@ -161,6 +162,7 @@ async function visit(language: string, tab: number) {
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
       for (const each of await page.evaluate(buriedTooltips)) report(each);
+      for (const each of await page.evaluate(squareGrounds)) report(each);
       for (const fade of await page.evaluate(looseFades)) report(fade);
       // Safari rounds lengths in its own way, above all under a zoom, so it is the one where a part may never settle.
       if (inSafari) {

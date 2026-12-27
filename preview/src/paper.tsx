@@ -2,7 +2,8 @@ import { type ReactNode, use, createContext } from "react";
 import { DocumentPage, DocumentPlace } from "../../registry/ui/document-view";
 import "./paper.css";
 
-// Where two readings of a value part, the print is worn, so that the paper shows why it is asked for.
+// Where two readings of a value part, the print is damaged as the agent says: blurred on a scanned sheet, broken by a
+// fold on a receipt.
 const WornContext = createContext<Readonly<Record<string, readonly string[]>>>(
   {},
 );
@@ -30,7 +31,9 @@ export function Printed({ id, children }: PrintedProps) {
     ) : (
       <>
         {children.slice(0, at)}
-        <span className="pv-paper__worn">{children[at]}</span>
+        <span className="pv-paper__worn">
+          <span>{children[at]}</span>
+        </span>
         {children.slice(at + 1)}
       </>
     );

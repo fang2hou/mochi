@@ -184,7 +184,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
             value: "052-010-4178",
             document: "contract",
             ask: {
-              why: "スキャンがかすれて末尾の数字が判別できません。",
+              why: "スキャン画像で末尾の数字がぼやけています。",
               readings: [{ value: "052-010-4178" }, { value: "052-010-4173" }],
             },
           },
@@ -390,7 +390,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
       "国税庁の適格請求書発行事業者公表サイトにこの登録番号が見当たりません。保存は中断されました。",
     rejectedAsk: {
       flag: "照合エラー",
-      why: "公表サイトのデータに該当する番号がありません。スキャン画像の先頭の「8」が「3」の可能性があります。",
+      why: "公表サイトのデータに該当する番号がありません。スキャン画像の先頭の「8」がぼやけており、「3」の可能性があります。",
       readings: [
         { value: "T3180001062418", note: "該当あり：株式会社青葉紙業" },
         { value: "T8180001062418", note: "該当なし" },
@@ -417,7 +417,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           },
           { plan: "36項目を入力中", result: "36項目の入力完了", ms: 1700 },
         ],
-        text: "フォームへの入力が終わりました。36項目のうち31項目は書類どおりです。残りの5項目だけ確認をお願いします。2023年からの変更が3件、文字のかすれが1件、書類間の食い違いが1件あります。",
+        text: "フォームへの入力が終わりました。36項目のうち31項目は書類どおりです。残りの5項目だけ確認をお願いします。2023年からの変更が3件、スキャンのぼやけが1件、書類間の食い違いが1件あります。",
         work: { kind: "supplier" },
       },
       registered: {
@@ -583,7 +583,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
             value: "0573-85550178",
             document: "contract",
             ask: {
-              why: "扫描件里最后一位数字不太清晰。",
+              why: "扫描件里最后一位数字模糊。",
               readings: [
                 { value: "0573-85550178" },
                 { value: "0573-85550173" },
@@ -790,7 +790,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
     rejectedNote: "税务登记名录中查不到该纳税人识别号，尚未保存任何内容。",
     rejectedAsk: {
       flag: "未通过",
-      why: "税务局登记名录中没有这个号码对应的企业。扫描件里的 8 也可能是 3。",
+      why: "税务局登记名录中没有这个号码对应的企业。扫描件里的 8 较模糊，也可能是 3。",
       readings: [
         { value: "913304026971413275", note: "查到企业为青禾纸业有限公司" },
         { value: "913304026971418275", note: "未查到对应企业" },
@@ -813,7 +813,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           },
           { plan: "正在填写 36 个字段", result: "已填写 36 个字段", ms: 1700 },
         ],
-        text: "登记表已经填好了。36 项里有 31 项与材料完全一致，还有 5 项需要你确认，其中 3 项自 2023 年以来有变更，1 项字迹模糊，1 项在两份材料里不一致。",
+        text: "登记表已经填好了。36 项里有 31 项与材料完全一致，还有 5 项需要你确认，其中 3 项自 2023 年以来有变更，1 项扫描模糊，1 项在两份材料里不一致。",
         work: { kind: "supplier" },
       },
       registered: {
@@ -1181,7 +1181,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
     rejectedNote: "This EIN doesn't match IRS TIN records. Nothing was saved.",
     rejectedAsk: {
       flag: "Rejected",
-      why: "IRS TIN matching has no record of a company under this EIN. On the scan, the 8 could be a 3.",
+      why: "IRS TIN matching has no record of a company under this EIN. On the scan, the 8 is blurry and could be a 3.",
       readings: [
         { value: "93-0413276", note: "Match: Alder Paper Co." },
         { value: "93-0418276", note: "No match" },

@@ -131,7 +131,7 @@ export default {
             value: "04 65 71 01 78",
             document: "contract",
             ask: {
-              why: "Le dernier chiffre est peu lisible sur le scan.",
+              why: "Le dernier chiffre est flou sur le scan.",
               readings: [
                 { value: "04 65 71 01 78" },
                 { value: "04 65 71 01 73" },
@@ -342,7 +342,7 @@ export default {
       "Ce numéro de TVA ne figure pas au répertoire Sirene de l’Insee. Rien n’a été enregistré.",
     rejectedAsk: {
       flag: "Rejeté",
-      why: "Aucune société ne porte ce numéro au répertoire Sirene. Sur le scan, le 8 ressemble à un 3.",
+      why: "Aucune société ne porte ce numéro au répertoire Sirene. Sur le scan, le 8 est flou et pourrait être un 3.",
       readings: [
         {
           value: "FR 72 509413276",
@@ -378,7 +378,7 @@ export default {
               ms: 1700,
             },
           ],
-          text: "La fiche est remplie. 31 champs sur 36 concordent avec les documents. J’ai besoin de vous pour les cinq restants : trois ont changé depuis 2023, un est difficile à lire et un diffère entre deux pièces.",
+          text: "La fiche est remplie. 31 champs sur 36 concordent avec les documents. J’ai besoin de vous pour les cinq restants : trois ont changé depuis 2023, un est flou sur le scan et un diffère entre deux pièces.",
           work: { kind: "supplier" },
         },
       registered: {
