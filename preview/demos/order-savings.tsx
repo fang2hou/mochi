@@ -18,6 +18,12 @@ import {
   PaymentMethod,
   PaymentMethodList,
 } from "../../registry/ui/payment-method";
+import { ApplePayMark } from "../../registry/ui/payment-marks";
+import {
+  AlipayMark,
+  WeChatPayMark,
+} from "../../registry/ui/payment-marks-china";
+import { PayPayMark } from "../../registry/ui/payment-marks-japan";
 import { RedeemCode, type RedeemState } from "../../registry/ui/redeem-code";
 import { useUiLocale } from "../../registry/ui/ui-text";
 import {
@@ -206,10 +212,18 @@ function Checkout() {
       </OrderSavings>
       <PaymentMethodList value={method} onValueChange={setMethod} shown={2}>
         <PaymentMethod value="card" kind="card" />
-        <PaymentMethod value="apple-pay" kind="apple-pay" />
-        <PaymentMethod value="paypay" kind="paypay" />
-        <PaymentMethod value="alipay" kind="alipay" />
-        <PaymentMethod value="wechat-pay" kind="wechat-pay" />
+        <PaymentMethod
+          value="apple-pay"
+          kind="apple-pay"
+          mark={<ApplePayMark />}
+        />
+        <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />} />
+        <PaymentMethod value="alipay" kind="alipay" mark={<AlipayMark />} />
+        <PaymentMethod
+          value="wechat-pay"
+          kind="wechat-pay"
+          mark={<WeChatPayMark />}
+        />
       </PaymentMethodList>
       <FeedbackButton
         tone="primary"
