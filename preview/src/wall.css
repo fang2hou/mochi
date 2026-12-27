@@ -8,6 +8,7 @@
 
 .pv-piece {
   --column: 1;
+  container: pv-piece / inline-size;
   position: absolute;
   left: calc((var(--column) - 1) * (var(--column-width) + var(--gap)));
   width: var(--column-width);
@@ -129,6 +130,30 @@
   gap: var(--space-4);
 }
 
+@container pv-piece (width < 352px) {
+  .pv-piece__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+
+  .pv-piece__actions > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (pointer: coarse) {
+  @container pv-piece (width < 408px) {
+    .pv-piece__actions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: row;
+    }
+
+    .pv-piece__actions > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
 .pv-basics__pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -143,7 +168,9 @@
 }
 
 .pv-basics__small {
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: var(--space-5) var(--space-8);
 }
 
 .pv-basics__badges {
@@ -237,11 +264,40 @@
 }
 
 .pv-claims .ui-table__head:nth-child(3) {
-  width: 76px;
+  width: 100px;
 }
 
 .pv-claims .ui-table__head:nth-child(4) {
-  width: 88px;
+  width: 92px;
+}
+
+.pv-claims__below {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .pv-claims .ui-table__head:nth-child(3) {
+    width: 108px;
+  }
+
+  .pv-claims .ui-table__head:nth-child(4) {
+    width: 100px;
+  }
+}
+
+/* The state goes below the amount where it has no room for a column of its own. */
+@container pv-piece (width < 420px) {
+  .pv-claims .pv-claims__state {
+    display: none;
+  }
+
+  .pv-claims .ui-table__head:nth-child(4) {
+    width: 108px;
+  }
+
+  .pv-claims__below {
+    display: block;
+  }
 }
 
 .pv-claims span:is(.pv-claims__title, .pv-claims__person) {

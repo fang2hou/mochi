@@ -43,6 +43,12 @@
   translate: -10px 58px;
 }
 
+@container pv-scene (width < 300px) {
+  .pv-documents.ui-list {
+    inset-inline: 10px;
+  }
+}
+
 /* Its longer titles go on as far as they need, and the list with them over the edge. */
 .pv-documents.ui-list:lang(fr) {
   inset-inline-end: -64px;

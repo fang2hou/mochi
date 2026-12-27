@@ -13,7 +13,7 @@
 /* Two short answers side by side, and the whole width for one's own. */
 .pv-asked > .ui-radio-group {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
   gap: 8px;
 }
 
