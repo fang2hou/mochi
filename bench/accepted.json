@@ -1348,6 +1348,25 @@
     "js": 3.2,
     "css": 1.9
   },
+  "order-code": {
+    "nodes": 36,
+    "listeners": 2,
+    "observers": 5,
+    "mountRenders": 41,
+    "mountCommits": 3,
+    "mountForced": 2,
+    "updateRenders": 48,
+    "updateCommits": 6,
+    "updateStyled": 193,
+    "updateForced": 10,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 17.9,
+    "css": 7.1
+  },
   "order-savings": {
     "nodes": 28,
     "listeners": 1,
@@ -1357,14 +1376,14 @@
     "mountForced": 0,
     "updateRenders": 14,
     "updateCommits": 3,
-    "updateStyled": 478,
-    "updateForced": 8,
+    "updateStyled": 472,
+    "updateForced": 3,
     "actRenders": 0,
     "actForced": 1,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 10.3,
+    "js": 10.5,
     "css": 5.1
   },
   "page": {
@@ -2219,7 +2238,7 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 4.5,
+    "js": 5.1,
     "css": 0.5
   },
   "textarea": {
@@ -2242,7 +2261,7 @@
     "css": 2.5
   },
   "till-card": {
-    "nodes": 43,
+    "nodes": 42,
     "listeners": 0,
     "observers": 9,
     "mountRenders": 24,
@@ -2250,15 +2269,15 @@
     "mountForced": 1,
     "updateRenders": 24,
     "updateCommits": 1,
-    "updateStyled": 102,
+    "updateStyled": 99,
     "updateForced": 1,
     "actRenders": 0,
     "actForced": 1,
-    "layers": 7,
+    "layers": 6,
     "endless": 0,
     "restWork": 0,
     "js": 14,
-    "css": 5.1
+    "css": 5.2
   },
   "time-range-picker": {
     "nodes": 354,

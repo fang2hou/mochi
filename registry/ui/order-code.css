@@ -1,0 +1,20 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* The line for what went wrong is the room below. */
+  .ui-order-code > .ui-order-saving__panel > .ui-collapsible__content {
+    padding-block-end: 0;
+  }
+
+  .ui-order-code .ui-order-saving__name {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Its middle stands under that of a radio, whose end is that of a switch. */
+  .ui-order-code
+    > .ui-order-saving__head
+    > .ui-redeem-code__remove.ui-icon-button {
+    margin-inline-end: calc(var(--space-3) * -1);
+    color: var(--color-text-2);
+  }
+}

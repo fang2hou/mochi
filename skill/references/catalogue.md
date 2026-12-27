@@ -199,6 +199,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `letter-transition`: Renders `text-morph` character transitions while keeping the full text intact in the DOM.
 - `member-number`: Checks the length and check digit of a member number and groups its digits.
 - `money-format`: Formats an amount in its currency and locale, optionally signed or without cents.
+- `order-code`: The row of a promo or gift code in `order-savings`: the field of `redeem-code` until a code holds, then the code with what it takes off and a button to take it back.
 - `order-sums`: Works out what each saving takes off an order and how many points it can use.
 - `payment-card-fields`: Fields for card number, expiry, security code, and name (`PaymentCardFields`), or together with the card (`PaymentCardForm`). Groups digits by network; stores and sends nothing. Not for: a production checkout: card data belongs in the hosted fields of your payment provider.
 - `payment-code`: QR code for paying by phone, with the time left and a button for a new one once it has expired.
@@ -237,7 +238,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `steady-text`: Works out how much of a text that comes in lumps is to be shown, for `use-steady-text`.
 - `success-glow`: Subtle edge glow on a custom control after its checkmark draws: call `successGlow(control, { after })` in the press handler. Configured with `--glow-color`, `--glow-spread`, and `--glow-duration`. Not for: `feedback`, `checkbox`, and `toast`, which include it; background value changes, initial render, errors, or decoration.
 - `text-diff`: Computes shared characters and per-character interpolation paths between two strings, even mid-transition.
-- `till-card`: The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several in a pocket and draws one out.
+- `till-card`: The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several and draws one out; with an `action` they stand in a pocket, without one the last lies there whole.
 - `time-format`: Locale-aware clock times, durations, and dates.
 - `toggle-icon`: Crossfades an outline icon to its filled state in place, for custom buttons with `aria-pressed`: `<ToggleIcon off={…} on={…} />`. Not for: a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.
 - `transcript`: Live voice transcript: finalized words at full contrast, interim or unspoken words muted.

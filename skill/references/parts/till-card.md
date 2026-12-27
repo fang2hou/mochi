@@ -1,6 +1,6 @@
 # till-card
 
-The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several in a pocket and draws one out.
+The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several and draws one out; with an `action` they stand in a pocket, without one the last lies there whole.
 
 ```sh
 bunx --bun shadcn@latest add fang2hou/mochi/till-card

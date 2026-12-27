@@ -50,6 +50,7 @@ import { DigitsInput } from "../registry/ui/digits-input";
 import { GiftCard } from "../registry/ui/gift-card";
 import { MemberCard } from "../registry/ui/member-card";
 import { MemberLink } from "../registry/ui/member-link";
+import { OrderCode } from "../registry/ui/order-code";
 import { OrderSaving, OrderSavings } from "../registry/ui/order-savings";
 import { RedeemCode } from "../registry/ui/redeem-code";
 import { ScanCode } from "../registry/ui/scan-code";
@@ -651,6 +652,33 @@ export const inputs = {
       </BaseField.Root>
     ),
     act: "type",
+  },
+  "order-code": {
+    mochi: ({ turn }) => (
+      <OrderCode
+        name="Promo code"
+        value="WINTER24"
+        state={isOdd(turn) ? "done" : "idle"}
+        off={8}
+        left={56}
+        onValueChange={nothing}
+        onRedeem={nothing}
+        onRemove={nothing}
+      />
+    ),
+    bare: ({ turn }) =>
+      isOdd(turn) ? (
+        <p>
+          WINTER24 -$8 <button type="button">Remove</button>
+        </p>
+      ) : (
+        <BaseField.Root>
+          <BaseField.Label>Promo code</BaseField.Label>
+          <BaseInput value="WINTER24" onValueChange={nothing} />
+          <button type="button">Apply</button>
+        </BaseField.Root>
+      ),
+    act: "none",
   },
   "order-savings": {
     mochi: ({ turn }) => (

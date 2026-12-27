@@ -8,7 +8,7 @@ Not for: calculating prices on a server; `takeOff` in `order-sums` is for displa
 bunx --bun shadcn@latest add fang2hou/mochi/order-savings
 ```
 
-Files: `order-savings.tsx`, `order-savings.css`. Comes with: `button`, `collapsible`, `counted-amount`, `icon`, `money-format`, `number-field`, `order-sums`, `part`, `payment-icons`, `press`, `redeem-code`, `slider`, `switch`, `text-morph`, `ui-text`.
+Files: `order-savings.tsx`, `order-savings.css`. Comes with: `button`, `collapsible`, `counted-amount`, `money-format`, `number-field`, `order-sums`, `part`, `press`, `slider`, `switch`, `text-morph`, `ui-text`.
 
 ## Components
 
@@ -22,12 +22,6 @@ Files: `order-savings.tsx`, `order-savings.css`. Comes with: `button`, `collapsi
   - `trailing`: At the end of the row in the place of the switch, such as a button that takes it back.
   - `open`: Whether `children` are seen. By itself while it is used, or always without a switch.
   - `children`: How much of it is used, or the field for a code.
-- `OrderCode`: `name: string`, `mark?: ReactNode`, `off: number`, `left: number`, `leftLabel?: string`, `onRemove: () => void`, `className?: string`, `value: string`, `onValueChange: (value: string) => void`, `state: RedeemState`, `onRedeem: (code: string) => void`, `rule?: RedeemCodeRule`, `message?: string`, `blockedUntil?: number`, `placeholder?: string`, `disabled?: boolean`, `texts?: Readonly<Partial<Record<RedeemText, string>>>`; plus the props of `<div>`
-  - `name`: What stands in the row until a code is in use, whose place it then takes.
-  - `value`: As it stands in the field. It stays there whatever comes of it.
-  - `onRedeem`: With the code as it was meant: without gaps, in capitals.
-  - `message`: Says more than the usual sentence, such as from which sum the code holds.
-  - `blockedUntil`: Until when nobody can try, in milliseconds, for `blocked`.
 - `PointsAmount`: `value: number`, `onValueChange: (value: number) => void`, `left: number`, `label?: string`, `allLabel?: string`, `unit?: string`, `balance: number`, `worth: number`, `step?: number`
   - `left`: What is left to pay before the points.
   - `worth`: What one point is worth, such as 1 for a yen or 0.01 for a cent.

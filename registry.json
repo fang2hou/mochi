@@ -142,6 +142,7 @@
         "fang2hou/mochi/notice",
         "fang2hou/mochi/number-field",
         "fang2hou/mochi/option-list",
+        "fang2hou/mochi/order-code",
         "fang2hou/mochi/order-savings",
         "fang2hou/mochi/order-sums",
         "fang2hou/mochi/page",
@@ -3461,6 +3462,34 @@
       ]
     },
     {
+      "name": "order-code",
+      "type": "registry:ui",
+      "title": "order-code",
+      "description": "The row of a promo or gift code in order-savings: the field of redeem-code until a code holds, then the code with what it takes off and a button to take it back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/order-savings",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/payment-icons",
+        "fang2hou/mochi/redeem-code",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/order-code.tsx",
+          "type": "registry:ui",
+          "target": "@ui/order-code.tsx"
+        },
+        {
+          "path": "registry/ui/order-code.css",
+          "type": "registry:ui",
+          "target": "@ui/order-code.css"
+        }
+      ]
+    },
+    {
       "name": "order-savings",
       "type": "registry:ui",
       "title": "Checkout savings",
@@ -3471,14 +3500,11 @@
         "fang2hou/mochi/button",
         "fang2hou/mochi/collapsible",
         "fang2hou/mochi/counted-amount",
-        "fang2hou/mochi/icon",
         "fang2hou/mochi/money-format",
         "fang2hou/mochi/number-field",
         "fang2hou/mochi/order-sums",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/payment-icons",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/redeem-code",
         "fang2hou/mochi/slider",
         "fang2hou/mochi/switch",
         "fang2hou/mochi/text-morph",
@@ -5727,7 +5753,7 @@
       "name": "till-card",
       "type": "registry:ui",
       "title": "till-card",
-      "description": "The shared behavior of member-card and gift-card: a slip with the code comes out from under the card, and the screen stays awake. CardWallet holds several in a pocket and draws one out.",
+      "description": "The shared behavior of member-card and gift-card: a slip with the code comes out from under the card, and the screen stays awake. CardWallet holds several and draws one out; with an action they stand in a pocket, without one the last lies there whole.",
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/card-face",

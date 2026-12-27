@@ -3,8 +3,8 @@ import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import { formatMoney } from "../../registry/ui/money-format";
+import { OrderCode } from "../../registry/ui/order-code";
 import {
-  OrderCode,
   OrderSaving,
   OrderSavings,
   PointsAmount,

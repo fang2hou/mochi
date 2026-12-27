@@ -960,8 +960,11 @@ const id = toast.add({
     use: "Points, gift cards, and codes taken off an order one after another, each with what it takes off and what is left to pay; `PointsAmount` uses a part of the points. Stands between the order summary and `payment-method`.",
     not: "calculating prices on a server; `takeOff` in `order-sums` is for display.",
   },
+  "order-code": {
+    use: "The row of a promo or gift code in `order-savings`: the field of `redeem-code` until a code holds, then the code with what it takes off and a button to take it back.",
+  },
   "till-card": {
-    use: "The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several in a pocket and draws one out.",
+    use: "The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several and draws one out; with an `action` they stand in a pocket, without one the last lies there whole.",
   },
   "scan-code": {
     use: "Barcode (Code 128) or QR code for a scanner, dark on light in either color scheme.",
