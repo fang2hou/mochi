@@ -15,7 +15,7 @@ import {
   TableRow,
 } from "../../registry/ui/table";
 import type { UiLanguage } from "../../registry/ui/ui-text";
-import { colourOf, contrast, grade, hexOf, over, parseColour } from "./colour";
+import { coloursOf, contrast, grade, hexOf, over, parseColour } from "./colour";
 import { timeInMs } from "./css-time";
 import {
   Code,
@@ -27,6 +27,7 @@ import {
   uiLanguages,
 } from "./demo";
 import { useTexts } from "./language";
+import { Later } from "./later";
 import { useLookVersion } from "./look-passage";
 import { frameTexts } from "./texts";
 import { ThemesSection } from "./themes-section";
@@ -53,15 +54,16 @@ function readTokens(): Tokens {
       // A sheet from another origin cannot be read and holds no token of ours.
     }
   }
+  const all = [...names];
+  // Read before the probes for the colours change the page.
   const computed = getComputedStyle(document.documentElement);
-  return new Map(
-    [...names].map((name) => [
-      name,
-      name.startsWith("--color-")
-        ? hexOf(colourOf(name, document.body))
-        : computed.getPropertyValue(name).trim(),
-    ]),
+  const tokens = new Map(
+    all.map((name) => [name, computed.getPropertyValue(name).trim()]),
   );
+  const colourNames = all.filter((name) => name.startsWith("--color-"));
+  for (const [index, colour] of coloursOf(colourNames, document.body).entries())
+    tokens.set(colourNames[index]!, hexOf(colour));
+  return tokens;
 }
 
 function useTokens(): Tokens {
@@ -220,6 +222,9 @@ function Swatch({ name, value, tokens }: SwatchProps) {
   );
 }
 
+const heightOf = (swatches: number, inRow: number) =>
+  Math.ceil(swatches / inRow) * 166 + 16;
+
 function Colours({ tokens }: TokensProps) {
   const t = useTexts(tokenTexts);
   const rest = new Map(withPrefix(tokens, "--color-"));
@@ -229,14 +234,25 @@ function Colours({ tokens }: TokensProps) {
         const members = [...rest].filter(([name]) => pattern.test(name));
         for (const [name] of members) rest.delete(name);
         return (
-          <div key={family} className="pv-tokens__family">
-            <h4 className="ui-chrome">{t[family]}</h4>
-            <div className="pv-swatches">
-              {members.map(([name, value]) => (
-                <Swatch key={name} name={name} value={value} tokens={tokens} />
-              ))}
+          <Later
+            key={family}
+            height={heightOf(members.length, 5)}
+            narrow={heightOf(members.length, 2)}
+          >
+            <div className="pv-tokens__family">
+              <h4 className="ui-chrome">{t[family]}</h4>
+              <div className="pv-swatches">
+                {members.map(([name, value]) => (
+                  <Swatch
+                    key={name}
+                    name={name}
+                    value={value}
+                    tokens={tokens}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          </Later>
         );
       })}
     </DemoSection>
@@ -623,12 +639,24 @@ export function TokensPage() {
         <article className="pv-page">
           <ThemesSection />
           <Colours tokens={tokens} />
-          <Type tokens={tokens} />
-          <Space tokens={tokens} />
-          <Corners tokens={tokens} />
-          <NestedSizes />
-          <Shadows tokens={tokens} />
-          <Motion tokens={tokens} />
+          <Later height={818} narrow={1106}>
+            <Type tokens={tokens} />
+          </Later>
+          <Later height={317} narrow={477}>
+            <Space tokens={tokens} />
+          </Later>
+          <Later height={971} narrow={1709}>
+            <Corners tokens={tokens} />
+          </Later>
+          <Later height={787} narrow={849}>
+            <NestedSizes />
+          </Later>
+          <Later height={239} narrow={393}>
+            <Shadows tokens={tokens} />
+          </Later>
+          <Later height={425} narrow={675}>
+            <Motion tokens={tokens} />
+          </Later>
         </article>
       )}
     </ScrollArea>

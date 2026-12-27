@@ -46,25 +46,14 @@ import { LanguageSwitch } from "./language-switch";
 import { loadsAhead, loadWhenIdle, nothingToLoad } from "./loading";
 import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
-import { pageCode } from "./page-code";
-import { ChatSkeleton } from "./page-skeletons";
-import { PartPage, propsCode, viewOf } from "./part-page";
+import { FrameSkeleton, PageSkeleton } from "./page-skeletons";
+import { chatCode, codeFor, pageName, pageOf, propsCode } from "./pages";
+import { PartPage } from "./part-page";
 import { useRoute, useShownRoute } from "./route";
 import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
 import { TokensPage } from "./tokens-page";
-
-const chatCode = pageCode(
-  () => import("./chat-page"),
-  "chat",
-  "chat-expenses",
-  "chat-supplier",
-  "chat-trip",
-  "chat-meeting",
-  "chat-shopping",
-  "chat-proposal",
-);
 
 function Navigation() {
   const [route] = useRoute().split("/");
@@ -270,14 +259,20 @@ function Head({ navigation }: HeadProps) {
 }
 
 export function App() {
-  const route = useShownRoute();
+  const route = useShownRoute(codeFor);
   const language = useLanguage();
-  const [name, view] = route.split("/");
-  const current = demos.find((demo) => demo.name === name);
-  const partView = viewOf(view);
-  const chats = name === "chat";
+  // Another page is asked for the moment it is pressed, and it is shown once it is built.
+  const asked = useRoute(pageName);
+  const leaves = asked !== pageName(route);
+  const next = pageOf(asked);
+  const page = pageOf(route);
+  const chats = page.kind === "chat";
+  const leavesFrame = leaves && chats !== (next.kind === "chat");
+  const leavesSheet = leaves && !leavesFrame && page.kind !== next.kind;
   const ChatPage = useLazyModule(chats ? chatCode : nothingToLoad);
-  const Samples = useLazyModule(current?.code ?? nothingToLoad);
+  const Samples = useLazyModule(
+    page.kind === "part" ? page.demo.code : nothingToLoad,
+  );
   useEffect(() => loadWhenIdle([propsCode, chatCode]), []);
   useEffect(() => {
     const { title, description } = textsIn(headTexts, language);
@@ -292,9 +287,15 @@ export function App() {
         <Head navigation={<SidebarTrigger />} />
         <ContentTransition
           value={chats}
-          loading={ChatPage === undefined}
-          skeleton={<ChatSkeleton />}
+          loading={leavesFrame || ChatPage === undefined}
+          skeleton={
+            <FrameSkeleton
+              page={leavesFrame ? next : page}
+              navigation={<Navigation />}
+            />
+          }
           className="pv-frame__body"
+          data-leaving={leavesFrame || undefined}
         >
           <div className="pv-below">
             {ChatPage ? (
@@ -304,18 +305,21 @@ export function App() {
                 <Navigation />
                 <SidebarInset className="pv-sheet">
                   <ContentTransition
-                    value={
-                      current ? "part" : name === "tokens" ? name : "opening"
-                    }
-                    className="pv-fill"
+                    value={page.kind}
+                    loading={leavesSheet}
+                    skeleton={<PageSkeleton page={next} />}
+                    className="pv-pages pv-fill"
+                    data-leaving={leavesSheet || undefined}
                   >
-                    {current ? (
+                    {page.kind === "part" ? (
                       <PartPage
-                        demo={current}
+                        demo={page.demo}
                         Samples={Samples ?? undefined}
-                        view={partView}
+                        view={page.view}
+                        asked={asked}
+                        leaves={leaves}
                       />
-                    ) : name === "tokens" ? (
+                    ) : page.kind === "tokens" ? (
                       <TokensPage />
                     ) : (
                       <OpeningPage />

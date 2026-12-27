@@ -7,8 +7,16 @@ import {
 import { still } from "../../registry/ui/glide";
 import { pageMoves, type PageMoves } from "../../registry/ui/sidebar-inset";
 import { watchSize } from "../../registry/ui/together";
-import { colourOf } from "./colour";
+import { coloursOf } from "./colour";
 import { fragmentShader, vertexShader } from "./mochi-shader";
+
+const inks = [
+  ["powder", "--pv-kinako"],
+  ["dough", "--pv-mochi"],
+  ["page", "--color-surface"],
+  ["night", "--pv-night"],
+  ["glimmer", "--pv-glimmer"],
+] as const;
 
 // The shape is designed at this width, and its foot stands this far above the lower edge of its box.
 const designWidth = 590;
@@ -138,16 +146,17 @@ function painterOf(canvas: HTMLCanvasElement): Painter | undefined {
 
   return {
     dye(atNight) {
-      for (const [name, token] of [
-        ["powder", "--pv-kinako"],
-        ["dough", "--pv-mochi"],
-        ["page", "--color-surface"],
-        ["night", "--pv-night"],
-        ["glimmer", "--pv-glimmer"],
-      ] as const) {
-        const [red, green, blue] = colourOf(token, canvas);
-        gl.uniform3f(uniform(name), red / 255, green / 255, blue / 255);
-      }
+      const colours = coloursOf(
+        inks.map(([, token]) => token),
+        canvas,
+      );
+      for (const [index, [red, green, blue]] of colours.entries())
+        gl.uniform3f(
+          uniform(inks[index]![0]),
+          red / 255,
+          green / 255,
+          blue / 255,
+        );
       gl.uniform1i(uniform("atNight"), atNight ? 1 : 0);
     },
     draw({ boxes: { frame, place }, press, moving, share }) {

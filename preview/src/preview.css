@@ -44,6 +44,32 @@
   height: 100%;
 }
 
+/* The page that was left gives way at once, before the next one is built. Each names what fades by a class: for a `*`
+   the browser would work out the styles of all that is in it. */
+.pv-pages[data-leaving]
+  > .ui-content-transition__layer:not([data-skeleton])
+  > .pv-main,
+.pv-pages
+  > .ui-content-transition__layer[data-away]:not([data-skeleton])
+  > .pv-main,
+.pv-part-page__view[data-leaving]
+  > .ui-content-transition__layer:not([data-skeleton])
+  > .pv-fill,
+.pv-part-page__view
+  > .ui-content-transition__layer[data-away]:not([data-skeleton])
+  > .pv-fill,
+.pv-frame__body[data-leaving]
+  > .ui-content-transition__layer:not([data-skeleton])
+  > .pv-below
+  > .pv-sheet,
+.pv-frame__body
+  > .ui-content-transition__layer[data-away]:not([data-skeleton])
+  > .pv-below
+  > .pv-sheet {
+  opacity: 0.4;
+  transition: opacity var(--duration-fade-out) var(--ease);
+}
+
 .pv-frame code,
 .pv-frame pre,
 .pv-nav code,

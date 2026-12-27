@@ -84,11 +84,11 @@ function watch(page: Page, report: (problem: string) => void) {
   });
 }
 
-// The page of the route stands there alone, without a skeleton and without the page before it.
+// The page of the route stands there alone and whole, without a skeleton and without the page before it.
 function isThere(route: string): boolean {
   const [part = "", view] = route.split("/");
   const leaves = document.querySelector(
-    ":is(.pv-frame__body, .ui-sidebar-inset__content > *, .pv-part-page__view):is([data-exchanging], :has(> [data-skeleton]))",
+    ":is(.pv-frame__body, .ui-sidebar-inset__content > *, .pv-part-page__view):is([data-leaving], [data-exchanging], :has(> [data-skeleton])), .pv-later:not([data-here])",
   );
   if (leaves !== null) return false;
   const has = (selector: string) => document.querySelector(selector) !== null;

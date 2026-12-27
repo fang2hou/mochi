@@ -1,5 +1,5 @@
 import { Download } from "lucide-react";
-import { type ComponentType, useRef } from "react";
+import { type ComponentType, useRef, useState } from "react";
 import { installCommand } from "../../tooling/brand";
 import { Button } from "../../registry/ui/button";
 import { TextMorph } from "../../registry/ui/text-morph";
@@ -21,23 +21,12 @@ import { DemoBoundary } from "./demo-boundary";
 import { Code } from "./demo";
 import { demos, type Demo } from "./demos";
 import { textsIn, useLanguage, useTexts } from "./language";
+import { BuiltWhole } from "./later";
 import { loadsAhead, nothingToLoad } from "./loading";
-import { pageCode } from "./page-code";
 import { usePackageManager } from "./package-manager";
-import {
-  ExamplesSkeleton,
-  PropsSkeleton,
-  SamplesSkeleton,
-} from "./page-skeletons";
-import { useRoute } from "./route";
+import { ViewSkeleton } from "./page-skeletons";
+import { pageOf, type PartView, propsCode } from "./pages";
 import { frameTexts } from "./texts";
-
-export type PartView = "samples" | "props";
-
-export const viewOf = (part: string | undefined): PartView =>
-  part === "props" ? "props" : "samples";
-
-export const propsCode = pageCode(() => import("./props-view"));
 
 function Install({ demo }: { readonly demo: Demo }) {
   const t = useTexts(frameTexts);
@@ -116,10 +105,7 @@ interface PartHeadProps {
   readonly view: PartView;
 }
 
-// The switch shows where the address points, a moment before the page is there.
 function PartHead({ demo, view }: PartHeadProps) {
-  const [name, askedView] = useRoute().split("/");
-  const asked = name === demo.name ? viewOf(askedView) : view;
   const t = useTexts(frameTexts);
   const language = useLanguage();
   const views = usePresence(
@@ -149,7 +135,7 @@ function PartHead({ demo, view }: PartHeadProps) {
                 { value: "samples", label: t.samples },
                 { value: "props", label: t.props },
               ]}
-              value={asked}
+              value={view}
               onValueChange={(next) => {
                 location.hash = `#/${demo.name}${next === "props" ? "/props" : ""}`;
               }}
@@ -163,43 +149,61 @@ function PartHead({ demo, view }: PartHeadProps) {
   );
 }
 
+function SamplesIn({ Samples }: { readonly Samples: ComponentType }) {
+  const language = useLanguage();
+  const [first] = useState(language);
+  return (
+    <BuiltWhole value={language !== first}>
+      <Samples key={language} />
+    </BuiltWhole>
+  );
+}
+
 interface PartPageProps extends PartHeadProps {
   // Its name is known before its samples are here.
   readonly Samples: ComponentType | undefined;
+  // The name of the page the address points to, a moment before that page is there.
+  readonly asked: string;
+  readonly leaves: boolean;
 }
 
-// The head stays for all parts, and only the letters of the name that differ change.
-export function PartPage({ demo, view, Samples }: PartPageProps) {
-  const language = useLanguage();
+// The head stays for all parts, and only the letters of the name that differ change. It names the part that was asked
+// for at once.
+export function PartPage({
+  demo,
+  view,
+  Samples,
+  asked,
+  leaves,
+}: PartPageProps) {
   const Props = useLazyModule(view === "props" ? propsCode : nothingToLoad);
-  const Waiting =
-    view === "props"
-      ? PropsSkeleton
-      : demo.inFrames
-        ? ExamplesSkeleton
-        : SamplesSkeleton;
+  const page = pageOf(asked);
+  const next = page.kind === "part" ? page : { demo, view };
   return (
     <div className="pv-main pv-part-page">
       <div className="pv-part-page__head">
-        <PartHead demo={demo} view={view} />
+        <PartHead demo={next.demo} view={next.view} />
       </div>
       <ContentTransition
         value={`${demo.name} ${view}`}
         loading={
-          Samples === undefined || (view === "props" && Props === undefined)
+          leaves ||
+          Samples === undefined ||
+          (view === "props" && Props === undefined)
         }
         skeleton={
           <ScrollArea className="pv-fill">
-            <Waiting />
+            <ViewSkeleton demo={next.demo} view={next.view} />
           </ScrollArea>
         }
         className="pv-part-page__view"
+        data-leaving={leaves || undefined}
       >
         <ScrollArea className="pv-fill">
           <article className="pv-page">
             <DemoBoundary name={demo.name}>
               {view === "samples"
-                ? Samples && <Samples key={language} />
+                ? Samples && <SamplesIn Samples={Samples} />
                 : Props && <Props name={demo.name} />}
             </DemoBoundary>
           </article>

@@ -6,7 +6,7 @@ import { unrestOf } from "./at-rest";
 import { serveSite } from "./built-site";
 import { benchPage, weigh, type Weight } from "./perf-build";
 import { changesAgainstMain } from "./perf-changes";
-import { count, openBench, time, type OpenBench } from "./perf-measure";
+import { count, openBench, time, trace, type OpenBench } from "./perf-measure";
 import {
   brokenLimits,
   limitsOf,
@@ -35,6 +35,9 @@ const withoutCase = new Set(["lazy-module", "use-scale-correction"]);
 
 const restingRoutes = ["", "chat", "tokens"];
 const patienceMs = 10_000;
+// Elements whose styles are worked out on the way from the opening page to the tokens, each as often as it happens. It
+// takes about 25,000; one more question a token to the old page makes it hundreds of thousands.
+const mostStyled = 100_000;
 
 const start = performance.now();
 const { changed, touched } =
@@ -91,6 +94,28 @@ async function shared<Result>(
   return results;
 }
 
+async function changeOfPage(browser: Browser, address: string) {
+  const tab = await browser.newPage();
+  await tab.goto(`${address}#/`);
+  await tab.waitForSelector(".pv-main--opening");
+  await tab.waitForTimeout(1000);
+  const cdp = await tab.context().newCDPSession(tab);
+  const events = await trace(cdp, async () => {
+    await tab.click('.pv-nav a[href="#/tokens"]');
+    await tab.waitForSelector(".pv-motion__durations", { timeout: patienceMs });
+  });
+  await tab.close();
+  const styled = events
+    .filter(({ name }) => name === "UpdateLayoutTree")
+    .reduce((sum, { args }) => sum + (args?.elementCount ?? 0), 0);
+  console.log(`From #/ to #/tokens: ${styled} elements styled`);
+  return styled > mostStyled
+    ? [
+        `#/tokens: ${styled} elements styled on the way there, ${mostStyled} at most`,
+      ]
+    : [];
+}
+
 async function pagesAtWork(browser: Browser) {
   await $`mise run build`.quiet();
   const site = serveSite("preview/dist");
@@ -103,6 +128,7 @@ async function pagesAtWork(browser: Browser) {
       problems.push(`#/${route}: ${problem}`);
     await tab.close();
   }
+  problems.push(...(await changeOfPage(browser, site.address)));
   await site.stop();
   return problems;
 }

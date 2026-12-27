@@ -3,6 +3,7 @@
 import {
   type ComponentProps,
   type ReactNode,
+  startTransition,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -75,7 +76,11 @@ export function ContentTransition({
   }, [loading, hasSkeleton, onSkeleton, skeletonIs]);
   useEffect(() => {
     if (skeletonIs !== "held") return undefined;
-    const timer = window.setTimeout(() => setSkeletonIs("free"), holdMs);
+    // The content is built now and may be large; as a transition it holds up nothing.
+    const timer = window.setTimeout(
+      () => startTransition(() => setSkeletonIs("free")),
+      holdMs,
+    );
     return () => window.clearTimeout(timer);
   }, [skeletonIs]);
 

@@ -1,5 +1,26 @@
 @layer theme, base, components, utilities;
 
+/* Only the layer itself reads them; handed down, they would have the styles of all its content worked out anew. */
+@property --layer-top {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --layer-left {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --layer-width {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --layer-height {
+  syntax: "*";
+  inherits: false;
+}
+
 @layer components {
   .ui-content-transition {
     position: relative;
