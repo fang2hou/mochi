@@ -126,6 +126,7 @@ The words of the site and of the texts built into the components, for front-end 
 | `action-bar`           | 操作列             |                                |
 | `error-boundary`       | 錯誤邊界           |                                |
 | `resizable`            | 可調大小面板       |                                |
+| `resizable-frame`      | 可調大小外框、控點 | 手把                           |
 | `date-label`           | 日期標示           |                                |
 | `elapsed-time`         | 經過時間           |                                |
 | `calendar`             | 日曆               |                                |

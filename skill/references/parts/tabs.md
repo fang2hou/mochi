@@ -33,14 +33,28 @@ Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transi
 ## Sample
 
 ```tsx
+import {
+  FileText,
+  ListChecks,
+  MessageSquareText,
+  StickyNote,
+} from "lucide-react";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs";
 
 <Tabs defaultValue="digest" style={{ width: 420 }}>
-  <TabsList label="Switch view" widths="own">
-    <TabsTab value="list">Checklist</TabsTab>
-    <TabsTab value="digest">Key points</TabsTab>
-    <TabsTab value="talk">Transcript</TabsTab>
-    <TabsTab value="memo">Notes</TabsTab>
+  <TabsList label="Switch view" widths="own" shorten="auto">
+    <TabsTab value="list" short={ListChecks}>
+      Checklist
+    </TabsTab>
+    <TabsTab value="digest" short={FileText}>
+      Key points
+    </TabsTab>
+    <TabsTab value="talk" short={MessageSquareText}>
+      Transcript
+    </TabsTab>
+    <TabsTab value="memo" short={StickyNote}>
+      Notes
+    </TabsTab>
   </TabsList>
   <TabsPanel value="list">
     Three items to confirm: the launch date, owners for each workstream, and

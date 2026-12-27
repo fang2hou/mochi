@@ -1,15 +1,19 @@
 import {
+  Archive,
   FileText,
+  Inbox,
   ListChecks,
+  Mail,
   MessageSquareText,
+  Send,
   StickyNote,
+  Trash2,
 } from "lucide-react";
 import { useState } from "react";
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "../../registry/ui/resizable";
+import { IconButton } from "../../registry/ui/button";
+import { Checkbox } from "../../registry/ui/checkbox";
+import { Icon } from "../../registry/ui/icon";
+import { ResizableFrame } from "../../registry/ui/resizable-frame";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../../registry/ui/tabs";
 import {
   Example,
@@ -41,7 +45,7 @@ export const texts = defineTexts({
     talkShort: "文字",
     scene: "サイドパネル",
     sceneNote:
-      "fill を指定するとタブが幅いっぱいに広がります。枠の右下をドラッグして幅を変えられます。",
+      "タブに fill を指定するとパネルの幅いっぱいに均等に広がり、端のハンドルをドラッグして変化を確かめられます。",
     info: "会議の情報",
     list: "確認リスト",
     listText: "導入時期、役割分担、既存システムとの連携の3点を確認します。",
@@ -54,6 +58,19 @@ export const texts = defineTexts({
     memoText: "次回は開発チームにも声をかける。",
     three: "3件の確認事項があります。",
     later: "要点は会議の終了後に作成されます。",
+    tabsRoom: "空きスペースへの適応",
+    tabsRoomNote:
+      "選択項目への操作ボタンが現れると、右側のタブが自動でアイコン表示に縮まります。",
+    selectAll: "すべて選択",
+    archive: "アーカイブ",
+    remove: "削除",
+    mails: "メッセージ",
+    inbox: "受信トレイ",
+    unread: "未読",
+    sent: "送信済み",
+    inboxText: "高橋さんから来月のデザインレビューの日程案が届いています。",
+    unreadText: "鈴木さんが新しいアイコンセットの試作案を共有しました。",
+    sentText: "経理チームへ先月分の交通費精算書を送りました。",
   },
   zh: {
     sizes: "尺寸",
@@ -67,7 +84,8 @@ export const texts = defineTexts({
     listShort: "清单",
     talkShort: "记录",
     scene: "侧边面板",
-    sceneNote: "标签撑满容器；拖拽右下角可调整宽度。",
+    sceneNote:
+      "开启 fill 后标签会均分面板的整个宽度，拖拽边缘的手柄即可查看效果。",
     info: "会议信息",
     list: "确认清单",
     listText: "有三件事要确认：上线时间、团队分工，还有怎么对接现有系统。",
@@ -79,6 +97,18 @@ export const texts = defineTexts({
     memoText: "下次开会记得叫上开发团队。",
     three: "有 3 项需要确认。",
     later: "会后会自动生成要点。",
+    tabsRoom: "适应可用空间",
+    tabsRoomNote: "当选中项的操作按钮出现时，右侧标签会自动收起为图标。",
+    selectAll: "全选",
+    archive: "归档",
+    remove: "删除",
+    mails: "消息",
+    inbox: "收件箱",
+    unread: "未读",
+    sent: "已发送",
+    inboxText: "陈默发来了下周设计评审的议程草案。",
+    unreadText: "周楠分享了新版配色方案的对比截图。",
+    sentText: "已向财务组发送上个月的差旅报销单。",
   },
   en: {
     sizes: "Sizes",
@@ -94,7 +124,7 @@ export const texts = defineTexts({
     talkShort: "Script",
     scene: "Side panel",
     sceneNote:
-      "Tabs fill the panel width; drag the bottom-right corner to resize.",
+      "With fill, the tabs divide the full width of the panel evenly; drag the handle on the edge to see them adjust.",
     info: "About the meeting",
     list: "Checklist",
     listText:
@@ -107,6 +137,19 @@ export const texts = defineTexts({
     memoText: "Loop in engineering for the next sync.",
     three: "Three items to confirm before launch.",
     later: "Key points appear after the meeting.",
+    tabsRoom: "Adapting to available space",
+    tabsRoomNote:
+      "When actions for the selected items appear, the tabs collapse into icons on their own.",
+    selectAll: "Select all",
+    archive: "Archive",
+    remove: "Delete",
+    mails: "Messages",
+    inbox: "Inbox",
+    unread: "Unread",
+    sent: "Sent",
+    inboxText: "Maya sent over the agenda for Tuesday’s design review.",
+    unreadText: "Devon shared updated mockups for the billing settings page.",
+    sentText: "You sent October’s travel receipts to the finance team.",
   },
 });
 
@@ -114,11 +157,19 @@ function Basic() {
   const t = useTexts(texts);
   return (
     <Tabs defaultValue="digest" style={{ width: 420 }}>
-      <TabsList label={t.switch} widths="own">
-        <TabsTab value="list">{t.list}</TabsTab>
-        <TabsTab value="digest">{t.digest}</TabsTab>
-        <TabsTab value="talk">{t.talk}</TabsTab>
-        <TabsTab value="memo">{t.memo}</TabsTab>
+      <TabsList label={t.switch} widths="own" shorten="auto">
+        <TabsTab value="list" short={ListChecks}>
+          {t.list}
+        </TabsTab>
+        <TabsTab value="digest" short={FileText}>
+          {t.digest}
+        </TabsTab>
+        <TabsTab value="talk" short={MessageSquareText}>
+          {t.talk}
+        </TabsTab>
+        <TabsTab value="memo" short={StickyNote}>
+          {t.memo}
+        </TabsTab>
       </TabsList>
       <TabsPanel value="list">{t.listText}</TabsPanel>
       <TabsPanel value="digest">{t.digestText}</TabsPanel>
@@ -211,14 +262,18 @@ function ShorteningTabs({
   return (
     <Tabs defaultValue="digest" style={{ width: "100%" }}>
       <TabsList label={t.switch} shorten={shorten} widths="own">
-        <TabsTab value="list" short={t.listShort}>
+        <TabsTab value="list" short={ListChecks}>
           {t.list}
         </TabsTab>
-        <TabsTab value="digest">{t.digest}</TabsTab>
-        <TabsTab value="talk" short={t.talkShort}>
+        <TabsTab value="digest" short={FileText}>
+          {t.digest}
+        </TabsTab>
+        <TabsTab value="talk" short={MessageSquareText}>
           {t.talk}
         </TabsTab>
-        <TabsTab value="memo">{t.memo}</TabsTab>
+        <TabsTab value="memo" short={StickyNote}>
+          {t.memo}
+        </TabsTab>
       </TabsList>
     </Tabs>
   );
@@ -226,22 +281,18 @@ function ShorteningTabs({
 
 function Shortening() {
   return (
-    <ResizablePanelGroup style={{ height: 336 }}>
-      <ResizablePanel
-        defaultSize={300}
-        minSize={180}
-        style={{ padding: "var(--space-6)" }}
-      >
-        <Variants by="shorten" wide>
-          <ShorteningTabs shorten="never" />
-          <ShorteningTabs shorten="auto" />
-          <ShorteningTabs shorten="others" />
-          <ShorteningTabs shorten="all" />
-        </Variants>
-      </ResizablePanel>
-      <ResizableHandle />
-      <ResizablePanel minSize={40} />
-    </ResizablePanelGroup>
+    <ResizableFrame
+      defaultSize={{ width: 300 }}
+      minSize={{ width: 200 }}
+      style={{ padding: "var(--space-10)" }}
+    >
+      <Variants by="shorten" wide>
+        <ShorteningTabs shorten="never" />
+        <ShorteningTabs shorten="auto" />
+        <ShorteningTabs shorten="others" />
+        <ShorteningTabs shorten="all" />
+      </Variants>
+    </ResizableFrame>
   );
 }
 
@@ -262,39 +313,109 @@ function Disabled() {
   );
 }
 
+function BesideActions() {
+  const t = useTexts(texts);
+  const [chosen, setChosen] = useState(false);
+  return (
+    <ResizableFrame
+      defaultSize={{ width: 372 }}
+      minSize={{ width: 260 }}
+      style={{ padding: "var(--space-8)" }}
+    >
+      <Tabs defaultValue="inbox">
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--space-6)",
+          }}
+        >
+          <Checkbox
+            aria-label={t.selectAll}
+            checked={chosen}
+            onCheckedChange={setChosen}
+          />
+          <div
+            inert={!chosen}
+            style={{
+              display: "grid",
+              flex: "none",
+              gridTemplateColumns: chosen ? "minmax(0, 1fr)" : "minmax(0, 0fr)",
+              marginInlineEnd: "auto",
+              opacity: chosen ? 1 : 0,
+              transition:
+                "grid-template-columns var(--duration-screen) var(--ease-in-out), opacity var(--fade-in)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                gap: "var(--group-gap)",
+                overflow: "clip",
+                overflowClipMargin: 4,
+              }}
+            >
+              <IconButton label={t.archive}>
+                <Icon icon={Archive} />
+              </IconButton>
+              <IconButton label={t.remove}>
+                <Icon icon={Trash2} />
+              </IconButton>
+            </div>
+          </div>
+          <TabsList label={t.mails} shorten="auto">
+            <TabsTab value="inbox" short={Inbox}>
+              {t.inbox}
+            </TabsTab>
+            <TabsTab value="unread" short={Mail}>
+              {t.unread}
+            </TabsTab>
+            <TabsTab value="sent" short={Send}>
+              {t.sent}
+            </TabsTab>
+          </TabsList>
+        </div>
+        <TabsPanel value="inbox">{t.inboxText}</TabsPanel>
+        <TabsPanel value="unread">{t.unreadText}</TabsPanel>
+        <TabsPanel value="sent">{t.sentText}</TabsPanel>
+      </Tabs>
+    </ResizableFrame>
+  );
+}
+
 function SidePanel() {
   const t = useTexts(texts);
   const [page, setPage] = useState("digest");
   return (
-    <div
-      style={{
-        width: 400,
-        minWidth: 320,
-        maxWidth: "100%",
-        height: 160,
-        padding: "var(--space-7)",
-        borderRadius: "var(--surface-radius-section)",
-        cornerShape: "squircle",
-        boxShadow: "inset 0 0 0 1px var(--color-border)",
-        overflow: "hidden",
-        resize: "horizontal",
-      }}
+    <ResizableFrame
+      defaultSize={{ width: 400 }}
+      minSize={{ width: 240 }}
+      style={{ height: 160, padding: "var(--space-8)" }}
     >
       <Tabs value={page} onValueChange={setPage}>
-        <TabsList label={t.info} fill widths="own">
-          <TabsTab value="list">{t.list}</TabsTab>
-          <TabsTab value="digest">{t.digest}</TabsTab>
-          <TabsTab value="talk">{t.talk}</TabsTab>
-          <TabsTab value="memo">{t.memo}</TabsTab>
+        <TabsList label={t.info} fill widths="own" shorten="auto">
+          <TabsTab value="list" short={ListChecks}>
+            {t.list}
+          </TabsTab>
+          <TabsTab value="digest" short={FileText}>
+            {t.digest}
+          </TabsTab>
+          <TabsTab value="talk" short={MessageSquareText}>
+            {t.talk}
+          </TabsTab>
+          <TabsTab value="memo" short={StickyNote}>
+            {t.memo}
+          </TabsTab>
         </TabsList>
         <TabsPanel value="list">{t.listText}</TabsPanel>
         <TabsPanel value="digest">{t.digestText}</TabsPanel>
         <TabsPanel value="talk">{t.talkText}</TabsPanel>
         <TabsPanel value="memo">{t.memoText}</TabsPanel>
       </Tabs>
-    </div>
+    </ResizableFrame>
   );
 }
+
 export default function TabsDemo() {
   const t = useTexts(texts);
   return (
@@ -303,6 +424,7 @@ export default function TabsDemo() {
       <Example title={t.sizes} of={Sizes} />
       <Example title={t.shortNames} of={ShortNames} />
       <Example title={t.shortIcons} of={ShortIcons} />
+      <Example title={t.tabsRoom} note={t.tabsRoomNote} of={BesideActions} />
       <Example title={t.shortening} of={Shortening} />
       <Example title={t.withDisabled} of={Disabled} />
       <Example title={t.scene} note={t.sceneNote} of={SidePanel} />

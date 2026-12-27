@@ -4,14 +4,15 @@ import {
   LayoutGrid,
   List,
   Presentation,
+  Search,
   Table2,
+  X,
 } from "lucide-react";
-import { useState } from "react";
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "../../registry/ui/resizable";
+import { useEffect, useRef, useState } from "react";
+import { IconButton } from "../../registry/ui/button";
+import { Icon } from "../../registry/ui/icon";
+import { ResizableFrame } from "../../registry/ui/resizable-frame";
+import { SearchField } from "../../registry/ui/search-field";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import {
   type DemoMeta,
@@ -59,8 +60,7 @@ export const texts = defineTexts({
     loading: "件数の読み込み中",
     disabled: "無効",
     option: "無効な選択肢",
-    fill: "幅いっぱいに広げる",
-    fillNote: "枠の右下をドラッグして幅の追従を確認できます。",
+    fill: "幅いっぱいの均等配置",
     scene: "一覧の絞り込み",
     period: "期間",
     day: "日",
@@ -79,6 +79,12 @@ export const texts = defineTexts({
     m1: "四半期の振り返り",
     m2: "新サービスの打ち合わせ",
     m3: "採用面談",
+    room: "空きスペースへの適応",
+    roomNote:
+      '他の要素が広がって余白が減ると、ラベルは shorten="auto" によって一つずつアイコンへ切り替わります。',
+    projects: "プロジェクト",
+    search: "プロジェクトを検索",
+    closeSearch: "検索を閉じる",
   },
   zh: {
     basic: "基本用法",
@@ -106,8 +112,7 @@ export const texts = defineTexts({
     loading: "数量加载中",
     disabled: "禁用",
     option: "禁用其中一项",
-    fill: "撑满容器宽度",
-    fillNote: "拖拽右下角调整宽度。",
+    fill: "等分整行宽度",
     scene: "筛选列表",
     period: "时间范围",
     day: "日",
@@ -126,6 +131,12 @@ export const texts = defineTexts({
     m1: "季度回顾",
     m2: "新服务讨论会",
     m3: "招聘面试",
+    room: "适应可用空间",
+    roomNote:
+      '设置 shorten="auto" 后，当其他内容占用空间时，选项名称会逐个收起为图标。',
+    projects: "项目",
+    search: "搜索项目",
+    closeSearch: "关闭搜索",
   },
   en: {
     basic: "Basic",
@@ -153,8 +164,7 @@ export const texts = defineTexts({
     loading: "Loading counts",
     disabled: "Disabled",
     option: "Disabled option",
-    fill: "Full width",
-    fillNote: "Drag the bottom-right corner to change the width.",
+    fill: "Filling the available width",
     scene: "Filtering a list",
     period: "Period",
     day: "Day",
@@ -173,6 +183,12 @@ export const texts = defineTexts({
     m1: "Quarterly review",
     m2: "V2 launch kickoff",
     m3: "Candidate debrief",
+    room: "Adapting to available space",
+    roomNote:
+      'With shorten="auto", labels collapse into icons one by one as surrounding content takes up space.',
+    projects: "Projects",
+    search: "Search projects",
+    closeSearch: "Close search",
   },
 });
 
@@ -309,46 +325,42 @@ function Shortening() {
     { value: "wednesday", label: t.wednesday, short: t.wed },
   ];
   return (
-    <ResizablePanelGroup style={{ height: 336 }}>
-      <ResizablePanel
-        defaultSize={300}
-        minSize={140}
-        style={{ padding: "var(--space-6)" }}
-      >
-        <Variants by="shorten" wide>
-          <SegmentedControl
-            shorten="never"
-            label={t.weekday}
-            options={options}
-            value={day}
-            onValueChange={setDay}
-          />
-          <SegmentedControl
-            shorten="auto"
-            label={t.weekday}
-            options={options}
-            value={day}
-            onValueChange={setDay}
-          />
-          <SegmentedControl
-            shorten="others"
-            label={t.weekday}
-            options={options}
-            value={day}
-            onValueChange={setDay}
-          />
-          <SegmentedControl
-            shorten="all"
-            label={t.weekday}
-            options={options}
-            value={day}
-            onValueChange={setDay}
-          />
-        </Variants>
-      </ResizablePanel>
-      <ResizableHandle />
-      <ResizablePanel minSize={40} />
-    </ResizablePanelGroup>
+    <ResizableFrame
+      defaultSize={{ width: 300 }}
+      minSize={{ width: 160 }}
+      style={{ padding: "var(--space-10)" }}
+    >
+      <Variants by="shorten" wide>
+        <SegmentedControl
+          shorten="never"
+          label={t.weekday}
+          options={options}
+          value={day}
+          onValueChange={setDay}
+        />
+        <SegmentedControl
+          shorten="auto"
+          label={t.weekday}
+          options={options}
+          value={day}
+          onValueChange={setDay}
+        />
+        <SegmentedControl
+          shorten="others"
+          label={t.weekday}
+          options={options}
+          value={day}
+          onValueChange={setDay}
+        />
+        <SegmentedControl
+          shorten="all"
+          label={t.weekday}
+          options={options}
+          value={day}
+          onValueChange={setDay}
+        />
+      </Variants>
+    </ResizableFrame>
   );
 }
 
@@ -452,19 +464,79 @@ function DisabledOption() {
   );
 }
 
+function BesideContent() {
+  const t = useTexts(texts);
+  const [view, setView] = useState("list");
+  const [searching, setSearching] = useState(false);
+  const field = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (searching) field.current?.querySelector("input")?.focus();
+  }, [searching]);
+  return (
+    <ResizableFrame
+      defaultSize={{ width: 440 }}
+      minSize={{ width: 280 }}
+      style={{ padding: "var(--space-8)" }}
+    >
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <strong
+          style={{
+            flex: "none",
+            maxWidth: searching ? 0 : 120,
+            marginInlineEnd: "auto",
+            overflow: "clip",
+            whiteSpace: "nowrap",
+            opacity: searching ? 0 : 1,
+            transition:
+              "max-width var(--duration-screen) var(--ease-in-out), opacity var(--fade-out)",
+          }}
+        >
+          {t.projects}
+        </strong>
+        <div
+          ref={field}
+          inert={!searching}
+          style={{
+            flex: searching ? "0 1 240px" : "0 1 0px",
+            minWidth: 0,
+            overflow: "clip",
+            overflowClipMargin: 4,
+            opacity: searching ? 1 : 0,
+            transition:
+              "flex-basis var(--duration-screen) var(--ease-in-out), opacity var(--fade-in)",
+          }}
+        >
+          <SearchField size="regular" label={t.search} placeholder={t.search} />
+        </div>
+        <IconButton
+          label={searching ? t.closeSearch : t.search}
+          aria-expanded={searching}
+          style={{ marginInline: "var(--group-gap)" }}
+          onClick={() => setSearching(!searching)}
+        >
+          <Icon icon={searching ? X : Search} />
+        </IconButton>
+        <SegmentedControl
+          shorten="auto"
+          label={t.view}
+          options={[
+            { value: "list", label: t.list, short: List },
+            { value: "grid", label: t.grid, short: LayoutGrid },
+            { value: "board", label: t.board, short: Columns3 },
+          ]}
+          value={view}
+          onValueChange={setView}
+        />
+      </div>
+    </ResizableFrame>
+  );
+}
+
 function Fill() {
   const t = useTexts(texts);
   const [period, setPeriod] = useState("week");
   return (
-    <div
-      style={{
-        width: 420,
-        minWidth: 200,
-        paddingBottom: "var(--space-8)",
-        overflow: "hidden",
-        resize: "horizontal",
-      }}
-    >
+    <div style={{ width: 420 }}>
       <SegmentedControl
         fill
         label={t.period}
@@ -531,13 +603,14 @@ export default function SegmentedControlDemo() {
       <Example title={t.iconColors} of={IconColors} />
       <Example title={t.shortNames} of={ShortNames} />
       <Example title={t.shortIcons} of={ShortIcons} />
+      <Example title={t.room} note={t.roomNote} of={BesideContent} />
       <Example title={t.shortening} of={Shortening} />
       <Example title={t.counts} of={Counts} />
       <Example title={t.sizes} note={t.sizesNote} of={Sizes} />
       <Example title={t.loading} of={Loading} />
       <Example title={t.disabled} of={Disabled} />
       <Example title={t.option} of={DisabledOption} />
-      <Example title={t.fill} note={t.fillNote} of={Fill} />
+      <Example title={t.fill} of={Fill} />
       <Example title={t.scene} of={Filtering} />
     </Examples>
   );

@@ -69,6 +69,9 @@
         "fang2hou/mochi/file-tree",
         "fang2hou/mochi/floating-placement",
         "fang2hou/mochi/form-control-label",
+        "fang2hou/mochi/frame-handle",
+        "fang2hou/mochi/frame-nudge",
+        "fang2hou/mochi/frame-size",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/glow-bounds",
         "fang2hou/mochi/ground-arrival",
@@ -105,6 +108,7 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/plan",
         "fang2hou/mochi/plate-motion",
+        "fang2hou/mochi/pointer-drag",
         "fang2hou/mochi/popover",
         "fang2hou/mochi/portal-host",
         "fang2hou/mochi/presence",
@@ -118,6 +122,7 @@
         "fang2hou/mochi/reasoning",
         "fang2hou/mochi/remembered",
         "fang2hou/mochi/resizable",
+        "fang2hou/mochi/resizable-frame",
         "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/run-in-background",
         "fang2hou/mochi/run-state",
@@ -1710,6 +1715,59 @@
       ]
     },
     {
+      "name": "frame-handle",
+      "type": "registry:ui",
+      "title": "frame-handle",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/frame-handle.ts",
+          "type": "registry:ui",
+          "target": "@ui/frame-handle.ts"
+        }
+      ]
+    },
+    {
+      "name": "frame-nudge",
+      "type": "registry:ui",
+      "title": "frame-nudge",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/seen",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/frame-nudge.ts",
+          "type": "registry:ui",
+          "target": "@ui/frame-nudge.ts"
+        }
+      ]
+    },
+    {
+      "name": "frame-size",
+      "type": "registry:ui",
+      "title": "frame-size",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/frame-handle",
+        "fang2hou/mochi/line-hand",
+        "fang2hou/mochi/panel-line",
+        "fang2hou/mochi/panel-sizes",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/frame-size.ts",
+          "type": "registry:ui",
+          "target": "@ui/frame-size.ts"
+        }
+      ]
+    },
+    {
       "name": "glide",
       "type": "registry:ui",
       "title": "glide",
@@ -2413,6 +2471,7 @@
         "fang2hou/mochi/line-hand",
         "fang2hou/mochi/panel-sizes",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/pointer-drag",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -2502,6 +2561,25 @@
           "path": "registry/ui/plate-motion.ts",
           "type": "registry:ui",
           "target": "@ui/plate-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "pointer-drag",
+      "type": "registry:ui",
+      "title": "pointer-drag",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/pointer-drag.ts",
+          "type": "registry:ui",
+          "target": "@ui/pointer-drag.ts"
+        },
+        {
+          "path": "registry/ui/pointer-drag.css",
+          "type": "registry:ui",
+          "target": "@ui/pointer-drag.css"
         }
       ]
     },
@@ -2812,6 +2890,37 @@
           "path": "registry/ui/resizable.css",
           "type": "registry:ui",
           "target": "@ui/resizable.css"
+        }
+      ]
+    },
+    {
+      "name": "resizable-frame",
+      "type": "registry:ui",
+      "title": "Resizable frame",
+      "description": "A preview box whose width, height, or both (axis) people resize with a handle outside its edge to check how content adapts, as in documentation, previews, and playgrounds. Set defaultSize, minSize, and maxSize in pixels as { width, height }, or control the size with size and onSizeChange, with onSizeCommitted firing once at the end. The frame never grows wider than its container, snaps replaces the common widths at which dragging catches, and double-clicking or pressing Enter restores the initial size.",
+      "categories": ["layout"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/frame-handle",
+        "fang2hou/mochi/frame-nudge",
+        "fang2hou/mochi/frame-size",
+        "fang2hou/mochi/panel-line",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/pointer-drag",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/tooltip",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/resizable-frame.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable-frame.tsx"
+        },
+        {
+          "path": "registry/ui/resizable-frame.css",
+          "type": "registry:ui",
+          "target": "@ui/resizable-frame.css"
         }
       ]
     },

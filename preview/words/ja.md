@@ -56,6 +56,7 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `stat-tile`                            | 数値タイル                                        | 統計タイル（統計は分析の意味になる）                               |
 | `empty-state`                          | 空の状態                                          | エンプティステート                                                 |
 | `resizable`                            | リサイズパネル                                    | 可変枠                                                             |
+| `resizable-frame`                      | リサイズフレーム、ハンドル                        | 可変枠、つまみ                                                     |
 | `date-picker` / `time-range-picker`    | 日付ピッカー / 時間帯ピッカー                     | 日付の選択、時間帯の選択                                           |
 | `presence`                             | 表示アニメーション                                | プレゼンス（在席状況と読まれる）、表示と退場                       |
 | `use-scale-correction`                 | スケール補正                                      | 角丸の維持、変わらない角丸                                         |

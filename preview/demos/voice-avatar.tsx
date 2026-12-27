@@ -1,4 +1,6 @@
+import { AudioLines, Ear, Plug } from "lucide-react";
 import { useState } from "react";
+import { ThinkingIcon } from "../../registry/ui/agent-icons";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { VoiceAvatar, type VoiceState } from "../../registry/ui/voice-avatar";
 import {
@@ -164,14 +166,15 @@ function Talking() {
     >
       <VoiceAvatar state={state} level={voice} />
       <SegmentedControl
+        shorten="auto"
         label={t.states}
         value={state}
         onValueChange={setState}
         options={[
-          { value: "connecting", label: t.connecting },
-          { value: "listening", label: t.listening },
-          { value: "thinking", label: t.thinking },
-          { value: "speaking", label: t.speaking },
+          { value: "connecting", label: t.connecting, short: Plug },
+          { value: "listening", label: t.listening, short: Ear },
+          { value: "thinking", label: t.thinking, short: ThinkingIcon },
+          { value: "speaking", label: t.speaking, short: AudioLines },
         ]}
       />
     </div>

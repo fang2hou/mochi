@@ -65,6 +65,7 @@ export default {
     "action-bar": "Barre d’actions",
     "error-boundary": "Périmètre d’erreur",
     resizable: "Redimensionnable",
+    "resizable-frame": "Cadre redimensionnable",
     "date-label": "Libellé de date",
     "elapsed-time": "Temps écoulé",
     calendar: "Calendrier",

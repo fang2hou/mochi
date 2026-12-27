@@ -4,27 +4,16 @@ import type { ComponentProps, KeyboardEvent, PointerEvent } from "react";
 import type { LineHand } from "./line-hand";
 import type { LineLimits, LinePlace } from "./panel-sizes";
 import { classes } from "./part";
+import { followPointer } from "./pointer-drag";
 import "./panel-line.css";
 
 export type PanelsOrientation = "horizontal" | "vertical";
 
-const stepPx = 8;
-const largeStepPx = 32;
-// A hand that has moved less may be about to click twice, which is asked of the line itself.
-const movedPx = 3;
+export const stepPx = 8;
+export const largeStepPx = 32;
 
 const isRightToLeft = (element: Element) =>
   getComputedStyle(element).direction === "rtl";
-
-// Lies over the whole window while a line is held: no text is marked, nothing below answers the pointer, a frame of
-// another page does not swallow it, and the cursor stays.
-function layVeil(page: Document, orientation: PanelsOrientation): HTMLElement {
-  const veil = page.createElement("div");
-  veil.className = "ui-panel-line__veil";
-  veil.dataset["panels"] = orientation;
-  page.body.append(veil);
-  return veil;
-}
 
 function followHand(
   event: PointerEvent<HTMLElement>,
@@ -32,51 +21,18 @@ function followHand(
   hand: LineHand,
   onHeldChange: ((held: boolean) => void) | undefined,
 ) {
-  const line: HTMLElement = event.currentTarget;
   const across = orientation === "horizontal";
-  const { pointerId } = event;
-  const start = across ? event.clientX : event.clientY;
-  const sign = across && isRightToLeft(line) ? -1 : 1;
+  const sign = across && isRightToLeft(event.currentTarget) ? -1 : 1;
   const hold = hand.take();
-  const listening = new AbortController();
-  const options = { signal: listening.signal };
-  let veil: HTMLElement | undefined;
-  let by = 0;
-  let frame = 0;
-  // Once in a frame: a pointer says more often where it is, and Safari lays the page out each time to find what is
-  // below it.
-  const draw = () => {
-    frame = 0;
-    hold.draw(by * sign);
-  };
-  line.setPointerCapture(pointerId);
-  line.setAttribute("data-drawn", "");
-  onHeldChange?.(true);
-  line.addEventListener(
-    "pointermove",
-    (moved) => {
-      if (moved.pointerId !== pointerId) return;
-      by = (across ? moved.clientX : moved.clientY) - start;
-      if (Math.abs(by) > movedPx)
-        veil ??= layVeil(line.ownerDocument, orientation);
-      if (frame === 0) frame = requestAnimationFrame(draw);
+  followPointer(event, {
+    cursor: across ? "col-resize" : "row-resize",
+    draw: (x, y) => hold.draw((across ? x : y) * sign),
+    drop: () => {
+      hold.drop();
+      onHeldChange?.(false);
     },
-    options,
-  );
-  const drop = (ended: globalThis.PointerEvent) => {
-    if (ended.pointerId !== pointerId) return;
-    listening.abort();
-    if (frame !== 0) {
-      cancelAnimationFrame(frame);
-      draw();
-    }
-    veil?.remove();
-    line.removeAttribute("data-drawn");
-    hold.drop();
-    onHeldChange?.(false);
-  };
-  for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
-    line.addEventListener(type, drop as EventListener, options);
+  });
+  onHeldChange?.(true);
 }
 
 const signs: Readonly<

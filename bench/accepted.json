@@ -1310,6 +1310,25 @@
     "js": 7.1,
     "css": 1
   },
+  "resizable-frame": {
+    "nodes": 6,
+    "listeners": 3,
+    "observers": 2,
+    "mountRenders": 10,
+    "mountCommits": 1,
+    "mountForced": 0,
+    "updateRenders": 10,
+    "updateCommits": 1,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 7.5,
+    "css": 1.8
+  },
   "scroll-area": {
     "nodes": 16,
     "listeners": 1,

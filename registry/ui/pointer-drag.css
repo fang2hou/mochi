@@ -1,0 +1,9 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-drag-veil {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-tooltip);
+  }
+}

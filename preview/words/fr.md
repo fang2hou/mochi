@@ -118,6 +118,7 @@ The words of the site and of the texts built into the components, for French fro
 | `action-bar`           | Barre d’actions                                |                                                      |
 | `error-boundary`       | Périmètre d’erreur                             |                                                      |
 | `resizable`            | Redimensionnable                               |                                                      |
+| `resizable-frame`      | Cadre redimensionnable, poignée                |                                                      |
 | `date-label`           | Libellé de date                                |                                                      |
 | `elapsed-time`         | Temps écoulé                                   |                                                      |
 | `calendar`             | Calendrier                                     |                                                      |
