@@ -36,6 +36,7 @@ import { type FontInUse, FontSample, FontsNear } from "./font-sample";
 import { useTexts } from "./language";
 import { Later } from "./later";
 import { useLookVersion } from "./look-passage";
+import { useRoom } from "./room";
 import { frameTexts } from "./texts";
 import { ThemesSection } from "./themes-section";
 import { tokenTexts } from "./token-texts";
@@ -709,10 +710,14 @@ function Motion({ tokens }: TokensProps) {
   );
 }
 
+// Where the sheets of what stands on the page change.
+const widths = [880, 600] as const;
+
 export function TokensPage() {
   const t = useTexts(frameTexts);
   const page = useRef<HTMLElement>(null);
   const tokens = useTokens(page);
+  useRoom(page, widths);
   return (
     <ScrollArea
       className="pv-main"
@@ -727,7 +732,7 @@ export function TokensPage() {
           <>
             <ThemesSection />
             <Colours tokens={tokens} />
-            <Later height={1143} narrow={2034}>
+            <Later height={1203} narrow={2308}>
               <Type tokens={tokens} />
             </Later>
             <Later height={317} narrow={477}>

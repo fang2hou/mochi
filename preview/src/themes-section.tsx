@@ -46,7 +46,7 @@ function Samples() {
     if (right > seen.right) strip.scrollLeft += left - seen.left;
   }, []);
   return (
-    <ScrollArea horizontal className="pv-wide pv-strip">
+    <ScrollArea horizontal className="pv-wide">
       <RadioGroup
         ref={samples}
         aria-label={t.themes}
@@ -147,16 +147,14 @@ function Maker() {
           </div>
         </div>
       </div>
-      <ScrollArea horizontal className="pv-wide pv-strip">
-        <div className="pv-maker__sides">
-          <div className="light">
-            <ThemePiece />
-          </div>
-          <div className="dark">
-            <ThemePiece />
-          </div>
+      <div className="pv-maker__sides">
+        <div className="light">
+          <ThemePiece />
         </div>
-      </ScrollArea>
+        <div className="dark">
+          <ThemePiece />
+        </div>
+      </div>
     </div>
   );
 }
@@ -207,7 +205,7 @@ export function ThemesSection() {
       <DemoSection title={t.themes} note={t.themesNote}>
         <Samples />
       </DemoSection>
-      <Later height={491} narrow={875}>
+      <Later height={516} narrow={1296}>
         <DemoSection title={t.make} note={t.makeNote}>
           <Maker />
         </DemoSection>

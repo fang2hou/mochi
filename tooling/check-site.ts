@@ -43,7 +43,12 @@ const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
 const limitMs = 240_000;
 const watchedFrames = 16;
-const narrowWidths = [390, 470, 700];
+// The longest values stand in the field of an agent. The tokens page has whole cards in a column that an open sidebar
+// makes much narrower than the window.
+const narrowPages = [
+  { route: "agent-field", widths: [390, 470, 700], cards: "" },
+  { route: "tokens", widths: [375, 910, 1000], cards: ".ui-surface-area" },
+] as const;
 // One script of ideographs, in the sizes of a finger, and one of capitals, in those of a mouse.
 const measuredMiddles = ["ja", "en"];
 // How far, in px, a row may stand off the middle of its ground.
@@ -231,7 +236,7 @@ async function visit(language: string, tab: number) {
       for (const each of await page.evaluate(squareGrounds)) report(each);
       for (const fade of await page.evaluate(looseFades)) report(fade);
       for (const line of await page.evaluate(narrowLines)) report(line);
-      for (const words of await page.evaluate(crossingWords)) report(words);
+      for (const words of await page.evaluate(crossingWords, "")) report(words);
       for (const field of await page.evaluate(cutFields)) report(field);
       for (const text of await page.evaluate(clippedTexts)) report(text);
       for (const text of await page.evaluate(asideTexts)) report(text);
@@ -305,24 +310,27 @@ async function measureRows(language: string, route: keyof typeof rowsOf) {
   standing.delete(`rows ${route} ${language}`);
 }
 
-// The longest values stand in the field of an agent, and it is narrow first.
-async function narrow(language: string) {
+async function narrow(
+  language: string,
+  { route, widths, cards }: (typeof narrowPages)[number],
+) {
   const page = await browser.newPage({ reducedMotion: "reduce" });
-  standing.set(`narrow ${language}`, `narrow #/agent-field (${language})`);
+  const name = `narrow #/${route} (${language})`;
+  standing.set(name, name);
   try {
-    await page.goto(`${site.address}?lang=${language}#/agent-field`);
-    await page.waitForFunction(isThere, "agent-field", { timeout: patienceMs });
-    for (const width of narrowWidths) {
+    await page.goto(`${site.address}?lang=${language}#/${route}`);
+    await page.waitForFunction(isThere, route, { timeout: patienceMs });
+    for (const width of widths) {
       await page.setViewportSize({ width, height: 800 });
       await page.waitForTimeout(100);
-      for (const words of await page.evaluate(crossingWords))
-        problems.add(`#/agent-field (${language}, ${width} px): ${words}`);
+      for (const words of await page.evaluate(crossingWords, cards))
+        problems.add(`#/${route} (${language}, ${width} px): ${words}`);
     }
   } catch {
-    problems.add(`#/agent-field (${language}): The narrow page does not load`);
+    problems.add(`#/${route} (${language}): The narrow page does not load`);
   }
   await page.close();
-  standing.delete(`narrow ${language}`);
+  standing.delete(name);
 }
 
 // Two tiles in a row on a small phone and on a wide one, and three on a desk, with the larger letters of a finger. At rest and while every scene plays.
@@ -612,7 +620,7 @@ await Promise.all(
     await measureRows(language, "price-offers");
     await measureRows(language, "alternatives");
     await measureRows(language, "parcel-track");
-    await narrow(language);
+    for (const each of narrowPages) await narrow(language, each);
   }),
 );
 await Promise.all(

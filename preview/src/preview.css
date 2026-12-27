@@ -682,6 +682,10 @@
   --scroll-track-inset: -14px;
 }
 
+.pv-wide__content {
+  min-width: 560px;
+}
+
 @media (width < 900px) {
   .pv-below {
     grid-template-columns: minmax(0, 1fr);
@@ -804,10 +808,6 @@
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-4);
-  }
-
-  .pv-wide__content {
-    min-width: 560px;
   }
 
   /* A sample says how wide it would like to be; the page has the last word. */

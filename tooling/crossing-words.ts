@@ -1,6 +1,7 @@
-// Runs in the page: words that pass over the edge of the button, badge, chip, tile or field they stand in.
-export function crossingWords(): string[] {
-  const boxes = "button, .ui-badge, .ui-chip, .ui-stat-tile, .ui-agent-field";
+// Runs in the page: words that pass over the edge of the button, badge, chip, tile or field they stand in,
+// and of whatever else is given.
+export function crossingWords(others = ""): string[] {
+  const boxes = `button, .ui-badge, .ui-chip, .ui-stat-tile, .ui-agent-field${others && `, ${others}`}`;
   const seen = { opacityProperty: true, visibilityProperty: true };
   const isCut = (from: Element, box: Element) => {
     for (let each: Element | null = from; each; each = each.parentElement) {
