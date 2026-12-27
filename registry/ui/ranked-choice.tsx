@@ -227,18 +227,23 @@ export function RankedChoice({
             )}
             <span className="ui-ranked-choice__body">
               <span className="ui-ranked-choice__head">
-                <span
-                  id={`${id}-${item.value}`}
-                  className="ui-ranked-choice__label"
-                >
-                  {item.label}
-                </span>{" "}
-                {place === 0 && pending === 0 && <Badge>{text.first}</Badge>}
+                <span className="ui-ranked-choice__name">
+                  <span
+                    id={`${id}-${item.value}`}
+                    className="ui-ranked-choice__label"
+                  >
+                    {item.label}
+                  </span>{" "}
+                  {place === 0 && pending === 0 && <Badge>{text.first}</Badge>}
+                </span>
                 {item.price !== undefined && (
                   <span className="ui-ranked-choice__price ui-tabular">
                     {item.price}
                   </span>
                 )}
+              </span>
+              <span className="ui-ranked-choice__check">
+                {item.value === chosen && <DrawnCheck size={16} />}
               </span>
               <span
                 id={`${id}-${item.value}-more`}
@@ -280,9 +285,6 @@ export function RankedChoice({
                   </span>
                 )}
               </span>
-            </span>
-            <span className="ui-ranked-choice__check">
-              {item.value === chosen && <DrawnCheck size={16} />}
             </span>
           </Radio.Root>
         ))}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { ConfirmDialog } from "../../registry/ui/alert-dialog";
 import { Button } from "../../registry/ui/button";
 import {
@@ -116,10 +116,10 @@ export function ShoppingParcel({ work, kept, onKeep, isLast }: WorkProps) {
         items={[
           [
             t.number,
-            <span key="number" className="pv-shopping__number ui-tabular">
-              {number}
+            <Fragment key="number">
+              <span className="ui-tabular">{number}</span>
               <CopyButton text={number} />
-            </span>,
+            </Fragment>,
           ],
           [t.arrival, day(arrivesOn[bought.goods])],
           [t.sendTo, bought.address],
@@ -131,40 +131,42 @@ export function ShoppingParcel({ work, kept, onKeep, isLast }: WorkProps) {
           : t.changeUntil(formatClock(changesUntil, locale))}
       </p>
       {canChange && (
-        <div className="pv-shopping__changes">
-          <Collapsible open={changing} onOpenChange={setChanging}>
-            <CollapsibleTrigger>{t.changeColour}</CollapsibleTrigger>
-            <CollapsiblePanel>
-              <div className="pv-shopping__recolour">
-                <SegmentedControl
-                  label={t.colour}
-                  value={wish}
-                  onValueChange={setWish}
-                  options={colourIds.map((value) => ({
-                    value,
-                    label: t.colours[value],
-                  }))}
-                />
-                <FeedbackButton
-                  tone="secondary"
-                  feedback={state}
-                  disabled={wish === now && state === "idle"}
-                  onClick={() =>
-                    void run(async () => {
-                      await wait(askingMs);
-                      onKeep({ colour: wish });
-                    })
-                  }
-                >
-                  {t.changeTo(t.colours[wish])}
-                </FeedbackButton>
-              </div>
-            </CollapsiblePanel>
-          </Collapsible>
-          <Button tone="quiet" onClick={() => setAsked(true)}>
-            {t.cancel}
-          </Button>
-        </div>
+        <Collapsible open={changing} onOpenChange={setChanging}>
+          <div className="pv-shopping__changes">
+            <CollapsibleTrigger render={<Button tone="quiet" />}>
+              {t.changeColour}
+            </CollapsibleTrigger>
+            <Button tone="quiet" onClick={() => setAsked(true)}>
+              {t.cancel}
+            </Button>
+          </div>
+          <CollapsiblePanel>
+            <div className="pv-shopping__recolour">
+              <SegmentedControl
+                label={t.colour}
+                value={wish}
+                onValueChange={setWish}
+                options={colourIds.map((value) => ({
+                  value,
+                  label: t.colours[value],
+                }))}
+              />
+              <FeedbackButton
+                tone="secondary"
+                feedback={state}
+                disabled={wish === now && state === "idle"}
+                onClick={() =>
+                  void run(async () => {
+                    await wait(askingMs);
+                    onKeep({ colour: wish });
+                  })
+                }
+              >
+                {t.changeTo(t.colours[wish])}
+              </FeedbackButton>
+            </div>
+          </CollapsiblePanel>
+        </Collapsible>
       )}
       <ConfirmDialog
         open={asked}

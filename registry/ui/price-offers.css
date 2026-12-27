@@ -14,8 +14,14 @@
     --spring-release: var(--spring-gentle);
     --touch-block: calc(var(--space-4) / -2);
     --touch-inline: 0px;
+    /* The badge in it, which stands in the middle of a line of 22 px. */
+    --holder-height: 58px;
+    --holder-radius: var(--surface-radius-control);
+    --holder-inset: calc(var(--space-4) + 1px);
 
     display: grid;
+    grid-template-columns: minmax(0, 1fr) 16px;
+    column-gap: var(--space-6);
     min-width: 0;
     padding: var(--space-4) var(--space-6);
     border-radius: var(--surface-radius-control);
@@ -52,14 +58,27 @@
 
   .ui-price-offers__head {
     display: flex;
-    flex-wrap: wrap;
     align-items: baseline;
-    gap: 0 var(--space-4);
+    gap: var(--space-4);
   }
 
-  .ui-price-offers__head > :is(.ui-badge, svg) {
-    flex: none;
+  /* Where there is no room beside the name, the badge goes under it and the price stays. */
+  .ui-price-offers__name {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    min-width: 0;
+  }
+
+  .ui-price-offers__name > .ui-badge {
     align-self: center;
+    border-radius: var(--inner-radius);
+  }
+
+  .ui-price-offers__check {
+    margin-top: 3px;
   }
 
   .ui-price-offers__shop,
@@ -71,11 +90,12 @@
   }
 
   .ui-price-offers__end {
-    margin-inline-start: auto;
+    flex: none;
   }
 
   .ui-price-offers__more {
     display: flex;
+    grid-column: 1 / -1;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0 var(--space-8);

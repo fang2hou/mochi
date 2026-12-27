@@ -97,27 +97,18 @@
   font-size: var(--text-md);
 }
 
-.pv-shopping__number {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
 .pv-shopping__quiet {
   color: var(--color-text-2);
 }
 
 .pv-shopping__changes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-}
-
-.pv-shopping__changes > .ui-button {
-  justify-self: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--group-gap);
 }
 
 .pv-shopping__recolour {
+  padding-top: var(--space-4);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -125,6 +116,10 @@
 }
 
 @container pv-work (width < 560px) {
+  .pv-shopping__changes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .pv-shopping__thing > .pv-grinder {
     width: 88px;
   }

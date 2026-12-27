@@ -91,25 +91,32 @@ export function PriceOffers({
           disabled={offer.gone !== undefined}
           aria-labelledby={`${id}-${offer.value} ${id}-${offer.value}-end`}
           aria-describedby={`${id}-${offer.value}-more`}
-          className={`ui-price-offers__item ui-lined ui-chrome ${pressClass}`}
+          className={`ui-price-offers__item ui-holder ui-lined ui-chrome ${pressClass}`}
           data-gone={offer.gone === undefined ? undefined : ""}
         >
           <span className="ui-price-offers__head">
-            <span id={`${id}-${offer.value}`} className="ui-price-offers__shop">
-              {offer.shop}
-            </span>{" "}
-            {place === 0 && offer.gone === undefined && (
-              <Badge>{text.cheapest}</Badge>
-            )}
-            {offer.value === chosen && offer.gone === undefined && (
-              <DrawnCheck size={16} />
-            )}
+            <span className="ui-price-offers__name">
+              <span
+                id={`${id}-${offer.value}`}
+                className="ui-price-offers__shop"
+              >
+                {offer.shop}
+              </span>{" "}
+              {place === 0 && offer.gone === undefined && (
+                <Badge>{text.cheapest}</Badge>
+              )}
+            </span>
             <span
               id={`${id}-${offer.value}-end`}
               className="ui-price-offers__end ui-tabular"
             >
               {offer.gone ?? format(endPrice(offer))}
             </span>
+          </span>
+          <span className="ui-price-offers__check">
+            {offer.value === chosen && offer.gone === undefined && (
+              <DrawnCheck size={16} />
+            )}
           </span>
           <span
             id={`${id}-${offer.value}-more`}

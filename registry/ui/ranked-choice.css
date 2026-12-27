@@ -102,19 +102,29 @@
   .ui-ranked-choice__body {
     display: grid;
     flex: 1;
+    grid-template-columns: minmax(0, 1fr) 16px;
     align-content: start;
-    gap: var(--space-3);
+    gap: var(--space-3) var(--space-6);
     min-width: 0;
   }
 
   .ui-ranked-choice__head {
     display: flex;
-    flex-wrap: wrap;
     align-items: baseline;
-    gap: 0 var(--space-4);
+    gap: var(--space-4);
   }
 
-  .ui-ranked-choice__head > .ui-badge {
+  /* Where there is no room beside the name, the badge goes under it and the price stays. */
+  .ui-ranked-choice__name {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    min-width: 0;
+  }
+
+  .ui-ranked-choice__name > .ui-badge {
     align-self: center;
   }
 
@@ -127,7 +137,7 @@
   }
 
   .ui-ranked-choice__price {
-    margin-inline-start: auto;
+    flex: none;
   }
 
   .ui-ranked-choice__item[data-checked]
@@ -137,6 +147,7 @@
 
   .ui-ranked-choice__more {
     display: grid;
+    grid-column: 1 / -1;
     gap: var(--space-2);
   }
 
@@ -195,8 +206,6 @@
   }
 
   .ui-ranked-choice__check {
-    flex: none;
-    width: 16px;
     margin-top: 3px;
   }
 
@@ -217,10 +226,6 @@
     .ui-ranked-choice__picture {
       width: 52px;
       height: 52px;
-    }
-
-    .ui-ranked-choice__check {
-      display: none;
     }
   }
 }

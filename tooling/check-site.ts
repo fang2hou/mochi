@@ -345,6 +345,9 @@ await Promise.all([
   ...completeLanguages.flatMap((language) => [
     measureRows(language, "agent-field"),
     measureRows(language, "chat"),
+    measureRows(language, "ranked-choice"),
+    measureRows(language, "price-offers"),
+    measureRows(language, "parcel-track"),
   ]),
 ]);
 await Promise.all([...glowing.map(lookAtLights), watchThreads()]);
