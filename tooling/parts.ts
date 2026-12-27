@@ -829,7 +829,7 @@ const id = toast.add({
     not: "choosing between ways to do something (`alternatives`), or questions before the work (`questionnaire`).",
   },
   "traced-text": {
-    use: "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches.",
+    use: "A text an agent wrote whose sentences lead back to their sources: a press lays the very words of the source on a sheet right below the sentence, and no line of the text moves. What is assumed or missing stands out before. A thread in the margin shows every place a change touches. Sheet and thread need 14 px of padding around the text. In place of the box below the paragraph, `StatementSource` is now the sheet and takes several statements in `of` and several `SourceQuote`; `CarriedWords` marks the words that carry each other; several facts in `place` are a list. A bar that rests over the text stands in the `scroll-margin-block` of the statements, and the sheet keeps clear of it.",
     not: "small source numbers in an answer (`citation`), or single values (`agent-field`).",
   },
   "proposed-change": {
@@ -891,6 +891,9 @@ const id = toast.add({
   },
   "round-selection": {
     use: "Gives what is selected in a text round corners, over several lines too (`useRoundSelection`), as `inline-edit` does in its field.",
+  },
+  "sheet-shape": {
+    use: "Outline of a sheet that is one body with the lines of a sentence, and where it ends without cutting a line; used by `traced-text`.",
   },
   "selected-lines": {
     use: "The lines a selection covers, and which of their corners are round; used by `selection-drawing`.",

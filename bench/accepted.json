@@ -2736,23 +2736,23 @@
     "css": 0.5
   },
   "traced-text": {
-    "nodes": 6,
+    "nodes": 13,
     "listeners": 0,
     "observers": 1,
-    "mountRenders": 8,
+    "mountRenders": 7,
     "mountCommits": 1,
     "mountForced": 0,
-    "updateRenders": 8,
+    "updateRenders": 7,
     "updateCommits": 1,
     "updateStyled": 0,
     "updateForced": 0,
-    "actRenders": 12,
-    "actForced": 5,
+    "actRenders": 20,
+    "actForced": 6,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 5.2,
-    "css": 2.3
+    "js": 10.5,
+    "css": 4.6
   },
   "transit-card": {
     "nodes": 35,

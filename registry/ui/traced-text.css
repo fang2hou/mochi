@@ -1,13 +1,21 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  /* The thread runs outside the text, in the padding of what is around it, which is 14px wide or more: so the text keeps
-     the edge of its neighbours. */
+  /* The sheet and the thread of a change reach out of the text into the padding of what is around it, which is 14px wide
+     or more: so the text keeps the edge of its neighbours. */
   .ui-traced-text {
     position: relative;
     min-width: 0;
     font-size: var(--text-body);
     line-height: var(--leading-heading);
+    /* What the sheet needs below the last line. */
+    padding-block-end: var(--sheet-room, 0);
+    transition: padding-block-end var(--duration-fade-in) var(--ease-arrive);
+  }
+
+  /* The sentence lies on the sheet, the lines below under it. */
+  .ui-traced-text[data-open] {
+    isolation: isolate;
   }
 
   .ui-traced-text__threads {
@@ -50,6 +58,11 @@
     border-radius: var(--radius-tag);
     outline: none;
     cursor: pointer;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition:
+      background-color var(--fade-out),
+      color var(--fade-out);
   }
 
   /* A sentence answers where it stands. An area out of the flow would add nothing and narrow it in Safari before 27. */
@@ -57,127 +70,245 @@
     content: none;
   }
 
-  .ui-statement__words {
+  .ui-statement[aria-expanded="true"],
+  [data-thread][data-raised] {
+    position: relative;
+    z-index: 2;
+  }
+
+  .ui-statement__end {
+    white-space: nowrap;
+  }
+
+  /* A quiet quote mark says that there is a source. */
+  .ui-statement__sign {
+    display: inline-block;
+    margin-inline: 2px 4px;
+    color: var(--color-text-3);
+    line-height: 1;
+    vertical-align: 0.05em;
+    transition: color var(--fade-out);
+  }
+
+  .ui-statement__sign > .ui-icon {
+    display: block;
+    width: 10px;
+    height: 10px;
+  }
+
+  .ui-statement[data-flagged] .ui-statement__words {
+    text-decoration: underline dashed 1px var(--color-text-3);
+    text-underline-offset: 5px;
+  }
+
+  .ui-statement[data-certainty="missing"] .ui-statement__words {
+    text-decoration-color: var(--color-warning);
+  }
+
+  /* By its box and not by what stands first in it, half the margin above the middle of the small letters. */
+  .ui-statement__flag {
+    margin-block-end: 0.35em;
+    vertical-align: middle;
+  }
+
+  .ui-statement__flag > .ui-icon {
+    color: var(--color-ai);
+  }
+
+  .ui-carried {
     border-radius: var(--radius-tag);
+    background: transparent;
+    color: inherit;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    text-decoration: underline dotted 1px var(--color-border-hold);
-    text-underline-offset: 5px;
     transition:
       background-color var(--fade-out),
       color var(--fade-out);
   }
 
-  .ui-statement[data-flagged] > .ui-statement__words {
-    background: var(--color-warning-tint);
-    color: var(--color-text-strong);
-    text-decoration: underline dashed 1.5px var(--color-warning);
-  }
-
-  .ui-statement__flag {
-    vertical-align: 1px;
-  }
-
   @media (hover: hover) {
-    .ui-statement:hover > .ui-statement__words {
+    .ui-statement:not([aria-expanded="true"]):hover {
       background: var(--color-row-hover);
     }
-
-    .ui-statement[data-flagged]:hover > .ui-statement__words {
-      background: var(--color-warning-fill);
-    }
   }
 
-  .ui-statement[aria-expanded="true"] > .ui-statement__words {
+  /* Without words marked in it, the whole sentence is what the source carries. */
+  .ui-statement[aria-expanded="true"]:not(:has(.ui-carried), [data-flagged]),
+  .ui-statement[aria-expanded="true"] .ui-carried,
+  .ui-source-quote .ui-carried:not([data-quiet]) {
     background: var(--color-accent-tint);
     color: var(--color-on-accent-tint);
-    text-decoration-color: transparent;
   }
 
-  .ui-statement:focus-visible > .ui-statement__words {
+  .ui-statement[aria-expanded="true"] .ui-statement__sign {
+    color: var(--color-accent-ink);
+  }
+
+  .ui-statement:focus-visible {
     outline: 2px solid var(--color-accent-ink);
     outline-offset: 1px;
   }
 
-  .ui-statement-source__panel > .ui-collapsible__content {
-    padding: var(--space-3) 0 var(--space-4);
-  }
-
   .ui-statement-source {
-    --enclosed-inset: var(--space-6);
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    padding: var(--space-5) var(--space-6) var(--space-6);
-    border-radius: var(--surface-radius-control);
-    corner-shape: squircle;
-    background: var(--color-fill-quiet);
+    position: absolute;
+    z-index: 1;
+    height: 0;
     font-size: var(--text-note);
     line-height: var(--leading-note);
+    transition: opacity var(--duration-pop-out) var(--ease);
   }
 
-  .ui-statement-source:has(> :only-child) {
-    padding-block: var(--space-5);
+  .ui-statement-source[data-closing] {
+    opacity: 0;
   }
 
-  .ui-statement-source:has(
-    > .ui-button:last-child,
-    > :last-child:not(.ui-statement-source__head) > .ui-button
-  ) {
-    padding: var(--enclosed-inset);
-    border-radius: var(--enclosing-radius);
+  .ui-statement-source__ground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    overflow: visible;
+    filter: drop-shadow(var(--shadow-popover));
+    pointer-events: none;
+    animation: ui-sheet-in var(--duration-fade-out) var(--ease) backwards;
   }
 
-  .ui-statement-source__head {
+  .ui-statement-source__ground > path {
+    fill: var(--color-popover);
+    stroke: var(--color-border-panel);
+    stroke-width: 1px;
+    pointer-events: auto;
+  }
+
+  .ui-statement-source__content {
+    --surface-color: var(--color-popover);
+
+    position: absolute;
+    z-index: 1;
+    inset-inline: -12px;
     display: flex;
-    align-items: baseline;
-    gap: var(--space-1) var(--space-4);
-    min-height: 28px;
-    line-height: 28px;
+    flex-direction: column;
+    animation: ui-sheet-down var(--duration-fade-in) var(--ease-arrive)
+      backwards;
   }
 
-  .ui-statement-source__head > :is(.ui-icon, .ui-button) {
+  .ui-statement-source__scroll {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  .ui-statement-source__view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    box-sizing: border-box;
+    /* The area keeps the room of its bar at the end. */
+    padding: var(--space-4) 0 var(--space-4) 12px;
+  }
+
+  /* Only a quote that scrolls is cut, so the hint of a button in it is whole. */
+  .ui-statement-source__content:not([data-scrolls]) .ui-statement-source__view {
+    overflow: visible;
+  }
+
+  @keyframes ui-sheet-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ui-sheet-down {
+    from {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+
+  .ui-statement-source__steps {
+    display: flex;
     flex: none;
-    align-self: center;
+    gap: var(--space-2);
+    justify-content: flex-end;
+    padding: 0 6px 6px;
   }
 
-  .ui-statement-source__head > .ui-icon {
-    color: var(--color-text-3);
+  /* Above its sentence the quote stands next to it and the buttons at the far end. */
+  .ui-statement-source__content[data-above] {
+    flex-direction: column-reverse;
   }
 
-  .ui-statement-source__head > .ui-button {
-    margin-inline-start: auto;
+  .ui-statement-source__content[data-above] > .ui-statement-source__steps {
+    padding-block: 6px 0;
   }
 
-  .ui-statement-source__title {
-    min-width: 0;
-    overflow: hidden;
-    color: var(--color-text-strong);
-    font-weight: 700;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  /* The buttons share the line that names the place, unless the quote scrolls below them. */
+  .ui-statement-source__content:not([data-above], [data-scrolls]):has(
+      .ui-statement-source__view > .ui-source-quote:last-child
+    )
+    > .ui-statement-source__steps {
+    position: relative;
+    z-index: 3;
+    align-self: flex-end;
+    margin-block-start: -40px;
   }
 
-  .ui-statement-source__place {
-    white-space: nowrap;
-    flex: none;
-    color: var(--color-text-3);
+  .ui-statement-source__content:not([data-above], [data-scrolls]):has(
+      > .ui-statement-source__steps
+    )
+    .ui-statement-source__view
+    > .ui-source-quote:last-child
+    > .ui-source-quote__place {
+    padding-inline-end: 72px;
   }
 
-  .ui-statement-source__quote {
+  .ui-source-quote {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .ui-source-quote:empty {
+    display: none;
+  }
+
+  .ui-source-quote__words {
     margin: 0;
-    color: var(--color-text-2);
+    color: var(--color-text);
     font-size: var(--text-body);
     line-height: var(--leading-heading);
   }
 
-  .ui-statement-source__quote > mark {
-    border-radius: var(--radius-tag);
-    background: var(--color-accent-tint);
-    color: var(--color-on-accent-tint);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+  .ui-source-quote__place {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-6);
+    color: var(--color-text-3);
+    line-height: 28px;
+  }
+
+  .ui-source-quote__place > :is(.ui-button, .ui-icon-button) {
+    align-self: center;
+  }
+
+  .ui-source-quote__title {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    min-width: 0;
+    max-width: 100%;
+    color: var(--color-text-2);
+    font-weight: 500;
+  }
+
+  .ui-source-quote__title > .ui-icon {
+    flex: none;
+    align-self: center;
+  }
+
+  .ui-source-quote__where {
+    white-space: nowrap;
   }
 
   .ui-statement-source__reason {
@@ -193,7 +324,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-traced-text__threads > path {
+    .ui-traced-text {
+      transition: none;
+    }
+
+    .ui-traced-text__threads > path,
+    .ui-statement-source__ground,
+    .ui-statement-source__content {
       animation: none;
     }
   }

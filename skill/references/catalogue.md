@@ -162,7 +162,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `ranked-choice`: Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback. Not for: options told only by how they differ (`alternatives`), or a long list of results (`list`, `data-table`).
 - `review-strip`: Progress and previous/next steps through the few values that need a look in a long form. `useReview` holds what is checked for the `agent-field`s below. Not for: progress of a running task (`progress`), or steps of the agent (`agent-steps`).
 - `source-conflict`: Two sources that contradict each other, side by side in their own words, for the user to decide. Not for: choosing between ways to do something (`alternatives`), or questions before the work (`questionnaire`).
-- `traced-text`: A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches. Not for: small source numbers in an answer (`citation`), or single values (`agent-field`).
+- `traced-text`: A text an agent wrote whose sentences lead back to their sources: a press lays the very words of the source on a sheet right below the sentence, and no line of the text moves. What is assumed or missing stands out before. A thread in the margin shows every place a change touches. Sheet and thread need 14 px of padding around the text. In place of the box below the paragraph, `StatementSource` is now the sheet and takes several statements in `of` and several `SourceQuote`; `CarriedWords` marks the words that carry each other; several facts in `place` are a list. A bar that rests over the text stands in the `scroll-margin-block` of the statements, and the sheet keeps clear of it. Not for: small source numbers in an answer (`citation`), or single values (`agent-field`).
 - `trip-timeline`: A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes. Not for: steps of an agent (`agent-steps`), or a calendar (`calendar`).
 
 ## Voice
@@ -269,6 +269,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `segment-pointer`: Tells which item of a `tabs` or `segmented-control` row is hovered or focused.
 - `selected-lines`: The lines a selection covers, and which of their corners are round; used by `selection-drawing`.
 - `selection-drawing`: Draws a selection behind its text with round corners and follows it in every frame; used by `inline-edit` and `round-selection`.
+- `sheet-shape`: Outline of a sheet that is one body with the lines of a sentence, and where it ends without cutting a line; used by `traced-text`.
 - `sliding-ground`: Single element that slides along a row to any width via transforms, preserves corner radius, and redirects smoothly from its current position and velocity.
 - `small-mochi`: The mochi as a small passenger, used by `transit-card` and `transit-gate`.
 - `soft-code`: Turns a QR matrix into one SVG path with rounded, merging modules.
