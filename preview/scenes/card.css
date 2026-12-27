@@ -65,3 +65,10 @@
     display: none;
   }
 }
+
+/* The longest title, also with the larger letters of a finger. */
+@container pv-scene (width >= 220px) {
+  .pv-trip:lang(fr) .ui-card__title {
+    font-size: 18px;
+  }
+}
