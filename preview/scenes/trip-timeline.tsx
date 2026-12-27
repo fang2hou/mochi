@@ -37,7 +37,8 @@ export default function TripTimelineScene() {
                 id: "meeting",
                 icon: Handshake,
                 start: day + 12.25 * hour,
-                end: day + 16 * hour,
+                // It runs out over the edge at every size.
+                end: day + 22 * hour,
                 title: t.meeting,
                 main: true,
               },
