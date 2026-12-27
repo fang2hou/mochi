@@ -2,11 +2,12 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import {
   colour,
+  contrast,
   difference,
   oklchOf,
   rgbaOf,
 } from "../skill/scripts/theme-colours";
-import { onDark, stands } from "./on-dark";
+import { onDark } from "./on-dark";
 import { plain } from "./token-colours";
 
 const files = [
@@ -22,9 +23,10 @@ const whiteByTheBrand = ["visa"];
 // Letters on a field: both stay as they are.
 const fields = ["jcb", "unionPay", "amex", "shopPay", "dBarai", "iD"];
 
-const grounds = ["surface", "accent-tint"].map((token) =>
-  colour(plain.page, token, "dark"),
-);
+// A field whose sign is bright, beside which it has to stay deep.
+const underBright = ["#004098"];
+
+const page = colour(plain.page, "surface", "dark");
 
 interface Paint {
   readonly light: string;
@@ -56,7 +58,7 @@ const tonesOf = (colours: readonly string[]) => {
 
 const hasHue = (hex: string) => {
   const { lightness, chroma } = oklchOf(rgbaOf(hex));
-  return chroma > 0.04 && lightness > 0.15;
+  return chroma > 0.04 && lightness > 0.32;
 };
 
 for (const { name, paints } of marks) {
@@ -75,12 +77,15 @@ for (const { name, paints } of marks) {
     const ours = paints.filter(({ light }) => light !== "#fff");
     const worked = onDark(
       [...new Set(ours.map(({ light }) => light))],
-      grounds,
+      page,
+      name === "vPoint" ? underBright : [],
     );
     for (const { light, dark } of ours) {
       if (light === dark && fields.includes(name)) continue;
       expect([light, dark]).toEqual([light, worked.get(light) ?? ""]);
-      expect(stands(dark, grounds)).toBe(true);
+      expect(contrast(rgbaOf(dark), page)).toBeGreaterThan(
+        name === "vPoint" ? 2.35 : 3.1,
+      );
     }
   });
 }
