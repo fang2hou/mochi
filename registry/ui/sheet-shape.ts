@@ -47,6 +47,30 @@ export function sheetShape(rows: readonly SheetRow[], radius: number): string {
   return steps.length === 0 ? "" : `${steps.join("")}Z`;
 }
 
+export interface ViewBox extends Pick<SheetRow, "top" | "bottom"> {
+  readonly scrollTop: number;
+  // How far it can still go down.
+  readonly scrollRest: number;
+}
+
+// Between which edges a text can come into view, wherever its boxes are scrolled to just now. They come from the inside
+// out, for what a box can scroll moves the text in all those around it.
+export function endsOfView(
+  boxes: Iterable<ViewBox>,
+): Pick<SheetRow, "top" | "bottom"> {
+  let up = 0;
+  let down = 0;
+  let top = -Infinity;
+  let bottom = Infinity;
+  for (const box of boxes) {
+    up += box.scrollTop;
+    down += box.scrollRest;
+    top = Math.max(top, box.top - up);
+    bottom = Math.min(bottom, box.bottom + down);
+  }
+  return { top, bottom };
+}
+
 // The sheet lies over whole lines: how much lower it has to end so that it cuts none in two.
 export function pastTheLine(
   bottom: number,

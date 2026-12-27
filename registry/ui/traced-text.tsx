@@ -27,10 +27,12 @@ import { presenceProps, usePresence } from "./presence";
 import { ScrollArea } from "./scroll-area";
 import { linesOf } from "./selected-lines";
 import {
+  endsOfView,
   pastTheLine,
   type SheetRow,
   sheetShape,
   upToTheLine,
+  type ViewBox,
 } from "./sheet-shape";
 import { pathsOfChange, type ThreadStop } from "./thread-path";
 import { watchSize } from "./together";
@@ -99,12 +101,12 @@ export interface TracedTextProps extends ComponentProps<"div"> {
 const placeOf = (root: HTMLElement, id: string) =>
   root.querySelector<HTMLElement>(`[data-thread="${CSS.escape(id)}"]`);
 
-// The edge of the sheet beside the outer line of its sentence, which begins at `line`: a little outside it, but in view
-// and in the middle between the letters and a control that is closer.
+// The edge of the sheet beside the outer line of its sentence, which begins at `line`: a little outside it, but where
+// one can scroll to, and in the middle between the letters and a control that is closer.
 function edgeAt(
   line: number,
   controls: readonly Pick<SheetRow, "top" | "bottom">[],
-  view: number,
+  end: number,
 ) {
   const letters = line + 4;
   const free = controls.reduce(
@@ -114,7 +116,7 @@ function edgeAt(
         : edge,
     line - 4,
   );
-  return Math.min(letters, Math.max(free, view));
+  return Math.min(letters, Math.max(free, end));
 }
 
 const statementsOf = (root: HTMLElement | null) => [
@@ -164,11 +166,21 @@ const controlsOf = (root: HTMLElement, sheet: HTMLElement) =>
 
 // The box a sheet has to stay in: the window, or what scrolls around the text. A box that only clips grows with the sheet
 // below, but cuts what stands out above. What rests over it, such as a bar, stands in the `scroll-margin-block` of the
-// sentence.
+// sentence. `ends` is what comes into view by scrolling, for a sentence may be cut by the edge just now.
 function viewOf(element: HTMLElement, anchor: HTMLElement) {
   const page = element.ownerDocument.documentElement;
   let top = 0;
   let bottom = page.clientHeight;
+  const boxes: ViewBox[] = [];
+  const boxOf = (box: HTMLElement, from: number, to: number): ViewBox => ({
+    top: from,
+    bottom: to,
+    scrollTop: box.scrollTop,
+    scrollRest: Math.max(
+      0,
+      box.scrollHeight - box.clientHeight - box.scrollTop,
+    ),
+  });
   for (
     let around = element.parentElement;
     around !== null && around !== page;
@@ -177,15 +189,21 @@ function viewOf(element: HTMLElement, anchor: HTMLElement) {
     const { overflowY } = getComputedStyle(around);
     if (overflowY === "visible") continue;
     const box = around.getBoundingClientRect();
+    const isScrolled = overflowY === "auto" || overflowY === "scroll";
+    boxes.push(boxOf(around, box.top, isScrolled ? box.bottom : Infinity));
     top = Math.max(top, box.top);
-    if (overflowY === "auto" || overflowY === "scroll")
-      bottom = Math.min(bottom, box.bottom);
+    if (isScrolled) bottom = Math.min(bottom, box.bottom);
   }
   const { scrollMarginBlockStart, scrollMarginBlockEnd } =
     getComputedStyle(anchor);
+  boxes.push(boxOf(page, 0, page.clientHeight));
+  const ends = endsOfView(boxes);
+  const before = Number.parseFloat(scrollMarginBlockStart);
+  const after = Number.parseFloat(scrollMarginBlockEnd);
   return {
-    top: top + Number.parseFloat(scrollMarginBlockStart),
-    bottom: bottom - Number.parseFloat(scrollMarginBlockEnd),
+    top: top + before,
+    bottom: bottom - after,
+    ends: { top: ends.top + before, bottom: ends.bottom - after },
   };
 }
 
@@ -712,8 +730,8 @@ function Sheet({
         side = {
           isAbove,
           room: Math.max(room, least),
-          top: (view.top - area.top) / zoom + 1,
-          bottom: (view.bottom - area.top) / zoom - 1,
+          top: (view.ends.top - area.top) / zoom + 1,
+          bottom: (view.ends.bottom - area.top) / zoom - 1,
         };
         sideAt = width;
       }
