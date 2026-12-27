@@ -33,6 +33,15 @@
     height: 7.2cqw;
   }
 
+  .ui-member-card__wordmark {
+    flex: 1;
+  }
+
+  .ui-member-card__wordmark > :is(svg, img) {
+    width: auto;
+    height: 8.4cqw;
+  }
+
   .ui-member-card__name {
     flex: 1;
     min-width: 0;

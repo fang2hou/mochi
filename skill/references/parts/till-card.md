@@ -23,8 +23,8 @@ Files: `till-card.tsx`, `till-card.css`. Comes with: `card-face`, `feedback`, `i
   - `groups`: How the digits below it stand together.
 - `CardWallet`: `value?: string | undefined`, `defaultValue?: string`, `onValueChange?: (value: string | undefined) => void`, `action?: ReactNode`, `label?: string`, `children: ReactNode`; plus the props of `<div>`
   - `value`: The card that has been drawn out.
-  - `action`: On the front of the pocket, such as a button that links one more card.
-  - `children`: `MemberCard`, `GiftCard` or `TillCard` elements, each directly and with a `value`.
+  - `action`: On the front of the pocket, such as a button that links one more card. Without it there is no pocket, and the last card lies there whole.
+  - `children`: `MemberCard`, `GiftCard` or `TillCard` elements, each directly and with a `value`. Of a card behind others only what has `data-head` is seen.
 
 ## Types
 

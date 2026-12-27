@@ -22,3 +22,9 @@
     gap: 0;
   }
 }
+
+@container pv-scene (width < 220px) {
+  .pv-scene--order-savings .ui-order-saving__head {
+    display: flex;
+  }
+}

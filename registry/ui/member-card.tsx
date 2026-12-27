@@ -54,6 +54,8 @@ export interface MemberCardProps extends Omit<TillCardProps, "children"> {
   readonly name: string;
   // The sign of the programme. Without one a neutral card stands in its place.
   readonly mark?: ReactNode;
+  // The whole mark of a programme whose sign is its name. It stands in the place of both, and the name is read out.
+  readonly wordmark?: ReactNode;
   readonly level?: ReactNode;
   readonly points?: number;
   // What the points are worth in a shop, in the money of `currency`.
@@ -83,6 +85,7 @@ export interface MemberCardProps extends Omit<TillCardProps, "children"> {
 export function MemberCard({
   name,
   mark,
+  wordmark,
   level,
   points,
   worth,
@@ -111,11 +114,22 @@ export function MemberCard({
   );
   return (
     <TillCard {...rest} className={classes("ui-member-card", className)}>
-      <span className="ui-member-card__head">
-        <span className="ui-member-card__mark">
-          {mark ?? <Icon icon={MemberCardIcon} size={24} />}
+      <span className="ui-member-card__head" data-head>
+        {wordmark === undefined ? (
+          <span className="ui-member-card__mark">
+            {mark ?? <Icon icon={MemberCardIcon} size={24} />}
+          </span>
+        ) : (
+          <span className="ui-member-card__wordmark">{wordmark}</span>
+        )}
+        <span
+          className={classes(
+            "ui-member-card__name",
+            wordmark !== undefined && "ui-spoken",
+          )}
+        >
+          {name}
         </span>
-        <span className="ui-member-card__name">{name}</span>
         {level !== undefined && (
           <span className="ui-member-card__level">{level}</span>
         )}

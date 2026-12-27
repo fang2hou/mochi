@@ -224,7 +224,7 @@ export function MemberLink({
           </FieldMessage>
           {state === "down" && (
             <Button
-              tone="plain"
+              tone="ghost"
               size="compact"
               leading={<Icon icon={RotateCw} size={14} />}
               onClick={() => onCheck(value)}

@@ -99,13 +99,13 @@
 
   .ui-till-card__slip {
     position: absolute;
-    inset: 0 var(--space-4);
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: calc(var(--slip-behind) + var(--space-10)) 0 var(--space-6);
-    border-radius: 0 0 var(--surface-radius-control)
-      var(--surface-radius-control);
+    border-radius: 0 0 var(--surface-radius-section)
+      var(--surface-radius-section);
     corner-shape: squircle;
     background: var(--color-surface);
     box-shadow: var(--shadow-floating);
@@ -146,24 +146,25 @@
     text-align: center;
   }
 
-  /* Of each card the head is seen. */
+  /* Of each card the head is seen. Without a pocket the last one lies there whole. */
   .ui-card-wallet {
     --head: max(56px, 17cqw);
     --pocket: 60px;
+    --below: var(--pocket);
     --others-at: 0px;
     --others: var(--cards);
-
-    max-width: 376px;
   }
 
   .ui-card-wallet[data-bare] {
-    --pocket: 28px;
+    --has-pocket: 0;
+    --pocket: 0px;
+    --below: calc((var(--card-height) - var(--head)) * min(1, var(--others)));
   }
 
   .ui-card-wallet[data-drawn] {
     --others-at: calc(
-      (100cqw - var(--space-8)) * 54 / 85.6 + var(--slip-height) +
-        var(--space-8)
+      var(--card-height) + var(--slip-height) + var(--space-8) *
+        min(1, var(--others) + var(--has-pocket, 1))
     );
     --others: calc(var(--cards) - 1);
   }
@@ -172,13 +173,16 @@
     --pocket-at: calc(var(--others-at) + var(--others) * var(--head));
 
     position: relative;
-    height: calc(var(--pocket-at) + var(--pocket));
+    height: calc(var(--pocket-at) + var(--below));
     transition: height var(--draw);
   }
 
   .ui-card-wallet__cards {
     position: absolute;
-    inset: 0 var(--space-4) calc(var(--pocket) / 2);
+    inset: 0 0 calc(var(--pocket) / 2);
+  }
+
+  .ui-card-wallet:not([data-bare]) .ui-card-wallet__cards {
     clip-path: inset(-24px -24px 0);
   }
 
@@ -186,7 +190,6 @@
     position: absolute;
     inset: 0 0 auto;
     width: auto;
-    max-width: none;
     translate: 0 calc(var(--others-at) + var(--card-behind) * var(--head));
     transition: translate var(--draw);
     pointer-events: none;
@@ -204,6 +207,25 @@
     --mark-color: 0;
   }
 
+  /* All of them reach far down behind the pocket, where so many deep shadows would add up to a grey edge. */
+  .ui-card-wallet__cards > .ui-till-card:not([data-open], [data-whole]) {
+    --face-shadow: var(--shadow-raised);
+  }
+
+  /* The next card or the pocket would cut through what stands below the head. */
+  .ui-card-wallet__cards .ui-card-face__side > * {
+    transition:
+      opacity var(--fade-in),
+      fill var(--face-change);
+  }
+
+  .ui-card-wallet__cards
+    > .ui-till-card:not([data-open], [data-whole])
+    .ui-card-face__side
+    > :not([data-head]) {
+    opacity: 0;
+  }
+
   @media (hover: hover) {
     .ui-card-wallet__cards > .ui-till-card:has(> * > :hover) {
       --mark-color: 1;
@@ -214,6 +236,14 @@
   @media (prefers-reduced-motion: no-preference) {
     .ui-card-wallet__cards > .ui-till-card[data-open] .ui-till-card__slip {
       transition-delay: 180ms;
+    }
+
+    /* What is on it comes once the others no longer cover it. */
+    .ui-card-wallet__cards
+      > .ui-till-card[data-open]
+      .ui-card-face__side
+      > :not([data-head]) {
+      transition-delay: 180ms, 0s;
     }
   }
 

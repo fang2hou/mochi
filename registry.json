@@ -2889,7 +2889,8 @@
         "fang2hou/mochi/glide",
         "fang2hou/mochi/presence",
         "fang2hou/mochi/text-diff",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
       ],
       "files": [
         {
@@ -3470,11 +3471,14 @@
         "fang2hou/mochi/button",
         "fang2hou/mochi/collapsible",
         "fang2hou/mochi/counted-amount",
+        "fang2hou/mochi/icon",
         "fang2hou/mochi/money-format",
         "fang2hou/mochi/number-field",
         "fang2hou/mochi/order-sums",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/payment-icons",
         "fang2hou/mochi/press",
+        "fang2hou/mochi/redeem-code",
         "fang2hou/mochi/slider",
         "fang2hou/mochi/switch",
         "fang2hou/mochi/text-morph",

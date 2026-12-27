@@ -4,16 +4,13 @@ import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import { formatMoney } from "../../registry/ui/money-format";
 import {
+  OrderCode,
   OrderSaving,
   OrderSavings,
   PointsAmount,
 } from "../../registry/ui/order-savings";
 import { mostPoints, takeOff } from "../../registry/ui/order-sums";
-import {
-  GiftCardIcon,
-  MemberCardIcon,
-  RedeemCodeIcon,
-} from "../../registry/ui/payment-icons";
+import { GiftCardIcon, MemberCardIcon } from "../../registry/ui/payment-icons";
 import {
   PaymentMethod,
   PaymentMethodList,
@@ -24,7 +21,7 @@ import {
   WeChatPayMark,
 } from "../../registry/ui/payment-marks-china";
 import { PayPayMark } from "../../registry/ui/payment-marks-japan";
-import { RedeemCode, type RedeemState } from "../../registry/ui/redeem-code";
+import type { RedeemState } from "../../registry/ui/redeem-code";
 import { useUiLocale } from "../../registry/ui/ui-text";
 import {
   Advice,
@@ -62,10 +59,9 @@ export const texts = defineTexts({
     payment: "お支払い",
     codeName: "クーポンコード",
     pointsName: "あおばポイント",
-    pointsNote: "1,240ポイント利用可能",
+    pointsNote: "残高1,240ポイント",
     giftName: "ギフトカード",
     giftNote: "残高¥3,000",
-    gain: "¥500引き",
     pay: "{amount}を支払う",
     currency: "JPY",
     total: 4800,
@@ -89,10 +85,9 @@ export const texts = defineTexts({
     payment: "付款",
     codeName: "兑换码",
     pointsName: "云杉积分",
-    pointsNote: "可用 2,300 积分",
+    pointsNote: "可用 2,300 分",
     giftName: "礼品卡",
     giftNote: "余额 ¥60",
-    gain: "立减 ¥15",
     pay: "支付 {amount}",
     currency: "CNY",
     total: 128,
@@ -117,10 +112,9 @@ export const texts = defineTexts({
     payment: "Payment",
     codeName: "Promo code",
     pointsName: "Juniper Points",
-    pointsNote: "1,240 available",
+    pointsNote: "Balance 1,240",
     giftName: "Gift card",
     giftNote: "Balance $30",
-    gain: "$8 off",
     pay: "Pay {amount}",
     currency: "USD",
     total: 64,
@@ -159,31 +153,25 @@ function Checkout() {
         <CardTitle>{t.payment}</CardTitle>
       </CardHeader>
       <OrderSavings total={t.total} left={left} currency={t.currency}>
-        <OrderSaving
-          mark={<Icon icon={RedeemCodeIcon} size={20} />}
+        <OrderCode
           name={t.codeName}
           off={byCode?.off ?? 0}
           left={byCode?.left ?? 0}
-        >
-          <RedeemCode
-            showLabel={false}
-            value={code}
-            onValueChange={(next) => {
-              setCode(next);
-              setCodeState("idle");
-            }}
-            state={codeState}
-            gain={t.gain}
-            onRedeem={(read) => {
-              setCodeState("checking");
-              setTimeout(
-                () => setCodeState(read === "WINTER24" ? "done" : "missing"),
-                900,
-              );
-            }}
-            onRemove={() => setCodeState("idle")}
-          />
-        </OrderSaving>
+          value={code}
+          onValueChange={(next) => {
+            setCode(next);
+            setCodeState("idle");
+          }}
+          state={codeState}
+          onRedeem={(read) => {
+            setCodeState("checking");
+            setTimeout(
+              () => setCodeState(read === "WINTER24" ? "done" : "missing"),
+              900,
+            );
+          }}
+          onRemove={() => setCodeState("idle")}
+        />
         <OrderSaving
           mark={<Icon icon={MemberCardIcon} size={20} />}
           name={t.pointsName}

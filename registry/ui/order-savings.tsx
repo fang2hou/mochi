@@ -5,8 +5,10 @@ import {
   type ReactNode,
   createContext,
   use,
+  useEffect,
   useId,
   useMemo,
+  useRef,
 } from "react";
 import { Button } from "./button";
 import { Collapsible, CollapsiblePanel } from "./collapsible";
@@ -14,8 +16,11 @@ import { CountedAmount } from "./counted-amount";
 import { formatMoney } from "./money-format";
 import { NumberField } from "./number-field";
 import { type PointsRule, mostPoints } from "./order-sums";
+import { Icon } from "./icon";
 import { classes } from "./part";
+import { RedeemCodeIcon } from "./payment-icons";
 import { pressWholeClass } from "./press";
+import { RedeemCode, type RedeemCodeProps, RemoveCode } from "./redeem-code";
 import { Slider } from "./slider";
 import { Switch } from "./switch";
 import { TextMorph } from "./text-morph";
@@ -143,19 +148,23 @@ export interface OrderSavingProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  // The sign of what is used, an `Icon` of 20 or a mark.
+  // The sign of what is used, an `Icon` of 20 or a mark. It stands in one column with those of a `PaymentMethodList`.
   readonly mark: ReactNode;
   readonly name: ReactNode;
   readonly note?: ReactNode;
   // What it takes off, and what is left to pay after it.
   readonly off: number;
   readonly left: number;
-  // Whether it is used. Without `onUsedChange` there is no switch, for what is used and taken back in its own field.
+  // Whether it is used. Without `onUsedChange` there is no switch.
   readonly used?: boolean;
   readonly onUsedChange?: (used: boolean) => void;
   readonly disabled?: boolean;
   readonly leftLabel?: string;
-  // How much of it is used, or the field for a code. It is open while it is used, or always without a switch.
+  // At the end of the row in the place of the switch, such as a button that takes it back.
+  readonly trailing?: ReactNode;
+  // Whether `children` are seen. By itself while it is used, or always without a switch.
+  readonly open?: boolean;
+  // How much of it is used, or the field for a code.
   readonly children?: ReactNode;
 }
 
@@ -169,6 +178,8 @@ export function OrderSaving({
   onUsedChange,
   disabled = false,
   leftLabel,
+  trailing,
+  open,
   className,
   children,
   ...rest
@@ -181,7 +192,7 @@ export function OrderSaving({
   return (
     <Collapsible
       {...rest}
-      open={!hasSwitch || used}
+      open={open ?? (!hasSwitch || used)}
       className={classes("ui-order-saving ui-lined", className)}
       data-used={off > 0 || undefined}
       data-disabled={disabled || undefined}
@@ -225,6 +236,7 @@ export function OrderSaving({
             onCheckedChange={(next) => onUsedChange(next)}
           />
         )}
+        {trailing}
       </Head>
       {children !== undefined && (
         <CollapsiblePanel className="ui-order-saving__panel">
@@ -232,6 +244,75 @@ export function OrderSaving({
         </CollapsiblePanel>
       )}
     </Collapsible>
+  );
+}
+
+export interface OrderCodeProps extends Omit<
+  RedeemCodeProps,
+  "gain" | "showLabel" | "onRemove" | "className" | "style"
+> {
+  // What stands in the row until a code is in use, whose place it then takes.
+  readonly name: string;
+  readonly mark?: ReactNode;
+  readonly off: number;
+  readonly left: number;
+  readonly leftLabel?: string;
+  readonly onRemove: () => void;
+  readonly className?: string;
+}
+
+// The row of a code: with its field until one holds, then the code itself with what it takes off.
+export function OrderCode({
+  name,
+  mark = <Icon icon={RedeemCodeIcon} size={20} />,
+  off,
+  left,
+  leftLabel,
+  onRemove,
+  className,
+  ...field
+}: OrderCodeProps) {
+  const row = useRef<HTMLDivElement>(null);
+  const isDone = field.state === "done";
+  const wasDone = useRef(isDone);
+  // The focus goes on to what has come in the place of the one that is gone.
+  useEffect(() => {
+    if (wasDone.current === isDone) return;
+    wasDone.current = isDone;
+    const focused = document.activeElement;
+    const isOurs =
+      focused === null ||
+      focused === document.body ||
+      row.current?.contains(focused);
+    if (isOurs)
+      row.current
+        ?.querySelector<HTMLElement>(
+          isDone ? ".ui-redeem-code__remove" : ".ui-redeem-code__field",
+        )
+        ?.focus({ preventScroll: true });
+  }, [isDone]);
+  return (
+    <OrderSaving
+      ref={row}
+      className={classes("ui-order-code", className)}
+      mark={mark}
+      name={<TextMorph text={isDone ? field.value : name} />}
+      off={isDone ? off : 0}
+      left={left}
+      {...(leftLabel !== undefined && { leftLabel })}
+      open={!isDone}
+      trailing={
+        isDone && (
+          <RemoveCode label={field.texts?.remove} onClick={() => onRemove()} />
+        )
+      }
+    >
+      <RedeemCode
+        {...field}
+        state={isDone ? "idle" : field.state}
+        showLabel={false}
+      />
+    </OrderSaving>
   );
 }
 

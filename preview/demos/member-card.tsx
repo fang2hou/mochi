@@ -161,7 +161,7 @@ function AtTheTill() {
     <CardWallet
       value={card}
       onValueChange={setCard}
-      style={{ width: 376 }}
+      style={{ width: 360 }}
       action={
         <Button tone="plain" leading={<Icon icon={Link} size={16} />}>
           {t.link}
@@ -212,11 +212,11 @@ function AtTheTill() {
 
 function JapanesePrograms() {
   return (
-    <CardWallet style={{ width: 376 }} defaultValue="ponta">
+    <CardWallet style={{ width: 360 }} defaultValue="ponta">
       <MemberCard
         value="ponta"
         name="Ponta"
-        mark={<PontaMark />}
+        wordmark={<PontaMark form="full" />}
         number="000012345678901"
         points={1240}
       />

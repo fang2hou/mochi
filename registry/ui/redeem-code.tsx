@@ -148,6 +148,29 @@ function Wait({
   );
 }
 
+// Takes a code back that is in use.
+export function RemoveCode({
+  label,
+  className,
+  ...rest
+}: Omit<ComponentProps<typeof IconButton>, "label" | "children"> & {
+  readonly label?: string | undefined;
+}) {
+  const words = useUiText(redeemTexts, { remove: label });
+  return (
+    <IconButton
+      size="compact"
+      tone="plain"
+      tooltipAlign="end"
+      {...rest}
+      label={words.remove}
+      className={classes("ui-redeem-code__remove", className)}
+    >
+      <Icon icon={X} size={16} />
+    </IconButton>
+  );
+}
+
 // One field for a code of any kind, and what came of it in the same place.
 export function RedeemCode({
   value,
@@ -213,19 +236,13 @@ export function RedeemCode({
                 )}
               </span>
               {onRemove !== undefined && (
-                <IconButton
-                  label={words.remove}
-                  size="compact"
-                  tone="plain"
-                  tooltipAlign="end"
-                  className="ui-redeem-code__remove"
+                <RemoveCode
+                  label={texts?.remove}
                   onClick={() => {
                     setWasRemoved(true);
                     onRemove();
                   }}
-                >
-                  <Icon icon={X} size={16} />
-                </IconButton>
+                />
               )}
             </div>
           ) : (

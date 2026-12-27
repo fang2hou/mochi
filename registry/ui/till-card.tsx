@@ -48,8 +48,14 @@ interface Wallet {
 
 const Wallet = createContext<Wallet | undefined>(undefined);
 
-// How many of the cards in the pocket stand behind this one.
-const Behind = createContext<number | undefined>(undefined);
+interface Place {
+  // How many of the cards in the stack stand behind this one.
+  readonly behind: number;
+  // The last one where there is no pocket: nothing covers it.
+  readonly isWhole: boolean;
+}
+
+const Place = createContext<Place | undefined>(undefined);
 
 export interface TillCode {
   readonly number: string;
@@ -122,7 +128,7 @@ export function TillCard({
   ...rest
 }: TillCardProps) {
   const wallet = use(Wallet);
-  const behind = use(Behind);
+  const place = use(Place);
   const [ownOpen, setOwnOpen] = useState(defaultOpen);
   const slip = useId();
   const isOpen =
@@ -140,9 +146,10 @@ export function TillCard({
       className={classes("ui-till-card", className)}
       style={{
         ...style,
-        ...(behind !== undefined && { "--card-behind": behind }),
+        ...(place !== undefined && { "--card-behind": place.behind }),
       }}
       data-open={isOpen || undefined}
+      data-whole={place?.isWhole || undefined}
       data-format={format}
       data-noted={codeNote !== undefined || undefined}
       onKeyDown={(event) => {
@@ -196,15 +203,17 @@ export interface CardWalletProps extends Omit<
   readonly value?: string | undefined;
   readonly defaultValue?: string;
   readonly onValueChange?: (value: string | undefined) => void;
-  // On the front of the pocket, such as a button that links one more card.
+  // On the front of the pocket, such as a button that links one more card. Without it there is no pocket, and the last
+  // card lies there whole.
   readonly action?: ReactNode;
   readonly label?: string;
-  // `MemberCard`, `GiftCard` or `TillCard` elements, each directly and with a `value`.
+  // `MemberCard`, `GiftCard` or `TillCard` elements, each directly and with a `value`. Of a card behind others only what
+  // has `data-head` is seen.
   readonly children: ReactNode;
 }
 
-// Cards in a pocket, of which the heads are seen. The one that is pressed rises out of it with its code, and the others
-// go down with the pocket and stay within reach.
+// Cards one behind the other, of which the heads are seen. The one that is pressed rises out with its code, and the
+// others go down with the pocket and stay within reach.
 export function CardWallet({
   value: givenValue,
   defaultValue,
@@ -235,6 +244,10 @@ export function CardWallet({
   const drawn = cards.findIndex(
     (card) => value !== undefined && valueOf(card) === value,
   );
+  const last =
+    action === undefined
+      ? cards.findLastIndex((_, at) => at !== drawn)
+      : undefined;
   const drawnCard = cards[drawn] as
     { readonly props: Pick<TillCardProps, "format" | "codeNote"> } | undefined;
   return (
@@ -258,15 +271,20 @@ export function CardWallet({
         <div className="ui-card-wallet__stage">
           <div className="ui-card-wallet__cards">
             {cards.map((card, at) => (
-              <Behind
+              <Place
                 key={valueOf(card) ?? at}
-                value={drawn >= 0 && at > drawn ? at - 1 : at}
+                value={{
+                  behind: drawn >= 0 && at > drawn ? at - 1 : at,
+                  isWhole: at === last,
+                }}
               >
                 {card}
-              </Behind>
+              </Place>
             ))}
           </div>
-          <div className="ui-card-wallet__pocket ui-lined">{action}</div>
+          {action !== undefined && (
+            <div className="ui-card-wallet__pocket ui-lined">{action}</div>
+          )}
         </div>
       </div>
     </Wallet>

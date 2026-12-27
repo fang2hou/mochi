@@ -182,7 +182,7 @@ export function GiftCard({
   return (
     <TillCard {...rest} className={classes("ui-gift-card", className)}>
       <Drawing look={look} />
-      <span className="ui-gift-card__head">
+      <span className="ui-gift-card__head" data-head>
         <span className="ui-gift-card__mark">
           {mark ?? <Icon icon={GiftCardIcon} size={24} />}
         </span>

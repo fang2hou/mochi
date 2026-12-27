@@ -12,8 +12,9 @@ Files: `member-card.tsx`, `member-card.css`. Comes with: `counted-amount`, `icon
 
 ## Components
 
-- `MemberCard`: `name: string`, `mark?: ReactNode`, `level?: ReactNode`, `points?: number`, `worth?: number`, `currency?: string`, `locale?: string`, `next?: { readonly name: string; readonly left: string; readonly share: number; }`, `stamps?: { readonly got: number; readonly of: number }`, `note?: ReactNode`, `pointsLabel?: string`, `worthLabel?: string`, `nextLabel?: string`, `stampsLabel?: string`, `value?: string`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `codeNote?: ReactNode`, `copyLabel?: string`, `copiedLabel?: string`, `color?: string`, `selected?: boolean`, `tilt?: boolean`, `color?: string`, `selected?: boolean`, `tilt?: boolean`, `number: string`, `code?: string`, `format?: ScanCodeFormat`, `groups?: readonly number[]`; plus the props of `<div>`
+- `MemberCard`: `name: string`, `mark?: ReactNode`, `wordmark?: ReactNode`, `level?: ReactNode`, `points?: number`, `worth?: number`, `currency?: string`, `locale?: string`, `next?: { readonly name: string; readonly left: string; readonly share: number; }`, `stamps?: { readonly got: number; readonly of: number }`, `note?: ReactNode`, `pointsLabel?: string`, `worthLabel?: string`, `nextLabel?: string`, `stampsLabel?: string`, `value?: string`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `codeNote?: ReactNode`, `copyLabel?: string`, `copiedLabel?: string`, `color?: string`, `selected?: boolean`, `tilt?: boolean`, `color?: string`, `selected?: boolean`, `tilt?: boolean`, `number: string`, `code?: string`, `format?: ScanCodeFormat`, `groups?: readonly number[]`; plus the props of `<div>`
   - `mark`: The sign of the programme. Without one a neutral card stands in its place.
+  - `wordmark`: The whole mark of a programme whose sign is its name. It stands in the place of both, and the name is read out.
   - `worth`: What the points are worth in a shop, in the money of `currency`.
   - `note`: The line at the foot, such as a reward or when points expire.
   - `worthLabel`: With `{amount}` in it.

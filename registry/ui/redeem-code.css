@@ -74,8 +74,11 @@
     font-weight: 700;
   }
 
-  .ui-redeem-code__remove.ui-icon-button {
+  .ui-redeem-code__remove {
     flex: none;
+  }
+
+  .ui-redeem-code__done > .ui-redeem-code__remove.ui-icon-button {
     border-radius: var(--inner-radius);
     color: inherit;
   }
