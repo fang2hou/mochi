@@ -50,13 +50,18 @@ export interface Work {
     | "shopping"
     | "order"
     | "parcel"
-    | "redirect";
+    | "redirect"
+    | "material"
+    | "recording"
+    | "proposal";
   // What the user has said is not to be in it.
   readonly without?: readonly string[];
   // What was decided in an earlier work, as `{hotel}`.
   readonly given?: Figures;
   // It shows what has been done, and nothing in it waits for the user.
   readonly isResult?: boolean;
+  // It goes on by itself at first. Its part says so with `waits` in what it keeps, once the user is needed.
+  readonly goesOn?: boolean;
 }
 
 // What the agent does and says to one question; `answer-text.ts` tells how `text` is written.

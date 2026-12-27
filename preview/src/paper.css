@@ -121,3 +121,26 @@
     transparent 10px 12px
   );
 }
+
+.pv-paper__text {
+  display: grid;
+  gap: 12px;
+}
+
+/* Words that run over the end of a line: the marker goes with each line. */
+.pv-paper__text .ui-document-place {
+  display: inline;
+  padding: 1px 0;
+  border-radius: var(--radius-tag);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color var(--duration-screen) var(--ease-out);
+}
+
+.pv-paper__text .ui-document-place::before {
+  display: none;
+}
+
+.pv-paper__text .ui-document-place[data-lit] {
+  background: var(--color-hit-current);
+}

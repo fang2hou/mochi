@@ -1,0 +1,31 @@
+.pv-scene__letter {
+  display: grid;
+  width: 236px;
+  margin: 0;
+  padding: 20px 22px;
+  border-radius: var(--surface-radius-control);
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.pv-scene__letter > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--duration-screen) var(--ease);
+}
+
+.pv-scene__letter > [data-shown] {
+  opacity: 1;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene__letter {
+    width: calc(100% - 20px);
+    padding: 12px 14px;
+    font-size: 15px;
+    line-height: 25px;
+  }
+}

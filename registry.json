@@ -114,6 +114,7 @@
         "fang2hou/mochi/file-changes",
         "fang2hou/mochi/file-name",
         "fang2hou/mochi/file-tree",
+        "fang2hou/mochi/finding-list",
         "fang2hou/mochi/floating-placement",
         "fang2hou/mochi/form-control-label",
         "fang2hou/mochi/frame-handle",
@@ -194,6 +195,7 @@
         "fang2hou/mochi/preview-card",
         "fang2hou/mochi/price-offers",
         "fang2hou/mochi/progress",
+        "fang2hou/mochi/proposed-change",
         "fang2hou/mochi/prose",
         "fang2hou/mochi/questionnaire",
         "fang2hou/mochi/questionnaire-state",
@@ -202,6 +204,8 @@
         "fang2hou/mochi/ranking",
         "fang2hou/mochi/read-aloud",
         "fang2hou/mochi/reasoning",
+        "fang2hou/mochi/recording",
+        "fang2hou/mochi/recording-moments",
         "fang2hou/mochi/redeem-code",
         "fang2hou/mochi/redeem-text",
         "fang2hou/mochi/remembered",
@@ -241,6 +245,7 @@
         "fang2hou/mochi/soft-ground",
         "fang2hou/mochi/soft-plates",
         "fang2hou/mochi/soft-shape",
+        "fang2hou/mochi/source-conflict",
         "fang2hou/mochi/spinner",
         "fang2hou/mochi/spinner-film",
         "fang2hou/mochi/stable-width-text",
@@ -255,10 +260,12 @@
         "fang2hou/mochi/tabs",
         "fang2hou/mochi/terminal",
         "fang2hou/mochi/text-diff",
+        "fang2hou/mochi/text-difference",
         "fang2hou/mochi/text-match",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/thread-path",
         "fang2hou/mochi/thumb-icons",
         "fang2hou/mochi/till-card",
         "fang2hou/mochi/time-format",
@@ -272,6 +279,7 @@
         "fang2hou/mochi/tool-call",
         "fang2hou/mochi/toolbar",
         "fang2hou/mochi/tooltip",
+        "fang2hou/mochi/traced-text",
         "fang2hou/mochi/transcript",
         "fang2hou/mochi/transit-card",
         "fang2hou/mochi/transit-gate",
@@ -288,6 +296,7 @@
         "fang2hou/mochi/use-steady-text",
         "fang2hou/mochi/use-takeover",
         "fang2hou/mochi/use-wake-lock",
+        "fang2hou/mochi/version-list",
         "fang2hou/mochi/voice-avatar",
         "fang2hou/mochi/voice-conversation",
         "fang2hou/mochi/voice-look",
@@ -2777,6 +2786,31 @@
       ]
     },
     {
+      "name": "finding-list",
+      "type": "registry:ui",
+      "title": "Finding list",
+      "description": "What an agent took from a document or a recording, a fact per line, each leading to its place in a document-view or recording.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/finding-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/finding-list.tsx"
+        },
+        {
+          "path": "registry/ui/finding-list.css",
+          "type": "registry:ui",
+          "target": "@ui/finding-list.css"
+        }
+      ]
+    },
+    {
       "name": "floating-placement",
       "type": "registry:ui",
       "title": "floating-placement",
@@ -4673,6 +4707,38 @@
       ]
     },
     {
+      "name": "proposed-change",
+      "type": "registry:ui",
+      "title": "Proposed change",
+      "description": "A change an agent proposes in running text, to accept or keep as is in its place, and a bar for several that belong together.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/text-difference",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/proposed-change.tsx",
+          "type": "registry:ui",
+          "target": "@ui/proposed-change.tsx"
+        },
+        {
+          "path": "registry/ui/proposed-change.css",
+          "type": "registry:ui",
+          "target": "@ui/proposed-change.css"
+        }
+      ]
+    },
+    {
       "name": "prose",
       "type": "registry:ui",
       "title": "Prose",
@@ -4882,6 +4948,52 @@
           "path": "registry/ui/reasoning.css",
           "type": "registry:ui",
           "target": "@ui/reasoning.css"
+        }
+      ]
+    },
+    {
+      "name": "recording",
+      "type": "registry:ui",
+      "title": "Recording",
+      "description": "A recording with its wave, its words, and marks for the moments that count; also while it is still being turned into text, and with parts nobody could understand.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/recording-moments",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/voice-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/recording.tsx",
+          "type": "registry:ui",
+          "target": "@ui/recording.tsx"
+        },
+        {
+          "path": "registry/ui/recording.css",
+          "type": "registry:ui",
+          "target": "@ui/recording.css"
+        }
+      ]
+    },
+    {
+      "name": "recording-moments",
+      "type": "registry:ui",
+      "title": "recording-moments",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/recording-moments.ts",
+          "type": "registry:ui",
+          "target": "@ui/recording-moments.ts"
         }
       ]
     },
@@ -5756,6 +5868,34 @@
       ]
     },
     {
+      "name": "source-conflict",
+      "type": "registry:ui",
+      "title": "Source conflict",
+      "description": "Two sources that contradict each other, side by side in their own words, for the user to decide.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/source-conflict.tsx",
+          "type": "registry:ui",
+          "target": "@ui/source-conflict.tsx"
+        },
+        {
+          "path": "registry/ui/source-conflict.css",
+          "type": "registry:ui",
+          "target": "@ui/source-conflict.css"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -6092,6 +6232,20 @@
       ]
     },
     {
+      "name": "text-difference",
+      "type": "registry:ui",
+      "title": "text-difference",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/text-difference.ts",
+          "type": "registry:ui",
+          "target": "@ui/text-difference.ts"
+        }
+      ]
+    },
+    {
       "name": "text-match",
       "type": "registry:ui",
       "title": "text-match",
@@ -6242,6 +6396,20 @@
           "path": "registry/ui/theme-technology.css",
           "type": "registry:ui",
           "target": "@ui/theme-technology.css"
+        }
+      ]
+    },
+    {
+      "name": "thread-path",
+      "type": "registry:ui",
+      "title": "thread-path",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/thread-path.ts",
+          "type": "registry:ui",
+          "target": "@ui/thread-path.ts"
         }
       ]
     },
@@ -6537,6 +6705,38 @@
           "path": "registry/ui/tooltip.css",
           "type": "registry:ui",
           "target": "@ui/tooltip.css"
+        }
+      ]
+    },
+    {
+      "name": "traced-text",
+      "type": "registry:ui",
+      "title": "Traced text",
+      "description": "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/marked-text",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/thread-path",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/traced-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/traced-text.tsx"
+        },
+        {
+          "path": "registry/ui/traced-text.css",
+          "type": "registry:ui",
+          "target": "@ui/traced-text.css"
         }
       ]
     },
@@ -6844,6 +7044,36 @@
           "path": "registry/ui/use-wake-lock.ts",
           "type": "registry:ui",
           "target": "@ui/use-wake-lock.ts"
+        }
+      ]
+    },
+    {
+      "name": "version-list",
+      "type": "registry:ui",
+      "title": "Version list",
+      "description": "The versions of a text, to look at and restore.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/version-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/version-list.tsx"
+        },
+        {
+          "path": "registry/ui/version-list.css",
+          "type": "registry:ui",
+          "target": "@ui/version-list.css"
         }
       ]
     },

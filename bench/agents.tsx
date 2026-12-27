@@ -25,12 +25,14 @@ import {
   DocumentPlace,
   DocumentView,
 } from "../registry/ui/document-view";
+import { FindingList } from "../registry/ui/finding-list";
 import { FileChanges } from "../registry/ui/file-changes";
 import { Conversation, Message, MessageContent } from "../registry/ui/message";
 import { EditableContent } from "../registry/ui/message-editor";
 import { MessageQueue } from "../registry/ui/message-queue";
 import { ModelPicker } from "../registry/ui/model-picker";
 import { Plan } from "../registry/ui/plan";
+import { ProposedChange } from "../registry/ui/proposed-change";
 import { Questionnaire } from "../registry/ui/questionnaire";
 import { Comparison } from "../registry/ui/comparison";
 import { OrderSummary } from "../registry/ui/order-summary";
@@ -39,12 +41,20 @@ import { PriceOffers } from "../registry/ui/price-offers";
 import { RankedChoice } from "../registry/ui/ranked-choice";
 import { ReadAloud } from "../registry/ui/read-aloud";
 import { Reasoning } from "../registry/ui/reasoning";
+import { Recording } from "../registry/ui/recording";
 import { type ReviewItem, ReviewStrip } from "../registry/ui/review-strip";
+import { SourceConflict } from "../registry/ui/source-conflict";
 import { SubAgent } from "../registry/ui/sub-agent";
 import { Suggestion, SuggestionList } from "../registry/ui/suggestion";
 import { Terminal } from "../registry/ui/terminal";
+import {
+  Statement,
+  StatementSource,
+  TracedText,
+} from "../registry/ui/traced-text";
 import { TripTimeline } from "../registry/ui/trip-timeline";
 import { ToolCall } from "../registry/ui/tool-call";
+import { VersionList } from "../registry/ui/version-list";
 import { VoiceAvatar } from "../registry/ui/voice-avatar";
 import { VoiceConversation } from "../registry/ui/voice-conversation";
 import type { Cases } from "./case";
@@ -139,6 +149,14 @@ const benchPeople = ["Ana", "Ben"].map((name, index) => ({
   ],
 }));
 const benchDays = [tripDay];
+
+const benchLevels = Array.from({ length: 60 }, (_, index) => (index % 7) / 7);
+const benchFindings = ["Eight pages", "Before May", "One contact"];
+const benchVersions = ["Shorter", "First draft"].map((name, index) => ({
+  id: String(index),
+  name,
+  at: tripDay + index,
+}));
 
 const reviewItems: readonly ReviewItem[] = [
   { id: "shop", asks: false },
@@ -876,5 +894,148 @@ export const agents = {
       </div>
     ),
     act: "none",
+  },
+  recording: {
+    mochi: ({ turn }) => (
+      <Recording
+        label="Call"
+        durationMs={24_000}
+        levels={benchLevels}
+        position={turn * 1000}
+        words={[{ start: 0, text: "Twelve tables." }]}
+        onSeek={nothing}
+        onPlayingChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <button type="button">Play</button>
+        <input type="range" max={24} value={turn} onChange={nothing} />
+        <span>00:{turn}</span>
+        <ol>
+          <li>Twelve tables.</li>
+        </ol>
+      </div>
+    ),
+  },
+  "finding-list": {
+    mochi: ({ turn }) => (
+      <FindingList
+        label="Findings"
+        current={String(turn % 3)}
+        onSelect={nothing}
+        findings={benchFindings.map((text, index) => ({
+          id: String(index),
+          text,
+          place: `Page ${index + 1}`,
+        }))}
+      />
+    ),
+    bare: ({ turn }) => (
+      <ul>
+        {benchFindings.map((text, index) => (
+          <li key={text}>
+            <button type="button" aria-pressed={index === turn % 3}>
+              {text} <span>Page {index + 1}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  "source-conflict": {
+    mochi: ({ turn }) => (
+      <SourceConflict
+        title="How many?"
+        onValueChange={nothing}
+        sources={["list", "call"].map((value) => ({
+          value,
+          label: `${turn} guests`,
+          source: "List",
+          choose: "Use this",
+        }))}
+      />
+    ),
+    bare: ({ turn }) => (
+      <section>
+        <p>How many?</p>
+        {["list", "call"].map((value) => (
+          <div key={value}>
+            <span>List</span>
+            <strong>{turn} guests</strong>
+            <button type="button">Use this</button>
+          </div>
+        ))}
+      </section>
+    ),
+  },
+  "traced-text": {
+    mochi: ({ turn }) => (
+      <TracedText>
+        <Statement id="opening">We open on June {turn}.</Statement>
+        <StatementSource
+          of="opening"
+          title="Meeting"
+          before="All right, "
+          words="June it is"
+        />
+      </TracedText>
+    ),
+    bare: ({ turn }) => (
+      <BaseCollapsible.Root>
+        <BaseCollapsible.Trigger>
+          We open on June {turn}.
+        </BaseCollapsible.Trigger>
+        <BaseCollapsible.Panel>
+          Meeting
+          <blockquote>
+            All right, <mark>June it is</mark>
+          </blockquote>
+        </BaseCollapsible.Panel>
+      </BaseCollapsible.Root>
+    ),
+    target: ".ui-statement, button",
+  },
+  "proposed-change": {
+    mochi: ({ turn }) => (
+      <ProposedChange
+        before={`On May ${turn} at nine.`}
+        after={`On June ${turn} at nine.`}
+        reason="Two are away."
+        onTake={nothing}
+        onLeave={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <p>
+          On <del>May</del> <ins>June</ins> {turn} at nine.
+        </p>
+        <span>Two are away.</span>
+        <button type="button">Keep</button>
+        <button type="button">Accept</button>
+      </div>
+    ),
+  },
+  "version-list": {
+    mochi: ({ turn }) => (
+      <VersionList
+        versions={benchVersions}
+        shown={String(turn % 2)}
+        onShow={nothing}
+        onReturn={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <ol>
+        {benchVersions.map(({ id, name }) => (
+          <li key={id}>
+            <button type="button" aria-pressed={id === String(turn % 2)}>
+              {name}
+            </button>
+          </li>
+        ))}
+      </ol>
+    ),
   },
 } satisfies Cases;

@@ -1,0 +1,259 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-recording {
+    container: ui-recording / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-recording__player {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0 var(--space-6);
+  }
+
+  .ui-recording__player > .ui-button {
+    margin-top: 4px;
+  }
+
+  .ui-recording__strip {
+    position: relative;
+    height: 40px;
+  }
+
+  .ui-recording__wave {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--color-border-strong);
+    stroke-width: 2px;
+    stroke-linecap: round;
+  }
+
+  /* The box is moved, and what is in it as far the other way, so the strokes stand still and nothing is painted anew. */
+  .ui-recording__part {
+    --part: var(--recording-heard);
+
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    translate: calc(var(--part) - 100%);
+  }
+
+  .ui-recording__part > span {
+    position: absolute;
+    inset: 0;
+    translate: calc(100% - var(--part));
+  }
+
+  .ui-recording__part[data-part="played"],
+  .ui-recording__part[data-part="played"] > span {
+    --part: var(--recording-at, 0%);
+  }
+
+  .ui-recording[data-hearing] .ui-recording__part[data-part="heard"],
+  .ui-recording[data-hearing] .ui-recording__part[data-part="heard"] > span {
+    transition: translate 260ms linear;
+  }
+
+  .ui-recording__part[data-part="heard"] .ui-recording__wave {
+    stroke: var(--color-border-hold);
+  }
+
+  .ui-recording__part[data-part="played"] .ui-recording__wave {
+    stroke: var(--color-accent);
+  }
+
+  .ui-recording__gap {
+    position: absolute;
+    inset-block: 6px;
+    min-width: 8px;
+    border-radius: var(--radius-tag);
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-warning-line) 0 2px,
+      var(--color-warning-tint) 2px 6px
+    );
+  }
+
+  .ui-recording__needle {
+    position: absolute;
+    inset: 0;
+    translate: var(--recording-at, 0%);
+    pointer-events: none;
+  }
+
+  .ui-recording__needle::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: -1px;
+    width: 2px;
+    border-radius: var(--radius-bar);
+    background: var(--color-accent);
+  }
+
+  .ui-recording[data-hearing] .ui-recording__needle {
+    opacity: 0;
+  }
+
+  .ui-recording__seek {
+    --touch-block: 0px;
+    --touch-inline: 0px;
+
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .ui-recording__seek:disabled {
+    cursor: default;
+  }
+
+  .ui-recording__strip:has(> .ui-recording__seek:focus-visible) {
+    border-radius: var(--radius-tag);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .ui-recording__marks {
+    position: relative;
+    height: 18px;
+  }
+
+  .ui-recording__mark {
+    --touch-block: -4px;
+    --touch-inline: 0px;
+
+    position: absolute;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    margin-inline-start: -9px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .ui-recording__mark:disabled {
+    cursor: default;
+  }
+
+  .ui-recording__mark::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: var(--radius-tag);
+    background: var(--color-hit-current);
+    animation: ui-mark-comes var(--duration-gentle) var(--spring-gentle);
+    transition: scale var(--duration-screen) var(--ease-out);
+  }
+
+  .ui-recording__mark[aria-pressed="true"]::after {
+    background: var(--color-accent);
+    scale: 1.4;
+  }
+
+  @media (hover: hover) {
+    .ui-recording__mark:hover:not(:disabled)::after {
+      scale: 1.4;
+    }
+  }
+
+  .ui-recording__mark:focus-visible {
+    border-radius: var(--radius-tag);
+    outline: 2px solid var(--color-accent);
+  }
+
+  .ui-recording__clock {
+    padding-top: 10px;
+    color: var(--color-text-strong);
+    white-space: nowrap;
+  }
+
+  .ui-recording__clock > span {
+    color: var(--color-text-3);
+  }
+
+  .ui-recording__words {
+    height: 132px;
+  }
+
+  .ui-recording__lines {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-4) 0;
+    list-style: none;
+  }
+
+  .ui-recording__lines > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-6);
+    color: var(--color-text-3);
+    font-size: var(--text-md);
+    line-height: 22px;
+    transition: color var(--fade-in);
+    animation: ui-words-come var(--duration-screen) var(--ease);
+  }
+
+  .ui-recording__lines > li[data-current] {
+    color: var(--color-text-strong);
+  }
+
+  .ui-recording__lines > li[data-lost] {
+    color: var(--color-warning);
+  }
+
+  .ui-recording__at {
+    white-space: nowrap;
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+  }
+
+  /* On a phone the wave takes the whole line and the clock stands beside the button. */
+  @container ui-recording (width < 420px) {
+    .ui-recording__player {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-3) var(--space-6);
+    }
+
+    .ui-recording__track {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+
+  @keyframes ui-mark-comes {
+    from {
+      scale: 0;
+    }
+  }
+
+  @keyframes ui-words-come {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-recording__mark::after,
+    .ui-recording__lines > li {
+      animation: none;
+    }
+  }
+}

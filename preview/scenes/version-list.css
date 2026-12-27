@@ -1,0 +1,25 @@
+.pv-scene--version-list .ui-version-list {
+  width: 280px;
+}
+
+.pv-scene--version-list .ui-version-list__item {
+  min-height: 0;
+}
+
+.pv-scene--version-list .ui-version-list__row {
+  padding-block: 1px;
+}
+
+.pv-scene--version-list .ui-version-list__facts {
+  line-height: 16px;
+}
+
+@container pv-scene (width < 300px) {
+  .pv-scene--version-list .ui-version-list {
+    width: calc(100% - 12px);
+  }
+
+  .pv-scene--version-list .ui-version-list__item > :is(.ui-badge, .ui-button) {
+    display: none;
+  }
+}

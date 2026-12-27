@@ -6,6 +6,9 @@ import { MeetingTime } from "./meeting-time";
 import { ShoppingFind } from "./shopping-find";
 import { ShoppingOrder } from "./shopping-order";
 import { ShoppingParcel, ShoppingRedirect } from "./shopping-parcel";
+import { ProposalDraft } from "./proposal-draft";
+import { ProposalMaterial } from "./proposal-material";
+import { ProposalRecording } from "./proposal-recording";
 import { SupplierForm } from "./supplier-form";
 import { TripBookings } from "./trip-bookings";
 import { TripPlan } from "./trip-plan";
@@ -32,4 +35,7 @@ export const works: Readonly<Record<Work["kind"], ComponentType<WorkProps>>> = {
   order: ShoppingOrder,
   parcel: ShoppingParcel,
   redirect: ShoppingRedirect,
+  material: ProposalMaterial,
+  recording: ProposalRecording,
+  proposal: ProposalDraft,
 };
