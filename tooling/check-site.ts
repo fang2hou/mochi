@@ -8,6 +8,7 @@ import { cutLights, holdLights } from "./cut-light";
 import { flashesOver } from "./flashes";
 import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
+import { looseFades } from "./loose-fades";
 import { markedNames } from "./marked-names";
 import { restless } from "./restless";
 import { restlessSteps } from "./restless-steps";
@@ -156,6 +157,7 @@ async function visit(language: string, tab: number) {
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
+      for (const fade of await page.evaluate(looseFades)) report(fade);
       // Safari rounds lengths in its own way, above all under a zoom, so it is the one where a part may never settle.
       if (inSafari) {
         atRest = true;

@@ -76,37 +76,49 @@
 
   /* What cuts off its content at the edge leaves room for the grounds of the options in it, and what lies in it stays in
      its place. */
-  :is(
-    .ui-drawer__body,
-    .ui-collapsible__panel:not([data-framed]),
-    .ui-scroll-area:not(.ui-dialog__scroll)
-      > .ui-scroll-area__viewport[data-plain]
-  ):has(.ui-press-whole:not(.ui-form-control-label--card)) {
-    --choice-room: var(--space-4);
-    margin-inline-start: calc(var(--choice-room) * -1);
-    padding-inline: var(--choice-room);
-  }
-
   :is(.ui-drawer__body, .ui-collapsible__panel:not([data-framed])):has(
     .ui-press-whole:not(.ui-form-control-label--card)
   ) {
-    margin-inline-end: calc(var(--choice-room) * -1);
+    --choice-room: var(--space-4);
+    margin-inline: calc(var(--choice-room) * -1);
+    padding-inline: var(--choice-room);
+  }
+
+  .ui-scroll-area:not(.ui-dialog__scroll):has(
+      > .ui-scroll-area__viewport[data-plain]
+        .ui-press-whole:not(.ui-form-control-label--card)
+    ) {
+    --scroll-reach-inline: var(--space-4);
+  }
+
+  .ui-scroll-area:not(.ui-dialog__scroll, .ui-scroll-area--grid):has(
+      > .ui-scroll-area__viewport[data-plain]
+        .ui-press-whole:not(.ui-form-control-label--card)
+    ) {
+    --scroll-reach-block: var(--space-3);
   }
 
   .ui-scroll-area:not(.ui-dialog__scroll)
     > .ui-scroll-area__viewport[data-plain]:has(
       .ui-press-whole:not(.ui-form-control-label--card)
     ) {
-    margin-inline-end: calc(
-      max(0px, var(--scroll-track-inset, 2px) + 14px) - var(--choice-room)
-    );
+    margin-inline: calc(var(--scroll-reach-inline) * -1)
+      calc(
+        max(0px, var(--scroll-track-inset, 2px) + 14px) -
+          var(--scroll-reach-inline)
+      );
+    padding-inline: var(--scroll-reach-inline);
   }
 
-  .ui-drawer__body:has(.ui-press-whole:not(.ui-form-control-label--card)),
   .ui-scroll-area:not(.ui-dialog__scroll, .ui-scroll-area--grid)
     > .ui-scroll-area__viewport[data-plain]:has(
       .ui-press-whole:not(.ui-form-control-label--card)
     ) {
+    margin-block: calc(var(--scroll-reach-block) * -1);
+    padding-block: var(--scroll-reach-block);
+  }
+
+  .ui-drawer__body:has(.ui-press-whole:not(.ui-form-control-label--card)) {
     margin-block: calc(var(--space-3) * -1);
     padding-block: var(--space-3);
   }
