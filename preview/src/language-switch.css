@@ -120,6 +120,13 @@
   width: 192px;
 }
 
+/* Two and two they are relatives. */
+.pv-languages__menu .ui-menu__item:nth-child(odd):not(:first-child) {
+  --neighbour-block: calc(var(--menu-gap) + var(--space-2));
+
+  margin-block-start: var(--space-2);
+}
+
 .pv-language-sign {
   display: grid;
   flex: none;

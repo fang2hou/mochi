@@ -14,7 +14,6 @@ import { hasTexts, textsFor, keepOnly } from "./further-texts";
 import {
   isWrittenLanguage,
   languageOfBrowser,
-  languages,
   languagesInMenu,
   rowFrom,
   rowWith,
@@ -29,10 +28,7 @@ const storageKey = "preview-language";
 const rowKey = "preview-language-row";
 const addressKey = "lang";
 
-export const offered: readonly SiteLanguage[] = [
-  ...languages,
-  ...languagesInMenu(location.search),
-];
+export const offered = languagesInMenu(location.search);
 
 const isOffered = (value: string | null): value is SiteLanguage =>
   offered.some((language) => language === value);

@@ -60,12 +60,24 @@ export function rowFrom(kept: string | null): readonly SiteLanguage[] {
 export const spacesSentences = (language: SiteLanguage) =>
   !/^(?:ja|zh)/.test(language);
 
+// Wherever all of them are listed: by kinship, two and two.
+export const languagesByKinship: readonly SiteLanguage[] = [
+  "zh",
+  "zh-Hant",
+  "ja",
+  "ko",
+  "en",
+  "fr",
+];
+
 // `?languages=all` in the address shows those without texts too, to look at the switch.
-export const languagesInMenu = (search: string): readonly FurtherLanguage[] => {
+export const languagesInMenu = (search: string): readonly SiteLanguage[] => {
   const all = new URLSearchParams(search).get("languages") === "all";
   return all
-    ? furtherLanguages.map(({ language }) => language)
-    : furtherWritten;
+    ? languagesByKinship
+    : languagesByKinship.filter((language) =>
+        completeLanguages.includes(language),
+      );
 };
 
 export const isWrittenLanguage = (

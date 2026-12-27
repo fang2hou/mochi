@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import {
+  completeLanguages,
   languageOfBrowser,
   languages,
   languagesInMenu,
@@ -9,11 +10,12 @@ import {
   type SiteLanguage,
 } from "./languages";
 
-const all = [...languages, ...languagesInMenu("?languages=all")];
+const all = languagesInMenu("?languages=all");
 
-test("the menu holds only languages with texts unless the address asks for all", () => {
-  expect(languagesInMenu("?lang=ja")).toEqual(["ko", "zh-Hant", "fr"]);
-  expect(languagesInMenu("?languages=all")).toEqual(["ko", "zh-Hant", "fr"]);
+test("the menu lists every language once, relatives side by side", () => {
+  const menu = ["zh", "zh-Hant", "ja", "ko", "en", "fr"];
+  expect(languagesInMenu("?lang=ja")).toEqual(menu as SiteLanguage[]);
+  expect([...all].sort()).toEqual([...completeLanguages].sort());
 });
 
 test("a browser gets its script, or the language in the script there is", () => {

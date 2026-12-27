@@ -141,8 +141,19 @@ export function LanguageSwitch({ label, touch = false }: LanguageSwitchProps) {
   const { chosen, row, choose } = useLanguageChoice();
   const [isOpen, setIsOpen] = useState(false);
   const track = useRef<HTMLDivElement>(null);
+  // Until a key or the pointer moves on, what the menu gives the focus to hands it on to the chosen language.
+  const isFresh = useRef(false);
+  const moveOn = () => {
+    isFresh.current = false;
+  };
   return (
-    <Menu open={isOpen} onOpenChange={setIsOpen}>
+    <Menu
+      open={isOpen}
+      onOpenChange={(open) => {
+        isFresh.current = open;
+        setIsOpen(open);
+      }}
+    >
       <RadioGroup<SiteLanguage>
         ref={track}
         className={segmentedClass({
@@ -194,7 +205,19 @@ export function LanguageSwitch({ label, touch = false }: LanguageSwitchProps) {
           </Tooltip>
         </div>
       </RadioGroup>
-      <MenuContent label={more} anchor={track} className="pv-languages__menu">
+      <MenuContent
+        label={more}
+        anchor={track}
+        className="pv-languages__menu"
+        onKeyDownCapture={moveOn}
+        onPointerMoveCapture={moveOn}
+        onFocus={({ currentTarget }) => {
+          if (isFresh.current)
+            currentTarget
+              .querySelector<HTMLElement>("[data-checked]")
+              ?.focus({ preventScroll: true });
+        }}
+      >
         <MenuRadioGroup<SiteLanguage> value={chosen} onValueChange={choose}>
           {offered.map((language) => {
             const name = nameInMenu(language);
