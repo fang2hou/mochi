@@ -43,6 +43,7 @@ import {
   tripDays,
   type TripPlace,
 } from "./trip-times";
+import { WorkFoot } from "./work-foot";
 import { useWorkMoney } from "./work-money";
 import "./agent-work.css";
 import "./time-work.css";
@@ -73,6 +74,12 @@ interface Plan {
 }
 
 const first: Plan = { choice: { out: "o3", back: "b2", hotel: "h1" } };
+
+const homeSameEvening = (choice: TripChoice): TripChoice => ({
+  ...choice,
+  back: evening,
+  hotel: undefined,
+});
 
 const keysOf = <Key extends string>(record: Readonly<Record<Key, unknown>>) =>
   Object.keys(record) as Key[];
@@ -121,7 +128,7 @@ export function TripPlan({
   useEffect(() => {
     if (!isBefore) return undefined;
     const timer = window.setTimeout(
-      () => onKeep({ choice: { ...choice, back: evening, hotel: undefined } }),
+      () => onKeep({ choice: homeSameEvening(choice) }),
       beforeChangeMs,
     );
     return () => window.clearTimeout(timer);
@@ -263,7 +270,10 @@ export function TripPlan({
   const [refund] = useState(() =>
     booked === undefined ? 0 : bookedCost(t, booked),
   );
-  const refunded = money.write(refund - cost);
+  // What the press gives back is said from the start, also while the plan still shows the night.
+  const refunded = money.write(
+    refund - bookedCost(t, isBefore ? homeSameEvening(choice) : choice),
+  );
   const next = gone === undefined ? undefined : nearestHotel(gone);
 
   const press = () =>
@@ -297,7 +307,7 @@ export function TripPlan({
       <p className="pv-time-work__note">
         {isChange ? t.changeNote : t.until(money.write(rides))}
       </p>
-      <div className="pv-time-work__foot">
+      <WorkFoot>
         {isGone && next !== undefined && (
           <Notice
             tone="warning"
@@ -343,7 +353,7 @@ export function TripPlan({
             </FeedbackButton>
           )}
         </div>
-      </div>
+      </WorkFoot>
     </section>
   );
 }

@@ -38,6 +38,7 @@ import {
   weekFrom,
   weekTo,
 } from "./meeting-times";
+import { WorkFoot } from "./work-foot";
 import "./agent-work.css";
 import "./time-work.css";
 
@@ -267,7 +268,7 @@ export function MeetingTime({
             ? t.updateNote
             : t.sendNote}
       </p>
-      <div className="pv-time-work__foot">
+      <WorkFoot>
         {isTaken && next !== undefined && (
           <Notice
             tone="warning"
@@ -315,7 +316,7 @@ export function MeetingTime({
             </FeedbackButton>
           )}
         </div>
-      </div>
+      </WorkFoot>
     </section>
   );
 }

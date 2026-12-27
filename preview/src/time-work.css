@@ -4,36 +4,6 @@
   padding-block: var(--space-8);
 }
 
-/* The sum and the press stay in view while one changes something further up. */
-.pv-time-work::after {
-  z-index: 3;
-}
-
-.pv-time-work__foot {
-  position: sticky;
-  z-index: 2;
-  bottom: 0;
-  display: grid;
-  gap: var(--space-6);
-  margin: 0 calc(var(--space-8) * -1) calc(var(--space-8) * -1);
-  padding: 0 var(--space-8) var(--space-8);
-  border-end-start-radius: inherit;
-  border-end-end-radius: inherit;
-  corner-shape: squircle;
-  background: var(--surface-color);
-}
-
-/* What is done goes along with the thread. */
-.pv-time-work__foot:has(.pv-work__done) {
-  position: static;
-}
-
-.pv-time-work__foot > .pv-work__foot {
-  flex-wrap: wrap;
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
-}
-
 .pv-time-work__sum {
   display: flex;
   align-items: baseline;
@@ -53,20 +23,6 @@
 }
 
 @container pv-work (width < 560px) {
-  .pv-time-work__foot {
-    padding-bottom: var(--space-6);
-  }
-
-  /* What a press does is said in full, over two lines where it has to be. */
-  .pv-time-work__foot > .pv-work__foot > .ui-button {
-    height: auto;
-    min-height: 36px;
-    padding-block: 7px;
-    line-height: 20px;
-    white-space: normal;
-    text-wrap: balance;
-  }
-
   .pv-time-work__sum {
     justify-content: space-between;
   }

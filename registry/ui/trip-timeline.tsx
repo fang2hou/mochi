@@ -207,6 +207,8 @@ function Day({ day, leaving, opened, onOpen, tightMinutes }: DayProps) {
   const { stops } = day;
   const shown = useLeaving(stops);
   const moved = useMoved(stops);
+  // Only what is added later opens, the plan itself stands there at once.
+  const [initial] = useState(() => new Set(stops.map(({ id }) => id)));
   const gaps = new Map(
     gapsOf(stops, tightMinutes).map((gap) => [gap.before, gap]),
   );
@@ -236,6 +238,7 @@ function Day({ day, leaving, opened, onOpen, tightMinutes }: DayProps) {
               stop={item}
               gap={goes ? undefined : gaps.get(item.id)}
               leaving={goes}
+              added={!initial.has(item.id)}
               moved={moved.has(item.id)}
               // The next one begins as this one ends, and says so itself.
               endsQuietly={stops.some(({ start }) => start === item.end)}
@@ -253,6 +256,7 @@ interface StopProps {
   readonly stop: TripStop;
   readonly gap: TripGap | undefined;
   readonly leaving: boolean;
+  readonly added: boolean;
   readonly moved: boolean;
   readonly endsQuietly: boolean;
   readonly open: boolean;
@@ -263,6 +267,7 @@ function Stop({
   stop,
   gap,
   leaving,
+  added,
   moved,
   endsQuietly,
   open,
@@ -270,6 +275,7 @@ function Stop({
 }: StopProps) {
   const locale = useUiLocale();
   const { start, end, opens } = stop;
+  const [hadGap] = useState(gap !== undefined && !added);
   const canOpen = stop.children !== undefined && stop.children !== null;
   const line = (
     <>
@@ -293,9 +299,12 @@ function Stop({
   );
   return (
     <>
-      {gap !== undefined && <Gap gap={gap} warning={stop.warning} />}
+      {gap !== undefined && (
+        <Gap gap={gap} added={!hadGap} warning={stop.warning} />
+      )}
       <li
         className="ui-trip-timeline__row"
+        data-added={added || undefined}
         data-leaving={leaving || undefined}
         inert={leaving}
       >
@@ -350,16 +359,17 @@ function Stop({
 
 interface GapProps {
   readonly gap: TripGap;
+  readonly added: boolean;
   readonly warning: ReactNode;
 }
 
-function Gap({ gap, warning }: GapProps) {
+function Gap({ gap, added, warning }: GapProps) {
   const locale = useUiLocale();
   const { minutes, pinch, state } = gap;
   const isTight = state === "tight" || state === "missed";
   const time = formatDuration(Math.abs(minutes) * minuteMs, locale);
   return (
-    <li className="ui-trip-timeline__row">
+    <li className="ui-trip-timeline__row" data-added={added || undefined}>
       <div
         className="ui-trip-timeline__gap"
         data-state={state}

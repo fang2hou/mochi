@@ -75,6 +75,9 @@
     transition:
       grid-template-rows var(--duration-gentle) var(--ease-in-out),
       opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-trip-timeline__row[data-added] {
     animation: ui-trip-row-in var(--duration-gentle) var(--ease-in-out);
   }
 

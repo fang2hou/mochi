@@ -81,7 +81,7 @@ export default {
     numbers: {
       out: "NC-48C7Q2",
       back: "NC-51F3KD",
-      hotel: "GW-20714",
+      hotels: { h1: "WP-20714", h2: "CY-31852", h3: "HJ-40967" },
       changed: "NC-60B8MX",
     },
     toCalendar: "加入行事曆",

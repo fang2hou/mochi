@@ -59,7 +59,7 @@ export function TripBookings({ work, kept, onKeep }: WorkProps) {
           </span>
         }
         state={isChanged ? "cancelled" : "booked"}
-        number={t.numbers.hotel}
+        number={t.numbers.hotels[hotel]}
         price={money.write(t.prices[hotel])}
       />
       <BookingCard

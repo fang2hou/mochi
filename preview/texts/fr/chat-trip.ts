@@ -83,7 +83,7 @@ export default {
     numbers: {
       out: "SL-48C7Q2",
       back: "SL-51F3KD",
-      hotel: "MV-20714",
+      hotels: { h1: "MV-20714", h2: "VC-31852", h3: "QD-40967" },
       changed: "SL-60B8MX",
     },
     toCalendar: "Ajouter à l’agenda",

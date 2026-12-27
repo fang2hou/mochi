@@ -26,6 +26,6 @@ export default {
     breakfast: "早餐",
     breakfastValue: "含早餐",
     housePrice: "NT$3,800",
-    houseNumber: "GW-20714",
+    houseNumber: "WP-20714",
   },
 } satisfies FurtherTexts<typeof import("../../demos/booking-card")>;

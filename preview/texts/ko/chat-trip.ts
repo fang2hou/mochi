@@ -82,7 +82,7 @@ export default {
     numbers: {
       out: "GO-48C7Q2",
       back: "GO-51F3KD",
-      hotel: "HB-20714",
+      hotels: { h1: "HB-20714", h2: "SJ-31852", h3: "NR-40967" },
       changed: "GO-60B8MX",
     },
     toCalendar: "캘린더에 추가",

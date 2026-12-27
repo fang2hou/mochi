@@ -32,7 +32,7 @@ export const texts = defineTexts({
     seat: "座席",
     seatValue: "4号車 12A席",
     price: "¥14,200",
-    number: "NL-48C7Q2",
+    number: "AO-48C7Q2",
     house: "ホテル湊テラス",
     nights: "1月20日（水）から1泊",
     guests: "人数",
@@ -40,7 +40,7 @@ export const texts = defineTexts({
     breakfast: "朝食",
     breakfastValue: "あり",
     housePrice: "¥14,500",
-    houseNumber: "PH-20714",
+    houseNumber: "MT-20714",
   },
   zh: {
     ticket: "列车车票",

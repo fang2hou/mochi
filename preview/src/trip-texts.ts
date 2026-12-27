@@ -47,7 +47,8 @@ export interface TripTexts {
   readonly numbers: {
     readonly out: string;
     readonly back: string;
-    readonly hotel: string;
+    // Each hotel has numbers of its own.
+    readonly hotels: Readonly<Record<HotelId, string>>;
     readonly changed: string;
   };
   readonly toCalendar: string;
@@ -135,10 +136,10 @@ export const tripTexts = defineTexts<TripTexts>({
     seats: { out: "4号車 12A席", back: "6号車 7D席" },
     nights: "1泊 1名",
     numbers: {
-      out: "NL-48C7Q2",
-      back: "NL-51F3KD",
-      hotel: "PH-20714",
-      changed: "NL-60B8MX",
+      out: "AO-48C7Q2",
+      back: "AO-51F3KD",
+      hotels: { h1: "MT-20714", h2: "AC-31852", h3: "YI-40967" },
+      changed: "AO-60B8MX",
     },
     toCalendar: "カレンダーに追加",
     inCalendar: "カレンダーに追加済み",
@@ -294,7 +295,7 @@ export const tripTexts = defineTexts<TripTexts>({
     numbers: {
       out: "LX-48C7Q2",
       back: "LX-51F3KD",
-      hotel: "TL-20714",
+      hotels: { h1: "TL-20714", h2: "QW-31852", h3: "QS-40967" },
       changed: "LX-60B8MX",
     },
     toCalendar: "加入日历",
@@ -453,7 +454,7 @@ export const tripTexts = defineTexts<TripTexts>({
     numbers: {
       out: "NL-48C7Q2",
       back: "NL-51F3KD",
-      hotel: "PH-20714",
+      hotels: { h1: "PH-20714", h2: "TC-31852", h3: "MS-40967" },
       changed: "NL-60B8MX",
     },
     toCalendar: "Add to calendar",
