@@ -17,7 +17,7 @@ Files: `alternatives.tsx`, `alternatives.css`. Comes with: `agent-icons`, `badge
 
 ## Types
 
-- `Alternative`: `{ value: string; label: string; note?: string; differences?: readonly string[]; reason?: string; recommended?: boolean; gone?: string }`
+- `Alternative`: `{ value: string; label: string; note?: string; differences?: readonly string[]; reason?: ReactNode; recommended?: boolean; gone?: string }`
 
 ## Sample
 

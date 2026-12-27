@@ -25,6 +25,7 @@ import {
 import type { TimeRange } from "../../registry/ui/time-slots";
 import { useUiLocale } from "../../registry/ui/ui-text";
 import type { WorkProps } from "./chat-works";
+import { JointedText } from "./jointed-text";
 import { useTexts } from "./language";
 import { meetingTexts, type MeetingTexts } from "./meeting-texts";
 import {
@@ -151,7 +152,7 @@ export function MeetingTime({
     value: String(proposal.start),
     label: `${formatClock(proposal.start, locale)}–${formatClock(proposal.end, locale)}`,
     note: formatDate(proposal.start, locale, { weekday: true }),
-    reason: reasonOf(proposal),
+    reason: <JointedText text={reasonOf(proposal)} />,
     recommended: index === 0 && !isUpdate,
   }));
   const stateOf = (id: PersonId): AttendeeState | undefined => {

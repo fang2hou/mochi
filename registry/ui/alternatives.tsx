@@ -2,7 +2,7 @@
 
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
-import { type ComponentProps, useId, useState } from "react";
+import { type ComponentProps, type ReactNode, useId, useState } from "react";
 import { AgentIcon } from "./agent-icons";
 import { Badge } from "./badge";
 import { DrawnCheck } from "./feedback";
@@ -20,7 +20,7 @@ export interface Alternative {
   // How it differs from the chosen one, such as "+30 min" and "+$12". Work it out anew with every choice.
   readonly differences?: readonly string[];
   // What the agent says for it, in a few words.
-  readonly reason?: string;
+  readonly reason?: ReactNode;
   readonly recommended?: boolean;
   // It cannot be had any more: "Sold out".
   readonly gone?: string;
