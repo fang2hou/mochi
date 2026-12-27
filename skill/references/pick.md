@@ -30,6 +30,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | see the state of a thing               | `badge`                                                           | colored text, a colored dot         |
 | see its properties                     | `metadata` in a line, `chip`, or a column                         | words joined by `·`                 |
 | open one of several records            | `list`                                                            | `table` with a link in each row     |
+| sort, search or choose many records    | `data-table`                                                      | `table` with buttons in its heads   |
 | compare records by columns             | `table`                                                           | `list`                              |
 | know where a page lies, and go up      | `breadcrumb`                                                      | a back button alone                 |
 | go through a long list page by page    | `pagination`                                                      | `segmented-control`                 |

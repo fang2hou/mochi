@@ -588,6 +588,25 @@
     "js": 3.8,
     "css": 1.6
   },
+  "data-table": {
+    "nodes": 79,
+    "listeners": 6,
+    "observers": 8,
+    "mountRenders": 49,
+    "mountCommits": 1,
+    "mountForced": 3,
+    "updateRenders": 49,
+    "updateCommits": 2,
+    "updateStyled": 78,
+    "updateForced": 4,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 9,
+    "endless": 0,
+    "restWork": 0,
+    "js": 33.9,
+    "css": 11.8
+  },
   "date-label": {
     "nodes": 4,
     "listeners": 0,

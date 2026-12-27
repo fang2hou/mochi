@@ -55,6 +55,8 @@
         "fang2hou/mochi/copy-button",
         "fang2hou/mochi/crossfade",
         "fang2hou/mochi/crumb-fold",
+        "fang2hou/mochi/data-rows",
+        "fang2hou/mochi/data-table",
         "fang2hou/mochi/date-label",
         "fang2hou/mochi/date-picker",
         "fang2hou/mochi/dialog",
@@ -1291,6 +1293,67 @@
           "path": "registry/ui/crumb-fold.ts",
           "type": "registry:ui",
           "target": "@ui/crumb-fold.ts"
+        }
+      ]
+    },
+    {
+      "name": "data-rows",
+      "type": "registry:ui",
+      "title": "data-rows",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/text-match",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/data-rows.ts",
+          "type": "registry:ui",
+          "target": "@ui/data-rows.ts"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via maxHeight; each is off until its prop turns it on. Below cardsBelow (560 px), rows become cards titled by the primary column. Without rowCount it sorts, searches, and pages data itself; with rowCount it shows data as given and only reports changes, so a server or another table engine can drive it.",
+      "categories": ["layout"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/action-bar",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/checkbox",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/data-rows",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/line-hand",
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/page-slots",
+        "fang2hou/mochi/pagination",
+        "fang2hou/mochi/panel-line",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/search-field",
+        "fang2hou/mochi/skeleton",
+        "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/table",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/data-table.tsx"
+        },
+        {
+          "path": "registry/ui/data-table.css",
+          "type": "registry:ui",
+          "target": "@ui/data-table.css"
         }
       ]
     },

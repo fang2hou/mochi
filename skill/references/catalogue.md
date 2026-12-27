@@ -69,6 +69,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `button-pair`: Two equal-weight actions that fit narrow containers. Not for: actions in a dialog footer (`DialogFooter`).
 - `card`: A page section with a title, content, and actions. Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 - `collapsible`: Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents. Not for: multiple sections (`accordion`).
+- `data-table`: Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via `maxHeight`; each is off until its prop turns it on. Below `cardsBelow` (560 px), rows become cards titled by the `primary` column. Without `rowCount` it sorts, searches, and pages `data` itself; with `rowCount` it shows `data` as given and only reports changes, so a server or another table engine can drive it. Not for: a short static table (`table`), or rows that open something (`list`).
 - `empty-state`: Placeholder for an empty list or view, with a first action. Not for: loading (`skeleton`) or errors (`error-banner`).
 - `error-boundary`: Isolates a UI section so runtime errors leave the rest of the page working.
 - `list`: Interactive rows that open an item, with status and actions. Not for: metrics to compare (`table`).

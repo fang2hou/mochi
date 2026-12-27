@@ -14,11 +14,17 @@ import {
   CommandItem,
   CommandList,
 } from "../registry/ui/command";
+import { DataTable } from "../registry/ui/data-table";
 import { Pagination } from "../registry/ui/pagination";
 import type { Cases } from "./case";
 
 const nothing = () => undefined;
 const places = ["Calendar", "Members", "Invoices"] as const;
+const bills = places.map((name, index) => ({ id: name, name, sum: index }));
+const billColumns = [
+  { id: "name", header: "Name", primary: true },
+  { id: "sum", header: "Sum", numeric: true },
+];
 const pageNumbers = [1, 2, 3, 4, 5] as const;
 
 export const records: Cases = {
@@ -103,6 +109,44 @@ export const records: Cases = {
     ),
     act: "type",
     target: "input",
+  },
+  "data-table": {
+    mochi: ({ turn }) => (
+      <DataTable
+        columns={billColumns}
+        data={bills}
+        selectable
+        cardsBelow={0}
+        sort={{ id: "sum", desc: turn % 2 === 1 }}
+      />
+    ),
+    bare: ({ turn }) => (
+      <table>
+        <thead>
+          <tr>
+            <th>
+              <button type="button">Name</button>
+            </th>
+            <th aria-sort={turn % 2 === 1 ? "descending" : "ascending"}>
+              <button type="button">Sum</button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {(turn % 2 === 1 ? bills.toReversed() : bills).map(({ id, sum }) => (
+            <tr key={id}>
+              <th scope="row">
+                <input type="checkbox" aria-label={id} />
+                {id}
+              </th>
+              <td>{sum}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ),
+    act: "press",
+    target: "button",
   },
   pagination: {
     mochi: ({ turn }) => (

@@ -59,6 +59,7 @@ export default {
     pagination: "Pagination",
     "code-input": "Saisie de code",
     command: "Palette de commandes",
+    "data-table": "Tableau de données",
     table: "Tableau",
     list: "Liste",
     page: "Page",

@@ -313,6 +313,25 @@ const id = toast.add({
     use: "Records compared column by column.",
     not: "rows that open something (`list`).",
   },
+  "data-table": {
+    use: "Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via `maxHeight`; each is off until its prop turns it on. Below `cardsBelow` (560 px), rows become cards titled by the `primary` column. Without `rowCount` it sorts, searches, and pages `data` itself; with `rowCount` it shows `data` as given and only reports changes, so a server or another table engine can drive it.",
+    not: "a short static table (`table`), or rows that open something (`list`).",
+    sample: `<DataTable
+  columns={[
+    { id: "customer", header: "Customer", primary: true },
+    { id: "amount", header: "Amount", numeric: true },
+  ]}
+  data={invoices}
+  searchable
+  selectable
+  pageSize={10}
+  actions={(selected, clear) => (
+    <Button tone="plain" onClick={() => remind(selected).then(clear)}>
+      Remind
+    </Button>
+  )}
+/>`,
+  },
   list: {
     use: "Interactive rows that open an item, with status and actions.",
     not: "metrics to compare (`table`).",
