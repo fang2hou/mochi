@@ -889,6 +889,15 @@ const id = toast.add({
   "rest-unseen": {
     use: "Pauses every endless `ui-` animation while it is out of view; imported beside the sheet that has one.",
   },
+  "round-selection": {
+    use: "Gives what is selected in a text round corners, over several lines too (`useRoundSelection`), as `inline-edit` does in its field.",
+  },
+  "selected-lines": {
+    use: "The lines a selection covers, and which of their corners are round; used by `selection-drawing`.",
+  },
+  "selection-drawing": {
+    use: "Draws a selection behind its text with round corners and follows it in every frame; used by `inline-edit` and `round-selection`.",
+  },
   seen: {
     use: "Runs something only while an element (`whileSeen`) or the tab (`whilePageSeen`) can be seen.",
   },

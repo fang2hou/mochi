@@ -12,6 +12,7 @@ import {
   MenuItem,
   MenuTrigger,
 } from "../../registry/ui/menu";
+import { useRoundSelection } from "../../registry/ui/round-selection";
 import {
   type DemoMeta,
   defineTexts,
@@ -308,6 +309,7 @@ function AtText() {
   const [open, setOpen] = useState(false);
   const anchor = useRef<VirtualElement | null>(null);
   const text = useRef<HTMLParagraphElement>(null);
+  useRoundSelection(text, { held: open });
   const place = () => {
     const selection = document.getSelection();
     if (

@@ -216,6 +216,7 @@
         "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/review-state",
         "fang2hou/mochi/review-strip",
+        "fang2hou/mochi/round-selection",
         "fang2hou/mochi/run-in-background",
         "fang2hou/mochi/run-state",
         "fang2hou/mochi/scan-code",
@@ -231,6 +232,8 @@
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/segmented-control",
         "fang2hou/mochi/select",
+        "fang2hou/mochi/selected-lines",
+        "fang2hou/mochi/selection-drawing",
         "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/separator",
         "fang2hou/mochi/shimmer-text",
@@ -3165,6 +3168,7 @@
       "registryDependencies": [
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/selection-drawing",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -5243,6 +5247,30 @@
       ]
     },
     {
+      "name": "round-selection",
+      "type": "registry:ui",
+      "title": "round-selection",
+      "description": "Gives what is selected in a text round corners, over several lines too (useRoundSelection), as inline-edit does in its field.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/selection-drawing",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/round-selection.ts",
+          "type": "registry:ui",
+          "target": "@ui/round-selection.ts"
+        },
+        {
+          "path": "registry/ui/round-selection.css",
+          "type": "registry:ui",
+          "target": "@ui/round-selection.css"
+        }
+      ]
+    },
+    {
       "name": "run-in-background",
       "type": "registry:ui",
       "title": "run-in-background",
@@ -5551,6 +5579,44 @@
           "path": "registry/ui/select.tsx",
           "type": "registry:ui",
           "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selected-lines",
+      "type": "registry:ui",
+      "title": "selected-lines",
+      "description": "The lines a selection covers, and which of their corners are round; used by selection-drawing.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/selected-lines.ts",
+          "type": "registry:ui",
+          "target": "@ui/selected-lines.ts"
+        }
+      ]
+    },
+    {
+      "name": "selection-drawing",
+      "type": "registry:ui",
+      "title": "selection-drawing",
+      "description": "Draws a selection behind its text with round corners and follows it in every frame; used by inline-edit and round-selection.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/selected-lines",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/selection-drawing.ts",
+          "type": "registry:ui",
+          "target": "@ui/selection-drawing.ts"
+        },
+        {
+          "path": "registry/ui/selection-drawing.css",
+          "type": "registry:ui",
+          "target": "@ui/selection-drawing.css"
         }
       ]
     },
