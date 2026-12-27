@@ -104,7 +104,7 @@ export function ClaimsPiece() {
               />
             </TableHead>
             <TableHead>{t.content}</TableHead>
-            <TableHead>{t.state}</TableHead>
+            <TableHead className="pv-claims__state">{t.state}</TableHead>
             <TableHead
               numeric
               aria-sort={
@@ -127,37 +127,43 @@ export function ClaimsPiece() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {sorted.map(({ id, title, person, amount, state }) => (
-            <MovingRow
-              key={id}
-              layout="position"
-              layoutDependency={order}
-              transition={{ duration: still() ? 0 : 0.24 }}
-            >
-              <TableCell>
-                <Checkbox
-                  label={t.choose(title)}
-                  disabled={state !== "waiting"}
-                  checked={chosen.has(id)}
-                  onCheckedChange={(on) => choose(id, on)}
+          {sorted.map(({ id, title, person, amount, state }) => {
+            const badge = (
+              <Badge tone={toneOf[state]}>
+                <StableWidthText
+                  align="center"
+                  current={t.status[state]}
+                  variants={Object.values(t.status)}
                 />
-              </TableCell>
-              <TableCell>
-                <span className="pv-claims__title">{title}</span>
-                <span className="pv-claims__person">{person}</span>
-              </TableCell>
-              <TableCell>
-                <Badge tone={toneOf[state]}>
-                  <StableWidthText
-                    align="center"
-                    current={t.status[state]}
-                    variants={Object.values(t.status)}
+              </Badge>
+            );
+            return (
+              <MovingRow
+                key={id}
+                layout="position"
+                layoutDependency={order}
+                transition={{ duration: still() ? 0 : 0.24 }}
+              >
+                <TableCell>
+                  <Checkbox
+                    label={t.choose(title)}
+                    disabled={state !== "waiting"}
+                    checked={chosen.has(id)}
+                    onCheckedChange={(on) => choose(id, on)}
                   />
-                </Badge>
-              </TableCell>
-              <TableCell numeric>{t.money(amount)}</TableCell>
-            </MovingRow>
-          ))}
+                </TableCell>
+                <TableCell>
+                  <span className="pv-claims__title">{title}</span>
+                  <span className="pv-claims__person">{person}</span>
+                </TableCell>
+                <TableCell className="pv-claims__state">{badge}</TableCell>
+                <TableCell numeric>
+                  {t.money(amount)}
+                  <span className="pv-claims__below">{badge}</span>
+                </TableCell>
+              </MovingRow>
+            );
+          })}
         </TableBody>
       </Table>
       <div className="pv-claims__foot">

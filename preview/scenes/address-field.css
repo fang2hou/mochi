@@ -40,11 +40,13 @@
   transition: none;
 }
 
-@container pv-scene (width < 220px) {
+@container pv-scene (width < 300px) {
   .pv-destination {
     zoom: 1;
   }
+}
 
+@container pv-scene (width < 220px) {
   .pv-destination__line > span:nth-child(-n + 2) {
     display: none;
   }

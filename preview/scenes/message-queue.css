@@ -39,6 +39,13 @@
   display: none;
 }
 
+@container pv-scene (width < 300px) {
+  .pv-errands.ui-message-queue {
+    width: calc(100% - 20px);
+    zoom: 1;
+  }
+}
+
 @container pv-scene (width < 220px) {
   .pv-errands.ui-message-queue {
     width: calc(100% - 20px);

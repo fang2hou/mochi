@@ -168,7 +168,7 @@ Une fois terminé, indiquez les fichiers créés ou modifiés, ce que vous avez 
     sources: [
       {
         title: "Contrat de maintenance",
-        place: "Article 8, Durée",
+        place: "Article 8",
         excerpt:
           "La partie qui ne souhaite pas renouveler le contrat notifie sa décision par écrit au moins 60 jours avant la date d’échéance.",
       },
