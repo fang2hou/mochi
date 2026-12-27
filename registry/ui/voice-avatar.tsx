@@ -217,7 +217,7 @@ export function VoiceAvatar({
     <div
       aria-hidden
       {...rest}
-      className={classes("ui-voice-avatar", className)}
+      className={classes("ui-voice-avatar ui-chrome", className)}
       style={{
         ...(size !== undefined && { "--face-size": `${size}px` }),
         ...style,
