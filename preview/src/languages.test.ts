@@ -1,17 +1,21 @@
 import { expect, test } from "bun:test";
 import {
+  completeLanguages,
   languageOfBrowser,
   languages,
   languagesInMenu,
+  rowFrom,
   rowPlaces,
   rowWith,
+  type SiteLanguage,
 } from "./languages";
 
-const all = [...languages, ...languagesInMenu("?languages=all")];
+const all = languagesInMenu("?languages=all");
 
-test("the menu holds only languages with texts unless the address asks for all", () => {
-  expect(languagesInMenu("?lang=ja")).toEqual(["ko", "zh-Hant", "fr"]);
-  expect(languagesInMenu("?languages=all")).toEqual(["ko", "zh-Hant", "fr"]);
+test("the menu lists every language once, relatives side by side", () => {
+  const menu = ["zh", "zh-Hant", "ja", "ko", "en", "fr"];
+  expect(languagesInMenu("?lang=ja")).toEqual(menu as SiteLanguage[]);
+  expect([...all].sort()).toEqual([...completeLanguages].sort());
 });
 
 test("a browser gets its script, or the language in the script there is", () => {
@@ -26,14 +30,28 @@ test("the first preferred language that is offered counts", () => {
   expect(languageOfBrowser(["not a tag", "de"], languages)).toBeUndefined();
 });
 
-test("a chosen language takes its own place in the row and no other", () => {
-  const korean = rowWith(languages, "ko");
-  expect(korean).toEqual(["ko", "zh", "en"]);
-  const both = rowWith(korean, "zh-Hant");
-  expect(both).toEqual(["ko", "zh-Hant", "en"]);
-  expect(rowWith(both, "en")).toEqual(both);
-  expect(rowWith(both, "fr")).toEqual(["fr", "zh-Hant", "en"]);
-  expect(rowWith(both, "zh")).toEqual(["ko", "zh", "en"]);
+const rowAfter = (...chosen: readonly SiteLanguage[]) =>
+  chosen.reduce<readonly SiteLanguage[]>(rowWith, languages).join(" ");
+
+test("Korean or French stands first until another language than English is chosen", () => {
+  expect(rowAfter("ko")).toBe("ko zh en");
+  expect(rowAfter("ko", "en")).toBe("ko zh en");
+  expect(rowAfter("ko", "zh")).toBe("ja zh en");
+  expect(rowAfter("ko", "ja")).toBe("ja zh en");
+  expect(rowAfter("ko", "fr", "en")).toBe("fr zh en");
+});
+
+test("Traditional Chinese stays until Simplified Chinese is chosen", () => {
+  expect(rowAfter("zh-Hant", "ja")).toBe("ja zh-Hant en");
+  expect(rowAfter("ko", "zh-Hant")).toBe("ja zh-Hant en");
+  expect(rowAfter("zh-Hant", "ko", "en")).toBe("ko zh-Hant en");
+  expect(rowAfter("zh-Hant", "zh")).toBe("ja zh en");
+});
+
+test("a row that was kept comes back only when it is whole", () => {
+  expect(rowFrom("fr zh-Hant en")).toEqual(["fr", "zh-Hant", "en"]);
+  expect(rowFrom("en zh ja")).toEqual(languages);
+  expect(rowFrom(null)).toEqual(languages);
 });
 
 test("every language has one place in the row", () => {

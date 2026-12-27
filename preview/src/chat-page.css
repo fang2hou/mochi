@@ -1,5 +1,8 @@
 @layer components {
+  /* As wide beside the sidebar in a window of 1024 px as without it, so no line breaks anew when it goes. */
   .pv-talk {
+    --chat-width: 704px;
+
     display: flex;
     flex-direction: column;
     height: 100%;
