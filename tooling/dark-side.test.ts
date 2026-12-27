@@ -12,13 +12,32 @@ const popover = rgbaOf("#2c2520");
 const paper = { dark: [page, popover] } as const;
 const onPage = (hex: string) => contrast(rgbaOf(hex), page);
 
-test("a colour keeps its hue and goes no further than it can be read", () => {
-  for (const hex of ["#9e1618", "#34653c", "#28567e", "#985000"]) {
+test("a colour keeps its hue and goes no further than it has to", () => {
+  for (const hex of ["#9e1618", "#28567e", "#ce2846"]) {
     const dark = rgbaOf(darkOf(hex, "text", paper));
     expect(apart(oklchOf(dark).hue, oklchOf(rgbaOf(hex)).hue)).toBeLessThan(3);
     expect(contrast(dark, popover)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(dark, popover)).toBeLessThan(4.7);
+    expect(contrast(dark, page)).toBeGreaterThanOrEqual(6);
+    expect(contrast(dark, page)).toBeLessThan(6.2);
   }
+});
+
+test("orange does not turn brown, nor green dull", () => {
+  for (const [hex, least] of [
+    ["#985000", 0.755],
+    ["#bc670c", 0.755],
+    ["#8e5700", 0.755],
+    ["#34653c", 0.735],
+  ] as const)
+    for (const role of ["text", "sign"] as const)
+      expect(
+        oklchOf(rgbaOf(darkOf(hex, role, paper))).lightness,
+      ).toBeGreaterThan(least);
+});
+
+test("a coloured line can still be seen", () => {
+  for (const hex of ["#fdcba6", "#feb9b1", "#abcdd6"])
+    expect(onPage(darkOf(hex, "edge", { dark: [page] }))).toBeGreaterThan(2.15);
 });
 
 test("a mark that is seen already stays as it is", () => {

@@ -12,9 +12,20 @@ import {
 // The dark value of a colour, from its light one and what it is there for. Its hue stays. Its lightness goes as far as
 // it has to and no further, and its chroma gives way where the screen has less.
 
-export type DarkRole = "ground" | "edge" | "text" | "control" | "mark";
+export type DarkRole = "ground" | "edge" | "text" | "control" | "sign" | "mark";
 
-const enough = { edge: 3, text: 4.5, control: 3, mark: 3.3 } as const;
+// What it has to reach on each of its grounds. A brand's mark has the colours of its brand and gets the least help.
+const enough = { edge: 3, text: 4.5, control: 3, sign: 3, mark: 3.3 } as const;
+// Letters and signs with a hue go a little further on the page itself, or they look dull there.
+const clearOnPage: Partial<Record<DarkRole, number>> = { text: 6, sign: 6 };
+
+// Orange and gold turn brown and olive when they are deep, and green turns dull, though the hue is the same.
+const lively = [
+  { from: 45, to: 110, leastLightness: 0.76 },
+  { from: 110, to: 175, leastLightness: 0.74 },
+] as const;
+const livelyFrom = (hue: number) =>
+  lively.find(({ from, to }) => hue >= from && hue < to)?.leastLightness ?? 0;
 
 // A step between two grounds looks smaller in the dark than its contrast says.
 const deeperStep = 1.3;
@@ -23,6 +34,8 @@ const dimmed = 0.95;
 const isBright = 0.75;
 // White letters of this contrast glare.
 const mostForInk = 15;
+const colourOfLine = 0.03;
+const leastForColouredLine = 2.2;
 const mostForMark = 12;
 const finest = 0.002;
 
@@ -62,12 +75,17 @@ export function darkOf(hex: string, role: DarkRole, paper: Paper): string {
     luminance(rgba) >= luminance(page) && contrast(rgba, page) >= least;
 
   // A ground, and a line that only parts, stands out from the page as much as it does in the light.
-  if (role === "ground" || (role === "edge" && own < enough.edge))
+  if (role === "ground" || (role === "edge" && own < enough.edge)) {
+    const step = own ** deeperStep;
+    const isColouredLine = role === "edge" && was.chroma >= colourOfLine;
     return moved(
       { ...was, chroma: Math.min(was.chroma, mostChromaOfGround) },
       base,
-      lighterThanPage(own ** deeperStep),
+      lighterThanPage(
+        isColouredLine ? Math.max(step, leastForColouredLine) : step,
+      ),
     );
+  }
 
   const least = enough[role];
   const seen = (rgba: Rgba) =>
@@ -87,7 +105,15 @@ export function darkOf(hex: string, role: DarkRole, paper: Paper): string {
       (rgba) => wished(rgba) && seen(rgba),
     );
   }
-  return moved(was, role === "text" ? base : was.lightness, seen);
+  const clear = clearOnPage[role] ?? least;
+  return moved(
+    was,
+    Math.max(
+      role === "text" ? base : was.lightness,
+      role === "mark" ? 0 : livelyFrom(was.hue),
+    ),
+    (rgba) => seen(rgba) && contrast(rgba, page) >= clear,
+  );
 }
 
 export function distance(one: Rgba, other: Rgba): number {
