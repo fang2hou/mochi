@@ -14,9 +14,10 @@ import {
   useState,
 } from "react";
 import { IconButton } from "./button";
-import { cameraFor } from "./document-camera";
+import { cameraFor, hiddenAround } from "./document-camera";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { fadeShown } from "./scroll-fade";
 import { watchSize } from "./together";
 import { useUiText } from "./ui-text";
 import "./document-view.css";
@@ -51,6 +52,9 @@ export interface DocumentViewProps extends Omit<
   readonly onZoomChange?: (zoom: DocumentZoom) => void;
   // How many times its size the page has up close.
   readonly magnification?: number;
+  // Up close the words before the place stay in view with it, and the page comes only as close as they allow: for a form,
+  // where the name of a value stands before it.
+  readonly keepsLine?: boolean;
   // Leaves out the button that changes between the two.
   readonly hideZoom?: boolean;
   readonly closeLabel?: string;
@@ -67,6 +71,7 @@ export function DocumentView({
   defaultZoom = "whole",
   onZoomChange,
   magnification = 1.6,
+  keepsLine = false,
   hideZoom = false,
   closeLabel,
   wholeLabel,
@@ -103,9 +108,11 @@ export function DocumentView({
       const drawn = sheet.getBoundingClientRect();
       const scale = drawn.width / sheet.offsetWidth;
       const lit = spot?.getBoundingClientRect();
+      const room = { width: box.clientWidth, height: box.clientHeight };
+      const size = { width: sheet.offsetWidth, height: sheet.offsetHeight };
       const camera = cameraFor(
-        { width: box.clientWidth, height: box.clientHeight },
-        { width: sheet.offsetWidth, height: sheet.offsetHeight },
+        room,
+        size,
         lit && {
           x: (lit.x - drawn.x) / scale,
           y: (lit.y - drawn.y) / scale,
@@ -113,14 +120,23 @@ export function DocumentView({
           height: lit.height / scale,
         },
         magnification,
+        keepsLine,
       );
+      const hidden = Object.entries<number>({
+        ...hiddenAround(room, size, camera),
+      });
       return () => {
         sheet.style.transform = `translate(${camera.x}px, ${camera.y}px) scale(${camera.scale})`;
+        for (const [side, past] of hidden)
+          box.style.setProperty(
+            `--document-fade-${side}`,
+            `${fadeShown(past, 0)}`,
+          );
         return undefined;
       };
     };
     look.current()?.();
-  }, [target, magnification]);
+  }, [target, magnification, keepsLine]);
 
   // It travels only on the way to another place: in a frame of another size it stands right at once.
   useEffect(() => {
@@ -132,11 +148,9 @@ export function DocumentView({
       const size = `${box.clientWidth} ${box.clientHeight} ${sheet.offsetWidth} ${sheet.offsetHeight}`;
       if (size === known) return undefined;
       known = size;
-      sheet.removeAttribute("data-travels");
+      box.removeAttribute("data-travels");
       cancelAnimationFrame(timer);
-      timer = requestAnimationFrame(() =>
-        sheet.setAttribute("data-travels", ""),
-      );
+      timer = requestAnimationFrame(() => box.setAttribute("data-travels", ""));
       return look.current();
     });
     watch.observe(box);
@@ -169,6 +183,7 @@ export function DocumentView({
           size="compact"
           tone="secondary"
           tooltipAlign="end"
+          tooltipSide="top"
           disabled={place === undefined}
           className="ui-document-view__zoom"
           onClick={() => {

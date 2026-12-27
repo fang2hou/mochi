@@ -264,6 +264,7 @@ export function SupplierForm({
                     place={place}
                     defaultZoom="close"
                     magnification={1.1}
+                    keepsLine
                     onPlacePoint={setPointed}
                   >
                     <SupplierPage paper={paper} fields={fields} />
