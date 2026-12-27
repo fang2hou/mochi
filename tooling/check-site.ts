@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { completeLanguages } from "../preview/src/languages";
 import { serveSite } from "./built-site";
+import { cutFields } from "./cut-fields";
 import { cutLights, holdLights } from "./cut-light";
 import { flashesOver } from "./flashes";
 import { offCentre } from "./ink-centre";
@@ -159,6 +160,7 @@ async function visit(language: string, tab: number) {
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
       for (const fade of await page.evaluate(looseFades)) report(fade);
+      for (const field of await page.evaluate(cutFields)) report(field);
       // Safari rounds lengths in its own way, above all under a zoom, so it is the one where a part may never settle.
       if (inSafari) {
         atRest = true;
