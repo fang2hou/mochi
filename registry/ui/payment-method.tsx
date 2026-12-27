@@ -50,7 +50,7 @@ const methodTexts = {
   ja: {
     label: "支払い方法",
     more: "その他の支払い方法",
-    card: "クレジットまたはデビットカード",
+    card: "クレジットまたは\u200bデビットカード",
     alipay: "Alipay",
     wechatPay: "WeChat Pay",
     bank: "銀行振込",

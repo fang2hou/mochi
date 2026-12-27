@@ -8,7 +8,7 @@ Not for: a production checkout: card data belongs in the hosted fields of your p
 bunx --bun shadcn@latest add fang2hou/mochi/payment-card-fields
 ```
 
-Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `field`, `field-box`, `input`, `part`, `payment-card`, `payment-number`, `ui-text`.
+Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `digits-input`, `field`, `field-box`, `input`, `part`, `payment-card`, `payment-number`, `ui-text`.
 
 ## Components
 
