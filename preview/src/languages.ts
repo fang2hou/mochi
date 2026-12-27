@@ -6,7 +6,7 @@ export type Language = (typeof languages)[number];
 
 const furtherLanguages = [
   { language: "ko", isWritten: true },
-  { language: "zh-Hant", isWritten: false },
+  { language: "zh-Hant", isWritten: true },
   { language: "fr", isWritten: false },
 ] as const;
 

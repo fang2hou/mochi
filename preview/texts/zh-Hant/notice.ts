@@ -1,0 +1,32 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "基本用法",
+    titled: "加上標題",
+    ownIcon: "自訂圖示",
+    noIcon: "不顯示圖示",
+    narrow: "窄容器",
+    again: "再次顯示",
+    tones: "色調",
+    tonesNote: "不同色調會搭配對應圖示，並向螢幕閱讀器宣告合適的重要程度。",
+    readOnly2: "此文件目前為唯讀狀態",
+    prices: "新費率將於明天起生效",
+    drafted: "草稿已準備好，可開始審閱",
+    allSaved: "所有變更均已儲存",
+    notSaved: "其他分頁已更新過內容，剛才的變更並未儲存",
+    payment: "無法驗證付款資訊",
+    withActions: "搭配操作按鈕",
+    withActionsNote: "",
+    offline: "目前已離線",
+    offlineText: "恢復連線後將自動儲存變更。",
+    close: "關閉",
+    reconnect: "重新連線",
+    scene: "版本衝突提示",
+    minutes: "會議記錄",
+    latest: "改用最新版",
+    keep: "保留目前版本",
+    elsewhere: "已在其他分頁中編輯",
+    agreed: "本次決議於 3月10日正式上線，並於 2月下旬舉辦兩場客戶說明會。",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/notice")>;

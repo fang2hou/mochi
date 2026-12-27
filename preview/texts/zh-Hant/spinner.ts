@@ -1,0 +1,30 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    sizes: "尺寸",
+    leading: "搭配文字",
+    form: "基本樣式",
+    formNote: "會自動繼承所在位置的文字顏色，可直接放入按鈕、徽章或欄位中。",
+    enlarged: "大型尺寸",
+    button: "用於按鈕",
+    badge: "用於徽章",
+    field: "用於欄位",
+    refresh: "更新狀態",
+    checking: "檢查中",
+    sending: "傳送中",
+    syncing: "同步中",
+    address: "郵遞區號",
+    addressValue: "106",
+    addressNote: "正在查詢地址",
+    loading: "載入中",
+    scene: "搜尋載入狀態",
+    sceneNote: "載入期間固定結果區域的高度，畫面就不會上下跳動。",
+    contracts: "合約列表",
+    search: "重新搜尋",
+    searching: "正在搜尋合約",
+    searchingText: "正在查詢近三年的合約資料…",
+    none: "找不到符合的合約",
+    noneText: "請改用其他客戶名稱或年份再試一次。",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/spinner")>;

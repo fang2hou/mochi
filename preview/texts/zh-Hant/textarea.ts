@@ -1,0 +1,30 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "基本用法",
+    memo: "客戶希望下個月正式上線。\n報價單請提供兩種方案，維護費用另外列明。\n下次同步會議請拉工程部一起討論。",
+    grows: "自動增高",
+    growsNote: "欄位高度會隨輸入內容增加，達到 maxRows 上限後改為捲動。",
+    fromOne: "單行起始",
+    note: "備註",
+    notePlaceholder: "記下重點備註",
+    short: "簡短訊息",
+    oneLine: "預設為單行高度，隨輸入內容自動往下展開。",
+    minutes: "會議記錄",
+    invalid: "驗證錯誤",
+    reason: "原因",
+    undecided: "待定",
+    readOnly: "唯讀",
+    lastNotes: "上次會議記錄",
+    disabled: "停用",
+    locked: "會議結束後才可填寫。",
+    scene: "留言輸入框",
+    sceneNote: "按 ⌘ + Enter 送出留言。",
+    comment: "留言",
+    write: "輸入留言",
+    send: "傳送",
+    none: "目前還沒有留言",
+    left: (count) => `還可輸入 ${count} 字`,
+  },
+} satisfies FurtherTexts<typeof import("../../demos/textarea")>;

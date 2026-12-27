@@ -1,0 +1,30 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "基本用法",
+    row: "水平排列",
+    withText: "附帶說明文字",
+    cards: "卡片樣式",
+    cardsNote: "",
+    oneDisabled: "單一選項停用",
+    disabled: "停用",
+    scene: "配送方式選擇",
+    fee: "運費",
+    free: "免運",
+    yen: "NT$120",
+    range: "通知範圍",
+    all: "所有動態",
+    mine: "提及與回覆我的訊息",
+    none: "關閉通知",
+    digest: "每日摘要",
+    language: "語言",
+    delivery: "配送方式",
+    standard: "標準宅配",
+    standardNote: "3 至 5 個工作天送達，免運費。",
+    express: "快捷配送",
+    expressNote: "隔一工作天送達，運費 120 元。",
+    pickup: "門市取貨",
+    pickupNote: "商品備妥後會寄信通知取件。",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/radio-group")>;

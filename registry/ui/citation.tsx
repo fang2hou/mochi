@@ -30,7 +30,7 @@ const useSourceText = (label: string | undefined) =>
     {
       ja: { label: "出典" },
       zh: { label: "来源" },
-      "zh-Hant": { label: "來源" },
+      "zh-Hant": { label: "引用來源" },
       ko: { label: "출처" },
       en: { label: "Sources" },
     },
@@ -61,7 +61,7 @@ export function InlineCitation({
     {
       ja: { label: "出典" },
       zh: { label: "来源" },
-      "zh-Hant": { label: "來源" },
+      "zh-Hant": { label: "引用來源" },
       ko: { label: "출처" },
       en: { label: "Source" },
     },
