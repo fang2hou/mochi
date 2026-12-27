@@ -232,7 +232,7 @@ pnpm dlx https://mochi.fang2hou.com/setup.tgz button card
 npx --allow-remote=root https://mochi.fang2hou.com/setup.tgz button card
 ```
 
-It adds the components you name, connects them to the stylesheet that imports Tailwind, and adds a short marked block of design rules to `AGENTS.md` (skip with `--no-agents`). It runs straight from mochi.fang2hou.com, leaves no file of its own behind, never overwrites your files, and is safe to run again.
+It adds the components you name, connects them to the stylesheet that imports Tailwind, and adds a short marked block of design rules to `AGENTS.md`, with a pointer to it in files such as `CLAUDE.md` or `GEMINI.md` that are there already (skip with `--no-agents`). Agents without a project find the same rules and a Markdown page for every part at [llms.txt](https://mochi.fang2hou.com/llms.txt). It runs straight from mochi.fang2hou.com, leaves no file of its own behind, never overwrites your files, and is safe to run again.
 
 By default, your page keeps its own font, text size, and scrolling. Add `--page` to let mochi style the whole page, which suits a new app.
 

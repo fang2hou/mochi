@@ -21,7 +21,6 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 const repository = "fang2hou/mochi";
-const pages = `https://github.com/${repository}/blob/main/skill/references`;
 
 /** The names that were Tailwind's or shadcn's too, and what they are called now. */
 export const renamedTokens = Object.freeze({
@@ -106,6 +105,23 @@ export function withImport(sheet, path) {
 
 const begin = "<!-- BEGIN:mochi -->";
 const end = "<!-- END:mochi -->";
+const site = "https://mochi.fang2hou.com/";
+
+/** What holds for everything built with the parts. The note, the skill and llms.txt take it from here alone. */
+export const basics = `- Use a part before writing markup of your own. Read its page or its source before you use it; never guess a prop.
+- Tokens only: \`bg-surface\`, \`text-text-2\`, \`border-border-strong\`, \`shadow-floating\`, \`duration-press\` with Tailwind, \`var(--color-surface)\` in a sheet. No hex, no \`gray-500\`; the tokens turn dark by themselves, so \`dark:\` is rarely needed.
+- Text takes its size by its role, which grows under a finger: \`text-page\` for the title of a page, \`text-title\` for a section, \`text-heading\` for a heading in it, \`text-body\` for what is read, \`text-note\` for what is beside it, \`text-label\` for a small label. Never a size in px, and never \`text-sm\` and the like, which are Tailwind's own.
+- An icon goes through \`Icon\`: 14 or 16 beside text, 20 in a title or beside two lines.
+- One \`primary\` button in a view, not one in each card; the others are quieter. The same with \`emphasis="strong"\` of a \`Notice\`: only for the one message that must not be missed.
+- A row is clearly laid out from the top left or truly centered, never almost. An icon, avatar, badge, switch or button beside text stands in the middle of all its lines: \`items-center\`, with the lines in one element of the class \`ui-ink-box\`. Only a tick, a bullet or the sign of a \`Notice\` stays on the first line. A text alone in a box or button is in its true middle.
+- In a list of things an icon beside two lines takes \`sign\`, a quiet ground, and so do all icons of that list; in menus and pickers, and where all rows have one line, it is bare.
+- A card has one edge on each side: title, fields, rows and buttons begin and end exactly there. A \`ListRow\` keeps 12 px for the ground it gets under the pointer, so it is only for rows that are pressed; one that just holds a button or a switch is a plain row, \`flex items-center gap-3\`.
+- Corners one inside the other are parallel: the outer radius is the inner one plus the distance. Use \`rounded-card\`, \`rounded-control\`, \`rounded-button\`; never \`rounded-full\` on a button.
+- Nothing stands between facts side by side, no \`·\`, \`/\` or \`|\`: use \`InlineMeta\`, a \`Badge\` or space.`;
+
+/** How one sees that they were kept. */
+export const proof = `- After every change of styles run \`bunx mochi@${site}setup.tgz check\` and mend what it calls an error; each line says what to write instead. With \`--page <address>\` it measures the running page.
+- Look at every change in a narrow window (390 px) and a wide one, light and dark, with a long text.`;
 
 /**
  * @param {string} folder where the parts are
@@ -117,18 +133,28 @@ export function agentNote(folder, hasPage) {
 
 ## Interface: mochi
 
-The parts are in \`${folder}\`, plain CSS on Base UI, connected with Tailwind by \`${folder}/tailwind.css\`. Use a part before writing markup of your own.
+The parts are in \`${folder}\`, plain CSS on Base UI, connected with Tailwind by \`${folder}/tailwind.css\`. Only some of them may be here; \`bunx mochi@${site}setup.tgz card switch\` adds the ones it names, with all they need. The list of parts: ${site}llms.txt
 
-- Tokens only: \`bg-surface\`, \`text-text-2\`, \`border-border-strong\`, \`shadow-floating\`, \`duration-press\`. No hex, no \`gray-500\`; the tokens turn dark by themselves, so \`dark:\` is rarely needed.
-- Text beside mochi parts takes a size by its role, which grows under a finger: \`text-page\`, \`text-title\`, \`text-heading\`, \`text-body\`, \`text-note\`, \`text-label\`. \`text-sm\` and the like are Tailwind's own and do not. Never a size in px.
-- One \`primary\` button in a view; the others are quieter. The same with \`emphasis="strong"\` of a \`Notice\`: only for the one message that must not be missed.
-- An icon, avatar, badge or button beside text stands in the middle of all its lines: \`items-center\`, with the lines in one element of the class \`ui-ink-box\`. Only a tick, a bullet or the sign of a \`Notice\` stays on the first line. In a list of things an icon beside two lines takes \`sign\`, a quiet ground, and so do all icons of that list; in menus and pickers, and where all rows have one line, it is bare.
-- A text alone in a box or button is in its true middle.
-- Corners one inside the other are parallel: the outer radius is the inner one plus the distance. Use \`rounded-card\`, \`rounded-control\`, \`rounded-button\`; never \`rounded-full\` on a button.
-${hasPage ? "- The page itself does not scroll; what scrolls is a `ScrollArea`.\n" : ""}- After every change of styles run \`bunx mochi@https://mochi.fang2hou.com/setup.tgz check\` and mend what it calls an error; each line says what to write instead. With \`--page <address>\` it measures the running page.
-- Look at every change in a narrow window (390 px) and a wide one, light and dark, with a long text.
+${basics}
+${hasPage ? "- The page itself does not scroll; what scrolls is a `ScrollArea`.\n" : ""}${proof}
 
-Read before larger work: [design](${pages}/design.md), [which part](${pages}/pick.md), [Tailwind](${pages}/tailwind.md), and the props of a part in \`${pages}/parts/<name>.md\`.
+Read before larger work: [which part](${site}pick.md), [design](${site}design.md), [Tailwind](${site}tailwind.md), and the props of a part in \`${site}parts/<name>.md\`.
+
+${end}`;
+}
+
+/**
+ * For a file that an agent reads in place of AGENTS.md; Claude Code and Gemini CLI follow the `@`, others the words.
+ * @param {string} file
+ * @returns {string}
+ */
+export function agentPointer(file) {
+  const path = slashed(relative(dirname(file), "AGENTS.md"));
+  return `${begin}
+
+Before any work on the interface, read "Interface: mochi" in this file and follow it:
+
+@${path}
 
 ${end}`;
 }
@@ -291,14 +317,36 @@ const isSameFile = (one, other) =>
   existsSync(other) &&
   realpathSync(one) === realpathSync(other);
 
+const isFile = (path) => existsSync(path) && statSync(path).isFile();
+
+// Each of these is read in place of AGENTS.md where it is there; of a group an agent reads the first or all of them.
+const insteadOfAgents = [
+  ["CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"],
+  ["GEMINI.md"],
+  ["AGENTS.override.md"],
+  [".junie/AGENTS.md"],
+  // Zed takes the first alone. Cline and Copilot read AGENTS.md beside theirs.
+  [
+    ".rules",
+    ".cursorrules",
+    ".windsurfrules",
+    ".clinerules",
+    ".github/copilot-instructions.md",
+    "AGENT.md",
+  ],
+];
+
 function writeNotes(folder, hasPage, done) {
-  const note = agentNote(folder, hasPage);
   const agents = existsSync("AGENTS.md") ? read("AGENTS.md") : "";
-  write("AGENTS.md", withNote(agents, note), done);
-  if (!existsSync("CLAUDE.md") || isSameFile("CLAUDE.md", "AGENTS.md")) return;
-  const claude = read("CLAUDE.md");
-  if (/@(?:\.\/)?AGENTS\.md/.test(claude)) return;
-  write("CLAUDE.md", withNote(claude, note), done);
+  write("AGENTS.md", withNote(agents, agentNote(folder, hasPage)), done);
+  for (const group of insteadOfAgents) {
+    const file = group.find(isFile);
+    if (file === undefined || isSameFile(file, "AGENTS.md")) continue;
+    const text = read(file);
+    if (!text.includes(begin) && /@(?:\.{1,2}\/)*AGENTS\.md/.test(text))
+      continue;
+    write(file, withNote(text, agentPointer(file)), done);
+  }
 }
 
 const namesIn = (sheet) =>

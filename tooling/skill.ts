@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   buildCatalogue,
@@ -6,6 +6,7 @@ import {
   partPage,
   type CataloguePart,
 } from "./catalogue";
+import { basics } from "../registry/setup/mochi.mjs";
 import { groupNames } from "../preview/src/groups";
 import { installCommand } from "./brand";
 import { defaultManager } from "./package-managers";
@@ -14,6 +15,13 @@ import type { RegistryItem } from "./registry-items";
 import { themePage } from "./theme-page";
 
 const references = "skill/references";
+const entry = "skill/SKILL.md";
+
+const withBasics = (page: string) =>
+  page.replace(
+    /(<!-- BEGIN:basics.*-->)[\s\S]*(<!-- END:basics -->)/,
+    (_, begin, end) => `${begin}\n\n${basics}\n\n${end}`,
+  );
 
 export function skillPages(input: {
   readonly items: readonly RegistryItem[];
@@ -30,6 +38,10 @@ export function skillPages(input: {
   });
   return {
     pages: new Map([
+      [
+        entry,
+        withBasics(readFileSync(join(import.meta.dir, "..", entry), "utf8")),
+      ],
       [
         `${references}/catalogue.md`,
         cataloguePage(parts, { ...groupNames.en, helper: "Helpers" }),

@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { agentPages } from "./agent-pages";
 import { exampleCode } from "./example-code";
 import { demoFolder, previewIndex, registryItems } from "./preview-index";
 import { sampleCode } from "./sample-code";
@@ -17,6 +18,7 @@ export default defineConfig({
     textKeys(import.meta.dirname),
     react(),
     previewIndex(),
+    agentPages(),
   ],
   server: { port, strictPort: true, fs: { allow: [".."] } },
   preview: { port, strictPort: true },

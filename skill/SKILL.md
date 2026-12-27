@@ -38,9 +38,24 @@ The props, the command and a sample of each part are in `references/parts/<name>
 
 ## Always
 
-- One `primary` button in a view. Everything else is quieter.
-- Colors, radii, shadows, sizes and durations are tokens. A value written by hand is a mistake, or a missing token to name in your answer.
-- Never a dot, slash or bar between things that stand side by side (`10分 · 佐藤`). Use `InlineMeta`, a badge, a column or space.
+<!-- BEGIN:basics, written by `mise run registry` -->
+
+- Use a part before writing markup of your own. Read its page or its source before you use it; never guess a prop.
+- Tokens only: `bg-surface`, `text-text-2`, `border-border-strong`, `shadow-floating`, `duration-press` with Tailwind, `var(--color-surface)` in a sheet. No hex, no `gray-500`; the tokens turn dark by themselves, so `dark:` is rarely needed.
+- Text takes its size by its role, which grows under a finger: `text-page` for the title of a page, `text-title` for a section, `text-heading` for a heading in it, `text-body` for what is read, `text-note` for what is beside it, `text-label` for a small label. Never a size in px, and never `text-sm` and the like, which are Tailwind's own.
+- An icon goes through `Icon`: 14 or 16 beside text, 20 in a title or beside two lines.
+- One `primary` button in a view, not one in each card; the others are quieter. The same with `emphasis="strong"` of a `Notice`: only for the one message that must not be missed.
+- A row is clearly laid out from the top left or truly centered, never almost. An icon, avatar, badge, switch or button beside text stands in the middle of all its lines: `items-center`, with the lines in one element of the class `ui-ink-box`. Only a tick, a bullet or the sign of a `Notice` stays on the first line. A text alone in a box or button is in its true middle.
+- In a list of things an icon beside two lines takes `sign`, a quiet ground, and so do all icons of that list; in menus and pickers, and where all rows have one line, it is bare.
+- A card has one edge on each side: title, fields, rows and buttons begin and end exactly there. A `ListRow` keeps 12 px for the ground it gets under the pointer, so it is only for rows that are pressed; one that just holds a button or a switch is a plain row, `flex items-center gap-3`.
+- Corners one inside the other are parallel: the outer radius is the inner one plus the distance. Use `rounded-card`, `rounded-control`, `rounded-button`; never `rounded-full` on a button.
+- Nothing stands between facts side by side, no `·`, `/` or `|`: use `InlineMeta`, a `Badge` or space.
+
+<!-- END:basics -->
+
+And in the whole of a product:
+
+- A value written by hand is a mistake, or a missing token to name in your answer.
 - Everything that scrolls is a `ScrollArea`.
 - Nothing jumps: a label that changes keeps its width, and work shows inside the button that started it.
 - Text is written in the language of the product, not of this conversation; `lang` is set on `<html>`.

@@ -2,7 +2,7 @@
 
 Interactive rows that open an item, with status and actions.
 
-Not for: metrics to compare (`table`).
+Not for: metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).
 
 ```sh
 bunx --bun shadcn@latest add fang2hou/mochi/list
