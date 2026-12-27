@@ -1,7 +1,14 @@
 "use client";
 
 import { RotateCw } from "lucide-react";
-import { memo, type ReactNode, useEffect, useRef } from "react";
+import {
+  memo,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from "react";
 import type { AddressPath } from "./address";
 import { Button } from "./button";
 import { ContentTransition } from "./content-transition";
@@ -19,10 +26,14 @@ export interface AddressChoice {
   readonly shown: number;
   // In place of the name, for what is taken as it was typed.
   readonly label?: string;
+  // Goes on by hand instead of choosing a name.
+  readonly writesOn?: boolean;
 }
 
 export interface AddressChoices {
   readonly heading?: string;
+  // In the language of the page, not in the one of the names.
+  readonly headingIsText?: boolean;
   // One below the other instead of side by side.
   readonly inRows?: boolean;
   readonly choices: readonly AddressChoice[];
@@ -40,7 +51,7 @@ interface ChoiceProps {
 const Choice = memo(function Choice({
   id,
   index,
-  choice: { path, shown, label },
+  choice: { path, shown, label, writesOn },
   language,
   isActive,
   isChosen,
@@ -54,6 +65,7 @@ const Choice = memo(function Choice({
       aria-selected={isChosen}
       className={optionClass("ui-address-choice")}
       data-index={index}
+      data-by-hand={writesOn}
       data-highlighted={isActive || undefined}
       data-selected={isChosen || undefined}
       lang={label === undefined ? language : undefined}
@@ -113,7 +125,34 @@ export const nameBox = (option: HTMLElement) =>
     option.querySelector(".ui-address-choice__name") ?? option
   ).getBoundingClientRect();
 
-// One level of an address at a time, always in the same room, whatever it holds.
+// As high as what it holds, up to the room there is. The popup itself keeps all of that room, so its side never changes.
+function useRoom() {
+  const surface = useRef<HTMLDivElement>(null);
+  const hold = useCallback((content: HTMLDivElement | null) => {
+    if (content === null) return undefined;
+    const measure = () => {
+      if (content.closest("[data-away]") === null)
+        surface.current?.style.setProperty(
+          "--panel-content",
+          `${content.offsetHeight}px`,
+        );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => {
+    // From the first height to the next one it glides, but it does not come up from nothing.
+    const frame = requestAnimationFrame(() => {
+      if (surface.current !== null) surface.current.dataset["settled"] = "";
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return { surface, hold };
+}
+
+// One level of an address at a time.
 export function AddressPanel({
   id,
   label,
@@ -127,7 +166,7 @@ export function AddressPanel({
   onActive,
   onChoose,
 }: AddressPanelProps) {
-  const list = useRef<HTMLDivElement>(null);
+  const { surface: list, hold } = useRoom();
   const choices = groups.flatMap((group) => group.choices);
   // The pointer that rests while the names change under it chooses none of them.
   const pointer = useRef("");
@@ -136,7 +175,7 @@ export function AddressPanel({
     list.current
       ?.querySelector(`[data-index="${active}"]`)
       ?.scrollIntoView({ block: "nearest" });
-  }, [active]);
+  }, [active, list]);
   const starts = groups.map((_, index) =>
     groups
       .slice(0, index)
@@ -148,7 +187,7 @@ export function AddressPanel({
       id={id}
       role="listbox"
       aria-label={label}
-      className="ui-address-panel__list ui-chrome"
+      className="ui-address-panel__list ui-lined ui-chrome"
       // The caret stays in the field.
       onMouseDown={(event) => event.preventDefault()}
       onPointerMove={({ target, clientX, clientY, pointerType }) => {
@@ -173,55 +212,69 @@ export function AddressPanel({
         className="ui-address-panel__stage"
       >
         <ScrollArea className="ui-address-panel__scroll">
-          {notice}
-          {groups.map(
-            ({ heading, inRows = false, choices: members }, group) => {
-              const headingId =
-                heading === undefined ? undefined : `${id}-group-${group}`;
-              return (
-                <div
-                  key={heading ?? ""}
-                  role={heading === undefined ? "presentation" : "group"}
-                  aria-labelledby={headingId}
-                  className={classes(
-                    "ui-address-group",
-                    inRows && "ui-address-group--rows",
-                  )}
-                >
-                  {heading !== undefined && (
+          <div ref={hold} role="presentation">
+            {notice}
+            {groups.map(
+              (
+                {
+                  heading,
+                  headingIsText = false,
+                  inRows = false,
+                  choices: members,
+                },
+                group,
+              ) => {
+                const headingId =
+                  heading === undefined ? undefined : `${id}-group-${group}`;
+                return (
+                  <div
+                    key={heading ?? `${group}`}
+                    role={heading === undefined ? "presentation" : "group"}
+                    aria-labelledby={headingId}
+                    className={classes(
+                      "ui-address-group",
+                      headingIsText && "ui-address-group--told",
+                      inRows && "ui-address-group--rows",
+                    )}
+                  >
+                    {heading !== undefined && (
+                      <div
+                        id={headingId}
+                        className="ui-address-group__heading"
+                        lang={headingIsText ? undefined : language}
+                      >
+                        {heading}
+                      </div>
+                    )}
                     <div
-                      id={headingId}
-                      className="ui-address-group__heading"
-                      lang={inRows ? undefined : language}
+                      role="presentation"
+                      className="ui-address-group__names"
                     >
-                      {heading}
+                      {members.map((choice, place) => {
+                        const index = (starts[group] ?? 0) + place;
+                        const name = choice.path
+                          .map((each) => each.name)
+                          .join(" ");
+                        return (
+                          <Choice
+                            key={`${name} ${choice.label ?? ""}`}
+                            id={`${id}-${index}`}
+                            index={index}
+                            choice={choice}
+                            language={language}
+                            isActive={index === active}
+                            isChosen={
+                              !inRows && choice.path.at(-1)?.name === chosen
+                            }
+                          />
+                        );
+                      })}
                     </div>
-                  )}
-                  <div role="presentation" className="ui-address-group__names">
-                    {members.map((choice, place) => {
-                      const index = (starts[group] ?? 0) + place;
-                      const name = choice.path
-                        .map((each) => each.name)
-                        .join(" ");
-                      return (
-                        <Choice
-                          key={`${name} ${choice.label ?? ""}`}
-                          id={`${id}-${index}`}
-                          index={index}
-                          choice={choice}
-                          language={language}
-                          isActive={index === active}
-                          isChosen={
-                            !inRows && choice.path.at(-1)?.name === chosen
-                          }
-                        />
-                      );
-                    })}
                   </div>
-                </div>
-              );
-            },
-          )}
+                );
+              },
+            )}
+          </div>
         </ScrollArea>
       </ContentTransition>
     </div>

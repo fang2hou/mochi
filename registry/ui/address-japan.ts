@@ -93,19 +93,43 @@ const columns: Readonly<Record<string, string>> = {
 export const japan: AddressCountry = {
   language: "ja",
   lineLabels: {
-    ja: { street: "丁目・番地・号", building: "建物名・部屋番号" },
-    zh: { street: "丁目、番地、号", building: "建筑名与房间号" },
-    "zh-Hant": { street: "丁目、番地、號", building: "建築名稱與房號" },
-    ko: { street: "초메, 번지, 호", building: "건물명 및 호수" },
+    ja: {
+      street: "丁目・番地・号",
+      rest: "町名・番地",
+      building: "建物名・部屋番号",
+    },
+    zh: {
+      street: "丁目、门牌号",
+      rest: "街区、门牌号",
+      building: "建筑名与房间号",
+    },
+    "zh-Hant": {
+      street: "丁目、門牌號",
+      rest: "街區、門牌號",
+      building: "建築名稱與房號",
+    },
+    ko: {
+      street: "블록, 번지",
+      rest: "구역, 번지",
+      building: "건물명 및 호수",
+    },
     fr: {
-      street: "Chome, bloc et numéro",
+      street: "Bloc, numéro",
+      rest: "Quartier, numéro",
       building: "Bâtiment et appartement",
     },
-    en: { street: "Chome, block, and number", building: "Building and room" },
+    en: {
+      street: "Block, number",
+      rest: "District, number",
+      building: "Building and room",
+    },
   },
   postalDigits: 7,
   postalMark: "〒",
-  writePostalCode: (digits) => `${digits.slice(0, 3)}-${digits.slice(3)}`,
+  asksPostalCode: true,
+  writePostalCode: (digits) =>
+    digits.length > 3 ? `${digits.slice(0, 3)}-${digits.slice(3)}` : digits,
+  leastLevels: 2,
   spell,
   findsInside: true,
   spellingsOf: (reading) => [spell(reading)],
@@ -118,6 +142,8 @@ export const japan: AddressCountry = {
     );
   },
   ending: /[都道府県市区町村]$/,
+  whole: /^\S{2,3}[都道府県]/,
+  prefix: /^大?字/,
   street:
     /^(?:[\d一二三四五六七八九十百]+\s*(?:丁目|番地の?|番|号|の|[‐-―−ー-])?\s*)+/,
 };

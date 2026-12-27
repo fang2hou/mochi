@@ -66,19 +66,3 @@ export function letGo(row: HTMLElement, gone: PiecePlaces): void {
       .finished.finally(() => copy.remove());
   }
 }
-
-// A code that comes before the names moves them aside along their row.
-export function makeRoom(before: PiecePlaces, after: PiecePlaces): void {
-  if (still()) return;
-  for (const [piece, [left, top]] of after) {
-    const old = before.get(piece);
-    if (old === undefined || old[1] !== top || old[0] === left) continue;
-    piece.animate(
-      [{ translate: `${old[0] - left}px 0px` }, { translate: "0px 0px" }],
-      {
-        duration: tokenMs("--duration-release", piece.ownerDocument),
-        easing: token(piece, "--spring-snappy"),
-      },
-    );
-  }
-}

@@ -1,6 +1,6 @@
 # address-panel
 
-Renders the panel below `address-field` with the pressable place names of the active level.
+Renders the panel below `address-places` with the pressable place names of the active level.
 
 ```sh
 bunx --bun shadcn@latest add fang2hou/mochi/address-panel
@@ -20,6 +20,6 @@ Also exports: `nameBox`.
 
 ## Types
 
-- `AddressChoices`: `{ heading?: string; inRows?: boolean; choices: readonly AddressChoice[] }`
-- `AddressChoice`: `{ path: AddressPath; shown: number; label?: string }`
+- `AddressChoices`: `{ heading?: string; headingIsText?: boolean; inRows?: boolean; choices: readonly AddressChoice[] }`
+- `AddressChoice`: `{ path: AddressPath; shown: number; label?: string; writesOn?: boolean }`
 - `AddressPath`: `readonly AddressPlace[]`

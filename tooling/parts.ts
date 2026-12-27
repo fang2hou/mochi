@@ -72,13 +72,12 @@ import { Icon } from "./icon";
     not: "fewer than about 10 options (`select`).",
   },
   "address-field": {
-    use: "A postal address in one field, entered by postal code, level-by-level selection, typing, or paste, backed by an app-provided `source` for `japan` or `china`.",
+    use: "A postal address as on an envelope: postal code, places and number on one line, and building, with data from `source` for `japan` or `china`.",
     not: "a single place name from a list (`combobox`), or a free-form address (`textarea`).",
-    sample: `const places: AddressSource = {
-  children: (path) => getJson("/places", { below: path.at(-1)?.id }),
-  lookUp: (code, signal) => getJson("/codes/" + code, { signal }),
-  search: (text, signal) => getJson("/places", { text, signal }),
-};
+    sample: `const places = addressFiles(japan, async (name) => {
+  const answer = await fetch("/addresses/" + name + ".json");
+  return answer.json();
+});
 
 <AddressField
   country={japan}
@@ -87,8 +86,17 @@ import { Icon } from "./icon";
   onValueChange={setAddress}
 />`,
   },
+  "postal-code-field": {
+    use: "Standalone postal code input with 〒, numeric keyboard, automatic hyphen, full-width digit normalization, and paste support, without looking anything up.",
+  },
+  "postal-code": {
+    use: "The digits, the hyphen, and the caret of `postal-code-field` after a keystroke.",
+  },
+  "postal-icon": {
+    use: "Renders the 〒 postal mark with a stroke matching the icon set, for use with `Icon`.",
+  },
   address: {
-    use: "Types for an address, `AddressSource`, and `AddressCountry`, plus `formatAddress` for writing an address on one line.",
+    use: "Types for an address, `AddressSource`, and `AddressCountry`, plus `addressLines` and `formatAddress` for writing an address as on an envelope or on one line.",
   },
   "address-japan": {
     use: "Country definition for Japan in `address-field`, supporting seven-digit postal codes and kana or romaji search without bundled place names.",
@@ -96,23 +104,44 @@ import { Icon } from "./icon";
   "address-china": {
     use: "Country definition for mainland China in `address-field`, supporting pinyin and pinyin-initial search without bundled place names.",
   },
+  "address-files": {
+    use: "Builds an address `source` for `country` from per-prefecture data files loaded on demand through `load`.",
+  },
   "address-list": {
     use: "Builds an `AddressSource` via `addressList(country, load)` from app-loaded places, providing search and postal code lookup.",
   },
+  "address-agreement": {
+    use: "Decides whether the postal code and the places of `address-field` belong together, and which one follows the other.",
+  },
   "use-address": {
-    use: "Manages `address-field` state across place levels, postal code lookup, search, and late or failed responses.",
+    use: "Manages address state across levels, postal lookup and place search, stale or failed requests, and mismatches between postal code and places.",
+  },
+  "address-texts": {
+    use: "The words the parts of `address-field` share, in every language.",
+  },
+  "address-root": {
+    use: "Provides the state and actions of `Address` to its compound parts.",
+  },
+  "address-postal-code": {
+    use: "Renders the postal code inside `Address`, with what is said about it and the choice between several codes.",
+  },
+  "address-places": {
+    use: "Renders the inline row of chosen places and street number inside `Address`, or places alone when `number={false}`.",
+  },
+  "address-building": {
+    use: "Renders the optional building and room field inside `Address`.",
+  },
+  "address-filled": {
+    use: "Captures browser autofill values for address levels that do not have a dedicated text input of their own.",
   },
   "address-path": {
-    use: "Renders the chosen place pieces inside `address-field` as pressable items in a row.",
+    use: "Renders the chosen place pieces inside `address-places` as pressable items in a row.",
   },
   "address-panel": {
-    use: "Renders the panel below `address-field` with the pressable place names of the active level.",
-  },
-  "address-lines": {
-    use: "Renders the street and building fields of `address-field` and handles browser autofill.",
+    use: "Renders the panel below `address-places` with the pressable place names of the active level.",
   },
   "address-movement": {
-    use: "Moves a chosen place name from the panel up into the path row of `address-field`.",
+    use: "Moves a chosen place name from the panel up into the path row of `address-places`.",
   },
   beside: {
     use: "Finds the next item for arrow-key navigation across items that wrap over multiple rows.",

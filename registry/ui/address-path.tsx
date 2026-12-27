@@ -8,13 +8,7 @@ import {
   useRef,
 } from "react";
 import type { AddressPath as Path } from "./address";
-import {
-  flyTo,
-  letGo,
-  makeRoom,
-  type PiecePlaces,
-  placesOf,
-} from "./address-movement";
+import { flyTo, letGo, type PiecePlaces, placesOf } from "./address-movement";
 import { type ByLanguage, textIn } from "./locale";
 import { classes } from "./part";
 import { pressClass } from "./press";
@@ -33,14 +27,14 @@ const changing: ByLanguage<(name: string) => string> = {
 
 export interface AddressPathProps {
   readonly path: Path;
-  readonly postalCode: string;
   readonly language: string;
   // The piece whose level is open; those after it would be given up.
   readonly current?: number;
   readonly arrival?: AddressArrival;
   readonly disabled?: boolean;
+  // The last piece can be reached with Tab, because nothing else of the names can.
+  readonly isStop?: boolean;
   readonly onPiece: (index: number) => void;
-  readonly onPostalCode: () => void;
   // The caret goes back into the field.
   readonly onLeave: () => void;
 }
@@ -53,7 +47,7 @@ const piecesIn = (row: HTMLElement) => [
 
 function usePieceMovements(
   row: RefObject<HTMLElement | null>,
-  { path, postalCode, arrival }: AddressPathProps,
+  { path, arrival }: AddressPathProps,
 ) {
   const seen = useRef<PiecePlaces>(new Map());
   const shown = useRef(arrival);
@@ -65,27 +59,25 @@ function usePieceMovements(
       row.current,
       new Map([...seen.current].filter(([piece]) => !piece.isConnected)),
     );
-    makeRoom(seen.current, places);
     seen.current = places;
     if (arrival === undefined || arrival === shown.current) return;
     shown.current = arrival;
     const last = pieces.at(-1);
     if (arrival.pressed !== undefined && last !== undefined)
       flyTo(last, arrival.pressed);
-  }, [row, path, postalCode, arrival]);
+  }, [row, path, arrival]);
 }
 
 // What is known of an address, as a row of names that go back to their level.
 export function AddressPath(props: AddressPathProps) {
   const {
     path,
-    postalCode,
     language,
     current = path.length,
     arrival,
     disabled = false,
+    isStop = false,
     onPiece,
-    onPostalCode,
     onLeave,
   } = props;
   const change = textIn(changing, useUiLocale());
@@ -104,22 +96,11 @@ export function AddressPath(props: AddressPathProps) {
   };
   const shared = {
     type: "button" as const,
-    tabIndex: -1,
     disabled,
     onKeyDown: move,
   };
   return (
     <span ref={row} className="ui-address-path">
-      {postalCode !== "" && (
-        <button
-          {...shared}
-          className={`ui-address-path__piece ui-address-path__piece--code ui-hover-fade ui-tabular ${pressClass}`}
-          aria-label={change(postalCode)}
-          onClick={onPostalCode}
-        >
-          {postalCode}
-        </button>
-      )}
       {path.map(({ name }, index) => {
         const turn = arrival === undefined ? -1 : index - arrival.from;
         const flies =
@@ -127,13 +108,12 @@ export function AddressPath(props: AddressPathProps) {
         return (
           <button
             {...shared}
+            tabIndex={isStop && index === path.length - 1 ? 0 : -1}
             key={`${index} ${name}`}
             lang={language}
             className={classes(
-              "ui-address-path__piece",
+              `ui-address-path__piece ui-hover-fade ${pressClass}`,
               turn >= 0 && !flies && "ui-address-path__piece--new",
-              "ui-hover-fade",
-              pressClass,
             )}
             style={{ "--turn": Math.max(turn, 0) } as CSSProperties}
             aria-label={change(name)}

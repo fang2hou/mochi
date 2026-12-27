@@ -3,23 +3,18 @@ import {
   type AddressPath,
   type AddressPlace,
   type AddressSource,
-  matchOf,
+  bestMatches,
+  codesOf,
   samePlace,
-  typedForm,
 } from "./address";
 
 export interface AddressEntry extends Omit<AddressPlace, "isLast"> {
   readonly children?: readonly AddressEntry[];
 }
 
-interface Leaf {
-  readonly path: AddressPath;
-  readonly place: AddressPlace;
-}
-
 interface Known {
   readonly entries: readonly AddressEntry[];
-  readonly all: readonly Leaf[];
+  readonly all: readonly AddressPath[];
   readonly codes: ReadonlyMap<string, readonly AddressPath[]>;
 }
 
@@ -29,16 +24,16 @@ const placeOf = ({ children, ...place }: AddressEntry): AddressPlace =>
     : place;
 
 function known(entries: readonly AddressEntry[]): Known {
-  const all: Leaf[] = [];
+  const all: AddressPath[] = [];
   const codes = new Map<string, AddressPath[]>();
   const walk = (level: readonly AddressEntry[], above: AddressPath) => {
     for (const entry of level) {
       const place = placeOf(entry);
       const path = [...above, place];
-      all.push({ path, place });
-      if (entry.postalCode !== undefined) {
-        const paths = codes.get(entry.postalCode);
-        if (paths === undefined) codes.set(entry.postalCode, [path]);
+      all.push(path);
+      for (const [code] of codesOf(entry)) {
+        const paths = codes.get(code);
+        if (paths === undefined) codes.set(code, [path]);
         else paths.push(path);
       }
       walk(entry.children ?? [], path);
@@ -47,8 +42,6 @@ function known(entries: readonly AddressEntry[]): Known {
   walk(entries, []);
   return { entries, all, codes };
 }
-
-const mostFound = 12;
 
 interface ListOptions {
   // Off for a list without postal codes: one that is typed is then kept as it is.
@@ -73,7 +66,8 @@ export function addressList(
   };
   return {
     ...(hasPostalCodes && {
-      lookUp: async (code: string) => (await list()).codes.get(code) ?? [],
+      lookUp: async (code: string) =>
+        ((await list()).codes.get(code) ?? []).map((path) => ({ path })),
     }),
     children: async (path) => {
       let level = (await list()).entries;
@@ -81,21 +75,6 @@ export function addressList(
         level = level.find((entry) => samePlace(entry, place))?.children ?? [];
       return level.map(placeOf);
     },
-    search: async (text) => {
-      const typed = typedForm(text);
-      const said = country.spell(text);
-      if (typed === "") return [];
-      return (await list()).all
-        .flatMap(({ path, place }) => {
-          const rank = matchOf(country, place, typed, said);
-          return rank === undefined ? [] : [{ path, rank }];
-        })
-        .toSorted(
-          (one, other) =>
-            one.rank - other.rank || one.path.length - other.path.length,
-        )
-        .slice(0, mostFound)
-        .map(({ path }) => path);
-    },
+    search: async (text) => bestMatches(country, (await list()).all, text),
   };
 }

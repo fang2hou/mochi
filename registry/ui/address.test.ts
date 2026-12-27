@@ -8,6 +8,8 @@ import {
   matching,
   postalCodeIn,
   readPath,
+  withNumber,
+  withoutPlaces,
 } from "./address";
 import { china } from "./address-china";
 import { japan } from "./address-japan";
@@ -137,16 +139,50 @@ test("the paths of one code part at the first piece they do not share", () => {
 test("a list answers by code, by level and at any depth", async () => {
   const { signal } = new AbortController();
   const [found] = (await inJapan.lookUp?.("1500001", signal)) ?? [];
-  expect(names(found ?? [])).toEqual(["東京都", "渋谷区", "神宮前"]);
-  expect(found?.at(-1)?.isLast).toBe(true);
-  const deep = (await inChina.search?.("hangzhou", signal)) ?? [];
+  expect(names(found?.path ?? [])).toEqual(["東京都", "渋谷区", "神宮前"]);
+  expect(found?.path.at(-1)?.isLast).toBe(true);
+  const deep = (await inChina.search?.("hangzhou", signal, [])) ?? [];
   expect(deep.map(names)).toEqual([["浙江省", "杭州市"]]);
   expect(
     formatAddress(japan, {
       postalCode: "150-0001",
-      path: found ?? [],
+      path: found?.path ?? [],
       street: "1-2-3",
       building: "青葉ビル4階",
     }),
   ).toBe("〒150-0001 東京都渋谷区神宮前1-2-3 青葉ビル4階");
+});
+
+test("one name is found in the ways it is written", async () => {
+  const level = [
+    { name: "霞が関" },
+    { name: "丸の内" },
+    { name: "北一条西" },
+    { name: "三田" },
+  ];
+  const found = (text: string) => names(matching(japan, level, text));
+  expect(found("霞ヶ関")).toEqual(["霞が関"]);
+  expect(found("丸ノ内")).toEqual(["丸の内"]);
+  expect(found("北１条")).toEqual(["北一条西"]);
+  expect(found("3")).toEqual([]);
+  const { path, rest } = await readPath(japan, "大字北1条西3丁目", (above) =>
+    Promise.resolve(above.length === 0 ? level : []),
+  );
+  expect(names(path)).toEqual(["北一条西"]);
+  expect(rest).toBe("3丁目");
+});
+
+test("a number goes behind the name it was typed with", () => {
+  const level = [{ name: "中央" }, { name: "1条通" }, { name: "塚越" }];
+  expect(withNumber(level, "3")).toEqual({ number: "3" });
+  expect(withNumber(level, "中央３")).toEqual({
+    place: { name: "中央" },
+    number: "3",
+  });
+  expect(withNumber(level, "1")).toBeUndefined();
+  expect(withNumber(level, "中")).toBeUndefined();
+  const path = [{ name: "埼玉県" }, { name: "蕨市" }, { name: "中央" }];
+  expect(withoutPlaces(path, "中央3-5-1")).toBe("3-5-1");
+  expect(withoutPlaces(path, "埼玉県蕨市中央3-5-1")).toBe("3-5-1");
+  expect(withoutPlaces(path, "中央通り3")).toBe("中央通り3");
 });

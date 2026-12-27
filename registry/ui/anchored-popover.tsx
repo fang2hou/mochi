@@ -35,6 +35,8 @@ export interface AnchoredPopoverProps {
   readonly returnFocus?: boolean;
   // For a panel whose height changes while it is open: it stays on the side it opened on.
   readonly lockSide?: boolean;
+  // Above or below, however little room there is, for a panel that is as wide as its field.
+  readonly staysOnAxis?: boolean;
   readonly container?: PortalContainer;
 }
 
@@ -80,6 +82,7 @@ export function AnchoredPopover({
   focusOnOpen = false,
   returnFocus = true,
   lockSide = false,
+  staysOnAxis = false,
   container,
 }: AnchoredPopoverProps) {
   const popup = useRef<HTMLDivElement>(null);
@@ -123,6 +126,9 @@ export function AnchoredPopover({
         align={align}
         sideOffset={gap}
         lockSide={lockSide}
+        collisionAvoidance={
+          staysOnAxis ? { fallbackAxisSide: "none" } : undefined
+        }
         initialFocus={focusOnOpen ? popup : false}
         finalFocus={() => {
           if (!returnFocus || pressedOutside.current) return false;

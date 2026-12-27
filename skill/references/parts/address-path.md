@@ -1,6 +1,6 @@
 # address-path
 
-Renders the chosen place pieces inside `address-field` as pressable items in a row.
+Renders the chosen place pieces inside `address-places` as pressable items in a row.
 
 ```sh
 bunx --bun shadcn@latest add fang2hou/mochi/address-path
@@ -10,8 +10,9 @@ Files: `address-path.tsx`, `address-path.css`. Comes with: `address`, `address-m
 
 ## Components
 
-- `AddressPath`: `path: Path`, `postalCode: string`, `language: string`, `current?: number`, `arrival?: AddressArrival`, `disabled?: boolean`, `onPiece: (index: number) => void`, `onPostalCode: () => void`, `onLeave: () => void`
+- `AddressPath`: `path: Path`, `language: string`, `current?: number`, `arrival?: AddressArrival`, `disabled?: boolean`, `isStop?: boolean`, `onPiece: (index: number) => void`, `onLeave: () => void`
   - `current`: The piece whose level is open; those after it would be given up.
+  - `isStop`: The last piece can be reached with Tab, because nothing else of the names can.
   - `onLeave`: The caret goes back into the field.
 
 ## Types
