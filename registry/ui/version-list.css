@@ -1,0 +1,95 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-version-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--menu-gap);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    list-style: none;
+  }
+
+  .ui-version-list__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 52px;
+    padding-inline-end: var(--space-6);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    transition: background-color var(--fade-out);
+  }
+
+  .ui-version-list__item[data-shown] {
+    background: var(--color-fill-quiet);
+  }
+
+  .ui-version-list__item > :is(.ui-badge, .ui-button) {
+    flex: none;
+  }
+
+  .ui-version-list__row {
+    --touch-block: 0px;
+    --touch-inline: 0px;
+
+    display: flex;
+    flex: 1;
+    align-items: center;
+    align-self: stretch;
+    min-width: 0;
+    padding: var(--space-3) var(--space-6);
+    border: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ui-version-list__item:not([data-shown]) > .ui-version-list__row:hover {
+      background: var(--color-row-hover);
+    }
+  }
+
+  .ui-version-list__row:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .ui-version-list__lines {
+    min-width: 0;
+  }
+
+  .ui-version-list__name {
+    overflow: hidden;
+    font-size: var(--text-md);
+    line-height: 22px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-version-list__item[data-shown] .ui-version-list__name {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-version-list__facts {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-3);
+    font-size: var(--text-xs);
+  }
+
+  .ui-version-list__facts > .ui-icon {
+    color: var(--color-ai);
+  }
+}

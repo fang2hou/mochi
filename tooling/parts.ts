@@ -655,6 +655,30 @@ const id = toast.add({
     use: "A booked ticket or room with its way, number, and price; also held or cancelled.",
     not: "asking for permission to book (`approval`), or a preview on hover (`preview-card`).",
   },
+  recording: {
+    use: "A recording with its wave, its words, and marks for the moments that count; also while it is still being turned into text, and with parts nobody could understand.",
+    not: "the voice of somebody speaking now (`audio-visualizer`), or reading an answer aloud (`read-aloud`).",
+  },
+  "finding-list": {
+    use: "What an agent took from a document or a recording, a fact per line, each leading to its place in a `document-view` or `recording`.",
+    not: "the numbered sources of an answer (`citation`), or values to be checked (`agent-field`).",
+  },
+  "source-conflict": {
+    use: "Two sources that contradict each other, side by side in their own words, for the user to decide.",
+    not: "choosing between ways to do something (`alternatives`), or questions before the work (`questionnaire`).",
+  },
+  "traced-text": {
+    use: "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The same thread shows every place a change touches.",
+    not: "small source numbers in an answer (`citation`), or single values (`agent-field`).",
+  },
+  "proposed-change": {
+    use: "A change an agent proposes in running text, to accept or keep as is in its place, and a bar for several that belong together.",
+    not: "changed files (`file-changes`), or permission for an action (`approval`).",
+  },
+  "version-list": {
+    use: "The versions of a text, to look at and restore.",
+    not: "points of a conversation (`checkpoint`), or versions of a sent message (`message-editor`).",
+  },
   availability: {
     use: "Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone.",
     not: "a single date (`calendar`), or a start and end time for one person (`time-range-picker`).",
