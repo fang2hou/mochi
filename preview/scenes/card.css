@@ -1,7 +1,7 @@
 .pv-trip.ui-card {
   width: 240px;
   height: 144px;
-  padding: 18px 22px;
+  padding: 18px 14px 18px 18px;
   overflow: clip;
   box-shadow: var(--shadow-raised);
   transition:
@@ -50,14 +50,14 @@
 
 @container pv-scene (width < 220px) {
   .pv-trip.ui-card {
-    width: 132px;
-    height: 100px;
+    width: 184px;
+    height: 108px;
     min-height: 0;
     padding: 12px 14px;
   }
 
   .pv-trip .ui-card__title {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 24px;
   }
 

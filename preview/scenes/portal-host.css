@@ -175,7 +175,7 @@
   font-size: 13px;
 }
 
-@container pv-scene (height < 160px) {
+@container pv-scene (height < 170px) {
   .pv-scene--portal-host > * {
     --small-width: 196px;
     --small-height: 88px;
@@ -213,7 +213,7 @@
   }
 }
 
-@container pv-scene (width < 330px) and (height < 160px) {
+@container pv-scene (width < 330px) and (height < 170px) {
   .pv-scene--portal-host > * {
     --place-start: calc(50cqi - 127px);
     --way: 60px;
@@ -226,12 +226,25 @@
 
 /* The time alone, with what is open in it. */
 @container pv-scene (width < 220px) {
+  .pv-small-window__bar {
+    gap: 4px;
+    padding-inline: 10px 6px;
+  }
+
+  .pv-small-window__bar > span {
+    font-size: 11px;
+  }
+
+  .pv-small-window__bar > .ui-icon:first-of-type {
+    display: none;
+  }
+
   .pv-scene--portal-host > * {
-    --small-width: 112px;
+    --small-width: 150px;
     --small-height: 88px;
     --bar-height: 22px;
     --place-top: 32px;
-    --place-start: calc(50cqi - 70px);
+    --place-start: calc(50cqi - 92px);
     --way: 34px;
     --way-down: 6px;
   }

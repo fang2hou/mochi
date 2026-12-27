@@ -19,7 +19,7 @@ export default function SelectScene() {
   const chosen = beat === 2 ? 1 : 0;
   return (
     <Scene name="select" beat={beat} ground="desk">
-      <div className="pv-rooms">
+      <div className="pv-room-choice">
         <div className={fieldTriggerClass("large")} data-popup-open>
           <TextMorph
             className="ui-field-trigger__value"

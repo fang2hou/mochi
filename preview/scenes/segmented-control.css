@@ -3,6 +3,11 @@
   zoom: 1.6;
 }
 
+.pv-scene--segmented-control .ui-segmented:lang(fr) {
+  width: 224px;
+  zoom: 1.25;
+}
+
 @container pv-scene (width < 220px) {
   .pv-scene--segmented-control .ui-segmented {
     width: 144px;
@@ -10,8 +15,9 @@
     zoom: 1;
   }
 
-  .pv-scene--segmented-control .ui-segmented:lang(en) {
-    width: 148px;
+  .pv-scene--segmented-control .ui-segmented:is(:lang(en), :lang(fr)) {
+    width: 176px;
+    zoom: 1;
     font-size: 12px;
   }
 }

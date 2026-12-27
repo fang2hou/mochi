@@ -1,16 +1,16 @@
-.pv-rooms {
+.pv-room-choice {
   position: absolute;
   inset-block-start: 16px;
   inset-inline: 22px;
   zoom: 1.25;
 }
 
-.pv-rooms > .ui-field-trigger {
+.pv-room-choice > .ui-field-trigger {
   color: var(--color-text-strong);
   font-weight: 700;
 }
 
-.pv-rooms > .ui-option-popup {
+.pv-room-choice > .ui-option-popup {
   width: auto;
   min-width: 0;
   max-width: none;
@@ -19,7 +19,7 @@
 }
 
 @container pv-scene (width < 220px) {
-  .pv-rooms {
+  .pv-room-choice {
     inset-block-start: 12px;
     inset-inline: 12px;
     zoom: 1;

@@ -13,6 +13,10 @@
   --press-shade: var(--button-pressed);
 }
 
+.pv-buttons:lang(fr) {
+  zoom: 1.35;
+}
+
 @container pv-scene (width < 220px) {
   .pv-buttons > .ui-button--quiet {
     display: none;

@@ -44,7 +44,7 @@ export default function TableScene() {
   const marked = beat === 1 ? 2 : 1;
   return (
     <Scene name="table" beat={beat}>
-      <Table className="pv-orders" fixed>
+      <Table className="pv-months" fixed>
         <TableHeader>
           <TableRow>
             <TableHead>{t.month}</TableHead>

@@ -12,7 +12,8 @@
 }
 
 .pv-destination__code {
-  width: 124px;
+  width: max-content;
+  white-space: nowrap;
 }
 
 .pv-destination__line {
@@ -20,6 +21,10 @@
   gap: 8px;
   font-weight: 500;
   white-space: nowrap;
+}
+
+.pv-destination__line:is(:lang(en), :lang(fr), :lang(ko)) {
+  font-size: 14px;
 }
 
 .pv-destination__line > span {

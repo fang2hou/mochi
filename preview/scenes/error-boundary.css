@@ -1,7 +1,7 @@
 /* One pane has failed and says so in its own frame; the one beside it does not notice. */
 .pv-panes {
   display: grid;
-  grid-template-columns: 1.9fr 1fr;
+  grid-template-columns: 1.4fr 1fr;
   gap: 10px;
   width: calc(100% - 36px);
   max-width: 340px;
@@ -85,7 +85,7 @@
   }
 }
 
-@container pv-scene (height < 160px) {
+@container pv-scene (height < 170px) {
   .pv-panes {
     height: 104px;
   }
@@ -96,5 +96,48 @@
 
   .pv-panes .ui-error-banner {
     gap: 8px;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-panes {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 8px;
+    width: calc(100% - 20px);
+  }
+
+  .pv-panes > .ui-card {
+    padding-inline: 10px;
+  }
+
+  .pv-panes strong {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .pv-panes > :first-child {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .pv-panes .ui-error-banner {
+    position: static;
+    height: 100%;
+    padding: 0;
+  }
+
+  .pv-panes__chart {
+    position: absolute;
+    inset: 12px;
+    height: auto;
+  }
+
+  .pv-panes > :last-child {
+    padding-inline: 8px;
+  }
+
+  .pv-panes .ui-button {
+    padding-inline: 8px;
+    font-size: 12px;
   }
 }
