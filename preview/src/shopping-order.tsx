@@ -236,7 +236,7 @@ export function ShoppingOrder({
   const sum = money.write(paid);
   const address = writtenPlace(place);
   const day = formatDate(arrivesOn[goods], locale, { weekday: true });
-  const points = (offers[shop].points ?? 0) * quantity;
+  const points = offers[shop].points * quantity;
   const locked = delivered || asking;
 
   const press = () =>

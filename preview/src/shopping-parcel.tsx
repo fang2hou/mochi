@@ -170,7 +170,7 @@ export function ShoppingParcel({ work, kept, onKeep, isLast }: WorkProps) {
         tone="danger"
         title={t.cancelTitle}
         body={t.cancelBody(name, bought.sum)}
-        confirmLabel={t.cancel}
+        confirmLabel={t.cancelYes}
         cancelLabel={t.keep}
         onCancel={() => setAsked(false)}
         onConfirm={() => {

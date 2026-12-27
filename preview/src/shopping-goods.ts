@@ -56,15 +56,16 @@ export const criteriaFor = (
   }));
 };
 
+// All of them in every language, as 0 where a country does not know them: what is left out would be taken from English.
 export interface ShopPrice {
   readonly price: number;
   readonly shipping: number;
   // Added at the till, where prices are written without it.
-  readonly tax?: number;
-  // A coupon that comes off when one pays.
-  readonly coupon?: number;
-  // Points that come back later: they count in the comparison, and not in what is paid.
-  readonly points?: number;
+  readonly tax: number;
+  // It comes off when one pays.
+  readonly coupon: number;
+  // They come back later: they count in the comparison, and not in what is paid.
+  readonly points: number;
 }
 
 export type PriceParts = Readonly<
@@ -76,8 +77,8 @@ const paidParts = (
   names: PriceParts,
 ): readonly OfferPart[] => [
   { label: names.shipping, amount: shipping },
-  ...(tax === undefined ? [] : [{ label: names.tax, amount: tax }]),
-  ...(coupon === undefined ? [] : [{ label: names.coupon, amount: -coupon }]),
+  ...(tax === 0 ? [] : [{ label: names.tax, amount: tax }]),
+  ...(coupon === 0 ? [] : [{ label: names.coupon, amount: -coupon }]),
 ];
 
 export const partsOf = (
@@ -85,7 +86,7 @@ export const partsOf = (
   names: PriceParts,
 ): readonly OfferPart[] => [
   ...paidParts(offer, names),
-  ...(offer.points === undefined
+  ...(offer.points === 0
     ? []
     : [{ label: names.points, amount: -offer.points }]),
 ];

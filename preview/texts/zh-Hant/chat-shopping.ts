@@ -71,19 +71,19 @@ export default {
     shops: { s1: "青焙選物", s2: "開木市集", s3: "禾屋生活" },
     offers: {
       compact: {
-        s1: { price: 3280, shipping: 0, points: 150 },
-        s2: { price: 3190, shipping: 120, points: 60 },
-        s3: { price: 3350, shipping: 0, points: 160 },
+        s1: { price: 3280, shipping: 0, tax: 0, coupon: 0, points: 150 },
+        s2: { price: 3190, shipping: 120, tax: 0, coupon: 0, points: 60 },
+        s3: { price: 3350, shipping: 0, tax: 0, coupon: 0, points: 160 },
       },
       hand: {
-        s1: { price: 2480, shipping: 0, points: 100 },
-        s2: { price: 2390, shipping: 100, points: 50 },
-        s3: { price: 2520, shipping: 0, points: 110 },
+        s1: { price: 2480, shipping: 0, tax: 0, coupon: 0, points: 100 },
+        s2: { price: 2390, shipping: 100, tax: 0, coupon: 0, points: 50 },
+        s3: { price: 2520, shipping: 0, tax: 0, coupon: 0, points: 110 },
       },
       basic: {
-        s1: { price: 1680, shipping: 100, points: 50 },
-        s2: { price: 1750, shipping: 0, points: 80 },
-        s3: { price: 1790, shipping: 0, points: 90 },
+        s1: { price: 1680, shipping: 100, tax: 0, coupon: 0, points: 50 },
+        s2: { price: 1750, shipping: 0, tax: 0, coupon: 0, points: 80 },
+        s3: { price: 1790, shipping: 0, tax: 0, coupon: 0, points: 90 },
       },
     },
     parts: {
@@ -143,6 +143,7 @@ export default {
     changeColour: "更改顏色",
     changeTo: (colour) => `改為${colour}`,
     cancel: "取消訂單",
+    cancelYes: "取消訂單",
     cancelTitle: "確定要取消這筆訂單嗎？",
     cancelBody: (name, sum) => `${name}將不會出貨，${sum} 會退回原付款方式。`,
     cancelled: (sum) => `已取消訂單，${sum} 會在5天內退回原付款方式。`,

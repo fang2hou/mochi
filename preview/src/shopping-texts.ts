@@ -112,6 +112,8 @@ export interface ShoppingTexts {
   readonly cancel: string;
   readonly cancelTitle: string;
   readonly cancelBody: (name: string, sum: string) => string;
+  // Beside `keep` in a dialog, with little room on a phone.
+  readonly cancelYes: string;
   readonly cancelled: (sum: string) => string;
   readonly keep: string;
   readonly newPlace: string;
@@ -193,19 +195,19 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     shops: { s1: "豆屋コバコ", s2: "暮らしマート", s3: "ホーム日和" },
     offers: {
       compact: {
-        s1: { price: 13800, shipping: 0, points: 700 },
-        s2: { price: 13400, shipping: 600, points: 400 },
-        s3: { price: 14200, shipping: 0, points: 850 },
+        s1: { price: 13800, shipping: 0, tax: 0, coupon: 0, points: 700 },
+        s2: { price: 13400, shipping: 600, tax: 0, coupon: 0, points: 400 },
+        s3: { price: 14200, shipping: 0, tax: 0, coupon: 0, points: 850 },
       },
       hand: {
-        s1: { price: 10800, shipping: 0, points: 500 },
-        s2: { price: 10400, shipping: 600, points: 300 },
-        s3: { price: 11200, shipping: 0, points: 700 },
+        s1: { price: 10800, shipping: 0, tax: 0, coupon: 0, points: 500 },
+        s2: { price: 10400, shipping: 600, tax: 0, coupon: 0, points: 300 },
+        s3: { price: 11200, shipping: 0, tax: 0, coupon: 0, points: 700 },
       },
       basic: {
-        s1: { price: 7800, shipping: 600, points: 400 },
-        s2: { price: 8200, shipping: 0, points: 500 },
-        s3: { price: 8500, shipping: 0, points: 600 },
+        s1: { price: 7800, shipping: 600, tax: 0, coupon: 0, points: 400 },
+        s2: { price: 8200, shipping: 0, tax: 0, coupon: 0, points: 500 },
+        s3: { price: 8500, shipping: 0, tax: 0, coupon: 0, points: 600 },
       },
     },
     parts: {
@@ -271,6 +273,7 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     changeColour: "色を変える",
     changeTo: (colour) => `${colour}に変更する`,
     cancel: "注文をキャンセル",
+    cancelYes: "注文をキャンセル",
     cancelTitle: "この注文をキャンセルしますか？",
     cancelBody: (name, sum) =>
       `${name}の発送を止め、お支払い方法へ${sum}を返金します。`,
@@ -466,19 +469,19 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     shops: { s1: "街角豆仓", s2: "集物市集", s3: "栖居生活" },
     offers: {
       compact: {
-        s1: { price: 729, shipping: 0, coupon: 50 },
-        s2: { price: 689, shipping: 15 },
-        s3: { price: 719, shipping: 0, coupon: 20 },
+        s1: { price: 729, shipping: 0, tax: 0, coupon: 50, points: 0 },
+        s2: { price: 689, shipping: 15, tax: 0, coupon: 0, points: 0 },
+        s3: { price: 719, shipping: 0, tax: 0, coupon: 20, points: 0 },
       },
       hand: {
-        s1: { price: 549, shipping: 0, coupon: 30 },
-        s2: { price: 519, shipping: 12 },
-        s3: { price: 539, shipping: 0 },
+        s1: { price: 549, shipping: 0, tax: 0, coupon: 30, points: 0 },
+        s2: { price: 519, shipping: 12, tax: 0, coupon: 0, points: 0 },
+        s3: { price: 539, shipping: 0, tax: 0, coupon: 0, points: 0 },
       },
       basic: {
-        s1: { price: 359, shipping: 12 },
-        s2: { price: 389, shipping: 0, coupon: 30 },
-        s3: { price: 379, shipping: 0 },
+        s1: { price: 359, shipping: 12, tax: 0, coupon: 0, points: 0 },
+        s2: { price: 389, shipping: 0, tax: 0, coupon: 30, points: 0 },
+        s3: { price: 379, shipping: 0, tax: 0, coupon: 0, points: 0 },
       },
     },
     parts: {
@@ -538,6 +541,7 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     changeColour: "修改颜色",
     changeTo: (colour) => `改为${colour}`,
     cancel: "取消订单",
+    cancelYes: "取消订单",
     cancelTitle: "确认取消这笔订单？",
     cancelBody: (name, sum) => `${name}将停止发货，实付的 ${sum} 会原路退回。`,
     cancelled: (sum) => `订单已取消，${sum} 将在5个工作日内原路退回。`,
@@ -727,19 +731,19 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     shops: { s1: "Corner & Bean", s2: "Kettle Market", s3: "Homewell" },
     offers: {
       compact: {
-        s1: { price: 99, shipping: 0, tax: 9 },
-        s2: { price: 94, shipping: 8, tax: 9 },
-        s3: { price: 104, shipping: 0, tax: 9 },
+        s1: { price: 99, shipping: 0, tax: 9, coupon: 0, points: 0 },
+        s2: { price: 94, shipping: 8, tax: 9, coupon: 0, points: 0 },
+        s3: { price: 104, shipping: 0, tax: 9, coupon: 0, points: 0 },
       },
       hand: {
-        s1: { price: 79, shipping: 0, tax: 7 },
-        s2: { price: 74, shipping: 8, tax: 7 },
-        s3: { price: 84, shipping: 0, tax: 7 },
+        s1: { price: 79, shipping: 0, tax: 7, coupon: 0, points: 0 },
+        s2: { price: 74, shipping: 8, tax: 7, coupon: 0, points: 0 },
+        s3: { price: 84, shipping: 0, tax: 7, coupon: 0, points: 0 },
       },
       basic: {
-        s1: { price: 59, shipping: 8, tax: 6 },
-        s2: { price: 64, shipping: 0, tax: 6 },
-        s3: { price: 68, shipping: 0, tax: 6 },
+        s1: { price: 59, shipping: 8, tax: 6, coupon: 0, points: 0 },
+        s2: { price: 64, shipping: 0, tax: 6, coupon: 0, points: 0 },
+        s3: { price: 68, shipping: 0, tax: 6, coupon: 0, points: 0 },
       },
     },
     parts: {
@@ -802,6 +806,7 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     changeColour: "Change color",
     changeTo: (colour) => `Switch to ${colour}`,
     cancel: "Cancel order",
+    cancelYes: "Cancel order",
     cancelTitle: "Cancel this order?",
     cancelBody: (name, sum) =>
       `${name} won’t ship, and ${sum} will be refunded to the original payment method.`,

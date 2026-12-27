@@ -75,19 +75,19 @@ export default {
     shops: { s1: "Grain & Filtre", s2: "Halle Centrale", s3: "Maison Sereine" },
     offers: {
       compact: {
-        s1: { price: 109, shipping: 0, coupon: 5 },
-        s2: { price: 99, shipping: 8 },
-        s3: { price: 112, shipping: 0 },
+        s1: { price: 109, shipping: 0, tax: 0, coupon: 5, points: 0 },
+        s2: { price: 99, shipping: 8, tax: 0, coupon: 0, points: 0 },
+        s3: { price: 112, shipping: 0, tax: 0, coupon: 0, points: 0 },
       },
       hand: {
-        s1: { price: 79, shipping: 0 },
-        s2: { price: 76, shipping: 6 },
-        s3: { price: 85, shipping: 0, coupon: 2 },
+        s1: { price: 79, shipping: 0, tax: 0, coupon: 0, points: 0 },
+        s2: { price: 76, shipping: 6, tax: 0, coupon: 0, points: 0 },
+        s3: { price: 85, shipping: 0, tax: 0, coupon: 2, points: 0 },
       },
       basic: {
-        s1: { price: 54, shipping: 6 },
-        s2: { price: 58, shipping: 0 },
-        s3: { price: 65, shipping: 0, coupon: 3 },
+        s1: { price: 54, shipping: 6, tax: 0, coupon: 0, points: 0 },
+        s2: { price: 58, shipping: 0, tax: 0, coupon: 0, points: 0 },
+        s3: { price: 65, shipping: 0, tax: 0, coupon: 3, points: 0 },
       },
     },
     parts: {
@@ -153,6 +153,7 @@ export default {
     changeColour: "Changer de couleur",
     changeTo: (colour) => `Passer en ${colour}`,
     cancel: "Annuler la commande",
+    cancelYes: "Annuler la commande",
     cancelTitle: "Annuler cette commande ?",
     cancelBody: (name, sum) =>
       `${name} ne sera pas expédié et ${sum} seront remboursés sur votre moyen de paiement.`,

@@ -14,7 +14,10 @@
 }
 
 .pv-grinder[data-colour="black"] {
-  --body: color-mix(in oklab, var(--color-ink) 94%, var(--color-knob));
+  --body: light-dark(
+    color-mix(in oklab, var(--color-ink) 94%, var(--color-knob)),
+    color-mix(in oklab, var(--color-ink) 62%, var(--color-knob))
+  );
   --body-deep: color-mix(in oklab, var(--body) 72%, var(--color-ink));
 }
 

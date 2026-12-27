@@ -76,19 +76,19 @@ export default {
     shops: { s1: "원두상회", s2: "한결마켓", s3: "리빙숲" },
     offers: {
       compact: {
-        s1: { price: 138000, shipping: 0, points: 5500 },
-        s2: { price: 135000, shipping: 3500, points: 2000 },
-        s3: { price: 142000, shipping: 0, points: 3000 },
+        s1: { price: 138000, shipping: 0, tax: 0, coupon: 0, points: 5500 },
+        s2: { price: 135000, shipping: 3500, tax: 0, coupon: 0, points: 2000 },
+        s3: { price: 142000, shipping: 0, tax: 0, coupon: 0, points: 3000 },
       },
       hand: {
-        s1: { price: 98000, shipping: 0, points: 3900 },
-        s2: { price: 95000, shipping: 3000, points: 1500 },
-        s3: { price: 102000, shipping: 0, points: 3000 },
+        s1: { price: 98000, shipping: 0, tax: 0, coupon: 0, points: 3900 },
+        s2: { price: 95000, shipping: 3000, tax: 0, coupon: 0, points: 1500 },
+        s3: { price: 102000, shipping: 0, tax: 0, coupon: 0, points: 3000 },
       },
       basic: {
-        s1: { price: 69000, shipping: 3000, points: 1400 },
-        s2: { price: 72000, shipping: 0, points: 2800 },
-        s3: { price: 75000, shipping: 0, points: 2500 },
+        s1: { price: 69000, shipping: 3000, tax: 0, coupon: 0, points: 1400 },
+        s2: { price: 72000, shipping: 0, tax: 0, coupon: 0, points: 2800 },
+        s3: { price: 75000, shipping: 0, tax: 0, coupon: 0, points: 2500 },
       },
     },
     parts: {
@@ -152,6 +152,7 @@ export default {
     changeColour: "색상 변경",
     changeTo: (colour) => `${colour} 색상으로 변경`,
     cancel: "주문 취소",
+    cancelYes: "주문 취소",
     cancelTitle: "이 주문을 취소할까요?",
     cancelBody: (name, sum) =>
       `${name} 발송이 취소되며 결제하신 수단으로 ${sum}이 환불됩니다.`,
