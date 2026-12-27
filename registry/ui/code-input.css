@@ -5,7 +5,7 @@
     --code-radius: var(--radius-button-group);
     --glow-color: var(--color-success);
     --code-flip: 400ms;
-    --code-lies: calc((var(--code-count) - 1) * var(--code-step) + 280ms);
+    --code-lies: calc((var(--code-count) - 1) * var(--code-step) + 330ms);
 
     position: relative;
     width: fit-content;
@@ -22,6 +22,10 @@
   }
 
   .ui-code-input__place {
+    --code-before: 0px;
+    --code-after: 0px;
+    --code-start: var(--code-radius);
+    --code-end: var(--code-radius);
     --code-over: calc(var(--code-nth) * var(--code-step));
     --code-back: calc(60ms + var(--code-nth) * 25ms);
     --code-ease: cubic-bezier(0.4, 0, 0.15, 1);
@@ -33,12 +37,53 @@
     --code-turn-back:
       transform 280ms var(--code-ease) var(--code-back),
       visibility 0s calc(var(--code-back) + 280ms * var(--code-edge));
+    /* Corners that face each other are straight before two backs touch, and turn round only after they have parted. */
+    --code-touch: calc(var(--code-over) + 270ms);
+    --code-touch-next: calc(var(--code-touch) + var(--code-step));
+    --code-join:
+      inset-inline-start 110ms var(--ease-in-out) var(--code-touch),
+      border-start-start-radius 85ms var(--ease-in-out) var(--code-touch),
+      border-end-start-radius 85ms var(--ease-in-out) var(--code-touch),
+      inset-inline-end 110ms var(--ease-in-out) var(--code-touch-next),
+      border-start-end-radius 85ms var(--ease-in-out) var(--code-touch-next),
+      border-end-end-radius 85ms var(--ease-in-out) var(--code-touch-next);
+    --code-leave: calc(var(--code-nth) * 25ms);
+    --code-leave-next: calc(var(--code-leave) + 25ms);
+    --code-part:
+      inset-inline-start 90ms var(--ease-out) var(--code-leave),
+      border-start-start-radius 90ms var(--ease) calc(var(--code-leave) + 20ms),
+      border-end-start-radius 90ms var(--ease) calc(var(--code-leave) + 20ms),
+      inset-inline-end 90ms var(--ease-out) var(--code-leave-next),
+      border-start-end-radius 90ms var(--ease)
+        calc(var(--code-leave-next) + 20ms),
+      border-end-end-radius 90ms var(--ease) calc(var(--code-leave-next) + 20ms);
 
     position: relative;
     flex: 0 1 auto;
     width: 40px;
     min-width: 0;
     height: 48px;
+  }
+
+  /* Half of the gap to the next box and a little more, so no line stays between two backs. */
+  .ui-code-input__place + .ui-code-input__place {
+    --code-before: calc(var(--space-3) / 2 + 1px);
+    --code-start: 0px;
+  }
+
+  .ui-code-input__place:has(+ .ui-code-input__place) {
+    --code-after: calc(var(--space-3) / 2 + 1px);
+    --code-end: 0px;
+  }
+
+  .ui-code-input__sign[data-split] + .ui-code-input__place {
+    --code-before: calc(var(--space-3) + 11px);
+    --code-start: 0px;
+  }
+
+  .ui-code-input__place:has(+ .ui-code-input__sign[data-split]) {
+    --code-after: calc(var(--space-3) + 11px);
+    --code-end: 0px;
   }
 
   .ui-code-input__cell {
@@ -67,7 +112,75 @@
     corner-shape: squircle;
     background: var(--color-success);
     visibility: hidden;
-    transition: var(--code-turn-back);
+    transition: var(--code-turn-back), var(--code-part);
+  }
+
+  /* The check and its word lie over all of them. */
+  .ui-code-input__seal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    border-radius: var(--code-radius);
+    corner-shape: squircle;
+    background: var(--color-success);
+    color: var(--color-on-solid);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--fade-out),
+      visibility 0s var(--duration-fade-out);
+  }
+
+  .ui-code-input__seal[data-beside] {
+    inset-inline-end: calc(20px + var(--space-3));
+  }
+
+  .ui-code-input[data-sealed] .ui-code-input__seal {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  .ui-code-input__seal > .ui-drawn-check {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    /* The room beside the drawn line, or the line and the word would not stand in the middle. */
+    margin-inline-start: -3.5px;
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-code-input[data-sealed] .ui-code-input__seal > .ui-drawn-check {
+    opacity: 1;
+    transition: opacity 0s var(--code-lies);
+  }
+
+  .ui-code-input__seal > .ui-drawn-check path {
+    animation: none;
+    transition: stroke-dashoffset 0s var(--duration-fade-out);
+  }
+
+  .ui-code-input__word {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 24px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-code-input[data-sealed] .ui-drawn-check path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 260ms var(--ease-out) var(--code-lies);
+  }
+
+  .ui-code-input[data-sealed] .ui-code-input__word {
+    opacity: 1;
+    transition: opacity 260ms var(--ease) var(--code-lies);
   }
 
   /* Each face turns by itself and with a depth of its own, so nothing around them has to keep a space in three
@@ -86,79 +199,25 @@
     }
 
     .ui-code-input[data-sealed] .ui-code-input__back {
+      inset-inline: calc(-1 * var(--code-before)) calc(-1 * var(--code-after));
+      border-start-start-radius: var(--code-start);
+      border-end-start-radius: var(--code-start);
+      border-start-end-radius: var(--code-end);
+      border-end-end-radius: var(--code-end);
       transform: perspective(260px) rotateY(0deg);
       visibility: visible;
-      transition: var(--code-turn-over);
+      transition: var(--code-turn-over), var(--code-join);
     }
-  }
 
-  /* One surface over all of them. Its edge follows the boxes that lie already, so the gaps close behind it. */
-  .ui-code-input__seal {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-4);
-    border-radius: var(--code-radius);
-    corner-shape: squircle;
-    background: var(--color-success);
-    color: var(--color-on-solid);
-    clip-path: inset(0 100% 0 0 round 8px);
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity var(--fade-out),
-      visibility 0s var(--duration-fade-out),
-      clip-path 0s var(--duration-fade-out);
-  }
+    /* Under the check there is no ground until all backs are one. */
+    .ui-code-input__seal {
+      background: transparent;
+    }
 
-  .ui-code-input__seal[data-beside] {
-    inset-inline-end: calc(20px + var(--space-3));
-  }
-
-  .ui-code-input[data-sealed] .ui-code-input__seal {
-    clip-path: inset(0 round 8px);
-    opacity: 1;
-    visibility: visible;
-    transition: clip-path calc(var(--code-count) * var(--code-step)) linear
-      calc(var(--code-flip) * 0.8);
-  }
-
-  .ui-code-input__seal > .ui-drawn-check {
-    flex: none;
-    width: 30px;
-    height: 30px;
-    /* The room beside the drawn line, or the line and the word would not stand in the middle. */
-    margin-inline-start: -3.5px;
-    opacity: 0;
-  }
-
-  .ui-code-input[data-sealed] .ui-code-input__seal > .ui-drawn-check {
-    opacity: 1;
-    transition: opacity 0s var(--code-lies);
-  }
-
-  .ui-code-input__seal > .ui-drawn-check path {
-    animation: none;
-  }
-
-  .ui-code-input__word {
-    font-size: var(--text-lg);
-    font-weight: 700;
-    line-height: 24px;
-    white-space: nowrap;
-    opacity: 0;
-  }
-
-  .ui-code-input[data-sealed] .ui-drawn-check path {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 260ms var(--ease-out) var(--code-lies);
-  }
-
-  .ui-code-input[data-sealed] .ui-code-input__word {
-    opacity: 1;
-    transition: opacity 260ms var(--ease) var(--code-lies);
+    .ui-code-input[data-sealed] .ui-code-input__seal {
+      background: var(--color-success);
+      transition: background-color 0s calc(var(--code-lies) + 100ms);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

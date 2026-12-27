@@ -82,7 +82,7 @@ interface Marked {
 
 // One box after the other turns over, and before the last one lies the check is drawn. `code-input.css` has the lengths.
 const stepMs = (length: number) => (length > 6 ? 40 : 45);
-const sealedMs = (length: number) => (length - 1) * stepMs(length) + 540;
+const sealedMs = (length: number) => (length - 1) * stepMs(length) + 590;
 const crossFadeMs = 200;
 
 const check = <DrawnCheck />;
@@ -188,7 +188,6 @@ export function CodeInput({
         {
           opacity: isSealed ? [0, 1] : [1, 0],
           visibility: ["visible", "visible"],
-          clipPath: ["none", "none"],
         },
         crossFadeMs,
       );
