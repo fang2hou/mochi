@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .ui-round-selection__line {
+  .ui-selection-drawing__line {
     position: absolute;
     background: var(--color-selection);
   }
