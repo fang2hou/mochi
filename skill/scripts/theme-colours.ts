@@ -251,6 +251,8 @@ export const letters: readonly Pair[] = [
   ),
 ];
 
+const seriesGrounds = ["surface", "subtle", "popover"] as const;
+
 // The edge of a control, a thumb and the ring of the focus.
 export const edges: readonly Pair[] = [
   ...across(["accent", "check-border", "danger"], [...grounds, "field"]),
@@ -263,6 +265,10 @@ export const edges: readonly Pair[] = [
   ),
   ["knob", "switch"],
   ["accent", "accent-tint"],
+  ...across(
+    ["series-1", "series-2", "series-3", "series-4", "series-5"],
+    seriesGrounds,
+  ),
 ];
 
 export const goldLetters: readonly Pair[] = [
@@ -664,6 +670,106 @@ function quietBesideRed(
   set("info-line", "var(--color-border-strong)", "var(--color-border-strong)");
 }
 
+const seriesCount = 5;
+export const leastBetweenSeries = 0.07;
+
+const seriesDepths = {
+  light: [0.44, 0.49, 0.54, 0.59, 0.64],
+  dark: [0.58, 0.63, 0.68, 0.73, 0.78],
+} as const;
+const seriesChroma = 0.105;
+const amber = 72;
+
+function distance(one: Rgba, other: Rgba): number {
+  const [first, second] = [oklabOf(one), oklabOf(other)];
+  return Math.hypot(
+    first[0] - second[0],
+    first[1] - second[1],
+    first[2] - second[2],
+  );
+}
+
+// The colours of a chart: first the main one, then that of the highlight, then each time the one that every eye tells
+// best from those before it. Red is left to danger, and none is so loud that it says more than the others.
+function seriesOf(
+  tokens: Tokens,
+  side: Side,
+  wishes: readonly (number | undefined)[],
+): readonly string[] {
+  const under = seriesGrounds.map((name) => colour(tokens, name, side));
+  const candidates = seriesDepths[side]
+    .flatMap((lightness, depth) =>
+      Array.from({ length: 45 }, (_, step) => {
+        const hue = step * 8;
+        const rgba = rgbaOf(
+          hexOfOklch({ lightness, chroma: seriesChroma, hue }),
+        );
+        return {
+          rgba,
+          hue,
+          clear: depth / seriesDepths[side].length,
+          alarm: clamp(1 - apart(hue, seats.danger.home) / 34, 0, 1),
+        };
+      }),
+    )
+    .filter(({ rgba }) =>
+      under.every((ground) => contrast(rgba, ground) >= leastForEdges),
+    );
+  const chosen = [colour(tokens, "accent", side)];
+  while (chosen.length < seriesCount) {
+    const wish = wishes[chosen.length];
+    let best = { rgba: chosen[0]!, score: Number.NEGATIVE_INFINITY };
+    for (const { rgba, hue, clear, alarm } of candidates) {
+      const kin =
+        wish === undefined ? 0 : clamp(1 - apart(hue, wish) / 40, 0, 1);
+      const toAnyEye = Math.min(
+        ...chosen.map((each) => difference(each, rgba)),
+      );
+      const toMost = Math.min(...chosen.map((each) => distance(each, rgba)));
+      const nearest = Math.min(
+        ...chosen
+          .map((each) => oklchOf(each))
+          .map((each) => (each.chroma < 0.05 ? 180 : apart(each.hue, hue))),
+      );
+      const score =
+        Math.min(toAnyEye, 0.13) +
+        Math.min(toMost, 0.24) / 4 -
+        alarm * 0.08 -
+        clamp(1 - nearest / 48, 0, 1) * 0.07 +
+        kin * (0.12 + clear * 0.05);
+      if (score > best.score) best = { rgba, score };
+    }
+    chosen.push(best.rgba);
+  }
+  return chosen.map(hexOf);
+}
+
+function dyeSeries(
+  page: Map<string, Readonly<Record<Side, string>>>,
+  plan: Plan,
+  hand: Hand,
+): void {
+  const { hue, chroma } = plan.highlight;
+  const light = seriesOf(page, "light", [
+    undefined,
+    hueSeen(chroma) > 0 ? bent(hue, goldOfToday.hue, amber) : undefined,
+  ]);
+  // At night each keeps its hue, so a series is the same one on both sides.
+  const dark = seriesOf(
+    page,
+    "dark",
+    light.map((value) => oklchOf(rgbaOf(value)).hue),
+  );
+  for (const [index, value] of light.entries()) {
+    const name = `series-${index + 1}`;
+    page.set(name, {
+      light: value,
+      dark: dark[index] ?? value,
+      ...hand.page?.[name],
+    });
+  }
+}
+
 const besideMain = 0.06;
 const furthest = 0.06;
 
@@ -825,6 +931,7 @@ export function themeOf(
     stepAside(page, "success", side, plan, hand);
     keepDangerApart(page, side, plan, hand);
   }
+  dyeSeries(page, plan, hand);
 
   const inGold = new Map(page);
   for (const [name, { dark }] of template.gold)

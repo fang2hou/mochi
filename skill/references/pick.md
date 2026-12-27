@@ -10,10 +10,12 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | choose one of 2 to 5 sentences         | `radio-group` with `FormControlLabel`                             | `segmented-control`                 |
 | choose one of 5 to 20                  | `select`, or `simple-select` from an array                        | `<select>`, `menu`                  |
 | find one of many                       | `combobox`                                                        | `select`                            |
+| type a code from a message             | `code-input`                                                      | an `input` for each digit           |
 | turn a setting on, at once             | `switch` in a `FormControlLabel` with `controlAtEnd`              | `checkbox`                          |
 | agree, or pick several, then send      | `checkbox` in a `FormControlLabel`                                | `switch`                            |
 | keep a filter pressed                  | `toggle`, `toggle-group`                                          | `chip`, `badge`                     |
 | run a command out of several           | `menu`, and `context-menu` for the same                           | `select`                            |
+| reach any action or page by typing     | `command`                                                         | `menu` with a search field          |
 | finish something short before going on | `dialog`                                                          | `popover`                           |
 | confirm what cannot be undone          | `ConfirmDialog` from `alert-dialog`                               | `window.confirm`, `dialog`          |
 | see or set a detail beside its trigger | `popover`                                                         | `dialog`, `tooltip`                 |
@@ -28,7 +30,15 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | see the state of a thing               | `badge`                                                           | colored text, a colored dot         |
 | see its properties                     | `metadata` in a line, `chip`, or a column                         | words joined by `·`                 |
 | open one of several records            | `list`                                                            | `table` with a link in each row     |
+| sort, search or choose many records    | `data-table`                                                      | `table` with buttons in its heads   |
 | compare records by columns             | `table`                                                           | `list`                              |
+| know where a page lies, and go up      | `breadcrumb`                                                      | a back button alone                 |
+| go through a long list page by page    | `pagination`                                                      | `segmented-control`                 |
+| see how figures change or compare      | `chart`; in a tile or a row its `Sparkline`                       | a `table` alone, a picture          |
+| look through a few items side by side  | `carousel`                                                        | a row that moves by itself          |
+| find the way through a website         | `navigation-menu`                                                 | `menubar`, `menu`                   |
+| reach every command of an editor       | `menubar`                                                         | `navigation-menu`                   |
+| read an article or a long answer       | `prose`                                                           | a rule for each `p` and `ul`        |
 | talk with an agent over many turns     | `chat-thread` with `message` in it                                | `scroll-area` with code to scroll   |
 | start without knowing what to ask      | `suggestion`                                                      | an example as a placeholder         |
 | know a date or a state in the talk     | `marker`                                                          | a `message`, a `badge`              |
@@ -75,6 +85,8 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
   </PageBody>
 </Page>
 ```
+
+- **A picture, map or video that keeps its shape** has no part, for CSS says it in one line: `style={{ aspectRatio: "16 / 9" }}`, on an `img` with `objectFit: "cover"` beside it.
 
 ## How large a dialog
 

@@ -99,6 +99,7 @@ export default {
     info: "Information",
     ai: "IA",
     code: "Code",
+    series: "Graphique",
     lines: "Bordures et séparateurs",
     surfaces: "Surfaces",
     controls: "Contrôles",

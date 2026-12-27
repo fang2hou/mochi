@@ -8,7 +8,7 @@ Not for: multi-person group chat (`list`), a Markdown renderer, or a model clien
 bunx --bun shadcn@latest add fang2hou/mochi/message
 ```
 
-Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `rest-unseen`, `thumb-icons`, `toggle-icon`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `prose`, `rest-unseen`, `thumb-icons`, `toggle-icon`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

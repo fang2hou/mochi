@@ -1,0 +1,36 @@
+.pv-page-of-text.pv-page-of-text {
+  position: absolute;
+  inset-block-start: 34px;
+  inset-inline: 32px;
+}
+
+/* The pen draws over the words once more. */
+.pv-page-of-text mark {
+  background: linear-gradient(var(--color-accent-tint) 0 0) no-repeat;
+  background-size: 100% 100%;
+  color: var(--color-on-accent-tint);
+}
+
+.pv-scene--prose[data-beat="1"] mark {
+  animation: pv-pen 800ms var(--ease-in-out);
+}
+
+@keyframes pv-pen {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-page-of-text.pv-page-of-text {
+    --prose-size: 13px;
+
+    inset-block-start: 16px;
+    inset-inline: 16px;
+  }
+
+  .pv-page-of-text h2:not([class]) {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}

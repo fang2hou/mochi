@@ -1,0 +1,17 @@
+/* It runs out over the lower edge. */
+.pv-scene--command .ui-command {
+  position: absolute;
+  inset-block-start: 24px;
+  inset-inline: 28px;
+  width: auto;
+  box-shadow: var(--shadow-popover);
+  zoom: 1.1;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--command .ui-command {
+    inset-block-start: 14px;
+    inset-inline: 12px;
+    zoom: 0.85;
+  }
+}

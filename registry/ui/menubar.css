@@ -1,0 +1,60 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-menubar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--menu-gap);
+    min-width: 0;
+  }
+
+  .ui-menubar__trigger {
+    --neighbour-block: 0px;
+    --neighbour-inline: var(--menu-gap);
+    --touch-inline: calc(var(--menu-gap) / -2);
+
+    height: 28px;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: var(--radius-button-compact);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ui-menubar__trigger:hover:not([data-disabled]) {
+      background: var(--color-row-hover);
+    }
+  }
+
+  .ui-menubar__trigger[data-popup-open] {
+    background: var(--color-fill);
+    color: var(--color-text-strong);
+  }
+
+  .ui-menubar__trigger:active:not([data-disabled]) {
+    background: var(--color-control-hover);
+  }
+
+  .ui-menubar__trigger[data-disabled] {
+    color: var(--color-text-3);
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  .ui-menubar__trigger:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 0;
+  }
+
+  /* From one open menu to the next nothing opens or closes: the panel is there at once, as one that has moved on. */
+  .ui-menubar__menu[data-instant="group"] {
+    transition: none;
+  }
+}

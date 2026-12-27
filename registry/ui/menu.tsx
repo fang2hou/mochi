@@ -30,6 +30,9 @@ type Styled<Props> = Readonly<Omit<Props, "className">> & {
 
 const OpenedByPointer = createContext(false);
 
+// A menubar decides for all its menus whether they are modal.
+export const InMenubarContext = createContext(false);
+
 export type MenuProps = Readonly<
   Omit<ComponentProps<typeof BaseMenu.Root>, "children">
 > & { readonly children?: ReactNode };
@@ -42,9 +45,10 @@ export function Menu({
 }: MenuProps) {
   // After a click the trigger gets no focus back, so a list row does not stay marked.
   const [byPointer, setByPointer] = useState(false);
+  const isInMenubar = use(InMenubarContext);
   return (
     <BaseMenu.Root
-      modal={modal}
+      modal={isInMenubar ? undefined : modal}
       onOpenChange={(open, details) => {
         const { event, reason } = details;
         setByPointer(

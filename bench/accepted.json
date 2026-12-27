@@ -56,6 +56,25 @@
     "js": 11.4,
     "css": 5.6
   },
+  "address-field": {
+    "nodes": 36,
+    "listeners": 7,
+    "observers": 7,
+    "mountRenders": 75,
+    "mountCommits": 3,
+    "mountForced": 0,
+    "updateRenders": 60,
+    "updateCommits": 1,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 582,
+    "actForced": 64,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 27.3,
+    "css": 10.5
+  },
   "agent-icons": {
     "nodes": 4,
     "listeners": 0,
@@ -227,6 +246,25 @@
     "js": 0.3,
     "css": 0.4
   },
+  "breadcrumb": {
+    "nodes": 23,
+    "listeners": 4,
+    "observers": 4,
+    "mountRenders": 50,
+    "mountCommits": 2,
+    "mountForced": 4,
+    "updateRenders": 49,
+    "updateCommits": 2,
+    "updateStyled": 35,
+    "updateForced": 4,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 5.8,
+    "css": 3.3
+  },
   "button": {
     "nodes": 2,
     "listeners": 0,
@@ -321,6 +359,44 @@
     "restWork": 0,
     "js": 1.6,
     "css": 0.3
+  },
+  "carousel": {
+    "nodes": 17,
+    "listeners": 1,
+    "observers": 4,
+    "mountRenders": 39,
+    "mountCommits": 3,
+    "mountForced": 5,
+    "updateRenders": 20,
+    "updateCommits": 2,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 3,
+    "endless": 0,
+    "restWork": 0,
+    "js": 10.2,
+    "css": 2.9
+  },
+  "chart": {
+    "nodes": 57,
+    "listeners": 0,
+    "observers": 4,
+    "mountRenders": 11,
+    "mountCommits": 1,
+    "mountForced": 0,
+    "updateRenders": 11,
+    "updateCommits": 2,
+    "updateStyled": 428,
+    "updateForced": 3,
+    "actRenders": 9,
+    "actForced": 9,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 23.3,
+    "css": 6.3
   },
   "chat-thread": {
     "nodes": 21,
@@ -436,6 +512,25 @@
     "js": 10.4,
     "css": 4.4
   },
+  "code-input": {
+    "nodes": 16,
+    "listeners": 1,
+    "observers": 1,
+    "mountRenders": 4,
+    "mountCommits": 1,
+    "mountForced": 3,
+    "updateRenders": 4,
+    "updateCommits": 1,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 30,
+    "actForced": 10,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 7.6,
+    "css": 3.5
+  },
   "collapsible": {
     "nodes": 7,
     "listeners": 0,
@@ -473,6 +568,25 @@
     "restWork": 0,
     "js": 6.3,
     "css": 3.4
+  },
+  "command": {
+    "nodes": 35,
+    "listeners": 3,
+    "observers": 8,
+    "mountRenders": 43,
+    "mountCommits": 3,
+    "mountForced": 3,
+    "updateRenders": 36,
+    "updateCommits": 1,
+    "updateStyled": 0,
+    "updateForced": 1,
+    "actRenders": 120,
+    "actForced": 8,
+    "layers": 5,
+    "endless": 0,
+    "restWork": 0,
+    "js": 12.3,
+    "css": 8.9
   },
   "composer": {
     "nodes": 22,
@@ -549,6 +663,25 @@
     "restWork": 0,
     "js": 3.8,
     "css": 1.6
+  },
+  "data-table": {
+    "nodes": 79,
+    "listeners": 6,
+    "observers": 8,
+    "mountRenders": 49,
+    "mountCommits": 1,
+    "mountForced": 3,
+    "updateRenders": 49,
+    "updateCommits": 2,
+    "updateStyled": 78,
+    "updateForced": 4,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 9,
+    "endless": 0,
+    "restWork": 0,
+    "js": 33.9,
+    "css": 11.8
   },
   "date-label": {
     "nodes": 4,
@@ -737,8 +870,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 5.4,
-    "css": 3.3
+    "js": 7.2,
+    "css": 3.9
   },
   "feedback": {
     "nodes": 5,
@@ -946,8 +1079,27 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 3,
+    "js": 3.6,
     "css": 1.8
+  },
+  "menubar": {
+    "nodes": 4,
+    "listeners": 0,
+    "observers": 1,
+    "mountRenders": 48,
+    "mountCommits": 2,
+    "mountForced": 1,
+    "updateRenders": 34,
+    "updateCommits": 1,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 142,
+    "actForced": 14,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 3.6,
+    "css": 2
   },
   "message": {
     "nodes": 6,
@@ -955,7 +1107,7 @@
     "observers": 1,
     "mountRenders": 4,
     "mountCommits": 1,
-    "mountForced": 0,
+    "mountForced": 1,
     "updateRenders": 4,
     "updateCommits": 1,
     "updateStyled": 0,
@@ -966,7 +1118,7 @@
     "endless": 0,
     "restWork": 0,
     "js": 10.1,
-    "css": 3.6
+    "css": 5.4
   },
   "message-editor": {
     "nodes": 13,
@@ -984,8 +1136,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 9.6,
-    "css": 6
+    "js": 10.1,
+    "css": 7.8
   },
   "message-queue": {
     "nodes": 25,
@@ -1003,8 +1155,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 9.8,
-    "css": 6.2
+    "js": 10.3,
+    "css": 8
   },
   "metadata": {
     "nodes": 5,
@@ -1062,6 +1214,25 @@
     "restWork": 0,
     "js": 7.9,
     "css": 2.2
+  },
+  "navigation-menu": {
+    "nodes": 10,
+    "listeners": 2,
+    "observers": 5,
+    "mountRenders": 30,
+    "mountCommits": 2,
+    "mountForced": 1,
+    "updateRenders": 27,
+    "updateCommits": 2,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 182,
+    "actForced": 14,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 5.5,
+    "css": 4.4
   },
   "notice": {
     "nodes": 9,
@@ -1138,6 +1309,25 @@
     "restWork": 0,
     "js": 5.5,
     "css": 3.3
+  },
+  "pagination": {
+    "nodes": 32,
+    "listeners": 0,
+    "observers": 18,
+    "mountRenders": 30,
+    "mountCommits": 1,
+    "mountForced": 2,
+    "updateRenders": 30,
+    "updateCommits": 1,
+    "updateStyled": 67,
+    "updateForced": 2,
+    "actRenders": 0,
+    "actForced": 1,
+    "layers": 9,
+    "endless": 0,
+    "restWork": 0,
+    "js": 18.3,
+    "css": 4.6
   },
   "plan": {
     "nodes": 59,
@@ -1252,6 +1442,25 @@
     "restWork": 0,
     "js": 1,
     "css": 0.6
+  },
+  "prose": {
+    "nodes": 5,
+    "listeners": 0,
+    "observers": 0,
+    "mountRenders": 2,
+    "mountCommits": 1,
+    "mountForced": 0,
+    "updateRenders": 2,
+    "updateCommits": 1,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 3.2,
+    "css": 2.7
   },
   "questionnaire": {
     "nodes": 57,
@@ -1428,20 +1637,20 @@
     "nodes": 13,
     "listeners": 3,
     "observers": 12,
-    "mountRenders": 15,
+    "mountRenders": 18,
     "mountCommits": 2,
     "mountForced": 14,
-    "updateRenders": 20,
+    "updateRenders": 23,
     "updateCommits": 2,
-    "updateStyled": 89,
+    "updateStyled": 103,
     "updateForced": 7,
     "actRenders": 8,
     "actForced": 1,
     "layers": 6,
     "endless": 0,
     "restWork": 0,
-    "js": 7.2,
-    "css": 2.3
+    "js": 15.9,
+    "css": 3.6
   },
   "select": {
     "nodes": 7,
@@ -1478,8 +1687,8 @@
     "layers": 6,
     "endless": 0,
     "restWork": 0,
-    "js": 5.9,
-    "css": 0.7
+    "js": 13.8,
+    "css": 0.9
   },
   "separator": {
     "nodes": 2,
@@ -1770,19 +1979,19 @@
     "nodes": 12,
     "listeners": 0,
     "observers": 20,
-    "mountRenders": 34,
+    "mountRenders": 37,
     "mountCommits": 2,
     "mountForced": 14,
-    "updateRenders": 53,
+    "updateRenders": 56,
     "updateCommits": 5,
-    "updateStyled": 142,
+    "updateStyled": 159,
     "updateForced": 17,
     "actRenders": 6,
     "actForced": 2,
     "layers": 6,
     "endless": 0,
     "restWork": 0,
-    "js": 7.5,
+    "js": 16.3,
     "css": 4.8
   },
   "terminal": {
@@ -1877,7 +2086,7 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 4.3,
+    "js": 6.1,
     "css": 2.7
   },
   "toggle": {

@@ -1,0 +1,43 @@
+/* The corner of a window, which goes on beyond the tile. */
+.pv-window {
+  position: absolute;
+  inset: 28px -24px -24px 32px;
+  padding: 10px 12px;
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+.pv-window .ui-menubar {
+  flex-wrap: nowrap;
+}
+
+.pv-window .ui-menubar__trigger {
+  display: flex;
+  align-items: center;
+  cursor: inherit;
+}
+
+.pv-window .ui-menu {
+  position: absolute;
+  inset-block-start: 44px;
+  inset-inline-start: 58px;
+  width: 208px;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-window {
+    inset: 14px -24px -24px 14px;
+    padding: 6px 8px;
+  }
+
+  .pv-window .ui-menu {
+    inset-block-start: 38px;
+    inset-inline-start: 14px;
+    width: 156px;
+  }
+}
