@@ -11,6 +11,7 @@
     "registry/setup",
     "preview/vite.config.ts",
     "preview/preview-index.ts",
+    "preview/agent-pages.ts",
     "preview/src/**/*.test.ts",
     "registry/ui/**/*.test.ts",
     "registry/ui/**/*.test.tsx"

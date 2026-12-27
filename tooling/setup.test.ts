@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import {
   agentNote,
+  agentPointer,
   setsPage,
   withImport,
   withNewNames,
@@ -35,6 +36,15 @@ test("the note is short, and speaks of the page only where mochi has it", () => 
   expect(agentNote("src/ui", true).split("\n").length).toBeLessThanOrEqual(25);
   expect(agentNote("src/ui", true)).toContain("does not scroll");
   expect(agentNote("src/ui", false)).not.toContain("does not scroll");
+});
+
+test("a file read in place of AGENTS.md gets a pointer, not a copy, and an old copy gives way", () => {
+  expect(agentPointer(".junie/AGENTS.md")).toContain("\n@../AGENTS.md\n");
+  const before = withNote("# Ours\n", agentNote("src/ui", false));
+  const after = withNote(before, agentPointer("CLAUDE.md"));
+  expect(after).toStartWith("# Ours\n");
+  expect(after).toContain("\n@AGENTS.md\n");
+  expect(after).not.toContain("Tokens only");
 });
 
 test("old names become new ones, but not in a theme of Tailwind", () => {
