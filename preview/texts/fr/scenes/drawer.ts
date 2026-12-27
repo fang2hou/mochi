@@ -2,7 +2,7 @@ import type { FurtherTexts } from "../../../src/define-texts";
 
 export default {
   texts: {
-    title: "Déplacement Lyon",
+    title: "Mission à Lyon",
     items: [
       ["TGV", "84 €"],
       ["Hôtel", "126 €"],
