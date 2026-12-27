@@ -10,7 +10,9 @@
     "preview/demos",
     "preview/scenes",
     "preview/texts",
-    "bench"
+    "bench",
+    "tooling/design-kit/parts",
+    "tooling/design-kit/stage"
   ],
   "exclude": ["**/*.test.ts", "**/*.test.tsx"]
 }

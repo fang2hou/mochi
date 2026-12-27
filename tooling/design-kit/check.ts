@@ -1,0 +1,294 @@
+import { buildKit } from "./build";
+import { comparePictures, type Pair } from "./compare";
+import type { WrittenSet } from "./kit/components";
+import type { Drawn } from "./kit/drawn";
+import { runScript } from "./kit/script";
+import { openStage } from "./open-stage";
+
+interface Paint {
+  readonly type: string;
+  readonly visible?: boolean;
+}
+
+interface FileNode {
+  readonly id: number;
+  readonly name: string;
+  readonly type?: string;
+  readonly kind?: { readonly type: string };
+  readonly width: number;
+  readonly height: number;
+  readonly visible?: boolean;
+  readonly transform?: readonly number[];
+  readonly children?: readonly number[];
+  readonly fills?: readonly Paint[];
+  readonly strokes?: readonly Paint[];
+  readonly bound?: Readonly<Record<string, string>>;
+  readonly styles?: { readonly text?: string | null };
+}
+
+const folder = "node_modules/.cache/design-kit";
+/** A text is up to a pixel wider here, for its box ends on a whole one, and what follows it moves along. */
+const mostApart = 0.045;
+/** Letters half a pixel aside reach 0.2, an icon with too thick a line 0.24. */
+const mostInOnePlace = 0.22;
+
+const pictureOf = (component: string) => `${folder}/check-${component}.png`;
+
+async function tool(...given: readonly string[]) {
+  const child = Bun.spawn(["figcraft-cli", ...given], {
+    stdout: "ignore",
+    stderr: "pipe",
+  });
+  const faults = await new Response(child.stderr).text();
+  if ((await child.exited) !== 0) throw new Error(faults);
+}
+
+function compareLayers(
+  drawn: Drawn,
+  node: FileNode,
+  nodes: Readonly<Record<string, FileNode>>,
+  path: string,
+  isRoot: boolean,
+): readonly string[] {
+  const { seen } = drawn;
+  const [x, y, width, height] = seen.box;
+  const [, , , , left = 0, top = 0] = node.transform ?? [];
+  const faults: string[] = [];
+  const isText = seen.text !== undefined;
+  const compare = (what: string, real: number, own: number, by = 0.75) => {
+    if (Math.abs(real - own) > by)
+      faults.push(
+        `${path}: ${what} ${own.toFixed(1)}, really ${real.toFixed(1)}`,
+      );
+  };
+  // Lines have the height of their style here, and only their middle is that of the page.
+  const isLetters = seen.layout?.cross === "baseline" && seen.name === "words";
+  if (isLetters) {
+    compare("y", y + height / 2, top + node.height / 2);
+    compare("width", width, node.width, 2.5);
+    return faults;
+  }
+  if (!isRoot) {
+    compare(
+      "x",
+      x + (isText ? width / 2 : 0),
+      left + (isText ? node.width / 2 : 0),
+      1,
+    );
+    compare(
+      "y",
+      y + (isText ? height / 2 : 0),
+      top + (isText ? node.height / 2 : 0),
+    );
+  }
+  compare("width", width, node.width, isText ? 1.5 : 1.1);
+  if (!isText) compare("height", height, node.height);
+  if (seen.use !== undefined && node.kind?.type !== "instance")
+    faults.push(`${path}: is no instance`);
+  if (
+    seen.use !== undefined ||
+    seen.icon !== undefined ||
+    isText ||
+    seen.drawing !== undefined
+  )
+    return faults;
+  return [
+    ...faults,
+    ...drawn.children.flatMap((child, index) => {
+      const own = nodes[String(node.children?.[index])];
+      return own === undefined
+        ? [`${path}: lacks ${child.seen.name}`]
+        : compareLayers(child, own, nodes, `${path}/${child.seen.name}`, false);
+    }),
+  ];
+}
+
+function rulesOf(
+  node: FileNode,
+  nodes: Readonly<Record<string, FileNode>>,
+  path: string,
+): readonly string[] {
+  const bound = Object.keys(node.bound ?? {});
+  const isBound = (kind: "fill" | "stroke", index: number) =>
+    (index === 0 && bound.includes(kind)) ||
+    bound.includes(`${kind}s/${index}/color`);
+  const loose = (["fill", "stroke"] as const).flatMap((kind) =>
+    (node[`${kind}s`] ?? []).flatMap((paint, index) =>
+      paint.visible === false || isBound(kind, index)
+        ? []
+        : [`${path}: its ${kind} is no variable`],
+    ),
+  );
+  return [
+    ...loose,
+    ...(node.type === "text" && !node.styles?.text
+      ? [`${path}: its text has no style`]
+      : []),
+    ...(node.children ?? []).flatMap((id) => {
+      const child = nodes[String(id)];
+      if (child === undefined) return [];
+      const end = (child.transform?.[4] ?? 0) + child.width;
+      return [
+        ...(child.type === "text" &&
+        child.visible !== false &&
+        end > node.width + 1
+          ? [`${path}: "${child.name}" goes over its edge`]
+          : []),
+        ...rulesOf(child, nodes, `${path}/${child.name}`),
+      ];
+    }),
+  ];
+}
+
+const asked = process.argv.slice(2);
+if (asked.length === 0) {
+  console.error(
+    "Name the parts to compare, such as `mise run design-kit:check button list`.",
+  );
+  process.exit(1);
+}
+
+const stage = await openStage();
+let hasFaults = false;
+try {
+  const draft = `${folder}/check.figcraft`;
+  const { drawn, sets } = await buildKit(stage, draft, asked);
+  const own = drawn.filter(({ part }) => asked.includes(part));
+  const written = own.map(({ set }) => sets.get(set.component) as WrittenSet);
+  // The real part is drawn with everything a property can show, so the component shows it as well.
+  const shown = written.flatMap(({ id, switches }) =>
+    switches.map((name) => ({
+      command: "component.editProperty",
+      params: { id, name, default: true },
+    })),
+  );
+  const answers = await runScript(
+    [...shown, { command: "text.missingFonts", params: {} }],
+    draft,
+    draft,
+  );
+  const missing = JSON.stringify(answers.at(-1)?.result ?? {});
+  const data = `${folder}/check.json`;
+  await runScript(
+    written.map(({ id, component }) => ({
+      command: "file.export",
+      params: {
+        ids: [id],
+        path: `${process.cwd()}/${pictureOf(component)}`,
+        scale: 2,
+        includeBoundingBox: true,
+      },
+    })),
+    undefined,
+    draft,
+  );
+  await tool("convert", draft, data);
+  const { nodes } = (await Bun.file(data).json()) as {
+    readonly nodes: Readonly<Record<string, FileNode>>;
+  };
+  const comparer = await stage.blank();
+  for (const part of asked) {
+    await stage.show(part);
+    await stage.look({ theme: "ink", isDark: false });
+    const places = await stage.page.evaluate(() => window.stage.places());
+    const size = await stage.page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      document.documentElement.scrollHeight,
+    ]);
+    const [wide = 0, high = 0] = size;
+    const step = 4000;
+    const slices: string[] = [];
+    for (let y = 0; y < high; y += step)
+      slices.push(
+        `data:image/png;base64,${(
+          await stage.page.screenshot({
+            fullPage: true,
+            clip: { x: 0, y, width: wide, height: Math.min(step, high - y) },
+          })
+        ).toString("base64")}`,
+      );
+    for (const each of written.filter(({ component }) =>
+      own.some(
+        ({ part: of, set }) => of === part && set.component === component,
+      ),
+    )) {
+      const picture = pictureOf(each.component);
+      const image = `data:image/png;base64,${Buffer.from(await Bun.file(picture).arrayBuffer()).toString("base64")}`;
+      const faults: string[] = [];
+      const pairs: Pair[] = [];
+      for (const [name, { id, layer }] of each.variants) {
+        const node = nodes[String(id)];
+        if (node === undefined)
+          throw new Error(`${each.component} lacks ${name}`);
+        const label = name === "" ? each.component : name;
+        faults.push(
+          ...compareLayers(layer, node, nodes, label, true),
+          ...rulesOf(node, nodes, label),
+        );
+        const place = places.find(
+          ({ component, variant }) =>
+            component === each.component &&
+            Object.entries(variant).every(([key, value]) =>
+              name.split(", ").includes(`${key}=${value}`),
+            ),
+        );
+        if (place === undefined) continue;
+        const [x = 0, y = 0, width = 0, height = 0] = place.box;
+        const slice = Math.floor((y - 10) / step);
+        const isOnDesk = drawn
+          .find(({ set }) => set.component === each.component)
+          ?.variants.some((of) => of.layer === layer && of.isOnDesk);
+        pairs.push({
+          name: label,
+          isOnDesk: isOnDesk === true,
+          real: {
+            picture: Math.max(0, slice),
+            box: [x, y - Math.max(0, slice) * step, width, height],
+          },
+          drawn: {
+            picture: slices.length,
+            box: [
+              each.variants.size > 1 ? (node.transform?.[4] ?? 0) : 0,
+              each.variants.size > 1 ? (node.transform?.[5] ?? 0) : 0,
+              width,
+              height,
+            ],
+          },
+        });
+      }
+      const { faults: apart, sheet } = await comparePictures(
+        comparer,
+        [...slices, image],
+        pairs,
+        24,
+      );
+      await Bun.write(picture, Buffer.from(sheet, "base64"));
+      for (const { name, share, worst, lost } of apart) {
+        if (lost.length > 0)
+          faults.push(`${name}: lacks the colour ${lost.join(", ")}`);
+        if (share > mostApart)
+          faults.push(
+            `${name}: ${(share * 100).toFixed(1)} % of the picture differs`,
+          );
+        if (worst > mostInOnePlace)
+          faults.push(
+            `${name}: ${(worst * 100).toFixed(0)} % differs in one place`,
+          );
+      }
+      hasFaults ||= faults.length > 0;
+      const most = (of: "share" | "worst") =>
+        `${(Math.max(...apart.map((one) => one[of])) * 100).toFixed(1)} %`;
+      console.log(
+        `${each.component}: ${each.variants.size} variants, ${faults.length} faults, at most ${most("share")} apart and ${most("worst")} in one place, ${picture}`,
+      );
+      for (const fault of faults.slice(0, 12)) console.log(`  ${fault}`);
+    }
+  }
+  if (!/^\{\}$|"(families|fonts|missing)":\[\]/.test(missing)) {
+    hasFaults = true;
+    console.log(`Fonts that are not there: ${missing}`);
+  }
+} finally {
+  await stage.close();
+}
+if (hasFaults) process.exitCode = 1;

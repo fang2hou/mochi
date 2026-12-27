@@ -15,5 +15,6 @@
     "preview/src/**/*.test.ts",
     "registry/ui/**/*.test.ts",
     "registry/ui/**/*.test.tsx"
-  ]
+  ],
+  "exclude": ["tooling/design-kit/parts", "tooling/design-kit/stage"]
 }
