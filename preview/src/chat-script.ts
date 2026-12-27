@@ -83,19 +83,42 @@ export interface Script {
 // What a work came to, such as its sum, stands in the scripts after it as `{sum}`.
 export type Figures = Readonly<Record<string, string>>;
 
-export function withFigures<Part>(part: Part, figures: Figures): Part {
-  const filled = (value: unknown): unknown => {
+// What it leads to is filled as far as it is known, for its own values may still be to come. Where one is
+// lacking now, there is nothing to show.
+export function withFigures<Part>(
+  part: Part,
+  figures: Figures,
+): Part | undefined {
+  let isWhole = true;
+  const filled = (value: unknown, isLater: boolean): unknown => {
     if (typeof value === "string")
-      return value.replace(
-        /\{(\w+)\}/g,
-        (all, name: string) => figures[name] ?? all,
-      );
-    if (Array.isArray(value)) return value.map(filled);
+      return value.replace(/\{(\w+)\}/g, (all, name: string) => {
+        const figure = figures[name];
+        if (figure === undefined && !isLater) isWhole = false;
+        return figure ?? all;
+      });
+    if (Array.isArray(value)) return value.map((each) => filled(each, isLater));
     return typeof value === "object" && value !== null
       ? Object.fromEntries(
-          Object.entries(value).map(([key, each]) => [key, filled(each)]),
+          Object.entries(value).map(([key, each]) => [
+            key,
+            filled(each, isLater || key === "then" || key === "instead"),
+          ]),
         )
       : value;
   };
-  return filled(part) as Part;
+  const whole = filled(part, false) as Part;
+  return isWhole ? whole : undefined;
+}
+
+// What the user can say after it.
+export function questionsAfter(script: Script): readonly string[] {
+  const { next = [], approval, inquiry } = script;
+  return [
+    ...next,
+    ...(inquiry === undefined ? [] : questionsAfter(inquiry.then)),
+    ...(approval === undefined
+      ? []
+      : [approval.then, approval.instead].flatMap(questionsAfter)),
+  ];
 }

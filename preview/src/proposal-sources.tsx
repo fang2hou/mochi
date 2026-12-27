@@ -61,12 +61,11 @@ export function useProposalWords(): ProposalWords {
       said: money.write(texts.budgets.said),
       noted: money.write(texts.budgets.noted),
     };
+    const { quotes, findings } = texts;
+    const filled = withFigures({ quotes, findings }, amounts);
+    if (filled === undefined) throw new Error("A quote lacks its amount");
     return {
-      t: {
-        ...texts,
-        quotes: withFigures(texts.quotes, amounts),
-        findings: withFigures(texts.findings, amounts),
-      },
+      t: { ...texts, ...filled },
       money,
       clock: (ms) => formatElapsed(ms, locale),
     };

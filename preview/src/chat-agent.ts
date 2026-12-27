@@ -1,9 +1,10 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { still } from "../../registry/ui/glide";
 import type { Answers } from "../../registry/ui/questionnaire-state";
-import { chatScenes, scriptsOfScenes } from "./chat-scenes";
+import { chatScenes } from "./chat-scenes";
 import {
   type Figures,
+  questionsAfter,
   type Script,
   type SentFile,
   withFigures,
@@ -212,11 +213,37 @@ export interface ChatAgent {
   readonly close: () => void;
 }
 
+interface Answer {
+  readonly script: Script;
+  readonly scene?: string;
+}
+
+// Nobody can ask for a script that only a work goes on with.
+const answersOfScenes = (language: SiteLanguage): ReadonlyMap<string, Answer> =>
+  new Map(
+    chatScenes(language).flatMap(({ id, ask, scripts }) =>
+      [ask, ...Object.values(scripts).flatMap(questionsAfter)].flatMap(
+        (question) => {
+          const script = scripts[question];
+          return script === undefined
+            ? []
+            : [[question, { script, scene: id }] as const];
+        },
+      ),
+    ),
+  );
+
 // Plays prepared answers the way an agent sends real ones, in as many conversations at once as one likes.
 function createChatAgent(language: SiteLanguage): ChatAgent {
   const t = textsIn(chatTexts, language);
   const letters = lettersPerTick(language);
-  const scripts = { ...t.scripts, ...scriptsOfScenes(language) };
+  const scenes = chatScenes(language);
+  const answers = new Map<string, Answer>([
+    ...Object.entries(t.scripts).map(
+      ([question, script]) => [question, { script }] as const,
+    ),
+    ...answersOfScenes(language),
+  ]);
   let chats = [...sceneChats(language), ...savedChats(t)];
   const listeners = new Set<() => void>();
   const timers = new Map<string, number>();
@@ -249,12 +276,17 @@ function createChatAgent(language: SiteLanguage): ChatAgent {
     };
     timers.set(id, window.setTimeout(next, waitOf(last)));
   };
-  const answerWith = (id: string, script: Script) => {
+  const answerWith = (id: string, { script, scene }: Answer) => {
     change(id, (chat) => ({
       ...chat,
       turns: [
         ...chat.turns,
-        newAnswer(newId(), withFigures(script, chat.figures ?? {}), Date.now()),
+        newAnswer(
+          newId(),
+          withFigures(script, chat.figures ?? {}) ?? t.unknown,
+          Date.now(),
+          scene,
+        ),
       ],
     }));
     run(id);
@@ -282,8 +314,8 @@ function createChatAgent(language: SiteLanguage): ChatAgent {
     files: readonly SentFile[],
   ): boolean => {
     begin(id, text === "" ? (files[0]?.name ?? "") : text);
-    const answers = isWaiting(lastOf(id));
-    if (answers)
+    const isReply = isWaiting(lastOf(id));
+    if (isReply)
       changeLast(id, (turn) => {
         if (turn.script.work !== undefined) return turn;
         return turn.script.approval === undefined
@@ -292,18 +324,20 @@ function createChatAgent(language: SiteLanguage): ChatAgent {
       });
     const question: Turn = { id: newId(), from: "user", text, files };
     change(id, (chat) => ({ ...chat, turns: [...chat.turns, question] }));
-    return answers;
+    return isReply;
   };
-  const scriptFor = (
+  const answerTo = (
     text: string,
     files: readonly SentFile[],
-    answers = false,
-  ): Script =>
-    scripts[text] ??
-    (files.length > 0 ? t.withFiles : answers ? t.heeded : t.unknown);
+    isReply = false,
+  ): Answer =>
+    answers.get(text) ?? {
+      script: files.length > 0 ? t.withFiles : isReply ? t.heeded : t.unknown,
+    };
   const send = (id: string, text: string, given: readonly SentFile[]) => {
-    const files = given.length > 0 ? given : (scripts[text]?.sends ?? []);
-    answerWith(id, scriptFor(text, files, ask(id, text, files)));
+    const files =
+      given.length > 0 ? given : (answers.get(text)?.script.sends ?? []);
+    answerWith(id, answerTo(text, files, ask(id, text, files)));
   };
   const changeTurn = (id: string, turn: string, next: Partial<AgentTurn>) =>
     change(id, (chat) => ({
@@ -367,7 +401,7 @@ function createChatAgent(language: SiteLanguage): ChatAgent {
         ...chat,
         turns: reworded(chat.turns, turn, text, newId()),
       }));
-      answerWith(id, scriptFor(text, asked.files));
+      answerWith(id, answerTo(text, asked.files));
     },
     showVersion: (id, turn, version) => {
       change(id, (chat) => ({
@@ -388,7 +422,9 @@ function createChatAgent(language: SiteLanguage): ChatAgent {
       run(id);
     },
     retry: (id) => {
-      changeLast(id, (turn) => newAnswer(turn.id, turn.script, Date.now()));
+      changeLast(id, (turn) =>
+        newAnswer(turn.id, turn.script, Date.now(), turn.scene),
+      );
       run(id);
     },
     decide: (id, decision, words) => {
@@ -401,33 +437,40 @@ function createChatAgent(language: SiteLanguage): ChatAgent {
         words,
         decidedAt: Date.now(),
       }));
-      answerWith(
-        id,
-        decision === "allowed"
-          ? then
-          : words === undefined
-            ? instead
-            : t.heeded,
-      );
+      answerWith(id, {
+        script:
+          decision === "allowed"
+            ? then
+            : words === undefined
+              ? instead
+              : t.heeded,
+        scene: last.scene,
+      });
     },
-    answer: (id, answers) => {
+    answer: (id, given) => {
       const last = lastOf(id);
       if (last?.from !== "agent" || last.script.inquiry === undefined) return;
-      const { then } = last.script.inquiry;
-      changeLast(id, (turn) => ({ ...turn, answers }));
-      const chosen = Object.entries(answers).flatMap(([question, given]) => {
-        const [first] = given.chosen;
-        return first === undefined ? [] : [[question, first] as const];
-      });
+      const { questions, then } = last.script.inquiry;
+      changeLast(id, (turn) => ({ ...turn, answers: given }));
+      // One in the user's own words, or none, is as if nothing had been chosen.
+      const chosen = questions.map(
+        (question) =>
+          [question.id, given[question.id]?.chosen[0] ?? ""] as const,
+      );
       change(id, (chat) => ({
         ...chat,
         figures: { ...chat.figures, ...Object.fromEntries(chosen) },
       }));
-      answerWith(id, then);
+      answerWith(id, { script: then, scene: last.scene });
     },
     keep: (id, turn, kept) => changeTurn(id, turn, { kept }),
     deliver: (id, turn, name, figures) => {
-      const script = scripts[name];
+      const from = chats
+        .find((chat) => chat.id === id)
+        ?.turns.find((each) => each.id === turn);
+      if (from?.from !== "agent") return;
+      const { scene } = from;
+      const script = scenes.find((each) => each.id === scene)?.scripts[name];
       if (script === undefined) return;
       if (isRunning(lastOf(id)))
         changeLast(id, (last) => stoppedAt(last, Date.now()));
@@ -436,7 +479,7 @@ function createChatAgent(language: SiteLanguage): ChatAgent {
         ...chat,
         figures: { ...chat.figures, ...figures },
       }));
-      answerWith(id, script);
+      answerWith(id, { script, scene });
     },
     restart: (id) => {
       window.clearTimeout(timers.get(id));

@@ -30,6 +30,8 @@ export interface AgentTurn {
   readonly id: string;
   readonly from: "agent";
   readonly script: Script;
+  // The scene it belongs to, whose scripts its work goes on with.
+  readonly scene?: string;
   readonly phase: Phase;
   // Letters of the thoughts, then of the answer.
   readonly shown: number;
@@ -66,11 +68,17 @@ export type Turn = UserTurn | AgentTurn | DateTurn | CheckpointTurn;
 export const tickMs = 36;
 const thinkingMs = 700;
 
-export function newAnswer(id: string, script: Script, now: number): AgentTurn {
+export function newAnswer(
+  id: string,
+  script: Script,
+  now: number,
+  scene?: string,
+): AgentTurn {
   return {
     id,
     from: "agent",
     script,
+    scene,
     phase: "thinking",
     shown: 0,
     stepsDone: 0,

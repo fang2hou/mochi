@@ -6,6 +6,10 @@
   zoom: 1.1;
 }
 
+.pv-errands.ui-message-queue:lang(fr) {
+  width: calc(100% - 20px);
+}
+
 .pv-errands > .ui-message-queue__item {
   transition:
     height 420ms var(--ease-move),
