@@ -27,8 +27,7 @@ export default {
     loading: "건수 불러오는 중",
     disabled: "비활성화",
     option: "특정 항목 비활성화",
-    fill: "전체 너비 채우기",
-    fillNote: "오른쪽 아래 모서리를 드래그해 너비 변화를 확인해 보세요.",
+    fill: "전체 너비 균등 분할",
     scene: "상태별 목록 필터",
     period: "기간",
     day: "일간",
@@ -47,5 +46,11 @@ export default {
     m1: "분기 실적 리뷰",
     m2: "V2 정식 출시 킥오프",
     m3: "채용 면접 결과 논의",
+    room: "여유 공간에 맞춘 표시",
+    roomNote:
+      '다른 콘텐츠가 공간을 차지하면 shorten="auto" 설정에 따라 항목 이름이 하나씩 아이콘으로 바뀝니다.',
+    projects: "프로젝트",
+    search: "프로젝트 검색",
+    closeSearch: "검색 닫기",
   },
 } satisfies FurtherTexts<typeof import("../../demos/segmented-control")>;

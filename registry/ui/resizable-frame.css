@@ -1,0 +1,215 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* The handle stands in room of its own beside the box, so it never lies over the content. */
+  .ui-resizable-frame {
+    --frame-room: 16px;
+    --frame-beside: var(--frame-room);
+    --frame-below: 0px;
+    --frame-width: calc(100% - var(--frame-beside));
+    --frame-height: auto;
+
+    position: relative;
+    flex: 0 1 auto;
+    width: calc(var(--frame-width) + var(--frame-beside));
+    min-width: 0;
+    max-width: 100%;
+    padding-inline-end: var(--frame-beside);
+    padding-block-end: var(--frame-below);
+  }
+
+  .ui-resizable-frame[data-axis="height"] {
+    --frame-beside: 0px;
+    --frame-below: var(--frame-room);
+  }
+
+  .ui-resizable-frame[data-axis="both"] {
+    --frame-below: var(--frame-room);
+  }
+
+  .ui-resizable-frame__box {
+    height: var(--frame-height);
+    min-width: 0;
+    overflow: clip;
+    border-radius: var(--surface-radius-section);
+    corner-shape: squircle;
+  }
+
+  .ui-resizable-frame__handle {
+    --grip-color: var(--color-border-hold);
+    --grip-scale: 1;
+
+    position: absolute;
+    display: grid;
+    place-items: center;
+    outline: none;
+    cursor: ew-resize;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-axis="width"] > .ui-resizable-frame__handle {
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: var(--frame-room);
+  }
+
+  [data-axis="height"] > .ui-resizable-frame__handle {
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: var(--frame-room);
+    cursor: ns-resize;
+  }
+
+  [data-axis="both"] > .ui-resizable-frame__handle {
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    width: 32px;
+    height: 32px;
+    cursor: nwse-resize;
+  }
+
+  [data-axis="both"] > .ui-resizable-frame__handle:dir(rtl) {
+    cursor: nesw-resize;
+  }
+
+  .ui-resizable-frame__handle[aria-disabled] {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* A finger has 44 px, and beside them the page scrolls. */
+  @media (pointer: coarse) {
+    .ui-resizable-frame__handle::before {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 44px;
+      height: 44px;
+      translate: -50% -50%;
+    }
+
+    [data-axis="width"] > .ui-resizable-frame__handle {
+      inset-block: calc(50% - 32px);
+    }
+
+    [data-axis="height"] > .ui-resizable-frame__handle {
+      inset-inline: calc(50% - 32px);
+    }
+  }
+
+  .ui-resizable-frame__grip {
+    width: 5px;
+    height: 36px;
+    max-height: calc(100% - 8px);
+    border-radius: var(--radius-bar);
+    background: var(--grip-color);
+    scale: var(--grip-scale);
+    pointer-events: none;
+    transition:
+      scale var(--duration-release) var(--spring-release),
+      background-color var(--fade-out);
+  }
+
+  [data-axis="height"] .ui-resizable-frame__grip {
+    width: 36px;
+    height: 5px;
+  }
+
+  [data-axis="both"] .ui-resizable-frame__grip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 56px;
+    height: 56px;
+    max-height: none;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    transform-origin: 76% 76%;
+  }
+
+  [data-axis="both"] .ui-resizable-frame__grip:dir(rtl) {
+    right: auto;
+    left: 0;
+    transform: scaleX(-1);
+    transform-origin: 24% 76%;
+  }
+
+  .ui-resizable-frame__grip path {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .ui-resizable-frame__arc {
+    stroke: var(--grip-color);
+    stroke-width: 5px;
+    transition: stroke var(--fade-out);
+  }
+
+  .ui-resizable-frame__ring {
+    stroke: var(--color-accent);
+    stroke-width: 2px;
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    .ui-resizable-frame__handle:hover {
+      --grip-color: var(--color-text-muted);
+      --grip-scale: 1.2;
+    }
+  }
+
+  .ui-resizable-frame__handle[data-drawn] {
+    --grip-color: var(--color-text-2);
+    --grip-scale: 0.92;
+
+    & .ui-resizable-frame__grip {
+      transition:
+        scale var(--duration-press) var(--ease-out),
+        background-color var(--duration-press) var(--ease-out);
+    }
+  }
+
+  .ui-resizable-frame__handle:focus-visible {
+    & > span.ui-resizable-frame__grip {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    & .ui-resizable-frame__ring {
+      opacity: 1;
+    }
+  }
+
+  .ui-resizable-frame__size {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: calc(100% + var(--space-2));
+    inset-inline-end: 0;
+    padding: 5px var(--space-5);
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: var(--color-tooltip);
+    box-shadow: var(--shadow-popover);
+    color: var(--color-on-tooltip);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-resizable-frame__size[data-shown] {
+    opacity: 1;
+    transition: opacity var(--fade-in);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-resizable-frame__handle {
+      --grip-scale: 1 !important;
+    }
+  }
+}

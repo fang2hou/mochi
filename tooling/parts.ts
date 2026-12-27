@@ -306,6 +306,17 @@ const id = toast.add({
     use: "Interactive rows that open an item, with status and actions.",
     not: "metrics to compare (`table`).",
   },
+  "resizable-frame": {
+    use: "A preview box whose width, height, or both (`axis`) people resize with a handle outside its edge to check how content adapts, as in documentation, previews, and playgrounds. Set `defaultSize`, `minSize`, and `maxSize` in pixels as `{ width, height }`, or control the size with `size` and `onSizeChange`, with `onSizeCommitted` firing once at the end. The frame never grows wider than its container, `snaps` replaces the common widths at which dragging catches, and double-clicking or pressing Enter restores the initial size.",
+    not: "app panes that share a space (`resizable`), or text fields that grow with their text (`textarea`).",
+    sample: `<ResizableFrame
+  defaultSize={{ width: 420 }}
+  minSize={{ width: 240 }}
+  style={{ padding: "var(--space-10)" }}
+>
+  <OrderHeader />
+</ResizableFrame>`,
+  },
   resizable: {
     use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",
     not: "app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).",

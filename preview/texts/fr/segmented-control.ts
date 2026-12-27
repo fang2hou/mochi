@@ -27,8 +27,7 @@ export default {
     loading: "Compteurs en chargement",
     disabled: "Désactivé",
     option: "Option désactivée",
-    fill: "Pleine largeur",
-    fillNote: "Tirez le coin inférieur droit pour faire varier la largeur.",
+    fill: "Répartition sur toute la largeur",
     scene: "Filtrer une liste",
     period: "Période",
     day: "Jour",
@@ -47,5 +46,11 @@ export default {
     m1: "Point trimestriel",
     m2: "Lancement de la V2",
     m3: "Débrief candidat",
+    room: "Adaptation à l’espace disponible",
+    roomNote:
+      'Avec shorten="auto", les libellés se réduisent en icônes un par un à mesure que le reste du contenu occupe l’espace.',
+    projects: "Projets",
+    search: "Rechercher des projets",
+    closeSearch: "Fermer la recherche",
   },
 } satisfies FurtherTexts<typeof import("../../demos/segmented-control")>;

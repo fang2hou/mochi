@@ -1,4 +1,6 @@
+import { AudioLines, Ear, Plug } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ThinkingIcon } from "../../registry/ui/agent-icons";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import {
   type VoiceCaption,
@@ -107,14 +109,15 @@ function States() {
       }}
     >
       <SegmentedControl
+        shorten="auto"
         label={t.states}
         value={state}
         onValueChange={setState}
         options={[
-          { value: "connecting", label: t.names.connecting },
-          { value: "listening", label: t.names.listening },
-          { value: "thinking", label: t.names.thinking },
-          { value: "speaking", label: t.names.speaking },
+          { value: "connecting", label: t.names.connecting, short: Plug },
+          { value: "listening", label: t.names.listening, short: Ear },
+          { value: "thinking", label: t.names.thinking, short: ThinkingIcon },
+          { value: "speaking", label: t.names.speaking, short: AudioLines },
         ]}
       />
       <VoiceConversation

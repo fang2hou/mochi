@@ -577,10 +577,14 @@ export class SegmentMovement {
     const timing = { duration: clock.ms, easing: clock.easing };
     const lengthIn = (side: "from" | "to") =>
       `${sum(this.#items.map((item) => item[side].width)) + this.#gaps}px`;
-    const whole = track.animate(
-      { "--segments-wish": [lengthIn("from"), lengthIn("to")] },
-      timing,
-    );
+    // With `auto` the track always takes the room there is. Held at the length of its names it would not hear that the
+    // room grows, and leap at the end.
+    const wish = track.style.getPropertyValue("--segments-wish");
+    const lengths =
+      shorteningOf(this.#row) === "auto"
+        ? [wish, wish]
+        : [lengthIn("from"), lengthIn("to")];
+    const whole = track.animate({ "--segments-wish": lengths }, timing);
     // The first of them tells how far the way is, and the last one holds the room of the row.
     const animations = [
       ...this.#items.flatMap(({ element, label, from, to }) => [

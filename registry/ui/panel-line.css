@@ -113,15 +113,4 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
-
-  .ui-panel-line__veil {
-    position: fixed;
-    inset: 0;
-    z-index: var(--layer-tooltip);
-    cursor: col-resize;
-  }
-
-  .ui-panel-line__veil[data-panels="vertical"] {
-    cursor: row-resize;
-  }
 }

@@ -65,6 +65,7 @@ export default {
     "action-bar": "액션 바",
     "error-boundary": "에러 바운더리",
     resizable: "크기 조절 패널",
+    "resizable-frame": "크기 조절 프레임",
     "date-label": "날짜 표시",
     "elapsed-time": "경과 시간",
     calendar: "달력",
