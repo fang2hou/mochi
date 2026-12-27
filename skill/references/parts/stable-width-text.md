@@ -16,7 +16,7 @@ Files: `stable-width-text.tsx`, `stable-width-text.css`. Comes with: `part`, `te
 
 ## Types
 
-- `TextMorphProps`: `{ text: string; sharedRef?: RefObject<SeenText | null> }`
+- `TextMorphProps`: `{ text: string; sharedRef?: RefObject<SeenText | null>; inPlace?: boolean }`
 
 ## Sample
 

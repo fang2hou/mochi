@@ -1,4 +1,4 @@
-import { Copy } from "lucide-react";
+import { Copy, ScrollText } from "lucide-react";
 import { useState } from "react";
 import { AgentFilledIcon } from "../../registry/ui/agent-icons";
 import {
@@ -77,7 +77,11 @@ function PromptDialog() {
   const pieces = prompt.split(/^```\w*\n?/m);
   return (
     <Dialog>
-      <DialogTrigger render={<Button tone="secondary" />}>
+      <DialogTrigger
+        render={
+          <Button tone="secondary" leading={<Icon icon={ScrollText} />} />
+        }
+      >
         {t.read}
       </DialogTrigger>
       <DialogContent className="pv-prompt">

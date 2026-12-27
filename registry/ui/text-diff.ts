@@ -216,6 +216,14 @@ export function textDiff(
       other.at + to,
     ]),
   );
+  return { kept, gaps: gapsBetween(kept, old, next) };
+}
+
+function gapsBetween(
+  kept: readonly Span[],
+  old: readonly string[],
+  next: readonly string[],
+): readonly Gap[] {
   const gaps: Gap[] = [];
   let [from, to] = [0, 0];
   for (const [oldAt, nextAt] of [...kept, [old.length, next.length] as const]) {
@@ -227,7 +235,7 @@ export function textDiff(
       });
     [from, to] = [oldAt + 1, nextAt + 1];
   }
-  return { kept, gaps };
+  return gaps;
 }
 
 export interface Spot {
@@ -269,6 +277,17 @@ export function seenAt(share: number, { letters, leaving }: Passage): Passage {
   };
 }
 
+export interface PassageWay {
+  // How far the place the letters are counted from goes along the line meanwhile. What comes or goes makes up for it, so
+  // that it is seen to go up or down alone.
+  readonly drift?: number;
+  // No letter goes along the line: one with another place there goes and comes like the others.
+  readonly inPlace?: boolean;
+}
+
+// Less than this along the line is nobody's movement, only rounding.
+const leastAside = 0.5;
+
 const isStill = ({ from, to }: Letter) =>
   from.ink === 1 &&
   to.ink === 1 &&
@@ -279,22 +298,33 @@ export const moves = (letter: Letter): boolean => !isStill(letter);
 
 // Goes on from what is seen: a letter that is going and is wanted again turns round, and whatever one letter of a place
 // loses in ink another one gains in the same moment, so the place is never empty.
-export function passageTo(seen: Passage, next: readonly Letter[]): Passage {
-  const { kept, gaps } = textDiff(
-    seen.letters.map(({ text }) => text),
-    next.map(({ text }) => text),
-  );
+export function passageTo(
+  seen: Passage,
+  next: readonly Letter[],
+  { drift = 0, inPlace = false }: PassageWay = {},
+): Passage {
+  const old = seen.letters.map(({ text }) => text);
+  const wanted = next.map(({ text }) => text);
+  const diff = textDiff(old, wanted);
+  const isAside = (from: Spot | undefined, to: Spot | undefined) =>
+    Math.abs((from?.x ?? 0) - (to?.x ?? 0) - drift) >= leastAside;
+  const kept = inPlace
+    ? diff.kept.filter(
+        ([from, to]) => !isAside(seen.letters[from]?.to, next[to]?.to),
+      )
+    : diff.kept;
+  const gaps = inPlace ? gapsBetween(kept, old, wanted) : diff.gaps;
   const letters = [...next];
   const leaving = seen.leaving.map((letter) => ({
     ...letter,
-    to: { ...letter.to, ink: 0 },
+    to: { ...letter.to, x: letter.to.x - drift, ink: 0 },
   }));
   const goes = (letter: Letter, way: number) =>
     leaving.push({
       ...letter,
       from: letter.to,
       to: {
-        x: letter.to.x,
+        x: letter.to.x - drift,
         y: letter.to.y - way * parting * letter.height,
         ink: 0,
       },
@@ -305,7 +335,7 @@ export function passageTo(seen: Passage, next: readonly Letter[]): Passage {
     letters[at] = {
       ...letter,
       from: back?.from ?? {
-        x: letter.to.x,
+        x: letter.to.x + drift,
         y: letter.to.y + way * parting * letter.height,
         ink: 0,
       },
@@ -320,8 +350,11 @@ export function passageTo(seen: Passage, next: readonly Letter[]): Passage {
           going !== undefined &&
           going.text === letter.text &&
           going.from.ink < 1 &&
-          Math.hypot(going.from.x - letter.to.x, going.from.y - letter.to.y) <
-            letter.height
+          !(inPlace && isAside(going.from, letter.to)) &&
+          Math.hypot(
+            going.from.x - letter.to.x - drift,
+            going.from.y - letter.to.y,
+          ) < letter.height
         );
       }),
     );
