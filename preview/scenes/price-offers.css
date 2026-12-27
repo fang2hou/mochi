@@ -12,4 +12,8 @@
     width: calc(100% - 20px);
     zoom: 1;
   }
+
+  .pv-scene--price-offers .ui-price-offers__more {
+    display: none;
+  }
 }

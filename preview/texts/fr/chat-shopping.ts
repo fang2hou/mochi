@@ -153,7 +153,6 @@ export default {
     changeColour: "Changer de couleur",
     changeTo: (colour) => `Passer en ${colour}`,
     cancel: "Annuler la commande",
-    cancelYes: "Annuler la commande",
     cancelTitle: "Annuler cette commande ?",
     cancelBody: (name, sum) =>
       `${name} ne sera pas expédié et ${sum} seront remboursés sur votre moyen de paiement.`,
@@ -163,7 +162,7 @@ export default {
     newPlace: "Nouvelle adresse",
     redirectNote:
       "Le changement d’adresse est gratuit et la date de livraison ne change pas.",
-    redirect: (place) => `Livrer plutôt à cette adresse (${place})`,
+    redirect: (place) => `Livrer à : ${place}`,
     redirected: "Adresse modifiée",
     marks:
       "Ceci est une démonstration, aucun achat réel n’est effectué. Les logos de paiement appartiennent à leurs propriétaires respectifs.",

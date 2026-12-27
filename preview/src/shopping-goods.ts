@@ -132,3 +132,11 @@ export const historyOf = (price: number, step: number): readonly number[] =>
   course.map((share) =>
     share === 1 ? price : Math.round((price * share) / step) * step,
   );
+
+// In a sentence the month is written out: a short one may end in a point of its own.
+export const writtenDay = (time: number, locale: string): string =>
+  new Intl.DateTimeFormat(locale, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }).format(time);

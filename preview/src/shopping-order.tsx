@@ -45,6 +45,7 @@ import {
   type PlaceId,
   type ShopId,
   shopsByPrice,
+  writtenDay,
 } from "./shopping-goods";
 import { type ShoppingTexts, shoppingTexts } from "./shopping-texts";
 import { WorkFoot } from "./work-foot";
@@ -260,7 +261,7 @@ export function ShoppingOrder({
             sum,
             name,
             store: t.shops[shop],
-            day,
+            day: writtenDay(arrivesOn[goods], locale),
           }),
         afterDoneMs,
       );

@@ -112,8 +112,6 @@ export interface ShoppingTexts {
   readonly cancel: string;
   readonly cancelTitle: string;
   readonly cancelBody: (name: string, sum: string) => string;
-  // Beside `keep` in a dialog, with little room on a phone.
-  readonly cancelYes: string;
   readonly cancelled: (sum: string) => string;
   readonly keep: string;
   readonly newPlace: string;
@@ -273,7 +271,6 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     changeColour: "色を変える",
     changeTo: (colour) => `${colour}に変更する`,
     cancel: "注文をキャンセル",
-    cancelYes: "注文をキャンセル",
     cancelTitle: "この注文をキャンセルしますか？",
     cancelBody: (name, sum) =>
       `${name}の発送を止め、お支払い方法へ${sum}を返金します。`,
@@ -541,7 +538,6 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     changeColour: "修改颜色",
     changeTo: (colour) => `改为${colour}`,
     cancel: "取消订单",
-    cancelYes: "取消订单",
     cancelTitle: "确认取消这笔订单？",
     cancelBody: (name, sum) => `${name}将停止发货，实付的 ${sum} 会原路退回。`,
     cancelled: (sum) => `订单已取消，${sum} 将在5个工作日内原路退回。`,
@@ -806,7 +802,6 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     changeColour: "Change color",
     changeTo: (colour) => `Switch to ${colour}`,
     cancel: "Cancel order",
-    cancelYes: "Cancel order",
     cancelTitle: "Cancel this order?",
     cancelBody: (name, sum) =>
       `${name} won’t ship, and ${sum} will be refunded to the original payment method.`,

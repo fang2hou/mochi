@@ -11,5 +11,11 @@
   .pv-scene--comparison .ui-comparison {
     width: calc(100% - 20px);
     zoom: 1;
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .pv-scene--comparison .ui-comparison__table tr > :nth-child(n) {
+    padding: var(--space-1) var(--space-2);
   }
 }

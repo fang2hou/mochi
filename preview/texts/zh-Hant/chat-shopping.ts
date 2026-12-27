@@ -143,7 +143,6 @@ export default {
     changeColour: "更改顏色",
     changeTo: (colour) => `改為${colour}`,
     cancel: "取消訂單",
-    cancelYes: "取消訂單",
     cancelTitle: "確定要取消這筆訂單嗎？",
     cancelBody: (name, sum) => `${name}將不會出貨，${sum} 會退回原付款方式。`,
     cancelled: (sum) => `已取消訂單，${sum} 會在5天內退回原付款方式。`,

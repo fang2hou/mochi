@@ -8,4 +8,8 @@
     width: calc(100% - 28px);
     zoom: 1;
   }
+
+  .pv-scene--order-summary .ui-order-summary__note {
+    display: none;
+  }
 }

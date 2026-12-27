@@ -152,7 +152,6 @@ export default {
     changeColour: "색상 변경",
     changeTo: (colour) => `${colour} 색상으로 변경`,
     cancel: "주문 취소",
-    cancelYes: "주문 취소",
     cancelTitle: "이 주문을 취소할까요?",
     cancelBody: (name, sum) =>
       `${name} 발송이 취소되며 결제하신 수단으로 ${sum}이 환불됩니다.`,

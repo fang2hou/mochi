@@ -30,6 +30,7 @@ import {
   packedOn,
   type PlaceId,
   type ShopId,
+  writtenDay,
 } from "./shopping-goods";
 import {
   firstPlace,
@@ -170,7 +171,8 @@ export function ShoppingParcel({ work, kept, onKeep, isLast }: WorkProps) {
         tone="danger"
         title={t.cancelTitle}
         body={t.cancelBody(name, bought.sum)}
-        confirmLabel={t.cancelYes}
+        className="pv-shopping__asks"
+        confirmLabel={t.cancel}
         cancelLabel={t.keep}
         onCancel={() => setAsked(false)}
         onConfirm={() => {
@@ -208,7 +210,7 @@ export function ShoppingRedirect({
           onDeliver("redirected", {
             place: place.id,
             address,
-            day: formatDate(arrivesOn[bought.goods], locale, { weekday: true }),
+            day: writtenDay(arrivesOn[bought.goods], locale),
           }),
         afterDoneMs,
       );
