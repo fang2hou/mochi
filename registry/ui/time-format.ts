@@ -53,6 +53,15 @@ const units: ByLanguage<TimeUnits> = {
     seconds: "초",
     gap: " ",
   },
+  fr: {
+    hourOfDay: "",
+    minuteOfHour: "",
+    hours: " h",
+    minutes: " min",
+    minutesAfterHours: " min",
+    seconds: " s",
+    gap: " ",
+  },
   en: {
     hourOfDay: "",
     minuteOfHour: "",

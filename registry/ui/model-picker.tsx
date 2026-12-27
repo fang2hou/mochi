@@ -118,6 +118,7 @@ export function ModelPicker<
       zh: { model: "模型", effort: "思考时间" },
       "zh-Hant": { model: "模型", effort: "推理強度" },
       ko: { model: "모델", effort: "추론 강도" },
+      fr: { model: "Modèle", effort: "Effort de raisonnement" },
       en: { model: "Model", effort: "Reasoning effort" },
     },
     { model: modelLabel, effort: effortLabel },

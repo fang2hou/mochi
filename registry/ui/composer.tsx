@@ -129,6 +129,15 @@ export function Composer({
         talk: "음성 대화 시작",
         drop: "여기에 파일을 놓아 첨부",
       },
+      fr: {
+        label: "Message",
+        placeholder: "Poser une question",
+        send: "Envoyer",
+        stop: "Arrêter",
+        queue: "Mettre en file d’attente",
+        talk: "Démarrer la discussion vocale",
+        drop: "Déposer des fichiers à joindre",
+      },
       en: {
         label: "Message",
         placeholder: "Ask anything",

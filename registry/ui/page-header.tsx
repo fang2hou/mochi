@@ -24,6 +24,7 @@ const texts: UiTexts<"rename" | "name"> = {
   zh: { rename: "重命名", name: "名称" },
   "zh-Hant": { rename: "重新命名", name: "名稱" },
   ko: { rename: "이름 변경", name: "이름" },
+  fr: { rename: "Renommer", name: "Nom" },
   en: { rename: "Rename", name: "Name" },
 };
 

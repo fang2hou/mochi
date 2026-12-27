@@ -6,7 +6,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `button`: Actions triggered on press; `IconButton` when the icon alone is clear, with its name as `label`. Not for: async actions (`feedback`), or on-off states (`toggle`).
 - `icon`: Renders any Lucide icon at five sizes with matched stroke widths. Use `lucide-react` outlines by default; use `lucide-extended-react` filled icons for active states (`pressedIcon` on `toggle`) and duotone icons for large, subtle spots like an `empty-state` (20 px and up, best in light mode). Not for: icons on tinted tiles (except the type icon in `preview-card`), or agent, reasoning, and voice icons (`agent-icons`).
-- `ui-text`: Localizes built-in UI strings (Japanese, Chinese, Korean, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone. Not for: your app’s own text.
+- `ui-text`: Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone. Not for: your app’s own text.
 
 ## Inputs
 

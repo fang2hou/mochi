@@ -1,0 +1,45 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "Exemple de base",
+    name: "Nom",
+    role: "Service",
+    place: "Site",
+    p1: "Camille Laurent",
+    p2: "Julien Marchand",
+    p3: "Inès Moreau",
+    r1: "Commercial",
+    r2: "Ingénierie",
+    r3: "Finance",
+    c1: "Paris",
+    c2: "Lyon",
+    c3: "Nantes",
+    highlight: "Ligne mise en avant",
+    figures: "Chiffres et total",
+    caption: "Avec légende",
+    inCard: "Dans une carte",
+    loadingNote:
+      "Passez fixed pour figer la largeur des colonnes et éviter tout décalage de mise en page à l’arrivée des données.",
+    figuresNote:
+      "Les colonnes numériques s’alignent sur les chiffres pour faciliter la lecture.",
+    loading: "Chargement",
+    usage: "Utilisation mensuelle",
+    tax: "Montants TTC",
+    oct: "Oct.",
+    nov: "Nov.",
+    dec: "Déc.",
+    total: "Total",
+    month: "Mois",
+    times: "Réunions",
+    minutes: "Minutes",
+    cost: "Coût",
+    costs: {
+      oct: "1 240 €",
+      nov: "1 490 €",
+      dec: "1 135 €",
+      twoMonths: "2 730 €",
+      threeMonths: "3 865 €",
+    },
+  },
+} satisfies FurtherTexts<typeof import("../../demos/table")>;

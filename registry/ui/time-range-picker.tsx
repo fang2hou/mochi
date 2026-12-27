@@ -77,6 +77,13 @@ export function TimeRangePicker({
         endTime: "종료 시간",
         comma: ", ",
       },
+      fr: {
+        start: "Début",
+        end: "Fin",
+        startTime: "Heure de début",
+        endTime: "Heure de fin",
+        comma: ", ",
+      },
       en: {
         start: "Start",
         end: "End",

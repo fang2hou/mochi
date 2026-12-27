@@ -120,6 +120,12 @@ export function Attachment({
         uploading: "업로드 중",
         failed: "업로드 실패",
       },
+      fr: {
+        remove: "Retirer la pièce jointe",
+        retry: "Réessayer l’envoi",
+        uploading: "Envoi en cours",
+        failed: "Échec de l’envoi",
+      },
       en: {
         remove: "Remove attachment",
         retry: "Retry upload",

@@ -8,4 +8,4 @@ bunx --bun shadcn@latest add fang2hou/mochi/context-use
 
 Files: `context-use.ts`. Comes with: `locale`.
 
-Also exports: `shareOfContext`, `contextLevelOf(share: number): ContextLevel`, `formatAmount`, `usedText`.
+Also exports: `shareOfContext`, `contextLevelOf(share: number): ContextLevel`, `formatAmount`, `formatShare`, `usedText`.

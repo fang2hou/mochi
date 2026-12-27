@@ -1,0 +1,30 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "Exemple de base",
+    row: "En ligne",
+    withText: "Avec descriptions",
+    cards: "En cartes",
+    cardsNote: "",
+    oneDisabled: "Option désactivée",
+    disabled: "Désactivé",
+    scene: "Mode de livraison",
+    fee: "Livraison",
+    free: "Offerte",
+    yen: "5 €",
+    range: "Notifications",
+    all: "Toute l’activité",
+    mine: "Mentions et réponses",
+    none: "Aucune",
+    digest: "Résumé quotidien",
+    language: "Langue",
+    delivery: "Mode de livraison",
+    standard: "Standard",
+    standardNote: "3 à 5 jours ouvrés, offerte.",
+    express: "Express",
+    expressNote: "Lendemain ouvré, 5 €.",
+    pickup: "Retrait sur place",
+    pickupNote: "Vous recevrez un e-mail dès que la commande sera prête.",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/radio-group")>;

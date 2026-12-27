@@ -109,6 +109,13 @@ export function MessageQueue({
         sendNow: "지금 보내기",
         save: "저장",
       },
+      fr: {
+        label: "Messages en attente",
+        edit: "Modifier",
+        remove: "Retirer",
+        sendNow: "Envoyer",
+        save: "Enregistrer",
+      },
       en: {
         label: "Queued messages",
         edit: "Edit",

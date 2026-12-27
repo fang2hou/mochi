@@ -1,4 +1,4 @@
-import { localeOf } from "./locale";
+import { languageOf, localeOf } from "./locale";
 
 export type FileKind =
   | "document"
@@ -61,6 +61,7 @@ export function cutFileName(
 }
 
 const sizeUnits = ["KB", "MB", "GB", "TB"] as const;
+const byteUnits = ["ko", "Mo", "Go", "To"] as const;
 
 export function formatFileSize(bytes: number, locale = "ja"): string {
   const amount = (value: number, digits: number) =>
@@ -75,5 +76,6 @@ export function formatFileSize(bytes: number, locale = "ja"): string {
     unit++;
   }
   const shown = bytes > 0 && value < 1 && unit === 0 ? 1 : value;
-  return `${amount(shown, shown < 10 && unit > 0 ? 1 : 0)} ${sizeUnits[unit]}`;
+  const units = languageOf(locale) === "fr" ? byteUnits : sizeUnits;
+  return `${amount(shown, shown < 10 && unit > 0 ? 1 : 0)} ${units[unit]}`;
 }

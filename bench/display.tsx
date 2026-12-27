@@ -73,6 +73,7 @@ function OwnWords({ turn }: Turn) {
       ja: { close: "閉じる" },
       zh: { close: "关闭" },
       ko: { close: "닫기" },
+      fr: { close: "Fermer" },
       en: { close: "Close" },
     },
     { close: isOdd(turn) ? "Done" : undefined },

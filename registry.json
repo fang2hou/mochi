@@ -4201,7 +4201,7 @@
       "name": "ui-text",
       "type": "registry:ui",
       "title": "Localization",
-      "description": "Localizes built-in UI strings (Japanese, Chinese, Korean, or English fallback) and sets the date locale via UiTextProvider or <html lang> alone.",
+      "description": "Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via UiTextProvider or <html lang> alone.",
       "categories": ["basics"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/locale", "fang2hou/mochi/theme"],

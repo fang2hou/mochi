@@ -1,0 +1,41 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "Exemple de base",
+    withIcon: "Avec icône",
+    withUnit: "Avec unité",
+    withButton: "Avec bouton",
+    passwordField: "Mot de passe",
+    emailWrong: "thomas@",
+    mail: "claire.moreau@atelier-nord.fr",
+    number: "Identifiant de réunion",
+    sizesNote:
+      "Quatre hauteurs au choix (40, 36, 32 et 28 px), avec un rayon d’angle proportionnel.",
+    scene: "Ajout avec Entrée",
+    sizes: "Tailles",
+    meeting: "Nom de la réunion",
+    review: "Point trimestriel",
+    enterName: "Saisir un nom de réunion",
+    invalid: "Invalide",
+    readOnly: "Lecture seule",
+    disabled: "Désactivé",
+    email: "Adresse e-mail",
+    room: "Salle",
+    room2: "Salle 2",
+    budget: "Budget",
+    tax: "TTC",
+    password: "Mot de passe",
+    hide: "Masquer",
+    show: "Afficher",
+    invite: "Lien d’invitation",
+    copy: "Copier",
+    sceneNote:
+      "La touche Entrée ajoute l’élément, sans interférer avec une saisie IME en cours.",
+    lastTime: "Actions à suivre de la dernière réunion",
+    nextTerm: "Répartition des rôles au prochain trimestre",
+    addAgenda: "Ajouter un point",
+    add: "Ajouter",
+    sign: "€",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/input")>;

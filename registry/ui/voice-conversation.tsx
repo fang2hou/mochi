@@ -160,6 +160,17 @@ export function VoiceConversation({
         speaking: "말하고 있습니다",
         muted: "음소거됨",
       },
+      fr: {
+        label: "Discussion vocale",
+        mute: "Silence",
+        interrupt: "Interrompre",
+        end: "Fin",
+        connecting: "Connexion",
+        listening: "À l’écoute",
+        thinking: "Réflexion",
+        speaking: "Parle",
+        muted: "Micro coupé",
+      },
       en: {
         label: "Voice conversation",
         mute: "Mute",

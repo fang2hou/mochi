@@ -1,11 +1,11 @@
-export type UiLanguage = "ja" | "zh" | "ko" | "en";
+export type UiLanguage = "ja" | "zh" | "ko" | "fr" | "en";
 
 // Traditional Chinese is optional: without it `zh-TW` reads the Simplified text.
 export type ByLanguage<Text> = Readonly<Record<UiLanguage, Text>> & {
   readonly "zh-Hant"?: Text;
 };
 
-const languages: readonly UiLanguage[] = ["ja", "zh", "ko", "en"];
+const languages: readonly UiLanguage[] = ["ja", "zh", "ko", "fr", "en"];
 
 const locales = new Map<string, string>();
 

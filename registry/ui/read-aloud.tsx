@@ -76,6 +76,15 @@ export function ReadAloud({
         paused: "일시 정지했습니다",
         stopped: "읽기를 마쳤습니다",
       },
+      fr: {
+        read: "Lire à voix haute",
+        pause: "Mettre la lecture en pause",
+        resume: "Reprendre la lecture",
+        stop: "Arrêter la lecture",
+        playing: "Lecture en cours",
+        paused: "En pause",
+        stopped: "Lecture arrêtée",
+      },
       en: {
         read: "Read aloud",
         pause: "Pause reading",

@@ -8,13 +8,13 @@ Named after the Japanese rice cake, mochi has a soft, responsive feel: rounded s
 
 Keyboard navigation, focus management, and screen reader roles and labels come built in through Base UI.
 
-- The live preview includes interactive examples, copyable code, prop tables, and design tokens for every component in English, Japanese, Simplified and Traditional Chinese, and Korean.
+- The live preview includes interactive examples, copyable code, prop tables, and design tokens for every component in English, Japanese, Simplified and Traditional Chinese, Korean, and French.
 - Set up with a coding agent in one step using [the setup prompt, agent skill, and MCP configuration](#set-up-with-your-agent).
 - Contributing and architecture guidelines: [AGENTS.md](AGENTS.md).
 
 ## Set up with your agent
 
-Copy this prompt and paste it into your coding agent. It installs mochi in your project, adds the skill, connects MCP, and verifies the setup. The [live site](https://mochi.fang2hou.com/) also provides the prompt in Japanese, Simplified and Traditional Chinese, and Korean.
+Copy this prompt and paste it into your coding agent. It installs mochi in your project, adds the skill, connects MCP, and verifies the setup. The [live site](https://mochi.fang2hou.com/) also provides the prompt in Japanese, Simplified and Traditional Chinese, Korean, and French.
 
 <details>
 <summary>Setup prompt</summary>
@@ -207,7 +207,7 @@ Each component imports its own stylesheet automatically.
 - **Fonts.** `bunx --bun shadcn@latest add fang2hou/mochi/fonts` installs `fonts.css` (import alongside `tokens.css`) and the font license. It loads Outfit for Latin characters and digits in every language (50 KB across three weights). Because the CLI only writes text files, it prints commands to download the `.woff2` files into `public/fonts`.
 - **Japanese, Chinese, and Korean fonts** are separate registry items that include `fonts` automatically, so projects only add what they need: `fonts-ja` (M PLUS 1p, 3 MB in 360 unicode-range subsets), `fonts-zh` (IBM Plex Sans SC, 17 MB in 648), `fonts-zh-hant` (IBM Plex Sans TC, 13 MB in 618), and `fonts-ko` (IBM Plex Sans KR, 3 MB in 282). Browsers only download the subsets used on screen. Import the stylesheet alongside `fonts.css` and run the printed commands. Without these items, text falls back to the OS system font.
 - **Language attributes.** Set `lang` on `<html>` and on any inline span in another language (`<span lang="zh">李晓明</span>`) so font selection, line breaking, and spacing adapt automatically.
-- **Built-in localization.** Component UI strings ship in Japanese, Simplified and Traditional Chinese, Korean, and English. Components read `<html lang>` by default, or `UiTextProvider` from `ui-text` (recommended for SSR), and every string can be overridden via props.
+- **Built-in localization.** Component UI strings ship in Japanese, Simplified and Traditional Chinese, Korean, French, and English. Components read `<html lang>` by default, or `UiTextProvider` from `ui-text` (recommended for SSR), and every string can be overridden via props.
 - **Next.js.** Files that use React hooks, context, or Base UI include `"use client";`. `Icon` is a server-safe component, so Server Components can pass Lucide icons to it directly.
 - **Icons.** Components use outline icons from `lucide-react` by default. `Icon` also supports `lucide-extended-react` (`bun add lucide-extended-react`): filled icons for active toggle states (`pressedIcon` on `Toggle`) and duotone icons at `20px` and above for quiet display areas like `EmptyState`. AI-specific icons (`AgentIcon`, `SubAgentIcon`, `ThinkingIcon`, `VoiceIcon`) ship in the `agent-icons` item.
 

@@ -1,0 +1,38 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "Exemple de base",
+    panes: "Deux volets",
+    whole: "Écran complet",
+    wholeNote:
+      "Chaque volet défile indépendamment sous un en-tête de page fixe.",
+    entry: "Carte centrée",
+    entryNote: "Convient aux pages de connexion, d’erreur ou 404.",
+    title: "Version printemps",
+    untitled: "Sans titre",
+    active: "Actif",
+    switch: "Changer de vue",
+    tasks: "Tâches",
+    settings: "Paramètres",
+    add: "Ajouter",
+    sort: "Trier",
+    progress: "Avancement",
+    done: "Terminées",
+    left: "Restantes",
+    items: "tâches",
+    memo: "Notes",
+    memoText: "Le lancement est fixé au 10 mars.",
+    missing: "Page introuvable",
+    missingText: "Elle a peut-être été supprimée ou son adresse a changé.",
+    home: "Retour à l’accueil",
+    t1: "Relire le devis",
+    t2: "Envoyer le modèle de contrat",
+    t3: "Réserver une salle de réunion",
+    t4: "Cadrer la migration des données",
+    t5: "Répartir la rédaction de la FAQ",
+    t6: "Annoncer la date de lancement",
+    t7: "Régler les droits d’enregistrement",
+    t8: "Préparer le questionnaire",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/page")>;

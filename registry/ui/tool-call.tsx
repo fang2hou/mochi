@@ -66,6 +66,12 @@ export function ToolCallDetail({
         error: "오류",
         waiting: "결과를 기다리는 중",
       },
+      fr: {
+        input: "Entrée",
+        output: "Résultat",
+        error: "Erreur",
+        waiting: "En attente du résultat",
+      },
       en: {
         input: "Input",
         output: "Result",

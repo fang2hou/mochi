@@ -84,6 +84,14 @@ const texts: UiTexts<SidebarWord> = {
     show: "사이드바 표시",
     width: "사이드바 너비",
   },
+  fr: {
+    navigation: "Navigation",
+    open: "Ouvrir la navigation",
+    sidebar: "Barre latérale",
+    hide: "Masquer la barre latérale",
+    show: "Afficher la barre latérale",
+    width: "Largeur de la barre latérale",
+  },
   en: {
     navigation: "Navigation",
     open: "Open navigation",

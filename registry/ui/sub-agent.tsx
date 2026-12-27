@@ -50,6 +50,7 @@ export function SubAgent({
       zh: { result: "汇报" },
       "zh-Hant": { result: "結果" },
       ko: { result: "결과" },
+      fr: { result: "Rapport" },
       en: { result: "Report" },
     },
     { result: resultLabel },

@@ -20,6 +20,7 @@ export function ErrorBanner({
     zh: { failed: "失败" },
     "zh-Hant": { failed: "失敗" },
     ko: { failed: "실패" },
+    fr: { failed: "Échec" },
     en: { failed: "Failed" },
   });
   const props = {

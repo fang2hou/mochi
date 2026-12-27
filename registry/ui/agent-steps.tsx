@@ -86,6 +86,7 @@ export function AgentSteps({
       zh: { failed: "中途停止" },
       "zh-Hant": { failed: "未完成即停止" },
       ko: { failed: "실행이 중단되었습니다" },
+      fr: { failed: "Interrompu avant la fin" },
       en: { failed: "Stopped before finishing" },
     },
     { failed: failedLabel },

@@ -42,6 +42,7 @@ export function SkeletonGroup({
       zh: { label: "正在加载" },
       "zh-Hant": { label: "正在載入" },
       ko: { label: "불러오는 중" },
+      fr: { label: "Chargement" },
       en: { label: "Loading" },
     },
     { label },

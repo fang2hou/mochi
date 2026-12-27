@@ -44,4 +44,5 @@ test("a size is said in the unit that suits it", () => {
   expect(formatFileSize(999_900, "en")).toBe("1 MB");
   expect(formatFileSize(2_440_000, "en")).toBe("2.4 MB");
   expect(formatFileSize(48_200_000, "en")).toBe("48 MB");
+  expect(formatFileSize(2_440_000, "fr")).toBe("2,4 Mo");
 });

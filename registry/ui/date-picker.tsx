@@ -17,6 +17,7 @@ const calendarName: ByLanguage<(label: string) => string> = {
   zh: (label) => `${label}日历`,
   "zh-Hant": (label) => `${label}日曆`,
   ko: (label) => `${label} 달력`,
+  fr: (label) => `Calendrier pour ${label}`,
   en: (label) => `${label} calendar`,
 };
 
@@ -57,6 +58,7 @@ export function DatePicker({
       zh: { placeholder: "选择日期" },
       "zh-Hant": { placeholder: "選擇日期" },
       ko: { placeholder: "날짜 선택" },
+      fr: { placeholder: "Choisir une date" },
       en: { placeholder: "Select a date" },
     },
     { placeholder },
