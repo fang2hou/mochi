@@ -1,25 +1,48 @@
-.pv-star-link__star {
-  fill: transparent;
-  transition:
-    fill var(--fade-in),
-    scale var(--duration-lively) var(--spring-lively);
+@property --star-gold {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 
-.pv-star-link:focus-visible .pv-star-link__star {
-  fill: var(--color-accent-fill);
-  scale: 1.15;
+.pv-star-link {
+  --star-scale: 1;
+}
+
+.pv-star-link:is(:focus-visible, :active) {
+  --star-gold: 1;
+  --star-scale: 1.15;
+}
+
+.pv-star-link:focus-visible:not(:active) {
+  --press-shade: var(--button-hover);
 }
 
 @media (hover: hover) {
-  .pv-star-link:hover .pv-star-link__star {
-    fill: var(--color-accent-fill);
-    scale: 1.15;
+  .pv-star-link:hover {
+    --star-gold: 1;
+    --star-scale: 1.15;
   }
 }
 
+/* One gold for line and ground, weighed against the button while it is pressed, where it is deepest. */
+.pv-star-link__star {
+  --tint-ground: light-dark(
+    color-mix(in srgb, var(--color-fill), var(--color-text-strong) 14%),
+    var(--color-surface)
+  );
+  --tint-spread: 0;
+  --tint-share: calc(var(--star-gold) * 100%);
+
+  fill: var(--icon-paint);
+  fill-opacity: var(--star-gold);
+  scale: var(--star-scale);
+  transition:
+    --star-gold var(--fade-in),
+    scale var(--duration-lively) var(--spring-lively);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pv-star-link .pv-star-link__star {
+  .pv-star-link__star {
     scale: none;
-    transition: none;
   }
 }

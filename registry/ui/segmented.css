@@ -272,25 +272,6 @@
         --name-tuck: var(--segment-gap);
       }
     }
-
-    @media (hover: none) {
-      [data-shorten="all"]
-        > &:is([data-checked], [data-active], [data-selected])
-        > .ui-segmented__names {
-        --name-open: 1;
-        --name-tuck: 0px;
-
-        & > .ui-segmented__name {
-          position: static;
-          opacity: 1;
-        }
-
-        & > .ui-segmented__short {
-          position: absolute;
-          opacity: 0;
-        }
-      }
-    }
   }
 
   .ui-segmented--fill {

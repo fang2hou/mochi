@@ -360,12 +360,11 @@ export class SegmentMovement {
   }
 
   #ask(items: readonly HTMLElement[], chosen: HTMLElement | null): SegmentAsk {
-    const { item, isFinger } = this.#pointer;
+    const { item } = this.#pointer;
     return {
       shorten: shorteningOf(this.#row),
       chosen: chosen === null ? -1 : items.indexOf(chosen),
       pointed: item === undefined ? -1 : items.indexOf(item),
-      touch: isFinger || matchMedia("(hover: none)").matches,
     };
   }
 

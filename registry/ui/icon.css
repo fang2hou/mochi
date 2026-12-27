@@ -91,9 +91,9 @@
   /* The highlight of the theme, light above and deep below, as the mochi has it, with 3 to 1 for the two together. The
      ground brings its light along as the alpha of a black: so one colour knows both, `--of-ground` and, times
      `--in-full`, the chroma of the highlight. Yellow turns to amber as it gets deeper. In a and b, for a browser may
-     forget the hue of a pale colour. */
+     forget the hue of a pale colour. `--tint-spread` is how far the two stand from their middle; at 0 they are one. */
   .ui-icon__stop--theme {
-    --tint-step: 0.07;
+    --tint-step: var(--tint-spread, 0.07);
     --in-full: 2 * alpha;
     --of-ground: (2 * alpha - 1);
     --is-deep: clamp(0, (0.18 - var(--of-ground)) * 100000, 1);
@@ -124,7 +124,7 @@
   }
 
   .ui-icon__stop--deep {
-    --tint-step: -0.07;
+    --tint-step: calc(-1 * var(--tint-spread, 0.07));
   }
 
   @media (forced-colors: active) {

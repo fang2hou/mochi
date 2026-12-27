@@ -29,7 +29,7 @@ export function RepositoryButton() {
 }
 
 interface StarLinkProps {
-  // An outline that fills under the pointer or with the focus.
+  // An outline that turns gold as a whole under the pointer, with the focus and under a finger.
   readonly withStar?: boolean;
 }
 
@@ -43,7 +43,9 @@ export function StarLink({ withStar = false }: StarLinkProps) {
       className="pv-star-link"
       leading={<Icon icon={GitHubMark} />}
       trailing={
-        withStar ? <Icon icon={Star} className="pv-star-link__star" /> : null
+        withStar ? (
+          <Icon icon={Star} color="theme" className="pv-star-link__star" />
+        ) : null
       }
     >
       {star}

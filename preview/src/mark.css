@@ -78,3 +78,10 @@
     var(--color-knob)
   );
 }
+
+.pv-brand-word {
+  height: 0.76em;
+  margin-inline: 0.06em 0.12em;
+  overflow: visible;
+  fill: var(--color-text-strong);
+}

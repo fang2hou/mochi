@@ -42,10 +42,12 @@ const nameInMenu = (language: SiteLanguage) =>
 interface DrawnNameProps {
   readonly name: (typeof languageNames)[keyof typeof languageNames];
   readonly isShown?: boolean;
+  readonly isShort?: boolean;
 }
 
-function DrawnName({ name, isShown = true }: DrawnNameProps) {
-  const { first, rest, width } = name;
+function DrawnName({ name, isShown = true, isShort = false }: DrawnNameProps) {
+  const { first, rest } = name;
+  const width = isShort ? name.firstWidth : name.width;
   return (
     <svg
       className="pv-language-name"
@@ -56,7 +58,7 @@ function DrawnName({ name, isShown = true }: DrawnNameProps) {
       aria-hidden
     >
       <path d={first} />
-      <path className="pv-language-name__rest" d={rest} />
+      {!isShort && <path className="pv-language-name__rest" d={rest} />}
     </svg>
   );
 }
@@ -80,14 +82,16 @@ interface NamesProps {
   readonly shown: SiteLanguage;
   // All that share the place, so that one fades over into the other.
   readonly sharing: readonly SiteLanguage[];
+  readonly isShort?: boolean;
 }
 
-function Names({ shown, sharing }: NamesProps) {
+function Names({ shown, sharing, isShort }: NamesProps) {
   return sharing.map((language) => (
     <DrawnName
       key={language}
       name={languageNames[language]}
       isShown={language === shown}
+      isShort={isShort}
     />
   ));
 }
@@ -96,13 +100,13 @@ interface PlacedNamesProps extends NamesProps {
   readonly place: number;
 }
 
-function FullNames({ place, ...props }: PlacedNamesProps) {
+function ShortNames({ place, ...props }: PlacedNamesProps) {
   return (
     <span
       className="pv-languages__names"
       style={{ "--place": place } as CSSProperties}
     >
-      <Names {...props} />
+      <Names {...props} isShort />
     </span>
   );
 }
@@ -132,7 +136,7 @@ function OpeningNames({ place, ...props }: PlacedNamesProps) {
 
 interface LanguageSwitchProps {
   readonly label: string;
-  // The names stand there in full, for a finger cannot hover.
+  // As wide as its room, in the settings of a phone.
   readonly touch?: boolean;
 }
 
@@ -189,7 +193,11 @@ export function LanguageSwitch({ label, touch = false }: LanguageSwitchProps) {
                 lang={languageTags[language]}
                 className={segmentClass()}
               >
-                {touch ? <FullNames {...names} /> : <OpeningNames {...names} />}
+                {touch ? (
+                  <ShortNames {...names} />
+                ) : (
+                  <OpeningNames {...names} />
+                )}
               </Radio.Root>
             );
           })}

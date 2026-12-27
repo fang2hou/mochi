@@ -127,7 +127,7 @@ export function OpeningPage() {
         ))}
         <footer className="pv-opening__end">
           <p>
-            <JointedText text={t.closing} />
+            <JointedText text={t.closing} hasBrand />
           </p>
           <StarLink withStar />
         </footer>
