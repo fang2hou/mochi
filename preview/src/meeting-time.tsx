@@ -67,8 +67,9 @@ const shortNamesOf = ({
   far: people.far.short,
 });
 
+// A line may break between the day and the time, and within neither of them.
 const writtenRange = ({ start, end }: TimeRange, locale: string) =>
-  `${formatDate(start, locale, { weekday: true })} ${formatClock(start, locale)}–${formatClock(end, locale)}`;
+  `${formatDate(start, locale, { weekday: true }).replaceAll(" ", "\u00a0")} ${formatClock(start, locale)}\u2060–\u2060${formatClock(end, locale)}`;
 
 const hourFrom = (start: number): TimeRange => ({
   start,
@@ -216,6 +217,7 @@ export function MeetingTime({
       return true;
     });
   const nameOf = (id: string) => t.people[id as PersonId].short;
+  const [before, after] = t.takenNote("\n").split("\n");
   return (
     <section className="pv-work pv-time-work ui-lined" aria-label={t.title}>
       <div
@@ -297,7 +299,9 @@ export function MeetingTime({
               </Button>
             }
           >
-            {t.takenNote(writtenRange(next, locale))}
+            {before}
+            <span className="pv-unbroken">{writtenRange(next, locale)}</span>
+            {after}
           </Notice>
         )}
         <div ref={foot} className="pv-work__foot">

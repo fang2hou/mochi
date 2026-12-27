@@ -89,6 +89,7 @@
   gap: var(--space-4) var(--space-12);
 }
 
+.pv-unbroken,
 .pv-meeting__when,
 .pv-time-work__sum {
   white-space: nowrap;
