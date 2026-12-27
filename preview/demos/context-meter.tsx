@@ -28,9 +28,9 @@ interface MeterTexts {
 const texts = defineTexts<MeterTexts>({
   ja: {
     statesNote:
-      "ホバーするか押すと内訳が開き、80%でアンバー、95%で赤に変わります。",
+      "ホバーまたはクリックで内訳が開き、80%でオレンジ、95%で赤に変わります。",
     enough: "通常状態",
-    low: "残りが少ない状態",
+    low: "残りわずか",
     full: "上限間近",
     conversation: "これまでの会話",
     files: "添付ファイル",
@@ -40,19 +40,19 @@ const texts = defineTexts<MeterTexts>({
       "次の返事から、古いやり取りは要約に置き換わります。大事な内容は新しい会話に移してください。",
   },
   zh: {
-    statesNote: "悬停或点击可查看用量明细，达 80% 变为琥珀色，95% 变为红色。",
+    statesNote: "悬停或点击查看明细，满 80% 变橙色，满 95% 变红色。",
     enough: "用量充足",
     low: "接近上限",
     full: "即将用满",
     conversation: "历史对话",
     files: "附件",
     instructions: "预设指令",
-    lowNote: "移除不再需要的文件，可以聊得更久。",
-    fullNote: "从下次回复起，较早内容将压缩为摘要，重要内容请移至新对话。",
+    lowNote: "删掉用不上的附件，能腾出更多对话空间。",
+    fullNote: "下次回复起会自动压缩早期对话，重要信息建议开新对话继续聊。",
   },
   en: {
     statesNote:
-      "Hover or press for a breakdown of context usage; the meter turns amber at 80% and red at 95%.",
+      "Hover or press the ring for a token breakdown. It turns amber at 80% and red at 95%.",
     enough: "Context usage",
     low: "Approaching limit",
     full: "Almost full",
@@ -61,7 +61,7 @@ const texts = defineTexts<MeterTexts>({
     instructions: "System instructions",
     lowNote: "Remove unused files to keep the conversation going longer.",
     fullNote:
-      "Older messages are summarized starting with the next reply, so carry key details into a new chat.",
+      "Older messages will be summarized starting with the next reply. Start a new chat with key details if you need exact wording.",
   },
 });
 

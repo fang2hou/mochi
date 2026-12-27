@@ -204,7 +204,7 @@ function Section({ id, title, note, children }: SectionProps) {
             <Icon icon={Link} size={16} />
           </a>
         </h2>
-        {note === undefined ? null : <p>{note}</p>}
+        {note ? <p>{note}</p> : null}
       </header>
       {children}
     </section>

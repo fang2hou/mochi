@@ -40,7 +40,7 @@ import { Terminal } from "./terminal";
 
 3 entries differ`}
   state="failed"
-  text="Imported amounts don’t match the receipts"
+  text="Receipt totals don’t match the imported amounts"
   durationMs={1800}
   exitCode={1}
   style={{ width: 560 }}

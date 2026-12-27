@@ -232,7 +232,7 @@
       "name": "activity-row",
       "type": "registry:ui",
       "title": "activity-row",
-      "description": "Shared row primitive for agent activity—icon, label, time, and expandable details—used by agent-steps, reasoning, tool-call, terminal, and sub-agent.",
+      "description": "Shared row primitive for agent activity (icon, label, time, and expandable details) used by agent-steps, reasoning, tool-call, terminal, and sub-agent.",
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
@@ -436,7 +436,7 @@
       "name": "audio-visualizer",
       "type": "registry:ui",
       "title": "Audio visualizer",
-      "description": "Voice level as a row of bars, still in silence and a plain bar under reduced motion.",
+      "description": "Voice level shown as a row of bars; stays still in silence and renders as a plain bar when reduced motion is enabled.",
       "categories": ["agents"],
       "dependencies": [],
       "registryDependencies": [
@@ -588,7 +588,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Inline month calendar localized for names, week start, and days off via <html lang>, UiTextProvider, or locale.",
+      "description": "Inline month calendar with localized month and weekday names, week start, and days off via <html lang>, UiTextProvider, or locale.",
       "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -657,7 +657,7 @@
       "name": "caret",
       "type": "registry:ui",
       "title": "Caret",
-      "description": "Drawn text cursor for a custom editor.",
+      "description": "Visual text cursor for a custom editor.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
@@ -1204,7 +1204,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Modal overlay requiring completion or close before continuing, in five size presets up to near-fullscreen.",
+      "description": "Modal dialog that blocks the page until completed or closed, with five size presets up to near-fullscreen.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1233,7 +1233,7 @@
       "name": "dictation",
       "type": "registry:ui",
       "title": "Dictation",
-      "description": "Voice-to-text input: a mic button beside Send (DictationButton in composer voice) and a listening bar replacing the toolbar (Dictation in row) with audio level, timer, cancel, confirm, and empty-input error messages. Interim words go to uncertain.",
+      "description": "Voice-to-text input: a mic button beside Send (DictationButton in the voice slot of composer) and a listening bar that replaces the toolbar (Dictation in row), with audio level, timer, cancel, confirm, and empty-input errors. Pass interim words to uncertain.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1840,7 +1840,7 @@
     {
       "name": "kbd",
       "type": "registry:ui",
-      "title": "Keyboard key",
+      "title": "Kbd",
       "description": "Displays a key or shortcut inline or at row end.",
       "categories": ["display"],
       "dependencies": [],
@@ -2056,7 +2056,7 @@
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
-      "description": "One turn in an agent chat: user messages in a bubble at the trailing edge, agent replies full-width as plain text with attachments above and actions below, and streaming while generating.",
+      "description": "One turn in an AI chat: user messages in a bubble at the trailing edge, full-width plain-text agent replies with attachments above and actions below, and a streaming state while generating.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2555,7 +2555,7 @@
       "name": "preview-card",
       "type": "registry:ui",
       "title": "Preview card",
-      "description": "Hover preview for links with optional slots—type icon, title with muted subtitle, summary text, and DescriptionList metadata—with automatic spacing.",
+      "description": "Hover preview for links, with automatically spaced slots for a type icon, title and muted subtitle, summary text, and DescriptionList metadata.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2604,7 +2604,7 @@
       "name": "questionnaire",
       "type": "registry:ui",
       "title": "Questionnaire",
-      "description": "Clarifying questions from an agent: one at a time—single choice, multi-select, or free text—with review before submit. Choice lists include a custom-answer row, and sending from the composer below also resolves it (closed).",
+      "description": "Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the composer below also resolves the prompt (closed).",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2754,7 +2754,7 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable panels",
-      "description": "Horizontal or vertical split panels resized via drag or keyboard, such as a list-detail view: ResizablePanelGroup, ResizablePanel (sized in pixels or percentages), and ResizableHandle. collapsible collapses a panel to zero, or to an icon rail with collapsedSize, where a List shows only icons, count as a dot, and ListLabel as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a Tooltip while onCollapsedChange reports collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform rows like messages or files to zero. ResizablePanelHeader provides the panel title and collapse button; storageKey persists sizes.",
+      "description": "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: ResizablePanelGroup, ResizablePanel (sized in pixels or percentages), and ResizableHandle. collapsible collapses a panel to zero, or to an icon rail with collapsedSize, where a List shows only icons, count as a dot, and ListLabel as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a Tooltip when onCollapsedChange reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. ResizablePanelHeader renders the panel title and collapse button, and storageKey persists sizes.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -3057,7 +3057,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "App or site navigation beside content, grouped and searchable; wrap with SidebarProvider and place SidebarTrigger in the header. collapsible hides it via the trigger or Cmd+B or Ctrl+B, revealing an overlay on edge hover while collapsed. resizable enables edge drag resizing. storageKey persists both, and narrow viewports render a drawer automatically. SidebarInset holds the main page, laying out long content once instead of every frame while expanding or collapsing.",
+      "description": "Grouped, searchable app or site navigation beside the main content; wrap with SidebarProvider and place SidebarTrigger in the header. collapsible hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. resizable lets users drag the edge to resize, storageKey persists both states, and narrow viewports switch to a drawer automatically. SidebarInset holds the main page, laying out long content once instead of on every frame while expanding or collapsing.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3592,7 +3592,7 @@
       "name": "text-morph",
       "type": "registry:ui",
       "title": "Text morph",
-      "description": "Animates in-place changes to short text, numbers, titles, or commands: shared characters stay put, changed ones crossfade, and trailing content animates smoothly.",
+      "description": "Animates in-place changes to short text, numbers, titles, or commands: shared characters stay in place, changed ones crossfade, and trailing content moves smoothly.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
@@ -3761,7 +3761,7 @@
       "name": "time-range-picker",
       "type": "registry:ui",
       "title": "Time range picker",
-      "description": "A start and an end within a day.",
+      "description": "Start and end time picker within a single day.",
       "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
@@ -4016,7 +4016,7 @@
       "name": "ui-text",
       "type": "registry:ui",
       "title": "Localization",
-      "description": "Sets built-in component text language (Japanese, Chinese, Korean, or English fallback) and date locale via UiTextProvider or <html lang> alone.",
+      "description": "Localizes built-in UI strings (Japanese, Chinese, Korean, or English fallback) and sets the date locale via UiTextProvider or <html lang> alone.",
       "categories": ["basics"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/locale", "fang2hou/mochi/theme"],

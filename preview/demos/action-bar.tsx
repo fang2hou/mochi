@@ -19,9 +19,8 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    centred: "選択時のアクションバー",
-    centredNote:
-      "framed で要素を 1 つのサーフェスにまとめます。表示と非表示はアニメーションします。",
+    centred: "基本",
+    centredNote: "framed を指定すると、バー全体を1つの枠にまとめます。",
     selection: "選択中の操作",
     backButton: "戻るボタン",
     three: "3件を選択中",
@@ -31,8 +30,9 @@ const texts = defineTexts({
     back: "一覧へ戻る",
   },
   zh: {
-    centred: "窗口底部居中",
-    centredNote: "传入 framed 将内容收进同一表面，显隐均带过渡。",
+    centred: "底部悬浮",
+    centredNote:
+      "加上 framed 可把列表和操作栏放进同一个容器，出现和收起都有过渡动画。",
     selection: "批量操作栏",
     backButton: "返回按钮",
     three: "已选 3 项",
@@ -43,8 +43,7 @@ const texts = defineTexts({
   },
   en: {
     centred: "Selection bar",
-    centredNote:
-      "With framed, items share a single surface with enter and exit animations.",
+    centredNote: "Pass framed to group the actions in a single floating bar.",
     selection: "Selection actions",
     backButton: "Back button",
     three: "3 selected",

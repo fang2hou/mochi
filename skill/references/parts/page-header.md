@@ -26,6 +26,6 @@ import { BookOpen } from "lucide-react";
 import { PageHeader, PageTitle } from "./page-header";
 
 <PageHeader>
-  <PageTitle icon={BookOpen} title="Knowledge" />
+  <PageTitle icon={BookOpen} title="Docs" />
 </PageHeader>;
 ```

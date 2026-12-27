@@ -19,9 +19,9 @@ const texts = defineTexts({
   ja: {
     basic: "基本",
     basicNote:
-      "フォルダーは押すと折りたため、開く操作がなければファイルはボタンになりません。",
-    open: "ファイルを開く操作",
-    openNote: "ファイルを押したときに何を開くかは利用側で指定します。",
+      "フォルダ名をクリックして折りたためます。ファイルを開く処理を渡さない場合は一覧表示のみになります。",
+    open: "クリックしてファイルを開く",
+    openNote: "ファイルをクリックしたときの動作はアプリ側で指定します。",
     opened: "開いたファイル",
     nothing: "まだ何も開いていません。",
     title: "見出しの変更",
@@ -34,14 +34,14 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    basicNote: "点击文件夹可收起；无打开操作时，文件不渲染为按钮。",
+    basicNote: "点击文件夹可收起；没有设置打开操作时，文件名不可点击。",
     open: "打开文件",
-    openNote: "点击文件后的打开行为由调用方决定。",
+    openNote: "点击文件名后怎么展示，由应用自行处理。",
     opened: "打开的文件",
     nothing: "还没有打开文件。",
     title: "自定义标题",
     heading: "本次文件变更",
-    contract: "合同/2027年度/业务外包合同.docx",
+    contract: "合同/2027年度/技术服务合同.docx",
     secrecy: "合同/2027年度/保密协议_海港工业股份有限公司_修订稿_第4版.docx",
     minutes: "会议纪要/12月例会.md",
     draft: "会议纪要/12月例会_草稿.md",
@@ -50,9 +50,10 @@ const texts = defineTexts({
   en: {
     basic: "Basic",
     basicNote:
-      "Click a folder to collapse it; without an open handler, files render as static rows.",
+      "Click a folder to collapse it. Without a click handler, file rows are display-only.",
     open: "Clickable files",
-    openNote: "Handle file clicks to open a diff or preview.",
+    openNote:
+      "Pass a click handler to open a diff or preview when a user selects a file.",
     opened: "Opened",
     nothing: "No file opened yet.",
     title: "Custom title",

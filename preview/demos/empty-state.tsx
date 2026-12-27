@@ -14,7 +14,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "エンプティステート", zh: "空状态", en: "Empty state" },
+  title: { ja: "空の状態", zh: "空状态", en: "Empty state" },
   group: "layout",
   order: 14,
 };
@@ -24,12 +24,12 @@ const texts = defineTexts({
     basic: "基本",
     forms: "アイコンとタイトルのみ",
     titleOnly: "タイトルのみ",
-    loading: "スピナーとの組み合わせ",
+    loading: "スピナー付き",
     searching: "文書を検索しています",
     documents: "文書",
     none: "文書はまだありません",
     noneText:
-      "書いた文書はここに並びます。ファイルから取り込むこともできます。",
+      "作成した文書がここに表示されます。既存のファイルを取り込むこともできます。",
     importIt: "取り込む",
     create: "新規作成",
     results: "検索結果",
@@ -38,13 +38,13 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    forms: "仅图标与标题",
-    titleOnly: "仅标题",
+    forms: "只有图标和标题",
+    titleOnly: "只有标题",
     loading: "搜索中",
     searching: "正在搜索文档",
     documents: "文档",
     none: "还没有文档",
-    noneText: "写好的文档会列在这里，也可以从文件导入。",
+    noneText: "新建的文档会显示在这里，也可以直接导入本地文件。",
     importIt: "导入",
     create: "新建",
     results: "搜索结果",
@@ -63,7 +63,7 @@ const texts = defineTexts({
     importIt: "Import",
     create: "New document",
     results: "Results",
-    noMatch: "No document matches “quote”",
+    noMatch: "No documents match “quote”",
     nothing: "Nothing found",
   },
 });

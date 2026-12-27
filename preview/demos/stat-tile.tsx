@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "統計タイル", zh: "统计数值", en: "Stat tile" },
+  title: { ja: "数値タイル", zh: "数据卡片", en: "Stat tile" },
   group: "layout",
   order: 13,
 };
@@ -19,13 +19,13 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    main: "主要指標の強調",
+    main: "強調表示",
     noted: "補足テキスト付き",
     long: "長い値",
     loading: "読み込み中",
-    mainNote: "primary で強調するのは、StatGroup の中で 1 つだけです。",
-    loadingNote: "値がない間も、高さは変わりません。",
-    figures: "統計グループ",
+    mainNote: "StatGroup の中で primary を付けるのは1つだけにします。",
+    loadingNote: "読み込み中もタイルの高さは変わりません。",
+    figures: "グループ表示",
     month: "今月の利用",
     made: "作成した文書",
     items: "件",
@@ -38,14 +38,14 @@ const texts = defineTexts({
   zh: {
     basic: "基本用法",
     main: "主指标",
-    noted: "带辅助说明",
+    noted: "带说明",
     long: "长数值",
     loading: "加载中",
     mainNote: "每组最多突出一个主指标。",
     loadingNote: "加载期间高度保持不变。",
     figures: "组合展示",
     month: "本月使用情况",
-    made: "创建的文档",
+    made: "新建文档",
     items: "份",
     time: "编辑时长",
     change: "比上月多 12%",
@@ -59,13 +59,14 @@ const texts = defineTexts({
     noted: "With note",
     long: "Long value",
     loading: "Loading",
-    mainNote: "Use primary for at most one metric in a group.",
-    loadingNote: "Maintains height while loading with no layout shift.",
+    mainNote: "Pass primary to highlight at most one key metric in a group.",
+    loadingNote:
+      "The tile keeps its height while loading so surrounding content doesn’t shift.",
     figures: "Metric group",
     month: "This month",
     made: "Documents",
-    items: "made",
-    time: "Editing",
+    items: "created",
+    time: "Active time",
     change: "Up 12%",
     hours: "hours",
     cost: "Cost",

@@ -1,6 +1,6 @@
 # calendar
 
-Inline month calendar localized for names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`.
+Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`.
 
 Not for: a date in a form (`date-picker`).
 

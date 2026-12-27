@@ -45,7 +45,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ポータルホスト", zh: "Portal 容器", en: "Portal host" },
+  title: { ja: "ポータル描画先", zh: "Portal 容器", en: "Portal host" },
   group: "overlays",
   order: 11,
 };
@@ -53,13 +53,13 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     pip: "ピクチャーインピクチャー",
-    follows: "iframe 内の自動検出",
+    follows: "iframe 内で使う",
     followsNote:
-      "下は iframe です。中のオーバーレイは、設定なしでその document 内に描画されます。",
+      "iframe 内のオーバーレイは、追加の設定なしでその iframe 内に表示されます。",
     pipNote:
-      "ページの一部を最前面のピクチャーインピクチャーウィンドウへ移します。メニュー、ツールチップ、ダイアログも元のページではなくそのウィンドウ内に描画されます。",
+      "PortalHost で囲むと、メニューやダイアログも元の画面ではなく別ウィンドウ内に表示されます。",
     elapsed: "経過時間",
-    elapsedText: "開始から24分が過ぎました。",
+    elapsedText: "開始から24分経過しています。",
     end: "会議を終了",
     endTitle: "会議を終了しますか？",
     endText: "録音を止めます。",
@@ -70,19 +70,21 @@ const texts = defineTexts({
     later: "あとで確認",
     inWindow: "このウィンドウ内に表示されます",
     hint: "ツールチップ",
-    other: "別のドキュメント",
+    other: "別ウィンドウと iframe",
     openPip: "別ウィンドウで開く",
     closePip: "ページに戻す",
     away: "別ウィンドウで表示中",
     missing: "このブラウザは Document Picture-in-Picture に対応していません。",
   },
   zh: {
-    pip: "置顶画中画小窗",
-    follows: "跟随触发器所属文档",
-    followsNote: "下方为 iframe，内部浮层默认挂载在自身文档中，无需配置。",
-    pipNote: "把页面局部移入置顶小窗后，菜单、文字提示与对话框均在小窗内打开。",
+    pip: "画中画小窗",
+    follows: "在 iframe 内自动生效",
+    followsNote:
+      "下面是嵌在 iframe 里的内容，浮层默认就会渲染在 iframe 内部，不需要包一层 PortalHost。",
+    pipNote:
+      "把界面移进画中画小窗后，菜单、文字提示和对话框都会在小窗里弹出，不会跑回主窗口。",
     elapsed: "已用时间",
-    elapsedText: "开始至今 24 分钟。",
+    elapsedText: "会议已进行 24 分钟。",
     end: "结束会议",
     endTitle: "要结束会议吗？",
     endText: "将停止录音。",
@@ -95,18 +97,18 @@ const texts = defineTexts({
     hint: "提示",
     other: "另一个文档",
     openPip: "在小窗中打开",
-    closePip: "放回页面",
+    closePip: "放回主页面",
     away: "正在小窗中显示",
-    missing: "当前浏览器不支持文档画中画小窗。",
+    missing: "当前浏览器不支持画中画小窗。",
   },
   en: {
-    pip: "Picture-in-picture window",
+    pip: "Document Picture-in-Picture",
     follows: "Inside an iframe",
     followsNote:
-      "Popups triggered inside the iframe portal into its own document automatically.",
+      "Overlays opened from inside an iframe render into that iframe’s document automatically, without a PortalHost.",
     pipNote:
-      "Moves content into an always-on-top window whose popups and dialogs render inside it.",
-    elapsed: "Time elapsed",
+      "Wrap floating window content in PortalHost so menus, tooltips, and dialogs render inside that window.",
+    elapsed: "Elapsed time",
     elapsedText: "24 minutes elapsed.",
     end: "End meeting",
     endTitle: "End the meeting?",
@@ -115,14 +117,14 @@ const texts = defineTexts({
     endIt: "End",
     actions: "Actions",
     write: "Add note",
-    later: "Check later",
+    later: "Follow up later",
     inWindow: "Opens in this window",
-    hint: "Hint",
+    hint: "Info",
     other: "Iframe document",
     openPip: "Pop out window",
     closePip: "Return to page",
     away: "Showing in the floating window",
-    missing: "Picture-in-picture isn’t supported in this browser.",
+    missing: "Document Picture-in-Picture isn’t supported in this browser.",
   },
 });
 

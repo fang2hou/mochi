@@ -25,7 +25,7 @@ import { Icon } from "./icon";
     not: "a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.",
   },
   "ui-text": {
-    use: "Sets built-in component text language (Japanese, Chinese, Korean, or English fallback) and date locale via `UiTextProvider` or `<html lang>` alone.",
+    use: "Localizes built-in UI strings (Japanese, Chinese, Korean, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone.",
     not: "your app’s own text.",
   },
   input: {
@@ -82,7 +82,7 @@ import { Icon } from "./icon";
   },
   tabs: {
     use: "Switches between related content panels. Panels never drive container width; in a shrink-to-fit parent, the tab list or explicit `width` sets it.",
-    not: "a value (`segmented-control`), or app pages (links).",
+    not: "choosing a value (`segmented-control`), or navigating between pages (links).",
   },
   toggle: {
     use: "One button that stays pressed: a filter, a pin.",
@@ -90,10 +90,10 @@ import { Icon } from "./icon";
   },
   "toggle-group": {
     use: "Grouped toggles with single or multiple selection.",
-    not: "exactly one of a few (`segmented-control`).",
+    not: "choosing one option from a small set (`segmented-control`).",
   },
   dialog: {
-    use: "Modal overlay requiring completion or close before continuing, in five `size` presets up to near-fullscreen.",
+    use: "Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen.",
     not: "confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).",
   },
   "alert-dialog": {
@@ -121,7 +121,7 @@ import { Icon } from "./icon";
     not: "the only way to run a command; add a `menu` too.",
   },
   "preview-card": {
-    use: "Hover preview for links with optional slots—type icon, title with muted subtitle, summary text, and `DescriptionList` metadata—with automatic spacing.",
+    use: "Hover preview for links, with automatically spaced slots for a type icon, title and muted subtitle, summary text, and `DescriptionList` metadata.",
     not: "interactive or exclusive content (`popover`), or a type `badge` redundant with the type icon.",
     sample: `<PreviewCard>
   <PreviewCardTrigger href="/notes/42">Notes on the new prices</PreviewCardTrigger>
@@ -177,7 +177,7 @@ const id = toast.add({
     not: "status (`badge`) or filter buttons (`toggle`).",
   },
   "text-morph": {
-    use: "Animates in-place changes to short text, numbers, titles, or commands: shared characters stay put, changed ones crossfade, and trailing content animates smoothly.",
+    use: "Animates in-place changes to short text, numbers, titles, or commands: shared characters stay in place, changed ones crossfade, and trailing content moves smoothly.",
     not: "fixed-set labels needing constant width (`stable-width-text`), larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).",
   },
   crossfade: {
@@ -269,7 +269,7 @@ const id = toast.add({
   },
   "button-pair": {
     use: "Two equal-weight actions that fit narrow containers.",
-    not: "dialog footer action buttons (`DialogFooter`).",
+    not: "actions in a dialog footer (`DialogFooter`).",
   },
   collapsible: {
     use: "Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents.",
@@ -292,7 +292,7 @@ const id = toast.add({
     not: "metrics to compare (`table`).",
   },
   resizable: {
-    use: "Horizontal or vertical split panels resized via drag or keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` while `onCollapsedChange` reports collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform rows like messages or files to zero. `ResizablePanelHeader` provides the panel title and collapse button; `storageKey` persists sizes.",
+    use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",
     not: "app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).",
     sample: `<ResizablePanelGroup storageKey="letters" style={{ height: 440 }}>
   <ResizablePanel defaultSize={280} minSize={200} maxSize={420} collapsible>
@@ -327,7 +327,7 @@ const id = toast.add({
 </ResizablePanel>`,
   },
   sidebar: {
-    use: "App or site navigation beside content, grouped and searchable; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger or Cmd+B or Ctrl+B, revealing an overlay on edge hover while collapsed. `resizable` enables edge drag resizing. `storageKey` persists both, and narrow viewports render a drawer automatically. `SidebarInset` holds the main page, laying out long content once instead of every frame while expanding or collapsing.",
+    use: "Grouped, searchable app or site navigation beside the main content; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. `resizable` lets users drag the edge to resize, `storageKey` persists both states, and narrow viewports switch to a drawer automatically. `SidebarInset` holds the main page, laying out long content once instead of on every frame while expanding or collapsing.",
     sample: `<SidebarProvider collapsible resizable storageKey="app-sidebar">
   <header>
     <SidebarTrigger />
@@ -373,11 +373,13 @@ const id = toast.add({
   "date-label": { use: "A date in words with its weekday." },
   "elapsed-time": { use: "Live timer from a start time." },
   calendar: {
-    use: "Inline month calendar localized for names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`.",
+    use: "Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`.",
     not: "a date in a form (`date-picker`).",
   },
   "date-picker": { use: "A date in a form." },
-  "time-range-picker": { use: "A start and an end within a day." },
+  "time-range-picker": {
+    use: "Start and end time picker within a single day.",
+  },
   "content-transition": {
     use: "Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration.",
     not: "tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), fixed-set labels (`stable-width-text`), or streaming text.",
@@ -386,7 +388,7 @@ const id = toast.add({
     use: "Enter and exit animations for custom elements.",
     not: "overlays; each animates itself.",
   },
-  caret: { use: "Drawn text cursor for a custom editor." },
+  caret: { use: "Visual text cursor for a custom editor." },
   "lazy-module": {
     use: "Loads a heavy component on hover or idle without a flash.",
   },
@@ -445,7 +447,7 @@ const id = toast.add({
     use: "Checks if a key press is part of IME composition before handling Enter or Escape.",
   },
   message: {
-    use: "One turn in an agent chat: user messages in a bubble at the trailing edge, agent replies full-width as plain text with attachments above and actions below, and `streaming` while generating.",
+    use: "One turn in an AI chat: user messages in a bubble at the trailing edge, full-width plain-text agent replies with attachments above and actions below, and a `streaming` state while generating.",
     not: "multi-person group chat (`list`), a Markdown renderer, or a model client; pass rendered output as children.",
   },
   composer: {
@@ -453,7 +455,7 @@ const id = toast.add({
     not: "a comment box or form field (`textarea`).",
   },
   dictation: {
-    use: "Voice-to-text input: a mic button beside Send (`DictationButton` in `composer` `voice`) and a listening bar replacing the toolbar (`Dictation` in `row`) with audio level, timer, cancel, confirm, and empty-input error messages. Interim words go to `uncertain`.",
+    use: "Voice-to-text input: a mic button beside Send (`DictationButton` in the `voice` slot of `composer`) and a listening bar that replaces the toolbar (`Dictation` in `row`), with audio level, timer, cancel, confirm, and empty-input errors. Pass interim words to `uncertain`.",
     not: "live voice chat (`voice-conversation`) or audio capture; it neither requests a microphone nor recognizes speech.",
   },
   "voice-conversation": {
@@ -465,7 +467,7 @@ const id = toast.add({
     not: "a user avatar (`avatar`) or inline loading indicator (`spinner`).",
   },
   "audio-visualizer": {
-    use: "Voice level as a row of bars, still in silence and a plain bar under reduced motion.",
+    use: "Voice level shown as a row of bars; stays still in silence and renders as a plain bar when reduced motion is enabled.",
     not: "a ratio or quota (`meter`), or a static recording waveform.",
   },
   "read-aloud": {
@@ -513,7 +515,7 @@ const id = toast.add({
     not: "past actions logged in the chat (`agent-steps`).",
   },
   questionnaire: {
-    use: "Clarifying questions from an agent: one at a time—single choice, multi-select, or free text—with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves it (`closed`).",
+    use: "Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`).",
     not: "confirming an action (`approval`) or a regular form (`field`).",
   },
   "model-picker": {
@@ -595,7 +597,7 @@ const id = toast.add({
     use: "Checks if a key press submits a message: plain Enter only, never during IME composition.",
   },
   "activity-row": {
-    use: "Shared row primitive for agent activity—icon, label, time, and expandable details—used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.",
+    use: "Shared row primitive for agent activity (icon, label, time, and expandable details) used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.",
   },
   "use-follow-end": {
     use: "Follows growing content at the end of a `scroll-area` until the user scrolls up.",

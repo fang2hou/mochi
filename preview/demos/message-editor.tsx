@@ -25,8 +25,7 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "インライン編集",
-    basicNote:
-      "編集ボタンで編集でき、Enter で送信、Escape でキャンセルします。",
+    basicNote: "Enter で再送信、Esc でキャンセルします。",
     versions: "バージョンの切り替え",
     scene: "編集して再送信",
     sceneNote: "前のバージョンと、そのときの回答にも戻れます。",
@@ -38,11 +37,11 @@ const texts = defineTexts({
   },
   zh: {
     basic: "消息编辑",
-    basicNote: "点击编辑按钮即可修改，按 Enter 发送，Escape 取消。",
+    basicNote: "点击编辑按钮即可修改，按 Enter 发送，Esc 取消。",
     versions: "切换版本",
     scene: "编辑后重新发送",
-    sceneNote: "可切换查看历史版本及对应回复。",
-    first: "请问出差费用怎么报销？",
+    sceneNote: "重新发送后仍可切换回之前的版本，查看当时的回复。",
+    first: "出差费用怎么报销？",
     firstAnswer: "交通费和住宿费按实际金额报销。",
     second: "出差住宿有金额上限吗？",
     secondAnswer: "有，每晚最多 500 元。",
@@ -50,15 +49,17 @@ const texts = defineTexts({
   },
   en: {
     basic: "Edit in place",
-    basicNote: "Click the edit icon; press Enter to resubmit or Esc to cancel.",
+    basicNote:
+      "Click the edit button on a message to revise it. Press Enter to resubmit or Esc to cancel.",
     versions: "Version switcher",
     scene: "Edit and resubmit",
-    sceneNote: "Previous versions and their responses remain accessible.",
+    sceneNote:
+      "Users can step through earlier versions of a message and compare the replies.",
     first: "Are travel expenses reimbursed?",
     firstAnswer: "Yes, transportation and hotels are reimbursed at cost.",
     second: "Is there a nightly hotel limit?",
     secondAnswer: "Yes, $110 per night.",
-    other: "Updated response appears here.",
+    other: "The updated reply appears here.",
   },
 });
 

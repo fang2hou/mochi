@@ -20,6 +20,7 @@ declare module "virtual:preview-index" {
   }
   export const demos: readonly DemoEntry[];
   export const items: readonly ItemEntry[];
+  export const componentCount: number;
 }
 
 declare module "virtual:preview-parts" {

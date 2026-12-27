@@ -28,8 +28,8 @@ import {
 
 export const meta: DemoMeta = {
   title: {
-    ja: "スケルトンシェイプ",
-    zh: "骨架图形",
+    ja: "定型スケルトン",
+    zh: "区块骨架",
     en: "Skeleton shapes",
   },
   group: "display",
@@ -48,14 +48,14 @@ const texts = defineTexts({
     tableShape: "テーブル",
     cardShape: "カード",
     chartShape: "チャート",
-    shapes: "シェイプと実コンテンツ",
+    shapes: "スケルトンと実際の表示",
     shapesNote:
-      "左がスケルトン、右が実際のコンテンツです。高さはどちらも同じです。",
-    slow: "1.5秒の読み込み",
-    quick: "即時の読み込み",
-    page: "Exchange との組み合わせ",
+      "左がスケルトン、右が読み込み後の表示です。どちらも同じ高さに揃います。",
+    slow: "1.5秒かけて読み込む",
+    quick: "すぐに読み込む",
+    page: "画面全体の読み込み",
     pageNote:
-      "120 ms 以内に届けば表示しません。一度表示したら、最低 300 ms は残します。",
+      "ContentTransition と組み合わせると、120ms以内に読み込みが終わればスケルトンを出さず、一度出したら最低300msは表示してちらつきを防ぎます。",
     text: "来月の導入に向けて、見積もりを2案で提出することになりました。費用と期間の違いは表にまとめ、金曜日までに関係者へ共有します。質問は水曜日の定例で受け付けます。",
     people: [
       ["佐藤 美咲", "営業部"],
@@ -82,18 +82,19 @@ const texts = defineTexts({
     cardShape: "卡片",
     chartShape: "图表",
     shapes: "形状与内容",
-    shapesNote: "左侧为骨架图形，右侧为真实内容，两者等高。",
-    slow: "耗时 1.5 秒",
-    quick: "立即返回",
-    page: "整块视图切换",
-    pageNote: "0.12 秒内返回不显示骨架；一旦显示至少保持 0.3 秒。",
-    text: "为了下个月上线，我们决定提交两个报价方案。费用和工期的差别会整理成表格，周五之前发给相关同事。有疑问可以在周三的例会上提出，会后统一回复。",
+    shapesNote: "左边是占位骨架，右边是真实内容，两边高度完全一致。",
+    slow: "延迟 1.5 秒",
+    quick: "立即完成",
+    page: "整块内容加载切换",
+    pageNote:
+      "0.12 秒内加载完不会闪出骨架；一旦显示骨架，至少保留 0.3 秒，避免画面闪烁。",
+    text: "为了赶在下个月上线，我们定下先出两套报价方案。费用和工期的对比会整理成表格，周五前发给相关同事。有问题可以在周三例会上提，会后统一答复。",
     people: [
       ["林晓雯", "销售部"],
       ["陈宇", "研发部"],
       ["王思远", "人事部"],
     ] as [Pair, Pair, Pair],
-    head: ["内容", "负责人", "期限"] as Row,
+    head: ["内容", "负责人", "截止时间"] as Row,
     rows: [
       ["提交报价", "林晓雯", "12 月 4 日"],
       ["准备环境", "陈宇", "12 月 9 日"],
@@ -102,7 +103,7 @@ const texts = defineTexts({
     ] as [Row, Row, Row, Row],
     card: "上线准备",
     cardText:
-      "4 项中已完成 2 项。其余由负责人在本周内确认，下周例会上汇报进展和结果。",
+      "4 项里已完成 2 项，剩下的由各负责人在本周内确认，下周例会同步进展。",
     chart: ["7 月", "8 月", "9 月", "10 月", "11 月", "12 月"] as Months,
   },
   en: {
@@ -113,12 +114,13 @@ const texts = defineTexts({
     cardShape: "Card",
     chartShape: "Chart",
     shapes: "Skeleton and content",
-    shapesNote: "Matches the exact height of the loaded text shown beside it.",
+    shapesNote:
+      "Each placeholder matches the height of the loaded text beside it so content swaps in without shifting.",
     slow: "Slow (1.5 s)",
     quick: "Instant",
     page: "Loading transition",
     pageNote:
-      "Skips the skeleton if content loads within 0.12 s, and keeps it visible for at least 0.3 s once shown.",
+      "To prevent a brief flash, placeholders stay hidden if content loads within 0.12 s and remain visible for at least 0.3 s once shown.",
     text: "We agreed to send two quotes ahead of next month’s launch. A table will show how they differ in cost and time, and everyone involved gets it by Friday.",
     people: [
       ["Maya Reed", "Sales"],
@@ -132,7 +134,7 @@ const texts = defineTexts({
       ["Send briefing invites", "Ines", "Dec 11"],
       ["Check the contract", "Maya", "Dec 15"],
     ] as [Row, Row, Row, Row],
-    card: "Preparing",
+    card: "In progress",
     cardText:
       "Two of four tasks are done. Owners will review the rest this week and report on Tuesday.",
     chart: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as Months,

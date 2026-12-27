@@ -16,7 +16,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "UI テキスト", zh: "组件文案", en: "Localization" },
+  title: { ja: "内蔵テキスト", zh: "组件文案", en: "Localization" },
   group: "basics",
   order: 3,
 };
@@ -24,35 +24,36 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     reload: "再読み込み",
-    each: "4 言語のサポート",
+    each: "対応言語",
     eachNote:
-      "コンポーネントに内蔵の UI テキストです。翻訳ではなく、各言語で書いています。",
-    change: "言語の切り替えと上書き",
+      "コンポーネント内の標準ラベルや日付の書式を、日本語・中国語・韓国語・英語で切り替えます。",
+    change: "言語の切り替え",
     changeNote:
-      "UiTextProvider で言語を指定でき、個別の文言はすべて prop で上書きできます。",
+      "UiTextProvider で全体の言語を指定し、必要な文言だけ prop で変更できます。",
     language: "言語",
-    one: "個別の文言の上書き",
+    one: "文言の個別変更",
     without: "Provider なし",
   },
   zh: {
     reload: "重新加载",
     each: "四种语言",
-    eachNote: "组件内置文案按各语言母语编写，而非翻译。",
-    change: "语言切换与文案覆盖",
-    changeNote: "由 UiTextProvider 指定语言，单条文案可用属性覆盖。",
+    eachNote: "组件自带的四种语言文案都按母语习惯编写，不是逐字翻译。",
+    change: "切换组件语言",
+    changeNote: "用 UiTextProvider 设置组件语言，也可以按需覆盖个别文案。",
     language: "语言",
     one: "覆盖单条文案",
-    without: "不包裹 Provider",
+    without: "不用 Provider",
   },
   en: {
     reload: "Reload",
     each: "Built-in locales",
-    eachNote: "Built-in UI strings written natively in four languages.",
-    change: "Provider and prop overrides",
+    eachNote:
+      "Built-in component labels come in English, Japanese, Chinese, and Korean, with matching date formats.",
+    change: "Setting the locale",
     changeNote:
-      "Set the locale via UiTextProvider, or override any string with a prop.",
+      "Wrap your app in UiTextProvider to set the language globally, or override individual labels via props.",
     language: "Language",
-    one: "Prop override",
+    one: "Overriding a single label",
     without: "Without a provider",
   },
 });

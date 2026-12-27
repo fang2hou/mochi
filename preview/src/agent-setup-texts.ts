@@ -8,13 +8,13 @@ const perAgent = (notes: PerAgent) => (agent: AgentId) => notes[agent];
 
 export const agentSetupTexts = defineTexts({
   ja: {
-    title: "エージェントによるセットアップ",
-    lead: "プロンプトをコピーして渡すだけで、mochi のインストール、スキルと MCP の設定、動作確認まで完了します。",
-    copy: "エージェント用プロンプトをコピー",
+    title: "エージェントにセットアップを任せる",
+    lead: "手元のエージェントにプロンプトを貼り付けると、mochi を追加し、スキルと MCP を設定して動作まで確認します。",
+    copy: "プロンプトをコピー",
     read: "プロンプトを表示",
     promptTitle: "エージェントに渡すプロンプト",
     close: "閉じる",
-    byHand: "手動での設定",
+    byHand: "手動で設定する",
     agent: "使用するエージェント",
     other: "その他",
     command: "コマンド",
@@ -22,7 +22,7 @@ export const agentSetupTexts = defineTexts({
     ask: "プロンプト例",
     skill: "スキル",
     skillText:
-      "コンポーネントの選び方やカスタマイズ方法、デザインルールをエージェントに伝えます。画面の新規実装、修正、レビューに使えます。",
+      "コンポーネントの選び方や調整方法、デザインルールをエージェントに教えます。画面を新しく作るときも、手直しやチェックを頼むときも統一感のある UI に仕上がります。",
     skillNote: perAgent({
       claude: ".claude/skills に追加されます。",
       codex: ".agents/skills に追加されます。",
@@ -30,33 +30,33 @@ export const agentSetupTexts = defineTexts({
     }),
     skillRequest: "mochi で設定画面を作って",
     mcpText:
-      "エージェントが shadcn の MCP サーバー経由で mochi のコンポーネントを検索し、そのままプロジェクトへ追加できます。",
+      "shadcn の MCP サーバーをつなぐと、エージェントが自分で mochi のコンポーネントを探してプロジェクトに追加できるようになります。",
     mcpNote: perAgent({
       claude:
-        ".mcp.json に書き込まれます。次回起動時に shadcn サーバーの使用を許可してください。",
+        ".mcp.json に設定を追加します。次回起動時に shadcn サーバーを許可してください。",
       codex:
-        "~/.codex/config.toml に書き込まれ、全プロジェクトで有効になります。追加後に Codex を再起動してください。",
+        "~/.codex/config.toml に設定を追加します。全プロジェクトで有効になり、Codex の再起動後に使えます。",
       other:
-        "mcpServers を読み込むツール向けの設定です。Pi では .pi/mcp.json に追加します。OpenCode は形式が異なるため、公式ドキュメントを参照してください。",
+        "mcpServers 形式のツールなら設定ファイルにそのまま貼れます（Pi なら .pi/mcp.json）。OpenCode は書き方が違うため公式ドキュメントを確認してください。",
     }),
     mcpRequest: `${brand.repository} から日付ピッカーのコンポーネントを探して`,
   },
   zh: {
-    title: "交给智能体自动配置",
-    lead: "复制提示词发给智能体，即可自动完成 mochi 安装、Skill 与 MCP 配置及结果验证。",
+    title: "让智能体帮你配好",
+    lead: "复制提示词发给智能体，它会自动装好 mochi、写入 Skill、连好 MCP，并检查配置是否生效。",
     copy: "复制智能体提示词",
     read: "查看提示词",
-    promptTitle: "智能体配置提示词",
+    promptTitle: "发给智能体的提示词",
     close: "关闭",
     byHand: "手动配置",
     agent: "当前智能体",
     other: "其他",
     command: "命令",
     configuration: "配置",
-    ask: "提问示例",
+    ask: "指令示例",
     skill: "Skill",
     skillText:
-      "向智能体说明如何选型、定制组件并遵循设计规范，适用于新建、修改与走查页面。",
+      "告诉智能体该选哪个组件、怎么定制、遵守哪些设计规则，写新页面、改旧代码或检查界面时都能用上。",
     skillNote: perAgent({
       claude: "安装到 .claude/skills。",
       codex: "安装到 .agents/skills。",
@@ -64,21 +64,23 @@ export const agentSetupTexts = defineTexts({
     }),
     skillRequest: "用 mochi 做一个设置页面",
     mcpText:
-      "智能体可通过 shadcn MCP 服务器检索并直接安装 mochi 组件，方便随时查看可用组件。",
+      "连上 shadcn 的 MCP 服务器后，智能体就能自己查找 mochi 组件并直接装进项目。",
     mcpNote: perAgent({
-      claude: "写入 .mcp.json。下次启动时，请允许使用 shadcn。",
-      codex: "写入 ~/.codex/config.toml，对所有项目生效。添加后请重启 Codex。",
+      claude:
+        "命令会写入 .mcp.json；下次启动时，Claude Code 会询问是否启用 shadcn 服务，选择允许即可。",
+      codex:
+        "命令会写入 ~/.codex/config.toml，对所有项目生效；添加后需重启 Codex。",
       other:
         "适用于支持 mcpServers 的工具（例如 Pi 写入 .pi/mcp.json）。OpenCode 格式不同，请参照其官方文档。",
     }),
-    mcpRequest: `在 ${brand.repository} 中查找日期选择器组件`,
+    mcpRequest: `在 ${brand.repository} 里找一下日期选择器组件`,
   },
   en: {
     title: "Let your agent set it up",
-    lead: "Copy one prompt and paste it into your agent. It installs mochi, adds the skill, connects MCP, and verifies the setup.",
-    copy: "Copy setup prompt",
+    lead: "Paste one prompt into Claude Code, Codex, or your coding agent. It sets up mochi, installs the skill and shadcn MCP server, and checks that your build passes.",
+    copy: "Copy prompt",
     read: "View prompt",
-    promptTitle: "Agent setup prompt",
+    promptTitle: "Setup prompt",
     close: "Close",
     byHand: "Manual setup",
     agent: "Agent",
@@ -92,17 +94,17 @@ export const agentSetupTexts = defineTexts({
     skillNote: perAgent({
       claude: "Installs to .claude/skills.",
       codex: "Installs to .agents/skills.",
-      other: "Prompts for an install folder.",
+      other: "The CLI asks which agent folder to install into.",
     }),
     skillRequest: "Build a settings page with mochi",
     mcpText:
-      "Lets your agent search and install mochi components directly through the shadcn MCP server.",
+      "Connects the shadcn MCP server so your agent can browse and install mochi components on its own.",
     mcpNote: perAgent({
       claude:
         "Writes to .mcp.json. Approve the shadcn server next time Claude Code starts.",
       codex: "Writes to ~/.codex/config.toml globally. Restart Codex to apply.",
       other:
-        "For tools that read mcpServers (such as .pi/mcp.json in Pi). OpenCode uses its own config format; see its docs.",
+        "Add this to your agent's mcpServers config (for example, .pi/mcp.json in Pi). For tools with their own format, like OpenCode, check their MCP docs.",
     }),
     mcpRequest: `Find a date picker in ${brand.repository}`,
   },

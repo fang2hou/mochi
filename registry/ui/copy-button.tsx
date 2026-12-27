@@ -37,7 +37,7 @@ export function CopyButton({
       ja: { label: "コピー", copying: "コピー中", copied: "コピーしました" },
       zh: { label: "复制", copying: "正在复制", copied: "已复制" },
       "zh-Hant": { label: "複製", copying: "正在複製", copied: "已複製" },
-      ko: { label: "복사", copying: "복사 중", copied: "복사했습니다" },
+      ko: { label: "복사", copying: "복사 중", copied: "복사됨" },
       en: { label: "Copy", copying: "Copying", copied: "Copied" },
     },
     { label, copying: copyingLabel, copied: copiedLabel },

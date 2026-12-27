@@ -13,7 +13,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "テキストモーフィング", zh: "文本变形", en: "Text morph" },
+  title: { ja: "テキストモーフィング", zh: "字符过渡", en: "Text morph" },
   group: "motion",
   order: 3,
 };
@@ -38,8 +38,7 @@ interface MorphTexts {
 const texts = defineTexts<MorphTexts>({
   ja: {
     figures: "数値の更新",
-    figuresNote:
-      "共通する文字はその場に残し、変化した桁だけを入れ替えます。値が増えると下から、減ると上から現れ、連続クリックでも途切れません。",
+    figuresNote: "変わらない桁はその場に残し、変わった数字だけを入れ替えます。",
     more: "増やす",
     less: "減らす",
     going: (count) => `${count}人が参加`,
@@ -55,20 +54,19 @@ const texts = defineTexts<MorphTexts>({
       "返信は不要です",
     ],
     line: "コマンド文字列",
-    lineNote: "共通する部分はその場に残るか、新しい位置へスライドします。",
+    lineNote: "",
     tool: "ツール",
   },
   zh: {
     figures: "数字",
-    figuresNote:
-      "相同字符保持不动，仅变化的数字随增减从下方或上方进入，连续点击不中断。",
+    figuresNote: "相同的数字保持不动，只滚动变化的那几位，连点也很顺畅。",
     more: "增加",
     less: "减少",
     going: (count) => `${count} 人参加`,
     price: "合计",
     priceOf: (count) => `${(count * 68).toLocaleString("zh")} 元`,
     words: "文字",
-    wordsNote: "长度变化时，后续文字与按钮位置平滑过渡。",
+    wordsNote: "字数变化时，后面的文字和按钮会跟着平滑移动。",
     next: "下一个",
     states: [
       "请在 3 月 12 日前回复",
@@ -77,13 +75,13 @@ const texts = defineTexts<MorphTexts>({
       "无需回复",
     ],
     line: "命令",
-    lineNote: "相同部分保持原位，或平移到新位置。",
+    lineNote: "相同的词组保留不重绘，平滑移到新位置。",
     tool: "工具",
   },
   en: {
     figures: "Numbers",
     figuresNote:
-      "Unchanged characters stay in place while changed digits crossfade up as numbers increase and down as they decrease, continuing smoothly if interrupted.",
+      "Unchanged digits stay put while updated ones roll up or down.",
     more: "More",
     less: "Less",
     going: (count) => `${count} attending`,
@@ -91,7 +89,7 @@ const texts = defineTexts<MorphTexts>({
     priceOf: (count) => `$${(count * 24).toLocaleString("en")}`,
     words: "Text",
     wordsNote:
-      "Trailing characters and adjacent controls animate smoothly when the text length changes.",
+      "Surrounding text and buttons slide smoothly when the label changes length.",
     next: "Next",
     states: [
       "Reply by March 12",
@@ -100,7 +98,7 @@ const texts = defineTexts<MorphTexts>({
       "No reply needed",
     ],
     line: "Command",
-    lineNote: "Shared text stays in place or slides to its new position.",
+    lineNote: "",
     tool: "Tool",
   },
 });

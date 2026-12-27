@@ -24,7 +24,7 @@ Files: `stat-tile.tsx`, `stat-tile.css`. Comes with: `part`, `skeleton`, `surfac
 import { StatGroup, StatTile } from "./stat-tile";
 
 <StatGroup>
-  <StatTile label="Documents" value="128" unit="made" />
-  <StatTile label="Editing" value="46.5" unit="hours" />
+  <StatTile label="Documents" value="128" unit="created" />
+  <StatTile label="Active time" value="46.5" unit="hours" />
 </StatGroup>;
 ```

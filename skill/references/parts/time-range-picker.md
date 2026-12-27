@@ -1,6 +1,6 @@
 # time-range-picker
 
-A start and an end within a day.
+Start and end time picker within a single day.
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/time-range-picker

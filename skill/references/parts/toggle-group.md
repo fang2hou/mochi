@@ -2,7 +2,7 @@
 
 Grouped toggles with single or multiple selection.
 
-Not for: exactly one of a few (`segmented-control`).
+Not for: choosing one option from a small set (`segmented-control`).
 
 ```sh
 npx shadcn@latest add fang2hou/mochi/toggle-group

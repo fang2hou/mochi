@@ -26,33 +26,34 @@ const texts = defineTexts({
     lang: "ja",
     langs: "多言語表示",
     langsNote:
-      "開始を変えると、終了も同じ長さのまま動きます。PageUp と PageDown で1時間ずつ移動します。",
-    unset: "未選択の初期状態",
+      "開始時刻を変えると、時間幅を保ったまま終了時刻も動きます。PageUp と PageDown で1時間ずつ移動できます。",
+    unset: "未選択",
     unsetNote:
-      "unselected を指定すると、開く位置だけを決めて未選択で表示します。",
+      "unselected を指定すると最初は未選択になり、リストを開いたときの初期位置だけを指定できます。",
     scene: "カレンダーとの組み合わせ",
-    sceneNote: "日付と時間帯をまとめて選択します。",
+    sceneNote: "",
   },
   zh: {
     basic: "基本用法",
     lang: "zh",
     langs: "语言",
     langsNote:
-      "修改开始时间时结束时间同步顺延，PageUp 与 PageDown 按小时调整。",
-    unset: "未选中",
-    unsetNote: "传入 unselected，range 仅决定打开位置而不选中。",
+      "调整开始时间会自动保持时长不变，按 PageUp、PageDown 可按小时快调。",
+    unset: "未选择",
+    unsetNote:
+      "加上 unselected 时初始为空，range 只用来决定下拉列表打开时停在哪个时间。",
     scene: "日期与时间段",
-    sceneNote: "在同一个面板里选定日期与时间段。",
+    sceneNote: "",
   },
   en: {
     basic: "Basic",
     lang: "en",
     langs: "Languages",
     langsNote:
-      "Changing the start shifts the end to keep the duration, and PageUp or PageDown steps by an hour.",
+      "Changing the start time shifts the end time to keep the duration. Press PageUp or PageDown to step by an hour.",
     unset: "Unselected",
     unsetNote:
-      "With unselected, range sets where the columns open without selecting a time.",
+      "Pass unselected to start with no time chosen; range sets which hour the lists scroll to when opened.",
     scene: "Date and time",
     sceneNote: "Pair with Calendar to pick a date and time range in one panel.",
   },

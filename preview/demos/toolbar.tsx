@@ -40,13 +40,12 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     basic: "基本",
-    pressed: "トグル状態",
+    pressed: "トグルボタン",
     disabled: "無効",
     editor: "エディターのツールバー",
-    editorNote:
-      "Tab キーで止まるのは一度だけで、項目間は矢印キーで移動します。",
+    editorNote: "Tab キーでツールバーに入り、ボタン間は矢印キーで移動します。",
     withInput: "入力欄とリンク",
-    vertical: "垂直方向",
+    vertical: "縦向き",
     format: "書式",
     undo: "元に戻す",
     redo: "やり直す",
@@ -69,8 +68,8 @@ const texts = defineTexts({
     pressed: "按下态",
     disabled: "禁用",
     editor: "编辑器工具栏",
-    editorNote: "Tab 只停一次，方向键在工具之间移动。",
-    withInput: "输入框与链接",
+    editorNote: "按 Tab 键整体进出工具栏，在内部用方向键切换按钮。",
+    withInput: "带输入框与链接",
     vertical: "垂直方向",
     format: "格式",
     undo: "撤销",
@@ -95,7 +94,7 @@ const texts = defineTexts({
     disabled: "Disabled",
     editor: "Editor toolbar",
     editorNote:
-      "Tab stops once on the toolbar, and arrow keys move between tools.",
+      "Press Tab to enter the toolbar, then use the arrow keys to move between controls.",
     withInput: "Input and link",
     vertical: "Vertical",
     format: "Formatting",

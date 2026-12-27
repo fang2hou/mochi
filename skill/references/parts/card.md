@@ -27,7 +27,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "./card";
 
 <Card style={{ width: 360 }}>
   <CardHeader>
-    <CardTitle>Minutes</CardTitle>
+    <CardTitle>Meeting notes</CardTitle>
     <CardDescription>Updated Dec 17</CardDescription>
   </CardHeader>
   Three decisions and five follow-ups. Everyone who attended can edit.

@@ -18,10 +18,9 @@ export const meta: DemoMeta = {
 const texts = defineTexts({
   ja: {
     current: "選択項目のあるリスト",
-    currentNote:
-      "移動の途中で選択先が変わっても、その時点の位置と速度を引き継いで次の項目へ向かいます。",
+    currentNote: "選択中の行とホバー中の行の背景をまとめて表示します。",
     hover: "ホバーのみのリスト",
-    hoverNote: "選択中の行がなければ、ホバーの背景だけが表示されます。",
+    hoverNote: "",
     periods: "期間",
     today: "今日",
     yesterday: "昨日",
@@ -31,9 +30,9 @@ const texts = defineTexts({
   },
   zh: {
     current: "带选中项",
-    currentNote: "移动中切换目标时，保持当前位置和速度继续过渡。",
+    currentNote: "切换选中行时背景平滑跟随，中途改选也不会跳回起点。",
     hover: "无选中项",
-    hoverNote: "未选中任何行时，只显示悬停背景。",
+    hoverNote: "不设选中行时，可单独作为悬停跟随背景使用。",
     periods: "时间范围",
     today: "今天",
     yesterday: "昨天",
@@ -44,10 +43,10 @@ const texts = defineTexts({
   en: {
     current: "With active selection",
     currentNote:
-      "Interrupting a transition redirects smoothly from its current position and velocity.",
+      "Place ListHighlight first in the list container to animate both hover and the selected row.",
     hover: "Hover only",
     hoverNote:
-      "Without a selected row, only the hover highlight follows the pointer.",
+      "Omit the selection to use the highlight for pointer hover alone.",
     periods: "Period",
     today: "Today",
     yesterday: "Yesterday",

@@ -28,9 +28,9 @@ const texts = defineTexts({
     quiet: "小音量",
     loud: "大音量",
     slider: "音量の調整",
-    scene: "発話中の動作",
+    scene: "音声に合わせた動き",
     sceneNote:
-      "音量に応じて中央から外へ広がり、無音時は点のまま静止します。動きを減らす設定では1本のバーになります。",
+      "OS で動きを減らす設定にしている場合は、静止した1本のバーになります。",
     speak: "話す",
     states: "サイズ",
     level: "音量",
@@ -42,8 +42,7 @@ const texts = defineTexts({
     loud: "大声",
     slider: "手动调节音量",
     scene: "随音量变化",
-    sceneNote:
-      "波形从中间向两侧扩散，静音时为一排圆点；开启系统“减弱动态效果”后显示为静态横条。",
+    sceneNote: "静音时收为一排圆点；系统开启“减弱动态效果”时改为静态横条。",
     speak: "说话",
     states: "音量",
     level: "音量",
@@ -56,7 +55,7 @@ const texts = defineTexts({
     slider: "With slider",
     scene: "Speaking",
     sceneNote:
-      "Animates outward from the center during speech and stands still in silence. Reduced motion shows a single static bar.",
+      "Bars pulse outward from the center with voice volume and rest flat in silence. With reduced motion enabled, it renders a single static bar.",
     speak: "Speak",
     states: "Level",
     level: "Level",

@@ -24,14 +24,14 @@ const texts = defineTexts({
     basic: "基本",
     scene: "会話の流れ",
     sceneNote:
-      "この例では録音や再生は行わず、発話中の割り込みと Escape での終了を試せます。",
+      "発話中の割り込みや Esc キーでの終了を試せます。このデモでは録音や音声の再生は行いません。",
     states: "状態",
     statesNote: "音量と字幕はアプリから渡します。",
     names: {
       connecting: "接続中",
-      listening: "聞く",
-      thinking: "考える",
-      speaking: "話す",
+      listening: "聞き取り中",
+      thinking: "思考中",
+      speaking: "発話中",
     },
     question: [
       ["納品は"],
@@ -44,14 +44,15 @@ const texts = defineTexts({
   zh: {
     basic: "基本用法",
     scene: "对话交互",
-    sceneNote: "支持中途打断，按 Escape 结束；当前示例不录音也不播放声音。",
+    sceneNote:
+      "对方说话时可随时打断，按 Esc 结束对话。这是界面演示，不录音也不播放声音。",
     states: "状态",
-    statesNote: "音量与字幕均由外部传入。",
+    statesNote: "组件本身不采集音频，音量大小和实时字幕由应用传入。",
     names: {
       connecting: "连接",
-      listening: "听",
-      thinking: "想",
-      speaking: "说",
+      listening: "聆听",
+      thinking: "思考",
+      speaking: "说话",
     },
     question: [["什么时候"], ["可以", "可一"], ["送货？"]],
     answer: ["1 月 15 日", "上午", "可以", "送到。"],
@@ -60,9 +61,10 @@ const texts = defineTexts({
     basic: "Basic",
     scene: "Live conversation",
     sceneNote:
-      "Interrupt while the agent speaks or press Escape to end; no audio is recorded or played here.",
+      "Users can interrupt while the agent speaks or press Esc to end voice mode. Audio is simulated in this demo.",
     states: "States",
-    statesNote: "Pass the audio level and caption text from your app.",
+    statesNote:
+      "Pass live audio levels and transcript text from your voice client.",
     names: {
       connecting: "Connecting",
       listening: "Listening",

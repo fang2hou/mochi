@@ -37,7 +37,11 @@ import { Plan } from "./plan";
       state: "waiting",
       text: "Request laptops and badges from workplace ops",
     },
-    { id: "account", state: "waiting", text: "Provision system accounts" },
+    {
+      id: "account",
+      state: "waiting",
+      text: "Set up accounts in internal tools",
+    },
   ]}
 />;
 ```

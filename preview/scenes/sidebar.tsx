@@ -26,7 +26,7 @@ const texts = defineTexts({
   },
   zh: {
     inbox: "收件箱",
-    today: "今日安排",
+    today: "今日待办",
     minutes: "会议纪要",
     members: "成员",
     starred: "已加星标",
@@ -34,7 +34,7 @@ const texts = defineTexts({
   en: {
     inbox: "Inbox",
     today: "Today",
-    minutes: "Minutes",
+    minutes: "Meeting notes",
     members: "Members",
     starred: "Starred",
   },

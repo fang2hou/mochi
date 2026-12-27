@@ -13,21 +13,21 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "スケール補正", zh: "缩放校正", en: "Scale correction" },
+  title: { ja: "スケール補正", zh: "缩放补偿", en: "Scale correction" },
   group: "motion",
   order: 1,
 };
 
 const texts = defineTexts({
   ja: {
-    compared: "使用有無の比較",
-    corners: "レイアウトアニメーション時の角丸維持",
+    compared: "ありとなしの比較",
+    corners: "拡縮中も角丸を保つ",
     cornersNote:
-      "Motion の layout アニメーションによる拡大縮小中も、角丸が歪まず一定の半径を保ちます。",
+      "Motion の layout アニメーションで要素が伸縮しても、角丸が歪みません。",
     with: "useScaleCorrection あり",
     without: "useScaleCorrection なし",
     toggle: "開閉する",
-    glide: "先行と追従のスプリング",
+    glide: "伸縮しながらの移動",
     glideNote: "進行方向の辺が先に着き、反対側の辺が遅れて追いつきます。",
     move: "動かす",
     candidate: "確認候補",
@@ -37,12 +37,12 @@ const texts = defineTexts({
   zh: {
     compared: "效果对比",
     corners: "缩放时保持圆角",
-    cornersNote: "Motion 执行 layout 动效拉伸容器时，圆角在过渡中保持不变。",
-    with: "已校正",
-    without: "未校正",
+    cornersNote: "配合 Motion 的 layout 动画使用，容器缩放时圆角不会变形。",
+    with: "已补偿",
+    without: "未补偿",
     toggle: "展开或收起",
-    glide: "前缘与后缘",
-    glideNote: "前缘先行到达，元素在移动途中拉伸。",
+    glide: "位移拉伸",
+    glideNote: "移动时一端先到位、整体先拉长再收拢，圆角依然保持圆润。",
     move: "移动",
     candidate: "待确认事项",
     candidateText:
@@ -52,17 +52,17 @@ const texts = defineTexts({
     compared: "With and without",
     corners: "Preserving corner radius",
     cornersNote:
-      "Preserves corner radius while Motion stretches the container during layout animations.",
+      "Apply the hook to a Motion surface so its corners stay round while it stretches, and layer text above it.",
     with: "With",
     without: "Without",
     toggle: "Toggle",
     glide: "Leading and trailing edges",
     glideNote:
-      "The leading edge arrives before the trailing edge, stretching the container mid-transition.",
+      "One side of the box moves ahead of the other, stretching it mid-move without distorting the corners.",
     move: "Move",
     candidate: "Needs review",
     candidateText:
-      "The quote expiration date doesn’t match the customer’s request. Check with the owner before sending.",
+      "The quote’s expiration date doesn’t match what the customer asked for. Check with the account owner before sending.",
   },
 });
 

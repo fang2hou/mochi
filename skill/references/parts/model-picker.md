@@ -29,7 +29,7 @@ import { ModelPicker } from "./model-picker";
   models={[{ value: "standard", label: "Standard" }]}
   model="standard"
   onModelChange={() => undefined}
-  efforts={[{ value: "medium", label: "Normal" }]}
+  efforts={[{ value: "medium", label: "Medium" }]}
   effort="medium"
 />;
 ```

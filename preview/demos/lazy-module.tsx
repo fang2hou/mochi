@@ -24,9 +24,9 @@ export const meta: DemoMeta = {
 
 const texts = defineTexts({
   ja: {
-    lazy: "オンデマンド読み込みとプリロード",
+    lazy: "ホバー時の先読み",
     lazyNote:
-      "ホバー時点でプリロードを開始します。読み込み済みのコンポーネントはスケルトンのちらつきなしに即座に描画されます。",
+      "ホバーした時点で先読みを始めるため、読み込み済みならスケルトンを出さずにすぐ開きます。",
     write: "本文を入力できます。",
     closed: "編集画面は閉じています。",
     close: "閉じる",
@@ -34,16 +34,17 @@ const texts = defineTexts({
   },
   zh: {
     lazy: "懒加载",
-    lazyNote: "悬停时预加载，代码就绪后立即渲染，不会闪现骨架屏。",
-    write: "可以输入正文了。",
-    closed: "编辑界面已关闭。",
+    lazyNote:
+      "鼠标悬停在触发按钮上时提前加载模块，点击后直接打开，不闪骨架屏。",
+    write: "编辑器已就绪，可以开始写内容了。",
+    closed: "编辑器已关闭。",
     close: "关闭",
     edit: "编辑",
   },
   en: {
     lazy: "Lazy loading",
     lazyNote:
-      "Preloads on hover and renders loaded modules immediately without flashing a skeleton.",
+      "Hovering the button preloads the editor so it opens right away without flashing a skeleton.",
     write: "Start typing here.",
     closed: "Editor closed.",
     close: "Close",

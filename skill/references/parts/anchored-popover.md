@@ -45,7 +45,7 @@ import { AnchoredPopover } from "./anchored-popover";
   >
     <strong>Comment</strong>
     <span style={{ color: "var(--color-text-3)", fontSize: "var(--text-sm)" }}>
-      Focus moves here even when opened from a menu.
+      Focus lands right here after the menu closes.
     </span>
   </div>
 </AnchoredPopover>;

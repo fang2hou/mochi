@@ -24,7 +24,7 @@ import { Reasoning } from "./reasoning";
 
 <Reasoning durationMs={11_800} style={{ width: 560 }}>
   {
-    "They need a room for eight people on Tuesday or Wednesday afternoon next week.\n\nOn Tuesday, the large room is booked for sales training until 3:00 PM. The second room is open, but it only seats six.\n\nOn Wednesday, the large room is open from 1:00 PM to 5:00 PM. James is out with a client until 2:00 PM, though.\n\nStarting at 2:30 PM on Wednesday works for everyone and leaves 30 minutes for travel back.\n\nI’ll offer Thursday morning as a backup."
+    "Let’s find a room that fits eight people next Tuesday or Wednesday afternoon.\n\nLooking at Tuesday: the large conference room is booked for sales training until 3:00 PM. The other room is open, but it only seats six.\n\nWednesday looks better: the large room is free from 1:00 PM to 5:00 PM. Checking calendars, James is out with a client until 2:00 PM.\n\nStarting at 2:30 PM on Wednesday gives him 30 minutes to get back and works for everyone else.\n\nI’ll suggest Wednesday at 2:30 PM and offer Thursday morning as a backup."
   }
 </Reasoning>;
 ```

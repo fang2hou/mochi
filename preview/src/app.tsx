@@ -32,7 +32,14 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "../../registry/ui/sidebar";
-import { demos, findDemos, groupNames, groups, type Demo } from "./demos";
+import {
+  componentCount,
+  demos,
+  findDemos,
+  groupNames,
+  groups,
+  type Demo,
+} from "./demos";
 import { headTexts } from "./head-texts";
 import { useLanguage, useLanguageChoice, useTexts } from "./language";
 import { LanguageSwitch } from "./language-switch";
@@ -274,7 +281,7 @@ export function App() {
     document.title = title;
     document
       .querySelector("meta[name=description]")
-      ?.setAttribute("content", description);
+      ?.setAttribute("content", description(componentCount));
   }, [language]);
   return (
     <SidebarProvider collapsible resizable storageKey="preview-sidebar">

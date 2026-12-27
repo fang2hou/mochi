@@ -1,6 +1,6 @@
 # audio-visualizer
 
-Voice level as a row of bars, still in silence and a plain bar under reduced motion.
+Voice level shown as a row of bars; stays still in silence and renders as a plain bar when reduced motion is enabled.
 
 Not for: a ratio or quota (`meter`), or a static recording waveform.
 

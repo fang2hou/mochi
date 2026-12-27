@@ -15,7 +15,7 @@ import {
 
 export const meta: DemoMeta = {
   title: {
-    ja: "コンテンツトランジション",
+    ja: "コンテンツ切り替え",
     zh: "内容过渡",
     en: "Content transition",
   },
@@ -39,12 +39,12 @@ interface ExchangeTexts {
 
 const texts = defineTexts<ExchangeTexts>({
   ja: {
-    loading: "スケルトンとの切り替え",
+    loading: "読み込み中のスケルトン",
     loadingNote: "時間がかかるときだけ、同じ形のスケルトンを表示します。",
     reload: "再読み込み",
-    swap: "クロスフェードと高さの遷移",
+    swap: "基本",
     swapNote:
-      "新旧のコンテンツがクロスフェードしながら高さも滑らかに遷移します。遷移中に連続で切り替えても途切れません。",
+      "中身をクロスフェードで入れ替え、高さも滑らかに変わります。途中で続けて切り替えても崩れません。",
     plan: "プラン",
     names: { light: "個人", team: "チーム", company: "会社" },
     facts: {
@@ -68,11 +68,11 @@ const texts = defineTexts<ExchangeTexts>({
   },
   zh: {
     loading: "加载中",
-    loadingNote: "内容未立即返回时，才显示对应形状的骨架屏。",
+    loadingNote:
+      "加载较慢时才显示传入的 skeleton 骨架屏，数据很快返回时不会闪一下。",
     reload: "重新加载",
     swap: "内容过渡",
-    swapNote:
-      "新旧内容交叉淡入淡出并平滑过渡高度，连续切换时从当前状态衔接动效。",
+    swapNote: "切换时淡入淡出并平滑调整高度，快速连点也不会生硬跳变。",
     plan: "方案",
     names: { light: "个人", team: "团队", company: "企业" },
     facts: {
@@ -89,18 +89,19 @@ const texts = defineTexts<ExchangeTexts>({
       company: [
         ["人数", "不限"],
         ["保存时间", "不限"],
-        ["共享", "可对外"],
+        ["共享", "可对外共享"],
       ],
     },
     below: "方案可以随时更改。",
   },
   en: {
     loading: "Loading",
-    loadingNote: "Shows a matching skeleton while content is loading.",
+    loadingNote:
+      "Pass loading and a skeleton to match the incoming layout without a flash.",
     reload: "Reload",
     swap: "Crossfade",
     swapNote:
-      "Crossfades content and animates height, continuing smoothly if changed mid-transition.",
+      "ContentTransition crossfades views and animates height smoothly, even if switched again mid-transition.",
     plan: "Plan",
     names: { light: "Personal", team: "Team", company: "Company" },
     facts: {
@@ -111,7 +112,7 @@ const texts = defineTexts<ExchangeTexts>({
       team: [
         ["People", "Up to 20"],
         ["History", "1 year"],
-        ["Sharing", "Within the team"],
+        ["Sharing", "Team only"],
         ["Support", "Email"],
       ],
       company: [

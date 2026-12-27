@@ -1,6 +1,6 @@
 # sidebar
 
-App or site navigation beside content, grouped and searchable; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger or Cmd+B or Ctrl+B, revealing an overlay on edge hover while collapsed. `resizable` enables edge drag resizing. `storageKey` persists both, and narrow viewports render a drawer automatically. `SidebarInset` holds the main page, laying out long content once instead of every frame while expanding or collapsing.
+Grouped, searchable app or site navigation beside the main content; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. `resizable` lets users drag the edge to resize, `storageKey` persists both states, and narrow viewports switch to a drawer automatically. `SidebarInset` holds the main page, laying out long content once instead of on every frame while expanding or collapsing.
 
 Not for: views on one page (`tabs`), records (`list`), or commands (`menu`).
 

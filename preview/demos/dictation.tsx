@@ -24,13 +24,13 @@ const texts = defineTexts({
     basic: "基本",
     asking: "マイクの許可待ち",
     listening: "聞き取り中",
-    refused: "マイクの許可拒否",
+    refused: "マイク未許可",
     silent: "無音",
     broken: "中断",
     sample: "会議室を予約してください。",
     scene: "音声入力",
     sceneNote:
-      "録音は行わず、未確定のテキストは薄く表示され、確定後は送信前に編集できます。",
+      "音声認識はアプリ側で行い、未確定の語句は uncertain に渡すと薄く表示されます。",
     pieces: [
       ["金曜日の"],
       ["午後に", "五号に"],
@@ -40,8 +40,8 @@ const texts = defineTexts({
       ["ください。"],
     ],
     states: "状態",
-    statesNote: "途中で切れても、入力済みのテキストは残せます。",
-    heard: "入力途中の中断",
+    statesNote: "途中で切れても、聞き取れたテキストはそのまま残せます。",
+    heard: "途中で切れたとき",
   },
   zh: {
     basic: "基本用法",
@@ -50,11 +50,12 @@ const texts = defineTexts({
     refused: "无麦克风权限",
     silent: "未检测到声音",
     broken: "连接中断",
-    sample: "请帮我预订会议室。",
+    sample: "帮我订一间会议室。",
     scene: "配合消息输入框",
-    sceneNote: "未确认的字词呈浅色，确认后可修改再发送；此示例不实际录音。",
+    sceneNote:
+      "识别中的临时字词显示为浅色，点完成后可修改再发送。这是界面演示，不会实际录音。",
     pieces: [
-      ["请找一间"],
+      ["帮我找一间"],
       ["周五下午"],
       ["有空的", "有孔的"],
       ["会议室"],
@@ -71,10 +72,10 @@ const texts = defineTexts({
     refused: "Denied",
     silent: "No speech detected",
     broken: "Interrupted",
-    sample: "Please book a meeting room.",
+    sample: "Book a conference room for tomorrow.",
     scene: "Live dictation",
     sceneNote:
-      "Interim text appears muted, finalized text can be edited before sending, and nothing is recorded.",
+      "Interim words appear muted until finalized, and users can edit the text before sending. This demo doesn’t record any audio.",
     pieces: [
       ["Find a"],
       [" meeting room", " meeting rum"],
@@ -83,7 +84,8 @@ const texts = defineTexts({
       [" afternoon."],
     ],
     states: "States",
-    statesNote: "Preserves any transcribed text if dictation is interrupted.",
+    statesNote:
+      "If dictation drops mid-sentence, any words already transcribed stay in the input.",
     heard: "Interrupted with text",
   },
 });
