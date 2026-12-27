@@ -1,7 +1,9 @@
 import { expect, test } from "bun:test";
 import { type Script, withFigures } from "./chat-script";
 import { expenseTexts } from "./expense-texts";
+import { meetingTexts } from "./meeting-texts";
 import { supplierTexts } from "./supplier-texts";
+import { tripTexts } from "./trip-texts";
 
 const languages = ["ja", "zh", "en"] as const;
 
@@ -16,7 +18,7 @@ function questionsAfter(script: Script): readonly string[] {
 }
 
 test("a scene has an answer to every question it offers", () => {
-  for (const texts of [expenseTexts, supplierTexts])
+  for (const texts of [expenseTexts, supplierTexts, tripTexts, meetingTexts])
     for (const language of languages) {
       const { ask, scripts } = texts[language];
       const offered = [ask, ...Object.values(scripts).flatMap(questionsAfter)];

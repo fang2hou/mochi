@@ -16,14 +16,19 @@
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/agent-steps",
         "fang2hou/mochi/alert-dialog",
+        "fang2hou/mochi/alternatives",
         "fang2hou/mochi/anchored-popover",
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/approval",
         "fang2hou/mochi/attachment",
+        "fang2hou/mochi/attendee-list",
         "fang2hou/mochi/audio-visualizer",
+        "fang2hou/mochi/availability",
+        "fang2hou/mochi/availability-times",
         "fang2hou/mochi/avatar",
         "fang2hou/mochi/avatar-initials",
         "fang2hou/mochi/badge",
+        "fang2hou/mochi/booking-card",
         "fang2hou/mochi/button",
         "fang2hou/mochi/button-pair",
         "fang2hou/mochi/button-pair-layout",
@@ -32,6 +37,7 @@
         "fang2hou/mochi/card",
         "fang2hou/mochi/caret",
         "fang2hou/mochi/chat-follow",
+        "fang2hou/mochi/chat-latest",
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/chat-thread",
         "fang2hou/mochi/checkbox",
@@ -186,6 +192,8 @@
         "fang2hou/mochi/toolbar",
         "fang2hou/mochi/tooltip",
         "fang2hou/mochi/transcript",
+        "fang2hou/mochi/trip-gaps",
+        "fang2hou/mochi/trip-timeline",
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-audio-level",
         "fang2hou/mochi/use-auto-height",
@@ -389,6 +397,37 @@
       ]
     },
     {
+      "name": "alternatives",
+      "type": "registry:ui",
+      "title": "Alternatives",
+      "description": "Two or three ways to do the same thing, each told by how it differs from the chosen one, with the reason an agent gives for it. A press takes it at once.",
+      "categories": ["agents"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alternatives.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alternatives.tsx"
+        },
+        {
+          "path": "registry/ui/alternatives.css",
+          "type": "registry:ui",
+          "target": "@ui/alternatives.css"
+        }
+      ]
+    },
+    {
       "name": "anchored-popover",
       "type": "registry:ui",
       "title": "Anchored popover",
@@ -488,6 +527,36 @@
       ]
     },
     {
+      "name": "attendee-list",
+      "type": "registry:ui",
+      "title": "Attendee list",
+      "description": "People asked to a meeting: whether each can, the local time there, and later the answers.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/attendee-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/attendee-list.tsx"
+        },
+        {
+          "path": "registry/ui/attendee-list.css",
+          "type": "registry:ui",
+          "target": "@ui/attendee-list.css"
+        }
+      ]
+    },
+    {
       "name": "audio-visualizer",
       "type": "registry:ui",
       "title": "Audio visualizer",
@@ -511,6 +580,56 @@
           "path": "registry/ui/audio-visualizer.css",
           "type": "registry:ui",
           "target": "@ui/audio-visualizer.css"
+        }
+      ]
+    },
+    {
+      "name": "availability",
+      "type": "registry:ui",
+      "title": "Availability",
+      "description": "Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone.",
+      "categories": ["time"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/availability-times",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/pointer-drag",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/time-slots",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/availability.tsx",
+          "type": "registry:ui",
+          "target": "@ui/availability.tsx"
+        },
+        {
+          "path": "registry/ui/availability.css",
+          "type": "registry:ui",
+          "target": "@ui/availability.css"
+        }
+      ]
+    },
+    {
+      "name": "availability-times",
+      "type": "registry:ui",
+      "title": "availability-times",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-slots"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/availability-times.ts",
+          "type": "registry:ui",
+          "target": "@ui/availability-times.ts"
         }
       ]
     },
@@ -571,6 +690,35 @@
           "path": "registry/ui/badge.css",
           "type": "registry:ui",
           "target": "@ui/badge.css"
+        }
+      ]
+    },
+    {
+      "name": "booking-card",
+      "type": "registry:ui",
+      "title": "Booking card",
+      "description": "A booked ticket or room with its way, number, and price; also held or cancelled.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/booking-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/booking-card.tsx"
+        },
+        {
+          "path": "registry/ui/booking-card.css",
+          "type": "registry:ui",
+          "target": "@ui/booking-card.css"
         }
       ]
     },
@@ -749,6 +897,20 @@
       ]
     },
     {
+      "name": "chat-latest",
+      "type": "registry:ui",
+      "title": "chat-latest",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/chat-latest.ts",
+          "type": "registry:ui",
+          "target": "@ui/chat-latest.ts"
+        }
+      ]
+    },
+    {
       "name": "chat-scroll",
       "type": "registry:ui",
       "title": "chat-scroll",
@@ -776,6 +938,7 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
+        "fang2hou/mochi/chat-latest",
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
@@ -4433,6 +4596,56 @@
           "path": "registry/ui/transcript.css",
           "type": "registry:ui",
           "target": "@ui/transcript.css"
+        }
+      ]
+    },
+    {
+      "name": "trip-gaps",
+      "type": "registry:ui",
+      "title": "trip-gaps",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-slots"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/trip-gaps.ts",
+          "type": "registry:ui",
+          "target": "@ui/trip-gaps.ts"
+        }
+      ]
+    },
+    {
+      "name": "trip-timeline",
+      "type": "registry:ui",
+      "title": "Trip timeline",
+      "description": "A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/trip-gaps",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/trip-timeline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/trip-timeline.tsx"
+        },
+        {
+          "path": "registry/ui/trip-timeline.css",
+          "type": "registry:ui",
+          "target": "@ui/trip-timeline.css"
         }
       ]
     },

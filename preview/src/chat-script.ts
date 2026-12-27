@@ -40,9 +40,14 @@ export interface Inquiry {
 
 // What the agent has prepared and the user goes through: a claim, a form. `chat-works.tsx` has the parts.
 export interface Work {
-  readonly kind: "expenses" | "supplier";
+  readonly kind:
+    "expenses" | "supplier" | "trip" | "bookings" | "meeting" | "answers";
   // What the user has said is not to be in it.
   readonly without?: readonly string[];
+  // What was decided in an earlier work, as `{hotel}`.
+  readonly given?: Figures;
+  // It shows what has been done, and nothing in it waits for the user.
+  readonly isResult?: boolean;
 }
 
 // What the agent does and says to one question; `answer-text.ts` tells how `text` is written.

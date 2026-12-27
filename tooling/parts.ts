@@ -568,6 +568,26 @@ const id = toast.add({
     use: "A receipt, form, or scan with places that light up and move closer, such as the source of an `agent-field`.",
     not: "a file viewer for PDFs, or sources of an answer (`citation`).",
   },
+  "trip-timeline": {
+    use: "A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes.",
+    not: "steps of an agent (`agent-steps`), or a calendar (`calendar`).",
+  },
+  alternatives: {
+    use: "Two or three ways to do the same thing, each told by how it differs from the chosen one, with the reason an agent gives for it. A press takes it at once.",
+    not: "settings of a form (`radio-group`), or a long list to search (`combobox`).",
+  },
+  "attendee-list": {
+    use: "People asked to a meeting: whether each can, the local time there, and later the answers.",
+    not: "picking people (`combobox`), or a general list of records (`list`).",
+  },
+  "booking-card": {
+    use: "A booked ticket or room with its way, number, and price; also held or cancelled.",
+    not: "asking for permission to book (`approval`), or a preview on hover (`preview-card`).",
+  },
+  availability: {
+    use: "Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone.",
+    not: "a single date (`calendar`), or a start and end time for one person (`time-range-picker`).",
+  },
   checkpoint: {
     use: "Restore point between two turns in a conversation.",
     not: "date dividers (`date-label`).",

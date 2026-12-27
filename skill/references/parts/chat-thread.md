@@ -8,7 +8,7 @@ Not for: a few turns in an already scrolling page (`Conversation` from `message`
 bunx --bun shadcn@latest add fang2hou/mochi/chat-thread
 ```
 
-Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-scroll`, `icon`, `part`, `scroll-area`, `spinner`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-latest`, `chat-scroll`, `icon`, `part`, `scroll-area`, `spinner`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

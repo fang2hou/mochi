@@ -83,6 +83,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Time
 
+- `availability`: Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone. Not for: a single date (`calendar`), or a start and end time for one person (`time-range-picker`).
 - `calendar`: Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. Not for: a date in a form (`date-picker`).
 - `date-label`: A date in words with its weekday.
 - `date-picker`: A date in a form.
@@ -106,9 +107,12 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `agent-field`: One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it. Not for: a field the user fills in alone (`input` in a `field`), or open questions before the work (`questionnaire`).
 - `agent-icons`: Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubAgentIcon`), reasoning (`ThinkingIcon`), and voice conversations (`VoiceIcon`) in custom UI—built-in components include them already. Use `AgentFilledIcon` for an agent without a logo alongside brand logos. Rendered via `Icon`. Not for: a tool call (`Wrench`), dictation (`Mic`), or star, brain, or robot icons.
 - `agent-steps`: Step-by-step log of agent actions; collapses to one line when done. Not for: a user stepper or measurable completion (`progress`).
+- `alternatives`: Two or three ways to do the same thing, each told by how it differs from the chosen one, with the reason an agent gives for it. A press takes it at once. Not for: settings of a form (`radio-group`), or a long list to search (`combobox`).
 - `approval`: Inline permission prompt before an agent acts; the chosen decision replaces the buttons. Includes an input for alternative instructions unless `hideReply` is set. Not for: confirming a user-triggered action (`alert-dialog`).
 - `attachment`: File attached to a message with name, size, thumbnail, upload progress, and error state; group multiple in `AttachmentList`. Not for: files in a folder (`list`).
+- `attendee-list`: People asked to a meeting: whether each can, the local time there, and later the answers. Not for: picking people (`combobox`), or a general list of records (`list`).
 - `audio-visualizer`: Voice level shown as a row of bars; stays still in silence and renders as a plain bar when reduced motion is enabled. Not for: a ratio or quota (`meter`), or a static recording waveform.
+- `booking-card`: A booked ticket or room with its way, number, and price; also held or cancelled. Not for: asking for permission to book (`approval`), or a preview on hover (`preview-card`).
 - `chat-thread`: Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, and prepends older messages without scroll jump. Not for: a few turns in an already scrolling page (`Conversation` from `message`) or a record list (`list`).
 - `checkpoint`: Restore point between two turns in a conversation. Not for: date dividers (`date-label`).
 - `citation`: Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`). Not for: a regular link preview (`preview-card`).
@@ -132,6 +136,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `suggestion`: One-press prompt chips at the start of a chat or after a reply. Not for: filters (`toggle-group`), commands (`menu`), or pending approvals (`approval`).
 - `terminal`: Command executed by an agent with streaming output (`Terminal`); use `TerminalOutput` inside `agent-steps`. Not for: a copyable command snippet (`code-block`).
 - `tool-call`: Single tool invocation from input to output or error (`ToolCall`); use `ToolCallDetail` inside `agent-steps`. Not for: multiple steps (`agent-steps`) or a command (`terminal`).
+- `trip-timeline`: A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes. Not for: steps of an agent (`agent-steps`), or a calendar (`calendar`).
 - `voice-avatar`: Standalone mochi avatar from `voice-conversation` at any size, rendered flat in two colors: white while listening or thinking, and glossy theme accent while speaking (honey in ink and gold). Not for: a user avatar (`avatar`) or inline loading indicator (`spinner`).
 - `voice-conversation`: Live voice mode replacing the chat thread: a mochi that listens, thinks, and speaks, with subtitles, mute, interrupt, and end controls. Spoken turns stay in the thread as regular messages. Not for: dictating one message (`dictation`) or a call with people.
 

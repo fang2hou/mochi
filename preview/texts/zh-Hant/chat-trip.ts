@@ -1,0 +1,158 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  tripTexts: {
+    title: "出差行程規劃",
+    note: "將來回車票、飯店與兩天的拜訪排成完整行程，改動其中一項，其餘段落也會跟著調整。",
+    ask: "下週三、四我要去高雄拜訪港灣食品。週三 13:00 開會，週四 10:00 參觀倉庫。飯店預算 NT$4,200 以內，去程不要排 10 點以前的車。",
+    currency: "TWD",
+    sign: "NT$",
+    prices: {
+      o1: 1240,
+      o2: 1380,
+      o3: 1380,
+      b1: 1310,
+      b2: 1380,
+      b3: 1180,
+      e1: 1460,
+      e2: 1380,
+      e3: 1180,
+      h1: 3800,
+      h2: 4100,
+      h3: 3200,
+    },
+    fare: 25,
+    places: { home: "台北", away: "高雄" },
+    stops: {
+      out: "往高雄列車",
+      toCustomer: "搭捷運前往港灣食品",
+      meeting: "港灣食品會議",
+      toHotel: "搭捷運前往飯店",
+      hotel: "入住飯店",
+      night: "退房",
+      toTour: "搭捷運前往港灣食品",
+      tour: "參觀倉庫",
+      toStation: "搭捷運前往車站",
+      back: "往台北列車",
+    },
+    trains: {
+      o1: "南辰 118 次",
+      o2: "南辰 122 次",
+      o3: "南辰 126 次",
+      b1: "南辰 157 次",
+      b2: "南辰 163 次",
+      b3: "南辰 169 次",
+      e1: "南辰 171 次",
+      e2: "南辰 175 次",
+      e3: "南辰 179 次",
+    },
+    hotels: {
+      h1: { name: "灣畔行旅", note: "含早餐" },
+      h2: { name: "澄隅飯店", note: "含早餐" },
+      h3: { name: "禾街商旅", note: "不含早餐" },
+    },
+    fromCustomer: (time) => `距客戶 ${time}`,
+    arrives: (time) => `${time} 抵達`,
+    earlier: (time) => `提早 ${time}`,
+    later: (time) => `延後 ${time}`,
+    samePrice: "票價相同",
+    soldOut: "已滿房",
+    chooseOut: "往高雄列車",
+    chooseHotel: "飯店",
+    chooseBack: "往台北列車",
+    tight: "只要稍微誤點，進會議室就會遲到。",
+    takeTrain: (time) => `改搭 ${time} 那班`,
+    total: "總計",
+    until: (rides) =>
+      `1月18日 週一 18:00 前可免費取消。內含當地捷運車資 ${rides}，屆時現場刷卡搭乘。`,
+    book: (sum) => `以 ${sum} 預訂車票與飯店`,
+    gone: (hotel) => `${hotel}最後一間房剛被訂走`,
+    goneNote:
+      "目前還沒預訂任何項目，車票也尚未開票。這間與你原本選的條件最接近：",
+    take: (hotel) => `改訂${hotel}`,
+    change: (refund) => `取消飯店並改票，退回 ${refund}`,
+    changeNote: "免費取消飯店，並將回程車票改到週三晚上。",
+    changed: "已變更",
+    booked: "已預訂",
+    train: "車次",
+    seat: "座位",
+    seats: { out: "4 車 12A", back: "6 車 7D" },
+    nights: "1 晚，1 位大人",
+    numbers: {
+      out: "NC-48C7Q2",
+      back: "NC-51F3KD",
+      hotel: "GW-20714",
+      changed: "NC-60B8MX",
+    },
+    toCalendar: "加入行事曆",
+    inCalendar: "已加入行事曆",
+    scripts: {
+      "下週三、四我要去高雄拜訪港灣食品。週三 13:00 開會，週四 10:00 參觀倉庫。飯店預算 NT$4,200 以內，去程不要排 10 點以前的車。":
+        {
+          steps: [
+            {
+              plan: "正在比對兩天的往返班次",
+              result: "已比對 23 個班次",
+              ms: 1900,
+            },
+            {
+              plan: "正在搜尋 NT$4,200 以內的飯店",
+              result: "找到 3 間符合條件的飯店",
+              detail: "3 間皆可免費取消。",
+              ms: 1700,
+            },
+            {
+              plan: "正在銜接各段市區交通",
+              result: "已排妥 5 段市區接駁",
+              ms: 1300,
+            },
+          ],
+          text: "兩天的行程都排好了。不過 10 點後才出發的話，趕去開會那段轉乘會有點緊。車次和飯店都可以直接在行程表上點開更換。",
+          work: { kind: "trip" },
+        },
+      booked: {
+        steps: [
+          {
+            plan: "正在開立車票與訂房憑證",
+            result: "已取得車票與訂房憑證",
+            ms: 1200,
+          },
+        ],
+        text: "全部訂好了，共 **{sum}**。以下是你的車票與飯店訂房資訊。",
+        work: {
+          kind: "bookings",
+          given: { out: "{out}", back: "{back}", hotel: "{hotel}" },
+          isResult: true,
+        },
+        next: ["倉庫不參觀了，我想改週三晚上回台北。"],
+      },
+      "倉庫不參觀了，我想改週三晚上回台北。": {
+        steps: [
+          {
+            plan: "正在確認退改規定",
+            result: "飯店與回程車票皆可免費變更",
+            ms: 1500,
+          },
+        ],
+        text: "沒問題，而且不用手續費。不住宿的話，當天來回的行程如下：",
+        work: {
+          kind: "trip",
+          without: ["night"],
+          given: { out: "{out}", back: "{back}", hotel: "{hotel}" },
+        },
+      },
+      changed: {
+        steps: [
+          { plan: "正在變更預訂內容", result: "已取消飯店並改票", ms: 1400 },
+        ],
+        text: "改好了。飯店已經取消，**{refund}** 會在五個工作天內退回原刷卡帳戶。你週三 {home} 就能回到台北。",
+        work: {
+          kind: "bookings",
+          without: ["night"],
+          given: { out: "{out}", back: "{back}", hotel: "{hotel}" },
+          isResult: true,
+        },
+      },
+    },
+  },
+} satisfies FurtherTexts<typeof import("../../src/trip-texts")>;

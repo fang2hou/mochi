@@ -101,7 +101,9 @@ export const isWaiting = (turn: Turn | undefined): turn is AgentTurn =>
   turn.phase === "finished" &&
   ((turn.script.approval !== undefined && turn.decision === undefined) ||
     (turn.script.inquiry !== undefined && turn.answers === undefined) ||
-    (turn.script.work !== undefined && turn.delivered !== true));
+    (turn.script.work !== undefined &&
+      turn.script.work.isResult !== true &&
+      turn.delivered !== true));
 
 // How long the turn stays as it is before `afterwards` applies.
 export function waitOf(turn: AgentTurn): number {

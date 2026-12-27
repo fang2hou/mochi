@@ -2,6 +2,11 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "booking-card": "Carte de réservation",
+    "attendee-list": "Liste des participants",
+    availability: "Disponibilités",
+    alternatives: "Alternatives",
+    "trip-timeline": "Déroulé de trajet",
     "review-strip": "Barre de relecture",
     "agent-field": "Champ agent",
     "document-view": "Vue document",

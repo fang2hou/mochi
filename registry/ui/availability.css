@@ -1,0 +1,356 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-availability {
+    --hour: 40px;
+    --head: 32px;
+    --day-least: 96px;
+    --one: var(--color-subtle);
+    --several: var(--color-sunken);
+
+    display: grid;
+    gap: var(--space-6);
+    min-width: 0;
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .ui-availability__week {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+  }
+
+  .ui-availability__hours,
+  .ui-availability__zone {
+    display: grid;
+    grid-auto-rows: var(--hour);
+    color: var(--color-text-3);
+  }
+
+  .ui-availability__hours {
+    padding-top: var(--head);
+    text-align: end;
+  }
+
+  .ui-availability__hours > span {
+    translate: 0 -9px;
+  }
+
+  .ui-availability__zone {
+    grid-template-rows: var(--head);
+    min-width: 40px;
+  }
+
+  .ui-availability__zone-name {
+    display: grid;
+    place-items: center;
+    color: var(--color-text-2);
+    font-weight: 700;
+  }
+
+  .ui-availability__there {
+    display: flex;
+    justify-content: center;
+    padding-top: 1px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* The night there is one dark strip, whoever looks at the hours sees it before any figure. */
+  .ui-availability__there[data-night] {
+    border-top-color: transparent;
+    background: var(--color-ink);
+    background-clip: border-box;
+    color: var(--color-on-ink);
+  }
+
+  .ui-availability__there[data-night]:has(> .ui-icon) {
+    padding-top: 4px;
+    border-start-start-radius: var(--radius-button-tiny);
+    border-start-end-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+  }
+
+  .ui-availability__there[data-night]:not(
+      :has(+ .ui-availability__there[data-night])
+    ) {
+    border-end-start-radius: var(--radius-button-tiny);
+    border-end-end-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+  }
+
+  .ui-availability__scroll {
+    --scroll-track-inset: -14px;
+    --scroll-fade-top: 0px;
+    --scroll-fade-bottom: 0px;
+  }
+
+  .ui-availability__scroll .ui-availability__view {
+    min-width: calc(var(--days) * var(--day-least));
+    overflow: visible;
+  }
+
+  .ui-availability__heads,
+  .ui-availability__plane {
+    display: grid;
+    grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+  }
+
+  .ui-availability__head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--head);
+    color: var(--color-text-3);
+  }
+
+  .ui-availability__head > strong {
+    color: var(--color-text-strong);
+    font-size: var(--text-md);
+  }
+
+  .ui-availability__plane {
+    position: relative;
+    isolation: isolate;
+    height: calc(var(--hours) * var(--hour));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ui-availability__plane[data-writable] {
+    cursor: pointer;
+  }
+
+  .ui-availability__day {
+    position: relative;
+    isolation: isolate;
+    margin-inline: 2px;
+    overflow: clip;
+    border-radius: var(--radius-button-compact);
+    corner-shape: squircle;
+    background: var(--color-accent-tint);
+    background-image: repeating-linear-gradient(
+      transparent 0 calc(var(--hour) - 1px),
+      var(--color-border) 0 var(--hour)
+    );
+  }
+
+  .ui-availability__day > span {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--at) * var(--hour));
+    height: calc(var(--for) * var(--hour));
+    pointer-events: none;
+  }
+
+  .ui-availability__sheet {
+    background: var(--one);
+    animation: ui-availability-laid var(--duration-gentle) var(--ease) backwards;
+  }
+
+  .ui-availability__busy {
+    overflow: clip;
+  }
+
+  .ui-availability__busy[data-several] {
+    background: var(--several);
+    animation: ui-availability-laid var(--duration-gentle) var(--ease) backwards;
+  }
+
+  @keyframes ui-availability-laid {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .ui-availability__who {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: 1px var(--space-3);
+    color: var(--color-text-3);
+    font-size: var(--text-2xs);
+  }
+
+  .ui-availability__who > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-availability__who > .ui-icon {
+    flex: none;
+  }
+
+  /* The sheets around an opening round its corners. One too short for the meeting is closed. */
+  .ui-availability__open {
+    overflow: clip;
+    background: linear-gradient(var(--one) 0 0) no-repeat 0 0 / 100% 0;
+    transition: background-size 0s;
+  }
+
+  .ui-availability__open::before {
+    content: "";
+    position: absolute;
+    inset: 1px 2px;
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    box-shadow: 0 0 0 16px var(--one);
+  }
+
+  .ui-availability__open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--one);
+    opacity: 0;
+    transition: opacity var(--duration-gentle) var(--ease);
+  }
+
+  .ui-availability__open[data-short]::after {
+    opacity: 0.8;
+  }
+
+  .ui-availability__day > .ui-availability__proposal {
+    inset-inline: 2px;
+    border: solid transparent;
+    border-width: 1px 0;
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    background: var(--color-accent-fill) padding-box;
+    animation: ui-availability-laid var(--duration-gentle) var(--ease) backwards;
+  }
+
+  .ui-availability__ghost,
+  .ui-availability__chosen {
+    --inline: 2px;
+
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: calc(100% / var(--days));
+    height: calc(var(--for, 1) * var(--hour));
+    translate: calc(var(--column, 0) * 100%) calc(var(--at, 0) * var(--hour));
+    border: solid transparent;
+    border-width: 1px 4px;
+    border-radius: calc(var(--radius-button-tiny) + 4px);
+    corner-shape: squircle;
+    background-clip: padding-box;
+  }
+
+  :dir(rtl) > :is(.ui-availability__ghost, .ui-availability__chosen) {
+    translate: calc(var(--column, 0) * -100%) calc(var(--at, 0) * var(--hour));
+  }
+
+  .ui-availability__ghost {
+    background-color: var(--color-choice-pressed);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fade-out);
+  }
+
+  @media (hover: hover) {
+    .ui-availability__ghost[data-shown] {
+      opacity: 1;
+      transition: opacity var(--fade-in);
+    }
+  }
+
+  .ui-availability__chosen {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    background-color: var(--color-accent);
+    color: var(--color-on-solid);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: grab;
+    touch-action: none;
+    outline: none;
+    transition:
+      translate var(--duration-screen) var(--spring-snappy),
+      height var(--duration-screen) var(--spring-snappy),
+      background-color var(--fade-in),
+      color var(--fade-in),
+      opacity var(--fade-in);
+  }
+
+  .ui-availability__chosen[data-held] {
+    cursor: grabbing;
+    transition-duration: var(--duration-press);
+  }
+
+  .ui-availability__chosen[data-empty] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ui-availability__chosen[data-empty]:focus-visible {
+    opacity: 1;
+  }
+
+  .ui-availability__chosen:focus-visible {
+    border-color: var(--color-accent-fill);
+    border-width: 2px;
+  }
+
+  .ui-availability__chosen[data-missing] {
+    background-color: var(--color-warning-fill);
+    color: var(--color-warning);
+  }
+
+  .ui-availability__time,
+  .ui-availability__without {
+    overflow: hidden;
+    padding-inline: var(--space-1);
+    text-overflow: ellipsis;
+  }
+
+  .ui-availability__without {
+    font-size: var(--text-2xs);
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  .ui-availability__chosen[data-low] > .ui-availability__without {
+    display: none;
+  }
+
+  .ui-availability__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-8);
+    color: var(--color-text-2);
+  }
+
+  .ui-availability__legend > span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .ui-availability__legend > span::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-accent-tint);
+  }
+
+  .ui-availability__legend > [data-kind="one"]::before {
+    background: var(--one);
+  }
+
+  .ui-availability__legend > [data-kind="several"]::before {
+    background: var(--several);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-availability__chosen {
+      transition: opacity var(--fade-in);
+    }
+  }
+}

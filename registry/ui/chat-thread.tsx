@@ -18,6 +18,7 @@ import {
   type ChatThreadStart,
   followChat,
 } from "./chat-scroll";
+import { type LatestPlace, watchLatestPlace } from "./chat-latest";
 import { Icon } from "./icon";
 import { classes, type PartProps, usePart } from "./part";
 import { ScrollArea } from "./scroll-area";
@@ -115,7 +116,11 @@ export function ChatThread({
   const column = useRef<HTMLDivElement>(null);
   const room = useRef<HTMLDivElement>(null);
   const scroll = useRef<ChatScroll>(undefined);
+  const latest = useRef<HTMLDivElement>(null);
   const [away, setAway] = useState(false);
+  // None while somebody works in the thread or no place is free of controls.
+  const [place, setPlace] = useState<LatestPlace>();
+  const isShown = away && place !== undefined;
   const wish = useRef({ openAt, autoScroll });
   useLayoutEffect(() => {
     wish.current = { openAt, autoScroll };
@@ -133,6 +138,16 @@ export function ChatThread({
     scroll.current = chat;
     return chat.stop;
   }, []);
+  useLayoutEffect(() => {
+    if (!away || !view.current || !column.current || !latest.current)
+      return undefined;
+    return watchLatestPlace({
+      view: view.current,
+      column: column.current,
+      button: () => latest.current?.querySelector("button"),
+      onPlace: setPlace,
+    });
+  }, [away]);
   useImperativeHandle(
     actionsRef,
     () => ({
@@ -171,9 +186,13 @@ export function ChatThread({
           <div ref={room} className="ui-chat-thread__room" />
         </ScrollArea>
         <div
+          // Elsewhere it comes up anew and does not cross what lies between.
+          key={place ?? "center"}
+          ref={latest}
           className="ui-chat-thread__latest"
-          data-shown={away || undefined}
-          inert={!away}
+          data-place={place}
+          data-shown={isShown || undefined}
+          inert={!isShown}
         >
           <Button
             tone="surface"

@@ -1,0 +1,27 @@
+.pv-scene--availability .ui-availability {
+  --day-least: 0px;
+  --hour: 34px;
+
+  width: 100%;
+  padding-inline: 12px;
+}
+
+.pv-scene--availability .ui-availability__week {
+  display: block;
+}
+
+.pv-scene--availability
+  :is(
+    .ui-availability__legend,
+    .ui-availability__hours,
+    .ui-availability__heads
+  ) {
+  display: none;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--availability .ui-availability {
+    --day-least: 88px;
+    --hour: 28px;
+  }
+}

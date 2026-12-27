@@ -1,0 +1,18 @@
+.pv-scene--trip-timeline .ui-trip-timeline {
+  --trip-minute: 0.5px;
+
+  position: absolute;
+  inset-block-start: -8px;
+  width: 250px;
+}
+
+.pv-scene--trip-timeline .ui-trip-timeline__label {
+  display: none;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--trip-timeline .ui-trip-timeline {
+    inset-inline-start: 6px;
+    width: 230px;
+  }
+}

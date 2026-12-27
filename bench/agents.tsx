@@ -1,11 +1,18 @@
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
+import { Radio as BaseRadio } from "@base-ui/react/radio";
+import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { Select as BaseSelect } from "@base-ui/react/select";
+import { Hotel, TrainFront } from "lucide-react";
 import type { ReactNode } from "react";
 import { AgentField } from "../registry/ui/agent-field";
 import { AgentSteps } from "../registry/ui/agent-steps";
+import { Alternatives } from "../registry/ui/alternatives";
 import { Approval } from "../registry/ui/approval";
 import { Attachment } from "../registry/ui/attachment";
+import { AttendeeList } from "../registry/ui/attendee-list";
+import { Availability } from "../registry/ui/availability";
+import { BookingCard } from "../registry/ui/booking-card";
 import { AudioVisualizer } from "../registry/ui/audio-visualizer";
 import { ChatThread, ChatThreadItem } from "../registry/ui/chat-thread";
 import { Checkpoint } from "../registry/ui/checkpoint";
@@ -31,6 +38,7 @@ import { type ReviewItem, ReviewStrip } from "../registry/ui/review-strip";
 import { SubAgent } from "../registry/ui/sub-agent";
 import { Suggestion, SuggestionList } from "../registry/ui/suggestion";
 import { Terminal } from "../registry/ui/terminal";
+import { TripTimeline } from "../registry/ui/trip-timeline";
 import { ToolCall } from "../registry/ui/tool-call";
 import { VoiceAvatar } from "../registry/ui/voice-avatar";
 import { VoiceConversation } from "../registry/ui/voice-conversation";
@@ -96,6 +104,36 @@ function Card({
     </BasePreviewCard.Root>
   );
 }
+
+const tripDay = new Date(2027, 0, 20).getTime();
+const tripHour = 3_600_000;
+const tripStops = (turn: number) => [
+  {
+    id: "train",
+    icon: TrainFront,
+    start: tripDay + (9 + (turn % 2)) * tripHour,
+    end: tripDay + (11 + (turn % 2)) * tripHour,
+    title: "Train",
+  },
+  {
+    id: "hotel",
+    icon: Hotel,
+    start: tripDay + 13 * tripHour,
+    end: tripDay + 16 * tripHour,
+    title: "Hotel",
+  },
+];
+const benchPeople = ["Ana", "Ben"].map((name, index) => ({
+  id: name,
+  name,
+  busy: [
+    {
+      start: tripDay + (9 + index) * tripHour,
+      end: tripDay + (12 + index) * tripHour,
+    },
+  ],
+}));
+const benchDays = [tripDay];
 
 const reviewItems: readonly ReviewItem[] = [
   { id: "shop", asks: false },
@@ -591,6 +629,122 @@ export const agents = {
           <span data-shown={turn % 2 === 1}>$43.60</span>
         </article>
         <button type="button">Closer</button>
+      </div>
+    ),
+    act: "none",
+  },
+  "trip-timeline": {
+    mochi: ({ turn }) => (
+      <TripTimeline
+        days={[
+          {
+            id: "day",
+            label: "Wednesday",
+            start: tripDay + 8 * tripHour,
+            stops: tripStops(turn),
+          },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <section aria-label="Wednesday">
+        <ol>
+          {tripStops(turn).map(({ id, start, title }) => (
+            <li key={id}>
+              <span>{new Date(start).getHours()}</span> {title}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ),
+    act: "none",
+  },
+  alternatives: {
+    mochi: ({ turn }) => (
+      <Alternatives
+        label="Train"
+        value={turn % 2 === 0 ? "a" : "b"}
+        onValueChange={nothing}
+        items={[
+          { value: "a", label: "09:33", differences: ["30 min earlier"] },
+          { value: "b", label: "10:03", differences: ["30 min later"] },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseRadioGroup aria-label="Train" value={turn % 2 === 0 ? "a" : "b"}>
+        <BaseRadio.Root value="a">
+          09:33 <span>30 min earlier</span>
+        </BaseRadio.Root>
+        <BaseRadio.Root value="b">
+          10:03 <span>30 min later</span>
+        </BaseRadio.Root>
+      </BaseRadioGroup>
+    ),
+    act: "none",
+  },
+  "attendee-list": {
+    mochi: ({ turn }) => (
+      <AttendeeList
+        people={[
+          {
+            id: "ana",
+            name: "Ana Reyes",
+            state: turn % 2 === 0 ? "waiting" : "accepted",
+          },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <ul>
+        <li>
+          Ana Reyes <span>{turn % 2 === 0 ? "Waiting" : "Accepted"}</span>
+        </li>
+      </ul>
+    ),
+    act: "none",
+  },
+  "booking-card": {
+    mochi: ({ turn }) => (
+      <BookingCard
+        icon={TrainFront}
+        title="Train"
+        from={{ time: "09:33", place: "New York" }}
+        to={{ time: "11:59", place: "Baltimore" }}
+        number={`NL-${100 + turn}`}
+      />
+    ),
+    bare: ({ turn }) => (
+      <article aria-label="Train">
+        <strong>Train</strong>
+        <p>09:33 New York, 11:59 Baltimore</p>
+        <dl>
+          <dt>Confirmation</dt>
+          <dd>{`NL-${100 + turn}`}</dd>
+        </dl>
+        <button type="button">Copy</button>
+      </article>
+    ),
+    act: "none",
+  },
+  availability: {
+    mochi: ({ turn }) => (
+      <Availability
+        days={benchDays}
+        people={benchPeople}
+        value={{
+          start: tripDay + (14 + (turn % 3)) * tripHour,
+          end: tripDay + (15 + (turn % 3)) * tripHour,
+        }}
+        onValueChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div role="group" aria-label="Availability">
+        {benchPeople.map(({ id, busy }) =>
+          busy.map(({ start }) => <span key={`${id} ${start}`}>{id}</span>),
+        )}
+        <div role="slider" aria-valuenow={14 + (turn % 3)} tabIndex={0} />
       </div>
     ),
     act: "none",

@@ -2,6 +2,11 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "booking-card": "예약 카드",
+    "attendee-list": "참석자 목록",
+    availability: "가능 시간표",
+    alternatives: "대안 선택",
+    "trip-timeline": "여정 타임라인",
     "review-strip": "검토 막대",
     "agent-field": "에이전트 필드",
     "document-view": "문서 보기",

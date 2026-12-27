@@ -1,0 +1,176 @@
+"use client";
+
+import type { LucideIcon } from "lucide-react";
+import type { ComponentProps, ReactNode } from "react";
+import { Badge } from "./badge";
+import { CopyButton } from "./copy-button";
+import { DrawnCheck } from "./feedback";
+import { Icon } from "./icon";
+import { classes } from "./part";
+import { useUiText } from "./ui-text";
+import "./booking-card.css";
+
+export interface BookingPlace {
+  readonly time: string;
+  readonly place: string;
+}
+
+export interface BookingCardProps extends Omit<
+  ComponentProps<"article">,
+  "children" | "title"
+> {
+  readonly icon: LucideIcon;
+  readonly title: string;
+  readonly note?: ReactNode;
+  readonly price?: string;
+  // A leg from one place to another, or the first and the last day.
+  readonly from?: BookingPlace;
+  readonly to?: BookingPlace;
+  // Under the seam: the number of the booking, which can be copied, and what one shows at the door.
+  readonly number?: string;
+  readonly facts?: readonly (readonly [name: string, value: string])[];
+  // `held` is not booked yet, only set aside.
+  readonly state?: "booked" | "held" | "cancelled";
+  readonly numberLabel?: string;
+  readonly bookedText?: string;
+  readonly heldText?: string;
+  readonly cancelledText?: string;
+}
+
+// One thing that is booked, torn like a ticket: above the seam what it is, below it what one shows.
+export function BookingCard({
+  icon,
+  title,
+  note,
+  price,
+  from,
+  to,
+  number,
+  facts = [],
+  state = "booked",
+  numberLabel,
+  bookedText,
+  heldText,
+  cancelledText,
+  className,
+  ...rest
+}: BookingCardProps) {
+  const text = useUiText(
+    {
+      ja: {
+        number: "予約番号",
+        booked: "予約済み",
+        held: "仮押さえ",
+        cancelled: "キャンセル済み",
+      },
+      zh: {
+        number: "订单号",
+        booked: "已预订",
+        held: "已预留",
+        cancelled: "已取消",
+      },
+      "zh-Hant": {
+        number: "預訂編號",
+        booked: "已預訂",
+        held: "保留中",
+        cancelled: "已取消",
+      },
+      ko: {
+        number: "예약 번호",
+        booked: "예약 완료",
+        held: "임시 확보",
+        cancelled: "취소됨",
+      },
+      fr: {
+        number: "Référence",
+        booked: "Réservé",
+        held: "En option",
+        cancelled: "Annulé",
+      },
+      en: {
+        number: "Confirmation",
+        booked: "Booked",
+        held: "On hold",
+        cancelled: "Canceled",
+      },
+    },
+    {
+      number: numberLabel,
+      booked: bookedText,
+      held: heldText,
+      cancelled: cancelledText,
+    },
+  );
+  const hasStub = number !== undefined || facts.length > 0;
+  return (
+    <article
+      aria-label={title}
+      {...rest}
+      className={classes("ui-booking-card", className)}
+      data-state={state}
+    >
+      <div className="ui-booking-card__main">
+        <div className="ui-booking-card__head">
+          <Icon icon={icon} size={20} />
+          <div className="ui-booking-card__lines ui-ink-box">
+            <strong className="ui-booking-card__title">{title}</strong>
+            {note !== undefined && (
+              <span className="ui-booking-card__note">{note}</span>
+            )}
+          </div>
+          {state === "booked" ? (
+            <span className="ui-booking-card__booked">
+              <DrawnCheck size={16} />
+              {text.booked}
+            </span>
+          ) : (
+            <Badge size="row" tone={state === "held" ? "warning" : "neutral"}>
+              {text[state]}
+            </Badge>
+          )}
+        </div>
+        {from !== undefined && to !== undefined && (
+          <div className="ui-booking-card__way">
+            <span className="ui-booking-card__place">
+              <span className="ui-booking-card__time ui-tabular">
+                {from.time}
+              </span>{" "}
+              <span>{from.place}</span>
+            </span>{" "}
+            <span className="ui-booking-card__path" aria-hidden />
+            <span className="ui-booking-card__place">
+              <span className="ui-booking-card__time ui-tabular">
+                {to.time}
+              </span>{" "}
+              <span>{to.place}</span>
+            </span>
+          </div>
+        )}
+      </div>
+      {hasStub && (
+        <div className="ui-booking-card__stub">
+          <dl className="ui-booking-card__facts">
+            {number !== undefined && (
+              <div>
+                <dt>{text.number}</dt>
+                <dd className="ui-booking-card__number ui-tabular">
+                  {number}
+                  {state !== "cancelled" && <CopyButton text={number} />}
+                </dd>
+              </div>
+            )}
+            {facts.map(([name, value]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {price !== undefined && (
+            <span className="ui-booking-card__price ui-tabular">{price}</span>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
