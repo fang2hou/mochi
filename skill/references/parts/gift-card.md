@@ -8,7 +8,7 @@ Not for: a promo code (`redeem-code`).
 bunx --bun shadcn@latest add fang2hou/mochi/gift-card
 ```
 
-Files: `gift-card.tsx`, `gift-card.css`. Comes with: `card-face`, `counted-amount`, `icon`, `money-format`, `part`, `press`, `radio-group`, `small-mochi`, `till-card`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `gift-card.tsx`, `gift-card.css`. Comes with: `card-face`, `counted-amount`, `icon`, `money-format`, `part`, `payment-icons`, `press`, `radio-group`, `small-mochi`, `till-card`, `ui-text`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

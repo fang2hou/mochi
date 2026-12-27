@@ -7,7 +7,7 @@ import { Scene, useBeats } from "../src/scene";
 import "./member-link.css";
 
 export const texts = defineTexts({
-  ja: { programme: "Ponta" },
+  ja: { programme: "あおばポイント" },
   zh: { programme: "云杉积分" },
   en: { programme: "Juniper Points" },
 });

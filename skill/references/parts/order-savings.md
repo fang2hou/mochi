@@ -28,13 +28,12 @@ Files: `order-savings.tsx`, `order-savings.css`. Comes with: `button`, `collapsi
 ## Sample
 
 ```tsx
-import { IdCard } from "lucide-react";
 import { Icon } from "./icon";
 import { OrderSaving, OrderSavings, PointsAmount } from "./order-savings";
 
 <OrderSavings total={64} left={left} currency="USD" style={{ width: 400 }}>
   <OrderSaving
-    mark={<Icon icon={IdCard} size={20} />}
+    mark={<Icon icon={MemberCardIcon} size={20} />}
     name="Juniper Points"
     note="1,240 available"
     off={saving?.off ?? 0}

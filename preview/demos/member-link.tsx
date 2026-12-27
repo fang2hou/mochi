@@ -44,8 +44,8 @@ export const texts = defineTexts({
       "曖昧なエラー文で入力欄まで空になると、何が悪かったのかわかりません。",
     vague: "エラーが発生しました。",
     heading: "会員証を連携",
-    programme: "Ponta",
-    second: "dポイント",
+    programme: "あおばポイント",
+    second: "みなとポイント",
     shop: "そよかぜマート",
     linkIt: "この会員証を連携",
     linkedCards: "連携済みの会員証",
@@ -188,6 +188,7 @@ function Problems() {
         rule={{ digits: 15 }}
         onValueChange={nothing}
         onCheck={nothing}
+        style={{ minHeight: 198 }}
       />
       <MemberLink
         state="missing"
@@ -196,6 +197,7 @@ function Problems() {
         rule={{ digits: 15 }}
         onValueChange={nothing}
         onCheck={nothing}
+        style={{ minHeight: 198 }}
       />
       <MemberLink
         state="down"
@@ -204,6 +206,7 @@ function Problems() {
         rule={{ digits: 15 }}
         onValueChange={nothing}
         onCheck={nothing}
+        style={{ minHeight: 198 }}
       />
     </Variants>
   );

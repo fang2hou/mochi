@@ -247,6 +247,7 @@ export function CardWallet({
         style={{ ...style, "--cards": cards.length } as CSSProperties}
         data-drawn={drawn >= 0 || undefined}
         data-format={drawnCard?.props.format}
+        data-bare={action === undefined || undefined}
         data-noted={drawnCard?.props.codeNote !== undefined || undefined}
         onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
           rest.onKeyDown?.(event);

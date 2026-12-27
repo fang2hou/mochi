@@ -5,6 +5,9 @@ export default {
     till: "En caisse",
     tillNote:
       "Passez une prop value à chaque carte. Escape ou un second appui la range, et l’écran reste allumé tant qu’un code est affiché.",
+    programs: "Programmes de points japonais",
+    programsNote:
+      "Les logos viennent de point-marks. Les cartes restent sobres car le visuel des vraies cartes est protégé.",
     one: "Carte seule",
     oneNote:
       "defaultOpen affiche le code dès l’ouverture. Un appui sur le numéro le copie.",

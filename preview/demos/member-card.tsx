@@ -3,6 +3,12 @@ import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { MemberCard } from "../../registry/ui/member-card";
+import {
+  DPointMark,
+  PontaMark,
+  RakutenPointMark,
+  VPointMark,
+} from "../../registry/ui/point-marks";
 import { CardWallet } from "../../registry/ui/till-card";
 import {
   Advice,
@@ -27,6 +33,9 @@ export const texts = defineTexts({
     till: "レジでの提示",
     tillNote:
       "各カードにvalueを渡します。もう一度押すかEscapeで閉じ、コード表示中は画面が消灯しません。",
+    programs: "共通ポイントカード",
+    programsNote:
+      "ロゴはpoint-marksから使えます。実在のカード券面は保護されているため、シンプルなデザインに留めています。",
     one: "1枚で表示",
     oneNote:
       "defaultOpenで最初からコードを開いた状態にできます。番号を押すとコピーされます。",
@@ -42,8 +51,8 @@ export const texts = defineTexts({
       "どの会員証か店員が一目でわかり、そのままコードをスキャンできます。",
     adviceDont: "番号だけでは店員が手入力する手間がかかります。",
     link: "会員証を連携",
-    first: "Ponta",
-    second: "dポイント",
+    first: "あおばポイント",
+    second: "みなとポイント",
     shop: "そよかぜマート",
     cafe: "こむぎ堂ベーカリー",
     level: "シルバー",
@@ -66,6 +75,8 @@ export const texts = defineTexts({
     till: "收银台出示",
     tillNote:
       "为每张卡传入各自的 value。按 Escape 或再次点击即可收回，展开条码期间屏幕保持常亮。",
+    programs: "日本积分卡",
+    programsNote: "标识来自 point-marks。由于原卡面设计受保护，卡面保持简洁。",
     one: "单张会员卡",
     oneNote: "设置 defaultOpen 可默认展开条码，点击卡号即可复制。",
     levels: "等级与升级进度",
@@ -102,6 +113,9 @@ export const texts = defineTexts({
     till: "At the register",
     tillNote:
       "Give each card a unique value. Press Escape or select the card again to put it away, and the screen stays awake while a code is open.",
+    programs: "Japanese point programs",
+    programsNote:
+      "The marks come from point-marks, and the cards stay plain because the real card designs are protected.",
     one: "Single card",
     oneNote:
       "Set defaultOpen to show the code right away. Selecting the number copies it.",
@@ -191,6 +205,41 @@ function AtTheTill() {
         number="0000135792468"
         stamps={{ got: 7, of: 10 }}
         note={t.reward}
+      />
+    </CardWallet>
+  );
+}
+
+function JapanesePrograms() {
+  return (
+    <CardWallet style={{ width: 376 }} defaultValue="ponta">
+      <MemberCard
+        value="ponta"
+        name="Ponta"
+        mark={<PontaMark />}
+        number="000012345678901"
+        points={1240}
+      />
+      <MemberCard
+        value="d-point"
+        name="dポイント"
+        mark={<DPointMark />}
+        number="000098765432109"
+        points={386}
+      />
+      <MemberCard
+        value="rakuten"
+        name="楽天ポイント"
+        mark={<RakutenPointMark />}
+        number="0000135792468013"
+        points={2050}
+      />
+      <MemberCard
+        value="v-point"
+        name="Vポイント"
+        mark={<VPointMark />}
+        number="0000246813579024"
+        points={92}
       />
     </CardWallet>
   );
@@ -301,6 +350,12 @@ export default function MemberCardDemo() {
   return (
     <Examples showsMarks>
       <Example title={t.till} note={t.tillNote} ground="desk" of={AtTheTill} />
+      <Example
+        title={t.programs}
+        note={t.programsNote}
+        ground="desk"
+        of={JapanesePrograms}
+      />
       <Example title={t.one} note={t.oneNote} of={OneCard} />
       <Example title={t.levels} of={Level} />
       <Example title={t.stamps} of={Stamps} />

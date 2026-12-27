@@ -114,30 +114,35 @@ function Results() {
         onValueChange={nothing}
         onRedeem={nothing}
         onRemove={nothing}
+        style={{ minHeight: 172 }}
       />
       <RedeemCode
         state="used"
         value="MHCK-7K2P"
         onValueChange={nothing}
         onRedeem={nothing}
+        style={{ minHeight: 172 }}
       />
       <RedeemCode
         state="expired"
         value="MHCK-7K2P"
         onValueChange={nothing}
         onRedeem={nothing}
+        style={{ minHeight: 172 }}
       />
       <RedeemCode
         state="unfit"
         value="MHCK-7K2P"
         onValueChange={nothing}
         onRedeem={nothing}
+        style={{ minHeight: 172 }}
       />
       <RedeemCode
         state="missing"
         value="MHCK-7K2P"
         onValueChange={nothing}
         onRedeem={nothing}
+        style={{ minHeight: 172 }}
       />
       <RedeemCode
         state="blocked"
@@ -145,6 +150,7 @@ function Results() {
         blockedUntil={since + 300_000}
         onValueChange={nothing}
         onRedeem={nothing}
+        style={{ minHeight: 172 }}
       />
     </Variants>
   );

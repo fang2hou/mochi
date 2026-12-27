@@ -1,6 +1,6 @@
 "use client";
 
-import { Ticket, X } from "lucide-react";
+import { X } from "lucide-react";
 import {
   type ComponentProps,
   type ReactNode,
@@ -15,6 +15,7 @@ import { Field, FieldLabel, FieldMessage } from "./field";
 import { Icon } from "./icon";
 import { Input } from "./input";
 import { classes } from "./part";
+import { RedeemCodeIcon } from "./payment-icons";
 import {
   readRedeemCode,
   type RedeemCodeRule,
@@ -204,11 +205,13 @@ export function RedeemCode({
         <ContentTransition value={isDone} animateHeight={false}>
           {isDone ? (
             <div className="ui-redeem-code__done ui-lined ui-holder">
-              <Icon icon={Ticket} size={20} />
-              <span className="ui-redeem-code__code">{tidy(value)}</span>
-              {gain !== undefined && (
-                <strong className="ui-redeem-code__gain">{gain}</strong>
-              )}
+              <Icon icon={RedeemCodeIcon} size={20} />
+              <span className="ui-redeem-code__words">
+                <span className="ui-redeem-code__code">{tidy(value)}</span>
+                {gain !== undefined && (
+                  <strong className="ui-redeem-code__gain">{gain}</strong>
+                )}
+              </span>
               {onRemove !== undefined && (
                 <IconButton
                   label={words.remove}

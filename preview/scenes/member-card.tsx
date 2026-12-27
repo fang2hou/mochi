@@ -9,8 +9,8 @@ import "./member-card.css";
 
 export const texts = defineTexts({
   ja: {
-    first: "Ponta",
-    second: "dポイント",
+    first: "あおばポイント",
+    second: "みなとポイント",
     shop: "そよかぜマート",
     level: "シルバー",
     link: "会員証を連携",

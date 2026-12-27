@@ -5,6 +5,9 @@ export default {
     till: "계산대에서",
     tillNote:
       "카드마다 value를 지정합니다. Escape 키를 누르거나 카드를 다시 누르면 들어가며, 코드가 열려 있는 동안에는 화면이 꺼지지 않습니다.",
+    programs: "일본의 포인트 서비스",
+    programsNote:
+      "로고는 point-marks에서 가져오며, 실제 카드 디자인은 보호되므로 카드 바탕은 단순하게 표시합니다.",
     one: "카드 한 장",
     oneNote:
       "defaultOpen을 켜면 처음부터 코드가 펼쳐집니다. 번호를 누르면 복사됩니다.",

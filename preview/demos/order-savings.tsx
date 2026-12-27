@@ -1,4 +1,3 @@
-import { Gift, IdCard, Ticket } from "lucide-react";
 import { useState } from "react";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
@@ -10,6 +9,11 @@ import {
   PointsAmount,
 } from "../../registry/ui/order-savings";
 import { mostPoints, takeOff } from "../../registry/ui/order-sums";
+import {
+  GiftCardIcon,
+  MemberCardIcon,
+  RedeemCodeIcon,
+} from "../../registry/ui/payment-icons";
 import {
   PaymentMethod,
   PaymentMethodList,
@@ -51,7 +55,7 @@ export const texts = defineTexts({
       "合計金額だけが変わっても、何がいくら引かれたのかわかりません。",
     payment: "お支払い",
     codeName: "クーポンコード",
-    pointsName: "Ponta",
+    pointsName: "あおばポイント",
     pointsNote: "1,240ポイント利用可能",
     giftName: "ギフトカード",
     giftNote: "残高¥3,000",
@@ -150,7 +154,7 @@ function Checkout() {
       </CardHeader>
       <OrderSavings total={t.total} left={left} currency={t.currency}>
         <OrderSaving
-          mark={<Icon icon={Ticket} size={20} />}
+          mark={<Icon icon={RedeemCodeIcon} size={20} />}
           name={t.codeName}
           off={byCode?.off ?? 0}
           left={byCode?.left ?? 0}
@@ -175,7 +179,7 @@ function Checkout() {
           />
         </OrderSaving>
         <OrderSaving
-          mark={<Icon icon={IdCard} size={20} />}
+          mark={<Icon icon={MemberCardIcon} size={20} />}
           name={t.pointsName}
           note={t.pointsNote}
           off={byPoints?.off ?? 0}
@@ -191,7 +195,7 @@ function Checkout() {
           />
         </OrderSaving>
         <OrderSaving
-          mark={<Icon icon={Gift} size={20} />}
+          mark={<Icon icon={GiftCardIcon} size={20} />}
           name={t.giftName}
           note={t.giftNote}
           off={byGift?.off ?? 0}
@@ -234,7 +238,7 @@ function PartOfThePoints() {
       style={{ width: 400 }}
     >
       <OrderSaving
-        mark={<Icon icon={IdCard} size={20} />}
+        mark={<Icon icon={MemberCardIcon} size={20} />}
         name={t.pointsName}
         note={t.pointsNote}
         off={saving?.off ?? 0}
@@ -268,7 +272,7 @@ function PaidInFull() {
       style={{ width: 400 }}
     >
       <OrderSaving
-        mark={<Icon icon={Gift} size={20} />}
+        mark={<Icon icon={GiftCardIcon} size={20} />}
         name={t.giftName}
         note={t.giftNote}
         off={saving?.off ?? 0}
@@ -302,7 +306,7 @@ export default function OrderSavingsDemo() {
             currency={t.currency}
           >
             <OrderSaving
-              mark={<Icon icon={Gift} size={20} />}
+              mark={<Icon icon={GiftCardIcon} size={20} />}
               name={t.giftName}
               note={t.giftNote}
               off={saving?.off ?? 0}
@@ -319,7 +323,7 @@ export default function OrderSavingsDemo() {
             currency={t.currency}
           >
             <OrderSaving
-              mark={<Icon icon={Gift} size={20} />}
+              mark={<Icon icon={GiftCardIcon} size={20} />}
               name={t.giftName}
               off={0}
               left={0}

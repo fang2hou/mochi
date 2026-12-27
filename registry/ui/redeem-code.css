@@ -4,6 +4,7 @@
   .ui-redeem-code {
     width: 100%;
     min-width: 0;
+    container: ui-redeem-code / inline-size;
   }
 
   .ui-redeem-code__row {
@@ -22,6 +23,13 @@
     height: 40px;
   }
 
+  /* The field keeps the room of a whole code. */
+  @container ui-redeem-code (width < 280px) {
+    .ui-redeem-code__row {
+      flex-direction: column;
+    }
+  }
+
   .ui-redeem-code__done {
     --holder-height: 40px;
     --holder-radius: var(--surface-radius-control);
@@ -31,7 +39,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-4);
-    height: 40px;
+    min-height: 40px;
     padding-inline: var(--space-6) var(--holder-inset);
     border-radius: var(--holder-radius);
     corner-shape: squircle;
@@ -42,8 +50,18 @@
     white-space: nowrap;
   }
 
-  .ui-redeem-code__code {
+  .ui-redeem-code__words {
+    display: flex;
     flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: var(--space-4);
+    min-width: 0;
+    padding-block: 9px;
+  }
+
+  .ui-redeem-code__code {
     min-width: 0;
     overflow: hidden;
     font-weight: 500;
@@ -53,7 +71,6 @@
   }
 
   .ui-redeem-code__gain {
-    flex: none;
     font-weight: 700;
   }
 

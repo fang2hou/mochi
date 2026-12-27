@@ -5,6 +5,9 @@ export default {
     till: "櫃檯結帳",
     tillNote:
       "每張會員卡都要設定 value。按 Escape 或再點一下可收起，條碼展開時螢幕會保持常亮。",
+    programs: "日本點數卡",
+    programsNote:
+      "品牌標誌載入自 point-marks；因實體卡面設計受版權保護，卡片本身維持素面。",
     one: "單張會員卡",
     oneNote: "加上 defaultOpen 可預設展開條碼，點一下卡號即可複製。",
     levels: "會員等級與升等進度",

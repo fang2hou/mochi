@@ -1,11 +1,11 @@
 "use client";
 
-import { IdCard } from "lucide-react";
 import type { ReactNode } from "react";
 import { CountedAmount } from "./counted-amount";
 import { Icon } from "./icon";
 import { formatMoney } from "./money-format";
 import { classes } from "./part";
+import { MemberCardIcon } from "./payment-icons";
 import { SmallMochi } from "./small-mochi";
 import { TillCard, type TillCardProps } from "./till-card";
 import { useUiLocale, useUiText } from "./ui-text";
@@ -113,7 +113,7 @@ export function MemberCard({
     <TillCard {...rest} className={classes("ui-member-card", className)}>
       <span className="ui-member-card__head">
         <span className="ui-member-card__mark">
-          {mark ?? <Icon icon={IdCard} size={24} />}
+          {mark ?? <Icon icon={MemberCardIcon} size={24} />}
         </span>
         <span className="ui-member-card__name">{name}</span>
         {level !== undefined && (

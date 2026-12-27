@@ -1,6 +1,6 @@
-import { Gift, IdCard } from "lucide-react";
 import { Icon } from "../../registry/ui/icon";
 import { OrderSaving, OrderSavings } from "../../registry/ui/order-savings";
+import { GiftCardIcon, MemberCardIcon } from "../../registry/ui/payment-icons";
 import { takeOff } from "../../registry/ui/order-sums";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
@@ -8,7 +8,7 @@ import "./order-savings.css";
 
 export const texts = defineTexts({
   ja: {
-    points: "Ponta",
+    points: "あおばポイント",
     gift: "ギフトカード",
     currency: "JPY",
     total: 4800,
@@ -51,7 +51,7 @@ export default function OrderSavingsScene() {
         currency={t.currency}
       >
         <OrderSaving
-          mark={<Icon icon={IdCard} size={20} />}
+          mark={<Icon icon={MemberCardIcon} size={20} />}
           name={t.points}
           off={points?.off ?? 0}
           left={points?.left ?? 0}
@@ -59,7 +59,7 @@ export default function OrderSavingsScene() {
           onUsedChange={nothing}
         />
         <OrderSaving
-          mark={<Icon icon={Gift} size={20} />}
+          mark={<Icon icon={GiftCardIcon} size={20} />}
           name={t.gift}
           off={gift?.off ?? 0}
           left={gift?.left ?? 0}

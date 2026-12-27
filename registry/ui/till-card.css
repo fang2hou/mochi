@@ -156,6 +156,10 @@
     max-width: 376px;
   }
 
+  .ui-card-wallet[data-bare] {
+    --pocket: 28px;
+  }
+
   .ui-card-wallet[data-drawn] {
     --others-at: calc(
       (100cqw - var(--space-8)) * 54 / 85.6 + var(--slip-height) +
@@ -194,6 +198,16 @@
 
   .ui-card-wallet__cards > .ui-till-card[data-open] {
     translate: 0 0;
+  }
+
+  .ui-card-wallet__cards > .ui-till-card:not([data-open]) {
+    --mark-color: 0;
+  }
+
+  @media (hover: hover) {
+    .ui-card-wallet__cards > .ui-till-card:has(> * > :hover) {
+      --mark-color: 1;
+    }
   }
 
   /* The slip waits until its card is out of the pocket. */

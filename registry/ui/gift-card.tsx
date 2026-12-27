@@ -1,13 +1,13 @@
 "use client";
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
-import { Gift } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { CardFace } from "./card-face";
 import { CountedAmount } from "./counted-amount";
 import { Icon } from "./icon";
 import { formatMoney } from "./money-format";
 import { classes } from "./part";
+import { GiftCardIcon } from "./payment-icons";
 import { pressClass } from "./press";
 import { RadioGroup } from "./radio-group";
 import { SmallMochi } from "./small-mochi";
@@ -184,7 +184,7 @@ export function GiftCard({
       <Drawing look={look} />
       <span className="ui-gift-card__head">
         <span className="ui-gift-card__mark">
-          {mark ?? <Icon icon={Gift} size={24} />}
+          {mark ?? <Icon icon={GiftCardIcon} size={24} />}
         </span>
         <span className="ui-gift-card__name">{words.name}</span>
       </span>

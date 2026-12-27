@@ -1,6 +1,6 @@
 "use client";
 
-import { IdCard, RotateCw, ScanLine } from "lucide-react";
+import { RotateCw, ScanLine } from "lucide-react";
 import { type ComponentProps, type ReactNode, useId } from "react";
 import { Button, IconButton } from "./button";
 import { Collapsible, CollapsiblePanel } from "./collapsible";
@@ -16,6 +16,7 @@ import {
   memberNumberState,
 } from "./member-number";
 import { classes } from "./part";
+import { MemberCardIcon } from "./payment-icons";
 import { digitsOf } from "./payment-number";
 import { Spinner } from "./spinner";
 import { useUiText } from "./ui-text";
@@ -170,7 +171,7 @@ export function MemberLink({
     >
       <div className="ui-member-link__head">
         <span className="ui-member-link__mark">
-          {mark ?? <Icon icon={IdCard} size={24} />}
+          {mark ?? <Icon icon={MemberCardIcon} size={24} />}
         </span>
         <span className="ui-member-link__name" id={heading}>
           {name}

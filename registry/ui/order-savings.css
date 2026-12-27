@@ -134,6 +134,7 @@
   /* The words need the room more than the sign, and the unit of the points stands in the note. */
   @container ui-order-savings (width < 340px) {
     .ui-order-saving__mark,
+    .ui-redeem-code__done > .ui-icon,
     .ui-points-amount__field .ui-number-field__unit {
       display: none;
     }
@@ -178,6 +179,15 @@
   .ui-order-saving__panel
     > .ui-collapsible__content:has(> .ui-redeem-code:last-child) {
     padding-block-end: 0;
+  }
+
+  /* Nothing goes wrong with a code that holds. */
+  .ui-order-saving__panel .ui-redeem-code {
+    transition: margin var(--duration-screen) var(--ease);
+  }
+
+  .ui-order-saving__panel .ui-redeem-code[data-state="done"] {
+    margin-block-end: calc(var(--space-4) * -2);
   }
 
   .ui-points-amount {

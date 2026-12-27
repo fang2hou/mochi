@@ -8,7 +8,7 @@ Not for: a bank card (`payment-card`), or a copy of a real program’s card, who
 bunx --bun shadcn@latest add fang2hou/mochi/member-card
 ```
 
-Files: `member-card.tsx`, `member-card.css`. Comes with: `counted-amount`, `icon`, `money-format`, `part`, `small-mochi`, `till-card`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `member-card.tsx`, `member-card.css`. Comes with: `counted-amount`, `icon`, `money-format`, `part`, `payment-icons`, `small-mochi`, `till-card`, `ui-text`.
 
 ## Components
 
