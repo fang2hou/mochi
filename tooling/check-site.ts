@@ -14,6 +14,7 @@ import { markedNames } from "./marked-names";
 import { restless } from "./restless";
 import { restlessSteps } from "./restless-steps";
 import { squareGrounds } from "./square-grounds";
+import { unsteadyCard, unsteadySteps } from "./steady-thread";
 import { unparallelCorners } from "./parallel-corners";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
@@ -230,6 +231,49 @@ async function lookAtLights(route: string) {
   standing.delete(`light ${route}`);
 }
 
+// A conversation goes on downwards alone. In a wide window, on a phone, on a slow machine and without motion.
+async function watchThread(
+  play: typeof unsteadySteps,
+  width: number,
+  { slow = false, still = false } = {},
+) {
+  const where = [`${width} px`, slow && "slow", still && "without motion"]
+    .filter(Boolean)
+    .join(", ");
+  const name = `${play.name} ${where}`;
+  standing.set(name, `${play.name} in the chat, ${where}`);
+  const context = await browser.newContext({
+    viewport: { width, height: 760 },
+    reducedMotion: still ? "reduce" : "no-preference",
+  });
+  const page = await context.newPage();
+  try {
+    if (slow)
+      await (
+        await context.newCDPSession(page)
+      ).send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    await page.goto(`${site.address}?lang=en#/chat`);
+    await page.waitForFunction(isThere, "chat", { timeout: patienceMs });
+    await page.waitForTimeout(500);
+    for (const problem of await play(page))
+      problems.add(`#/chat (${where}): ${problem}`);
+  } catch (error) {
+    problems.add(`#/chat (${where}): ${play.name} stops. ${String(error)}`);
+  }
+  await context.close();
+  standing.delete(name);
+}
+
+const watchThreads = () =>
+  Promise.all(
+    [unsteadySteps, unsteadyCard].flatMap((play) => [
+      watchThread(play, 1280),
+      watchThread(play, 390),
+      watchThread(play, 1280, { still: true }),
+      ...(inSafari ? [] : [watchThread(play, 1280, { slow: true })]),
+    ]),
+  );
+
 // A select without a choice: no gold lies over the ground under the pointer.
 async function lookForFlashes() {
   const page = await browser.newPage();
@@ -264,7 +308,7 @@ await Promise.all(
   ),
 );
 await Promise.all([lookForLeaks(), watchSteps(), lookForFlashes()]);
-await Promise.all(glowing.map(lookAtLights));
+await Promise.all([...glowing.map(lookAtLights), watchThreads()]);
 await browser.close();
 await site.stop();
 
