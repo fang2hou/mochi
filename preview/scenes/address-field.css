@@ -1,0 +1,46 @@
+.pv-destination {
+  display: grid;
+  gap: 8px;
+  width: calc(100% - 28px);
+  max-width: 270px;
+  zoom: 1.1;
+  color: var(--color-text);
+}
+
+.pv-destination .ui-field-box {
+  color: var(--color-text);
+}
+
+.pv-destination__code {
+  width: 124px;
+}
+
+.pv-destination__line {
+  display: flex;
+  gap: 8px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pv-destination__line > span {
+  transition:
+    opacity 180ms var(--ease),
+    translate 420ms var(--spring-snappy);
+  transition-delay: calc(var(--turn) * 110ms);
+}
+
+.pv-scene--address-field[data-beat="1"] .pv-destination__line > span {
+  opacity: 0;
+  translate: -10px 0;
+  transition: none;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-destination {
+    zoom: 1;
+  }
+
+  .pv-destination__line > span:nth-child(-n + 2) {
+    display: none;
+  }
+}

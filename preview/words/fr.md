@@ -64,6 +64,7 @@ The words of the site and of the texts built into the components, for French fro
 | `inline-edit`          | Édition en ligne                               |                                                      |
 | `search-field`         | Recherche                                      |                                                      |
 | `number-field`         | Champ numérique                                |                                                      |
+| `address-field`        | Champ d’adresse                                |                                                      |
 | `select`               | Liste déroulante                               |                                                      |
 | `simple-select`        | Sélecteur simple                               |                                                      |
 | `combobox`             | Combobox                                       |                                                      |
@@ -118,6 +119,7 @@ The words of the site and of the texts built into the components, for French fro
 | `action-bar`           | Barre d’actions                                |                                                      |
 | `error-boundary`       | Périmètre d’erreur                             |                                                      |
 | `resizable`            | Redimensionnable                               |                                                      |
+| `resizable-frame`      | Cadre redimensionnable, poignée                |                                                      |
 | `date-label`           | Libellé de date                                |                                                      |
 | `elapsed-time`         | Temps écoulé                                   |                                                      |
 | `calendar`             | Calendrier                                     |                                                      |

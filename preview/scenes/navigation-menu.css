@@ -1,0 +1,71 @@
+.pv-site {
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline: 20px;
+  display: flex;
+  gap: 2px;
+}
+
+.pv-site > .ui-navigation-menu__name {
+  cursor: inherit;
+  transition: background-color var(--fade-out);
+}
+
+.pv-site__panel {
+  position: absolute;
+  inset-block-start: 68px;
+  inset-inline-start: 72px;
+  width: 208px;
+  height: 138px;
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--surface-radius-control);
+  corner-shape: squircle;
+  background: var(--color-popover);
+  box-shadow: var(--shadow-popover);
+  overflow: clip;
+  transition:
+    translate var(--duration-gentle) var(--spring-snappy),
+    height var(--duration-gentle) var(--spring-snappy);
+}
+
+.pv-site__panel[data-open="0"] {
+  height: 96px;
+  translate: -52px 0;
+}
+
+.pv-site__panel > .ui-navigation-menu__link {
+  cursor: inherit;
+}
+
+.pv-scene--navigation-menu .pv-scene__pointer {
+  inset-block-start: 42px;
+  inset-inline-start: 172px;
+  transition: translate 420ms var(--ease-in-out);
+}
+
+.pv-scene--navigation-menu[data-beat="1"] .pv-scene__pointer {
+  translate: -98px 0;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-site {
+    inset-block-start: 10px;
+    inset-inline: 8px -40px;
+  }
+
+  .pv-site__panel {
+    inset-block-start: 52px;
+    inset-inline-start: 12px;
+    width: 150px;
+  }
+
+  .pv-site__panel[data-open="0"] {
+    translate: 0 0;
+  }
+
+  .pv-scene--navigation-menu .pv-scene__pointer {
+    inset-block-start: 28px;
+    inset-inline-start: 110px;
+  }
+}

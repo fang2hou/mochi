@@ -1,0 +1,21 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-address-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+    min-height: 28px;
+  }
+
+  .ui-address-note[data-tone="danger"] {
+    color: var(--color-danger);
+    font-weight: 700;
+  }
+
+  .ui-address-codes__part {
+    color: var(--color-text-2);
+    font-weight: 400;
+  }
+}

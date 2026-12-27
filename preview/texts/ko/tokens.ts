@@ -99,6 +99,7 @@ export default {
     info: "정보",
     ai: "AI",
     code: "코드",
+    series: "차트",
     lines: "테두리와 구분선",
     surfaces: "서피스",
     controls: "컨트롤",

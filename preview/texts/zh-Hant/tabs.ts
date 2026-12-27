@@ -13,7 +13,8 @@ export default {
     listShort: "清單",
     talkShort: "講稿",
     scene: "側邊面板",
-    sceneNote: "分頁列會填滿面板寬度；拖曳右下角可調整大小。",
+    sceneNote:
+      "啟用 fill 後分頁會均分面板的整個寬度，拖曳邊緣的控點即可檢視變化。",
     info: "會議資訊",
     list: "確認清單",
     listText:
@@ -26,5 +27,17 @@ export default {
     memoText: "下次同步會議記得邀請工程部一起參與。",
     three: "上線前有 3 項待確認事項。",
     later: "重點摘要會在會議結束後產生。",
+    tabsRoom: "適應可用空間",
+    tabsRoomNote: "當已選取項目的操作按鈕出現時，右側分頁會自動收合為圖示。",
+    selectAll: "全選",
+    archive: "封存",
+    remove: "刪除",
+    mails: "訊息",
+    inbox: "收件匣",
+    unread: "未讀",
+    sent: "已寄出",
+    inboxText: "雅婷寄來了下週設計檢討會議的議程草稿。",
+    unreadText: "冠宇分享了新版圖示規範的測試連結。",
+    sentText: "已將上個月的差旅費用單據寄給財務部門。",
   },
 } satisfies FurtherTexts<typeof import("../../demos/tabs")>;

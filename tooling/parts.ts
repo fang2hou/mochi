@@ -52,6 +52,17 @@ import { Icon } from "./icon";
     use: "One or more of 5 to 20 known options, composed as JSX.",
     not: "2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).",
   },
+  "code-input": {
+    use: "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes.",
+    not: "numbers that mean an amount (`number-field`), or passwords (`input`).",
+    sample: `<CodeInput
+  value={code}
+  onValueChange={setCode}
+  onValueComplete={verify}
+  invalid={isWrong}
+  feedback={feedback}
+/>`,
+  },
   "simple-select": {
     use: "Data-driven `select` from an options array, with aligned columns of metrics.",
     not: "options needing custom layout (`select`).",
@@ -59,6 +70,81 @@ import { Icon } from "./icon";
   combobox: {
     use: "Filtering many options by typing; multi-select renders chips.",
     not: "fewer than about 10 options (`select`).",
+  },
+  "address-field": {
+    use: "A postal address as on an envelope: postal code, places and number on one line, and building, with data from `source` for `japan` or `china`.",
+    not: "a single place name from a list (`combobox`), or a free-form address (`textarea`).",
+    sample: `const places = addressFiles(japan, async (name) => {
+  const answer = await fetch("/addresses/" + name + ".json");
+  return answer.json();
+});
+
+<AddressField
+  country={japan}
+  source={places}
+  value={address}
+  onValueChange={setAddress}
+/>`,
+  },
+  "postal-code-field": {
+    use: "Standalone postal code input with 〒, numeric keyboard, automatic hyphen, full-width digit normalization, and paste support, without looking anything up.",
+  },
+  "postal-code": {
+    use: "The digits, the hyphen, and the caret of `postal-code-field` after a keystroke.",
+  },
+  "postal-icon": {
+    use: "Renders the 〒 postal mark with a stroke matching the icon set, for use with `Icon`.",
+  },
+  address: {
+    use: "Types for an address, `AddressSource`, and `AddressCountry`, plus `addressLines` and `formatAddress` for writing an address as on an envelope or on one line.",
+  },
+  "address-japan": {
+    use: "Country definition for Japan in `address-field`, supporting seven-digit postal codes and kana or romaji search without bundled place names.",
+  },
+  "address-china": {
+    use: "Country definition for mainland China in `address-field`, supporting pinyin and pinyin-initial search without bundled place names.",
+  },
+  "address-files": {
+    use: "Builds an address `source` for `country` from per-prefecture data files loaded on demand through `load`.",
+  },
+  "address-list": {
+    use: "Builds an `AddressSource` via `addressList(country, load)` from app-loaded places, providing search and postal code lookup.",
+  },
+  "address-agreement": {
+    use: "Decides whether the postal code and the places of `address-field` belong together, and which one follows the other.",
+  },
+  "use-address": {
+    use: "Manages address state across levels, postal lookup and place search, stale or failed requests, and mismatches between postal code and places.",
+  },
+  "address-texts": {
+    use: "The words the parts of `address-field` share, in every language.",
+  },
+  "address-root": {
+    use: "Provides the state and actions of `Address` to its compound parts.",
+  },
+  "address-postal-code": {
+    use: "Renders the postal code inside `Address`, with what is said about it and the choice between several codes.",
+  },
+  "address-places": {
+    use: "Renders the inline row of chosen places and street number inside `Address`, or places alone when `number={false}`.",
+  },
+  "address-building": {
+    use: "Renders the optional building and room field inside `Address`.",
+  },
+  "address-filled": {
+    use: "Captures browser autofill values for address levels that do not have a dedicated text input of their own.",
+  },
+  "address-path": {
+    use: "Renders the chosen place pieces inside `address-places` as pressable items in a row.",
+  },
+  "address-panel": {
+    use: "Renders the panel below `address-places` with the pressable place names of the active level.",
+  },
+  "address-movement": {
+    use: "Moves a chosen place name from the panel up into the path row of `address-places`.",
+  },
+  beside: {
+    use: "Finds the next item for arrow-key navigation across items that wrap over multiple rows.",
   },
   checkbox: {
     use: "Opt-in agreement or multi-select list items submitted with a form.",
@@ -163,6 +249,9 @@ const id = toast.add({
   drawer: {
     use: "Edge panel for details or lists while keeping page context; a bottom sheet on mobile.",
     not: "prompts (`alert-dialog`) or short tasks (`dialog`).",
+  },
+  "drawer-pull": {
+    use: "Turns a pull further than open into the stretch of a `drawer`, with growing resistance up to a limit.",
   },
   "portal-host": {
     use: "Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window.",
@@ -302,9 +391,143 @@ const id = toast.add({
     use: "Records compared column by column.",
     not: "rows that open something (`list`).",
   },
+  "data-table": {
+    use: "Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via `maxHeight`; each is off until its prop turns it on. Below `cardsBelow` (560 px), rows become cards titled by the `primary` column. Without `rowCount` it sorts, searches, and pages `data` itself; with `rowCount` it shows `data` as given and only reports changes, so a server or another table engine can drive it.",
+    not: "a short static table (`table`), or rows that open something (`list`).",
+    sample: `<DataTable
+  columns={[
+    { id: "customer", header: "Customer", primary: true },
+    { id: "amount", header: "Amount", numeric: true },
+  ]}
+  data={invoices}
+  searchable
+  selectable
+  pageSize={10}
+  actions={(selected, clear) => (
+    <Button tone="plain" onClick={() => remind(selected).then(clear)}>
+      Remind
+    </Button>
+  )}
+/>`,
+  },
   list: {
     use: "Interactive rows that open an item, with status and actions.",
     not: "metrics to compare (`table`).",
+  },
+  "resizable-frame": {
+    use: "A preview box whose width, height, or both (`axis`) people resize with a handle outside its edge to check how content adapts, as in documentation, previews, and playgrounds. Set `defaultSize`, `minSize`, and `maxSize` in pixels as `{ width, height }`, or control the size with `size` and `onSizeChange`, with `onSizeCommitted` firing once at the end. The frame never grows wider than its container, `snaps` replaces the common widths at which dragging catches, and double-clicking or pressing Enter restores the initial size.",
+    not: "app panes that share a space (`resizable`), or text fields that grow with their text (`textarea`).",
+    sample: `<ResizableFrame
+  defaultSize={{ width: 420 }}
+  minSize={{ width: 240 }}
+  style={{ padding: "var(--space-10)" }}
+>
+  <OrderHeader />
+</ResizableFrame>`,
+  },
+  command: {
+    use: "Command palette: search across an app’s actions, pages, and records, inline or in a `CommandDialog` with `hotkey`. `CommandItem` takes `keywords`, `shortcut`, and `page` to open a `CommandPage`; `useRecentCommands` keeps the latest choices. For server search, pass `shouldFilter={false}` and `loading` on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script.",
+    not: "picking a form value (`combobox`), or a few actions on one thing (`menu`).",
+    sample: `<CommandDialog hotkey="k">
+  <Command>
+    <CommandInput />
+    <CommandList>
+      <CommandEmpty />
+      <CommandGroup heading="Go to">
+        <CommandItem onSelect={openCalendar}>Calendar</CommandItem>
+        <CommandItem page="theme">Change appearance</CommandItem>
+      </CommandGroup>
+      <CommandPage name="theme">
+        <CommandItem onSelect={useDark}>Dark</CommandItem>
+      </CommandPage>
+    </CommandList>
+  </Command>
+</CommandDialog>`,
+  },
+  breadcrumb: {
+    use: "The path from the top level to the current page. Write every level: what does not fit folds in the middle into a menu by itself, and the current page (`BreadcrumbPage`) truncates last. Pass a router link through `render` on `BreadcrumbLink`.",
+    not: "steps of a process (`agent-steps`), or switching between sibling views (`tabs`).",
+    sample: `<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>
+      <BreadcrumbPage>Members</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`,
+  },
+  pagination: {
+    use: "Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (`3 / 20`) where the numbers do not fit. `link` renders pages as anchors.",
+    not: "a few views (`tabs`), or a table that brings its own (`data-table`).",
+    sample: `<Pagination page={page} pageCount={24} onPageChange={setPage} />`,
+  },
+  chart: {
+    use: "Bars, lines, areas, a share of a whole (`PieChart`), and a small `Sparkline` for a tile or a table row. `config` names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; `loading` and `empty` keep the height.",
+    not: "one figure (`stat-tile`), one share of a limit (`meter`, `circular-progress`), or exact comparison of many values (`table`). For more than five series, group the smallest.",
+    sample: `<BarChart
+  label="Sales by month"
+  data={[
+    { month: new Date(2026, 0, 1), online: 120, shops: 160 },
+    { month: new Date(2026, 1, 1), online: 142, shops: 158 },
+  ]}
+  xKey="month"
+  xFormat={{ month: "short" }}
+  config={{ online: { label: "Online" }, shops: { label: "Shops" } }}
+/>`,
+  },
+  carousel: {
+    use: "A row of equal items one swipes through, on native scrolling with snap points. `itemWidth` sets the least width, so as many fit as there is room for, and `peek` how much of the next one shows. Add `CarouselControls`, or `CarouselPrevious`, `CarouselNext`, `CarouselDots`, and `CarouselCount` separately; they hide when everything fits. It never plays by itself.",
+    not: "content everyone has to see (stack it, or use `card`s in a grid), or sibling views (`tabs`).",
+    sample: `<Carousel label="Meeting rooms" itemWidth={240}>
+  <CarouselContent>
+    <CarouselItem>…</CarouselItem>
+    <CarouselItem>…</CarouselItem>
+  </CarouselContent>
+  <CarouselControls />
+</Carousel>`,
+  },
+  "navigation-menu": {
+    use: "The head of a website: links and names that open panels of links. All panels are one surface that glides to its next place and size. Where the names do not fit, the same items fold into a `drawer` by themselves. `columns` on the content, `icon` and `description` on a link, `active` for the current page; pass a router link through `render`.",
+    not: "the navigation of an app (`sidebar`), commands (`menu`, `menubar`), or sibling views (`tabs`).",
+    sample: `<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+      <NavigationMenuContent columns={2}>
+        <NavigationMenuLink href="/calendar" description="Meetings and rooms">
+          Calendar
+        </NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/pricing">Pricing</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>`,
+  },
+  menubar: {
+    use: "All commands of a desktop-like app, such as an editor, in a row of menus. While one is open, the pointer and the arrow keys open its neighbor. The rows are those of `menu` under names like `MenubarItem`.",
+    not: "a single menu (`menu`), a website’s navigation (`navigation-menu`), or frequent actions as icons (`toolbar`).",
+    sample: `<Menubar aria-label="Commands">
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        New document
+        <MenubarShortcut>⌘N</MenubarShortcut>
+      </MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>`,
+  },
+  prose: {
+    use: 'Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll.',
+    not: "interface text, or a message in a chat (`message` includes it).",
+    sample: `<Prose>
+  <Markdown components={{ table: ProseTable }}>{article}</Markdown>
+</Prose>`,
   },
   resizable: {
     use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",

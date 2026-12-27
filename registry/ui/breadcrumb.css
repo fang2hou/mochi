@@ -1,0 +1,114 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-breadcrumb {
+    display: grid;
+    grid-template-columns: minmax(0, auto);
+    justify-content: start;
+    min-width: 0;
+    font-size: var(--text-md);
+    line-height: 22px;
+  }
+
+  /* As wide as the whole path would like to be, folded or not, so that it opens again as soon as there is room. */
+  .ui-breadcrumb::before {
+    content: "";
+    width: var(--crumbs-wish, 0);
+    max-width: 100%;
+    height: 0;
+  }
+
+  .ui-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ui-breadcrumb__item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .ui-breadcrumb__item:last-child {
+    flex: 0 1 auto;
+  }
+
+  .ui-breadcrumb__item[data-folded] {
+    display: none;
+  }
+
+  .ui-breadcrumb__list[data-measuring] > .ui-breadcrumb__item {
+    display: flex;
+    flex: none;
+  }
+
+  .ui-breadcrumb__arrow {
+    flex: none;
+    color: var(--color-text-muted);
+  }
+
+  .ui-breadcrumb__item[data-first] > .ui-breadcrumb__arrow {
+    display: none;
+  }
+
+  .ui-breadcrumb__name {
+    --touch-inline: 0px;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 28px;
+    padding: 0 var(--space-4);
+    white-space: nowrap;
+  }
+
+  /* The letters of the first name stand on the line of what is above and below the path. */
+  .ui-breadcrumb__item[data-first]:not([data-more]) > .ui-breadcrumb__name {
+    margin-inline-start: calc(var(--space-4) * -1);
+  }
+
+  .ui-breadcrumb__link {
+    border-radius: var(--radius-button-compact);
+    corner-shape: squircle;
+    color: var(--color-text-2);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ui-breadcrumb__link:hover {
+      background: var(--color-row-hover);
+      color: var(--color-text);
+    }
+  }
+
+  .ui-breadcrumb__link:active {
+    background: var(--color-control-hover);
+  }
+
+  .ui-breadcrumb__link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 0;
+  }
+
+  .ui-breadcrumb__page {
+    display: block;
+    overflow: hidden;
+    color: var(--color-text-strong);
+    font-weight: 700;
+    line-height: 28px;
+    text-overflow: ellipsis;
+  }
+
+  .ui-breadcrumb__folded {
+    padding-inline-start: calc(
+      var(--space-5) + var(--crumb-depth) * var(--space-7)
+    );
+  }
+}

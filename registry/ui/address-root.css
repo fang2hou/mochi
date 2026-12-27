@@ -1,0 +1,21 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-address {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  /* Every field keeps the room of one line below it, with a button in it or without, so nothing moves when it speaks. */
+  .ui-address > .ui-field:has(~ .ui-field) > .ui-field__message {
+    min-height: 28px;
+    align-items: center;
+  }
+
+  .ui-address > .ui-field {
+    gap: var(--space-2);
+  }
+}

@@ -412,11 +412,17 @@
     --ui-drawer-width: var(--sidebar-drawer-width, 320px);
     --surface-color: var(--color-popover);
     padding: var(--space-8) 0 0;
-    overflow: clip;
   }
 
+  /* It is cut off here and not at the drawer, whose ground goes on to the edge of the window during a pull. The room
+     above is for the focus ring of the close button. */
   .ui-sidebar-drawer .ui-drawer__content {
     gap: var(--space-6);
+    margin-top: calc(-1 * var(--space-2));
+    padding-top: var(--space-2);
+    border-radius: 0 0 var(--surface-radius-dialog) var(--surface-radius-dialog);
+    corner-shape: squircle;
+    overflow: clip;
   }
 
   .ui-sidebar-drawer .ui-drawer__header {

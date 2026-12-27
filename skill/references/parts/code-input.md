@@ -1,0 +1,37 @@
+# code-input
+
+One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes.
+
+Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
+
+```sh
+bunx --bun shadcn@latest add fang2hou/mochi/code-input
+```
+
+Files: `code-input.tsx`, `code-input.css`. Comes with: `code-text`, `feedback`, `is-composing`, `part`, `rest-unseen`, `spinner`, `success-glow`, `ui-text`. npm: `@base-ui/react@^1.10.0`.
+
+## Components
+
+- `CodeInput`: `length?: number`, `groups?: readonly number[]`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `onValueComplete?: (value: string) => void`, `validationType?: CodeCharacters`, `mask?: boolean`, `invalid?: boolean`, `feedback?: Feedback`, `label?: string`, `workingLabel?: string`, `doneLabel?: string`, `className?: string`, `style?: CSSProperties`; plus the props of Base UI `Input`
+  - `groups`: How many characters stand together, such as `[3, 3]`.
+  - `onValueComplete`: Called with the last character that was missing.
+  - `mask`: Shows dots, for a code one keeps.
+  - `invalid`: The code was wrong: all of it is selected, so the next character begins a new one.
+  - `feedback`: Checking the code, and the code was right.
+
+## Types
+
+- `CodeCharacters`: `"numeric" | "alpha" | "alphanumeric"`
+- `Feedback`: `"idle" | "working" | "done"`
+
+## Sample
+
+```tsx
+<CodeInput
+  value={code}
+  onValueChange={setCode}
+  onValueComplete={verify}
+  invalid={isWrong}
+  feedback={feedback}
+/>
+```

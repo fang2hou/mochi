@@ -77,6 +77,13 @@
     --color-code-constant: light-dark(#005f98, #91c5ea);
     --color-code-name: light-dark(#003344, #b8dfec);
 
+    /* The series of a chart, in this order; how they are found is in `theme-colours.ts`. */
+    --color-series-1: light-dark(#3e2c18, #efe2c4);
+    --color-series-2: light-dark(#a3722d, #c08d4a);
+    --color-series-3: light-dark(#35619b, #8bbafa);
+    --color-series-4: light-dark(#00908d, #30ada9);
+    --color-series-5: light-dark(#4c5a00, #afc273);
+
     /* Roles that are one colour in the light and part ways in the dark. */
     --color-popover: light-dark(var(--color-surface), #2c2520);
     --color-field: light-dark(var(--color-surface), #14110e);

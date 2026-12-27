@@ -1,5 +1,5 @@
 import { PinFilled } from "lucide-extended-react";
-import { ChevronDown, Pin } from "lucide-react";
+import { Check, ChevronDown, CircleQuestionMark, Pin, X } from "lucide-react";
 import { useState } from "react";
 import { Avatar, AvatarGroup } from "../../registry/ui/avatar";
 import { Badge } from "../../registry/ui/badge";
@@ -281,12 +281,13 @@ function Invitation() {
         </Avatar>
       </AvatarGroup>
       <SegmentedControl
+        shorten="auto"
         label={t.answer}
         fill
         options={[
-          { value: "yes", label: t.yes },
-          { value: "maybe", label: t.maybe },
-          { value: "no", label: t.no },
+          { value: "yes", label: t.yes, short: Check },
+          { value: "maybe", label: t.maybe, short: CircleQuestionMark },
+          { value: "no", label: t.no, short: X },
         ]}
         value={answer}
         onValueChange={setAnswer}

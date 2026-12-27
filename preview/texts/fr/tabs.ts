@@ -15,7 +15,7 @@ export default {
     talkShort: "Texte",
     scene: "Panneau latéral",
     sceneNote:
-      "Les onglets occupent toute la largeur du panneau ; tirez le coin inférieur droit pour redimensionner.",
+      "Avec fill, les onglets se partagent toute la largeur du panneau ; faites glisser la poignée sur le bord pour l’observer.",
     info: "Détails de la réunion",
     list: "À vérifier",
     listText:
@@ -30,5 +30,19 @@ export default {
     memoText: "Associer l’équipe technique au prochain point.",
     three: "Trois points à valider avant la mise en ligne.",
     later: "La synthèse s’affiche une fois la réunion terminée.",
+    tabsRoom: "Adaptation à l’espace disponible",
+    tabsRoomNote:
+      "Lorsque les actions sur la sélection apparaissent, les onglets se réduisent d’eux-mêmes en icônes.",
+    selectAll: "Tout sélectionner",
+    archive: "Archiver",
+    remove: "Supprimer",
+    mails: "Messages",
+    inbox: "Réception",
+    unread: "Non lus",
+    sent: "Envoyés",
+    inboxText: "Clara a envoyé l’ordre du jour de la revue de design de mardi.",
+    unreadText: "Julien a partagé les maquettes révisées de la page d’accueil.",
+    sentText:
+      "Vous avez transmis les notes de frais d’octobre à la comptabilité.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/tabs")>;

@@ -1,0 +1,104 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-pagination {
+    --page-text: var(--text-md);
+    --page-digit: calc(var(--page-text) * 0.66);
+    --page-slot: max(
+      28px,
+      calc(var(--page-digits) * var(--page-digit) + var(--space-7))
+    );
+    --page-step: 36px;
+    --page-wish: calc(
+      var(--page-slots) * (var(--page-slot) + var(--control-gap)) + 2 *
+        (var(--page-step) + var(--control-inset)) + var(--control-gap)
+    );
+
+    display: grid;
+    grid-template-columns: minmax(0, auto);
+    justify-content: center;
+    justify-items: center;
+    min-width: 0;
+    color: var(--color-text);
+    font-size: var(--page-text);
+    line-height: 22px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-pagination--compact {
+    --page-text: var(--text-xs);
+    --page-step: 32px;
+
+    line-height: 18px;
+  }
+
+  .ui-pagination__body {
+    display: flex;
+    align-items: center;
+    gap: var(--control-gap);
+  }
+
+  /* As wide as the numbers would like to be, whatever is shown. */
+  .ui-pagination__wish {
+    width: var(--page-wish);
+    max-width: 100%;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .ui-pagination__wish::before {
+    content: "";
+    display: block;
+    width: var(--page-wish);
+    height: 1px;
+  }
+
+  .ui-pagination__row {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    gap: var(--control-gap);
+  }
+
+  .ui-pagination__row > .ui-pagination__slot {
+    --neighbour-inline: var(--control-gap);
+
+    align-items: center;
+    width: var(--page-slot);
+    padding: 0;
+    text-decoration: none;
+  }
+
+  .ui-pagination__number {
+    text-align: center;
+  }
+
+  @media (hover: hover) {
+    .ui-pagination__slot[data-gap]:hover > .ui-toggle-icon > :first-child {
+      opacity: 0;
+    }
+
+    .ui-pagination__slot[data-gap]:hover > .ui-toggle-icon > :last-child {
+      opacity: 1;
+    }
+  }
+
+  .ui-pagination__position {
+    position: relative;
+    display: inline-flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    justify-content: center;
+    padding-inline: var(--space-4);
+    color: var(--color-text-2);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ui-pagination__position > .ui-text-morph {
+    width: calc(var(--page-digits) * var(--page-digit));
+    color: var(--color-text-strong);
+    font-weight: 700;
+    text-align: end;
+  }
+}

@@ -27,8 +27,7 @@ export default {
     loading: "數量載入中",
     disabled: "停用",
     option: "單一選項停用",
-    fill: "填滿寬度",
-    fillNote: "拖曳右下角可調整容器寬度。",
+    fill: "等分填滿寬度",
     scene: "篩選列表",
     period: "期間",
     day: "日",
@@ -47,5 +46,11 @@ export default {
     m1: "季度檢討會議",
     m2: "V2 上線啟動會",
     m3: "面試評量討論",
+    room: "適應可用空間",
+    roomNote:
+      '設定 shorten="auto" 後，當其他內容需要空間時，選項名稱會逐一收合為圖示。',
+    projects: "專案",
+    search: "搜尋專案",
+    closeSearch: "關閉搜尋",
   },
 } satisfies FurtherTexts<typeof import("../../demos/segmented-control")>;

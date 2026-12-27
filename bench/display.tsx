@@ -25,6 +25,7 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "../registry/ui/resizable";
+import { ResizableFrame } from "../registry/ui/resizable-frame";
 import { ScrollArea } from "../registry/ui/scroll-area";
 import { ShimmerText } from "../registry/ui/shimmer-text";
 import {
@@ -275,6 +276,19 @@ export const display = {
           Trips {turn}
         </div>
         <div>To Kyoto</div>
+      </div>
+    ),
+    act: "none",
+  },
+  "resizable-frame": {
+    mochi: ({ turn }) => (
+      <ResizableFrame nudge={false} defaultSize={{ width: 240 }}>
+        Trips {turn}
+      </ResizableFrame>
+    ),
+    bare: ({ turn }) => (
+      <div style={{ width: 240, resize: "horizontal", overflow: "auto" }}>
+        Trips {turn}
       </div>
     ),
     act: "none",
