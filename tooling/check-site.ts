@@ -409,20 +409,18 @@ await Promise.all(
     Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
-await Promise.all([
-  lookForLeaks(),
-  watchSteps(),
-  lookForFlashes(),
-  ...completeLanguages.flatMap((language) => [
+await Promise.all([lookForLeaks(), watchSteps(), lookForFlashes()]);
+await Promise.all(
+  completeLanguages.flatMap((language) => [
     measureRows(language, "agent-field"),
     measureRows(language, "chat"),
     measureRows(language, "ranked-choice"),
     measureRows(language, "price-offers"),
     measureRows(language, "alternatives"),
     measureRows(language, "parcel-track"),
+    narrow(language),
   ]),
-]);
-await Promise.all(completeLanguages.map(narrow));
+);
 await Promise.all(completeLanguages.map(lookAtTiles));
 await Promise.all([...glowing.map(lookAtLights), watchThreads()]);
 await browser.close();
