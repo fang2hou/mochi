@@ -1,0 +1,61 @@
+export interface SheetRow {
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+  readonly bottom: number;
+}
+
+const written = (value: number) => Math.round(value * 10) / 10;
+
+// The outline of rows that lie on each other, as one body: every corner is round, also those that turn inwards.
+export function sheetShape(rows: readonly SheetRow[], radius: number): string {
+  const right = rows.flatMap(
+    (row) =>
+      [
+        [row.right, row.top],
+        [row.right, row.bottom],
+      ] as const,
+  );
+  const left = rows.flatMap(
+    (row) =>
+      [
+        [row.left, row.top],
+        [row.left, row.bottom],
+      ] as const,
+  );
+  const around = [...right, ...left.toReversed()];
+  const corners = around.filter(([x, y], index) => {
+    const [beforeX, beforeY] = around.at(index - 1)!;
+    const [nextX, nextY] = around[(index + 1) % around.length]!;
+    return !((beforeX === x && nextX === x) || (beforeY === y && nextY === y));
+  });
+  const steps = corners.map(([x, y], index) => {
+    const towards = ([otherX, otherY]: readonly [number, number]) => {
+      const far = Math.abs(otherX - x) + Math.abs(otherY - y);
+      const bend = Math.min(radius, far / 2);
+      return [
+        x + Math.sign(otherX - x) * bend,
+        y + Math.sign(otherY - y) * bend,
+      ]
+        .map(written)
+        .join(" ");
+    };
+    const from = towards(corners.at(index - 1)!);
+    const to = towards(corners[(index + 1) % corners.length]!);
+    return `${index === 0 ? "M" : "L"}${from}Q${written(x)} ${written(y)} ${to}`;
+  });
+  return steps.length === 0 ? "" : `${steps.join("")}Z`;
+}
+
+// The sheet lies over whole lines: how much lower it has to end so that it cuts none in two.
+export function pastTheLine(
+  bottom: number,
+  lines: Iterable<Pick<SheetRow, "top" | "bottom">>,
+  room: number,
+): number {
+  let end = bottom;
+  for (const line of [...lines].toSorted((one, other) => one.top - other.top))
+    if (line.top < end + room && line.bottom + room > end && line.top < bottom)
+      end = Math.max(end, line.bottom + room);
+  return end - bottom;
+}
