@@ -1,13 +1,20 @@
+import type { ReactNode } from "react";
 import { Sidebar } from "../../registry/ui/sidebar";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Skeleton } from "../../registry/ui/skeleton";
 import { Wide } from "./demo";
+import { textsIn, useLanguage, useTexts } from "./language";
+import type { Page, PartView } from "./pages";
+import type { Demo } from "./demos";
+import { frameTexts } from "./texts";
 import "./example.css";
+import "./opening-page.css";
+import "./themes-section.css";
 import "./page-skeletons.css";
 
-export function SamplesSkeleton() {
+function SamplesShape() {
   return (
-    <SkeletonGroup className="pv-page">
+    <div className="pv-page">
       {[132, 176, 112].map((width, section) => (
         <div key={width} className="pv-section">
           <div className="pv-section__head">
@@ -37,13 +44,13 @@ export function SamplesSkeleton() {
           </div>
         </div>
       ))}
-    </SkeletonGroup>
+    </div>
   );
 }
 
-export function ExamplesSkeleton() {
+function ExamplesShape() {
   return (
-    <SkeletonGroup className="pv-page">
+    <div className="pv-page">
       <div className="pv-examples">
         <div className="pv-places">
           <div className="pv-places__label">
@@ -82,15 +89,15 @@ export function ExamplesSkeleton() {
           ))}
         </div>
       </div>
-    </SkeletonGroup>
+    </div>
   );
 }
 
 export const propsColumns = ["26%", "auto", "22%"] as const;
 
-export function PropsSkeleton() {
+function PropsShape() {
   return (
-    <SkeletonGroup className="pv-page">
+    <div className="pv-page">
       {[7, 4].map((rows) => (
         <div key={rows} className="pv-part">
           <div className="pv-part__head">
@@ -101,9 +108,116 @@ export function PropsSkeleton() {
           </Wide>
         </div>
       ))}
-    </SkeletonGroup>
+    </div>
   );
 }
+
+interface PartShapeProps {
+  readonly demo: Demo;
+  readonly view: PartView;
+}
+
+function ViewShape({ demo, view }: PartShapeProps) {
+  if (view === "props") return <PropsShape />;
+  return demo.inFrames ? <ExamplesShape /> : <SamplesShape />;
+}
+
+export const ViewSkeleton = (props: PartShapeProps) => (
+  <SkeletonGroup>
+    <ViewShape {...props} />
+  </SkeletonGroup>
+);
+
+function PartShape({ demo, view }: PartShapeProps) {
+  const language = useLanguage();
+  return (
+    <div className="pv-page-skeleton__scrolls">
+      <div className="pv-top">
+        <div className="pv-top__text">
+          <h1 className="pv-top__title">{textsIn(demo.title, language)}</h1>
+          <code className="pv-top__name">{demo.name}</code>
+        </div>
+        <div className="pv-top__tools">
+          <Skeleton width={128} height={36} radius="button" />
+          <Skeleton width={128} height={36} radius="button" />
+        </div>
+      </div>
+      <ViewShape demo={demo} view={view} />
+    </div>
+  );
+}
+
+function TokensShape() {
+  const t = useTexts(frameTexts);
+  return (
+    <div className="pv-page-skeleton__scrolls">
+      <div className="pv-top">
+        <h1 className="pv-top__title">{t.tokens}</h1>
+      </div>
+      <div className="pv-page">
+        <div className="pv-section">
+          <Skeleton width={72} height={14} line="var(--leading-title)" />
+          <div className="pv-themes pv-tokens-skeleton__themes">
+            {[0, 1, 2, 3, 4, 5].map((theme) => (
+              <div key={theme} className="pv-tokens-skeleton__theme">
+                <div className="pv-tokens-skeleton__piece">
+                  <Skeleton width="52%" height={14} line={40} />
+                  <Skeleton height={60} radius="button" />
+                  <SkeletonShape shape="text" count={3} />
+                  <Skeleton height={36} radius="button" />
+                </div>
+                <Skeleton height={64} radius="button" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OpeningShape() {
+  return (
+    <>
+      <div className="pv-opening-skeleton__banner">
+        <Skeleton width={240} height={56} radius="button" />
+        <Skeleton
+          width="min(100%, 464px)"
+          height={16}
+          line="var(--leading-page)"
+        />
+        <Skeleton width="min(100%, 464px)" height={52} radius="button" />
+        <Skeleton width="min(100%, 464px)" height={70} radius="button" />
+      </div>
+      <div className="pv-opening">
+        <Skeleton
+          width="min(100%, 340px)"
+          height={14}
+          line="var(--leading-title)"
+        />
+        <div className="pv-opening-skeleton__lines">
+          <SkeletonShape shape="text" count={2} />
+        </div>
+      </div>
+    </>
+  );
+}
+
+function PageShape({ page }: { readonly page: Page }) {
+  if (page.kind === "part")
+    return <PartShape demo={page.demo} view={page.view} />;
+  return page.kind === "tokens" ? <TokensShape /> : <OpeningShape />;
+}
+
+interface PageSkeletonProps {
+  readonly page: Page;
+}
+
+export const PageSkeleton = ({ page }: PageSkeletonProps) => (
+  <SkeletonGroup className="pv-main pv-page-skeleton">
+    <PageShape page={page} />
+  </SkeletonGroup>
+);
 
 export function TileSkeleton() {
   return (
@@ -124,44 +238,60 @@ export function SceneSkeleton() {
 
 const asked = "min(52%, 320px)";
 
-export function ChatSkeleton() {
+function ChatShape() {
+  return (
+    <div className="pv-talk">
+      <div className="pv-talk__head">
+        <Skeleton width={180} height={14} line="var(--leading-heading)" />
+      </div>
+      <div className="pv-chat-skeleton__thread">
+        {[4, 3].map((lines) => (
+          <div key={lines} className="pv-chat-skeleton__turn">
+            <Skeleton
+              className="pv-chat-skeleton__asked"
+              width={asked}
+              height={40}
+              radius="button"
+            />
+            <SkeletonShape shape="text" count={lines} />
+          </div>
+        ))}
+      </div>
+      <div className="pv-chat-skeleton__foot">
+        <Skeleton height={92} radius="button" />
+      </div>
+    </div>
+  );
+}
+
+interface FrameSkeletonProps extends PageSkeletonProps {
+  // Of every page but the chat, which has a list of its own.
+  readonly navigation: ReactNode;
+}
+
+export function FrameSkeleton({ page, navigation }: FrameSkeletonProps) {
+  const isChat = page.kind === "chat";
   return (
     <SkeletonGroup className="pv-below">
-      <Sidebar>
-        <div className="pv-chat-skeleton__list">
-          <Skeleton height={36} radius="button" />
-          {[72, 58, 80, 64, 76, 54, 68].map((width) => (
-            <Skeleton
-              key={width}
-              width={`${width}%`}
-              height={12}
-              line="var(--leading-page)"
-            />
-          ))}
-        </div>
-      </Sidebar>
-      <div className="pv-sheet">
-        <div className="pv-talk">
-          <div className="pv-talk__head">
-            <Skeleton width={180} height={14} line="var(--leading-heading)" />
-          </div>
-          <div className="pv-chat-skeleton__thread">
-            {[4, 3].map((lines) => (
-              <div key={lines} className="pv-chat-skeleton__turn">
-                <Skeleton
-                  className="pv-chat-skeleton__asked"
-                  width={asked}
-                  height={40}
-                  radius="button"
-                />
-                <SkeletonShape shape="text" count={lines} />
-              </div>
+      {isChat ? (
+        <Sidebar>
+          <div className="pv-chat-skeleton__list">
+            <Skeleton height={36} radius="button" />
+            {[72, 58, 80, 64, 76, 54, 68].map((width) => (
+              <Skeleton
+                key={width}
+                width={`${width}%`}
+                height={12}
+                line="var(--leading-page)"
+              />
             ))}
           </div>
-          <div className="pv-chat-skeleton__foot">
-            <Skeleton height={92} radius="button" />
-          </div>
-        </div>
+        </Sidebar>
+      ) : (
+        navigation
+      )}
+      <div className="pv-sheet pv-page-skeleton">
+        {isChat ? <ChatShape /> : <PageShape page={page} />}
       </div>
     </SkeletonGroup>
   );

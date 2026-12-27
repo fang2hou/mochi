@@ -27,12 +27,17 @@ import { DemoCompare } from "./compare";
 import { Code } from "./demo";
 import { demos } from "virtual:preview-index";
 import { useTexts, type Texts } from "./language";
+import { Later } from "./later";
 import { usePackageManager } from "./package-manager";
 import { useRoute } from "./route";
 import { frameTexts } from "./texts";
 import "./example.css";
 
 const Alone = createContext(false);
+
+// The examples up to this one are built with the page, the others follow.
+const BuiltFirst = createContext<ReadonlySet<string>>(new Set());
+const firstExamples = 2;
 
 // Where a page is only a small picture of itself, its examples stand there without frame, name or code, and nothing
 // they open leaves the picture.
@@ -211,6 +216,20 @@ function Section({ id, title, note, children }: SectionProps) {
   );
 }
 
+// The code is as high as its rows; how high the example itself is, only a guess can say.
+const usualStage = 200;
+const barAndPad = 64;
+const rowHeight = 20;
+
+function roomOf(code: string | undefined): number {
+  if (code === undefined) return usualStage;
+  const rows = code.split("\n").length;
+  const own = rows - importsOf(code).split("\n").length + 1;
+  return (
+    usualStage + barAndPad + rowHeight * (own > wholeUpTo ? rowsAtFirst : rows)
+  );
+}
+
 const noCode: Texts<string> = { ja: "", zh: "", en: "" };
 
 interface ExampleProps {
@@ -248,15 +267,18 @@ export function Example({
       <Shown />
     </div>
   );
+  const isFirst = use(BuiltFirst).has(id);
   if (use(Alone)) return stage;
   return (
     <Section id={id} title={title} note={note}>
       <div className="pv-example__frame ui-lined">
-        {stage}
-        {code && <ExampleCode code={whole} fileName={`src/${id}.tsx`} />}
-        {needs && needs.parts.length + needs.packages.length > 0 && (
-          <Needs {...needs} />
-        )}
+        <Later height={roomOf(code && whole)} atOnce={isFirst}>
+          {stage}
+          {code && <ExampleCode code={whole} fileName={`src/${id}.tsx`} />}
+          {needs && needs.parts.length + needs.packages.length > 0 && (
+            <Needs {...needs} />
+          )}
+        </Later>
       </div>
     </Section>
   );
@@ -438,6 +460,14 @@ function ExamplesPage({ showsMarks = false, children }: ExamplesProps) {
   const [, asked] = useRoute().split("/");
   const readIn = usePlaceRead(page, asked);
   const places = placesOf(children);
+  const first = new Set(
+    places
+      .slice(
+        0,
+        Math.max(firstExamples, places.findIndex(({ id }) => id === asked) + 1),
+      )
+      .map(({ id }) => id),
+  );
 
   const goTo = (id: string | undefined, glides: boolean) => {
     const section = [
@@ -466,7 +496,7 @@ function ExamplesPage({ showsMarks = false, children }: ExamplesProps) {
     >
       {places.length > 1 && <Places places={places} current={readIn(places)} />}
       <div className="pv-examples__list">
-        {children}
+        <BuiltFirst value={first}>{children}</BuiltFirst>
         {showsMarks && <p className="pv-examples__marks">{t.marksNotice}</p>}
         <div className="pv-examples__end" aria-hidden />
       </div>

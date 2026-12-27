@@ -66,7 +66,7 @@ export async function openBench(browser: Browser, address: string) {
 }
 export type OpenBench = Awaited<ReturnType<typeof openBench>>;
 
-async function trace(cdp: CDPSession, run: () => Promise<void>) {
+export async function trace(cdp: CDPSession, run: () => Promise<void>) {
   const events: TraceEvent[] = [];
   const keep = ({ value }: { value: object[] }) =>
     events.push(...(value as TraceEvent[]));

@@ -10,6 +10,58 @@
   height: 100%;
 }
 
+.pv-page-skeleton {
+  overflow: clip;
+}
+
+/* The room of the bar beside a page that scrolls. */
+.pv-page-skeleton__scrolls {
+  padding-inline-end: 16px;
+}
+
+.pv-tokens-skeleton__theme,
+.pv-tokens-skeleton__piece {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.pv-tokens-skeleton__theme {
+  padding: var(--space-6);
+  border-radius: var(--surface-radius-card);
+  corner-shape: squircle;
+  background: var(--color-desk);
+}
+
+.pv-tokens-skeleton__piece {
+  gap: var(--space-8);
+  height: 322px;
+  padding: var(--space-8);
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+  background: var(--color-surface);
+}
+
+.pv-tokens-skeleton__piece > :last-child {
+  margin-top: auto;
+}
+
+.pv-opening-skeleton__banner {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-height: 456px;
+  padding: 52px max(32px, calc((100% - 1136px) / 2 + 32px)) 0;
+  background: linear-gradient(
+    var(--pv-night) calc(100% - 44px),
+    var(--color-surface) calc(100% - 28px)
+  );
+}
+
+.pv-opening-skeleton__lines {
+  max-width: 640px;
+}
+
 .pv-examples-skeleton__places {
   display: flex;
   flex-direction: column;
@@ -78,6 +130,23 @@
 @media (width < 900px) {
   .pv-chat-skeleton__list {
     display: none;
+  }
+
+  .pv-opening-skeleton__banner {
+    min-height: 620px;
+    padding: 48px max(20px, env(safe-area-inset-left)) 0;
+  }
+}
+
+@media (width < 760px) {
+  .pv-tokens-skeleton__themes {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  .pv-tokens-skeleton__theme {
+    flex: none;
+    width: 292px;
   }
 }
 

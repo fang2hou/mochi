@@ -3,7 +3,9 @@
 import {
   type ComponentProps,
   type ReactNode,
+  startTransition,
   useEffect,
+  useInsertionEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -75,7 +77,11 @@ export function ContentTransition({
   }, [loading, hasSkeleton, onSkeleton, skeletonIs]);
   useEffect(() => {
     if (skeletonIs !== "held") return undefined;
-    const timer = window.setTimeout(() => setSkeletonIs("free"), holdMs);
+    // The content is built now and may be large; as a transition it holds up nothing.
+    const timer = window.setTimeout(
+      () => startTransition(() => setSkeletonIs("free")),
+      holdMs,
+    );
     return () => window.clearTimeout(timer);
   }, [skeletonIs]);
 
@@ -84,6 +90,8 @@ export function ContentTransition({
     stage.current = own;
     return own.stop;
   }, []);
+  // Before the layout effects of the new content, which may measure.
+  useInsertionEffect(() => stage.current?.hold(), [front]);
   useLayoutEffect(() => {
     const next = root.current?.querySelector<HTMLElement>(
       `:scope > .${layerClass}:not([data-away])`,

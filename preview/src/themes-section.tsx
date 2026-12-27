@@ -12,6 +12,7 @@ import { ColourField } from "./colour-field";
 import { CopyCommandWithChoice } from "./copy-command";
 import { DemoSection } from "./demo";
 import { useTexts } from "./language";
+import { Later } from "./later";
 import { usePackageManager } from "./package-manager";
 import {
   ownName,
@@ -206,15 +207,21 @@ export function ThemesSection() {
       <DemoSection title={t.themes} note={t.themesNote}>
         <Samples />
       </DemoSection>
-      <DemoSection title={t.make} note={t.makeNote}>
-        <Maker />
-      </DemoSection>
-      <DemoSection title={t.states} note={t.statesNote}>
-        <ThemeStates />
-      </DemoSection>
-      <DemoSection title={t.use}>
-        <Use />
-      </DemoSection>
+      <Later height={491} narrow={875}>
+        <DemoSection title={t.make} note={t.makeNote}>
+          <Maker />
+        </DemoSection>
+      </Later>
+      <Later height={505} narrow={547}>
+        <DemoSection title={t.states} note={t.statesNote}>
+          <ThemeStates />
+        </DemoSection>
+      </Later>
+      <Later height={293} narrow={365}>
+        <DemoSection title={t.use}>
+          <Use />
+        </DemoSection>
+      </Later>
     </div>
   );
 }

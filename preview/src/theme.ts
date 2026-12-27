@@ -12,7 +12,7 @@ import {
   presetNames,
   presets,
 } from "../../tooling/theme-presets";
-import { colourOf, hexOf } from "./colour";
+import { coloursOf, hexOf } from "./colour";
 import { pairings } from "./theme-pairings";
 import { addLook, passOverAfterPress, showLooks } from "./look-passage";
 
@@ -105,7 +105,7 @@ function paintBars() {
     document.body.append(probe);
     const place = document.createElement("i");
     probe.append(place);
-    const desk = hexOf(colourOf("--color-desk", place));
+    const [desk = ""] = coloursOf(["--color-desk"], place).map(hexOf);
     probe.remove();
     for (const meta of document.querySelectorAll<HTMLMetaElement>(
       "meta[name=theme-color]",
