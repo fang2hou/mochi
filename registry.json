@@ -104,6 +104,8 @@
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/page",
         "fang2hou/mochi/page-header",
+        "fang2hou/mochi/page-slots",
+        "fang2hou/mochi/pagination",
         "fang2hou/mochi/panel-group",
         "fang2hou/mochi/panel-line",
         "fang2hou/mochi/panel-sizes",
@@ -2486,6 +2488,54 @@
           "path": "registry/ui/page-header.css",
           "type": "registry:ui",
           "target": "@ui/page-header.css"
+        }
+      ]
+    },
+    {
+      "name": "page-slots",
+      "type": "registry:ui",
+      "title": "page-slots",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/page-slots.ts",
+          "type": "registry:ui",
+          "target": "@ui/page-slots.ts"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (3 / 20) where the numbers do not fit. link renders pages as anchors.",
+      "categories": ["layout"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/page-slots",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/segmented",
+        "fang2hou/mochi/selection-indicator",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/toggle-icon",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        },
+        {
+          "path": "registry/ui/pagination.css",
+          "type": "registry:ui",
+          "target": "@ui/pagination.css"
         }
       ]
     },

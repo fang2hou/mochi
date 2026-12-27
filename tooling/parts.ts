@@ -331,6 +331,11 @@ const id = toast.add({
   </BreadcrumbList>
 </Breadcrumb>`,
   },
+  pagination: {
+    use: "Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (`3 / 20`) where the numbers do not fit. `link` renders pages as anchors.",
+    not: "a few views (`tabs`), or a table that brings its own (`data-table`).",
+    sample: `<Pagination page={page} pageCount={24} onPageChange={setPage} />`,
+  },
   resizable: {
     use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",
     not: "app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).",

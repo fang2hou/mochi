@@ -56,6 +56,7 @@ export default {
     toolbar: "工具列",
     sidebar: "側邊欄",
     breadcrumb: "麵包屑",
+    pagination: "分頁",
     table: "表格",
     list: "列表",
     page: "頁面",

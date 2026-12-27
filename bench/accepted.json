@@ -1120,6 +1120,25 @@
     "js": 5.5,
     "css": 3.3
   },
+  "pagination": {
+    "nodes": 32,
+    "listeners": 0,
+    "observers": 18,
+    "mountRenders": 30,
+    "mountCommits": 1,
+    "mountForced": 2,
+    "updateRenders": 30,
+    "updateCommits": 1,
+    "updateStyled": 67,
+    "updateForced": 2,
+    "actRenders": 0,
+    "actForced": 1,
+    "layers": 9,
+    "endless": 0,
+    "restWork": 0,
+    "js": 18.3,
+    "css": 4.6
+  },
   "plan": {
     "nodes": 59,
     "listeners": 1,

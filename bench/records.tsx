@@ -5,7 +5,11 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
 } from "../registry/ui/breadcrumb";
+import { Pagination } from "../registry/ui/pagination";
 import type { Cases } from "./case";
+
+const nothing = () => undefined;
+const pageNumbers = [1, 2, 3, 4, 5] as const;
 
 export const records: Cases = {
   breadcrumb: {
@@ -41,5 +45,32 @@ export const records: Cases = {
     ),
     act: "hover",
     target: "a",
+  },
+  pagination: {
+    mochi: ({ turn }) => (
+      <Pagination
+        page={(turn % 5) + 1}
+        pageCount={5}
+        form="full"
+        onPageChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <nav aria-label="Pages">
+        <button type="button">Previous</button>
+        {pageNumbers.map((page) => (
+          <button
+            key={page}
+            type="button"
+            aria-current={page === (turn % 5) + 1 ? "page" : undefined}
+          >
+            {page}
+          </button>
+        ))}
+        <button type="button">Next</button>
+      </nav>
+    ),
+    act: "press",
+    target: "button:nth-of-type(3)",
   },
 };
