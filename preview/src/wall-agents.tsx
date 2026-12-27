@@ -401,7 +401,9 @@ export function CreateAgentPiece() {
         <Textarea defaultValue={t.instructionsValue} minRows={4} maxRows={4} />
       </Field>
       <Fieldset className="pv-create__tools">
-        <FieldsetLegend>{t.toolbox}</FieldsetLegend>
+        <FieldsetLegend className="pv-create__heading">
+          {t.toolbox}
+        </FieldsetLegend>
         <CheckboxGroup defaultValue={t.toolNames.slice(0, 2)}>
           {t.toolNames.map((tool) => (
             <FormControlLabel key={tool} control={<Checkbox value={tool} />}>

@@ -17,8 +17,8 @@
   white-space: nowrap;
   list-style: none;
   transition:
-    opacity 240ms var(--ease),
-    translate 240ms var(--ease-arrive);
+    opacity var(--duration-screen) var(--ease),
+    translate var(--duration-screen) var(--ease-arrive);
 }
 
 .pv-search li {

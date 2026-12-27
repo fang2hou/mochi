@@ -206,7 +206,7 @@ export function GiftCard({
         <span className="ui-gift-card__label">
           {isUsed ? words.balance : words.amount}
           {isUsed && (
-            <span className="ui-gift-card__of ui-tabular">
+            <span className="ui-tabular">
               {words.of.replace(
                 "{amount}",
                 formatMoney(amount, { currency, locale, short: isRound }),

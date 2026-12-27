@@ -43,6 +43,7 @@ export function ColourField({
       <Input
         size="large"
         className="pv-colour"
+        inputClassName="pv-colour__value"
         spellCheck={false}
         value={draft ?? value}
         onValueChange={(written) =>

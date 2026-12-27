@@ -10,7 +10,7 @@
   max-width: 340px;
   transition:
     translate 420ms var(--ease-arrive),
-    opacity 240ms var(--ease);
+    opacity var(--duration-screen) var(--ease);
 }
 
 .pv-scene--toast:not([data-beat="1"]) .pv-toast-older {

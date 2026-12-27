@@ -2,7 +2,7 @@
   padding-inline-start: 6px;
 }
 
-.pv-colour .ui-field-box__control {
+.pv-colour__value {
   font-family: var(--pv-mono);
   font-size: var(--text-note);
 }

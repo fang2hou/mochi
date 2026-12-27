@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { review, standing } from "../skill/scripts/review";
+import { standing } from "../skill/scripts/review";
+import { review } from "../skill/scripts/source-rules";
 
 const rules = (name: string, source: string) =>
   review(name, source).map((finding) => finding.rule);

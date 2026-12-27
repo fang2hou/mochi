@@ -216,7 +216,10 @@ export function SupplierForm({
             <div className="pv-work__sections">
               {sections.map((section) => (
                 <Collapsible key={section.title}>
-                  <CollapsibleTrigger trailing={t.count(section.fields.length)}>
+                  <CollapsibleTrigger
+                    className="pv-work__section"
+                    trailing={t.count(section.fields.length)}
+                  >
                     {section.title}
                   </CollapsibleTrigger>
                   <CollapsiblePanel>

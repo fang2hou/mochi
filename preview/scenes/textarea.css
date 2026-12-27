@@ -13,7 +13,7 @@
 .pv-scene--textarea .ui-textarea__scroll {
   height: 59px;
   max-height: none;
-  transition: height 240ms var(--ease-arrive);
+  transition: height var(--duration-screen) var(--ease-arrive);
 }
 
 .pv-scene--textarea:not([data-beat="0"]) .ui-textarea__scroll {

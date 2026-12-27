@@ -87,7 +87,7 @@ function Written({ text }: { readonly text: string }) {
   const groups = groupsOf(text);
   if (groups.length === 1) return <TextMorph text={text} />;
   return (
-    <span className="ui-agent-field__groups">
+    <span>
       {groups.map((group, at) => (
         <TextMorph key={at} className="ui-agent-field__group" text={group} />
       ))}
@@ -103,7 +103,7 @@ interface ComparedProps {
 function Compared({ text, differences }: ComparedProps) {
   let place = -1;
   return (
-    <span className="ui-agent-field__groups">
+    <span>
       {groupsOf(text).map((group, at) => (
         <span key={at} className="ui-agent-field__group">
           {differences.size === 0
@@ -343,7 +343,7 @@ export function AgentField({
   ];
   const line = (
     <span className="ui-agent-field__text ui-ink-box">
-      <span className="ui-agent-field__pair">
+      <span>
         <span id={labelId} className="ui-agent-field__name">
           {label}
         </span>

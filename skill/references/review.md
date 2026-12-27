@@ -2,7 +2,7 @@
 
 Work through all of it in this order, on the files of the diff or of the page. Judge what is there, and do not mend it unless you are asked to.
 
-1. **Run the program** on the changed files or the folder, and take over its findings. It has few false alarms, but look at each line: a color that belongs to somebody else's logo is not a breach.
+1. **Run the programs**, `check` over the whole project ([tailwind](tailwind.md#check)) and `review.ts` on the changed files, and take over their findings. They have few false alarms, but look at each line: a color that belongs to somebody else's logo is not a breach.
 
    ```sh
    bun <this skill>/scripts/review.ts src/pages/settings.tsx src/pages/settings.css

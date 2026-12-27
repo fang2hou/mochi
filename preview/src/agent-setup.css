@@ -74,7 +74,7 @@
   grid-template-rows: subgrid;
 }
 
-.pv-way .ui-card__header {
+.pv-way__head {
   align-content: start;
   row-gap: var(--space-3);
 }

@@ -14,7 +14,7 @@
   transition:
     height 420ms var(--ease-move),
     padding 420ms var(--ease-move),
-    opacity 240ms var(--ease),
+    opacity var(--duration-screen) var(--ease),
     translate 420ms var(--ease-move);
 }
 

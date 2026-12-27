@@ -213,7 +213,7 @@
   gap: var(--space-4) var(--space-8);
 }
 
-.pv-create__tools .ui-fieldset__legend {
+.pv-create__heading {
   color: var(--color-text-2);
   font-size: var(--text-label);
   line-height: var(--leading-label);

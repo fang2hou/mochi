@@ -29,7 +29,7 @@
   border-radius: var(--corner);
   corner-shape: squircle;
   background: var(--color-accent-ink);
-  transition: inset 720ms var(--ease-move);
+  transition: inset var(--duration-lively) var(--ease-move);
 }
 
 .pv-scene--use-scale-correction[data-beat="1"] .pv-growing > i {
