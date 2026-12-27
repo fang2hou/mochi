@@ -5,6 +5,18 @@ export default {
     readings: "Choisir entre plusieurs lectures",
     readingsNote:
       "Passez readings quand l’agent hésite. Un clic retient la valeur et referme le champ.",
+    long: "Comparer un long numéro",
+    longNote:
+      "Les longs numéros sont groupés par blocs et le chiffre qui diffère est mis en évidence.",
+    tax: "N° TVA",
+    taxValue: "FR 72 509418276",
+    taxOther: "FR 72 509413276",
+    taxAsks:
+      "Aucune entreprise n’est inscrite sous ce numéro. Le pied du certificat indique un autre chiffre.",
+    found: "Inscrit au registre",
+    notFound: "Absent du registre",
+    footer: "Pied du certificat",
+    table: "Tableau du certificat",
     changed: "Valeur modifiée",
     changedNote:
       "before et source indiquent l’ancienne valeur et le document d’où vient la nouvelle.",

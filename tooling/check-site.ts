@@ -5,6 +5,7 @@ import { chromium, type Page, webkit } from "playwright-core";
 import { completeLanguages } from "../preview/src/languages";
 import { buriedTooltips } from "./buried-tooltips";
 import { serveSite } from "./built-site";
+import { crossingWords } from "./crossing-words";
 import { cutLights, holdLights } from "./cut-light";
 import { flashesOver } from "./flashes";
 import { offCentre } from "./ink-centre";
@@ -30,6 +31,7 @@ const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
 const limitMs = 240_000;
 const watchedFrames = 16;
+const narrowWidths = [390, 470, 700];
 // Where a control glows at the edge of something that clips, or right beside another one.
 const glowing = ["", "code-block", "approval", "terminal", "feedback"];
 
@@ -168,6 +170,7 @@ async function visit(language: string, tab: number) {
       for (const each of await page.evaluate(squareGrounds)) report(each);
       for (const fade of await page.evaluate(looseFades)) report(fade);
       for (const line of await page.evaluate(narrowLines)) report(line);
+      for (const words of await page.evaluate(crossingWords)) report(words);
       // Safari rounds lengths in its own way, above all under a zoom, so it is the one where a part may never settle.
       if (inSafari) {
         atRest = true;
@@ -228,6 +231,26 @@ async function measureRows(language: string, route: keyof typeof rowsOf) {
   }
   await page.close();
   standing.delete(`rows ${route} ${language}`);
+}
+
+// The longest values stand in the field of an agent, and it is narrow first.
+async function narrow(language: string) {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  standing.set(`narrow ${language}`, `narrow #/agent-field (${language})`);
+  try {
+    await page.goto(`${site.address}?lang=${language}#/agent-field`);
+    await page.waitForFunction(isThere, "agent-field", { timeout: patienceMs });
+    for (const width of narrowWidths) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(100);
+      for (const words of await page.evaluate(crossingWords))
+        problems.add(`#/agent-field (${language}, ${width} px): ${words}`);
+    }
+  } catch {
+    problems.add(`#/agent-field (${language}): The narrow page does not load`);
+  }
+  await page.close();
+  standing.delete(`narrow ${language}`);
 }
 
 async function watchSteps() {
@@ -344,6 +367,7 @@ await Promise.all([
   ...completeLanguages.flatMap((language) => [
     measureRows(language, "agent-field"),
     measureRows(language, "chat"),
+    narrow(language),
   ]),
 ]);
 await Promise.all([...glowing.map(lookAtLights), watchThreads()]);

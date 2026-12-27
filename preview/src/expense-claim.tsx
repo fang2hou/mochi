@@ -323,9 +323,11 @@ export function ExpenseClaim({
                       asks={ask?.why}
                       flag={ask?.flag}
                       readings={
-                        ask?.readings?.map(({ value, note }) => ({
-                          value: isAmount ? money.write(Number(value)) : value,
-                          note,
+                        ask?.readings?.map((reading) => ({
+                          ...reading,
+                          value: isAmount
+                            ? money.write(Number(reading.value))
+                            : reading.value,
                         })) ??
                         (each === "claim"
                           ? [{ value: t.claimed }, { value: t.leftOut }]

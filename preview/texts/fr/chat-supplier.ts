@@ -350,8 +350,15 @@ export default {
         {
           value: "FR 72 509413276",
           note: "Trouvé : Papeteries de l’Aulne SAS",
+          source: "Pied du certificat",
+          fits: true,
         },
-        { value: "FR 72 509418276", note: "Introuvable" },
+        {
+          value: "FR 72 509418276",
+          note: "Introuvable",
+          source: "Tableau du certificat",
+          fits: false,
+        },
       ],
     },
     scripts: {

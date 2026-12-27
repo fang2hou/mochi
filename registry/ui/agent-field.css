@@ -63,29 +63,33 @@
   .ui-agent-field__text {
     flex: 1;
     min-width: 0;
-  }
-
-  /* Label and value share a baseline here, for beside the badge, which is higher, they would hang from its top. */
-  .ui-agent-field__pair {
-    display: grid;
-    grid-template-columns: var(--agent-field-label) minmax(0, 1fr);
-    align-items: baseline;
-    gap: var(--space-4);
     font-size: var(--text-md);
   }
 
   .ui-agent-field__name {
+    display: inline-grid;
+    width: var(--agent-field-label);
+    margin-inline-end: var(--space-2);
     font-size: var(--text-sm);
     color: var(--color-text-3);
   }
 
-  /* A grid, so that the label stands beside the first line of a long value. */
+  /* It stands beside the label, and where label, value and state have no room in one line, below them. The grid stands
+     on its first line. */
   .ui-agent-field__value {
-    display: grid;
+    display: inline-grid;
     justify-items: start;
-    min-width: 0;
+    max-width: 100%;
     font-size: var(--text-md);
     overflow-wrap: anywhere;
+  }
+
+  .ui-agent-field__group:not(:only-child) {
+    white-space: nowrap;
+  }
+
+  .ui-agent-field__group:not(:last-child) {
+    margin-inline-end: 0.3em;
   }
 
   .ui-agent-field[data-state="open"] .ui-agent-field__value,
@@ -98,11 +102,18 @@
     color: var(--color-text-3);
   }
 
+  /* A float, so that the value has the whole width below it. As high as the line, and moved to the middle of its ink. */
   .ui-agent-field__state {
+    position: relative;
+    top: calc((var(--ink-under) - var(--ink-over)) * 0.5em);
+    float: inline-end;
     display: grid;
-    flex: none;
+    align-items: center;
     justify-items: end;
     min-width: calc(16px + var(--space-3));
+    height: 24px;
+    margin-block: -2px;
+    margin-inline-start: var(--space-4);
     color: var(--color-text-3);
   }
 
@@ -143,30 +154,83 @@
 
   .ui-agent-field__actions {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
 
+  /* All of them in one line, equally wide, or each in a line of its own: the basis is far below nothing where there is
+     room for the widest as often as there are readings, and far above the line where there is not. */
   .ui-agent-field__readings {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+    --reading-room: calc(
+      max(
+          var(--reading-value) * var(--text-md),
+          var(--reading-note) * var(--text-xs)
+        ) +
+        2 * var(--space-6) + 2px
+    );
+
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-4);
   }
 
   .ui-agent-field__reading.ui-button {
+    flex: 1 1
+      calc(
+        (
+            var(--readings) * (var(--reading-room) + var(--space-4)) -
+              var(--space-4) - 100%
+          ) *
+          999
+      );
     flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
     gap: 0;
+    min-width: 0;
+    max-width: 100%;
     height: auto;
     min-height: 36px;
-    padding-block: var(--space-3);
+    padding: 7px var(--space-6);
+    color: var(--color-text-strong);
+    font-weight: 500;
     line-height: 20px;
+    text-align: start;
     white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-agent-field__readings[data-compared] > .ui-agent-field__reading {
+    flex-basis: 100%;
+  }
+
+  /* The digit the values part at. It takes no more room than the one above it. */
+  .ui-agent-field__difference {
+    margin-inline: -1px;
+    padding-inline: 1px;
+    border-radius: var(--radius-tag);
+    corner-shape: squircle;
+    background: var(--color-hit-current);
+    color: var(--color-on-hit);
+    font-weight: 700;
   }
 
   .ui-agent-field__note {
+    display: flex;
+    gap: var(--space-2);
     color: var(--color-text-2);
     font-size: var(--text-xs);
     line-height: 18px;
     font-weight: 400;
+  }
+
+  .ui-agent-field__note > .ui-icon {
+    margin-top: 2px;
+    color: var(--color-text-3);
+  }
+
+  .ui-agent-field__note[data-fits="true"] > .ui-icon {
+    color: var(--color-success);
   }
 
   .ui-agent-field__own {
@@ -181,5 +245,11 @@
 
   .ui-agent-field__own > .ui-button:only-child {
     flex: 1;
+  }
+
+  /* Its ground stays while there is nothing to save, or it would be a word beside the field. */
+  .ui-agent-field__own > .ui-button:disabled {
+    color: var(--color-text-3);
+    opacity: 1;
   }
 }

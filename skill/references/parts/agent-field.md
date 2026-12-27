@@ -8,7 +8,7 @@ Not for: a field the user fills in alone (`input` in a `field`), or open questio
 bunx --bun shadcn@latest add fang2hou/mochi/agent-field
 ```
 
-Files: `agent-field.tsx`, `agent-field.css`. Comes with: `agent-icons`, `badge`, `button`, `collapsible`, `feedback`, `glide`, `icon`, `input`, `metadata`, `part`, `presence`, `press`, `text-morph`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `agent-field.tsx`, `agent-field.css`. Comes with: `agent-icons`, `badge`, `button`, `collapsible`, `feedback`, `glide`, `icon`, `input`, `metadata`, `number-groups`, `part`, `presence`, `press`, `text-morph`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -19,7 +19,7 @@ Files: `agent-field.tsx`, `agent-field.css`. Comes with: `agent-icons`, `badge`,
   - `flag`: The word on the badge of a field that asks, such as "Changed".
   - `source`: Where the value comes from: the document and the place in it.
   - `before`: What stood there before the agent changed it.
-  - `readings`: The likely values where the agent could not decide. One press takes one of them.
+  - `readings`: The likely values where the agent could not decide, the likeliest first. One press takes one of them.
   - `onlyReadings`: Leaves out the field to write in, where only the readings make sense.
   - `onCheck`: `correction` is missing where the value stays as the agent filled it in. Without it the field cannot be opened.
   - `onReopen`: Takes the check and the correction back.
@@ -28,7 +28,7 @@ Files: `agent-field.tsx`, `agent-field.css`. Comes with: `agent-icons`, `badge`,
 
 ## Types
 
-- `Reading`: `{ value: string; note?: string }`
+- `Reading`: `{ value: string; note?: string; source?: string; fits?: boolean }`
 
 ## Sample
 

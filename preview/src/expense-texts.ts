@@ -11,6 +11,8 @@ export interface Ask {
   readonly readings?: readonly {
     readonly value: string;
     readonly note?: string;
+    readonly source?: string;
+    readonly fits?: boolean;
   }[];
 }
 
@@ -191,7 +193,7 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             flag: "不一致",
             why: "レシートの合計欄とカード支払額が一致しません。明細の合計はカード支払額と同じ3,880円です。",
             readings: [
-              { value: "3880", note: "カード支払（明細と一致）" },
+              { value: "3880", note: "カード支払（明細と一致）", fits: true },
               { value: "3380", note: "レシートの合計欄" },
             ],
           },
@@ -441,7 +443,7 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             flag: "不一致",
             why: "小票合计行与刷卡金额不一致。明细相加为 128 元，与刷卡金额一致。",
             readings: [
-              { value: "128", note: "刷卡金额（与明细一致）" },
+              { value: "128", note: "刷卡金额（与明细一致）", fits: true },
               { value: "123", note: "小票合计行" },
             ],
           },
@@ -678,7 +680,11 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             flag: "Conflict",
             why: "The total line and the card payment on the receipt don't match. The line items add up to $42.80, matching the card payment.",
             readings: [
-              { value: "42.8", note: "Card payment (matches items)" },
+              {
+                value: "42.8",
+                note: "Card payment (matches items)",
+                fits: true,
+              },
               { value: "42.3", note: "Receipt total line" },
             ],
           },
