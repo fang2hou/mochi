@@ -18,6 +18,8 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `inline-edit`: Read-first text edited in place, such as a title or name. Not for: a form (`input` in a `field`).
 - `input`: One line of text. Not for: search (`search-field`), numbers (`number-field`), or edit-in-place titles (`inline-edit`).
 - `number-field`: A number with steps and a unit. Not for: numeric strings like ZIP codes (`input`), or approximate values (`slider`).
+- `payment-card`: Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. While the number is unknown, the marks of the networks in `accepted` stand in a row in one color; the recognized one gets its colors. Pass your own marks with `marks`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).
+- `payment-method`: One list of ways to pay whose selected row opens in place with what it needs. `kind` gives a row its name, icon, group, and place by what is common in the locale; `lastUsed` puts one first; the rest wait behind one more line, in groups when they are many. Pass the brand’s mark from `payment-marks`, `payment-marks-japan`, `payment-marks-china`, or `payment-marks-us` with `mark`; it stays in one color until hovered or selected (`markTone`). These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: plain options (`radio-group`), or processing a payment.
 - `radio-group`: One of 2 to 5 options that need a sentence each. Not for: single-word options (`segmented-control`).
 - `search-field`: Search or filter input with a clear button.
 - `segmented-control`: One of 2 to 4 visible short options, like a view, mode, or period. Not for: full content panels (`tabs`), or multi-select (`toggle-group`).
@@ -64,6 +66,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `skeleton-shape`: Height-matched loading placeholders for text blocks, lists, tables, cards, or charts inside a `SkeletonGroup` (announced once to screen readers), animated via `ContentTransition`. Not for: a single value (`skeleton`), pending button actions (`feedback`), or unshaped loading (`spinner`).
 - `spinner`: Indeterminate loading indicator matching current text color and icon sizes, for buttons, badges, fields, or empty states. Not for: known content layouts (`skeleton`), measurable progress (`progress`), or button actions (`feedback` includes one).
 - `stable-width-text`: Morphs between a known set of strings at the widest label’s width, using `text-morph` character transitions. Not for: dynamic text or numbers (`text-morph`).
+- `transit-card`: Rechargeable travel card with a balance that counts and the current trip as a line on the card; `TransitTrips` lists recent trips and `TransitTopUp` offers amounts. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: a bank card (`payment-card`), or a copy of a real transit card, whose design is protected.
 
 ## Layout
 
@@ -163,6 +166,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `address-texts`: The words the parts of `address-field` share, in every language.
 - `announcement`: Polite screen reader live-region announcement for state changes without visible text. Not for: errors (`error-banner`) or toasts (`toast`), which already announce.
 - `beside`: Finds the next item for arrow-key navigation across items that wrap over multiple rows.
+- `card-face`: The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back. Not for: a content card (`card`).
 - `chat-flow`: Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.
@@ -184,7 +188,19 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `icon-tint`: Turns the color or gradient of a maker into the numbers by which `icon` keeps it visible on any ground.
 - `is-composing`: Checks if a key press is part of IME composition before handling Enter or Escape.
 - `letter-transition`: Renders `text-morph` character transitions while keeping the full text intact in the DOM.
+- `money-format`: Formats an amount in its currency and locale, optionally signed or without cents.
+- `payment-card-fields`: Fields for card number, expiry, security code, and name (`PaymentCardFields`), or together with the card (`PaymentCardForm`). Groups digits by network; stores and sends nothing. Not for: a production checkout: card data belongs in the hosted fields of your payment provider.
+- `payment-code`: QR code for paying by phone, with the time left and a button for a new one once it has expired.
+- `payment-icons`: Icons for what has no brand: convenience store, bank transfer, cash on delivery, phone bill, gift card, member card, redeem code, wallet, contactless, and pay later. Draw them with `icon`.
+- `payment-mark`: What every brand’s mark is drawn with: its two forms, and its colors or shades of the text color. Needed only to add a brand of your own.
+- `payment-marks`: Marks of Visa, Mastercard, JCB, UnionPay, American Express, Diners Club, Discover, Apple Pay, Google Pay, PayPal, and Amazon Pay in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import the ones a shop accepts; the others cost nothing. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: decoration, or a way to pay you don’t offer.
+- `payment-marks-china`: Marks of Alipay, WeChat Pay, and e-CNY in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: decoration, or a way to pay you don’t offer.
+- `payment-marks-japan`: Marks of PayPay, Rakuten Pay, d Barai, au PAY, Merpay, FamiPay, iD, QUICPay, Rakuten Edy, nanaco, and of the carriers docomo, au, and SoftBank in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: decoration, or a way to pay you don’t offer.
+- `payment-marks-us`: Marks of Shop Pay, Venmo, Cash App Pay, Klarna, and Affirm in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: decoration, or a way to pay you don’t offer.
+- `payment-number`: Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.
+- `payment-order`: Sorts payment methods by what is common in the region of a locale, and parts them into groups.
 - `plate-motion`: Springs for a background sliding along a row that can redirect at any time.
+- `point-marks`: Marks of the Japanese point programs Ponta, d POINT, Rakuten Point, and V Point in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real point service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live. Not for: decoration, or a program you don’t take part in.
 - `postal-code`: The digits, the hyphen, and the caret of `postal-code-field` after a keystroke.
 - `postal-code-field`: Standalone postal code input with 〒, numeric keyboard, automatic hyphen, full-width digit normalization, and paste support, without looking anything up.
 - `postal-icon`: Renders the 〒 postal mark with a stroke matching the icon set, for use with `Icon`.
@@ -199,6 +215,8 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `segment-name`: The full and the short form of a name in `tabs` and `segmented-control`.
 - `segment-pointer`: Tells which item of a `tabs` or `segmented-control` row is hovered or focused.
 - `sliding-ground`: Single element that slides along a row to any width via transforms, preserves corner radius, and redirects smoothly from its current position and velocity.
+- `small-mochi`: The mochi as a small passenger, used by `transit-card` and `transit-gate`.
+- `soft-code`: Turns a QR matrix into one SVG path with rounded, merging modules.
 - `soft-ground`: Precomputes list highlight motion: the subtle active-row background, the hover background it overlaps, and the row at a given Y offset.
 - `soft-plates`: Animates list highlight surfaces in the browser along the path computed by `soft-ground`.
 - `soft-shape`: Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.
@@ -209,9 +227,11 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `time-format`: Locale-aware clock times, durations, and dates.
 - `toggle-icon`: Crossfades an outline icon to its filled state in place, for custom buttons with `aria-pressed`: `<ToggleIcon off={…} on={…} />`. Not for: a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.
 - `transcript`: Live voice transcript: finalized words at full contrast, interim or unspoken words muted.
+- `transit-gate`: The moment of touching a ticket gate: a card held to the reader, its answer, and the way opening. Your app sets `state`.
 - `use-address`: Manages address state across levels, postal lookup and place search, stale or failed requests, and mismatches between postal code and places.
 - `use-audio-level`: Reads `MediaStream` volume for `level` in `dictation`, `audio-visualizer`, and `voice-conversation`. Expects an app-provided stream; requests no mic.
 - `use-auto-height`: Sizes a text input’s height to fit its content.
+- `use-count-up`: Counts a figure to its new value without rendering per frame.
 - `use-follow-end`: Follows growing content at the end of a `scroll-area` until the user scrolls up.
 - `use-now`: Live current time for timers and counters.
 - `use-steady-text`: Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.

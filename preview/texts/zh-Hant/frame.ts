@@ -2,6 +2,9 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "payment-card": "付款卡",
+    "payment-method": "付款方式",
+    "transit-card": "交通卡",
     button: "按鈕",
     icon: "圖示",
     "ui-text": "在地化",
@@ -151,6 +154,8 @@ export default {
     required: "必填",
     alsoTakes: "亦支援以下 props：",
     code: "檢視程式碼",
+    marksNotice:
+      "本頁內容僅為展示範例，並非實際金流服務。各品牌標誌歸其權利人所有，正式上線前請換成官方標誌並遵守各品牌規範。",
     onThisPage: "本頁內容",
     wholeCode: (rows) => `顯示全部 ${rows} 行`,
     foldCode: "收合程式碼",

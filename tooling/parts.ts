@@ -870,4 +870,74 @@ const id = toast.add({
   "error-reports": {
     use: "Dispatches errors caught by `error-boundary`.",
   },
+  "payment-card": {
+    use: 'Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. While the number is unknown, the marks of the networks in `accepted` stand in a row in one color; the recognized one gets its colors. Pass your own marks with `marks`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.',
+    not: "collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).",
+  },
+  "payment-card-fields": {
+    use: "Fields for card number, expiry, security code, and name (`PaymentCardFields`), or together with the card (`PaymentCardForm`). Groups digits by network; stores and sends nothing.",
+    not: "a production checkout: card data belongs in the hosted fields of your payment provider.",
+  },
+  "payment-method": {
+    use: "One list of ways to pay whose selected row opens in place with what it needs. `kind` gives a row its name, icon, group, and place by what is common in the locale; `lastUsed` puts one first; the rest wait behind one more line, in groups when they are many. Pass the brand’s mark from `payment-marks`, `payment-marks-japan`, `payment-marks-china`, or `payment-marks-us` with `mark`; it stays in one color until hovered or selected (`markTone`). These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "plain options (`radio-group`), or processing a payment.",
+  },
+  "payment-code": {
+    use: "QR code for paying by phone, with the time left and a button for a new one once it has expired.",
+  },
+  "payment-number": {
+    use: "Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.",
+  },
+  "payment-mark": {
+    use: "What every brand’s mark is drawn with: its two forms, and its colors or shades of the text color. Needed only to add a brand of your own.",
+  },
+  "payment-marks": {
+    use: "Marks of Visa, Mastercard, JCB, UnionPay, American Express, Diners Club, Discover, Apple Pay, Google Pay, PayPal, and Amazon Pay in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import the ones a shop accepts; the others cost nothing. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a way to pay you don’t offer.",
+  },
+  "payment-marks-japan": {
+    use: "Marks of PayPay, Rakuten Pay, d Barai, au PAY, Merpay, FamiPay, iD, QUICPay, Rakuten Edy, nanaco, and of the carriers docomo, au, and SoftBank in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a way to pay you don’t offer.",
+  },
+  "payment-marks-china": {
+    use: "Marks of Alipay, WeChat Pay, and e-CNY in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a way to pay you don’t offer.",
+  },
+  "payment-marks-us": {
+    use: "Marks of Shop Pay, Venmo, Cash App Pay, Klarna, and Affirm in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a way to pay you don’t offer.",
+  },
+  "point-marks": {
+    use: "Marks of the Japanese point programs Ponta, d POINT, Rakuten Point, and V Point in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real point service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a program you don’t take part in.",
+  },
+  "payment-icons": {
+    use: "Icons for what has no brand: convenience store, bank transfer, cash on delivery, phone bill, gift card, member card, redeem code, wallet, contactless, and pay later. Draw them with `icon`.",
+  },
+  "payment-order": {
+    use: "Sorts payment methods by what is common in the region of a locale, and parts them into groups.",
+  },
+  "soft-code": {
+    use: "Turns a QR matrix into one SVG path with rounded, merging modules.",
+  },
+  "transit-card": {
+    use: "Rechargeable travel card with a balance that counts and the current trip as a line on the card; `TransitTrips` lists recent trips and `TransitTopUp` offers amounts. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "a bank card (`payment-card`), or a copy of a real transit card, whose design is protected.",
+  },
+  "transit-gate": {
+    use: "The moment of touching a ticket gate: a card held to the reader, its answer, and the way opening. Your app sets `state`.",
+  },
+  "card-face": {
+    use: "The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back.",
+    not: "a content card (`card`).",
+  },
+  "small-mochi": {
+    use: "The mochi as a small passenger, used by `transit-card` and `transit-gate`.",
+  },
+  "money-format": {
+    use: "Formats an amount in its currency and locale, optionally signed or without cents.",
+  },
+  "use-count-up": {
+    use: "Counts a figure to its new value without rendering per frame.",
+  },
 };

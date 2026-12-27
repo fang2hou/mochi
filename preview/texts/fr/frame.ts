@@ -2,6 +2,9 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "payment-card": "Carte de paiement",
+    "payment-method": "Moyen de paiement",
+    "transit-card": "Carte de transport",
     button: "Bouton",
     icon: "Icône",
     "ui-text": "Localisation",
@@ -151,6 +154,8 @@ export default {
     required: "Requis",
     alsoTakes: "Accepte aussi les props de",
     code: "Voir le code",
+    marksNotice:
+      "Ces pages montrent des exemples et non un vrai service de paiement. Les logos appartiennent à leurs propriétaires, remplacez-les en production par les visuels officiels selon les règles de chaque marque.",
     onThisPage: "Sur cette page",
     wholeCode: (rows) => `Afficher les ${rows} lignes`,
     foldCode: "Réduire le code",
