@@ -28,7 +28,7 @@
     --line-color: var(--attachment-line);
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     transition:
       background-color var(--fade-out),
       var(--attachment-leave);
@@ -152,10 +152,10 @@
     align-items: center;
     gap: var(--space-4);
     min-width: 0;
-    height: 18px;
+    height: var(--leading-label);
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     white-space: nowrap;
   }
 

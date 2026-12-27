@@ -10,7 +10,7 @@
     container: ui-trip-timeline / inline-size;
     min-width: 0;
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-trip-timeline__days {
@@ -53,7 +53,7 @@
     margin-bottom: var(--space-4);
     color: var(--color-text-strong);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-weight: 700;
   }
 
@@ -245,14 +245,14 @@
   .ui-trip-timeline__title {
     color: var(--color-text-strong);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-weight: 700;
   }
 
   .ui-trip-timeline__price {
     flex: none;
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   /* Under each other, also where only some of the stops open. */

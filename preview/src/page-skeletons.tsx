@@ -11,14 +11,16 @@ export function SamplesSkeleton() {
       {[132, 176, 112].map((width, section) => (
         <div key={width} className="pv-section">
           <div className="pv-section__head">
-            <Skeleton width={width} height={14} line={28} />
-            {section === 0 && <Skeleton width="min(100%, 380px)" line={20} />}
+            <Skeleton width={width} height={14} line="var(--leading-title)" />
+            {section === 0 && (
+              <Skeleton width="min(100%, 380px)" line="var(--leading-note)" />
+            )}
           </div>
           <div className="pv-section__body">
             {[0, 1].map((row) => (
               <div key={row} className="pv-row">
                 <div className="pv-row__label">
-                  <Skeleton width={64} line={20} />
+                  <Skeleton width={64} line="var(--leading-note)" />
                 </div>
                 <div className="pv-row__items">
                   {[104, 128, 88].map((button) => (
@@ -45,29 +47,33 @@ export function ExamplesSkeleton() {
       <div className="pv-examples">
         <div className="pv-places">
           <div className="pv-places__label">
-            <Skeleton width={72} line={20} />
+            <Skeleton width={72} line="var(--leading-note)" />
           </div>
           <div className="pv-examples-skeleton__places">
             {[56, 72, 48, 80, 64].map((width) => (
-              <Skeleton key={width} width={width} line={20} />
+              <Skeleton key={width} width={width} line="var(--leading-note)" />
             ))}
           </div>
         </div>
         <div className="pv-examples__list">
           {[132, 176, 112].map((width) => (
             <div key={width} className="pv-example">
-              <Skeleton width={width} height={14} line={28} />
+              <Skeleton width={width} height={14} line="var(--leading-title)" />
               <div className="pv-example__frame ui-lined">
                 <div className="pv-example__stage">
                   <Skeleton width={128} height={36} radius="button" />
                 </div>
                 <div className="pv-example__code">
                   <div className="pv-example__bar">
-                    <Skeleton width={96} line={20} />
+                    <Skeleton width={96} line="var(--leading-note)" />
                   </div>
                   <div className="pv-examples-skeleton__lines">
                     {["48%", "36%", "56%", "64%", "40%", "28%"].map((line) => (
-                      <Skeleton key={line} width={line} line={20} />
+                      <Skeleton
+                        key={line}
+                        width={line}
+                        line="var(--leading-note)"
+                      />
                     ))}
                   </div>
                 </div>
@@ -88,7 +94,7 @@ export function PropsSkeleton() {
       {[7, 4].map((rows) => (
         <div key={rows} className="pv-part">
           <div className="pv-part__head">
-            <Skeleton width={148} height={14} line={28} />
+            <Skeleton width={148} height={14} line="var(--leading-title)" />
           </div>
           <Wide>
             <SkeletonShape shape="table" count={rows} columns={propsColumns} />
@@ -125,14 +131,19 @@ export function ChatSkeleton() {
         <div className="pv-chat-skeleton__list">
           <Skeleton height={36} radius="button" />
           {[72, 58, 80, 64, 76, 54, 68].map((width) => (
-            <Skeleton key={width} width={`${width}%`} height={12} line={32} />
+            <Skeleton
+              key={width}
+              width={`${width}%`}
+              height={12}
+              line="var(--leading-page)"
+            />
           ))}
         </div>
       </Sidebar>
       <div className="pv-sheet">
         <div className="pv-talk">
           <div className="pv-talk__head">
-            <Skeleton width={180} height={14} line={24} />
+            <Skeleton width={180} height={14} line="var(--leading-heading)" />
           </div>
           <div className="pv-chat-skeleton__thread">
             {[4, 3].map((lines) => (

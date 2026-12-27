@@ -33,13 +33,15 @@ export default function ErrorBoundaryScene() {
             action={
               <Button
                 tone="ghost"
-                size="small"
+                size="compact"
                 data-held={beat === 1 ? "" : undefined}
               >
                 {t.retry}
               </Button>
             }
-          />
+          >
+            {""}
+          </ErrorBanner>
         </Card>
       </div>
     </Scene>

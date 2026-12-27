@@ -15,7 +15,7 @@
     background: var(--surface-color);
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-plan__head {

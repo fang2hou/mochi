@@ -4,8 +4,6 @@ export default {
   texts: {
     basic: "Exemple de base",
     titled: "Avec titre",
-    ownIcon: "Icône personnalisée",
-    noIcon: "Sans icône",
     narrow: "Conteneur étroit",
     again: "Réafficher",
     tones: "Teintes",
@@ -32,5 +30,13 @@ export default {
     elsewhere: "Modifié dans un autre onglet",
     agreed:
       "Nous avons convenu d’un lancement le 10 mars et de deux présentations clients en février.",
+    strengths: "Intensités",
+    strengthsNote:
+      "Utilisez quiet par défaut, et réservez strong au seul encart incontournable de la page, comme une erreur qui bloque le travail.",
+    strongTones: "Teintes en mode strong",
+    closable: "Avec bouton de fermeture",
+    flush: "Bord à bord",
+    flushNote:
+      "S’utilise pour un encart qui concerne toute la page ; il s’étend d’un bord à l’autre.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/notice")>;

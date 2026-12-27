@@ -21,7 +21,7 @@
     min-width: 0;
     color: var(--color-text);
     font-size: var(--page-text);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-variant-numeric: tabular-nums;
   }
 
@@ -29,7 +29,7 @@
     --page-text: var(--text-label);
     --page-step: 32px;
 
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   .ui-pagination__body {

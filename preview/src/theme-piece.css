@@ -5,7 +5,7 @@
   padding: var(--space-8);
   color: var(--color-text);
   font-size: var(--text-note);
-  line-height: 20px;
+  line-height: var(--leading-note);
   box-shadow: var(--shadow-raised);
 }
 
@@ -24,13 +24,13 @@
 .pv-sample__head strong {
   color: var(--color-text-strong);
   font-size: var(--text-heading);
-  line-height: 22px;
+  line-height: var(--leading-body);
 }
 
 .pv-sample__head > div > span {
   color: var(--color-text-3);
   font-size: var(--text-label);
-  line-height: 18px;
+  line-height: var(--leading-label);
 }
 
 .pv-sample__files {

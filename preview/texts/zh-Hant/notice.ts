@@ -4,8 +4,6 @@ export default {
   texts: {
     basic: "基本用法",
     titled: "加上標題",
-    ownIcon: "自訂圖示",
-    noIcon: "不顯示圖示",
     narrow: "窄容器",
     again: "再次顯示",
     tones: "色調",
@@ -28,5 +26,12 @@ export default {
     keep: "保留目前版本",
     elsewhere: "已在其他分頁中編輯",
     agreed: "本次決議於 3月10日正式上線，並於 2月下旬舉辦兩場客戶說明會。",
+    strengths: "強調程度",
+    strengthsNote:
+      "一般情況請用 quiet，strong 僅用於阻斷作業等頁面上絕不能錯過的一則頁內提示。",
+    strongTones: "strong 的色調",
+    closable: "搭配關閉按鈕",
+    flush: "貼齊邊緣",
+    flushNote: "用於攸關整個頁面的頁內提示，會從左到右貼齊兩側邊緣。",
   },
 } satisfies FurtherTexts<typeof import("../../demos/notice")>;

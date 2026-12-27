@@ -119,8 +119,8 @@ The parts are in \`${folder}\`, plain CSS on Base UI, connected with Tailwind by
 
 - Tokens only: \`bg-surface\`, \`text-text-2\`, \`border-border-strong\`, \`shadow-floating\`, \`duration-press\`. No hex, no \`gray-500\`; the tokens turn dark by themselves, so \`dark:\` is rarely needed.
 - Text beside mochi parts takes a size by its role, which grows under a finger: \`text-page\`, \`text-title\`, \`text-heading\`, \`text-body\`, \`text-note\`, \`text-label\`. \`text-sm\` and the like are Tailwind's own and do not. Never a size in px.
-- One \`primary\` button in a view; the others are quieter.
-- An icon, avatar, badge or button beside text stands in the middle of all its lines: \`items-center\`, with the lines in one element of the class \`ui-ink-box\`. Only a tick or bullet stays on the first line.
+- One \`primary\` button in a view; the others are quieter. The same with \`emphasis="strong"\` of a \`Notice\`: only for the one message that must not be missed.
+- An icon, avatar, badge or button beside text stands in the middle of all its lines: \`items-center\`, with the lines in one element of the class \`ui-ink-box\`. Only a tick, a bullet or the sign of a \`Notice\` stays on the first line.
 - A text alone in a box or button is in its true middle.
 - Corners one inside the other are parallel: the outer radius is the inner one plus the distance. Use \`rounded-card\`, \`rounded-control\`, \`rounded-button\`; never \`rounded-full\` on a button.
 ${hasPage ? "- The page itself does not scroll; what scrolls is a `ScrollArea`.\n" : ""}- Look at every change in a narrow window (390 px) and a wide one, light and dark, with a long text.

@@ -201,7 +201,7 @@ function SeveralLines() {
         width: 460,
         margin: 0,
         color: "var(--color-text-2)",
-        lineHeight: "24px",
+        lineHeight: "var(--leading-heading)",
       }}
     >
       <ShimmerText>{t.paragraph}</ShimmerText>
@@ -216,7 +216,7 @@ function Large() {
       style={{
         fontSize: "var(--text-page)",
         fontWeight: 700,
-        lineHeight: "32px",
+        lineHeight: "var(--leading-page)",
       }}
     >
       <ShimmerText>{t.heading}</ShimmerText>

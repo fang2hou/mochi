@@ -20,7 +20,7 @@
     background: var(--color-control);
     color: var(--color-text);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;

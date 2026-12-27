@@ -101,7 +101,6 @@ export const sizedByThePage = [
   "dictation",
   "drawer",
   "drawer__viewport",
-  "error-banner",
   "member-link",
   "menu",
   "menu__positioner",

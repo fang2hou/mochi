@@ -240,7 +240,13 @@ function Scrolling() {
   return (
     <Surface tone="sunken" radius="card" style={{ width: 360 }}>
       <ScrollArea style={{ height: 120 }}>
-        <p style={{ margin: 0, padding: "var(--space-8)", lineHeight: "24px" }}>
+        <p
+          style={{
+            margin: 0,
+            padding: "var(--space-8)",
+            lineHeight: "var(--leading-heading)",
+          }}
+        >
           {t.body}
         </p>
       </ScrollArea>
@@ -265,12 +271,12 @@ function Invitation() {
             margin: 0,
             color: "var(--color-text-strong)",
             fontSize: "var(--text-lead)",
-            lineHeight: "24px",
+            lineHeight: "var(--leading-heading)",
           }}
         >
           {t.party}
         </h4>
-        <Badge tone="accent">{t.joined}</Badge>
+        <Badge tone="info">{t.joined}</Badge>
       </div>
       <AvatarGroup>
         <Avatar name={t.people[0]} size="small" />

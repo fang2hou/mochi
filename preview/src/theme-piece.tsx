@@ -77,7 +77,7 @@ export function ThemeStates() {
         </Button>
       </div>
       <div className="pv-states__row">
-        <Badge tone="accent">{t.isNew}</Badge>
+        <Badge tone="info">{t.isNew}</Badge>
         <Badge tone="danger">{t.failed}</Badge>
         <Badge tone="warning">{t.waiting}</Badge>
         <Badge tone="success">{t.done}</Badge>
@@ -87,7 +87,7 @@ export function ThemeStates() {
         <Badge>{t.settled}</Badge>
       </div>
       <div className="pv-states__notices">
-        <Notice tone="accent">{t.infoNote}</Notice>
+        <Notice tone="info">{t.infoNote}</Notice>
         <Notice tone="danger">{t.removeNote}</Notice>
         <Notice tone="warning">{t.waitNote}</Notice>
         <Notice tone="success">{t.doneNote}</Notice>

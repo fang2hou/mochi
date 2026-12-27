@@ -78,7 +78,7 @@
     corner-shape: squircle;
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     text-decoration: none;
   }
 

@@ -11,7 +11,7 @@
     background: var(--surface-color);
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-file-changes__head {
@@ -131,7 +131,7 @@
     flex: none;
     gap: var(--space-4);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
   }
 

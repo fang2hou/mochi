@@ -249,7 +249,7 @@ export function SupplierForm({
         ) : (
           <>
             {isRejected && checks["tax"] === undefined && (
-              <Notice tone="danger" title={t.rejected}>
+              <Notice tone="danger" emphasis="strong" title={t.rejected}>
                 {t.rejectedNote}
               </Notice>
             )}

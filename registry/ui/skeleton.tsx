@@ -19,7 +19,7 @@ export interface SkeletonProps extends Omit<
   readonly width?: number | string;
   readonly height?: number;
   // The line box the bar stands in for, so a skeleton line is exactly as tall as the text it replaces.
-  readonly line?: number;
+  readonly line?: number | string;
   readonly radius?: "text" | "tag" | "button" | "full";
 }
 
@@ -58,7 +58,7 @@ export function Skeleton({
   // The bar is drawn inside the line: margins around it would collapse between two lines and pull them together.
   const size = {
     width: typeof width === "number" ? `${width}px` : width,
-    height: `${line ?? height}px`,
+    height: typeof line === "string" ? line : `${line ?? height}px`,
     "--skeleton-bar": `${height}px`,
   } as CSSProperties;
   return (

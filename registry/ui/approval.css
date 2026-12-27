@@ -17,7 +17,7 @@
     --line-fade: var(--duration-screen) var(--ease);
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-approval[data-decision] {
@@ -29,7 +29,7 @@
     padding-inline: var(--space-2);
     color: var(--color-text-strong);
     font-size: var(--text-heading);
-    line-height: 24px;
+    line-height: var(--leading-heading);
     font-weight: 700;
     text-wrap-style: var(--title-wrap);
   }
@@ -74,7 +74,7 @@
     background: var(--color-fill-quiet);
     color: var(--color-text);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     overflow-wrap: anywhere;
     white-space: pre-line;
   }

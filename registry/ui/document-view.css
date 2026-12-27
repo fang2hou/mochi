@@ -113,7 +113,7 @@
     box-shadow: var(--shadow-raised);
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   /* A strip of paper from a till, torn off at the end. */

@@ -67,7 +67,11 @@ const slowEditor = () =>
 
 function LazyEditor({ code }: { readonly code: LazyModule<typeof Editor> }) {
   const Loaded = useLazyModule(code);
-  return Loaded === undefined ? <Skeleton width={180} line={22} /> : <Loaded />;
+  return Loaded === undefined ? (
+    <Skeleton width={180} line="var(--leading-body)" />
+  ) : (
+    <Loaded />
+  );
 }
 
 function WhenNeeded() {

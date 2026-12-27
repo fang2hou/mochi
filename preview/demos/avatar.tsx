@@ -154,7 +154,7 @@ function MeetingGuests() {
           style={{
             color: "var(--color-text-3)",
             fontSize: "var(--text-label)",
-            lineHeight: "18px",
+            lineHeight: "var(--leading-label)",
           }}
         >
           {t.six}

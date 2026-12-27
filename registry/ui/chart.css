@@ -7,7 +7,7 @@
     margin: 0;
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-variant-numeric: tabular-nums;
   }
 
@@ -89,7 +89,7 @@
     place-items: center;
     color: var(--color-text-2);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     text-align: center;
   }
 
@@ -110,7 +110,7 @@
   .ui-chart__names {
     position: relative;
     grid-column: 2;
-    height: 18px;
+    height: var(--leading-label);
     margin-block-start: var(--space-4);
     color: var(--color-text-3);
     white-space: nowrap;
@@ -460,7 +460,7 @@
   .ui-pie__middle > strong {
     color: var(--color-text-strong);
     font-size: var(--text-title);
-    line-height: 28px;
+    line-height: var(--leading-title);
   }
 
   .ui-pie__parts {
@@ -472,7 +472,7 @@
     padding: 0;
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     list-style: none;
   }
 

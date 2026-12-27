@@ -122,7 +122,7 @@ function WithComposer() {
           margin: "var(--space-6) 0 0",
           color: "var(--color-text-2)",
           fontSize: "var(--text-note)",
-          lineHeight: "20px",
+          lineHeight: "var(--leading-note)",
         }}
       >
         {sent !== undefined && t.sent + sent}

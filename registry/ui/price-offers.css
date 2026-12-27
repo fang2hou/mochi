@@ -6,7 +6,7 @@
     gap: var(--space-4);
     min-width: 0;
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-price-offers__item {
@@ -68,7 +68,7 @@
     align-items: baseline;
     gap: var(--space-1) var(--space-4);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   .ui-price-offers__name > .ui-badge {
@@ -86,7 +86,7 @@
   .ui-price-offers__end {
     color: var(--color-text-strong);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-weight: 700;
   }
 

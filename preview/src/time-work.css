@@ -13,7 +13,7 @@
   max-width: 100%;
   min-height: 28px;
   padding-block: 4px;
-  line-height: 20px;
+  line-height: var(--leading-note);
   text-align: start;
   white-space: normal;
 }
@@ -24,7 +24,7 @@
   gap: var(--space-6);
   color: var(--color-text-strong);
   font-size: var(--text-title);
-  line-height: 28px;
+  line-height: var(--leading-title);
   font-weight: 700;
 }
 
@@ -95,7 +95,7 @@
 .pv-meeting__subject {
   color: var(--color-text-strong);
   font-size: var(--text-body);
-  line-height: 22px;
+  line-height: var(--leading-body);
   font-weight: 700;
 }
 
@@ -113,5 +113,5 @@
 .pv-meeting__when {
   color: var(--color-text-strong);
   font-size: var(--text-body);
-  line-height: 22px;
+  line-height: var(--leading-body);
 }

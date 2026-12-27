@@ -153,7 +153,7 @@ function Answer() {
         display: "grid",
         gap: "var(--space-8)",
         width: 640,
-        lineHeight: "24px",
+        lineHeight: "var(--leading-heading)",
       }}
     >
       <p style={{ margin: 0 }}>

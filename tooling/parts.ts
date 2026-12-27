@@ -258,7 +258,7 @@ const id = toast.add({
     not: "an ordinary page; nothing is needed there.",
   },
   badge: {
-    use: "Single-word filled status indicator.",
+    use: "Status in a word or two, with a point in the color of its tone; `leading={null}` leaves it out for a number.",
     not: "attributes, tags, or people (`chip`), or actions (`button`).",
   },
   chip: {
@@ -356,7 +356,7 @@ const id = toast.add({
     not: "static callouts (`badge`, `notice`), or long-form body text.",
   },
   "error-banner": {
-    use: "Section-level error message and next step.",
+    use: "Section-level error message and next step: a strong `Notice` in the danger tone.",
     not: "informational callouts (`notice`), or field errors (`field`).",
   },
   surface: {
@@ -593,7 +593,7 @@ const id = toast.add({
     use: "Top bar of a screen: current location, title, and actions.",
   },
   notice: {
-    use: "Persistent inline callout for a page or section.",
+    use: "Persistent inline callout for a page or section. `emphasis` is `quiet` as a rule and `strong` for the one message that must not be missed.",
     not: "alerts (`toast`), or recoverable errors (`error-banner`).",
   },
   "stat-tile": {

@@ -10,7 +10,7 @@
     padding: 0;
     list-style: none;
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     container: ui-parcel-track / inline-size;
   }
 

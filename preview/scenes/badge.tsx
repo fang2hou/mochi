@@ -12,7 +12,7 @@ export default function BadgeScene() {
           <rect width="148" height="100" rx="14" />
           <path d="M6 10 64 56q10 8 20 0L142 10" />
         </svg>
-        <Badge tone="danger-strong">
+        <Badge tone="danger">
           <TextMorph text={beat === 1 ? "4" : "3"} />
         </Badge>
       </div>

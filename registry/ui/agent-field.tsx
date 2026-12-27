@@ -349,7 +349,7 @@ export function AgentField({
         </span>
         <span className="ui-agent-field__state">
           {asksNow ? (
-            <Badge tone={isOpen ? "accent" : "neutral"} size="row">
+            <Badge tone={isOpen ? "info" : "neutral"} size="row">
               {text.flag}
             </Badge>
           ) : checked ? (
@@ -406,7 +406,9 @@ export function AgentField({
               {asksNow && (
                 <p className="ui-agent-field__asks">
                   <Icon icon={AgentIcon} size={14} />
-                  <span>{asks}</span>
+                  <span className="ui-ink-box">
+                    <span>{asks}</span>
+                  </span>
                 </p>
               )}
               {facts.length > 0 && <DescriptionList items={facts} />}

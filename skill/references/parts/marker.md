@@ -8,15 +8,21 @@ Not for: agent steps (`agent-steps`), an actionable error (`error-banner`), or a
 bunx --bun shadcn@latest add fang2hou/mochi/marker
 ```
 
-Files: `marker.tsx`, `marker.css`. Comes with: `icon`, `part`, `shimmer-text`. npm: `lucide-react@^1.91.0`.
+Files: `marker.tsx`, `marker.css`. Comes with: `icon`, `part`, `shimmer-text`, `state-sign`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `Marker`: `line?: boolean`, `icon?: LucideIcon`, `leading?: ReactNode`, `working?: boolean`, `action?: ReactNode`; plus the props of `<div>` and `render`
+- `Marker`: `line?: boolean`, `tone?: StateTone`, `icon?: LucideIcon`, `leading?: ReactNode`, `working?: boolean`, `action?: ReactNode`; plus the props of `<div>` and `render`
   - `line`: Between two lines, for a date or where something new begins.
-  - `leading`: Instead of the icon, such as a `Spinner`.
+  - `tone`: The filled sign of a state, such as `success` for what is done.
+  - `icon`: For what is no state, such as a file.
+  - `leading`: Instead of a sign or an icon, such as a `Spinner`.
   - `working`: Something goes on: light passes over the words, and a screen reader says them.
   - `action`: One small button, such as try again.
+
+## Types
+
+- `StateTone`: `"neutral" | "info" | "success" | "warning" | "danger" | "ai"`
 
 ## Sample
 

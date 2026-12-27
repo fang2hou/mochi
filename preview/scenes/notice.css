@@ -1,77 +1,58 @@
 .pv-power.ui-notice {
-  padding: 22px 28px 22px 20px;
-  border-radius: calc(20px * var(--squircle-extent));
-  font-size: 15px;
-  line-height: 24px;
+  container-type: normal;
+  min-width: 0;
   white-space: nowrap;
 }
 
-.pv-power .ui-notice__message {
-  flex: none;
-  gap: 14px;
-}
-
 .pv-power .ui-notice__title {
-  color: var(--color-text-strong);
   font-size: 18px;
   line-height: 28px;
 }
 
-.pv-power .ui-notice__icon {
-  height: 28px;
+.pv-power .ui-notice__title > .ui-notice__sign {
+  width: 24px;
 }
 
-.pv-power .ui-notice__icon svg {
-  width: 26px;
-  height: 26px;
+.pv-power .ui-notice__sheet {
+  font-size: 15px;
+  line-height: 24px;
 }
 
 @keyframes pv-warns {
   20% {
-    rotate: -12deg;
+    transform: rotate(-12deg);
   }
 
   45% {
-    rotate: 10deg;
+    transform: rotate(10deg);
   }
 
   70% {
-    rotate: -5deg;
+    transform: rotate(-5deg);
   }
 }
 
-.pv-scene--notice[data-beat="1"] .ui-notice__icon {
+.pv-scene--notice[data-beat="1"] .ui-notice__sign {
   animation: pv-warns 640ms var(--ease-move);
 }
 
 @container pv-scene (width < 220px) {
   .pv-power.ui-notice {
     width: calc(100% - 28px);
-    padding: 16px 12px;
-  }
-
-  .pv-power .ui-notice__message {
-    flex: 0 1 auto;
-    gap: 8px;
+    white-space: normal;
   }
 
   .pv-power .ui-notice__title {
     font-size: 14px;
     line-height: 20px;
-    white-space: normal;
   }
 
-  .pv-power .ui-notice__icon {
-    height: 20px;
-  }
-
-  .pv-power .ui-notice__icon svg {
+  .pv-power .ui-notice__title > .ui-notice__sign {
     width: 18px;
-    height: 18px;
   }
 
-  .pv-power .ui-notice__text {
-    font-size: 0;
-    line-height: 0;
+  .pv-power .ui-notice__sheet {
+    font-size: 13px;
+    line-height: 20px;
   }
 }

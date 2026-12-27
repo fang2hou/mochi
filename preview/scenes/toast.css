@@ -23,14 +23,13 @@
   translate: 0 40px;
 }
 
-.pv-toast .lucide-circle-check > path {
-  stroke-dasharray: 14;
-  transition: stroke-dashoffset 280ms var(--ease-arrive) 320ms;
+.pv-toast .ui-state-sign {
+  transition: scale 420ms var(--spring-lively) 240ms;
 }
 
-.pv-scene--toast[data-beat="1"] .lucide-circle-check > path {
-  stroke-dashoffset: 14;
-  transition: stroke-dashoffset 0s var(--duration-screen);
+.pv-scene--toast[data-beat="1"] .pv-toast .ui-state-sign {
+  scale: 0;
+  transition: scale 0s var(--duration-screen);
 }
 
 @container pv-scene (width < 220px) {

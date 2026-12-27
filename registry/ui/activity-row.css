@@ -10,7 +10,7 @@
     min-width: 0;
     color: var(--color-text-2);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-activity-row[data-strong] {
@@ -86,7 +86,7 @@
 
   .ui-activity-row__icon {
     width: 16px;
-    height: 20px;
+    height: var(--leading-note);
   }
 
   /* The sign that goes keeps its colour while the next one comes. */

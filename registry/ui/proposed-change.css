@@ -33,7 +33,7 @@
     gap: var(--space-3);
     min-width: 0;
     font-size: var(--text-body);
-    line-height: 24px;
+    line-height: var(--leading-heading);
     animation: ui-change-comes var(--duration-screen) var(--ease);
   }
 
@@ -48,13 +48,13 @@
     justify-content: space-between;
     gap: var(--space-2) var(--space-6);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-proposed-change__reason {
     display: flex;
     flex: 1 1 200px;
-    align-items: baseline;
+    align-items: center;
     gap: var(--space-3);
     min-width: 0;
     color: var(--color-text-2);
@@ -62,8 +62,6 @@
 
   .ui-proposed-change__reason > .ui-icon {
     flex: none;
-    align-self: start;
-    margin-top: 3px;
     color: var(--color-ai);
   }
 
@@ -81,7 +79,7 @@
     justify-content: space-between;
     gap: var(--space-5) var(--space-8);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-change-summary__text {
@@ -93,7 +91,7 @@
     display: block;
     color: var(--color-text-strong);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   .ui-change-summary__places {

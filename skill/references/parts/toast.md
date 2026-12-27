@@ -8,7 +8,7 @@ Not for: inline button confirmation (`feedback`), form validation errors (`field
 bunx --bun shadcn@latest add fang2hou/mochi/toast
 ```
 
-Files: `toast.tsx`, `toast.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `success-glow`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `toast.tsx`, `toast.css`. Comes with: `button`, `icon`, `notice`, `part`, `portal-host`, `state-sign`, `success-glow`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -79,8 +79,8 @@ export const texts = defineTexts({
 function Basic() {
   return (
     <div style={{ width: 240 }}>
-      <Skeleton width={180} height={12} line={22} />
-      <Skeleton width={96} height={10} line={18} />
+      <Skeleton width={180} height={12} line="var(--leading-body)" />
+      <Skeleton width={96} height={10} line="var(--leading-label)" />
     </div>
   );
 }
@@ -117,10 +117,14 @@ function Waiting() {
   return (
     <li style={columns}>
       <span>
-        <Skeleton width="min(180px, 100%)" height={12} line={22} />
-        <Skeleton width={56} height={10} line={18} />
+        <Skeleton
+          width="min(180px, 100%)"
+          height={12}
+          line="var(--leading-body)"
+        />
+        <Skeleton width={56} height={10} line="var(--leading-label)" />
       </span>
-      <Skeleton width={84} height={12} line={22} />
+      <Skeleton width={84} height={12} line="var(--leading-body)" />
       <Skeleton width={56} height={20} radius="tag" />
     </li>
   );
@@ -147,7 +151,7 @@ function Meeting({
           style={{
             color: "var(--color-text-3)",
             fontSize: "var(--text-label)",
-            lineHeight: "18px",
+            lineHeight: "var(--leading-label)",
           }}
         >
           {owner}

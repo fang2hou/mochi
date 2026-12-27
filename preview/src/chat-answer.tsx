@@ -1,4 +1,4 @@
-import { CircleStop, RotateCw } from "lucide-react";
+import { RotateCw } from "lucide-react";
 import { type ReactNode, memo, useState } from "react";
 import { Approval } from "../../registry/ui/approval";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
@@ -276,7 +276,7 @@ export const ChatAnswer = memo(function ChatAnswer({
       )}
       {phase === "stopped" ? (
         <Marker
-          icon={CircleStop}
+          tone="neutral"
           action={
             isLast && (
               <Button

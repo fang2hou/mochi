@@ -218,13 +218,13 @@ export const letters: readonly Pair[] = [
   ...across(["text"], ["tag-hover", "control-hover", "control"], grounds),
   ...across(["text", "text-2"], ["choice-hover", "choice-pressed"], grounds),
   ...across(["text", "text-2"], ["accent-tint", "sunken"]),
+  ["text-strong", "sunken"],
   ...across(["on-solid"], ["accent-ink", "accent-pressed", ...roles]),
   ["on-danger-solid", "danger-solid"],
   ["on-thumb", "thumb"],
   ["on-accent-tint", "accent-tint"],
   ["on-accent-fill", "accent-fill"],
   ["on-accent-fill", "accent-chip"],
-  ["on-info-fill", "info-fill"],
   ["on-hit", "hit"],
   ["on-hit", "hit-current"],
   ["on-ink", "ink"],
@@ -238,7 +238,6 @@ export const letters: readonly Pair[] = [
   ]),
   ["danger", "danger-wash"],
   ...across(["day-off"], ["surface", "popover"]),
-  ...across(["info", "text", "text-2"], ["info-tint"]),
   ...across(
     [
       "code-comment",
@@ -250,6 +249,16 @@ export const letters: readonly Pair[] = [
     ["surface", "subtle"],
   ),
 ];
+
+// The filled signs of the tones, and on the plates of a strong notice.
+export const signs = [
+  "text-muted",
+  "text-strong",
+  "success-sign",
+  "warning-sign",
+  "danger-sign",
+  "ai-strong",
+] as const;
 
 const seriesGrounds = ["surface", "subtle", "popover"] as const;
 
@@ -265,6 +274,7 @@ export const edges: readonly Pair[] = [
   ),
   ["knob", "switch"],
   ["accent-ink", "accent-tint"],
+  ...across(signs, [...grounds, "sunken", "fill-quiet"]),
   ...across(
     ["series-1", "series-2", "series-3", "series-4", "series-5"],
     seriesGrounds,
@@ -315,12 +325,13 @@ const highlightAtNight =
   /^(?:switch(?:-hover)?|selection|thumb|knob|on-(?:thumb|accent-tint|accent-fill|hit|selection))$/;
 
 function familyOf(name: string, side: Side): Family {
+  if (side === "light" && name === "warning-deep") return "paper";
   const role = roles.find(
     (each) => name === each || name.startsWith(`${each}-`),
   );
   if (role !== undefined) return role;
   if (/^accent-(?:ink|pressed)$/.test(name)) return "main";
-  if (/^(?:accent-|hit|info)/.test(name)) return "highlight";
+  if (/^(?:accent-|hit)/.test(name)) return "highlight";
   if (name.startsWith("code-") && name !== "code-comment") return "code";
   if (side === "dark" && name === "ink") return "main";
   if (side === "dark" && highlightAtNight.test(name)) return "highlight";
@@ -340,9 +351,17 @@ const goldOfToday = oklchOf(rgbaOf(inkAndGold.highlight));
 // Yellow turns to amber as it gets darker; other hues stay as they are.
 const bendWithin = 40;
 
+// Danger is red, warning orange and yellow, success green, and AI stands among the blues, where nothing warns.
+const homeOf = (hex: string) => oklchOf(rgbaOf(hex)).hue;
+const homes: Readonly<Record<Role, number>> = {
+  danger: homeOf("#9e1618"),
+  warning: homeOf("#985000"),
+  success: homeOf("#34653c"),
+  ai: homeOf("#28567e"),
+};
+
 interface Seat {
-  // Where it stands as long as nothing is in its way, and how far it may go to either side.
-  readonly home: number;
+  // How far a role may go to either side of its home when something is in its way.
   readonly back: number;
   readonly ahead: number;
   // How far it keeps from its neighbours and from the main colour, in degrees.
@@ -350,41 +369,17 @@ interface Seat {
   readonly fromMain: number;
 }
 
-// Danger keeps to red, warning to orange and yellow, success to green, and AI to the blues, where nothing warns.
-const homeOf = (hex: string) => oklchOf(rgbaOf(hex)).hue;
-const seats: Readonly<Record<Role, Seat>> = {
-  danger: {
-    home: homeOf("#9d1137"),
-    back: 6,
-    ahead: 12,
-    room: 30,
-    fromMain: 30,
-  },
-  warning: {
-    home: homeOf("#9c4d00"),
-    back: 12,
-    ahead: 38,
-    room: 32,
-    fromMain: 50,
-  },
-  success: {
-    home: homeOf("#006758"),
-    back: 36,
-    ahead: 22,
-    room: 50,
-    fromMain: 44,
-  },
-  ai: {
-    home: homeOf("#28567e"),
-    back: 48,
-    ahead: 42,
-    room: 46,
-    fromMain: 46,
-  },
+const seats: Readonly<Record<Exclude<Role, "danger">, Seat>> = {
+  warning: { back: 12, ahead: 38, room: 30, fromMain: 50 },
+  success: { back: 36, ahead: 22, room: 50, fromMain: 44 },
+  ai: { back: 48, ahead: 42, room: 46, fromMain: 46 },
 };
 
+// Beside a main colour of its own kind danger turns from red to wine, away from orange, where warning is.
+const towardsWine = -13;
+
 // AI has the fewest places to go, so success, which has room among the greens, comes after it.
-const inTurn = ["danger", "warning", "ai", "success"] as const;
+const inTurn = ["warning", "ai", "success"] as const;
 
 interface Neighbour {
   readonly isMain?: boolean;
@@ -393,7 +388,8 @@ interface Neighbour {
 }
 
 function seatOf(
-  { home, back, ahead, room, fromMain }: Seat,
+  home: number,
+  { back, ahead, room, fromMain }: Seat,
   neighbours: readonly Neighbour[],
 ): number {
   let best = { hue: home, cost: Number.POSITIVE_INFINITY };
@@ -433,15 +429,15 @@ function planOf({ main: mainHex, highlight, warmth }: Decisions): Plan {
     { hue: wished.hue, weight: hueSeen(wished.chroma) * 0.4 },
   ];
   const hues = {} as Record<Role, { hue: number; deeper: number }>;
-  for (const role of inTurn) {
-    const hue = seatOf(seats[role], near);
-    hues[role] = {
-      hue: round(hue),
-      // Hue alone is not enough beside a main colour of its own kind: it goes deeper too.
-      deeper: seen * clamp(1 - apart(seats[role].home, main.hue) / 40, 0, 1),
-    };
+  // Hue alone is not enough beside a main colour of the same kind: the role goes deeper too.
+  const deeperOf = (role: Role) =>
+    seen * clamp(1 - apart(homes[role], main.hue) / 40, 0, 1);
+  const seat = (role: Role, hue: number) => {
+    hues[role] = { hue: round(hue), deeper: deeperOf(role) };
     near.push({ hue, weight: 1 });
-  }
+  };
+  seat("danger", homes.danger + towardsWine * deeperOf("danger"));
+  for (const role of inTurn) seat(role, seatOf(homes[role], seats[role], near));
   const side = warmth < 0 ? coolHue : paperHue;
   return {
     main,
@@ -534,7 +530,7 @@ function dyed(
       return {
         lightness: was.lightness + depth,
         chroma: was.chroma * (1 - 0.25 * deeper),
-        hue: hue + turn(seats[family].home, was.hue),
+        hue: hue + turn(homes[family], was.hue),
       };
     }
   }
@@ -640,34 +636,20 @@ function keepDangerApart(
   readable(page, "on-danger-solid", side, [[letters, leastForLetters]]);
 }
 
-// A red main colour, or a red highlight, takes the look of danger away from it. So information, which is blush in such a
-// theme, goes back to the paper, and the days off, which are red everywhere else, are told by a quieter ink.
+// A red main colour takes the look of danger away from it, so the days off, which are red everywhere else, are told by a
+// quieter ink.
 function quietBesideRed(
   page: Map<string, Readonly<Record<Side, string>>>,
   plan: Plan,
   hand: Hand,
 ): void {
-  const isRed = ({ hue, chroma }: Oklch, least: number) =>
-    chroma > least && apart(hue, seats.danger.home) < 26;
-  const set = (name: string, light: string, dark: string) =>
-    page.set(name, { light, dark, ...hand.page?.[name] });
-  if (isRed(plan.main, 0.09))
-    set("day-off", "var(--color-text-3)", "var(--color-text-3)");
-  if (!isRed(plan.main, 0.09) && !isRed(plan.highlight, 0.04)) return;
-  const hue = plan.paper.hue;
-  set(
-    "info-tint",
-    hexOfOklch({ lightness: 0.952, chroma: 0.008, hue }),
-    hexOfOklch({ lightness: 0.285, chroma: 0.01, hue }),
-  );
-  set(
-    "info-fill",
-    hexOfOklch({ lightness: 0.93, chroma: 0.012, hue }),
-    "var(--color-accent-chip)",
-  );
-  set("on-info-fill", "var(--color-accent-ink)", "var(--color-on-accent-fill)");
-  set("info", "var(--color-text-2)", "var(--color-text-2)");
-  set("info-line", "var(--color-border-strong)", "var(--color-border-strong)");
+  const { hue, chroma } = plan.main;
+  if (chroma <= 0.09 || apart(hue, homes.danger) >= 26) return;
+  page.set("day-off", {
+    light: "var(--color-text-3)",
+    dark: "var(--color-text-3)",
+    ...hand.page?.["day-off"],
+  });
 }
 
 const seriesCount = 5;
@@ -708,7 +690,7 @@ function seriesOf(
           rgba,
           hue,
           clear: depth / seriesDepths[side].length,
-          alarm: clamp(1 - apart(hue, seats.danger.home) / 34, 0, 1),
+          alarm: clamp(1 - apart(hue, homes.danger) / 34, 0, 1),
         };
       }),
     )
@@ -862,13 +844,15 @@ const inOrder = [
   "switch",
   ...roles,
   "day-off",
-  "info",
   "on-solid",
   "on-danger-solid",
   "on-thumb",
   "on-accent-tint",
   "on-accent-fill",
-  "on-info-fill",
+  "success-sign",
+  "warning-sign",
+  "danger-sign",
+  "ai-strong",
   "on-hit",
   "on-ink",
   "on-tooltip",

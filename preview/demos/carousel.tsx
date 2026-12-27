@@ -261,7 +261,7 @@ function OneAtATime() {
                 minHeight: 56,
                 margin: "0 0 20px",
                 fontSize: "var(--text-subtitle)",
-                lineHeight: "28px",
+                lineHeight: "var(--leading-title)",
               }}
             >
               {t.quotes[0]}
@@ -285,7 +285,7 @@ function OneAtATime() {
                 minHeight: 56,
                 margin: "0 0 20px",
                 fontSize: "var(--text-subtitle)",
-                lineHeight: "28px",
+                lineHeight: "var(--leading-title)",
               }}
             >
               {t.quotes[1]}
@@ -309,7 +309,7 @@ function OneAtATime() {
                 minHeight: 56,
                 margin: "0 0 20px",
                 fontSize: "var(--text-subtitle)",
-                lineHeight: "28px",
+                lineHeight: "var(--leading-title)",
               }}
             >
               {t.quotes[2]}

@@ -22,7 +22,7 @@
     color: var(--color-text-2);
     font: inherit;
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     font-weight: 700;
     cursor: pointer;
   }
@@ -59,13 +59,13 @@
   }
 
   .ui-model-picker__text {
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-model-picker__note {
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 400;
   }
 }

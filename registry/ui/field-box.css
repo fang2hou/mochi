@@ -21,7 +21,7 @@
     --line-color: var(--field-line);
     color: var(--color-text-3);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     cursor: text;
     transition:
       background-color var(--fade-out),
@@ -39,7 +39,7 @@
     --holder-inset: var(--control-inset);
     padding: 0 var(--space-5);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-field-box--compact {
@@ -48,7 +48,15 @@
     --holder-inset: var(--control-inset);
     padding: 0 var(--space-4);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
+  }
+
+  /* What is typed has 16 px under a finger at every size of field, so what is chosen in one beside it has too. */
+  @media (pointer: coarse) {
+    .ui-field-box:is(.ui-field-box--small, .ui-field-box--compact) {
+      font-size: var(--text-body);
+      line-height: var(--leading-body);
+    }
   }
 
   @media (hover: hover) {

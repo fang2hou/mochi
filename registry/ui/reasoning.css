@@ -16,7 +16,7 @@
 
   .ui-reasoning__text {
     max-width: 640px;
-    line-height: 22px;
+    line-height: var(--leading-body);
     white-space: pre-wrap;
   }
 }

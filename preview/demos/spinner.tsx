@@ -171,7 +171,7 @@ function InBadge() {
       <Badge tone="neutral" leading={<Spinner size={12} />}>
         {t.syncing}
       </Badge>
-      <Badge tone="accent" leading={<Spinner size={12} />}>
+      <Badge tone="info" leading={<Spinner size={12} />}>
         {t.syncing}
       </Badge>
       <Badge tone="warning" leading={<Spinner size={12} />}>

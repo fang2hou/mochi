@@ -240,7 +240,13 @@ function Linked({ to, mark, title, detail, text, facts }: LinkedProps) {
 function InAText() {
   const t = useTexts(texts);
   return (
-    <p style={{ maxWidth: 560, margin: 0, lineHeight: "26px" }}>
+    <p
+      style={{
+        maxWidth: 560,
+        margin: 0,
+        lineHeight: "var(--leading-subtitle)",
+      }}
+    >
       {t.p1}
       <Linked
         to={t.personLink}

@@ -55,7 +55,7 @@
     background: var(--color-control);
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-message-queue__icon {

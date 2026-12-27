@@ -28,7 +28,7 @@
     align-items: baseline;
     justify-content: space-between;
     column-gap: var(--space-2);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   .ui-stat-tile__label > span {
@@ -50,8 +50,8 @@
     align-items: baseline;
     align-items: last baseline;
     column-gap: var(--space-2);
-    min-height: 36px;
-    line-height: 36px;
+    min-height: var(--leading-figure);
+    line-height: var(--leading-figure);
     margin: 0;
     font-variant-numeric: tabular-nums;
   }
@@ -61,7 +61,7 @@
     content: "\200b";
     width: 0;
     margin-inline-end: calc(var(--space-2) * -1);
-    font-size: 28px;
+    font-size: var(--text-figure);
   }
 
   /* The foot of these characters lies a little below the baseline that figures stand on. */
@@ -86,7 +86,7 @@
 
   .ui-stat-tile[data-wrap] .ui-stat-tile__value {
     font-size: var(--text-body);
-    line-height: 16px;
+    line-height: var(--leading-tiny);
     white-space: normal;
   }
 
@@ -96,7 +96,7 @@
   }
 
   .ui-stat-tile[data-primary]:not([data-wrap]) .ui-stat-tile__value {
-    font-size: 28px;
+    font-size: var(--text-figure);
   }
 
   .ui-stat-tile__figure > .ui-skeleton {

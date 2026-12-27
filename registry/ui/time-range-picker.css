@@ -51,7 +51,7 @@
     padding: 0 var(--space-5);
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
   }
 
@@ -119,7 +119,7 @@
     unicode-bidi: plaintext;
     color: var(--color-text-3);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 400;
   }
 

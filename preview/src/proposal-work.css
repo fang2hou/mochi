@@ -26,13 +26,12 @@
 .pv-proposal__aside {
   color: var(--color-text-3);
   font-size: var(--text-label);
-  line-height: 18px;
+  line-height: var(--leading-label);
 }
 
 /* What has a frame has the edge of the card, and its content one inset. */
 .pv-proposal .ui-notice {
   margin: 0;
-  padding-inline: var(--space-6);
 }
 
 .pv-proposal__head {
@@ -55,7 +54,7 @@
   overflow-wrap: anywhere;
   color: var(--color-text-strong);
   font-size: var(--text-title);
-  line-height: 28px;
+  line-height: var(--leading-title);
 }
 
 .pv-proposal__head p {
@@ -84,7 +83,7 @@
   margin: 0;
   color: var(--color-text-strong);
   font-size: var(--text-heading);
-  line-height: 24px;
+  line-height: var(--leading-heading);
 }
 
 /* The passages come as they are written. */
@@ -181,7 +180,7 @@
   white-space: nowrap;
   color: var(--color-text-strong);
   font-size: var(--text-title);
-  line-height: 28px;
+  line-height: var(--leading-title);
   font-weight: 700;
 }
 
@@ -221,7 +220,7 @@
   gap: var(--space-6);
   min-height: 36px;
   font-size: var(--text-body);
-  line-height: 22px;
+  line-height: var(--leading-body);
 }
 
 .pv-proposal__settled {

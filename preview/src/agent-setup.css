@@ -12,14 +12,14 @@
 .pv-agents__lead h2 {
   color: var(--color-text-strong);
   font-size: var(--text-title);
-  line-height: 28px;
+  line-height: var(--leading-title);
 }
 
 .pv-agents__lead p {
   max-width: 640px;
   color: var(--color-text);
   font-size: var(--text-note);
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 .pv-agents__actions {
@@ -41,7 +41,7 @@
 .pv-agents__choice h3 {
   color: var(--color-text-strong);
   font-size: var(--text-heading);
-  line-height: 24px;
+  line-height: var(--leading-heading);
 }
 
 .pv-agents__controls {
@@ -57,7 +57,7 @@
 .pv-way__step p {
   color: var(--color-text-2);
   font-size: var(--text-note);
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 /* The two parts are equal: what stands side by side starts on one line. */
@@ -89,7 +89,7 @@
 .pv-way__step h4 {
   color: var(--color-text-2);
   font-size: var(--text-label);
-  line-height: 18px;
+  line-height: var(--leading-label);
 }
 
 .pv-way__step p {
@@ -116,7 +116,7 @@
   margin: 0;
   color: var(--color-text);
   font-size: var(--text-note);
-  line-height: 20px;
+  line-height: var(--leading-note);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -128,7 +128,7 @@
   corner-shape: squircle;
   background: var(--color-subtle);
   font-size: var(--text-label);
-  line-height: 20px;
+  line-height: var(--leading-note);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -157,7 +157,7 @@
   height: auto;
   min-height: 36px;
   padding-block: var(--space-3);
-  line-height: 22px;
+  line-height: var(--leading-body);
   white-space: normal;
 }
 

@@ -23,6 +23,7 @@ function Broken({
   return (
     <Notice
       tone="danger"
+      emphasis="strong"
       title={t.broken(`preview/demos/${name}.tsx`)}
       data-broken=""
     >

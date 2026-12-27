@@ -498,8 +498,10 @@ export function ProposalPaper({
                 data-writing=""
                 aria-hidden
               >
-                <Skeleton width="92%" line={24} />
-                {!isBegun && <Skeleton width="64%" line={24} />}
+                <Skeleton width="92%" line="var(--leading-heading)" />
+                {!isBegun && (
+                  <Skeleton width="64%" line="var(--leading-heading)" />
+                )}
               </div>
             )}
           </section>

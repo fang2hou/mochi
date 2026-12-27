@@ -1,11 +1,4 @@
-import {
-  Bookmark,
-  Check,
-  CircleStop,
-  FileText,
-  RotateCw,
-  UserRound,
-} from "lucide-react";
+import { Bookmark, FileText, RotateCw, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { DateLabel } from "../../registry/ui/date-label";
@@ -23,6 +16,7 @@ import {
   defineTexts,
   type DemoMeta,
   useTexts,
+  Variants,
 } from "../src/demo";
 
 export const meta: DemoMeta = {
@@ -55,6 +49,11 @@ export const texts = defineTexts({
     checked: "会議室の空きを確認しました",
     answer:
       "大会議室は埋まっていますが、2階の会議室なら14時から16時まで空いています。",
+    tones: "トーン",
+    moved: "会議が木曜日に変更されました",
+    limit: "本日の回答は残り3回です",
+    lost: "カレンダーとの接続が切れました",
+    summed: "これまでの会話を要約しました",
   },
   zh: {
     basic: "基本用法",
@@ -77,6 +76,11 @@ export const texts = defineTexts({
     checking: "正在查看会议室的空闲时间",
     checked: "已查看会议室的空闲时间",
     answer: "大会议室已经有人订了，二楼会议室下午两点到四点空着。",
+    tones: "色调",
+    moved: "会议已改到周四",
+    limit: "今天还剩 3 次回复",
+    lost: "日历连接已断开",
+    summed: "已总结以上对话",
   },
   en: {
     basic: "Basic",
@@ -102,6 +106,11 @@ export const texts = defineTexts({
     checked: "Checked conference rooms",
     answer:
       "The large room is booked, but the second-floor room is open from 2:00 to 4:00 PM.",
+    tones: "Tones",
+    moved: "Meeting moved to Thursday",
+    limit: "3 replies left today",
+    lost: "Calendar connection lost",
+    summed: "Summarized conversation so far",
   },
 });
 
@@ -122,6 +131,20 @@ function WithIcon() {
   );
 }
 
+function Tones() {
+  const t = useTexts(texts);
+  return (
+    <Variants by="tone" wide>
+      <Marker tone="neutral">{t.stopped}</Marker>
+      <Marker tone="info">{t.moved}</Marker>
+      <Marker tone="success">{t.checked}</Marker>
+      <Marker tone="warning">{t.limit}</Marker>
+      <Marker tone="danger">{t.lost}</Marker>
+      <Marker tone="ai">{t.summed}</Marker>
+    </Variants>
+  );
+}
+
 function Working() {
   const t = useTexts(texts);
   return <Marker working>{t.working}</Marker>;
@@ -131,7 +154,7 @@ function WithAction() {
   const t = useTexts(texts);
   return (
     <Marker
-      icon={CircleStop}
+      tone="neutral"
       action={
         <Button
           tone="quiet"
@@ -180,7 +203,7 @@ function InAConversation() {
       </Message>
       <Marker
         working={checking}
-        icon={checking ? undefined : Check}
+        tone={checking ? undefined : "success"}
         action={
           checking ? undefined : (
             <Button
@@ -214,6 +237,7 @@ export default function MarkerDemo() {
     <Examples>
       <Example title={t.basic} note={t.notesNote} of={Basic} />
       <Example title={t.notes} of={WithIcon} />
+      <Example title={t.tones} of={Tones} />
       <Example title={t.busy} note={t.busyNote} of={Working} />
       <Example title={t.action} of={WithAction} />
       <Example title={t.lines} of={Lines} />

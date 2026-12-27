@@ -39,6 +39,7 @@ function Unloaded() {
   return stays ? (
     <Notice
       tone="danger"
+      emphasis="strong"
       title={t.unloaded}
       className="pv-unloaded"
       data-broken=""

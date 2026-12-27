@@ -150,7 +150,7 @@
     padding: var(--space-3) var(--space-5) var(--space-1);
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
   }
 

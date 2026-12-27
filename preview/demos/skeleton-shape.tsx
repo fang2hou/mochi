@@ -153,7 +153,7 @@ const paragraph = {
   margin: 0,
   color: "var(--color-text)",
   fontSize: "var(--text-body)",
-  lineHeight: "22px",
+  lineHeight: "var(--leading-body)",
 } as const;
 
 function Basic() {
@@ -307,7 +307,7 @@ function Chart() {
           padding: 0,
           color: "var(--color-text-2)",
           fontSize: "var(--text-label)",
-          lineHeight: "18px",
+          lineHeight: "var(--leading-label)",
           textAlign: "center",
           listStyle: "none",
         }}

@@ -16,7 +16,7 @@
     padding: 0;
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
   }
 
@@ -36,7 +36,7 @@
 
   .ui-field__message {
     display: grid;
-    min-height: 18px;
+    min-height: var(--leading-label);
   }
 
   .ui-field__message > * {
@@ -48,7 +48,7 @@
   .ui-field__error {
     margin: 0;
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     /* One sentence goes up while the other comes from below, so there is always one to read. */
     --passes: 0.35em;
     transition:
@@ -62,10 +62,21 @@
 
   .ui-field__error {
     color: var(--color-danger);
-    font-weight: 700;
+  }
+
+  /* The first letter of the message, as in a notice. */
+  .ui-field__sign {
+    display: inline;
+    color: var(--color-danger-sign);
+    width: 14px;
+    height: 1lh;
+    margin-inline-end: var(--space-3);
+    vertical-align: top;
   }
 
   .ui-field__error > ul {
+    display: inline-block;
+    max-width: calc(100% - 14px - var(--space-3));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -116,7 +127,7 @@
   .ui-fieldset__legend {
     color: var(--color-text);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 }
 

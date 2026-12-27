@@ -57,7 +57,7 @@
     background: var(--color-popover);
     box-shadow: var(--shadow-popover);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     white-space: nowrap;
   }
 

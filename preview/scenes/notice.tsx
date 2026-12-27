@@ -14,7 +14,12 @@ export default function NoticeScene() {
   const beat = useBeats(700);
   return (
     <Scene name="notice" beat={beat}>
-      <Notice tone="warning" title={t.title} className="pv-power">
+      <Notice
+        tone="warning"
+        emphasis="strong"
+        title={t.title}
+        className="pv-power"
+      >
         {t.text}
       </Notice>
     </Scene>

@@ -12,7 +12,7 @@
     --line-color: var(--color-border-strong);
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   /* The room around it lets the rings of the focus show. */
@@ -51,7 +51,7 @@
     margin: 0;
     color: var(--color-text-strong);
     font-size: var(--text-heading);
-    line-height: 24px;
+    line-height: var(--leading-heading);
     font-weight: 700;
     text-wrap-style: var(--title-wrap);
     outline: none;
@@ -150,7 +150,7 @@
   .ui-questionnaire__asked {
     color: var(--color-text-3);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   .ui-questionnaire__given {

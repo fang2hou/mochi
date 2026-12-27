@@ -49,7 +49,7 @@
     margin-inline-end: -6px;
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   .ui-message-versions__count {

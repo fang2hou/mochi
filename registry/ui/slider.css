@@ -24,7 +24,7 @@
   .ui-slider__label {
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
   }
 
@@ -32,7 +32,7 @@
     margin-inline-start: auto;
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     font-weight: 700;
   }
 

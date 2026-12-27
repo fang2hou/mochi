@@ -19,6 +19,7 @@ import {
 } from "./menu";
 import { PostalCodeField } from "./postal-code-field";
 import { useUiLocale } from "./ui-text";
+import { DangerSign } from "./state-sign";
 import type { AddressNote } from "./use-address";
 import "./address-postal-code.css";
 
@@ -36,7 +37,12 @@ interface LineProps {
 
 const Line = ({ children, action, tone }: LineProps) => (
   <span className="ui-address-note" data-tone={tone}>
-    <span>{children}</span>
+    <span>
+      {tone !== undefined && (
+        <Icon icon={DangerSign} size={14} className="ui-field__sign" />
+      )}
+      {children}
+    </span>
     {action}
   </span>
 );

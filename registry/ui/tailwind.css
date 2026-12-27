@@ -51,7 +51,7 @@
 
   .ui-label {
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
     color: var(--color-text-3);
     white-space: nowrap;
@@ -472,7 +472,6 @@
       .ui-dictation,
       .ui-drawer,
       .ui-drawer__viewport,
-      .ui-error-banner,
       .ui-member-link,
       .ui-menu,
       .ui-menu__positioner,
@@ -633,13 +632,18 @@
   --color-danger-line: var(--color-danger-line);
   --color-danger-fill: var(--color-danger-fill);
   --color-danger-wash: var(--color-danger-wash);
+  --color-danger-sign: var(--color-danger-sign);
+  --color-danger-deep: var(--color-danger-deep);
   --color-warning: var(--color-warning);
   --color-warning-tint: var(--color-warning-tint);
   --color-warning-fill: var(--color-warning-fill);
   --color-warning-line: var(--color-warning-line);
+  --color-warning-sign: var(--color-warning-sign);
+  --color-warning-deep: var(--color-warning-deep);
   --color-success: var(--color-success);
   --color-success-tint: var(--color-success-tint);
   --color-success-fill: var(--color-success-fill);
+  --color-success-sign: var(--color-success-sign);
   --color-ai: var(--color-ai);
   --color-ai-tint: var(--color-ai-tint);
   --color-ai-line: var(--color-ai-line);
@@ -686,16 +690,11 @@
   --color-danger-solid: var(--color-danger-solid);
   --color-on-danger-solid: var(--color-on-danger-solid);
   --color-day-off: var(--color-day-off);
-  --color-info: var(--color-info);
-  --color-info-tint: var(--color-info-tint);
-  --color-info-line: var(--color-info-line);
   --color-fill-quiet: var(--color-fill-quiet);
   --color-on-accent-tint: var(--color-on-accent-tint);
   --color-accent-chip: var(--color-accent-chip);
   --color-on-accent-fill: var(--color-on-accent-fill);
   --color-on-hit: var(--color-on-hit);
-  --color-info-fill: var(--color-info-fill);
-  --color-on-info-fill: var(--color-on-info-fill);
   --color-ink: var(--color-ink);
   --color-on-ink: var(--color-on-ink);
   --color-tooltip: var(--color-tooltip);
@@ -713,6 +712,15 @@
   --font-body-zh: var(--font-body-zh);
   --font-body-zh-hant: var(--font-body-zh-hant);
   --font-body-ko: var(--font-body-ko);
+  --leading-tiny: var(--leading-tiny);
+  --leading-label: var(--leading-label);
+  --leading-note: var(--leading-note);
+  --leading-body: var(--leading-body);
+  --leading-heading: var(--leading-heading);
+  --leading-subtitle: var(--leading-subtitle);
+  --leading-title: var(--leading-title);
+  --leading-page: var(--leading-page);
+  --leading-figure: var(--leading-figure);
   --ease-arrive: var(--ease-arrive);
   --ease-leave: var(--ease-leave);
   --ease-move: var(--ease-move);
@@ -780,6 +788,8 @@
   --text-title--line-height: var(--leading-title, 28px);
   --text-page: var(--text-page);
   --text-page--line-height: var(--leading-page, 32px);
+  --text-figure: var(--text-figure);
+  --text-figure--line-height: var(--leading-figure, 36px);
 }
 
 /* The radii are drawn for a squircle. */

@@ -100,7 +100,7 @@ function Lines({ count }: { readonly count: number }) {
     <Skeleton
       key={line}
       height={12}
-      line={22}
+      line="var(--leading-body)"
       width={
         count > 1 && line === count - 1 ? "62%" : `${share(line, 90, 100)}%`
       }
@@ -119,12 +119,15 @@ function Rows({ count }: { readonly count: number }) {
               title={
                 <Skeleton
                   height={12}
-                  line={22}
+                  line="var(--leading-body)"
                   width={`${share(row, 32, 56)}%`}
                 />
               }
               description={
-                <Skeleton line={18} width={`${share(row + 1, 18, 34)}%`} />
+                <Skeleton
+                  line="var(--leading-label)"
+                  width={`${share(row + 1, 18, 34)}%`}
+                />
               }
             />
           </ListRow>
@@ -187,7 +190,7 @@ function Bars({ count }: { readonly count: number }) {
           } as CSSProperties
         }
       />
-      <Skeleton width="60%" line={18} />
+      <Skeleton width="60%" line="var(--leading-label)" />
     </span>
   ));
 }
@@ -211,7 +214,7 @@ export function SkeletonShape({
     card: () => (
       <Card render={<div />} outlined>
         <CardHeader render={<div />}>
-          <Skeleton width="44%" height={16} line={28} />
+          <Skeleton width="44%" height={16} line="var(--leading-title)" />
         </CardHeader>
         <div>
           <Lines count={count} />

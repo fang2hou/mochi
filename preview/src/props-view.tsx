@@ -72,7 +72,7 @@ function Part({ part }: { readonly part: PartEntry }) {
                   </TableCell>
                   <TableCell>
                     {prop.required ? (
-                      <Badge tone="accent">{t.required}</Badge>
+                      <Badge tone="info">{t.required}</Badge>
                     ) : prop.fallback === undefined ? null : (
                       <Code>{prop.fallback.replace(/^"(.*)"$/, "$1")}</Code>
                     )}

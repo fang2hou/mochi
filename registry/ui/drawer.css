@@ -276,7 +276,7 @@
     grid-column: 1;
     margin: 0;
     font-size: var(--text-title);
-    line-height: 28px;
+    line-height: var(--leading-title);
     font-weight: 700;
   }
 
@@ -285,7 +285,7 @@
     margin: 0;
     color: var(--color-text-2);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   .ui-drawer .ui-drawer__close {

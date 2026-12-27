@@ -25,5 +25,10 @@ export default {
     checked: "회의실 일정 확인 완료",
     answer:
       "대회의실은 예약되어 있지만 2층 회의실은 오후 2시부터 4시까지 비어 있어요.",
+    tones: "톤 종류",
+    moved: "회의가 목요일로 변경됨",
+    limit: "오늘 남은 답변 3회",
+    lost: "캘린더 연결이 끊김",
+    summed: "지금까지의 대화를 요약함",
   },
 } satisfies FurtherTexts<typeof import("../../demos/marker")>;

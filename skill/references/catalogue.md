@@ -53,10 +53,10 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Display
 
 - `avatar`: A person’s photo, short name, or initials; group with `AvatarGroup`.
-- `badge`: Single-word filled status indicator. Not for: attributes, tags, or people (`chip`), or actions (`button`).
+- `badge`: Status in a word or two, with a point in the color of its tone; `leading={null}` leaves it out for a number. Not for: attributes, tags, or people (`chip`), or actions (`button`).
 - `chart`: Bars, lines, areas, a share of a whole (`PieChart`), and a small `Sparkline` for a tile or a table row. `config` names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; `loading` and `empty` keep the height. Not for: one figure (`stat-tile`), one share of a limit (`meter`, `circular-progress`), or exact comparison of many values (`table`). For more than five series, group the smallest.
 - `chip`: An attribute, topic, or tag alongside others. Not for: status (`badge`) or filter buttons (`toggle`).
-- `error-banner`: Section-level error message and next step. Not for: informational callouts (`notice`), or field errors (`field`).
+- `error-banner`: Section-level error message and next step: a strong `Notice` in the danger tone. Not for: informational callouts (`notice`), or field errors (`field`).
 - `feedback`: Async action button showing an inline spinner, animated checkmark, and single border pulse (`FeedbackButton`, `useFeedback`). Not for: background page loading (`skeleton`, `progress`).
 - `gift-card`: Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `amount-choice` the sums. Not for: a promo code (`redeem-code`).
 - `kbd`: Displays a key or shortcut inline or at row end.
@@ -87,7 +87,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `error-boundary`: Isolates a UI section so runtime errors leave the rest of the page working.
 - `list`: Interactive rows that open an item, with status and actions. Not for: metrics to compare (`table`).
 - `navigation-menu`: The head of a website: links and names that open panels of links. All panels are one surface that glides to its next place and size. Where the names do not fit, the same items fold into a `drawer` by themselves. `columns` on the content, `icon` and `description` on a link, `active` for the current page; pass a router link through `render`. Not for: the navigation of an app (`sidebar`), commands (`menu`, `menubar`), or sibling views (`tabs`).
-- `notice`: Persistent inline callout for a page or section. Not for: alerts (`toast`), or recoverable errors (`error-banner`).
+- `notice`: Persistent inline callout for a page or section. `emphasis` is `quiet` as a rule and `strong` for the one message that must not be missed. Not for: alerts (`toast`), or recoverable errors (`error-banner`).
 - `page`: Full-viewport multi-column screen layout; use `CenteredPage` for a single centered card.
 - `page-header`: Top bar of a screen: current location, title, and actions.
 - `pagination`: Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (`3 / 20`) where the numbers do not fit. `link` renders pages as anchors. Not for: a few views (`tabs`), or a table that brings its own (`data-table`).

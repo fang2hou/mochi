@@ -1,0 +1,32 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-state-sign {
+    color: var(--state-color);
+  }
+
+  /* An element with the class of a tone, and what is in it, has its colour as `--state-color`. */
+  .ui-state--neutral {
+    --state-color: var(--color-text-muted);
+  }
+
+  .ui-state--info {
+    --state-color: var(--color-text-strong);
+  }
+
+  .ui-state--success {
+    --state-color: var(--color-success-sign);
+  }
+
+  .ui-state--warning {
+    --state-color: var(--color-warning-sign);
+  }
+
+  .ui-state--danger {
+    --state-color: var(--color-danger-sign);
+  }
+
+  .ui-state--ai {
+    --state-color: var(--color-ai-strong);
+  }
+}

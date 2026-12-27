@@ -22,8 +22,8 @@
 .pv-paper__heading {
   margin-block: 20px 12px !important;
   color: var(--color-text-strong);
-  font-size: 20px;
-  line-height: 28px;
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
   font-weight: 700;
 }
 
@@ -34,7 +34,7 @@
 .pv-paper[data-shape="slip"] .pv-paper__heading {
   margin-block: 10px !important;
   font-size: var(--text-body);
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 .pv-paper__rows {
@@ -77,8 +77,8 @@
 
 .pv-paper__rows > [data-total] {
   color: var(--color-text-strong);
-  font-size: 17px;
-  line-height: 24px;
+  font-size: calc(var(--text-body) * 17 / 14);
+  line-height: var(--leading-heading);
   font-weight: 700;
 }
 
@@ -99,7 +99,7 @@
   padding-top: 14px;
   color: var(--color-text-3);
   font-size: var(--text-label);
-  line-height: 18px;
+  line-height: var(--leading-label);
 }
 
 .pv-paper__again {

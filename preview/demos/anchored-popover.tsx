@@ -332,7 +332,11 @@ function AtText() {
         ref={text}
         onPointerUp={place}
         onKeyUp={(event) => event.key.startsWith("Arrow") && place()}
-        style={{ maxWidth: 560, margin: 0, lineHeight: "26px" }}
+        style={{
+          maxWidth: 560,
+          margin: 0,
+          lineHeight: "var(--leading-subtitle)",
+        }}
       >
         {t.passage}
       </p>

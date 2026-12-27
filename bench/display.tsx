@@ -162,7 +162,7 @@ export const display = {
     act: "none",
   },
   marker: {
-    mochi: ({ turn }) => <Marker icon={FileText}>Read {turn}</Marker>,
+    mochi: ({ turn }) => <Marker tone="success">Read {turn}</Marker>,
     bare: ({ turn }) => (
       <div>
         <FileText />

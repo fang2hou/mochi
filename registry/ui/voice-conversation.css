@@ -37,7 +37,7 @@
     flex: none;
     width: 100%;
     max-width: 480px;
-    height: calc(4 * 28px);
+    height: calc(4 * var(--leading-title));
     margin-block-start: clamp(28px, 9cqh, 64px);
     padding-inline: 24px;
   }
@@ -48,7 +48,7 @@
     margin: 0 auto;
     color: var(--color-text-strong);
     font-size: var(--text-subtitle);
-    line-height: 28px;
+    line-height: var(--leading-title);
     text-align: center;
     text-wrap-style: var(--title-wrap);
   }

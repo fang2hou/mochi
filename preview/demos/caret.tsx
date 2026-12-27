@@ -78,7 +78,7 @@ function Basic() {
           color: "inherit",
           caretColor: "transparent",
           font: "inherit",
-          lineHeight: "24px",
+          lineHeight: "var(--leading-heading)",
           outline: "none",
           resize: "none",
         }}

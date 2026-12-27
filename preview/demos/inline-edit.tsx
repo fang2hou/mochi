@@ -93,7 +93,7 @@ function Title() {
         display: "flex",
         width: 420,
         fontSize: "var(--text-subtitle)",
-        lineHeight: "28px",
+        lineHeight: "var(--leading-title)",
         fontWeight: 700,
       }}
     >
@@ -128,7 +128,13 @@ function Wrapping() {
   const [text, setText] = useState(t.question);
   const [editing, setEditing] = useState(false);
   return (
-    <div style={{ display: "flex", width: 420, lineHeight: "24px" }}>
+    <div
+      style={{
+        display: "flex",
+        width: 420,
+        lineHeight: "var(--leading-heading)",
+      }}
+    >
       {editing ? (
         <InlineEdit
           label={t.point}
@@ -156,7 +162,13 @@ function Wrapping() {
 function Empty() {
   const t = useTexts(texts);
   return (
-    <div style={{ display: "flex", width: 420, lineHeight: "24px" }}>
+    <div
+      style={{
+        display: "flex",
+        width: 420,
+        lineHeight: "var(--leading-heading)",
+      }}
+    >
       <InlineEdit
         label={t.name}
         initial=""
@@ -171,7 +183,13 @@ function Empty() {
 function Selection() {
   const t = useTexts(texts);
   return (
-    <div style={{ display: "flex", width: 420, lineHeight: "24px" }}>
+    <div
+      style={{
+        display: "flex",
+        width: 420,
+        lineHeight: "var(--leading-heading)",
+      }}
+    >
       <InlineEdit
         label={t.agenda}
         initial={t.plans}

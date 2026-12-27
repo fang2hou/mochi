@@ -134,10 +134,11 @@
 
   .ui-dialog__icon {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     display: grid;
     place-items: center;
-    height: 28px;
+    align-self: center;
+    height: var(--leading-title);
     margin-inline-end: var(--space-5);
     color: var(--color-accent-ink);
   }
@@ -162,17 +163,17 @@
     margin: 0;
     color: var(--color-text);
     font-size: var(--text-title);
-    line-height: 28px;
+    line-height: var(--leading-title);
     font-weight: 700;
   }
 
   .ui-dialog__title--large {
     font-size: var(--text-page);
-    line-height: 32px;
+    line-height: var(--leading-page);
   }
 
   .ui-dialog__header:has(.ui-dialog__title--large) > .ui-dialog__icon {
-    height: 32px;
+    height: var(--leading-page);
   }
 
   /* A title alone is as high as the button beside it, so their middles are on one line. */
@@ -201,7 +202,7 @@
     margin: 0;
     color: var(--color-text-2);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   /* A button in the corner of a surface takes the radius of the surface less its inset, so the two curves stay parallel. */

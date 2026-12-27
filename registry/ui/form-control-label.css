@@ -11,7 +11,7 @@
     gap: var(--space-4);
     color: var(--color-text);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     cursor: pointer;
   }
 
@@ -170,7 +170,7 @@
     display: flex;
     flex: none;
     align-items: center;
-    height: 22px;
+    height: var(--leading-body);
   }
 
   /* A switch belongs to the whole text, a box or a circle to the line it is read with. */
@@ -192,7 +192,7 @@
   .ui-form-control-label__description {
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   /* It gives way as a whole. Its line answers the pointer, and its ground says only what is chosen. */
