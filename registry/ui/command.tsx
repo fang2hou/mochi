@@ -212,7 +212,7 @@ export function Command({
         }}
       >
         <div
-          className={classes("ui-command ui-chrome", className)}
+          className={classes("ui-command ui-lined ui-chrome", className)}
           data-searching={wanted.trim() !== "" || undefined}
           {...rest}
         >
