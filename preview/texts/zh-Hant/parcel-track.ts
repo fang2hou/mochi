@@ -17,5 +17,10 @@ export default {
     packedAt: "1月20日",
     shippedAt: "1月20日",
     deliveredAt: "1月21日",
+    withFacts: "搭配訂單資訊",
+    number: "訂單編號",
+    arrival: "預計送達",
+    sendTo: "收件地址",
+    address: "台北市大安區仁愛路四段112巷8號5樓",
   },
 } satisfies FurtherTexts<typeof import("../../demos/parcel-track")>;

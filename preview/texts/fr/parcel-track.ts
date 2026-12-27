@@ -18,5 +18,10 @@ export default {
     packedAt: "20 janv.",
     shippedAt: "20 janv.",
     deliveredAt: "21 janv.",
+    withFacts: "Avec les détails de la commande",
+    number: "N° de commande",
+    arrival: "Livraison prévue",
+    sendTo: "Adresse",
+    address: "14 rue des Martyrs, 75009 Paris",
   },
 } satisfies FurtherTexts<typeof import("../../demos/parcel-track")>;

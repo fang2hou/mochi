@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Button } from "../../registry/ui/button";
+import { CopyButton } from "../../registry/ui/copy-button";
+import { DescriptionList } from "../../registry/ui/metadata";
 import { ParcelTrack } from "../../registry/ui/parcel-track";
 import {
   Example,
@@ -32,6 +34,11 @@ export const texts = defineTexts({
     packedAt: "1月20日",
     shippedAt: "1月20日",
     deliveredAt: "1月21日",
+    withFacts: "注文情報を添える",
+    number: "注文番号",
+    arrival: "お届け予定",
+    sendTo: "お届け先",
+    address: "〒150-0001 東京都渋谷区神宮前1-2-3 青葉ハイツ402",
   },
   zh: {
     way: "配送途中",
@@ -49,6 +56,11 @@ export const texts = defineTexts({
     packedAt: "1月20日",
     shippedAt: "1月20日",
     deliveredAt: "1月21日",
+    withFacts: "附带订单信息",
+    number: "订单编号",
+    arrival: "预计送达",
+    sendTo: "收货地址",
+    address: "上海市徐汇区桂林路128弄6号502室",
   },
   en: {
     way: "In transit",
@@ -67,6 +79,11 @@ export const texts = defineTexts({
     packedAt: "Jan 20",
     shippedAt: "Jan 20",
     deliveredAt: "Jan 21",
+    withFacts: "With order details",
+    number: "Order number",
+    arrival: "Delivery",
+    sendTo: "Ship to",
+    address: "218 Maple St, Apt 4B, Brooklyn, NY 11215",
   },
 });
 
@@ -84,6 +101,37 @@ function OnItsWay() {
         { id: "delivered", label: t.delivered, note: t.deliveredAt },
       ]}
     />
+  );
+}
+
+function WithOrderDetails() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-8)", width: 460 }}>
+      <ParcelTrack
+        label={t.label}
+        current="ordered"
+        steps={[
+          { id: "ordered", label: t.ordered, note: t.orderedAt },
+          { id: "packed", label: t.packed, note: t.packedAt },
+          { id: "shipped", label: t.shipped },
+          { id: "delivered", label: t.delivered, note: t.deliveredAt },
+        ]}
+      />
+      <DescriptionList
+        items={[
+          [
+            t.number,
+            <Fragment key="number">
+              <span>KM-70596</span>
+              <CopyButton text="KM-70596" />
+            </Fragment>,
+          ],
+          [t.arrival, t.deliveredAt],
+          [t.sendTo, t.address],
+        ]}
+      />
+    </div>
   );
 }
 
@@ -144,6 +192,7 @@ export default function ParcelTrackDemo() {
       <Example title={t.way} note={t.wayNote} of={OnItsWay} />
       <Example title={t.moving} of={MovingOn} />
       <Example title={t.cancelled} of={Cancelled} />
+      <Example title={t.withFacts} of={WithOrderDetails} />
     </Examples>
   );
 }

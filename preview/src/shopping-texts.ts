@@ -135,7 +135,7 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
       compact: {
         name: "コノハ 小型ミル",
         kind: "電動、コニカル刃",
-        reason: "ボタンを押すだけで挽けて、音も短時間で済みます。",
+        reason: "ボタンを押せば20秒で挽けて、もう1台の電動より音も小さめです。",
         drawback: "3つの中では一番値段が張ります。",
       },
       hand: {
@@ -408,7 +408,7 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
       compact: {
         name: "汀兰迷你电动磨",
         kind: "电动，锥刀",
-        reason: "一键研磨，耗时短，早上用也不容易吵醒家人。",
+        reason: "一键启动，20秒磨完，声音也比另一款电动小。",
         drawback: "三款里价格最高。",
       },
       hand: {
@@ -491,7 +491,7 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
     prices: (name) => `${name}三家店铺比价`,
     arrives: (day) => `预计${day}送达`,
     history: (low, high) =>
-      `近半年售价在 ${low} 到 ${high} 之间，再等降价空间也不大。`,
+      `近半年售价在 ${low} 到 ${high} 之间，再等可能也省不了多少。`,
     historyLabel: "近半年价格走势",
     take: (name) => `选${name}`,
     taken: "已选",
@@ -664,7 +664,7 @@ export const shoppingTexts = defineTexts<ShoppingTexts>({
         name: "Tilden Compact",
         kind: "Electric, conical burrs",
         reason:
-          "One-touch grind that finishes fast enough not to wake the house.",
+          "One-touch grind in 20 seconds, less loud than the other electric.",
         drawback: "Priciest of the three.",
       },
       hand: {

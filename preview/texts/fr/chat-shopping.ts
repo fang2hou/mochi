@@ -14,7 +14,7 @@ export default {
         name: "Silo Compact",
         kind: "Électrique, meules coniques",
         reason:
-          "Un bouton suffit, et il moud assez vite pour ne réveiller personne.",
+          "Moins bruyant que l’autre électrique, il moud 2 tasses en 20 s d’un appui.",
         drawback: "Le plus cher des trois.",
       },
       hand: {
@@ -108,7 +108,7 @@ export default {
     colours: { cream: "Crème", black: "Noir", sage: "Sauge" },
     quantity: "Quantité",
     pieces: (count) => `Quantité ${count}`,
-    sendTo: "Livrer à",
+    sendTo: "Adresse",
     places: {
       home: { name: "Domicile", address: "14 rue des Martyrs, 75009 Paris" },
       gift: { name: "Clara", address: "28 rue de la République, 69002 Lyon" },
@@ -120,7 +120,7 @@ export default {
     },
     street: "Numéro et rue",
     city: "Code postal et ville",
-    arrival: "Livraison",
+    arrival: "Livraison prévue",
     payWith: "Payer avec",
     card: {
       name: "Visa finissant par 4242",
@@ -139,7 +139,7 @@ export default {
     takeShop: (shop, more) => `Même couleur chez ${shop} (${more})`,
     bought: "Commandé",
     order: "Commande",
-    number: "Numéro de commande",
+    number: "N° de commande",
     numbers: { s1: "GF-48213", s2: "HC-70596", s3: "MS-31847" },
     track: "Suivi du colis",
     trackSteps: {
@@ -162,7 +162,7 @@ export default {
     newPlace: "Nouvelle adresse",
     redirectNote:
       "Le changement d’adresse est gratuit et la date de livraison ne change pas.",
-    redirect: (place) => `Livrer à : ${place}`,
+    redirect: (place) => `Livrer ici : ${place}`,
     redirected: "Adresse modifiée",
     marks:
       "Ceci est une démonstration, aucun achat réel n’est effectué. Les logos de paiement appartiennent à leurs propriétaires respectifs.",

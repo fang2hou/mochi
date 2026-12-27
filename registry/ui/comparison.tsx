@@ -41,12 +41,13 @@ export interface ComparisonProps extends Omit<
 }
 
 const alikeTexts: ByLanguage<(count: number) => string> = {
-  ja: (count) => `共通の仕様${count}項目`,
+  ja: (count) => `共通の${count}項目`,
   zh: (count) => `${count} 项相同`,
   "zh-Hant": (count) => `${count} 項相同`,
-  ko: (count) => `공통 사양 ${count}개`,
+  ko: (count) => `공통 항목 ${count}개`,
   fr: (count) => (count === 1 ? "1 point commun" : `${count} points communs`),
-  en: (count) => (count === 1 ? "1 thing alike" : `${count} things alike`),
+  en: (count) =>
+    count === 1 ? "1 matching detail" : `${count} matching details`,
 };
 
 const isAlike = (

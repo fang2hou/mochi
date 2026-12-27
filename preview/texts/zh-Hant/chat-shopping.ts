@@ -13,7 +13,7 @@ export default {
       compact: {
         name: "山霧迷你磨豆機",
         kind: "電動，錐刀",
-        reason: "一鍵就能磨好，運轉時間短，不太會吵醒家人。",
+        reason: "一鍵就能啟動，20秒磨好，聲音比另一台電動小。",
         drawback: "三款裡面價格最高。",
       },
       hand: {

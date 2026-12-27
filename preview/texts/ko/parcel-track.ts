@@ -18,5 +18,10 @@ export default {
     packedAt: "1월 20일",
     shippedAt: "1월 20일",
     deliveredAt: "1월 21일",
+    withFacts: "주문 정보 함께 표시",
+    number: "주문번호",
+    arrival: "도착 예정",
+    sendTo: "배송지",
+    address: "서울특별시 마포구 성미산로 42, 302호",
   },
 } satisfies FurtherTexts<typeof import("../../demos/parcel-track")>;
