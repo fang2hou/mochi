@@ -322,6 +322,15 @@
     white-space: nowrap;
   }
 
+  /* Around what lies out of the flow in a line of words. Safari before 27 leaves the gap between digits and ideographs
+     out of the width of a line that holds more than words, pictures and empty boxes, and its end falls into a second
+     line. */
+  .ui-beside-words {
+    display: inline-block;
+    width: 0;
+    height: 0;
+  }
+
   /* What holds a control inside itself. It says its height, its radius and its inset; the control in it takes
      `--inner-radius`, which keeps the two curves parallel. No corner is rounder than half the height, whatever radius
      it was given, so the outer one is counted as it is drawn. The inset itself is a transparent border: borders fall
