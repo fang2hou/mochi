@@ -362,10 +362,12 @@ export function ProposalPaper({
       );
     return (
       <div key={item}>
-        {row(
-          <Statement id={`price-${item}`}>{t.items[item]}</Statement>,
-          price,
-        )}
+        <ThreadPlace id={`price-${item}`}>
+          {row(
+            <Statement id={`price-${item}`}>{t.items[item]}</Statement>,
+            price,
+          )}
+        </ThreadPlace>
         <StatementSource
           of={`price-${item}`}
           icon={sourceIcons.prices}
