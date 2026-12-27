@@ -1,5 +1,11 @@
 import { expect, test } from "bun:test";
-import { codeGroups, codeOf, pasteCode, placeUnder } from "./code-text";
+import {
+  codeGroups,
+  codeOf,
+  pasteCode,
+  placeUnder,
+  wholeCodeOf,
+} from "./code-text";
 
 test("a code is taken out of what was typed or copied", () => {
   expect(codeOf("482 913", "numeric", 6)).toBe("482913");
@@ -7,6 +13,13 @@ test("a code is taken out of what was typed or copied", () => {
   expect(codeOf("Code: 482913.", "numeric", 6)).toBe("482913");
   expect(codeOf("K7Q-2ZP", "alphanumeric", 6)).toBe("K7Q2ZP");
   expect(codeOf("4829137", "numeric", 6)).toBe("482913");
+});
+
+test("a copied text is a code only when nothing is missing or left over", () => {
+  expect(wholeCodeOf(" 482-913\n", "numeric", 6)).toBe("482913");
+  expect(wholeCodeOf("4829", "numeric", 6)).toBeUndefined();
+  expect(wholeCodeOf("0312345678", "numeric", 6)).toBeUndefined();
+  expect(wholeCodeOf("", "numeric", 6)).toBeUndefined();
 });
 
 test("a whole code replaces the one that was begun", () => {

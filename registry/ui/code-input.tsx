@@ -1,6 +1,7 @@
 "use client";
 
 import { Input as BaseInput } from "@base-ui/react/input";
+import { ClipboardPaste } from "lucide-react";
 import {
   type ClipboardEvent,
   type ComponentProps,
@@ -13,16 +14,20 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
+import { IconButton } from "./button";
 import {
   type CodeCharacters,
   codeGroups,
   codeOf,
   pasteCode,
   placeUnder,
+  wholeCodeOf,
 } from "./code-text";
 import { DrawnCheck, type Feedback } from "./feedback";
 import { still } from "./glide";
+import { Icon } from "./icon";
 import { isComposing } from "./is-composing";
 import { noLogin } from "./no-login";
 import { classes } from "./part";
@@ -32,17 +37,43 @@ import { type UiTexts, useUiText } from "./ui-text";
 import "./rest-unseen";
 import "./code-input.css";
 
-const texts: UiTexts<"label" | "working" | "done"> = {
-  ja: { label: "認証コード", working: "確認中", done: "確認済み" },
-  zh: { label: "验证码", working: "验证中", done: "已验证" },
-  "zh-Hant": { label: "驗證碼", working: "驗證中", done: "已驗證" },
-  ko: { label: "인증번호", working: "확인 중", done: "확인됨" },
+const texts: UiTexts<"label" | "working" | "done" | "paste"> = {
+  ja: {
+    label: "認証コード",
+    working: "確認中",
+    done: "確認済み",
+    paste: "認証コードを貼り付け",
+  },
+  zh: {
+    label: "验证码",
+    working: "验证中",
+    done: "已验证",
+    paste: "粘贴验证码",
+  },
+  "zh-Hant": {
+    label: "驗證碼",
+    working: "驗證中",
+    done: "已驗證",
+    paste: "貼上驗證碼",
+  },
+  ko: {
+    label: "인증번호",
+    working: "확인 중",
+    done: "확인됨",
+    paste: "인증번호 붙여넣기",
+  },
   fr: {
     label: "Code de vérification",
     working: "Vérification",
     done: "Confirmé",
+    paste: "Coller le code",
   },
-  en: { label: "Verification code", working: "Checking", done: "Confirmed" },
+  en: {
+    label: "Verification code",
+    working: "Checking",
+    done: "Confirmed",
+    paste: "Paste code",
+  },
 };
 
 export interface CodeInputProps extends Omit<
@@ -67,6 +98,9 @@ export interface CodeInputProps extends Omit<
   // A code out of a message is in no password manager, so they stay away (`no-login`). One that an authenticator makes
   // may come from there: they are welcome, and behind the boxes is room for their sign.
   readonly source?: "message" | "authenticator";
+  // A button behind the boxes that pastes a copied code. It stands where a manager puts its sign, so none offers itself,
+  // whatever the source.
+  readonly pasteButton?: boolean;
   // Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
   readonly mask?: boolean;
   // The code was wrong: all of it is selected, so the next character begins a new one.
@@ -76,6 +110,7 @@ export interface CodeInputProps extends Omit<
   readonly label?: string;
   readonly workingLabel?: string;
   readonly doneLabel?: string;
+  readonly pasteLabel?: string;
   readonly className?: string;
   readonly style?: CSSProperties;
 }
@@ -94,6 +129,19 @@ const check = <DrawnCheck />;
 
 // A manager looks for a name that stays the same.
 const fromManager = { name: "one-time-code", "data-form-type": "otp" } as const;
+
+const never = () => () => undefined;
+const canRead = () => typeof navigator.clipboard?.readText === "function";
+const cannotRead = () => false;
+
+// Nothing to paste: the button shakes its head.
+const shakeHead = (button: HTMLElement) =>
+  button.animate(
+    still()
+      ? { opacity: [1, 0.4, 1] }
+      : { translate: ["0", "-3px", "3px", "-1px", "0"] },
+    { duration: 320, easing: "ease-out" },
+  );
 
 const setNative = (field: HTMLInputElement, text: string) => {
   Object.getOwnPropertyDescriptor(
@@ -114,12 +162,14 @@ export function CodeInput({
   onValueComplete,
   validationType = "numeric",
   source = "message",
+  pasteButton = false,
   mask = false,
   invalid = false,
   feedback,
   label,
   workingLabel,
   doneLabel,
+  pasteLabel,
   disabled,
   readOnly,
   className,
@@ -134,6 +184,7 @@ export function CodeInput({
     label,
     working: workingLabel,
     done: doneLabel,
+    paste: pasteLabel,
   });
   const root = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -148,6 +199,7 @@ export function CodeInput({
   const shown =
     draft === undefined ? code : codeOf(draft, validationType, length);
   const isFromManager = source === "authenticator";
+  const mayRead = useSyncExternalStore(never, canRead, cannotRead);
   const isDone = feedback === "done";
   // A code that is changed afterwards is no longer the one that was right.
   const [right, setRight] = useState(isDone ? code : undefined);
@@ -291,6 +343,28 @@ export function CodeInput({
     setMoved({ to: next.caret });
   };
 
+  const button = useRef<HTMLButtonElement>(null);
+  const pasteCopied = async () => {
+    let copied: string | undefined;
+    try {
+      copied = await navigator.clipboard.readText();
+    } catch {
+      // Refused, or the menu of the browser was closed: one types or pastes by hand.
+    }
+    const input = field.current;
+    // The answer may take a while, and the code may be on its way by then.
+    if (input === null || input.readOnly || input.disabled) return;
+    input.focus();
+    if (copied === undefined) return;
+    const whole = wholeCodeOf(copied, validationType, length);
+    if (whole === undefined) {
+      if (button.current !== null) shakeHead(button.current);
+      return;
+    }
+    setNative(input, whole);
+    setMoved({ to: length });
+  };
+
   // A press goes to the cell under it, a double press takes the whole code.
   const goUnder = ({ clientX, detail }: MouseEvent) => {
     if (detail > 1) {
@@ -306,6 +380,7 @@ export function CodeInput({
   // there until the button is let go. A finger has no time between the two, and its tap opens the keyboard.
   const isTouch = useRef(false);
   const pressDown = (event: MouseEvent) => {
+    if (event.target !== field.current) return;
     if (event.button !== 0 || isTouch.current || disabled) return;
     event.preventDefault();
     field.current?.focus({ preventScroll: true });
@@ -353,6 +428,7 @@ export function CodeInput({
       }}
       onMouseDown={pressDown}
       data-source={source}
+      data-paste={pasteButton || undefined}
       data-sealed={isSealed || undefined}
       data-focused={(isFocused && !isBusy && (invalid || !isWide)) || undefined}
       data-invalid={invalid || undefined}
@@ -368,7 +444,8 @@ export function CodeInput({
         aria-label={text.label}
         aria-invalid={invalid || undefined}
         minLength={length}
-        {...(isFromManager ? fromManager : noLogin)}
+        {...(isFromManager && fromManager)}
+        {...((pasteButton || !isFromManager) && noLogin)}
         {...rest}
         ref={field}
         type="text"
@@ -479,6 +556,21 @@ export function CodeInput({
           <span className="ui-code-input__word">{text.done}</span>
         </span>
       </div>
+      {pasteButton && mayRead && (
+        <span
+          className="ui-code-input__paste"
+          data-away={isBusy || disabled || readOnly || undefined}
+        >
+          <IconButton
+            ref={button}
+            label={text.paste}
+            tooltipAlign="end"
+            onClick={() => void pasteCopied()}
+          >
+            <Icon icon={ClipboardPaste} size={16} />
+          </IconButton>
+        </span>
+      )}
       <span className="ui-spoken" role="status">
         {feedback === "working" && text.working}
         {isSealed && text.done}

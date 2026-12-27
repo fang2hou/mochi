@@ -53,7 +53,7 @@ import { Icon } from "./icon";
     not: "2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).",
   },
   "code-input": {
-    use: 'One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Password managers stay away; `source="authenticator"` lets them fill the code.',
+    use: 'One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Password managers stay away; `source="authenticator"` lets them fill the code, and `pasteButton` puts a button of ours in the place of their sign.',
     not: "numbers that mean an amount (`number-field`), or passwords (`input`).",
     sample: `<CodeInput
   value={code}

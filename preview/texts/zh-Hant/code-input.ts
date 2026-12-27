@@ -11,6 +11,9 @@ export default {
     app: "驗證器應用程式",
     appNote:
       '設定 source="authenticator" 後，密碼管理工具即可自動填入驗證碼，否則預設不會在此欄位顯示。',
+    paste: "附貼上按鈕",
+    pasteNote:
+      '設定 pasteButton 後，輸入格後的按鈕可貼上已複製的驗證碼，即使同時設定 source="authenticator"，密碼管理工具也不會顯示。',
     appHint: "請輸入驗證器應用程式顯示的 6 位數驗證碼",
     label: "驗證碼",
     sent: "已寄送至 yating@example.com",

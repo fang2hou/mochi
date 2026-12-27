@@ -14,6 +14,16 @@ export const codeOf = (
   length: number,
 ) => text.normalize("NFKC").replace(foreign[characters], "").slice(0, length);
 
+// A text that is a code and nothing more, such as `482 913`: a longer number has another meaning.
+export function wholeCodeOf(
+  text: string,
+  characters: CodeCharacters,
+  length: number,
+): string | undefined {
+  const code = codeOf(text, characters, length + 1);
+  return code.length === length ? code : undefined;
+}
+
 export interface CodeEdit {
   readonly code: string;
   readonly caret: number;
