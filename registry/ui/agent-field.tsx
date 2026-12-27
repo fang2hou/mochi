@@ -245,15 +245,19 @@ export function AgentField({
   ];
   const line = (
     <>
-      <span id={labelId} className="ui-agent-field__name">
-        {label}
-      </span>{" "}
-      <span className="ui-agent-field__value ui-typed">
-        {shown === "" ? (
-          <span className="ui-agent-field__empty">{text.empty}</span>
-        ) : (
-          <TextMorph text={shown} />
-        )}
+      <span className="ui-agent-field__text ui-ink-box">
+        <span className="ui-agent-field__pair">
+          <span id={labelId} className="ui-agent-field__name">
+            {label}
+          </span>{" "}
+          <span className="ui-agent-field__value ui-typed">
+            {shown === "" ? (
+              <span className="ui-agent-field__empty">{text.empty}</span>
+            ) : (
+              <TextMorph text={shown} />
+            )}
+          </span>
+        </span>
       </span>{" "}
       <span className="ui-agent-field__state">
         {asksNow ? (
@@ -283,14 +287,14 @@ export function AgentField({
       onPointerLeave={onPoint && (() => onPoint(false))}
     >
       {onCheck === undefined ? (
-        <div className="ui-agent-field__line">{line}</div>
+        <div className="ui-agent-field__line ui-holder">{line}</div>
       ) : (
         <Collapsible open={isOpen} onOpenChange={change}>
           <CollapsibleTrigger
             render={
               <button
                 type="button"
-                className={`ui-agent-field__line ${pressClass}`}
+                className={`ui-agent-field__line ui-holder ${pressClass}`}
               />
             }
           >
