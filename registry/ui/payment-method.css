@@ -199,6 +199,7 @@
     gap: var(--space-3);
     padding-block: var(--space-3) 0;
   }
+
   .ui-payment-method-list__group {
     display: flex;
     flex-direction: column;
