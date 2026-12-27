@@ -6,7 +6,7 @@
     right: max(16px, env(safe-area-inset-right, 0px));
     bottom: max(16px, env(safe-area-inset-bottom, 0px));
     z-index: var(--layer-panel);
-    width: min(360px, calc(100vw - 32px));
+    width: min(440px, calc(100vw - 32px));
   }
 
   .ui-toast {
