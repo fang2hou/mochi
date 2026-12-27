@@ -194,7 +194,8 @@ export default {
       "네트워크 연결이 끊겼거나 사이트가 방금 업데이트되었을 수 있습니다.",
     loadAnew: "새로고침",
     repository: "GitHub 저장소",
-    star: "스타 남기기",
+    star: "스타",
+    starName: "스타, GitHub에서 mochi에 스타 주기",
   },
   groupNames: {
     actions: "액션",

@@ -194,7 +194,8 @@ export default {
       "Votre connexion a peut-être été coupée, ou le site vient d’être mis à jour.",
     loadAnew: "Recharger",
     repository: "Dépôt GitHub",
-    star: "Laisser une étoile",
+    star: "Étoile",
+    starName: "Étoile pour mochi sur GitHub",
   },
   groupNames: {
     actions: "Actions",

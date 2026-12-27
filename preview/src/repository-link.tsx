@@ -34,11 +34,12 @@ interface StarLinkProps {
 }
 
 export function StarLink({ withStar = false }: StarLinkProps) {
-  const { star } = useTexts(frameTexts);
+  const { star, starName } = useTexts(frameTexts);
   return (
     <Button
       {...link}
       tone="secondary"
+      aria-label={starName}
       className="pv-star-link"
       leading={<Icon icon={GitHubMark} />}
       trailing={

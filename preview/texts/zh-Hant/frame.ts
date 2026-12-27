@@ -193,7 +193,8 @@ export default {
     unloadedNote: "網路連線可能中斷，或網站剛完成更新。",
     loadAnew: "重新載入",
     repository: "GitHub 儲存庫",
-    star: "按個 Star",
+    star: "Star",
+    starName: "Star，在 GitHub 上給 mochi 按 Star",
   },
   groupNames: {
     actions: "操作",
