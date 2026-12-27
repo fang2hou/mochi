@@ -381,22 +381,22 @@
   },
   "chat-thread": {
     "nodes": 21,
-    "listeners": 10,
-    "observers": 8,
+    "listeners": 11,
+    "observers": 9,
     "mountRenders": 10,
     "mountCommits": 1,
     "mountForced": 4,
     "updateRenders": 10,
     "updateCommits": 1,
     "updateStyled": 0,
-    "updateForced": 0,
+    "updateForced": 1,
     "actRenders": 0,
     "actForced": 0,
     "layers": 4,
     "endless": 0,
     "restWork": 0,
-    "js": 8.6,
-    "css": 3.2
+    "js": 11.1,
+    "css": 3.8
   },
   "checkbox": {
     "nodes": 6,

@@ -1,8 +1,10 @@
 import type { Page } from "playwright-core";
 
 interface Movement {
-  // Of the questions, which stand above everything an answer does, against the direction of the thread.
+  // Of the uppermost line in sight, against the direction of the thread: nothing above it can be the cause.
   readonly down: number;
+  // How far the whole text goes up in one frame of a screen with 60 of them.
+  readonly leap: number;
   // Of the line that is watched, up or down.
   readonly line: number;
 }
@@ -16,6 +18,8 @@ declare global {
 }
 
 const allowed = 0.5;
+// Less than a line of text.
+const allowedLeap = 20;
 const patienceMs = 15_000;
 const steps =
   ".ui-chat-thread .ui-agent-steps > .ui-activity-row > .ui-collapsible > button";
@@ -28,25 +32,51 @@ function watchLines(selector: string) {
   probe.style.cssText = "position:fixed;visibility:hidden;width:1px;height:1px";
   document.body.append(probe);
   const topOf = (element: Element) => element.getBoundingClientRect().top;
+  const view = [...document.querySelectorAll(".ui-chat-thread__view")].at(-1);
+  const column = view?.firstElementChild;
+  // What a closing panel or the edge of the view cuts off still has its box, but it is not hit.
+  const isSeen = (element: Element) => {
+    const { left, top, width, height } = element.getBoundingClientRect();
+    const hit = document.elementFromPoint(
+      left + Math.min(12, width / 2),
+      top + Math.min(10, height / 2),
+    );
+    return height > 0 && hit !== null && element.contains(hit);
+  };
   const start = line === undefined ? 0 : topOf(line);
   let before = new Map<Element, number>();
+  let columnBefore =
+    column === undefined || column === null ? 0 : topOf(column);
+  let paintedAt = performance.now();
+  let frameAt = paintedAt;
   let down = 0;
+  let leap = 0;
   let moved = 0;
   let frame = 0;
   const observer = new ResizeObserver(() => {
     const now = new Map(
-      [...document.querySelectorAll("[data-starts-turn]")].map(
-        (each) => [each, topOf(each)] as const,
-      ),
+      [...(column?.querySelectorAll("p, li, h2, h3, h4, button") ?? [])]
+        .filter(isSeen)
+        .map((each) => [each, topOf(each)] as const),
     );
-    for (const [element, top] of now)
-      down = Math.max(down, top - (before.get(element) ?? top));
+    const [highest] = [...now]
+      .filter(([element]) => before.has(element))
+      .sort(([, one], [, other]) => one - other);
+    if (highest !== undefined)
+      down = Math.max(down, highest[1] - (before.get(highest[0]) ?? 0));
+    if (column) {
+      const frames = Math.max(1, (frameAt - paintedAt) / (1000 / 60));
+      leap = Math.max(leap, (columnBefore - topOf(column)) / frames);
+      columnBefore = topOf(column);
+    }
+    paintedAt = frameAt;
     before = now;
     if (line?.isConnected === true)
       moved = Math.max(moved, Math.abs(topOf(line) - start));
   });
   observer.observe(probe);
-  const wake = () => {
+  const wake = (time = performance.now()) => {
+    frameAt = time;
     probe.style.width = probe.style.width === "1px" ? "2px" : "1px";
     frame = requestAnimationFrame(wake);
   };
@@ -55,7 +85,9 @@ function watchLines(selector: string) {
     cancelAnimationFrame(frame);
     observer.disconnect();
     probe.remove();
-    return { down, line: moved };
+    // Without motion the view is there at once.
+    const isStill = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return { down, leap: isStill ? 0 : leap, line: moved };
   };
 }
 
@@ -67,7 +99,8 @@ async function watched(
   await page.evaluate(watchLines, line);
   await act();
   return page.evaluate(
-    () => window.movement?.() ?? { down: Infinity, line: Infinity },
+    () =>
+      window.movement?.() ?? { down: Infinity, leap: Infinity, line: Infinity },
   );
 }
 
@@ -78,11 +111,14 @@ const ask = async (page: Page, question: string) => {
 
 const judge = (
   name: string,
-  { down, line }: Movement,
+  { down, leap, line }: Movement,
   holdsLine: boolean,
 ): readonly string[] => [
   ...(down > allowed
-    ? [`${name}: what stands above goes down by ${down.toFixed(1)} px`]
+    ? [`${name}: what is read goes down by ${down.toFixed(1)} px`]
+    : []),
+  ...(leap > allowedLeap
+    ? [`${name}: the text leaps by ${leap.toFixed(1)} px in a frame`]
     : []),
   ...(holdsLine && line > allowed
     ? [`${name}: the line moves by ${line.toFixed(1)} px`]
@@ -138,7 +174,8 @@ export async function unsteadyCard(
   });
   report?.("A card that comes", came);
   const answered = await watched(page, "nothing", async () => {
-    await buttons.last().click();
+    // Playwright scrolls to a button that still moves with the text, and a person does not.
+    await buttons.last().click({ force: true });
     await page.waitForTimeout(2500);
   });
   report?.("A card that is answered", answered);
