@@ -8,7 +8,7 @@ import "./order-savings.css";
 
 export const texts = defineTexts({
   ja: {
-    points: "あおばポイント",
+    points: "ヤオトモポイント",
     gift: "ギフトカード",
     currency: "JPY",
     total: 4800,
@@ -16,7 +16,7 @@ export const texts = defineTexts({
     byGift: 3000,
   },
   zh: {
-    points: "云杉积分",
+    points: "民丰超市积分",
     gift: "礼品卡",
     currency: "CNY",
     total: 128,
@@ -24,7 +24,7 @@ export const texts = defineTexts({
     byGift: 60,
   },
   en: {
-    points: "Juniper Points",
+    points: "Mabry's Points",
     gift: "Gift card",
     currency: "USD",
     total: 64,

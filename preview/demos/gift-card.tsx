@@ -41,7 +41,7 @@ export const texts = defineTexts({
     advice: "使える残高を表示する",
     adviceDo: "レジに並ぶ前に残高と有効期限をカード上で確認できます。",
     adviceDont: "額面だけでは、あといくら使えるのかわかりません。",
-    shop: "風見鶏ブックス",
+    shop: "しのざき書店",
     giver: "美咲",
     message: "お誕生日おめでとう！素敵な一冊を",
     until: "2027年12月31日まで",
@@ -69,7 +69,7 @@ export const texts = defineTexts({
     advice: "标明剩余金额",
     adviceDo: "结账前就能在卡面上看到当前余额和有效期。",
     adviceDont: "只写初始面额，看不出卡里还剩多少。",
-    shop: "蓝蕨书店",
+    shop: "知新书店",
     giver: "晓雯",
     message: "生日快乐，挑本喜欢的书吧。",
     until: "有效期至 2027-12-31",
@@ -99,7 +99,7 @@ export const texts = defineTexts({
     adviceDo:
       "The current balance and expiration date appear on the card before checkout.",
     adviceDont: "Showing only the original amount hides how much is left.",
-    shop: "Blue Fern Books",
+    shop: "Euclid Books",
     giver: "Maya",
     message: "Happy birthday! Enjoy a good book.",
     until: "Valid through 12/31/2027",
@@ -124,7 +124,7 @@ function Received() {
       look="ribbon"
       color="var(--color-danger)"
       name={t.shop}
-      number="0000482610573926"
+      number="2907315560948217"
       amount={t.amount}
       currency={t.currency}
       from={t.giver}
@@ -158,7 +158,7 @@ function PartlyUsed() {
         look="mochi"
         color="var(--color-accent-fill)"
         name={t.shop}
-        number="0000482610573926"
+        number="2907315560948217"
         amount={t.amount}
         balance={balance}
         currency={t.currency}
@@ -182,7 +182,7 @@ function Give() {
         look={look}
         color="var(--color-success)"
         name={t.shop}
-        number="0000482610573926"
+        number="2907315560948217"
         amount={amount}
         currency={t.currency}
         from={t.giver}
@@ -220,25 +220,25 @@ function Looks() {
     <Variants by="look" wide>
       <GiftCard
         look="plain"
-        number="0000482610573926"
+        number="2907315560948217"
         amount={t.amount}
         currency={t.currency}
       />
       <GiftCard
         look="mochi"
-        number="0000482610573926"
+        number="2907315560948217"
         amount={t.amount}
         currency={t.currency}
       />
       <GiftCard
         look="ribbon"
-        number="0000482610573926"
+        number="2907315560948217"
         amount={t.amount}
         currency={t.currency}
       />
       <GiftCard
         look="dots"
-        number="0000482610573926"
+        number="2907315560948217"
         amount={t.amount}
         currency={t.currency}
       />
@@ -254,7 +254,7 @@ function WithPin() {
       look="dots"
       color="var(--color-ai)"
       name={t.shop}
-      number="0000482610573926"
+      number="2907315560948217"
       codeNote={t.pin}
       amount={t.amount}
       balance={t.amount - t.purchase}
@@ -278,7 +278,7 @@ export default function GiftCardDemo() {
         <DemoDo note={t.adviceDo}>
           <GiftCard
             name={t.shop}
-            number="0000482610573926"
+            number="2907315560948217"
             amount={t.amount}
             balance={t.amount - t.purchase}
             currency={t.currency}
@@ -289,7 +289,7 @@ export default function GiftCardDemo() {
         <DemoDont note={t.adviceDont}>
           <GiftCard
             name={t.shop}
-            number="0000482610573926"
+            number="2907315560948217"
             amount={t.amount}
             currency={t.currency}
             style={{ width: 300 }}

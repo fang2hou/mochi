@@ -6,7 +6,7 @@
     --card-height: calc(100cqw * 54 / 85.6);
     --slip-height: 156px;
     /* As far as the slip goes on behind the card, whose lower corners are round. */
-    --slip-behind: var(--surface-radius-section);
+    --slip-behind: calc(var(--surface-radius-section) * 2);
     --draw: 560ms
       linear(
         0,
@@ -62,15 +62,24 @@
     height: calc(var(--card-height) + var(--slip-height));
   }
 
+  /* Always as large as the card, so the middle it gives way to stays where it is while the slip comes out. */
+  .ui-till-card__body {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--card-height);
+    border-radius: var(--surface-radius-section);
+    corner-shape: squircle;
+  }
+
   .ui-till-card__card {
     --touch-block: 0px;
     --touch-inline: 0px;
 
     position: absolute;
     z-index: 1;
-    inset: 0 0 auto;
+    inset: 0;
     display: block;
-    height: var(--card-height);
+    width: 100%;
     margin: 0;
     padding: 0;
     border: 0;
@@ -81,6 +90,10 @@
     font: inherit;
     text-align: start;
     cursor: pointer;
+  }
+
+  .ui-till-card__card:focus-visible {
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 
@@ -208,7 +221,7 @@
   }
 
   /* All of them reach far down behind the pocket, where so many deep shadows would add up to a grey edge. */
-  .ui-card-wallet__cards > .ui-till-card:not([data-open], [data-whole]) {
+  .ui-card-wallet__cards > .ui-till-card:not([data-seen]) {
     --face-shadow: var(--shadow-raised);
   }
 
@@ -220,7 +233,7 @@
   }
 
   .ui-card-wallet__cards
-    > .ui-till-card:not([data-open], [data-whole])
+    > .ui-till-card:not([data-seen])
     .ui-card-face__side
     > :not([data-head]) {
     opacity: 0;

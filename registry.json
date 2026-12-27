@@ -50,6 +50,7 @@
         "fang2hou/mochi/calendar-days",
         "fang2hou/mochi/card",
         "fang2hou/mochi/card-face",
+        "fang2hou/mochi/card-pattern",
         "fang2hou/mochi/caret",
         "fang2hou/mochi/carousel",
         "fang2hou/mochi/carousel-stops",
@@ -1221,6 +1222,26 @@
           "path": "registry/ui/card-face.css",
           "type": "registry:ui",
           "target": "@ui/card-face.css"
+        }
+      ]
+    },
+    {
+      "name": "card-pattern",
+      "type": "registry:ui",
+      "title": "card-pattern",
+      "description": "Quiet drawings for the background of a member-card, in the tones of its color: coffee beans, leaves, waves, wrapped sweets, and cinema seats. They settle as the card comes out.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/card-pattern.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card-pattern.tsx"
+        },
+        {
+          "path": "registry/ui/card-pattern.css",
+          "type": "registry:ui",
+          "target": "@ui/card-pattern.css"
         }
       ]
     },

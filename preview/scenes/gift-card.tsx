@@ -5,7 +5,7 @@ import "./gift-card.css";
 
 export const texts = defineTexts({
   ja: {
-    shop: "風見鶏ブックス",
+    shop: "しのざき書店",
     message: "いつもありがとう！",
     giver: "美咲",
     currency: "JPY",
@@ -13,7 +13,7 @@ export const texts = defineTexts({
     purchase: 1800,
   },
   zh: {
-    shop: "蓝蕨书店",
+    shop: "知新书店",
     message: "感谢一直以来的关照",
     giver: "晓雯",
     currency: "CNY",
@@ -21,7 +21,7 @@ export const texts = defineTexts({
     purchase: 68,
   },
   en: {
-    shop: "Blue Fern Books",
+    shop: "Euclid Books",
     message: "Thanks so much!",
     giver: "Maya",
     currency: "USD",
@@ -40,13 +40,12 @@ export default function GiftCardScene() {
         look="ribbon"
         color="var(--color-danger)"
         name={t.shop}
-        number="0000482610573926"
+        number="2907315560948217"
         amount={t.amount}
         balance={beat === 1 ? t.amount - t.purchase : t.amount}
         currency={t.currency}
         message={t.message}
         from={t.giver}
-        tilt={false}
       />
     </Scene>
   );

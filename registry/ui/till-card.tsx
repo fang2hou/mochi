@@ -18,7 +18,7 @@ import { FeedbackButton, useFeedback } from "./feedback";
 import { Icon } from "./icon";
 import { groupMemberNumber } from "./member-number";
 import { classes } from "./part";
-import { pressClass } from "./press";
+import { pressApartClass, pressClass } from "./press";
 import { ScanCode, type ScanCodeFormat } from "./scan-code";
 import { useUiText } from "./ui-text";
 import { useWakeLock } from "./use-wake-lock";
@@ -67,7 +67,10 @@ export interface TillCode {
 }
 
 export interface TillCardProps
-  extends Omit<CardFaceProps, "back" | "turned" | "size">, CardLook, TillCode {
+  extends
+    Omit<CardFaceProps, "back" | "turned" | "size" | "tilt">,
+    Omit<CardLook, "tilt">,
+    TillCode {
   // Names it in a `CardWallet`.
   readonly value?: string;
   readonly open?: boolean;
@@ -149,7 +152,7 @@ export function TillCard({
         ...(place !== undefined && { "--card-behind": place.behind }),
       }}
       data-open={isOpen || undefined}
-      data-whole={place?.isWhole || undefined}
+      data-seen={place === undefined || place.isWhole || isOpen || undefined}
       data-format={format}
       data-noted={codeNote !== undefined || undefined}
       onKeyDown={(event) => {
@@ -159,35 +162,38 @@ export function TillCard({
       }}
     >
       <div className="ui-till-card__stage">
-        <button
-          type="button"
-          className={`ui-till-card__card ${pressClass}`}
-          aria-expanded={isOpen}
-          aria-controls={slip}
-          onClick={() => change(!isOpen)}
-        >
-          <CardFace tilt={wallet === undefined} {...rest}>
-            {children}
-          </CardFace>
-        </button>
-        <div className="ui-till-card__room">
-          <div
-            id={slip}
-            className="ui-till-card__slip light ui-lined"
-            inert={!isOpen}
+        {/* Card and slip are one body and give way together. */}
+        <div className={`ui-till-card__body ${pressClass}`}>
+          <button
+            type="button"
+            className="ui-till-card__card ui-touch"
+            aria-expanded={isOpen}
+            aria-controls={slip}
+            onClick={() => change(!isOpen)}
           >
-            <div className="ui-till-card__code">
-              <ScanCode value={code} format={format} />
+            <CardFace {...rest} tilt={false}>
+              {children}
+            </CardFace>
+          </button>
+          <div className={`ui-till-card__room ${pressApartClass}`}>
+            <div
+              id={slip}
+              className="ui-till-card__slip light ui-lined"
+              inert={!isOpen}
+            >
+              <div className="ui-till-card__code">
+                <ScanCode value={code} format={format} />
+              </div>
+              <CodeNumber
+                number={number}
+                {...(groups && { groups })}
+                {...(copyLabel !== undefined && { copyLabel })}
+                {...(copiedLabel !== undefined && { copiedLabel })}
+              />
+              {codeNote !== undefined && (
+                <p className="ui-till-card__note">{codeNote}</p>
+              )}
             </div>
-            <CodeNumber
-              number={number}
-              {...(groups && { groups })}
-              {...(copyLabel !== undefined && { copyLabel })}
-              {...(copiedLabel !== undefined && { copiedLabel })}
-            />
-            {codeNote !== undefined && (
-              <p className="ui-till-card__note">{codeNote}</p>
-            )}
           </div>
         </div>
       </div>

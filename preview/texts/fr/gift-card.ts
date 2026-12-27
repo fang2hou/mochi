@@ -15,7 +15,7 @@ export default {
     adviceDo:
       "Le solde et la date de validité figurent sur la carte avant même le passage en caisse.",
     adviceDont: "Le montant initial seul ne dit pas combien il reste.",
-    shop: "Librairie L’Écume",
+    shop: "Librairie Carnot",
     giver: "Clara",
     message: "Bon anniversaire et bonne lecture",
     until: "Valable jusqu’au 31/12/2027",

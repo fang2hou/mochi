@@ -7,13 +7,12 @@ import { Scene, useBeats } from "../src/scene";
 import "./member-link.css";
 
 export const texts = defineTexts({
-  ja: { programme: "あおばポイント" },
-  zh: { programme: "云杉积分" },
-  en: { programme: "Juniper Points" },
+  ja: { programme: "ヤオトモポイント", digits: 15, number: "290071385642017" },
+  zh: { programme: "民丰超市积分", digits: 16, number: "2908610374925186" },
+  en: { programme: "Mabry's Points", digits: 12, number: "441820365517" },
 });
 
 const nothing = () => undefined;
-const number = "000012345678901";
 const states: readonly MemberLinkState[] = [
   "idle",
   "idle",
@@ -30,8 +29,8 @@ export default function MemberLinkScene() {
     <Scene name="member-link" beat={beat} ground="surface">
       <MemberLink
         name={t.programme}
-        value={number.slice(0, beat === 0 ? 12 : Math.min(15, 12 + beat))}
-        rule={{ digits: 15 }}
+        value={t.number.slice(0, t.digits - Math.max(0, 3 - beat))}
+        rule={{ digits: t.digits }}
         state={states[beat] ?? "idle"}
         onValueChange={nothing}
         onCheck={nothing}

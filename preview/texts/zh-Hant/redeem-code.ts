@@ -15,5 +15,6 @@ export default {
     gain: "折抵 $100",
     tooSmall: "滿 $1,500 可用，再買 $220 即可折抵。",
     vague: "兌換碼無效。",
+    code: "WINTER100",
   },
 } satisfies FurtherTexts<typeof import("../../demos/redeem-code")>;

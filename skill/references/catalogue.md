@@ -174,6 +174,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `bar-code`: Encodes text as Code 128 and returns the bars as one SVG path.
 - `beside`: Finds the next item for arrow-key navigation across items that wrap over multiple rows.
 - `card-face`: The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back. Not for: a content card (`card`).
+- `card-pattern`: Quiet drawings for the `background` of a `member-card`, in the tones of its color: coffee beans, leaves, waves, wrapped sweets, and cinema seats. They settle as the card comes out.
 - `chat-flow`: Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.

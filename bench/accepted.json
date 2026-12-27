@@ -341,6 +341,25 @@
     "js": 0.5,
     "css": 0.8
   },
+  "card-pattern": {
+    "nodes": 6,
+    "listeners": 0,
+    "observers": 0,
+    "mountRenders": 2,
+    "mountCommits": 1,
+    "mountForced": 0,
+    "updateRenders": 2,
+    "updateCommits": 1,
+    "updateStyled": 49,
+    "updateForced": 0,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 1,
+    "css": 0.2
+  },
   "caret": {
     "nodes": 5,
     "listeners": 12,

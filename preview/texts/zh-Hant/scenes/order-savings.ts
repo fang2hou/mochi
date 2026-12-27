@@ -2,7 +2,7 @@ import type { FurtherTexts } from "../../../src/define-texts";
 
 export default {
   texts: {
-    points: "青杉點數",
+    points: "惠家點數",
     gift: "禮物卡",
     currency: "TWD",
     total: 1280,

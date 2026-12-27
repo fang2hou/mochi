@@ -17,5 +17,6 @@ export default {
     gain: "₩3,000 할인",
     tooSmall: "₩40,000 이상 주문 시 사용할 수 있습니다. ₩2,000 더 담아 주세요.",
     vague: "유효하지 않은 코드입니다.",
+    code: "WINTER3000",
   },
 } satisfies FurtherTexts<typeof import("../../demos/redeem-code")>;

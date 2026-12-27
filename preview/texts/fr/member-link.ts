@@ -4,7 +4,7 @@ export default {
   texts: {
     link: "Associer une carte",
     linkNote:
-      "Saisissez 15 chiffres au choix ou appuyez sur le bouton de scan. onCheck s’exécute dès que le numéro est complet.",
+      "Saisissez 13 chiffres au choix ou appuyez sur le bouton de scan. onCheck s’exécute dès que le numéro est complet.",
     problems: "Cas d’erreur",
     problemsNote:
       "Le numéro reste toujours dans le champ pour éviter d’avoir à le retaper.",
@@ -18,9 +18,9 @@ export default {
       "Un message flou et un champ vidé obligent à deviner et à tout retaper.",
     vague: "Une erreur est survenue.",
     heading: "Associer une carte de fidélité",
-    programme: "Points Mirabelle",
-    second: "Club Verveine",
-    shop: "Halles Montclair",
+    programme: "Points Valprix",
+    second: "Espace Para",
+    shop: "Valprix",
     linkIt: "Associer cette carte",
     linkedCards: "Cartes associées",
     linkedSince: "Associée le 12 mai 2026",
@@ -28,6 +28,8 @@ export default {
     unlinked: "Dissociée",
     unlink: "Dissocier",
     undo: "Annuler",
+    digits: 13,
+    number: "2913048572164",
     currency: "EUR",
     points: 640,
     worth: 6.4,

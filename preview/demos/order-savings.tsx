@@ -63,11 +63,12 @@ export const texts = defineTexts({
       "合計金額だけが変わっても、何がいくら引かれたのかわかりません。",
     payment: "お支払い",
     codeName: "クーポンコード",
-    pointsName: "あおばポイント",
+    pointsName: "ヤオトモポイント",
     pointsNote: "残高1,240ポイント",
     giftName: "ギフトカード",
     giftNote: "残高¥3,000",
     pay: "{amount}を支払う",
+    code: "WINTER500",
     country: "JP",
     method: "card",
     currency: "JPY",
@@ -91,11 +92,12 @@ export const texts = defineTexts({
     adviceDont: "总价变了，却看不出每一项抵了多少。",
     payment: "付款",
     codeName: "兑换码",
-    pointsName: "云杉积分",
+    pointsName: "民丰超市积分",
     pointsNote: "可用 2,300 分",
     giftName: "礼品卡",
     giftNote: "余额 ¥60.00",
     pay: "支付 {amount}",
+    code: "MJ15K7P2",
     country: "CN",
     method: "wechat-pay",
     currency: "CNY",
@@ -120,11 +122,12 @@ export const texts = defineTexts({
     adviceDont: "The total drops, but nobody can see why.",
     payment: "Payment",
     codeName: "Promo code",
-    pointsName: "Juniper Points",
+    pointsName: "Mabry's Points",
     pointsNote: "Balance 1,240",
     giftName: "Gift card",
     giftNote: "Balance $30.00",
     pay: "Pay {amount}",
+    code: "WINTER8",
     country: "US",
     method: "card",
     currency: "USD",
@@ -142,7 +145,7 @@ function Checkout() {
   const t = useTexts(texts);
   const locale = useUiLocale();
   const country: string = t.country;
-  const [code, setCode] = useState("WINTER-24");
+  const [code, setCode] = useState(t.code);
   const [codeState, setCodeState] = useState<RedeemState>("done");
   const [usesPoints, setUsesPoints] = useState(true);
   const [points, setPoints] = useState(t.points);
@@ -178,7 +181,7 @@ function Checkout() {
           onRedeem={(read) => {
             setCodeState("checking");
             setTimeout(
-              () => setCodeState(read === "WINTER24" ? "done" : "missing"),
+              () => setCodeState(read === t.code ? "done" : "missing"),
               900,
             );
           }}

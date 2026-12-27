@@ -48,6 +48,7 @@ import { AmountChoice } from "../registry/ui/amount-choice";
 import { CountedAmount } from "../registry/ui/counted-amount";
 import { DigitsInput } from "../registry/ui/digits-input";
 import { GiftCard } from "../registry/ui/gift-card";
+import { CardPattern } from "../registry/ui/card-pattern";
 import { MemberCard } from "../registry/ui/member-card";
 import { MemberLink } from "../registry/ui/member-link";
 import { OrderCode } from "../registry/ui/order-code";
@@ -617,6 +618,15 @@ export const inputs = {
     ),
     bare: ({ turn }) => (
       <button type="button">Gift card ${isOdd(turn) ? 30 : 50}</button>
+    ),
+  },
+  "card-pattern": {
+    act: "none",
+    mochi: ({ turn }) => <CardPattern kind={isOdd(turn) ? "beans" : "waves"} />,
+    bare: ({ turn }) => (
+      <svg viewBox="0 0 100 63">
+        <path d={isOdd(turn) ? "M0 0h9v9z" : "M0 0h8v8z"} />
+      </svg>
     ),
   },
   "member-card": {

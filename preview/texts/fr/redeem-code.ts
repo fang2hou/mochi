@@ -17,5 +17,6 @@ export default {
     gain: "Remise 5 €",
     tooSmall: "Valable dès 50 €. Ajoutez encore 2 € pour l’utiliser.",
     vague: "Code invalide.",
+    code: "HIVER5",
   },
 } satisfies FurtherTexts<typeof import("../../demos/redeem-code")>;

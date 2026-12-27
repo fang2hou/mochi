@@ -2,7 +2,7 @@ import type { FurtherTexts } from "../../../src/define-texts";
 
 export default {
   texts: {
-    points: "Points Mirabelle",
+    points: "Points Valprix",
     gift: "Carte cadeau",
     currency: "EUR",
     total: 48,

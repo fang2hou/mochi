@@ -52,12 +52,20 @@ const memberTexts = {
 
 export interface MemberCardProps extends Omit<TillCardProps, "children"> {
   readonly name: string;
-  // The sign of the programme. Without one a neutral card stands in its place.
+  // The sign of the programme, or an `Icon` of what the shop sells. Small in the head, it grows as the card comes out: an
+  // icon large and pale behind the figures, the mark of a brand whole and in its colours beside them.
   readonly mark?: ReactNode;
   // The whole mark of a programme whose sign is its name. It stands in the place of both, and the name is read out.
   readonly wordmark?: ReactNode;
+  // On the face under what is written: a `CardPattern`, an element, or the address of a picture, which is toned down. The
+  // mark stays small beside it.
+  readonly background?: ReactNode;
   readonly level?: ReactNode;
+  // Points, or whatever is counted, such as visits that are left; say so by `pointsLabel` and `unit`.
   readonly points?: number;
+  readonly unit?: string;
+  // Money that lies on the card, in the place of points.
+  readonly balance?: number;
   // What the points are worth in a shop, in the money of `currency`.
   readonly worth?: number;
   readonly currency?: string;
@@ -86,8 +94,11 @@ export function MemberCard({
   name,
   mark,
   wordmark,
+  background,
   level,
   points,
+  unit,
+  balance,
   worth,
   currency = "JPY",
   locale: givenLocale,
@@ -112,16 +123,34 @@ export function MemberCard({
     },
     givenLocale,
   );
+  const figure = balance ?? points;
+  const grows = background === undefined && stamps === undefined;
   return (
-    <TillCard {...rest} className={classes("ui-member-card", className)}>
+    <TillCard
+      {...rest}
+      className={classes(
+        "ui-member-card",
+        grows && "ui-member-card--grows",
+        className,
+      )}
+    >
+      {background !== undefined && (
+        <span className="ui-member-card__background">
+          {typeof background === "string" ? (
+            <img alt="" src={background} draggable={false} />
+          ) : (
+            background
+          )}
+        </span>
+      )}
+      <span
+        className="ui-member-card__mark"
+        data-form={wordmark === undefined ? undefined : "word"}
+        data-head
+      >
+        {wordmark ?? mark ?? <Icon icon={MemberCardIcon} size={24} />}
+      </span>
       <span className="ui-member-card__head" data-head>
-        {wordmark === undefined ? (
-          <span className="ui-member-card__mark">
-            {mark ?? <Icon icon={MemberCardIcon} size={24} />}
-          </span>
-        ) : (
-          <span className="ui-member-card__wordmark">{wordmark}</span>
-        )}
         <span
           className={classes(
             "ui-member-card__name",
@@ -134,24 +163,31 @@ export function MemberCard({
           <span className="ui-member-card__level">{level}</span>
         )}
       </span>
-      {points !== undefined && (
+      {figure !== undefined && (
         <span className="ui-member-card__points">
           <span className="ui-member-card__label">{words.points}</span>
           <span className="ui-member-card__sum">
             <CountedAmount
               className="ui-member-card__figure"
-              value={points}
+              value={figure}
               locale={locale}
+              {...(balance !== undefined && {
+                currency,
+                short: Number.isInteger(balance),
+              })}
             />
-            {worth !== undefined && (
-              <span className="ui-member-card__worth ui-tabular">
-                {words.worth.replace(
-                  "{amount}",
-                  formatMoney(worth, { currency, locale }),
-                )}
-              </span>
+            {unit !== undefined && (
+              <span className="ui-member-card__unit">{unit}</span>
             )}
           </span>
+          {worth !== undefined && (
+            <span className="ui-member-card__worth ui-tabular">
+              {words.worth.replace(
+                "{amount}",
+                formatMoney(worth, { currency, locale }),
+              )}
+            </span>
+          )}
         </span>
       )}
       {stamps !== undefined && (

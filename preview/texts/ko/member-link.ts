@@ -4,7 +4,7 @@ export default {
   texts: {
     link: "카드 연동하기",
     linkNote:
-      "아무 숫자나 15자리를 입력하거나 스캔 버튼을 눌러 보세요. 자릿수를 모두 채우면 onCheck가 실행됩니다.",
+      "아무 숫자나 16자리를 입력하거나 스캔 버튼을 눌러 보세요. 자릿수를 모두 채우면 onCheck가 실행됩니다.",
     problems: "연동되지 않을 때",
     problemsNote:
       "오류가 나도 입력한 번호가 그대로 남아 다시 입력할 필요가 없습니다.",
@@ -19,9 +19,9 @@ export default {
       "모호한 안내만 띄우고 입력창까지 비우면 무엇이 잘못됐는지 알 수 없습니다.",
     vague: "문제가 발생했습니다.",
     heading: "멤버십 카드 연동",
-    programme: "솔잎포인트",
-    second: "여울리워드",
-    shop: "초록담장마트",
+    programme: "태성포인트",
+    second: "코스모아",
+    shop: "태성마트",
     linkIt: "이 카드 연동하기",
     linkedCards: "연동된 멤버십 카드",
     linkedSince: "2026년 5월 12일 연동",
@@ -29,6 +29,8 @@ export default {
     unlinked: "연동 해제됨",
     unlink: "연동 해제",
     undo: "되돌리기",
+    digits: 16,
+    number: "2906284017359462",
     currency: "KRW",
     points: 3200,
     worth: 3200,

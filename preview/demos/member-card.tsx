@@ -1,8 +1,21 @@
-import { Leaf, Link } from "lucide-react";
+import {
+  Clapperboard,
+  Coffee,
+  Croissant,
+  Dumbbell,
+  Link,
+  Pill,
+  Plane,
+  Scissors,
+  ShoppingBasket,
+} from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
+import { CardFace } from "../../registry/ui/card-face";
+import { CardPattern } from "../../registry/ui/card-pattern";
 import { Icon } from "../../registry/ui/icon";
 import { MemberCard } from "../../registry/ui/member-card";
+import { groupMemberNumber } from "../../registry/ui/member-number";
 import {
   DPointMark,
   PontaMark,
@@ -51,25 +64,53 @@ export const texts = defineTexts({
       "どの会員証か店員が一目でわかり、そのままコードをスキャンできます。",
     adviceDont: "番号だけでは店員が手入力する手間がかかります。",
     link: "会員証を連携",
-    first: "あおばポイント",
-    second: "みなとポイント",
-    shop: "そよかぜマート",
-    cafe: "こむぎ堂ベーカリー",
-    level: "シルバー",
-    nextLevel: "ゴールド",
-    untilNext: "260ポイント",
-    expiry: "120ポイントが1月31日に失効",
-    reward: "スタンプ10個でコーヒー1杯無料",
-    rewardReady: "次回のコーヒーが1杯無料です",
     addStamp: "スタンプを押す",
     newCard: "新しいカードを使う",
     codeChanges: "5分ごとに更新されます",
+    market: "ヤオトモ",
+    marketNote: "1月31日に120ポイント失効",
+    drug: "セガワ薬局",
+    drugNote: "毎月20日はポイント5倍",
+    cinema: "東都シネマズ",
+    cinemaLabel: "鑑賞本数",
+    cinemaUnit: "本",
+    cinemaNote: "あと2本で1本無料",
+    bakery: "ベーカリー内田",
+    bakeryNote: "スタンプ10個でパン1個無料",
+    bakeryReady: "次回はパン1個無料",
+    airline: "青葉航空マイレージ",
+    airlineLabel: "ステータス対象マイル",
+    airlineLevel: "シルバー",
+    airlineNext: "ゴールド",
+    airlineLeft: "11,800マイル",
+    studio: "KOGA HAIR",
+    studioLabel: "残り回数",
+    studioUnit: "回",
+    studioNote: "次回予約は1月16日 14:00",
+    coffee: "三田村珈琲店",
+    coffeeLabel: "残高",
+    coffeeNote: "3,000円チャージでドリンク券1枚",
+    prepaid: "回数券とチャージ残高",
+    backgrounds: "背景",
+    backgroundsNote:
+      "backgroundにはCardPatternや任意の要素、画像のURLを指定できます。指定するとマークは小さいまま表示されます。",
+    picture: "任意の画像を使う",
+    pictureNote:
+      "文字の背面で画像のトーンを抑えるため、文字の読みやすさが保たれます。",
+    numberOnly: "カード番号",
+    country: "JP",
     currency: "JPY",
+    marketNumber: "2904718360527418",
     points: 1240,
     worth: 1240,
-    secondPoints: 386,
-    secondWorth: 386,
-    shopPoints: 740,
+    drugNumber: "2906153827401965",
+    drugPoints: 868,
+    drugWorth: 868,
+    cinemaNumber: "2907482059316240",
+    cinemaCount: 4,
+    visits: 3,
+    coffeeNumber: "2903627485019372",
+    stored: 2340,
   },
   zh: {
     till: "收银台出示",
@@ -89,25 +130,52 @@ export const texts = defineTexts({
     adviceDo: "店员一眼就能认出是哪张会员卡，并直接扫描旁边的码。",
     adviceDont: "只显示一串卡号，店员只能手动输入。",
     link: "绑定会员卡",
-    first: "云杉积分",
-    second: "湾畔优享",
-    shop: "竹巷生鲜",
-    cafe: "街角烘焙",
-    level: "银卡",
-    nextLevel: "金卡",
-    untilNext: "260 积分",
-    expiry: "120 积分将于 1 月 31 日过期",
-    reward: "集满 10 个章赠一杯咖啡",
-    rewardReady: "下一杯咖啡免费",
     addStamp: "盖一个章",
     newCard: "换一张新卡",
     codeChanges: "每 5 分钟自动刷新",
+    market: "民丰超市",
+    marketNote: "300积分将于1月31日到期",
+    drug: "九点咖啡",
+    drugNote: "每周三会员第二杯半价",
+    cinema: "东环影城",
+    cinemaLabel: "剩余兑换券",
+    cinemaUnit: "张",
+    cinemaNote: "有效期至2027年3月31日",
+    bakery: "陈记面包房",
+    bakeryNote: "集满10个章送面包一个",
+    bakeryReady: "已集满，下一个面包免费",
+    airline: "鸿雁俱乐部",
+    airlineLabel: "定级里程",
+    airlineLevel: "银卡",
+    airlineNext: "金卡",
+    airlineLeft: "11,800里程",
+    studio: "开练健身",
+    studioLabel: "剩余次数",
+    studioUnit: "次",
+    studioNote: "有效期至2027年3月31日",
+    coffee: "首艺造型",
+    coffeeLabel: "余额",
+    coffeeNote: "余额支付享8折",
+    prepaid: "次卡与储值卡",
+    backgrounds: "卡面背景",
+    backgroundsNote:
+      "background 支持 CardPattern、任意元素或图片地址，设置后标识会保持小尺寸。",
+    picture: "自定义图片",
+    pictureNote: "文字背后的图片会自动压暗，确保内容清晰可读。",
+    numberOnly: "卡号",
+    country: "CN",
     currency: "CNY",
+    marketNumber: "2908610374925186",
     points: 2300,
     worth: 23,
-    secondPoints: 860,
-    secondWorth: 8.6,
-    shopPoints: 740,
+    drugNumber: "2904173862059317",
+    drugPoints: 865,
+    drugWorth: 8.65,
+    cinemaNumber: "2905029471836625",
+    cinemaCount: 3,
+    visits: 6,
+    coffeeNumber: "2901746350928413",
+    stored: 386,
   },
   en: {
     till: "At the register",
@@ -132,31 +200,59 @@ export const texts = defineTexts({
       "Cashiers can spot which card it is at a glance and scan the code beside it.",
     adviceDont: "A bare number has to be keyed in by hand.",
     link: "Link a card",
-    first: "Juniper Points",
-    second: "Harbor Rewards",
-    shop: "Paper Lane Grocery",
-    cafe: "Corner Oven",
-    level: "Silver",
-    nextLevel: "Gold",
-    untilNext: "260 points",
-    expiry: "120 points expire Jan 31",
-    reward: "10 stamps for a free coffee",
-    rewardReady: "Your next coffee is free",
     addStamp: "Add a stamp",
     newCard: "Start a new card",
     codeChanges: "Refreshes every 5 minutes",
+    market: "Mabry's Market",
+    marketNote: "200 points expire Jan 31",
+    drug: "Sutton Drugs",
+    drugNote: "$10 off at 1,000 points",
+    cinema: "Harlow Cinemas",
+    cinemaLabel: "Points balance",
+    cinemaUnit: "pts",
+    cinemaNote: "160 points to a free ticket",
+    bakery: "9th St. Bakery",
+    bakeryNote: "10 stamps for a free coffee",
+    bakeryReady: "Next coffee is free",
+    airline: "NorthAir Miles",
+    airlineLabel: "Qualifying miles",
+    airlineLevel: "Silver",
+    airlineNext: "Gold",
+    airlineLeft: "11,800 miles",
+    studio: "Room 4 Pilates",
+    studioLabel: "Remaining",
+    studioUnit: "classes",
+    studioNote: "Expires March 31, 2027",
+    coffee: "Otis Coffee",
+    coffeeLabel: "Balance",
+    coffeeNote: "1 star per $1 spent",
+    prepaid: "Visits and stored value",
+    backgrounds: "Backgrounds",
+    backgroundsNote:
+      "background accepts a CardPattern, an element, or an image URL. The logo stays small.",
+    picture: "Custom image",
+    pictureNote: "Images are dimmed behind the text to keep it readable.",
+    numberOnly: "Card number",
+    country: "US",
     currency: "USD",
+    marketNumber: "441820365517",
     points: 1240,
     worth: 12.4,
-    secondPoints: 386,
-    secondWorth: 3.86,
-    shopPoints: 740,
+    drugNumber: "449073182640",
+    drugPoints: 865,
+    drugWorth: 8.65,
+    cinemaNumber: "442516908374",
+    cinemaCount: 340,
+    visits: 6,
+    coffeeNumber: "447360295181",
+    stored: 18.4,
   },
 });
 
 function AtTheTill() {
   const t = useTexts(texts);
   const [card, setCard] = useState<string>();
+  const country: string = t.country;
   return (
     <CardWallet
       value={card}
@@ -169,42 +265,47 @@ function AtTheTill() {
       }
     >
       <MemberCard
-        value="first"
-        name={t.first}
-        color="var(--color-warning)"
-        number="000012345678901"
+        value="market"
+        name={t.market}
+        mark={<Icon icon={ShoppingBasket} size={24} />}
+        color="var(--color-success)"
+        number={t.marketNumber}
         points={t.points}
         worth={t.worth}
         currency={t.currency}
-        note={t.expiry}
+        note={t.marketNote}
       />
       <MemberCard
-        value="second"
-        name={t.second}
-        color="var(--color-danger)"
-        number="000098765432109"
-        points={t.secondPoints}
-        worth={t.secondWorth}
+        value="drug"
+        name={t.drug}
+        mark={<Icon icon={country === "CN" ? Coffee : Pill} size={24} />}
+        color="var(--color-ai)"
+        number={t.drugNumber}
+        points={t.drugPoints}
+        {...(t.drugWorth > 0 && { worth: t.drugWorth })}
         currency={t.currency}
+        note={t.drugNote}
       />
       <MemberCard
-        value="shop"
-        name={t.shop}
-        mark={<Icon icon={Leaf} size={24} />}
-        level={t.level}
-        color="var(--color-success)"
-        number="0000246813579"
-        points={t.shopPoints}
-        next={{ name: t.nextLevel, left: t.untilNext, share: 0.74 }}
+        value="cinema"
+        name={t.cinema}
+        mark={<Icon icon={Clapperboard} size={24} />}
+        color="var(--color-danger)"
+        number={t.cinemaNumber}
+        points={t.cinemaCount}
+        pointsLabel={t.cinemaLabel}
+        unit={t.cinemaUnit}
+        note={t.cinemaNote}
       />
       <MemberCard
-        value="cafe"
-        name={t.cafe}
+        value="bakery"
+        name={t.bakery}
+        mark={<Icon icon={Croissant} size={24} />}
         color="var(--color-accent-fill)"
         format="qr"
-        number="0000135792468"
+        number="29405182"
         stamps={{ got: 7, of: 10 }}
-        note={t.reward}
+        note={t.bakeryNote}
       />
     </CardWallet>
   );
@@ -217,28 +318,28 @@ function JapanesePrograms() {
         value="ponta"
         name="Ponta"
         wordmark={<PontaMark form="full" />}
-        number="000012345678901"
+        number="290071385642017"
         points={1240}
       />
       <MemberCard
         value="d-point"
         name="dポイント"
         mark={<DPointMark />}
-        number="000098765432109"
+        number="290346918250734"
         points={386}
       />
       <MemberCard
         value="rakuten"
         name="楽天ポイント"
         mark={<RakutenPointMark />}
-        number="0000135792468013"
+        number="2905681730294715"
         points={2050}
       />
       <MemberCard
         value="v-point"
         name="Vポイント"
         mark={<VPointMark />}
-        number="0000246813579024"
+        number="2908317640592836"
         points={92}
       />
     </CardWallet>
@@ -250,15 +351,66 @@ function OneCard() {
   return (
     <MemberCard
       defaultOpen
-      name={t.first}
-      color="var(--color-warning)"
-      number="000012345678901"
+      name={t.market}
+      mark={<Icon icon={ShoppingBasket} size={24} />}
+      color="var(--color-success)"
+      number={t.marketNumber}
       points={t.points}
       worth={t.worth}
       currency={t.currency}
-      note={t.expiry}
+      note={t.marketNote}
       style={{ width: 360 }}
     />
+  );
+}
+
+function Level() {
+  const t = useTexts(texts);
+  return (
+    <MemberCard
+      name={t.airline}
+      mark={<Icon icon={Plane} size={24} />}
+      level={t.airlineLevel}
+      color="var(--color-series-4)"
+      number="290481736"
+      groups={[3, 3, 3]}
+      points={38_200}
+      pointsLabel={t.airlineLabel}
+      next={{ name: t.airlineNext, left: t.airlineLeft, share: 0.764 }}
+      style={{ width: 360 }}
+    />
+  );
+}
+
+function VisitsAndBalance() {
+  const t = useTexts(texts);
+  const country: string = t.country;
+  return (
+    <CardWallet defaultValue="studio" style={{ width: 360 }}>
+      <MemberCard
+        value="studio"
+        name={t.studio}
+        mark={<Icon icon={country === "JP" ? Scissors : Dumbbell} size={24} />}
+        color="var(--color-series-5)"
+        format="qr"
+        number="29160483"
+        points={t.visits}
+        pointsLabel={t.studioLabel}
+        unit={t.studioUnit}
+        note={t.studioNote}
+      />
+      <MemberCard
+        value="coffee"
+        name={t.coffee}
+        mark={<Icon icon={country === "CN" ? Scissors : Coffee} size={24} />}
+        color="var(--color-warning)"
+        number={t.coffeeNumber}
+        balance={t.stored}
+        currency={t.currency}
+        pointsLabel={t.coffeeLabel}
+        note={t.coffeeNote}
+      />
+    </CardWallet>
   );
 }
 
@@ -278,28 +430,102 @@ function Stamps() {
         {got === 10 ? t.newCard : t.addStamp}
       </Button>
       <MemberCard
-        name={t.cafe}
+        name={t.bakery}
+        mark={<Icon icon={Croissant} size={24} />}
         color="var(--color-accent-fill)"
         format="qr"
-        number="0000135792468"
+        number="29405182"
         stamps={{ got, of: 10 }}
-        note={got === 10 ? t.rewardReady : t.reward}
+        note={got === 10 ? t.bakeryReady : t.bakeryNote}
       />
     </div>
   );
 }
 
-function Level() {
+function Backgrounds() {
+  const t = useTexts(texts);
+  const country: string = t.country;
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+        alignItems: "start",
+        justifyItems: "center",
+        gap: "var(--space-8)",
+        width: "100%",
+      }}
+    >
+      <MemberCard
+        background={<CardPattern kind="beans" />}
+        name={country === "CN" ? t.drug : t.coffee}
+        mark={<Icon icon={Coffee} size={24} />}
+        color="var(--color-warning)"
+        number={country === "CN" ? t.drugNumber : t.coffeeNumber}
+        points={country === "CN" ? t.drugPoints : 12}
+      />
+      <MemberCard
+        background={<CardPattern kind="leaves" />}
+        name={t.market}
+        mark={<Icon icon={ShoppingBasket} size={24} />}
+        color="var(--color-success)"
+        number={t.marketNumber}
+        points={t.points}
+        worth={t.worth}
+        currency={t.currency}
+      />
+      <MemberCard
+        background={<CardPattern kind="waves" />}
+        name={t.airline}
+        mark={<Icon icon={Plane} size={24} />}
+        level={t.airlineLevel}
+        color="var(--color-series-4)"
+        number="290481736"
+        groups={[3, 3, 3]}
+        points={38_200}
+        pointsLabel={t.airlineLabel}
+      />
+      <MemberCard
+        background={<CardPattern kind="seats" />}
+        name={t.cinema}
+        mark={<Icon icon={Clapperboard} size={24} />}
+        color="var(--color-danger)"
+        number={t.cinemaNumber}
+        points={t.cinemaCount}
+        pointsLabel={t.cinemaLabel}
+        unit={t.cinemaUnit}
+      />
+      <MemberCard
+        background={<CardPattern kind="sweets" />}
+        name={t.bakery}
+        mark={<Icon icon={Croissant} size={24} />}
+        color="var(--color-accent-fill)"
+        format="qr"
+        number="29405182"
+        note={t.bakeryReady}
+      />
+    </div>
+  );
+}
+
+const picture = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 540"><path fill="skyblue" d="M0 0h856v540H0z"/><circle cx="668" cy="150" r="58" fill="lemonchiffon"/><path fill="steelblue" d="M300 400 520 170l90 96 74-70 172 190v154H300z"/><path fill="seagreen" d="M0 430q220-130 440-30t416-40v180H0z"/><path fill="darkgreen" d="M0 500q260-90 500-20t356-30v90H0z"/></svg>',
+)}`;
+
+function OwnPicture() {
   const t = useTexts(texts);
   return (
     <MemberCard
-      name={t.shop}
-      mark={<Icon icon={Leaf} size={24} />}
-      level={t.level}
-      color="var(--color-success)"
-      number="0000246813579"
-      points={t.shopPoints}
-      next={{ name: t.nextLevel, left: t.untilNext, share: 0.74 }}
+      background={picture}
+      name={t.airline}
+      mark={<Icon icon={Plane} size={24} />}
+      level={t.airlineLevel}
+      color="var(--color-series-4)"
+      number="290481736"
+      groups={[3, 3, 3]}
+      points={38_200}
+      pointsLabel={t.airlineLabel}
+      next={{ name: t.airlineNext, left: t.airlineLeft, share: 0.764 }}
       style={{ width: 360 }}
     />
   );
@@ -312,18 +538,20 @@ function CodeFormat() {
       <MemberCard
         format="bar"
         defaultOpen
-        name={t.shop}
+        name={t.market}
+        mark={<Icon icon={ShoppingBasket} size={24} />}
         color="var(--color-success)"
-        number="0000246813579"
-        points={t.shopPoints}
+        number={t.marketNumber}
+        points={t.points}
       />
       <MemberCard
         format="qr"
         defaultOpen
-        name={t.shop}
+        name={t.market}
+        mark={<Icon icon={ShoppingBasket} size={24} />}
         color="var(--color-success)"
-        number="0000246813579"
-        points={t.shopPoints}
+        number={t.marketNumber}
+        points={t.points}
       />
     </Variants>
   );
@@ -334,14 +562,44 @@ function CodeNote() {
   return (
     <MemberCard
       defaultOpen
-      name={t.second}
+      name={t.cinema}
+      mark={<Icon icon={Clapperboard} size={24} />}
       color="var(--color-danger)"
-      number="000098765432109"
-      code="M000098765432109"
+      number={t.cinemaNumber}
+      code={`M${t.cinemaNumber}7340`}
       codeNote={t.codeChanges}
-      points={t.secondPoints}
+      points={t.cinemaCount}
+      pointsLabel={t.cinemaLabel}
+      unit={t.cinemaUnit}
       style={{ width: 360 }}
     />
+  );
+}
+
+function NumberAlone() {
+  const t = useTexts(texts);
+  return (
+    <CardFace color="var(--color-success)" style={{ width: 300 }}>
+      <span
+        style={{
+          position: "absolute",
+          inset: "var(--space-10)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }}
+      >
+        <strong>{t.market}</strong>
+        <span>
+          <span style={{ display: "block", fontSize: "var(--text-xs)" }}>
+            {t.numberOnly}
+          </span>
+          <span className="ui-tabular">
+            {groupMemberNumber(t.marketNumber)}
+          </span>
+        </span>
+      </span>
+    </CardFace>
   );
 }
 
@@ -358,28 +616,30 @@ export default function MemberCardDemo() {
       />
       <Example title={t.one} note={t.oneNote} of={OneCard} />
       <Example title={t.levels} of={Level} />
+      <Example title={t.prepaid} ground="desk" of={VisitsAndBalance} />
       <Example title={t.stamps} of={Stamps} />
+      <Example
+        title={t.backgrounds}
+        note={t.backgroundsNote}
+        of={Backgrounds}
+      />
+      <Example title={t.picture} note={t.pictureNote} of={OwnPicture} />
       <Example title={t.formats} note={t.formatsNote} of={CodeFormat} />
       <Example title={t.codeNote} note={t.codeNoteNote} of={CodeNote} />
       <Advice title={t.advice}>
         <DemoDo note={t.adviceDo}>
           <MemberCard
             defaultOpen
-            name={t.shop}
+            name={t.market}
+            mark={<Icon icon={ShoppingBasket} size={24} />}
             color="var(--color-success)"
-            number="0000246813579"
-            points={t.shopPoints}
+            number={t.marketNumber}
+            points={t.points}
             style={{ width: 300 }}
           />
         </DemoDo>
         <DemoDont note={t.adviceDont}>
-          <MemberCard
-            name={t.shop}
-            color="var(--color-success)"
-            number="0000246813579"
-            note="0000 2468 1357 9"
-            style={{ width: 300 }}
-          />
+          <NumberAlone />
         </DemoDont>
       </Advice>
     </Examples>

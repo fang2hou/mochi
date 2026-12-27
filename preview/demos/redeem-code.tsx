@@ -34,6 +34,7 @@ export const texts = defineTexts({
     gain: "¥500引き",
     tooSmall: "¥5,000以上のご注文で使えます。あと¥200で適用できます。",
     vague: "無効なコードです。",
+    code: "WINTER500",
   },
   zh: {
     basic: "基础用法",
@@ -49,6 +50,7 @@ export const texts = defineTexts({
     gain: "立减 ¥15",
     tooSmall: "满 ¥150 可用，还差 ¥22。",
     vague: "兑换码无效。",
+    code: "MJ15K7P2",
   },
   en: {
     basic: "Basic usage",
@@ -65,6 +67,7 @@ export const texts = defineTexts({
     gain: "$8 off",
     tooSmall: "Valid on orders of $75 or more. Add $11 to use it.",
     vague: "Invalid code.",
+    code: "WINTER8",
   },
 });
 
@@ -158,7 +161,7 @@ function Results() {
 
 function OwnMessage() {
   const t = useTexts(texts);
-  const [code, setCode] = useState("WINTER-24");
+  const [code, setCode] = useState(t.code);
   return (
     <RedeemCode
       value={code}
@@ -167,6 +170,45 @@ function OwnMessage() {
       message={t.tooSmall}
       onRedeem={nothing}
       style={{ width: 400 }}
+    />
+  );
+}
+
+function SaysWhy() {
+  const t = useTexts(texts);
+  const [code, setCode] = useState(t.code);
+  const [state, setState] = useState<RedeemState>("unfit");
+  return (
+    <RedeemCode
+      state={state}
+      value={code}
+      message={t.tooSmall}
+      onValueChange={(next) => {
+        setCode(next);
+        setState("idle");
+      }}
+      onRedeem={() => setState("unfit")}
+    />
+  );
+}
+
+function OnlyInvalid() {
+  const t = useTexts(texts);
+  const [code, setCode] = useState("");
+  const [state, setState] = useState<RedeemState>("missing");
+  return (
+    <RedeemCode
+      state={state}
+      value={code}
+      message={t.vague}
+      onValueChange={(next) => {
+        setCode(next);
+        setState("idle");
+      }}
+      onRedeem={() => {
+        setCode("");
+        setState("missing");
+      }}
     />
   );
 }
@@ -180,22 +222,10 @@ export default function RedeemCodeDemo() {
       <Example title={t.ownMessage} note={t.ownMessageNote} of={OwnMessage} />
       <Advice title={t.advice}>
         <DemoDo note={t.adviceDo}>
-          <RedeemCode
-            state="unfit"
-            value="WINTER-24"
-            message={t.tooSmall}
-            onValueChange={nothing}
-            onRedeem={nothing}
-          />
+          <SaysWhy />
         </DemoDo>
         <DemoDont note={t.adviceDont}>
-          <RedeemCode
-            state="missing"
-            value=""
-            message={t.vague}
-            onValueChange={nothing}
-            onRedeem={nothing}
-          />
+          <OnlyInvalid />
         </DemoDont>
       </Advice>
     </Examples>

@@ -33,9 +33,9 @@ import { MemberLink } from "./member-link";
 
 <MemberLink
   state="taken"
-  name="Juniper Points"
-  value="000012345678901"
-  rule={{ digits: 15 }}
+  name="Mabry's Points"
+  value="441820365517"
+  rule={{ digits: 12 }}
   onValueChange={nothing}
   onCheck={nothing}
   style={{ minHeight: 198 }}

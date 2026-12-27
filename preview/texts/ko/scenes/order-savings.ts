@@ -2,7 +2,7 @@ import type { FurtherTexts } from "../../../src/define-texts";
 
 export default {
   texts: {
-    points: "솔잎포인트",
+    points: "태성포인트",
     gift: "기프트카드",
     currency: "KRW",
     total: 38000,

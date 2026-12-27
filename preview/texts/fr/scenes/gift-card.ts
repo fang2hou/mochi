@@ -2,7 +2,7 @@ import type { FurtherTexts } from "../../../src/define-texts";
 
 export default {
   texts: {
-    shop: "Librairie L’Écume",
+    shop: "Librairie Carnot",
     message: "Merci pour tout !",
     giver: "Clara",
     currency: "EUR",

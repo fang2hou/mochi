@@ -19,35 +19,138 @@
     white-space: nowrap;
   }
 
-  .ui-member-card__mark {
-    display: grid;
-    flex: none;
-    place-items: center start;
-    width: 10cqw;
-    height: 7.2cqw;
+  /* It is laid out as large as it becomes, so it is sharp there, and stands small in the head until then: one element,
+     moved by the spring of the card itself. */
+  .ui-member-card .ui-card-face__side > .ui-member-card__mark {
+    --large: 26cqw;
+    --small: calc(7.2 / 26);
+    --from-left: -60cqw;
+    --from-top: -13.1cqw;
+
+    top: 18cqw;
+    right: auto;
+    left: 67cqw;
+    transform-origin: 0 0;
+    translate: 0 var(--from-top);
+    transform: translateX(var(--from-left)) scale(var(--small));
+    transition:
+      translate var(--draw),
+      transform var(--draw),
+      opacity var(--draw);
   }
 
   .ui-member-card__mark > :is(svg, img) {
+    display: block;
     width: auto;
-    max-width: 100%;
-    height: 7.2cqw;
+    height: var(--large);
   }
 
-  .ui-member-card__wordmark {
-    flex: 1;
+  /* An icon of ours may run over the edge, and what is written stands on it. */
+  .ui-member-card .ui-card-face__side > .ui-member-card__mark:has(> .ui-icon) {
+    --large: 46cqw;
+    --small: calc(7.2 / 46);
+    --from-left: -53cqw;
+    --from-top: -22.1cqw;
+
+    top: 27cqw;
+    left: 60cqw;
   }
 
-  .ui-member-card__wordmark > :is(svg, img) {
-    width: auto;
-    height: 8.4cqw;
+  .ui-member-card .ui-card-face__side > .ui-member-card__mark[data-form] {
+    --large: 18cqw;
+    --small: calc(8.4 / 18);
+    --from-left: calc(100% - 86cqw);
+    --from-top: -16.7cqw;
+
+    top: 21cqw;
+    right: 7cqw;
+    left: auto;
+  }
+
+  .ui-member-card--grows[data-seen]
+    .ui-card-face__side
+    > .ui-member-card__mark {
+    --from-left: 0px;
+    --from-top: 0px;
+    --small: 1;
+  }
+
+  .ui-member-card--grows[data-seen]
+    .ui-card-face__side
+    > .ui-member-card__mark:has(> .ui-icon) {
+    opacity: 0.13;
   }
 
   .ui-member-card__name {
     flex: 1;
+    translate: 12.4cqw 0;
+    transition: translate var(--draw);
     min-width: 0;
     overflow: hidden;
     font-weight: 700;
     text-overflow: ellipsis;
+  }
+
+  /* The name goes into the room the mark has left. */
+  .ui-member-card--grows[data-seen] .ui-member-card__name {
+    translate: 0 0;
+  }
+
+  /* It goes down from the head before it goes aside, and comes back the other way round, so it never crosses the name. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-member-card--grows .ui-card-face__side > .ui-member-card__mark {
+      transition-duration: 450ms;
+      transition-delay: 110ms, 0s, 0s;
+    }
+
+    .ui-member-card--grows[data-seen]
+      .ui-card-face__side
+      > .ui-member-card__mark {
+      transition-duration: 560ms, 450ms, 450ms;
+      transition-delay: 0s, 110ms, 110ms;
+    }
+
+    .ui-member-card--grows .ui-member-card__name {
+      transition-duration: 450ms;
+    }
+
+    .ui-member-card--grows[data-seen] .ui-member-card__name {
+      transition-delay: 110ms;
+    }
+  }
+
+  .ui-member-card .ui-card-face__side > .ui-member-card__background {
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .ui-member-card__background > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ui-member-card__background > img {
+    object-fit: cover;
+  }
+
+  /* So much of the ground lies over a picture that the darkest and the lightest of them leave 4.5 to the letters, but
+     for the room at the right, where nothing is written. */
+  .ui-member-card__background:has(> img)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--face-ground);
+    opacity: 0.8;
+    mask-image: radial-gradient(
+      ellipse 30cqw 17cqw at 78cqw 32cqw,
+      rgb(from black r g b / 0.2) 35%,
+      black
+    );
+  }
+
+  .ui-member-card:has(.ui-member-card__background > img) .ui-card-face {
+    --face-ink-2: var(--face-ink);
   }
 
   .ui-member-card__level {
@@ -73,8 +176,7 @@
   .ui-member-card__sum {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 3cqw;
+    gap: 1.6cqw;
     line-height: 13cqw;
     white-space: nowrap;
   }
@@ -85,9 +187,16 @@
     letter-spacing: -0.01em;
   }
 
+  .ui-member-card__unit {
+    color: var(--face-ink-2);
+    font-size: 4.4cqw;
+    font-weight: 500;
+  }
+
   .ui-member-card__worth {
     color: var(--face-ink-2);
-    font-size: 4.2cqw;
+    font-size: 3.7cqw;
+    line-height: 5.4cqw;
     font-weight: 500;
   }
 

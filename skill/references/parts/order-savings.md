@@ -36,7 +36,7 @@ import { OrderSaving, OrderSavings, PointsAmount } from "./order-savings";
 <OrderSavings total={64} left={left} currency="USD" style={{ width: 400 }}>
   <OrderSaving
     mark={<Icon icon={MemberCardIcon} size={20} />}
-    name="Juniper Points"
+    name="Mabry's Points"
     note="Balance 1,240"
     off={saving?.off ?? 0}
     left={left}

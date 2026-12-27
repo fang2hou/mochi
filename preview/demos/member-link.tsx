@@ -44,9 +44,9 @@ export const texts = defineTexts({
       "曖昧なエラー文で入力欄まで空になると、何が悪かったのかわかりません。",
     vague: "エラーが発生しました。",
     heading: "会員証を連携",
-    programme: "あおばポイント",
-    second: "みなとポイント",
-    shop: "そよかぜマート",
+    programme: "ヤオトモポイント",
+    second: "セガワ薬局",
+    shop: "ヤオトモ",
     linkIt: "この会員証を連携",
     linkedCards: "連携済みの会員証",
     linkedSince: "2026年5月12日に連携",
@@ -54,6 +54,8 @@ export const texts = defineTexts({
     unlinked: "連携を解除しました",
     unlink: "連携解除",
     undo: "元に戻す",
+    digits: 15,
+    number: "290071385642017",
     currency: "JPY",
     points: 1240,
     worth: 1240,
@@ -61,7 +63,7 @@ export const texts = defineTexts({
   zh: {
     link: "绑定会员卡",
     linkNote:
-      "输入任意 15 位数字，或点击扫码按钮。输满位数后会自动触发 onCheck。",
+      "输入任意 16 位数字，或点击扫码按钮。输满位数后会自动触发 onCheck。",
     problems: "绑定失败",
     problemsNote: "出错时卡号会保留在输入框中，无需重新输入。",
     checkDigit: "校验位查错",
@@ -73,9 +75,9 @@ export const texts = defineTexts({
     adviceDont: "提示含糊又清空输入框，只会让人无从下手。",
     vague: "出错了。",
     heading: "绑定会员卡",
-    programme: "云杉积分",
-    second: "湾畔优享",
-    shop: "竹巷生鲜",
+    programme: "民丰超市积分",
+    second: "九点咖啡",
+    shop: "民丰超市",
     linkIt: "绑定此卡",
     linkedCards: "已绑定的会员卡",
     linkedSince: "2026年5月12日绑定",
@@ -83,6 +85,8 @@ export const texts = defineTexts({
     unlinked: "已解绑",
     unlink: "解绑",
     undo: "撤销",
+    digits: 16,
+    number: "2908610374925186",
     currency: "CNY",
     points: 2300,
     worth: 23,
@@ -90,7 +94,7 @@ export const texts = defineTexts({
   en: {
     link: "Link a card",
     linkNote:
-      "Enter any 15 digits or use the scan button. onCheck runs as soon as the number is complete.",
+      "Enter any 12 digits or use the scan button. onCheck runs as soon as the number is complete.",
     problems: "Error states",
     problemsNote: "The number stays in the field so nobody has to retype it.",
     checkDigit: "Check-digit typos",
@@ -102,9 +106,9 @@ export const texts = defineTexts({
     adviceDont: "A vague error and a cleared field leave people guessing.",
     vague: "Something went wrong.",
     heading: "Link a member card",
-    programme: "Juniper Points",
-    second: "Harbor Rewards",
-    shop: "Paper Lane Grocery",
+    programme: "Mabry's Points",
+    second: "Sutton Drugs",
+    shop: "Mabry's Market",
     linkIt: "Link this card",
     linkedCards: "Linked cards",
     linkedSince: "Linked May 12, 2026",
@@ -112,6 +116,8 @@ export const texts = defineTexts({
     unlinked: "Unlinked",
     unlink: "Unlink",
     undo: "Undo",
+    digits: 12,
+    number: "441820365517",
     currency: "USD",
     points: 1240,
     worth: 12.4,
@@ -142,7 +148,7 @@ function LinkACard() {
       <MemberLink
         name={t.programme}
         value={number}
-        rule={{ digits: 15 }}
+        rule={{ digits: t.digits }}
         state={state}
         onValueChange={(next) => {
           asked.current += 1;
@@ -151,7 +157,7 @@ function LinkACard() {
         }}
         onCheck={check}
         onScan={() => {
-          setNumber("000012345678901");
+          setNumber(t.number);
           check();
         }}
       >
@@ -184,8 +190,8 @@ function Problems() {
       <MemberLink
         state="taken"
         name={t.programme}
-        value="000012345678901"
-        rule={{ digits: 15 }}
+        value={t.number}
+        rule={{ digits: t.digits }}
         onValueChange={nothing}
         onCheck={nothing}
         style={{ minHeight: 198 }}
@@ -193,8 +199,8 @@ function Problems() {
       <MemberLink
         state="missing"
         name={t.programme}
-        value="000012345678901"
-        rule={{ digits: 15 }}
+        value={t.number}
+        rule={{ digits: t.digits }}
         onValueChange={nothing}
         onCheck={nothing}
         style={{ minHeight: 198 }}
@@ -202,8 +208,8 @@ function Problems() {
       <MemberLink
         state="down"
         name={t.programme}
-        value="000012345678901"
-        rule={{ digits: 15 }}
+        value={t.number}
+        rule={{ digits: t.digits }}
         onValueChange={nothing}
         onCheck={nothing}
         style={{ minHeight: 198 }}
@@ -214,7 +220,7 @@ function Problems() {
 
 function CheckDigit() {
   const t = useTexts(texts);
-  const [number, setNumber] = useState("2900000000015");
+  const [number, setNumber] = useState("2938105746091");
   return (
     <MemberLink
       name={t.shop}
@@ -268,6 +274,48 @@ function Unlink() {
   );
 }
 
+function NamesTheReason() {
+  const t = useTexts(texts);
+  const [number, setNumber] = useState(t.number);
+  const [state, setState] = useState<MemberLinkState>("taken");
+  return (
+    <MemberLink
+      state={state}
+      name={t.programme}
+      value={number}
+      rule={{ digits: t.digits }}
+      onValueChange={(next) => {
+        setNumber(next);
+        setState("idle");
+      }}
+      onCheck={() => setState("taken")}
+    />
+  );
+}
+
+function LeavesThemGuessing() {
+  const t = useTexts(texts);
+  const [number, setNumber] = useState("");
+  const [state, setState] = useState<MemberLinkState>("missing");
+  return (
+    <MemberLink
+      state={state}
+      name={t.programme}
+      value={number}
+      rule={{ digits: t.digits }}
+      texts={{ missing: t.vague }}
+      onValueChange={(next) => {
+        setNumber(next);
+        setState("idle");
+      }}
+      onCheck={() => {
+        setNumber("");
+        setState("missing");
+      }}
+    />
+  );
+}
+
 export default function MemberLinkDemo() {
   const t = useTexts(texts);
   return (
@@ -278,25 +326,10 @@ export default function MemberLinkDemo() {
       <Example title={t.unlinking} of={Unlink} />
       <Advice title={t.advice}>
         <DemoDo note={t.adviceDo}>
-          <MemberLink
-            state="taken"
-            name={t.programme}
-            value="000012345678901"
-            rule={{ digits: 15 }}
-            onValueChange={nothing}
-            onCheck={nothing}
-          />
+          <NamesTheReason />
         </DemoDo>
         <DemoDont note={t.adviceDont}>
-          <MemberLink
-            state="missing"
-            name={t.programme}
-            value=""
-            rule={{ digits: 15 }}
-            texts={{ missing: t.vague }}
-            onValueChange={nothing}
-            onCheck={nothing}
-          />
+          <LeavesThemGuessing />
         </DemoDont>
       </Advice>
     </Examples>

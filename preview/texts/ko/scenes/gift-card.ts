@@ -2,7 +2,7 @@ import type { FurtherTexts } from "../../../src/define-texts";
 
 export default {
   texts: {
-    shop: "푸른잎책방",
+    shop: "청계문고",
     message: "항상 고마워요",
     giver: "서연",
     currency: "KRW",

@@ -13,7 +13,7 @@ export default {
     advice: "標示剩餘餘額",
     adviceDo: "結帳前就能在卡面上看清餘額與有效期限。",
     adviceDont: "只寫原始面額，看不出裡面還剩多少錢。",
-    shop: "藍蕨書店",
+    shop: "新南書局",
     giver: "品妤",
     message: "生日快樂，挑本喜歡的書慢慢讀。",
     until: "效期至 2027 年 12 月 31 日",
