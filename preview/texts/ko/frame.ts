@@ -2,6 +2,12 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "version-list": "버전 목록",
+    "proposed-change": "수정 제안",
+    "traced-text": "출처 추적 본문",
+    "source-conflict": "출처 충돌",
+    "finding-list": "추출 항목",
+    recording: "녹음",
     "booking-card": "예약 카드",
     "attendee-list": "참석자 목록",
     availability: "가능 시간표",

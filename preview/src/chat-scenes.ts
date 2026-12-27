@@ -1,6 +1,7 @@
 import {
   CalendarSearch,
   ClipboardList,
+  FilePenLine,
   Luggage,
   type LucideIcon,
   ReceiptText,
@@ -9,6 +10,7 @@ import type { Script } from "./chat-script";
 import { expenseTexts } from "./expense-texts";
 import { type SiteLanguage, type Texts, textsIn } from "./language";
 import { meetingTexts } from "./meeting-texts";
+import { proposalTexts } from "./proposal-texts";
 import { supplierTexts } from "./supplier-texts";
 import { tripTexts } from "./trip-texts";
 
@@ -38,6 +40,7 @@ const scene =
 const scenes = [
   scene("trip", Luggage, tripTexts),
   scene("meeting", CalendarSearch, meetingTexts),
+  scene("proposal", FilePenLine, proposalTexts),
   scene("expenses", ReceiptText, expenseTexts),
   scene("supplier", ClipboardList, supplierTexts),
 ];

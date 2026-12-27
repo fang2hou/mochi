@@ -45,6 +45,7 @@ const routes = [
   "chat/supplier",
   "chat/trip",
   "chat/meeting",
+  "chat/proposal",
   ...parts.flatMap((part) =>
     existsSync(join(root, `registry/ui/${part}.tsx`))
       ? [part, `${part}/props`]

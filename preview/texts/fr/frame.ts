@@ -2,6 +2,12 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "version-list": "Liste des versions",
+    "proposed-change": "Modification proposée",
+    "traced-text": "Texte sourcé",
+    "source-conflict": "Conflit de sources",
+    "finding-list": "Points relevés",
+    recording: "Enregistrement",
     "booking-card": "Carte de réservation",
     "attendee-list": "Liste des participants",
     availability: "Disponibilités",
