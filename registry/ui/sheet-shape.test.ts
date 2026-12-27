@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { pastTheLine, sheetShape } from "./sheet-shape";
+import { pastTheLine, sheetShape, upToTheLine } from "./sheet-shape";
 
 const row = (left: number, right: number, top: number, bottom: number) => ({
   left,
@@ -28,4 +28,14 @@ test("a sheet ends below the line it would cut, and only then", () => {
   expect(pastTheLine(110, lines, 4)).toBe(12);
   expect(pastTheLine(123, lines, 4)).toBe(0);
   expect(pastTheLine(300, lines, 4)).toBe(0);
+});
+
+test("a sheet without more room ends above the line it would cut", () => {
+  const lines = [
+    { top: 100, bottom: 118 },
+    { top: 128, bottom: 146 },
+  ];
+  expect(upToTheLine(135, lines, 4)).toBe(124);
+  expect(upToTheLine(110, lines, 4)).toBe(96);
+  expect(upToTheLine(200, lines, 4)).toBe(200);
 });

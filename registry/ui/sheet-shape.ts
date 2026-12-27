@@ -59,3 +59,16 @@ export function pastTheLine(
       end = Math.max(end, line.bottom + room);
   return end - bottom;
 }
+
+// Where a sheet that may go no further than the limit ends: there, or above the line it would cut.
+export function upToTheLine(
+  limit: number,
+  lines: Iterable<Pick<SheetRow, "top" | "bottom">>,
+  room: number,
+): number {
+  let end = limit;
+  for (const line of [...lines].toSorted((one, other) => other.top - one.top))
+    if (line.top < end + room && line.bottom + room > end)
+      end = Math.min(end, line.top - room);
+  return end;
+}

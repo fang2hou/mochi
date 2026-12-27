@@ -189,22 +189,39 @@
     inset-inline: -12px;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
+    padding-block: var(--space-4) var(--space-2);
     animation: ui-sheet-down var(--duration-fade-in) var(--ease-arrive)
       backwards;
   }
 
   .ui-statement-source__scroll {
+    --scroll-fade-top: 40px;
+
     flex: 0 1 auto;
     min-height: 0;
   }
 
+  /* The area keeps the room of its bar at the end. */
   .ui-statement-source__view {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
-    box-sizing: border-box;
-    /* The area keeps the room of its bar at the end. */
-    padding: var(--space-4) 0 var(--space-4) 12px;
+    display: flex;
+    flex-direction: column;
+    padding-inline-start: 12px;
+  }
+
+  .ui-statement-source__view > * {
+    flex: none;
+  }
+
+  .ui-statement-source__view
+    > :is(.ui-source-quote:not(:empty), .ui-statement-source__reason)
+    ~ * {
+    margin-block-start: var(--space-5);
+  }
+
+  /* The line that names a place brings its own room below. */
+  .ui-statement-source__view > :last-child:not(.ui-source-quote) {
+    margin-block-end: var(--space-2);
   }
 
   /* Only a quote that scrolls is cut, so the hint of a button in it is whole. */
@@ -229,43 +246,38 @@
     display: flex;
     flex: none;
     gap: var(--space-2);
-    justify-content: flex-end;
-    padding: 0 6px 6px;
+    align-self: center;
+    margin-inline-start: auto;
   }
 
-  /* Above its sentence the quote stands next to it and the buttons at the far end. */
-  .ui-statement-source__content[data-above] {
-    flex-direction: column-reverse;
+  /* In the line that names the place, and in its middle where that wraps. */
+  .ui-source-quote__place > .ui-statement-source__steps {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    align-items: center;
   }
 
-  .ui-statement-source__content[data-above] > .ui-statement-source__steps {
-    padding-block: 6px 0;
-  }
-
-  /* The buttons share the line that names the place, unless the quote scrolls below them. */
-  .ui-statement-source__content:not([data-above], [data-scrolls]):has(
-      .ui-statement-source__view > .ui-source-quote:last-child
-    )
-    > .ui-statement-source__steps {
-    position: relative;
-    z-index: 3;
-    align-self: flex-end;
-    margin-block-start: -40px;
-  }
-
-  .ui-statement-source__content:not([data-above], [data-scrolls]):has(
-      > .ui-statement-source__steps
-    )
+  /* Who said it stays in view, the quote alone scrolls behind its line. */
+  .ui-statement-source__content[data-scrolls][data-single]
     .ui-statement-source__view
-    > .ui-source-quote:last-child
-    > .ui-source-quote__place {
-    padding-inline-end: 72px;
+    > .ui-source-quote {
+    display: contents;
+  }
+
+  .ui-statement-source__content[data-scrolls][data-single]
+    .ui-source-quote__place,
+  .ui-statement-source__content[data-scrolls]
+    .ui-source-quote__place[data-steps] {
+    position: sticky;
+    z-index: 3;
+    inset-block: 0;
+    background: var(--surface-color);
   }
 
   .ui-source-quote {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1);
   }
 
   .ui-source-quote:empty {
@@ -280,12 +292,18 @@
   }
 
   .ui-source-quote__place {
+    position: relative;
     display: flex;
+    padding-block: var(--space-2);
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: var(--space-6);
     color: var(--color-text-3);
     line-height: 28px;
+  }
+
+  .ui-source-quote__place[data-steps] {
+    padding-inline-end: 72px;
   }
 
   .ui-source-quote__place > :is(.ui-button, .ui-icon-button) {

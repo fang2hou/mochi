@@ -26,7 +26,12 @@ import { classes } from "./part";
 import { presenceProps, usePresence } from "./presence";
 import { ScrollArea } from "./scroll-area";
 import { linesOf } from "./selected-lines";
-import { pastTheLine, type SheetRow, sheetShape } from "./sheet-shape";
+import {
+  pastTheLine,
+  type SheetRow,
+  sheetShape,
+  upToTheLine,
+} from "./sheet-shape";
 import { pathsOfChange, type ThreadStop } from "./thread-path";
 import { watchSize } from "./together";
 import { useUiText } from "./ui-text";
@@ -62,6 +67,12 @@ const TracingContext = createContext<Tracing>({
   say: nothing,
 });
 
+// The buttons to the sentences beside this one, and the line they stand in: that of the last quote, by its id.
+const StepsContext = createContext<{
+  readonly at: string | undefined;
+  readonly steps: ReactNode;
+}>({ at: undefined, steps: undefined });
+
 // Where the thread of a change runs: outside the text, 8px clear of it.
 const margin = -9;
 // How far the sheet reaches out into the padding around the text, and over the words of its sentence.
@@ -88,9 +99,23 @@ export interface TracedTextProps extends ComponentProps<"div"> {
 const placeOf = (root: HTMLElement, id: string) =>
   root.querySelector<HTMLElement>(`[data-thread="${CSS.escape(id)}"]`);
 
-// As far out as wished, but in view, unless that would touch the letters.
-const within = (wish: number, inmost: number, edge = wish) =>
-  Math.max(wish, Math.min(inmost, edge));
+// The edge of the sheet beside the outer line of its sentence, which begins at `line`: a little outside it, but in view
+// and in the middle between the letters and a control that is closer.
+function edgeAt(
+  line: number,
+  controls: readonly Pick<SheetRow, "top" | "bottom">[],
+  view: number,
+) {
+  const letters = line + 4;
+  const free = controls.reduce(
+    (edge, { top, bottom }) =>
+      top < line && bottom > edge - clear
+        ? Math.max(edge, (bottom + letters) / 2)
+        : edge,
+    line - 4,
+  );
+  return Math.min(letters, Math.max(free, view));
+}
 
 const statementsOf = (root: HTMLElement | null) => [
   ...(root?.querySelectorAll<HTMLElement>(".ui-statement") ?? []),
@@ -125,6 +150,17 @@ function textLinesOf(root: HTMLElement, sheet: HTMLElement): DOMRect[] {
   }
   return lines;
 }
+
+// What one presses or writes in is cut as little as a line of text.
+const controlsOf = (root: HTMLElement, sheet: HTMLElement) =>
+  [
+    ...root.querySelectorAll(
+      "button, input, textarea, select, [role='button']:not(.ui-statement)",
+    ),
+  ].flatMap((control) => {
+    const box = control.getBoundingClientRect();
+    return box.width === 0 || sheet.contains(control) ? [] : [box];
+  });
 
 // The box a sheet has to stay in: the window, or what scrolls around the text. A box that only clips grows with the sheet
 // below, but cuts what stands out above. What rests over it, such as a bar, stands in the `scroll-margin-block` of the
@@ -464,6 +500,9 @@ export function SourceQuote({
   children,
   ...rest
 }: SourceQuoteProps) {
+  const id = useId();
+  const { at, steps } = use(StepsContext);
+  const hasSteps = at === id && steps !== undefined;
   return (
     <div {...rest} className={classes("ui-source-quote", className)}>
       {(words !== undefined || children !== undefined) && (
@@ -478,7 +517,11 @@ export function SourceQuote({
         </blockquote>
       )}
       {title !== undefined && (
-        <div className="ui-source-quote__place">
+        <div
+          className="ui-source-quote__place"
+          data-line={id}
+          data-steps={hasSteps || undefined}
+        >
           <span className="ui-source-quote__title">
             {icon !== undefined && <Icon icon={icon} size={14} />}
             <span className="ui-shortened">{title}</span>
@@ -487,6 +530,7 @@ export function SourceQuote({
             <span className="ui-source-quote__where ui-tabular">{fact}</span>
           ))}
           {action}
+          {hasSteps && steps}
         </div>
       )}
     </div>
@@ -534,6 +578,7 @@ function Sheet({
   const sheet = useRef<HTMLDivElement>(null);
   const shape = useRef<SVGPathElement>(null);
   const [neighbours, setNeighbours] = useState<readonly boolean[]>();
+  const [stepsAt, setStepsAt] = useState<string>();
   const text = useUiText(
     {
       ja: { previous: "前の文", next: "次の文", source: "この文の出典" },
@@ -572,7 +617,7 @@ function Sheet({
     let side:
       | {
           readonly isAbove: boolean;
-          readonly most: number;
+          readonly room: number;
           readonly top: number;
           readonly bottom: number;
         }
@@ -620,24 +665,41 @@ function Sheet({
       const scroller = content.querySelector<HTMLElement>(
         ":scope > .ui-statement-source__scroll > .ui-scroll-area__viewport",
       );
-      // By what is seen: the hint of a button lies lower and counts for the page although it is hidden.
-      const end = [...(scroller?.children ?? [])].findLast(
+      if (scroller === null) return undefined;
+      const scrollerTop = scroller.getBoundingClientRect().top;
+      const heightOf = (part: Element | null | undefined) =>
+        (part?.getBoundingClientRect().height ?? 0) / zoom;
+      const endOf = (part: Element) =>
+        (part.getBoundingClientRect().bottom - scrollerTop) / zoom +
+        scroller.scrollTop;
+      const places = content.querySelectorAll<HTMLElement>("[data-line]");
+      const line = places[places.length - 1];
+      const isSingle =
+        places.length === 1 && line?.parentElement?.parentElement === scroller;
+      const wordsEnd = line?.previousElementSibling
+        ? endOf(line.previousElementSibling)
+        : 0;
+      // Not by the line itself, which stays in view, nor by what the page could scroll: the hint of a button lies lower
+      // and counts there although it is hidden.
+      const lineEnd = isSingle ? wordsEnd + heightOf(line) : 0;
+      const lowest = [...scroller.children].findLast(
         (each) => each.getClientRects().length > 0,
       );
-      const hidden =
-        scroller && end
-          ? (end.getBoundingClientRect().bottom -
-              scroller.getBoundingClientRect().bottom) /
-              zoom +
-            scroller.scrollTop +
-            Number.parseFloat(getComputedStyle(scroller).paddingBlockEnd)
-          : 0;
-      const whole = content.offsetHeight + Math.max(0, Math.round(hidden));
+      const around = content.offsetHeight - scroller.clientHeight;
+      const whole = Math.round(
+        around +
+          Math.max(
+            lineEnd,
+            lowest
+              ? endOf(lowest) +
+                  Number.parseFloat(getComputedStyle(lowest).marginBlockEnd)
+              : 0,
+          ),
+      );
       if (side === undefined || sideAt !== width) {
         const view = viewOf(box, anchor);
-        const spare = lineHeight + 8;
-        const below = (view.bottom - area.top) / zoom - last.bottom - spare;
-        const above = first.top + (area.top - view.top) / zoom - spare;
+        const below = (view.bottom - area.top) / zoom - last.bottom - 8;
+        const above = first.top + (area.top - view.top) / zoom - 8;
         // What the page has opened by itself outside the view is read later: it has all the room it needs.
         const isLater =
           below < 0 && !box.contains(box.ownerDocument.activeElement);
@@ -646,25 +708,36 @@ function Sheet({
           whole > below &&
           above > below &&
           above >= Math.min(whole, least);
-        const room = isAbove ? above : isLater ? tallest : below;
+        const room = isAbove ? above : isLater ? Infinity : below;
         side = {
           isAbove,
-          most: Math.min(tallest, Math.max(room, least)),
+          room: Math.max(room, least),
           top: (view.top - area.top) / zoom + 1,
           bottom: (view.bottom - area.top) / zoom - 1,
         };
         sideAt = width;
       }
-      const { isAbove, most } = side;
-      const height = Math.min(whole, most);
+      const { isAbove, room } = side;
       const lines = textLinesOf(box, element).map(fromBox);
-      const extra = isAbove
-        ? pastTheLine(
-            height - first.top,
-            lines.map(({ top, bottom }) => ({ top: -bottom, bottom: -top })),
-            clear,
-          )
-        : pastTheLine(last.bottom + height, lines, clear);
+      const controls = controlsOf(box, element).map(fromBox);
+      const covered = [...lines, ...controls].map((each) =>
+        isAbove ? { top: -each.bottom, bottom: -each.top } : each,
+      );
+      const from = isAbove ? -first.top : last.bottom;
+      const wished = from + Math.min(whole, tallest, room);
+      const past = wished + pastTheLine(wished, covered, clear);
+      const upTo = upToTheLine(from + room, covered, clear);
+      const size =
+        (past > from + room && upTo - from >= least ? upTo : past) - from;
+      const height = Math.min(whole, size);
+      const extra = size - height;
+      const seen = height - around;
+      // Below the line that names the place there may be more; above it the quote goes on.
+      const fade = isSingle
+        ? lineEnd > seen + 1
+          ? heightOf(line) + 32
+          : Math.max(0, Math.min(40, seen - lineEnd))
+        : 40;
       const top = isAbove ? first.top - height - extra : last.bottom;
       const own: SheetRow = {
         left: -reach,
@@ -682,10 +755,19 @@ function Sheet({
           right: keepsRight ? row.right : width + reach,
           top:
             rows[index - 1]?.bottom ??
-            (isAbove ? row.top : within(row.top - 4, row.top + 4, side?.top)),
+            (isAbove
+              ? row.top
+              : edgeAt(row.top, controls, side?.top ?? -Infinity)),
           bottom:
             isAbove && index === rows.length - 1
-              ? -within(-row.bottom - 4, 4 - row.bottom, -(side?.bottom ?? 0))
+              ? -edgeAt(
+                  -row.bottom,
+                  controls.map(({ top, bottom }) => ({
+                    top: -bottom,
+                    bottom: -top,
+                  })),
+                  -(side?.bottom ?? Infinity),
+                )
               : row.bottom,
         };
       });
@@ -695,18 +777,23 @@ function Sheet({
       );
       const foot =
         area.height / zoom - Number.parseFloat(style.paddingBlockEnd);
-      const room = isAbove ? 0 : Math.max(0, Math.ceil(own.bottom - foot));
+      const growth = isAbove ? 0 : Math.max(0, Math.ceil(own.bottom - foot));
       return () => {
         element.style.left = `${(area.left - origin.left) / zoom}px`;
         element.style.top = `${(area.top - origin.top) / zoom}px`;
         element.style.width = `${width}px`;
         content.style.top = `${top}px`;
-        content.toggleAttribute("data-above", isAbove);
-        content.toggleAttribute("data-scrolls", whole > most);
+        content.toggleAttribute("data-scrolls", whole > height + 1);
+        content.toggleAttribute("data-single", isSingle);
+        scroller.parentElement?.style.setProperty(
+          "--scroll-fade-bottom",
+          `${Math.round(fade)}px`,
+        );
         content.style.maxHeight = `${height}px`;
         content.style.marginBlockStart = `${extra / 2}px`;
         shape.current?.setAttribute("d", drawn);
-        box.style.setProperty("--sheet-room", `${room}px`);
+        box.style.setProperty("--sheet-room", `${growth}px`);
+        setStepsAt(line?.dataset["line"] ?? "");
         return undefined;
       };
     };
@@ -725,10 +812,14 @@ function Sheet({
       ".ui-carried:not([data-quiet])",
     );
     const view = content.querySelector(".ui-scroll-area__viewport");
-    if (view && carried && view.scrollHeight > view.clientHeight + 1) {
-      const from = carried.getBoundingClientRect();
+    if (view && carried && content.hasAttribute("data-scrolls")) {
+      const { top, bottom } = carried.getBoundingClientRect();
       const frame = view.getBoundingClientRect();
-      view.scrollTop += (from.top + from.bottom - frame.top - frame.bottom) / 2;
+      const line = content.hasAttribute("data-single")
+        ? content.querySelector("[data-line]")
+        : null;
+      const end = frame.bottom - (line?.getBoundingClientRect().height ?? 0);
+      if (bottom > end) view.scrollTop += (top + bottom - frame.top - end) / 2;
     }
     const watch = watchSize(read);
     watch.observe(box);
@@ -759,6 +850,31 @@ function Sheet({
     if (back instanceof HTMLElement) back.focus({ preventScroll: true });
   }, [closing, of, root]);
 
+  const steps = neighbours && (
+    <div className="ui-statement-source__steps">
+      <IconButton
+        label={text.previous}
+        size="regular"
+        tone="plain"
+        tooltip={false}
+        disabled={!neighbours[0]}
+        onClick={() => step(-1)}
+      >
+        <Icon icon={ChevronUp} />
+      </IconButton>
+      <IconButton
+        label={text.next}
+        size="regular"
+        tone="plain"
+        tooltip={false}
+        disabled={!neighbours[1]}
+        onClick={() => step(1)}
+      >
+        <Icon icon={ChevronDown} />
+      </IconButton>
+    </div>
+  );
+
   return (
     <div
       {...rest}
@@ -778,47 +894,27 @@ function Sheet({
           className="ui-statement-source__scroll"
           viewportClassName="ui-statement-source__view"
         >
-          <SourceQuote
-            icon={icon}
-            title={title}
-            place={place}
-            before={before}
-            words={words}
-            after={after}
-            action={action}
-          />
-          {reason !== undefined && (
-            <p className="ui-statement-source__reason">
-              <Icon icon={AgentIcon} />
-              <span>{reason}</span>
-            </p>
-          )}
-          {children}
+          <StepsContext value={{ at: stepsAt, steps }}>
+            <SourceQuote
+              icon={icon}
+              title={title}
+              place={place}
+              before={before}
+              words={words}
+              after={after}
+              action={action}
+            />
+            {reason !== undefined && (
+              <div className="ui-statement-source__reason">
+                <Icon icon={AgentIcon} />
+                <span>{reason}</span>
+                {stepsAt === "" && steps}
+              </div>
+            )}
+            {children}
+          </StepsContext>
         </ScrollArea>
-        {neighbours !== undefined && (
-          <div className="ui-statement-source__steps">
-            <IconButton
-              label={text.previous}
-              size="regular"
-              tone="plain"
-              tooltip={false}
-              disabled={!neighbours[0]}
-              onClick={() => step(-1)}
-            >
-              <Icon icon={ChevronUp} />
-            </IconButton>
-            <IconButton
-              label={text.next}
-              size="regular"
-              tone="plain"
-              tooltip={false}
-              disabled={!neighbours[1]}
-              onClick={() => step(1)}
-            >
-              <Icon icon={ChevronDown} />
-            </IconButton>
-          </div>
-        )}
+        {stepsAt === "" && reason === undefined && steps}
       </div>
       <svg className="ui-statement-source__ground" aria-hidden>
         <path ref={shape} />

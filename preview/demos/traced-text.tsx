@@ -387,7 +387,7 @@ function Assumed() {
         <Button
           tone="primary"
           size="small"
-          style={{ justifySelf: "start" }}
+          style={{ alignSelf: "start" }}
           onClick={() => setSet(true)}
         >
           {t.otherHours}
