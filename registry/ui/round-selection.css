@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  [data-round-selection] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-round-selection]::selection,
+  [data-round-selection] *::selection {
+    background-color: transparent;
+  }
+
+  [data-round-selection]::highlight(ui-round-selection),
+  [data-round-selection] *::highlight(ui-round-selection) {
+    color: var(--color-on-selection);
+  }
+
+  .ui-round-selection {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+  }
+}

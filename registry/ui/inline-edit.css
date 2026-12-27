@@ -2,8 +2,6 @@
 
 @layer components {
   .ui-inline-edit {
-    --inline-edit-selection-radius: var(--radius-tag);
-
     display: grid;
     flex: 1 1 auto;
     min-width: 0;
@@ -35,11 +33,6 @@
     z-index: -1;
     min-width: 0;
     pointer-events: none;
-  }
-
-  .ui-inline-edit__selection {
-    position: absolute;
-    background: var(--color-selection);
   }
 
   .ui-inline-edit__input {

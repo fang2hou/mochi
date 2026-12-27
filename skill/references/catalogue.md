@@ -240,6 +240,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `questionnaire-state`: Tracks question completion, form payload, formatted answer summary, and next-question navigation.
 - `redeem-text`: Reads a code however it was typed: spaces, hyphens, lowercase, full-width characters, and look-alikes.
 - `rest-unseen`: Pauses every endless `ui-` animation while it is out of view; imported beside the sheet that has one.
+- `round-selection`: Gives what is selected in a text round corners, over several lines too (`useRoundSelection`), as `inline-edit` does in its field.
 - `run-state`: Whether agent steps are running, done, or failed.
 - `scan-code`: Barcode (Code 128) or QR code for a scanner, dark on light in either color scheme. Not for: a payment code that expires (`payment-code`).
 - `seen`: Runs something only while an element (`whileSeen`) or the tab (`whilePageSeen`) can be seen.
@@ -248,6 +249,8 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `segment-movement`: Moves a `tabs` or `segmented-control` row between short and full names on one curve.
 - `segment-name`: The full and the short form of a name in `tabs` and `segmented-control`.
 - `segment-pointer`: Tells which item of a `tabs` or `segmented-control` row is hovered or focused.
+- `selected-lines`: The lines a selection covers, and which of their corners are round; used by `selection-drawing`.
+- `selection-drawing`: Draws a selection behind its text with round corners and follows it in every frame; used by `inline-edit` and `round-selection`.
 - `sliding-ground`: Single element that slides along a row to any width via transforms, preserves corner radius, and redirects smoothly from its current position and velocity.
 - `small-mochi`: The mochi as a small passenger, used by `transit-card` and `transit-gate`.
 - `soft-code`: Turns a QR matrix into one SVG path with rounded, merging modules.
