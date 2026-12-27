@@ -1,0 +1,18 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* As wide as what goes in, whatever stands below it. */
+  .ui-postal-code__box {
+    width: 148px;
+    max-width: 100%;
+    overflow: clip;
+  }
+
+  .ui-postal-code__box > .ui-field-box__side:first-child {
+    color: var(--color-text-2);
+  }
+
+  .ui-postal-code__input {
+    letter-spacing: 0.02em;
+  }
+}

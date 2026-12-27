@@ -31,8 +31,12 @@ export interface AnchoredPopoverProps {
   readonly disablePointerDismissal?: boolean;
   // For a panel opened from a menu, whose focus would otherwise go back to the button.
   readonly focusOnOpen?: boolean;
+  // Off for a panel that never takes the focus, when the caret goes on to somewhere else as it closes.
+  readonly returnFocus?: boolean;
   // For a panel whose height changes while it is open: it stays on the side it opened on.
   readonly lockSide?: boolean;
+  // Above or below, however little room there is, for a panel that is as wide as its field.
+  readonly staysOnAxis?: boolean;
   readonly container?: PortalContainer;
 }
 
@@ -76,7 +80,9 @@ export function AnchoredPopover({
   gap = 6,
   disablePointerDismissal = false,
   focusOnOpen = false,
+  returnFocus = true,
   lockSide = false,
+  staysOnAxis = false,
   container,
 }: AnchoredPopoverProps) {
   const popup = useRef<HTMLDivElement>(null);
@@ -120,9 +126,12 @@ export function AnchoredPopover({
         align={align}
         sideOffset={gap}
         lockSide={lockSide}
+        collisionAvoidance={
+          staysOnAxis ? { fallbackAxisSide: "none" } : undefined
+        }
         initialFocus={focusOnOpen ? popup : false}
         finalFocus={() => {
-          if (pressedOutside.current) return false;
+          if (!returnFocus || pressedOutside.current) return false;
           const reference = anchor.current;
           return isElement(reference) ? reference : true;
         }}
