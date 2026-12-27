@@ -33,6 +33,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `alert-dialog`: Confirmation before an irreversible action; usually `ConfirmDialog`. Not for: notifications (`toast`), or undoable actions (run first, offer undo in `toast`).
 - `anchored-popover`: Programmatic popover anchored to an element or text selection. Not for: a popup with its own trigger (`popover`).
+- `command`: Command palette: search across an app’s actions, pages, and records, inline or in a `CommandDialog` with `hotkey`. `CommandItem` takes `keywords`, `shortcut`, and `page` to open a `CommandPage`; `useRecentCommands` keeps the latest choices. For server search, pass `shouldFilter={false}` and `loading` on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script. Not for: picking a form value (`combobox`), or a few actions on one thing (`menu`).
 - `context-menu`: Commands opened on right-click. Not for: the only way to run a command; add a `menu` too.
 - `dialog`: Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen. Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 - `drawer`: Edge panel for details or lists while keeping page context; a bottom sheet on mobile. Not for: prompts (`alert-dialog`) or short tasks (`dialog`).

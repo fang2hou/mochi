@@ -1,3 +1,4 @@
+import { Autocomplete } from "@base-ui/react/autocomplete";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -6,10 +7,18 @@ import {
   BreadcrumbPage,
 } from "../registry/ui/breadcrumb";
 import { CodeInput } from "../registry/ui/code-input";
+import {
+  Command,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "../registry/ui/command";
 import { Pagination } from "../registry/ui/pagination";
 import type { Cases } from "./case";
 
 const nothing = () => undefined;
+const places = ["Calendar", "Members", "Invoices"] as const;
 const pageNumbers = [1, 2, 3, 4, 5] as const;
 
 export const records: Cases = {
@@ -60,6 +69,37 @@ export const records: Cases = {
         maxLength={6}
         defaultValue="48"
       />
+    ),
+    act: "type",
+    target: "input",
+  },
+  command: {
+    mochi: ({ turn }) => (
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandGroup heading={`Places ${turn}`}>
+            {places.map((place) => (
+              <CommandItem key={place}>{place}</CommandItem>
+            ))}
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    ),
+    bare: ({ turn }) => (
+      <Autocomplete.Root inline open items={places}>
+        <Autocomplete.Input aria-label="Search" />
+        <Autocomplete.List>
+          <Autocomplete.Group>
+            <Autocomplete.GroupLabel>Places {turn}</Autocomplete.GroupLabel>
+            {places.map((place) => (
+              <Autocomplete.Item key={place} value={place}>
+                {place}
+              </Autocomplete.Item>
+            ))}
+          </Autocomplete.Group>
+        </Autocomplete.List>
+      </Autocomplete.Root>
     ),
     act: "type",
     target: "input",

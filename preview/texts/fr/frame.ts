@@ -58,6 +58,7 @@ export default {
     breadcrumb: "Fil d’Ariane",
     pagination: "Pagination",
     "code-input": "Saisie de code",
+    command: "Palette de commandes",
     table: "Tableau",
     list: "Liste",
     page: "Page",

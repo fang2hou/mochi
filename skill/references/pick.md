@@ -15,6 +15,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | agree, or pick several, then send      | `checkbox` in a `FormControlLabel`                                | `switch`                            |
 | keep a filter pressed                  | `toggle`, `toggle-group`                                          | `chip`, `badge`                     |
 | run a command out of several           | `menu`, and `context-menu` for the same                           | `select`                            |
+| reach any action or page by typing     | `command`                                                         | `menu` with a search field          |
 | finish something short before going on | `dialog`                                                          | `popover`                           |
 | confirm what cannot be undone          | `ConfirmDialog` from `alert-dialog`                               | `window.confirm`, `dialog`          |
 | see or set a detail beside its trigger | `popover`                                                         | `dialog`, `tooltip`                 |

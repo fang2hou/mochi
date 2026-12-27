@@ -58,6 +58,7 @@ export default {
     breadcrumb: "麵包屑",
     pagination: "分頁",
     "code-input": "驗證碼輸入框",
+    command: "指令面板",
     table: "表格",
     list: "列表",
     page: "頁面",

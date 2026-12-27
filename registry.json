@@ -44,6 +44,7 @@
         "fang2hou/mochi/collapsible",
         "fang2hou/mochi/column-layout",
         "fang2hou/mochi/combobox",
+        "fang2hou/mochi/command",
         "fang2hou/mochi/composer",
         "fang2hou/mochi/composer-keys",
         "fang2hou/mochi/content-transition",
@@ -171,6 +172,7 @@
         "fang2hou/mochi/tabs",
         "fang2hou/mochi/terminal",
         "fang2hou/mochi/text-diff",
+        "fang2hou/mochi/text-match",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
@@ -1035,6 +1037,42 @@
           "path": "registry/ui/combobox.css",
           "type": "registry:ui",
           "target": "@ui/combobox.css"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command palette",
+      "description": "Command palette: search across an app’s actions, pages, and records, inline or in a CommandDialog with hotkey. CommandItem takes keywords, shortcut, and page to open a CommandPage; useRecentCommands keeps the latest choices. For server search, pass shouldFilter={false} and loading on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script.",
+      "categories": ["overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/kbd",
+        "fang2hou/mochi/option-list",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/remembered",
+        "fang2hou/mochi/skeleton",
+        "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/text-match",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        },
+        {
+          "path": "registry/ui/command.css",
+          "type": "registry:ui",
+          "target": "@ui/command.css"
         }
       ]
     },
@@ -4024,6 +4062,20 @@
           "path": "registry/ui/text-diff.ts",
           "type": "registry:ui",
           "target": "@ui/text-diff.ts"
+        }
+      ]
+    },
+    {
+      "name": "text-match",
+      "type": "registry:ui",
+      "title": "text-match",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/text-match.ts",
+          "type": "registry:ui",
+          "target": "@ui/text-match.ts"
         }
       ]
     },

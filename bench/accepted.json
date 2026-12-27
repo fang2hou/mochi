@@ -493,6 +493,25 @@
     "js": 6.3,
     "css": 3.4
   },
+  "command": {
+    "nodes": 35,
+    "listeners": 3,
+    "observers": 8,
+    "mountRenders": 43,
+    "mountCommits": 3,
+    "mountForced": 3,
+    "updateRenders": 36,
+    "updateCommits": 1,
+    "updateStyled": 0,
+    "updateForced": 1,
+    "actRenders": 120,
+    "actForced": 8,
+    "layers": 5,
+    "endless": 0,
+    "restWork": 0,
+    "js": 12.3,
+    "css": 8.9
+  },
   "composer": {
     "nodes": 22,
     "listeners": 2,

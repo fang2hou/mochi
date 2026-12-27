@@ -328,6 +328,25 @@ const id = toast.add({
   <OrderHeader />
 </ResizableFrame>`,
   },
+  command: {
+    use: "Command palette: search across an app’s actions, pages, and records, inline or in a `CommandDialog` with `hotkey`. `CommandItem` takes `keywords`, `shortcut`, and `page` to open a `CommandPage`; `useRecentCommands` keeps the latest choices. For server search, pass `shouldFilter={false}` and `loading` on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script.",
+    not: "picking a form value (`combobox`), or a few actions on one thing (`menu`).",
+    sample: `<CommandDialog hotkey="k">
+  <Command>
+    <CommandInput />
+    <CommandList>
+      <CommandEmpty />
+      <CommandGroup heading="Go to">
+        <CommandItem onSelect={openCalendar}>Calendar</CommandItem>
+        <CommandItem page="theme">Change appearance</CommandItem>
+      </CommandGroup>
+      <CommandPage name="theme">
+        <CommandItem onSelect={useDark}>Dark</CommandItem>
+      </CommandPage>
+    </CommandList>
+  </Command>
+</CommandDialog>`,
+  },
   breadcrumb: {
     use: "The path from the top level to the current page. Write every level: what does not fit folds in the middle into a menu by itself, and the current page (`BreadcrumbPage`) truncates last. Pass a router link through `render` on `BreadcrumbLink`.",
     not: "steps of a process (`agent-steps`), or switching between sibling views (`tabs`).",
