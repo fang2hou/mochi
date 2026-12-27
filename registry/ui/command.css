@@ -1,0 +1,191 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-command {
+    --command-height: 320px;
+    --command-inset: var(--space-4);
+    --surface-color: var(--color-popover);
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--surface-color);
+    color: var(--color-text);
+  }
+
+  .ui-command__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-4);
+    height: 52px;
+    padding-inline: var(--space-6) var(--space-8);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .ui-command__lead {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    color: var(--color-text-2);
+  }
+
+  .ui-command__lead > * {
+    grid-area: 1 / 1;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-command__lead > .ui-icon-button {
+    --press-also: opacity var(--fade-out);
+  }
+
+  .ui-command__head[data-page] .ui-command__lead > .ui-icon,
+  .ui-command__head:not([data-page]) .ui-command__lead > .ui-icon-button {
+    opacity: 0;
+  }
+
+  .ui-command__input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-lg);
+    line-height: 24px;
+    text-overflow: ellipsis;
+    outline: none;
+    appearance: none;
+  }
+
+  .ui-command__input::placeholder {
+    color: var(--color-text-3);
+    opacity: 1;
+  }
+
+  .ui-command__body {
+    display: flex;
+    flex-direction: column;
+    height: var(--command-height);
+    min-height: 0;
+  }
+
+  .ui-command__body > .ui-option-scroll {
+    --scroll-track-inset: 2px;
+
+    flex: 1;
+  }
+
+  .ui-command__body > .ui-option-scroll > .ui-scroll-area__viewport {
+    margin-inline-end: 0;
+  }
+
+  .ui-command__list {
+    padding: var(--command-inset);
+    outline: none;
+  }
+
+  .ui-command__rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--menu-gap);
+  }
+
+  .ui-command__group + .ui-command__group {
+    margin-block-start: var(--space-3);
+  }
+
+  .ui-command__group:not(:has(.ui-command__item)) {
+    display: none;
+  }
+
+  .ui-command__item {
+    font-size: var(--text-md);
+    line-height: 22px;
+  }
+
+  .ui-command__name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-command__icon,
+  .ui-command__more {
+    color: var(--color-text-2);
+  }
+
+  .ui-command__item > .ui-shortcut {
+    margin-inline-start: auto;
+  }
+
+  .ui-command__item[data-highlighted] .ui-kbd {
+    background: var(--color-tag-hover);
+  }
+
+  .ui-command__empty {
+    padding: 48px var(--space-8);
+    color: var(--color-text-2);
+    font-size: var(--text-md);
+    line-height: 22px;
+    text-align: center;
+  }
+
+  .ui-command__rows:has(.ui-command__item) .ui-command__empty {
+    display: none;
+  }
+
+  .ui-command__waiting {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    height: 38px;
+    padding-inline: var(--space-5);
+  }
+
+  /* It hangs from the upper third, so the line one types in stands still whatever is below it. */
+  .ui-dialog.ui-command-dialog {
+    --ui-dialog-width: 600px;
+
+    inset-block-end: auto;
+    margin-block-start: min(16dvh, 160px);
+    padding: 0;
+    overflow: clip;
+  }
+
+  .ui-command-dialog > .ui-command {
+    --command-height: min(400px, 100dvh - min(16dvh, 160px) - 120px);
+
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .ui-command-dialog .ui-command__head {
+    height: 60px;
+    padding-inline: var(--space-8) var(--space-10);
+  }
+
+  .ui-command-dialog .ui-command__list {
+    --command-inset: var(--space-6);
+  }
+
+  @media (width < 600px) {
+    .ui-dialog.ui-command-dialog {
+      margin-block-start: 12px;
+    }
+
+    /* The keyboard takes the lower half of the screen. */
+    .ui-command-dialog > .ui-command {
+      --command-height: min(400px, 48dvh);
+    }
+  }
+}
