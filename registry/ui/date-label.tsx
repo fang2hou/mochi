@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentProps } from "react";
 import { dayOf, isoOf } from "./calendar-days";
 import { classes } from "./part";

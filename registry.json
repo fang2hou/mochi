@@ -305,6 +305,20 @@
       ]
     },
     {
+      "name": "setup",
+      "type": "registry:item",
+      "title": "Setup for Tailwind",
+      "description": "A script that adds parts to a project with Tailwind v4, connects them with its sheet and leaves a note for its agents. It removes itself when it is done.",
+      "files": [
+        {
+          "path": "registry/setup/mochi.mjs",
+          "type": "registry:file",
+          "target": "~/mochi.mjs"
+        }
+      ],
+      "docs": "Now run it with Bun or Node; it adds the parts you name, connects them with Tailwind and removes itself:\nbun mochi.mjs button card\nnode mochi.mjs button card"
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -972,6 +986,7 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text"
       ],
       "files": [
@@ -6200,6 +6215,20 @@
           "path": "registry/ui/tabs.css",
           "type": "registry:ui",
           "target": "@ui/tabs.css"
+        }
+      ]
+    },
+    {
+      "name": "tailwind",
+      "type": "registry:ui",
+      "title": "Tailwind",
+      "description": "Tokens and base styles for a project with Tailwind v4, whose utilities know the tokens: bg-surface, text-note, rounded-card. The item setup installs and connects it.",
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/tailwind.css",
+          "type": "registry:ui",
+          "target": "@ui/tailwind.css"
         }
       ]
     },

@@ -1,3 +1,5 @@
+"use client";
+
 import { Check, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Icon, type IconColor } from "./icon";

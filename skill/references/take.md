@@ -6,6 +6,8 @@ The repository is public: no account, token or GitHub CLI is needed. The shadcn 
 
 ## First set-up
 
+A project with Tailwind v4 takes the short way on [its own page](tailwind.md).
+
 1. The project has React 19 and a bundler that takes CSS imports (Vite, Next.js).
 2. `components.json` in the root of the project. Write it by hand; `shadcn init` insists on Tailwind. `aliases.ui` is the folder of the parts:
 
@@ -34,7 +36,7 @@ The repository is public: no account, token or GitHub CLI is needed. The shadcn 
    A project that already uses stock shadcn keeps its `components.json`; add `--path src/mochi` to every command instead.
 
 3. Add the first parts (below). The theme comes with any part.
-4. Import the theme once, before everything else, in the entry file; after Tailwind's sheet if there is one:
+4. Import the theme once, before everything else, in the entry file:
 
    ```ts
    import "./ui/tokens.css";
@@ -126,6 +128,6 @@ The colors as they come are ink and gold. Others are items to add, `theme-matcha
 
 ## Beside other things
 
-- **Tailwind v4**: utilities override the parts, `<Button className="w-48" />`. Some token names are Tailwind's too (`--text-note` is 13px here); import the theme later so that ours hold. Its `dark:` follows the system only; where the project sets the class, add `@custom-variant dark (&:where(.dark, .dark *));` to its sheet. `bg-[var(--color-…)]` turns by itself.
+- **Tailwind v4**: one command connects everything, instead of the steps above: [tailwind](tailwind.md). Utilities override the parts, `<Button className="w-48" />`.
 - **Stock shadcn parts**: `add fang2hou/mochi/shadcn-bridge --path src/mochi`, and import `shadcn-bridge.css` after the project's global sheet.
 - **Next.js**: files that need it begin with `"use client"`.

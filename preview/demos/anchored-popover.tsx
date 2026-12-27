@@ -157,7 +157,10 @@ function Confirm() {
         >
           <strong>{t.removeTitle}</strong>
           <span
-            style={{ color: "var(--color-text-3)", fontSize: "var(--text-note)" }}
+            style={{
+              color: "var(--color-text-3)",
+              fontSize: "var(--text-note)",
+            }}
           >
             {t.which}
           </span>
@@ -287,7 +290,10 @@ function FromMenu() {
         >
           <strong>{t.comment}</strong>
           <span
-            style={{ color: "var(--color-text-3)", fontSize: "var(--text-note)" }}
+            style={{
+              color: "var(--color-text-3)",
+              fontSize: "var(--text-note)",
+            }}
           >
             {t.commentText}
           </span>

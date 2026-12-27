@@ -8,6 +8,7 @@ import {
   type ReactNode,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -20,6 +21,7 @@ import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { Textarea } from "./textarea";
+import { watchSize } from "./together";
 import { useUiText } from "./ui-text";
 import "./approval.css";
 
@@ -53,6 +55,29 @@ export interface ApprovalProps extends Omit<ComponentProps<"section">, "role"> {
   readonly allowedText?: string;
   readonly alwaysText?: string;
   readonly refusedText?: string;
+}
+
+const px = (value: string) => Number.parseFloat(value) || 0;
+
+// Whether the buttons stand below each other, since side by side a name would be cut.
+function isTooNarrow(row: HTMLElement): boolean {
+  const room = row.parentElement?.clientWidth ?? 0;
+  if (room === 0) return false;
+  const buttons = [...row.children];
+  const wanted = buttons.reduce((sum, button) => {
+    const style = getComputedStyle(button);
+    const name = button.querySelector(".ui-shortened");
+    return (
+      sum +
+      px(style.paddingLeft) +
+      px(style.paddingRight) +
+      px(style.borderLeftWidth) +
+      px(style.borderRightWidth) +
+      (name?.scrollWidth ?? 0)
+    );
+  }, 0);
+  const gaps = px(getComputedStyle(row).rowGap) * (buttons.length - 1);
+  return wanted + gaps > room;
 }
 
 export function Approval({
@@ -169,6 +194,8 @@ export function Approval({
   const [first] = useState(decided);
   const requestId = useId();
   const result = useRef<HTMLParagraphElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const [isStacked, setStacked] = useState(false);
   const pressed = useRef(false);
 
   const { region, announce } = useAnnouncement();
@@ -182,6 +209,24 @@ export function Approval({
     pressed.current = false;
     result.current?.focus();
   }, [decided]);
+
+  useLayoutEffect(() => {
+    const buttons = row.current;
+    if (buttons === null) return undefined;
+    const measure = () => {
+      const next = isTooNarrow(buttons);
+      return () => {
+        setStacked(next);
+        return undefined;
+      };
+    };
+    measure()();
+    const watch = watchSize(measure);
+    if (buttons.parentElement !== null) watch.observe(buttons.parentElement);
+    for (const name of buttons.querySelectorAll(".ui-shortened"))
+      watch.observe(name);
+    return () => watch.disconnect();
+  }, [allowAlways, text.refuse, text.always, text.allow]);
 
   const decide = (next: Decision, byKey: boolean) => {
     pressed.current = true;
@@ -247,7 +292,9 @@ export function Approval({
       <div className="ui-approval__foot">
         {first === undefined && (
           <div
+            ref={row}
             className="ui-approval__buttons"
+            data-stacked={isStacked || undefined}
             inert={!waits}
             data-shown={waits || undefined}
           >

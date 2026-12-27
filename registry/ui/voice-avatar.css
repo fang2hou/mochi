@@ -42,8 +42,7 @@
 
   /* As quiet as somebody who sits beside one. */
   .ui-voice-avatar__breath {
-    animation: ui-voice-avatar-breath 2400ms var(--ease-move) infinite
-      alternate;
+    animation: ui-voice-avatar-breath 2400ms var(--ease-move) infinite alternate;
   }
 
   .ui-voice-avatar[data-paused] {

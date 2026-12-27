@@ -94,7 +94,10 @@ function OwnPanel({
         >
           <strong>{t.panel}</strong>
           <span
-            style={{ color: "var(--color-text-3)", fontSize: "var(--text-note)" }}
+            style={{
+              color: "var(--color-text-3)",
+              fontSize: "var(--text-note)",
+            }}
           >
             {t.stays}
           </span>

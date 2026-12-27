@@ -406,7 +406,10 @@ function Delivery() {
       <div style={{ display: "grid", gap: "var(--space-2)", minHeight: 118 }}>
         <span
           className="ui-label"
-          style={{ color: "var(--color-text-2)", fontSize: "var(--text-label)" }}
+          style={{
+            color: "var(--color-text-2)",
+            fontSize: "var(--text-label)",
+          }}
         >
           {t.letter}
         </span>

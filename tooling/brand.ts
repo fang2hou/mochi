@@ -47,3 +47,18 @@ export const installCommand = (
 
 export const skillCommand = (manager: PackageManager) =>
   `${runners[manager]} skills add ${brand.repository}`;
+
+const setupAddress = new URL("setup.tgz", brand.site).href;
+
+// Bun wants a name before the address; npm wants to be told that a package comes from elsewhere.
+const setupRunners: Readonly<Record<PackageManager, string>> = {
+  bun: `${runners.bun} ${brand.name}@${setupAddress}`,
+  pnpm: `${runners.pnpm} ${setupAddress}`,
+  npm: `${runners.npm} --allow-remote=root ${setupAddress}`,
+};
+
+/** Runs `registry/setup/mochi.mjs` as it is on the site (`setup-package.ts`). */
+export const setupCommand = (
+  manager: PackageManager,
+  ...parts: readonly string[]
+) => [setupRunners[manager], ...parts].join(" ");

@@ -10,14 +10,15 @@ mochi gives a project the source of its parts, not a package: the files land in 
 
 ## Which page to read
 
-| The task                                       | Read                                                            |
-| ---------------------------------------------- | --------------------------------------------------------------- |
-| Build a page, a form, a dialog                 | [pick](references/pick.md), then [design](references/design.md) |
-| Put mochi into a project, or add a part        | [take](references/take.md)                                      |
-| Change how a part looks or works; update parts | [change](references/change.md)                                  |
-| Choose a color theme or make one               | [themes](references/themes.md)                                  |
-| Write any CSS or markup beside the parts       | [design](references/design.md)                                  |
-| Judge a diff or a page                         | [review](references/review.md)                                  |
+| The task                                        | Read                                                            |
+| ----------------------------------------------- | --------------------------------------------------------------- |
+| Build a page, a form, a dialog                  | [pick](references/pick.md), then [design](references/design.md) |
+| Put mochi into a project, or add a part         | [take](references/take.md)                                      |
+| Use mochi beside Tailwind, or rename old tokens | [tailwind](references/tailwind.md)                              |
+| Change how a part looks or works; update parts  | [change](references/change.md)                                  |
+| Choose a color theme or make one                | [themes](references/themes.md)                                  |
+| Write any CSS or markup beside the parts        | [design](references/design.md)                                  |
+| Judge a diff or a page                          | [review](references/review.md)                                  |
 
 The props, the command and a sample of each part are in `references/parts/<name>.md`. The commands are written with `bunx`; use the package manager of the project, as its lock file says (`references/take.md`). Read the page of a part before you use it; do not guess its props.
 

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { brand } from "./brand";
 import { type EarlierFiles, filesToKeep } from "./earlier-files";
+import { writeSetup } from "./setup-package";
 
 const root = join(import.meta.dir, "..");
 const site = join(root, "preview/dist");
@@ -39,6 +40,7 @@ if (head !== main) stop("The site is built from the commit of origin/main.");
 
 await $`mise run check:site`.cwd(root);
 if (!(await isClean())) stop("The build changed files of the tree.");
+await writeSetup(site);
 
 await git("fetch", "--quiet", "origin", branch);
 const published = (await git("rev-parse", "FETCH_HEAD").text()).trim();
