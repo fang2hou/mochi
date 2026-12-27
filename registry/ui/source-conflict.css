@@ -24,14 +24,14 @@
   }
 
   .ui-source-conflict__side {
-    --line-color: var(--color-warning-line);
+    --enclosed-inset: var(--space-6);
 
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
     min-width: 0;
-    padding: var(--space-5) var(--space-6);
-    border-radius: var(--surface-radius-control);
+    padding: var(--enclosed-inset);
+    border-radius: var(--enclosing-radius);
     corner-shape: squircle;
     background: var(--color-control);
     transition:
@@ -39,13 +39,24 @@
       opacity var(--fade-out);
   }
 
+  /* The button in it chooses, so the line answers that and not the pointer over the words. */
+  @media (hover: hover) {
+    .ui-source-conflict__side:has(
+      .ui-source-conflict__choose:hover:not(:disabled)
+    ) {
+      --line-color: var(--color-border-hold);
+    }
+  }
+
   .ui-source-conflict__side[data-state="chosen"] {
-    --line-color: var(--color-border-strong);
+    --line-color: var(--color-accent-ink);
+    --line-width: 1.5px;
+
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
   }
 
   .ui-source-conflict__side[data-state="left"] {
-    --line-color: var(--color-border);
-
     background: var(--color-fill-quiet);
   }
 

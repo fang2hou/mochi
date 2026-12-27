@@ -12,7 +12,7 @@
   }
 
   .pv-scene--source-conflict .ui-source-conflict__side {
-    padding: 8px;
+    --enclosed-inset: 8px;
   }
 
   .pv-scene--source-conflict .ui-source-conflict__source {

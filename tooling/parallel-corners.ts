@@ -3,6 +3,11 @@ export function unparallelCorners(): string[] {
   const allowed = 2.5;
   // Further in than any control of a holder, a corner belongs to the control alone.
   const near = 8;
+  // A button or a field in the corner of a card shows it from further away.
+  const nearInCard = 12;
+  const inCard = ":is(.ui-button, .ui-icon-button, .ui-field-box)";
+  // It is a row of 36 px that grows, and keeps the corners of the row.
+  const growing = ".ui-agent-field";
   const pieces =
     ":is(.ui-press, .ui-touch, .ui-holder, .ui-badge, .ui-selection-indicator):not([role='radio'], [role='checkbox'], [role='switch'])";
   const corners = [
@@ -59,14 +64,29 @@ export function unparallelCorners(): string[] {
     const inner = measure(piece);
     const outer = holderOf(piece);
     if (outer === undefined || !(inner.painted || inner.pressed)) return [];
+    const gap = (side: "left" | "right" | "top" | "bottom") =>
+      Math.abs(inner.box[side] - outer.box[side]);
+    // In the middle of a row it stands in no corner.
+    const isInCorner =
+      inner.painted &&
+      piece.matches(inCard) &&
+      !outer.at.matches(growing) &&
+      Math.abs(gap("top") - gap("bottom")) > 1;
+    const reach = isInCorner ? nearInCard : near;
+    const isWide = isInCorner && Math.abs(gap("left") - gap("right")) <= 1;
     return corners.flatMap(([side, edge], index) => {
       const radius = inner.radii[index] ?? 0;
       const around = outer.radii[index] ?? 0;
-      const across = Math.abs(inner.box[side] - outer.box[side]);
-      const along = Math.abs(inner.box[edge] - outer.box[edge]);
+      const across = gap(side);
+      const along = gap(edge);
       if (radius === 0 || around === 0) return [];
-      if (Math.max(across, along) > near || Math.abs(across - along) > 1)
-        return [];
+      if (Math.max(across, along) > reach) return [];
+      if (Math.abs(across - along) > 1)
+        return isWide
+          ? [
+              `.${piece.classList.value} in .${outer.at.classList.value}: ${across.toFixed(1)} px to the side, ${along.toFixed(1)} px to the ${edge}`,
+            ]
+          : [];
       const distance = (across + along) / 2;
       const parallel = Math.max(0, around - distance * growth);
       // No corner is rounder than half the height of its box.
