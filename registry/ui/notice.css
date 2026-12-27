@@ -160,7 +160,7 @@
   }
 
   /* In a narrow notice the buttons go below as soon as the text has not all of its line. */
-  @container (width < 420px) {
+  @container (width < 440px) {
     .ui-notice__text {
       flex-basis: auto;
     }
