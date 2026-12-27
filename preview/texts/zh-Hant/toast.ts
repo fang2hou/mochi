@@ -1,0 +1,42 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "基本用法",
+    promise: "搭配 Promise",
+    summarise: "產生摘要",
+    stack: "不搭配 Provider",
+    stackNote:
+      "ToastStack 可獨立運作，若外層已有 Provider 則會自動併入同一個佇列。",
+    imperativeNote: "滑鼠移入時倒數會暫停，向右或向下滑動即可關閉。",
+    declarative: "受控顯示",
+    declarativeNote:
+      "受控的 Toast 只要仍在畫面上繪製就會持續顯示，適合用來提示尚未解除的錯誤。",
+    copied: "已複製連結",
+    oneLine: "單行通知",
+    sharedTitle: "已分享會議記錄",
+    sharedText: "已寄信通知 6 位出席者，可至會議設定調整存取權限。",
+    withTitle: "含標題與說明",
+    several: "多則堆疊",
+    added: (count) => `已新增 ${count} 項待辦事項`,
+    success: "成功狀態",
+    failure: "錯誤狀態",
+    saved: "已儲存變更",
+    notSaved: "無法儲存",
+    offline: "目前處於離線狀態，請檢查網路連線。",
+    action: "附帶操作按鈕",
+    removed: "已刪除「Q2 招募計畫」",
+    undo: "復原",
+    restored: "已還原",
+    withUndo: "刪除並提供復原",
+    writing: "正在整理摘要…",
+    written: "摘要已完成",
+    notWritten: "無法產生摘要",
+    clear: "清除錯誤",
+    raise: "觸發錯誤",
+    retry: "再試一次",
+    listFailed: "無法更新待辦清單",
+    recordingError: "錄音發生錯誤",
+    micFailed: "無法開始錄音，請檢查麥克風權限設定。",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/toast")>;

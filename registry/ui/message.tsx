@@ -204,6 +204,7 @@ export function MessageRetryButton({
     {
       ja: { label: "回答をやり直す" },
       zh: { label: "重新生成" },
+      "zh-Hant": { label: "重試" },
       ko: { label: "다시 답변받기" },
       en: { label: "Try again" },
     },
@@ -241,6 +242,7 @@ export function MessageRating({
     {
       ja: { good: "良い回答", bad: "良くない回答" },
       zh: { good: "回答得好", bad: "回答得不好" },
+      "zh-Hant": { good: "回覆有幫助", bad: "回覆需改進" },
       ko: { good: "좋은 답변", bad: "아쉬운 답변" },
       en: { good: "Good response", bad: "Bad response" },
     },

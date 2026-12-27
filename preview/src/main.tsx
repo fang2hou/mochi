@@ -11,6 +11,7 @@ import "../../registry/ui/base.css";
 import "../../registry/ui/fonts.css";
 import "../../registry/ui/fonts-ja.css";
 import "../../registry/ui/fonts-zh.css";
+import "../../registry/ui/fonts-zh-hant.css";
 import "../../registry/ui/fonts-ko.css";
 import "./preview.css";
 import { App } from "./app";

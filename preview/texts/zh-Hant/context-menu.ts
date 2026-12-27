@@ -1,0 +1,30 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    radio: "單選項目",
+    sort: "排序依據",
+    byName: "名稱",
+    byDate: "日期",
+    area: "基本用法",
+    areaNote: "按滑鼠右鍵，或在觸控螢幕上長按即可開啟選單。",
+    here: "在此按右鍵",
+    copy: "複製",
+    copyLink: "複製連結",
+    edit: "編輯",
+    scene: "檔案列表",
+    sceneNote: "",
+    file1: "上線啟動會議記錄",
+    file2: "Q2 產品時程表",
+    file3: "客戶訪談重點整理",
+    actionsOf: (title) => `${title}的操作`,
+    rename: "重新命名",
+    duplicate: "建立副本",
+    move: "移至",
+    meetings: "會議記錄",
+    planning: "專案規劃",
+    research: "用戶研究",
+    pin: "釘選置頂",
+    remove: "刪除",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/context-menu")>;

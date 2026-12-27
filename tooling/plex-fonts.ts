@@ -37,7 +37,7 @@ export const plexFonts: readonly PlexFont[] = [
     filePrefix: "IBMPlexSansTC",
     family: "IBM Plex Sans TC",
     metrics: line,
-    inPreview: false,
+    inPreview: true,
   },
   {
     sheet: "fonts-ko.css",

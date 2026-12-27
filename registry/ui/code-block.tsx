@@ -91,6 +91,7 @@ export function CodeCommand({
     {
       ja: { label: "コマンド" },
       zh: { label: "命令" },
+      "zh-Hant": { label: "指令" },
       ko: { label: "명령어" },
       en: { label: "Command" },
     },

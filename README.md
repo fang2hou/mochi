@@ -8,13 +8,13 @@ Named after the Japanese rice cake, mochi has a soft, responsive feel: rounded s
 
 Keyboard navigation, focus management, and screen reader roles and labels come built in through Base UI.
 
-- The live preview includes interactive examples, copyable code, prop tables, and design tokens for every component in English, Japanese, Chinese, and Korean.
+- The live preview includes interactive examples, copyable code, prop tables, and design tokens for every component in English, Japanese, Simplified and Traditional Chinese, and Korean.
 - Set up with a coding agent in one step using [the setup prompt, agent skill, and MCP configuration](#set-up-with-your-agent).
 - Contributing and architecture guidelines: [AGENTS.md](AGENTS.md).
 
 ## Set up with your agent
 
-Copy this prompt and paste it into your coding agent. It installs mochi in your project, adds the skill, connects MCP, and verifies the setup. The [live site](https://mochi.fang2hou.com/) also provides the prompt in Japanese, Chinese, and Korean.
+Copy this prompt and paste it into your coding agent. It installs mochi in your project, adds the skill, connects MCP, and verifies the setup. The [live site](https://mochi.fang2hou.com/) also provides the prompt in Japanese, Simplified and Traditional Chinese, and Korean.
 
 <details>
 <summary>Setup prompt</summary>
