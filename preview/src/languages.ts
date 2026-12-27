@@ -1,5 +1,5 @@
-// The languages of the site, all in this one place. The first ones stand in the switch, the further ones come into the
-// menu beside it as soon as their texts are written.
+// The languages of the site, all in this one place. The first ones stand in the switch at first; the menu behind its globe
+// has all of them, the further ones as soon as their texts are written.
 export const languages = ["ja", "zh", "en"] as const;
 
 export type Language = (typeof languages)[number];
@@ -30,25 +30,54 @@ export const rowPlaces: readonly (readonly SiteLanguage[])[] = [
   ["en"],
 ];
 
-// A language that is chosen drives out the one in its own place and leaves the other places as they are.
-export const rowWith = (
+// The three that stand in the switch once a language is chosen. Who reads Korean or French often reads English as well and
+// goes back and forth; who goes on to Chinese or Japanese was only looking around. And who has chosen Traditional Chinese
+// does not want Simplified Chinese until they choose it.
+export function rowWith(
   row: readonly SiteLanguage[],
   chosen: SiteLanguage,
-): readonly SiteLanguage[] =>
-  row.map((shown, place) =>
-    rowPlaces[place]?.includes(chosen) ? chosen : shown,
+): readonly SiteLanguage[] {
+  const [first = "ja", second = "zh"] = row;
+  const isGuest = chosen === "ko" || chosen === "fr";
+  const isChinese = chosen === "zh" || chosen === "zh-Hant";
+  return [
+    isGuest ? chosen : chosen === "en" ? first : "ja",
+    isChinese ? chosen : second,
+    "en",
+  ];
+}
+
+// The row a browser has kept, or the usual one.
+export function rowFrom(kept: string | null): readonly SiteLanguage[] {
+  const names = (kept ?? "").split(" ");
+  const row = rowPlaces.flatMap(
+    (place, index) => place.find((language) => language === names[index]) ?? [],
   );
+  return row.length === rowPlaces.length ? row : languages;
+}
 
 // Chinese and Japanese put nothing between two sentences.
 export const spacesSentences = (language: SiteLanguage) =>
   !/^(?:ja|zh)/.test(language);
 
+// Wherever all of them are listed: by kinship, two and two.
+export const languagesByKinship: readonly SiteLanguage[] = [
+  "zh",
+  "zh-Hant",
+  "ja",
+  "ko",
+  "en",
+  "fr",
+];
+
 // `?languages=all` in the address shows those without texts too, to look at the switch.
-export const languagesInMenu = (search: string): readonly FurtherLanguage[] => {
+export const languagesInMenu = (search: string): readonly SiteLanguage[] => {
   const all = new URLSearchParams(search).get("languages") === "all";
   return all
-    ? furtherLanguages.map(({ language }) => language)
-    : furtherWritten;
+    ? languagesByKinship
+    : languagesByKinship.filter((language) =>
+        completeLanguages.includes(language),
+      );
 };
 
 export const isWrittenLanguage = (

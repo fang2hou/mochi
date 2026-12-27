@@ -43,6 +43,13 @@
   initial-value: 0px;
 }
 
+/* How much further than the page a piece of it goes that stands elsewhere, such as a title at the edge. */
+@property --part-shift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @layer components {
   /* The room beside the page. The sheet hangs on its inner edge, so both go as one. */
   .ui-sidebar-place {
@@ -187,6 +194,15 @@
 
   .ui-sidebar-inset[data-moving] > .ui-sidebar-inset__content:dir(rtl) {
     transform: translateX(calc(var(--page-shift) * -1));
+  }
+
+  .ui-sidebar-inset[data-moving] [data-page-part] {
+    translate: var(--part-shift);
+    will-change: translate;
+  }
+
+  .ui-sidebar-inset[data-moving] [data-page-part]:dir(rtl) {
+    translate: calc(var(--part-shift) * -1);
   }
 
   .ui-sidebar-sheet > .ui-panel-line {

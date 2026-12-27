@@ -1,36 +1,139 @@
 import { still } from "./glide";
 
-// How far a page has to stand from its own edge to be where it will be once it is so much narrower. A column in its
-// middle loses the same at both sides until it fills the page; what fills it stays at the edge.
-export const shiftOf = (aside: number, narrower: number): number =>
-  -Math.min(aside, narrower / 2);
+// Where a box begins, from the edge the sidebar stands at, and how wide it is.
+export interface Span {
+  readonly start: number;
+  readonly width: number;
+}
+
+// How far a box laid out in the wide page has to stand from its place to be where it is in the narrow one. What gets
+// another width is held by its letters: at their start, or in their middle.
+export const shiftBetween = (
+  wide: Span,
+  narrow: Span,
+  isCentred = false,
+): number =>
+  narrow.start - wide.start + (isCentred ? (narrow.width - wide.width) / 2 : 0);
 
 const roundingPx = 1;
-// The scroll bar has room at one side alone.
-const mostAskew = 24;
+// Narrower boxes go as one, whatever happens in them.
+const leastOpened = 0.4;
 
-// The room beside the column of the page, or none where the page is filled.
-function asideOf(content: HTMLElement): number {
+interface Piece {
+  readonly element: HTMLElement;
+  readonly shift: number;
+  readonly area: number;
+}
+
+const spanIn = (content: HTMLElement) => {
   const whole = content.getBoundingClientRect();
-  let around: readonly Element[] = [content];
-  while (around.length > 0) {
-    const within = around
-      .flatMap((element) => [...element.children])
-      .map((child) => ({ child, box: child.getBoundingClientRect() }));
-    for (const { box } of within) {
-      const before = box.left - whole.left;
-      const after = whole.right - box.right;
-      const isColumn =
-        Math.min(before, after) > roundingPx &&
-        Math.abs(before - after) < mostAskew &&
-        box.width > whole.width / 2;
-      if (isColumn) return before;
-    }
-    around = within.flatMap(({ child, box }) =>
-      box.height > 0 && whole.width - box.width < mostAskew ? [child] : [],
+  const isMirrored = getComputedStyle(content).direction === "rtl";
+  return (box: DOMRect): Span => ({
+    start: isMirrored ? whole.right - box.right : box.left - whole.left,
+    width: box.width,
+  });
+};
+
+const hasText = (element: Element) =>
+  [...element.childNodes].some(
+    (node) => node instanceof Text && node.data.trim() !== "",
+  );
+
+// What has no box of its own hands on what is in it.
+const childrenOf = (element: Element): readonly HTMLElement[] =>
+  [...element.children]
+    .filter((child) => child instanceof HTMLElement)
+    .flatMap((child) =>
+      child.childElementCount > 0 &&
+      child.getClientRects().length === 0 &&
+      getComputedStyle(child).display === "contents"
+        ? childrenOf(child)
+        : [child],
     );
+
+// The wide boxes of the page and what stands in them, but nothing further in.
+function boxesOf(content: HTMLElement): Map<HTMLElement, DOMRect> {
+  const least = content.getBoundingClientRect().width * leastOpened;
+  const boxes = new Map<HTMLElement, DOMRect>();
+  let around: readonly HTMLElement[] = [content];
+  while (around.length > 0) {
+    const within = around.flatMap(childrenOf);
+    around = within.filter((element) => {
+      const box = element.getBoundingClientRect();
+      boxes.set(element, box);
+      return box.width > least && box.top < innerHeight && !hasText(element);
+    });
   }
-  return 0;
+  return boxes;
+}
+
+// Columns side by side would run into each other if each went its own way.
+const areBeside = (boxes: readonly DOMRect[]) =>
+  boxes.some((one) =>
+    boxes.some(
+      (other) =>
+        one.right <= other.left + roundingPx &&
+        one.top < other.bottom &&
+        other.top < one.bottom,
+    ),
+  );
+
+// A word in a line stands still under any transform.
+const isWord = (element: Element) =>
+  getComputedStyle(element).display === "inline";
+
+const isCentred = (element: HTMLElement) =>
+  (hasText(element) || [...element.children].some(isWord)) &&
+  getComputedStyle(element).textAlign === "center";
+
+// What keeps together on the way, each with its own shift. A part that goes along by itself has `data-own-way`.
+function piecesOf(
+  page: HTMLElement,
+  content: HTMLElement,
+  narrow: number,
+  wide: number,
+): readonly Piece[] {
+  content.style.width = `${narrow}px`;
+  const before = boxesOf(content);
+  const spanBefore = spanIn(content);
+  const spansBefore = new Map(
+    [...before].map(([element, box]) => [element, spanBefore(box)]),
+  );
+  content.style.width = `${wide}px`;
+  const after = boxesOf(content);
+  const spanAfter = spanIn(content);
+  const view = page.getBoundingClientRect();
+  const isWidened = (element: HTMLElement) =>
+    Math.abs(
+      (after.get(element)?.width ?? 0) - (spansBefore.get(element)?.width ?? 0),
+    ) > roundingPx;
+
+  const piecesIn = (element: HTMLElement): readonly Piece[] => {
+    const children = childrenOf(element);
+    const isOpened =
+      element === content ||
+      (isWidened(element) &&
+        children.length > 0 &&
+        children.every(
+          (child) =>
+            after.has(child) && spansBefore.has(child) && !isWord(child),
+        ) &&
+        !areBeside(
+          children.filter(isWidened).flatMap((child) => after.get(child) ?? []),
+        ));
+    if (isOpened) return children.flatMap(piecesIn);
+    const was = spansBefore.get(element);
+    const box = after.get(element);
+    if (was === undefined || box === undefined) return [];
+    const seen =
+      Math.min(box.bottom, view.bottom) - Math.max(box.top, view.top);
+    if (box.width === 0 || seen <= 0 || element.dataset["ownWay"] !== undefined)
+      return [];
+    const holdsMiddle = isWidened(element) && isCentred(element);
+    const shift = shiftBetween(spanAfter(box), was, holdsMiddle);
+    return [{ element, shift, area: box.width * seen }];
+  };
+  return piecesIn(content);
 }
 
 // The transitions of the sidebar and of what the page around it moves along.
@@ -68,7 +171,8 @@ export interface PageMove {
 }
 
 // A long page would be laid out in every frame while its box grows and shrinks. It is laid out once instead, as wide as
-// the box is without the sidebar: before the box grows, or after it has shrunk. Meanwhile it only goes along.
+// the box is without the sidebar: before the box grows, or after it has shrunk. Meanwhile it only goes along, by the way
+// of its largest piece, and what stands elsewhere, such as a title at the edge, makes up for the difference.
 export function pageMove(
   page: HTMLElement,
   content: HTMLElement,
@@ -76,12 +180,38 @@ export function pageMove(
 ): PageMove {
   let going: Animation | undefined;
   let wide = 0;
+  let narrow = 0;
+  let main = 0;
+  let pieces: readonly Piece[] = [];
+  let aside: readonly Animation[] = [];
+
+  const letGo = () => {
+    for (const each of aside) each.cancel();
+    aside = [];
+  };
+  const measure = (to: number) => {
+    letGo();
+    narrow = to;
+    for (const { element } of pieces) element.removeAttribute("data-page-part");
+    pieces = piecesOf(page, content, narrow, wide);
+    main =
+      pieces.reduce<Piece | undefined>(
+        (largest, each) => (each.area > (largest?.area ?? 0) ? each : largest),
+        undefined,
+      )?.shift ?? 0;
+    pieces = pieces.filter(
+      ({ shift }) => Math.abs(shift - main) > roundingPx / 2,
+    );
+  };
 
   const stop = () => {
     if (going === undefined) return;
     going.onfinish = null;
     going.cancel();
     going = undefined;
+    letGo();
+    for (const { element } of pieces) element.removeAttribute("data-page-part");
+    pieces = [];
     // Safari keeps what one reads in its place only where the page is laid out before its transform goes.
     content.style.width = "";
     void content.offsetHeight;
@@ -102,39 +232,60 @@ export function pageMove(
       sidebar.effect instanceof KeyframeEffect &&
       Number(sidebar.effect.getKeyframes().at(-1)?.["--sidebar-room"]) === 0;
     const now = getComputedStyle(content).getPropertyValue("--page-shift");
-    page.setAttribute("data-moving", isWidening ? "wider" : "narrower");
-    // What gets narrower stays as wide as it is; what gets wider is laid out for its new width right here.
-    if (before === undefined && !isWidening) {
-      wide = roomIn(page);
-      content.style.width = `${wide}px`;
-    }
+    const partsNow = new Map(
+      pieces.map(({ element }) => [
+        element,
+        lengthOf(getComputedStyle(element).getPropertyValue("--part-shift")),
+      ]),
+    );
+    const room = roomIn(page);
 
     // Where the box will be is asked of the transitions themselves, just before their end, which would take them away.
     const times = transitions.map(({ currentTime }) => currentTime);
     for (const each of transitions) each.currentTime = endOf(each) * 0.9999;
     const last = roomIn(page);
-    if (before === undefined && isWidening) wide = last;
-    const aside = asideOf(content);
-    content.style.width = `${wide}px`;
     for (const [index, each] of transitions.entries())
       each.currentTime = times[index] ?? 0;
 
-    const narrowed = (width: number) =>
-      shiftOf(aside, Math.max(wide - width, 0));
-    const from =
-      before === undefined && isWidening
-        ? narrowed(roomIn(page))
-        : lengthOf(now);
-    const shift = isWidening ? 0 : narrowed(last);
+    page.setAttribute("data-moving", isWidening ? "wider" : "narrower");
+    // What gets narrower stays as wide as it is; what gets wider is laid out for its new width right here.
+    if (before === undefined) {
+      wide = isWidening ? last : room;
+      measure(isWidening ? room : last);
+    } else if (!isWidening && Math.abs(last - narrow) > roundingPx)
+      measure(last);
+
+    const from = before === undefined ? (isWidening ? main : 0) : lengthOf(now);
+    const shift = isWidening ? 0 : main;
+    const timing = {
+      duration: endOf(sidebar),
+      easing: sidebar.effect?.getTiming().easing ?? "linear",
+      fill: "both",
+    } as const;
     going = content.animate(
       [{ "--page-shift": `${from}px` }, { "--page-shift": `${shift}px` }],
-      {
-        duration: endOf(sidebar),
-        easing: sidebar.effect?.getTiming().easing ?? "linear",
-        fill: "both",
-      },
+      timing,
     );
     going.onfinish = stop;
+    const partsBefore = aside;
+    aside = pieces.map(({ element, shift: own }) => {
+      const beside = own - main;
+      const start =
+        before === undefined
+          ? isWidening
+            ? beside
+            : 0
+          : (partsNow.get(element) ?? 0);
+      element.setAttribute("data-page-part", "");
+      return element.animate(
+        [
+          { "--part-shift": `${start}px` },
+          { "--part-shift": `${isWidening ? 0 : beside}px` },
+        ],
+        timing,
+      );
+    });
+    for (const each of partsBefore) each.cancel();
     const detail: PageMoves = {
       laid: wide,
       to: last,
