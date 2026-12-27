@@ -1,5 +1,11 @@
 import { Play } from "lucide-react";
-import { useLayoutEffect, useState, type ReactNode } from "react";
+import {
+  type ReactNode,
+  type RefObject,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { InlineCounts } from "../../registry/ui/metadata";
@@ -36,7 +42,7 @@ import "./tokens-page.css";
 
 type Tokens = ReadonlyMap<string, string>;
 
-function readTokens(): Tokens {
+function readTokens(page: Element): Tokens {
   const names = new Set<string>();
   const visit = (rules: CSSRuleList) => {
     for (const rule of rules) {
@@ -61,15 +67,18 @@ function readTokens(): Tokens {
     all.map((name) => [name, computed.getPropertyValue(name).trim()]),
   );
   const colourNames = all.filter((name) => name.startsWith("--color-"));
-  for (const [index, colour] of coloursOf(colourNames, document.body).entries())
+  // Within the new page: at the root the probes would have the styles of the old one worked out too.
+  for (const [index, colour] of coloursOf(colourNames, page).entries())
     tokens.set(colourNames[index]!, hexOf(colour));
   return tokens;
 }
 
-function useTokens(): Tokens {
+function useTokens(page: RefObject<Element | null>): Tokens {
   const [tokens, setTokens] = useState<Tokens>(new Map());
   const look = useLookVersion();
-  useLayoutEffect(() => setTokens(readTokens()), [look]);
+  useLayoutEffect(() => {
+    if (page.current !== null) setTokens(readTokens(page.current));
+  }, [page, look]);
   return tokens;
 }
 
@@ -625,7 +634,8 @@ function Motion({ tokens }: TokensProps) {
 
 export function TokensPage() {
   const t = useTexts(frameTexts);
-  const tokens = useTokens();
+  const page = useRef<HTMLElement>(null);
+  const tokens = useTokens(page);
   return (
     <ScrollArea
       className="pv-main"
@@ -635,30 +645,32 @@ export function TokensPage() {
         </header>
       }
     >
-      {tokens.size === 0 ? null : (
-        <article className="pv-page">
-          <ThemesSection />
-          <Colours tokens={tokens} />
-          <Later height={818} narrow={1106}>
-            <Type tokens={tokens} />
-          </Later>
-          <Later height={317} narrow={477}>
-            <Space tokens={tokens} />
-          </Later>
-          <Later height={971} narrow={1709}>
-            <Corners tokens={tokens} />
-          </Later>
-          <Later height={787} narrow={849}>
-            <NestedSizes />
-          </Later>
-          <Later height={239} narrow={393}>
-            <Shadows tokens={tokens} />
-          </Later>
-          <Later height={425} narrow={675}>
-            <Motion tokens={tokens} />
-          </Later>
-        </article>
-      )}
+      <article ref={page} className="pv-page">
+        {tokens.size === 0 ? null : (
+          <>
+            <ThemesSection />
+            <Colours tokens={tokens} />
+            <Later height={818} narrow={1106}>
+              <Type tokens={tokens} />
+            </Later>
+            <Later height={317} narrow={477}>
+              <Space tokens={tokens} />
+            </Later>
+            <Later height={971} narrow={1709}>
+              <Corners tokens={tokens} />
+            </Later>
+            <Later height={787} narrow={849}>
+              <NestedSizes />
+            </Later>
+            <Later height={239} narrow={393}>
+              <Shadows tokens={tokens} />
+            </Later>
+            <Later height={425} narrow={675}>
+              <Motion tokens={tokens} />
+            </Later>
+          </>
+        )}
+      </article>
     </ScrollArea>
   );
 }

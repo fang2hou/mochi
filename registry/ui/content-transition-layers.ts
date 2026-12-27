@@ -35,6 +35,9 @@ interface ShowOptions {
 }
 
 export interface LayerStage {
+  // Fixes the size of the layer in front before it leaves the flow. Whatever measures first would otherwise have all of
+  // it laid out without one, and what was scrolled in it would be back at its beginning.
+  readonly hold: () => void;
   // Puts a layer to the front, once it is in the flow and the one before is not.
   readonly show: (next: HTMLElement, options?: ShowOptions) => void;
   readonly stop: () => void;
@@ -89,12 +92,23 @@ export function layerStage(): LayerStage {
     }
   };
 
+  const hold = () => {
+    if (front === undefined || seen === undefined) return;
+    front.style.setProperty("--layer-width", `${seen.width}px`);
+    front.style.setProperty("--layer-height", `${seen.height}px`);
+  };
+
   const show = (
     next: HTMLElement,
     { glides = true, unseen = false }: ShowOptions = {},
   ) => {
-    fade(next, unseen);
     const old = front;
+    // To ask for the animations brings the styles up to date, so it comes before anything is written.
+    if (old !== next) {
+      stopGlide(next);
+      if (old !== undefined) stopGlide(old);
+    }
+    fade(next, unseen);
     if (old === next) return;
     front = next;
     observer.disconnect();
@@ -104,8 +118,6 @@ export function layerStage(): LayerStage {
     if (old === undefined || from === undefined || !old.isConnected) return;
 
     // The page keeps its height while it is measured; a shorter one would scroll it at once.
-    stopGlide(next);
-    stopGlide(old);
     next.style.flex = "none";
     next.style.height = `${from.height}px`;
     const scrolled = scrolledAround(next);
@@ -143,5 +155,5 @@ export function layerStage(): LayerStage {
     for (const [element, top] of scrolled)
       if (element.scrollTop !== top) element.scrollTop = top;
   };
-  return { show, stop: () => observer.disconnect() };
+  return { hold, show, stop: () => observer.disconnect() };
 }

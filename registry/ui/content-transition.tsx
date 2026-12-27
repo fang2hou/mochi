@@ -5,6 +5,7 @@ import {
   type ReactNode,
   startTransition,
   useEffect,
+  useInsertionEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -89,6 +90,8 @@ export function ContentTransition({
     stage.current = own;
     return own.stop;
   }, []);
+  // Before the layout effects of the new content, which may measure.
+  useInsertionEffect(() => stage.current?.hold(), [front]);
   useLayoutEffect(() => {
     const next = root.current?.querySelector<HTMLElement>(
       `:scope > .${layerClass}:not([data-away])`,

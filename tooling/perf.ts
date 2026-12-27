@@ -35,9 +35,9 @@ const withoutCase = new Set(["lazy-module", "use-scale-correction"]);
 
 const restingRoutes = ["", "chat", "tokens"];
 const patienceMs = 10_000;
-// Elements whose styles are worked out on the way from the opening page to the tokens, each as often as it happens. It
-// takes about 25,000; one more question a token to the old page makes it hundreds of thousands.
-const mostStyled = 100_000;
+// Elements whose styles are worked out on the way from the opening page to the tokens, each as often as it happens:
+// about 13,000. Where each token asks the page for itself they are hundreds of thousands.
+const mostStyled = 40_000;
 
 const start = performance.now();
 const { changed, touched } =
