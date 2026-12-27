@@ -85,6 +85,43 @@
   font-variant-numeric: tabular-nums;
 }
 
+.pv-fonts {
+  margin-bottom: var(--space-8);
+}
+
+.pv-font {
+  display: grid;
+  grid-template-columns: 184px repeat(3, minmax(0, 1fr));
+  align-items: baseline;
+  align-content: center;
+  column-gap: var(--space-8);
+  min-height: 64px;
+  margin: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pv-font figcaption {
+  color: var(--color-text-strong);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: var(--leading-page);
+}
+
+.pv-font__weight {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-5);
+  color: var(--color-text-strong);
+  font-size: var(--text-page);
+  line-height: var(--leading-page);
+  white-space: nowrap;
+}
+
+/* Under the 700 of the other fonts, also where a font has no 500. */
+.pv-font__weight[data-weight="700"] {
+  grid-column: 4;
+}
+
 .pv-type__font {
   display: block;
   white-space: nowrap;
@@ -290,6 +327,16 @@
 }
 
 @media (width < 600px) {
+  .pv-font {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+    padding-block: var(--space-6);
+  }
+
+  .pv-font__weight[data-weight="700"] {
+    grid-column: auto;
+  }
+
   .pv-type__texts {
     grid-template-columns: minmax(0, 1fr);
   }
