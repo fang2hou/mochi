@@ -8,7 +8,7 @@ Not for: plain options (`radio-group`), or processing a payment.
 bunx --bun shadcn@latest add fang2hou/mochi/payment-method
 ```
 
-Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `icon`, `part`, `payment-marks`, `payment-order`, `press`, `radio-group`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `icon`, `part`, `payment-mark`, `payment-marks`, `payment-marks-china`, `payment-marks-japan`, `payment-order`, `press`, `radio-group`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

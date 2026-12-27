@@ -879,9 +879,31 @@ const id = toast.add({
   "payment-number": {
     use: "Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.",
   },
+  "payment-mark": {
+    use: "What every brand’s mark is drawn with: its two forms, and its colors or shades of the text color. Needed only to add a brand of your own.",
+  },
   "payment-marks": {
-    use: "Marks of Visa, Mastercard, JCB, UnionPay, American Express, Diners Club, Discover, Apple Pay, Google Pay, PayPal, PayPay, Alipay, and WeChat Pay in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). They come with `payment-card` and `payment-method`; import single ones to show what a shop accepts. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    use: "Marks of Visa, Mastercard, JCB, UnionPay, American Express, Diners Club, Discover, Apple Pay, Google Pay, PayPal, and Amazon Pay in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import the ones a shop accepts; the others cost nothing. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
     not: "decoration, or a way to pay you don’t offer.",
+  },
+  "payment-marks-japan": {
+    use: "Marks of PayPay, Rakuten Pay, d Barai, au PAY, Merpay, FamiPay, iD, QUICPay, Rakuten Edy, nanaco, and of the carriers docomo, au, and SoftBank in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a way to pay you don’t offer.",
+  },
+  "payment-marks-china": {
+    use: "Marks of Alipay, WeChat Pay, and e-CNY in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a way to pay you don’t offer.",
+  },
+  "payment-marks-us": {
+    use: "Marks of Shop Pay, Venmo, Cash App Pay, Klarna, and Affirm in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a way to pay you don’t offer.",
+  },
+  "point-marks": {
+    use: "Marks of the Japanese point programs Ponta, d POINT, Rakuten Point, and V Point in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). Import only the ones you need. These are examples, not a real point service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a program you don’t take part in.",
+  },
+  "payment-icons": {
+    use: "Icons for what has no brand: convenience store, bank transfer, cash on delivery, phone bill, gift card, member card, redeem code, wallet, contactless, and pay later. Draw them with `icon`.",
   },
   "payment-order": {
     use: "Sorts payment methods by what is common in the region of a locale.",

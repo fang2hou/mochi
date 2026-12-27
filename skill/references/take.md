@@ -50,14 +50,14 @@ The repository is public: no account, token or GitHub CLI is needed. The shadcn 
 
 These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.
 
-`payment-card` and `payment-method` bring the marks of `payment-marks`, in the brands’ own shapes: the symbol alone (`form="compact"`) or with its lettering (`"full"`), in the brand’s colours or in one (`tone="color"`, `"mono"`). In the list and on the card they are quiet in one colour until they are chosen, under the pointer or named by the number; `markTone` keeps one version. They mean no connection or endorsement. Pass the official files with `marks` (card) and `mark` (row of the list); some brands give theirs only to shops that offer the service. Show only what the shop really accepts (`accepted` on the card), and keep the name of a wallet beside its sign. Where each comes from stands in [THIRD_PARTY_NOTICES.md](https://github.com/fang2hou/mochi/blob/main/preview/public/THIRD_PARTY_NOTICES.md).
+The marks stand by country in `payment-marks`, `payment-marks-japan`, `payment-marks-china` and `payment-marks-us`, those of point programs in `point-marks`, one export for each, so that only those you import are loaded. They have the brands’ own shapes: the symbol alone (`form="compact"`) or with its lettering (`"full"`), in the brand’s colours or in one (`tone="color"`, `"mono"`). In the list and on the card they are quiet in one colour until they are chosen, under the pointer or named by the number; `markTone` keeps one version. They mean no connection or endorsement. Pass the official files with `marks` (card) and `mark` (row of the list); some brands give theirs only to shops that offer the service. Show only what the shop really accepts (`accepted` on the card), and keep the name of a wallet beside its sign. Where each comes from stands in [THIRD_PARTY_NOTICES.md](https://github.com/fang2hou/mochi/blob/main/preview/public/THIRD_PARTY_NOTICES.md).
 
 A further brand by the same recipe:
 
 1. Take the outline from the brand’s own site and change nothing in it: scale and move it only. If only an open collection has it as a vector, lay it over what the brand shows today; it must cover.
 2. Place it in a box 48 high: the symbol in a square, about 36 high if it is a square itself, lower if it is a wide word, centred by its mass.
-3. For one colour take the same outline. Cut the letters out of a filled field, and part areas of different colours by a gap 2 wide; only where gaps would cut letters use a second tone (`dim`).
-4. Black or dark blue lettering is `light-dark(…, #fff)` if the brand has a white version. No plate below it.
+3. For one colour take the same outline, and leave the letters in a field open. Areas of different colours that touch or overlap keep apart by depth, never by a gap: 1, 0.72 and 0.46 after how dark their colours are. In `mono` the whole closed shape lies in the lightest depth and the deeper areas on it, so that nothing shines through where two meet.
+4. What is black, dark blue or deep red and has no field is `light-dark(…, #fff)`. No plate below it.
 5. Look at it at 24 px beside its neighbours, on white, dark and gold.
 
 ## Add parts

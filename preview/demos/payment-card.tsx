@@ -62,9 +62,9 @@ export const texts = defineTexts({
     advice: "必要な情報だけを見せる",
     adviceDo: "登録済みのカードは下4桁だけを表示します。",
     adviceDont: "登録後にカード番号の全桁を再表示しないようにします。",
-    accepted: "Accepted networks",
+    accepted: "対応ブランド",
     acceptedNote:
-      "Until the number is recognized, the marks of the networks in accepted stand in a row. An empty list removes them.",
+      "カード番号から判別されるまで、acceptedに渡したブランドのマークが並びます。空配列を渡すと非表示になります。",
   },
   zh: {
     form: "填卡表单",
@@ -100,9 +100,9 @@ export const texts = defineTexts({
     advice: "只展示必要信息",
     adviceDo: "已保存的银行卡只显示后四位。",
     adviceDont: "不要再次展示完整卡号。",
-    accepted: "Accepted networks",
+    accepted: "支持的卡组织",
     acceptedNote:
-      "Until the number is recognized, the marks of the networks in accepted stand in a row. An empty list removes them.",
+      "识别出卡组织前，卡面会并排显示 accepted 中的标识；传入空数组则不显示。",
   },
   en: {
     form: "Card form",
@@ -142,7 +142,7 @@ export const texts = defineTexts({
     adviceDont: "Never show the full card number again.",
     accepted: "Accepted networks",
     acceptedNote:
-      "Until the number is recognized, the marks of the networks in accepted stand in a row. An empty list removes them.",
+      "accepted sets which network marks appear before the card number is recognized. Pass an empty list to hide them.",
   },
 });
 
