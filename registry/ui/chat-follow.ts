@@ -4,15 +4,35 @@ export interface ThreadSizes {
   readonly view: number;
   readonly content: number;
   readonly turnTop?: number | undefined;
+  // Where the view stands on although its content has become shorter.
+  readonly kept?: number | undefined;
 }
 
-// How far down the view goes: to the last line, or to the new question as long as its answer leaves room.
-export const endOf = ({ view, content, turnTop = 0 }: ThreadSizes): number =>
-  Math.max(0, content - view, turnTop);
+// How far down the view goes: to the last line, to the new question as long as its answer leaves room, or to where it
+// stands already. So the end never comes back, and what is above never goes down.
+export const endOf = ({
+  view,
+  content,
+  turnTop = 0,
+  kept = 0,
+}: ThreadSizes): number => Math.max(0, content - view, turnTop, kept);
 
-// The room below a short answer, which lets its question reach the top. The answer grows into it.
-export const roomBelow = ({ view, content, turnTop }: ThreadSizes): number =>
-  turnTop === undefined ? 0 : Math.max(0, turnTop + view - content);
+// The room below content that is too short for that. What comes next grows into it.
+export const roomBelow = (sizes: ThreadSizes): number =>
+  sizes.turnTop === undefined && sizes.kept === undefined
+    ? 0
+    : Math.max(0, endOf(sizes) + sizes.view - sizes.content);
+
+// The place that has to be kept. It is given back once the room below the content is out of sight.
+export const keptAt = (sizes: ThreadSizes, top: number): number | undefined => {
+  const isRoomSeen = top > endOf({ ...sizes, kept: undefined }) + 0.5;
+  return isRoomSeen ? (sizes.kept ?? top) : undefined;
+};
+
+// How much of a growth is followed in the same frame. What opens grows a little more in every frame, and the view goes
+// along with it as one movement; what is there at once is left to the glide.
+export const alongWith = (grown: number, before: number): number =>
+  Math.min(grown, before * 2 + 4);
 
 // Safari bounces at both ends and reports places that do not exist.
 export const withinReach = (top: number, lowest: number): number =>

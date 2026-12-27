@@ -1,9 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import {
+  alongWith,
   changeOfTurns,
   endOf,
   followsAfter,
   isEndHidden,
+  keptAt,
   type Movement,
   mayMove,
   roomBelow,
@@ -34,6 +36,34 @@ describe("a new question", () => {
     expect(roomBelow({ view: 600, content: 200 })).toBe(0);
     expect(endOf({ view: 600, content: 200 })).toBe(0);
   });
+});
+
+describe("content that becomes shorter", () => {
+  const closed = { view: 600, content: 1800 };
+
+  test("leaves the view where it is, with room below", () => {
+    const kept = keptAt(closed, 1400);
+    expect(kept).toBe(1400);
+    expect(endOf({ ...closed, kept })).toBe(1400);
+    expect(roomBelow({ ...closed, kept })).toBe(200);
+  });
+
+  test("is made up for by what comes next", () => {
+    const next = { ...closed, content: 2100, kept: 1400 };
+    expect(keptAt(next, 1400)).toBeUndefined();
+    expect(endOf({ ...next, kept: undefined })).toBe(1500);
+  });
+
+  test("keeps its room until the reader has scrolled past it", () => {
+    expect(keptAt({ ...closed, kept: 1400 }, 1300)).toBe(1400);
+    expect(keptAt({ ...closed, kept: 1400 }, 1200)).toBeUndefined();
+  });
+});
+
+test("what opens is followed in the same frame, what is there at once is not", () => {
+  expect(alongWith(3, 0)).toBe(3);
+  expect(alongWith(18, 10)).toBe(18);
+  expect(alongWith(200, 0)).toBe(4);
 });
 
 describe("following", () => {
