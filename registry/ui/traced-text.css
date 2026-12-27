@@ -1,11 +1,11 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  /* The margin at the start is the room of the thread. */
+  /* The thread runs outside the text, in the padding of what is around it, which is 14px wide or more: so the text keeps
+     the edge of its neighbours. */
   .ui-traced-text {
     position: relative;
     min-width: 0;
-    padding-inline-start: 24px;
     font-size: var(--text-md);
     line-height: 24px;
   }

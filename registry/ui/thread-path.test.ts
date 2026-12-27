@@ -37,6 +37,18 @@ test("a change goes both ways from where it begins", () => {
   expect(paths[1]?.match(/M/g)).toHaveLength(3);
 });
 
+test("a narrow margin gets a smaller bend", () => {
+  expect(
+    pathsOfChange(
+      [
+        { left: -3, middle: 20 },
+        { left: -3, middle: 80 },
+      ],
+      -9,
+    ),
+  ).toEqual(["M-3 20H-3q-6 0 -6 6V74M-9 74q0 6 6 6H-3"]);
+});
+
 test("a change that reaches nothing else draws nothing", () => {
   expect(pathsOfChange([{ left: 20, middle: 100 }], 6)).toEqual([]);
 });

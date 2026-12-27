@@ -1,5 +1,5 @@
 .pv-scene--traced-text .ui-traced-text {
-  width: 210px;
+  width: 188px;
   min-height: 118px;
   zoom: 1.15;
 }
@@ -10,7 +10,7 @@
 
 @container pv-scene (width < 220px) {
   .pv-scene--traced-text .ui-traced-text {
-    width: calc(100% - 16px);
+    width: calc(100% - 32px);
     font-size: 13px;
     line-height: 20px;
     zoom: 1;

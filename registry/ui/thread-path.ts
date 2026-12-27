@@ -5,7 +5,7 @@ export interface ThreadSpot {
   readonly foot: number;
 }
 
-const bend = 8;
+const widestBend = 8;
 
 const written = (value: number) => Math.round(value * 10) / 10;
 
@@ -16,7 +16,7 @@ export function pathToSource(
   margin: number,
 ): string {
   const down = to.foot >= from.foot;
-  const round = Math.min(bend, Math.abs(to.foot - from.foot) / 2);
+  const round = Math.min(widestBend, Math.abs(to.foot - from.foot) / 2);
   const step = down ? round : -round;
   return [
     `M${written(from.right)} ${written(from.foot)}`,
@@ -40,6 +40,10 @@ export function pathsOfChange(
 ): readonly string[] {
   const [from, ...rest] = stops;
   if (from === undefined) return [];
+  const bend = Math.min(
+    widestBend,
+    ...stops.map(({ left }) => Math.max(0, left - margin)),
+  );
   const branch = ({ left, middle }: ThreadStop, down: boolean) => {
     const step = down ? bend : -bend;
     return `M${margin} ${written(middle - step)}q0 ${step} ${bend} ${step}H${written(left)}`;

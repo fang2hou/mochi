@@ -42,7 +42,8 @@ const TracingContext = createContext<Tracing>({
 });
 
 // Where the thread runs, from the start of the text's own room.
-const margin = 7;
+// Outside the text, 8px clear of it.
+const margin = -9;
 
 export interface TracedTextProps extends ComponentProps<"div"> {
   // The statement whose source is shown.
@@ -108,7 +109,7 @@ export function TracedText({
               getComputedStyle(place).lineHeight,
             );
             return {
-              left: (line.left - area.left) / zoom - 4,
+              left: (line.left - area.left) / zoom - 3,
               middle:
                 (line.top - area.top) / zoom +
                 Math.min(height, line.height / zoom) / 2,

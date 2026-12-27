@@ -668,7 +668,7 @@ const id = toast.add({
     not: "choosing between ways to do something (`alternatives`), or questions before the work (`questionnaire`).",
   },
   "traced-text": {
-    use: "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The same thread shows every place a change touches.",
+    use: "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches.",
     not: "small source numbers in an answer (`citation`), or single values (`agent-field`).",
   },
   "proposed-change": {

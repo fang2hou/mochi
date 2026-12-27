@@ -1,6 +1,6 @@
 # traced-text
 
-A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The same thread shows every place a change touches.
+A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches.
 
 Not for: small source numbers in an answer (`citation`), or single values (`agent-field`).
 

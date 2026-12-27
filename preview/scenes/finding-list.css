@@ -1,10 +1,10 @@
 .pv-scene--finding-list .ui-finding-list {
-  width: 290px;
+  width: 270px;
 }
 
 @container pv-scene (width < 310px) {
   .pv-scene--finding-list .ui-finding-list {
-    width: calc(100% - 12px);
+    width: calc(100% - 32px);
   }
 
   .pv-scene--finding-list :is(.ui-finding-list__place, .ui-finding-list__kind) {

@@ -5028,7 +5028,7 @@
       "name": "traced-text",
       "type": "registry:ui",
       "title": "Traced text",
-      "description": "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The same thread shows every place a change touches.",
+      "description": "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [

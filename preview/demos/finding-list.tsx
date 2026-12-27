@@ -128,50 +128,52 @@ function Kinds() {
   const t = useTexts(texts);
   const [current, setCurrent] = useState<string>();
   return (
-    <FindingList
-      style={{ width: 440 }}
-      label={t.call}
-      current={current}
-      onSelect={setCurrent}
-      findings={[
-        {
-          id: "light",
-          kind: t.wish,
-          text: t.light,
-          place: "01:12",
-          plays: true,
-        },
-        {
-          id: "budget",
-          kind: t.limit,
-          text: t.budget,
-          place: "03:40",
-          plays: true,
-        },
-        {
-          id: "parking",
-          kind: t.question,
-          text: t.parking,
-          place: "05:05",
-          plays: true,
-          open: true,
-        },
-      ]}
-    />
+    <div style={{ width: 440 }}>
+      <FindingList
+        label={t.call}
+        current={current}
+        onSelect={setCurrent}
+        findings={[
+          {
+            id: "light",
+            kind: t.wish,
+            text: t.light,
+            place: "01:12",
+            plays: true,
+          },
+          {
+            id: "budget",
+            kind: t.limit,
+            text: t.budget,
+            place: "03:40",
+            plays: true,
+          },
+          {
+            id: "parking",
+            kind: t.question,
+            text: t.parking,
+            place: "05:05",
+            plays: true,
+            open: true,
+          },
+        ]}
+      />
+    </div>
   );
 }
 
 function Plain() {
   const t = useTexts(texts);
   return (
-    <FindingList
-      style={{ width: 400 }}
-      label={t.found}
-      findings={[
-        { id: "rent", text: t.rent },
-        { id: "notice", text: t.notice },
-      ]}
-    />
+    <div style={{ width: 400 }}>
+      <FindingList
+        label={t.found}
+        findings={[
+          { id: "rent", text: t.rent },
+          { id: "notice", text: t.notice },
+        ]}
+      />
+    </div>
   );
 }
 

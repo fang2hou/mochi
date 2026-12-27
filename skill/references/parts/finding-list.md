@@ -25,7 +25,6 @@ Files: `finding-list.tsx`, `finding-list.css`. Comes with: `icon`, `part`. npm: 
 import { FindingList } from "./finding-list";
 
 <FindingList
-  style={{ width: 400 }}
   label="From the lease"
   findings={[
     { id: "rent", text: "Rent of $2,400 a month" },
