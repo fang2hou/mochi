@@ -211,8 +211,10 @@
   }
 
   /* The slip waits until its card is out of the pocket. */
-  .ui-card-wallet__cards > .ui-till-card[data-open] .ui-till-card__slip {
-    transition-delay: 180ms;
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-card-wallet__cards > .ui-till-card[data-open] .ui-till-card__slip {
+      transition-delay: 180ms;
+    }
   }
 
   .ui-card-wallet__pocket {
