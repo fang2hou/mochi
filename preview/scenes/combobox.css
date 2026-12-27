@@ -5,12 +5,20 @@
   zoom: 1.2;
 }
 
+@media (pointer: coarse) {
+  .pv-stations {
+    zoom: 1.17;
+  }
+}
+
 .pv-stations > .ui-option-popup {
+  --row: max(36px, calc(var(--leading-note) + 16px));
+
   width: auto;
   min-width: 0;
   max-width: none;
   /* As high as the two rows that are left. */
-  height: 84px;
+  height: calc(2 * var(--row) + 12px);
   max-height: none;
   margin-block-start: 6px;
   overflow: hidden;
@@ -18,7 +26,7 @@
 }
 
 .pv-scene--combobox[data-beat="1"] .ui-option-popup {
-  height: 160px;
+  height: calc(4 * var(--row) + 16px);
 }
 
 .pv-stations strong {
@@ -30,5 +38,14 @@
     inset-block-start: 12px;
     inset-inline: 12px;
     zoom: 1;
+  }
+}
+
+/* The taller rows of a finger, three of them whole in the narrow tile. */
+@media (pointer: coarse) {
+  @container pv-scene (width < 220px) {
+    .pv-stations {
+      zoom: 0.92;
+    }
   }
 }

@@ -1,6 +1,6 @@
 .pv-site {
   position: absolute;
-  inset-block-start: 22px;
+  inset-block-start: 18px;
   inset-inline: 20px;
   display: flex;
   gap: 2px;
@@ -12,11 +12,13 @@
 }
 
 .pv-site__panel {
+  --row: max(40px, calc(var(--leading-body) + 16px));
+
   position: absolute;
-  inset-block-start: 68px;
+  inset-block-start: 64px;
   inset-inline-start: 72px;
   width: 208px;
-  height: 138px;
+  height: calc(3 * var(--row) + 14px);
   padding: 6px;
   border: 1px solid var(--color-border);
   border-radius: var(--surface-radius-control);
@@ -30,7 +32,7 @@
 }
 
 .pv-site__panel[data-open="0"] {
-  height: 96px;
+  height: calc(2 * var(--row) + 14px);
   translate: -52px 0;
 }
 
@@ -39,7 +41,7 @@
 }
 
 .pv-scene--navigation-menu .pv-scene__pointer {
-  inset-block-start: 42px;
+  inset-block-start: 38px;
   inset-inline-start: 172px;
   transition: translate 420ms var(--ease-move);
 }
@@ -57,7 +59,7 @@
   .pv-site__panel {
     inset-block-start: 52px;
     inset-inline-start: 12px;
-    width: 172px;
+    width: 188px;
   }
 
   .pv-site__panel[data-open="0"] {
