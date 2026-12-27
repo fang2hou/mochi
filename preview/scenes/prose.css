@@ -4,6 +4,13 @@
   inset-inline: 32px;
 }
 
+@media (pointer: coarse) {
+  .pv-page-of-text.pv-page-of-text {
+    inset-block-start: 22px;
+    zoom: 0.92;
+  }
+}
+
 /* The pen draws over the words once more, with a tip as round as the corners. */
 .pv-page-of-text mark {
   background-color: var(--color-accent-tint);
@@ -53,6 +60,7 @@
 
     inset-block-start: 16px;
     inset-inline: 16px;
+    zoom: 1;
   }
 
   .pv-page-of-text h2:not([class]) {

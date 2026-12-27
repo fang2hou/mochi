@@ -1,5 +1,10 @@
 import { expect, test } from "bun:test";
-import { pastTheLine, sheetShape, upToTheLine } from "./sheet-shape";
+import {
+  endsOfView,
+  pastTheLine,
+  sheetShape,
+  upToTheLine,
+} from "./sheet-shape";
 
 const row = (left: number, right: number, top: number, bottom: number) => ({
   left,
@@ -38,4 +43,17 @@ test("a sheet without more room ends above the line it would cut", () => {
   expect(upToTheLine(135, lines, 4)).toBe(124);
   expect(upToTheLine(110, lines, 4)).toBe(96);
   expect(upToTheLine(200, lines, 4)).toBe(200);
+});
+
+test("a text has the same ends wherever it is scrolled to", () => {
+  const ends = (scrollTop: number) => {
+    const { top, bottom } = endsOfView([
+      { top: 100, bottom: 500, scrollTop, scrollRest: 600 - scrollTop },
+      { top: 110, bottom: 490, scrollTop: 0, scrollRest: 0 },
+    ]);
+    return [top + scrollTop, bottom + scrollTop];
+  };
+  expect(ends(0)).toEqual([110, 1090]);
+  expect(ends(250)).toEqual(ends(0));
+  expect(ends(600)).toEqual(ends(0));
 });
