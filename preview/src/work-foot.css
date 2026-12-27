@@ -1,0 +1,87 @@
+/* Only what the card holds lies behind the bar, and nothing of the bar comes out below the card. */
+.pv-work:has(> .pv-work-foot) {
+  overflow: clip;
+}
+
+.pv-work:has(> .pv-work-foot)::after {
+  z-index: 3;
+}
+
+/* It rests above the fade of the thread, and its ground goes on below it down to the edge. */
+.pv-work-foot {
+  --foot-room: var(--space-8);
+  --foot-rise: max(
+    0px,
+    calc(var(--scroll-fade-bottom, 0px) - var(--foot-room))
+  );
+
+  position: sticky;
+  z-index: 2;
+  bottom: var(--foot-rise);
+  display: grid;
+  gap: var(--space-6);
+  margin: 0 calc(var(--space-8) * -1) calc(var(--space-8) * -1);
+  padding: 0 var(--space-8) var(--foot-room);
+  background: var(--surface-color);
+}
+
+.pv-work-foot::before,
+.pv-work-foot::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+}
+
+.pv-work-foot::after {
+  top: calc(100% - 1px);
+  height: calc(var(--foot-rise) + 1px);
+  background: var(--surface-color);
+}
+
+/* The curve of the fades of `ScrollArea`. */
+.pv-work-foot::before {
+  bottom: calc(100% - 1px);
+  height: 24px;
+  background: linear-gradient(
+    to top,
+    var(--surface-color) 0%,
+    color-mix(in srgb, var(--surface-color) 91%, transparent) 12%,
+    color-mix(in srgb, var(--surface-color) 82%, transparent) 25%,
+    color-mix(in srgb, var(--surface-color) 67%, transparent) 38%,
+    color-mix(in srgb, var(--surface-color) 46%, transparent) 50%,
+    color-mix(in srgb, var(--surface-color) 25%, transparent) 62%,
+    color-mix(in srgb, var(--surface-color) 10%, transparent) 75%,
+    color-mix(in srgb, var(--surface-color) 1%, transparent) 88%,
+    color-mix(in srgb, var(--surface-color) 0%, transparent) 100%
+  );
+  opacity: var(--foot-edge, 0);
+  transition: opacity var(--duration-press) var(--ease-out);
+  pointer-events: none;
+}
+
+/* What is done goes along with the thread. */
+.pv-work-foot:has(.pv-work__done) {
+  position: relative;
+  bottom: auto;
+}
+
+.pv-work-foot > .pv-work__foot {
+  flex-wrap: wrap;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+@container pv-work (width < 560px) {
+  .pv-work-foot {
+    --foot-room: var(--space-6);
+  }
+
+  /* What a press does is said in full, over two lines where it has to be. */
+  .pv-work-foot > .pv-work__foot > .ui-button {
+    height: auto;
+    min-height: 36px;
+    padding-block: 7px;
+    line-height: 20px;
+    white-space: normal;
+  }
+}

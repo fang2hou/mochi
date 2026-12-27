@@ -1,0 +1,273 @@
+.pv-proposal {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+}
+
+.pv-proposal__source {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pv-proposal__source > .ui-attachment {
+  width: 100%;
+  transition: opacity var(--fade-in);
+}
+
+.pv-proposal__source > .ui-attachment[data-waits] {
+  opacity: 0.55;
+}
+
+.pv-proposal__state {
+  color: var(--color-text-2);
+  font-size: var(--text-md);
+}
+
+.pv-proposal__aside {
+  color: var(--color-text-3);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+/* What has a frame has the edge of the card, and its content one inset. */
+.pv-proposal .ui-notice {
+  margin: 0;
+  padding-inline: var(--space-6);
+}
+
+.pv-proposal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.pv-proposal__head > div {
+  min-width: 0;
+}
+
+.pv-proposal__head > button {
+  flex: none;
+}
+
+.pv-proposal__head h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text-strong);
+  font-size: var(--text-3xl);
+  line-height: 28px;
+}
+
+.pv-proposal__head p {
+  color: var(--color-text-3);
+}
+
+.pv-proposal__versions {
+  width: 320px;
+}
+
+.pv-proposal__section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block-end: var(--space-8);
+}
+
+.pv-proposal__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+}
+
+.pv-proposal__heading h4,
+.pv-proposal__points h4 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  line-height: 24px;
+}
+
+/* The passages come as they are written. */
+.pv-proposal__part,
+.pv-proposal__line,
+.pv-proposal__rows,
+.pv-proposal__skeleton {
+  animation: pv-proposal-written var(--duration-screen) var(--ease);
+}
+
+.pv-proposal__line {
+  padding-block: var(--space-1);
+}
+
+.pv-proposal__part > [data-thread]:not(.ui-statement) {
+  padding-block: var(--space-2);
+}
+
+.pv-proposal__skeleton {
+  display: grid;
+}
+
+.pv-proposal__rows {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-1) var(--space-4);
+}
+
+.pv-proposal__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.pv-proposal__row > :last-child {
+  flex: none;
+  white-space: nowrap;
+}
+
+.pv-proposal__total {
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+/* What has changed is on gold for a moment, where the thread has led to it. */
+.pv-proposal
+  :is(.ui-statement[data-fresh] > .ui-statement__words, div[data-fresh]) {
+  border-radius: var(--radius-tag);
+  animation: pv-proposal-fresh 1500ms var(--ease-in);
+}
+
+.pv-proposal__adjust,
+.pv-proposal__own {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.pv-proposal__buttons,
+.pv-proposal__pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--group-gap);
+}
+
+.pv-proposal__own > .pv-proposal__buttons {
+  justify-content: end;
+}
+
+.pv-proposal__passage {
+  overflow: hidden;
+  padding-inline-start: var(--space-5);
+  border-inline-start: 2px solid var(--color-hit-current);
+  color: var(--color-text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pv-proposal__working {
+  min-height: 36px;
+  line-height: 36px !important;
+}
+
+.pv-proposal__facts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.pv-proposal__sum {
+  white-space: nowrap;
+  color: var(--color-text-strong);
+  font-size: var(--text-3xl);
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.pv-proposal .pv-work-foot .pv-work__foot,
+.pv-proposal__summary {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.pv-proposal .pv-work-foot .pv-work__foot {
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+}
+
+.pv-proposal__check,
+.pv-proposal__points {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.pv-proposal__check {
+  gap: var(--space-8);
+}
+
+.pv-proposal__points ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pv-proposal__points li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 36px;
+  font-size: var(--text-md);
+  line-height: 22px;
+}
+
+.pv-proposal__settled {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-strong);
+}
+
+.pv-proposal__settled > .ui-drawn-check {
+  color: var(--color-success);
+}
+
+.pv-proposal [data-thread] {
+  scroll-margin-block: 80px 160px;
+}
+
+@container pv-work (width < 560px) {
+  .pv-proposal__facts {
+    justify-content: space-between;
+  }
+
+  .pv-proposal__pair > .ui-button {
+    flex: 1;
+  }
+}
+
+@keyframes pv-proposal-written {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pv-proposal-fresh {
+  0%,
+  30% {
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent-fill);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-proposal__part,
+  .pv-proposal__line,
+  .pv-proposal__rows,
+  .pv-proposal__skeleton {
+    animation: none;
+  }
+}

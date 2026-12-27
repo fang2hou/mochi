@@ -3,8 +3,9 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { completeLanguages } from "../preview/src/languages";
-import { brokenTiles } from "./broken-tiles";
+import { brokenValues } from "./broken-values";
 import { buriedTooltips } from "./buried-tooltips";
+import { brokenTiles } from "./broken-tiles";
 import { serveSite } from "./built-site";
 import { crossingWords } from "./crossing-words";
 import { cutFields } from "./cut-fields";
@@ -52,6 +53,10 @@ const routes = [
   "chat",
   "chat/expenses",
   "chat/supplier",
+  "chat/trip",
+  "chat/meeting",
+  "chat/shopping",
+  "chat/proposal",
   ...parts.flatMap((part) =>
     existsSync(join(root, `registry/ui/${part}.tsx`))
       ? [part, `${part}/props`]
@@ -167,6 +172,7 @@ async function visit(language: string, tab: number) {
       for (const lines of await page.evaluate(offCentre, inkSampleOf(language)))
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
+      for (const value of await page.evaluate(brokenValues)) report(value);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
       for (const each of await page.evaluate(buriedTooltips)) report(each);
       for (const each of await page.evaluate(squareGrounds)) report(each);
@@ -408,6 +414,10 @@ await Promise.all(
   completeLanguages.flatMap((language) => [
     measureRows(language, "agent-field"),
     measureRows(language, "chat"),
+    measureRows(language, "ranked-choice"),
+    measureRows(language, "price-offers"),
+    measureRows(language, "alternatives"),
+    measureRows(language, "parcel-track"),
     narrow(language),
   ]),
 );

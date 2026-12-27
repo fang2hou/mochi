@@ -1,0 +1,22 @@
+.pv-scene--booking-card .ui-booking-card {
+  align-self: start;
+  width: 290px;
+  margin-top: 18px;
+  rotate: -3deg;
+}
+
+.pv-scene--booking-card .ui-booking-card__main {
+  transition: translate 420ms var(--spring-gentle);
+}
+
+/* It is torn along the seam while it is still to be booked. */
+.pv-scene--booking-card[data-beat="1"] .ui-booking-card__main {
+  translate: 0 -6px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--booking-card .ui-booking-card {
+    width: 250px;
+    margin-inline-start: 72px;
+  }
+}

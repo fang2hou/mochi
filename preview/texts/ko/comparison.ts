@@ -1,0 +1,35 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    differences: "다른 점만 보기",
+    differencesNote: "모든 항목의 값이 같은 행은 한 줄로 묶여 접힙니다.",
+    current: "선택 항목 강조",
+    currentNote:
+      "best는 해당 행에서 가장 앞서는 값을 표시합니다. 취향에 따라 갈리는 항목에는 비워 두세요.",
+    unknown: "알 수 없는 값",
+    unknownNote: "values에서 생략한 항목은 미제공으로 표시됩니다.",
+    label: "책상 스탠드",
+    arm: "롱암 스탠드",
+    clip: "클립 라이트",
+    dome: "미니 돔",
+    brightness: "밝기",
+    armBright: "900 lm",
+    clipBright: "250 lm",
+    domeBright: "600 lm",
+    foot: "받침대 지름",
+    armFoot: "23cm",
+    clipFoot: "없음",
+    domeFoot: "13cm",
+    price: "가격",
+    armPrice: "₩68,000",
+    clipPrice: "₩29,000",
+    domePrice: "₩45,000",
+    warranty: "보증 기간",
+    warrantyValue: "2년",
+    plug: "전원",
+    plugValue: "USB-C",
+    life: "LED 수명",
+    lifeValue: "25,000시간",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/comparison")>;

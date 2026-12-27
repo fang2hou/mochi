@@ -31,6 +31,10 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 - Right: `align-items: baseline` on the row, `align-self: center` on its icon.
 - Wrong: `align-items: center` around `<strong>128</strong> 件`, which lets the small 件 float at half the height of the figure.
 
+A text or an icon alone in a box, a tile or a plate stands in its middle in both directions, measured by its ink and not by its line box. Top left is only for several lines; a tile that would be alone in its row fills that row. Where such a tile is chosen, its ground and its line say so, without a tick.
+
+A single value, tick, badge or button at the end of a row stands in the middle of the whole height of the lines beside it, also when they wrap, and not on the first of them. In a card with a picture and many lines the price belongs to the name and stays on its line.
+
 ## Icons and gaps
 
 **5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon. One place differs: the mark at the head of a `preview-card`, where an `Avatar` around the icon stands in for a picture. Outline (`lucide-react`) is the rule. Filled (`lucide-extended-react`) says that something is on, as `pressedIcon` of a `Toggle`; duotone, from the same package, is for a large, quiet place such as an empty state, from 20 px up and best in the light. An agent and what AI wrote have the signs in `agent-icons`, never stars, a brain or a robot.
@@ -84,7 +88,7 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 - Right: `<Badge tone="success">完了</Badge>`
 - Wrong: a word in link color that opens a dialog; a `Badge` with `onClick`.
 
-**A mark stands at the middle of the letters beside it**, not of their line boxes, with one line as with three. `PreviewCardHeader`, `ListText`, `Attachment` and the options do it. Lines of your own beside an avatar or an icon take the class `ui-ink-box`, with one element per line, in a row with `align-items: center`. A tick or a bullet belongs to the first line and stays there. In a `FormControlLabel` a `Switch` stands in the middle of label and description together, however many lines they have, while a `Checkbox` or a `Radio` stays on the line of the label.
+**A mark stands at the middle of the letters beside it**, not of their line boxes, with one line as with three. `PreviewCardHeader`, `ListText`, `Attachment` and the options do it. Lines of your own beside an avatar or an icon take the class `ui-ink-box`, with one element per line, in a row with `align-items: center`. A tick or a bullet before a text belongs to its first line and stays there. In a `FormControlLabel` a `Switch` stands in the middle of label and description together, however many lines they have, while a `Checkbox` or a `Radio` stays on the line of the label.
 
 - Right: `<Avatar name={name} /><span className="ui-ink-box"><strong>{name}</strong><span className="my-note">{team}</span></span>`
 - Wrong: `margin-top: -2px` on the mark, which fits one face and one number of lines.

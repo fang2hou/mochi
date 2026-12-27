@@ -1,0 +1,117 @@
+.pv-time-work {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+}
+
+.pv-time-work > .ui-trip-timeline {
+  scroll-margin-block: var(--space-16);
+}
+
+.pv-time-work .ui-trip-timeline__spare > .ui-button {
+  height: auto;
+  max-width: 100%;
+  min-height: 28px;
+  padding-block: 4px;
+  line-height: 20px;
+  text-align: start;
+  white-space: normal;
+}
+
+.pv-time-work__sum {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+  color: var(--color-text-strong);
+  font-size: var(--text-3xl);
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.pv-time-work__sum > :first-child {
+  font-size: var(--text-md);
+}
+
+.pv-time-work__note {
+  color: var(--color-text-2);
+}
+
+@container pv-work (width < 560px) {
+  .pv-time-work__sum {
+    justify-content: space-between;
+  }
+}
+
+/* The room of the proposals until the last calendar is there: their own boxes, still without words. */
+.pv-meeting__coming .ui-alternatives__item > * {
+  visibility: hidden;
+}
+
+/* Facts beside each other, apart by room and not by a mark. */
+.pv-facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+}
+
+.pv-time-work .ui-notice {
+  margin: var(--space-6) 0 0;
+}
+
+.pv-bookings {
+  display: grid;
+  gap: var(--space-6);
+  container: pv-work / inline-size;
+}
+
+.pv-bookings__foot {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.pv-bookings .pv-work__done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-strong);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.pv-bookings .pv-work__done > .ui-drawn-check {
+  color: var(--color-success);
+}
+
+.pv-meeting__head {
+  scroll-margin-block: var(--space-16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+}
+
+.pv-meeting__subject {
+  color: var(--color-text-strong);
+  font-size: var(--text-md);
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.pv-meeting__people {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-4) var(--space-12);
+}
+
+.pv-unbroken,
+.pv-meeting__when,
+.pv-time-work__sum {
+  white-space: nowrap;
+}
+
+.pv-meeting__when {
+  color: var(--color-text-strong);
+  font-size: var(--text-md);
+  line-height: 22px;
+}

@@ -1,0 +1,129 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-price-offers {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-price-offers__item {
+    --duration-release: var(--duration-gentle);
+    --spring-release: var(--spring-gentle);
+    --touch-block: calc(var(--space-4) / -2);
+    --touch-inline: 0px;
+    /* The badge in it, which stands in the middle of a line of 22 px. */
+    --holder-height: 58px;
+    --holder-radius: var(--surface-radius-control);
+    --holder-inset: calc(var(--space-4) + 1px);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-width: 0;
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-control);
+    color: var(--color-text);
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .ui-price-offers__item[data-checked]:not([data-gone]) {
+    --line-color: var(--color-accent);
+    --line-width: 1.5px;
+
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+  }
+
+  @media (hover: hover) {
+    .ui-price-offers__item:hover:not([data-disabled], [data-checked]) {
+      --line-color: var(--color-border-hold);
+    }
+  }
+
+  .ui-price-offers__item:focus-visible::before {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .ui-price-offers__item[data-disabled] {
+    cursor: default;
+  }
+
+  .ui-price-offers__lines {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Where there is no room beside the name, the badge goes under it. */
+  .ui-price-offers__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    font-size: var(--text-md);
+    line-height: 22px;
+  }
+
+  .ui-price-offers__name > .ui-badge {
+    align-self: center;
+    border-radius: var(--inner-radius);
+  }
+
+  .ui-price-offers__check {
+    display: grid;
+    flex: none;
+    width: 16px;
+  }
+
+  .ui-price-offers__shop,
+  .ui-price-offers__end {
+    color: var(--color-text-strong);
+    font-size: var(--text-md);
+    line-height: 22px;
+    font-weight: 700;
+  }
+
+  .ui-price-offers__end {
+    flex: none;
+  }
+
+  .ui-price-offers__more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-8);
+    color: var(--color-text-3);
+  }
+
+  .ui-price-offers__parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+  }
+
+  .ui-price-offers__item[data-checked]:not([data-gone])
+    :is(.ui-price-offers__shop, .ui-price-offers__end, .ui-price-offers__more) {
+    color: inherit;
+  }
+
+  .ui-price-offers__item[data-gone] {
+    background: var(--color-fill-quiet);
+    color: var(--color-text-3);
+  }
+
+  .ui-price-offers__item[data-gone] .ui-price-offers__shop {
+    color: var(--color-text-3);
+    text-decoration: line-through;
+  }
+
+  .ui-price-offers__item[data-gone] .ui-price-offers__end {
+    color: var(--color-danger);
+  }
+}

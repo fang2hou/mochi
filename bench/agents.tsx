@@ -1,11 +1,18 @@
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
+import { Radio as BaseRadio } from "@base-ui/react/radio";
+import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { Select as BaseSelect } from "@base-ui/react/select";
+import { Hotel, TrainFront } from "lucide-react";
 import type { ReactNode } from "react";
 import { AgentField } from "../registry/ui/agent-field";
 import { AgentSteps } from "../registry/ui/agent-steps";
+import { Alternatives } from "../registry/ui/alternatives";
 import { Approval } from "../registry/ui/approval";
 import { Attachment } from "../registry/ui/attachment";
+import { AttendeeList } from "../registry/ui/attendee-list";
+import { Availability } from "../registry/ui/availability";
+import { BookingCard } from "../registry/ui/booking-card";
 import { AudioVisualizer } from "../registry/ui/audio-visualizer";
 import { ChatThread, ChatThreadItem } from "../registry/ui/chat-thread";
 import { Checkpoint } from "../registry/ui/checkpoint";
@@ -18,20 +25,36 @@ import {
   DocumentPlace,
   DocumentView,
 } from "../registry/ui/document-view";
+import { FindingList } from "../registry/ui/finding-list";
 import { FileChanges } from "../registry/ui/file-changes";
 import { Conversation, Message, MessageContent } from "../registry/ui/message";
 import { EditableContent } from "../registry/ui/message-editor";
 import { MessageQueue } from "../registry/ui/message-queue";
 import { ModelPicker } from "../registry/ui/model-picker";
 import { Plan } from "../registry/ui/plan";
+import { ProposedChange } from "../registry/ui/proposed-change";
 import { Questionnaire } from "../registry/ui/questionnaire";
+import { Comparison } from "../registry/ui/comparison";
+import { OrderSummary } from "../registry/ui/order-summary";
+import { ParcelTrack } from "../registry/ui/parcel-track";
+import { PriceOffers } from "../registry/ui/price-offers";
+import { RankedChoice } from "../registry/ui/ranked-choice";
 import { ReadAloud } from "../registry/ui/read-aloud";
 import { Reasoning } from "../registry/ui/reasoning";
+import { Recording } from "../registry/ui/recording";
 import { type ReviewItem, ReviewStrip } from "../registry/ui/review-strip";
+import { SourceConflict } from "../registry/ui/source-conflict";
 import { SubAgent } from "../registry/ui/sub-agent";
 import { Suggestion, SuggestionList } from "../registry/ui/suggestion";
 import { Terminal } from "../registry/ui/terminal";
+import {
+  Statement,
+  StatementSource,
+  TracedText,
+} from "../registry/ui/traced-text";
+import { TripTimeline } from "../registry/ui/trip-timeline";
 import { ToolCall } from "../registry/ui/tool-call";
+import { VersionList } from "../registry/ui/version-list";
 import { VoiceAvatar } from "../registry/ui/voice-avatar";
 import { VoiceConversation } from "../registry/ui/voice-conversation";
 import type { Cases } from "./case";
@@ -96,6 +119,44 @@ function Card({
     </BasePreviewCard.Root>
   );
 }
+
+const tripDay = new Date(2027, 0, 20).getTime();
+const tripHour = 3_600_000;
+const tripStops = (turn: number) => [
+  {
+    id: "train",
+    icon: TrainFront,
+    start: tripDay + (9 + (turn % 2)) * tripHour,
+    end: tripDay + (11 + (turn % 2)) * tripHour,
+    title: "Train",
+  },
+  {
+    id: "hotel",
+    icon: Hotel,
+    start: tripDay + 13 * tripHour,
+    end: tripDay + 16 * tripHour,
+    title: "Hotel",
+  },
+];
+const benchPeople = ["Ana", "Ben"].map((name, index) => ({
+  id: name,
+  name,
+  busy: [
+    {
+      start: tripDay + (9 + index) * tripHour,
+      end: tripDay + (12 + index) * tripHour,
+    },
+  ],
+}));
+const benchDays = [tripDay];
+
+const benchLevels = Array.from({ length: 60 }, (_, index) => (index % 7) / 7);
+const benchFindings = ["Eight pages", "Before May", "One contact"];
+const benchVersions = ["Shorter", "First draft"].map((name, index) => ({
+  id: String(index),
+  name,
+  at: tripDay + index,
+}));
 
 const reviewItems: readonly ReviewItem[] = [
   { id: "shop", asks: false },
@@ -594,5 +655,387 @@ export const agents = {
       </div>
     ),
     act: "none",
+  },
+  "trip-timeline": {
+    mochi: ({ turn }) => (
+      <TripTimeline
+        days={[
+          {
+            id: "day",
+            label: "Wednesday",
+            start: tripDay + 8 * tripHour,
+            stops: tripStops(turn),
+          },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <section aria-label="Wednesday">
+        <ol>
+          {tripStops(turn).map(({ id, start, title }) => (
+            <li key={id}>
+              <span>{new Date(start).getHours()}</span> {title}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ),
+    act: "none",
+  },
+  "ranked-choice": {
+    mochi: ({ turn }) => (
+      <RankedChoice
+        label="Lamps"
+        counting={turn % 2 === 0 ? ["small"] : ["bright"]}
+        onCountingChange={nothing}
+        criteria={[
+          { id: "bright", label: "Brighter" },
+          { id: "small", label: "Smaller" },
+        ]}
+        items={[
+          {
+            value: "arm",
+            label: "Long Arm",
+            scores: { bright: 1, small: 0.2 },
+          },
+          { value: "clip", label: "Clip", scores: { bright: 0.2, small: 1 } },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <button type="button">Brighter</button>
+        <button type="button">Smaller</button>
+        <BaseRadioGroup aria-label="Lamps" value="arm">
+          {(turn % 2 === 0 ? ["clip", "arm"] : ["arm", "clip"]).map((each) => (
+            <BaseRadio.Root key={each} value={each}>
+              {each}
+            </BaseRadio.Root>
+          ))}
+        </BaseRadioGroup>
+      </div>
+    ),
+    act: "none",
+  },
+  comparison: {
+    mochi: ({ turn }) => (
+      <Comparison
+        label="Lamps"
+        current={turn % 2 === 0 ? "arm" : "clip"}
+        items={[
+          { id: "arm", label: "Long Arm" },
+          { id: "clip", label: "Clip" },
+        ]}
+        rows={[
+          { id: "price", label: "Price", values: { arm: "$64", clip: "$29" } },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <table>
+        <tbody>
+          <tr>
+            <th>Price</th>
+            <td data-current={turn % 2 === 0}>$64</td>
+            <td data-current={turn % 2 === 1}>$29</td>
+          </tr>
+        </tbody>
+      </table>
+    ),
+    act: "none",
+  },
+  "price-offers": {
+    mochi: ({ turn }) => (
+      <PriceOffers
+        label="Shops"
+        format={String}
+        value={turn % 2 === 0 ? "a" : "b"}
+        onValueChange={nothing}
+        offers={[
+          { value: "a", shop: "Homewell", price: 45 },
+          { value: "b", shop: "Lamp Store", price: 42 },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseRadioGroup aria-label="Shops" value={turn % 2 === 0 ? "a" : "b"}>
+        <BaseRadio.Root value="b">Lamp Store 42</BaseRadio.Root>
+        <BaseRadio.Root value="a">Homewell 45</BaseRadio.Root>
+      </BaseRadioGroup>
+    ),
+  },
+  "order-summary": {
+    mochi: ({ turn }) => (
+      <OrderSummary
+        items={[{ id: "lamp", name: "Lamp", amount: "$42" }]}
+        parts={[["Shipping", "$3"]]}
+        total={turn % 2 === 0 ? "$45" : "$51"}
+      />
+    ),
+    bare: ({ turn }) => (
+      <dl>
+        <dt>Lamp</dt>
+        <dd>$42</dd>
+        <dt>Total</dt>
+        <dd>{turn % 2 === 0 ? "$45" : "$51"}</dd>
+      </dl>
+    ),
+    act: "none",
+  },
+  "parcel-track": {
+    mochi: ({ turn }) => (
+      <ParcelTrack
+        label="Parcel"
+        current={turn % 2 === 0 ? "packed" : "way"}
+        steps={[
+          { id: "packed", label: "Packed" },
+          { id: "way", label: "On its way" },
+          { id: "there", label: "Delivered" },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <ol>
+        {["Packed", "On its way", "Delivered"].map((each, at) => (
+          <li key={each} aria-current={at === turn % 2 ? "step" : undefined}>
+            {each}
+          </li>
+        ))}
+      </ol>
+    ),
+    act: "none",
+  },
+  alternatives: {
+    mochi: ({ turn }) => (
+      <Alternatives
+        label="Train"
+        value={turn % 2 === 0 ? "a" : "b"}
+        onValueChange={nothing}
+        items={[
+          { value: "a", label: "09:33", differences: ["30 min earlier"] },
+          { value: "b", label: "10:03", differences: ["30 min later"] },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseRadioGroup aria-label="Train" value={turn % 2 === 0 ? "a" : "b"}>
+        <BaseRadio.Root value="a">
+          09:33 <span>30 min earlier</span>
+        </BaseRadio.Root>
+        <BaseRadio.Root value="b">
+          10:03 <span>30 min later</span>
+        </BaseRadio.Root>
+      </BaseRadioGroup>
+    ),
+    act: "none",
+  },
+  "attendee-list": {
+    mochi: ({ turn }) => (
+      <AttendeeList
+        people={[
+          {
+            id: "ana",
+            name: "Ana Reyes",
+            state: turn % 2 === 0 ? "waiting" : "accepted",
+          },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <ul>
+        <li>
+          Ana Reyes <span>{turn % 2 === 0 ? "Waiting" : "Accepted"}</span>
+        </li>
+      </ul>
+    ),
+    act: "none",
+  },
+  "booking-card": {
+    mochi: ({ turn }) => (
+      <BookingCard
+        icon={TrainFront}
+        title="Train"
+        from={{ time: "09:33", place: "New York" }}
+        to={{ time: "11:59", place: "Baltimore" }}
+        number={`NL-${100 + turn}`}
+      />
+    ),
+    bare: ({ turn }) => (
+      <article aria-label="Train">
+        <strong>Train</strong>
+        <p>09:33 New York, 11:59 Baltimore</p>
+        <dl>
+          <dt>Confirmation</dt>
+          <dd>{`NL-${100 + turn}`}</dd>
+        </dl>
+        <button type="button">Copy</button>
+      </article>
+    ),
+    act: "none",
+  },
+  availability: {
+    mochi: ({ turn }) => (
+      <Availability
+        days={benchDays}
+        people={benchPeople}
+        value={{
+          start: tripDay + (14 + (turn % 3)) * tripHour,
+          end: tripDay + (15 + (turn % 3)) * tripHour,
+        }}
+        onValueChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div role="group" aria-label="Availability">
+        {benchPeople.map(({ id, busy }) =>
+          busy.map(({ start }) => <span key={`${id} ${start}`}>{id}</span>),
+        )}
+        <div role="slider" aria-valuenow={14 + (turn % 3)} tabIndex={0} />
+      </div>
+    ),
+    act: "none",
+  },
+  recording: {
+    mochi: ({ turn }) => (
+      <Recording
+        label="Call"
+        durationMs={24_000}
+        levels={benchLevels}
+        position={turn * 1000}
+        words={[{ start: 0, text: "Twelve tables." }]}
+        onSeek={nothing}
+        onPlayingChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <button type="button">Play</button>
+        <input type="range" max={24} value={turn} onChange={nothing} />
+        <span>00:{turn}</span>
+        <ol>
+          <li>Twelve tables.</li>
+        </ol>
+      </div>
+    ),
+  },
+  "finding-list": {
+    mochi: ({ turn }) => (
+      <FindingList
+        label="Findings"
+        current={String(turn % 3)}
+        onSelect={nothing}
+        findings={benchFindings.map((text, index) => ({
+          id: String(index),
+          text,
+          place: `Page ${index + 1}`,
+        }))}
+      />
+    ),
+    bare: ({ turn }) => (
+      <ul>
+        {benchFindings.map((text, index) => (
+          <li key={text}>
+            <button type="button" aria-pressed={index === turn % 3}>
+              {text} <span>Page {index + 1}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  "source-conflict": {
+    mochi: ({ turn }) => (
+      <SourceConflict
+        title="How many?"
+        onValueChange={nothing}
+        sources={["list", "call"].map((value) => ({
+          value,
+          label: `${turn} guests`,
+          source: "List",
+          choose: "Use this",
+        }))}
+      />
+    ),
+    bare: ({ turn }) => (
+      <section>
+        <p>How many?</p>
+        {["list", "call"].map((value) => (
+          <div key={value}>
+            <span>List</span>
+            <strong>{turn} guests</strong>
+            <button type="button">Use this</button>
+          </div>
+        ))}
+      </section>
+    ),
+  },
+  "traced-text": {
+    mochi: ({ turn }) => (
+      <TracedText>
+        <Statement id="opening">We open on June {turn}.</Statement>
+        <StatementSource
+          of="opening"
+          title="Meeting"
+          before="All right, "
+          words="June it is"
+        />
+      </TracedText>
+    ),
+    bare: ({ turn }) => (
+      <BaseCollapsible.Root>
+        <BaseCollapsible.Trigger>
+          We open on June {turn}.
+        </BaseCollapsible.Trigger>
+        <BaseCollapsible.Panel>
+          Meeting
+          <blockquote>
+            All right, <mark>June it is</mark>
+          </blockquote>
+        </BaseCollapsible.Panel>
+      </BaseCollapsible.Root>
+    ),
+    target: ".ui-statement, button",
+  },
+  "proposed-change": {
+    mochi: ({ turn }) => (
+      <ProposedChange
+        before={`On May ${turn} at nine.`}
+        after={`On June ${turn} at nine.`}
+        reason="Two are away."
+        onTake={nothing}
+        onLeave={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <p>
+          On <del>May</del> <ins>June</ins> {turn} at nine.
+        </p>
+        <span>Two are away.</span>
+        <button type="button">Keep</button>
+        <button type="button">Accept</button>
+      </div>
+    ),
+  },
+  "version-list": {
+    mochi: ({ turn }) => (
+      <VersionList
+        versions={benchVersions}
+        shown={String(turn % 2)}
+        onShow={nothing}
+        onReturn={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <ol>
+        {benchVersions.map(({ id, name }) => (
+          <li key={id}>
+            <button type="button" aria-pressed={id === String(turn % 2)}>
+              {name}
+            </button>
+          </li>
+        ))}
+      </ol>
+    ),
   },
 } satisfies Cases;

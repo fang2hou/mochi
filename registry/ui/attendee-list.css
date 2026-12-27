@@ -1,0 +1,94 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-attendee-list {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    list-style: none;
+  }
+
+  .ui-attendee-list__person {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    min-height: 40px;
+  }
+
+  /* Every mark takes the room of the longest one, so all names begin on one edge. */
+  .ui-attendee-list:has(.ui-avatar[data-letters="2"]) {
+    --attendee-letters: 2;
+  }
+
+  .ui-attendee-list:has(.ui-avatar[data-letters="3"]) {
+    --attendee-letters: 3;
+  }
+
+  .ui-attendee-list:has(.ui-avatar[data-letters="4"]) {
+    --attendee-letters: 4.25;
+  }
+
+  .ui-attendee-list__person > .ui-avatar {
+    --avatar-letters: var(--attendee-letters, 0);
+  }
+
+  .ui-attendee-list__lines {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-attendee-list__name {
+    color: var(--color-text-strong);
+    font-size: var(--text-md);
+    font-weight: 500;
+  }
+
+  .ui-attendee-list__note {
+    color: var(--color-text-3);
+  }
+
+  .ui-attendee-list__time {
+    margin-inline-start: var(--space-2);
+    color: var(--color-text);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ui-attendee-list__state {
+    flex: none;
+    animation: ui-attendee-answered var(--duration-screen) var(--ease);
+  }
+
+  @keyframes ui-attendee-answered {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .ui-attendee-list__sign {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-3);
+  }
+
+  .ui-attendee-list__person:is([data-state="accepted"], [data-state="declined"])
+    .ui-attendee-list__sign {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-attendee-list__sign > .ui-drawn-check {
+    color: var(--color-success);
+  }
+
+  .ui-attendee-list__person[data-state="declined"]
+    .ui-attendee-list__sign
+    > .ui-icon {
+    color: var(--color-danger);
+  }
+}

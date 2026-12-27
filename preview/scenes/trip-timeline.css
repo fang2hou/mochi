@@ -1,0 +1,42 @@
+.pv-scene--trip-timeline .ui-trip-timeline {
+  --trip-minute: 0.5px;
+
+  position: absolute;
+  inset-block-start: -8px;
+  width: 250px;
+}
+
+.pv-scene--trip-timeline .ui-trip-timeline__label {
+  display: none;
+}
+
+.pv-scene--trip-timeline .ui-trip-timeline__left {
+  white-space: normal;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--trip-timeline .ui-trip-timeline {
+    --trip-time: 36px;
+    --trip-band: 24px;
+    --trip-minute: 0.25px;
+
+    inset-block-start: 0;
+    inset-inline: 6px;
+    width: auto;
+    font-size: var(--text-xs);
+    line-height: 16px;
+  }
+
+  .pv-scene--trip-timeline .ui-trip-timeline__title {
+    font-size: var(--text-xs);
+    line-height: 16px;
+  }
+  .pv-scene--trip-timeline .ui-trip-timeline__left:lang(fr) {
+    margin-inline-end: -8px;
+    font-size: var(--text-2xs);
+  }
+
+  .pv-scene--trip-timeline .ui-trip-timeline__left:lang(fr) > .ui-icon {
+    display: none;
+  }
+}

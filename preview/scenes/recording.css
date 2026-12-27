@@ -1,0 +1,29 @@
+.pv-scene__tape {
+  width: 290px;
+  padding: 14px 16px 6px;
+  border-radius: var(--surface-radius-control);
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.pv-scene__tape .ui-recording__words {
+  height: 66px;
+}
+
+.pv-scene__tape
+  :is(.ui-recording__part[data-part="played"], .ui-recording__needle),
+.pv-scene__tape .ui-recording__part[data-part="played"] > span {
+  transition: translate 340ms var(--ease-in-out);
+}
+
+@container pv-scene (width < 310px) {
+  .pv-scene__tape {
+    width: calc(100% - 16px);
+    padding-block: 12px 8px;
+  }
+
+  .pv-scene__tape :is(.ui-recording__words, .ui-recording__clock > span) {
+    display: none;
+  }
+}

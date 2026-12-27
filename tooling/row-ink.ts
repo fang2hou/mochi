@@ -5,6 +5,10 @@ const inRows = ".ui-badge, .ui-button";
 export const rowsOf = {
   "agent-field": `:is(.ui-agent-field__line, ${inRows})`,
   chat: `:is(.ui-sidebar__item, ${inRows})`,
+  "ranked-choice": `:is(.ui-ranked-choice__head, ${inRows})`,
+  alternatives: ".ui-alternatives__item[data-lone]",
+  "price-offers": ":is(.ui-price-offers__item, .ui-price-offers__end)",
+  "parcel-track": `:is(.ui-description-list__item, ${inRows})`,
 };
 // With what the rounding of the numbers adds.
 const allowed = 0.51;
@@ -65,8 +69,14 @@ function lettersOf(row: Element): Lettered[] {
           each.closest("[data-spelt]") === box,
       )
       .map((each) => {
+        // Without a button or an icon in the same element.
+        const words = [...each.childNodes].filter(
+          (node) =>
+            node.nodeType === Node.TEXT_NODE && node.nodeValue?.trim() !== "",
+        );
         const range = document.createRange();
-        range.selectNodeContents(each);
+        range.setStartBefore(words[0] ?? each);
+        range.setEndAfter(words.at(-1) ?? each);
         return placeOf(range.getBoundingClientRect());
       }),
   }));

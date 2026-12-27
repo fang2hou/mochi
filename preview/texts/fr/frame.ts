@@ -2,6 +2,22 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "parcel-track": "Suivi de colis",
+    "order-summary": "Récapitulatif de commande",
+    "price-offers": "Offres de prix",
+    comparison: "Comparatif",
+    "ranked-choice": "Choix pondéré",
+    "version-list": "Liste des versions",
+    "proposed-change": "Modification proposée",
+    "traced-text": "Texte sourcé",
+    "source-conflict": "Conflit de sources",
+    "finding-list": "Points relevés",
+    recording: "Enregistrement",
+    "booking-card": "Carte de réservation",
+    "attendee-list": "Liste des participants",
+    availability: "Disponibilités",
+    alternatives: "Alternatives",
+    "trip-timeline": "Déroulé de trajet",
     "review-strip": "Barre de relecture",
     "agent-field": "Champ agent",
     "document-view": "Vue document",

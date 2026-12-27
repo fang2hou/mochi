@@ -1,0 +1,26 @@
+.pv-scene--attendee-list .ui-attendee-list {
+  gap: 6px;
+  width: 268px;
+  padding: 10px 16px;
+  border-radius: var(--surface-radius-control);
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--attendee-list .ui-attendee-list {
+    width: calc(100% - 16px);
+    padding-inline: 10px;
+  }
+
+  /* The sign says it alone. */
+  .pv-scene--attendee-list .ui-attendee-list__sign {
+    font-size: 0;
+  }
+
+  .pv-scene--attendee-list .ui-attendee-list__name {
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+}

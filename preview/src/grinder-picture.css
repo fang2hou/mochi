@@ -1,0 +1,63 @@
+.pv-grinder {
+  --tile: var(--color-fill-quiet);
+  --metal: color-mix(in oklab, var(--color-knob) 62%, var(--color-ink));
+  --metal-deep: color-mix(in oklab, var(--color-knob) 38%, var(--color-ink));
+  --glass: color-mix(in oklab, var(--color-knob) 72%, var(--color-ai));
+  --beans: color-mix(in oklab, var(--color-accent-fill) 34%, var(--color-ink));
+
+  overflow: visible;
+}
+
+.pv-grinder[data-colour="cream"] {
+  --body: color-mix(in oklab, var(--color-knob) 58%, var(--color-accent-fill));
+  --body-deep: color-mix(in oklab, var(--body) 86%, var(--color-ink));
+}
+
+.pv-grinder[data-colour="black"] {
+  --body: light-dark(
+    color-mix(in oklab, var(--color-ink) 94%, var(--color-knob)),
+    color-mix(in oklab, var(--color-ink) 62%, var(--color-knob))
+  );
+  --body-deep: color-mix(in oklab, var(--body) 72%, var(--color-ink));
+}
+
+.pv-grinder[data-colour="sage"] {
+  --body: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--color-knob) 66%, var(--color-ink)) 74%,
+    var(--glow-color)
+  );
+  --body-deep: color-mix(in oklab, var(--body) 84%, var(--color-ink));
+}
+
+.pv-grinder :is(path, rect, circle, ellipse) {
+  transition: fill var(--duration-screen) var(--ease);
+}
+
+.pv-grinder__tile {
+  fill: var(--tile);
+}
+
+.pv-grinder__body {
+  fill: var(--body);
+}
+
+.pv-grinder__deep {
+  fill: var(--body-deep);
+}
+
+.pv-grinder__metal {
+  fill: var(--metal);
+}
+
+.pv-grinder__metal-deep {
+  fill: var(--metal-deep);
+}
+
+.pv-grinder__glass {
+  fill: var(--glass);
+}
+
+.pv-grinder__beans {
+  fill: var(--beans);
+}

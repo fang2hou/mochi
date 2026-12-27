@@ -266,6 +266,7 @@ export const ChatAnswer = memo(function ChatAnswer({
               kept={turn.kept}
               onKeep={(kept) => agent.keep(chat, turn.id, kept)}
               delivered={turn.delivered === true}
+              isLast={isLast}
               onDeliver={(next, figures) =>
                 agent.deliver(chat, turn.id, next, figures)
               }

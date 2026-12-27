@@ -415,6 +415,14 @@ function createChatAgent(language: SiteLanguage): ChatAgent {
       if (last?.from !== "agent" || last.script.inquiry === undefined) return;
       const { then } = last.script.inquiry;
       changeLast(id, (turn) => ({ ...turn, answers }));
+      const chosen = Object.entries(answers).flatMap(([question, given]) => {
+        const [first] = given.chosen;
+        return first === undefined ? [] : [[question, first] as const];
+      });
+      change(id, (chat) => ({
+        ...chat,
+        figures: { ...chat.figures, ...Object.fromEntries(chosen) },
+      }));
       answerWith(id, then);
     },
     keep: (id, turn, kept) => changeTurn(id, turn, { kept }),

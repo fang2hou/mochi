@@ -1,0 +1,32 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "兩份來源說法不一致",
+    basicNote: "系統不會自行取捨，需由使用者點選要採用的說法，選好後仍可更改。",
+    action: "播放錄音片段",
+    locked: "已鎖定選擇",
+    question: "聚餐總共有幾位出席？",
+    twelve: "12 位",
+    fifteen: "15 位",
+    list: "出席名單",
+    mail: "佳穎寄來的信",
+    row: "第 14 列",
+    yesterday: "昨天",
+    listQuote: "共 12 位，其中 2 位吃素",
+    mailQuote: "加上從台中上來的三位，我們現在總共 15 人。",
+    useTwelve: "以 12 位計算",
+    useFifteen: "以 15 位計算",
+    date: "哪一天會到貨？",
+    friday: "週五",
+    monday: "週一",
+    call: "電話錄音",
+    note: "出貨單",
+    page: "第 1 頁",
+    callQuote: "我們這禮拜五就可以先送過去了。",
+    noteQuote: "預計到貨日：3 月 8 日（週一）",
+    useFriday: "採用週五",
+    useMonday: "採用週一",
+    play: "從 02:15 播放",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/source-conflict")>;
