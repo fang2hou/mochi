@@ -15,12 +15,12 @@
 }
 
 /* The big one looks down at the little one, which looks up. */
-.pv-scene--agent-icons[data-beat="1"] :first-child > :nth-child(2) {
+.pv-scene--agent-icons[data-beat="1"] .lucide-agent > :nth-child(2) {
   translate: 2.4px 1.6px;
 }
 
-.pv-scene--agent-icons[data-beat="1"] :last-child > :nth-child(2) {
-  translate: -1.6px -1.8px;
+.pv-scene--agent-icons[data-beat="1"] .lucide-sub-agent > :nth-child(2) {
+  translate: -0.5px -0.9px;
   transition-delay: 160ms;
 }
 
