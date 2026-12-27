@@ -638,4 +638,48 @@ const id = toast.add({
   "error-reports": {
     use: "Dispatches errors caught by `error-boundary`.",
   },
+  "payment-card": {
+    use: 'Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. Network logos aren’t bundled: get them from the brand owners and pass them with `marks`.',
+    not: "collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).",
+  },
+  "payment-card-fields": {
+    use: "Fields for card number, expiry, security code, and name (`PaymentCardFields`), or together with the card (`PaymentCardForm`). Groups digits by network; stores and sends nothing.",
+    not: "a production checkout: card data belongs in the hosted fields of your payment provider.",
+  },
+  "payment-method": {
+    use: "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. Provider logos aren’t bundled: pass them with `mark`.",
+    not: "plain options (`radio-group`), or processing a payment.",
+  },
+  "payment-code": {
+    use: "QR code for paying by phone, with the time left and a button for a new one once it has expired.",
+  },
+  "payment-number": {
+    use: "Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.",
+  },
+  "payment-order": {
+    use: "Sorts payment methods by what is common in the region of a locale.",
+  },
+  "soft-code": {
+    use: "Turns a QR matrix into one SVG path with rounded, merging modules.",
+  },
+  "transit-card": {
+    use: "Rechargeable travel card with a balance that counts and the current trip as a line on the card; `TransitTrips` lists recent trips and `TransitTopUp` offers amounts. Neutral by default; name, color, and mark are props.",
+    not: "a bank card (`payment-card`), or a copy of a real transit card, whose design is protected.",
+  },
+  "transit-gate": {
+    use: "The moment of touching a ticket gate: a card held to the reader, its answer, and the way opening. Your app sets `state`.",
+  },
+  "card-face": {
+    use: "The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back.",
+    not: "a content card (`card`).",
+  },
+  "small-mochi": {
+    use: "The mochi as a small passenger, used by `transit-card` and `transit-gate`.",
+  },
+  "money-format": {
+    use: "Formats an amount in its currency and locale, optionally signed or without cents.",
+  },
+  "use-count-up": {
+    use: "Counts a figure to its new value without rendering per frame.",
+  },
 };

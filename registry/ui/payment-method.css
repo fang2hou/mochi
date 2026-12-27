@@ -1,0 +1,172 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-payment-method-list.ui-radio-group {
+    gap: var(--space-3);
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* A row like a small parcel: chosen, its paper turns gold and opens, and what it needs lies in it. */
+  .ui-payment-method {
+    --row-inset: var(--space-2);
+    --panel-radius: calc(
+      var(--surface-radius-control) - var(--row-inset) * var(--squircle-offset)
+    );
+
+    padding: var(--row-inset);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-control);
+    transition: background-color 180ms var(--ease);
+  }
+
+  .ui-payment-method[data-chosen] {
+    --line-color: var(--color-accent);
+    --line-width: 1.5px;
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+  }
+
+  .ui-payment-method__head {
+    --touch-block: calc(var(--row-inset) * -1);
+    --touch-inline: calc(var(--row-inset) * -1);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: 48px;
+    padding: var(--space-3) var(--space-6) var(--space-3) var(--space-4);
+    border-radius: var(--panel-radius);
+    corner-shape: squircle;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ui-payment-method:not([data-chosen], [data-disabled])
+      > .ui-payment-method__head:hover {
+      background: var(--color-choice-hover);
+    }
+  }
+
+  .ui-payment-method:not([data-disabled])
+    > .ui-payment-method__head[data-held] {
+    background: var(--color-choice-pressed);
+  }
+
+  .ui-payment-method[data-disabled] > .ui-payment-method__head {
+    cursor: default;
+  }
+
+  .ui-payment-method[data-disabled]
+    :is(.ui-payment-method__mark, .ui-payment-method__text) {
+    opacity: 0.55;
+  }
+
+  /* As wide as a small card, so that the names of all rows stand under one another. */
+  .ui-payment-method__mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 52px;
+    min-height: 32px;
+    color: var(--color-text-2);
+  }
+
+  .ui-payment-method__mark > :is(svg:not(.ui-icon), img) {
+    max-width: 52px;
+    max-height: 32px;
+  }
+
+  .ui-payment-method__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-payment-method__name {
+    font-size: var(--text-md);
+    line-height: 22px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-payment-method__note {
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+  }
+
+  .ui-payment-method__trailing {
+    flex: none;
+  }
+
+  .ui-payment-method > .ui-payment-method__panel[data-framed] {
+    --panel-gap: 0px;
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .ui-payment-method__panel[data-framed] > .ui-collapsible__content {
+    padding: var(--space-8);
+  }
+
+  .ui-payment-method-list__more {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-3) calc(var(--space-6) + var(--space-2)) var(--space-3)
+      calc(var(--space-4) + var(--space-2));
+    border: 0;
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text-2);
+    font: inherit;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ui-payment-method-list__more:hover {
+      background: var(--color-row-hover);
+    }
+  }
+
+  .ui-payment-method-list__more:active {
+    background: var(--color-fill);
+  }
+
+  .ui-payment-method-list__more:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .ui-payment-method-list__more > .ui-payment-method__mark {
+    min-height: 0;
+    transition: rotate var(--duration-screen) var(--ease-in-out);
+  }
+
+  .ui-payment-method-list__more[data-panel-open] > .ui-payment-method__mark {
+    rotate: 180deg;
+  }
+
+  .ui-payment-method-list__more-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-payment-method-list__more-count {
+    color: var(--color-text-3);
+    font-size: var(--text-sm);
+  }
+
+  .ui-payment-method-list__rest > .ui-collapsible__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block: var(--space-3) 0;
+  }
+}

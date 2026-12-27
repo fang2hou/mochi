@@ -1,0 +1,42 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "Usage de base",
+    trip: "Trajet",
+    tripNote: "Omettez to tant que le voyageur est encore en route.",
+    gate: "Au portique",
+    gateNote: "Renseignez state selon ce que renvoie votre lecteur.",
+    touch: "Valider",
+    enter: "Entrée",
+    exit: "Sortie",
+    ready: "Présentez votre carte",
+    welcome: "Bon voyage",
+    reading: "Maintenez la carte",
+    goodbye: "Merci",
+    low: "Solde insuffisant",
+    lowNote: "Rechargez votre carte",
+    topUp: "Rechargement",
+    topUpNote:
+      "Les montants qui feraient dépasser most ne peuvent pas être choisis.",
+    topUpButton: "Recharger",
+    trips: "Derniers trajets",
+    custom: "Nom, couleur et logo personnalisés",
+    customNote:
+      "Le fond et le texte de la carte découlent de color afin de rester lisibles.",
+    customName: "Ligne Azur",
+    wallet: "Dans une application",
+    currency: "EUR",
+    balance: 18.5,
+    fare: 2.5,
+    sums: [10, 20, 30, 50],
+    most: 100,
+    from: "Châtelet",
+    to: "Gare de Lyon",
+    third: "Pyramides",
+    shop: "Kiosque de la station",
+    shopPaid: 3.4,
+    secondFare: 2.5,
+    toppedUp: 20,
+  },
+} satisfies FurtherTexts<typeof import("../../demos/transit-card")>;

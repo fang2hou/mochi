@@ -2,6 +2,9 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "payment-card": "결제 카드",
+    "payment-method": "결제 수단",
+    "transit-card": "교통카드",
     button: "버튼",
     icon: "아이콘",
     "ui-text": "다국어 지원",

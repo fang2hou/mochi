@@ -1,0 +1,9 @@
+.pv-scene--payment-card .ui-payment-card {
+  width: min(82cqw, 132cqh);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--payment-card .ui-payment-card {
+    width: 88cqw;
+  }
+}

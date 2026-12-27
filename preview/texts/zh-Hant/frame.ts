@@ -2,6 +2,9 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "payment-card": "付款卡",
+    "payment-method": "付款方式",
+    "transit-card": "交通卡",
     button: "按鈕",
     icon: "圖示",
     "ui-text": "在地化",

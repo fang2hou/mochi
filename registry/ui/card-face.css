@@ -1,0 +1,195 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-card-face {
+    /* As pale as paper until somebody gives it a colour. A pale one of its own would lose its hue in a browser. */
+    --face-color: var(--color-accent-line);
+    --face-strength: 0.28;
+    --face-ground: light-dark(
+      oklch(
+        from var(--face-color) 0.905
+          calc(clamp(0.03, c * 0.5, 0.05) * var(--face-strength)) h
+      ),
+      oklch(
+        from var(--face-color) 0.35
+          calc(clamp(0.03, c * 0.4, 0.046) * var(--face-strength)) h
+      )
+    );
+    --face-shade: light-dark(
+      oklch(
+        from var(--face-color) 0.845
+          calc(clamp(0.04, c * 0.6, 0.068) * var(--face-strength)) h
+      ),
+      oklch(
+        from var(--face-color) 0.29
+          calc(clamp(0.03, c * 0.4, 0.044) * var(--face-strength)) h
+      )
+    );
+    --face-dent: light-dark(
+      oklch(
+        from var(--face-color) 0.8
+          calc(clamp(0.045, c * 0.65, 0.074) * var(--face-strength)) h
+      ),
+      oklch(
+        from var(--face-color) 0.25
+          calc(clamp(0.03, c * 0.4, 0.04) * var(--face-strength)) h
+      )
+    );
+    --face-light: light-dark(
+      oklch(
+        from var(--face-color) 0.965
+          calc(clamp(0.01, c * 0.25, 0.022) * var(--face-strength)) h
+      ),
+      oklch(
+        from var(--face-color) 0.45
+          calc(clamp(0.03, c * 0.4, 0.05) * var(--face-strength)) h
+      )
+    );
+    --face-ink: light-dark(
+      oklch(
+        from var(--face-color) 0.3
+          calc(clamp(0.03, c * 0.5, 0.055) * var(--face-strength)) h
+      ),
+      oklch(
+        from var(--face-color) 0.95
+          calc(clamp(0.01, c * 0.2, 0.025) * var(--face-strength)) h
+      )
+    );
+    --face-ink-2: light-dark(
+      oklch(
+        from var(--face-color) 0.44
+          calc(clamp(0.03, c * 0.5, 0.06) * var(--face-strength)) h
+      ),
+      oklch(
+        from var(--face-color) 0.83
+          calc(clamp(0.02, c * 0.25, 0.035) * var(--face-strength)) h
+      )
+    );
+    --face-change: 420ms var(--ease);
+    --face-radius: var(--surface-radius-section);
+
+    position: relative;
+    display: block;
+    flex: none;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 85.6 / 54;
+    container-type: inline-size;
+    perspective: 900px;
+    color: var(--face-ink);
+    text-align: start;
+  }
+
+  .ui-card-face[data-coloured] {
+    --face-strength: 1;
+  }
+
+  .ui-card-face[data-size="mini"] {
+    --face-radius: var(--radius-button-tiny);
+    width: 52px;
+  }
+
+  .ui-card-face__lean,
+  .ui-card-face__body {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-style: preserve-3d;
+  }
+
+  .ui-card-face__lean {
+    transition: transform 320ms var(--ease-out);
+  }
+
+  /* It gathers itself, swings a little past its other side and lies down. */
+  .ui-card-face__body {
+    --turn: linear(
+      0,
+      0.02,
+      0.09,
+      0.22,
+      0.41,
+      0.61,
+      0.79,
+      0.92,
+      1,
+      1.037,
+      1.046,
+      1.04,
+      1.029,
+      1.018,
+      1.009,
+      1.003,
+      1
+    );
+    transition: transform 780ms var(--turn);
+  }
+
+  .ui-card-face[data-turned] .ui-card-face__body {
+    transform: rotateY(180deg);
+  }
+
+  .ui-card-face__side {
+    --line-color: color-mix(in oklab, var(--face-shade) 80%, transparent);
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--face-radius);
+    corner-shape: squircle;
+    background: var(--face-ground);
+    /* The light goes through its edge, and the most of the shade is at its foot. */
+    box-shadow:
+      inset 0 -2.2cqw 3.4cqw -1.6cqw var(--face-shade),
+      inset 0 1.2cqw 2cqw -1.2cqw var(--face-light),
+      var(--shadow-floating);
+    backface-visibility: hidden;
+    transition:
+      background-color var(--face-change),
+      box-shadow var(--face-change),
+      visibility 0s 217ms;
+  }
+
+  .ui-card-face[data-size="mini"] .ui-card-face__side {
+    box-shadow: inset 0 -2px 3px -1px var(--face-shade);
+  }
+
+  .ui-card-face__side--back {
+    transform: rotateY(180deg);
+  }
+
+  /* The far side goes when the card stands on its edge, for not every engine hides a back by itself. */
+  .ui-card-face:not([data-turned]) .ui-card-face__side--back,
+  .ui-card-face[data-turned]
+    .ui-card-face__side:not(.ui-card-face__side--back) {
+    visibility: hidden;
+  }
+
+  .ui-card-face[data-selected] .ui-card-face__side {
+    --line-color: var(--color-accent);
+    --line-width: 2px;
+  }
+
+  .ui-card-face[data-size="mini"][data-selected] .ui-card-face__side {
+    --line-width: 1.5px;
+  }
+
+  /* Without movement the back fades in over the front, which stays where it lies. */
+  @media (prefers-reduced-motion: reduce) {
+    .ui-card-face[data-turned] .ui-card-face__body,
+    .ui-card-face .ui-card-face__side {
+      transform: none;
+      backface-visibility: visible;
+    }
+
+    .ui-card-face:not([data-turned]) .ui-card-face__side--back,
+    .ui-card-face[data-turned]
+      .ui-card-face__side:not(.ui-card-face__side--back) {
+      visibility: visible;
+    }
+
+    .ui-card-face:not([data-turned]) .ui-card-face__side--back {
+      opacity: 0;
+    }
+  }
+}
