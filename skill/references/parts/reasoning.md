@@ -5,7 +5,7 @@ Agent reasoning block: expanded while streaming, one line when done.
 Not for: the reply itself (`message`) or agent steps (`agent-steps`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/reasoning
+bunx --bun shadcn@latest add fang2hou/mochi/reasoning
 ```
 
 Files: `reasoning.tsx`, `reasoning.css`. Comes with: `activity-row`, `agent-icons`, `part`, `scroll-area`, `ui-text`, `use-follow-end`.

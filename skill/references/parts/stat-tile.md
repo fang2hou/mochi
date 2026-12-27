@@ -5,7 +5,7 @@ A labeled metric; one in a group can be marked primary.
 Not for: numbers inside a sentence or row.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/stat-tile
+bunx --bun shadcn@latest add fang2hou/mochi/stat-tile
 ```
 
 Files: `stat-tile.tsx`, `stat-tile.css`. Comes with: `part`, `skeleton`, `surface`.

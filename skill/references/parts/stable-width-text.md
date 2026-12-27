@@ -5,7 +5,7 @@ Morphs between a known set of strings at the widest label’s width, using `text
 Not for: dynamic text or numbers (`text-morph`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/stable-width-text
+bunx --bun shadcn@latest add fang2hou/mochi/stable-width-text
 ```
 
 Files: `stable-width-text.tsx`, `stable-width-text.css`. Comes with: `part`, `text-morph`.

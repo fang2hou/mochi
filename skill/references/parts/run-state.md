@@ -3,7 +3,7 @@
 Whether agent steps are running, done, or failed.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/run-state
+bunx --bun shadcn@latest add fang2hou/mochi/run-state
 ```
 
 Files: `run-state.ts`. Comes with: `locale`.

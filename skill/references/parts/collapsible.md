@@ -5,7 +5,7 @@ Single expandable section. Expanded content never drives width; set an explicit 
 Not for: multiple sections (`accordion`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/collapsible
+bunx --bun shadcn@latest add fang2hou/mochi/collapsible
 ```
 
 Files: `collapsible.tsx`, `collapsible.css`. Comes with: `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

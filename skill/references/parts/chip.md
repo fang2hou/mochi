@@ -5,7 +5,7 @@ An attribute, topic, or tag alongside others.
 Not for: status (`badge`) or filter buttons (`toggle`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/chip
+bunx --bun shadcn@latest add fang2hou/mochi/chip
 ```
 
 Files: `chip.tsx`, `chip.css`. Comes with: `part`.

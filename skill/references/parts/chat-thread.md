@@ -5,7 +5,7 @@ Scrolling agent chat container: pins new prompts to the top while replies stream
 Not for: a few turns in an already scrolling page (`Conversation` from `message`) or a record list (`list`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/chat-thread
+bunx --bun shadcn@latest add fang2hou/mochi/chat-thread
 ```
 
 Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-scroll`, `icon`, `part`, `scroll-area`, `spinner`, `ui-text`. npm: `lucide-react@^1.91.0`.

@@ -5,7 +5,7 @@ Filtering many options by typing; multi-select renders chips.
 Not for: fewer than about 10 options (`select`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/combobox
+bunx --bun shadcn@latest add fang2hou/mochi/combobox
 ```
 
 Files: `combobox.tsx`, `combobox.css`. Comes with: `field-box`, `icon`, `option-list`, `part`, `portal-host`, `press`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

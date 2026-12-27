@@ -3,7 +3,7 @@
 Live timer from a start time.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/elapsed-time
+bunx --bun shadcn@latest add fang2hou/mochi/elapsed-time
 ```
 
 Files: `elapsed-time.tsx`. Comes with: `part`, `time-format`, `ui-text`.

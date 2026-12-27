@@ -1,4 +1,5 @@
 import { installCommand } from "./brand";
+import { defaultManager } from "./package-managers";
 import { type Preset, presetNames, presets } from "./theme-presets";
 
 const warmthOf = (warmth: number) =>
@@ -21,7 +22,7 @@ ${presetNames.map((name) => row(name, presets[name])).join("\n")}
 The tokens page of the site shows all of them at work. Ink and gold is what \`tokens.css\` has already: a page needs \`theme-ink\` only when it or a part of it stands beside other themes. Take the one that suits the product; when nobody has named a color, take none.
 
 \`\`\`sh
-${installCommand("npm", "theme-matcha")}
+${installCommand(defaultManager, "theme-matcha")}
 \`\`\`
 
 Import it after \`tokens.css\`:

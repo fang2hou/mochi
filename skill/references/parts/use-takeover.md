@@ -3,7 +3,7 @@
 Focus management for a mode that replaces the current view: claims focus, closes on Escape, and restores focus.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/use-takeover
+bunx --bun shadcn@latest add fang2hou/mochi/use-takeover
 ```
 
 Files: `use-takeover.ts`.

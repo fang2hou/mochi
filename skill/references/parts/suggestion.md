@@ -5,7 +5,7 @@ One-press prompt chips at the start of a chat or after a reply.
 Not for: filters (`toggle-group`), commands (`menu`), or pending approvals (`approval`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/suggestion
+bunx --bun shadcn@latest add fang2hou/mochi/suggestion
 ```
 
 Files: `suggestion.tsx`, `suggestion.css`. Comes with: `button`, `icon`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.

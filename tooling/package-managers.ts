@@ -1,18 +1,22 @@
-// npm comes with Node, so it is first and the default.
-export const packageManagers = ["npm", "pnpm", "bun"] as const;
+export const packageManagers = ["bun", "pnpm", "npm"] as const;
 
 export type PackageManager = (typeof packageManagers)[number];
 
+export const defaultManager: PackageManager = "bun";
+
 export const runners: Readonly<Record<PackageManager, string>> = {
-  npm: "npx",
-  pnpm: "pnpm dlx",
   bun: "bunx",
+  pnpm: "pnpm dlx",
+  npm: "npx",
 };
 
+// The documents of shadcn run it in Bun itself.
+export const shadcnRunners: typeof runners = { ...runners, bun: "bunx --bun" };
+
 const adding: Readonly<Record<PackageManager, string>> = {
-  npm: "npm install",
-  pnpm: "pnpm add",
   bun: "bun add",
+  pnpm: "pnpm add",
+  npm: "npm install",
 };
 
 export const packageCommand = (

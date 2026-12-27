@@ -3,7 +3,7 @@
 Computes shared characters and per-character interpolation paths between two strings, even mid-transition.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/text-diff
+bunx --bun shadcn@latest add fang2hou/mochi/text-diff
 ```
 
 Files: `text-diff.ts`. Comes with: `crossfade`.

@@ -5,7 +5,7 @@ Edge panel for details or lists while keeping page context; a bottom sheet on mo
 Not for: prompts (`alert-dialog`) or short tasks (`dialog`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/drawer
+bunx --bun shadcn@latest add fang2hou/mochi/drawer
 ```
 
 Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

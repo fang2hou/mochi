@@ -3,7 +3,7 @@
 Springs for motion along a single axis.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/glide
+bunx --bun shadcn@latest add fang2hou/mochi/glide
 ```
 
 Files: `glide.ts`. npm: `motion@^14.14.0`.

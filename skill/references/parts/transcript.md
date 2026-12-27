@@ -3,7 +3,7 @@
 Live voice transcript: finalized words at full contrast, interim or unspoken words muted.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/transcript
+bunx --bun shadcn@latest add fang2hou/mochi/transcript
 ```
 
 Files: `transcript.tsx`, `transcript.css`. Comes with: `part`.

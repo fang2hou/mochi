@@ -5,7 +5,7 @@ Confirmation before an irreversible action; usually `ConfirmDialog`.
 Not for: notifications (`toast`), or undoable actions (run first, offer undo in `toast`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/alert-dialog
+bunx --bun shadcn@latest add fang2hou/mochi/alert-dialog
 ```
 
 Files: `alert-dialog.tsx`. Comes with: `button`, `dialog`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

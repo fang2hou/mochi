@@ -3,7 +3,7 @@
 Shared row primitive for agent activity (icon, label, time, and expandable details) used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/activity-row
+bunx --bun shadcn@latest add fang2hou/mochi/activity-row
 ```
 
 Files: `activity-row.tsx`, `activity-row.css`. Comes with: `announcement`, `collapsible`, `content-transition`, `feedback`, `icon`, `letter-transition`, `part`, `press`, `run-state`, `spinner`, `stable-width-text`, `text-morph`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.

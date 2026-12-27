@@ -1,4 +1,8 @@
-import { type PackageManager, runners } from "./package-managers";
+import {
+  type PackageManager,
+  runners,
+  shadcnRunners,
+} from "./package-managers";
 
 export const brand = {
   name: "mochi",
@@ -37,7 +41,7 @@ export const installCommand = (
   ...items: readonly string[]
 ) =>
   [
-    `${runners[manager]} shadcn@latest add`,
+    `${shadcnRunners[manager]} shadcn@latest add`,
     ...items.map((item) => `${brand.repository}/${item}`),
   ].join(" ");
 

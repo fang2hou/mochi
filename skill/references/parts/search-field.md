@@ -3,7 +3,7 @@
 Search or filter input with a clear button.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/search-field
+bunx --bun shadcn@latest add fang2hou/mochi/search-field
 ```
 
 Files: `search-field.tsx`, `search-field.css`. Comes with: `field-box`, `icon`, `input`, `is-composing`, `part`, `press`, `ui-text`. npm: `lucide-react@^1.91.0`.

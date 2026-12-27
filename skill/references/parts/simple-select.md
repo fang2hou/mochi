@@ -5,7 +5,7 @@ Data-driven `select` from an options array, with aligned columns of metrics.
 Not for: options needing custom layout (`select`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/simple-select
+bunx --bun shadcn@latest add fang2hou/mochi/simple-select
 ```
 
 Files: `simple-select.tsx`. Comes with: `badge`, `field-box`, `option-list`, `select`. npm: `lucide-react@^1.91.0`.

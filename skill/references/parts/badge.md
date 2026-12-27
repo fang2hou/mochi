@@ -5,7 +5,7 @@ Single-word filled status indicator.
 Not for: attributes, tags, or people (`chip`), or actions (`button`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/badge
+bunx --bun shadcn@latest add fang2hou/mochi/badge
 ```
 
 Files: `badge.tsx`, `badge.css`. Comes with: `part`.

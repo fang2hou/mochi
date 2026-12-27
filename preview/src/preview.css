@@ -318,10 +318,10 @@
   --holder-radius: inherit;
 }
 
-/* The names are centred in columns as wide as `pnpm`, which has one `p` more than `npm`. Half of it less at the sides
-   puts the mark of `npm` over the first letter of the command, whatever the font and its size. */
+/* The names are centred in columns as wide as `pnpm`, which is 0.92em wider than `bun`. Half of it less at the sides
+   puts the mark of `bun` over the first letter of the command, whatever the size. */
 .pv-command__head .ui-segmented__item {
-  padding-inline: calc(var(--space-8) - var(--inset) - 0.3em);
+  padding-inline: calc(var(--space-8) - var(--inset) - 0.46em);
 }
 
 /* Among blocks of code its copy button is theirs. */

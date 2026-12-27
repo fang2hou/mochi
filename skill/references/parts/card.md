@@ -5,7 +5,7 @@ A page section with a title, content, and actions.
 Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/card
+bunx --bun shadcn@latest add fang2hou/mochi/card
 ```
 
 Files: `card.tsx`, `card.css`. Comes with: `part`, `surface`.
