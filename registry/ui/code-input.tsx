@@ -45,8 +45,6 @@ const texts: UiTexts<"label" | "working" | "done"> = {
   en: { label: "Verification code", working: "Checking", done: "Confirmed" },
 };
 
-// Password managers stay away (`no-login`). Where the codes come from the authenticator in one, let it in again with
-// `data-1p-ignore={undefined}` and the like.
 export interface CodeInputProps extends Omit<
   ComponentProps<typeof BaseInput>,
   | "value"
@@ -66,6 +64,9 @@ export interface CodeInputProps extends Omit<
   // Called with the last character that was missing.
   readonly onValueComplete?: (value: string) => void;
   readonly validationType?: CodeCharacters;
+  // A code out of a message is in no password manager, so they stay away (`no-login`). One that an authenticator makes
+  // may come from there: they are welcome, and behind the boxes is room for their sign.
+  readonly source?: "message" | "authenticator";
   // Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
   readonly mask?: boolean;
   // The code was wrong: all of it is selected, so the next character begins a new one.
@@ -91,6 +92,9 @@ const crossFadeMs = 200;
 
 const check = <DrawnCheck />;
 
+// A manager looks for a name that stays the same.
+const fromManager = { name: "one-time-code", "data-form-type": "otp" } as const;
+
 const setNative = (field: HTMLInputElement, text: string) => {
   Object.getOwnPropertyDescriptor(
     HTMLInputElement.prototype,
@@ -109,6 +113,7 @@ export function CodeInput({
   onValueChange,
   onValueComplete,
   validationType = "numeric",
+  source = "message",
   mask = false,
   invalid = false,
   feedback,
@@ -119,6 +124,7 @@ export function CodeInput({
   readOnly,
   className,
   style,
+  onInput,
   onKeyDown,
   onFocus,
   onBlur,
@@ -141,6 +147,7 @@ export function CodeInput({
   const code = codeOf(value ?? own, validationType, length);
   const shown =
     draft === undefined ? code : codeOf(draft, validationType, length);
+  const isFromManager = source === "authenticator";
   const isDone = feedback === "done";
   // A code that is changed afterwards is no longer the one that was right.
   const [right, setRight] = useState(isDone ? code : undefined);
@@ -215,6 +222,29 @@ export function CodeInput({
     setOwn(next);
     onValueChange?.(next);
     if (next.length === length) onValueComplete?.(next);
+  };
+
+  // React names no change where a script has written into the field itself, so its input is heard as well.
+  const taken = useRef<Event>(undefined);
+  const take = (raw: string, event: Event) => {
+    if (taken.current === event) return;
+    taken.current = event;
+    const { isComposing: isDraft, data } = event as InputEvent;
+    if (isDraft) {
+      setDraft(raw);
+      return;
+    }
+    // A whole code that is put in at the caret replaces what is there, as a pasted one does.
+    const whole = codeOf(data ?? "", validationType, length);
+    if (whole.length === length) {
+      enter(whole, length);
+      return;
+    }
+    const caret = field.current?.selectionStart ?? raw.length;
+    enter(
+      codeOf(raw, validationType, length),
+      codeOf(raw.slice(0, caret), validationType, length).length,
+    );
   };
 
   const press = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -322,6 +352,7 @@ export function CodeInput({
         isTouch.current = pointerType === "touch";
       }}
       onMouseDown={pressDown}
+      data-source={source}
       data-sealed={isSealed || undefined}
       data-focused={(isFocused && !isBusy && (invalid || !isWide)) || undefined}
       data-invalid={invalid || undefined}
@@ -330,14 +361,14 @@ export function CodeInput({
     >
       <BaseInput
         inputMode={validationType === "numeric" ? "numeric" : "text"}
-        autoComplete={mask ? "off" : "one-time-code"}
+        autoComplete={mask && !isFromManager ? "off" : "one-time-code"}
         autoCapitalize="off"
         autoCorrect="off"
         spellCheck={false}
         aria-label={text.label}
         aria-invalid={invalid || undefined}
         minLength={length}
-        {...noLogin}
+        {...(isFromManager ? fromManager : noLogin)}
         {...rest}
         ref={field}
         type="text"
@@ -346,16 +377,10 @@ export function CodeInput({
         value={draft ?? code}
         disabled={disabled}
         readOnly={readOnly || isBusy}
-        onValueChange={(raw, { event }) => {
-          if ((event as InputEvent).isComposing) {
-            setDraft(raw);
-            return;
-          }
-          const caret = field.current?.selectionStart ?? raw.length;
-          enter(
-            codeOf(raw, validationType, length),
-            codeOf(raw.slice(0, caret), validationType, length).length,
-          );
+        onValueChange={(raw, { event }) => take(raw, event)}
+        onInput={(event) => {
+          onInput?.(event);
+          take(event.currentTarget.value, event.nativeEvent);
         }}
         onCompositionEnd={({ currentTarget }) => {
           setDraft(undefined);

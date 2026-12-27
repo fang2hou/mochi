@@ -1800,7 +1800,7 @@
       "name": "code-input",
       "type": "registry:ui",
       "title": "Code input",
-      "description": "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in onValueComplete and pass feedback while checking and once it was right; with invalid, the next character starts a new code. mask hides a PIN, and groups splits longer codes.",
+      "description": "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in onValueComplete and pass feedback while checking and once it was right; with invalid, the next character starts a new code. mask hides a PIN, and groups splits longer codes. Password managers stay away; source=\"authenticator\" lets them fill the code.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [

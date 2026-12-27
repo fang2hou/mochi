@@ -14,6 +14,12 @@
     corner-shape: squircle;
   }
 
+  /* The sign of a password manager lies at the end of the field, as wide as a box: behind the boxes and on none. */
+  .ui-code-input[data-source="authenticator"] {
+    max-width: calc(100% - 40px);
+    margin-inline-end: 40px;
+  }
+
   .ui-code-input__cells {
     position: relative;
     display: flex;
@@ -250,6 +256,10 @@
     letter-spacing: -0.5em;
     outline: none;
     appearance: none;
+  }
+
+  .ui-code-input[data-source="authenticator"] > .ui-code-input__field {
+    width: calc(100% + 40px);
   }
 
   .ui-code-input__field[data-mask] {

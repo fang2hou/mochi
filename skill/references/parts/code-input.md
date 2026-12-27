@@ -1,6 +1,6 @@
 # code-input
 
-One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes.
+One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Password managers stay away; `source="authenticator"` lets them fill the code.
 
 Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 
@@ -12,9 +12,10 @@ Files: `code-input.tsx`, `code-input.css`. Comes with: `code-text`, `feedback`, 
 
 ## Components
 
-- `CodeInput`: `length?: number`, `groups?: readonly number[]`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `onValueComplete?: (value: string) => void`, `validationType?: CodeCharacters`, `mask?: boolean`, `invalid?: boolean`, `feedback?: Feedback`, `label?: string`, `workingLabel?: string`, `doneLabel?: string`, `className?: string`, `style?: CSSProperties`; plus the props of Base UI `Input`
+- `CodeInput`: `length?: number`, `groups?: readonly number[]`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `onValueComplete?: (value: string) => void`, `validationType?: CodeCharacters`, `source?: "message" | "authenticator"`, `mask?: boolean`, `invalid?: boolean`, `feedback?: Feedback`, `label?: string`, `workingLabel?: string`, `doneLabel?: string`, `className?: string`, `style?: CSSProperties`; plus the props of Base UI `Input`
   - `groups`: How many characters stand together, such as `[3, 3]`.
   - `onValueComplete`: Called with the last character that was missing.
+  - `source`: A code out of a message is in no password manager, so they stay away (`no-login`). One that an authenticator makes may come from there: they are welcome, and behind the boxes is room for their sign.
   - `mask`: Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
   - `invalid`: The code was wrong: all of it is selected, so the next character begins a new one.
   - `feedback`: Checking the code, and the code was right.

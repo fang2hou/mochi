@@ -8,6 +8,11 @@ export default {
     check: "Vérification du code",
     checkNote:
       "Essayez 482913 puis n’importe quel autre code : après une erreur, le chiffre suivant commence une nouvelle saisie.",
+    app: "Application d’authentification",
+    appNote:
+      'Avec source="authenticator", les gestionnaires de mots de passe peuvent remplir le code, sinon ils n’interviennent pas sur ce champ.',
+    appHint:
+      "Entrez le code à 6 chiffres de votre application d’authentification",
     label: "Code de vérification",
     sent: "Code envoyé à camille@example.com",
     wrong: "Ce code est incorrect",

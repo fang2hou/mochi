@@ -25,6 +25,10 @@ export const texts = defineTexts({
     check: "コードの照合",
     checkNote:
       "482913とそれ以外のコードで試すことができ、エラーのあとは次の1文字目から新しい入力になります。",
+    app: "認証アプリのコード",
+    appNote:
+      'source="authenticator"を指定するとパスワードマネージャーで自動入力できるようになり、指定しない場合はこの欄に候補が出ません。',
+    appHint: "認証アプリに表示されている6桁のコードを入力してください",
     label: "認証コード",
     sent: "yui@example.com に送信しました",
     wrong: "認証コードが正しくありません",
@@ -42,6 +46,10 @@ export const texts = defineTexts({
     check: "校验验证码",
     checkNote:
       "可先输入 482913 再尝试其他验证码，出错后输入下一位即会重新开始。",
+    app: "身份验证器",
+    appNote:
+      '设置 source="authenticator" 后，密码管理器可以自动填充验证码，默认情况下不会在此输入框弹出。',
+    appHint: "请输入身份验证器应用中显示的 6 位验证码",
     label: "验证码",
     sent: "已发送至 linwei@example.com",
     wrong: "验证码不正确",
@@ -59,6 +67,10 @@ export const texts = defineTexts({
     check: "Checking the code",
     checkNote:
       "Try 482913 or any other code; after an error, the next digit starts a new code.",
+    app: "Authenticator app",
+    appNote:
+      'With source="authenticator", password managers can fill in the code; otherwise they leave the field alone.',
+    appHint: "Enter your authenticator app’s 6-digit code",
     label: "Verification code",
     sent: "We sent it to emma@example.com",
     wrong: "That code isn’t right",
@@ -122,6 +134,19 @@ function CheckingTheCode() {
   );
 }
 
+function FromAnAuthenticatorApp() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: 360 }}>
+      <Field>
+        <FieldLabel>{t.label}</FieldLabel>
+        <CodeInput source="authenticator" />
+        <FieldMessage>{t.appHint}</FieldMessage>
+      </Field>
+    </div>
+  );
+}
+
 function FourDigits() {
   return <CodeInput length={4} />;
 }
@@ -154,6 +179,7 @@ export default function CodeInputDemo() {
     <Examples>
       <Example title={t.basic} of={Basic} />
       <Example title={t.check} note={t.checkNote} of={CheckingTheCode} />
+      <Example title={t.app} note={t.appNote} of={FromAnAuthenticatorApp} />
       <Example title={t.four} of={FourDigits} />
       <Example title={t.letters} of={LettersAndDigits} />
       <Example title={t.hidden} of={HiddenDigits} />
