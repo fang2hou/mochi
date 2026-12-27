@@ -11,6 +11,7 @@ export default {
     "inline-edit": "Édition en ligne",
     "search-field": "Recherche",
     "number-field": "Champ numérique",
+    "address-field": "Champ d’adresse",
     select: "Liste déroulante",
     "simple-select": "Sélecteur simple",
     combobox: "Combobox",

@@ -10,6 +10,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Inputs
 
+- `address-field`: A postal address in one field, entered by postal code, level-by-level selection, typing, or paste, backed by an app-provided `source` for `japan` or `china`. Not for: a single place name from a list (`combobox`), or a free-form address (`textarea`).
 - `checkbox`: Opt-in agreement or multi-select list items submitted with a form. Not for: settings that apply immediately (`switch`).
 - `code-input`: One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 - `combobox`: Filtering many options by typing; multi-select renders chips. Not for: fewer than about 10 options (`select`).
@@ -140,7 +141,16 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Helpers
 
 - `activity-row`: Shared row primitive for agent activity (icon, label, time, and expandable details) used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.
+- `address`: Types for an address, `AddressSource`, and `AddressCountry`, plus `formatAddress` for writing an address on one line.
+- `address-china`: Country definition for mainland China in `address-field`, supporting pinyin and pinyin-initial search without bundled place names.
+- `address-japan`: Country definition for Japan in `address-field`, supporting seven-digit postal codes and kana or romaji search without bundled place names.
+- `address-lines`: Renders the street and building fields of `address-field` and handles browser autofill.
+- `address-list`: Builds an `AddressSource` via `addressList(country, load)` from app-loaded places, providing search and postal code lookup.
+- `address-movement`: Moves a chosen place name from the panel up into the path row of `address-field`.
+- `address-panel`: Renders the panel below `address-field` with the pressable place names of the active level.
+- `address-path`: Renders the chosen place pieces inside `address-field` as pressable items in a row.
 - `announcement`: Polite screen reader live-region announcement for state changes without visible text. Not for: errors (`error-banner`) or toasts (`toast`), which already announce.
+- `beside`: Finds the next item for arrow-key navigation across items that wrap over multiple rows.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.
 - `column-layout`: Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.
@@ -181,6 +191,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `time-format`: Locale-aware clock times, durations, and dates.
 - `toggle-icon`: Crossfades an outline icon to its filled state in place, for custom buttons with `aria-pressed`: `<ToggleIcon off={…} on={…} />`. Not for: a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.
 - `transcript`: Live voice transcript: finalized words at full contrast, interim or unspoken words muted.
+- `use-address`: Manages `address-field` state across place levels, postal code lookup, search, and late or failed responses.
 - `use-audio-level`: Reads `MediaStream` volume for `level` in `dictation`, `audio-visualizer`, and `voice-conversation`. Expects an app-provided stream; requests no mic.
 - `use-auto-height`: Sizes a text input’s height to fit its content.
 - `use-follow-end`: Follows growing content at the end of a `scroll-area` until the user scrolls up.

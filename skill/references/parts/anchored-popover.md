@@ -12,10 +12,11 @@ Files: `anchored-popover.tsx`. Comes with: `part`, `popover`, `portal-host`. npm
 
 ## Components
 
-- `AnchoredPopover`: `open: boolean`, `anchor: RefObject<Reference>`, `onClose: () => void`, `children: ReactNode`, `className?: string`, `style?: CSSProperties`, `id?: string`, `role?: string`, `label?: string`, `placement?: Placement`, `gap?: number`, `disablePointerDismissal?: boolean`, `focusOnOpen?: boolean`, `lockSide?: boolean`, `container?: PortalContainer`
+- `AnchoredPopover`: `open: boolean`, `anchor: RefObject<Reference>`, `onClose: () => void`, `children: ReactNode`, `className?: string`, `style?: CSSProperties`, `id?: string`, `role?: string`, `label?: string`, `placement?: Placement`, `gap?: number`, `disablePointerDismissal?: boolean`, `focusOnOpen?: boolean`, `returnFocus?: boolean`, `lockSide?: boolean`, `container?: PortalContainer`
   - `anchor`: An element, or a virtual one for a place in a text.
   - `disablePointerDismissal`: A press outside does not close it, so what was typed is not lost.
   - `focusOnOpen`: For a panel opened from a menu, whose focus would otherwise go back to the button.
+  - `returnFocus`: Off for a panel that never takes the focus, when the caret goes on to somewhere else as it closes.
   - `lockSide`: For a panel whose height changes while it is open: it stays on the side it opened on.
 
 ## Types

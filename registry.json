@@ -12,6 +12,15 @@
         "fang2hou/mochi/accordion",
         "fang2hou/mochi/action-bar",
         "fang2hou/mochi/activity-row",
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-china",
+        "fang2hou/mochi/address-field",
+        "fang2hou/mochi/address-japan",
+        "fang2hou/mochi/address-lines",
+        "fang2hou/mochi/address-list",
+        "fang2hou/mochi/address-movement",
+        "fang2hou/mochi/address-panel",
+        "fang2hou/mochi/address-path",
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/agent-steps",
         "fang2hou/mochi/alert-dialog",
@@ -23,6 +32,7 @@
         "fang2hou/mochi/avatar",
         "fang2hou/mochi/avatar-initials",
         "fang2hou/mochi/badge",
+        "fang2hou/mochi/beside",
         "fang2hou/mochi/breadcrumb",
         "fang2hou/mochi/button",
         "fang2hou/mochi/button-pair",
@@ -192,6 +202,7 @@
         "fang2hou/mochi/tooltip",
         "fang2hou/mochi/transcript",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-address",
         "fang2hou/mochi/use-audio-level",
         "fang2hou/mochi/use-auto-height",
         "fang2hou/mochi/use-follow-end",
@@ -285,6 +296,225 @@
           "path": "registry/ui/activity-row.css",
           "type": "registry:ui",
           "target": "@ui/activity-row.css"
+        }
+      ]
+    },
+    {
+      "name": "address",
+      "type": "registry:ui",
+      "title": "address",
+      "description": "Types for an address, AddressSource, and AddressCountry, plus formatAddress for writing an address on one line.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/locale", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/address.ts",
+          "type": "registry:ui",
+          "target": "@ui/address.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-china",
+      "type": "registry:ui",
+      "title": "address-china",
+      "description": "Country definition for mainland China in address-field, supporting pinyin and pinyin-initial search without bundled place names.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-china.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-china.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-field",
+      "type": "registry:ui",
+      "title": "Address field",
+      "description": "A postal address in one field, entered by postal code, level-by-level selection, typing, or paste, backed by an app-provided source for japan or china.",
+      "categories": ["inputs"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-lines",
+        "fang2hou/mochi/address-panel",
+        "fang2hou/mochi/address-path",
+        "fang2hou/mochi/anchored-popover",
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/beside",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/field-box",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/shimmer-text",
+        "fang2hou/mochi/spinner",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-address"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-field.tsx"
+        },
+        {
+          "path": "registry/ui/address-field.css",
+          "type": "registry:ui",
+          "target": "@ui/address-field.css"
+        }
+      ]
+    },
+    {
+      "name": "address-japan",
+      "type": "registry:ui",
+      "title": "address-japan",
+      "description": "Country definition for Japan in address-field, supporting seven-digit postal codes and kana or romaji search without bundled place names.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-japan.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-japan.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-lines",
+      "type": "registry:ui",
+      "title": "address-lines",
+      "description": "Renders the street and building fields of address-field and handles browser autofill.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/field-box",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-lines.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-lines.tsx"
+        },
+        {
+          "path": "registry/ui/address-lines.css",
+          "type": "registry:ui",
+          "target": "@ui/address-lines.css"
+        }
+      ]
+    },
+    {
+      "name": "address-list",
+      "type": "registry:ui",
+      "title": "address-list",
+      "description": "Builds an AddressSource via addressList(country, load) from app-loaded places, providing search and postal code lookup.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-list.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-list.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-movement",
+      "type": "registry:ui",
+      "title": "address-movement",
+      "description": "Moves a chosen place name from the panel up into the path row of address-field.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-movement.ts",
+          "type": "registry:ui",
+          "target": "@ui/address-movement.ts"
+        }
+      ]
+    },
+    {
+      "name": "address-panel",
+      "type": "registry:ui",
+      "title": "address-panel",
+      "description": "Renders the panel below address-field with the pressable place names of the active level.",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/option-list",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/skeleton",
+        "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-panel.tsx"
+        },
+        {
+          "path": "registry/ui/address-panel.css",
+          "type": "registry:ui",
+          "target": "@ui/address-panel.css"
+        }
+      ]
+    },
+    {
+      "name": "address-path",
+      "type": "registry:ui",
+      "title": "address-path",
+      "description": "Renders the chosen place pieces inside address-field as pressable items in a row.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/address-movement",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-address"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/address-path.tsx",
+          "type": "registry:ui",
+          "target": "@ui/address-path.tsx"
+        },
+        {
+          "path": "registry/ui/address-path.css",
+          "type": "registry:ui",
+          "target": "@ui/address-path.css"
         }
       ]
     },
@@ -539,6 +769,21 @@
           "path": "registry/ui/badge.css",
           "type": "registry:ui",
           "target": "@ui/badge.css"
+        }
+      ]
+    },
+    {
+      "name": "beside",
+      "type": "registry:ui",
+      "title": "beside",
+      "description": "Finds the next item for arrow-key navigation across items that wrap over multiple rows.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/beside.ts",
+          "type": "registry:ui",
+          "target": "@ui/beside.ts"
         }
       ]
     },
@@ -4579,6 +4824,24 @@
           "path": "registry/ui/ui-text.tsx",
           "type": "registry:ui",
           "target": "@ui/ui-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-address",
+      "type": "registry:ui",
+      "title": "use-address",
+      "description": "Manages address-field state across place levels, postal code lookup, search, and late or failed responses.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/address",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-address.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-address.ts"
         }
       ]
     },

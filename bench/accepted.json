@@ -37,6 +37,25 @@
     "js": 0.3,
     "css": 0.7
   },
+  "address-field": {
+    "nodes": 24,
+    "listeners": 7,
+    "observers": 4,
+    "mountRenders": 37,
+    "mountCommits": 3,
+    "mountForced": 0,
+    "updateRenders": 32,
+    "updateCommits": 1,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 381,
+    "actForced": 55,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 19.7,
+    "css": 10
+  },
   "agent-icons": {
     "nodes": 4,
     "listeners": 0,

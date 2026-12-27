@@ -1,0 +1,121 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-address-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-address-field__box {
+    height: auto;
+    min-height: var(--field-height);
+    padding: 0;
+    align-items: flex-start;
+    border-radius: var(--holder-corner);
+  }
+
+  .ui-address-field__box[data-disabled] {
+    --field-line: var(--color-border);
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  /* The pieces, the caret and the wrapped rows; one row is as high as any field. */
+  .ui-address-field__row {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: var(--holder-inset) 0 var(--holder-inset) var(--space-3);
+  }
+
+  .ui-address-field__box .ui-address-path__piece,
+  .ui-address-field__input.ui-address-field__input {
+    height: calc(var(--field-height) - var(--holder-inset) * 2);
+  }
+
+  .ui-address-field__input.ui-address-field__input {
+    flex: 1 1 8em;
+    width: 8em;
+    padding-inline: var(--space-3);
+  }
+
+  /* Behind a complete path only the caret needs room, not a row of its own. */
+  .ui-address-field__input.ui-address-field__input[data-resting] {
+    flex-basis: 2px;
+    padding-inline: 0;
+  }
+
+  .ui-address-field__input[data-code] {
+    flex: 0 1 7em;
+    order: -1;
+  }
+
+  .ui-address-field__box > .ui-field-box__side--end {
+    align-self: flex-start;
+    height: var(--field-height);
+  }
+
+  .ui-address-field__end {
+    position: relative;
+    display: grid;
+    height: 100%;
+    place-items: center;
+  }
+
+  .ui-address-field__end > * {
+    grid-area: 1 / 1;
+  }
+
+  /* What is answered at once shows no waiting. */
+  .ui-address-field__wait {
+    transition: opacity var(--fade-in) 120ms;
+  }
+
+  @starting-style {
+    .ui-address-field__wait {
+      opacity: 0;
+    }
+  }
+
+  .ui-address-field__wait[data-closing] {
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-address-field__clear {
+    --press-also: visibility var(--fade-out);
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text-2);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .ui-address-field__clear[data-shown] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (hover: hover) {
+    .ui-address-field__clear:hover {
+      background: var(--color-tag);
+      color: var(--color-text);
+    }
+  }
+
+  .ui-address-field__clear:active {
+    background: var(--color-tag-hover);
+  }
+}

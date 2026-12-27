@@ -1,0 +1,1566 @@
+[
+  {
+    "name": "北京市",
+    "reading": "bei jing shi",
+    "group": "直辖市",
+    "children": [
+      { "name": "东城区", "reading": "dong cheng qu" },
+      { "name": "西城区", "reading": "xi cheng qu" },
+      { "name": "朝阳区", "reading": "chao yang qu" },
+      { "name": "丰台区", "reading": "feng tai qu" },
+      { "name": "石景山区", "reading": "shi jing shan qu" },
+      { "name": "海淀区", "reading": "hai dian qu" },
+      { "name": "门头沟区", "reading": "men tou gou qu" },
+      { "name": "房山区", "reading": "fang shan qu" },
+      { "name": "通州区", "reading": "tong zhou qu" },
+      { "name": "顺义区", "reading": "shun yi qu" },
+      { "name": "昌平区", "reading": "chang ping qu" },
+      { "name": "大兴区", "reading": "da xing qu" },
+      { "name": "怀柔区", "reading": "huai rou qu" },
+      { "name": "平谷区", "reading": "ping gu qu" },
+      { "name": "密云区", "reading": "mi yun qu" },
+      { "name": "延庆区", "reading": "yan qing qu" }
+    ]
+  },
+  {
+    "name": "天津市",
+    "reading": "tian jin shi",
+    "group": "直辖市",
+    "children": [
+      { "name": "和平区", "reading": "he ping qu" },
+      { "name": "河东区", "reading": "he dong qu" },
+      { "name": "河西区", "reading": "he xi qu" },
+      { "name": "南开区", "reading": "nan kai qu" },
+      { "name": "河北区", "reading": "he bei qu" },
+      { "name": "红桥区", "reading": "hong qiao qu" },
+      { "name": "东丽区", "reading": "dong li qu" },
+      { "name": "西青区", "reading": "xi qing qu" },
+      { "name": "津南区", "reading": "jin nan qu" },
+      { "name": "北辰区", "reading": "bei chen qu" },
+      { "name": "武清区", "reading": "wu qing qu" },
+      { "name": "宝坻区", "reading": "bao di qu" },
+      { "name": "滨海新区", "reading": "bin hai xin qu" },
+      { "name": "宁河区", "reading": "ning he qu" },
+      { "name": "静海区", "reading": "jing hai qu" },
+      { "name": "蓟州区", "reading": "ji zhou qu" }
+    ]
+  },
+  {
+    "name": "上海市",
+    "reading": "shang hai shi",
+    "group": "直辖市",
+    "children": [
+      { "name": "黄浦区", "reading": "huang pu qu" },
+      { "name": "徐汇区", "reading": "xu hui qu" },
+      { "name": "长宁区", "reading": "chang ning qu" },
+      { "name": "静安区", "reading": "jing an qu" },
+      { "name": "普陀区", "reading": "pu tuo qu" },
+      { "name": "虹口区", "reading": "hong kou qu" },
+      { "name": "杨浦区", "reading": "yang pu qu" },
+      { "name": "闵行区", "reading": "min xing qu" },
+      { "name": "宝山区", "reading": "bao shan qu" },
+      { "name": "嘉定区", "reading": "jia ding qu" },
+      { "name": "浦东新区", "reading": "pu dong xin qu" },
+      { "name": "金山区", "reading": "jin shan qu" },
+      { "name": "松江区", "reading": "song jiang qu" },
+      { "name": "青浦区", "reading": "qing pu qu" },
+      { "name": "奉贤区", "reading": "feng xian qu" },
+      { "name": "崇明区", "reading": "chong ming qu" }
+    ]
+  },
+  {
+    "name": "重庆市",
+    "reading": "chong qing shi",
+    "group": "直辖市",
+    "children": [
+      { "name": "万州区", "reading": "wan zhou qu" },
+      { "name": "涪陵区", "reading": "fu ling qu" },
+      { "name": "渝中区", "reading": "yu zhong qu" },
+      { "name": "大渡口区", "reading": "da du kou qu" },
+      { "name": "江北区", "reading": "jiang bei qu" },
+      { "name": "沙坪坝区", "reading": "sha ping ba qu" },
+      { "name": "九龙坡区", "reading": "jiu long po qu" },
+      { "name": "南岸区", "reading": "nan an qu" },
+      { "name": "北碚区", "reading": "bei bei qu" },
+      { "name": "綦江区", "reading": "qi jiang qu" },
+      { "name": "大足区", "reading": "da zu qu" },
+      { "name": "渝北区", "reading": "yu bei qu" },
+      { "name": "巴南区", "reading": "ba nan qu" },
+      { "name": "黔江区", "reading": "qian jiang qu" },
+      { "name": "长寿区", "reading": "chang shou qu" },
+      { "name": "江津区", "reading": "jiang jin qu" },
+      { "name": "合川区", "reading": "he chuan qu" },
+      { "name": "永川区", "reading": "yong chuan qu" },
+      { "name": "南川区", "reading": "nan chuan qu" },
+      { "name": "璧山区", "reading": "bi shan qu" },
+      { "name": "铜梁区", "reading": "tong liang qu" },
+      { "name": "潼南区", "reading": "tong nan qu" },
+      { "name": "荣昌区", "reading": "rong chang qu" },
+      { "name": "开州区", "reading": "kai zhou qu" },
+      { "name": "梁平区", "reading": "liang ping qu" },
+      { "name": "武隆区", "reading": "wu long qu" },
+      { "name": "城口县", "reading": "cheng kou xian" },
+      { "name": "丰都县", "reading": "feng du xian" },
+      { "name": "垫江县", "reading": "dian jiang xian" },
+      { "name": "忠县", "reading": "zhong xian" },
+      { "name": "云阳县", "reading": "yun yang xian" },
+      { "name": "奉节县", "reading": "feng jie xian" },
+      { "name": "巫山县", "reading": "wu shan xian" },
+      { "name": "巫溪县", "reading": "wu xi xian" },
+      {
+        "name": "石柱土家族自治县",
+        "reading": "shi zhu tu jia zu zi zhi xian"
+      },
+      {
+        "name": "秀山土家族苗族自治县",
+        "reading": "xiu shan tu jia zu miao zu zi zhi xian"
+      },
+      {
+        "name": "酉阳土家族苗族自治县",
+        "reading": "you yang tu jia zu miao zu zi zhi xian"
+      },
+      {
+        "name": "彭水苗族土家族自治县",
+        "reading": "peng shui miao zu tu jia zu zi zhi xian"
+      }
+    ]
+  },
+  {
+    "name": "河北省",
+    "reading": "he bei sheng",
+    "group": "省",
+    "children": [
+      { "name": "石家庄市", "reading": "shi jia zhuang shi" },
+      { "name": "唐山市", "reading": "tang shan shi" },
+      { "name": "秦皇岛市", "reading": "qin huang dao shi" },
+      { "name": "邯郸市", "reading": "han dan shi" },
+      { "name": "邢台市", "reading": "xing tai shi" },
+      { "name": "保定市", "reading": "bao ding shi" },
+      { "name": "张家口市", "reading": "zhang jia kou shi" },
+      { "name": "承德市", "reading": "cheng de shi" },
+      { "name": "沧州市", "reading": "cang zhou shi" },
+      { "name": "廊坊市", "reading": "lang fang shi" },
+      { "name": "衡水市", "reading": "heng shui shi" }
+    ]
+  },
+  {
+    "name": "山西省",
+    "reading": "shan xi sheng",
+    "group": "省",
+    "children": [
+      { "name": "太原市", "reading": "tai yuan shi" },
+      { "name": "大同市", "reading": "da tong shi" },
+      { "name": "阳泉市", "reading": "yang quan shi" },
+      { "name": "长治市", "reading": "chang zhi shi" },
+      { "name": "晋城市", "reading": "jin cheng shi" },
+      { "name": "朔州市", "reading": "shuo zhou shi" },
+      { "name": "晋中市", "reading": "jin zhong shi" },
+      { "name": "运城市", "reading": "yun cheng shi" },
+      { "name": "忻州市", "reading": "xin zhou shi" },
+      { "name": "临汾市", "reading": "lin fen shi" },
+      { "name": "吕梁市", "reading": "lv liang shi" }
+    ]
+  },
+  {
+    "name": "辽宁省",
+    "reading": "liao ning sheng",
+    "group": "省",
+    "children": [
+      { "name": "沈阳市", "reading": "shen yang shi" },
+      { "name": "大连市", "reading": "da lian shi" },
+      { "name": "鞍山市", "reading": "an shan shi" },
+      { "name": "抚顺市", "reading": "fu shun shi" },
+      { "name": "本溪市", "reading": "ben xi shi" },
+      { "name": "丹东市", "reading": "dan dong shi" },
+      { "name": "锦州市", "reading": "jin zhou shi" },
+      { "name": "营口市", "reading": "ying kou shi" },
+      { "name": "阜新市", "reading": "fu xin shi" },
+      { "name": "辽阳市", "reading": "liao yang shi" },
+      { "name": "盘锦市", "reading": "pan jin shi" },
+      { "name": "铁岭市", "reading": "tie ling shi" },
+      { "name": "朝阳市", "reading": "chao yang shi" },
+      { "name": "葫芦岛市", "reading": "hu lu dao shi" }
+    ]
+  },
+  {
+    "name": "吉林省",
+    "reading": "ji lin sheng",
+    "group": "省",
+    "children": [
+      { "name": "长春市", "reading": "chang chun shi" },
+      { "name": "吉林市", "reading": "ji lin shi" },
+      { "name": "四平市", "reading": "si ping shi" },
+      { "name": "辽源市", "reading": "liao yuan shi" },
+      { "name": "通化市", "reading": "tong hua shi" },
+      { "name": "白山市", "reading": "bai shan shi" },
+      { "name": "松原市", "reading": "song yuan shi" },
+      { "name": "白城市", "reading": "bai cheng shi" },
+      {
+        "name": "延边朝鲜族自治州",
+        "reading": "yan bian chao xian zu zi zhi zhou"
+      }
+    ]
+  },
+  {
+    "name": "黑龙江省",
+    "reading": "hei long jiang sheng",
+    "group": "省",
+    "children": [
+      { "name": "哈尔滨市", "reading": "ha er bin shi" },
+      { "name": "齐齐哈尔市", "reading": "qi qi ha er shi" },
+      { "name": "鸡西市", "reading": "ji xi shi" },
+      { "name": "鹤岗市", "reading": "he gang shi" },
+      { "name": "双鸭山市", "reading": "shuang ya shan shi" },
+      { "name": "大庆市", "reading": "da qing shi" },
+      { "name": "伊春市", "reading": "yi chun shi" },
+      { "name": "佳木斯市", "reading": "jia mu si shi" },
+      { "name": "七台河市", "reading": "qi tai he shi" },
+      { "name": "牡丹江市", "reading": "mu dan jiang shi" },
+      { "name": "黑河市", "reading": "hei he shi" },
+      { "name": "绥化市", "reading": "sui hua shi" },
+      { "name": "大兴安岭地区", "reading": "da xing an ling di qu" }
+    ]
+  },
+  {
+    "name": "江苏省",
+    "reading": "jiang su sheng",
+    "group": "省",
+    "children": [
+      {
+        "name": "南京市",
+        "reading": "nan jing shi",
+        "children": [
+          { "name": "玄武区", "reading": "xuan wu qu" },
+          { "name": "秦淮区", "reading": "qin huai qu" },
+          { "name": "建邺区", "reading": "jian ye qu" },
+          { "name": "鼓楼区", "reading": "gu lou qu" },
+          { "name": "浦口区", "reading": "pu kou qu" },
+          { "name": "栖霞区", "reading": "qi xia qu" },
+          { "name": "雨花台区", "reading": "yu hua tai qu" },
+          { "name": "江宁区", "reading": "jiang ning qu" },
+          { "name": "六合区", "reading": "lu he qu" },
+          { "name": "溧水区", "reading": "li shui qu" },
+          { "name": "高淳区", "reading": "gao chun qu" }
+        ]
+      },
+      {
+        "name": "无锡市",
+        "reading": "wu xi shi",
+        "children": [
+          { "name": "锡山区", "reading": "xi shan qu" },
+          { "name": "惠山区", "reading": "hui shan qu" },
+          { "name": "滨湖区", "reading": "bin hu qu" },
+          { "name": "梁溪区", "reading": "liang xi qu" },
+          { "name": "新吴区", "reading": "xin wu qu" },
+          { "name": "江阴市", "reading": "jiang yin shi" },
+          { "name": "宜兴市", "reading": "yi xing shi" }
+        ]
+      },
+      {
+        "name": "徐州市",
+        "reading": "xu zhou shi",
+        "children": [
+          { "name": "鼓楼区", "reading": "gu lou qu" },
+          { "name": "云龙区", "reading": "yun long qu" },
+          { "name": "贾汪区", "reading": "jia wang qu" },
+          { "name": "泉山区", "reading": "quan shan qu" },
+          { "name": "铜山区", "reading": "tong shan qu" },
+          { "name": "丰县", "reading": "feng xian" },
+          { "name": "沛县", "reading": "pei xian" },
+          { "name": "睢宁县", "reading": "sui ning xian" },
+          { "name": "新沂市", "reading": "xin yi shi" },
+          { "name": "邳州市", "reading": "pi zhou shi" }
+        ]
+      },
+      {
+        "name": "常州市",
+        "reading": "chang zhou shi",
+        "children": [
+          { "name": "天宁区", "reading": "tian ning qu" },
+          { "name": "钟楼区", "reading": "zhong lou qu" },
+          { "name": "新北区", "reading": "xin bei qu" },
+          { "name": "武进区", "reading": "wu jin qu" },
+          { "name": "金坛区", "reading": "jin tan qu" },
+          { "name": "溧阳市", "reading": "li yang shi" }
+        ]
+      },
+      {
+        "name": "苏州市",
+        "reading": "su zhou shi",
+        "children": [
+          { "name": "虎丘区", "reading": "hu qiu qu" },
+          { "name": "吴中区", "reading": "wu zhong qu" },
+          { "name": "相城区", "reading": "xiang cheng qu" },
+          { "name": "姑苏区", "reading": "gu su qu" },
+          { "name": "吴江区", "reading": "wu jiang qu" },
+          { "name": "常熟市", "reading": "chang shu shi" },
+          { "name": "张家港市", "reading": "zhang jia gang shi" },
+          { "name": "昆山市", "reading": "kun shan shi" },
+          { "name": "太仓市", "reading": "tai cang shi" }
+        ]
+      },
+      {
+        "name": "南通市",
+        "reading": "nan tong shi",
+        "children": [
+          { "name": "通州区", "reading": "tong zhou qu" },
+          { "name": "崇川区", "reading": "chong chuan qu" },
+          { "name": "海门区", "reading": "hai men qu" },
+          { "name": "如东县", "reading": "ru dong xian" },
+          { "name": "启东市", "reading": "qi dong shi" },
+          { "name": "如皋市", "reading": "ru gao shi" },
+          { "name": "海安市", "reading": "hai an shi" }
+        ]
+      },
+      {
+        "name": "连云港市",
+        "reading": "lian yun gang shi",
+        "children": [
+          { "name": "连云区", "reading": "lian yun qu" },
+          { "name": "海州区", "reading": "hai zhou qu" },
+          { "name": "赣榆区", "reading": "gan yu qu" },
+          { "name": "东海县", "reading": "dong hai xian" },
+          { "name": "灌云县", "reading": "guan yun xian" },
+          { "name": "灌南县", "reading": "guan nan xian" }
+        ]
+      },
+      {
+        "name": "淮安市",
+        "reading": "huai an shi",
+        "children": [
+          { "name": "淮安区", "reading": "huai an qu" },
+          { "name": "淮阴区", "reading": "huai yin qu" },
+          { "name": "清江浦区", "reading": "qing jiang pu qu" },
+          { "name": "洪泽区", "reading": "hong ze qu" },
+          { "name": "涟水县", "reading": "lian shui xian" },
+          { "name": "盱眙县", "reading": "xu yi xian" },
+          { "name": "金湖县", "reading": "jin hu xian" }
+        ]
+      },
+      {
+        "name": "盐城市",
+        "reading": "yan cheng shi",
+        "children": [
+          { "name": "亭湖区", "reading": "ting hu qu" },
+          { "name": "盐都区", "reading": "yan du qu" },
+          { "name": "大丰区", "reading": "da feng qu" },
+          { "name": "响水县", "reading": "xiang shui xian" },
+          { "name": "滨海县", "reading": "bin hai xian" },
+          { "name": "阜宁县", "reading": "fu ning xian" },
+          { "name": "射阳县", "reading": "she yang xian" },
+          { "name": "建湖县", "reading": "jian hu xian" },
+          { "name": "东台市", "reading": "dong tai shi" }
+        ]
+      },
+      {
+        "name": "扬州市",
+        "reading": "yang zhou shi",
+        "children": [
+          { "name": "广陵区", "reading": "guang ling qu" },
+          { "name": "邗江区", "reading": "han jiang qu" },
+          { "name": "江都区", "reading": "jiang du qu" },
+          { "name": "宝应县", "reading": "bao ying xian" },
+          { "name": "仪征市", "reading": "yi zheng shi" },
+          { "name": "高邮市", "reading": "gao you shi" }
+        ]
+      },
+      {
+        "name": "镇江市",
+        "reading": "zhen jiang shi",
+        "children": [
+          { "name": "京口区", "reading": "jing kou qu" },
+          { "name": "润州区", "reading": "run zhou qu" },
+          { "name": "丹徒区", "reading": "dan tu qu" },
+          { "name": "丹阳市", "reading": "dan yang shi" },
+          { "name": "扬中市", "reading": "yang zhong shi" },
+          { "name": "句容市", "reading": "ju rong shi" }
+        ]
+      },
+      {
+        "name": "泰州市",
+        "reading": "tai zhou shi",
+        "children": [
+          { "name": "海陵区", "reading": "hai ling qu" },
+          { "name": "高港区", "reading": "gao gang qu" },
+          { "name": "姜堰区", "reading": "jiang yan qu" },
+          { "name": "兴化市", "reading": "xing hua shi" },
+          { "name": "靖江市", "reading": "jing jiang shi" },
+          { "name": "泰兴市", "reading": "tai xing shi" }
+        ]
+      },
+      {
+        "name": "宿迁市",
+        "reading": "su qian shi",
+        "children": [
+          { "name": "宿城区", "reading": "su cheng qu" },
+          { "name": "宿豫区", "reading": "su yu qu" },
+          { "name": "沭阳县", "reading": "shu yang xian" },
+          { "name": "泗阳县", "reading": "si yang xian" },
+          { "name": "泗洪县", "reading": "si hong xian" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "浙江省",
+    "reading": "zhe jiang sheng",
+    "group": "省",
+    "children": [
+      {
+        "name": "杭州市",
+        "reading": "hang zhou shi",
+        "children": [
+          { "name": "上城区", "reading": "shang cheng qu" },
+          { "name": "拱墅区", "reading": "gong shu qu" },
+          { "name": "西湖区", "reading": "xi hu qu" },
+          { "name": "滨江区", "reading": "bin jiang qu" },
+          { "name": "萧山区", "reading": "xiao shan qu" },
+          { "name": "余杭区", "reading": "yu hang qu" },
+          { "name": "富阳区", "reading": "fu yang qu" },
+          { "name": "临安区", "reading": "lin an qu" },
+          { "name": "临平区", "reading": "lin ping qu" },
+          { "name": "钱塘区", "reading": "qian tang qu" },
+          { "name": "桐庐县", "reading": "tong lu xian" },
+          { "name": "淳安县", "reading": "chun an xian" },
+          { "name": "建德市", "reading": "jian de shi" }
+        ]
+      },
+      {
+        "name": "宁波市",
+        "reading": "ning bo shi",
+        "children": [
+          { "name": "海曙区", "reading": "hai shu qu" },
+          { "name": "江北区", "reading": "jiang bei qu" },
+          { "name": "北仑区", "reading": "bei lun qu" },
+          { "name": "镇海区", "reading": "zhen hai qu" },
+          { "name": "鄞州区", "reading": "yin zhou qu" },
+          { "name": "奉化区", "reading": "feng hua qu" },
+          { "name": "象山县", "reading": "xiang shan xian" },
+          { "name": "宁海县", "reading": "ning hai xian" },
+          { "name": "余姚市", "reading": "yu yao shi" },
+          { "name": "慈溪市", "reading": "ci xi shi" }
+        ]
+      },
+      {
+        "name": "温州市",
+        "reading": "wen zhou shi",
+        "children": [
+          { "name": "鹿城区", "reading": "lu cheng qu" },
+          { "name": "龙湾区", "reading": "long wan qu" },
+          { "name": "瓯海区", "reading": "ou hai qu" },
+          { "name": "洞头区", "reading": "dong tou qu" },
+          { "name": "永嘉县", "reading": "yong jia xian" },
+          { "name": "平阳县", "reading": "ping yang xian" },
+          { "name": "苍南县", "reading": "cang nan xian" },
+          { "name": "文成县", "reading": "wen cheng xian" },
+          { "name": "泰顺县", "reading": "tai shun xian" },
+          { "name": "瑞安市", "reading": "rui an shi" },
+          { "name": "乐清市", "reading": "yue qing shi" },
+          { "name": "龙港市", "reading": "long gang shi" }
+        ]
+      },
+      {
+        "name": "嘉兴市",
+        "reading": "jia xing shi",
+        "children": [
+          { "name": "南湖区", "reading": "nan hu qu" },
+          { "name": "秀洲区", "reading": "xiu zhou qu" },
+          { "name": "嘉善县", "reading": "jia shan xian" },
+          { "name": "海盐县", "reading": "hai yan xian" },
+          { "name": "海宁市", "reading": "hai ning shi" },
+          { "name": "平湖市", "reading": "ping hu shi" },
+          { "name": "桐乡市", "reading": "tong xiang shi" }
+        ]
+      },
+      {
+        "name": "湖州市",
+        "reading": "hu zhou shi",
+        "children": [
+          { "name": "吴兴区", "reading": "wu xing qu" },
+          { "name": "南浔区", "reading": "nan xun qu" },
+          { "name": "德清县", "reading": "de qing xian" },
+          { "name": "长兴县", "reading": "chang xing xian" },
+          { "name": "安吉县", "reading": "an ji xian" }
+        ]
+      },
+      {
+        "name": "绍兴市",
+        "reading": "shao xing shi",
+        "children": [
+          { "name": "越城区", "reading": "yue cheng qu" },
+          { "name": "柯桥区", "reading": "ke qiao qu" },
+          { "name": "上虞区", "reading": "shang yu qu" },
+          { "name": "新昌县", "reading": "xin chang xian" },
+          { "name": "诸暨市", "reading": "zhu ji shi" },
+          { "name": "嵊州市", "reading": "sheng zhou shi" }
+        ]
+      },
+      {
+        "name": "金华市",
+        "reading": "jin hua shi",
+        "children": [
+          { "name": "婺城区", "reading": "wu cheng qu" },
+          { "name": "金东区", "reading": "jin dong qu" },
+          { "name": "武义县", "reading": "wu yi xian" },
+          { "name": "浦江县", "reading": "pu jiang xian" },
+          { "name": "磐安县", "reading": "pan an xian" },
+          { "name": "兰溪市", "reading": "lan xi shi" },
+          { "name": "义乌市", "reading": "yi wu shi" },
+          { "name": "东阳市", "reading": "dong yang shi" },
+          { "name": "永康市", "reading": "yong kang shi" }
+        ]
+      },
+      {
+        "name": "衢州市",
+        "reading": "qu zhou shi",
+        "children": [
+          { "name": "柯城区", "reading": "ke cheng qu" },
+          { "name": "衢江区", "reading": "qu jiang qu" },
+          { "name": "常山县", "reading": "chang shan xian" },
+          { "name": "开化县", "reading": "kai hua xian" },
+          { "name": "龙游县", "reading": "long you xian" },
+          { "name": "江山市", "reading": "jiang shan shi" }
+        ]
+      },
+      {
+        "name": "舟山市",
+        "reading": "zhou shan shi",
+        "children": [
+          { "name": "定海区", "reading": "ding hai qu" },
+          { "name": "普陀区", "reading": "pu tuo qu" },
+          { "name": "岱山县", "reading": "dai shan xian" },
+          { "name": "嵊泗县", "reading": "sheng si xian" }
+        ]
+      },
+      {
+        "name": "台州市",
+        "reading": "tai zhou shi",
+        "children": [
+          { "name": "椒江区", "reading": "jiao jiang qu" },
+          { "name": "黄岩区", "reading": "huang yan qu" },
+          { "name": "路桥区", "reading": "lu qiao qu" },
+          { "name": "三门县", "reading": "san men xian" },
+          { "name": "天台县", "reading": "tian tai xian" },
+          { "name": "仙居县", "reading": "xian ju xian" },
+          { "name": "温岭市", "reading": "wen ling shi" },
+          { "name": "临海市", "reading": "lin hai shi" },
+          { "name": "玉环市", "reading": "yu huan shi" }
+        ]
+      },
+      {
+        "name": "丽水市",
+        "reading": "li shui shi",
+        "children": [
+          { "name": "莲都区", "reading": "lian du qu" },
+          { "name": "青田县", "reading": "qing tian xian" },
+          { "name": "缙云县", "reading": "jin yun xian" },
+          { "name": "遂昌县", "reading": "sui chang xian" },
+          { "name": "松阳县", "reading": "song yang xian" },
+          { "name": "云和县", "reading": "yun he xian" },
+          { "name": "庆元县", "reading": "qing yuan xian" },
+          {
+            "name": "景宁畲族自治县",
+            "reading": "jing ning she zu zi zhi xian"
+          },
+          { "name": "龙泉市", "reading": "long quan shi" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "安徽省",
+    "reading": "an hui sheng",
+    "group": "省",
+    "children": [
+      { "name": "合肥市", "reading": "he fei shi" },
+      { "name": "芜湖市", "reading": "wu hu shi" },
+      { "name": "蚌埠市", "reading": "beng bu shi" },
+      { "name": "淮南市", "reading": "huai nan shi" },
+      { "name": "马鞍山市", "reading": "ma an shan shi" },
+      { "name": "淮北市", "reading": "huai bei shi" },
+      { "name": "铜陵市", "reading": "tong ling shi" },
+      { "name": "安庆市", "reading": "an qing shi" },
+      { "name": "黄山市", "reading": "huang shan shi" },
+      { "name": "滁州市", "reading": "chu zhou shi" },
+      { "name": "阜阳市", "reading": "fu yang shi" },
+      { "name": "宿州市", "reading": "su zhou shi" },
+      { "name": "六安市", "reading": "lu an shi" },
+      { "name": "亳州市", "reading": "bo zhou shi" },
+      { "name": "池州市", "reading": "chi zhou shi" },
+      { "name": "宣城市", "reading": "xuan cheng shi" }
+    ]
+  },
+  {
+    "name": "福建省",
+    "reading": "fu jian sheng",
+    "group": "省",
+    "children": [
+      { "name": "福州市", "reading": "fu zhou shi" },
+      { "name": "厦门市", "reading": "xia men shi" },
+      { "name": "莆田市", "reading": "pu tian shi" },
+      { "name": "三明市", "reading": "san ming shi" },
+      { "name": "泉州市", "reading": "quan zhou shi" },
+      { "name": "漳州市", "reading": "zhang zhou shi" },
+      { "name": "南平市", "reading": "nan ping shi" },
+      { "name": "龙岩市", "reading": "long yan shi" },
+      { "name": "宁德市", "reading": "ning de shi" }
+    ]
+  },
+  {
+    "name": "江西省",
+    "reading": "jiang xi sheng",
+    "group": "省",
+    "children": [
+      { "name": "南昌市", "reading": "nan chang shi" },
+      { "name": "景德镇市", "reading": "jing de zhen shi" },
+      { "name": "萍乡市", "reading": "ping xiang shi" },
+      { "name": "九江市", "reading": "jiu jiang shi" },
+      { "name": "新余市", "reading": "xin yu shi" },
+      { "name": "鹰潭市", "reading": "ying tan shi" },
+      { "name": "赣州市", "reading": "gan zhou shi" },
+      { "name": "吉安市", "reading": "ji an shi" },
+      { "name": "宜春市", "reading": "yi chun shi" },
+      { "name": "抚州市", "reading": "fu zhou shi" },
+      { "name": "上饶市", "reading": "shang rao shi" }
+    ]
+  },
+  {
+    "name": "山东省",
+    "reading": "shan dong sheng",
+    "group": "省",
+    "children": [
+      { "name": "济南市", "reading": "ji nan shi" },
+      { "name": "青岛市", "reading": "qing dao shi" },
+      { "name": "淄博市", "reading": "zi bo shi" },
+      { "name": "枣庄市", "reading": "zao zhuang shi" },
+      { "name": "东营市", "reading": "dong ying shi" },
+      { "name": "烟台市", "reading": "yan tai shi" },
+      { "name": "潍坊市", "reading": "wei fang shi" },
+      { "name": "济宁市", "reading": "ji ning shi" },
+      { "name": "泰安市", "reading": "tai an shi" },
+      { "name": "威海市", "reading": "wei hai shi" },
+      { "name": "日照市", "reading": "ri zhao shi" },
+      { "name": "临沂市", "reading": "lin yi shi" },
+      { "name": "德州市", "reading": "de zhou shi" },
+      { "name": "聊城市", "reading": "liao cheng shi" },
+      { "name": "滨州市", "reading": "bin zhou shi" },
+      { "name": "菏泽市", "reading": "he ze shi" }
+    ]
+  },
+  {
+    "name": "河南省",
+    "reading": "he nan sheng",
+    "group": "省",
+    "children": [
+      { "name": "郑州市", "reading": "zheng zhou shi" },
+      { "name": "开封市", "reading": "kai feng shi" },
+      { "name": "洛阳市", "reading": "luo yang shi" },
+      { "name": "平顶山市", "reading": "ping ding shan shi" },
+      { "name": "安阳市", "reading": "an yang shi" },
+      { "name": "鹤壁市", "reading": "he bi shi" },
+      { "name": "新乡市", "reading": "xin xiang shi" },
+      { "name": "焦作市", "reading": "jiao zuo shi" },
+      { "name": "濮阳市", "reading": "pu yang shi" },
+      { "name": "许昌市", "reading": "xu chang shi" },
+      { "name": "漯河市", "reading": "luo he shi" },
+      { "name": "三门峡市", "reading": "san men xia shi" },
+      { "name": "南阳市", "reading": "nan yang shi" },
+      { "name": "商丘市", "reading": "shang qiu shi" },
+      { "name": "信阳市", "reading": "xin yang shi" },
+      { "name": "周口市", "reading": "zhou kou shi" },
+      { "name": "驻马店市", "reading": "zhu ma dian shi" },
+      { "name": "济源市", "reading": "ji yuan shi" }
+    ]
+  },
+  {
+    "name": "湖北省",
+    "reading": "hu bei sheng",
+    "group": "省",
+    "children": [
+      { "name": "武汉市", "reading": "wu han shi" },
+      { "name": "黄石市", "reading": "huang shi shi" },
+      { "name": "十堰市", "reading": "shi yan shi" },
+      { "name": "宜昌市", "reading": "yi chang shi" },
+      { "name": "襄阳市", "reading": "xiang yang shi" },
+      { "name": "鄂州市", "reading": "e zhou shi" },
+      { "name": "荆门市", "reading": "jing men shi" },
+      { "name": "孝感市", "reading": "xiao gan shi" },
+      { "name": "荆州市", "reading": "jing zhou shi" },
+      { "name": "黄冈市", "reading": "huang gang shi" },
+      { "name": "咸宁市", "reading": "xian ning shi" },
+      { "name": "随州市", "reading": "sui zhou shi" },
+      {
+        "name": "恩施土家族苗族自治州",
+        "reading": "en shi tu jia zu miao zu zi zhi zhou"
+      },
+      { "name": "仙桃市", "reading": "xian tao shi" },
+      { "name": "潜江市", "reading": "qian jiang shi" },
+      { "name": "天门市", "reading": "tian men shi" },
+      { "name": "神农架林区", "reading": "shen nong jia lin qu" }
+    ]
+  },
+  {
+    "name": "湖南省",
+    "reading": "hu nan sheng",
+    "group": "省",
+    "children": [
+      { "name": "长沙市", "reading": "chang sha shi" },
+      { "name": "株洲市", "reading": "zhu zhou shi" },
+      { "name": "湘潭市", "reading": "xiang tan shi" },
+      { "name": "衡阳市", "reading": "heng yang shi" },
+      { "name": "邵阳市", "reading": "shao yang shi" },
+      { "name": "岳阳市", "reading": "yue yang shi" },
+      { "name": "常德市", "reading": "chang de shi" },
+      { "name": "张家界市", "reading": "zhang jia jie shi" },
+      { "name": "益阳市", "reading": "yi yang shi" },
+      { "name": "郴州市", "reading": "chen zhou shi" },
+      { "name": "永州市", "reading": "yong zhou shi" },
+      { "name": "怀化市", "reading": "huai hua shi" },
+      { "name": "娄底市", "reading": "lou di shi" },
+      {
+        "name": "湘西土家族苗族自治州",
+        "reading": "xiang xi tu jia zu miao zu zi zhi zhou"
+      }
+    ]
+  },
+  {
+    "name": "广东省",
+    "reading": "guang dong sheng",
+    "group": "省",
+    "children": [
+      {
+        "name": "广州市",
+        "reading": "guang zhou shi",
+        "children": [
+          { "name": "荔湾区", "reading": "li wan qu" },
+          { "name": "越秀区", "reading": "yue xiu qu" },
+          { "name": "海珠区", "reading": "hai zhu qu" },
+          { "name": "天河区", "reading": "tian he qu" },
+          { "name": "白云区", "reading": "bai yun qu" },
+          { "name": "黄埔区", "reading": "huang pu qu" },
+          { "name": "番禺区", "reading": "pan yu qu" },
+          { "name": "花都区", "reading": "hua du qu" },
+          { "name": "南沙区", "reading": "nan sha qu" },
+          { "name": "从化区", "reading": "cong hua qu" },
+          { "name": "增城区", "reading": "zeng cheng qu" }
+        ]
+      },
+      {
+        "name": "韶关市",
+        "reading": "shao guan shi",
+        "children": [
+          { "name": "武江区", "reading": "wu jiang qu" },
+          { "name": "浈江区", "reading": "zhen jiang qu" },
+          { "name": "曲江区", "reading": "qu jiang qu" },
+          { "name": "始兴县", "reading": "shi xing xian" },
+          { "name": "仁化县", "reading": "ren hua xian" },
+          { "name": "翁源县", "reading": "weng yuan xian" },
+          { "name": "乳源瑶族自治县", "reading": "ru yuan yao zu zi zhi xian" },
+          { "name": "新丰县", "reading": "xin feng xian" },
+          { "name": "乐昌市", "reading": "le chang shi" },
+          { "name": "南雄市", "reading": "nan xiong shi" }
+        ]
+      },
+      {
+        "name": "深圳市",
+        "reading": "shen zhen shi",
+        "children": [
+          { "name": "罗湖区", "reading": "luo hu qu" },
+          { "name": "福田区", "reading": "fu tian qu" },
+          { "name": "南山区", "reading": "nan shan qu" },
+          { "name": "宝安区", "reading": "bao an qu" },
+          { "name": "龙岗区", "reading": "long gang qu" },
+          { "name": "盐田区", "reading": "yan tian qu" },
+          { "name": "龙华区", "reading": "long hua qu" },
+          { "name": "坪山区", "reading": "ping shan qu" },
+          { "name": "光明区", "reading": "guang ming qu" }
+        ]
+      },
+      {
+        "name": "珠海市",
+        "reading": "zhu hai shi",
+        "children": [
+          { "name": "香洲区", "reading": "xiang zhou qu" },
+          { "name": "斗门区", "reading": "dou men qu" },
+          { "name": "金湾区", "reading": "jin wan qu" }
+        ]
+      },
+      {
+        "name": "汕头市",
+        "reading": "shan tou shi",
+        "children": [
+          { "name": "龙湖区", "reading": "long hu qu" },
+          { "name": "金平区", "reading": "jin ping qu" },
+          { "name": "濠江区", "reading": "hao jiang qu" },
+          { "name": "潮阳区", "reading": "chao yang qu" },
+          { "name": "潮南区", "reading": "chao nan qu" },
+          { "name": "澄海区", "reading": "cheng hai qu" },
+          { "name": "南澳县", "reading": "nan ao xian" }
+        ]
+      },
+      {
+        "name": "佛山市",
+        "reading": "fo shan shi",
+        "children": [
+          { "name": "禅城区", "reading": "chan cheng qu" },
+          { "name": "南海区", "reading": "nan hai qu" },
+          { "name": "顺德区", "reading": "shun de qu" },
+          { "name": "三水区", "reading": "san shui qu" },
+          { "name": "高明区", "reading": "gao ming qu" }
+        ]
+      },
+      {
+        "name": "江门市",
+        "reading": "jiang men shi",
+        "children": [
+          { "name": "蓬江区", "reading": "peng jiang qu" },
+          { "name": "江海区", "reading": "jiang hai qu" },
+          { "name": "新会区", "reading": "xin hui qu" },
+          { "name": "台山市", "reading": "tai shan shi" },
+          { "name": "开平市", "reading": "kai ping shi" },
+          { "name": "鹤山市", "reading": "he shan shi" },
+          { "name": "恩平市", "reading": "en ping shi" }
+        ]
+      },
+      {
+        "name": "湛江市",
+        "reading": "zhan jiang shi",
+        "children": [
+          { "name": "赤坎区", "reading": "chi kan qu" },
+          { "name": "霞山区", "reading": "xia shan qu" },
+          { "name": "坡头区", "reading": "po tou qu" },
+          { "name": "麻章区", "reading": "ma zhang qu" },
+          { "name": "遂溪县", "reading": "sui xi xian" },
+          { "name": "徐闻县", "reading": "xu wen xian" },
+          { "name": "廉江市", "reading": "lian jiang shi" },
+          { "name": "雷州市", "reading": "lei zhou shi" },
+          { "name": "吴川市", "reading": "wu chuan shi" }
+        ]
+      },
+      {
+        "name": "茂名市",
+        "reading": "mao ming shi",
+        "children": [
+          { "name": "茂南区", "reading": "mao nan qu" },
+          { "name": "电白区", "reading": "dian bai qu" },
+          { "name": "高州市", "reading": "gao zhou shi" },
+          { "name": "化州市", "reading": "hua zhou shi" },
+          { "name": "信宜市", "reading": "xin yi shi" }
+        ]
+      },
+      {
+        "name": "肇庆市",
+        "reading": "zhao qing shi",
+        "children": [
+          { "name": "端州区", "reading": "duan zhou qu" },
+          { "name": "鼎湖区", "reading": "ding hu qu" },
+          { "name": "高要区", "reading": "gao yao qu" },
+          { "name": "广宁县", "reading": "guang ning xian" },
+          { "name": "怀集县", "reading": "huai ji xian" },
+          { "name": "封开县", "reading": "feng kai xian" },
+          { "name": "德庆县", "reading": "de qing xian" },
+          { "name": "四会市", "reading": "si hui shi" }
+        ]
+      },
+      {
+        "name": "惠州市",
+        "reading": "hui zhou shi",
+        "children": [
+          { "name": "惠城区", "reading": "hui cheng qu" },
+          { "name": "惠阳区", "reading": "hui yang qu" },
+          { "name": "博罗县", "reading": "bo luo xian" },
+          { "name": "惠东县", "reading": "hui dong xian" },
+          { "name": "龙门县", "reading": "long men xian" }
+        ]
+      },
+      {
+        "name": "梅州市",
+        "reading": "mei zhou shi",
+        "children": [
+          { "name": "梅江区", "reading": "mei jiang qu" },
+          { "name": "梅县区", "reading": "mei xian qu" },
+          { "name": "大埔县", "reading": "da bu xian" },
+          { "name": "丰顺县", "reading": "feng shun xian" },
+          { "name": "五华县", "reading": "wu hua xian" },
+          { "name": "平远县", "reading": "ping yuan xian" },
+          { "name": "蕉岭县", "reading": "jiao ling xian" },
+          { "name": "兴宁市", "reading": "xing ning shi" }
+        ]
+      },
+      {
+        "name": "汕尾市",
+        "reading": "shan wei shi",
+        "children": [
+          { "name": "城区", "reading": "cheng qu" },
+          { "name": "海丰县", "reading": "hai feng xian" },
+          { "name": "陆河县", "reading": "lu he xian" },
+          { "name": "陆丰市", "reading": "lu feng shi" }
+        ]
+      },
+      {
+        "name": "河源市",
+        "reading": "he yuan shi",
+        "children": [
+          { "name": "源城区", "reading": "yuan cheng qu" },
+          { "name": "紫金县", "reading": "zi jin xian" },
+          { "name": "龙川县", "reading": "long chuan xian" },
+          { "name": "连平县", "reading": "lian ping xian" },
+          { "name": "和平县", "reading": "he ping xian" },
+          { "name": "东源县", "reading": "dong yuan xian" }
+        ]
+      },
+      {
+        "name": "阳江市",
+        "reading": "yang jiang shi",
+        "children": [
+          { "name": "江城区", "reading": "jiang cheng qu" },
+          { "name": "阳东区", "reading": "yang dong qu" },
+          { "name": "阳西县", "reading": "yang xi xian" },
+          { "name": "阳春市", "reading": "yang chun shi" }
+        ]
+      },
+      {
+        "name": "清远市",
+        "reading": "qing yuan shi",
+        "children": [
+          { "name": "清城区", "reading": "qing cheng qu" },
+          { "name": "清新区", "reading": "qing xin qu" },
+          { "name": "佛冈县", "reading": "fu gang xian" },
+          { "name": "阳山县", "reading": "yang shan xian" },
+          {
+            "name": "连山壮族瑶族自治县",
+            "reading": "lian shan zhuang zu yao zu zi zhi xian"
+          },
+          {
+            "name": "连南瑶族自治县",
+            "reading": "lian nan yao zu zi zhi xian"
+          },
+          { "name": "英德市", "reading": "ying de shi" },
+          { "name": "连州市", "reading": "lian zhou shi" }
+        ]
+      },
+      { "name": "东莞市", "reading": "dong guan shi" },
+      { "name": "中山市", "reading": "zhong shan shi" },
+      {
+        "name": "潮州市",
+        "reading": "chao zhou shi",
+        "children": [
+          { "name": "湘桥区", "reading": "xiang qiao qu" },
+          { "name": "潮安区", "reading": "chao an qu" },
+          { "name": "饶平县", "reading": "rao ping xian" }
+        ]
+      },
+      {
+        "name": "揭阳市",
+        "reading": "jie yang shi",
+        "children": [
+          { "name": "榕城区", "reading": "rong cheng qu" },
+          { "name": "揭东区", "reading": "jie dong qu" },
+          { "name": "揭西县", "reading": "jie xi xian" },
+          { "name": "惠来县", "reading": "hui lai xian" },
+          { "name": "普宁市", "reading": "pu ning shi" }
+        ]
+      },
+      {
+        "name": "云浮市",
+        "reading": "yun fu shi",
+        "children": [
+          { "name": "云城区", "reading": "yun cheng qu" },
+          { "name": "云安区", "reading": "yun an qu" },
+          { "name": "新兴县", "reading": "xin xing xian" },
+          { "name": "郁南县", "reading": "yu nan xian" },
+          { "name": "罗定市", "reading": "luo ding shi" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "海南省",
+    "reading": "hai nan sheng",
+    "group": "省",
+    "children": [
+      { "name": "海口市", "reading": "hai kou shi" },
+      { "name": "三亚市", "reading": "san ya shi" },
+      { "name": "三沙市", "reading": "san sha shi" },
+      { "name": "儋州市", "reading": "dan zhou shi" },
+      { "name": "五指山市", "reading": "wu zhi shan shi" },
+      { "name": "琼海市", "reading": "qiong hai shi" },
+      { "name": "文昌市", "reading": "wen chang shi" },
+      { "name": "万宁市", "reading": "wan ning shi" },
+      { "name": "东方市", "reading": "dong fang shi" },
+      { "name": "定安县", "reading": "ding an xian" },
+      { "name": "屯昌县", "reading": "tun chang xian" },
+      { "name": "澄迈县", "reading": "cheng mai xian" },
+      { "name": "临高县", "reading": "lin gao xian" },
+      { "name": "白沙黎族自治县", "reading": "bai sha li zu zi zhi xian" },
+      { "name": "昌江黎族自治县", "reading": "chang jiang li zu zi zhi xian" },
+      { "name": "乐东黎族自治县", "reading": "le dong li zu zi zhi xian" },
+      { "name": "陵水黎族自治县", "reading": "ling shui li zu zi zhi xian" },
+      {
+        "name": "保亭黎族苗族自治县",
+        "reading": "bao ting li zu miao zu zi zhi xian"
+      },
+      {
+        "name": "琼中黎族苗族自治县",
+        "reading": "qiong zhong li zu miao zu zi zhi xian"
+      }
+    ]
+  },
+  {
+    "name": "四川省",
+    "reading": "si chuan sheng",
+    "group": "省",
+    "children": [
+      {
+        "name": "成都市",
+        "reading": "cheng du shi",
+        "children": [
+          { "name": "锦江区", "reading": "jin jiang qu" },
+          { "name": "青羊区", "reading": "qing yang qu" },
+          { "name": "金牛区", "reading": "jin niu qu" },
+          { "name": "武侯区", "reading": "wu hou qu" },
+          { "name": "成华区", "reading": "cheng hua qu" },
+          { "name": "龙泉驿区", "reading": "long quan yi qu" },
+          { "name": "青白江区", "reading": "qing bai jiang qu" },
+          { "name": "新都区", "reading": "xin du qu" },
+          { "name": "温江区", "reading": "wen jiang qu" },
+          { "name": "双流区", "reading": "shuang liu qu" },
+          { "name": "郫都区", "reading": "pi du qu" },
+          { "name": "新津区", "reading": "xin jin qu" },
+          { "name": "金堂县", "reading": "jin tang xian" },
+          { "name": "大邑县", "reading": "da yi xian" },
+          { "name": "蒲江县", "reading": "pu jiang xian" },
+          { "name": "都江堰市", "reading": "du jiang yan shi" },
+          { "name": "彭州市", "reading": "peng zhou shi" },
+          { "name": "邛崃市", "reading": "qiong lai shi" },
+          { "name": "崇州市", "reading": "chong zhou shi" },
+          { "name": "简阳市", "reading": "jian yang shi" }
+        ]
+      },
+      {
+        "name": "自贡市",
+        "reading": "zi gong shi",
+        "children": [
+          { "name": "自流井区", "reading": "zi liu jing qu" },
+          { "name": "贡井区", "reading": "gong jing qu" },
+          { "name": "大安区", "reading": "da an qu" },
+          { "name": "沿滩区", "reading": "yan tan qu" },
+          { "name": "荣县", "reading": "rong xian" },
+          { "name": "富顺县", "reading": "fu shun xian" }
+        ]
+      },
+      {
+        "name": "攀枝花市",
+        "reading": "pan zhi hua shi",
+        "children": [
+          { "name": "东区", "reading": "dong qu" },
+          { "name": "西区", "reading": "xi qu" },
+          { "name": "仁和区", "reading": "ren he qu" },
+          { "name": "米易县", "reading": "mi yi xian" },
+          { "name": "盐边县", "reading": "yan bian xian" }
+        ]
+      },
+      {
+        "name": "泸州市",
+        "reading": "lu zhou shi",
+        "children": [
+          { "name": "江阳区", "reading": "jiang yang qu" },
+          { "name": "纳溪区", "reading": "na xi qu" },
+          { "name": "龙马潭区", "reading": "long ma tan qu" },
+          { "name": "泸县", "reading": "lu xian" },
+          { "name": "合江县", "reading": "he jiang xian" },
+          { "name": "叙永县", "reading": "xu yong xian" },
+          { "name": "古蔺县", "reading": "gu lin xian" }
+        ]
+      },
+      {
+        "name": "德阳市",
+        "reading": "de yang shi",
+        "children": [
+          { "name": "旌阳区", "reading": "jing yang qu" },
+          { "name": "罗江区", "reading": "luo jiang qu" },
+          { "name": "中江县", "reading": "zhong jiang xian" },
+          { "name": "广汉市", "reading": "guang han shi" },
+          { "name": "什邡市", "reading": "shi fang shi" },
+          { "name": "绵竹市", "reading": "mian zhu shi" }
+        ]
+      },
+      {
+        "name": "绵阳市",
+        "reading": "mian yang shi",
+        "children": [
+          { "name": "涪城区", "reading": "fu cheng qu" },
+          { "name": "游仙区", "reading": "you xian qu" },
+          { "name": "安州区", "reading": "an zhou qu" },
+          { "name": "三台县", "reading": "san tai xian" },
+          { "name": "盐亭县", "reading": "yan ting xian" },
+          { "name": "梓潼县", "reading": "zi tong xian" },
+          {
+            "name": "北川羌族自治县",
+            "reading": "bei chuan qiang zu zi zhi xian"
+          },
+          { "name": "平武县", "reading": "ping wu xian" },
+          { "name": "江油市", "reading": "jiang you shi" }
+        ]
+      },
+      {
+        "name": "广元市",
+        "reading": "guang yuan shi",
+        "children": [
+          { "name": "利州区", "reading": "li zhou qu" },
+          { "name": "昭化区", "reading": "zhao hua qu" },
+          { "name": "朝天区", "reading": "chao tian qu" },
+          { "name": "旺苍县", "reading": "wang cang xian" },
+          { "name": "青川县", "reading": "qing chuan xian" },
+          { "name": "剑阁县", "reading": "jian ge xian" },
+          { "name": "苍溪县", "reading": "cang xi xian" }
+        ]
+      },
+      {
+        "name": "遂宁市",
+        "reading": "sui ning shi",
+        "children": [
+          { "name": "船山区", "reading": "chuan shan qu" },
+          { "name": "安居区", "reading": "an ju qu" },
+          { "name": "蓬溪县", "reading": "peng xi xian" },
+          { "name": "大英县", "reading": "da ying xian" },
+          { "name": "射洪市", "reading": "she hong shi" }
+        ]
+      },
+      {
+        "name": "内江市",
+        "reading": "nei jiang shi",
+        "children": [
+          { "name": "市中区", "reading": "shi zhong qu" },
+          { "name": "东兴区", "reading": "dong xing qu" },
+          { "name": "威远县", "reading": "wei yuan xian" },
+          { "name": "资中县", "reading": "zi zhong xian" },
+          { "name": "隆昌市", "reading": "long chang shi" }
+        ]
+      },
+      {
+        "name": "乐山市",
+        "reading": "le shan shi",
+        "children": [
+          { "name": "市中区", "reading": "shi zhong qu" },
+          { "name": "沙湾区", "reading": "sha wan qu" },
+          { "name": "五通桥区", "reading": "wu tong qiao qu" },
+          { "name": "金口河区", "reading": "jin kou he qu" },
+          { "name": "犍为县", "reading": "qian wei xian" },
+          { "name": "井研县", "reading": "jing yan xian" },
+          { "name": "夹江县", "reading": "jia jiang xian" },
+          { "name": "沐川县", "reading": "mu chuan xian" },
+          { "name": "峨边彝族自治县", "reading": "e bian yi zu zi zhi xian" },
+          { "name": "马边彝族自治县", "reading": "ma bian yi zu zi zhi xian" },
+          { "name": "峨眉山市", "reading": "e mei shan shi" }
+        ]
+      },
+      {
+        "name": "南充市",
+        "reading": "nan chong shi",
+        "children": [
+          { "name": "顺庆区", "reading": "shun qing qu" },
+          { "name": "高坪区", "reading": "gao ping qu" },
+          { "name": "嘉陵区", "reading": "jia ling qu" },
+          { "name": "南部县", "reading": "nan bu xian" },
+          { "name": "营山县", "reading": "ying shan xian" },
+          { "name": "蓬安县", "reading": "peng an xian" },
+          { "name": "仪陇县", "reading": "yi long xian" },
+          { "name": "西充县", "reading": "xi chong xian" },
+          { "name": "阆中市", "reading": "lang zhong shi" }
+        ]
+      },
+      {
+        "name": "眉山市",
+        "reading": "mei shan shi",
+        "children": [
+          { "name": "东坡区", "reading": "dong po qu" },
+          { "name": "彭山区", "reading": "peng shan qu" },
+          { "name": "仁寿县", "reading": "ren shou xian" },
+          { "name": "洪雅县", "reading": "hong ya xian" },
+          { "name": "丹棱县", "reading": "dan leng xian" },
+          { "name": "青神县", "reading": "qing shen xian" }
+        ]
+      },
+      {
+        "name": "宜宾市",
+        "reading": "yi bin shi",
+        "children": [
+          { "name": "翠屏区", "reading": "cui ping qu" },
+          { "name": "南溪区", "reading": "nan xi qu" },
+          { "name": "叙州区", "reading": "xu zhou qu" },
+          { "name": "江安县", "reading": "jiang an xian" },
+          { "name": "长宁县", "reading": "chang ning xian" },
+          { "name": "高县", "reading": "gao xian" },
+          { "name": "珙县", "reading": "gong xian" },
+          { "name": "筠连县", "reading": "jun lian xian" },
+          { "name": "兴文县", "reading": "xing wen xian" },
+          { "name": "屏山县", "reading": "ping shan xian" }
+        ]
+      },
+      {
+        "name": "广安市",
+        "reading": "guang an shi",
+        "children": [
+          { "name": "广安区", "reading": "guang an qu" },
+          { "name": "前锋区", "reading": "qian feng qu" },
+          { "name": "岳池县", "reading": "yue chi xian" },
+          { "name": "武胜县", "reading": "wu sheng xian" },
+          { "name": "邻水县", "reading": "lin shui xian" },
+          { "name": "华蓥市", "reading": "hua ying shi" }
+        ]
+      },
+      {
+        "name": "达州市",
+        "reading": "da zhou shi",
+        "children": [
+          { "name": "通川区", "reading": "tong chuan qu" },
+          { "name": "达川区", "reading": "da chuan qu" },
+          { "name": "宣汉县", "reading": "xuan han xian" },
+          { "name": "开江县", "reading": "kai jiang xian" },
+          { "name": "大竹县", "reading": "da zhu xian" },
+          { "name": "渠县", "reading": "qu xian" },
+          { "name": "万源市", "reading": "wan yuan shi" }
+        ]
+      },
+      {
+        "name": "雅安市",
+        "reading": "ya an shi",
+        "children": [
+          { "name": "雨城区", "reading": "yu cheng qu" },
+          { "name": "名山区", "reading": "ming shan qu" },
+          { "name": "荥经县", "reading": "ying jing xian" },
+          { "name": "汉源县", "reading": "han yuan xian" },
+          { "name": "石棉县", "reading": "shi mian xian" },
+          { "name": "天全县", "reading": "tian quan xian" },
+          { "name": "芦山县", "reading": "lu shan xian" },
+          { "name": "宝兴县", "reading": "bao xing xian" }
+        ]
+      },
+      {
+        "name": "巴中市",
+        "reading": "ba zhong shi",
+        "children": [
+          { "name": "巴州区", "reading": "ba zhou qu" },
+          { "name": "恩阳区", "reading": "en yang qu" },
+          { "name": "通江县", "reading": "tong jiang xian" },
+          { "name": "南江县", "reading": "nan jiang xian" },
+          { "name": "平昌县", "reading": "ping chang xian" }
+        ]
+      },
+      {
+        "name": "资阳市",
+        "reading": "zi yang shi",
+        "children": [
+          { "name": "雁江区", "reading": "yan jiang qu" },
+          { "name": "安岳县", "reading": "an yue xian" },
+          { "name": "乐至县", "reading": "le zhi xian" }
+        ]
+      },
+      {
+        "name": "阿坝藏族羌族自治州",
+        "reading": "a ba zang zu qiang zu zi zhi zhou",
+        "children": [
+          { "name": "马尔康市", "reading": "ma er kang shi" },
+          { "name": "汶川县", "reading": "wen chuan xian" },
+          { "name": "理县", "reading": "li xian" },
+          { "name": "茂县", "reading": "mao xian" },
+          { "name": "松潘县", "reading": "song pan xian" },
+          { "name": "九寨沟县", "reading": "jiu zhai gou xian" },
+          { "name": "金川县", "reading": "jin chuan xian" },
+          { "name": "小金县", "reading": "xiao jin xian" },
+          { "name": "黑水县", "reading": "hei shui xian" },
+          { "name": "壤塘县", "reading": "rang tang xian" },
+          { "name": "阿坝县", "reading": "a ba xian" },
+          { "name": "若尔盖县", "reading": "ruo er gai xian" },
+          { "name": "红原县", "reading": "hong yuan xian" }
+        ]
+      },
+      {
+        "name": "甘孜藏族自治州",
+        "reading": "gan zi zang zu zi zhi zhou",
+        "children": [
+          { "name": "康定市", "reading": "kang ding shi" },
+          { "name": "泸定县", "reading": "lu ding xian" },
+          { "name": "丹巴县", "reading": "dan ba xian" },
+          { "name": "九龙县", "reading": "jiu long xian" },
+          { "name": "雅江县", "reading": "ya jiang xian" },
+          { "name": "道孚县", "reading": "dao fu xian" },
+          { "name": "炉霍县", "reading": "lu huo xian" },
+          { "name": "甘孜县", "reading": "gan zi xian" },
+          { "name": "新龙县", "reading": "xin long xian" },
+          { "name": "德格县", "reading": "de ge xian" },
+          { "name": "白玉县", "reading": "bai yu xian" },
+          { "name": "石渠县", "reading": "shi qu xian" },
+          { "name": "色达县", "reading": "se da xian" },
+          { "name": "理塘县", "reading": "li tang xian" },
+          { "name": "巴塘县", "reading": "ba tang xian" },
+          { "name": "乡城县", "reading": "xiang cheng xian" },
+          { "name": "稻城县", "reading": "dao cheng xian" },
+          { "name": "得荣县", "reading": "de rong xian" }
+        ]
+      },
+      {
+        "name": "凉山彝族自治州",
+        "reading": "liang shan yi zu zi zhi zhou",
+        "children": [
+          { "name": "西昌市", "reading": "xi chang shi" },
+          { "name": "会理市", "reading": "hui li shi" },
+          { "name": "木里藏族自治县", "reading": "mu li zang zu zi zhi xian" },
+          { "name": "盐源县", "reading": "yan yuan xian" },
+          { "name": "德昌县", "reading": "de chang xian" },
+          { "name": "会东县", "reading": "hui dong xian" },
+          { "name": "宁南县", "reading": "ning nan xian" },
+          { "name": "普格县", "reading": "pu ge xian" },
+          { "name": "布拖县", "reading": "bu tuo xian" },
+          { "name": "金阳县", "reading": "jin yang xian" },
+          { "name": "昭觉县", "reading": "zhao jue xian" },
+          { "name": "喜德县", "reading": "xi de xian" },
+          { "name": "冕宁县", "reading": "mian ning xian" },
+          { "name": "越西县", "reading": "yue xi xian" },
+          { "name": "甘洛县", "reading": "gan luo xian" },
+          { "name": "美姑县", "reading": "mei gu xian" },
+          { "name": "雷波县", "reading": "lei bo xian" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "贵州省",
+    "reading": "gui zhou sheng",
+    "group": "省",
+    "children": [
+      { "name": "贵阳市", "reading": "gui yang shi" },
+      { "name": "六盘水市", "reading": "liu pan shui shi" },
+      { "name": "遵义市", "reading": "zun yi shi" },
+      { "name": "安顺市", "reading": "an shun shi" },
+      { "name": "毕节市", "reading": "bi jie shi" },
+      { "name": "铜仁市", "reading": "tong ren shi" },
+      {
+        "name": "黔西南布依族苗族自治州",
+        "reading": "qian xi nan bu yi zu miao zu zi zhi zhou"
+      },
+      {
+        "name": "黔东南苗族侗族自治州",
+        "reading": "qian dong nan miao zu dong zu zi zhi zhou"
+      },
+      {
+        "name": "黔南布依族苗族自治州",
+        "reading": "qian nan bu yi zu miao zu zi zhi zhou"
+      }
+    ]
+  },
+  {
+    "name": "云南省",
+    "reading": "yun nan sheng",
+    "group": "省",
+    "children": [
+      { "name": "昆明市", "reading": "kun ming shi" },
+      { "name": "曲靖市", "reading": "qu jing shi" },
+      { "name": "玉溪市", "reading": "yu xi shi" },
+      { "name": "保山市", "reading": "bao shan shi" },
+      { "name": "昭通市", "reading": "zhao tong shi" },
+      { "name": "丽江市", "reading": "li jiang shi" },
+      { "name": "普洱市", "reading": "pu er shi" },
+      { "name": "临沧市", "reading": "lin cang shi" },
+      { "name": "楚雄彝族自治州", "reading": "chu xiong yi zu zi zhi zhou" },
+      {
+        "name": "红河哈尼族彝族自治州",
+        "reading": "hong he ha ni zu yi zu zi zhi zhou"
+      },
+      {
+        "name": "文山壮族苗族自治州",
+        "reading": "wen shan zhuang zu miao zu zi zhi zhou"
+      },
+      {
+        "name": "西双版纳傣族自治州",
+        "reading": "xi shuang ban na dai zu zi zhi zhou"
+      },
+      { "name": "大理白族自治州", "reading": "da li bai zu zi zhi zhou" },
+      {
+        "name": "德宏傣族景颇族自治州",
+        "reading": "de hong dai zu jing po zu zi zhi zhou"
+      },
+      {
+        "name": "怒江傈僳族自治州",
+        "reading": "nu jiang li su zu zi zhi zhou"
+      },
+      { "name": "迪庆藏族自治州", "reading": "di qing zang zu zi zhi zhou" }
+    ]
+  },
+  {
+    "name": "陕西省",
+    "reading": "shan xi sheng",
+    "group": "省",
+    "children": [
+      { "name": "西安市", "reading": "xi an shi" },
+      { "name": "铜川市", "reading": "tong chuan shi" },
+      { "name": "宝鸡市", "reading": "bao ji shi" },
+      { "name": "咸阳市", "reading": "xian yang shi" },
+      { "name": "渭南市", "reading": "wei nan shi" },
+      { "name": "延安市", "reading": "yan an shi" },
+      { "name": "汉中市", "reading": "han zhong shi" },
+      { "name": "榆林市", "reading": "yu lin shi" },
+      { "name": "安康市", "reading": "an kang shi" },
+      { "name": "商洛市", "reading": "shang luo shi" }
+    ]
+  },
+  {
+    "name": "甘肃省",
+    "reading": "gan su sheng",
+    "group": "省",
+    "children": [
+      { "name": "兰州市", "reading": "lan zhou shi" },
+      { "name": "嘉峪关市", "reading": "jia yu guan shi" },
+      { "name": "金昌市", "reading": "jin chang shi" },
+      { "name": "白银市", "reading": "bai yin shi" },
+      { "name": "天水市", "reading": "tian shui shi" },
+      { "name": "武威市", "reading": "wu wei shi" },
+      { "name": "张掖市", "reading": "zhang ye shi" },
+      { "name": "平凉市", "reading": "ping liang shi" },
+      { "name": "酒泉市", "reading": "jiu quan shi" },
+      { "name": "庆阳市", "reading": "qing yang shi" },
+      { "name": "定西市", "reading": "ding xi shi" },
+      { "name": "陇南市", "reading": "long nan shi" },
+      { "name": "临夏回族自治州", "reading": "lin xia hui zu zi zhi zhou" },
+      { "name": "甘南藏族自治州", "reading": "gan nan zang zu zi zhi zhou" }
+    ]
+  },
+  {
+    "name": "青海省",
+    "reading": "qing hai sheng",
+    "group": "省",
+    "children": [
+      { "name": "西宁市", "reading": "xi ning shi" },
+      { "name": "海东市", "reading": "hai dong shi" },
+      { "name": "海北藏族自治州", "reading": "hai bei zang zu zi zhi zhou" },
+      { "name": "黄南藏族自治州", "reading": "huang nan zang zu zi zhi zhou" },
+      { "name": "海南藏族自治州", "reading": "hai nan zang zu zi zhi zhou" },
+      { "name": "果洛藏族自治州", "reading": "guo luo zang zu zi zhi zhou" },
+      { "name": "玉树藏族自治州", "reading": "yu shu zang zu zi zhi zhou" },
+      {
+        "name": "海西蒙古族藏族自治州",
+        "reading": "hai xi meng gu zu zang zu zi zhi zhou"
+      }
+    ]
+  },
+  { "name": "台湾省", "reading": "tai wan sheng", "group": "省" },
+  {
+    "name": "内蒙古自治区",
+    "reading": "nei meng gu zi zhi qu",
+    "group": "自治区",
+    "children": [
+      { "name": "呼和浩特市", "reading": "hu he hao te shi" },
+      { "name": "包头市", "reading": "bao tou shi" },
+      { "name": "乌海市", "reading": "wu hai shi" },
+      { "name": "赤峰市", "reading": "chi feng shi" },
+      { "name": "通辽市", "reading": "tong liao shi" },
+      { "name": "鄂尔多斯市", "reading": "e er duo si shi" },
+      { "name": "呼伦贝尔市", "reading": "hu lun bei er shi" },
+      { "name": "巴彦淖尔市", "reading": "ba yan nao er shi" },
+      { "name": "乌兰察布市", "reading": "wu lan cha bu shi" },
+      { "name": "兴安盟", "reading": "xing an meng" },
+      { "name": "锡林郭勒盟", "reading": "xi lin guo le meng" },
+      { "name": "阿拉善盟", "reading": "a la shan meng" }
+    ]
+  },
+  {
+    "name": "广西壮族自治区",
+    "reading": "guang xi zhuang zu zi zhi qu",
+    "group": "自治区",
+    "children": [
+      { "name": "南宁市", "reading": "nan ning shi" },
+      { "name": "柳州市", "reading": "liu zhou shi" },
+      { "name": "桂林市", "reading": "gui lin shi" },
+      { "name": "梧州市", "reading": "wu zhou shi" },
+      { "name": "北海市", "reading": "bei hai shi" },
+      { "name": "防城港市", "reading": "fang cheng gang shi" },
+      { "name": "钦州市", "reading": "qin zhou shi" },
+      { "name": "贵港市", "reading": "gui gang shi" },
+      { "name": "玉林市", "reading": "yu lin shi" },
+      { "name": "百色市", "reading": "bai se shi" },
+      { "name": "贺州市", "reading": "he zhou shi" },
+      { "name": "河池市", "reading": "he chi shi" },
+      { "name": "来宾市", "reading": "lai bin shi" },
+      { "name": "崇左市", "reading": "chong zuo shi" }
+    ]
+  },
+  {
+    "name": "西藏自治区",
+    "reading": "xi zang zi zhi qu",
+    "group": "自治区",
+    "children": [
+      { "name": "拉萨市", "reading": "la sa shi" },
+      { "name": "日喀则市", "reading": "ri ka ze shi" },
+      { "name": "昌都市", "reading": "chang du shi" },
+      { "name": "林芝市", "reading": "lin zhi shi" },
+      { "name": "山南市", "reading": "shan nan shi" },
+      { "name": "那曲市", "reading": "na qu shi" },
+      { "name": "阿里地区", "reading": "a li di qu" }
+    ]
+  },
+  {
+    "name": "宁夏回族自治区",
+    "reading": "ning xia hui zu zi zhi qu",
+    "group": "自治区",
+    "children": [
+      { "name": "银川市", "reading": "yin chuan shi" },
+      { "name": "石嘴山市", "reading": "shi zui shan shi" },
+      { "name": "吴忠市", "reading": "wu zhong shi" },
+      { "name": "固原市", "reading": "gu yuan shi" },
+      { "name": "中卫市", "reading": "zhong wei shi" }
+    ]
+  },
+  {
+    "name": "新疆维吾尔自治区",
+    "reading": "xin jiang wei wu er zi zhi qu",
+    "group": "自治区",
+    "children": [
+      { "name": "乌鲁木齐市", "reading": "wu lu mu qi shi" },
+      { "name": "克拉玛依市", "reading": "ke la ma yi shi" },
+      { "name": "吐鲁番市", "reading": "tu lu fan shi" },
+      { "name": "哈密市", "reading": "ha mi shi" },
+      { "name": "昌吉回族自治州", "reading": "chang ji hui zu zi zhi zhou" },
+      {
+        "name": "博尔塔拉蒙古自治州",
+        "reading": "bo er ta la meng gu zi zhi zhou"
+      },
+      {
+        "name": "巴音郭楞蒙古自治州",
+        "reading": "ba yin guo leng meng gu zi zhi zhou"
+      },
+      { "name": "阿克苏地区", "reading": "a ke su di qu" },
+      {
+        "name": "克孜勒苏柯尔克孜自治州",
+        "reading": "ke zi le su ke er ke zi zi zhi zhou"
+      },
+      { "name": "喀什地区", "reading": "ka shi di qu" },
+      { "name": "和田地区", "reading": "he tian di qu" },
+      { "name": "伊犁哈萨克自治州", "reading": "yi li ha sa ke zi zhi zhou" },
+      { "name": "塔城地区", "reading": "ta cheng di qu" },
+      { "name": "阿勒泰地区", "reading": "a le tai di qu" },
+      { "name": "石河子市", "reading": "shi he zi shi" },
+      { "name": "阿拉尔市", "reading": "a la er shi" },
+      { "name": "图木舒克市", "reading": "tu mu shu ke shi" },
+      { "name": "五家渠市", "reading": "wu jia qu shi" },
+      { "name": "北屯市", "reading": "bei tun shi" },
+      { "name": "铁门关市", "reading": "tie men guan shi" },
+      { "name": "双河市", "reading": "shuang he shi" },
+      { "name": "可克达拉市", "reading": "ke ke da la shi" },
+      { "name": "昆玉市", "reading": "kun yu shi" },
+      { "name": "胡杨河市", "reading": "hu yang he shi" },
+      { "name": "新星市", "reading": "xin xing shi" },
+      { "name": "白杨市", "reading": "bai yang shi" }
+    ]
+  },
+  {
+    "name": "香港特别行政区",
+    "reading": "xiang gang te bie xing zheng qu",
+    "group": "特别行政区"
+  },
+  {
+    "name": "澳门特别行政区",
+    "reading": "ao men te bie xing zheng qu",
+    "group": "特别行政区"
+  }
+]

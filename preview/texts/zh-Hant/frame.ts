@@ -11,6 +11,7 @@ export default {
     "inline-edit": "行內編輯",
     "search-field": "搜尋欄位",
     "number-field": "數字欄位",
+    "address-field": "地址欄位",
     select: "下拉選單",
     "simple-select": "簡易下拉選單",
     combobox: "組合方塊",

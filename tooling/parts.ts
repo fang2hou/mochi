@@ -71,6 +71,52 @@ import { Icon } from "./icon";
     use: "Filtering many options by typing; multi-select renders chips.",
     not: "fewer than about 10 options (`select`).",
   },
+  "address-field": {
+    use: "A postal address in one field, entered by postal code, level-by-level selection, typing, or paste, backed by an app-provided `source` for `japan` or `china`.",
+    not: "a single place name from a list (`combobox`), or a free-form address (`textarea`).",
+    sample: `const places: AddressSource = {
+  children: (path) => getJson("/places", { below: path.at(-1)?.id }),
+  lookUp: (code, signal) => getJson("/codes/" + code, { signal }),
+  search: (text, signal) => getJson("/places", { text, signal }),
+};
+
+<AddressField
+  country={japan}
+  source={places}
+  value={address}
+  onValueChange={setAddress}
+/>`,
+  },
+  address: {
+    use: "Types for an address, `AddressSource`, and `AddressCountry`, plus `formatAddress` for writing an address on one line.",
+  },
+  "address-japan": {
+    use: "Country definition for Japan in `address-field`, supporting seven-digit postal codes and kana or romaji search without bundled place names.",
+  },
+  "address-china": {
+    use: "Country definition for mainland China in `address-field`, supporting pinyin and pinyin-initial search without bundled place names.",
+  },
+  "address-list": {
+    use: "Builds an `AddressSource` via `addressList(country, load)` from app-loaded places, providing search and postal code lookup.",
+  },
+  "use-address": {
+    use: "Manages `address-field` state across place levels, postal code lookup, search, and late or failed responses.",
+  },
+  "address-path": {
+    use: "Renders the chosen place pieces inside `address-field` as pressable items in a row.",
+  },
+  "address-panel": {
+    use: "Renders the panel below `address-field` with the pressable place names of the active level.",
+  },
+  "address-lines": {
+    use: "Renders the street and building fields of `address-field` and handles browser autofill.",
+  },
+  "address-movement": {
+    use: "Moves a chosen place name from the panel up into the path row of `address-field`.",
+  },
+  beside: {
+    use: "Finds the next item for arrow-key navigation across items that wrap over multiple rows.",
+  },
   checkbox: {
     use: "Opt-in agreement or multi-select list items submitted with a form.",
     not: "settings that apply immediately (`switch`).",
