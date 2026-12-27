@@ -58,11 +58,12 @@ class Letters extends Component<LettersProps> {
     return (
       <>
         <span ref={this.#text}>{this.props.text}</span>
-        <span
-          ref={this.#stage}
-          className="ui-text-morph__passage ui-chrome"
-          aria-hidden
-        />
+        <span className="ui-beside-words" aria-hidden>
+          <span
+            ref={this.#stage}
+            className="ui-text-morph__passage ui-chrome"
+          />
+        </span>
       </>
     );
   }

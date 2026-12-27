@@ -48,6 +48,7 @@ export default {
     cities: ["서울", "부산", "대구", "대전", "광주", "수원"],
     chosen: "마지막 실행",
     none: "아직 없음",
+    keywordsHint: "‘세금계산서’로 검색해 보세요",
     keywordsOf: {
       members: ["팀원", "직원", "member"],
       invoices: ["결제", "세금계산서", "invoice"],

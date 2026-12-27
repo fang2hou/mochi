@@ -93,6 +93,7 @@ export default {
     info: "資訊",
     ai: "AI",
     code: "程式碼",
+    series: "圖表",
     lines: "邊框與分隔線",
     surfaces: "表面",
     controls: "控制項",

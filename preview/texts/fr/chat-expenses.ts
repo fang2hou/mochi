@@ -115,6 +115,8 @@ export default {
           ["Formule midi x2", 38],
           ["Café x2", 4.8],
         ],
+        printedTotal: 42.3,
+        paid: ["Carte bancaire", 42.8],
         foot: "Merci !",
         date: "17 déc.",
         category: "Repas client",
@@ -128,10 +130,11 @@ export default {
             ],
           },
           amount: {
-            why: "Un pli masque un chiffre. La somme des lignes donne 42,80 €.",
+            flag: "Écart",
+            why: "La ligne du total et le paiement par carte sur le ticket ne concordent pas. La somme des lignes donne 42,80 €, comme le paiement par carte.",
             readings: [
-              { value: "42.8", note: "Correspond au détail" },
-              { value: "42.3" },
+              { value: "42.8", note: "Carte (somme des lignes)" },
+              { value: "42.3", note: "Ligne total du ticket" },
             ],
           },
         },
@@ -170,7 +173,8 @@ export default {
             {
               plan: "Lecture des 6 justificatifs",
               result: "5 justificatifs sur 6 lus",
-              detail: "IMG_2214.jpg est trop floue pour être lue.",
+              detail:
+                "IMG_2214.jpg ne montre que la moitié supérieure du ticket, sans le total.",
               ms: 2600,
               failed: true,
             },
@@ -180,10 +184,13 @@ export default {
               ms: 1500,
             },
           ],
-          text: "Cinq justificatifs sont prêts. Je n’arrive pas à lire **IMG_2214.jpg** : l’image est trop floue pour distinguer l’enseigne ou le montant. Pouvez-vous reprendre la photo, ou faut-il l’écarter ?",
-          next: ["Voici une photo plus nette", "Laissez celui-là de côté"],
+          text: "Cinq justificatifs sont prêts. Sur **IMG_2214.jpg**, la moitié inférieure du ticket est coupée et il manque le total. Pouvez-vous envoyer une photo du ticket entier, ou faut-il l’écarter cette fois ?",
+          next: [
+            "Voici une photo du ticket entier",
+            "Laissez celui-là de côté",
+          ],
         },
-      "Voici une photo plus nette": {
+      "Voici une photo du ticket entier": {
         sends: [{ name: "IMG_2231.jpg", bytes: 2050000 }],
         steps: [
           {
@@ -197,7 +204,7 @@ export default {
             ms: 1400,
           },
         ],
-        text: "C’est net cette fois : une consigne à la gare. Les six justificatifs sont saisis, et quatre points demandent votre avis.",
+        text: "Tout y est cette fois : une consigne à la gare. Les six justificatifs sont saisis, et quatre points demandent votre avis.",
         work: { kind: "expenses" },
       },
       "Laissez celui-là de côté": {

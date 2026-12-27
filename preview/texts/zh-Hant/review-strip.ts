@@ -20,7 +20,7 @@ export default {
     phone: "電話",
     phoneValue: "04-2355-0178",
     phoneOther: "04-2355-0173",
-    phoneAsks: "掃描檔最後一碼不易辨識。",
+    phoneAsks: "合約表格與頁尾的最後一碼不一致，哪一個才是正確的？",
     terms: "付款期限",
     termsValue: "月結 30 天",
     termsOther: "月結 45 天",

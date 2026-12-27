@@ -29,6 +29,9 @@ import { TextMorph } from "./text-morph";
 import { useUiText } from "./ui-text";
 import "./agent-field.css";
 
+const lookMs = 60;
+const mostLooks = 16;
+
 export interface Reading {
   readonly value: string;
   // What this choice means, in a few words.
@@ -216,15 +219,22 @@ export function AgentField({
     actions.current
       ?.querySelector<HTMLElement>("button:not([disabled])")
       ?.focus({ preventScroll: true });
-    // Its place is known once it and the one before it have their heights.
-    const timer = window.setTimeout(
-      () =>
+    // Its place is known once it and what is around it stand still: a conversation may be on its way to its end.
+    let timer = 0;
+    let looks = 0;
+    let last = Number.NaN;
+    const look = () => {
+      const top = field.current?.getBoundingClientRect().top ?? 0;
+      looks += 1;
+      if (Math.abs(top - last) < 1 || looks > mostLooks)
         field.current?.scrollIntoView({
           block: "nearest",
           behavior: still() ? "instant" : "smooth",
-        }),
-      tokenMs("--duration-screen", document),
-    );
+        });
+      else timer = window.setTimeout(look, lookMs);
+      last = top;
+    };
+    timer = window.setTimeout(look, tokenMs("--duration-screen", document));
     return () => window.clearTimeout(timer);
   }, [isOpen, takesFocus]);
 
@@ -235,15 +245,19 @@ export function AgentField({
   ];
   const line = (
     <>
-      <span id={labelId} className="ui-agent-field__name">
-        {label}
-      </span>{" "}
-      <span className="ui-agent-field__value ui-typed">
-        {shown === "" ? (
-          <span className="ui-agent-field__empty">{text.empty}</span>
-        ) : (
-          <TextMorph text={shown} />
-        )}
+      <span className="ui-agent-field__text ui-ink-box">
+        <span className="ui-agent-field__pair">
+          <span id={labelId} className="ui-agent-field__name">
+            {label}
+          </span>{" "}
+          <span className="ui-agent-field__value ui-typed">
+            {shown === "" ? (
+              <span className="ui-agent-field__empty">{text.empty}</span>
+            ) : (
+              <TextMorph text={shown} />
+            )}
+          </span>
+        </span>
       </span>{" "}
       <span className="ui-agent-field__state">
         {asksNow ? (
@@ -268,19 +282,20 @@ export function AgentField({
       className={classes("ui-agent-field", className)}
       data-state={checked ? "checked" : asksNow ? "open" : "sure"}
       data-shown={isOpen || undefined}
+      data-asking={(isOpen && asksNow) || undefined}
       // Not on entering: a field that scrolls in under a resting pointer is not pointed at.
       onPointerMove={onPoint && (() => onPoint(true))}
       onPointerLeave={onPoint && (() => onPoint(false))}
     >
       {onCheck === undefined ? (
-        <div className="ui-agent-field__line">{line}</div>
+        <div className="ui-agent-field__line ui-holder">{line}</div>
       ) : (
         <Collapsible open={isOpen} onOpenChange={change}>
           <CollapsibleTrigger
             render={
               <button
                 type="button"
-                className={`ui-agent-field__line ${pressClass}`}
+                className={`ui-agent-field__line ui-holder ${pressClass}`}
               />
             }
           >

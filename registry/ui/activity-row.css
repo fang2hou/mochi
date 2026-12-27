@@ -69,6 +69,7 @@
   }
 
   .ui-activity-row__text {
+    display: block;
     overflow-wrap: anywhere;
   }
 
@@ -141,13 +142,17 @@
     white-space: nowrap;
   }
 
-  .ui-activity-row__chevron {
-    display: inline-grid;
+  /* Beside a box that holds words, the time needs one too: see `ui-beside-words`. */
+  .ui-stable-width-text ~ .ui-activity-row__time {
+    display: inline-block;
+  }
+
+  .ui-activity-row__text > .ui-activity-row__chevron {
+    display: inline-block;
     margin-block: -2px;
     margin-inline-start: var(--space-3);
     color: var(--color-text-3);
     rotate: -90deg;
-    vertical-align: -2px;
     animation: ui-activity-row-in var(--fade-in);
     transition: rotate var(--duration-screen) var(--ease-in-out);
   }

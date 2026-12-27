@@ -1,7 +1,7 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
-import { ChevronDown } from "lucide-react";
-import { useRef, useState } from "react";
+import { Globe } from "lucide-react";
+import { type CSSProperties, useRef, useState } from "react";
 import { Icon } from "../../registry/ui/icon";
 import {
   Menu,
@@ -36,13 +36,16 @@ const languageTags: Readonly<Record<SiteLanguage, string>> = {
 
 const em = 1000;
 
+const nameInMenu = (language: SiteLanguage) =>
+  languageNames[language === "zh" ? "zh-Hans" : language];
+
 interface DrawnNameProps {
-  readonly language: SiteLanguage;
+  readonly name: (typeof languageNames)[keyof typeof languageNames];
   readonly isShown?: boolean;
 }
 
-function DrawnName({ language, isShown = true }: DrawnNameProps) {
-  const { first, rest, width } = languageNames[language];
+function DrawnName({ name, isShown = true }: DrawnNameProps) {
+  const { first, rest, width } = name;
   return (
     <svg
       className="pv-language-name"
@@ -58,6 +61,21 @@ function DrawnName({ language, isShown = true }: DrawnNameProps) {
   );
 }
 
+// The first letter of the name, for a language is no country and has no flag.
+function Sign({ language }: { readonly language: SiteLanguage }) {
+  const { first, firstWidth } = languageNames[language];
+  return (
+    <span className="pv-language-sign" aria-hidden>
+      <svg
+        viewBox={`0 0 ${firstWidth} ${em}`}
+        style={{ width: `${firstWidth / em}em` }}
+      >
+        <path d={first} />
+      </svg>
+    </span>
+  );
+}
+
 interface NamesProps {
   readonly shown: SiteLanguage;
   // All that share the place, so that one fades over into the other.
@@ -68,17 +86,35 @@ function Names({ shown, sharing }: NamesProps) {
   return sharing.map((language) => (
     <DrawnName
       key={language}
-      language={language}
+      name={languageNames[language]}
       isShown={language === shown}
     />
   ));
 }
 
+interface PlacedNamesProps extends NamesProps {
+  readonly place: number;
+}
+
+function FullNames({ place, ...props }: PlacedNamesProps) {
+  return (
+    <span
+      className="pv-languages__names"
+      style={{ "--place": place } as CSSProperties}
+    >
+      <Names {...props} />
+    </span>
+  );
+}
+
 // The two forms of a name as the row of segments knows them: the rest comes and goes with `--name-open`.
-function OpeningNames(props: NamesProps) {
+function OpeningNames({ place, ...props }: PlacedNamesProps) {
   const { firstWidth, width } = languageNames[props.shown];
   return (
-    <span className="ui-segmented__names">
+    <span
+      className="ui-segmented__names pv-languages__names"
+      style={{ "--place": place } as CSSProperties}
+    >
       <span
         key={props.shown}
         className="ui-segmented__name"
@@ -105,26 +141,44 @@ export function LanguageSwitch({ label, touch = false }: LanguageSwitchProps) {
   const { chosen, row, choose } = useLanguageChoice();
   const [isOpen, setIsOpen] = useState(false);
   const track = useRef<HTMLDivElement>(null);
+  // Until a key or the pointer moves on, what the menu gives the focus to hands it on to the chosen language.
+  const isFresh = useRef(false);
+  const moveOn = () => {
+    isFresh.current = false;
+  };
   return (
-    <Menu open={isOpen} onOpenChange={setIsOpen}>
+    <Menu
+      open={isOpen}
+      onOpenChange={(open) => {
+        isFresh.current = open;
+        setIsOpen(open);
+      }}
+    >
       <RadioGroup<SiteLanguage>
         ref={track}
         className={segmentedClass({
           size: touch ? "large" : "compact",
           fill: touch,
-          className: touch ? "pv-languages--touch" : "pv-languages--short",
+          className: `pv-languages__track ${touch ? "pv-languages--touch" : "pv-languages--short"}`,
         })}
         aria-label={label}
         value={chosen}
         onValueChange={choose}
+        data-folded={isOpen || undefined}
+        style={{ "--place": row.indexOf(chosen) } as CSSProperties}
       >
+        <span className="pv-languages__ground" aria-hidden />
         <div
           className={touch ? "pv-languages" : segmentRowClass}
           data-shorten={touch ? undefined : "all"}
         >
           <SelectionIndicator />
           {row.map((language, place) => {
-            const names = { shown: language, sharing: rowPlaces[place] ?? [] };
+            const names = {
+              place,
+              shown: language,
+              sharing: rowPlaces[place] ?? [],
+            };
             return (
               <Radio.Root
                 key={place}
@@ -135,7 +189,7 @@ export function LanguageSwitch({ label, touch = false }: LanguageSwitchProps) {
                 lang={languageTags[language]}
                 className={segmentClass()}
               >
-                {touch ? <Names {...names} /> : <OpeningNames {...names} />}
+                {touch ? <FullNames {...names} /> : <OpeningNames {...names} />}
               </Radio.Root>
             );
           })}
@@ -146,27 +200,41 @@ export function LanguageSwitch({ label, touch = false }: LanguageSwitchProps) {
               // The arrow keys of the row are not for the button of the menu.
               onKeyDown={(event) => event.stopPropagation()}
             >
-              <span className="pv-languages__arrow">
-                <Icon icon={ChevronDown} size={touch ? 16 : 14} />
-              </span>
+              <Icon icon={Globe} size={touch ? 16 : 14} />
             </MenuTrigger>
           </Tooltip>
         </div>
       </RadioGroup>
-      <MenuContent label={more} anchor={track} className="pv-languages__menu">
+      <MenuContent
+        label={more}
+        anchor={track}
+        className="pv-languages__menu"
+        onKeyDownCapture={moveOn}
+        onPointerMoveCapture={moveOn}
+        onFocus={({ currentTarget }) => {
+          if (isFresh.current)
+            currentTarget
+              .querySelector<HTMLElement>("[data-checked]")
+              ?.focus({ preventScroll: true });
+        }}
+      >
         <MenuRadioGroup<SiteLanguage> value={chosen} onValueChange={choose}>
-          {offered.map((language) => (
-            <MenuRadioItem
-              key={language}
-              value={language}
-              closeOnClick
-              label={languageNames[language].name}
-              aria-label={languageNames[language].name}
-              lang={languageTags[language]}
-            >
-              <DrawnName language={language} />
-            </MenuRadioItem>
-          ))}
+          {offered.map((language) => {
+            const name = nameInMenu(language);
+            return (
+              <MenuRadioItem
+                key={language}
+                value={language}
+                closeOnClick
+                label={name.name}
+                aria-label={name.name}
+                lang={languageTags[language]}
+              >
+                <Sign language={language} />
+                <DrawnName name={name} />
+              </MenuRadioItem>
+            );
+          })}
         </MenuRadioGroup>
       </MenuContent>
     </Menu>

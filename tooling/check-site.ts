@@ -3,6 +3,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { completeLanguages } from "../preview/src/languages";
+import { buriedTooltips } from "./buried-tooltips";
 import { serveSite } from "./built-site";
 import { cutLights, holdLights } from "./cut-light";
 import { flashesOver } from "./flashes";
@@ -10,8 +11,12 @@ import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
 import { looseFades } from "./loose-fades";
 import { markedNames } from "./marked-names";
+import { narrowLines } from "./narrow-lines";
 import { restless } from "./restless";
 import { restlessSteps } from "./restless-steps";
+import { inkOfRows, rowsOf, unevenRows } from "./row-ink";
+import { squareGrounds } from "./square-grounds";
+import { unsteadyCard, unsteadySteps } from "./steady-thread";
 import { unparallelCorners } from "./parallel-corners";
 
 // Opens every page of the built preview in every language and names whatever goes wrong there.
@@ -161,7 +166,10 @@ async function visit(language: string, tab: number) {
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
+      for (const each of await page.evaluate(buriedTooltips)) report(each);
+      for (const each of await page.evaluate(squareGrounds)) report(each);
       for (const fade of await page.evaluate(looseFades)) report(fade);
+      for (const line of await page.evaluate(narrowLines)) report(line);
       // Safari rounds lengths in its own way, above all under a zoom, so it is the one where a part may never settle.
       if (inSafari) {
         atRest = true;
@@ -197,6 +205,33 @@ async function lookForLeaks() {
   standing.delete("tiles");
 }
 
+// Label, value and badge of a row are painted around one middle, in the font of every language.
+async function measureRows(language: string, route: keyof typeof rowsOf) {
+  const page = await browser.newPage({
+    reducedMotion: "reduce",
+    deviceScaleFactor: 3,
+  });
+  standing.set(
+    `rows ${route} ${language}`,
+    `the rows of #/${route} (${language})`,
+  );
+  try {
+    await page.goto(`${site.address}?lang=${language}#/${route}`);
+    await page.waitForFunction(isThere, route, { timeout: patienceMs });
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await inkOfRows(page, inkSampleOf(language), rowsOf[route]);
+    if (rows.length === 0) problems.add(`#/${route} (${language}): No rows`);
+    for (const problem of unevenRows(rows))
+      problems.add(`#/${route} (${language}): ${problem}`);
+  } catch (error) {
+    problems.add(
+      `#/${route} (${language}): The rows cannot be measured. ${String(error)}`,
+    );
+  }
+  await page.close();
+  standing.delete(`rows ${route} ${language}`);
+}
+
 async function watchSteps() {
   const page = await browser.newPage();
   standing.set("steps", "the steps of a run on the opening page");
@@ -227,6 +262,49 @@ async function lookAtLights(route: string) {
   await page.close();
   standing.delete(`light ${route}`);
 }
+
+// A conversation goes on downwards alone. In a wide window, on a phone, on a slow machine and without motion.
+async function watchThread(
+  play: typeof unsteadySteps,
+  width: number,
+  { slow = false, still = false } = {},
+) {
+  const where = [`${width} px`, slow && "slow", still && "without motion"]
+    .filter(Boolean)
+    .join(", ");
+  const name = `${play.name} ${where}`;
+  standing.set(name, `${play.name} in the chat, ${where}`);
+  const context = await browser.newContext({
+    viewport: { width, height: 760 },
+    reducedMotion: still ? "reduce" : "no-preference",
+  });
+  const page = await context.newPage();
+  try {
+    if (slow)
+      await (
+        await context.newCDPSession(page)
+      ).send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    await page.goto(`${site.address}?lang=en#/chat`);
+    await page.waitForFunction(isThere, "chat", { timeout: patienceMs });
+    await page.waitForTimeout(500);
+    for (const problem of await play(page))
+      problems.add(`#/chat (${where}): ${problem}`);
+  } catch (error) {
+    problems.add(`#/chat (${where}): ${play.name} stops. ${String(error)}`);
+  }
+  await context.close();
+  standing.delete(name);
+}
+
+const watchThreads = () =>
+  Promise.all(
+    [unsteadySteps, unsteadyCard].flatMap((play) => [
+      watchThread(play, 1280),
+      watchThread(play, 390),
+      watchThread(play, 1280, { still: true }),
+      ...(inSafari ? [] : [watchThread(play, 1280, { slow: true })]),
+    ]),
+  );
 
 // A select without a choice: no gold lies over the ground under the pointer.
 async function lookForFlashes() {
@@ -261,8 +339,16 @@ await Promise.all(
     Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
-await Promise.all([lookForLeaks(), watchSteps(), lookForFlashes()]);
-await Promise.all(glowing.map(lookAtLights));
+await Promise.all([
+  lookForLeaks(),
+  watchSteps(),
+  lookForFlashes(),
+  ...completeLanguages.flatMap((language) => [
+    measureRows(language, "agent-field"),
+    measureRows(language, "chat"),
+  ]),
+]);
+await Promise.all([...glowing.map(lookAtLights), watchThreads()]);
 await browser.close();
 await site.stop();
 

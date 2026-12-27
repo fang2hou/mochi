@@ -1,0 +1,164 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-carousel {
+    --carousel-at: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* The room around it is for shadows and focus rings, which would be cut off at the edge of what scrolls. */
+  .ui-carousel__frame {
+    --carousel-room: 6px;
+
+    position: relative;
+    isolation: isolate;
+    margin: calc(var(--carousel-room) * -1);
+    border-radius: var(--radius-control);
+  }
+
+  .ui-carousel__view {
+    display: flex;
+    gap: var(--carousel-gap);
+    padding: var(--carousel-room);
+    border-radius: inherit;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--carousel-room);
+    scroll-snap-type: x mandatory;
+    outline: none;
+  }
+
+  .ui-carousel__frame:has(> .ui-carousel__view:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 0;
+  }
+
+  /* As much of it shows as the edge cuts off an item, so one that rests at the edge is clear. */
+  .ui-carousel__fade {
+    --fade-color: var(--surface-color, var(--color-surface));
+
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(var(--carousel-fade) + var(--carousel-room));
+    border-radius: inherit;
+    background: linear-gradient(
+      var(--fade-to, to right),
+      var(--fade-color),
+      color-mix(in srgb, var(--fade-color) 67%, transparent) 38%,
+      color-mix(in srgb, var(--fade-color) 25%, transparent) 62%,
+      color-mix(in srgb, var(--fade-color) 0%, transparent)
+    );
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ui-carousel__fade:last-child {
+    --fade-to: to left;
+
+    inset-inline: auto 0;
+  }
+
+  .ui-carousel__item {
+    flex: 0 0
+      calc(
+        (
+            100% - var(--carousel-peek) - var(--carousel-gap) *
+              (var(--carousel-per-view) - 1)
+          ) /
+          var(--carousel-per-view)
+      );
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .ui-carousel__item > img {
+    display: block;
+    width: 100%;
+  }
+
+  .ui-carousel__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .ui-carousel[data-still] > .ui-carousel__controls {
+    display: none;
+  }
+
+  .ui-carousel__dots {
+    display: flex;
+    align-items: center;
+  }
+
+  /* All of them together are always equally wide: what one loses the next one gets. */
+  .ui-carousel__dot {
+    --near: max(
+      0,
+      1 -
+        max(
+          var(--carousel-at) - var(--carousel-dot),
+          var(--carousel-dot) - var(--carousel-at)
+        )
+    );
+    --touch-inline: 0px;
+
+    display: grid;
+    place-items: center;
+    width: calc(16px + 14px * var(--near));
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    background: none;
+    cursor: pointer;
+  }
+
+  .ui-carousel__dot::after {
+    content: "";
+    width: calc(8px + 14px * var(--near));
+    height: 8px;
+    border-radius: var(--radius-bar);
+    background: color-mix(
+      in oklab,
+      var(--color-accent) calc(var(--near) * 100%),
+      var(--color-border-hold)
+    );
+  }
+
+  @media (hover: hover) {
+    .ui-carousel__dot:hover {
+      background: var(--color-row-hover);
+    }
+  }
+
+  .ui-carousel__dot:active {
+    background: var(--color-control-hover);
+  }
+
+  .ui-carousel__dot:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 0;
+  }
+
+  .ui-carousel__count {
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-carousel__count > strong {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+}

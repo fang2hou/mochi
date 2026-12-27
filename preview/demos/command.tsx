@@ -86,6 +86,7 @@ export const texts = defineTexts({
     cities: ["横浜", "神戸", "仙台", "福岡", "札幌", "名古屋"],
     chosen: "最後に実行",
     none: "まだありません",
+    keywordsHint: "たとえば「せいきゅうしょ」",
     keywordsOf: {
       members: ["チーム", "社員", "しゃいん"],
       invoices: ["せいきゅうしょ", "支払い", "しはらい"],
@@ -139,6 +140,7 @@ export const texts = defineTexts({
     cities: ["杭州", "宁波", "苏州", "成都", "青岛", "无锡"],
     chosen: "上次执行",
     none: "暂无记录",
+    keywordsHint: "试试“发票”",
     keywordsOf: {
       members: ["人员", "团队", "chengyuan"],
       invoices: ["发票", "付款", "zhangdan"],
@@ -192,6 +194,7 @@ export const texts = defineTexts({
     cities: ["Seattle", "Austin", "Denver", "Portland", "Boston", "Madison"],
     chosen: "Last run",
     none: "Nothing yet",
+    keywordsHint: "Try “billing”",
     keywordsOf: {
       members: ["people", "team", "staff"],
       invoices: ["billing", "payment", "receipt"],
@@ -364,7 +367,7 @@ function OtherWords() {
   return (
     <div style={{ width: 440 }}>
       <Command>
-        <CommandInput placeholder={t.keywordsOf.invoices[0]} />
+        <CommandInput placeholder={t.keywordsHint} />
         <CommandList>
           <CommandEmpty />
           <CommandItem

@@ -1,14 +1,27 @@
 import {
+  alongWith,
+  askingAt,
   changeOfTurns,
   endOf,
   followsAfter,
+  goalOf,
   isEndHidden,
+  keptAt,
   mayMove,
   quietMs,
   roomBelow,
   type ThreadSizes,
   withinReach,
 } from "./chat-follow";
+import {
+  calmPace,
+  type Flow,
+  flowAt,
+  flowOn,
+  type Growth,
+  grownBy,
+  paceFor,
+} from "./chat-flow";
 import { still } from "./glide";
 
 export type ChatThreadStart = "last-turn" | "end" | "start";
@@ -18,6 +31,8 @@ export interface ChatScroll {
   // False when there is no such message in the thread.
   readonly toMessage: (id: string) => boolean;
   readonly stay: () => void;
+  // The agent has begun to work.
+  readonly begin: () => void;
   readonly stop: () => void;
 }
 
@@ -34,19 +49,33 @@ export interface ChatScrollOptions {
 
 // How much of the turn before stays in sight above a question.
 const peek = 56;
-// The rest of the way shrinks to a third in this time.
-const glideMs = 95;
 const ownMove = 1.5;
 const foundMs = 1600;
 const maxDepth = 8;
+const pressable = "button, a, summary, label, [role]";
+// Opens or closes something, and stays where it is meanwhile. Any other button may be gone after the press.
+const opener = "[aria-expanded], summary";
+// What a press opens has begun by then, and it is over when nothing has changed its size for the second time.
+const pressStartMs = 300;
+const pressQuietMs = 150;
+const pressMostMs = 1200;
+// What the agent begins so soon after a press has been asked for by it.
+const askedMs = 5000;
+// What grows again within this time grows from frame to frame.
+const steadyMs = 60;
+const leastLine = 8;
+const lookMs = 300;
+const layerMs = 800;
+// A view on its way comes to rest in this time where the way has become shorter.
+const brakeMs = 110;
+const roomAbove = 24;
 
 const upwards = new Set(["ArrowUp", "PageUp", "Home"]);
 
 interface Mark {
   readonly element: Element;
-  readonly offset: number;
-  // Where the view stood then.
-  readonly top: number;
+  // From the beginning of the content, so it does not change while the view moves.
+  readonly place: number;
 }
 
 // Moves the view of a conversation. Nothing here goes through React, so a long thread is not rendered while it scrolls.
@@ -81,6 +110,36 @@ export function followChat({
   let at = 0;
   // What has to stay where it is while heights change around it.
   let mark: Mark | undefined;
+  // From a press in the text until what it changes has its size.
+  let pressedAt: number | undefined;
+  let pressTimer = 0;
+  // The reader has opened something at the end. The view goes on with the next thing that comes.
+  let waits = false;
+  // A message has come since the press.
+  let isAnswered = false;
+  let kept: number | undefined;
+  let lastContent = 0;
+  let lastWidth = 0;
+  let flow: Flow = flowAt(0);
+  let growth: Growth | undefined;
+  // How much was added in each of the last frames, one after another.
+  let steps: number[] = [];
+  let lastStep = 0;
+  // How far down the text has come.
+  let front = 0;
+  let lastWritten: Element | undefined;
+  // A browser scrolls by whole pixels only, and a slow view would tremble: the rest is made up by moving the column.
+  let seat = 0;
+  let fraction = 0;
+  // Bars that stay at an edge of the view do not go along with that.
+  let staying: readonly HTMLElement[] = [];
+  let lastLook = 0;
+  let layerTimer = 0;
+  // When something other than an opener was pressed last. The reader has not scrolled since.
+  let askedAt = -Infinity;
+  // The last message that asks for something, and the place in it.
+  let asking: { readonly item: Element; readonly place: Element } | undefined;
+  let ids = new Set<string>();
   let goal: (() => number) | undefined;
   let arrived: (() => void) | undefined;
   let frame = 0;
@@ -101,20 +160,83 @@ export function followChat({
     view: view.clientHeight,
     content: column.offsetHeight + pushed,
     turnTop: turn === undefined ? undefined : topOf(turn),
+    kept,
   });
   const offsetOf = (element: Element) =>
     element.getBoundingClientRect().top - view.getBoundingClientRect().top;
 
+  // Nobody has scrolled: the browser has pulled the view back, because the content was shorter for a moment or still is.
+  const isCutShort = (top: number) =>
+    top < seat - 0.5 &&
+    (top >= lowest() - 1 || (following && lastContent !== column.offsetHeight));
+
+  const shift = (by: number) => {
+    const next = by < 0.005 ? 0 : by;
+    if (next === fraction) return;
+    fraction = next;
+    column.style.translate = next === 0 ? "" : `0 ${-next}px`;
+    for (const bar of staying)
+      bar.style.translate = next === 0 ? "" : `0 ${next}px`;
+  };
   const moveTo = (top: number) => {
     at = top;
-    view.scrollTop = top;
+    flow = { ...flow, at };
+    seat = Math.floor(top + 0.001);
+    if (view.scrollTop !== seat) view.scrollTop = seat;
+    shift(top - seat);
+  };
+  // The reader has moved the view to this place.
+  const take = (top: number) => {
+    at = top;
+    seat = top;
+    flow = flowAt(top);
+    shift(0);
+  };
+  const barAt = (y: number): HTMLElement | undefined => {
+    const { left, width } = column.getBoundingClientRect();
+    let bar: HTMLElement | undefined;
+    let each = view.ownerDocument.elementFromPoint(left + width / 2, y);
+    if (each === null || !column.contains(each)) return undefined;
+    for (; each !== null && each !== column; each = each.parentElement) {
+      const { position, overflowY } = getComputedStyle(each);
+      if (overflowY === "auto" || overflowY === "scroll") bar = undefined;
+      else if (position === "sticky" && each instanceof HTMLElement) bar = each;
+    }
+    return bar;
+  };
+  const lookForBars = (now: number) => {
+    if (now - lastLook < lookMs) return;
+    lastLook = now;
+    const { top, bottom } = view.getBoundingClientRect();
+    const found = [barAt(top + 8), barAt(bottom - 40)].filter(
+      (bar) => bar !== undefined,
+    );
+    for (const bar of staying)
+      if (!found.includes(bar)) bar.style.translate = "";
+    staying = found;
+  };
+  // A layer of its own while the view flows, and none at rest.
+  const lift = (flows: boolean) => {
+    window.clearTimeout(layerTimer);
+    if (flows) column.style.willChange = "translate";
+    else
+      layerTimer = window.setTimeout(() => {
+        column.style.willChange = "";
+        staying = [];
+      }, layerMs);
   };
   const push = (by: number) => {
     pushed = by;
     column.style.marginBlockStart = by === 0 ? "" : `${by}px`;
   };
+  const makeRoom = () => {
+    // On its way the view may still be above the place where it comes to rest.
+    kept = keptAt(sizes(), goal === undefined ? at : Math.max(at, kept ?? 0));
+    room.style.height = `${roomBelow(sizes())}px`;
+  };
   const report = () => {
-    const next = !following && goal === undefined && isEndHidden(sizes(), at);
+    const next =
+      (!following || waits) && goal === undefined && isEndHidden(sizes(), at);
     if (next === away) return;
     away = next;
     onAway(next);
@@ -122,12 +244,12 @@ export function followChat({
 
   const hold = (element: Element | null | undefined) => {
     mark = element
-      ? { element, offset: offsetOf(element), top: view.scrollTop }
+      ? { element, place: offsetOf(element) + view.scrollTop + fraction }
       : undefined;
   };
   // The smallest block at the upper edge: a step that closes above the lines being read must not move them.
   const holdPlace = () => {
-    if (following) return hold([...items()].at(-1));
+    if (pressedAt !== undefined && mark?.element.matches(opener)) return;
     const edge = view.getBoundingClientRect().top;
     const isBelow = (element: Element) =>
       element.getBoundingClientRect().bottom > edge + 1;
@@ -150,18 +272,58 @@ export function followChat({
     hold(block);
   };
   const keepPlace = () => {
-    if (mark === undefined || !mark.element.isConnected) return;
-    const shift = offsetOf(mark.element) - mark.offset;
+    if (mark === undefined || mark.element.getClientRects().length === 0)
+      return;
+    const grown =
+      offsetOf(mark.element) + view.scrollTop + fraction - mark.place;
+    if (Math.abs(grown) <= 0.5) return;
     if (moving) {
-      const grown = shift + view.scrollTop - mark.top;
-      if (Math.abs(grown) > 0.5) push(pushed - grown);
-    } else if (Math.abs(shift) > 0.5) moveTo(view.scrollTop + shift);
+      push(pushed - grown);
+      return;
+    }
+    mark = { ...mark, place: mark.place + grown };
+    moveTo(Math.max(0, view.scrollTop + fraction + grown));
+    if (kept === undefined) return;
+    kept = Math.max(0, kept + grown);
+    makeRoom();
+  };
+
+  // The first place that says so in the last message: a part marks where it writes, or what is still to be written.
+  const written = () =>
+    [...items()].at(-1)?.querySelector("[data-writing]") ?? undefined;
+  const lowerEdge = (element: Element) =>
+    element.getBoundingClientRect().bottom -
+    column.getBoundingClientRect().top +
+    pushed;
+  const lookForAsking = () => {
+    const item = [...items()].at(-1);
+    if (item === undefined || item === asking?.item) return;
+    const place = item.querySelector("[data-asking]");
+    asking = place === null ? undefined : { item, place };
+  };
+  const goalNow = () => {
+    // What the person does there moves nothing: the next message does.
+    if (asking !== undefined) {
+      const { place } = asking;
+      if (!place.isConnected || !place.hasAttribute("data-asking")) return at;
+      const { scrollMarginTop } = getComputedStyle(place);
+      const top = lowerEdge(place) - place.getBoundingClientRect().height;
+      const room = Number.parseFloat(scrollMarginTop) || roomAbove;
+      return Math.max(at, askingAt(sizes(), { top, room }));
+    }
+    const place = written();
+    return Math.max(
+      Math.min(Math.ceil(at), endOf(sizes())),
+      goalOf(sizes(), place && lowerEdge(place)),
+    );
   };
 
   const halt = () => {
     goal = undefined;
     arrived = undefined;
     lastFrame = 0;
+    flow = flowAt(at);
+    lift(false);
   };
   const arrive = () => {
     const done = arrived;
@@ -172,43 +334,70 @@ export function followChat({
   };
   const step = (now: number) => {
     frame = 0;
-    if (goal === undefined || held || moving) return;
+    if (goal === undefined || held || moving) {
+      lastFrame = 0;
+      return;
+    }
+    // Before `settle` hears of it. Counted from there, what has become shorter would count twice.
+    if (isCutShort(place())) {
+      makeRoom();
+      moveTo(at);
+    }
+    keepPlace();
+    lookForBars(now);
     const to = goal();
-    const passed = lastFrame === 0 ? 16 : Math.min(64, now - lastFrame);
+    const passed = lastFrame === 0 ? 16 : Math.min(100, now - lastFrame);
     lastFrame = now;
-    const way = to - at;
-    if (Math.abs(way) < 1) {
-      moveTo(to);
+    const pace =
+      goal === goalNow
+        ? paceFor(growth, flow, to - at, performance.now())
+        : calmPace;
+    flow = flowOn(flow, to, pace, passed);
+    moveTo(flow.at);
+    if (at === to && flow.speed === 0) {
       arrive();
       return;
     }
-    moveTo(at + way * (1 - Math.exp(-passed / glideMs)));
+    holdPlace();
     frame = requestAnimationFrame(step);
   };
   // The goal is asked anew in every frame, because an answer grows meanwhile.
   const glide = (to: () => number, done?: () => void) => {
     goal = to;
     arrived = done;
-    const place = to();
     if (still()) {
-      moveTo(place);
+      moveTo(to());
       arrive();
       return;
     }
-    // Only the last stretch of a long way is shown.
-    const way = place - at;
-    if (Math.abs(way) > view.clientHeight * 1.5)
-      moveTo(place - Math.sign(way) * view.clientHeight);
+    lift(true);
     if (frame === 0) frame = requestAnimationFrame(step);
     report();
   };
-  const glideToEnd = () => glide(() => endOf(sizes()));
+  // Asked for by the reader. Only the last stretch of a long way is shown.
+  const glideFar = (to: () => number, done?: () => void) => {
+    const way = to() - at;
+    if (Math.abs(way) > view.clientHeight * 1.5)
+      moveTo(to() - Math.sign(way) * view.clientHeight);
+    glide(to, done);
+  };
+
+  const endPress = () => {
+    window.clearTimeout(pressTimer);
+    if (pressedAt === undefined) return;
+    pressedAt = undefined;
+    holdPlace();
+    waits = following && !isAnswered && endOf(sizes()) - at > 0.5;
+    follow();
+    report();
+  };
 
   const letGo = () => {
     if (at <= 0) return;
     following = false;
+    askedAt = -Infinity;
     halt();
-    at = place();
+    take(place());
     holdPlace();
     report();
   };
@@ -217,45 +406,110 @@ export function followChat({
   const catchUp = () => {
     const top = place();
     if (moving && top >= lowest() - 1) reached = Math.min(reached, top);
-    if (Math.abs(top - at) <= ownMove) return;
-    const isCutShort = top < at && top >= lowest() - 1;
-    if (moving && !isCutShort) keepPlace();
-    if (!isCutShort)
+    if (Math.abs(top - seat) <= ownMove) return;
+    const isCut = isCutShort(top);
+    // `settle` answers that before it is seen.
+    if (isCut && !(moving && scrolled)) return;
+    if (moving && !isCut) keepPlace();
+    if (!isCut) {
+      const end = endOf({ ...sizes(), kept: undefined });
       following =
-        follows() &&
-        followsAfter(following, at, top, Math.min(endOf(sizes()), reached));
+        follows() && followsAfter(following, at, top, Math.min(end, reached));
+      if (!following) askedAt = -Infinity;
+    }
     if (!following) halt();
-    at = top;
+    take(top);
+    if (kept !== undefined && !moving) makeRoom();
     holdPlace();
     report();
   };
 
+  const follow = () => {
+    if (!following || waits || pressedAt !== undefined) return;
+    const way = goalNow() - at;
+    const brake = flow.speed * brakeMs;
+    if (goal === goalNow && brake > 1 && way < brake * 0.7) {
+      kept = Math.ceil(at + brake);
+      makeRoom();
+      return;
+    }
+    if (way <= 0.5) return;
+    const along = still() ? 0 : Math.min(alongWith(steps), way);
+    if (along > 0) {
+      moveTo(at + along);
+      holdPlace();
+    }
+    if (goal === undefined) glide(goalNow);
+  };
+  // How fast text comes is known before it fills the view.
+  const watchGrowth = () => {
+    lookForAsking();
+    const place = written();
+    const now = performance.now();
+    const next = place ? lowerEdge(place) : column.offsetHeight + pushed;
+    const more = next - front;
+    const isElsewhere = (place === undefined) !== (lastWritten === undefined);
+    // Below the last place that was written there may be more that has stood there all the time.
+    if (isElsewhere && place === undefined)
+      waits = endOf(sizes()) - at > view.clientHeight * 0.6;
+    front = next;
+    lastWritten = place;
+    if (isElsewhere || more <= 0) return;
+    const isSteady = now - lastStep < steadyMs;
+    lastStep = now;
+    steps = isSteady ? [...steps, more] : [more];
+    if (!isSteady && more >= leastLine) growth = grownBy(growth, more, now);
+  };
+
   const settle = () => {
     if (turn?.isConnected === false) turn = undefined;
-    const top = place();
-    const isCutShort = top < at - ownMove && top >= lowest() - 1;
-    room.style.height = `${roomBelow(sizes())}px`;
-    if (moving) {
-      if (!isCutShort) keepPlace();
+    const isCut = isCutShort(place());
+    // Lines that break anew have other heights, and no place from before means anything.
+    const isNewWidth = lastWidth !== view.clientWidth;
+    const isNewContent = lastContent !== column.offsetHeight;
+    lastWidth = view.clientWidth;
+    lastContent = column.offsetHeight;
+    if (isNewWidth) {
+      kept = undefined;
+      at = Math.min(at, endOf(sizes()));
+    }
+    makeRoom();
+    if (moving && scrolled) {
+      if (!isCut) keepPlace();
       catchUp();
       report();
       return;
     }
-    // The room may have made up for what the content has lost.
-    if (isCutShort && !held) moveTo(Math.min(at, lowest()));
+    if (isCut) moveTo(at);
     else catchUp();
-    if (held) return;
-    if (goal === undefined) keepPlace();
-    if (following) {
-      const end = endOf(sizes());
-      if (end <= at) moveTo(end);
-      else if (goal === undefined && end - at > 0.5) glideToEnd();
+    if (moving) keepPlace();
+    if (held || moving) {
+      report();
+      return;
     }
+    keepPlace();
+    if (pressedAt === undefined) {
+      if (isNewContent) waits = false;
+    } else if (performance.now() - pressedAt < pressMostMs) {
+      window.clearTimeout(pressTimer);
+      pressTimer = window.setTimeout(
+        endPress,
+        Math.max(pressQuietMs, pressedAt + pressStartMs - performance.now()),
+      );
+    } else endPress();
+    watchGrowth();
+    follow();
     report();
   };
 
   const open = () => {
     turn = undefined;
+    kept = undefined;
+    growth = undefined;
+    askedAt = -Infinity;
+    asking = undefined;
+    waits = false;
+    pressedAt = undefined;
     room.style.height = "0px";
     push(0);
     const last = turns().at(-1);
@@ -264,10 +518,14 @@ export function followChat({
     moveTo(
       openAt === "start" ? 0 : startsAtTurn ? Math.min(topOf(last), end) : end,
     );
-    at = view.scrollTop;
+    take(view.scrollTop);
     following = follows() && openAt !== "start" && at >= end - ownMove;
     if (startsAtTurn && !following) hold(last);
     else holdPlace();
+    lastWritten = written();
+    front = lastWritten ? lowerEdge(lastWritten) : column.offsetHeight;
+    lastContent = column.offsetHeight;
+    lastWidth = view.clientWidth;
     report();
   };
 
@@ -277,11 +535,26 @@ export function followChat({
     else act();
   };
 
+  // Whoever has set the agent to work wants to see what it does, wherever the view has been.
+  const begin = () => {
+    if (performance.now() - askedAt > askedMs) return;
+    askedAt = -Infinity;
+    isAnswered = true;
+    following = follows();
+    waits = false;
+    endPress();
+    whenStill(settle);
+  };
+
   const takeTurns = () => {
     const all = turns();
-    const ids = idsOf(all);
-    const change = changeOfTurns(turnIds, ids);
-    turnIds = ids;
+    const names = idsOf(all);
+    const change = changeOfTurns(turnIds, names);
+    turnIds = names;
+    const before = ids;
+    ids = new Set(idsOf([...items()]));
+    const last = [...ids].at(-1);
+    const isNew = last !== undefined && !before.has(last);
     if (change === "opened") {
       // Another text altogether: it shows its own place at once, even in the middle of a glide.
       halt();
@@ -289,20 +562,19 @@ export function followChat({
       open();
       return;
     }
+    isAnswered = true;
     if (change === "asked") {
+      endPress();
       turn = all.at(-1);
       if (moving) settle();
       whenStill(() => {
         following = follows();
         settle();
-        glideToEnd();
+        glideFar(goalNow);
       });
       return;
     }
-    if (following && goal === undefined) {
-      if (moving) keepPlace();
-      hold([...items()].at(-1));
-    }
+    if (isNew) begin();
     settle();
   };
 
@@ -336,8 +608,26 @@ export function followChat({
   const onRelease = (event: PointerEvent) => {
     // The pointer of a finger that scrolls ends at once; its touch goes on.
     if (!held || event.pointerType === "touch") return;
-    held = false;
-    release();
+    // After the click, which says what has been pressed.
+    window.setTimeout(() => {
+      held = false;
+      release();
+    });
+  };
+  const onClick = ({ target }: MouseEvent) => {
+    const pressed =
+      target instanceof Element ? target.closest(pressable) : null;
+    if (pressed === null || !column.contains(pressed)) return;
+    endPress();
+    catchUp();
+    if (fraction !== 0) moveTo(Math.round(at));
+    halt();
+    askedAt = pressed.matches(opener) ? -Infinity : performance.now();
+    if (pressed.matches(opener)) hold(pressed);
+    waits = false;
+    isAnswered = false;
+    pressedAt = performance.now();
+    pressTimer = window.setTimeout(endPress, pressStartMs);
   };
 
   // The margin and the place change in one frame, so nothing is seen of it.
@@ -352,7 +642,7 @@ export function followChat({
       push(0);
       moveTo(top);
     }
-    at = place();
+    take(place());
     holdPlace();
     release();
     const act = afterwards;
@@ -412,6 +702,7 @@ export function followChat({
     window.clearTimeout(restTimer);
     if (!moving) {
       catchUp();
+      take(place());
       holdPlace();
     }
     moving = true;
@@ -426,16 +717,27 @@ export function followChat({
 
   const sized = new ResizeObserver(settle);
   const changed = new MutationObserver(takeTurns);
+  // Another place may be written now, in something that keeps its height.
+  const marked = new MutationObserver(() => {
+    if (written() !== lastWritten) settle();
+  });
   turnIds = idsOf(turns());
+  ids = new Set(idsOf([...items()]));
   open();
   sized.observe(column);
   sized.observe(view);
   changed.observe(column, { childList: true });
+  marked.observe(column, {
+    childList: true,
+    subtree: true,
+    attributeFilter: ["data-writing"],
+  });
   view.addEventListener("scroll", onScroll, { passive: true });
   view.addEventListener("scrollend", onScrollEnd);
   view.addEventListener("wheel", onWheel, { passive: true });
   view.addEventListener("keydown", onKeyDown);
   column.addEventListener("pointerdown", onPress);
+  column.addEventListener("click", onClick, { capture: true });
   window.addEventListener("pointerup", onRelease);
   window.addEventListener("pointercancel", onRelease);
   view.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -445,7 +747,8 @@ export function followChat({
     toEnd: () =>
       whenStill(() => {
         following = follows();
-        glideToEnd();
+        waits = false;
+        glideFar(() => endOf(sizes()));
       }),
     toMessage: (id) => {
       const item = [...items()].find((each) => each.dataset["message"] === id);
@@ -463,14 +766,15 @@ export function followChat({
       };
       whenStill(() => {
         following = false;
-        glide(() => Math.min(topOf(item), endOf(sizes())), showFound);
+        glideFar(() => Math.min(topOf(item), endOf(sizes())), showFound);
       });
       return true;
     },
+    begin,
     stay: () => {
       following = false;
       halt();
-      at = place();
+      take(place());
       holdPlace();
       report();
     },
@@ -478,14 +782,18 @@ export function followChat({
       cancelAnimationFrame(frame);
       window.clearTimeout(foundTimer);
       window.clearTimeout(restTimer);
+      window.clearTimeout(pressTimer);
+      window.clearTimeout(layerTimer);
       moving = false;
       sized.disconnect();
+      marked.disconnect();
       changed.disconnect();
       view.removeEventListener("scroll", onScroll);
       view.removeEventListener("scrollend", onScrollEnd);
       view.removeEventListener("wheel", onWheel);
       view.removeEventListener("keydown", onKeyDown);
       column.removeEventListener("pointerdown", onPress);
+      column.removeEventListener("click", onClick, { capture: true });
       window.removeEventListener("pointerup", onRelease);
       window.removeEventListener("pointercancel", onRelease);
       view.removeEventListener("touchstart", onTouchStart);

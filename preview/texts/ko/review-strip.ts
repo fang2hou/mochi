@@ -20,7 +20,8 @@ export default {
     phone: "전화번호",
     phoneValue: "031-555-0178",
     phoneOther: "031-555-0173",
-    phoneAsks: "스캔본에서 끝자리 숫자가 흐릿합니다.",
+    phoneAsks:
+      "계약서 표와 바닥글의 끝자리 숫자가 서로 다릅니다. 어느 쪽이 맞나요?",
     terms: "결제 기한",
     termsValue: "30일",
     termsOther: "45일",

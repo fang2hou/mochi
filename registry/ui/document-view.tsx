@@ -14,9 +14,10 @@ import {
   useState,
 } from "react";
 import { IconButton } from "./button";
-import { cameraFor } from "./document-camera";
+import { around, cameraFor, hiddenAround } from "./document-camera";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import { fadeShown } from "./scroll-fade";
 import { watchSize } from "./together";
 import { useUiText } from "./ui-text";
 import "./document-view.css";
@@ -41,7 +42,7 @@ export interface DocumentViewProps extends Omit<
   readonly label: string;
   // A `DocumentPage`, a picture or anything else, with a `DocumentPlace` for everything that can light up.
   readonly children: ReactNode;
-  // The id of the place that is lit.
+  // The id of the place that is lit. Where one value stands twice on the page, both are lit and both stay in view.
   readonly place?: string;
   // The pointer rests on a place, or has left it.
   readonly onPlacePoint?: (place: string | undefined) => void;
@@ -51,6 +52,9 @@ export interface DocumentViewProps extends Omit<
   readonly onZoomChange?: (zoom: DocumentZoom) => void;
   // How many times its size the page has up close.
   readonly magnification?: number;
+  // Up close the words before the place stay in view with it, and the page comes only as close as they allow: for a form,
+  // where the name of a value stands before it.
+  readonly keepsLine?: boolean;
   // Leaves out the button that changes between the two.
   readonly hideZoom?: boolean;
   readonly closeLabel?: string;
@@ -67,6 +71,7 @@ export function DocumentView({
   defaultZoom = "whole",
   onZoomChange,
   magnification = 1.6,
+  keepsLine = false,
   hideZoom = false,
   closeLabel,
   wholeLabel,
@@ -96,31 +101,45 @@ export function DocumentView({
       const [box, sheet] = [frame.current, page.current];
       if (box === null || sheet === null || sheet.offsetWidth === 0)
         return undefined;
-      const spot =
+      const spots =
         target === undefined
-          ? null
-          : sheet.querySelector(`[data-place="${CSS.escape(target)}"]`);
+          ? []
+          : [
+              ...sheet.querySelectorAll(`[data-place="${CSS.escape(target)}"]`),
+            ].map((spot) => spot.getBoundingClientRect());
       const drawn = sheet.getBoundingClientRect();
       const scale = drawn.width / sheet.offsetWidth;
-      const lit = spot?.getBoundingClientRect();
+      const room = { width: box.clientWidth, height: box.clientHeight };
+      const size = { width: sheet.offsetWidth, height: sheet.offsetHeight };
       const camera = cameraFor(
-        { width: box.clientWidth, height: box.clientHeight },
-        { width: sheet.offsetWidth, height: sheet.offsetHeight },
-        lit && {
-          x: (lit.x - drawn.x) / scale,
-          y: (lit.y - drawn.y) / scale,
-          width: lit.width / scale,
-          height: lit.height / scale,
-        },
+        room,
+        size,
+        around(
+          spots.map(({ x, y, width, height }) => ({
+            x: (x - drawn.x) / scale,
+            y: (y - drawn.y) / scale,
+            width: width / scale,
+            height: height / scale,
+          })),
+        ),
         magnification,
+        keepsLine,
       );
+      const hidden = Object.entries<number>({
+        ...hiddenAround(room, size, camera),
+      });
       return () => {
         sheet.style.transform = `translate(${camera.x}px, ${camera.y}px) scale(${camera.scale})`;
+        for (const [side, past] of hidden)
+          box.style.setProperty(
+            `--document-fade-${side}`,
+            `${fadeShown(past, 0)}`,
+          );
         return undefined;
       };
     };
     look.current()?.();
-  }, [target, magnification]);
+  }, [target, magnification, keepsLine]);
 
   // It travels only on the way to another place: in a frame of another size it stands right at once.
   useEffect(() => {
@@ -132,11 +151,9 @@ export function DocumentView({
       const size = `${box.clientWidth} ${box.clientHeight} ${sheet.offsetWidth} ${sheet.offsetHeight}`;
       if (size === known) return undefined;
       known = size;
-      sheet.removeAttribute("data-travels");
+      box.removeAttribute("data-travels");
       cancelAnimationFrame(timer);
-      timer = requestAnimationFrame(() =>
-        sheet.setAttribute("data-travels", ""),
-      );
+      timer = requestAnimationFrame(() => box.setAttribute("data-travels", ""));
       return look.current();
     });
     watch.observe(box);
@@ -169,6 +186,7 @@ export function DocumentView({
           size="compact"
           tone="secondary"
           tooltipAlign="end"
+          tooltipSide="top"
           disabled={place === undefined}
           className="ui-document-view__zoom"
           onClick={() => {
@@ -221,6 +239,7 @@ export function DocumentPlace({
   box,
   className,
   style,
+  children,
   ...rest
 }: DocumentPlaceProps) {
   const { place, point } = use(LightingContext);
@@ -241,6 +260,10 @@ export function DocumentPlace({
       data-lit={place === id || undefined}
       onPointerMove={point && (() => point(id))}
       onPointerLeave={point && (() => point(undefined))}
-    />
+    >
+      {children !== undefined && (
+        <span className="ui-document-place__words">{children}</span>
+      )}
+    </span>
   );
 }

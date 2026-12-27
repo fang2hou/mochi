@@ -19,7 +19,7 @@ const marked = {
   "list.tsx": ["ui-list-header ui-chrome", "ui-list-label ui-chrome"],
   "badge.tsx": ["ui-badge ui-word"],
   "kbd.tsx": ["ui-kbd ui-word"],
-  "message.tsx": ["ui-message__content ui-content"],
+  "message.tsx": ["ui-message__content ui-prose ui-content"],
 } as const;
 
 for (const [file, classes] of Object.entries(marked))

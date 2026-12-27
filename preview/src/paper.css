@@ -94,10 +94,17 @@
 }
 
 .pv-paper__foot {
+  display: grid;
+  gap: 6px;
   padding-top: 14px;
   color: var(--color-text-3);
   font-size: var(--text-xs);
   line-height: 18px;
+}
+
+.pv-paper__again {
+  display: flex;
+  gap: 10px;
 }
 
 .pv-paper__code {
@@ -113,23 +120,4 @@
     var(--color-text) 7px 10px,
     transparent 10px 12px
   );
-}
-
-/* A crease runs over the left half of the figure: an 8 that may as well be a 3. */
-.pv-paper__worn {
-  position: relative;
-  display: inline-block;
-}
-
-.pv-paper__worn::after {
-  content: "";
-  position: absolute;
-  inset: 0 52% 0 -4%;
-  background: linear-gradient(
-    100deg,
-    transparent,
-    var(--color-surface) 40% 70%,
-    transparent
-  );
-  opacity: 0.94;
 }

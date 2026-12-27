@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AgentField } from "../../registry/ui/agent-field";
 import { Button } from "../../registry/ui/button";
 import { ContentTransition } from "../../registry/ui/content-transition";
-import { DocumentView } from "../../registry/ui/document-view";
+import { DocumentPlace, DocumentView } from "../../registry/ui/document-view";
 import {
   DrawnCheck,
   FeedbackButton,
@@ -25,7 +25,7 @@ import {
   type ReceiptPlace,
 } from "./expense-texts";
 import { useTexts } from "./language";
-import { Paper, Printed, WornPrint } from "./paper";
+import { Paper } from "./paper";
 import "./agent-work.css";
 
 const places = ["shop", "date", "category", "amount", "claim"] as const;
@@ -87,7 +87,7 @@ interface ReceiptPaperProps {
 
 function ReceiptPaper({ receipt, money }: ReceiptPaperProps) {
   const t = useTexts(expenseTexts);
-  const { lines, printed, time, amount } = receipt;
+  const { lines, printed, time, amount, printedTotal = amount, paid } = receipt;
   return (
     <Paper
       shape={receipt.shape}
@@ -96,7 +96,7 @@ function ReceiptPaper({ receipt, money }: ReceiptPaperProps) {
       head={
         <>
           <strong>
-            <Printed id="shop">{receipt.shop}</Printed>
+            <DocumentPlace id="shop">{receipt.shop}</DocumentPlace>
           </strong>
           <br />
           {receipt.place}
@@ -104,14 +104,18 @@ function ReceiptPaper({ receipt, money }: ReceiptPaperProps) {
       }
     >
       <p className="pv-paper__when">
-        <Printed id="date">{printed}</Printed>
-        <Printed id="claim">{time}</Printed>
+        <DocumentPlace id="date">{printed}</DocumentPlace>
+        <DocumentPlace id="claim">{time}</DocumentPlace>
       </p>
       <dl className="pv-paper__rows">
         {lines.map(([name, price], index) => (
           <div key={name}>
             <dt>
-              {index === 0 ? <Printed id="category">{name}</Printed> : name}
+              {index === 0 ? (
+                <DocumentPlace id="category">{name}</DocumentPlace>
+              ) : (
+                name
+              )}
             </dt>
             <dd>{money.write(price)}</dd>
           </div>
@@ -119,9 +123,19 @@ function ReceiptPaper({ receipt, money }: ReceiptPaperProps) {
         <div data-total>
           <dt>{t.total}</dt>
           <dd>
-            <Printed id="amount">{money.write(amount)}</Printed>
+            <DocumentPlace id="amount">
+              {money.write(printedTotal)}
+            </DocumentPlace>
           </dd>
         </div>
+        {paid !== undefined && (
+          <div>
+            <dt>{paid[0]}</dt>
+            <dd>
+              <DocumentPlace id="amount">{money.write(paid[1])}</DocumentPlace>
+            </dd>
+          </div>
+        )}
       </dl>
     </Paper>
   );
@@ -194,14 +208,6 @@ export function ExpenseClaim({
     );
   const sum = sumOf(rows);
   const place = pointed ?? (current?.split(" ")[1] as ReceiptPlace | undefined);
-  const worn = Object.fromEntries(
-    Object.entries(receipt.asks ?? {}).map(([key, ask]) => [
-      key,
-      key === "amount" && receipt.shape === "slip"
-        ? (ask.readings ?? []).map(({ value }) => money.write(Number(value)))
-        : [],
-    ]),
-  );
   return (
     <section className="pv-work ui-lined" aria-label={t.title}>
       <ReviewStrip
@@ -226,9 +232,14 @@ export function ExpenseClaim({
                       setOverview(false);
                     }}
                   >
-                    <span className="pv-work__lines">
-                      <span className="pv-work__name">
-                        {written(each, "shop")}
+                    <span className="pv-work__lines ui-ink-box">
+                      <span className="pv-work__head">
+                        <span className="pv-work__name">
+                          {written(each, "shop")}
+                        </span>{" "}
+                        <span className="pv-work__amount">
+                          {isClaimed ? money.write(amount) : t.notIncluded}
+                        </span>
                       </span>{" "}
                       <span className="pv-work__facts">
                         <InlineMeta
@@ -239,9 +250,6 @@ export function ExpenseClaim({
                           ]}
                         />
                       </span>
-                    </span>{" "}
-                    <span className="pv-work__amount">
-                      {isClaimed ? money.write(amount) : t.notIncluded}
                     </span>
                   </button>
                 </li>
@@ -290,17 +298,15 @@ export function ExpenseClaim({
               animateHeight={false}
               className="pv-work__paper"
             >
-              <WornPrint value={worn}>
-                <DocumentView
-                  label={t.receiptOf(receipt.shop)}
-                  place={place}
-                  onPlacePoint={(id) =>
-                    setPointed(id as ReceiptPlace | undefined)
-                  }
-                >
-                  <ReceiptPaper receipt={receipt} money={money} />
-                </DocumentView>
-              </WornPrint>
+              <DocumentView
+                label={t.receiptOf(receipt.shop)}
+                place={place}
+                onPlacePoint={(id) =>
+                  setPointed(id as ReceiptPlace | undefined)
+                }
+              >
+                <ReceiptPaper receipt={receipt} money={money} />
+              </DocumentView>
             </ContentTransition>
             <ContentTransition value={receipt.id} className="pv-work__side">
               <div className="pv-work__fields">

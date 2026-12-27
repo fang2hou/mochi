@@ -30,6 +30,8 @@ export interface SupplierPaper {
     label: string,
     printed?: string,
   ])[];
+  // A value that stands on it a second time, just below, and not the same.
+  readonly again?: readonly [field: string, printed: string];
   readonly foot: string;
 }
 
@@ -147,8 +149,16 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           {
             id: "phone",
             label: "代表電話",
-            value: "052-010-4142",
+            value: "052-010-4148",
             document: "contract",
+            ask: {
+              flag: "不一致",
+              why: "契約書の表とフッターで末尾の数字が異なります。どちらが正しいですか？",
+              readings: [
+                { value: "052-010-4148", note: "契約書の表" },
+                { value: "052-010-4143", note: "契約書のフッター" },
+              ],
+            },
           },
           {
             id: "mail",
@@ -183,10 +193,6 @@ export const supplierTexts = defineTexts<SupplierTexts>({
             label: "直通電話",
             value: "052-010-4178",
             document: "contract",
-            ask: {
-              why: "スキャンがかすれて末尾の数字が判別できません。",
-              readings: [{ value: "052-010-4178" }, { value: "052-010-4173" }],
-            },
           },
           {
             id: "contactMail",
@@ -326,12 +332,13 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           ["register", "会社法人等番号"],
           ["founded", "会社成立の年月日"],
           ["state", "本店都道府県"],
-          ["tax", "登録番号（参考記載）"],
           ["street", "本店所在地"],
           ["city", "市区町村"],
           ["zip", "郵便番号"],
           ["country", "国名"],
+          ["tax", "登録番号（参考記載）"],
         ],
+        again: ["tax", "T3180001062418"],
         foot: "2026年11月30日 交付",
       },
       {
@@ -364,7 +371,6 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           ["direct", "直通番号"],
           ["contactMail", "連絡先メール"],
           ["orders", "発注窓口"],
-          ["phone", "代表電話"],
           ["mail", "代表窓口"],
           ["website", "Webサイト"],
           ["currency", "決済通貨"],
@@ -373,7 +379,9 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           ["freight", "配送料"],
           ["start", "契約開始日"],
           ["renewal", "更新条件"],
+          ["phone", "代表電話"],
         ],
+        again: ["phone", "052-010-4143"],
         foot: "2026年12月14日 締結",
       },
     ],
@@ -390,7 +398,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
       "国税庁の適格請求書発行事業者公表サイトにこの登録番号が見当たりません。保存は中断されました。",
     rejectedAsk: {
       flag: "照合エラー",
-      why: "公表サイトのデータに該当する番号がありません。スキャン画像の先頭の「8」が「3」の可能性があります。",
+      why: "公表サイトのデータに該当する番号がありません。同じ証明書のフッターでは、表の「8」が「3」と印字されています。",
       readings: [
         { value: "T3180001062418", note: "該当あり：株式会社青葉紙業" },
         { value: "T8180001062418", note: "該当なし" },
@@ -417,7 +425,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           },
           { plan: "36項目を入力中", result: "36項目の入力完了", ms: 1700 },
         ],
-        text: "フォームへの入力が終わりました。36項目のうち31項目は書類どおりです。残りの5項目だけ確認をお願いします。2023年からの変更が3件、文字のかすれが1件、書類間の食い違いが1件あります。",
+        text: "フォームへの入力が終わりました。36項目のうち31項目は書類どおりです。残りの5項目だけ確認をお願いします。2023年からの変更が3件、2通りに印字された電話番号が1件、書類間の食い違いが1件あります。",
         work: { kind: "supplier" },
       },
       registered: {
@@ -546,8 +554,16 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           {
             id: "phone",
             label: "总机电话",
-            value: "0573-85550142",
+            value: "0573-85550148",
             document: "contract",
+            ask: {
+              flag: "不一致",
+              why: "供货协议表格与页脚的最后一位数字不一致，哪一个是正确的？",
+              readings: [
+                { value: "0573-85550148", note: "协议表格" },
+                { value: "0573-85550143", note: "协议页脚" },
+              ],
+            },
           },
           {
             id: "mail",
@@ -582,13 +598,6 @@ export const supplierTexts = defineTexts<SupplierTexts>({
             label: "直线电话",
             value: "0573-85550178",
             document: "contract",
-            ask: {
-              why: "扫描件里最后一位数字不太清晰。",
-              readings: [
-                { value: "0573-85550178" },
-                { value: "0573-85550173" },
-              ],
-            },
           },
           {
             id: "contactMail",
@@ -728,12 +737,13 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           ["register", "注册号"],
           ["founded", "成立日期"],
           ["state", "省份"],
-          ["tax", "纳税人识别号"],
           ["street", "住所"],
           ["city", "城市"],
           ["zip", "邮政编码"],
           ["country", "国家"],
+          ["tax", "纳税人识别号"],
         ],
+        again: ["tax", "913304026971413275"],
         foot: "核发日期 2026年11月30日",
       },
       {
@@ -766,7 +776,6 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           ["direct", "直线电话"],
           ["contactMail", "工作邮箱"],
           ["orders", "接单邮箱"],
-          ["phone", "总机电话"],
           ["mail", "企业邮箱"],
           ["website", "网站"],
           ["currency", "结算币种"],
@@ -775,7 +784,9 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           ["freight", "运费条款"],
           ["start", "生效日期"],
           ["renewal", "续约方式"],
+          ["phone", "总机电话"],
         ],
+        again: ["phone", "0573-85550143"],
         foot: "签署日期 2026年12月14日",
       },
     ],
@@ -790,7 +801,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
     rejectedNote: "税务登记名录中查不到该纳税人识别号，尚未保存任何内容。",
     rejectedAsk: {
       flag: "未通过",
-      why: "税务局登记名录中没有这个号码对应的企业。扫描件里的 8 也可能是 3。",
+      why: "税务局登记名录中没有这个号码对应的企业。同一份证明的页脚中，表格里的 8 印为 3。",
       readings: [
         { value: "913304026971413275", note: "查到企业为青禾纸业有限公司" },
         { value: "913304026971418275", note: "未查到对应企业" },
@@ -813,7 +824,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           },
           { plan: "正在填写 36 个字段", result: "已填写 36 个字段", ms: 1700 },
         ],
-        text: "登记表已经填好了。36 项里有 31 项与材料完全一致，还有 5 项需要你确认，其中 3 项自 2023 年以来有变更，1 项字迹模糊，1 项在两份材料里不一致。",
+        text: "登记表已经填好了。36 项里有 31 项与材料完全一致，还有 5 项需要你确认，其中 3 项自 2023 年以来有变更，1 项电话号码印有两个版本，1 项在两份材料里不一致。",
         work: { kind: "supplier" },
       },
       registered: {
@@ -935,8 +946,16 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           {
             id: "phone",
             label: "Main phone",
-            value: "(503) 555-0142",
+            value: "(503) 555-0148",
             document: "contract",
+            ask: {
+              flag: "Conflict",
+              why: "The last digit differs between the table and the footer of the agreement. Which one is right?",
+              readings: [
+                { value: "(503) 555-0148", note: "Agreement table" },
+                { value: "(503) 555-0143", note: "Agreement footer" },
+              ],
+            },
           },
           {
             id: "mail",
@@ -971,13 +990,6 @@ export const supplierTexts = defineTexts<SupplierTexts>({
             label: "Direct line",
             value: "(503) 555-0178",
             document: "contract",
-            ask: {
-              why: "The last digit is blurry on the scan.",
-              readings: [
-                { value: "(503) 555-0178" },
-                { value: "(503) 555-0173" },
-              ],
-            },
           },
           {
             id: "contactMail",
@@ -1117,12 +1129,13 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           ["register", "Registry number"],
           ["founded", "Date of incorporation"],
           ["state", "State"],
-          ["tax", "EIN"],
           ["street", "Principal office"],
           ["city", "City"],
           ["zip", "ZIP code"],
           ["country", "Country"],
+          ["tax", "EIN"],
         ],
+        again: ["tax", "93-0413276"],
         foot: "Issued November 30, 2026",
       },
       {
@@ -1156,7 +1169,6 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           ["direct", "Direct phone"],
           ["contactMail", "Contact email"],
           ["orders", "Purchase orders"],
-          ["phone", "Main phone"],
           ["mail", "General email"],
           ["website", "Website"],
           ["currency", "Currency"],
@@ -1165,7 +1177,9 @@ export const supplierTexts = defineTexts<SupplierTexts>({
           ["freight", "Shipping"],
           ["start", "Effective date"],
           ["renewal", "Renewal"],
+          ["phone", "Main phone"],
         ],
+        again: ["phone", "(503) 555-0143"],
         foot: "Signed December 14, 2026",
       },
     ],
@@ -1181,7 +1195,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
     rejectedNote: "This EIN doesn't match IRS TIN records. Nothing was saved.",
     rejectedAsk: {
       flag: "Rejected",
-      why: "IRS TIN matching has no record of a company under this EIN. On the scan, the 8 could be a 3.",
+      why: "IRS TIN matching has no record of a company under this EIN. The footer of the same certificate prints a 3 where the table has an 8.",
       readings: [
         { value: "93-0413276", note: "Match: Alder Paper Co." },
         { value: "93-0418276", note: "No match" },
@@ -1213,7 +1227,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
               ms: 1700,
             },
           ],
-          text: "I've filled out the form. 31 of the 36 fields match the documents cleanly. Five need your call: three changed since 2023, one is blurry on the scan, and one conflicts across documents.",
+          text: "I've filled out the form. 31 of the 36 fields match the documents cleanly. Five need your call: three changed since 2023, one phone number is printed in two versions, and one conflicts across documents.",
           work: { kind: "supplier" },
         },
       registered: {

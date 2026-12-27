@@ -43,6 +43,13 @@
   initial-value: 0px;
 }
 
+/* How much further than the page a piece of it goes that stands elsewhere, such as a title at the edge. */
+@property --part-shift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @layer components {
   /* The room beside the page. The sheet hangs on its inner edge, so both go as one. */
   .ui-sidebar-place {
@@ -187,6 +194,15 @@
 
   .ui-sidebar-inset[data-moving] > .ui-sidebar-inset__content:dir(rtl) {
     transform: translateX(calc(var(--page-shift) * -1));
+  }
+
+  .ui-sidebar-inset[data-moving] [data-page-part] {
+    translate: var(--part-shift);
+    will-change: translate;
+  }
+
+  .ui-sidebar-inset[data-moving] [data-page-part]:dir(rtl) {
+    translate: calc(var(--part-shift) * -1);
   }
 
   .ui-sidebar-sheet > .ui-panel-line {
@@ -336,6 +352,27 @@
 
   .ui-sidebar__item > svg {
     align-self: center;
+  }
+
+  /* A badge keeps the room beside it that it has above and below. */
+  .ui-sidebar__item:has(.ui-badge) {
+    --holder-height: var(--sidebar-row);
+    --holder-radius: var(--sidebar-radius);
+    --holder-inset: calc((var(--sidebar-row) - 24px) / 2);
+
+    padding-inline-end: var(--holder-inset);
+  }
+
+  .ui-sidebar__trailing:has(> .ui-badge) {
+    display: flex;
+    align-self: center;
+  }
+
+  /* In the higher row of a phone it lies too far in for the corner of the row. */
+  @media not (pointer: coarse) {
+    .ui-sidebar__trailing:not(.ui-sidebar-drawer *) > .ui-badge {
+      border-radius: var(--inner-radius);
+    }
   }
 
   .ui-sidebar__item:focus-visible {

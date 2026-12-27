@@ -1,0 +1,87 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Its pieces stand in the row of the field, with the caret behind them. */
+  .ui-address-path {
+    display: contents;
+  }
+
+  .ui-address-path__piece {
+    --touch-block: -4px;
+    --touch-inline: -1px;
+
+    flex: none;
+    max-width: 100%;
+    height: 26px;
+    margin: 0;
+    padding: 0 var(--space-2);
+    border: 0;
+    border-radius: var(--inner-radius);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 500;
+    line-height: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ui-address-path__piece:hover:not(:disabled) {
+      background: var(--color-row-hover);
+    }
+  }
+
+  .ui-address-path__piece:active:not(:disabled) {
+    --press-shade: 8%;
+  }
+
+  .ui-address-path__piece:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -1px;
+  }
+
+  .ui-address-path__piece:disabled {
+    cursor: default;
+  }
+
+  .ui-address-path__piece[data-current] {
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+  }
+
+  .ui-address-path__piece[data-later] {
+    color: var(--color-text-3);
+  }
+
+  /* One after the other along the row; each is on its way before the one in front of it has come to rest. */
+  .ui-address-path__piece--new {
+    animation: ui-address-piece-in var(--duration-release) var(--spring-snappy)
+      backwards;
+    animation-delay: calc(var(--turn) * 90ms);
+  }
+
+  .ui-address-path__gone {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .ui-address-flight {
+    position: fixed;
+    z-index: var(--layer-tooltip);
+    margin: 0;
+    padding: 0 var(--space-2);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
+@keyframes ui-address-piece-in {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}

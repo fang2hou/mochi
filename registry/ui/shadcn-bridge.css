@@ -21,11 +21,11 @@
   --input: var(--color-border-strong);
   --ring: var(--color-accent);
   --radius: var(--radius-tool);
-  --chart-1: var(--color-accent);
-  --chart-2: var(--color-ai);
-  --chart-3: var(--color-success);
-  --chart-4: var(--color-warning);
-  --chart-5: var(--color-danger);
+  --chart-1: var(--color-series-1);
+  --chart-2: var(--color-series-2);
+  --chart-3: var(--color-series-3);
+  --chart-4: var(--color-series-4);
+  --chart-5: var(--color-series-5);
   --sidebar: var(--color-desk);
   --sidebar-foreground: var(--color-text);
   --sidebar-primary: var(--color-accent);

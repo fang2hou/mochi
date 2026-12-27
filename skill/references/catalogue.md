@@ -10,6 +10,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Inputs
 
+- `address-field`: A postal address as on an envelope: postal code, places and number on one line, and building, with data from `source` for `japan` or `china`. Not for: a single place name from a list (`combobox`), or a free-form address (`textarea`).
 - `checkbox`: Opt-in agreement or multi-select list items submitted with a form. Not for: settings that apply immediately (`switch`).
 - `code-input`: One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 - `combobox`: Filtering many options by typing; multi-select renders chips. Not for: fewer than about 10 options (`select`).
@@ -38,6 +39,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `dialog`: Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen. Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 - `drawer`: Edge panel for details or lists while keeping page context; a bottom sheet on mobile. Not for: prompts (`alert-dialog`) or short tasks (`dialog`).
 - `menu`: A menu of commands opened by a button. Not for: form selection (`select`), or one to two actions that fit inline (`button`).
+- `menubar`: All commands of a desktop-like app, such as an editor, in a row of menus. While one is open, the pointer and the arrow keys open its neighbor. The rows are those of `menu` under names like `MenubarItem`. Not for: a single menu (`menu`), a website’s navigation (`navigation-menu`), or frequent actions as icons (`toolbar`).
 - `popover`: Anchored popup for filters, details, or two to three fields. Not for: commands (`menu`), or hover hints (`tooltip`).
 - `portal-host`: Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window. Not for: an ordinary page; nothing is needed there.
 - `preview-card`: Hover preview for links, with automatically spaced slots for a type icon, title and muted subtitle, summary text, and `DescriptionList` metadata. Not for: interactive or exclusive content (`popover`), or a type `badge` redundant with the type icon.
@@ -48,6 +50,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `avatar`: A person’s photo, short name, or initials; group with `AvatarGroup`.
 - `badge`: Single-word filled status indicator. Not for: attributes, tags, or people (`chip`), or actions (`button`).
+- `chart`: Bars, lines, areas, a share of a whole (`PieChart`), and a small `Sparkline` for a tile or a table row. `config` names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; `loading` and `empty` keep the height. Not for: one figure (`stat-tile`), one share of a limit (`meter`, `circular-progress`), or exact comparison of many values (`table`). For more than five series, group the smallest.
 - `chip`: An attribute, topic, or tag alongside others. Not for: status (`badge`) or filter buttons (`toggle`).
 - `error-banner`: Section-level error message and next step. Not for: informational callouts (`notice`), or field errors (`field`).
 - `feedback`: Async action button showing an inline spinner, animated checkmark, and single border pulse (`FeedbackButton`, `useFeedback`). Not for: background page loading (`skeleton`, `progress`).
@@ -55,6 +58,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `metadata`: Single-line facts or counts distinguished by spacing and weight (`InlineMeta`, `InlineCounts`), or two-column key-value pairs (`DescriptionList`). Not for: status (`badge`), aligned multi-row columns (`list`, `table`), or headline page metrics (`stat-tile`).
 - `meter`: Share of a fixed limit, like storage or quota. Not for: progress (`progress`).
 - `progress`: Task completion progress. Not for: usage against a quota (`meter`), or indeterminate work (`spinner`).
+- `prose`: Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll. Not for: interface text, or a message in a chat (`message` includes it).
 - `separator`: Divider between groups where spacing isn’t enough. Not for: dividers between inline facts (use spacing, color, or `chip`), or under a page header.
 - `skeleton`: Loading placeholder bar sized to a single word, image, or button. Not for: text blocks, lists, tables, cards, or charts (`skeleton-shape`), or button actions (`feedback`).
 - `skeleton-shape`: Height-matched loading placeholders for text blocks, lists, tables, cards, or charts inside a `SkeletonGroup` (announced once to screen readers), animated via `ContentTransition`. Not for: a single value (`skeleton`), pending button actions (`feedback`), or unshaped loading (`spinner`).
@@ -68,11 +72,13 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `breadcrumb`: The path from the top level to the current page. Write every level: what does not fit folds in the middle into a menu by itself, and the current page (`BreadcrumbPage`) truncates last. Pass a router link through `render` on `BreadcrumbLink`. Not for: steps of a process (`agent-steps`), or switching between sibling views (`tabs`).
 - `button-pair`: Two equal-weight actions that fit narrow containers. Not for: actions in a dialog footer (`DialogFooter`).
 - `card`: A page section with a title, content, and actions. Not for: nested cards (use `surface` or spacing), or list rows (`list`).
+- `carousel`: A row of equal items one swipes through, on native scrolling with snap points. `itemWidth` sets the least width, so as many fit as there is room for, and `peek` how much of the next one shows. Add `CarouselControls`, or `CarouselPrevious`, `CarouselNext`, `CarouselDots`, and `CarouselCount` separately; they hide when everything fits. It never plays by itself. Not for: content everyone has to see (stack it, or use `card`s in a grid), or sibling views (`tabs`).
 - `collapsible`: Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents. Not for: multiple sections (`accordion`).
 - `data-table`: Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via `maxHeight`; each is off until its prop turns it on. Below `cardsBelow` (560 px), rows become cards titled by the `primary` column. Without `rowCount` it sorts, searches, and pages `data` itself; with `rowCount` it shows `data` as given and only reports changes, so a server or another table engine can drive it. Not for: a short static table (`table`), or rows that open something (`list`).
 - `empty-state`: Placeholder for an empty list or view, with a first action. Not for: loading (`skeleton`) or errors (`error-banner`).
 - `error-boundary`: Isolates a UI section so runtime errors leave the rest of the page working.
 - `list`: Interactive rows that open an item, with status and actions. Not for: metrics to compare (`table`).
+- `navigation-menu`: The head of a website: links and names that open panels of links. All panels are one surface that glides to its next place and size. Where the names do not fit, the same items fold into a `drawer` by themselves. `columns` on the content, `icon` and `description` on a link, `active` for the current page; pass a router link through `render`. Not for: the navigation of an app (`sidebar`), commands (`menu`, `menubar`), or sibling views (`tabs`).
 - `notice`: Persistent inline callout for a page or section. Not for: alerts (`toast`), or recoverable errors (`error-banner`).
 - `page`: Full-viewport multi-column screen layout; use `CenteredPage` for a single centered card.
 - `page-header`: Top bar of a screen: current location, title, and actions.
@@ -148,7 +154,24 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Helpers
 
 - `activity-row`: Shared row primitive for agent activity (icon, label, time, and expandable details) used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.
+- `address`: Types for an address, `AddressSource`, and `AddressCountry`, plus `addressLines` and `formatAddress` for writing an address as on an envelope or on one line.
+- `address-agreement`: Decides whether the postal code and the places of `address-field` belong together, and which one follows the other.
+- `address-building`: Renders the optional building and room field inside `Address`.
+- `address-china`: Country definition for mainland China in `address-field`, supporting pinyin and pinyin-initial search without bundled place names.
+- `address-files`: Builds an address `source` for `country` from per-prefecture data files loaded on demand through `load`.
+- `address-filled`: Captures browser autofill values for address levels that do not have a dedicated text input of their own.
+- `address-japan`: Country definition for Japan in `address-field`, supporting seven-digit postal codes and kana or romaji search without bundled place names.
+- `address-list`: Builds an `AddressSource` via `addressList(country, load)` from app-loaded places, providing search and postal code lookup.
+- `address-movement`: Moves a chosen place name from the panel up into the path row of `address-places`.
+- `address-panel`: Renders the panel below `address-places` with the pressable place names of the active level.
+- `address-path`: Renders the chosen place pieces inside `address-places` as pressable items in a row.
+- `address-places`: Renders the inline row of chosen places and street number inside `Address`, or places alone when `number={false}`.
+- `address-postal-code`: Renders the postal code inside `Address`, with what is said about it and the choice between several codes.
+- `address-root`: Provides the state and actions of `Address` to its compound parts.
+- `address-texts`: The words the parts of `address-field` share, in every language.
 - `announcement`: Polite screen reader live-region announcement for state changes without visible text. Not for: errors (`error-banner`) or toasts (`toast`), which already announce.
+- `beside`: Finds the next item for arrow-key navigation across items that wrap over multiple rows.
+- `chat-flow`: Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.
 - `column-layout`: Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.
@@ -170,6 +193,9 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `is-composing`: Checks if a key press is part of IME composition before handling Enter or Escape.
 - `letter-transition`: Renders `text-morph` character transitions while keeping the full text intact in the DOM.
 - `plate-motion`: Springs for a background sliding along a row that can redirect at any time.
+- `postal-code`: The digits, the hyphen, and the caret of `postal-code-field` after a keystroke.
+- `postal-code-field`: Standalone postal code input with 〒, numeric keyboard, automatic hyphen, full-width digit normalization, and paste support, without looking anything up.
+- `postal-icon`: Renders the 〒 postal mark with a stroke matching the icon set, for use with `Icon`.
 - `press`: Classes and scale for press feedback on a custom control (`pressClass`, `pressScale`), or on a label and its control together (`pressWholeClass`). Not for: `button`, `toggle`, `menu`, `list`, and other components that include it.
 - `questionnaire-state`: Tracks question completion, form payload, formatted answer summary, and next-question navigation.
 - `rest-unseen`: Pauses every endless `ui-` animation while it is out of view; imported beside the sheet that has one.
@@ -185,15 +211,18 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `soft-plates`: Animates list highlight surfaces in the browser along the path computed by `soft-ground`.
 - `soft-shape`: Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.
 - `spinner-film`: The frames of the kneaded `spinner` as one path, so a transform alone plays them.
+- `steady-text`: Works out how much of a text that comes in lumps is to be shown, for `use-steady-text`.
 - `success-glow`: Subtle edge glow on a custom control after its checkmark draws: call `successGlow(control, { after })` in the press handler. Configured with `--glow-color`, `--glow-spread`, and `--glow-duration`. Not for: `feedback`, `checkbox`, and `toast`, which include it; background value changes, initial render, errors, or decoration.
 - `text-diff`: Computes shared characters and per-character interpolation paths between two strings, even mid-transition.
 - `time-format`: Locale-aware clock times, durations, and dates.
 - `toggle-icon`: Crossfades an outline icon to its filled state in place, for custom buttons with `aria-pressed`: `<ToggleIcon off={…} on={…} />`. Not for: a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.
 - `transcript`: Live voice transcript: finalized words at full contrast, interim or unspoken words muted.
+- `use-address`: Manages address state across levels, postal lookup and place search, stale or failed requests, and mismatches between postal code and places.
 - `use-audio-level`: Reads `MediaStream` volume for `level` in `dictation`, `audio-visualizer`, and `voice-conversation`. Expects an app-provided stream; requests no mic.
 - `use-auto-height`: Sizes a text input’s height to fit its content.
 - `use-follow-end`: Follows growing content at the end of a `scroll-area` until the user scrolls up.
 - `use-now`: Live current time for timers and counters.
+- `use-steady-text`: Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.
 - `use-takeover`: Focus management for a mode that replaces the current view: claims focus, closes on Escape, and restores focus.
 - `voice-look`: Eye and mouth geometry for `voice-avatar` across states, including blink and smile timing.
 - `voice-motion`: Voice-driven motion: the level as a number or a per-frame function, its rise and fall, and the spring of the avatar’s shape.

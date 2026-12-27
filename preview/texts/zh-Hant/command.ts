@@ -48,6 +48,7 @@ export default {
     cities: ["台北", "高雄", "台中", "台南", "新竹", "桃園"],
     chosen: "上次執行",
     none: "尚無紀錄",
+    keywordsHint: "試試「發票」",
     keywordsOf: {
       members: ["人員", "團隊", "同事"],
       invoices: ["發票", "付款", "請款"],

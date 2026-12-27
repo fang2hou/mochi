@@ -21,7 +21,8 @@ export default {
     phone: "Téléphone",
     phoneValue: "04 65 71 01 78",
     phoneOther: "04 65 71 01 73",
-    phoneAsks: "Le dernier chiffre est peu lisible sur le scan.",
+    phoneAsks:
+      "Le dernier chiffre diffère entre le tableau et le pied de page du contrat. Lequel est le bon ?",
     terms: "Échéance",
     termsValue: "30 jours",
     termsOther: "45 jours",

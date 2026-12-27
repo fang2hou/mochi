@@ -566,7 +566,7 @@ export const agents = {
       <AgentField
         label="Total"
         value={`$${40 + turn}.60`}
-        asks="The last digit is worn."
+        asks="The two totals differ."
         readings={[{ value: "$43.60" }, { value: "$48.60" }]}
         onCheck={nothing}
       />
@@ -577,7 +577,7 @@ export const agents = {
           Total <strong>{`$${40 + turn}.60`}</strong>
         </BaseCollapsible.Trigger>
         <BaseCollapsible.Panel>
-          <p>The last digit is worn.</p>
+          <p>The two totals differ.</p>
           <button type="button">$43.60</button>
           <button type="button">$48.60</button>
         </BaseCollapsible.Panel>

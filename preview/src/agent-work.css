@@ -39,6 +39,7 @@
   min-width: 0;
 }
 
+/* What has a frame or a ground has it on the edge of the card, and the words of every row stand inside by the same. */
 .pv-work__fields {
   display: grid;
   gap: var(--space-1);
@@ -57,21 +58,19 @@
 .pv-work__rows {
   display: grid;
   gap: var(--space-1);
-  margin: 0 calc(var(--space-6) * -1);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .pv-work__row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-8);
+  align-items: center;
   width: 100%;
   min-height: 48px;
   padding: var(--space-2) var(--space-6);
   border: 0;
-  border-radius: var(--surface-radius-control);
+  border-radius: var(--radius-button);
   corner-shape: squircle;
   background: none;
   text-align: start;
@@ -94,13 +93,20 @@
 }
 
 .pv-work__lines {
-  display: grid;
+  flex: 1;
   min-width: 0;
+}
+
+.pv-work__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-size: var(--text-md);
 }
 
 .pv-work__name {
   color: var(--color-text-strong);
-  font-size: var(--text-md);
   font-weight: 700;
 }
 
@@ -110,7 +116,6 @@
 
 .pv-work__amount {
   flex: none;
-  font-size: var(--text-md);
 }
 
 .pv-work__row[data-out] .pv-work__name {
@@ -126,7 +131,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding-top: var(--space-6);
+  padding: var(--space-6) var(--space-6) 0;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-strong);
   font-size: var(--text-3xl);
@@ -139,7 +144,16 @@
 }
 
 .pv-work__sections {
-  margin-inline: calc(var(--space-5) * -1);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.pv-work__sections .ui-collapsible__trigger {
+  padding-inline: var(--space-6);
+}
+
+.pv-work__sections .ui-collapsible__content {
+  padding-inline: 0;
 }
 
 .pv-work__foot {
@@ -149,6 +163,10 @@
   gap: var(--space-8);
   min-height: 36px;
   color: var(--color-text-2);
+}
+
+.pv-work__foot > p {
+  padding-inline: var(--space-6);
 }
 
 .pv-work__done {
@@ -179,6 +197,15 @@
     position: sticky;
     z-index: 1;
     top: 0;
+  }
+
+  /* Nothing that passes below it shows at its round corners. */
+  .pv-work__paper::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--space-4) * -1) 0;
+    background: var(--surface-color);
   }
 
   .pv-work__paper .ui-document-view {
