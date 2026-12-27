@@ -24,6 +24,9 @@ export interface Receipt {
   readonly printed: string;
   readonly time: string;
   readonly lines: readonly (readonly [name: string, amount: number])[];
+  // Where the total printed is not the amount.
+  readonly printedTotal?: number;
+  readonly paid?: readonly [by: string, amount: number];
   readonly foot: string;
   // What the claim says.
   readonly date: string;
@@ -170,6 +173,8 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
           ["日替わりランチ ×2", 2800],
           ["ブレンドコーヒー ×2", 1080],
         ],
+        printedTotal: 3380,
+        paid: ["クレジット", 3880],
         foot: "ご来店ありがとうございました。",
         date: "12月17日",
         category: "接待交際費",
@@ -183,10 +188,11 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ],
           },
           amount: {
-            why: "折り目で百の位がはっきり読めません。明細の合計は3,880円です。",
+            flag: "不一致",
+            why: "レシートの合計欄とカード支払額が一致しません。明細の合計はカード支払額と同じ3,880円です。",
             readings: [
-              { value: "3880", note: "明細の合計と一致" },
-              { value: "3380" },
+              { value: "3880", note: "カード支払（明細と一致）" },
+              { value: "3380", note: "レシートの合計欄" },
             ],
           },
         },
@@ -224,7 +230,8 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
           {
             plan: "6件の領収書を読み取り中",
             result: "6件中5件を読み取り完了",
-            detail: "IMG_2214.jpg はピンぼけのため読み取れませんでした。",
+            detail:
+              "IMG_2214.jpg はレシートの上半分しか写っておらず、合計金額がありません。",
             ms: 2600,
             failed: true,
           },
@@ -234,10 +241,10 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ms: 1500,
           },
         ],
-        text: "5件は読み取れましたが、**IMG_2214.jpg** がぼやけていて店名と金額が判別できません。撮り直した画像を送ってもらえますか？それとも今回は精算から外しますか？",
-        next: ["撮り直した写真を送ります", "その1枚は外してください"],
+        text: "5件は入力できましたが、**IMG_2214.jpg** はレシートの下半分が切れていて合計金額がありません。全体が写った写真を送ってもらえますか？それとも今回は精算から外しますか？",
+        next: ["全体が写った写真を送ります", "その1枚は外してください"],
       },
-      撮り直した写真を送ります: {
+      全体が写った写真を送ります: {
         sends: [{ name: "IMG_2231.jpg", bytes: 2050000 }],
         steps: [
           {
@@ -251,7 +258,7 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ms: 1400,
           },
         ],
-        text: "はっきり読めました、駅のコインロッカー代ですね。6件すべて入力しました。4箇所だけ確認をお願いします。",
+        text: "全体が確認できました、駅のコインロッカー代ですね。6件すべて入力しました。4箇所だけ確認をお願いします。",
         work: { kind: "expenses" },
       },
       その1枚は外してください: {
@@ -416,6 +423,8 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
           ["午市套餐 x2", 92],
           ["美式咖啡 x2", 36],
         ],
+        printedTotal: 123,
+        paid: ["刷卡", 128],
         foot: "谢谢惠顾",
         date: "12月17日",
         category: "业务招待",
@@ -429,8 +438,12 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ],
           },
           amount: {
-            why: "折痕穿过一位数字，明细相加为 128 元。",
-            readings: [{ value: "128", note: "与明细一致" }, { value: "123" }],
+            flag: "不一致",
+            why: "小票合计行与刷卡金额不一致。明细相加为 128 元，与刷卡金额一致。",
+            readings: [
+              { value: "128", note: "刷卡金额（与明细一致）" },
+              { value: "123", note: "小票合计行" },
+            ],
           },
         },
       },
@@ -467,7 +480,7 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
           {
             plan: "正在识别 6 张票据",
             result: "已识别 6 张票据中的 5 张",
-            detail: "IMG_2214.jpg 画面过糊，无法识别。",
+            detail: "IMG_2214.jpg 只拍到了小票上半部分，缺少合计金额。",
             ms: 2600,
             failed: true,
           },
@@ -477,10 +490,10 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ms: 1500,
           },
         ],
-        text: "已经录好 5 张票据了。**IMG_2214.jpg** 拍得太糊，看不清商户和金额。方便重拍一张吗，还是这张先不算？",
-        next: ["重拍了一张清楚的", "那张先不算了"],
+        text: "已经录好 5 张票据了。**IMG_2214.jpg** 下半部分没拍进去，缺少合计金额。方便拍一张完整的小票吗，还是这张先不算？",
+        next: ["这是完整小票的照片", "那张先不算了"],
       },
-      重拍了一张清楚的: {
+      这是完整小票的照片: {
         sends: [{ name: "IMG_2231.jpg", bytes: 2050000 }],
         steps: [
           { plan: "正在识别新照片", result: "已识别新照片", ms: 1300 },
@@ -490,7 +503,7 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ms: 1400,
           },
         ],
-        text: "这张很清楚，是车站的行李寄存费。6 张票据都填好了，有 4 处需要你确认。",
+        text: "这张拍全了，是车站的行李寄存费。6 张票据都填好了，有 4 处需要你确认。",
         work: { kind: "expenses" },
       },
       那张先不算了: {
@@ -647,6 +660,8 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
           ["Lunch special x2", 34],
           ["Coffee x2", 8.8],
         ],
+        printedTotal: 42.3,
+        paid: ["Credit card", 42.8],
         foot: "Thank you!",
         date: "Dec 17",
         category: "Client meal",
@@ -660,10 +675,11 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ],
           },
           amount: {
-            why: "A crease runs through one digit. The line items add up to $42.80.",
+            flag: "Conflict",
+            why: "The total line and the card payment on the receipt don't match. The line items add up to $42.80, matching the card payment.",
             readings: [
-              { value: "42.8", note: "Matches line items" },
-              { value: "42.3" },
+              { value: "42.8", note: "Card payment (matches items)" },
+              { value: "42.3", note: "Receipt total line" },
             ],
           },
         },
@@ -702,7 +718,8 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             {
               plan: "Reading 6 receipts",
               result: "Read 5 of 6 receipts",
-              detail: "IMG_2214.jpg is too blurry to read.",
+              detail:
+                "IMG_2214.jpg shows only the upper half of the receipt, so the total is missing.",
               ms: 2600,
               failed: true,
             },
@@ -712,10 +729,10 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
               ms: 1500,
             },
           ],
-          text: "I got through five of them, but **IMG_2214.jpg** is too blurry to read the merchant or the total. Want to send a clearer photo, or leave it off?",
-          next: ["Here's a clearer photo", "Leave that one off"],
+          text: "I got through five of them, but on **IMG_2214.jpg** the lower half of the receipt is cut off and the total is missing. Want to send a photo of the whole receipt, or leave it off this time?",
+          next: ["Here's a photo of the whole receipt", "Leave that one off"],
         },
-      "Here's a clearer photo": {
+      "Here's a photo of the whole receipt": {
         sends: [{ name: "IMG_2231.jpg", bytes: 2050000 }],
         steps: [
           {
@@ -729,7 +746,7 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
             ms: 1400,
           },
         ],
-        text: "Got it, a day locker at Union Station. All six receipts are entered, with four items for you to check.",
+        text: "It's all there now, a day locker at Union Station. All six receipts are entered, with four items for you to check.",
         work: { kind: "expenses" },
       },
       "Leave that one off": {

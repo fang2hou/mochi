@@ -40,7 +40,8 @@ export const texts = defineTexts({
     phone: "電話番号",
     phoneValue: "052-010-4178",
     phoneOther: "052-010-4173",
-    phoneAsks: "スキャンがかすれて末尾の数字が判別できません。",
+    phoneAsks:
+      "契約書の表とフッターで末尾の数字が異なります。どちらが正しいですか？",
     terms: "支払サイト",
     termsValue: "月末締め翌月末払い",
     termsOther: "月末締め翌々月15日払い",
@@ -66,7 +67,7 @@ export const texts = defineTexts({
     phone: "电话",
     phoneValue: "0573-85550178",
     phoneOther: "0573-85550173",
-    phoneAsks: "扫描件里最后一位数字不太清晰。",
+    phoneAsks: "供货协议表格与页脚的最后一位数字不一致，哪一个是正确的？",
     terms: "付款账期",
     termsValue: "30 天",
     termsOther: "45 天",
@@ -92,7 +93,8 @@ export const texts = defineTexts({
     phone: "Phone",
     phoneValue: "(503) 555-0178",
     phoneOther: "(503) 555-0173",
-    phoneAsks: "The last digit is blurry on the scan.",
+    phoneAsks:
+      "The last digit differs between the table and the footer of the agreement. Which one is right?",
     terms: "Payment terms",
     termsValue: "Net 30",
     termsOther: "Net 45",

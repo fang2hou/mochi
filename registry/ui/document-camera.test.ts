@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { cameraFor, hiddenAround } from "./document-camera";
+import { around, cameraFor, hiddenAround } from "./document-camera";
 
 const frame = { width: 300, height: 400 };
 const page = { width: 552, height: 752 };
@@ -31,6 +31,16 @@ test("a place comes to the middle of the height and just into the width", () => 
 test("a wide place stays whole in view", () => {
   const wide = { x: 0, y: 0, width: 480, height: 20 };
   expect(cameraFor(frame, page, wide, 2).scale).toBe(0.5);
+});
+
+test("two places of one value stay in view together", () => {
+  const both = around([
+    { x: 40, y: 100, width: 60, height: 20 },
+    { x: 20, y: 480, width: 50, height: 20 },
+  ]);
+  expect(both).toEqual({ x: 20, y: 100, width: 80, height: 400 });
+  expect(around([])).toBeUndefined();
+  expect(cameraFor(frame, page, both, 2).scale).toBe(0.8);
 });
 
 test("the line up to the place stays in view where it is asked for", () => {

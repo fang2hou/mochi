@@ -65,9 +65,7 @@
 
 .pv-work__row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-8);
+  align-items: center;
   width: 100%;
   min-height: 48px;
   padding: var(--space-2) var(--space-6);
@@ -95,13 +93,20 @@
 }
 
 .pv-work__lines {
-  display: grid;
+  flex: 1;
   min-width: 0;
+}
+
+.pv-work__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-size: var(--text-md);
 }
 
 .pv-work__name {
   color: var(--color-text-strong);
-  font-size: var(--text-md);
   font-weight: 700;
 }
 
@@ -111,7 +116,6 @@
 
 .pv-work__amount {
   flex: none;
-  font-size: var(--text-md);
 }
 
 .pv-work__row[data-out] .pv-work__name {

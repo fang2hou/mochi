@@ -33,7 +33,8 @@ export const texts = defineTexts({
     amount: "金額",
     amountValue: "¥3,880",
     amountOther: "¥3,380",
-    amountAsks: "折り目で百の位が読めません。明細の合計は3,880円です。",
+    amountAsks:
+      "レシートの合計欄とカード支払額が一致しません。明細の合計はカード支払額と同じ3,880円です。",
     amountNote: "明細の合計と一致",
     street: "番地・建物名",
     streetValue: "錦2-14-8 錦ビル5F",
@@ -69,7 +70,8 @@ export const texts = defineTexts({
     amount: "金额",
     amountValue: "¥128.00",
     amountOther: "¥123.00",
-    amountAsks: "折痕挡住了一位数字，明细相加为 128 元。",
+    amountAsks:
+      "小票合计行与刷卡金额不一致。明细相加为 128 元，与刷卡金额一致。",
     amountNote: "与明细一致",
     street: "详细地址",
     streetValue: "南湖区凌公塘路 215 号",
@@ -109,7 +111,7 @@ export const texts = defineTexts({
     amountValue: "$42.80",
     amountOther: "$42.30",
     amountAsks:
-      "A crease runs through one digit. The line items add up to $42.80.",
+      "The total line and the card payment on the receipt don't match. The line items add up to $42.80, matching the card payment.",
     amountNote: "Matches line items",
     street: "Street",
     streetValue: "2150 Mill Street",

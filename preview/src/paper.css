@@ -94,10 +94,17 @@
 }
 
 .pv-paper__foot {
+  display: grid;
+  gap: 6px;
   padding-top: 14px;
   color: var(--color-text-3);
   font-size: var(--text-xs);
   line-height: 18px;
+}
+
+.pv-paper__again {
+  display: flex;
+  gap: 10px;
 }
 
 .pv-paper__code {
@@ -112,56 +119,5 @@
     transparent 4px 7px,
     var(--color-text) 7px 10px,
     transparent 10px 12px
-  );
-}
-
-/* A digit that may as well be another one: its left side, by which an 8 and a 3 part, has hardly any ink. Only the ink
-   gives way, never the marker below it. */
-.pv-paper__worn {
-  position: relative;
-  display: inline-block;
-}
-
-.pv-paper__worn > span {
-  display: inline-block;
-  margin-inline: -0.15em;
-  padding-inline: 0.15em;
-}
-
-/* Blurred by the scan. */
-.pv-paper[data-shape="sheet"] .pv-paper__worn > span {
-  filter: blur(0.055em);
-  mask-image: linear-gradient(
-    to right,
-    rgb(0 0 0 / 0.25) 35%,
-    rgb(0 0 0 / 0.8) 65%
-  );
-}
-
-/* Broken by a fold, which runs down the whole receipt. */
-.pv-paper[data-shape="slip"] .pv-paper__worn > span {
-  mask-image: linear-gradient(
-    to right,
-    #000 22%,
-    rgb(0 0 0 / 0.12) 30% 46%,
-    #000 58%
-  );
-}
-
-.pv-paper[data-shape="slip"] .pv-paper__worn::before {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  top: -600px;
-  left: calc(25% - 9px);
-  width: 18px;
-  height: 1200px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in srgb, var(--color-text) 9%, transparent) 46%,
-    color-mix(in srgb, var(--color-text) 34%, transparent) 50%,
-    var(--color-surface) 53% 57%,
-    transparent 66%
   );
 }
