@@ -148,8 +148,9 @@ export function SupplierForm({
     t.papers[0]!;
   // Only what stands on this paper can light up on it.
   const place = documentOf(pointed) === paper.id ? pointed : current;
+  // The scan has been like this from the start, also where the agent has not seen it.
   const worn = Object.fromEntries(
-    asking
+    [...asking, { id: "tax", ask: t.rejectedAsk }]
       .filter(({ id }) => id !== "terms")
       .map(({ id, ask }) => [
         id,
@@ -264,6 +265,7 @@ export function SupplierForm({
                     place={place}
                     defaultZoom="close"
                     magnification={1.1}
+                    keepsLine
                     onPlacePoint={setPointed}
                   >
                     <SupplierPage paper={paper} fields={fields} />

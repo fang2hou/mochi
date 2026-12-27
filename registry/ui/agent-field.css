@@ -5,7 +5,7 @@
     --agent-field-label: 96px;
 
     scroll-margin-block: var(--space-8);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--radius-button);
     corner-shape: squircle;
     font-size: var(--text-sm);
     line-height: 20px;
@@ -29,8 +29,8 @@
     margin: 0;
     padding: var(--space-4) var(--space-6);
     border: 0;
-    border-radius: inherit;
-    corner-shape: inherit;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
     background: none;
     color: var(--color-text);
     font: inherit;

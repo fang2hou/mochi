@@ -128,7 +128,7 @@ export default {
             ],
           },
           amount: {
-            why: "Un pli masque un chiffre. La somme des lignes donne 42,80 €.",
+            why: "Un pli traverse un chiffre. La somme des lignes donne 42,80 €.",
             readings: [
               { value: "42.8", note: "Correspond au détail" },
               { value: "42.3" },
