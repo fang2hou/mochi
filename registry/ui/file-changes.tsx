@@ -37,6 +37,8 @@ const headings: ByLanguage<(files: number) => string> = {
   zh: (files) => `已修改 ${files} 个文件`,
   "zh-Hant": (files) => `已變更 ${files} 個檔案`,
   ko: (files) => `파일 ${files}개 변경`,
+  fr: (files) =>
+    files <= 1 ? `${files} fichier modifié` : `${files} fichiers modifiés`,
   en: (files) => (files === 1 ? "Changed 1 file" : `Changed ${files} files`),
 };
 
@@ -51,6 +53,7 @@ function Lines({ added = 0, removed = 0 }: LinesProps) {
     zh: { added: "新增行数", removed: "删除行数" },
     "zh-Hant": { added: "新增行數", removed: "刪除行數" },
     ko: { added: "추가된 줄", removed: "삭제된 줄" },
+    fr: { added: "Lignes ajoutées", removed: "Lignes supprimées" },
     en: { added: "Lines added", removed: "Lines removed" },
   });
   return (
@@ -85,6 +88,7 @@ function Branch({ nodes, depth, onOpenFile }: BranchProps) {
     zh: { added: "新增", edited: "修改", deleted: "删除" },
     "zh-Hant": { added: "新增", edited: "修改", deleted: "刪除" },
     ko: { added: "추가", edited: "수정", deleted: "삭제" },
+    fr: { added: "Ajouté", edited: "Modifié", deleted: "Supprimé" },
     en: { added: "Added", edited: "Edited", deleted: "Deleted" },
   });
   return (

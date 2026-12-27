@@ -15,6 +15,7 @@ const texts = {
   zh: { decrease: "减少", increase: "增加" },
   "zh-Hant": { decrease: "減少", increase: "增加" },
   ko: { decrease: "줄이기", increase: "늘리기" },
+  fr: { decrease: "Diminuer", increase: "Augmenter" },
   en: { decrease: "Decrease", increase: "Increase" },
 };
 

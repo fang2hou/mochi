@@ -37,6 +37,7 @@ const places: ByLanguage<(at: number, questions: number) => string> = {
   zh: (at, questions) => `第 ${at} 项，共 ${questions} 项`,
   "zh-Hant": (at, questions) => `第 ${at} 題，共 ${questions} 題`,
   ko: (at, questions) => `${questions}개 중 ${at}번째`,
+  fr: (at, questions) => `Question ${at} sur ${questions}`,
   en: (at, questions) => `Question ${at} of ${questions}`,
 };
 

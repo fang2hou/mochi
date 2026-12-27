@@ -59,6 +59,12 @@ const texts = {
     empty: "일치하는 항목 없음",
     remove: "제거",
   },
+  fr: {
+    clear: "Effacer la sélection",
+    open: "Afficher les options",
+    empty: "Aucun résultat",
+    remove: "Retirer",
+  },
   en: {
     clear: "Clear selection",
     open: "Show options",

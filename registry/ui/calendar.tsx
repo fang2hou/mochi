@@ -102,6 +102,12 @@ export function Calendar({
         today: "오늘",
         clear: "지우기",
       },
+      fr: {
+        previous: "Mois précédent",
+        next: "Mois suivant",
+        today: "Aujourd’hui",
+        clear: "Effacer",
+      },
       en: {
         previous: "Previous month",
         next: "Next month",

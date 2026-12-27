@@ -25,6 +25,7 @@ const texts: UiTexts<"close"> = {
   zh: { close: "关闭通知" },
   "zh-Hant": { close: "關閉通知" },
   ko: { close: "알림 닫기" },
+  fr: { close: "Fermer la notification" },
   en: { close: "Dismiss notification" },
 };
 

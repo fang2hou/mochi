@@ -31,6 +31,10 @@ const texts: UiTexts<"horizontal" | "vertical"> = {
   zh: { horizontal: "调整宽度", vertical: "调整高度" },
   "zh-Hant": { horizontal: "調整寬度", vertical: "調整高度" },
   ko: { horizontal: "너비 조절", vertical: "높이 조절" },
+  fr: {
+    horizontal: "Redimensionner la largeur",
+    vertical: "Redimensionner la hauteur",
+  },
   en: { horizontal: "Resize width", vertical: "Resize height" },
 };
 

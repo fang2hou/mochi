@@ -5,6 +5,7 @@ import {
   type ContextLevel,
   contextLevelOf,
   formatAmount,
+  formatShare,
   shareOfContext,
   usedText,
 } from "./context-use";
@@ -64,6 +65,7 @@ export function ContextMeter({
       zh: { label: "上下文用量" },
       "zh-Hant": { label: "Context 用量" },
       ko: { label: "컨텍스트 사용량" },
+      fr: { label: "Utilisation du contexte" },
       en: { label: "Context usage" },
     },
     { label },
@@ -71,7 +73,7 @@ export function ContextMeter({
   const [open, setOpen] = useState(false);
   const share = shareOfContext(used, limit);
   const level = contextLevelOf(share);
-  const percent = `${Math.round(share * 100)}%`;
+  const percent = formatShare(share, locale);
   return (
     <PreviewCard open={open} onOpenChange={setOpen}>
       <PreviewCardTrigger

@@ -1,0 +1,36 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "Exemple de base",
+    basicNote: "Les flèches incrémentent de 1, ou de 10 en maintenant Maj.",
+    unit: "Avec unité",
+    limits: "Bornes et pas",
+    money: "Montant",
+    moneyNote:
+      "Masquez les boutons d’incrément pour la saisie de sommes élevées.",
+    percent: "Pourcentage",
+    sizes: "Tailles",
+    empty: "Vide",
+    disabled: "Désactivé",
+    readOnly: "Lecture seule",
+    invalid: "Invalide",
+    over: "La capacité maximale est de 30 personnes",
+    time: "Durée",
+    minutes: "min",
+    people: "Participants",
+    amount: "Montant",
+    rate: "Part",
+    limit: "Plafond",
+    noLimit: "Illimité",
+    items: "éléments",
+    scene: "Budget de séminaire",
+    persons: "personnes",
+    upTo: "Jusqu’à 30 personnes",
+    perPerson: "Tarif par personne",
+    price: 85,
+    yen: "€",
+    sum: "Total",
+    sign: "€",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/number-field")>;

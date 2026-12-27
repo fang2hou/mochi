@@ -45,6 +45,7 @@ export function Reasoning({
       zh: { thinking: "正在思考", done: "已完成思考" },
       "zh-Hant": { thinking: "正在思考", done: "推理過程" },
       ko: { thinking: "생각하는 중", done: "생각 완료" },
+      fr: { thinking: "Réflexion", done: "Raisonnement" },
       en: { thinking: "Thinking", done: "Thought process" },
     },
     { thinking: thinkingLabel, done: doneLabel },

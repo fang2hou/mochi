@@ -98,6 +98,11 @@ export function ChatThread({
         latest: "최신 메시지로 이동",
         earlier: "이전 대화 보기",
       },
+      fr: {
+        thread: "Conversation",
+        latest: "En bas",
+        earlier: "Messages précédents",
+      },
       en: {
         thread: "Conversation",
         latest: "Latest",

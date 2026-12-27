@@ -4,7 +4,7 @@ import { languageOfBrowser, languages, languagesInMenu } from "./languages";
 const all = [...languages, ...languagesInMenu("?languages=all")];
 
 test("the menu holds only languages with texts unless the address asks for all", () => {
-  expect(languagesInMenu("?lang=ja")).toEqual(["ko", "zh-Hant"]);
+  expect(languagesInMenu("?lang=ja")).toEqual(["ko", "zh-Hant", "fr"]);
   expect(languagesInMenu("?languages=all")).toEqual(["ko", "zh-Hant", "fr"]);
 });
 

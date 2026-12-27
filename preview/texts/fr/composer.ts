@@ -1,0 +1,65 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "Exemple de base",
+    withTools: "Avec outils",
+    toolsNote: "",
+    file1: "Devis Atelier Rivage.pdf",
+    standard: "Standard",
+    standardNote: "Pour les tâches courantes",
+    fast: "Rapide",
+    fastNote: "Réponses brèves aux questions simples",
+    deep: "Approfondi",
+    deepNote: "Raisonnement poussé pour les sujets complexes",
+    brief: "Faible",
+    medium: "Moyen",
+    full: "Élevé",
+    sceneNote:
+      "Entrée envoie le message et Maj+Entrée insère un retour à la ligne. En cours de composition IME, Entrée valide les caractères sans envoyer.",
+    nothing: "Les messages envoyés s’affichent ici.",
+    withFiles: "Pièces jointes",
+    filesNote:
+      "On peut joindre des fichiers avec le bouton, par collage ou par glisser-déposer.",
+    model: "Choix du modèle",
+    modelNote: "Associez ModelPicker et ContextMeter dans la barre inférieure.",
+    conversation: "Historique de l’échange",
+    documents: "Pièces jointes",
+    working: "En cours d’exécution",
+    workingNote:
+      "Pendant que l’agent travaille, le bouton d’envoi devient Arrêter et la zone reste ouverte pour préparer le message suivant.",
+    queue: "File d’attente",
+    queueNote:
+      "Passez onQueue pour mettre en attente les messages envoyés pendant que l’agent répond.",
+    queued: "Affiche tous les montants en milliers d’euros.",
+    draft: "Ajoute les chiffres de l’an dernier en face.",
+    dictate: "Dictée",
+    dictateNote:
+      "Placez DictationButton dans la prop voice pour dicter un texte et le relire avant envoi.",
+    spoken: "Trouve une salle de réunion libre vendredi après-midi.",
+    row: "Barre d’écoute",
+    rowNote:
+      "Passez Dictation à la prop row pour remplacer la barre inférieure pendant l’écoute, et les mots provisoires à uncertain.",
+    heard: "Trouver une salle de réunion",
+    uncertain: " libre vendredi",
+    question: "Est-ce exact ?",
+    remove: "Retirer",
+    keep: "Garder",
+    talk: "Discussion vocale",
+    talkNote:
+      "Quand le champ est vide, le bouton principal lance une discussion vocale via onTalk.",
+    talks: "Discussion vocale lancée.",
+    grows: "Nombre maximal de lignes",
+    growsNote: "Le champ grandit jusqu’à maxRows puis défile verticalement.",
+    disabled: "Désactivé",
+    closed: "Cette conversation est fermée",
+    attach: "Joindre un fichier",
+    more: "Ajouter",
+    upload: "Importer depuis l’ordinateur",
+    pictures: "Choisir des images",
+    mention: "Mentionner un collègue",
+    compare: "Compare ces deux devis et présente les écarts dans un tableau.",
+    next: "Ajoute ensuite un résumé court que je pourrai transférer à Thomas.",
+    long: "Je prépare la réunion commerciale de la semaine prochaine.\nPeux-tu additionner les ventes du mois dernier par région et les comparer au même mois l’an passé ?\nLa région Nord a signé deux gros contrats : j’aimerais aussi voir les chiffres hors ces deux dossiers.\nLe tout doit tenir sur une page, en milliers d’euros.\nPrépare aussi trois questions que la direction risque de poser, avec une réponse courte pour chacune.",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/composer")>;

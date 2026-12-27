@@ -17,11 +17,15 @@ export const formatAmount = (amount: number, locale: string): string =>
     maximumFractionDigits: 1,
   }).format(amount);
 
+export const formatShare = (share: number, locale: string): string =>
+  new Intl.NumberFormat(localeOf(locale), { style: "percent" }).format(share);
+
 const usedOf: ByLanguage<(used: string, limit: string) => string> = {
   ja: (used, limit) => `${limit}のうち${used}を使用`,
   zh: (used, limit) => `已用 ${used}，共 ${limit}`,
   "zh-Hant": (used, limit) => `已用 ${used}，共 ${limit}`,
   ko: (used, limit) => `${limit} 중 ${used} 사용`,
+  fr: (used, limit) => `${used} sur ${limit} utilisés`,
   en: (used, limit) => `${used} of ${limit} used`,
 };
 

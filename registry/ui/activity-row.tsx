@@ -192,6 +192,12 @@ export function ActivityRow({
       waiting: "대기 중",
       failed: "실패",
     },
+    fr: {
+      done: "Terminé",
+      running: "En cours",
+      waiting: "En attente",
+      failed: "Échec",
+    },
     en: {
       done: "Done",
       running: "Running",

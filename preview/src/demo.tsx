@@ -23,6 +23,7 @@ export const uiLanguages: readonly (readonly [UiLanguage, string])[] = [
   ["ja", "日本語"],
   ["zh", "中文"],
   ["ko", "한국어"],
+  ["fr", "Français"],
   ["en", "English"],
 ];
 

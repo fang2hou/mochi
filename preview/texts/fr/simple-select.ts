@@ -1,0 +1,41 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    one: "Base",
+    disabled: "Désactivé",
+    sizes: "Tailles",
+    notChosen: "Texte indicatif",
+    noOptions: "Liste vide",
+    place: "Lieu",
+    choosePlace: "Choisir un lieu",
+    noPlace: "Aucun lieu disponible",
+    north: "Aile nord, 3e étage",
+    south: "Aile sud, 1er étage",
+    online: "En visio",
+    scene: "Comparatif de forfaits",
+    sceneNote:
+      "Ajoutez des colonnes aux options pour aligner places, stockage et tarif.",
+    light: "Essentiel",
+    standard: "Standard",
+    usual: "Par défaut",
+    team: "Équipe",
+    enterprise: "Entreprise",
+    p3: "3",
+    p20: "20",
+    p100: "100",
+    unlimited: "Illimité",
+    perMonth: "Par mois",
+    price: "Tarif",
+    storage: "Stockage",
+    people: "Places",
+    plan: "Forfait",
+    nextBill: "Prochaine échéance",
+    prices: {
+      light: "9 €",
+      standard: "24 €",
+      team: "79 €",
+      enterprise: "240 €",
+    },
+  },
+} satisfies FurtherTexts<typeof import("../../demos/simple-select")>;

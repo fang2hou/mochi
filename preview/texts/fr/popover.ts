@@ -1,0 +1,40 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "Exemple de base",
+    side: "Côté",
+    align: "Alignement",
+    emptyText: "État vide",
+    sidesNote: "",
+    top: "Haut",
+    bottom: "Bas",
+    left: "Gauche",
+    right: "Droite",
+    start: "Début",
+    center: "Centre",
+    end: "Fin",
+    notices: "Notifications",
+    two: "Deux nouveaux comptes rendus sont prêts.",
+    padded: "Marge intérieure",
+    paddedNote:
+      "Ajoutez padded pour du texte ou des champs ; l’espacement par défaut de 4 px est pensé pour les listes.",
+    view: "Affichage",
+    viewText: "Choisissez le nombre de jours d’activité à afficher.",
+    days: "Jours affichés",
+    apply: "Appliquer",
+    none: "Aucune notification",
+    noneText: "Les comptes rendus apparaissent ici dès la fin d’un appel.",
+    grows: "Verrouiller le côté",
+    growsNote:
+      "Activez lockSide pour empêcher le popover de basculer de l’autre côté quand son contenu s’allonge.",
+    addGuests: "Ajouter des participants",
+    guests: "Participants",
+    oneMore: "Ajouter",
+    sato: "Clara Moreau",
+    tanaka: "Lucas Bernard",
+    suzuki: "Inès Laurent",
+    takahashi: "Théo Mercier",
+    ito: "Nadia Diallo",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/popover")>;

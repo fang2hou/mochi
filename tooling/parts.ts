@@ -25,7 +25,7 @@ import { Icon } from "./icon";
     not: "a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.",
   },
   "ui-text": {
-    use: "Localizes built-in UI strings (Japanese, Chinese, Korean, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone.",
+    use: "Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone.",
     not: "your app’s own text.",
   },
   input: {

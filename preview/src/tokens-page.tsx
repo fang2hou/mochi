@@ -278,6 +278,15 @@ const typeSamples: Readonly<
     ),
     text: "회의에서 정한 내용을 그 자리에서 짧게 정리합니다. 나중에 다시 읽어도 누가 무엇을 언제까지 하는지 바로 알 수 있습니다.",
   },
+  fr: {
+    font: "--font-body-latin",
+    words: (
+      <>
+        Compte <b>rendu</b>
+      </>
+    ),
+    text: "Notez l’essentiel dès la réunion : décisions prises, tâches prévues et échéances. À la relecture, chacun perçoit aussitôt qui s’occupe de chaque sujet.",
+  },
   en: {
     font: "--font-body-latin",
     words: (

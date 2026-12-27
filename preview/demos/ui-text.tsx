@@ -26,7 +26,7 @@ export const texts = defineTexts({
     reload: "再読み込み",
     each: "対応言語",
     eachNote:
-      "コンポーネント内の標準ラベルや日付の書式を、日本語・中国語・韓国語・英語で切り替えます。",
+      "コンポーネント内の標準ラベルや日付の書式を、日本語・中国語・韓国語・英語・フランス語で切り替えます。",
     change: "言語の切り替え",
     changeNote:
       "UiTextProvider で全体の言語を指定し、必要な文言だけ prop で変更できます。",
@@ -36,8 +36,8 @@ export const texts = defineTexts({
   },
   zh: {
     reload: "重新加载",
-    each: "四种语言",
-    eachNote: "组件自带的四种语言文案都按母语习惯编写，不是逐字翻译。",
+    each: "五种语言",
+    eachNote: "组件自带的五种语言文案都按母语习惯编写，不是逐字翻译。",
     change: "切换组件语言",
     changeNote: "用 UiTextProvider 设置组件语言，也可以按需覆盖个别文案。",
     language: "语言",
@@ -48,7 +48,7 @@ export const texts = defineTexts({
     reload: "Reload",
     each: "Built-in locales",
     eachNote:
-      "Built-in component labels come in English, Japanese, Chinese, and Korean, with matching date formats.",
+      "Built-in component labels come in English, Japanese, Chinese, Korean, and French, with matching date formats.",
     change: "Setting the locale",
     changeNote:
       "Wrap your app in UiTextProvider to set the language globally, or override individual labels via props.",
@@ -62,6 +62,11 @@ const own = {
   ja: { close: "閉じる", previousMonth: "前の月", retry: "もう一度試す" },
   zh: { close: "关闭", previousMonth: "上个月", retry: "重试" },
   ko: { close: "닫기", previousMonth: "이전 달", retry: "다시 시도" },
+  fr: {
+    close: "Fermer",
+    previousMonth: "Mois précédent",
+    retry: "Réessayer",
+  },
   en: { close: "Close", previousMonth: "Previous month", retry: "Try again" },
 };
 
@@ -113,6 +118,15 @@ function FourLanguages() {
           <Sample />
         </div>
       </UiTextProvider>
+      <span>Français</span>
+      <UiTextProvider language="fr">
+        <div
+          lang="fr"
+          style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-5)" }}
+        >
+          <Sample />
+        </div>
+      </UiTextProvider>
       <span>English</span>
       <UiTextProvider language="en">
         <div
@@ -141,6 +155,7 @@ function Switching() {
         <Toggle value="ja">日本語</Toggle>
         <Toggle value="zh">中文</Toggle>
         <Toggle value="ko">한국어</Toggle>
+        <Toggle value="fr">Français</Toggle>
         <Toggle value="en">English</Toggle>
       </ToggleGroup>
       <UiTextProvider language={language}>

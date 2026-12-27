@@ -122,6 +122,17 @@ export function Approval({
         alwaysAllowed: "항상 허용했습니다",
         refused: "허용하지 않았습니다",
       },
+      fr: {
+        asks: "Approbation requise",
+        allow: "Autoriser",
+        always: "Toujours autoriser",
+        refuse: "Refuser",
+        instead: "Autre instruction (facultatif)",
+        hint: "Que faire à la place (facultatif)",
+        allowed: "Autorisée",
+        alwaysAllowed: "Toujours autorisée",
+        refused: "Refusée",
+      },
       en: {
         asks: "Approval required",
         allow: "Allow",

@@ -1,0 +1,50 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    basic: "Exemple de base",
+    actions: "Actions en en-tête",
+    footer: "Actions en pied",
+    accent: "Accent",
+    danger: "Alerte",
+    sizes: "Tailles",
+    sizesNote:
+      "La taille large augmente l’espacement intérieur et le corps du titre.",
+    minutesTitle: "Compte rendu",
+    shared: "Partagé",
+    updated: "Modifié le 17 déc.",
+    rename: "Renommer",
+    minutesText:
+      "Trois décisions actées et cinq actions à suivre. Tous les participants peuvent modifier la note.",
+    notices: "Notifications",
+    noticesText: "Modifiable à tout moment dans vos préférences",
+    digest:
+      "Recevez chaque matin à 9 h vos réunions du jour et les prochaines échéances.",
+    later: "Plus tard",
+    accept: "Activer",
+    nextQuestion: "Question",
+    skip: "Passer",
+    checked: "Posée",
+    question: "À quelle date souhaitez-vous faire démarrer le contrat ?",
+    open: "À trancher",
+    mismatch:
+      "La date de validité du devis ne correspond pas à celle demandée par le client.",
+    scene: "Ordre du jour",
+    sceneNote: "",
+    agendaTitle: "Ordre du jour",
+    addItem: "Ajouter",
+    count: (count) => `${count} points`,
+    minutes: (count) => `${count} min`,
+    i1: "Suivi des actions",
+    i2: "Valider le calendrier",
+    i3: "Tarifs et conditions",
+    i4: "Support et interlocuteurs",
+    i5: "Questions de sécurité",
+    i6: "Prochaine réunion",
+    sato: "Clara",
+    suzuki: "Lucas",
+    tanaka: "Théo",
+    takahashi: "Inès",
+    ito: "Nadia",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/card")>;

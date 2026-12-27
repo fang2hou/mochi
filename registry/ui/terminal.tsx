@@ -40,6 +40,7 @@ export function TerminalOutput({
     zh: { output: "输出", none: "无输出", exit: "退出码" },
     "zh-Hant": { output: "輸出", none: "無輸出", exit: "結束代碼" },
     ko: { output: "출력", none: "출력이 없습니다", exit: "종료 코드" },
+    fr: { output: "Sortie", none: "Aucune sortie", exit: "Code de sortie" },
     en: { output: "Output", none: "No output", exit: "Exit code" },
   });
   const follow = useFollowEnd();
@@ -126,6 +127,11 @@ export function Terminal({
       running: "명령어를 실행하고 있습니다",
       done: "명령어를 실행했습니다",
       failed: "명령어 실행에 실패했습니다",
+    },
+    fr: {
+      running: "Exécution de la commande",
+      done: "Commande exécutée",
+      failed: "Échec de la commande",
     },
     en: {
       running: "Running command",

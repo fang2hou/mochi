@@ -46,6 +46,7 @@ const texts: UiTexts<"cancel"> = {
   zh: { cancel: "取消" },
   "zh-Hant": { cancel: "取消" },
   ko: { cancel: "취소" },
+  fr: { cancel: "Annuler" },
   en: { cancel: "Cancel" },
 };
 
