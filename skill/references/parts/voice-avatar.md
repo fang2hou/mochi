@@ -8,7 +8,7 @@ Not for: a user avatar (`avatar`) or inline loading indicator (`spinner`).
 npx shadcn@latest add fang2hou/mochi/voice-avatar
 ```
 
-Files: `voice-avatar.tsx`, `voice-avatar.css`. Comes with: `glide`, `part`, `soft-shape`, `voice-look`, `voice-motion`.
+Files: `voice-avatar.tsx`, `voice-avatar.css`. Comes with: `glide`, `part`, `rest-unseen`, `soft-shape`, `voice-look`, `voice-motion`.
 
 ## Components
 

@@ -1,4 +1,5 @@
 import { classes, type PartProps, usePart } from "./part";
+import "./rest-unseen";
 import "./shimmer-text.css";
 
 export interface ShimmerTextProps extends PartProps<"span"> {

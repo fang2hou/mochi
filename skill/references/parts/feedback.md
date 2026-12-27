@@ -8,7 +8,7 @@ Not for: background page loading (`skeleton`, `progress`).
 npx shadcn@latest add fang2hou/mochi/feedback
 ```
 
-Files: `feedback.tsx`, `feedback.css`. Comes with: `button`, `part`, `shimmer-text`, `spinner`, `success-glow`, `ui-text`.
+Files: `feedback.tsx`, `feedback.css`. Comes with: `button`, `part`, `rest-unseen`, `shimmer-text`, `spinner`, `success-glow`, `ui-text`.
 
 ## Components
 

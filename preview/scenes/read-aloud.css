@@ -6,9 +6,7 @@
   max-width: 340px;
 }
 
-.pv-read > .ui-icon {
-  width: 36px;
-  height: 36px;
+.pv-read > .pv-pieces {
   margin-block-start: 4px;
   color: var(--color-accent);
 }
@@ -22,7 +20,7 @@
   line-height: 44px;
 }
 
-.pv-read span {
+.pv-read > p > span {
   position: relative;
   display: inline-block;
   color: var(--color-text-muted);
@@ -30,7 +28,7 @@
   transition: color 240ms var(--ease);
 }
 
-.pv-read span::before {
+.pv-read > p > span::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -51,11 +49,11 @@
 }
 
 /* The loudspeaker goes on speaking: its waves come and go. */
-.pv-read > .ui-icon > :not(:first-child) {
+.pv-read > .pv-pieces > :not(:first-child) {
   animation: pv-aloud 1400ms var(--ease-in-out) infinite alternate;
 }
 
-.pv-read > .ui-icon > :last-child {
+.pv-read > .pv-pieces > :last-child {
   animation-delay: 260ms;
 }
 
@@ -66,7 +64,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pv-read > .ui-icon > :not(:first-child) {
+  .pv-read > .pv-pieces > :not(:first-child) {
     animation: none;
   }
 }
@@ -78,7 +76,7 @@
     width: calc(100% - 32px);
   }
 
-  .pv-read > .ui-icon {
+  .pv-read > .pv-pieces {
     width: 24px;
     height: 24px;
     margin: 0;

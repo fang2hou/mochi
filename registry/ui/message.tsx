@@ -20,6 +20,7 @@ import { classes } from "./part";
 import { ToggleIcon } from "./toggle-icon";
 import { ThumbsDownFilledIcon, ThumbsUpFilledIcon } from "./thumb-icons";
 import { useUiText } from "./ui-text";
+import "./rest-unseen";
 import "./message.css";
 
 export type MessageFrom = "user" | "agent";

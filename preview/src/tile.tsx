@@ -18,6 +18,7 @@ import { ExamplesAlone } from "./example";
 import { JointedText } from "./jointed-text";
 import { useLanguage } from "./language";
 import { nothingToLoad } from "./loading";
+import { isAtRest, onRest } from "./rest";
 import { SceneSkeleton, TileSkeleton } from "./page-skeletons";
 import { ScenePlays } from "./scene";
 import "./tile.css";
@@ -90,6 +91,11 @@ export function Tile({ demo, style }: TileProps): ReactNode {
     const far = new IntersectionObserver(
       (entries) => {
         const isNear = entries.at(-1)?.isIntersecting ?? false;
+        // What is left out of the page takes in no style any more, so its animations have to stop before.
+        if (!isNear) {
+          element.toggleAttribute("data-live", false);
+          void getComputedStyle(element).opacity;
+        }
         element.toggleAttribute("data-far", !isNear);
         if (isNear) element.toggleAttribute("data-met", true);
       },
@@ -105,11 +111,16 @@ export function Tile({ demo, style }: TileProps): ReactNode {
       { root, rootMargin: "300px" },
     );
     let played = false;
+    let isSeen = false;
+    const live = () =>
+      element.toggleAttribute("data-live", isSeen && !isAtRest());
+    const forget = onRest(live);
     const seen = new IntersectionObserver(
       (entries) => {
         const last = entries.at(-1);
         if (last === undefined) return;
-        element.toggleAttribute("data-live", last.isIntersecting);
+        isSeen = last.isIntersecting;
+        live();
         if (played || last.intersectionRatio < whole || !noHover()) return;
         played = true;
         play();
@@ -119,6 +130,7 @@ export function Tile({ demo, style }: TileProps): ReactNode {
     coming.observe(element);
     seen.observe(element);
     return () => {
+      forget();
       far.disconnect();
       coming.disconnect();
       seen.disconnect();

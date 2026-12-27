@@ -569,6 +569,15 @@ const id = toast.add({
   "voice-look": {
     use: "Eye and mouth geometry for `voice-avatar` across states, including blink and smile timing.",
   },
+  "rest-unseen": {
+    use: "Pauses every endless `ui-` animation while it is out of view; imported beside the sheet that has one.",
+  },
+  seen: {
+    use: "Runs something only while an element (`whileSeen`) or the tab (`whilePageSeen`) can be seen.",
+  },
+  "spinner-film": {
+    use: "The frames of the kneaded `spinner` as one path, so a transform alone plays them.",
+  },
   "soft-shape": {
     use: "Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.",
   },

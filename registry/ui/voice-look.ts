@@ -138,6 +138,8 @@ export function lidAt(passed: number): number {
 export interface Life {
   readonly lids: readonly [number, number];
   readonly joy: number;
+  // For how many milliseconds neither will change.
+  readonly stillFor: number;
 }
 
 // When it blinks and when its eyes smile. `chance` is `Math.random`, or a fixed row in a test.
@@ -151,6 +153,7 @@ export function livelyEyes(chance: () => number) {
   let lids: readonly [number, number] = [0, 0];
   let joyFrom = 0;
   let joyTo = 0;
+  let wasQuiet = false;
   return (now: number, current: VoiceState, awake: boolean): Life => {
     if (current !== state) {
       state = current;
@@ -164,7 +167,9 @@ export function livelyEyes(chance: () => number) {
       joyTo = joyFrom + between(900, 1700);
     }
     const smiles = current === "speaking" && now >= joyFrom;
-    if (!awake || smiles) next = Math.max(next, now + quietMs);
+    const isQuiet = !awake || smiles;
+    if (isQuiet || wasQuiet) next = Math.max(next, now + quietMs);
+    wasQuiet = isQuiet;
     if (now >= next) {
       blink = now;
       const apart = between(0, apartMs);
@@ -172,6 +177,17 @@ export function livelyEyes(chance: () => number) {
       next = now + (chance() < 0.16 ? blinkMs + 90 : between(2000, 6000));
     }
     lids = [lidAt(now - blink - late[0]), lidAt(now - blink - late[1])];
-    return { lids, joy: smiles ? 1 : 0 };
+    const blinks = now < blink + blinkMs + apartMs;
+    const nextJoy = smiles ? joyTo : joyFrom;
+    return {
+      lids,
+      joy: smiles ? 1 : 0,
+      stillFor: blinks
+        ? 0
+        : Math.min(
+            isQuiet ? Infinity : next - now,
+            current === "speaking" ? nextJoy - now : Infinity,
+          ),
+    };
   };
 }

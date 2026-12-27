@@ -8,11 +8,11 @@ Not for: known content layouts (`skeleton`), measurable progress (`progress`), o
 npx shadcn@latest add fang2hou/mochi/spinner
 ```
 
-Files: `spinner.tsx`, `spinner.css`. Comes with: `icon`, `part`.
+Files: `spinner.tsx`, `spinner.css`. Comes with: `icon`, `part`, `rest-unseen`, `spinner-film`.
 
 ## Components
 
-- `Spinner`: `size?: IconSize`, `label?: string`; plus the props of `<svg>`
+- `Spinner`: `size?: IconSize`, `label?: string`; plus the props of `<span>`
   - `label`: Only where no words beside it say what is being waited for.
 
 ## Types

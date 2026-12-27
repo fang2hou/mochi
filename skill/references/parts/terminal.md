@@ -8,7 +8,7 @@ Not for: a copyable command snippet (`code-block`).
 npx shadcn@latest add fang2hou/mochi/terminal
 ```
 
-Files: `terminal.tsx`, `terminal.css`. Comes with: `activity-row`, `code-block`, `part`, `run-state`, `scroll-area`, `ui-text`, `use-follow-end`. npm: `lucide-react@^1.91.0`.
+Files: `terminal.tsx`, `terminal.css`. Comes with: `activity-row`, `code-block`, `part`, `rest-unseen`, `run-state`, `scroll-area`, `ui-text`, `use-follow-end`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

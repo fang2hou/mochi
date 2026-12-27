@@ -2,6 +2,7 @@
 
 import { type ComponentProps, useEffect, useState } from "react";
 import { classes } from "./part";
+import { whilePageSeen } from "./seen";
 import { formatElapsed } from "./time-format";
 import { useUiLocale } from "./ui-text";
 
@@ -31,15 +32,18 @@ export function ElapsedTime({
   // Each tick is aimed at the next full second, so no second is skipped or shown twice.
   useEffect(() => {
     if (until !== undefined) return undefined;
-    let timer = 0;
-    const tick = () => {
-      const current = Date.now();
-      setNow(current);
-      const intoSecond = (((current - since) % secondMs) + secondMs) % secondMs;
-      timer = window.setTimeout(tick, secondMs - intoSecond);
-    };
-    tick();
-    return () => window.clearTimeout(timer);
+    return whilePageSeen(() => {
+      let timer = 0;
+      const tick = () => {
+        const current = Date.now();
+        setNow(current);
+        const intoSecond =
+          (((current - since) % secondMs) + secondMs) % secondMs;
+        timer = window.setTimeout(tick, secondMs - intoSecond);
+      };
+      tick();
+      return () => window.clearTimeout(timer);
+    });
   }, [since, until]);
 
   return (

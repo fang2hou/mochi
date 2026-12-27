@@ -1,3 +1,5 @@
+import { whileSeen } from "./seen";
+
 // How loud a voice is, from 0 to 1. A function is asked once per frame and renders nothing, so it suits a voice that is
 // going on; a number suits a state that stands still.
 export type Loudness = number | (() => number);
@@ -48,13 +50,43 @@ export function sprung(from: Springy, to: number, passed: number): Springy {
     : { at, speed };
 }
 
-// Calls `draw` before every frame with the time since the last one.
-export function everyFrame(draw: (passed: number) => void): () => void {
-  let last = performance.now();
-  let frame = requestAnimationFrame(function next(now) {
-    draw(Math.max(0, now - last));
-    last = now;
-    frame = requestAnimationFrame(next);
+export interface FrameLoop {
+  readonly stop: () => void;
+  // Something else than the time has changed what is to be drawn.
+  readonly wake: () => void;
+}
+
+// Calls `draw` before every frame in which some of the element is in view, with the time since the last one. It answers
+// for how many milliseconds nothing will change by itself, and so long no frame is asked for.
+export function everyFrame(
+  element: Element,
+  draw: (passed: number) => number,
+): FrameLoop {
+  let wake: (() => void) | undefined;
+  const stop = whileSeen(element, () => {
+    let last = performance.now();
+    let frame = 0;
+    let timer = 0;
+    const next = (now: number) => {
+      const stillFor = draw(Math.max(0, now - last));
+      last = now;
+      frame = 0;
+      if (stillFor <= 0) frame = requestAnimationFrame(next);
+      else if (stillFor < Infinity) timer = window.setTimeout(begin, stillFor);
+    };
+    const begin = () => {
+      window.clearTimeout(timer);
+      if (frame !== 0) return;
+      last = performance.now();
+      frame = requestAnimationFrame(next);
+    };
+    begin();
+    wake = begin;
+    return () => {
+      wake = undefined;
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
   });
-  return () => cancelAnimationFrame(frame);
+  return { stop, wake: () => wake?.() };
 }

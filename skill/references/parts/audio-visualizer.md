@@ -8,7 +8,7 @@ Not for: a ratio or quota (`meter`), or a static recording waveform.
 npx shadcn@latest add fang2hou/mochi/audio-visualizer
 ```
 
-Files: `audio-visualizer.tsx`, `audio-visualizer.css`. Comes with: `glide`, `part`, `voice-motion`.
+Files: `audio-visualizer.tsx`, `audio-visualizer.css`. Comes with: `glide`, `part`, `seen`, `voice-motion`.
 
 ## Components
 

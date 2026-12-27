@@ -6,7 +6,7 @@ Live timer from a start time.
 npx shadcn@latest add fang2hou/mochi/elapsed-time
 ```
 
-Files: `elapsed-time.tsx`. Comes with: `part`, `time-format`, `ui-text`.
+Files: `elapsed-time.tsx`. Comes with: `part`, `seen`, `time-format`, `ui-text`.
 
 ## Components
 

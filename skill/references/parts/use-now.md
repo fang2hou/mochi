@@ -6,6 +6,6 @@ Live current time for timers and counters.
 npx shadcn@latest add fang2hou/mochi/use-now
 ```
 
-Files: `use-now.ts`.
+Files: `use-now.ts`. Comes with: `seen`.
 
 Also exports: `useNow(intervalMs: number): number`.

@@ -4,34 +4,48 @@
   .ui-skeleton {
     --skeleton-base: var(--color-skeleton);
     --skeleton-shine: var(--color-skeleton-shine);
+    /* What the light lays over the bar to bring it to its shine. Where both are see-through, about half is enough. */
+    --skeleton-over: rgb(
+      from var(--skeleton-shine) r g b / calc(alpha * (0.44 + 0.56 * alpha))
+    );
     display: grid;
     align-items: center;
     flex: none;
     max-width: 100%;
   }
 
-  .ui-skeleton::before {
-    content: "";
+  .ui-skeleton__bar {
+    position: relative;
     height: var(--skeleton-bar);
+    overflow: clip;
     border-radius: inherit;
     corner-shape: inherit;
+    background: var(--skeleton-base);
+  }
+
+  /* One slanted light goes over the whole window, and each bar shows the piece of it that passes: `--skeleton-from` is
+     where the bar stands on its way. The light is moved and not the ground of the bar, which would be painted anew in
+     every frame. */
+  .ui-skeleton__bar::before {
+    --skeleton-reach: calc(20vw + 1.8vh);
+    --skeleton-light: calc(2 * var(--skeleton-reach) + 32px);
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(8.8vh - var(--skeleton-from, 0px) - var(--skeleton-light) / 2);
+    width: var(--skeleton-light);
     background: linear-gradient(
       100deg,
-      var(--skeleton-base) 0%,
-      var(--skeleton-base) 40%,
-      var(--skeleton-shine) 50%,
-      var(--skeleton-base) 60%,
-      var(--skeleton-base) 100%
+      transparent calc(50% - var(--skeleton-reach)),
+      var(--skeleton-over),
+      transparent calc(50% + var(--skeleton-reach))
     );
-    background-attachment: fixed;
-    background-size: 200vw 100%;
-    animation: ui-skeleton-shimmer 1.6s var(--ease-in-out) infinite;
+    animation: ui-skeleton-shimmer 1.6s infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-skeleton::before {
-      background: var(--skeleton-base);
-      animation: none;
+    .ui-skeleton__bar::before {
+      content: none;
     }
   }
 
@@ -49,13 +63,26 @@
     corner-shape: squircle;
   }
 
+  /* `--ease-in-out` over two widths of the window, cut in two: the light goes out on the left and at once comes in anew
+     from the right. */
   @keyframes ui-skeleton-shimmer {
     from {
-      background-position: 100vw 0;
+      translate: 0;
+      animation-timing-function: cubic-bezier(0.532, 0, 0.81, 0.426);
+    }
+
+    39.888% {
+      translate: -50vw;
+      animation-timing-function: step-end;
+    }
+
+    39.889% {
+      translate: 150vw;
+      animation-timing-function: cubic-bezier(0.26, 0.395, 0.272, 1);
     }
 
     to {
-      background-position: -100vw 0;
+      translate: 0;
     }
   }
 

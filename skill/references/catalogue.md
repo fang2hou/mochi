@@ -156,12 +156,15 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `plate-motion`: Springs for a background sliding along a row that can redirect at any time.
 - `press`: Classes and scale for press feedback on a custom control (`pressClass`, `pressScale`), or on a label and its control together (`pressWholeClass`). Not for: `button`, `toggle`, `menu`, `list`, and other components that include it.
 - `questionnaire-state`: Tracks question completion, form payload, formatted answer summary, and next-question navigation.
+- `rest-unseen`: Pauses every endless `ui-` animation while it is out of view; imported beside the sheet that has one.
 - `run-state`: Whether agent steps are running, done, or failed.
+- `seen`: Runs something only while an element (`whileSeen`) or the tab (`whilePageSeen`) can be seen.
 - `segment-layout`: Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.
 - `sliding-ground`: Single element that slides along a row to any width via transforms, preserves corner radius, and redirects smoothly from its current position and velocity.
 - `soft-ground`: Precomputes list highlight motion: the subtle active-row background, the hover background it overlaps, and the row at a given Y offset.
 - `soft-plates`: Animates list highlight surfaces in the browser along the path computed by `soft-ground`.
 - `soft-shape`: Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.
+- `spinner-film`: The frames of the kneaded `spinner` as one path, so a transform alone plays them.
 - `success-glow`: Subtle edge glow on a custom control after its checkmark draws: call `successGlow(control, { after })` in the press handler. Configured with `--glow-color`, `--glow-spread`, and `--glow-duration`. Not for: `feedback`, `checkbox`, and `toast`, which include it; background value changes, initial render, errors, or decoration.
 - `text-diff`: Computes shared characters and per-character interpolation paths between two strings, even mid-transition.
 - `time-format`: Locale-aware clock times, durations, and dates.

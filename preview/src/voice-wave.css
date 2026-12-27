@@ -1,0 +1,25 @@
+.pv-wave {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+.pv-wave__half {
+  display: flex;
+  overflow: clip;
+}
+
+.pv-wave__half:last-child {
+  scale: 1 -1;
+}
+
+/* Its foot is cut off in the middle of the wave, so its end stays round whatever its length. */
+.pv-wave__half > span {
+  flex: none;
+  width: var(--thick);
+  height: 100%;
+  margin-inline: calc((var(--step) - var(--thick)) / 2);
+  border-radius: var(--radius-bar) var(--radius-bar) 0 0;
+  background: currentColor;
+  translate: 0 calc(var(--reach) * (1 - var(--share)));
+}
