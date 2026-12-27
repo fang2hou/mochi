@@ -5,7 +5,7 @@ Programmatic popover anchored to an element or text selection.
 Not for: a popup with its own trigger (`popover`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/anchored-popover
+bunx --bun shadcn@latest add fang2hou/mochi/anchored-popover
 ```
 
 Files: `anchored-popover.tsx`. Comes with: `part`, `popover`, `portal-host`. npm: `@floating-ui/dom@^1.8.1`.

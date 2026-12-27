@@ -5,7 +5,7 @@ Notification for background events or undoable actions.
 Not for: inline button confirmation (`feedback`), form validation errors (`field`), or persistent callouts (`notice`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/toast
+bunx --bun shadcn@latest add fang2hou/mochi/toast
 ```
 
 Files: `toast.tsx`, `toast.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `success-glow`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

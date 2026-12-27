@@ -5,7 +5,7 @@ Code snippet with filename and copy button (`CodeBlock`), or a one-line command 
 Not for: keyboard shortcuts (`kbd`) or editable code.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/code-block
+bunx --bun shadcn@latest add fang2hou/mochi/code-block
 ```
 
 Files: `code-block.tsx`, `code-block.css`. Comes with: `copy-button`, `part`, `scroll-area`, `ui-text`.

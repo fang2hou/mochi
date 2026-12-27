@@ -5,7 +5,7 @@ Grouped, searchable app or site navigation beside the main content; wrap with `S
 Not for: views on one page (`tabs`), records (`list`), or commands (`menu`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/sidebar
+bunx --bun shadcn@latest add fang2hou/mochi/sidebar
 ```
 
 Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `drawer`, `glide`, `icon`, `kbd`, `line-hand`, `list-highlight`, `option-list`, `panel-line`, `panel-sizes`, `part`, `portal-host`, `press`, `remembered`, `scroll-area`, `search-field`, `sidebar-inset`, `sidebar-peek`, `tooltip`, `ui-text`. npm: `lucide-react@^1.91.0`.

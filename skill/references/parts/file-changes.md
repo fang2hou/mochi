@@ -5,7 +5,7 @@ Files changed by an agent, grouped by folder with lines added and removed.
 Not for: a folder’s file list (`list`) or message attachments (`attachment`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/file-changes
+bunx --bun shadcn@latest add fang2hou/mochi/file-changes
 ```
 
 Files: `file-changes.tsx`, `file-changes.css`. Comes with: `collapsible`, `file-name`, `file-tree`, `icon`, `locale`, `part`, `press`, `ui-text`. npm: `lucide-react@^1.91.0`.

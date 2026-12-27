@@ -3,7 +3,7 @@
 Single element that slides along a row to any width via transforms, preserves corner radius, and redirects smoothly from its current position and velocity.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/sliding-ground
+bunx --bun shadcn@latest add fang2hou/mochi/sliding-ground
 ```
 
 Files: `sliding-ground.ts`. Comes with: `glide`, `ground-arrival`, `plate-motion`.

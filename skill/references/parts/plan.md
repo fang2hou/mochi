@@ -5,7 +5,7 @@ Live checklist of an agent’s planned tasks and progress while working, or a ge
 Not for: past actions logged in the chat (`agent-steps`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/plan
+bunx --bun shadcn@latest add fang2hou/mochi/plan
 ```
 
 Files: `plan.tsx`, `plan.css`. Comes with: `agent-steps`, `collapsible`, `icon`, `part`, `press`, `progress`, `run-state`, `ui-text`. npm: `lucide-react@^1.91.0`.

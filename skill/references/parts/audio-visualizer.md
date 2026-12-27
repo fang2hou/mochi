@@ -5,7 +5,7 @@ Voice level shown as a row of bars; stays still in silence and renders as a plai
 Not for: a ratio or quota (`meter`), or a static recording waveform.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/audio-visualizer
+bunx --bun shadcn@latest add fang2hou/mochi/audio-visualizer
 ```
 
 Files: `audio-visualizer.tsx`, `audio-visualizer.css`. Comes with: `glide`, `part`, `voice-motion`.

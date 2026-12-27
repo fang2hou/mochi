@@ -5,7 +5,7 @@ Voice-to-text input: a mic button beside Send (`DictationButton` in the `voice` 
 Not for: live voice chat (`voice-conversation`) or audio capture; it neither requests a microphone nor recognizes speech.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/dictation
+bunx --bun shadcn@latest add fang2hou/mochi/dictation
 ```
 
 Files: `dictation.tsx`, `dictation.css`. Comes with: `announcement`, `audio-visualizer`, `button`, `content-transition`, `elapsed-time`, `icon`, `part`, `text-morph`, `ui-text`, `use-takeover`, `voice-motion`. npm: `lucide-react@^1.91.0`.

@@ -5,7 +5,7 @@ Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and
 Not for: an ordinary page; nothing is needed there.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/portal-host
+bunx --bun shadcn@latest add fang2hou/mochi/portal-host
 ```
 
 Files: `portal-host.tsx`. Comes with: `press`.

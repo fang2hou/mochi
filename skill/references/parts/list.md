@@ -5,7 +5,7 @@ Interactive rows that open an item, with status and actions.
 Not for: metrics to compare (`table`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/list
+bunx --bun shadcn@latest add fang2hou/mochi/list
 ```
 
 Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highlight`, `part`, `press`. npm: `lucide-react@^1.91.0`.

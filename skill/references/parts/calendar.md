@@ -5,7 +5,7 @@ Inline month calendar with localized month and weekday names, week start, and da
 Not for: a date in a form (`date-picker`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/calendar
+bunx --bun shadcn@latest add fang2hou/mochi/calendar
 ```
 
 Files: `calendar.tsx`, `calendar.css`. Comes with: `button`, `calendar-days`, `icon`, `part`, `press`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.

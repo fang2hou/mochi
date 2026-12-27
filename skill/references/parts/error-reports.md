@@ -3,7 +3,7 @@
 Dispatches errors caught by `error-boundary`.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/error-reports
+bunx --bun shadcn@latest add fang2hou/mochi/error-reports
 ```
 
 Files: `error-reports.ts`.

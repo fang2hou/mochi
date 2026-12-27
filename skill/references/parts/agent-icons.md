@@ -5,7 +5,7 @@ Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubAgentIc
 Not for: a tool call (`Wrench`), dictation (`Mic`), or star, brain, or robot icons.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/agent-icons
+bunx --bun shadcn@latest add fang2hou/mochi/agent-icons
 ```
 
 Files: `agent-icons.ts`. npm: `lucide-react@^1.91.0`.

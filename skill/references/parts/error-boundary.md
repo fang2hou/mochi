@@ -3,7 +3,7 @@
 Isolates a UI section so runtime errors leave the rest of the page working.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/error-boundary
+bunx --bun shadcn@latest add fang2hou/mochi/error-boundary
 ```
 
 Files: `error-boundary.tsx`. Comes with: `button`, `card`, `error-banner`, `error-reports`, `page`, `toast`, `ui-text`.

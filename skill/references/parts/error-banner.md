@@ -5,7 +5,7 @@ Section-level error message and next step.
 Not for: informational callouts (`notice`), or field errors (`field`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/error-banner
+bunx --bun shadcn@latest add fang2hou/mochi/error-banner
 ```
 
 Files: `error-banner.tsx`, `error-banner.css`. Comes with: `badge`, `part`, `ui-text`.

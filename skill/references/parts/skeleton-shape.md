@@ -5,7 +5,7 @@ Height-matched loading placeholders for text blocks, lists, tables, cards, or ch
 Not for: a single value (`skeleton`), pending button actions (`feedback`), or unshaped loading (`spinner`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/skeleton-shape
+bunx --bun shadcn@latest add fang2hou/mochi/skeleton-shape
 ```
 
 Files: `skeleton-shape.tsx`, `skeleton-shape.css`. Comes with: `announcement`, `card`, `list`, `part`, `skeleton`, `table`, `ui-text`.

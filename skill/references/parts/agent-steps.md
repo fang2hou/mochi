@@ -5,7 +5,7 @@ Step-by-step log of agent actions; collapses to one line when done.
 Not for: a user stepper or measurable completion (`progress`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/agent-steps
+bunx --bun shadcn@latest add fang2hou/mochi/agent-steps
 ```
 
 Files: `agent-steps.tsx`, `agent-steps.css`. Comes with: `activity-row`, `part`, `run-state`, `time-format`, `ui-text`.

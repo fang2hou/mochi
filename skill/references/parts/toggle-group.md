@@ -5,7 +5,7 @@ Grouped toggles with single or multiple selection.
 Not for: choosing one option from a small set (`segmented-control`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/toggle-group
+bunx --bun shadcn@latest add fang2hou/mochi/toggle-group
 ```
 
 Files: `toggle-group.tsx`, `toggle-group.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.

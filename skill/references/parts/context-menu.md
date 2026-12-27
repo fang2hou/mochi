@@ -5,7 +5,7 @@ Commands opened on right-click.
 Not for: the only way to run a command; add a `menu` too.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/context-menu
+bunx --bun shadcn@latest add fang2hou/mochi/context-menu
 ```
 
 Files: `context-menu.tsx`. Comes with: `floating-placement`, `menu`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.

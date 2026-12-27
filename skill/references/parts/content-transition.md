@@ -5,7 +5,7 @@ Swaps content in place: crossfades views, animates height, and shows `skeleton` 
 Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), fixed-set labels (`stable-width-text`), or streaming text.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/content-transition
+bunx --bun shadcn@latest add fang2hou/mochi/content-transition
 ```
 
 Files: `content-transition.tsx`, `content-transition.css`. Comes with: `content-transition-layers`, `part`.

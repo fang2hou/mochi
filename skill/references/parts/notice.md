@@ -5,7 +5,7 @@ Persistent inline callout for a page or section.
 Not for: alerts (`toast`), or recoverable errors (`error-banner`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/notice
+bunx --bun shadcn@latest add fang2hou/mochi/notice
 ```
 
 Files: `notice.tsx`, `notice.css`. Comes with: `agent-icons`, `icon`, `part`, `surface`. npm: `lucide-react@^1.91.0`.

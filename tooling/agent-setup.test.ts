@@ -10,7 +10,11 @@ import {
   themeImports,
 } from "./agent-setup";
 import { installCommand } from "./brand";
-import { packageManagers, runners } from "./package-managers";
+import {
+  defaultManager,
+  packageManagers,
+  shadcnRunners,
+} from "./package-managers";
 
 const readme = await Bun.file(join(import.meta.dir, "../README.md")).text();
 
@@ -18,9 +22,9 @@ test("every package manager has its form of a command", () => {
   expect(
     packageManagers.map((manager) => installCommand(manager, "button")),
   ).toEqual([
-    "npx shadcn@latest add fang2hou/mochi/button",
+    "bunx --bun shadcn@latest add fang2hou/mochi/button",
     "pnpm dlx shadcn@latest add fang2hou/mochi/button",
-    "bunx shadcn@latest add fang2hou/mochi/button",
+    "npx shadcn@latest add fang2hou/mochi/button",
   ]);
 });
 
@@ -35,22 +39,22 @@ test("the MCP server is started by the package manager", () => {
     return [command, args];
   });
   expect(servers).toEqual([
-    ["npx", ["shadcn@latest", "mcp"]],
+    ["bunx", ["--bun", "shadcn@latest", "mcp"]],
     ["pnpm", ["dlx", "shadcn@latest", "mcp"]],
-    ["bunx", ["shadcn@latest", "mcp"]],
+    ["npx", ["shadcn@latest", "mcp"]],
   ]);
 });
 
 test("the README says the same as the home page", () => {
-  const prompt = agentPrompt("en", "npm");
+  const prompt = agentPrompt("en", defaultManager);
   expect(readme).toContain(prompt);
   const byHand = readme.replace(prompt, "");
-  const commands = Object.values(agentCommands("npm")).flatMap(
+  const commands = Object.values(agentCommands(defaultManager)).flatMap(
     ({ skill, mcp }) => [skill, mcp],
   );
   for (const text of [componentsJson, themeImports, ...commands])
     expect(byHand).toContain(text);
-  for (const runner of Object.values(runners))
+  for (const runner of Object.values(shadcnRunners))
     expect(byHand).toContain(`\`${runner} shadcn@latest …\``);
 });
 

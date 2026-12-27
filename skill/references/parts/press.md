@@ -5,7 +5,7 @@ Classes and scale for press feedback on a custom control (`pressClass`, `pressSc
 Not for: `button`, `toggle`, `menu`, `list`, and other components that include it.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/press
+bunx --bun shadcn@latest add fang2hou/mochi/press
 ```
 
 Files: `press.ts`.

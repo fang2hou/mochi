@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import type { SegmentedSize } from "../../registry/ui/segmented";
 import {
+  defaultManager,
   type PackageManager,
   packageManagers,
 } from "../../tooling/package-managers";
@@ -12,13 +13,13 @@ import { frameTexts } from "./texts";
 const storageKey = "preview-package-manager";
 
 const known = (value: string | null): PackageManager =>
-  packageManagers.find((manager) => manager === value) ?? "npm";
+  packageManagers.find((manager) => manager === value) ?? defaultManager;
 
 function remembered(): PackageManager {
   try {
     return known(localStorage.getItem(storageKey));
   } catch {
-    return "npm";
+    return defaultManager;
   }
 }
 

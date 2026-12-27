@@ -5,7 +5,7 @@ Anchored popup for filters, details, or two to three fields.
 Not for: commands (`menu`), or hover hints (`tooltip`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/popover
+bunx --bun shadcn@latest add fang2hou/mochi/popover
 ```
 
 Files: `popover.tsx`, `popover.css`. Comes with: `floating-placement`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.

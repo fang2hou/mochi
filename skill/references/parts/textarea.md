@@ -3,7 +3,7 @@
 Multi-line text that grows with content.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/textarea
+bunx --bun shadcn@latest add fang2hou/mochi/textarea
 ```
 
 Files: `textarea.tsx`, `textarea.css`. Comes with: `field-box`, `is-composing`, `part`, `scroll-area`. npm: `@base-ui/react@^1.10.0`.

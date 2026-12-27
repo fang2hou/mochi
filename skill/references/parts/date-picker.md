@@ -3,7 +3,7 @@
 A date in a form.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/date-picker
+bunx --bun shadcn@latest add fang2hou/mochi/date-picker
 ```
 
 Files: `date-picker.tsx`, `date-picker.css`. Comes with: `calendar`, `calendar-days`, `icon`, `locale`, `part`, `popover`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.

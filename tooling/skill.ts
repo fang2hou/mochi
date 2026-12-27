@@ -8,6 +8,7 @@ import {
 } from "./catalogue";
 import { groupNames } from "../preview/src/groups";
 import { installCommand } from "./brand";
+import { defaultManager } from "./package-managers";
 import { partNotes } from "./parts";
 import type { RegistryItem } from "./registry-items";
 import { themePage } from "./theme-page";
@@ -25,7 +26,7 @@ export function skillPages(input: {
   const { parts, problems } = buildCatalogue({
     ...input,
     notes: partNotes,
-    command: (...parts) => installCommand("npm", ...parts),
+    command: (...parts) => installCommand(defaultManager, ...parts),
   });
   return {
     pages: new Map([

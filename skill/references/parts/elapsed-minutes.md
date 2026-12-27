@@ -3,7 +3,7 @@
 Live whole minutes elapsed since a given time.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/elapsed-minutes
+bunx --bun shadcn@latest add fang2hou/mochi/elapsed-minutes
 ```
 
 Files: `elapsed-minutes.tsx`. Comes with: `part`, `time-format`, `ui-text`, `use-now`.

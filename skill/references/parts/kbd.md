@@ -3,7 +3,7 @@
 Displays a key or shortcut inline or at row end.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/kbd
+bunx --bun shadcn@latest add fang2hou/mochi/kbd
 ```
 
 Files: `kbd.tsx`, `kbd.css`. Comes with: `part`.

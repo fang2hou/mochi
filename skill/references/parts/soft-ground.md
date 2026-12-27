@@ -3,7 +3,7 @@
 Precomputes list highlight motion: the subtle active-row background, the hover background it overlaps, and the row at a given Y offset.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/soft-ground
+bunx --bun shadcn@latest add fang2hou/mochi/soft-ground
 ```
 
 Files: `soft-ground.ts`.

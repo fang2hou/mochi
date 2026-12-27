@@ -3,7 +3,7 @@
 Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/soft-shape
+bunx --bun shadcn@latest add fang2hou/mochi/soft-shape
 ```
 
 Files: `soft-shape.ts`.

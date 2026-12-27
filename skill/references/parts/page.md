@@ -3,7 +3,7 @@
 Full-viewport multi-column screen layout; use `CenteredPage` for a single centered card.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/page
+bunx --bun shadcn@latest add fang2hou/mochi/page
 ```
 
 Files: `page.tsx`, `page.css`. Comes with: `part`.

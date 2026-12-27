@@ -5,7 +5,7 @@ One turn in an AI chat: user messages in a bubble at the trailing edge, full-wid
 Not for: multi-person group chat (`list`), a Markdown renderer, or a model client; pass rendered output as children.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/message
+bunx --bun shadcn@latest add fang2hou/mochi/message
 ```
 
 Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `thumb-icons`, `toggle-icon`, `ui-text`. npm: `lucide-react@^1.91.0`.

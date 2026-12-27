@@ -5,7 +5,7 @@ Opt-in agreement or multi-select list items submitted with a form.
 Not for: settings that apply immediately (`switch`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/checkbox
+bunx --bun shadcn@latest add fang2hou/mochi/checkbox
 ```
 
 Files: `checkbox.tsx`, `checkbox.css`. Comes with: `part`, `press`, `success-glow`. npm: `@base-ui/react@^1.10.0`.

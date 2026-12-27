@@ -3,7 +3,7 @@
 Eye and mouth geometry for `voice-avatar` across states, including blink and smile timing.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/voice-look
+bunx --bun shadcn@latest add fang2hou/mochi/voice-look
 ```
 
 Files: `voice-look.ts`. Comes with: `soft-shape`.

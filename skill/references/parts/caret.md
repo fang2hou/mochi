@@ -3,7 +3,7 @@
 Visual text cursor for a custom editor.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/caret
+bunx --bun shadcn@latest add fang2hou/mochi/caret
 ```
 
 Files: `caret.ts`, `caret.css`.

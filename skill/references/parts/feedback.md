@@ -5,7 +5,7 @@ Async action button showing an inline spinner, animated checkmark, and single bo
 Not for: background page loading (`skeleton`, `progress`).
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/feedback
+bunx --bun shadcn@latest add fang2hou/mochi/feedback
 ```
 
 Files: `feedback.tsx`, `feedback.css`. Comes with: `button`, `part`, `shimmer-text`, `spinner`, `success-glow`, `ui-text`.

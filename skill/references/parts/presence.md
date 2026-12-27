@@ -5,7 +5,7 @@ Enter and exit animations for custom elements.
 Not for: overlays; each animates itself.
 
 ```sh
-npx shadcn@latest add fang2hou/mochi/presence
+bunx --bun shadcn@latest add fang2hou/mochi/presence
 ```
 
 Files: `presence.ts`, `presence.css`.
