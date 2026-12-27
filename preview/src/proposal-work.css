@@ -120,8 +120,16 @@
   gap: var(--space-8);
 }
 
+/* The value takes what the name leaves and stands at its end, so it needs no width of its own: Safari on a phone has
+   counted a date without the gaps between its digits and characters, and broken it. */
 .pv-proposal__row > :last-child {
-  flex: none;
+  flex: 1 0 auto;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.pv-proposal__row > :last-child > .ui-text-morph {
+  display: block;
 }
 
 .pv-proposal__total {
@@ -177,6 +185,7 @@
 }
 
 .pv-proposal__sum {
+  white-space: nowrap;
   color: var(--color-text-strong);
   font-size: var(--text-3xl);
   line-height: 28px;

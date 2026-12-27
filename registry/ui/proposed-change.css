@@ -7,6 +7,15 @@
     -webkit-box-decoration-break: clone;
   }
 
+  /* A value never breaks inside, only between the old one and the new one. */
+  .ui-changed-text[data-whole] {
+    white-space: normal;
+  }
+
+  .ui-changed-text[data-whole] > :is(del, ins) {
+    white-space: nowrap;
+  }
+
   .ui-changed-text > del {
     color: var(--color-text-3);
     text-decoration: line-through;

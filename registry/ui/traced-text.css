@@ -144,6 +144,7 @@
   }
 
   .ui-statement-source__place {
+    white-space: nowrap;
     flex: none;
     color: var(--color-text-3);
   }

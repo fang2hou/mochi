@@ -82,6 +82,7 @@
   }
 
   .ui-finding-list__place {
+    white-space: nowrap;
     display: inline-flex;
     grid-column: -2;
     justify-self: end;

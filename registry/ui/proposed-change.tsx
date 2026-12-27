@@ -107,7 +107,11 @@ export function ChangedText({
     [before, after, whole, locale],
   );
   return (
-    <span {...rest} className={classes("ui-changed-text", className)}>
+    <span
+      {...rest}
+      className={classes("ui-changed-text", className)}
+      data-whole={whole || undefined}
+    >
       {pieces.map((piece, index) => {
         if (piece.text === "") return null;
         if (piece.kind === "same") return <span key={index}>{piece.text}</span>;

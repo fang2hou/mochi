@@ -220,6 +220,7 @@
   }
 
   .ui-recording__at {
+    white-space: nowrap;
     color: var(--color-text-3);
     font-size: var(--text-xs);
   }

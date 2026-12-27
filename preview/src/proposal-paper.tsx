@@ -493,7 +493,11 @@ export function ProposalPaper({
                 })
               ))}
             {isNext && (
-              <div className="pv-proposal__skeleton" aria-hidden>
+              <div
+                className="pv-proposal__skeleton"
+                data-writing=""
+                aria-hidden
+              >
                 <Skeleton width="92%" line={24} />
                 {!isBegun && <Skeleton width="64%" line={24} />}
               </div>
