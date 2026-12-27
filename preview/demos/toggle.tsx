@@ -59,7 +59,7 @@ const texts = defineTexts({
     iconSizes: "纯图标尺寸",
     iconNote: "用 label 设置无障碍名称。",
     tones: "色调",
-    tonesNote: "按下后文字加粗，但按钮宽度不会变。",
+    tonesNote: "按下后文字加粗，按钮宽度保持不变。",
     unread: "只看未读",
     pin: "置顶",
     disabled: "禁用",

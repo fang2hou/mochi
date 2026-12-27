@@ -32,7 +32,7 @@ const texts = defineTexts({
   zh: {
     basic: "基本用法",
     label: "自定义徽标",
-    labelNote: "左侧徽标默认跟随界面语言，也可以换成自己的文案。",
+    labelNote: "左侧徽标默认跟随界面语言，也可自定义文案。",
     usage: "用量数据加载失败",
     offline: "离线",
     kept: "网络恢复前，修改会先保存在本地",

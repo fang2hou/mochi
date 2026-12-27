@@ -32,7 +32,7 @@ const texts = defineTexts({
   zh: {
     centred: "底部悬浮",
     centredNote:
-      "加上 framed 可把列表和操作栏放进同一个容器，出现和收起都有过渡动画。",
+      "加上 framed 可把列表和操作栏放入同一容器，出现和收起都有过渡动画。",
     selection: "批量操作栏",
     backButton: "返回按钮",
     three: "已选 3 项",

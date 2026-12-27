@@ -43,7 +43,7 @@ const texts = defineTexts({
     basic: "基本用法",
     change: "切换",
     align: "对齐方式",
-    alignNote: "按这组文案中最长的一条固定宽度；点击试试切换效果。",
+    alignNote: "按这组文案中最长的一条固定宽度；点击可预览切换效果。",
     body: "正文",
     heading: "标题",
     numbered: "编号列表",

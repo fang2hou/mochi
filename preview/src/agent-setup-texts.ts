@@ -43,7 +43,7 @@ export const agentSetupTexts = defineTexts({
   },
   zh: {
     title: "让 Agent 帮你配置",
-    lead: "复制提示词发给 Agent，它会自动装好 mochi、写入 Skill、连好 MCP，并检查配置是否生效。",
+    lead: "复制提示词发给 Agent，它会自动安装 mochi、写入 Skill、连接 MCP，并检查配置是否生效。",
     copy: "复制 Agent 提示词",
     read: "查看提示词",
     promptTitle: "发给 Agent 的提示词",
@@ -56,7 +56,7 @@ export const agentSetupTexts = defineTexts({
     ask: "指令示例",
     skill: "Skill",
     skillText:
-      "告诉 Agent 该选哪个组件、怎么定制、遵守哪些设计规则，写新页面、改旧代码或检查界面时都能用上。",
+      "告诉 Agent 如何选用和定制组件、遵守哪些设计规则，开发新页面、修改旧代码或检查界面时都适用。",
     skillNote: perAgent({
       claude: "安装到 .claude/skills。",
       codex: "安装到 .agents/skills。",
@@ -64,7 +64,7 @@ export const agentSetupTexts = defineTexts({
     }),
     skillRequest: "用 mochi 做一个设置页面",
     mcpText:
-      "连上 shadcn 的 MCP 服务器后，Agent 就能自己查找 mochi 组件并直接装进项目。",
+      "连接 shadcn 的 MCP 服务器后，Agent 可以自行查找 mochi 组件并安装到项目中。",
     mcpNote: perAgent({
       claude:
         "命令会写入 .mcp.json；下次启动时，Claude Code 会询问是否启用 shadcn 服务，选择允许即可。",

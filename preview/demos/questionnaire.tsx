@@ -67,7 +67,7 @@ const texts = defineTexts({
     several: "多个问题",
     severalNote: "按步骤依次选择，提交前可以统一检查和修改。",
     filled: "预设答案",
-    filledNote: "Agent 已知的信息可预先填好，用户核对后直接提交。",
+    filledNote: "Agent 已知的信息可预先填入，用户核对后直接提交。",
     only: "固定选项",
     onlyNote: "需要明确二选一时，可关闭底部的自定义填写项。",
     closed: "直接输入回复",

@@ -162,14 +162,14 @@ export const openingTexts = defineTexts({
       `${components} 个组件，从基础按钮到 Agent 对话；源码直接拷进项目，随你修改。`,
     start: "快速上手",
     folder: "创建 components.json",
-    folderNote: "放在项目根目录，告诉 shadcn CLI 组件源码要装到哪里。",
+    folderNote: "放在项目根目录，指定 shadcn CLI 安装组件源码的路径。",
     add: "添加组件",
-    addNote: "可以一次装完所有组件，也可以只装用到的。",
+    addNote: "可以一次安装全部组件，也可以按需安装。",
     theme: "引入基础样式",
     themeNote: "在入口文件顶部引入一次，各组件的样式会随组件自动加载。",
     dark: "适配深色模式",
     darkNote:
-      "默认跟随系统外观。给任意元素加上 dark 或 light 类名，就能把这一块固定成深色或浅色。",
+      "默认跟随系统外观。给任意元素加上 dark 或 light 类名，即可把对应区域固定为深色或浅色。",
   },
   en: {
     line: "React components with a soft touch.",

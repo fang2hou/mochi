@@ -78,8 +78,7 @@ const texts = defineTexts({
     outline: "描边",
     radius: "圆角",
     side: "局部切换深浅模式",
-    sideNote:
-      "加上深浅色类名后只影响当前容器内部，从里面弹出的菜单也会自动跟随。",
+    sideNote: "加上深浅色类名后只作用于当前容器，内部弹出的菜单也会自动跟随。",
     party: "周末一起打糍粑",
     joined: "参加",
     people: ["林晓雯", "陈志远", "周子涵"],

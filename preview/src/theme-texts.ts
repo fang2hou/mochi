@@ -27,7 +27,7 @@ export const themeWords: Texts<Readonly<Record<ThemeName, ThemeWords>>> = {
     sesame: { name: "黑芝麻", about: "黑与白，留一丝暖意。" },
     own: {
       name: "自定义配色",
-      about: "选好主色、强调色和冷暖，其余自动生成。",
+      about: "选择主色、强调色和冷暖，其余自动生成。",
     },
   },
   en: {
@@ -112,7 +112,7 @@ export const themeTexts = defineTexts({
     flavours: "主题配色",
     make: "自定义配色",
     makeNote:
-      "选好主色、强调色和底色冷暖，其余颜色会自动生成，保证文字清晰易读。",
+      "选择主色、强调色和底色冷暖，其余颜色会自动生成，保证文字清晰易读。",
     main: "主色",
     highlight: "强调色",
     warmth: "底色冷暖",

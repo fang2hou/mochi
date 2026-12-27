@@ -31,7 +31,7 @@ const texts = defineTexts({
     basic: "基本用法",
     basicNote: "排队中的消息可以随时修改、移除或插队立即发送。",
     scene: "配合消息输入框",
-    sceneNote: "Agent 还在回复时，新发出的消息会暂存在输入框上方排队。",
+    sceneNote: "Agent 回复期间，新发送的消息会暂存在输入框上方排队。",
     first: "表格单位统一用万元。",
     second: "整理完再写几句简短说明，我直接发给陈立群。",
     draft: "把去年的数字也列出来。",

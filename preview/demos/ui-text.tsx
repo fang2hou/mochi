@@ -42,7 +42,7 @@ const texts = defineTexts({
     changeNote: "用 UiTextProvider 设置组件语言，也可以按需覆盖个别文案。",
     language: "语言",
     one: "覆盖单条文案",
-    without: "不用 Provider",
+    without: "不使用 Provider",
   },
   en: {
     reload: "Reload",

@@ -93,7 +93,7 @@ const texts = defineTexts({
   zh: {
     basic: "基本用法",
     tones: "色调",
-    tonesNote: "同一组操作只留一个 primary，其余用别的色调区分主次。",
+    tonesNote: "同一组操作只保留一个 primary，其余用其他色调区分主次。",
     onColour: "用在有色背景上",
     onColourNote: "surface 会显示为白底按钮，适合放在有色背景上。",
     withIcon: "带图标",
@@ -101,7 +101,7 @@ const texts = defineTexts({
     iconOnlyNote: "用 label 设置无障碍名称，悬停或聚焦时也会作为文字提示显示。",
     iconTones: "图标按钮色调",
     link: "渲染为链接",
-    linkNote: "需要跳转页面时，给 render 传一个 a 元素，就能保留按钮样式。",
+    linkNote: "需要跳转页面时，向 render 传入 a 元素即可保留按钮样式。",
     pressed: "保持按下",
     disabled: "禁用",
     loading: "加载中",
@@ -138,7 +138,7 @@ const texts = defineTexts({
     exportIt: "导出",
     advice: "只放一个主按钮",
     adviceDo: "只留一个 primary，一眼就能看出主操作。",
-    adviceDont: "不要并排放几个 primary，用户得一个个看过去才知道点哪个。",
+    adviceDont: "不要并排放置多个 primary，以免用户难以分辨主操作。",
   },
   en: {
     basic: "Basic",

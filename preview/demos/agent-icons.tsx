@@ -63,7 +63,7 @@ const texts = defineTexts({
     think: "深入思考",
     talk: "语音对话",
     advice: "使用建议",
-    adviceDo: "凡是 AI 生成的内容或功能，统一使用同一个 Agent 图标。",
+    adviceDo: "表示 AI 功能或 AI 生成的内容时，统一使用 Agent 图标。",
     adviceDont: "不要混用星星、大脑或机器人图标来表示 AI。",
   },
   en: {
