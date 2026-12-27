@@ -85,7 +85,7 @@
     background: none;
     font-weight: 400;
     --textarea-padding: 0;
-    --scroll-fade-color: var(--color-surface);
+    --surface-color: var(--color-surface);
   }
 
   .ui-questionnaire__words.ui-textarea::after {
@@ -93,7 +93,7 @@
   }
 
   .ui-questionnaire__own:has([data-checked]) > .ui-questionnaire__words {
-    --scroll-fade-color: var(--color-accent-tint);
+    --surface-color: var(--color-accent-tint);
   }
 
   .ui-questionnaire__words > .ui-textarea__scroll {
