@@ -35,7 +35,7 @@
     background: var(--color-desk);
     color: var(--color-text);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "palt" 0;
@@ -246,7 +246,7 @@
 
   .ui-label {
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
     color: var(--color-text-3);
     white-space: nowrap;

@@ -109,7 +109,7 @@
     overflow: hidden;
     color: var(--color-text-strong);
     font-size: var(--text-title);
-    line-height: 28px;
+    line-height: var(--leading-title);
     font-weight: 700;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -131,7 +131,7 @@
       0 0 0 3px var(--color-field),
       0 0 0 4.5px var(--color-accent-ink);
     font-size: var(--text-title);
-    line-height: 28px;
+    line-height: var(--leading-title);
     font-weight: 700;
   }
 

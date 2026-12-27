@@ -3,7 +3,7 @@
 @layer components {
   .ui-textarea {
     --surface-color: var(--color-field);
-    --textarea-line: 22px;
+    --textarea-line: var(--leading-body);
     --textarea-padding: 7.5px 10.5px;
 
     flex-direction: column;
@@ -137,6 +137,6 @@
     padding: 0 var(--space-3) var(--space-3) var(--space-6);
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 }

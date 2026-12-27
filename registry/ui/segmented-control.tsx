@@ -141,7 +141,7 @@ export function SegmentedControl<Value extends string>({
               />
             )}
             {option.count === "loading" ? (
-              <Skeleton width={8} height={8} line={18} />
+              <Skeleton width={8} height={8} line="var(--leading-label)" />
             ) : (
               option.count !== undefined && (
                 <span className="ui-segmented__count ui-tabular">

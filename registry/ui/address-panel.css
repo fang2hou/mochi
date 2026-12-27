@@ -64,7 +64,7 @@
     padding: var(--space-2) var(--space-5) 0;
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
   }
 
@@ -90,7 +90,7 @@
 
     .ui-address-group:not(.ui-address-group--rows, .ui-address-group--told)
       > .ui-address-group__heading {
-      padding-block: calc((34px - 18px) / 2);
+      padding-block: calc((34px - var(--leading-label)) / 2);
     }
   }
 
@@ -102,7 +102,7 @@
     min-height: 34px;
     padding: var(--space-3) var(--space-5);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   .ui-address-group--rows .ui-address-choice {
@@ -134,7 +134,7 @@
     padding: var(--space-4) var(--space-5);
     color: var(--color-text-2);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-address-panel__outline {

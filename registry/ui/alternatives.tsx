@@ -127,7 +127,9 @@ export function Alternatives({
               {item.reason !== undefined && (
                 <span className="ui-alternatives__reason">
                   <Icon icon={AgentIcon} size={14} />
-                  <span>{item.reason}</span>
+                  <span className="ui-ink-box">
+                    <span>{item.reason}</span>
+                  </span>
                 </span>
               )}
               {item.recommended && (

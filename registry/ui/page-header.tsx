@@ -168,7 +168,7 @@ export function PageTitle({
       )}
       <div className="ui-page-title__row" data-editing={editing || undefined}>
         {title === undefined ? (
-          <Skeleton width={240} height={16} line={28} />
+          <Skeleton width={240} height={16} line="var(--leading-title)" />
         ) : editing && editable ? (
           <InlineEdit
             singleLine

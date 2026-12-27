@@ -96,7 +96,7 @@
     background: none;
     font: inherit;
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     text-align: start;
     text-decoration: none;
   }
@@ -117,7 +117,7 @@
   .ui-list[data-size="compact"] > .ui-list__item > .ui-list__row {
     min-height: 40px;
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   /* A plain row whose controls lie in it is not pressed itself. */
@@ -382,7 +382,7 @@
   .ui-list__description {
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   .ui-list-header {
@@ -391,7 +391,7 @@
     padding-inline: calc(var(--space-6) + var(--space-2));
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -417,7 +417,7 @@
     padding: var(--space-2) var(--space-6);
     color: var(--color-text-3);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
   }
 

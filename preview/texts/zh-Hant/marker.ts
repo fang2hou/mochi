@@ -22,5 +22,10 @@ export default {
     checking: "正在查詢會議室",
     checked: "已查詢會議室",
     answer: "大會議室已經被訂走了，不過 2 樓會議室 14:00 到 16:00 有空。",
+    tones: "色調",
+    moved: "會議已改到週四",
+    limit: "今天還剩 3 次回覆",
+    lost: "行事曆連線已中斷",
+    summed: "已摘要目前的對話",
   },
 } satisfies FurtherTexts<typeof import("../../demos/marker")>;

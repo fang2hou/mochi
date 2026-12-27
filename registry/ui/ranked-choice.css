@@ -6,7 +6,7 @@
     gap: var(--space-6);
     min-width: 0;
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     container: ui-ranked-choice / inline-size;
   }
 
@@ -27,7 +27,7 @@
     margin: 0;
     color: var(--color-text);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   .ui-ranked-choice__because > .ui-icon {
@@ -132,7 +132,7 @@
   .ui-ranked-choice__price {
     color: var(--color-text-strong);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-weight: 700;
   }
 

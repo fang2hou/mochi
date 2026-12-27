@@ -21,7 +21,7 @@
     box-shadow: var(--shadow-popover);
     color: var(--color-on-tooltip);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 700;
     pointer-events: none;
     opacity: 0;

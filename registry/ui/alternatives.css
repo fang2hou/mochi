@@ -7,7 +7,7 @@
     gap: var(--space-4);
     min-width: 0;
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-alternatives__item {
@@ -58,7 +58,7 @@
     min-width: 0;
     color: var(--color-text-strong);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-weight: 700;
   }
 
@@ -126,13 +126,13 @@
 
   .ui-alternatives__reason {
     display: flex;
+    align-items: center;
     gap: var(--space-2);
     margin-top: var(--space-2);
   }
 
   .ui-alternatives__reason > .ui-icon {
     flex: none;
-    margin-top: 3px;
     color: var(--color-ai);
   }
 

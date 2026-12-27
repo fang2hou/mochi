@@ -28,7 +28,7 @@
     overflow: hidden;
     color: var(--color-text-strong);
     font-size: var(--text-heading);
-    line-height: 24px;
+    line-height: var(--leading-heading);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -83,7 +83,7 @@
     margin: 0 16px var(--space-5);
     color: var(--color-text-3);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     text-align: center;
     text-wrap-style: var(--title-wrap);
   }
@@ -126,21 +126,21 @@
   .pv-talk-start__greeting {
     color: var(--color-text-strong);
     font-size: var(--text-page);
-    line-height: 32px;
+    line-height: var(--leading-page);
   }
 
   .pv-talk-start__note {
     margin-bottom: var(--space-8);
     color: var(--color-text-2);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   .pv-talk-start__heading {
     margin: var(--space-8) 0 0;
     color: var(--color-text-strong);
     font-size: var(--text-heading);
-    line-height: 24px;
+    line-height: var(--leading-heading);
   }
 
   .pv-talk-after:empty {

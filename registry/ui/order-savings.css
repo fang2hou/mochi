@@ -18,7 +18,7 @@
     margin: 0;
     color: var(--color-text);
     font-size: var(--text-body);
-    line-height: 28px;
+    line-height: var(--leading-title);
     white-space: nowrap;
   }
 
@@ -114,7 +114,7 @@
     overflow: hidden;
     color: var(--color-text-strong);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-weight: 500;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -124,7 +124,7 @@
     overflow: hidden;
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     white-space: nowrap;
     text-overflow: ellipsis;
   }
@@ -141,18 +141,18 @@
   }
 
   .ui-order-saving__off {
-    min-height: 22px;
+    min-height: var(--leading-body);
     color: var(--color-success);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-weight: 700;
   }
 
   .ui-order-saving__left {
-    min-height: 18px;
+    min-height: var(--leading-label);
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   .ui-order-saving__panel > .ui-collapsible__content {

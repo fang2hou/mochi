@@ -9,21 +9,20 @@
     min-height: 24px;
     color: var(--color-text-3);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-marker__body {
     display: flex;
+    align-items: center;
     gap: var(--space-4);
     min-width: 0;
   }
 
-  /* In the middle of the first line, however many follow. */
   .ui-marker__leading {
     display: flex;
     flex: none;
     align-items: center;
-    height: 1lh;
   }
 
   .ui-marker__text {
@@ -37,7 +36,7 @@
   .ui-marker--line {
     justify-content: center;
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   .ui-marker--line::before,

@@ -3,7 +3,7 @@ import { createLucideIcon } from "lucide-react";
 // The signs of an agent and of what it does, on Lucide's grid and with its stroke, so `Icon` draws them like any other.
 // The body is the outline of `voice-avatar`.
 
-export const AgentIcon = createLucideIcon("agent", [
+export const AgentIcon = /* @__PURE__ */ createLucideIcon("agent", [
   [
     "path",
     {
@@ -15,20 +15,23 @@ export const AgentIcon = createLucideIcon("agent", [
 ]);
 
 // As heavy as the solid marks of products it stands among, for any other agent.
-export const AgentFilledIcon = createLucideIcon("agent-filled", [
+export const AgentFilledIcon = /* @__PURE__ */ createLucideIcon(
+  "agent-filled",
   [
-    "path",
-    {
-      key: "body",
-      fill: "currentColor",
-      fillRule: "evenodd",
-      stroke: "none",
-      d: "M12 3.8C18.28 3.8 23.25 9.17 23.25 14.66S19.83 20.2 12 20.2.75 17.88.75 14.66 5.72 3.8 12 3.8ZM8.75 10.6a1.4 1.4 0 0 0-1.4 1.4v1.4a1.4 1.4 0 0 0 2.8 0V12a1.4 1.4 0 0 0-1.4-1.4ZM15.25 10.6a1.4 1.4 0 0 0-1.4 1.4v1.4a1.4 1.4 0 0 0 2.8 0V12a1.4 1.4 0 0 0-1.4-1.4Z",
-    },
+    [
+      "path",
+      {
+        key: "body",
+        fill: "currentColor",
+        fillRule: "evenodd",
+        stroke: "none",
+        d: "M12 3.8C18.28 3.8 23.25 9.17 23.25 14.66S19.83 20.2 12 20.2.75 17.88.75 14.66 5.72 3.8 12 3.8ZM8.75 10.6a1.4 1.4 0 0 0-1.4 1.4v1.4a1.4 1.4 0 0 0 2.8 0V12a1.4 1.4 0 0 0-1.4-1.4ZM15.25 10.6a1.4 1.4 0 0 0-1.4 1.4v1.4a1.4 1.4 0 0 0 2.8 0V12a1.4 1.4 0 0 0-1.4-1.4Z",
+      },
+    ],
   ],
-]);
+);
 
-export const SubAgentIcon = createLucideIcon("sub-agent", [
+export const SubAgentIcon = /* @__PURE__ */ createLucideIcon("sub-agent", [
   [
     "path",
     {
@@ -46,7 +49,7 @@ export const SubAgentIcon = createLucideIcon("sub-agent", [
   ],
 ]);
 
-export const ThinkingIcon = createLucideIcon("thinking", [
+export const ThinkingIcon = /* @__PURE__ */ createLucideIcon("thinking", [
   [
     "path",
     {
@@ -59,7 +62,7 @@ export const ThinkingIcon = createLucideIcon("thinking", [
   ["circle", { key: "rising", cx: "20.7", cy: "2.8", r: ".9" }],
 ]);
 
-export const VoiceIcon = createLucideIcon("voice", [
+export const VoiceIcon = /* @__PURE__ */ createLucideIcon("voice", [
   [
     "path",
     {

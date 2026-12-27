@@ -207,7 +207,7 @@
   overflow: hidden;
   color: var(--color-text-strong);
   font-size: var(--text-page);
-  line-height: 32px;
+  line-height: var(--leading-page);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -361,10 +361,10 @@
   display: block;
   width: max-content;
   max-width: none;
-  padding-block: calc((var(--height) - 20px) / 2);
+  padding-block: calc((var(--height) - var(--leading-note)) / 2);
   color: var(--color-text);
   font-size: var(--text-label);
-  line-height: 20px;
+  line-height: var(--leading-note);
   white-space: pre;
   -webkit-user-select: all;
   user-select: all;
@@ -391,7 +391,7 @@
   margin: 0;
   color: var(--color-text-3);
   font-size: var(--text-label);
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 .pv-install__facts dd {
@@ -427,7 +427,7 @@
   background: var(--color-tag);
   color: var(--color-text-2);
   font-size: var(--text-tiny);
-  line-height: 20px;
+  line-height: var(--leading-note);
   white-space: nowrap;
 }
 
@@ -472,7 +472,7 @@
   margin: 0 var(--space-2) 0 0;
   color: var(--color-text-strong);
   font-size: var(--text-title);
-  line-height: 28px;
+  line-height: var(--leading-title);
 }
 
 .pv-section__tools {
@@ -486,7 +486,7 @@
   margin: 0;
   color: var(--color-text-2);
   font-size: var(--text-note);
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 .pv-section__body {
@@ -509,7 +509,7 @@
   gap: var(--group-gap);
   width: 128px;
   font-size: var(--text-label);
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 .pv-row__word {
@@ -567,7 +567,7 @@
   padding: var(--space-7) var(--space-8);
   color: var(--color-text);
   font-size: var(--text-label);
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 .pv-codeblock [data-kind="keyword"],
@@ -621,7 +621,7 @@
   margin: 0;
   color: var(--color-text-strong);
   font-size: var(--text-title);
-  line-height: 28px;
+  line-height: var(--leading-title);
 }
 
 .pv-part__head p {
@@ -631,7 +631,7 @@
   margin: 0;
   color: var(--color-text-3);
   font-size: var(--text-label);
-  line-height: 18px;
+  line-height: var(--leading-label);
 }
 
 .pv-props th > code {

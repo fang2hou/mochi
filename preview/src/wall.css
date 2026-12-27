@@ -108,7 +108,7 @@
   margin: 0;
   color: var(--color-text-strong);
   font-size: var(--text-heading);
-  line-height: 24px;
+  line-height: var(--leading-heading);
 }
 
 .pv-piece__head {
@@ -216,7 +216,7 @@
 .pv-create__tools .ui-fieldset__legend {
   color: var(--color-text-2);
   font-size: var(--text-label);
-  line-height: 18px;
+  line-height: var(--leading-label);
 }
 
 .pv-create__tools .ui-form-control-label {
@@ -258,7 +258,7 @@
 .pv-claims__person {
   color: var(--color-text-2);
   font-size: var(--text-label);
-  line-height: 18px;
+  line-height: var(--leading-label);
 }
 
 .pv-claims__foot {
@@ -281,8 +281,8 @@
 
 .pv-figures__main strong {
   color: var(--color-text-strong);
-  font-size: 40px;
-  line-height: 44px;
+  font-size: calc(var(--text-figure) * 10 / 7);
+  line-height: calc(var(--leading-figure) * 11 / 9);
 }
 
 .pv-figures__bars {
@@ -294,7 +294,7 @@
   padding: 0;
   color: var(--color-text-2);
   font-size: var(--text-label);
-  line-height: 18px;
+  line-height: var(--leading-label);
   list-style: none;
 }
 
@@ -378,7 +378,7 @@
   overflow: hidden;
   color: var(--color-text-2);
   font-size: var(--text-label);
-  line-height: 18px;
+  line-height: var(--leading-label);
 }
 
 .pv-members strong {
@@ -386,7 +386,7 @@
   overflow: hidden;
   color: var(--color-text-strong);
   font-size: var(--text-body);
-  line-height: 22px;
+  line-height: var(--leading-body);
   text-overflow: ellipsis;
 }
 
@@ -400,7 +400,7 @@
 
 .pv-piece .pv-event__title {
   font-size: var(--text-title);
-  line-height: 28px;
+  line-height: var(--leading-title);
 }
 
 .pv-event__people {
@@ -442,7 +442,7 @@
   display: flex;
   gap: var(--space-4);
   color: var(--color-on-ink);
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 .pv-skill__steps .ui-icon {

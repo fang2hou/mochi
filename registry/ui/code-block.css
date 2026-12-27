@@ -15,7 +15,7 @@
     background: var(--surface-color);
     color: var(--color-text);
     font-size: var(--text-label);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-code-block__head {
@@ -44,7 +44,7 @@
     --scroll-fade-top: 24px;
     --scroll-fade-bottom: 24px;
 
-    max-height: calc(var(--code-max-rows) * 20px + 28px);
+    max-height: calc(var(--code-max-rows) * var(--leading-note) + 28px);
   }
 
   .ui-code-block__code {

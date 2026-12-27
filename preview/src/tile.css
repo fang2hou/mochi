@@ -151,7 +151,7 @@
 :where(.pv-opening[data-below~="480"]) .pv-tile__name {
   flex-wrap: wrap;
   gap: 0;
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 :where(.pv-opening[data-below~="480"]) .pv-tile__name :is(strong, code) {

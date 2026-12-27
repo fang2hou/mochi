@@ -25,5 +25,10 @@ export default {
     checked: "Salles de réunion vérifiées",
     answer:
       "La grande salle est prise, mais celle du deuxième étage est libre de 14 h à 16 h.",
+    tones: "Teintes",
+    moved: "Réunion déplacée à jeudi",
+    limit: "Plus que 3 réponses aujourd’hui",
+    lost: "Connexion au calendrier perdue",
+    summed: "Conversation résumée jusqu’ici",
   },
 } satisfies FurtherTexts<typeof import("../../demos/marker")>;

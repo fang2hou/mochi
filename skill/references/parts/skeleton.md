@@ -12,7 +12,7 @@ Files: `skeleton.tsx`, `skeleton.css`. Comes with: `part`, `rest-unseen`.
 
 ## Components
 
-- `Skeleton`: `width?: number | string`, `height?: number`, `line?: number`, `radius?: "text" | "tag" | "button" | "full"`; plus the props of `<span>`
+- `Skeleton`: `width?: number | string`, `height?: number`, `line?: number | string`, `radius?: "text" | "tag" | "button" | "full"`; plus the props of `<span>`
   - `width`: A number is pixels; a string is any CSS length.
   - `line`: The line box the bar stands in for, so a skeleton line is exactly as tall as the text it replaces.
 
@@ -23,5 +23,5 @@ Also exports: `useSettling()`, `replacesSkeleton`.
 ```tsx
 import { Skeleton } from "./skeleton";
 
-<Skeleton width={180} height={12} line={22} />;
+<Skeleton width={180} height={12} line="var(--leading-body)" />;
 ```

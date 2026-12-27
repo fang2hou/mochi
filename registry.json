@@ -154,6 +154,7 @@
         "fang2hou/mochi/navigation-menu",
         "fang2hou/mochi/no-login",
         "fang2hou/mochi/notice",
+        "fang2hou/mochi/notice-close",
         "fang2hou/mochi/number-field",
         "fang2hou/mochi/number-groups",
         "fang2hou/mochi/option-list",
@@ -251,6 +252,7 @@
         "fang2hou/mochi/spinner-film",
         "fang2hou/mochi/stable-width-text",
         "fang2hou/mochi/stat-tile",
+        "fang2hou/mochi/state-sign",
         "fang2hou/mochi/steady-text",
         "fang2hou/mochi/sub-agent",
         "fang2hou/mochi/success-glow",
@@ -708,6 +710,7 @@
         "fang2hou/mochi/locale",
         "fang2hou/mochi/menu",
         "fang2hou/mochi/postal-code-field",
+        "fang2hou/mochi/state-sign",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-address"
@@ -1182,10 +1185,14 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Single-word filled status indicator.",
+      "description": "Status in a word or two, with a point in the color of its tone; leading={null} leaves it out for a number.",
       "categories": ["display"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/badge.tsx",
@@ -2608,25 +2615,15 @@
       "name": "error-banner",
       "type": "registry:ui",
       "title": "Error banner",
-      "description": "Section-level error message and next step.",
+      "description": "Section-level error message and next step: a strong Notice in the danger tone.",
       "categories": ["display"],
       "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/badge",
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
-      ],
+      "registryDependencies": ["fang2hou/mochi/notice", "fang2hou/mochi/theme"],
       "files": [
         {
           "path": "registry/ui/error-banner.tsx",
           "type": "registry:ui",
           "target": "@ui/error-banner.tsx"
-        },
-        {
-          "path": "registry/ui/error-banner.css",
-          "type": "registry:ui",
-          "target": "@ui/error-banner.css"
         }
       ]
     },
@@ -2707,7 +2704,12 @@
       "description": "A label, description, and error message for one control; Fieldset for a group.",
       "categories": ["inputs"],
       "dependencies": ["@base-ui/react@^1.10.0"],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/field.tsx",
@@ -3386,6 +3388,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/shimmer-text",
+        "fang2hou/mochi/state-sign",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -3774,14 +3777,13 @@
       "name": "notice",
       "type": "registry:ui",
       "title": "Notice",
-      "description": "Persistent inline callout for a page or section.",
+      "description": "Persistent inline callout for a page or section. emphasis is quiet as a rule and strong for the one message that must not be missed.",
       "categories": ["layout"],
-      "dependencies": ["lucide-react@^1.91.0"],
+      "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/agent-icons",
-        "fang2hou/mochi/icon",
+        "fang2hou/mochi/notice-close",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/surface",
+        "fang2hou/mochi/state-sign",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -3794,6 +3796,25 @@
           "path": "registry/ui/notice.css",
           "type": "registry:ui",
           "target": "@ui/notice.css"
+        }
+      ]
+    },
+    {
+      "name": "notice-close",
+      "type": "registry:ui",
+      "title": "notice-close",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/notice-close.tsx",
+          "type": "registry:ui",
+          "target": "@ui/notice-close.tsx"
         }
       ]
     },
@@ -6025,6 +6046,30 @@
       ]
     },
     {
+      "name": "state-sign",
+      "type": "registry:ui",
+      "title": "state-sign",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/state-sign.tsx",
+          "type": "registry:ui",
+          "target": "@ui/state-sign.tsx"
+        },
+        {
+          "path": "registry/ui/state-sign.css",
+          "type": "registry:ui",
+          "target": "@ui/state-sign.css"
+        }
+      ]
+    },
+    {
       "name": "steady-text",
       "type": "registry:ui",
       "title": "steady-text",
@@ -6576,8 +6621,10 @@
       "registryDependencies": [
         "fang2hou/mochi/button",
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/notice",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/state-sign",
         "fang2hou/mochi/success-glow",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"

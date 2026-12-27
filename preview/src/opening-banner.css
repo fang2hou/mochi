@@ -126,7 +126,7 @@
   color: var(--color-text-strong);
   font-size: var(--text-page);
   font-weight: 700;
-  line-height: 32px;
+  line-height: var(--leading-page);
 }
 
 .pv-banner__title .pv-flavours {
@@ -194,7 +194,7 @@
   .pv-banner__title > p {
     padding-top: 20px;
     font-size: var(--text-title);
-    line-height: 28px;
+    line-height: var(--leading-title);
   }
 
   .pv-banner__mochi {

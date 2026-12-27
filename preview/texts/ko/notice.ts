@@ -4,8 +4,6 @@ export default {
   texts: {
     basic: "기본",
     titled: "제목 포함",
-    ownIcon: "커스텀 아이콘",
-    noIcon: "아이콘 없음",
     narrow: "좁은 컨테이너",
     again: "다시 표시",
     tones: "톤 종류",
@@ -30,5 +28,13 @@ export default {
     elsewhere: "다른 탭에서 수정됨",
     agreed:
       "3월 10일에 정식 출시하고 2월 중 고객 설명회를 두 차례 열기로 확정했습니다.",
+    strengths: "강조 수준",
+    strengthsNote:
+      "기본은 quiet를 쓰고, strong은 작업을 막는 오류처럼 놓치면 안 되는 안내 하나에만 씁니다.",
+    strongTones: "strong 톤 종류",
+    closable: "닫기 버튼 포함",
+    flush: "상단 전체 너비",
+    flushNote:
+      "페이지 전체에 관한 안내를 양쪽 끝까지 빈틈없이 채워 보여줄 때 씁니다.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/notice")>;

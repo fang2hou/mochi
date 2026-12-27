@@ -59,7 +59,7 @@
     corner-shape: squircle;
     background: var(--color-track);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   .ui-segmented__row {
@@ -306,7 +306,7 @@
     --segment-track: 32px;
     --holder-radius: var(--radius-button);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   .ui-segmented__item {
@@ -416,7 +416,7 @@
   .ui-segmented__count {
     color: var(--ground-ink, var(--color-text-2));
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
     font-weight: 500;
   }
 }

@@ -180,7 +180,7 @@ export default function MetadataDemo() {
               display: "flex",
               gap: "var(--space-4)",
               height: 16,
-              lineHeight: "16px",
+              lineHeight: "var(--leading-tiny)",
             }}
           >
             {t.person}

@@ -1,4 +1,4 @@
-import { Luggage, Check, ListChecks, Reply, Wallet } from "lucide-react";
+import { Luggage, ListChecks, Reply, Wallet } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Marker } from "../../registry/ui/marker";
@@ -155,7 +155,7 @@ function ToStart() {
             <MessageContent>{first}</MessageContent>
           </Message>
           <Marker
-            icon={Check}
+            tone="success"
             action={
               <Button
                 tone="quiet"

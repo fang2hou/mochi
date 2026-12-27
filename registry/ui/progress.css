@@ -63,7 +63,7 @@
     min-width: 0;
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     font-weight: 700;
   }
 
@@ -71,7 +71,7 @@
     grid-column: 2;
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   /* A fill that stands still would read as progress. */

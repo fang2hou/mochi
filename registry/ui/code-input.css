@@ -111,7 +111,7 @@
     color: var(--color-text-strong);
     font-size: var(--text-title);
     font-weight: 500;
-    line-height: 28px;
+    line-height: var(--leading-title);
     font-variant-numeric: tabular-nums;
     transition:
       background-color var(--fade-out),
@@ -181,7 +181,7 @@
   .ui-code-input__word {
     font-size: var(--text-heading);
     font-weight: 700;
-    line-height: 24px;
+    line-height: var(--leading-heading);
     white-space: nowrap;
     opacity: 0;
     transition: opacity var(--fade-out);

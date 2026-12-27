@@ -130,14 +130,14 @@
     margin: 0;
     color: var(--color-text-2);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     font-variant-numeric: tabular-nums;
   }
 
   .ui-transit-gate__text > strong {
     color: var(--color-text-strong);
     font-size: var(--text-subtitle);
-    line-height: 26px;
+    line-height: var(--leading-subtitle);
   }
 
   .ui-transit-gate__card {

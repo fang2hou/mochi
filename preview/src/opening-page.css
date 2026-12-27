@@ -22,14 +22,14 @@
   margin: 0;
   color: var(--color-text-strong);
   font-size: var(--text-heading);
-  line-height: 24px;
+  line-height: var(--leading-heading);
 }
 
 .pv-start p {
   margin: var(--space-1) 0 0;
   color: var(--color-text-2);
   font-size: var(--text-note);
-  line-height: 20px;
+  line-height: var(--leading-note);
 }
 
 .pv-opening > :not(:first-child) {
@@ -48,7 +48,7 @@
   margin: 0;
   color: var(--color-text-strong);
   font-size: var(--text-title);
-  line-height: 28px;
+  line-height: var(--leading-title);
 }
 
 .pv-start {

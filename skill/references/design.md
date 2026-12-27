@@ -39,7 +39,7 @@ A single value, tick, badge or button at the end of a row stands in the middle o
 
 ## Icons and gaps
 
-**5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon. One place differs: the mark at the head of a `preview-card`, where an `Avatar` around the icon stands in for a picture. Outline (`lucide-react`) is the rule. Filled (`lucide-extended-react`) says that something is on, as `pressedIcon` of a `Toggle`; duotone, from the same package, is for a large, quiet place such as an empty state, from 20 px up and best in the light. An agent and what AI wrote have the signs in `agent-icons`, never stars, a brain or a robot.
+**5. An icon goes through `Icon`**, 14 or 16 beside text, 20 in a title, 12 only in a control of 20 px. It is never put on a tinted tile, and an emoji is not an icon. One place differs: the mark at the head of a `preview-card`, where an `Avatar` around the icon stands in for a picture. Outline (`lucide-react`) is the rule. Filled (`lucide-extended-react`) says that something is on, as `pressedIcon` of a `Toggle`; the filled signs of `state-sign` say information, success, warning and failure, and the parts draw them by their `tone`; duotone, from the same package, is for a large, quiet place such as an empty state, from 20 px up and best in the light. An agent and what AI wrote have the signs in `agent-icons`, never stars, a brain or a robot.
 
 - Right: `<Icon icon={Bell} />`
 - Wrong: `<span className="icon-tile"><Bell /></span>`
@@ -85,15 +85,17 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 - Right: `<InlineMeta items={["佐藤", "10分"]} />`
 - Wrong: `10分 · 佐藤`
 
-**12. What can be pressed looks like a button or a row with a hover ground; what cannot, does not.** A state is a filled `Badge`.
+**12. What can be pressed looks like a button or a row with a hover ground; what cannot, does not.** A state is a `Badge`.
 
 - Right: `<Badge tone="success">完了</Badge>`
 - Wrong: a word in link color that opens a dialog; a `Badge` with `onClick`.
 
-**A mark stands at the middle of the letters beside it**, not of their line boxes, with one line as with three. `PreviewCardHeader`, `ListText`, `Attachment` and the options do it. Lines of your own beside an avatar or an icon take the class `ui-ink-box`, with one element per line, in a row with `align-items: center`. A tick or a bullet before a text belongs to its first line and stays there. In a `FormControlLabel` a `Switch` stands in the middle of label and description together, however many lines they have, while a `Checkbox` or a `Radio` stays on the line of the label.
+**A mark stands at the middle of the letters beside it**, not of their line boxes, with one line as with three. `PreviewCardHeader`, `ListText`, `Attachment` and the options do it. Lines of your own beside an avatar or an icon take the class `ui-ink-box`, with one element per line, in a row with `align-items: center`. That holds for a paragraph too: the sign of a `Marker` and a button beside the text stand in the middle of all its lines, and a button that no longer fits goes below the text. A `Notice`, a toast, an `ErrorBanner` and the error under a field differ: there the sign belongs to the line of the title, or to the first line without a title, and the text begins under it. A tick or a bullet before a text belongs to its first line and stays there. In a `FormControlLabel` a `Switch` stands in the middle of label and description together, however many lines they have, while a `Checkbox` or a `Radio` stays on the line of the label.
 
 - Right: `<Avatar name={name} /><span className="ui-ink-box"><strong>{name}</strong><span className="my-note">{team}</span></span>`
+- Right: `<Notice title={…} actions={…}>` with a text of four lines, its sign before the title and its button beside the space between the second and the third.
 - Wrong: `margin-top: -2px` on the mark, which fits one face and one number of lines.
+- Wrong: `align-items: flex-start` around an icon and a paragraph, which leaves the icon at the top.
 
 ## Motion
 
@@ -189,10 +191,15 @@ What one presses is interface, with everything in it, and so are the names that 
 - Right: `<IconButton label="閉じる"><Icon icon={X} /></IconButton>`
 - Wrong: `<Input placeholder="メールアドレス" />` with nothing else.
 
-A tap never zooms the page, and two fingers always can. `base.css` gives every field letters of at least 16 px under a finger and the root `touch-action: manipulation`; nothing is wider than the screen. The `--text-…` tokens grow under a finger too, `--text-body` to the 16 px of a field, so what is read beside a field is as large as what is written in it; take the token and never a size of your own.
+A tap never zooms the page, and two fingers always can. `base.css` gives every field letters of at least 16 px under a finger and the root `touch-action: manipulation`; nothing is wider than the screen. The `--text-…` tokens grow under a finger too, `--text-body` to the 16 px of a field, so what is read beside a field is as large as what is written in it.
 
 - Right: `<meta name="viewport" content="width=device-width, initial-scale=1" />`
 - Wrong: `user-scalable=no` or `maximum-scale=1`, which take the zoom from those who need it.
+
+**Two texts keep their relation on every screen.** All `--text-…` tokens, from the smallest note to the largest figure, grow under a finger by the same ratio, 16 to 14, and `--leading-…`, the line of each size, grows with them. So take both tokens and never a size of your own: it would stay behind and part from the text beside it.
+
+- Right: `font-size: var(--text-note); line-height: var(--leading-note);`
+- Wrong: `font-size: 28px;` for a figure beside a label of `--text-label`; `line-height: 20px;` for a text that wraps; a token raised alone.
 
 ## People
 

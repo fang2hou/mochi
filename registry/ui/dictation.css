@@ -68,7 +68,7 @@
     min-width: 5ch;
     color: var(--color-text-2);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     text-align: end;
   }
 }

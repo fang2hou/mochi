@@ -25,14 +25,21 @@
   position: absolute;
   inset-block-start: -18px;
   inset-inline-end: -20px;
+  gap: 8px;
   justify-content: center;
-  min-width: 44px;
   height: 44px;
-  padding: 0 12px;
+  padding: 0 14px;
   border-radius: calc(13px * var(--squircle-extent));
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
   font-size: 26px;
   line-height: 44px;
   transition: scale 420ms var(--spring-gentle);
+}
+
+.pv-post > .ui-badge::before {
+  width: 12px;
+  height: 12px;
 }
 
 .pv-scene--badge[data-beat="1"] .pv-post {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Toast as BaseToast } from "@base-ui/react/toast";
-import { CircleAlert, CircleCheck, X } from "lucide-react";
+import { X } from "lucide-react";
 import {
   type ComponentProps,
   createContext,
@@ -16,6 +16,8 @@ import { Button, IconButton } from "./button";
 import { successGlow } from "./success-glow";
 import { Icon } from "./icon";
 import { type PortalContainer, usePortalContainer } from "./portal-host";
+import { StateSign } from "./state-sign";
+import "./notice.css";
 import "./toast.css";
 import { type UiTexts, useUiText } from "./ui-text";
 import { classes } from "./part";
@@ -46,29 +48,25 @@ export const useToast = () => BaseToast.useToastManager<ToastData>();
 // For code outside React: pass the result to `ToastProvider` as `toastManager`.
 export const createToaster = BaseToast.createToastManager;
 
-const marks = {
-  success: CircleCheck,
-  danger: CircleAlert,
-  error: CircleAlert,
-} as const;
-
-const markOf = (type: string | undefined) =>
-  type !== undefined && type in marks
-    ? marks[type as keyof typeof marks]
-    : undefined;
+const toneOf = (type: string | undefined): ToastTone =>
+  type === "success"
+    ? "success"
+    : type === "danger" || type === "error"
+      ? "danger"
+      : "neutral";
 
 const arrivedMs = 240;
 
 // The browser knows whether the user has just done something; a toast that comes by itself does not glow.
-function SuccessMark() {
+function SuccessSign() {
   const place = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (place.current !== null && navigator.userActivation?.isActive)
       successGlow(place.current, { after: arrivedMs });
   }, []);
   return (
-    <span ref={place} className="ui-toast__mark">
-      <Icon icon={CircleCheck} />
+    <span ref={place} className="ui-toast__light">
+      <StateSign tone="success" />
     </span>
   );
 }
@@ -84,44 +82,68 @@ function Toasts({ closeLabel }: { readonly closeLabel: string | undefined }) {
   const { toasts } = useToast();
   const text = useUiText(texts, { close: closeLabel });
   return toasts.map((toast) => {
-    const mark = markOf(toast.type);
+    const tone = toneOf(toast.type);
+    const sign = (
+      <span className="ui-notice__sign ui-toast__sign">
+        {tone === "success" ? <SuccessSign /> : <StateSign tone={tone} />}
+      </span>
+    );
+    const hasTitle = toast.title !== undefined;
     return (
       <BaseToast.Root key={toast.id} toast={toast} className="ui-toast">
-        <BaseToast.Content className="ui-toast__content">
-          {mark === undefined ? null : mark === CircleCheck ? (
-            <SuccessMark />
-          ) : (
-            <Icon icon={mark} className="ui-toast__mark" />
-          )}
-          <div
-            className="ui-toast__text"
-            onPointerDownCapture={leaveWordsToMouse}
-          >
-            <BaseToast.Title className="ui-toast__title" />
-            <BaseToast.Description className="ui-toast__message" />
+        <BaseToast.Content
+          className="ui-notice ui-lined ui-toast__content"
+          data-tone={tone}
+          data-emphasis="quiet"
+        >
+          <div className="ui-notice__head">
+            <div className="ui-notice__row">
+              <div
+                className="ui-notice__text"
+                onPointerDownCapture={leaveWordsToMouse}
+              >
+                {hasTitle && (
+                  <BaseToast.Title className="ui-notice__title">
+                    {sign}
+                    {toast.title}
+                  </BaseToast.Title>
+                )}
+                {toast.description !== undefined && (
+                  <BaseToast.Description className="ui-notice__body">
+                    {!hasTitle && sign}
+                    {toast.description}
+                  </BaseToast.Description>
+                )}
+              </div>
+              {(toast.data?.action !== undefined ||
+                toast.actionProps !== undefined) && (
+                <div className="ui-notice__actions">
+                  {toast.data?.action}
+                  {toast.actionProps !== undefined && (
+                    <BaseToast.Action
+                      render={<Button tone="ghost" size="compact" />}
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+            {toast.data?.closable !== false && (
+              <BaseToast.Close
+                className="ui-notice__close"
+                render={
+                  <IconButton
+                    label={text.close}
+                    tone="plain"
+                    size="compact"
+                    tooltipSide="top"
+                    tooltipAlign="end"
+                  >
+                    <Icon icon={X} />
+                  </IconButton>
+                }
+              />
+            )}
           </div>
-          {toast.data?.action}
-          {toast.actionProps === undefined ? null : (
-            <BaseToast.Action
-              className="ui-toast__action"
-              render={<Button tone="ghost" size="compact" />}
-            />
-          )}
-          {toast.data?.closable === false ? null : (
-            <BaseToast.Close
-              render={
-                <IconButton
-                  label={text.close}
-                  tone="ghost"
-                  size="compact"
-                  tooltipSide="top"
-                  tooltipAlign="end"
-                >
-                  <Icon icon={X} />
-                </IconButton>
-              }
-            />
-          )}
         </BaseToast.Content>
       </BaseToast.Root>
     );

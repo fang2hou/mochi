@@ -13,7 +13,7 @@
   padding-inline: 6px;
 }
 
-.pv-mail > .ui-error-banner {
+.pv-mail > .ui-notice {
   margin-block-end: 16px;
   transition:
     opacity 240ms var(--ease),
@@ -26,7 +26,7 @@
 }
 
 /* The second try goes through. */
-.pv-scene--error-banner[data-beat="2"] .ui-error-banner {
+.pv-scene--error-banner[data-beat="2"] .ui-notice {
   opacity: 0;
   translate: 0 -16px;
 }
@@ -39,14 +39,16 @@
     line-height: 24px;
   }
 
-  .pv-mail > .ui-error-banner {
+  .pv-mail > .ui-notice {
     margin-block-end: 10px;
-    gap: 4px;
-    padding: 6px 6px 6px 10px;
   }
 
-  .pv-mail .ui-badge {
-    display: none;
+  .pv-mail .ui-notice__head {
+    padding-inline-start: 10px;
+  }
+
+  .pv-mail .ui-notice__title {
+    font-size: 13px;
   }
 
   .pv-mail .ui-button {

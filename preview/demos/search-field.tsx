@@ -124,7 +124,7 @@ function FindingAPerson() {
           height: 200,
           margin: "var(--space-4) 0 0",
           padding: "0 var(--space-6)",
-          lineHeight: "32px",
+          lineHeight: "var(--leading-page)",
           listStyle: "none",
         }}
       >

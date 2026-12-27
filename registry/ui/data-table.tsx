@@ -590,13 +590,13 @@ export function DataTable<Row>({
           {waiting.map((row) => (
             <div key={row} className="ui-data-table__card ui-lined">
               <div className="ui-data-table__title">
-                <Skeleton width="48%" line={22} />
+                <Skeleton width="48%" line="var(--leading-body)" />
               </div>
               <dl className="ui-data-table__pairs">
                 {shown.slice(1).map(({ id }) => (
                   <div key={id}>
-                    <Skeleton width="28%" line={20} />
-                    <Skeleton width="34%" line={20} />
+                    <Skeleton width="28%" line="var(--leading-note)" />
+                    <Skeleton width="34%" line="var(--leading-note)" />
                   </div>
                 ))}
               </dl>

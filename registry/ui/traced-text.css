@@ -7,7 +7,7 @@
     position: relative;
     min-width: 0;
     font-size: var(--text-body);
-    line-height: 24px;
+    line-height: var(--leading-heading);
   }
 
   .ui-traced-text__threads {
@@ -112,7 +112,7 @@
     corner-shape: squircle;
     background: var(--color-fill-quiet);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-statement-source__head {
@@ -155,7 +155,7 @@
     margin: 0;
     color: var(--color-text-2);
     font-size: var(--text-body);
-    line-height: 24px;
+    line-height: var(--leading-heading);
   }
 
   .ui-statement-source__quote > mark {

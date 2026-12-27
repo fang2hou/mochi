@@ -236,7 +236,7 @@
     height: 132px;
     color: var(--color-text-2);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     text-align: center;
   }
 
@@ -278,7 +278,7 @@
     color: var(--color-text-strong);
     font-size: var(--text-body);
     font-weight: 700;
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   .ui-data-table__pairs {
@@ -287,7 +287,7 @@
     gap: var(--space-2);
     margin: var(--space-4) 0 0;
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-data-table__pairs > div {
@@ -330,7 +330,7 @@
     color: var(--color-text-2);
     font-size: var(--text-note);
     font-variant-numeric: tabular-nums;
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-data-table__foot > .ui-pagination {

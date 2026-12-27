@@ -9,6 +9,8 @@ import {
   useState,
 } from "react";
 import { classes } from "./part";
+import { Icon } from "./icon";
+import { DangerSign } from "./state-sign";
 import "./field.css";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
@@ -67,6 +69,12 @@ export function FieldError({ className, ...rest }: FieldErrorProps) {
   return (
     <BaseField.Error
       className={classes("ui-field__error", className)}
+      render={({ children, ...props }) => (
+        <div {...props}>
+          <Icon icon={DangerSign} size={14} className="ui-field__sign" />
+          {children}
+        </div>
+      )}
       {...rest}
     />
   );
@@ -110,6 +118,7 @@ export function FieldMessage({
           aria-hidden
           onAnimationEnd={() => setLast(undefined)}
         >
+          <Icon icon={DangerSign} size={14} className="ui-field__sign" />
           {last}
         </div>
       )}

@@ -8,7 +8,7 @@ Not for: controls with inline labels (`checkbox`, `radio-group`, `switch`).
 bunx --bun shadcn@latest add fang2hou/mochi/field
 ```
 
-Files: `field.tsx`, `field.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `field.tsx`, `field.css`. Comes with: `icon`, `part`, `state-sign`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

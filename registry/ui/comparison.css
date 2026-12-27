@@ -6,7 +6,7 @@
     gap: var(--space-4);
     min-width: 0;
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
     container: ui-comparison / inline-size;
   }
 
@@ -132,7 +132,7 @@
       padding: var(--space-3) var(--space-4) 0;
       border: 0;
       font-size: var(--text-label);
-      line-height: 18px;
+      line-height: var(--leading-label);
     }
 
     .ui-comparison__table tbody > tr > :not(:first-child) {

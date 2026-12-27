@@ -29,6 +29,30 @@ for (const { name, onPage, onGold, inGold } of looks) {
     expect(tooLow(inGold, goldEdges, "dark", leastForEdges)).toEqual([]);
   });
 
+  // The head of a strong notice is a dark piece on either side, so its letters and its signs are those of the dark.
+  test(`${name}: a strong notice can be read`, () => {
+    for (const side of sides)
+      for (const plate of ["warning-deep", "danger-deep"]) {
+        const ground = colour(onPage, plate, side);
+        const on = (token: string) =>
+          contrast(colour(onPage, token, "dark"), ground);
+        for (const ink of ["text-strong", "text"])
+          expect(on(ink)).toBeGreaterThanOrEqual(leastForLetters);
+        for (const edge of ["accent-ink", "text-2"])
+          expect(on(edge)).toBeGreaterThanOrEqual(leastForEdges);
+      }
+    expect(
+      Math.min(
+        ...sides.map((side) =>
+          contrast(
+            colour(onPage, "warning-sign", "dark"),
+            colour(onPage, "warning-deep", side),
+          ),
+        ),
+      ),
+    ).toBeGreaterThanOrEqual(leastForEdges);
+  });
+
   // A word changes its ink while the edge of the thumb goes over it, and is half on either ground when it is half way.
   test(`${name}: a word can be made out while the thumb passes it`, () => {
     for (const side of sides)

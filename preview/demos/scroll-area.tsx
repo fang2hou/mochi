@@ -155,7 +155,7 @@ export const texts = defineTexts({
 const paragraph = {
   margin: 0,
   paddingBlock: "var(--space-4)",
-  lineHeight: "24px",
+  lineHeight: "var(--leading-heading)",
 } as const;
 
 function Basic() {

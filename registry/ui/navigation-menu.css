@@ -5,7 +5,7 @@
     flex: 1;
     min-width: 0;
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   /* As wide as there is room, so that it learns when the names fit again. */
@@ -245,7 +245,7 @@
   .ui-navigation-menu__description {
     color: var(--color-text-2);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   .ui-navigation-menu__folds {

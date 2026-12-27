@@ -1,74 +1,86 @@
-import {
-  CircleAlert,
-  CircleCheck,
-  Info,
-  type LucideIcon,
-  TriangleAlert,
-} from "lucide-react";
 import type { ReactNode } from "react";
-import { AgentIcon } from "./agent-icons";
-import { Icon } from "./icon";
-import { classes } from "./part";
-import { Surface, type SurfaceProps } from "./surface";
+import { NoticeClose } from "./notice-close";
+import { classes, type PartProps, usePart } from "./part";
+import { StateSign, type StateTone } from "./state-sign";
 import "./notice.css";
 
-export type NoticeTone =
-  "neutral" | "accent" | "ai" | "success" | "warning" | "danger";
+export type NoticeTone = StateTone;
+export type NoticeEmphasis = "quiet" | "strong";
 
-const icons: Record<NoticeTone, LucideIcon> = {
-  neutral: Info,
-  accent: Info,
-  ai: AgentIcon,
-  success: CircleCheck,
-  warning: TriangleAlert,
-  danger: CircleAlert,
-};
-
-export interface NoticeProps extends Omit<
-  SurfaceProps,
-  "tone" | "radius" | "outlined" | "title"
-> {
+export interface NoticeProps extends Omit<PartProps<"div">, "title"> {
   readonly tone?: NoticeTone;
-  // `null` draws none.
-  readonly icon?: LucideIcon | null;
+  // `strong` is for the one message on a page that must not be missed, such as a failure that stops the work. A second
+  // one beside it takes the weight from both; everything else stays `quiet`.
+  readonly emphasis?: NoticeEmphasis;
+  // A text of more than a line or two should have one.
   readonly title?: ReactNode;
   // Compact buttons. They go below the text when they would leave it too little room.
   readonly actions?: ReactNode;
+  // Shows the button that closes it; the app takes the notice away.
+  readonly onClose?: () => void;
+  readonly closeLabel?: string;
+  // From edge to edge of what it stands in, such as a bar over a page: no corners, and only a line below.
+  readonly flush?: boolean;
 }
 
 export function Notice({
   tone = "neutral",
-  icon = icons[tone],
+  emphasis = "quiet",
   title,
   actions,
-  className,
+  onClose,
+  closeLabel,
+  flush = false,
   children,
   ...rest
 }: NoticeProps) {
-  return (
-    <Surface
-      role={tone === "warning" || tone === "danger" ? "alert" : "status"}
-      tone={tone === "neutral" ? "subtle" : tone}
-      radius="control"
-      className={classes("ui-notice", className)}
-      {...rest}
-    >
-      <div className="ui-notice__message">
-        {icon !== null && (
-          <span className="ui-notice__icon">
-            <Icon icon={icon} />
-          </span>
-        )}
-        <div className="ui-notice__text">
-          {title !== undefined && (
-            <strong className="ui-notice__title">{title}</strong>
-          )}
-          {children}
-        </div>
-      </div>
-      {actions !== undefined && (
-        <div className="ui-notice__actions">{actions}</div>
-      )}
-    </Surface>
+  const hasBoth = title !== undefined && children !== undefined;
+  const hasSheet = hasBoth && emphasis === "strong";
+  const isDeep =
+    emphasis === "strong" && (tone === "warning" || tone === "danger");
+  const buttons = actions !== undefined && (
+    <div className="ui-notice__actions">{actions}</div>
   );
+  const props = {
+    role: tone === "warning" || tone === "danger" ? "alert" : "status",
+    "data-tone": tone,
+    "data-emphasis": emphasis,
+    "data-flush": flush ? "" : undefined,
+    ...rest,
+    children: (
+      <>
+        <div className={classes("ui-notice__head", isDeep && "dark")}>
+          <div className="ui-notice__row">
+            <div className="ui-notice__text">
+              {title !== undefined && (
+                <strong className="ui-notice__title">
+                  <StateSign tone={tone} className="ui-notice__sign" />
+                  {title}
+                </strong>
+              )}
+              {!hasSheet && children !== undefined && (
+                <div className="ui-notice__body">
+                  {title === undefined && (
+                    <StateSign tone={tone} className="ui-notice__sign" />
+                  )}
+                  {children}
+                </div>
+              )}
+            </div>
+            {!hasSheet && buttons}
+          </div>
+          {onClose !== undefined && (
+            <NoticeClose label={closeLabel} onClose={onClose} />
+          )}
+        </div>
+        {hasSheet && (
+          <div className="ui-notice__sheet ui-notice__row">
+            <div className="ui-notice__text ui-notice__body">{children}</div>
+            {buttons}
+          </div>
+        )}
+      </>
+    ),
+  };
+  return usePart("div", classes("ui-notice", !flush && "ui-lined"), props);
 }

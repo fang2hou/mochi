@@ -18,7 +18,7 @@
     background: var(--surface-color);
     color: var(--color-text);
     font-size: var(--text-label);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   /* The button lies in the corner of the terminal, which is higher than this row. */
@@ -39,7 +39,7 @@
     --scroll-fade-top: 24px;
     --scroll-fade-bottom: 24px;
 
-    max-height: calc(var(--terminal-max-rows) * 20px + 20px);
+    max-height: calc(var(--terminal-max-rows) * var(--leading-note) + 20px);
   }
 
   .ui-terminal-output__output {

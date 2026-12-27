@@ -16,7 +16,7 @@
     min-width: 0;
     color: var(--color-text);
     font-size: var(--text-body);
-    line-height: 24px;
+    line-height: var(--leading-heading);
   }
 
   .ui-message[data-from="user"] {

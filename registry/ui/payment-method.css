@@ -117,7 +117,7 @@
     overflow-wrap: anywhere;
     word-break: keep-all;
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
@@ -125,7 +125,7 @@
   .ui-payment-method__note {
     color: var(--color-text-2);
     font-size: var(--text-label);
-    line-height: 18px;
+    line-height: var(--leading-label);
   }
 
   .ui-payment-method__trailing {

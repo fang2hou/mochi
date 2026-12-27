@@ -14,7 +14,7 @@
     max-width: 640px;
     color: var(--color-text);
     font-size: var(--text-note);
-    line-height: 20px;
+    line-height: var(--leading-note);
   }
 
   /* Under the middle of the icon of its line, where the steps of a run have theirs. */

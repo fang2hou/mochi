@@ -1,40 +1,32 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { Badge } from "./badge";
-import { type PartProps, usePart } from "./part";
-import { useUiText } from "./ui-text";
-import "./error-banner.css";
+import { Notice, type NoticeProps } from "./notice";
 
-export interface ErrorBannerProps extends PartProps<"div"> {
-  readonly badge?: string;
+export interface ErrorBannerProps extends Omit<
+  NoticeProps,
+  "tone" | "emphasis" | "actions" | "onClose" | "closeLabel"
+> {
+  // What failed, where `children` say more about it.
+  readonly title?: ReactNode;
+  // What failed, in one short sentence, or what to do about it below a `title`.
+  readonly children?: ReactNode;
   readonly action?: ReactNode;
 }
 
 export function ErrorBanner({
-  badge,
-  action,
+  title,
   children,
+  action,
   ...rest
 }: ErrorBannerProps) {
-  const text = useUiText({
-    ja: { failed: "失敗" },
-    zh: { failed: "失败" },
-    "zh-Hant": { failed: "失敗" },
-    ko: { failed: "실패" },
-    fr: { failed: "Échec" },
-    en: { failed: "Failed" },
-  });
-  const props = {
-    role: "alert",
-    ...rest,
-    children: (
-      <>
-        <Badge tone="danger-strong">{badge ?? text.failed}</Badge>
-        <p className="ui-error-banner__text">{children}</p>
-        {action}
-      </>
-    ),
-  };
-  return usePart("div", "ui-error-banner", props);
+  return (
+    <Notice
+      {...rest}
+      tone="danger"
+      emphasis="strong"
+      title={title ?? children}
+      actions={action}
+    >
+      {title === undefined ? undefined : children}
+    </Notice>
+  );
 }

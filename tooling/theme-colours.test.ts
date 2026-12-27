@@ -12,7 +12,6 @@ import {
   leastForEdges,
   leastForLetters,
   letters,
-  oklchOf,
   sides,
   themeOf,
   tooLow,
@@ -73,18 +72,13 @@ test("the button that deletes is not taken for a main button with a colour", () 
   expect(coloured.length).toBe(7);
 });
 
-test("beside a red main colour information and days off leave red to danger", () => {
+test("beside a red main colour the days off leave red to danger", () => {
   for (const main of ["#d02a47", "#c8102e", "#ff0000"]) {
     const { page } = themeOf(plain, { main, warmth: 0.5 });
-    for (const side of sides) {
-      const [info, danger] = ["info-tint", "danger-tint"].map((name) =>
-        oklchOf(colour(page, name, side)),
-      );
-      expect((danger?.chroma ?? 0) / (info?.chroma ?? 1)).toBeGreaterThan(3);
+    for (const side of sides)
       expect(colour(page, "day-off", side)).toEqual(
         colour(page, "text-3", side),
       );
-    }
   }
 });
 

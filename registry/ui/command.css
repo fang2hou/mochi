@@ -29,6 +29,7 @@
     height: 52px;
     padding-inline: var(--space-6) var(--space-8);
     border-block-end: 1px solid var(--color-border);
+    font-size: var(--text-heading);
   }
 
   .ui-command__lead {
@@ -64,8 +65,7 @@
     background: none;
     color: var(--color-text);
     font: inherit;
-    font-size: var(--text-heading);
-    line-height: 24px;
+    line-height: var(--leading-heading);
     text-overflow: ellipsis;
     outline: none;
     appearance: none;
@@ -115,7 +115,7 @@
   .ui-command .ui-command__item {
     border-radius: var(--command-row-radius);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
   }
 
   .ui-command__name {
@@ -140,7 +140,7 @@
     padding: 48px var(--space-8);
     color: var(--color-text-2);
     font-size: var(--text-body);
-    line-height: 22px;
+    line-height: var(--leading-body);
     text-align: center;
   }
 

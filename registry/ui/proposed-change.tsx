@@ -185,7 +185,11 @@ export function ProposedChange({
             ) : (
               <Icon icon={AgentIcon} size={14} />
             )}
-            {reason !== undefined && <span>{reason}</span>}
+            {reason !== undefined && (
+              <span className="ui-ink-box">
+                <span>{reason}</span>
+              </span>
+            )}
           </span>
         )}
         <span className="ui-proposed-change__actions">

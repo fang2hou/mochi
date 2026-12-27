@@ -1,19 +1,15 @@
 import type { ReactNode } from "react";
 import { classes, type PartProps, usePart } from "./part";
+import type { StateTone } from "./state-sign";
+import "./state-sign.css";
 import "./badge.css";
 
-export type BadgeTone =
-  | "neutral"
-  | "accent"
-  | "warning"
-  | "danger"
-  | "danger-strong"
-  | "success"
-  | "ai";
+export type BadgeTone = StateTone;
 
 export interface BadgeProps extends PartProps<"span"> {
   readonly tone?: BadgeTone;
   readonly size?: "regular" | "row";
+  // In place of the point in the color of the tone, which an icon takes on. `null` draws none, for a number.
   readonly leading?: ReactNode;
 }
 
@@ -35,7 +31,12 @@ export function Badge({
   };
   return usePart(
     "span",
-    classes("ui-badge ui-word", `ui-badge--${tone}`, `ui-badge--${size}`),
+    classes(
+      "ui-badge ui-word",
+      `ui-state--${tone}`,
+      `ui-badge--${size}`,
+      leading === undefined && "ui-badge--pointed",
+    ),
     props,
   );
 }

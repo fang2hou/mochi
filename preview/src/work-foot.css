@@ -81,7 +81,7 @@
     height: auto;
     min-height: 36px;
     padding-block: 7px;
-    line-height: 20px;
+    line-height: var(--leading-note);
     white-space: normal;
   }
 }

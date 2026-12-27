@@ -32,7 +32,7 @@
     gap: var(--space-4);
     font-size: var(--text-note);
     font-weight: 500;
-    line-height: 20px;
+    line-height: var(--leading-note);
     text-align: start;
     white-space: normal;
   }

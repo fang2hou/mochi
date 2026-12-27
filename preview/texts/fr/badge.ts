@@ -6,16 +6,16 @@ export default {
     sizes: "Tailles",
     tones: "Teintes",
     tonesNote:
-      "Un badge indique un état en lecture seule ; utilisez Chip pour des étiquettes et Button pour une action.",
+      "Le point indique la teinte ; un badge affiche uniquement un état, tandis que Chip sert aux étiquettes et Button aux actions.",
     draft: "Brouillon",
     selected: "Sélectionné",
     done: "Terminé",
     check: "À relire",
     expired: "Expiré",
-    failed: "Échec",
     ai: "Suggestion IA",
     withIcon: "Avec icône",
-    withIconNote: "",
+    withIconNote:
+      "Une icône à la place du point prend la couleur de la teinte.",
     saved: "Enregistré",
     left3: "3 restants",
     recording: "Enregistrement",
@@ -26,5 +26,7 @@ export default {
     task2: "Fixer la date du prochain point",
     task3: "Envoyer le calendrier de lancement",
     overdue: "2 j de retard",
+    numberOnly: "Nombre seul",
+    unread: "Non lus",
   },
 } satisfies FurtherTexts<typeof import("../../demos/badge")>;

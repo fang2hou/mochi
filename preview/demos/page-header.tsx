@@ -139,7 +139,7 @@ function Renaming() {
         <PageTitle
           icon={FileText}
           title={title}
-          status={<Badge tone="accent">{t.preparing}</Badge>}
+          status={<Badge tone="info">{t.preparing}</Badge>}
           maxLength={100}
           onRename={setTitle}
         />

@@ -319,8 +319,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 0.3,
-    "css": 0.4
+    "js": 0.4,
+    "css": 0.5
   },
   "booking-card": {
     "nodes": 36,
@@ -551,7 +551,7 @@
     "css": 0.8
   },
   "checkpoint": {
-    "nodes": 11,
+    "nodes": 13,
     "listeners": 0,
     "observers": 1,
     "mountRenders": 9,
@@ -566,8 +566,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 3.1,
-    "css": 3
+    "js": 4.6,
+    "css": 3.1
   },
   "chip": {
     "nodes": 3,
@@ -1007,13 +1007,13 @@
     "css": 1
   },
   "error-banner": {
-    "nodes": 5,
+    "nodes": 8,
     "listeners": 0,
-    "observers": 1,
-    "mountRenders": 3,
+    "observers": 0,
+    "mountRenders": 7,
     "mountCommits": 1,
     "mountForced": 0,
-    "updateRenders": 3,
+    "updateRenders": 7,
     "updateCommits": 1,
     "updateStyled": 0,
     "updateForced": 0,
@@ -1022,8 +1022,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 1,
-    "css": 0.5
+    "js": 4.1,
+    "css": 2.9
   },
   "error-boundary": {
     "nodes": 2,
@@ -1079,8 +1079,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 0.6,
-    "css": 0.6
+    "js": 1.6,
+    "css": 1.4
   },
   "file-changes": {
     "nodes": 58,
@@ -1254,13 +1254,13 @@
     "css": 0.7
   },
   "marker": {
-    "nodes": 11,
+    "nodes": 8,
     "listeners": 0,
     "observers": 0,
-    "mountRenders": 5,
+    "mountRenders": 6,
     "mountCommits": 1,
     "mountForced": 0,
-    "updateRenders": 5,
+    "updateRenders": 6,
     "updateCommits": 1,
     "updateStyled": 0,
     "updateForced": 0,
@@ -1269,8 +1269,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 1.7,
-    "css": 1.6
+    "js": 2.4,
+    "css": 1.7
   },
   "member-card": {
     "nodes": 35,
@@ -1482,7 +1482,7 @@
     "css": 4.4
   },
   "notice": {
-    "nodes": 9,
+    "nodes": 8,
     "listeners": 0,
     "observers": 0,
     "mountRenders": 6,
@@ -1497,8 +1497,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 1.9,
-    "css": 1.3
+    "js": 4,
+    "css": 2.9
   },
   "number-field": {
     "nodes": 14,
@@ -1824,7 +1824,7 @@
     "css": 1.2
   },
   "price-offers": {
-    "nodes": 22,
+    "nodes": 26,
     "listeners": 2,
     "observers": 2,
     "mountRenders": 17,
@@ -1832,15 +1832,15 @@
     "mountForced": 2,
     "updateRenders": 17,
     "updateCommits": 2,
-    "updateStyled": 57,
+    "updateStyled": 69,
     "updateForced": 2,
     "actRenders": 0,
-    "actForced": 1,
+    "actForced": 2,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 3.8,
-    "css": 3.4
+    "js": 4.1,
+    "css": 3.5
   },
   "progress": {
     "nodes": 5,
@@ -1862,7 +1862,7 @@
     "css": 0.6
   },
   "proposed-change": {
-    "nodes": 24,
+    "nodes": 29,
     "listeners": 0,
     "observers": 3,
     "mountRenders": 16,
@@ -1873,11 +1873,11 @@
     "updateStyled": 0,
     "updateForced": 0,
     "actRenders": 0,
-    "actForced": 1,
+    "actForced": 2,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 9.1,
+    "js": 10,
     "css": 3
   },
   "prose": {
@@ -2632,13 +2632,13 @@
     "updateCommits": 1,
     "updateStyled": 0,
     "updateForced": 0,
-    "actRenders": 45,
-    "actForced": 5,
+    "actRenders": 54,
+    "actForced": 6,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 6.1,
-    "css": 2.7
+    "js": 7.1,
+    "css": 3.4
   },
   "toggle": {
     "nodes": 3,
