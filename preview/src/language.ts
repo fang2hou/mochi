@@ -16,6 +16,7 @@ import {
   languageOfBrowser,
   languages,
   languagesInMenu,
+  rowWith,
   type SiteLanguage,
 } from "./languages";
 import { afterPaint } from "./loading";
@@ -24,11 +25,13 @@ export { defineTexts, type Texts, textsIn } from "./define-texts";
 export { type Language, languages, type SiteLanguage } from "./languages";
 
 const storageKey = "preview-language";
+const rowKey = "preview-language-row";
 const addressKey = "lang";
 
-export const menuLanguages = languagesInMenu(location.search);
-
-const offered: readonly SiteLanguage[] = [...languages, ...menuLanguages];
+export const offered: readonly SiteLanguage[] = [
+  ...languages,
+  ...languagesInMenu(location.search),
+];
 
 const isOffered = (value: string | null): value is SiteLanguage =>
   offered.some((language) => language === value);
@@ -37,9 +40,9 @@ const isOffered = (value: string | null): value is SiteLanguage =>
 const writtenFor = (language: SiteLanguage): SiteLanguage =>
   hasTexts(language) ? language : "en";
 
-function remembered(): string | null {
+function remembered(key: string): string | null {
   try {
-    return localStorage.getItem(storageKey);
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
@@ -48,12 +51,17 @@ function remembered(): string | null {
 function startingLanguage(): SiteLanguage {
   const inAddress = new URLSearchParams(location.search).get(addressKey);
   if (isOffered(inAddress)) return inAddress;
-  const stored = remembered();
+  const stored = remembered(storageKey);
   if (isOffered(stored)) return stored;
   return languageOfBrowser(navigator.languages, offered) ?? "ja";
 }
 
 const starting = startingLanguage();
+
+const startingRow = [
+  ...(remembered(rowKey) ?? "").split(" ").filter(isOffered),
+  starting,
+].reduce<readonly SiteLanguage[]>(rowWith, languages);
 
 // Nothing to wait for in a language whose texts come with the code.
 export const startingTexts = isWrittenLanguage(starting)
@@ -69,9 +77,10 @@ function show(language: SiteLanguage) {
 
 show(starting);
 
-function remember(language: SiteLanguage) {
+function remember(language: SiteLanguage, row: readonly SiteLanguage[]) {
   try {
     localStorage.setItem(storageKey, language);
+    localStorage.setItem(rowKey, row.join(" "));
   } catch {
     // Without storage the address still carries the choice.
   }
@@ -82,17 +91,21 @@ const LanguageContext = createContext(writtenFor(starting));
 interface LanguageChoice {
   // The one that was chosen last; the page may still be on its way to it.
   readonly chosen: SiteLanguage;
+  // The three that stand in the switch; the chosen one is always among them.
+  readonly row: readonly SiteLanguage[];
   readonly choose: (language: SiteLanguage) => void;
 }
 
 const ChoiceContext = createContext<LanguageChoice>({
   chosen: starting,
+  row: startingRow,
   choose: () => undefined,
 });
 
 // The page is mounted anew in another language, which takes long. So the control answers first and the page follows.
 export function LanguageProvider({ children }: PropsWithChildren) {
   const [chosen, setChosen] = useState(starting);
+  const [row, setRow] = useState(startingRow);
   const [language, setLanguage] = useState(starting);
   const last = useRef(starting);
   useLayoutEffect(() => {
@@ -102,10 +115,13 @@ export function LanguageProvider({ children }: PropsWithChildren) {
   const choice = useMemo(
     () => ({
       chosen,
+      row,
       choose: (next: SiteLanguage) => {
         last.current = next;
+        const nextRow = rowWith(row, next);
         setChosen(next);
-        remember(next);
+        setRow(nextRow);
+        remember(next, nextRow);
         const follow = () => {
           if (last.current === next) startTransition(() => setLanguage(next));
         };
@@ -115,7 +131,7 @@ export function LanguageProvider({ children }: PropsWithChildren) {
         });
       },
     }),
-    [chosen],
+    [chosen, row],
   );
   return createElement(
     ChoiceContext,

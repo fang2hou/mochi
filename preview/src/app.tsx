@@ -41,7 +41,7 @@ import {
   type Demo,
 } from "./demos";
 import { headTexts } from "./head-texts";
-import { textsIn, useLanguage, useLanguageChoice, useTexts } from "./language";
+import { textsIn, useLanguage, useTexts } from "./language";
 import { LanguageSwitch } from "./language-switch";
 import { loadsAhead, loadWhenIdle, nothingToLoad } from "./loading";
 import { Mark, Wordmark } from "./mark";
@@ -183,7 +183,6 @@ function SideControl({ touch = false }: SideControlProps) {
 
 function Settings() {
   const t = useTexts(frameTexts);
-  const { chosen, choose } = useLanguageChoice();
   const speed = useSpeed();
   return (
     <Popover>
@@ -202,12 +201,7 @@ function Settings() {
       <PopoverContent padded align="end" className="pv-settings">
         <div className="pv-settings__row">
           <span className="ui-label">{t.language}</span>
-          <LanguageSwitch
-            label={t.language}
-            touch
-            chosen={chosen}
-            onChoose={choose}
-          />
+          <LanguageSwitch label={t.language} touch />
         </div>
         <div className="pv-settings__row">
           <span className="ui-label">{t.side}</span>
@@ -236,7 +230,6 @@ interface HeadProps {
 
 function Head({ navigation }: HeadProps) {
   const t = useTexts(frameTexts);
-  const { chosen, choose } = useLanguageChoice();
   const speed = useSpeed();
   return (
     <header className="pv-head ui-chrome">
@@ -250,7 +243,7 @@ function Head({ navigation }: HeadProps) {
         </a>
       </div>
       <div className="pv-head__tools">
-        <LanguageSwitch label={t.language} chosen={chosen} onChoose={choose} />
+        <LanguageSwitch label={t.language} />
         <div className="pv-head__speed" title={t.speed}>
           <SegmentedControl
             label={t.speed}

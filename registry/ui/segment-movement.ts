@@ -9,6 +9,7 @@ import {
   fitForms,
   fittingOpen,
   heldUnder,
+  isHeldAt,
   type SegmentAsk,
   type SegmentForms,
   type SegmentShortening,
@@ -115,7 +116,10 @@ function measured(element: HTMLElement): Item {
     return {
       ...base,
       label,
-      forms: { full: { width, ...room } },
+      forms: {
+        full: { width, ...room },
+        isButton: element.hasAttribute("aria-haspopup"),
+      },
       fullName: 0,
       shortName: 0,
     };
@@ -380,7 +384,7 @@ export class SegmentMovement {
       const now = seen.map(({ width }) => width);
       const isHeld =
         reason === "asked" &&
-        ask.pointed >= 0 &&
+        isHeldAt(names, ask.pointed) &&
         this.#pointer.hovered !== undefined;
       const desired = wishedLength(
         names,

@@ -29,9 +29,10 @@
   inset-block: 14px;
   inset-inline-end: -40px;
   z-index: var(--layer-panel);
-  gap: 10px;
+  justify-content: center;
+  gap: 8px;
   height: auto;
-  padding: 18px 64px 0 26px;
+  padding: 0 64px 0 26px;
   transition-duration: 480ms;
 }
 
@@ -74,13 +75,13 @@
     --ui-drawer-width: 160px;
     inset-block: 12px;
     gap: 2px;
-    padding: 9px 54px 0 16px;
+    padding: 0 54px 0 16px;
     border-radius: calc(20px * var(--squircle-extent));
   }
 
   .pv-scene--drawer .ui-drawer__title {
-    font-size: 15px;
-    line-height: 22px;
+    font-size: 14px;
+    line-height: 20px;
   }
 
   .pv-scene--drawer dl {
