@@ -211,6 +211,14 @@ const decidesMarking = ({ selector, body }: Rule) =>
   !selector.includes("[data-swiping]") &&
   /(?:^|[\s;-])(?:user-select|touch-callout)\s*:/.test(body);
 
+// Chrome hands `::selection` and `::highlight()` of the root down, so whatever touches the root has every element worked
+// out anew. And below an `:nth-child()` it finds what a rule means by a class alone: without one, each element that is
+// added anywhere makes it look at all of them.
+const restylesPage = ({ selector, around }: Rule) =>
+  (/(?:^|,)\s*(?::root|html)?::(?:selection|highlight)\b/.test(selector) &&
+    !around.some((each) => each.startsWith("@supports not"))) ||
+  /:nth-[a-z-]+\([^()]*\)\s*[\s>+~]\s*:[a-z]/.test(selector);
+
 const isCode = (name: string) => /\.tsx?$/.test(name);
 const isTest = (name: string) => /\.test\.tsx?$/.test(name);
 
@@ -284,6 +292,10 @@ export function contractProblems(
         if (!decideMarking.has(name) && decidesMarking(rule))
           problems.push(
             `${name}: "${rule.selector}" must leave what can be marked to ui-chrome, ui-word and ui-content`,
+          );
+        if (restylesPage(rule))
+          problems.push(
+            `${name}: "${rule.selector}" has the styles of the whole page worked out anew; name what it is for by a class`,
           );
         if (changesInk(rule))
           problems.push(

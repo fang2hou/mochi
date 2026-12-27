@@ -28,14 +28,14 @@ const unseenMs = 250;
 
 // What was pressed is painted and on its way before the work it sets off begins. A page that is not seen paints
 // nothing and does not wait for it.
-export function afterPaint(work: () => void) {
+export function afterPaint(work: () => void, frames = framesFirst) {
   let begun = false;
   const begin = () => {
     if (begun) return;
     begun = true;
     work();
   };
-  let left = framesFirst;
+  let left = frames;
   const count = () => {
     left -= 1;
     if (left > 0) requestAnimationFrame(count);

@@ -194,10 +194,22 @@
     -webkit-touch-callout: default;
   }
 
-  /* Ink on gold wherever text is selected, so that light text on a dark ground stays readable too. */
-  ::selection {
+  /* Ink on gold wherever text is selected, so that light text on a dark ground stays readable too. It is handed down
+     from where a side or a theme begins. Never from the root: every element would be worked out anew whenever that is
+     touched. */
+  :where(body, :not(:root):is(.dark, .light, [class*="ui-theme-"]))::selection {
     background-color: var(--color-selection);
     color: var(--color-on-selection);
+  }
+
+  /* An older browser hands nothing down. No query asks for that, but those that do have both of these. */
+  @supports not (
+    (corner-shape: squircle) and (interpolate-size: allow-keywords)
+  ) {
+    ::selection {
+      background-color: var(--color-selection);
+      color: var(--color-on-selection);
+    }
   }
 
   /* An empty field has nothing to mark, but when all of the page is, the browser paints its placeholder. */

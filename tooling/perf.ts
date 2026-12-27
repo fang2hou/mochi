@@ -14,6 +14,7 @@ import {
   type Accepted,
   type Measured,
 } from "./perf-report";
+import type { TraceEvent } from "./perf-trace";
 import type { Bench } from "../bench/case";
 
 declare const bench: Bench;
@@ -38,6 +39,11 @@ const patienceMs = 10_000;
 // Elements whose styles are worked out on the way from the opening page to the tokens, each as often as it happens:
 // about 13,000. Where each token asks the page for itself they are hundreds of thousands.
 const mostStyled = 40_000;
+
+// The same for another side and another theme on the opening page: about 7,000, which is every element once and what
+// has a transition of its own a second time. A look for the root that is handed down, such as `::selection`, or a colour
+// asked for in between doubles it.
+const mostStyledByLook = 10_000;
 
 const start = performance.now();
 const { changed, touched } =
@@ -94,6 +100,38 @@ async function shared<Result>(
   return results;
 }
 
+const styledIn = (events: readonly TraceEvent[]) =>
+  events
+    .filter(({ name }) => name === "UpdateLayoutTree")
+    .reduce((sum, { args }) => sum + (args?.elementCount ?? 0), 0);
+
+async function changesOfLook(browser: Browser, address: string) {
+  const tab = await browser.newPage({ colorScheme: "light" });
+  await tab.goto(`${address}#/`);
+  await tab.waitForSelector(".pv-main--opening");
+  await tab.waitForTimeout(3000);
+  const cdp = await tab.context().newCDPSession(tab);
+  const problems: string[] = [];
+  for (const [look, control] of [
+    ["dark", ".pv-head__tools .pv-head__speed + * [role=radio]:last-of-type"],
+    ["ui-theme-matcha", ".pv-flavour:nth-of-type(4)"],
+  ] as const) {
+    const events = await trace(cdp, async () => {
+      await tab.click(control);
+      await tab.waitForSelector(`html.${look}`, { timeout: patienceMs });
+      await tab.waitForTimeout(500);
+    });
+    const styled = styledIn(events);
+    console.log(`#/ to ${look}: ${styled} elements styled`);
+    if (styled > mostStyledByLook)
+      problems.push(
+        `#/: ${styled} elements styled for ${look}, ${mostStyledByLook} at most`,
+      );
+  }
+  await tab.close();
+  return problems;
+}
+
 async function changeOfPage(browser: Browser, address: string) {
   const tab = await browser.newPage();
   await tab.goto(`${address}#/`);
@@ -105,9 +143,7 @@ async function changeOfPage(browser: Browser, address: string) {
     await tab.waitForSelector(".pv-motion__durations", { timeout: patienceMs });
   });
   await tab.close();
-  const styled = events
-    .filter(({ name }) => name === "UpdateLayoutTree")
-    .reduce((sum, { args }) => sum + (args?.elementCount ?? 0), 0);
+  const styled = styledIn(events);
   console.log(`From #/ to #/tokens: ${styled} elements styled`);
   return styled > mostStyled
     ? [
@@ -128,7 +164,10 @@ async function pagesAtWork(browser: Browser) {
       problems.push(`#/${route}: ${problem}`);
     await tab.close();
   }
-  problems.push(...(await changeOfPage(browser, site.address)));
+  problems.push(
+    ...(await changeOfPage(browser, site.address)),
+    ...(await changesOfLook(browser, site.address)),
+  );
   await site.stop();
   return problems;
 }

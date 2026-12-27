@@ -12,7 +12,7 @@ import {
   presetNames,
   presets,
 } from "../../tooling/theme-presets";
-import { coloursOf, hexOf } from "./colour";
+import { hexOf, parseColour } from "./colour";
 import { pairings } from "./theme-pairings";
 import { addLook, passOverAfterPress, showLooks } from "./look-passage";
 
@@ -42,7 +42,14 @@ const write = (key: string, value: string) => {
 
 const tokens = tokensOf(template);
 
-export const ownTheme = (decisions: Decisions) => themeOf(tokens, decisions);
+// Each takes several milliseconds, and the page asks for the same one in several places.
+const worked = new WeakMap<Decisions, ReturnType<typeof themeOf>>();
+
+export function ownTheme(decisions: Decisions) {
+  const theme = worked.get(decisions) ?? themeOf(tokens, decisions);
+  worked.set(decisions, theme);
+  return theme;
+}
 export const ownSheet = (decisions: Decisions) =>
   sheetOf(ownName, ownTheme(decisions), "A theme of one's own.");
 
@@ -98,20 +105,19 @@ ownStyle().textContent = ownSheet(own);
 
 const isShown = () => root.classList.contains(themeClass(current));
 
+// The bars of the browser, one for each side. Each stands on its side itself, so to ask for its colour adds nothing to the
+// page, which would have all of its styles worked out once more.
+const bars = [
+  ...document.querySelectorAll<HTMLMetaElement>("meta[name=theme-color]"),
+];
+for (const bar of bars) {
+  bar.classList.add(bar.dataset["side"] ?? "light");
+  bar.style.color = "var(--color-desk)";
+}
+
 function paintBars() {
-  for (const side of ["light", "dark"] as const) {
-    const probe = document.createElement("i");
-    probe.className = side;
-    document.body.append(probe);
-    const place = document.createElement("i");
-    probe.append(place);
-    const [desk = ""] = coloursOf(["--color-desk"], place).map(hexOf);
-    probe.remove();
-    for (const meta of document.querySelectorAll<HTMLMetaElement>(
-      "meta[name=theme-color]",
-    ))
-      if (meta.dataset["side"] === side) meta.content = desk;
-  }
+  for (const bar of bars)
+    bar.content = hexOf(parseColour(getComputedStyle(bar).color));
 }
 
 addLook({
