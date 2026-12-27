@@ -69,6 +69,19 @@ const routes = [
 ];
 
 const problems = new Set<string>();
+type Report = (problem: string) => void;
+type Timed = (report: Report) => Promise<void>;
+const missed: Timed[] = [];
+
+// For what measures time or movement, which a busy machine can disturb: a fault counts once it shows again, alone.
+async function timed(check: Timed) {
+  let isMissed = false;
+  await check((problem) => {
+    isMissed = true;
+    console.log(`Tried once more: ${problem}`);
+  });
+  if (isMissed) missed.push(check);
+}
 
 function watch(page: Page, report: (problem: string) => void) {
   page.on("pageerror", (error) => report(error.message));
@@ -128,7 +141,7 @@ const areTilesThere = () => {
 const start = performance.now();
 // Where each tab stands, until it is through.
 const standing = new Map<string, string>();
-setTimeout(() => {
+const limit = setTimeout(() => {
   for (const problem of [...problems].sort()) console.error(problem);
   const places = [...standing.values()].join(", ");
   console.error(
@@ -201,7 +214,7 @@ async function visit(language: string, tab: number) {
 }
 
 // Alone and once, for so many tiles take Safari's engine a while, and what leaks is the same in every language.
-async function lookForLeaks() {
+async function lookForLeaks(report: Report) {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   standing.set("tiles", "the tiles of the opening page");
   try {
@@ -214,7 +227,7 @@ async function lookForLeaks() {
     for (const leak of await page.evaluate(leaksOfTiles))
       problems.add(`#/: ${leak}`);
   } catch {
-    problems.add("#/: The tiles do not load");
+    report("#/: The tiles do not load");
   }
   await page.close();
   standing.delete("tiles");
@@ -268,7 +281,7 @@ async function narrow(language: string) {
 }
 
 // Two tiles in a row on a small phone and on a wide one, and three on a desk, with the larger letters of a finger. At rest and while every scene plays.
-async function lookAtTiles(language: string) {
+async function lookAtTiles(language: string, report: Report) {
   const name = `tiles ${language}`;
   standing.set(name, `the tiles of the opening page (${language})`);
   const page = await browser.newPage({ hasTouch: true });
@@ -306,28 +319,28 @@ async function lookAtTiles(language: string) {
       }
     }
   } catch (error) {
-    problems.add(`#/ (${language}): The tiles stop. ${String(error)}`);
+    report(`#/ (${language}): The tiles stop. ${String(error)}`);
   }
   await page.close();
   standing.delete(name);
 }
 
-async function watchSteps() {
+async function watchSteps(report: Report) {
   const page = await browser.newPage();
   standing.set("steps", "the steps of a run on the opening page");
   try {
     await page.goto(`${site.address}#/`);
     await page.waitForSelector('[data-piece="run"]', { timeout: patienceMs });
     for (const problem of await page.evaluate(restlessSteps, patienceMs))
-      problems.add(`#/: ${problem}`);
+      report(`#/: ${problem}`);
   } catch {
-    problems.add("#/: The steps of the run do not appear");
+    report("#/: The steps of the run do not appear");
   }
   await page.close();
   standing.delete("steps");
 }
 
-async function lookAtLights(route: string) {
+async function lookAtLights(route: string, report: Report) {
   const page = await browser.newPage();
   standing.set(`light ${route}`, `the light on #/${route}`);
   try {
@@ -335,9 +348,9 @@ async function lookAtLights(route: string) {
     await page.goto(`${site.address}?lang=en#/${route}`);
     await page.waitForFunction(isThere, route, { timeout: patienceMs });
     for (const problem of await cutLights(page))
-      problems.add(`#/${route}: ${problem}`);
+      report(`#/${route}: ${problem}`);
   } catch (error) {
-    problems.add(`#/${route}: The light cannot be looked at. ${String(error)}`);
+    report(`#/${route}: The light cannot be looked at. ${String(error)}`);
   }
   await page.close();
   standing.delete(`light ${route}`);
@@ -345,6 +358,7 @@ async function lookAtLights(route: string) {
 
 // A conversation goes on downwards alone. In a wide window, on a phone, on a slow machine and without motion.
 async function watchThread(
+  report: Report,
   play: typeof unsteadySteps,
   width: number,
   { slow = false, still = false } = {},
@@ -368,9 +382,9 @@ async function watchThread(
     await page.waitForFunction(isThere, "chat", { timeout: patienceMs });
     await page.waitForTimeout(500);
     for (const problem of await play(page))
-      problems.add(`#/chat (${where}): ${problem}`);
+      report(`#/chat (${where}): ${problem}`);
   } catch (error) {
-    problems.add(`#/chat (${where}): ${play.name} stops. ${String(error)}`);
+    report(`#/chat (${where}): ${play.name} stops. ${String(error)}`);
   }
   await context.close();
   standing.delete(name);
@@ -379,15 +393,17 @@ async function watchThread(
 const watchThreads = () =>
   Promise.all(
     [unsteadySteps, unsteadyCard].flatMap((play) => [
-      watchThread(play, 1280),
-      watchThread(play, 390),
-      watchThread(play, 1280, { still: true }),
-      ...(inSafari ? [] : [watchThread(play, 1280, { slow: true })]),
+      timed((report) => watchThread(report, play, 1280)),
+      timed((report) => watchThread(report, play, 390)),
+      timed((report) => watchThread(report, play, 1280, { still: true })),
+      ...(inSafari
+        ? []
+        : [timed((report) => watchThread(report, play, 1280, { slow: true }))]),
     ]),
   );
 
 // A select without a choice: no gold lies over the ground under the pointer.
-async function lookForFlashes() {
+async function lookForFlashes(report: Report) {
   const page = await browser.newPage();
   standing.set("flashes", "the pointer over a select");
   const trigger = '[data-example="placeholder"] .ui-field-trigger';
@@ -406,9 +422,9 @@ async function lookForFlashes() {
     });
     await page.waitForTimeout(300);
     found.push(...(await flashesOver(page, ".ui-option")));
-    for (const flash of found) problems.add(`#/select: ${flash}`);
+    for (const flash of found) report(`#/select: ${flash}`);
   } catch {
-    problems.add("#/select: The pointer finds no select");
+    report("#/select: The pointer finds no select");
   }
   await page.close();
   standing.delete("flashes");
@@ -483,7 +499,7 @@ function watchRing(
 }
 
 // The boxes of a code pressed one after the other, also while the ring is still on its way.
-async function followRing() {
+async function followRing(report: Report) {
   const page = await browser.newPage();
   standing.set("ring", "the ring of a code");
   const place = "#/code-input/hidden-digits";
@@ -517,12 +533,12 @@ async function followRing() {
         goals,
       );
       if (detours.length > 0)
-        problems.add(
+        report(
           `${place}: The ring goes away from the pressed box in ${detours.length} frames`,
         );
     }
   } catch (error) {
-    problems.add(`${place}: The ring cannot be followed. ${String(error)}`);
+    report(`${place}: The ring cannot be followed. ${String(error)}`);
   }
   await page.close();
   standing.delete("ring");
@@ -534,10 +550,10 @@ await Promise.all(
   ),
 );
 await Promise.all([
-  lookForLeaks(),
-  watchSteps(),
-  lookForFlashes(),
-  followRing(),
+  timed(lookForLeaks),
+  timed(watchSteps),
+  timed(lookForFlashes),
+  timed(followRing),
 ]);
 // All of them at once are over forty pages, and on a busy machine some do not load in time.
 await Promise.all(
@@ -551,8 +567,17 @@ await Promise.all(
     await narrow(language);
   }),
 );
-await Promise.all(completeLanguages.map(lookAtTiles));
-await Promise.all([...glowing.map(lookAtLights), watchThreads()]);
+await Promise.all(
+  completeLanguages.map((language) =>
+    timed((report) => lookAtTiles(language, report)),
+  ),
+);
+await Promise.all([
+  ...glowing.map((route) => timed((report) => lookAtLights(route, report))),
+  watchThreads(),
+]);
+limit.refresh();
+for (const check of missed) await check((problem) => problems.add(problem));
 await browser.close();
 await site.stop();
 

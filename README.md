@@ -297,7 +297,7 @@ mise run check            # run lint, format, typecheck, tests, registry, exampl
 mise run registry         # regenerate registry.json and skill catalog from registry/ui and preview/demos
 mise run themes           # regenerate theme CSS files from tokens.css and tooling/theme-presets.ts
 mise run review preview   # audit a directory for design contract violations
-mise run publish          # build main and deploy to gh-pages (--dry-run skips git push)
+mise run publish          # check main unless its tree has passed, build it and deploy to gh-pages (--dry-run skips git push)
 ```
 
 ## License

@@ -42,7 +42,7 @@ depends = ["build"]
 run = "bun --bun vite preview --config preview/vite.config.ts"
 
 [tasks.publish]
-description = "Build the preview of main and put it on the site: mise run publish --dry-run does all but the push"
+description = "Check main, unless its tree has passed, and put its preview on the site: mise run publish --dry-run does all but the push"
 run = "bun tooling/publish.ts"
 
 [tasks.registry]
@@ -58,8 +58,8 @@ description = "Look for breaches of the design in a folder: mise run review prev
 run = "bun skill/scripts/review.ts"
 
 [tasks.check]
-description = "Lint, format check, type check, tests, registry check, design check, the code of every example and every page of the built site, side by side"
-depends = ["check:*"]
+description = "Lint, format check, type check, tests, registry check, design check, the code of every example and every page of the built site, side by side; --unless-passed skips a tree that has passed"
+run = "bun tooling/check.ts"
 
 [tasks."check:lint"]
 hide = true
