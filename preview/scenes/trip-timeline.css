@@ -10,9 +10,25 @@
   display: none;
 }
 
+.pv-scene--trip-timeline .ui-trip-timeline__left {
+  white-space: normal;
+}
+
 @container pv-scene (width < 220px) {
   .pv-scene--trip-timeline .ui-trip-timeline {
-    inset-inline-start: 6px;
-    width: 230px;
+    --trip-time: 36px;
+    --trip-band: 24px;
+    --trip-minute: 0.4px;
+
+    inset-block-start: 2px;
+    inset-inline: 6px;
+    width: auto;
+    font-size: var(--text-xs);
+    line-height: 16px;
+  }
+
+  .pv-scene--trip-timeline .ui-trip-timeline__title {
+    font-size: var(--text-sm);
+    line-height: 20px;
   }
 }

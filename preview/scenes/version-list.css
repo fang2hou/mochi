@@ -19,6 +19,10 @@
     width: calc(100% - 12px);
   }
 
+  .pv-scene--version-list .ui-version-list__name:lang(fr) {
+    font-size: var(--text-sm);
+  }
+
   .pv-scene--version-list .ui-version-list__item > :is(.ui-badge, .ui-button) {
     display: none;
   }

@@ -19,9 +19,18 @@
   display: none;
 }
 
+/* A column is narrower than a time and its end, so they stand one below the other. */
+.pv-scene--availability .ui-availability__time {
+  padding-inline: 0;
+  white-space: normal;
+}
+
 @container pv-scene (width < 220px) {
   .pv-scene--availability .ui-availability {
-    --day-least: 88px;
-    --hour: 28px;
+    --hour: 32px;
+  }
+
+  .pv-scene--availability .ui-availability__who {
+    padding-inline: 4px 0;
   }
 }
