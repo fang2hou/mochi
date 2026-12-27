@@ -24,6 +24,7 @@ import { textsIn, useLanguage, useTexts } from "./language";
 import { BuiltWhole } from "./later";
 import { loadsAhead, nothingToLoad } from "./loading";
 import { usePackageManager } from "./package-manager";
+import { PageEnd } from "./page-end";
 import { ViewSkeleton } from "./page-skeletons";
 import { pageOf, type PartView, propsCode } from "./pages";
 import { frameTexts } from "./texts";
@@ -199,7 +200,7 @@ export function PartPage({
         className="pv-part-page__view"
         data-leaving={leaves || undefined}
       >
-        <ScrollArea className="pv-fill">
+        <ScrollArea className="pv-fill pv-ends">
           <article className="pv-page">
             <DemoBoundary name={demo.name}>
               {view === "samples"
@@ -207,6 +208,7 @@ export function PartPage({
                 : Props && <Props name={demo.name} />}
             </DemoBoundary>
           </article>
+          <PageEnd after={demo} />
         </ScrollArea>
       </ContentTransition>
     </div>
