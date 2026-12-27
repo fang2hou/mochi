@@ -1,0 +1,41 @@
+.pv-path {
+  position: absolute;
+  inset-block-start: 26px;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+}
+
+.pv-scene--breadcrumb .ui-breadcrumb__name {
+  height: 36px;
+  line-height: 36px;
+}
+
+.pv-scene--breadcrumb .ui-menu {
+  position: absolute;
+  inset-block-start: 44px;
+  inset-inline-start: 34%;
+  width: 184px;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  font-size: 15px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-path {
+    inset-block-start: 12px;
+    font-size: 15px;
+  }
+
+  .pv-path > :is(:first-child, :nth-child(2)) {
+    display: none;
+  }
+
+  .pv-scene--breadcrumb .ui-menu {
+    inset-block-start: 40px;
+    inset-inline-start: 0;
+    width: 140px;
+    font-size: 14px;
+  }
+}

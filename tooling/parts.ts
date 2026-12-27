@@ -52,6 +52,17 @@ import { Icon } from "./icon";
     use: "One or more of 5 to 20 known options, composed as JSX.",
     not: "2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).",
   },
+  "code-input": {
+    use: "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes.",
+    not: "numbers that mean an amount (`number-field`), or passwords (`input`).",
+    sample: `<CodeInput
+  value={code}
+  onValueChange={setCode}
+  onValueComplete={verify}
+  invalid={isWrong}
+  feedback={feedback}
+/>`,
+  },
   "simple-select": {
     use: "Data-driven `select` from an options array, with aligned columns of metrics.",
     not: "options needing custom layout (`select`).",
@@ -163,6 +174,9 @@ const id = toast.add({
   drawer: {
     use: "Edge panel for details or lists while keeping page context; a bottom sheet on mobile.",
     not: "prompts (`alert-dialog`) or short tasks (`dialog`).",
+  },
+  "drawer-pull": {
+    use: "Turns a pull further than open into the stretch of a `drawer`, with growing resistance up to a limit.",
   },
   "portal-host": {
     use: "Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window.",
@@ -302,6 +316,25 @@ const id = toast.add({
     use: "Records compared column by column.",
     not: "rows that open something (`list`).",
   },
+  "data-table": {
+    use: "Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via `maxHeight`; each is off until its prop turns it on. Below `cardsBelow` (560 px), rows become cards titled by the `primary` column. Without `rowCount` it sorts, searches, and pages `data` itself; with `rowCount` it shows `data` as given and only reports changes, so a server or another table engine can drive it.",
+    not: "a short static table (`table`), or rows that open something (`list`).",
+    sample: `<DataTable
+  columns={[
+    { id: "customer", header: "Customer", primary: true },
+    { id: "amount", header: "Amount", numeric: true },
+  ]}
+  data={invoices}
+  searchable
+  selectable
+  pageSize={10}
+  actions={(selected, clear) => (
+    <Button tone="plain" onClick={() => remind(selected).then(clear)}>
+      Remind
+    </Button>
+  )}
+/>`,
+  },
   list: {
     use: "Interactive rows that open an item, with status and actions.",
     not: "metrics to compare (`table`).",
@@ -316,6 +349,44 @@ const id = toast.add({
 >
   <OrderHeader />
 </ResizableFrame>`,
+  },
+  command: {
+    use: "Command palette: search across an app’s actions, pages, and records, inline or in a `CommandDialog` with `hotkey`. `CommandItem` takes `keywords`, `shortcut`, and `page` to open a `CommandPage`; `useRecentCommands` keeps the latest choices. For server search, pass `shouldFilter={false}` and `loading` on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script.",
+    not: "picking a form value (`combobox`), or a few actions on one thing (`menu`).",
+    sample: `<CommandDialog hotkey="k">
+  <Command>
+    <CommandInput />
+    <CommandList>
+      <CommandEmpty />
+      <CommandGroup heading="Go to">
+        <CommandItem onSelect={openCalendar}>Calendar</CommandItem>
+        <CommandItem page="theme">Change appearance</CommandItem>
+      </CommandGroup>
+      <CommandPage name="theme">
+        <CommandItem onSelect={useDark}>Dark</CommandItem>
+      </CommandPage>
+    </CommandList>
+  </Command>
+</CommandDialog>`,
+  },
+  breadcrumb: {
+    use: "The path from the top level to the current page. Write every level: what does not fit folds in the middle into a menu by itself, and the current page (`BreadcrumbPage`) truncates last. Pass a router link through `render` on `BreadcrumbLink`.",
+    not: "steps of a process (`agent-steps`), or switching between sibling views (`tabs`).",
+    sample: `<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>
+      <BreadcrumbPage>Members</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`,
+  },
+  pagination: {
+    use: "Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (`3 / 20`) where the numbers do not fit. `link` renders pages as anchors.",
+    not: "a few views (`tabs`), or a table that brings its own (`data-table`).",
+    sample: `<Pagination page={page} pageCount={24} onPageChange={setPage} />`,
   },
   resizable: {
     use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",

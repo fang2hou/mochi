@@ -1,5 +1,5 @@
 import { countCommits, counts, isFrameWaiting, nextFrame } from "./counters";
-import { flushSync } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import type { Bench, Case, Cases, Side } from "./case";
 import { basics } from "./basics";
@@ -7,6 +7,7 @@ import { inputs } from "./inputs";
 import { overlays } from "./overlays";
 import { display } from "./display";
 import { agents } from "./agents";
+import { records } from "./records";
 import "../registry/ui/tokens.css";
 import "../registry/ui/base.css";
 
@@ -16,6 +17,7 @@ const cases: Cases = {
   ...overlays,
   ...display,
   ...agents,
+  ...records,
 };
 const calmFrames = 3;
 const patienceMs = 1500;
@@ -23,6 +25,8 @@ const patienceMs = 1500;
 const host = document.createElement("main");
 document.body.append(host);
 const root = createRoot(host);
+// React listens on the body from the first portal on, which would count for whatever part opens one first.
+flushSync(() => root.render(createPortal(null, document.body)));
 flushSync(() => root.render(null));
 let shown: { readonly part: Case; readonly side: Side; readonly count: number };
 let turn = 0;

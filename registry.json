@@ -29,6 +29,7 @@
         "fang2hou/mochi/avatar-initials",
         "fang2hou/mochi/badge",
         "fang2hou/mochi/booking-card",
+        "fang2hou/mochi/breadcrumb",
         "fang2hou/mochi/button",
         "fang2hou/mochi/button-pair",
         "fang2hou/mochi/button-pair-layout",
@@ -45,9 +46,12 @@
         "fang2hou/mochi/chip",
         "fang2hou/mochi/citation",
         "fang2hou/mochi/code-block",
+        "fang2hou/mochi/code-input",
+        "fang2hou/mochi/code-text",
         "fang2hou/mochi/collapsible",
         "fang2hou/mochi/column-layout",
         "fang2hou/mochi/combobox",
+        "fang2hou/mochi/command",
         "fang2hou/mochi/composer",
         "fang2hou/mochi/composer-keys",
         "fang2hou/mochi/content-transition",
@@ -57,6 +61,9 @@
         "fang2hou/mochi/context-use",
         "fang2hou/mochi/copy-button",
         "fang2hou/mochi/crossfade",
+        "fang2hou/mochi/crumb-fold",
+        "fang2hou/mochi/data-rows",
+        "fang2hou/mochi/data-table",
         "fang2hou/mochi/date-label",
         "fang2hou/mochi/date-picker",
         "fang2hou/mochi/dialog",
@@ -64,6 +71,7 @@
         "fang2hou/mochi/document-camera",
         "fang2hou/mochi/document-view",
         "fang2hou/mochi/drawer",
+        "fang2hou/mochi/drawer-pull",
         "fang2hou/mochi/elapsed-minutes",
         "fang2hou/mochi/elapsed-time",
         "fang2hou/mochi/empty-state",
@@ -111,6 +119,8 @@
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/page",
         "fang2hou/mochi/page-header",
+        "fang2hou/mochi/page-slots",
+        "fang2hou/mochi/pagination",
         "fang2hou/mochi/panel-group",
         "fang2hou/mochi/panel-line",
         "fang2hou/mochi/panel-sizes",
@@ -176,6 +186,7 @@
         "fang2hou/mochi/tabs",
         "fang2hou/mochi/terminal",
         "fang2hou/mochi/text-diff",
+        "fang2hou/mochi/text-match",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
@@ -723,6 +734,38 @@
       ]
     },
     {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "The path from the top level to the current page. Write every level: what does not fit folds in the middle into a menu by itself, and the current page (BreadcrumbPage) truncates last. Pass a router link through render on BreadcrumbLink.",
+      "categories": ["layout"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/crumb-fold",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/tooltip",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.tsx"
+        },
+        {
+          "path": "registry/ui/breadcrumb.css",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.css"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -1090,6 +1133,51 @@
       ]
     },
     {
+      "name": "code-input",
+      "type": "registry:ui",
+      "title": "Code input",
+      "description": "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in onValueComplete and pass feedback while checking and once it was right; with invalid, the next character starts a new code. mask hides a PIN, and groups splits longer codes.",
+      "categories": ["inputs"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/code-text",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/spinner",
+        "fang2hou/mochi/success-glow",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-input.tsx"
+        },
+        {
+          "path": "registry/ui/code-input.css",
+          "type": "registry:ui",
+          "target": "@ui/code-input.css"
+        }
+      ]
+    },
+    {
+      "name": "code-text",
+      "type": "registry:ui",
+      "title": "code-text",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/code-text.ts",
+          "type": "registry:ui",
+          "target": "@ui/code-text.ts"
+        }
+      ]
+    },
+    {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
@@ -1157,6 +1245,42 @@
           "path": "registry/ui/combobox.css",
           "type": "registry:ui",
           "target": "@ui/combobox.css"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command palette",
+      "description": "Command palette: search across an app’s actions, pages, and records, inline or in a CommandDialog with hotkey. CommandItem takes keywords, shortcut, and page to open a CommandPage; useRecentCommands keeps the latest choices. For server search, pass shouldFilter={false} and loading on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script.",
+      "categories": ["overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/kbd",
+        "fang2hou/mochi/option-list",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/remembered",
+        "fang2hou/mochi/skeleton",
+        "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/text-match",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        },
+        {
+          "path": "registry/ui/command.css",
+          "type": "registry:ui",
+          "target": "@ui/command.css"
         }
       ]
     },
@@ -1365,6 +1489,81 @@
       ]
     },
     {
+      "name": "crumb-fold",
+      "type": "registry:ui",
+      "title": "crumb-fold",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/crumb-fold.ts",
+          "type": "registry:ui",
+          "target": "@ui/crumb-fold.ts"
+        }
+      ]
+    },
+    {
+      "name": "data-rows",
+      "type": "registry:ui",
+      "title": "data-rows",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/text-match",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/data-rows.ts",
+          "type": "registry:ui",
+          "target": "@ui/data-rows.ts"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via maxHeight; each is off until its prop turns it on. Below cardsBelow (560 px), rows become cards titled by the primary column. Without rowCount it sorts, searches, and pages data itself; with rowCount it shows data as given and only reports changes, so a server or another table engine can drive it.",
+      "categories": ["layout"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/action-bar",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/checkbox",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/data-rows",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/line-hand",
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/page-slots",
+        "fang2hou/mochi/pagination",
+        "fang2hou/mochi/panel-line",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/search-field",
+        "fang2hou/mochi/skeleton",
+        "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/table",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/data-table.tsx"
+        },
+        {
+          "path": "registry/ui/data-table.css",
+          "type": "registry:ui",
+          "target": "@ui/data-table.css"
+        }
+      ]
+    },
+    {
       "name": "date-label",
       "type": "registry:ui",
       "title": "Date label",
@@ -1537,6 +1736,7 @@
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
+        "fang2hou/mochi/drawer-pull",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
@@ -1553,6 +1753,21 @@
           "path": "registry/ui/drawer.css",
           "type": "registry:ui",
           "target": "@ui/drawer.css"
+        }
+      ]
+    },
+    {
+      "name": "drawer-pull",
+      "type": "registry:ui",
+      "title": "drawer-pull",
+      "description": "Turns a pull further than open into the stretch of a drawer, with growing resistance up to a limit.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/drawer-pull.ts",
+          "type": "registry:ui",
+          "target": "@ui/drawer-pull.ts"
         }
       ]
     },
@@ -2686,6 +2901,54 @@
           "path": "registry/ui/page-header.css",
           "type": "registry:ui",
           "target": "@ui/page-header.css"
+        }
+      ]
+    },
+    {
+      "name": "page-slots",
+      "type": "registry:ui",
+      "title": "page-slots",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/page-slots.ts",
+          "type": "registry:ui",
+          "target": "@ui/page-slots.ts"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (3 / 20) where the numbers do not fit. link renders pages as anchors.",
+      "categories": ["layout"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/page-slots",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/segmented",
+        "fang2hou/mochi/selection-indicator",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/toggle-icon",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        },
+        {
+          "path": "registry/ui/pagination.css",
+          "type": "registry:ui",
+          "target": "@ui/pagination.css"
         }
       ]
     },
@@ -4172,6 +4435,20 @@
           "path": "registry/ui/text-diff.ts",
           "type": "registry:ui",
           "target": "@ui/text-diff.ts"
+        }
+      ]
+    },
+    {
+      "name": "text-match",
+      "type": "registry:ui",
+      "title": "text-match",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/text-match.ts",
+          "type": "registry:ui",
+          "target": "@ui/text-match.ts"
         }
       ]
     },

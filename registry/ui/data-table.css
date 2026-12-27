@@ -1,0 +1,339 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-data-table {
+    --data-edge: var(--space-7);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    width: 100%;
+    min-width: 0;
+    color: var(--color-text);
+  }
+
+  .ui-data-table__tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 36px;
+  }
+
+  .ui-data-table__tools > .ui-search-field {
+    flex: 0 1 280px;
+  }
+
+  .ui-data-table__views {
+    display: flex;
+    gap: var(--group-gap);
+    margin-inline-start: auto;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-data-table[data-choosing] .ui-data-table__views,
+  .ui-data-table[data-form="cards"][data-choosing] .ui-data-table__tools {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ui-data-table[data-form="cards"] .ui-data-table__tools {
+    transition: opacity var(--fade-out);
+  }
+
+  /* The bar takes the place of the buttons over the table and comes along when the rows scroll away below it. */
+  .ui-data-table__bar {
+    position: sticky;
+    z-index: var(--layer-raised);
+    inset-block-start: var(--space-4);
+    height: 0;
+    margin-block-end: calc(var(--space-5) * -1);
+  }
+
+  .ui-data-table__bar > .ui-action-bar {
+    position: absolute;
+    inset: -5px 0 auto auto;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    margin: 0;
+    translate: 0 -6px;
+  }
+
+  .ui-data-table__bar > .ui-action-bar[data-open] {
+    translate: none;
+  }
+
+  .ui-data-table[data-form="cards"] .ui-data-table__bar > .ui-action-bar {
+    inset-inline-start: 0;
+    width: auto;
+  }
+
+  .ui-data-table[data-form="cards"] .ui-action-bar__text {
+    margin-inline-end: auto;
+  }
+
+  @starting-style {
+    .ui-data-table__bar > .ui-action-bar[data-open] {
+      translate: 0 -6px;
+    }
+  }
+
+  .ui-data-table[data-form="table"] .ui-data-table__scroll {
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    overflow: clip;
+
+    --surface-color: var(--color-surface);
+    --scroll-track-inset: -12px;
+  }
+
+  .ui-data-table[data-form="table"]
+    .ui-data-table__scroll[data-sticky]
+    > .ui-scroll-area__fade--top {
+    box-sizing: border-box;
+    height: calc(41px + var(--scroll-fade-top));
+    padding-block-start: 41px;
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+
+  .ui-data-table__scroll[data-sticky]
+    > .ui-scroll-area__track:not(.ui-scroll-area__track--x) {
+    --scroll-track-inset: 2px;
+
+    inset-block-start: 45px;
+  }
+
+  .ui-data-table__table .ui-table__head,
+  .ui-data-table__table .ui-table__cell {
+    padding-inline: var(--data-edge);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-data-table__table .ui-table__header .ui-table__head {
+    position: relative;
+    height: 41px;
+    overflow: visible;
+  }
+
+  .ui-data-table__scroll[data-sticky] .ui-table__header .ui-table__head {
+    position: sticky;
+    z-index: 3;
+    inset-block-start: 0;
+    background: var(--color-surface);
+  }
+
+  .ui-data-table__table .ui-data-table__box {
+    padding-inline: var(--data-edge) 0;
+    overflow: visible;
+    line-height: 0;
+  }
+
+  .ui-data-table__table .ui-table__body .ui-table__row > * {
+    background: var(--surface-color, var(--color-surface));
+    transition: background-color var(--fade-out);
+  }
+
+  @media (hover: hover) {
+    .ui-data-table__table
+      .ui-table__body
+      .ui-table__row[data-row]:not([data-chosen]):hover
+      > * {
+      background: var(--color-row-hover);
+    }
+  }
+
+  .ui-data-table__table .ui-table__body .ui-table__row[data-chosen] > * {
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+  }
+
+  .ui-data-table__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    max-width: calc(100% + var(--space-6));
+    height: 28px;
+    margin-inline: calc(var(--space-3) * -1);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-button-compact);
+    corner-shape: squircle;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .ui-data-table__sort > :first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ui-table__head[data-numeric] > .ui-data-table__sort {
+    flex-direction: row-reverse;
+  }
+
+  .ui-data-table__sort:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 0;
+  }
+
+  @media (hover: hover) {
+    .ui-data-table__sort:hover {
+      background: var(--color-row-hover);
+      color: var(--color-text);
+    }
+  }
+
+  .ui-table__head[aria-sort] > .ui-data-table__sort {
+    color: var(--color-text-strong);
+  }
+
+  /* One arrow, which turns round. */
+  .ui-data-table__arrow {
+    display: inline-flex;
+    flex: none;
+    opacity: 0;
+    transition:
+      opacity var(--fade-out),
+      rotate var(--duration-screen) var(--ease-out);
+  }
+
+  .ui-data-table__arrow[data-down] {
+    rotate: 180deg;
+  }
+
+  @media (hover: hover) {
+    .ui-data-table__sort:hover > .ui-data-table__arrow {
+      opacity: 0.5;
+    }
+  }
+
+  .ui-data-table__sort > .ui-data-table__arrow[data-on],
+  .ui-data-table__arrow[data-on] {
+    opacity: 1;
+  }
+
+  .ui-data-table__line.ui-panel-line {
+    --line-reach-left: 6px;
+    --line-reach-right: 6px;
+
+    position: absolute;
+    inset-block: 10px;
+    inset-inline-end: 0;
+  }
+
+  .ui-data-table__line > .ui-panel-line__grip {
+    height: 20px;
+  }
+
+  .ui-data-table__table .ui-data-table__empty,
+  .ui-data-table__empty {
+    height: 132px;
+    color: var(--color-text-2);
+    font-size: var(--text-md);
+    line-height: 22px;
+    text-align: center;
+  }
+
+  .ui-data-table[data-form="cards"] .ui-data-table__scroll {
+    --scroll-track-inset: -14px;
+  }
+
+  .ui-data-table__cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .ui-data-table__cards > .ui-data-table__empty {
+    display: grid;
+    place-items: center;
+  }
+
+  .ui-data-table__card {
+    padding: var(--space-6) var(--data-edge);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    transition: background-color var(--fade-out);
+  }
+
+  .ui-data-table__card[data-chosen] {
+    --line-color: var(--color-accent-line);
+
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+  }
+
+  .ui-data-table__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    color: var(--color-text-strong);
+    font-size: var(--text-md);
+    font-weight: 700;
+    line-height: 22px;
+  }
+
+  .ui-data-table__pairs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .ui-data-table__pairs > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .ui-data-table__pairs dt {
+    flex: none;
+    color: var(--color-text-2);
+  }
+
+  .ui-data-table__card[data-chosen] :is(dt, .ui-data-table__title) {
+    color: inherit;
+  }
+
+  .ui-data-table__pairs dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: end;
+  }
+
+  .ui-data-table__pairs dd[data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-data-table__foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: 36px;
+  }
+
+  .ui-data-table__range {
+    flex: none;
+    color: var(--color-text-2);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: 20px;
+  }
+
+  .ui-data-table__foot > .ui-pagination {
+    flex: 1;
+    justify-content: end;
+    justify-items: end;
+  }
+}

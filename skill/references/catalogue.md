@@ -11,6 +11,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Inputs
 
 - `checkbox`: Opt-in agreement or multi-select list items submitted with a form. Not for: settings that apply immediately (`switch`).
+- `code-input`: One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 - `combobox`: Filtering many options by typing; multi-select renders chips. Not for: fewer than about 10 options (`select`).
 - `field`: A label, description, and error message for one control; `Fieldset` for a group. Not for: controls with inline labels (`checkbox`, `radio-group`, `switch`).
 - `inline-edit`: Read-first text edited in place, such as a title or name. Not for: a form (`input` in a `field`).
@@ -32,6 +33,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `alert-dialog`: Confirmation before an irreversible action; usually `ConfirmDialog`. Not for: notifications (`toast`), or undoable actions (run first, offer undo in `toast`).
 - `anchored-popover`: Programmatic popover anchored to an element or text selection. Not for: a popup with its own trigger (`popover`).
+- `command`: Command palette: search across an app’s actions, pages, and records, inline or in a `CommandDialog` with `hotkey`. `CommandItem` takes `keywords`, `shortcut`, and `page` to open a `CommandPage`; `useRecentCommands` keeps the latest choices. For server search, pass `shouldFilter={false}` and `loading` on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script. Not for: picking a form value (`combobox`), or a few actions on one thing (`menu`).
 - `context-menu`: Commands opened on right-click. Not for: the only way to run a command; add a `menu` too.
 - `dialog`: Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen. Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 - `drawer`: Edge panel for details or lists while keeping page context; a bottom sheet on mobile. Not for: prompts (`alert-dialog`) or short tasks (`dialog`).
@@ -63,15 +65,18 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `accordion`: Stacked collapsible sections with headings. Multiple can expand by default, or one at a time with `multiple={false}`. Set `width` in shrink-to-fit parents. Not for: content most people need; show it.
 - `action-bar`: Actions on a selection, floating over the content.
+- `breadcrumb`: The path from the top level to the current page. Write every level: what does not fit folds in the middle into a menu by itself, and the current page (`BreadcrumbPage`) truncates last. Pass a router link through `render` on `BreadcrumbLink`. Not for: steps of a process (`agent-steps`), or switching between sibling views (`tabs`).
 - `button-pair`: Two equal-weight actions that fit narrow containers. Not for: actions in a dialog footer (`DialogFooter`).
 - `card`: A page section with a title, content, and actions. Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 - `collapsible`: Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents. Not for: multiple sections (`accordion`).
+- `data-table`: Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via `maxHeight`; each is off until its prop turns it on. Below `cardsBelow` (560 px), rows become cards titled by the `primary` column. Without `rowCount` it sorts, searches, and pages `data` itself; with `rowCount` it shows `data` as given and only reports changes, so a server or another table engine can drive it. Not for: a short static table (`table`), or rows that open something (`list`).
 - `empty-state`: Placeholder for an empty list or view, with a first action. Not for: loading (`skeleton`) or errors (`error-banner`).
 - `error-boundary`: Isolates a UI section so runtime errors leave the rest of the page working.
 - `list`: Interactive rows that open an item, with status and actions. Not for: metrics to compare (`table`).
 - `notice`: Persistent inline callout for a page or section. Not for: alerts (`toast`), or recoverable errors (`error-banner`).
 - `page`: Full-viewport multi-column screen layout; use `CenteredPage` for a single centered card.
 - `page-header`: Top bar of a screen: current location, title, and actions.
+- `pagination`: Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (`3 / 20`) where the numbers do not fit. `link` renders pages as anchors. Not for: a few views (`tabs`), or a table that brings its own (`data-table`).
 - `resizable`: Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes. Not for: app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).
 - `resizable-frame`: A preview box whose width, height, or both (`axis`) people resize with a handle outside its edge to check how content adapts, as in documentation, previews, and playgrounds. Set `defaultSize`, `minSize`, and `maxSize` in pixels as `{ width, height }`, or control the size with `size` and `onSizeChange`, with `onSizeCommitted` firing once at the end. The frame never grows wider than its container, `snaps` replaces the common widths at which dragging catches, and double-clicking or pressing Enter restores the initial size. Not for: app panes that share a space (`resizable`), or text fields that grow with their text (`textarea`).
 - `scroll-area`: Scroll container with edge fades and custom scrollbar. Not for: dialog bodies (`DialogScroll`), or menus and selects, which scroll on their own.
@@ -151,6 +156,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `context-use`: Calculates context usage ratio, low-context thresholds, and locale-formatted counts.
 - `copy-button`: Button that copies text to the clipboard and shows a checkmark, icon-only or with a label.
 - `crossfade`: Shared crossfade curve for in-place transitions where outgoing and incoming opacities always sum to 1.
+- `drawer-pull`: Turns a pull further than open into the stretch of a `drawer`, with growing resistance up to a limit.
 - `elapsed-minutes`: Live whole minutes elapsed since a given time.
 - `error-reports`: Dispatches errors caught by `error-boundary`.
 - `file-name`: File type, formatted size, and middle-truncated filename preserving the extension.

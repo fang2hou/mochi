@@ -1,0 +1,14 @@
+/* It runs out over the lower edge. */
+.pv-ledger {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline: 22px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-ledger {
+    inset-block-start: 12px;
+    inset-inline: 10px;
+    zoom: 0.8;
+  }
+}

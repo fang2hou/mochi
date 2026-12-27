@@ -1,0 +1,15 @@
+.pv-scene--code-input .ui-code-input {
+  zoom: 1.2;
+}
+
+@container pv-scene (width < 420px) {
+  .pv-scene--code-input .ui-code-input {
+    zoom: 0.92;
+  }
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--code-input .ui-code-input {
+    zoom: 0.55;
+  }
+}
