@@ -416,7 +416,7 @@ const id = toast.add({
     not: "`button`, `toggle`, `menu`, `list`, and other components that include it.",
   },
   "glow-bounds": {
-    use: "Measures how far `success-glow` can extend on each side of a control.",
+    use: "Measures how far `success-glow` can extend on each side of a control, and makes the mask with which it runs out.",
   },
   "use-scale-correction": {
     use: "Preserves corner radius while Motion scales a box. Apply to a text-free surface and layer text above so characters aren’t stretched. Keep the box at least twice its radius high.",

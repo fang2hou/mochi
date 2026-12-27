@@ -129,10 +129,9 @@
     --shadow-raised: 0 1px 2px light-dark(#2a241d1a, #0000004d);
 
     /* The light that leaves the edge of a control once its check is drawn. */
-    --glow-color: color-mix(
-      in srgb,
-      var(--color-success) 48%,
-      var(--color-success-fill)
+    --glow-color: light-dark(
+      oklch(from var(--color-success) 0.71 0.09 h),
+      color-mix(in srgb, var(--color-success) 48%, var(--color-success-fill))
     );
   }
 
