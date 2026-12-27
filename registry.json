@@ -1629,9 +1629,9 @@
       "name": "fonts-ko",
       "type": "registry:ui",
       "title": "Fonts for Korean",
-      "description": "IBM Plex Sans KR in three weights with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
+      "description": "LINE Seed KR in regular and bold with its license, subsetted so pages load only used characters, plus the stylesheet declaring them.",
       "registryDependencies": ["fang2hou/mochi/fonts"],
-      "docs": "The font files are binary and do not come with this item. Unpack them from the official package into public/fonts/ibm-plex-sans-kr:\nmkdir -p public/fonts/ibm-plex-sans-kr\ncurl -fsSL https://registry.npmjs.org/@ibm/plex-sans-kr/-/plex-sans-kr-1.1.0.tgz | tar -xz -C public/fonts/ibm-plex-sans-kr --strip-components=5 package/fonts/split/woff2/hinted\nfind public/fonts/ibm-plex-sans-kr -type f ! -name \"*-Text-*\" ! -name \"*-Medium-*\" ! -name \"*-Bold-*\" ! -name OFL.txt -delete",
+      "docs": "The font files are binary and do not come with this item. Unpack them from the repository into public/fonts:\nmkdir -p public/fonts\ncurl -fsSL https://codeload.github.com/fang2hou/mochi/tar.gz/main | tar -xz -C public/fonts --strip-components=4 mochi-main/preview/public/fonts/line-seed-kr",
       "files": [
         {
           "path": "registry/ui/fonts-ko.css",
@@ -1639,9 +1639,9 @@
           "target": "@ui/fonts-ko.css"
         },
         {
-          "path": "preview/public/fonts/ibm-plex-sans-kr/OFL.txt",
+          "path": "preview/public/fonts/line-seed-kr/OFL.txt",
           "type": "registry:file",
-          "target": "~/public/fonts/ibm-plex-sans-kr/OFL.txt"
+          "target": "~/public/fonts/line-seed-kr/OFL.txt"
         }
       ]
     },

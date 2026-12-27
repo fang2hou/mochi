@@ -62,7 +62,15 @@ NAMES = {
         heavier=("IBMPlexSansSC-SemiBold.otf", 0.5),
     ),
     "en": Name("English", 2, "en", **LATIN),
-    "ko": Name("한국어", 1, "ko", "IBMPlexSansKR-Medium.woff2", size=1.02, middle=0.32),
+    "ko": Name(
+        "한국어",
+        1,
+        "ko",
+        "LINESeedKR-Rg.otf",
+        size=1.04,
+        middle=0.355,
+        heavier=("LINESeedKR-Bd.otf", 0.4),
+    ),
     "zh-Hant": Name(
         "繁體中文",
         1,

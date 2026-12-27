@@ -94,8 +94,8 @@
   [lang]:lang(ko) {
     font-family: var(--font-body-ko);
     word-break: keep-all;
-    --ink-over: 0.08;
-    --ink-under: 0.15;
+    --ink-over: 0.11;
+    --ink-under: 0.08;
   }
 
   body:is(:lang(ar), :lang(fa)),
