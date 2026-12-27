@@ -12,8 +12,8 @@
 .pv-stated > .ui-inline-citation {
   zoom: 1.25;
   transition:
-    background-color 240ms var(--ease),
-    color 240ms var(--ease);
+    background-color var(--duration-screen) var(--ease),
+    color var(--duration-screen) var(--ease);
 }
 
 .pv-origin.ui-preview-card {
@@ -27,7 +27,7 @@
   padding: 16px;
   overflow: hidden;
   transition:
-    opacity 240ms var(--ease),
+    opacity var(--duration-screen) var(--ease),
     translate 420ms var(--ease-arrive);
 }
 

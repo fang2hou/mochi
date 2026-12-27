@@ -42,7 +42,7 @@
 .pv-scene--dialog .ui-dialog[data-open] {
   translate: 0;
   transition:
-    opacity 240ms var(--ease-arrive),
+    opacity var(--duration-screen) var(--ease-arrive),
     translate 420ms var(--ease-arrive);
 }
 

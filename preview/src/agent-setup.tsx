@@ -128,7 +128,7 @@ function Way({ title, text, label, command, note, request }: WayProps) {
   const t = useTexts(agentSetupTexts);
   return (
     <Card outlined className="pv-way">
-      <CardHeader>
+      <CardHeader className="pv-way__head">
         <CardTitle render={<h3 />}>{title}</CardTitle>
         <CardDescription>{text}</CardDescription>
       </CardHeader>

@@ -46,7 +46,7 @@ Never edit `tokens.css`. Write a sheet of the project's own, such as `src/theme.
 }
 ```
 
-A plain rule needs no `!important`. Do not aim at the inner classes of a part (`.ui-dialog__…`) from outside; if you have to, step 4 is the honest way.
+A plain rule needs no `!important`. Do not aim at the inner classes of a part (`.ui-dialog__…`) from outside; if you have to, step 4 is the honest way. `check` names such a rule ([tailwind](tailwind.md#check)).
 
 ## The project's own copy
 

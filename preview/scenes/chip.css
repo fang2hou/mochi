@@ -14,7 +14,7 @@
   grid-template-columns: 1fr;
   transition:
     grid-template-columns 320ms var(--ease-move),
-    opacity 240ms var(--ease);
+    opacity var(--duration-screen) var(--ease);
 }
 
 .pv-guests__one > .ui-chip {

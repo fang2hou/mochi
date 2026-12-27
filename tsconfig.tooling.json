@@ -8,6 +8,7 @@
   "include": [
     "tooling",
     "skill/scripts",
+    "registry/setup",
     "preview/vite.config.ts",
     "preview/preview-index.ts",
     "preview/src/**/*.test.ts",

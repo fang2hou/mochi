@@ -1,8 +1,10 @@
 import { mkdir, rm } from "node:fs/promises";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { brand } from "./brand";
 
 const script = join(import.meta.dir, "../registry/setup/mochi.mjs");
+const parts = join(import.meta.dir, "../registry/ui");
 
 // A package runner keeps what it has fetched once, npx for good. So the package only starts the script of today.
 const starter = (address: string) => `#!/usr/bin/env node
@@ -42,7 +44,13 @@ export async function writeSetup(folder: string, site: string = brand.site) {
   };
   await mkdir(folder, { recursive: true });
   await rm(join(folder, "setup.tgz"), { force: true });
-  await Bun.write(join(folder, "setup.mjs"), Bun.file(script));
+  const { outputs } = await Bun.build({
+    entrypoints: [script],
+    target: "node",
+    define: { partFiles: JSON.stringify(readdirSync(parts)) },
+  });
+  if (outputs[0] === undefined) throw new Error("The setup was not built");
+  await Bun.write(join(folder, "setup.mjs"), outputs[0]);
   await Bun.write(
     join(folder, "setup.tgz"),
     new Bun.Archive(

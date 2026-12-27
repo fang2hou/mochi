@@ -148,7 +148,7 @@
   gap: var(--space-1);
 }
 
-.pv-work__sections .ui-collapsible__trigger {
+.pv-work__section {
   padding-inline: var(--space-6);
 }
 

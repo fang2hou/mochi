@@ -11,7 +11,7 @@
 }
 
 .pv-two-of-them > * > :nth-child(2) {
-  transition: translate 360ms var(--spring-gentle);
+  transition: translate var(--duration-release) var(--spring-gentle);
 }
 
 /* The big one looks down at the little one, which looks up. */

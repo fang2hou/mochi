@@ -27,10 +27,10 @@ The props, the command and a sample of each part are in `references/parts/<name>
 1. Find the parts folder: the one whose `tokens.css` has `--squircle-extent`. None means the project is not set up; see [take](references/take.md).
 2. Pick a part for each need. Write your own markup only for what no part covers, and then with the tokens.
 3. Add what is missing, and import from that folder.
-4. Run the program that finds what can be found in source. The path is the one of this skill:
+4. After every change of styles, run the check in the root of the project. It knows the installed parts, and each line says what to write instead; errors are to be mended, hints looked at:
 
    ```sh
-   bun <this skill>/scripts/review.ts src
+   bunx mochi@https://mochi.fang2hou.com/setup.tgz check
    ```
 
 5. Look at the page in a browser: at rest, hover, focus by keyboard, open, empty, long text, a narrow window. Source alone does not show the look.

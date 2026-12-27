@@ -246,7 +246,7 @@
     background: var(--face-dent);
     transition:
       background-color var(--fade-out),
-      scale 240ms var(--ease-arrive),
+      scale var(--duration-screen) var(--ease-arrive),
       opacity 160ms var(--ease);
     transition-delay: inherit;
   }

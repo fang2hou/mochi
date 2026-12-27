@@ -7,8 +7,8 @@
 
 .pv-slot .ui-time-column__slot {
   transition:
-    background-color 240ms var(--ease),
-    color 240ms var(--ease);
+    background-color var(--duration-screen) var(--ease),
+    color var(--duration-screen) var(--ease);
 }
 
 .pv-slot .ui-scroll-area__track {

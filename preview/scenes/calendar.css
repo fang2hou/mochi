@@ -6,8 +6,8 @@
 
 .pv-month .ui-calendar__day {
   transition:
-    background-color 240ms var(--ease),
-    color 240ms var(--ease);
+    background-color var(--duration-screen) var(--ease),
+    color var(--duration-screen) var(--ease);
 }
 
 .pv-month .ui-calendar__day[aria-current="date"] {

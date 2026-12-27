@@ -33,7 +33,7 @@ export function DateLabel({
       lang={givenLocale}
       {...rest}
       dateTime={isoOf(dayOf(date))}
-      className={classes("ui-date-label", `ui-date-label--${size}`, className)}
+      className={classes("ui-date-label", className)}
     >
       <span className="ui-date-label__date ui-tabular">
         {formatDate(at, locale, { year })}

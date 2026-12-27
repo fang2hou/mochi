@@ -30,7 +30,7 @@
   box-shadow: var(--shadow-floating);
   white-space: nowrap;
   transition:
-    opacity 240ms var(--ease),
+    opacity var(--duration-screen) var(--ease),
     translate 520ms var(--spring-gentle);
 }
 

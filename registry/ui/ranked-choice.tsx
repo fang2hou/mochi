@@ -273,11 +273,7 @@ export function RankedChoice({
                     )}
                   </span>
                 )}
-                {item.reason !== undefined && (
-                  <span className="ui-ranked-choice__reason">
-                    {item.reason}{" "}
-                  </span>
-                )}
+                {item.reason !== undefined && <span>{item.reason} </span>}
                 {item.drawback !== undefined && (
                   <span className="ui-ranked-choice__drawback">
                     <span className="ui-spoken">{text.drawback}</span>{" "}

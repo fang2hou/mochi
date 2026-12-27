@@ -34,7 +34,7 @@ export function SegmentName({
         <Icon icon={icon} size={segmentIconSize(size)} color={iconColor} />
       )}
       {short === undefined || shorten === "never" ? (
-        <span className="ui-segmented__label ui-bold-room" data-text={name}>
+        <span className="ui-bold-room" data-text={name}>
           {name}
         </span>
       ) : (

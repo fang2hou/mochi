@@ -34,6 +34,23 @@ The page stays as it is: its font, size, colors and scrolling are those of the p
 
 `--page` lets mochi have the whole page, as in a project without Tailwind: `base.css` is imported too, the page is 14 px on the ground of the theme and as high as the window, and what scrolls is a `ScrollArea`. That suits a new app. To go back, take the import of `base.css` out and run the script once more, so that the note for agents follows.
 
+## Check
+
+```sh
+bunx mochi@https://mochi.fang2hou.com/setup.tgz check          # --hints shows every hint
+```
+
+Reads the sheets and components of the project, with or without Tailwind, in about a second and changes nothing. The exit code is 1 when there is an error, 2 when no parts are found.
+
+| Rule                                     | What it names                                                        | The right way                                              |
+| ---------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `class`, `token`, `utility`              | A `ui-` class in no sheet, a token or a utility that nobody defines  | The nearest name, which it says; an old one goes by rename |
+| `value`, `variant`                       | A `data-` value or a word for a prop that the part does not know     | One of those it lists                                      |
+| `inside`                                 | A rule or markup for what is inside a part (`.mine .ui-card__title`) | `className` on that piece, a prop, a token, or its root    |
+| `color`, `text-size`, `radius` and so on | A value by hand where a token stands                                 | The token. An error in a part, a hint in your own files    |
+
+The names your own sheets define count as well. What is meant to be so is excused by a comment on the same line or the one above, with the reason: `/* mochi-ok: the color of a customer */`.
+
 ## Utilities
 
 | Tokens                   | Utilities                                                         |
