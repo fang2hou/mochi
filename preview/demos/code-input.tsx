@@ -28,6 +28,9 @@ export const texts = defineTexts({
     app: "認証アプリのコード",
     appNote:
       'source="authenticator"を指定するとパスワードマネージャーで自動入力できるようになり、指定しない場合はこの欄に候補が出ません。',
+    paste: "貼り付けボタン付き",
+    pasteNote:
+      'pasteButtonを指定すると、枠の後ろにあるボタンでコピーした認証コードを貼り付けられ、source="authenticator"を指定していてもパスワードマネージャーの候補は出ません。',
     appHint: "認証アプリに表示されている6桁のコードを入力してください",
     label: "認証コード",
     sent: "yui@example.com に送信しました",
@@ -49,6 +52,9 @@ export const texts = defineTexts({
     app: "身份验证器",
     appNote:
       '设置 source="authenticator" 后，密码管理器可以自动填充验证码，默认情况下不会在此输入框弹出。',
+    paste: "带粘贴按钮",
+    pasteNote:
+      '设置 pasteButton 后，方框后的按钮可粘贴已复制的验证码，即使设置了 source="authenticator"，密码管理器也不会弹出。',
     appHint: "请输入身份验证器应用中显示的 6 位验证码",
     label: "验证码",
     sent: "已发送至 linwei@example.com",
@@ -70,6 +76,9 @@ export const texts = defineTexts({
     app: "Authenticator app",
     appNote:
       'With source="authenticator", password managers can fill in the code; otherwise they leave the field alone.',
+    paste: "With a paste button",
+    pasteNote:
+      'With pasteButton, a button after the boxes pastes the copied code, and password managers do not offer to fill it, even with source="authenticator".',
     appHint: "Enter your authenticator app’s 6-digit code",
     label: "Verification code",
     sent: "We sent it to emma@example.com",
@@ -147,6 +156,19 @@ function FromAnAuthenticatorApp() {
   );
 }
 
+function WithAPasteButton() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ width: 360 }}>
+      <Field>
+        <FieldLabel>{t.label}</FieldLabel>
+        <CodeInput source="authenticator" pasteButton />
+        <FieldMessage>{t.appHint}</FieldMessage>
+      </Field>
+    </div>
+  );
+}
+
 function FourDigits() {
   return <CodeInput length={4} />;
 }
@@ -180,6 +202,7 @@ export default function CodeInputDemo() {
       <Example title={t.basic} of={Basic} />
       <Example title={t.check} note={t.checkNote} of={CheckingTheCode} />
       <Example title={t.app} note={t.appNote} of={FromAnAuthenticatorApp} />
+      <Example title={t.paste} note={t.pasteNote} of={WithAPasteButton} />
       <Example title={t.four} of={FourDigits} />
       <Example title={t.letters} of={LettersAndDigits} />
       <Example title={t.hidden} of={HiddenDigits} />

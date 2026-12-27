@@ -11,6 +11,9 @@ export default {
     app: "Application d’authentification",
     appNote:
       'Avec source="authenticator", les gestionnaires de mots de passe peuvent remplir le code, sinon ils n’interviennent pas sur ce champ.',
+    paste: "Avec bouton de collage",
+    pasteNote:
+      'Avec pasteButton, un bouton après les cases colle le code copié et les gestionnaires de mots de passe n’interviennent pas, même avec source="authenticator".',
     appHint:
       "Entrez le code à 6 chiffres de votre application d’authentification",
     label: "Code de vérification",

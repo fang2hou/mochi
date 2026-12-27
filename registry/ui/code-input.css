@@ -17,7 +17,13 @@
   /* The sign of a password manager lies up to 46 px before the end of the field: behind the boxes and on none. */
   .ui-code-input[data-source="authenticator"] {
     --code-sign-room: 54px;
+  }
 
+  .ui-code-input[data-paste] {
+    --code-sign-room: 44px;
+  }
+
+  .ui-code-input:is([data-source="authenticator"], [data-paste]) {
     max-width: calc(100% - var(--code-sign-room));
     margin-inline-end: var(--code-sign-room);
   }
@@ -260,8 +266,28 @@
     appearance: none;
   }
 
-  .ui-code-input[data-source="authenticator"] > .ui-code-input__field {
+  .ui-code-input[data-source="authenticator"]:not([data-paste])
+    > .ui-code-input__field {
     width: calc(100% + var(--code-sign-room));
+  }
+
+  .ui-code-input__paste {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(100% + 8px);
+    display: flex;
+    align-items: center;
+    transition:
+      opacity var(--fade-in),
+      visibility 0s;
+  }
+
+  .ui-code-input__paste[data-away] {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--fade-out),
+      visibility 0s var(--duration-fade-out);
   }
 
   .ui-code-input__field[data-mask] {
@@ -286,7 +312,8 @@
     .ui-code-input:hover:not(
         [data-disabled],
         [data-feedback="working"],
-        [data-sealed]
+        [data-sealed],
+        :has(> .ui-code-input__paste:hover)
       )
       .ui-code-input__cell {
       --line-color: var(--color-border-hover);
