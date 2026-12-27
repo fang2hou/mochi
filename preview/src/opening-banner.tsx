@@ -7,7 +7,6 @@ import {
   pathOf,
 } from "../../registry/ui/soft-shape";
 import { CopyCommandWithChoice } from "./copy-command";
-import { componentCount } from "./demos";
 import { Flavours } from "./flavours";
 import { JointedText } from "./jointed-text";
 import { useTexts } from "./language";
@@ -68,7 +67,7 @@ export function OpeningBanner() {
         </div>
         <div className="pv-banner__start">
           <p>
-            <JointedText text={t.ground(componentCount)} />
+            <JointedText text={t.ground} />
           </p>
           <CopyCommandWithChoice command={installCommand(manager, "all")} />
         </div>

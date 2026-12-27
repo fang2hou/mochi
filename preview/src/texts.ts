@@ -141,8 +141,8 @@ export const frameTexts = defineTexts({
 export const openingTexts = defineTexts({
   ja: {
     line: "もっちり心地いい、React コンポーネント。",
-    ground: (components: number) =>
-      `ボタンから AI チャットまで${components}種。コードごと手元に取り込んで自由に書き換えられます。`,
+    ground:
+      "指先に吸い付く操作感となめらかな動き。エージェント時代に寄り添う、しなやかな UI キット。",
     start: "クイックスタート",
     folder: "components.json を作成する",
     folderNote:
@@ -158,8 +158,7 @@ export const openingTexts = defineTexts({
   },
   zh: {
     line: "手感软糯的 React 组件。",
-    ground: (components: number) =>
-      `${components} 个组件，从基础按钮到 Agent 对话；源码直接拷进项目，随你修改。`,
+    ground: "交互跟手，过渡细腻，为新时代 Agent 应用提供的软糯 UI 套件。",
     start: "快速上手",
     folder: "创建 components.json",
     folderNote: "放在项目根目录，指定 shadcn CLI 安装组件源码的路径。",
@@ -173,8 +172,8 @@ export const openingTexts = defineTexts({
   },
   en: {
     line: "React components with a soft touch.",
-    ground: () =>
-      "Over 100 components, from buttons to AI chat. Copy the source into your project and edit freely.",
+    ground:
+      "Responsive feel, fluid motion—a tactile UI kit built for modern agent apps.",
     start: "Get started",
     folder: "Configure component paths",
     folderNote:

@@ -4,7 +4,7 @@ const beginning = /^[\p{Script=Han}\p{Script=Katakana}ー]{2}/u;
 
 // The clauses of a text, each with the mark that ends it.
 export function clausesOf(text: string): readonly string[] {
-  return text.split(/(?<=[、。，；：！？])(?![、。，；：！？」』）])/u);
+  return text.split(/(?<=[、。，；：！？—])(?![、。，；：！？—」』）])/u);
 }
 
 // The pieces of a clause between which a line may break beyond its spaces and hyphens.
