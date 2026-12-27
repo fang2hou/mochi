@@ -55,7 +55,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-10);
   padding-top: var(--space-8);
   text-align: center;
 }
@@ -63,9 +63,9 @@
 .pv-opening__end p {
   margin: 0;
   color: var(--color-text-strong);
-  font-size: var(--text-heading);
+  font-size: var(--text-subtitle);
   font-weight: 700;
-  line-height: var(--leading-heading);
+  line-height: var(--leading-subtitle);
 }
 
 .pv-start {

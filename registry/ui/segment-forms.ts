@@ -24,8 +24,6 @@ export interface SegmentAsk {
   readonly chosen: number;
   // Under the pointer, or with the focus of the keyboard.
   readonly pointed: number;
-  // A finger cannot hover, so the chosen name stands there in full.
-  readonly touch: boolean;
 }
 
 // A name that has gone short comes back once there is this much more room than it needs.
@@ -47,12 +45,12 @@ const pick = (names: readonly SegmentForms[], open: readonly boolean[]) =>
 // What stands there in full where there is room for it.
 export function wishedOpen(
   names: readonly SegmentForms[],
-  { shorten, chosen, pointed, touch }: SegmentAsk,
+  { shorten, chosen, pointed }: SegmentAsk,
 ): readonly boolean[] {
   return names.map(({ short }, index) => {
     if (short === undefined || index === pointed) return true;
     if (shorten === "never" || shorten === "auto") return true;
-    return index === chosen && (shorten === "others" || touch);
+    return index === chosen && shorten === "others";
   });
 }
 

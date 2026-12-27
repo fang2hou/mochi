@@ -8,3 +8,7 @@
 .pv-jointed__clause:not(:only-child) {
   display: inline-block;
 }
+
+.pv-jointed__name {
+  white-space: nowrap;
+}

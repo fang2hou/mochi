@@ -3,8 +3,6 @@ export const segmentItemClass = "ui-segmented__item";
 // Which item of a row the pointer is on, and which has the focus of the keyboard. A pointer that rests while the keys
 // are used, and under which the page has only moved another item, asks for nothing until it is moved.
 export class SegmentPointer {
-  // The last pointer was a finger, which cannot hover.
-  isFinger = false;
   #under: HTMLElement | undefined;
   #focused: HTMLElement | undefined;
   #rests = false;
@@ -18,9 +16,6 @@ export class SegmentPointer {
     this.#changed = changed;
     this.#on("pointerover", this.#point);
     this.#on("pointermove", this.#point);
-    this.#on("pointerdown", ({ pointerType }) => {
-      this.isFinger = pointerType === "touch";
-    });
     this.#on("pointerleave", () =>
       this.#answer(() => {
         this.#under = undefined;

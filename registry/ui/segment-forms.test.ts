@@ -19,7 +19,6 @@ const ask = (given: Partial<SegmentAsk> = {}): SegmentAsk => ({
   shorten: "auto",
   chosen: 0,
   pointed: -1,
-  touch: false,
   ...given,
 });
 const row = [item(90, 40), item(80, 40), item(110, 40), item(60)];
@@ -62,7 +61,6 @@ test("each way of shortening leaves its own names in full", () => {
     shown(wishedOpen(row, ask(given)));
   expect(all({ shorten: "others" })).toBe("FssF");
   expect(all({ shorten: "all" })).toBe("sssF");
-  expect(all({ shorten: "all", touch: true })).toBe("FssF");
   expect(all({ shorten: "all", pointed: 1 })).toBe("sFsF");
 });
 
