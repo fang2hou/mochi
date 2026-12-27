@@ -25,6 +25,8 @@ import {
   AlipayMark,
   ApplePayMark,
   GooglePayMark,
+  type PaymentMarkTone,
+  PayPalMark,
   PayPayMark,
   WeChatPayMark,
 } from "./payment-marks";
@@ -98,6 +100,7 @@ const usualMarks: Readonly<Record<PaymentMethodKind, ReactNode>> = {
   card: <Icon icon={CreditCard} size={20} />,
   "apple-pay": <ApplePayMark />,
   "google-pay": <GooglePayMark />,
+  paypal: <PayPalMark />,
   paypay: <PayPayMark />,
   alipay: <AlipayMark />,
   "wechat-pay": <WeChatPayMark />,
@@ -112,6 +115,8 @@ function useMethodName(kind: PaymentMethodKind | undefined) {
       return "Apple Pay";
     case "google-pay":
       return "Google Pay";
+    case "paypal":
+      return "PayPal";
     case "paypay":
       return "PayPay";
     case "alipay":
@@ -130,9 +135,14 @@ function useMethodName(kind: PaymentMethodKind | undefined) {
 interface Listed {
   readonly chosen: string | undefined;
   readonly locale: string | undefined;
+  readonly isDisabled: boolean;
 }
 
-const Listed = createContext<Listed>({ chosen: undefined, locale: undefined });
+const Listed = createContext<Listed>({
+  chosen: undefined,
+  locale: undefined,
+  isDisabled: false,
+});
 
 export interface PaymentMethodProps extends Omit<
   ComponentProps<"div">,
@@ -164,7 +174,8 @@ export function PaymentMethod({
   children,
   ...rest
 }: PaymentMethodProps) {
-  const isChosen = use(Listed).chosen === value;
+  const list = use(Listed);
+  const isChosen = list.chosen === value;
   const usualName = useMethodName(kind);
   const names = useId();
   return (
@@ -173,7 +184,7 @@ export function PaymentMethod({
       open={isChosen}
       className={classes("ui-payment-method ui-lined", className)}
       data-chosen={isChosen || undefined}
-      data-disabled={disabled || undefined}
+      data-disabled={disabled || list.isDisabled || undefined}
     >
       <label
         className={`ui-payment-method__head ui-touch ui-hover-fade ${pressWholeClass}`}
@@ -222,6 +233,8 @@ export interface PaymentMethodListProps extends Omit<
   readonly locale?: string;
   readonly label?: string;
   readonly moreLabel?: string;
+  // By itself a mark has its colours under the pointer and once it is chosen, and is quiet otherwise.
+  readonly markTone?: PaymentMarkTone;
   readonly disabled?: boolean;
   // `PaymentMethod` elements, each directly.
   readonly children: ReactNode;
@@ -240,7 +253,8 @@ export function PaymentMethodList({
   locale: givenLocale,
   label,
   moreLabel,
-  disabled,
+  markTone = "auto",
+  disabled = false,
   className,
   children,
   ...rest
@@ -259,8 +273,8 @@ export function PaymentMethodList({
   const hidden = others.find(({ props }) => props.value === value);
   const [open, setOpen] = useState(hidden !== undefined);
   const listed = useMemo(
-    () => ({ chosen: value, locale: givenLocale }),
-    [value, givenLocale],
+    () => ({ chosen: value, locale: givenLocale, isDisabled: disabled }),
+    [value, givenLocale, disabled],
   );
   return (
     <Listed value={listed}>
@@ -269,6 +283,7 @@ export function PaymentMethodList({
         {...rest}
         aria-label={words.label}
         disabled={disabled}
+        data-mark-tone={markTone}
         value={value ?? ""}
         onValueChange={(next) => onValueChange(next)}
         className={classes("ui-payment-method-list", className)}

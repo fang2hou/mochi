@@ -62,6 +62,9 @@ export const texts = defineTexts({
     advice: "必要な情報だけを見せる",
     adviceDo: "登録済みのカードは下4桁だけを表示します。",
     adviceDont: "登録後にカード番号の全桁を再表示しないようにします。",
+    accepted: "Accepted networks",
+    acceptedNote:
+      "Until the number is recognized, the marks of the networks in accepted stand in a row. An empty list removes them.",
   },
   zh: {
     form: "填卡表单",
@@ -97,6 +100,9 @@ export const texts = defineTexts({
     advice: "只展示必要信息",
     adviceDo: "已保存的银行卡只显示后四位。",
     adviceDont: "不要再次展示完整卡号。",
+    accepted: "Accepted networks",
+    acceptedNote:
+      "Until the number is recognized, the marks of the networks in accepted stand in a row. An empty list removes them.",
   },
   en: {
     form: "Card form",
@@ -134,6 +140,9 @@ export const texts = defineTexts({
     advice: "Show only what is needed",
     adviceDo: "Show only the last four digits of a saved card.",
     adviceDont: "Never show the full card number again.",
+    accepted: "Accepted networks",
+    acceptedNote:
+      "Until the number is recognized, the marks of the networks in accepted stand in a row. An empty list removes them.",
   },
 });
 
@@ -211,7 +220,29 @@ function Networks() {
         expiry="0829"
         style={{ width: 272 }}
       />
+      <PaymentCard
+        number="30569309025904"
+        name={t.holder}
+        expiry="0829"
+        style={{ width: 272 }}
+      />
+      <PaymentCard
+        number="6011111111111117"
+        name={t.holder}
+        expiry="0829"
+        style={{ width: 272 }}
+      />
     </div>
+  );
+}
+
+function AcceptedNetworks() {
+  return (
+    <PaymentCard
+      number="••••"
+      accepted={["visa", "mastercard", "amex", "diners", "discover"]}
+      style={{ width: 340 }}
+    />
   );
 }
 
@@ -366,6 +397,7 @@ export default function PaymentCardDemo() {
       <Example title={t.form} note={t.formNote} of={CardForm} />
       <Example title={t.hosted} note={t.hostedNote} of={HostedFields} />
       <Example title={t.networks} note={t.networksNote} of={Networks} />
+      <Example title={t.accepted} note={t.acceptedNote} of={AcceptedNetworks} />
       <Example title={t.code} note={t.codeNote} of={SecurityCode} />
       <Example title={t.saved} note={t.savedNote} of={Saved} />
       <Example title={t.selected} of={Selected} />

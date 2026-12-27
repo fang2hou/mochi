@@ -27,6 +27,16 @@
     --face-strength: 1;
   }
 
+  .ui-payment-card[data-network="diners"] {
+    --face-color: oklch(from var(--color-ai) l c calc(h - 48));
+    --face-strength: 1;
+  }
+
+  .ui-payment-card[data-network="discover"] {
+    --face-color: oklch(from var(--color-danger) l c calc(h - 40));
+    --face-strength: 1;
+  }
+
   .ui-payment-card[data-expired] {
     --face-color: var(--color-accent-line) !important;
     --face-strength: 0.28;
@@ -55,35 +65,129 @@
     transition: fill var(--face-change);
   }
 
-  /* It comes up from the dough, and the one before is let go at once with its tone. */
-  .ui-payment-card__mark {
-    top: 8.4cqw;
+  /* A line from which the marks are measured: the end of the card, in the middle of the chip. */
+  .ui-payment-card__marks {
+    --row: 8.4cqw;
+    --step: 9.8cqw;
+    --tall: 11.6;
+    top: 12.6cqw;
     right: 7cqw;
+    color: var(--face-ink-2);
+    transition:
+      translate var(--face-change),
+      opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-payment-card[data-expired] .ui-payment-card__marks {
+    color: var(--color-text-3);
+  }
+
+  .ui-payment-card__network {
+    --width: 1;
+    --grow: 1;
+    --x: 0;
+    --y: 0;
+  }
+
+  .ui-payment-card:not([data-mark-tone="color"])
+    .ui-payment-card__network:not([data-known]),
+  .ui-payment-card:is([data-expired], [data-mark-tone="mono"])
+    :is(.ui-payment-card__network, .ui-payment-card__mark) {
+    --mark-color: 0;
+  }
+
+  .ui-payment-card__sign,
+  .ui-payment-card__full {
+    position: absolute;
+    right: 0;
     display: flex;
     align-items: center;
-    height: 8.4cqw;
-    opacity: 0;
-    translate: 0 4px;
+    justify-content: center;
+  }
+
+  .ui-payment-card__sign {
+    top: calc(var(--row) / -2);
+    width: var(--row);
+    height: var(--row);
+    transform-origin: 0 0;
+    translate: calc(var(--at) * var(--step) * -1) 0;
     transition:
-      opacity var(--face-change),
-      translate 480ms var(--spring-gentle);
+      translate 420ms var(--ease-in-out),
+      scale 420ms var(--ease-in-out),
+      opacity 160ms var(--ease);
   }
 
-  .ui-payment-card__mark[data-known] {
+  .ui-payment-card__marks[data-known] .ui-payment-card__sign,
+  .ui-payment-card__network[data-extra] .ui-payment-card__sign {
+    opacity: 0;
+  }
+
+  /* The others come back once the one that goes home has passed them. */
+  .ui-payment-card__marks:not([data-known])
+    .ui-payment-card__network:not(:has(> .ui-payment-card__full))
+    > .ui-payment-card__sign {
+    transition-delay: 0s, 0s, 220ms;
+  }
+
+  /* Onto the sign of the full form, which takes its place there. */
+  .ui-payment-card__network[data-known] .ui-payment-card__sign {
+    --box: calc(var(--tall) * 1cqw);
+    translate: calc(var(--row) + (var(--x) - var(--width)) * var(--box))
+      calc(var(--row) / 2 + (var(--y) - 0.5) * var(--box));
+    scale: calc(var(--grow) * var(--tall) / 8.4);
+    transition-delay: 0s, 0s, 540ms;
+    transition-duration: 420ms, 420ms, 0s;
+  }
+
+  .ui-payment-card__full {
+    top: calc(var(--tall) * -0.5cqw);
+    justify-content: flex-end;
+    height: calc(var(--tall) * 1cqw);
+    opacity: 0;
+    transition: opacity 120ms var(--ease);
+  }
+
+  .ui-payment-card__network[data-known] .ui-payment-card__full {
     opacity: 1;
-    translate: none;
+    transition-duration: 160ms;
   }
 
-  .ui-payment-card__mark :is(svg, img) {
+  .ui-payment-card__marks[data-way="travel"]
+    .ui-payment-card__network:not([data-extra])
+    > .ui-payment-card__full {
+    transition-delay: 380ms;
+  }
+
+  .ui-payment-card__marks[data-way]
+    .ui-payment-card__network[data-known]
+    .ui-payment-card__full {
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .ui-payment-card__sign > :is(svg, img) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+
+  .ui-payment-card__full > :is(svg, img) {
     display: block;
     width: auto;
     max-width: 24cqw;
     height: 8.4cqw;
   }
 
-  /* On its plate a mark is as large as it is without one. */
-  .ui-payment-card__mark .ui-payment-mark {
-    height: 11.6cqw;
+  .ui-payment-card__full > .ui-payment-mark {
+    max-width: none;
+    height: 100%;
+  }
+
+  .ui-payment-card__sign > .ui-payment-mark {
+    height: 100%;
   }
 
   .ui-payment-card__number {
@@ -335,18 +439,15 @@
     translate: 0 -1.4cqw;
   }
 
-  .ui-payment-card[data-code-in-front] .ui-payment-card__mark {
-    top: 7cqw;
-  }
-
-  .ui-payment-card[data-code-in-front] .ui-payment-card__mark .ui-payment-mark {
-    height: 8.4cqw;
+  .ui-payment-card[data-code-in-front] .ui-payment-card__marks {
+    --tall: 9.4;
+    translate: 0 -1.4cqw;
   }
 
   .ui-payment-card[data-code-in-front][data-focus="code"]
     :is(
       .ui-payment-card__chip,
-      .ui-payment-card__mark,
+      .ui-payment-card__marks,
       .ui-payment-card__number,
       .ui-payment-card__name,
       .ui-payment-card__expiry
@@ -405,27 +506,22 @@
   }
 
   .ui-payment-card[data-size="mini"] .ui-payment-card__mark {
-    top: 4px;
-    right: auto;
-    left: 6px;
-    height: 10px;
-    opacity: 1;
-    translate: none;
+    top: 1px;
+    left: 5px;
+    display: flex;
+    align-items: center;
+    height: 20px;
+    color: var(--face-ink-2);
   }
 
-  .ui-payment-card[data-size="mini"] .ui-payment-card__mark :is(svg, img) {
+  .ui-payment-card__mark > :is(svg, img) {
+    display: block;
+    width: auto;
     max-width: 26px;
     height: 10px;
   }
 
-  .ui-payment-card[data-size="mini"]
-    .ui-payment-card__mark:has(.ui-payment-mark) {
-    top: 3px;
-    left: 4px;
-    height: 13px;
-  }
-
-  .ui-payment-card[data-size="mini"] .ui-payment-card__mark .ui-payment-mark {
-    height: 13px;
+  .ui-payment-card__mark > .ui-payment-mark {
+    height: 20px;
   }
 }

@@ -36,5 +36,8 @@ export default {
     advice: "只顯示必要資訊",
     adviceDo: "已儲存的卡片只顯示末四碼。",
     adviceDont: "不要再次顯示完整卡號。",
+    accepted: "Accepted networks",
+    acceptedNote:
+      "Until the number is recognized, the marks of the networks in accepted stand in a row. An empty list removes them.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-card")>;

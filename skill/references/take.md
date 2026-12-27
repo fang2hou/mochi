@@ -50,7 +50,15 @@ The repository is public: no account, token or GitHub CLI is needed. The shadcn 
 
 These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.
 
-`payment-card` and `payment-method` bring the marks of `payment-marks`: simple drawings from open icon libraries, and one drawn for mochi, all on one white plate. The licence of a drawing gives no right to the brand, and the marks mean no connection or endorsement. Pass the official files with `marks` (card) and `mark` (row of the list); some brands give theirs only to shops that offer the service. Show only what the shop really accepts, and keep the name of a wallet beside its sign. Where each drawing comes from stands in [THIRD_PARTY_NOTICES.md](https://github.com/fang2hou/mochi/blob/main/preview/public/THIRD_PARTY_NOTICES.md).
+`payment-card` and `payment-method` bring the marks of `payment-marks`, in the brands’ own shapes: the symbol alone (`form="compact"`) or with its lettering (`"full"`), in the brand’s colours or in one (`tone="color"`, `"mono"`). In the list and on the card they are quiet in one colour until they are chosen, under the pointer or named by the number; `markTone` keeps one version. They mean no connection or endorsement. Pass the official files with `marks` (card) and `mark` (row of the list); some brands give theirs only to shops that offer the service. Show only what the shop really accepts (`accepted` on the card), and keep the name of a wallet beside its sign. Where each comes from stands in [THIRD_PARTY_NOTICES.md](https://github.com/fang2hou/mochi/blob/main/preview/public/THIRD_PARTY_NOTICES.md).
+
+A further brand by the same recipe:
+
+1. Take the outline from the brand’s own site and change nothing in it: scale and move it only. If only an open collection has it as a vector, lay it over what the brand shows today; it must cover.
+2. Place it in a box 48 high: the symbol in a square, about 36 high if it is a square itself, lower if it is a wide word, centred by its mass.
+3. For one colour take the same outline. Cut the letters out of a filled field, and part areas of different colours by a gap 2 wide; only where gaps would cut letters use a second tone (`dim`).
+4. Black or dark blue lettering is `light-dark(…, #fff)` if the brand has a white version. No plate below it.
+5. Look at it at 24 px beside its neighbours, on white, dark and gold.
 
 ## Add parts
 

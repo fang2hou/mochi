@@ -24,6 +24,13 @@ test("a network is named as soon as no other is possible", () => {
     ["8171", "unionpay"],
     ["8172", undefined],
     ["37", "amex"],
+    ["30", undefined],
+    ["305", "diners"],
+    ["306", undefined],
+    ["36", "diners"],
+    ["64", undefined],
+    ["644", "discover"],
+    ["6011", "discover"],
     ["", undefined],
   ] as const)
     expect([begin, networkOf(begin)]).toEqual([begin, network]);
@@ -35,12 +42,14 @@ test("a number is grouped and ends as its network says", () => {
   expect(formatCardNumber("6205500000000000004")).toBe(
     "6205 5000 0000 0000 004",
   );
+  expect(formatCardNumber("30569309025904")).toBe("3056 930902 5904");
 });
 
 test("a slip in the number is found", () => {
   expect(numberProblem("4242424242424242")).toBeUndefined();
   expect(numberProblem("4242424242424243")).toBe("wrong");
   expect(numberProblem("378282246310005")).toBeUndefined();
+  expect(numberProblem("30569309025904")).toBeUndefined();
   expect(numberProblem("424242")).toBe("short");
 });
 

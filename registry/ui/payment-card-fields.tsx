@@ -298,7 +298,10 @@ export function PaymentCardFields({
 
 export interface PaymentCardFormProps extends PaymentCardFieldsProps {
   // What else the card is to look like.
-  readonly card?: Pick<PaymentCardProps, "color" | "marks" | "tilt">;
+  readonly card?: Pick<
+    PaymentCardProps,
+    "accepted" | "color" | "marks" | "markTone" | "tilt"
+  >;
 }
 
 // The fields with the card that shows them, side by side where there is room.

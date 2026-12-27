@@ -1,6 +1,6 @@
 # payment-method
 
-One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along; pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.
+One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along, in one color until hovered or selected (`markTone`); pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.
 
 Not for: plain options (`radio-group`), or processing a payment.
 
@@ -17,14 +17,16 @@ Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `i
   - `mark`: An icon or image of your own, or a `PaymentCard` in `mini`, in place of the usual one of the kind.
   - `trailing`: At the end of the row, such as a badge.
   - `children`: What it needs. It opens in the row once the row is chosen.
-- `PaymentMethodList`: `value: string | undefined`, `onValueChange: (value: string) => void`, `shown?: number`, `byLocale?: boolean`, `locale?: string`, `label?: string`, `moreLabel?: string`, `disabled?: boolean`, `children: ReactNode`; plus the props of `<div>`
+- `PaymentMethodList`: `value: string | undefined`, `onValueChange: (value: string) => void`, `shown?: number`, `byLocale?: boolean`, `locale?: string`, `label?: string`, `moreLabel?: string`, `markTone?: PaymentMarkTone`, `disabled?: boolean`, `children: ReactNode`; plus the props of `<div>`
   - `shown`: How many stand in the list; the others wait under one more line.
   - `byLocale`: Off for an order of your own.
+  - `markTone`: By itself a mark has its colours under the pointer and once it is chosen, and is quiet otherwise.
   - `children`: `PaymentMethod` elements, each directly.
 
 ## Types
 
-- `PaymentMethodKind`: `"saved" | "card" | "apple-pay" | "google-pay" | "paypay" | "alipay" | "wechat-pay" | "bank" | "cash"`
+- `PaymentMethodKind`: `"saved" | "card" | "apple-pay" | "google-pay" | "paypal" | "paypay" | "alipay" | "wechat-pay" | "bank" | "cash"`
+- `PaymentMarkTone`: `"auto" | "color" | "mono"`
 
 ## Sample
 

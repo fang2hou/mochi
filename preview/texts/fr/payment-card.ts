@@ -38,5 +38,8 @@ export default {
     adviceDo:
       "Affichez uniquement les quatre derniers chiffres d’une carte enregistrée.",
     adviceDont: "Ne réaffichez pas le numéro complet.",
+    accepted: "Accepted networks",
+    acceptedNote:
+      "Until the number is recognized, the marks of the networks in accepted stand in a row. An empty list removes them.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-card")>;

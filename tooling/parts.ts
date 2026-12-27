@@ -862,7 +862,7 @@ const id = toast.add({
     use: "Dispatches errors caught by `error-boundary`.",
   },
   "payment-card": {
-    use: 'Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. The mark of the network comes along; pass your own with `marks`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.',
+    use: 'Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. While the number is unknown, the marks of the networks in `accepted` stand in a row in one color; the recognized one gets its colors. Pass your own marks with `marks`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.',
     not: "collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).",
   },
   "payment-card-fields": {
@@ -870,7 +870,7 @@ const id = toast.add({
     not: "a production checkout: card data belongs in the hosted fields of your payment provider.",
   },
   "payment-method": {
-    use: "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along; pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    use: "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along, in one color until hovered or selected (`markTone`); pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
     not: "plain options (`radio-group`), or processing a payment.",
   },
   "payment-code": {
@@ -880,7 +880,7 @@ const id = toast.add({
     use: "Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.",
   },
   "payment-marks": {
-    use: "Simple marks of Visa, Mastercard, JCB, UnionPay, American Express, Apple Pay, Google Pay, Alipay, WeChat Pay, and PayPay on one white plate, from open icon libraries or drawn here. They come with `payment-card` and `payment-method`; import single ones to show what a shop accepts. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    use: "Marks of Visa, Mastercard, JCB, UnionPay, American Express, Diners Club, Discover, Apple Pay, Google Pay, PayPal, PayPay, Alipay, and WeChat Pay in the brands’ own shapes: the symbol or the full mark (`form`), in brand colors or in one color (`tone`). They come with `payment-card` and `payment-method`; import single ones to show what a shop accepts. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
     not: "decoration, or a way to pay you don’t offer.",
   },
   "payment-order": {

@@ -37,5 +37,8 @@ export default {
     advice: "필요한 정보만 보여 주기",
     adviceDo: "저장된 카드는 끝 네 자리만 표시합니다.",
     adviceDont: "저장된 카드의 전체 번호를 다시 노출하지 마세요.",
+    accepted: "Accepted networks",
+    acceptedNote:
+      "Until the number is recognized, the marks of the networks in accepted stand in a row. An empty list removes them.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-card")>;

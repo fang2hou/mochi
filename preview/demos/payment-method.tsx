@@ -13,9 +13,12 @@ import {
   AlipayMark,
   AmexMark,
   ApplePayMark,
+  DinersMark,
+  DiscoverMark,
   GooglePayMark,
   JcbMark,
   MastercardMark,
+  PayPalMark,
   PayPayMark,
   UnionPayMark,
   VisaMark,
@@ -51,7 +54,7 @@ export const texts = defineTexts({
     basic: "基本",
     marks: "ブランドマーク",
     marksNote:
-      "用意されている支払い方法の行にはマークが自動で付きます。マークを単体で使うにはpayment-marksから読み込みます。",
+      "A row with a known kind shows its mark automatically. Standalone marks come from payment-marks.",
     code: "QRコード",
     codeNote:
       "untilに有効期限を指定します。再発行が押されるとonRenewが呼ばれます。",
@@ -83,6 +86,11 @@ export const texts = defineTexts({
     ownMark: "独自のマーク",
     ownMarkNote:
       "標準のマークの代わりに、任意のアイコンや画像をmarkに渡せます。",
+    markForms: "Symbol or full mark",
+    markTones: "Brand colors or a single color",
+    listTones: "Mark colors in the list",
+    listTonesNote:
+      "By default, marks take on their colors on hover and when selected. markTone keeps one version.",
     title: "支払い方法",
   },
   zh: {
@@ -91,7 +99,7 @@ export const texts = defineTexts({
     basic: "基础用法",
     marks: "品牌标识",
     marksNote:
-      "已知类型的支付方式自带标识，单独使用时可从 payment-marks 引入。",
+      "A row with a known kind shows its mark automatically. Standalone marks come from payment-marks.",
     code: "付款二维码",
     codeNote: "until 指定过期时刻，用户点击刷新时触发 onRenew。",
     expiredCode: "过期二维码",
@@ -121,6 +129,11 @@ export const texts = defineTexts({
     adviceDont: "不要把所有支付方式一次全部铺开。",
     ownMark: "自定义标识",
     ownMarkNote: "mark 可传入任意图标或图片来替换默认标识。",
+    markForms: "Symbol or full mark",
+    markTones: "Brand colors or a single color",
+    listTones: "Mark colors in the list",
+    listTonesNote:
+      "By default, marks take on their colors on hover and when selected. markTone keeps one version.",
     title: "支付方式",
   },
   en: {
@@ -130,7 +143,7 @@ export const texts = defineTexts({
     basic: "Basic",
     marks: "Brand marks",
     marksNote:
-      "Known payment methods include their mark automatically. Standalone marks come from payment-marks.",
+      "A row with a known kind shows its mark automatically. Standalone marks come from payment-marks.",
     code: "QR code",
     codeNote:
       "until sets when the code expires, and onRenew runs when the user asks for a fresh one.",
@@ -162,6 +175,11 @@ export const texts = defineTexts({
     adviceDont: "Don’t list every method upfront.",
     ownMark: "Custom mark",
     ownMarkNote: "mark accepts any icon or image in place of the default mark.",
+    markForms: "Symbol or full mark",
+    markTones: "Brand colors or a single color",
+    listTones: "Mark colors in the list",
+    listTonesNote:
+      "By default, marks take on their colors on hover and when selected. markTone keeps one version.",
     title: "Payment method",
   },
 });
@@ -206,6 +224,9 @@ function Checkout() {
           {t.openApp}
         </PaymentMethod>
         <PaymentMethod value="google-pay" kind="google-pay">
+          {t.openApp}
+        </PaymentMethod>
+        <PaymentMethod value="paypal" kind="paypal">
           {t.openApp}
         </PaymentMethod>
         <PaymentMethod value="paypay" kind="paypay">
@@ -277,21 +298,77 @@ function BrandMarks() {
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "center",
-        gap: "var(--space-8)",
-        maxWidth: 360,
+        gap: "var(--space-10) var(--space-12)",
+        maxWidth: 520,
       }}
     >
-      <VisaMark aria-label="Visa" />
-      <MastercardMark aria-label="Mastercard" />
-      <JcbMark aria-label="JCB" />
-      <UnionPayMark aria-label="UnionPay" />
-      <AmexMark aria-label="American Express" />
-      <ApplePayMark aria-label="Apple Pay" />
-      <GooglePayMark aria-label="Google Pay" />
-      <AlipayMark aria-label="Alipay" />
-      <WeChatPayMark aria-label="WeChat Pay" />
-      <PayPayMark aria-label="PayPay" />
+      <VisaMark form="full" aria-label="Visa" />
+      <MastercardMark form="full" aria-label="Mastercard" />
+      <JcbMark form="full" aria-label="JCB" />
+      <UnionPayMark form="full" aria-label="UnionPay" />
+      <AmexMark form="full" aria-label="American Express" />
+      <DinersMark form="full" aria-label="Diners Club" />
+      <DiscoverMark form="full" aria-label="Discover" />
+      <ApplePayMark form="full" aria-label="Apple Pay" />
+      <GooglePayMark form="full" aria-label="Google Pay" />
+      <PayPalMark form="full" aria-label="PayPal" />
+      <PayPayMark form="full" aria-label="PayPay" />
+      <AlipayMark form="full" aria-label="Alipay" />
+      <WeChatPayMark form="full" aria-label="WeChat Pay" />
     </div>
+  );
+}
+
+function MarkForms() {
+  return (
+    <Variants by="form">
+      <PayPayMark form="compact" aria-label="PayPay" />
+      <PayPayMark form="full" aria-label="PayPay" />
+    </Variants>
+  );
+}
+
+function MarkTones() {
+  return (
+    <Variants by="tone">
+      <MastercardMark tone="color" aria-label="Mastercard" />
+      <MastercardMark tone="mono" aria-label="Mastercard" />
+    </Variants>
+  );
+}
+
+function ListTones() {
+  const [method, setMethod] = useState("apple-pay");
+  return (
+    <Variants by="markTone" wide>
+      <PaymentMethodList
+        markTone="auto"
+        value={method}
+        onValueChange={setMethod}
+      >
+        <PaymentMethod value="apple-pay" kind="apple-pay" />
+        <PaymentMethod value="google-pay" kind="google-pay" />
+        <PaymentMethod value="paypal" kind="paypal" />
+      </PaymentMethodList>
+      <PaymentMethodList
+        markTone="color"
+        value={method}
+        onValueChange={setMethod}
+      >
+        <PaymentMethod value="apple-pay" kind="apple-pay" />
+        <PaymentMethod value="google-pay" kind="google-pay" />
+        <PaymentMethod value="paypal" kind="paypal" />
+      </PaymentMethodList>
+      <PaymentMethodList
+        markTone="mono"
+        value={method}
+        onValueChange={setMethod}
+      >
+        <PaymentMethod value="apple-pay" kind="apple-pay" />
+        <PaymentMethod value="google-pay" kind="google-pay" />
+        <PaymentMethod value="paypal" kind="paypal" />
+      </PaymentMethodList>
+    </Variants>
   );
 }
 
@@ -404,7 +481,12 @@ function Disabled() {
       style={{ width: 420 }}
     >
       <PaymentMethod value="card" kind="card" />
-      <PaymentMethod value="cash" kind="cash" note={t.unavailable} disabled />
+      <PaymentMethod
+        value="google-pay"
+        kind="google-pay"
+        note={t.unavailable}
+        disabled
+      />
     </PaymentMethodList>
   );
 }
@@ -423,6 +505,9 @@ export default function PaymentMethodDemo() {
       />
       <Example title={t.basic} of={Basic} />
       <Example title={t.marks} note={t.marksNote} of={BrandMarks} />
+      <Example title={t.markForms} of={MarkForms} />
+      <Example title={t.markTones} of={MarkTones} />
+      <Example title={t.listTones} note={t.listTonesNote} of={ListTones} />
       <Example title={t.ownMark} note={t.ownMarkNote} of={OwnMark} />
       <Example title={t.code} note={t.codeNote} of={QrCode} />
       <Example title={t.expiredCode} of={ExpiredCode} />

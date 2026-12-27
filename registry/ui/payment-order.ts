@@ -3,13 +3,20 @@ export type PaymentMethodKind =
   | "card"
   | "apple-pay"
   | "google-pay"
+  | "paypal"
   | "paypay"
   | "alipay"
   | "wechat-pay"
   | "bank"
   | "cash";
 
-const cardsFirst = ["saved", "card", "apple-pay", "google-pay"] as const;
+const cardsFirst = [
+  "saved",
+  "card",
+  "apple-pay",
+  "google-pay",
+  "paypal",
+] as const;
 
 // What people reach for first, by region. What a list leaves out comes after it in the order it was given.
 const usual: Readonly<Record<string, readonly PaymentMethodKind[]>> = {

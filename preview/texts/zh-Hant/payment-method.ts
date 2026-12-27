@@ -8,7 +8,7 @@ export default {
     basic: "基本用法",
     marks: "品牌標誌",
     marksNote:
-      "常見付款方式會自動帶入對應標誌；若需單獨使用，可從 payment-marks 匯入。",
+      "A row with a known kind shows its mark automatically. Standalone marks come from payment-marks.",
     code: "付款 QR Code",
     codeNote: "until 設定有效期限，使用者點擊重新產生時會觸發 onRenew。",
     expiredCode: "已過期的 QR Code",
@@ -38,6 +38,11 @@ export default {
     adviceDont: "不要一次攤開所有付款方式。",
     ownMark: "自訂標誌",
     ownMarkNote: "mark 可傳入任何圖示或圖片，取代預設標誌。",
+    markForms: "Symbol or full mark",
+    markTones: "Brand colors or a single color",
+    listTones: "Mark colors in the list",
+    listTonesNote:
+      "By default, marks take on their colors on hover and when selected. markTone keeps one version.",
     title: "付款方式",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-method")>;
