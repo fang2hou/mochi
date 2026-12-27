@@ -60,6 +60,8 @@ export default {
     "code-input": "Saisie de code",
     command: "Palette de commandes",
     "data-table": "Tableau de données",
+    chart: "Graphique",
+    carousel: "Carrousel",
     table: "Tableau",
     list: "Liste",
     page: "Page",

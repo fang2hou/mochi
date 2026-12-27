@@ -60,6 +60,8 @@ export default {
     "code-input": "驗證碼輸入框",
     command: "指令面板",
     "data-table": "資料表格",
+    chart: "圖表",
+    carousel: "輪播",
     table: "表格",
     list: "列表",
     page: "頁面",

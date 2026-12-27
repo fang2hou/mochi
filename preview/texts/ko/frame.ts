@@ -60,6 +60,8 @@ export default {
     "code-input": "인증번호 입력",
     command: "명령 팔레트",
     "data-table": "데이터 테이블",
+    chart: "차트",
+    carousel: "캐러셀",
     table: "테이블",
     list: "리스트",
     page: "페이지 레이아웃",
