@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { languages } from "../preview/src/languages";
 import { serveSite } from "./built-site";
+import { cutLights, holdLights } from "./cut-light";
 import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
 import { markedNames } from "./marked-names";
@@ -20,6 +21,8 @@ const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
 const limitMs = 240_000;
 const watchedFrames = 16;
+// Where a control glows at the edge of something that clips, or right beside another one.
+const glowing = ["", "code-block", "approval", "terminal", "feedback"];
 
 const args = process.argv.slice(2);
 if (args.some((each) => each !== "--webkit")) {
@@ -200,12 +203,29 @@ async function watchSteps() {
   standing.delete("steps");
 }
 
+async function lookAtLights(route: string) {
+  const page = await browser.newPage();
+  standing.set(`light ${route}`, `the light on #/${route}`);
+  try {
+    await page.addInitScript(holdLights);
+    await page.goto(`${site.address}?lang=en#/${route}`);
+    await page.waitForFunction(isThere, route, { timeout: patienceMs });
+    for (const problem of await cutLights(page))
+      problems.add(`#/${route}: ${problem}`);
+  } catch (error) {
+    problems.add(`#/${route}: The light cannot be looked at. ${String(error)}`);
+  }
+  await page.close();
+  standing.delete(`light ${route}`);
+}
+
 await Promise.all(
   languages.flatMap((language) =>
     Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
   ),
 );
 await Promise.all([lookForLeaks(), watchSteps()]);
+await Promise.all(glowing.map(lookAtLights));
 await browser.close();
 await site.stop();
 

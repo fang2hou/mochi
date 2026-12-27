@@ -1714,7 +1714,7 @@
       "name": "glow-bounds",
       "type": "registry:ui",
       "title": "glow-bounds",
-      "description": "Measures how far success-glow can extend on each side of a control.",
+      "description": "Measures how far success-glow can extend on each side of a control, and makes the mask with which it runs out.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [

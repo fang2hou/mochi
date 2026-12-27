@@ -1,11 +1,16 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  /* Stands in the page right after its control, so it lies on the same layer, but no edge around it cuts it off. */
+  /* At the end of the page, so no edge around its control cuts it off and no neighbour lies over it. */
   .ui-success-glow {
     position: fixed;
     inset: 0 auto auto 0;
     margin: 0;
     pointer-events: none;
+    mask-composite: intersect;
+  }
+
+  .ui-success-glow > div {
+    position: absolute;
   }
 }
