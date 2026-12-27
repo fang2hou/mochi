@@ -11,7 +11,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "エージェントステップ", zh: "智能体步骤", en: "Agent steps" },
+  title: { ja: "エージェントステップ", zh: "Agent 步骤", en: "Agent steps" },
   group: "agents",
   order: 7,
 };

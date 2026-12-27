@@ -32,7 +32,7 @@ export const groupNames: Readonly<
     layout: "布局",
     time: "时间",
     motion: "动效",
-    agents: "AI 智能体",
+    agents: "AI Agent",
   },
   en: {
     basics: "Basics",

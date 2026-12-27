@@ -10,7 +10,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "サブエージェント", zh: "子智能体", en: "Subagent" },
+  title: { ja: "サブエージェント", zh: "子 Agent", en: "Subagent" },
   group: "agents",
   order: 11,
 };

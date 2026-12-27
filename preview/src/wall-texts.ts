@@ -300,7 +300,7 @@ export const wallTexts = defineTexts({
     allowed: "邮件已发送",
     refused: "已取消发送",
 
-    create: "新建智能体",
+    create: "新建 Agent",
     agentName: "名称",
     agentNameValue: "报价助手",
     instructions: "指令",
@@ -339,7 +339,7 @@ export const wallTexts = defineTexts({
     byTeam: "按部门",
     enquiryTeams: ["销售", "客服", "财务", "行政"],
     view: "统计维度",
-    byAgent: "智能体回复",
+    byAgent: "Agent 回复",
     byPerson: "人工回复",
 
     members: "成员",
@@ -352,7 +352,7 @@ export const wallTexts = defineTexts({
     roles: { admin: "管理员", editor: "可编辑", viewer: "仅查看" },
 
     settings: "通知",
-    finished: "智能体完成任务后通知我",
+    finished: "Agent 完成任务后通知我",
     asked: "需要我审批时通知我",
     digest: "每周发送邮件汇总",
     sound: "播放提示音",
@@ -376,7 +376,7 @@ export const wallTexts = defineTexts({
       { name: "何嘉树", team: "策划部" },
     ],
 
-    skill: "智能体 Skill",
+    skill: "Agent Skill",
     request: "用 mochi 做一个设置页面",
     done: [
       "已添加开关等 3 个组件",

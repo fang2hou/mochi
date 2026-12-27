@@ -51,7 +51,7 @@ export const frameTexts = defineTexts({
     navigation: "组件",
     overview: "概览",
     tokens: "设计 Token",
-    chat: "智能体对话",
+    chat: "Agent 对话",
     example: "示例",
     search: "搜索组件",
     nothingFound: (word: string) => `没有与“${word}”匹配的组件`,
@@ -159,7 +159,7 @@ export const openingTexts = defineTexts({
   zh: {
     line: "手感软糯的 React 组件。",
     ground: (components: number) =>
-      `${components} 个组件，从基础按钮到智能体对话；源码直接拷进项目，随你修改。`,
+      `${components} 个组件，从基础按钮到 Agent 对话；源码直接拷进项目，随你修改。`,
     start: "快速上手",
     folder: "创建 components.json",
     folderNote: "放在项目根目录，告诉 shadcn CLI 组件源码要装到哪里。",

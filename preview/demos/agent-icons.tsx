@@ -21,7 +21,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "エージェントアイコン", zh: "智能体图标", en: "Agent icons" },
+  title: { ja: "エージェントアイコン", zh: "Agent 图标", en: "Agent icons" },
   group: "agents",
   order: 27,
 };
@@ -49,21 +49,21 @@ const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
-    agent: "智能体",
-    subAgent: "子智能体",
+    agent: "Agent",
+    subAgent: "子 Agent",
     thinking: "思考",
     voice: "语音",
     sizes: "尺寸",
-    other: "其他智能体",
+    other: "其他 Agent",
     otherNote:
-      "与其他品牌图标并排展示时，用 AgentFilledIcon 代表没有专属标志的智能体。",
+      "与其他品牌图标并排展示时，用 AgentFilledIcon 代表没有专属标志的 Agent。",
     scene: "切换处理方式",
     write: "润色",
     split: "分头调研",
     think: "深入思考",
     talk: "语音对话",
     advice: "使用建议",
-    adviceDo: "凡是 AI 生成的内容或功能，统一使用同一个智能体图标。",
+    adviceDo: "凡是 AI 生成的内容或功能，统一使用同一个 Agent 图标。",
     adviceDont: "不要混用星星、大脑或机器人图标来表示 AI。",
   },
   en: {

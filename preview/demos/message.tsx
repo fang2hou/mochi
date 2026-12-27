@@ -72,7 +72,7 @@ const texts = defineTexts({
     withFile: "带附件",
     withSources: "步骤与引用来源",
     turns: "提问与回答",
-    turnsNote: "用户的提问放在右侧气泡里，智能体的回答直接占满整行。",
+    turnsNote: "用户的提问放在右侧气泡里，Agent 的回答直接占满整行。",
     file: "12月22日_策划会_会议纪要.docx",
     ask: "帮我看看这份纪要，整理一下下周前要办完的事。",
     answer: "会上一共定了五件事，下周之前要完成的是这两件：",
