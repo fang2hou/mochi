@@ -133,14 +133,20 @@
   text-decoration: none;
 }
 
+.pv-head__end,
 .pv-head__tools,
 .pv-head__speed {
   display: flex;
   align-items: center;
 }
 
+.pv-head__end,
 .pv-head__tools {
   gap: var(--space-10);
+}
+
+.pv-head .pv-head__repository {
+  background: var(--color-track);
 }
 
 .pv-head__speed {
@@ -707,10 +713,19 @@
       max(var(--space-4), env(safe-area-inset-left));
   }
 
-  .pv-head .pv-head__settings {
+  .pv-head__end {
+    gap: 0;
+  }
+
+  .pv-head :is(.pv-head__settings, .pv-head__repository) {
     display: inline-flex;
     width: 40px;
     height: 40px;
+  }
+
+  .pv-head .pv-head__repository {
+    background: none;
+    color: var(--color-text-2);
   }
 
   .pv-sheet {

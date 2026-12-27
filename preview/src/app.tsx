@@ -46,6 +46,7 @@ import { LanguageSwitch } from "./language-switch";
 import { loadsAhead, loadWhenIdle, nothingToLoad } from "./loading";
 import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
+import { RepositoryButton } from "./repository-link";
 import { FrameSkeleton, PageSkeleton } from "./page-skeletons";
 import { chatCode, codeFor, pageName, pageOf, propsCode } from "./pages";
 import { PartPage } from "./part-page";
@@ -251,20 +252,23 @@ function Head({ navigation }: HeadProps) {
           <Wordmark />
         </a>
       </div>
-      <div className="pv-head__tools">
-        <LanguageSwitch label={t.language} />
-        <div className="pv-head__speed" title={t.speed}>
-          <SegmentedControl
-            label={t.speed}
-            size="compact"
-            options={speeds}
-            value={speed}
-            onValueChange={setSpeed}
-          />
+      <div className="pv-head__end">
+        <div className="pv-head__tools">
+          <LanguageSwitch label={t.language} />
+          <div className="pv-head__speed" title={t.speed}>
+            <SegmentedControl
+              label={t.speed}
+              size="compact"
+              options={speeds}
+              value={speed}
+              onValueChange={setSpeed}
+            />
+          </div>
+          <SideControl />
         </div>
-        <SideControl />
+        <Settings />
+        <RepositoryButton />
       </div>
-      <Settings />
     </header>
   );
 }

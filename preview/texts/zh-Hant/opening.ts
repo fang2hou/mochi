@@ -24,6 +24,7 @@ export default {
     dark: "啟用深色模式",
     darkNote:
       "頁面預設跟隨系統外觀；在任意元素加上 dark 或 light class，即可固定該區塊的深淺色模式。",
+    closing: "如果喜歡這份麻糬般柔軟的手感，留顆 Star 能讓更多人遇見它。",
   },
   agentSetupTexts: {
     title: "交給 Agent 自動設定",
