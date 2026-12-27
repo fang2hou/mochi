@@ -18,7 +18,6 @@
   }
 
   .pv-scene--price-offers .ui-price-offers__item {
-    grid-template-columns: minmax(0, 1fr);
     padding-inline: var(--space-5);
   }
 

@@ -7,7 +7,7 @@ export const rowsOf = {
   chat: `:is(.ui-sidebar__item, ${inRows})`,
   "ranked-choice": `:is(.ui-ranked-choice__head, ${inRows})`,
   alternatives: ".ui-alternatives__item[data-lone]",
-  "price-offers": `:is(.ui-price-offers__head, ${inRows})`,
+  "price-offers": ":is(.ui-price-offers__item, .ui-price-offers__end)",
   "parcel-track": `:is(.ui-description-list__item, ${inRows})`,
 };
 // With what the rounding of the numbers adds.

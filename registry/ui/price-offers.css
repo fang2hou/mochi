@@ -19,9 +19,9 @@
     --holder-radius: var(--surface-radius-control);
     --holder-inset: calc(var(--space-4) + 1px);
 
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 16px;
-    column-gap: var(--space-6);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
     min-width: 0;
     padding: var(--space-4) var(--space-6);
     border-radius: var(--surface-radius-control);
@@ -56,20 +56,19 @@
     cursor: default;
   }
 
-  .ui-price-offers__head {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-4);
+  .ui-price-offers__lines {
+    flex: 1;
+    min-width: 0;
   }
 
-  /* Where there is no room beside the name, the badge goes under it and the price stays. */
+  /* Where there is no room beside the name, the badge goes under it. */
   .ui-price-offers__name {
     display: flex;
-    flex: 1;
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-1) var(--space-4);
-    min-width: 0;
+    font-size: var(--text-md);
+    line-height: 22px;
   }
 
   .ui-price-offers__name > .ui-badge {
@@ -78,7 +77,9 @@
   }
 
   .ui-price-offers__check {
-    margin-top: 3px;
+    display: grid;
+    flex: none;
+    width: 16px;
   }
 
   .ui-price-offers__shop,
@@ -95,7 +96,6 @@
 
   .ui-price-offers__more {
     display: flex;
-    grid-column: 1 / -1;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0 var(--space-8);

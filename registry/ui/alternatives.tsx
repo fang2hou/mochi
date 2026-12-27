@@ -100,14 +100,11 @@ export function Alternatives({
             data-gone={item.gone === undefined ? undefined : ""}
             data-lone={isLone || undefined}
           >
-            <span className="ui-alternatives__head">
-              <span
-                id={`${id}-${item.value}`}
-                className="ui-alternatives__label ui-tabular"
-              >
-                {item.label}
-              </span>
-              {isChosen && item.gone === undefined && <DrawnCheck size={16} />}
+            <span
+              id={`${id}-${item.value}`}
+              className="ui-alternatives__label ui-tabular"
+            >
+              {item.label}
             </span>
             <span
               id={`${id}-${item.value}-more`}
@@ -139,6 +136,13 @@ export function Alternatives({
                 </Badge>
               )}
             </span>
+            {!isLone && (
+              <span className="ui-alternatives__check">
+                {isChosen && item.gone === undefined && (
+                  <DrawnCheck size={16} />
+                )}
+              </span>
+            )}
           </Radio.Root>
         );
       })}

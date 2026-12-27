@@ -94,7 +94,7 @@ export function PriceOffers({
           className={`ui-price-offers__item ui-holder ui-lined ui-chrome ${pressClass}`}
           data-gone={offer.gone === undefined ? undefined : ""}
         >
-          <span className="ui-price-offers__head">
+          <span className="ui-price-offers__lines ui-ink-box">
             <span className="ui-price-offers__name">
               <span
                 id={`${id}-${offer.value}`}
@@ -105,34 +105,34 @@ export function PriceOffers({
               {place === 0 && offer.gone === undefined && (
                 <Badge>{text.cheapest}</Badge>
               )}
-            </span>
+            </span>{" "}
             <span
-              id={`${id}-${offer.value}-end`}
-              className="ui-price-offers__end ui-tabular"
+              id={`${id}-${offer.value}-more`}
+              className="ui-price-offers__more"
             >
-              {offer.gone ?? format(endPrice(offer))}
+              <span className="ui-price-offers__parts ui-tabular">
+                <span>
+                  {text.item} {format(offer.price)}{" "}
+                </span>
+                {offer.parts?.map((part) => (
+                  <span key={part.label}>
+                    {part.label} {format(part.amount)}{" "}
+                  </span>
+                ))}
+              </span>
+              {offer.note !== undefined && <span>{offer.note}</span>}
             </span>
+          </span>{" "}
+          <span
+            id={`${id}-${offer.value}-end`}
+            className="ui-price-offers__end ui-tabular"
+          >
+            {offer.gone ?? format(endPrice(offer))}
           </span>
           <span className="ui-price-offers__check">
             {offer.value === chosen && offer.gone === undefined && (
               <DrawnCheck size={16} />
             )}
-          </span>
-          <span
-            id={`${id}-${offer.value}-more`}
-            className="ui-price-offers__more"
-          >
-            <span className="ui-price-offers__parts ui-tabular">
-              <span>
-                {text.item} {format(offer.price)}{" "}
-              </span>
-              {offer.parts?.map((part) => (
-                <span key={part.label}>
-                  {part.label} {format(part.amount)}{" "}
-                </span>
-              ))}
-            </span>
-            {offer.note !== undefined && <span>{offer.note}</span>}
           </span>
         </Radio.Root>
       ))}
