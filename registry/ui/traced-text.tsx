@@ -1,12 +1,16 @@
 "use client";
 
-import type { LucideIcon } from "lucide-react";
+import { ChevronDown, ChevronUp, type LucideIcon, Quote } from "lucide-react";
 import {
+  Children,
   type ComponentProps,
   createContext,
   type KeyboardEvent,
+  type PointerEvent as PressEvent,
   type ReactNode,
+  type RefObject,
   use,
+  useEffect,
   useId,
   useLayoutEffect,
   useMemo,
@@ -15,16 +19,20 @@ import {
 } from "react";
 import { AgentIcon } from "./agent-icons";
 import { Badge } from "./badge";
-import { Collapsible, CollapsiblePanel } from "./collapsible";
+import { IconButton } from "./button";
 import { Icon } from "./icon";
 import { useMarking } from "./marked-text";
 import { classes } from "./part";
+import { presenceProps, usePresence } from "./presence";
+import { ScrollArea } from "./scroll-area";
+import { linesOf } from "./selected-lines";
 import {
-  pathsOfChange,
-  pathToSource,
-  type ThreadSpot,
-  type ThreadStop,
-} from "./thread-path";
+  pastTheLine,
+  type SheetRow,
+  sheetShape,
+  upToTheLine,
+} from "./sheet-shape";
+import { pathsOfChange, type ThreadStop } from "./thread-path";
 import { watchSize } from "./together";
 import { useUiText } from "./ui-text";
 import "./traced-text.css";
@@ -32,18 +40,51 @@ import "./traced-text.css";
 interface Tracing {
   readonly base: string;
   readonly open: string | undefined;
+  readonly root: RefObject<HTMLDivElement | null>;
   readonly toggle: (id: string) => void;
+  readonly step: (by: 1 | -1) => void;
+  // Goes back to the statement.
+  readonly close: () => void;
+  // Says that a press began in the sheet or in what the sheet has opened.
+  readonly keep: () => void;
+  // Reads the source out without moving the focus.
+  readonly say: (words: string) => void;
 }
+
+const nothing = () => undefined;
+
+const calmly = (): ScrollBehavior =>
+  matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 
 const TracingContext = createContext<Tracing>({
   base: "",
   open: undefined,
-  toggle: () => undefined,
+  root: { current: null },
+  toggle: nothing,
+  step: nothing,
+  close: nothing,
+  keep: nothing,
+  say: nothing,
 });
 
-// Where the thread runs, from the start of the text's own room.
-// Outside the text, 8px clear of it.
+// The buttons to the sentences beside this one, and the line they stand in: that of the last quote, by its id.
+const StepsContext = createContext<{
+  readonly at: string | undefined;
+  readonly steps: ReactNode;
+}>({ at: undefined, steps: undefined });
+
+// Where the thread of a change runs: outside the text, 8px clear of it.
 const margin = -9;
+// How far the sheet reaches out into the padding around the text, and over the words of its sentence.
+const reach = 12;
+const outset = 6;
+const corner = 16;
+// Less than this shows no quote and its place.
+const least = 132;
+// A longer quote scrolls inside the sheet, so that some of the text stays in view.
+const tallest = 400;
+// Between the edge of the sheet and the letters above or below it.
+const clear = 2;
 
 export interface TracedTextProps extends ComponentProps<"div"> {
   // The statement whose source is shown.
@@ -58,8 +99,99 @@ export interface TracedTextProps extends ComponentProps<"div"> {
 const placeOf = (root: HTMLElement, id: string) =>
   root.querySelector<HTMLElement>(`[data-thread="${CSS.escape(id)}"]`);
 
-// A text whose statements lead back to where they come from. A thread runs from the words along the margin to the words
-// they rest on, and in the same margin from a change to everything that follows from it.
+// The edge of the sheet beside the outer line of its sentence, which begins at `line`: a little outside it, but in view
+// and in the middle between the letters and a control that is closer.
+function edgeAt(
+  line: number,
+  controls: readonly Pick<SheetRow, "top" | "bottom">[],
+  view: number,
+) {
+  const letters = line + 4;
+  const free = controls.reduce(
+    (edge, { top, bottom }) =>
+      top < line && bottom > edge - clear
+        ? Math.max(edge, (bottom + letters) / 2)
+        : edge,
+    line - 4,
+  );
+  return Math.min(letters, Math.max(free, view));
+}
+
+const statementsOf = (root: HTMLElement | null) => [
+  ...(root?.querySelectorAll<HTMLElement>(".ui-statement") ?? []),
+];
+
+// What somebody is writing in a sheet is not lost by a press beside it.
+const holdsWords = (field: Element | null, root: HTMLElement | null) =>
+  (field instanceof HTMLTextAreaElement || field instanceof HTMLInputElement) &&
+  field.value !== "" &&
+  field.closest(".ui-statement-source") !== null &&
+  root?.contains(field) === true;
+
+// Where the letters of the text stand, without the sheet and what is only read out.
+function textLinesOf(root: HTMLElement, sheet: HTMLElement): DOMRect[] {
+  const words = root.ownerDocument.createTreeWalker(
+    root,
+    NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+    (node) => {
+      if (node instanceof Text) return NodeFilter.FILTER_ACCEPT;
+      return node === sheet ||
+        (node instanceof Element && node.matches(".ui-spoken"))
+        ? NodeFilter.FILTER_REJECT
+        : NodeFilter.FILTER_SKIP;
+    },
+  );
+  const range = root.ownerDocument.createRange();
+  const lines: DOMRect[] = [];
+  while (words.nextNode()) {
+    range.selectNodeContents(words.currentNode);
+    for (const line of range.getClientRects())
+      if (line.width > 0) lines.push(line);
+  }
+  return lines;
+}
+
+// What one presses or writes in is cut as little as a line of text.
+const controlsOf = (root: HTMLElement, sheet: HTMLElement) =>
+  [
+    ...root.querySelectorAll(
+      "button, input, textarea, select, [role='button']:not(.ui-statement)",
+    ),
+  ].flatMap((control) => {
+    const box = control.getBoundingClientRect();
+    return box.width === 0 || sheet.contains(control) ? [] : [box];
+  });
+
+// The box a sheet has to stay in: the window, or what scrolls around the text. A box that only clips grows with the sheet
+// below, but cuts what stands out above. What rests over it, such as a bar, stands in the `scroll-margin-block` of the
+// sentence.
+function viewOf(element: HTMLElement, anchor: HTMLElement) {
+  const page = element.ownerDocument.documentElement;
+  let top = 0;
+  let bottom = page.clientHeight;
+  for (
+    let around = element.parentElement;
+    around !== null && around !== page;
+    around = around.parentElement
+  ) {
+    const { overflowY } = getComputedStyle(around);
+    if (overflowY === "visible") continue;
+    const box = around.getBoundingClientRect();
+    top = Math.max(top, box.top);
+    if (overflowY === "auto" || overflowY === "scroll")
+      bottom = Math.min(bottom, box.bottom);
+  }
+  const { scrollMarginBlockStart, scrollMarginBlockEnd } =
+    getComputedStyle(anchor);
+  return {
+    top: top + Number.parseFloat(scrollMarginBlockStart),
+    bottom: bottom - Number.parseFloat(scrollMarginBlockEnd),
+  };
+}
+
+// A text whose statements lead back to where they come from. A press lays the words of the source on a sheet right below
+// the statement, over the lines that follow, so no line moves. A thread in the margin runs from a change to everything
+// that follows from it.
 export function TracedText({
   open,
   defaultOpen,
@@ -73,59 +205,32 @@ export function TracedText({
   const [own, setOwn] = useState(defaultOpen);
   const shown = open === undefined ? own : (open ?? undefined);
   const root = useRef<HTMLDivElement>(null);
+  const spoken = useRef<HTMLSpanElement>(null);
+  const isKept = useRef(false);
   const [paths, setPaths] = useState<readonly string[]>([]);
-  const key = shown ?? change?.join(" ") ?? "";
+  const key = shown === undefined ? (change?.join(" ") ?? "") : "";
 
   useLayoutEffect(() => {
     const element = root.current;
-    if (element === null || key === "") return undefined;
+    if (element === null || key === "" || change === undefined)
+      return undefined;
     const read = () => {
       const area = element.getBoundingClientRect();
       // In a zoomed box the page counts other pixels than the drawing does.
       const zoom = area.width / element.offsetWidth || 1;
-      const spotOf = (
-        words: Element,
-        last: boolean,
-      ): ThreadSpot | undefined => {
-        const lines = [...words.getClientRects()].filter(
-          ({ width }) => width > 0,
-        );
-        const line = lines.at(last ? -1 : 0);
-        return (
-          line && {
-            left: (line.left - area.left) / zoom,
-            right: (line.right - area.left) / zoom,
-            foot: (line.bottom - area.top) / zoom,
-          }
-        );
-      };
-      const draw = (): readonly string[] => {
-        if (shown === undefined && change !== undefined) {
-          const stops = change.flatMap((id): ThreadStop | [] => {
-            const place = placeOf(element, id);
-            const line = place?.getClientRects()[0];
-            if (place === null || line === undefined) return [];
-            const height = Number.parseFloat(
-              getComputedStyle(place).lineHeight,
-            );
-            return {
-              left: (line.left - area.left) / zoom - 3,
-              middle:
-                (line.top - area.top) / zoom +
-                Math.min(height, line.height / zoom) / 2,
-            };
-          });
-          return pathsOfChange(stops, margin);
-        }
-        const words = placeOf(element, key);
-        const source = element.querySelector(
-          `[data-thread-source="${CSS.escape(key)}"] mark`,
-        );
-        const from = words && spotOf(words, true);
-        const to = source && spotOf(source, false);
-        return from && to ? [pathToSource(from, to, margin)] : [];
-      };
-      const next = draw();
+      const stops = change.flatMap((id): ThreadStop | [] => {
+        const place = placeOf(element, id);
+        const line = place?.getClientRects()[0];
+        if (place === null || line === undefined) return [];
+        const height = Number.parseFloat(getComputedStyle(place).lineHeight);
+        return {
+          left: (line.left - area.left) / zoom - 3,
+          middle:
+            (line.top - area.top) / zoom +
+            Math.min(height, line.height / zoom) / 2,
+        };
+      });
+      const next = pathsOfChange(stops, margin);
       return () => {
         setPaths((now) => (now.join() === next.join() ? now : next));
         return undefined;
@@ -135,23 +240,84 @@ export function TracedText({
     const watch = watchSize(read);
     watch.observe(element);
     return () => watch.disconnect();
-  }, [key, shown, change]);
+  }, [key, change]);
 
-  const tracing = useMemo(
-    () => ({
+  const tracing = useMemo((): Tracing => {
+    const show = (next: string | undefined) => {
+      setOwn(next);
+      onOpenChange?.(next);
+    };
+    return {
       base,
       open: shown,
-      toggle: (id: string) => {
-        const next = id === shown ? undefined : id;
-        setOwn(next);
-        onOpenChange?.(next);
+      root,
+      toggle: (id) => show(id === shown ? undefined : id),
+      step: (by) => {
+        const all = statementsOf(root.current);
+        const at = all.findIndex(({ dataset }) => dataset["thread"] === shown);
+        const next = all[at + by];
+        if (at < 0 || next === undefined) return;
+        next.focus({ preventScroll: true });
+        next.scrollIntoView({ block: "nearest", behavior: calmly() });
+        show(next.dataset["thread"]);
       },
-    }),
-    [base, shown, onOpenChange],
-  );
+      close: () => {
+        statementsOf(root.current)
+          .find(({ dataset }) => dataset["thread"] === shown)
+          ?.focus({ preventScroll: true });
+        show(undefined);
+      },
+      keep: () => {
+        isKept.current = true;
+      },
+      say: (words) => {
+        if (spoken.current !== null) spoken.current.textContent = words;
+      },
+    };
+  }, [base, shown, onOpenChange]);
+
+  const isOpen = shown !== undefined;
+  useEffect(() => {
+    const page = root.current?.ownerDocument;
+    if (!isOpen || page === undefined) return undefined;
+    const press = ({ target }: PointerEvent) => {
+      const isInside = isKept.current;
+      isKept.current = false;
+      const statement =
+        target instanceof Element ? target.closest(".ui-statement") : null;
+      if (isInside || (statement && root.current?.contains(statement))) return;
+      if (holdsWords(page.activeElement, root.current)) return;
+      setOwn(undefined);
+      onOpenChange?.(undefined);
+    };
+    // Before a dialog around the text hears it, wherever the focus is in there, but after a menu that the sheet has opened.
+    const leave = (event: globalThis.KeyboardEvent) => {
+      const { target } = event;
+      if (event.key !== "Escape" || event.isComposing) return;
+      if (!(target instanceof Node) || root.current === null) return;
+      if (!root.current.contains(target) && !target.contains(root.current))
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      tracing.close();
+    };
+    page.addEventListener("pointerdown", press);
+    page.addEventListener("keydown", leave, true);
+    return () => {
+      page.removeEventListener("pointerdown", press);
+      page.removeEventListener("keydown", leave, true);
+    };
+  }, [isOpen, onOpenChange, tracing]);
+
   return (
-    <div {...rest} ref={root} className={classes("ui-traced-text", className)}>
+    <div
+      {...rest}
+      ref={root}
+      className={classes("ui-traced-text", className)}
+      data-open={isOpen || undefined}
+    >
       <TracingContext value={tracing}>{children}</TracingContext>
+      <span ref={spoken} className="ui-spoken" aria-live="polite" />
       <svg
         className="ui-traced-text__threads"
         data-shown={key !== "" || undefined}
@@ -175,6 +341,38 @@ export interface StatementProps extends Omit<ComponentProps<"span">, "id"> {
   readonly flag?: string;
 }
 
+export interface CarriedWordsProps extends ComponentProps<"mark"> {
+  // In a source that carries several statements: the one these words belong to.
+  readonly of?: string;
+}
+
+// The words of a statement and those of its source that say the same: they light up together.
+export function CarriedWords({ of, className, ...rest }: CarriedWordsProps) {
+  const { open } = use(TracingContext);
+  return (
+    <mark
+      {...rest}
+      className={classes("ui-carried", className)}
+      data-quiet={(of !== undefined && of !== open) || undefined}
+    />
+  );
+}
+
+// The last word, or the last two characters where words have no spaces, so that the sign behind them begins no line.
+const lastWord =
+  /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{P}]{1,2}$|\S{1,14}$/u;
+
+function endOf(children: ReactNode): readonly [ReactNode, string] {
+  const parts = Children.toArray(children);
+  const last = parts.at(-1);
+  if (typeof last !== "string") return [children, ""];
+  const end = lastWord.exec(last)?.[0] ?? "";
+  return [
+    [...parts.slice(0, -1), last.slice(0, last.length - end.length)],
+    end,
+  ];
+}
+
 // Words one can ask for their source. What is certain stays quiet; what the agent has assumed stands out.
 export function Statement({
   id,
@@ -184,21 +382,30 @@ export function Statement({
   children,
   ...rest
 }: StatementProps) {
-  const { base, open, toggle } = use(TracingContext);
+  const { base, open, toggle, step } = use(TracingContext);
   const text = useUiText(
     {
-      ja: { assumed: "仮置き", missing: "不足" },
-      zh: { assumed: "假定", missing: "缺失" },
-      "zh-Hant": { assumed: "推論", missing: "待補" },
-      ko: { assumed: "추정", missing: "누락" },
-      fr: { assumed: "Hypothèse", missing: "Manquant" },
-      en: { assumed: "Assumed", missing: "Missing" },
+      ja: { assumed: "仮置き", missing: "不足", source: "出典あり" },
+      zh: { assumed: "假定", missing: "缺失", source: "附有出处" },
+      "zh-Hant": { assumed: "推論", missing: "待補", source: "附有出處" },
+      ko: { assumed: "추정", missing: "누락", source: "출처 있음" },
+      fr: {
+        assumed: "Hypothèse",
+        missing: "Manquant",
+        source: "Source disponible",
+      },
+      en: {
+        assumed: "Assumed",
+        missing: "Missing",
+        source: "Source available",
+      },
     },
     {},
   );
   const { noteStart, hasMarked } = useMarking();
   const isOpen = open === id;
   const word = flag ?? (certainty === "sourced" ? undefined : text[certainty]);
+  const [start, end] = endOf(children);
   return (
     <span
       role="button"
@@ -215,20 +422,40 @@ export function Statement({
         if (!hasMarked(event, event.currentTarget)) toggle(id);
       }}
       onKeyDown={(event: KeyboardEvent) => {
-        if (event.key !== "Enter" && event.key !== " ") return;
+        if (event.key === "Enter" || event.key === " ") toggle(id);
+        else if (!isOpen) return;
+        else if (event.key === "ArrowDown" || event.key === "ArrowRight")
+          step(1);
+        else if (event.key === "ArrowUp" || event.key === "ArrowLeft") step(-1);
+        else return;
         event.preventDefault();
-        toggle(id);
       }}
     >
-      <span className="ui-statement__words">{children}</span>
-      {word !== undefined && (
-        <>
-          {" "}
-          <Badge tone="warning" className="ui-statement__flag">
-            {word}
-          </Badge>
-        </>
-      )}
+      <span className="ui-statement__words">{start}</span>
+      <span className="ui-statement__end">
+        <span className="ui-statement__words">{end}</span>
+        {word === undefined ? (
+          <span className="ui-statement__sign">
+            <Icon icon={Quote} size={12} />
+            <span className="ui-spoken">{text.source}</span>
+          </span>
+        ) : (
+          <>
+            {" "}
+            <Badge
+              tone={certainty === "missing" ? "warning" : "neutral"}
+              leading={
+                certainty === "assumed" ? (
+                  <Icon icon={AgentIcon} size={12} />
+                ) : undefined
+              }
+              className="ui-statement__flag"
+            >
+              {word}
+            </Badge>
+          </>
+        )}
+      </span>
     </span>
   );
 }
@@ -237,33 +464,104 @@ export interface ThreadPlaceProps extends Omit<ComponentProps<"div">, "id"> {
   readonly id: string;
 }
 
-// Anything else a change can reach, such as a row of a table.
+// Anything else a change can reach, such as a row of a table. With the id of a statement in it, the whole row lies on the
+// sheet and not the words alone.
 export function ThreadPlace({ id, ...rest }: ThreadPlaceProps) {
-  return <div {...rest} data-thread={id} />;
+  const { open } = use(TracingContext);
+  return (
+    <div {...rest} data-thread={id} data-raised={open === id || undefined} />
+  );
 }
 
-export interface StatementSourceProps extends Omit<
-  ComponentProps<"div">,
-  "title"
-> {
-  // The id of the statement. It stands below the paragraph the statement is in.
-  readonly of: string;
+export interface SourceQuoteProps extends Omit<ComponentProps<"div">, "title"> {
   readonly icon?: LucideIcon;
   readonly title?: ReactNode;
-  // Where in it: a page, a sheet, a minute.
+  // Where in it: a page, a sheet, a minute. Several facts, such as who speaks and when, are a list.
   readonly place?: ReactNode;
-  // The words around, and between them those the statement rests on, to which the thread leads.
+  // The words around, and between them those the statement rests on. Several of them, or words for several statements, go
+  // into `children` as `CarriedWords`.
   readonly before?: string;
   readonly words?: string;
   readonly after?: string;
-  // Without a source: why the agent has written it all the same.
-  readonly reason?: ReactNode;
   // A button that opens the document there, or plays the moment.
   readonly action?: ReactNode;
 }
 
-export function StatementSource({
+// One passage of one source. Several stand below each other in a `StatementSource`.
+export function SourceQuote({
+  icon,
+  title,
+  place,
+  before,
+  words,
+  after,
+  action,
+  className,
+  children,
+  ...rest
+}: SourceQuoteProps) {
+  const id = useId();
+  const { at, steps } = use(StepsContext);
+  const hasSteps = at === id && steps !== undefined;
+  return (
+    <div {...rest} className={classes("ui-source-quote", className)}>
+      {(words !== undefined || children !== undefined) && (
+        <blockquote className="ui-source-quote__words">
+          {children ?? (
+            <>
+              {before}
+              <CarriedWords>{words}</CarriedWords>
+              {after}
+            </>
+          )}
+        </blockquote>
+      )}
+      {title !== undefined && (
+        <div
+          className="ui-source-quote__place"
+          data-line={id}
+          data-steps={hasSteps || undefined}
+        >
+          <span className="ui-source-quote__title">
+            {icon !== undefined && <Icon icon={icon} size={14} />}
+            <span className="ui-shortened">{title}</span>
+          </span>
+          {Children.map(place, (fact) => (
+            <span className="ui-source-quote__where ui-tabular">{fact}</span>
+          ))}
+          {action}
+          {hasSteps && steps}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export interface StatementSourceProps extends SourceQuoteProps {
+  // The id of the statement, or of each one that rests on it. It stands anywhere in the text.
+  readonly of: string | readonly string[];
+  // Without a source: why the agent has written it all the same.
+  readonly reason?: ReactNode;
+}
+
+export function StatementSource({ of, ...rest }: StatementSourceProps) {
+  const { open } = use(TracingContext);
+  const isOpen = open !== undefined && [of].flat().includes(open);
+  const [shown, setShown] = useState(open);
+  if (isOpen && shown !== open) setShown(open);
+  const { mounted, closing } = usePresence(isOpen);
+  if (!mounted || shown === undefined) return null;
+  return <Sheet key={shown} {...rest} of={shown} closing={closing} />;
+}
+
+interface SheetProps extends Omit<StatementSourceProps, "of"> {
+  readonly of: string;
+  readonly closing: boolean;
+}
+
+function Sheet({
   of,
+  closing,
   icon,
   title,
   place,
@@ -275,45 +573,352 @@ export function StatementSource({
   className,
   children,
   ...rest
-}: StatementSourceProps) {
-  const { base, open } = use(TracingContext);
+}: SheetProps) {
+  const { base, root, step, keep, say } = use(TracingContext);
+  const sheet = useRef<HTMLDivElement>(null);
+  const shape = useRef<SVGPathElement>(null);
+  const [neighbours, setNeighbours] = useState<readonly boolean[]>();
+  const [stepsAt, setStepsAt] = useState<string>();
+  const text = useUiText(
+    {
+      ja: { previous: "前の文", next: "次の文", source: "この文の出典" },
+      zh: { previous: "上一句", next: "下一句", source: "这句话的出处" },
+      "zh-Hant": { previous: "上一句", next: "下一句", source: "這句話的出處" },
+      ko: {
+        previous: "이전 문장",
+        next: "다음 문장",
+        source: "이 문장의 출처",
+      },
+      fr: {
+        previous: "Phrase précédente",
+        next: "Phrase suivante",
+        source: "Source de cette phrase",
+      },
+      en: {
+        previous: "Previous sentence",
+        next: "Next sentence",
+        source: "Source of this sentence",
+      },
+    },
+    {},
+  );
+
+  useLayoutEffect(() => {
+    const element = sheet.current;
+    // The ref of the text is not set yet when a sheet is open from the start.
+    const box = element?.closest<HTMLElement>(".ui-traced-text") ?? null;
+    if (box === null || element === null || closing) return undefined;
+    const all = statementsOf(box);
+    const at = all.findIndex(({ dataset }) => dataset["thread"] === of);
+    setNeighbours(
+      at < 0 || all.length < 2 ? undefined : [at > 0, at < all.length - 1],
+    );
+    // Decided when it opens and when the text gets another width, so that nothing changes sides under the eye.
+    let side:
+      | {
+          readonly isAbove: boolean;
+          readonly room: number;
+          readonly top: number;
+          readonly bottom: number;
+        }
+      | undefined;
+    let sideAt = 0;
+    const read = () => {
+      const anchor = placeOf(box, of);
+      if (anchor === null) return undefined;
+      const area = box.getBoundingClientRect();
+      const zoom = area.width / box.offsetWidth || 1;
+      const origin = (element.offsetParent ?? box).getBoundingClientRect();
+      const style = getComputedStyle(box);
+      const lineHeight = Number.parseFloat(style.lineHeight);
+      const fromBox = (rect: DOMRect): SheetRow => ({
+        left: (rect.left - area.left) / zoom,
+        right: (rect.right - area.left) / zoom,
+        top: (rect.top - area.top) / zoom,
+        bottom: (rect.bottom - area.top) / zoom,
+      });
+      const width = area.width / zoom;
+      const lined = (row: SheetRow): SheetRow => {
+        const middle = (row.top + row.bottom) / 2;
+        return {
+          left: row.left - outset,
+          right: row.right + outset,
+          top: middle - lineHeight / 2,
+          bottom: middle + lineHeight / 2,
+        };
+      };
+      const words = [
+        ...anchor.querySelectorAll(".ui-statement__words, .ui-statement__end"),
+      ];
+      const rows = anchor.matches(".ui-statement")
+        ? linesOf(
+            words
+              .flatMap((each) => [...each.getClientRects()])
+              .filter((rect) => rect.width > 0)
+              .map((rect) => lined(fromBox(rect))),
+          )
+        : [fromBox(anchor.getBoundingClientRect())];
+      const first = rows[0];
+      const last = rows.at(-1);
+      if (first === undefined || last === undefined) return undefined;
+      const content = element.firstElementChild as HTMLElement;
+      const scroller = content.querySelector<HTMLElement>(
+        ":scope > .ui-statement-source__scroll > .ui-scroll-area__viewport",
+      );
+      if (scroller === null) return undefined;
+      const scrollerTop = scroller.getBoundingClientRect().top;
+      const heightOf = (part: Element | null | undefined) =>
+        (part?.getBoundingClientRect().height ?? 0) / zoom;
+      const endOf = (part: Element) =>
+        (part.getBoundingClientRect().bottom - scrollerTop) / zoom +
+        scroller.scrollTop;
+      const places = content.querySelectorAll<HTMLElement>("[data-line]");
+      const line = places[places.length - 1];
+      const isSingle =
+        places.length === 1 && line?.parentElement?.parentElement === scroller;
+      const wordsEnd = line?.previousElementSibling
+        ? endOf(line.previousElementSibling)
+        : 0;
+      // Not by the line itself, which stays in view, nor by what the page could scroll: the hint of a button lies lower
+      // and counts there although it is hidden.
+      const lineEnd = isSingle ? wordsEnd + heightOf(line) : 0;
+      const lowest = [...scroller.children].findLast(
+        (each) => each.getClientRects().length > 0,
+      );
+      const around = content.offsetHeight - scroller.clientHeight;
+      const whole = Math.round(
+        around +
+          Math.max(
+            lineEnd,
+            lowest
+              ? endOf(lowest) +
+                  Number.parseFloat(getComputedStyle(lowest).marginBlockEnd)
+              : 0,
+          ),
+      );
+      if (side === undefined || sideAt !== width) {
+        const view = viewOf(box, anchor);
+        const below = (view.bottom - area.top) / zoom - last.bottom - 8;
+        const above = first.top + (area.top - view.top) / zoom - 8;
+        // What the page has opened by itself outside the view is read later: it has all the room it needs.
+        const isLater =
+          below < 0 && !box.contains(box.ownerDocument.activeElement);
+        const isAbove =
+          !isLater &&
+          whole > below &&
+          above > below &&
+          above >= Math.min(whole, least);
+        const room = isAbove ? above : isLater ? Infinity : below;
+        side = {
+          isAbove,
+          room: Math.max(room, least),
+          top: (view.top - area.top) / zoom + 1,
+          bottom: (view.bottom - area.top) / zoom - 1,
+        };
+        sideAt = width;
+      }
+      const { isAbove, room } = side;
+      const lines = textLinesOf(box, element).map(fromBox);
+      const controls = controlsOf(box, element).map(fromBox);
+      const covered = [...lines, ...controls].map((each) =>
+        isAbove ? { top: -each.bottom, bottom: -each.top } : each,
+      );
+      const from = isAbove ? -first.top : last.bottom;
+      const wished = from + Math.min(whole, tallest, room);
+      const past = wished + pastTheLine(wished, covered, clear);
+      const upTo = upToTheLine(from + room, covered, clear);
+      const size =
+        (past > from + room && upTo - from >= least ? upTo : past) - from;
+      const height = Math.min(whole, size);
+      const extra = size - height;
+      const seen = height - around;
+      // Below the line that names the place there may be more; above it the quote goes on.
+      const fade = isSingle
+        ? lineEnd > seen + 1
+          ? heightOf(line) + 32
+          : Math.max(0, Math.min(40, seen - lineEnd))
+        : 40;
+      const top = isAbove ? first.top - height - extra : last.bottom;
+      const own: SheetRow = {
+        left: -reach,
+        right: width + reach,
+        top,
+        bottom: top + height + extra,
+      };
+      // Only the line the sheet does not touch shares its row with the sentence beside it.
+      const shared = rows.length === 1 ? -1 : isAbove ? rows.length - 1 : 0;
+      const joined = rows.map((row, index): SheetRow => {
+        const keepsLeft = !isAbove && index === 0 && row.left > 0;
+        const keepsRight = isAbove && index === shared;
+        return {
+          left: keepsLeft ? row.left : -reach,
+          right: keepsRight ? row.right : width + reach,
+          top:
+            rows[index - 1]?.bottom ??
+            (isAbove
+              ? row.top
+              : edgeAt(row.top, controls, side?.top ?? -Infinity)),
+          bottom:
+            isAbove && index === rows.length - 1
+              ? -edgeAt(
+                  -row.bottom,
+                  controls.map(({ top, bottom }) => ({
+                    top: -bottom,
+                    bottom: -top,
+                  })),
+                  -(side?.bottom ?? Infinity),
+                )
+              : row.bottom,
+        };
+      });
+      const drawn = sheetShape(
+        isAbove ? [own, ...joined] : [...joined, own],
+        corner,
+      );
+      const foot =
+        area.height / zoom - Number.parseFloat(style.paddingBlockEnd);
+      const growth = isAbove ? 0 : Math.max(0, Math.ceil(own.bottom - foot));
+      return () => {
+        element.style.left = `${(area.left - origin.left) / zoom}px`;
+        element.style.top = `${(area.top - origin.top) / zoom}px`;
+        element.style.width = `${width}px`;
+        content.style.top = `${top}px`;
+        content.toggleAttribute("data-scrolls", whole > height + 1);
+        content.toggleAttribute("data-single", isSingle);
+        scroller.parentElement?.style.setProperty(
+          "--scroll-fade-bottom",
+          `${Math.round(fade)}px`,
+        );
+        content.style.maxHeight = `${height}px`;
+        content.style.marginBlockStart = `${extra / 2}px`;
+        shape.current?.setAttribute("d", drawn);
+        box.style.setProperty("--sheet-room", `${growth}px`);
+        setStepsAt(line?.dataset["line"] ?? "");
+        return undefined;
+      };
+    };
+    read()?.();
+    const content = element.firstElementChild as HTMLElement;
+    say(
+      [
+        ...content.querySelectorAll(
+          ".ui-source-quote__words, .ui-source-quote__title, .ui-source-quote__where, .ui-statement-source__reason",
+        ),
+      ]
+        .map((each) => each.textContent)
+        .join(" "),
+    );
+    const carried = content.querySelector<HTMLElement>(
+      ".ui-carried:not([data-quiet])",
+    );
+    const view = content.querySelector(".ui-scroll-area__viewport");
+    if (view && carried && content.hasAttribute("data-scrolls")) {
+      const { top, bottom } = carried.getBoundingClientRect();
+      const frame = view.getBoundingClientRect();
+      const line = content.hasAttribute("data-single")
+        ? content.querySelector("[data-line]")
+        : null;
+      const end = frame.bottom - (line?.getBoundingClientRect().height ?? 0);
+      if (bottom > end) view.scrollTop += (top + bottom - frame.top - end) / 2;
+    }
+    const watch = watchSize(read);
+    watch.observe(box);
+    watch.observe(content);
+    return () => {
+      watch.disconnect();
+      box.style.removeProperty("--sheet-room");
+      say("");
+    };
+  }, [of, closing, say]);
+
+  const opener = useRef<Element>(null);
+  useLayoutEffect(() => {
+    opener.current = sheet.current?.ownerDocument.activeElement ?? null;
+  }, []);
+  useEffect(() => {
+    if (!closing) return;
+    const element = sheet.current;
+    const focused = element?.ownerDocument.activeElement;
+    const isLost =
+      focused === element?.ownerDocument.body ||
+      element?.contains(focused ?? null);
+    if (!isLost) return;
+    const back =
+      statementsOf(root.current).find(
+        ({ dataset }) => dataset["thread"] === of,
+      ) ?? opener.current;
+    if (back instanceof HTMLElement) back.focus({ preventScroll: true });
+  }, [closing, of, root]);
+
+  const steps = neighbours && (
+    <div className="ui-statement-source__steps">
+      <IconButton
+        label={text.previous}
+        size="regular"
+        tone="plain"
+        tooltip={false}
+        disabled={!neighbours[0]}
+        onClick={() => step(-1)}
+      >
+        <Icon icon={ChevronUp} />
+      </IconButton>
+      <IconButton
+        label={text.next}
+        size="regular"
+        tone="plain"
+        tooltip={false}
+        disabled={!neighbours[1]}
+        onClick={() => step(1)}
+      >
+        <Icon icon={ChevronDown} />
+      </IconButton>
+    </div>
+  );
+
   return (
-    <Collapsible open={open === of}>
-      <CollapsiblePanel className="ui-statement-source__panel">
-        <div
-          {...rest}
-          id={`${base}-${of}`}
-          className={classes("ui-statement-source ui-encloses", className)}
-          data-thread-source={of}
+    <div
+      {...rest}
+      ref={sheet}
+      id={closing ? undefined : `${base}-${of}`}
+      role="group"
+      aria-label={text.source}
+      className={classes("ui-statement-source", className)}
+      {...presenceProps(closing)}
+      onPointerDownCapture={(event: PressEvent<HTMLDivElement>) => {
+        keep();
+        rest.onPointerDownCapture?.(event);
+      }}
+    >
+      <div className="ui-statement-source__content">
+        <ScrollArea
+          className="ui-statement-source__scroll"
+          viewportClassName="ui-statement-source__view"
         >
-          {title !== undefined && (
-            <div className="ui-statement-source__head">
-              {icon !== undefined && <Icon icon={icon} />}
-              <span className="ui-statement-source__title">{title}</span>
-              {place !== undefined && (
-                <span className="ui-statement-source__place ui-tabular">
-                  {place}
-                </span>
-              )}
-              {action}
-            </div>
-          )}
-          {words !== undefined && (
-            <blockquote className="ui-statement-source__quote">
-              {before}
-              <mark>{words}</mark>
-              {after}
-            </blockquote>
-          )}
-          {reason !== undefined && (
-            <p className="ui-statement-source__reason">
-              <Icon icon={AgentIcon} />
-              <span>{reason}</span>
-            </p>
-          )}
-          {children}
-        </div>
-      </CollapsiblePanel>
-    </Collapsible>
+          <StepsContext value={{ at: stepsAt, steps }}>
+            <SourceQuote
+              icon={icon}
+              title={title}
+              place={place}
+              before={before}
+              words={words}
+              after={after}
+              action={action}
+            />
+            {reason !== undefined && (
+              <div className="ui-statement-source__reason">
+                <Icon icon={AgentIcon} />
+                <span>{reason}</span>
+                {stepsAt === "" && steps}
+              </div>
+            )}
+            {children}
+          </StepsContext>
+        </ScrollArea>
+        {stepsAt === "" && reason === undefined && steps}
+      </div>
+      <svg className="ui-statement-source__ground" aria-hidden>
+        <path ref={shape} />
+      </svg>
+    </div>
   );
 }

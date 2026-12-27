@@ -98,6 +98,15 @@ test("an icon of a list beside two lines has the ground of a sign", () =>
     "background: #eee",
   ));
 
+test("an icon is measured only once it stands still", () =>
+  both(
+    bareSigns,
+    (style) =>
+      `<style>@keyframes turn { from { transform: rotateX(70deg) } to { transform: rotateX(69deg) } }</style><div style="display: flex; transform: rotateX(70deg); ${style}">${icon("")}<span>Lunch order</span></div>`,
+    "",
+    "animation: turn 60s",
+  ));
+
 test("a label is not cut without an ellipsis", () =>
   both(
     clippedTexts,

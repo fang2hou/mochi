@@ -47,10 +47,28 @@ export function bareSigns(): string[] {
     return lines;
   };
 
+  // A card that turns over is drawn narrower on its way than it is.
+  const moving = document
+    .getAnimations()
+    .flatMap(({ effect, playState }) =>
+      playState === "running" &&
+      effect instanceof KeyframeEffect &&
+      effect.getComputedTiming().endTime !== Infinity &&
+      effect
+        .getKeyframes()
+        .some((frame) =>
+          ["transform", "scale", "rotate", "translate"].some(
+            (property) => property in frame,
+          ),
+        )
+        ? [effect.target]
+        : [],
+    );
   const found = new Set<string>();
   for (const icon of document.querySelectorAll("svg.ui-icon")) {
     if (icon.closest(`${menus}, [data-mochi-ok]`) !== null) continue;
     if (!icon.checkVisibility({ opacityProperty: true })) continue;
+    if (moving.some((element) => element?.contains(icon))) continue;
     const row = icon.parentElement;
     const words = icon.nextElementSibling;
     if (row === null || words === null) continue;

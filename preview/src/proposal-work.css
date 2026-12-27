@@ -133,8 +133,7 @@
 }
 
 /* What has changed is on gold for a moment, where the thread has led to it. */
-.pv-proposal
-  :is(.ui-statement[data-fresh] > .ui-statement__words, div[data-fresh]) {
+.pv-proposal :is(.ui-statement, div)[data-fresh] {
   border-radius: var(--radius-tag);
   animation: pv-proposal-fresh 1500ms var(--ease-leave);
 }

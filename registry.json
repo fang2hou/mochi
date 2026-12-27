@@ -236,6 +236,7 @@
         "fang2hou/mochi/selection-drawing",
         "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/separator",
+        "fang2hou/mochi/sheet-shape",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/sidebar",
         "fang2hou/mochi/sidebar-inset",
@@ -5687,6 +5688,21 @@
       ]
     },
     {
+      "name": "sheet-shape",
+      "type": "registry:ui",
+      "title": "sheet-shape",
+      "description": "Outline of a sheet that is one body with the lines of a sentence, and where it ends without cutting a line; used by traced-text.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/sheet-shape.ts",
+          "type": "registry:ui",
+          "target": "@ui/sheet-shape.ts"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:ui",
       "title": "Shimmer text",
@@ -6875,16 +6891,20 @@
       "name": "traced-text",
       "type": "registry:ui",
       "title": "Traced text",
-      "description": "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches.",
+      "description": "A text an agent wrote whose sentences lead back to their sources: a press lays the very words of the source on a sheet right below the sentence, and no line of the text moves. What is assumed or missing stands out before. A thread in the margin shows every place a change touches. Sheet and thread need 14 px of padding around the text. In place of the box below the paragraph, StatementSource is now the sheet and takes several statements in of and several SourceQuote; CarriedWords marks the words that carry each other; several facts in place are a list. A bar that rests over the text stands in the scroll-margin-block of the statements, and the sheet keeps clear of it.",
       "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/badge",
-        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/button",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/marked-text",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/selected-lines",
+        "fang2hou/mochi/sheet-shape",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/thread-path",
         "fang2hou/mochi/together",

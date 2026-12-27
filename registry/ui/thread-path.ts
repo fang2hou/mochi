@@ -1,32 +1,6 @@
-export interface ThreadSpot {
-  readonly left: number;
-  readonly right: number;
-  // The line under the words.
-  readonly foot: number;
-}
-
 const widestBend = 8;
 
 const written = (value: number) => Math.round(value * 10) / 10;
-
-// From under some words out to the margin, along it, and in again under the words they rest on.
-export function pathToSource(
-  from: ThreadSpot,
-  to: ThreadSpot,
-  margin: number,
-): string {
-  const down = to.foot >= from.foot;
-  const round = Math.min(widestBend, Math.abs(to.foot - from.foot) / 2);
-  const step = down ? round : -round;
-  return [
-    `M${written(from.right)} ${written(from.foot)}`,
-    `H${written(margin + round)}`,
-    `q${-round} 0 ${-round} ${step}`,
-    `V${written(to.foot - step)}`,
-    `q0 ${step} ${round} ${step}`,
-    `H${written(to.right)}`,
-  ].join("");
-}
 
 export interface ThreadStop {
   readonly left: number;

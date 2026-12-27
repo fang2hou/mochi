@@ -37,18 +37,20 @@ export default function TracedTextScene() {
   const beat = useBeats(500, 1200);
   return (
     <Scene name="traced-text" beat={beat}>
-      <TracedText open={beat === 1 ? null : "opening"}>
-        <Statement id="opening">{t.statement}</Statement>
-        <StatementSource
-          of="opening"
-          icon={Mic}
-          title={t.source}
-          place="12:40"
-          before={t.before}
-          words={t.words}
-          after={t.after}
-        />
-      </TracedText>
+      <div>
+        <TracedText open={beat === 1 ? null : "opening"}>
+          <Statement id="opening">{t.statement}</Statement>
+          <StatementSource
+            of="opening"
+            icon={Mic}
+            title={t.source}
+            place="12:40"
+            before={t.before}
+            words={t.words}
+            after={t.after}
+          />
+        </TracedText>
+      </div>
     </Scene>
   );
 }
