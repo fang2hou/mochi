@@ -77,7 +77,10 @@ export function SourceConflict({
           return (
             <div
               key={side.value}
-              className="ui-source-conflict__side ui-lined"
+              className={classes(
+                "ui-source-conflict__side ui-encloses ui-lined",
+                isChosen && "ui-gold-ground",
+              )}
               data-state={
                 value === undefined ? "open" : isChosen ? "chosen" : "left"
               }
@@ -122,6 +125,7 @@ export function SourceConflict({
                 ) : (
                   value === undefined && (
                     <Button
+                      className="ui-source-conflict__choose"
                       tone="secondary"
                       size="small"
                       disabled={locked}

@@ -500,7 +500,7 @@ function InAList() {
         margin: 0,
         padding: "var(--space-2)",
         border: "1px solid var(--color-border)",
-        borderRadius: "var(--surface-radius-control)",
+        borderRadius: "calc(16px + 11px * var(--squircle-offset))",
         cornerShape: "squircle",
         listStyle: "none",
       }}

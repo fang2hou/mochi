@@ -352,6 +352,15 @@
     );
   }
 
+  /* The other way round: a card whose size follows its content, with a regular or small button in its corner. It says
+     the inset, pads itself by it on every side, and takes `--enclosing-radius`. */
+  .ui-encloses {
+    --enclosing-radius: calc(
+      min(var(--radius-button), var(--enclosed-height, 32px) / 2) +
+        var(--enclosed-inset) * var(--squircle-offset)
+    );
+  }
+
   .ui-hover-fade {
     transition-property:
       background-color, border-color, color, box-shadow, opacity;
