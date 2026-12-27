@@ -1,0 +1,25 @@
+.pv-star-link__star {
+  fill: transparent;
+  transition:
+    fill var(--fade-in),
+    scale var(--duration-lively) var(--spring-lively);
+}
+
+.pv-star-link:focus-visible .pv-star-link__star {
+  fill: var(--color-accent-fill);
+  scale: 1.15;
+}
+
+@media (hover: hover) {
+  .pv-star-link:hover .pv-star-link__star {
+    fill: var(--color-accent-fill);
+    scale: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-star-link .pv-star-link__star {
+    scale: none;
+    transition: none;
+  }
+}

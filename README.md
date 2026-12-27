@@ -8,6 +8,8 @@ Named after the Japanese rice cake, mochi has a soft, responsive feel: rounded s
 
 Keyboard navigation, focus management, and screen reader roles and labels come built in through Base UI.
 
+A [star on GitHub](https://github.com/fang2hou/mochi) helps more people see mochi.
+
 - The live preview includes interactive examples, copyable code, prop tables, and design tokens for every component in English, Japanese, Simplified and Traditional Chinese, Korean, and French.
 - Set up with a coding agent in one step using [the setup prompt, agent skill, and MCP configuration](#set-up-with-your-agent).
 - Contributing and architecture guidelines: [AGENTS.md](AGENTS.md).

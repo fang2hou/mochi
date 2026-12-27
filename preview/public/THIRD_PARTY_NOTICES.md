@@ -7,6 +7,7 @@ The marks of npm, pnpm and Bun in `preview/src/package-marks.ts` are drawn for t
 - The hash of three numbers and the value noise in `preview/src/mochi-shader.ts`, from <https://www.shadertoy.com/view/4sfGzS>: Copyright © 2013 Inigo Quilez
 - The hash of two numbers in the same file, from "Hash without Sine", <https://www.shadertoy.com/view/4djSRW>: Copyright (c) 2014 David Hoskins
 - The marks of Claude and Codex in `preview/src/agent-marks.ts`, and the stops of the gradient of Codex, from <https://github.com/lobehub/lobe-icons>: Copyright (c) 2023 LobeHub. The marks themselves belong to their owners, Anthropic and OpenAI; they only name the agents here and do not mean that either endorses mochi.
+- The mark of GitHub in `preview/src/github-mark.ts`, from <https://github.com/lobehub/lobe-icons>: Copyright (c) 2023 LobeHub. The mark itself belongs to GitHub; it only stands on the links to the repository and does not mean that GitHub endorses mochi.
 - The small script Vite adds to the built page: Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
 
 These are under the MIT License:

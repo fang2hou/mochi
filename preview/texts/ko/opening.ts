@@ -26,6 +26,7 @@ export default {
     dark: "다크 모드 적용",
     darkNote:
       "기본으로 시스템 설정을 따릅니다. 특정 영역만 고정하려면 해당 요소에 dark나 light 클래스를 붙이세요.",
+    closing: "더 많은 사람이 mochi를 볼 수 있게",
   },
   agentSetupTexts: {
     title: "코딩 에이전트에게 초기 설정 맡기기",

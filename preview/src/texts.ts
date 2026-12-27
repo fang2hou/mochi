@@ -48,6 +48,9 @@ export const frameTexts = defineTexts({
     unloadedNote:
       "通信が切れたか、サイトが更新されたようです。もう一度読み込んでみてください。",
     loadAnew: "再読み込み",
+    repository: "GitHub リポジトリ",
+    star: "スター",
+    starName: "スター、GitHub で mochi にスターをつける",
   },
   zh: {
     navigation: "组件",
@@ -94,6 +97,9 @@ export const frameTexts = defineTexts({
     unloaded: "页面加载失败",
     unloadedNote: "可能是网络中断，或站点刚刚更新。",
     loadAnew: "重新加载",
+    repository: "GitHub 仓库",
+    star: "Star",
+    starName: "Star，在 GitHub 上给 mochi 点 Star",
   },
   en: {
     navigation: "Components",
@@ -141,6 +147,9 @@ export const frameTexts = defineTexts({
     unloadedNote:
       "Your connection may have dropped, or the site was just updated.",
     loadAnew: "Reload",
+    repository: "GitHub repository",
+    star: "Star",
+    starName: "Star mochi on GitHub",
   },
 });
 
@@ -161,6 +170,7 @@ export const openingTexts = defineTexts({
     dark: "ダークモードを設定する",
     darkNote:
       "OS の設定に合わせてライトとダークが切り替わります。要素に dark または light クラスを付けると、その内側だけ外観を固定できます。",
+    closing: "もっと多くの人に mochi を届ける",
   },
   zh: {
     line: "手感软糯的 React 组件。",
@@ -175,6 +185,7 @@ export const openingTexts = defineTexts({
     dark: "适配深色模式",
     darkNote:
       "默认跟随系统外观。给任意元素加上 dark 或 light 类名，即可把对应区域固定为深色或浅色。",
+    closing: "让更多人看见 mochi",
   },
   en: {
     line: "React components with a soft touch.",
@@ -192,5 +203,6 @@ export const openingTexts = defineTexts({
     dark: "Enable dark mode",
     darkNote:
       "Pages match the system theme by default. Add the dark or light class to any element to force that mode inside it.",
+    closing: "Help more people see mochi",
   },
 });

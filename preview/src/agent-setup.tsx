@@ -40,6 +40,7 @@ import { CopyCommand } from "./copy-command";
 import { JointedText } from "./jointed-text";
 import { useLanguage, useTexts } from "./language";
 import { PackageManagerControl, usePackageManager } from "./package-manager";
+import { StarLink } from "./repository-link";
 import { frameTexts } from "./texts";
 import "./agent-setup.css";
 
@@ -165,6 +166,7 @@ export function AgentSetup() {
         <div className="pv-agents__actions">
           <CopyPromptButton tone="primary">{t.copy}</CopyPromptButton>
           <PromptDialog />
+          <StarLink />
         </div>
       </div>
       <div className="pv-agents__choice">

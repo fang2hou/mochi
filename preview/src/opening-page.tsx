@@ -7,10 +7,12 @@ import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { CopyCommandWithChoice } from "./copy-command";
 import { demos, groupNames, groups, type Demo } from "./demos";
+import { JointedText } from "./jointed-text";
 import { useLanguage, useTexts } from "./language";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
 import { usePackageManager } from "./package-manager";
+import { StarLink } from "./repository-link";
 import { useRoom } from "./room";
 import { fullRows } from "./row-sums";
 import { samePlace } from "./same-place";
@@ -123,6 +125,12 @@ export function OpeningPage() {
             <Tiles demos={demos.filter((demo) => demo.group === group)} />
           </section>
         ))}
+        <footer className="pv-opening__end">
+          <p>
+            <JointedText text={t.closing} />
+          </p>
+          <StarLink withStar />
+        </footer>
       </div>
     </ScrollArea>
   );
