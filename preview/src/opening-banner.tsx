@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { type MouseEvent, useLayoutEffect, useRef } from "react";
 import { installCommand } from "../../tooling/brand";
 import {
   mochi as mochiCurve,
@@ -19,6 +19,16 @@ import { openingTexts } from "./texts";
 import "./opening-banner.css";
 
 const outline = pathOf(mochiCurve(), 40);
+// The name in the heading is a drawing, so all of its line is ground too.
+const grounds =
+  ".pv-banner__content, .pv-banner__title, .pv-banner__title > h1, .pv-banner__start";
+
+// Beside the mochi lies empty ground, where a second quick press would select the nearest sentence.
+function keepSentences(event: MouseEvent<HTMLElement>) {
+  const isGround =
+    event.target instanceof Element && event.target.matches(grounds);
+  if (event.detail > 1 && isGround) event.preventDefault();
+}
 
 export function OpeningBanner() {
   const t = useTexts(openingTexts);
@@ -42,7 +52,7 @@ export function OpeningBanner() {
   return (
     <header className="pv-banner">
       <div ref={ground} className="pv-banner__ground" aria-hidden />
-      <div className="pv-banner__content">
+      <div className="pv-banner__content" onMouseDown={keepSentences}>
         <div className="pv-banner__title">
           <h1>
             <Wordmark />
@@ -52,7 +62,12 @@ export function OpeningBanner() {
           </p>
           <Flavours />
         </div>
-        <div ref={mochi} className="pv-banner__mochi" data-own-way aria-hidden>
+        <div
+          ref={mochi}
+          className="pv-banner__mochi ui-chrome"
+          data-own-way
+          aria-hidden
+        >
           <svg
             viewBox={`0 0 ${mochiWidth} ${mochiHeight}`}
             preserveAspectRatio="none"
