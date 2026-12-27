@@ -21,7 +21,7 @@ export const texts = defineTexts({
   en: {
     saved: "Visa ending 4242",
     wallet: "apple-pay",
-    cash: "Cash at a store",
+    cash: "Pay in store",
   },
 });
 

@@ -20,8 +20,4 @@
     transform-origin: 0 0;
     white-space: normal;
   }
-
-  .pv-scene--payment-method .ui-payment-method__mark:not(:has(.ui-card-face)) {
-    width: 20px;
-  }
 }
