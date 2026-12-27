@@ -9,8 +9,8 @@
 }
 
 .pv-scene--number-field input {
-  flex: 1 0 20px;
-  min-width: 20px;
+  flex: 1 0 24px;
+  min-width: 24px;
   color: var(--color-text-strong);
   font-size: 24px;
   font-weight: 700;

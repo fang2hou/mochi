@@ -1,5 +1,5 @@
 .pv-scene--approval .ui-approval {
-  width: 236px;
+  width: 240px;
   padding: 16px;
   gap: 14px;
   box-shadow: var(--shadow-floating);
@@ -9,6 +9,10 @@
 
 .pv-scene--approval .ui-approval__buttons {
   justify-self: stretch;
+}
+
+.pv-scene--approval .ui-button {
+  padding-inline: 8px;
 }
 
 .pv-scene--approval[data-beat="1"] .ui-button--primary {

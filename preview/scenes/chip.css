@@ -10,6 +10,7 @@
 
 .pv-guests__one {
   display: grid;
+  flex: none;
   grid-template-columns: 1fr;
   transition:
     grid-template-columns 320ms var(--ease-move),

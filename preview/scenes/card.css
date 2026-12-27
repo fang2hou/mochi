@@ -1,6 +1,6 @@
 .pv-trip.ui-card {
-  width: 240px;
-  height: 144px;
+  width: min(256px, 100cqw - 16px);
+  height: 152px;
   padding: 18px 14px 18px 18px;
   overflow: clip;
   box-shadow: var(--shadow-raised);

@@ -35,10 +35,13 @@
 
 /* The way back has the focus, and the pointer thinks better of it. */
 .pv-scene--alert-dialog .ui-dialog {
-  --ui-dialog-width: 204px;
+  --ui-dialog-width: min(244px, 100cqw - 16px);
   --ui-dialog-gap: 0px;
   --ui-dialog-padding: 16px;
-  --ui-dialog-radius: calc(26px * var(--squircle-extent));
+  --ui-dialog-radius: calc(
+    min(var(--radius-button), 18px) + var(--ui-dialog-padding) *
+      var(--squircle-offset)
+  );
   align-items: center;
   max-height: none;
   overflow: visible;
@@ -61,6 +64,10 @@
   align-self: stretch;
 }
 
+.pv-scene--alert-dialog .ui-button {
+  padding-inline: 10px;
+}
+
 .pv-scene--alert-dialog .ui-button--ghost {
   outline: 2px solid var(--color-accent-ink);
   outline-offset: 2px;
@@ -72,18 +79,24 @@
 }
 
 .pv-scene--alert-dialog .pv-scene__pointer {
-  inset-block-end: 8px;
-  inset-inline-start: 74px;
+  inset-block-end: 0;
+  inset-inline-start: calc(50% - 22px);
   transition: translate 520ms var(--ease-move);
 }
 
 .pv-scene--alert-dialog[data-beat="1"] .pv-scene__pointer {
-  translate: 88px -4px;
+  translate: 100px 0;
+}
+
+@container pv-scene (width < 280px) {
+  .pv-scene--alert-dialog .ui-dialog {
+    --ui-dialog-padding: 12px;
+  }
 }
 
 @container pv-scene (width < 220px) {
   .pv-scene--alert-dialog .ui-dialog {
-    --ui-dialog-width: 172px;
+    --ui-dialog-width: 188px;
     --ui-dialog-padding: 12px;
     --ui-dialog-radius: calc(20px * var(--squircle-extent));
   }

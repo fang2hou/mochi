@@ -5,7 +5,7 @@
 /* The end of the number, where it is found. */
 @container pv-scene (width < 220px) {
   .pv-scene--member-link .ui-member-link {
-    width: 206px;
+    width: 234px;
     translate: calc((100cqw - 100%) / 2 - 14px) 6px;
   }
 

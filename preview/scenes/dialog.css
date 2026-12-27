@@ -50,6 +50,10 @@
   align-self: stretch;
 }
 
+.pv-scene--dialog .ui-button {
+  padding-inline: 8px;
+}
+
 @container pv-scene (width < 220px) {
   .pv-scene--dialog .ui-dialog {
     --ui-dialog-width: 144px;

@@ -8,6 +8,14 @@
   zoom: 1.25;
 }
 
+/* The letters of a finger are larger by themselves. */
+@media (pointer: coarse) {
+  .pv-scene--segmented-control .ui-segmented:lang(en) {
+    width: 216px;
+    zoom: 1.3;
+  }
+}
+
 @container pv-scene (width < 220px) {
   .pv-scene--segmented-control .ui-segmented {
     width: 144px;
