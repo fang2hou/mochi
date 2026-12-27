@@ -4,32 +4,34 @@
   initial-value: 0;
 }
 
-.pv-star-link {
+.pv-gilding {
   --star-scale: 1;
+  --star-ground: color-mix(
+    in srgb,
+    var(--color-fill),
+    var(--color-text-strong) 14%
+  );
 }
 
-.pv-star-link:is(:focus-visible, :active) {
+.pv-gilding:is(:focus-visible, :active) {
   --star-gold: 1;
   --star-scale: 1.15;
 }
 
-.pv-star-link:focus-visible:not(:active) {
+.pv-gilding:focus-visible:not(:active) {
   --press-shade: var(--button-hover);
 }
 
 @media (hover: hover) {
-  .pv-star-link:hover {
+  .pv-gilding:hover {
     --star-gold: 1;
     --star-scale: 1.15;
   }
 }
 
 /* One gold for line and ground, weighed against the button while it is pressed, where it is deepest. */
-.pv-star-link__star {
-  --tint-ground: light-dark(
-    color-mix(in srgb, var(--color-fill), var(--color-text-strong) 14%),
-    var(--color-surface)
-  );
+.pv-gilding__star {
+  --tint-ground: light-dark(var(--star-ground), var(--color-surface));
   --tint-spread: 0;
   --tint-share: calc(var(--star-gold) * 100%);
 
@@ -42,7 +44,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pv-star-link__star {
+  .pv-gilding__star {
     scale: none;
   }
+}
+
+/* Its area for a finger grows away from the logo, which it touches. */
+.pv-head__star {
+  --star-ground: color-mix(
+    in srgb,
+    var(--color-desk),
+    var(--color-quiet-press) 21%
+  );
+  --touch-inline: -1px -9px;
 }

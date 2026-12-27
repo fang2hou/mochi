@@ -195,6 +195,7 @@ export default {
     repository: "GitHub 儲存庫",
     star: "Star",
     starName: "Star，在 GitHub 上給 mochi 按 Star",
+    starWink: "免費加料：一顆金星星",
   },
   groupNames: {
     actions: "操作",
