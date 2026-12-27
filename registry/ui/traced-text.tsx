@@ -283,7 +283,7 @@ export function StatementSource({
         <div
           {...rest}
           id={`${base}-${of}`}
-          className={classes("ui-statement-source", className)}
+          className={classes("ui-statement-source ui-encloses", className)}
           data-thread-source={of}
         >
           {title !== undefined && (

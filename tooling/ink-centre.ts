@@ -28,6 +28,7 @@ export function offCentre(sample: string): string[] {
   };
 
   return [...document.querySelectorAll(".ui-ink-box")].flatMap((lines) => {
+    if (lines.closest("[data-mochi-ok]") !== null) return [];
     const mark = lines.previousElementSibling?.getBoundingClientRect();
     const texts = shownTexts(lines);
     const first = texts[0];

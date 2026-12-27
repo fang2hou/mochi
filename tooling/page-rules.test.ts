@@ -1,0 +1,117 @@
+import { afterAll, beforeAll, expect, test } from "bun:test";
+import {
+  type Browser,
+  findBrowser,
+  startBrowser,
+  type Tab,
+} from "../registry/setup/browser";
+import { asideTexts } from "./aside-texts";
+import { bareSigns } from "./bare-signs";
+import { clippedTexts } from "./clipped-texts";
+import { crossingWords } from "./crossing-words";
+import { unparallelCorners } from "./parallel-corners";
+import { almostCentred } from "./true-middle";
+import { unevenLines } from "./uneven-lines";
+
+let browser: Browser;
+let tab: Tab;
+
+beforeAll(async () => {
+  const path = findBrowser(process.cwd());
+  if (path === undefined) throw new Error("No browser to measure in");
+  browser = startBrowser(path);
+  tab = await browser.open();
+});
+afterAll(() => browser.close());
+
+// Each picture is wrong with the first style and right with the second.
+async function both(
+  rule: (given: never) => readonly string[] | Promise<readonly string[]>,
+  picture: (style: string) => string,
+  wrong: string,
+  right: string,
+  given?: unknown,
+) {
+  const counts: number[] = [];
+  for (const body of [
+    picture(wrong),
+    picture(right),
+    `<div data-mochi-ok="a test">${picture(wrong)}</div>`,
+  ]) {
+    await tab.run((html) => {
+      document.body.style.cssText = "margin: 0; font: 14px/20px Arial";
+      document.body.innerHTML = html;
+    }, body);
+    const found = await tab.run(rule as (given: unknown) => string[], given);
+    counts.push(found.length);
+  }
+  expect(counts).toEqual([1, 0, 0]);
+}
+
+const icon = (style: string) =>
+  `<svg class="ui-icon" width="20" height="20" style="flex: none; ${style}"></svg>`;
+const twoLines = "<div><div>Lunch order</div><div>Two bento</div></div>";
+
+test("one line stands in the middle of its ground", () =>
+  both(
+    almostCentred,
+    (style) =>
+      `<div style="background: #eee; width: 200px; ${style}">Lunch order</div>`,
+    "padding: 8px 12px 14px",
+    "padding: 8px 12px",
+    1,
+  ));
+
+test("a control beside two lines stands in the middle of both", () =>
+  both(
+    unevenLines,
+    (style) =>
+      `<div style="display: flex; align-items: center">${twoLines}<button style="height: 24px; ${style}">Pay</button></div>`,
+    "margin-top: 7px",
+    "",
+  ));
+
+test("a word alone in a button has the same room on both sides", () =>
+  both(
+    asideTexts,
+    (style) => `<button style="border: 0; width: auto; ${style}">Pay</button>`,
+    "padding: 4px 18px 4px 12px",
+    "padding: 4px 12px",
+  ));
+
+test("a corner inside another one is parallel to it", () =>
+  both(
+    unparallelCorners,
+    (style) =>
+      `<div style="background: #eee; border-radius: 14px; padding: 4px; width: 100px"><button style="display: block; width: 100%; height: 40px; border: 0; background: #ccc; ${style}"></button></div>`,
+    "border-radius: 3px",
+    "border-radius: 10px",
+    true,
+  ));
+
+test("an icon of a list beside two lines has the ground of a sign", () =>
+  both(
+    bareSigns,
+    (style) =>
+      `<ul><li style="display: flex; align-items: center; gap: 8px">${icon(style)}${twoLines}</li></ul>`,
+    "",
+    "background: #eee",
+  ));
+
+test("a label is not cut without an ellipsis", () =>
+  both(
+    clippedTexts,
+    (style) =>
+      `<button style="width: 60px; overflow: hidden; white-space: nowrap; ${style}">A long name for a button</button>`,
+    "",
+    "text-overflow: ellipsis",
+  ));
+
+test("no word passes over the edge of its button", () =>
+  both(
+    crossingWords,
+    (style) =>
+      `<button style="width: 60px; white-space: nowrap; ${style}">A long name for a button</button>`,
+    "",
+    "width: 240px",
+  ));

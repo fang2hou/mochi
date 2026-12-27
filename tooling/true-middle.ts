@@ -35,13 +35,12 @@ export function turnParts() {
 }
 
 // Runs in the page: names the grounds, painted or outlined, whose one row of content is not in their middle.
-export async function almostCentred(): Promise<string[]> {
+export async function almostCentred(allowed: number): Promise<string[]> {
   // Further away it is laid out from an edge, and everybody sees it.
   const almost = 9;
-  const allowed = 0.65;
   // In the scene of a tile, drawn in a size of its own, and in an avatar under a finger the browser rounds every line by itself, and the middle of small letters in code is a matter
   // of a pixel.
-  const allowedLoose = 1.25;
+  const allowedLoose = Math.max(allowed, 1.25);
   const highest = 120;
   await new Promise(requestAnimationFrame);
   for (const animation of document.getAnimations())
@@ -185,7 +184,7 @@ export async function almostCentred(): Promise<string[]> {
 
   const found = new Set<string>();
   for (const ground of document.querySelectorAll("body *")) {
-    if (ground.closest("svg, .ui-spoken") !== null) continue;
+    if (ground.closest("svg, .ui-spoken, [data-mochi-ok]") !== null) continue;
     const room = ground.getBoundingClientRect();
     // An inline ground over several lines, and what lays out from its upper edge: a stage, and a stretch of time.
     if (

@@ -22,6 +22,10 @@ import { narrowLines } from "./narrow-lines";
 import { restless } from "./restless";
 import { restlessSteps } from "./restless-steps";
 import { inkOfRows, rowsOf, unevenRows } from "./row-ink";
+import { asideTexts } from "./aside-texts";
+import { bareSigns } from "./bare-signs";
+import { clippedTexts } from "./clipped-texts";
+import { unevenLines } from "./uneven-lines";
 import { squareGrounds } from "./square-grounds";
 import { almostCentred, showHoverGrounds, turnParts } from "./true-middle";
 import { unsteadyCard, unsteadySteps } from "./steady-thread";
@@ -42,6 +46,8 @@ const watchedFrames = 16;
 const narrowWidths = [390, 470, 700];
 // One script of ideographs, in the sizes of a finger, and one of capitals, in those of a mouse.
 const measuredMiddles = ["ja", "en"];
+// How far, in px, a row may stand off the middle of its ground.
+const allowedOff = 0.65;
 // Where a control glows at the edge of something that clips, or right beside another one.
 const glowing = ["", "code-block", "approval", "terminal", "feedback"];
 
@@ -162,7 +168,7 @@ const browser = await (
   process.exit(1);
 });
 
-// As wide as on a desk and as on a phone, with every ground under the pointer, as it stands and with every switch and
+// As wide as on a desk, on a tablet and on a phone, with every ground under the pointer, as it stands and with every switch and
 // fold turned. The page is made narrow and not the window, which would take several times as long.
 async function lookAtMiddles(
   page: Page,
@@ -173,10 +179,14 @@ async function lookAtMiddles(
     await page.evaluate((next) => {
       document.body.style.width = next;
     }, width);
-    for (const row of await page.evaluate(almostCentred)) report(row);
+    for (const row of await page.evaluate(almostCentred, allowedOff))
+      report(row);
+    for (const row of await page.evaluate(unevenLines)) report(row);
+    for (const row of await page.evaluate(bareSigns)) report(row);
   };
   await page.evaluate(showHoverGrounds, isTouched);
   await look("");
+  await look("768px");
   await look("390px");
   await page.evaluate(turnParts);
   await look("390px");
@@ -215,13 +225,16 @@ async function visit(language: string, tab: number) {
       for (const name of await page.evaluate(markedNames)) report(name);
       for (const name of await page.evaluate(bareNames)) report(name);
       for (const value of await page.evaluate(brokenValues)) report(value);
-      for (const pair of await page.evaluate(unparallelCorners)) report(pair);
+      for (const pair of await page.evaluate(unparallelCorners, false))
+        report(pair);
       for (const each of await page.evaluate(buriedTooltips)) report(each);
       for (const each of await page.evaluate(squareGrounds)) report(each);
       for (const fade of await page.evaluate(looseFades)) report(fade);
       for (const line of await page.evaluate(narrowLines)) report(line);
       for (const words of await page.evaluate(crossingWords)) report(words);
       for (const field of await page.evaluate(cutFields)) report(field);
+      for (const text of await page.evaluate(clippedTexts)) report(text);
+      for (const text of await page.evaluate(asideTexts)) report(text);
       // Safari rounds lengths in its own way, above all under a zoom, so it is the one where a part may never settle.
       if (inSafari) {
         atRest = true;
@@ -344,7 +357,7 @@ async function lookAtTiles(language: string, report: Report) {
           ...(await page.evaluate(cutCorners)),
           ...(await page.evaluate(bareNames)),
           ...(measuredMiddles.includes(language)
-            ? await page.evaluate(almostCentred)
+            ? await page.evaluate(almostCentred, allowedOff)
             : []),
         ];
         for (const problem of found)

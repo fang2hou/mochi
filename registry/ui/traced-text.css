@@ -104,6 +104,8 @@
   }
 
   .ui-statement-source {
+    --enclosed-inset: var(--space-6);
+
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
@@ -117,6 +119,14 @@
 
   .ui-statement-source:has(> :only-child) {
     padding-block: var(--space-5);
+  }
+
+  .ui-statement-source:has(
+    > .ui-button:last-child,
+    > :last-child:not(.ui-statement-source__head) > .ui-button
+  ) {
+    padding: var(--enclosed-inset);
+    border-radius: var(--enclosing-radius);
   }
 
   .ui-statement-source__head {
