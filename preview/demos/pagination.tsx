@@ -11,8 +11,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "ページネーション", zh: "分页", en: "Pagination" },
-  group: "layout",
-  order: 19,
+  group: "navigation",
 };
 
 export const texts = defineTexts({

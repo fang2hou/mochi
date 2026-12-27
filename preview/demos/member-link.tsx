@@ -22,8 +22,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "会員証の連携", zh: "绑定会员卡", en: "Link a member card" },
-  group: "inputs",
-  order: 20,
+  group: "shopping",
 };
 
 export const texts = defineTexts({

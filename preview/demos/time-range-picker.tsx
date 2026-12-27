@@ -17,7 +17,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "時間帯ピッカー", zh: "时间段选择器", en: "Time range picker" },
   group: "time",
-  order: 5,
 };
 
 export const texts = defineTexts({

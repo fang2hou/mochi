@@ -9,8 +9,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "コンテキストメーター", zh: "上下文用量", en: "Context meter" },
-  group: "agents",
-  order: 4,
+  group: "conversation",
 };
 
 interface MeterTexts {

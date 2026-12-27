@@ -15,7 +15,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "テキストモーフィング", zh: "字符过渡", en: "Text morph" },
   group: "motion",
-  order: 3,
 };
 
 interface MorphTexts {

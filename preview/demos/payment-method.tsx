@@ -83,8 +83,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "支払い方法", zh: "支付方式", en: "Payment method" },
-  group: "inputs",
-  order: 19,
+  group: "shopping",
 };
 
 export const texts = defineTexts({

@@ -17,8 +17,7 @@ export const meta: DemoMeta = {
     zh: "音频可视化",
     en: "Audio visualizer",
   },
-  group: "agents",
-  order: 22,
+  group: "voice",
 };
 
 export const texts = defineTexts({

@@ -15,8 +15,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "チップ", zh: "标签", en: "Chip" },
-  group: "display",
-  order: 2,
+  group: "content",
 };
 
 export const texts = defineTexts({

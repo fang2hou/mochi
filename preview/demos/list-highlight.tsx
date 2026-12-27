@@ -12,7 +12,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "リストハイライト", zh: "列表高亮", en: "List highlight" },
   group: "motion",
-  order: 21,
 };
 
 export const texts = defineTexts({

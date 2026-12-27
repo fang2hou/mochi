@@ -43,8 +43,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "メニュー", zh: "菜单", en: "Menu" },
-  group: "overlays",
-  order: 6,
+  group: "actions",
 };
 
 export const texts = defineTexts({

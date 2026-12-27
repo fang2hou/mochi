@@ -27,8 +27,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "チャットスレッド", zh: "对话流", en: "Chat thread" },
-  group: "agents",
-  order: 0,
+  group: "conversation",
 };
 
 export const texts = defineTexts({

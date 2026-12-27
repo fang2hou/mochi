@@ -17,8 +17,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "根拠付きテキスト", zh: "溯源文本", en: "Traced text" },
-  group: "agents",
-  order: 37,
+  group: "evidence",
 };
 
 export const texts = defineTexts({

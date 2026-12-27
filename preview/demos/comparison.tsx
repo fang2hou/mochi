@@ -9,8 +9,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "比較表", zh: "参数对比", en: "Comparison" },
-  group: "agents",
-  order: 38,
+  group: "evidence",
 };
 
 export const texts = defineTexts({

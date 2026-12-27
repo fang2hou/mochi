@@ -23,7 +23,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "エージェントアイコン", zh: "Agent 图标", en: "Agent icons" },
   group: "agents",
-  order: 27,
 };
 
 export const texts = defineTexts({

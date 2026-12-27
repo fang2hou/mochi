@@ -18,7 +18,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "シマーテキスト", zh: "流光文本", en: "Shimmer text" },
   group: "motion",
-  order: 4,
 };
 
 export const texts = defineTexts({

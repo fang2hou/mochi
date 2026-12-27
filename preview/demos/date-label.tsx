@@ -13,7 +13,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "日付ラベル", zh: "日期标签", en: "Date label" },
   group: "time",
-  order: 1,
 };
 
 export const texts = defineTexts({

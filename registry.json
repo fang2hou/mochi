@@ -351,7 +351,7 @@
       "type": "registry:ui",
       "title": "Action bar",
       "description": "Actions on a selection, floating over the content.",
-      "categories": ["layout"],
+      "categories": ["actions"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
@@ -483,7 +483,7 @@
       "type": "registry:ui",
       "title": "Address field",
       "description": "A postal address as on an envelope: postal code, places and number on one line, and building, with data from source for japan or china.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/address-building",
@@ -776,7 +776,7 @@
       "type": "registry:ui",
       "title": "Agent field",
       "description": "One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/agent-icons",
@@ -882,7 +882,7 @@
       "type": "registry:ui",
       "title": "Alternatives",
       "description": "Two or three ways to do the same thing, each told by how it differs from the chosen one, with the reason an agent gives for it. A press takes it at once.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/agent-icons",
@@ -1010,7 +1010,7 @@
       "type": "registry:ui",
       "title": "Attachment",
       "description": "File attached to a message with name, size, thumbnail, upload progress, and error state; group multiple in AttachmentList.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -1040,7 +1040,7 @@
       "type": "registry:ui",
       "title": "Attendee list",
       "description": "People asked to a meeting: whether each can, the local time there, and later the answers.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/avatar",
@@ -1070,7 +1070,7 @@
       "type": "registry:ui",
       "title": "Audio visualizer",
       "description": "Voice level shown as a row of bars; stays still in silence and renders as a plain bar when reduced motion is enabled.",
-      "categories": ["agents"],
+      "categories": ["voice"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/glide",
@@ -1147,7 +1147,7 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "A person’s photo, short name, or initials; group with AvatarGroup.",
-      "categories": ["display"],
+      "categories": ["content"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/avatar-initials",
@@ -1186,7 +1186,7 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Status in a word or two, with a point in the color of its tone; leading={null} leaves it out for a number.",
-      "categories": ["display"],
+      "categories": ["feedback"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -1241,7 +1241,7 @@
       "type": "registry:ui",
       "title": "Booking card",
       "description": "A booked ticket or room with its way, number, and price; also held or cancelled.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/badge",
@@ -1270,7 +1270,7 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "The path from the top level to the current page. Write every level: what does not fit folds in the middle into a menu by itself, and the current page (BreadcrumbPage) truncates last. Pass a router link through render on BreadcrumbLink.",
-      "categories": ["layout"],
+      "categories": ["navigation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -1302,7 +1302,7 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Actions triggered on press; IconButton when the icon alone is clear, with its name as label.",
-      "categories": ["basics"],
+      "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -1327,7 +1327,7 @@
       "type": "registry:ui",
       "title": "Button pair",
       "description": "Two equal-weight actions that fit narrow containers.",
-      "categories": ["layout"],
+      "categories": ["actions"],
       "dependencies": ["lucide-react@^1.91.0", "motion@^14.14.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -1553,7 +1553,7 @@
       "type": "registry:ui",
       "title": "Chart",
       "description": "Bars, lines, areas, a share of a whole (PieChart), and a small Sparkline for a tile or a table row. config names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; loading and empty keep the height.",
-      "categories": ["display"],
+      "categories": ["content"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/chart-shape",
@@ -1663,7 +1663,7 @@
       "type": "registry:ui",
       "title": "Chat thread",
       "description": "Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, and prepends older messages without scroll jump.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -1694,7 +1694,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "Opt-in agreement or multi-select list items submitted with a form.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -1748,7 +1748,7 @@
       "type": "registry:ui",
       "title": "Chip",
       "description": "An attribute, topic, or tag alongside others.",
-      "categories": ["display"],
+      "categories": ["content"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
@@ -1769,7 +1769,7 @@
       "type": "registry:ui",
       "title": "Citation",
       "description": "Source attribution: numbered inline badge with hover card (InlineCitation) and a source list below the reply (SourceList).",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -1796,7 +1796,7 @@
       "type": "registry:ui",
       "title": "Code block",
       "description": "Code snippet with filename and copy button (CodeBlock), or a one-line command (CodeCommand).",
-      "categories": ["agents"],
+      "categories": ["content"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/copy-button",
@@ -1823,7 +1823,7 @@
       "type": "registry:ui",
       "title": "Code input",
       "description": "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in onValueComplete and pass feedback while checking and once it was right; with invalid, the next character starts a new code. mask hides a PIN, and groups splits longer codes. Password managers stay away; source=\"authenticator\" lets them fill the code, and pasteButton puts a button of ours in the place of their sign.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -1913,7 +1913,7 @@
       "type": "registry:ui",
       "title": "Combobox",
       "description": "Filtering many options by typing; multi-select renders chips.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/field-box",
@@ -1943,7 +1943,7 @@
       "type": "registry:ui",
       "title": "Command palette",
       "description": "Command palette: search across an app’s actions, pages, and records, inline or in a CommandDialog with hotkey. CommandItem takes keywords, shortcut, and page to open a CommandPage; useRecentCommands keeps the latest choices. For server search, pass shouldFilter={false} and loading on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script.",
-      "categories": ["overlays"],
+      "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -1979,7 +1979,7 @@
       "type": "registry:ui",
       "title": "Comparison",
       "description": "Two or three things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/collapsible",
@@ -2006,7 +2006,7 @@
       "type": "registry:ui",
       "title": "Composer",
       "description": "Prompt input for an agent: auto-grows, accepts tools and pasted or dropped files, submits on Enter, and switches Send to Stop while running. onQueue enables message-queue while busy, voice and row slot in dictation, and onTalk starts a voice-conversation when empty.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/agent-icons",
@@ -2100,7 +2100,7 @@
       "type": "registry:ui",
       "title": "Context menu",
       "description": "Commands opened on right-click.",
-      "categories": ["overlays"],
+      "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/floating-placement",
@@ -2123,7 +2123,7 @@
       "type": "registry:ui",
       "title": "Context meter",
       "description": "Compact ring showing context window usage in a composer row, with a breakdown on hover or press.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/context-use",
@@ -2262,7 +2262,7 @@
       "type": "registry:ui",
       "title": "Data table",
       "description": "Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via maxHeight; each is off until its prop turns it on. Below cardsBelow (560 px), rows become cards titled by the primary column. Without rowCount it sorts, searches, and pages data itself; with rowCount it shows data as given and only reports changes, so a server or another table engine can drive it.",
-      "categories": ["layout"],
+      "categories": ["content"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/action-bar",
@@ -2393,7 +2393,7 @@
       "type": "registry:ui",
       "title": "Dictation",
       "description": "Voice-to-text input: a mic button beside Send (DictationButton in the voice slot of composer) and a listening bar that replaces the toolbar (Dictation in row), with audio level, timer, cancel, confirm, and empty-input errors. Pass interim words to uncertain.",
-      "categories": ["agents"],
+      "categories": ["voice"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
@@ -2460,7 +2460,7 @@
       "type": "registry:ui",
       "title": "Document view",
       "description": "A receipt, form, or scan with places that light up and move closer, such as the source of an agent-field.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -2577,7 +2577,7 @@
       "type": "registry:ui",
       "title": "Empty state",
       "description": "Placeholder for an empty list or view, with a first action.",
-      "categories": ["layout"],
+      "categories": ["feedback"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
@@ -2616,7 +2616,7 @@
       "type": "registry:ui",
       "title": "Error banner",
       "description": "Section-level error message and next step: a strong Notice in the danger tone.",
-      "categories": ["display"],
+      "categories": ["feedback"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/notice", "fang2hou/mochi/theme"],
       "files": [
@@ -2632,7 +2632,7 @@
       "type": "registry:ui",
       "title": "Error boundary",
       "description": "Isolates a UI section so runtime errors leave the rest of the page working.",
-      "categories": ["layout"],
+      "categories": ["feedback"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -2672,7 +2672,7 @@
       "type": "registry:ui",
       "title": "Action feedback",
       "description": "Async action button showing an inline spinner, animated checkmark, and single border pulse (FeedbackButton, useFeedback).",
-      "categories": ["display"],
+      "categories": ["feedback"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -2702,7 +2702,7 @@
       "type": "registry:ui",
       "title": "Field",
       "description": "A label, description, and error message for one control; Fieldset for a group.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
@@ -2812,7 +2812,7 @@
       "type": "registry:ui",
       "title": "Finding list",
       "description": "What an agent took from a document or a recording, a fact per line, each leading to its place in a document-view or recording.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
@@ -3027,7 +3027,7 @@
       "type": "registry:ui",
       "title": "Gift card",
       "description": "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. GiftCardLookChoice offers the designs, amount-choice the sums.",
-      "categories": ["display"],
+      "categories": ["shopping"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/card-face",
@@ -3121,7 +3121,7 @@
       "type": "registry:ui",
       "title": "Icon",
       "description": "Renders any Lucide icon at five sizes with matched stroke widths. Use lucide-react outlines by default; use lucide-extended-react filled icons for active states (pressedIcon on toggle) and duotone icons for large, subtle spots like an empty-state (20 px and up, best in light mode).",
-      "categories": ["basics"],
+      "categories": ["content"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon-tint",
@@ -3160,7 +3160,7 @@
       "type": "registry:ui",
       "title": "Inline edit",
       "description": "Read-first text edited in place, such as a title or name.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/is-composing",
@@ -3185,7 +3185,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "One line of text.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/field-box",
@@ -3221,7 +3221,7 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "Displays a key or shortcut inline or at row end.",
-      "categories": ["display"],
+      "categories": ["content"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
@@ -3300,7 +3300,7 @@
       "type": "registry:ui",
       "title": "List",
       "description": "Interactive rows that open an item, with status and actions.",
-      "categories": ["layout"],
+      "categories": ["content"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/column-layout",
@@ -3382,7 +3382,7 @@
       "type": "registry:ui",
       "title": "Marker",
       "description": "Inline non-message divider in a chat thread for states, events, dates, or section breaks.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
@@ -3409,7 +3409,7 @@
       "type": "registry:ui",
       "title": "Member card",
       "description": "Member card of a points program or a single shop: points and their value, level and progress, or stamps to collect. A press draws its barcode or QR code out from under it; several go into the CardWallet of till-card. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
-      "categories": ["display"],
+      "categories": ["shopping"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/counted-amount",
@@ -3440,7 +3440,7 @@
       "type": "registry:ui",
       "title": "Link a member card",
       "description": "Links a member card to an account by its number: groups and checks the digits while typing, and says in place whether it was found, is linked elsewhere, is unknown, or can’t be checked right now. Your app looks the number up and opens the camera.",
-      "categories": ["inputs"],
+      "categories": ["shopping"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -3492,7 +3492,7 @@
       "type": "registry:ui",
       "title": "Menu",
       "description": "A menu of commands opened by a button.",
-      "categories": ["overlays"],
+      "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/floating-placement",
@@ -3521,7 +3521,7 @@
       "type": "registry:ui",
       "title": "Menubar",
       "description": "All commands of a desktop-like app, such as an editor, in a row of menus. While one is open, the pointer and the arrow keys open its neighbor. The rows are those of menu under names like MenubarItem.",
-      "categories": ["overlays"],
+      "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/menu",
@@ -3547,7 +3547,7 @@
       "type": "registry:ui",
       "title": "Message",
       "description": "One turn in an AI chat: user messages in a bubble at the trailing edge, full-width plain-text agent replies with attachments above and actions below, and a streaming state while generating.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
@@ -3581,7 +3581,7 @@
       "type": "registry:ui",
       "title": "Message editor",
       "description": "In-place editing for user messages (EditableContent replacing MessageContent) with version switching (MessageVersions). MessageEditor is the standalone input.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
@@ -3614,7 +3614,7 @@
       "type": "registry:ui",
       "title": "Message queue",
       "description": "Messages queued while the agent replies, above a composer with onQueue: edit, remove, or send now.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
@@ -3644,7 +3644,7 @@
       "type": "registry:ui",
       "title": "Metadata",
       "description": "Single-line facts or counts distinguished by spacing and weight (InlineMeta, InlineCounts), or two-column key-value pairs (DescriptionList).",
-      "categories": ["display"],
+      "categories": ["content"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
@@ -3665,7 +3665,7 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "Share of a fixed limit, like storage or quota.",
-      "categories": ["display"],
+      "categories": ["feedback"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
@@ -3686,7 +3686,7 @@
       "type": "registry:ui",
       "title": "Model picker",
       "description": "Subtle side-by-side menus for model selection and reasoning effort in a composer toolbar.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
@@ -3730,7 +3730,7 @@
       "type": "registry:ui",
       "title": "Navigation menu",
       "description": "The head of a website: links and names that open panels of links. All panels are one surface that glides to its next place and size. Where the names do not fit, the same items fold into a drawer by themselves. columns on the content, icon and description on a link, active for the current page; pass a router link through render.",
-      "categories": ["layout"],
+      "categories": ["navigation"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -3778,7 +3778,7 @@
       "type": "registry:ui",
       "title": "Notice",
       "description": "Persistent inline callout for a page or section. emphasis is quiet as a rule and strong for the one message that must not be missed.",
-      "categories": ["layout"],
+      "categories": ["feedback"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/notice-close",
@@ -3823,7 +3823,7 @@
       "type": "registry:ui",
       "title": "Number field",
       "description": "A number with steps and a unit.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/field-box",
@@ -3918,7 +3918,7 @@
       "type": "registry:ui",
       "title": "Checkout savings",
       "description": "Points, gift cards, and codes taken off an order one after another, each with what it takes off and what is left to pay; PointsAmount uses a part of the points. Stands between the order summary and payment-method.",
-      "categories": ["display"],
+      "categories": ["shopping"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -3953,7 +3953,7 @@
       "type": "registry:ui",
       "title": "Order summary",
       "description": "What is bought and every part of its sum before one pays, also with the total from before a change.",
-      "categories": ["agents"],
+      "categories": ["shopping"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -4060,7 +4060,7 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (3 / 20) where the numbers do not fit. link renders pages as anchors.",
-      "categories": ["layout"],
+      "categories": ["navigation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -4154,7 +4154,7 @@
       "type": "registry:ui",
       "title": "Parcel track",
       "description": "Where a parcel is, as four or five steps on a quiet line; also cancelled.",
-      "categories": ["agents"],
+      "categories": ["shopping"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/badge",
@@ -4194,7 +4194,7 @@
       "type": "registry:ui",
       "title": "Payment card",
       "description": "Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (last4); size=\"mini\" for a list row. While the number is unknown, the marks of the networks in accepted stand in a row in one color; the recognized one gets its colors. Pass your own marks with marks. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
-      "categories": ["inputs"],
+      "categories": ["shopping"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/card-face",
@@ -4392,7 +4392,7 @@
       "type": "registry:ui",
       "title": "Payment method",
       "description": "One list of ways to pay whose selected row opens in place with what it needs. kind gives a row its name, icon, group, and place by what is common in the locale; lastUsed puts one first; the rest wait behind one more line, in groups when they are many. Pass the brand’s mark from payment-marks, payment-marks-japan, payment-marks-china, or payment-marks-us with mark; it stays in one color until hovered or selected (markTone). These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
-      "categories": ["inputs"],
+      "categories": ["shopping"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/collapsible",
@@ -4713,7 +4713,7 @@
       "type": "registry:ui",
       "title": "Price offers",
       "description": "One thing at several shops with shipping, tax, coupons and points, the lowest total first.",
-      "categories": ["agents"],
+      "categories": ["shopping"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/badge",
@@ -4742,7 +4742,7 @@
       "type": "registry:ui",
       "title": "Progress",
       "description": "Task completion progress.",
-      "categories": ["display"],
+      "categories": ["feedback"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -4799,7 +4799,7 @@
       "type": "registry:ui",
       "title": "Prose",
       "description": "Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. size=\"compact\" is the size of chat messages, which use the same rules. Give ProseTable to the renderer for table, so that wide tables scroll.",
-      "categories": ["display"],
+      "categories": ["content"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/glide",
@@ -4879,7 +4879,7 @@
       "type": "registry:ui",
       "title": "Radio group",
       "description": "One of 2 to 5 options that need a sentence each.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -4904,7 +4904,7 @@
       "type": "registry:ui",
       "title": "Ranked choice",
       "description": "Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/agent-icons",
@@ -4954,7 +4954,7 @@
       "type": "registry:ui",
       "title": "Read aloud",
       "description": "Last control in MessageActions to read a reply aloud, pause, resume, and stop; the app provides the voice.",
-      "categories": ["agents"],
+      "categories": ["voice"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
@@ -5012,7 +5012,7 @@
       "type": "registry:ui",
       "title": "Recording",
       "description": "A recording with its wave, its words, and marks for the moments that count; also while it is still being turned into text, and with parts nobody could understand.",
-      "categories": ["agents"],
+      "categories": ["voice"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -5058,7 +5058,7 @@
       "type": "registry:ui",
       "title": "Redeem code",
       "description": "One field for a promo or gift code: reads it however it was pasted, shows what it gives or why it fails in the same place, and never clears what was typed.",
-      "categories": ["inputs"],
+      "categories": ["shopping"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -5216,7 +5216,7 @@
       "type": "registry:ui",
       "title": "Review strip",
       "description": "Progress and previous/next steps through the few values that need a look in a long form. useReview holds what is checked for the agent-fields below.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -5345,7 +5345,7 @@
       "type": "registry:ui",
       "title": "Search field",
       "description": "Search or filter input with a clear button.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/field-box",
@@ -5511,7 +5511,7 @@
       "type": "registry:ui",
       "title": "Segmented control",
       "description": "One of 2 to 4 visible short options, like a view, mode, or period.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
@@ -5536,7 +5536,7 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "One or more of 5 to 20 known options, composed as JSX.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/field-box",
@@ -5590,7 +5590,7 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "Divider between groups where spacing isn’t enough.",
-      "categories": ["display"],
+      "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
@@ -5650,7 +5650,7 @@
       "type": "registry:ui",
       "title": "Sidebar",
       "description": "Grouped, searchable app or site navigation beside the main content; wrap with SidebarProvider and place SidebarTrigger in the header. collapsible hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. resizable lets users drag the edge to resize, storageKey persists both states, and narrow viewports switch to a drawer automatically. SidebarInset holds the main page, laying out long content once instead of on every frame while expanding or collapsing.",
-      "categories": ["layout"],
+      "categories": ["navigation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -5721,7 +5721,7 @@
       "type": "registry:ui",
       "title": "Simple select",
       "description": "Data-driven select from an options array, with aligned columns of metrics.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/badge",
@@ -5744,7 +5744,7 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Loading placeholder bar sized to a single word, image, or button.",
-      "categories": ["display"],
+      "categories": ["feedback"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -5769,7 +5769,7 @@
       "type": "registry:ui",
       "title": "Skeleton shapes",
       "description": "Height-matched loading placeholders for text blocks, lists, tables, cards, or charts inside a SkeletonGroup (announced once to screen readers), animated via ContentTransition.",
-      "categories": ["display"],
+      "categories": ["feedback"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
@@ -5799,7 +5799,7 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "A rough amount or a range on a scale.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
@@ -5929,7 +5929,7 @@
       "type": "registry:ui",
       "title": "Source conflict",
       "description": "Two sources that contradict each other, side by side in their own words, for the user to decide.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -5957,7 +5957,7 @@
       "type": "registry:ui",
       "title": "Spinner",
       "description": "Indeterminate loading indicator matching current text color and icon sizes, for buttons, badges, fields, or empty states.",
-      "categories": ["display"],
+      "categories": ["feedback"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/icon",
@@ -5999,7 +5999,7 @@
       "type": "registry:ui",
       "title": "Stable-width text",
       "description": "Morphs between a known set of strings at the widest label’s width, using text-morph character transitions.",
-      "categories": ["display"],
+      "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -6024,7 +6024,7 @@
       "type": "registry:ui",
       "title": "Stat tile",
       "description": "A labeled metric; one in a group can be marked primary.",
-      "categories": ["layout"],
+      "categories": ["content"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -6141,7 +6141,7 @@
       "type": "registry:ui",
       "title": "Suggestion",
       "description": "One-press prompt chips at the start of a chat or after a reply.",
-      "categories": ["agents"],
+      "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -6189,7 +6189,7 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "An on-off setting that applies immediately.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -6214,7 +6214,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "Records compared column by column.",
-      "categories": ["layout"],
+      "categories": ["content"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
@@ -6235,7 +6235,7 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Switches between related content panels. Panels never drive container width; in a shrink-to-fit parent, the tab list or explicit width sets it.",
-      "categories": ["inputs"],
+      "categories": ["navigation"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/content-transition",
@@ -6384,7 +6384,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "Multi-line text that grows with content.",
-      "categories": ["inputs"],
+      "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/field-box",
@@ -6616,7 +6616,7 @@
       "type": "registry:ui",
       "title": "Toast",
       "description": "Notification for background events or undoable actions.",
-      "categories": ["overlays"],
+      "categories": ["feedback"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -6661,7 +6661,7 @@
       "type": "registry:ui",
       "title": "Toggle",
       "description": "One button that stays pressed: a filter, a pin.",
-      "categories": ["inputs"],
+      "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -6687,7 +6687,7 @@
       "type": "registry:ui",
       "title": "Toggle group",
       "description": "Grouped toggles with single or multiple selection.",
-      "categories": ["inputs"],
+      "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
       "files": [
@@ -6757,7 +6757,7 @@
       "type": "registry:ui",
       "title": "Toolbar",
       "description": "Row of controls for one target with arrow-key navigation.",
-      "categories": ["layout"],
+      "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -6810,7 +6810,7 @@
       "type": "registry:ui",
       "title": "Traced text",
       "description": "A text an agent wrote whose sentences lead back to their sources by a thread in the margin; assumptions stand out. The thread needs 14 px of padding around the text. The same thread shows every place a change touches.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/agent-icons",
@@ -6862,7 +6862,7 @@
       "type": "registry:ui",
       "title": "Travel card",
       "description": "Rechargeable travel card with a balance that counts and the current trip as a line on the card; TransitTrips lists recent trips and TransitTopUp offers amounts. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
-      "categories": ["display"],
+      "categories": ["shopping"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/amount-choice",
@@ -6938,7 +6938,7 @@
       "type": "registry:ui",
       "title": "Trip timeline",
       "description": "A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes.",
-      "categories": ["agents"],
+      "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/collapsible",
@@ -6971,7 +6971,7 @@
       "type": "registry:ui",
       "title": "Localization",
       "description": "Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via UiTextProvider or <html lang> alone.",
-      "categories": ["basics"],
+      "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/locale", "fang2hou/mochi/theme"],
       "files": [
@@ -7179,7 +7179,7 @@
       "type": "registry:ui",
       "title": "Voice avatar",
       "description": "Standalone mochi avatar from voice-conversation at any size, rendered flat in two colors: white while listening or thinking, and glossy theme accent while speaking (honey in ink and gold).",
-      "categories": ["agents"],
+      "categories": ["voice"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/glide",
@@ -7208,7 +7208,7 @@
       "type": "registry:ui",
       "title": "Voice conversation",
       "description": "Live voice mode replacing the chat thread: a mochi that listens, thinks, and speaks, with subtitles, mute, interrupt, and end controls. Spoken turns stay in the thread as regular messages.",
-      "categories": ["agents"],
+      "categories": ["voice"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",

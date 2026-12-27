@@ -27,7 +27,6 @@ export const meta: DemoMeta = {
     en: "Anchored popover",
   },
   group: "overlays",
-  order: 4,
 };
 
 export const texts = defineTexts({

@@ -21,8 +21,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "決済カード", zh: "银行卡", en: "Payment card" },
-  group: "inputs",
-  order: 18,
+  group: "shopping",
 };
 
 export const texts = defineTexts({

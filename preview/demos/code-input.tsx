@@ -13,8 +13,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "認証コード入力", zh: "验证码输入框", en: "Code input" },
-  group: "inputs",
-  order: 6.5,
+  group: "forms",
 };
 
 export const texts = defineTexts({

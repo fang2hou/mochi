@@ -10,8 +10,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "予約カード", zh: "预订卡片", en: "Booking card" },
-  group: "agents",
-  order: 34,
+  group: "evidence",
 };
 
 export const texts = defineTexts({

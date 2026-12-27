@@ -12,8 +12,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "添付ファイル", zh: "附件", en: "Attachment" },
-  group: "agents",
-  order: 5,
+  group: "conversation",
 };
 
 export const texts = defineTexts({

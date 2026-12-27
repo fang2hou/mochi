@@ -15,7 +15,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "スケール補正", zh: "缩放补偿", en: "Scale correction" },
   group: "motion",
-  order: 1,
 };
 
 export const texts = defineTexts({

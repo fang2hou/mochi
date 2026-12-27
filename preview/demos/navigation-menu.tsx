@@ -31,8 +31,7 @@ export const meta: DemoMeta = {
     zh: "导航菜单",
     en: "Navigation menu",
   },
-  group: "layout",
-  order: 18.5,
+  group: "navigation",
 };
 
 export const texts = defineTexts({

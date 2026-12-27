@@ -31,8 +31,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "アイコン", zh: "图标", en: "Icon" },
-  group: "basics",
-  order: 2,
+  group: "content",
 };
 
 export const texts = defineTexts({

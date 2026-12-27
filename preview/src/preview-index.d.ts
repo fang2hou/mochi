@@ -7,7 +7,6 @@ declare module "virtual:preview-index" {
       readonly en: string;
     };
     readonly group: string;
-    readonly order: number;
     // Its samples are examples in frames, each with its code.
     readonly inFrames: boolean;
   }

@@ -19,7 +19,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "変更履歴", zh: "版本列表", en: "Version list" },
   group: "agents",
-  order: 39,
 };
 
 export const texts = defineTexts({

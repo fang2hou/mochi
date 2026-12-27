@@ -10,8 +10,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "AI入力欄", zh: "智能体字段", en: "Agent field" },
-  group: "agents",
-  order: 28,
+  group: "evidence",
 };
 
 export const texts = defineTexts({

@@ -1,3 +1,15 @@
 .pv-scene--redeem-code .ui-redeem-code {
   width: min(82cqw, 320px);
 }
+
+/* The code and what it takes off, whole; the button that removes it lies beyond the edge. */
+@container pv-scene (width < 220px) {
+  .pv-scene--redeem-code .ui-redeem-code {
+    width: 230px;
+    translate: calc((100% - 100cqw) / 2 + 18px) 0;
+  }
+
+  .pv-scene--redeem-code .ui-field__label {
+    display: none;
+  }
+}

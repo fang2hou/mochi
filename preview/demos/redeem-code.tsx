@@ -14,8 +14,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "コードの適用", zh: "兑换码", en: "Redeem code" },
-  group: "inputs",
-  order: 21,
+  group: "shopping",
 };
 
 export const texts = defineTexts({

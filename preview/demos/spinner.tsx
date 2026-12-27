@@ -19,8 +19,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "スピナー", zh: "加载指示器", en: "Spinner" },
-  group: "display",
-  order: 6,
+  group: "feedback",
 };
 
 export const texts = defineTexts({

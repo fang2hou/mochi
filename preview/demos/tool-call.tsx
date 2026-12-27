@@ -13,7 +13,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "ツール呼び出し", zh: "工具调用", en: "Tool call" },
   group: "agents",
-  order: 9,
 };
 
 export const texts = defineTexts({

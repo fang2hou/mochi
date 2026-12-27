@@ -20,8 +20,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "テーブル", zh: "表格", en: "Table" },
-  group: "layout",
-  order: 8,
+  group: "content",
 };
 
 export const texts = defineTexts({

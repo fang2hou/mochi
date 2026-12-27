@@ -18,8 +18,7 @@ export const meta: DemoMeta = {
     zh: "宽度稳定文本",
     en: "Stable-width text",
   },
-  group: "display",
-  order: 3,
+  group: "motion",
 };
 
 export const texts = defineTexts({

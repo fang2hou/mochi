@@ -33,7 +33,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "ツールチップ", zh: "文字提示", en: "Tooltip" },
   group: "overlays",
-  order: 5,
 };
 
 export const texts = defineTexts({

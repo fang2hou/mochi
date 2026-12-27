@@ -32,8 +32,7 @@ export const meta: DemoMeta = {
     zh: "区块骨架",
     en: "Skeleton shapes",
   },
-  group: "display",
-  order: 8,
+  group: "feedback",
 };
 
 type Pair = [string, string];

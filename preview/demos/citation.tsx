@@ -13,8 +13,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "出典", zh: "引用来源", en: "Citation" },
-  group: "agents",
-  order: 6,
+  group: "conversation",
 };
 
 interface SourceTexts {

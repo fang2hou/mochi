@@ -12,8 +12,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "スイッチ", zh: "开关", en: "Switch" },
-  group: "inputs",
-  order: 12,
+  group: "forms",
 };
 
 export const texts = defineTexts({

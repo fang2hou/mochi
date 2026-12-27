@@ -13,8 +13,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "アクションバー", zh: "操作栏", en: "Action bar" },
-  group: "layout",
-  order: 15,
+  group: "actions",
 };
 
 export const texts = defineTexts({

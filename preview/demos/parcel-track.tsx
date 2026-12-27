@@ -13,8 +13,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "配送状況", zh: "物流进度", en: "Parcel track" },
-  group: "agents",
-  order: 41,
+  group: "shopping",
 };
 
 export const texts = defineTexts({

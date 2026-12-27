@@ -22,7 +22,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "カルーセル", zh: "轮播", en: "Carousel" },
   group: "layout",
-  order: 20,
 };
 
 export const texts = defineTexts({

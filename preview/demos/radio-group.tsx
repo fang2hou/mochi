@@ -11,8 +11,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "ラジオグループ", zh: "单选框组", en: "Radio group" },
-  group: "inputs",
-  order: 11,
+  group: "forms",
 };
 
 export const texts = defineTexts({

@@ -22,7 +22,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "カレンダー", zh: "日历", en: "Calendar" },
   group: "time",
-  order: 3,
 };
 
 export const texts = defineTexts({

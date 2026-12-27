@@ -22,8 +22,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "コンボボックス", zh: "搜索选择器", en: "Combobox" },
-  group: "inputs",
-  order: 9,
+  group: "forms",
 };
 
 export const texts = defineTexts({

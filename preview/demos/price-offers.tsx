@@ -9,8 +9,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "ショップ別価格", zh: "多店比价", en: "Price offers" },
-  group: "agents",
-  order: 39,
+  group: "shopping",
 };
 
 interface Amounts {

@@ -23,8 +23,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "ギフトカード", zh: "礼品卡", en: "Gift card" },
-  group: "display",
-  order: 15,
+  group: "shopping",
 };
 
 export const texts = defineTexts({

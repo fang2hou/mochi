@@ -10,8 +10,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "インライン編集", zh: "行内编辑", en: "Inline edit" },
-  group: "inputs",
-  order: 4,
+  group: "forms",
 };
 
 export const texts = defineTexts({

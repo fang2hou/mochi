@@ -10,8 +10,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "セパレーター", zh: "分割线", en: "Separator" },
-  group: "display",
-  order: 9,
+  group: "layout",
 };
 
 export const texts = defineTexts({

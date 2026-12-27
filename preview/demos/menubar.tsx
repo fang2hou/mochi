@@ -25,8 +25,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "メニューバー", zh: "菜单栏", en: "Menubar" },
-  group: "overlays",
-  order: 7.5,
+  group: "actions",
 };
 
 export const texts = defineTexts({

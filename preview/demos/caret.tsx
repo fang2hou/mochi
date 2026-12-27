@@ -12,7 +12,6 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "キャレット", zh: "输入光标", en: "Caret" },
   group: "motion",
-  order: 2,
 };
 
 export const texts = defineTexts({

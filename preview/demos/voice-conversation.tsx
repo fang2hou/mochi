@@ -17,8 +17,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "音声会話", zh: "语音对话", en: "Voice conversation" },
-  group: "agents",
-  order: 21,
+  group: "voice",
 };
 
 export const texts = defineTexts({

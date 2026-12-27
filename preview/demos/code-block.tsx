@@ -9,8 +9,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "コードブロック", zh: "代码块", en: "Code block" },
-  group: "agents",
-  order: 17,
+  group: "content",
 };
 
 export const texts = defineTexts({

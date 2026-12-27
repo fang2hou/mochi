@@ -10,8 +10,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "モデルピッカー", zh: "模型选择器", en: "Model picker" },
-  group: "agents",
-  order: 3,
+  group: "conversation",
 };
 
 export const texts = defineTexts({

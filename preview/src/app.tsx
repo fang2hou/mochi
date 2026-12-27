@@ -50,6 +50,7 @@ import { FrameSkeleton, PageSkeleton } from "./page-skeletons";
 import { chatCode, codeFor, pageName, pageOf, propsCode } from "./pages";
 import { PartPage } from "./part-page";
 import { useRoute, useShownRoute } from "./route";
+import { SideGroup } from "./side-group";
 import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
@@ -66,9 +67,10 @@ function Navigation() {
   const searching = word.trim() !== "";
   const { setOpen } = useSidebar();
 
-  const linkTo = (demo: Demo) => (
+  const linkTo = (demo: Demo, className?: string) => (
     <SidebarItem
       key={demo.name}
+      className={className}
       href={`#/${demo.name}`}
       current={demo === current}
       trailing={<code>{demo.name}</code>}
@@ -97,10 +99,10 @@ function Navigation() {
           setOpen(false);
         }}
       />
-      <SidebarContent>
+      <SidebarContent className="pv-side-list">
         {searching ? (
           <SidebarGroup>
-            {shown.map(linkTo)}
+            {shown.map((demo) => linkTo(demo))}
             {shown.length === 0 ? (
               <SidebarEmpty>{t.nothingFound(word.trim())}</SidebarEmpty>
             ) : null}
@@ -137,9 +139,18 @@ function Navigation() {
               </SidebarItem>
             </SidebarGroup>
             {groups.map((group) => (
-              <SidebarGroup key={group} heading={names[group]}>
-                {shown.filter((demo) => demo.group === group).map(linkTo)}
-              </SidebarGroup>
+              <SideGroup
+                key={group}
+                group={group}
+                heading={names[group]}
+                current={current?.name}
+                rows={demos
+                  .filter((demo) => demo.group === group)
+                  .map((demo) => ({
+                    name: demo.name,
+                    link: linkTo(demo, "pv-side-group__row"),
+                  }))}
+              />
             ))}
           </>
         )}
