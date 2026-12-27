@@ -2,9 +2,16 @@
 
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { X } from "lucide-react";
-import { type ComponentProps, createContext, type ReactNode, use } from "react";
+import {
+  type ComponentProps,
+  createContext,
+  type ReactNode,
+  use,
+  useCallback,
+} from "react";
 import { IconButton } from "./button";
 import "./drawer.css";
+import { followPull, type PullSide } from "./drawer-pull";
 import { Icon } from "./icon";
 import {
   type PortalContainer,
@@ -30,7 +37,7 @@ const texts: UiTexts<"close"> = {
   en: { close: "Close" },
 };
 
-export type DrawerSide = "right" | "left" | "bottom" | "top";
+export type DrawerSide = PullSide;
 
 const swipeBySide = {
   right: "right",
@@ -95,6 +102,16 @@ export function DrawerContent({
   const [hold, popup] = usePopupFocus(ref);
   const side = use(SideContext);
   const sheet = side === "bottom" || side === "top";
+  const pull = useCallback(
+    (content: HTMLElement | null) => {
+      const drawer = content?.closest<HTMLElement>(".ui-drawer");
+      if (!drawer) return undefined;
+      return followPull(drawer, side, [
+        ...drawer.querySelectorAll<HTMLElement>(".ui-drawer__far > span"),
+      ]);
+    },
+    [side],
+  );
   return (
     <BaseDrawer.Portal container={usePortalContainer(container)}>
       <BaseDrawer.Backdrop
@@ -109,15 +126,26 @@ export function DrawerContent({
           className={classes(
             "ui-drawer ui-lined",
             `ui-drawer--${side}`,
+            !sheet && "ui-drawer--afloat",
             size === "large" && "ui-drawer--large",
             className,
           )}
           {...rest}
         >
           {sheet && <span aria-hidden className="ui-drawer__handle" />}
-          <BaseDrawer.Content className="ui-drawer__content">
+          {!sheet && (
+            <span aria-hidden className="ui-drawer__far ui-drawer__far--ground">
+              <span />
+            </span>
+          )}
+          <BaseDrawer.Content ref={pull} className="ui-drawer__content">
             {children}
           </BaseDrawer.Content>
+          {!sheet && (
+            <span aria-hidden className="ui-drawer__far ui-drawer__far--line">
+              <span className="ui-lined" />
+            </span>
+          )}
         </BaseDrawer.Popup>
       </BaseDrawer.Viewport>
     </BaseDrawer.Portal>

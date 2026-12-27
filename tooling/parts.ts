@@ -250,6 +250,9 @@ const id = toast.add({
     use: "Edge panel for details or lists while keeping page context; a bottom sheet on mobile.",
     not: "prompts (`alert-dialog`) or short tasks (`dialog`).",
   },
+  "drawer-pull": {
+    use: "Turns a pull further than open into the stretch of a `drawer`, with growing resistance up to a limit.",
+  },
   "portal-host": {
     use: "Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window.",
     not: "an ordinary page; nothing is needed there.",
@@ -459,6 +462,72 @@ const id = toast.add({
     use: "Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (`3 / 20`) where the numbers do not fit. `link` renders pages as anchors.",
     not: "a few views (`tabs`), or a table that brings its own (`data-table`).",
     sample: `<Pagination page={page} pageCount={24} onPageChange={setPage} />`,
+  },
+  chart: {
+    use: "Bars, lines, areas, a share of a whole (`PieChart`), and a small `Sparkline` for a tile or a table row. `config` names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; `loading` and `empty` keep the height.",
+    not: "one figure (`stat-tile`), one share of a limit (`meter`, `circular-progress`), or exact comparison of many values (`table`). For more than five series, group the smallest.",
+    sample: `<BarChart
+  label="Sales by month"
+  data={[
+    { month: new Date(2026, 0, 1), online: 120, shops: 160 },
+    { month: new Date(2026, 1, 1), online: 142, shops: 158 },
+  ]}
+  xKey="month"
+  xFormat={{ month: "short" }}
+  config={{ online: { label: "Online" }, shops: { label: "Shops" } }}
+/>`,
+  },
+  carousel: {
+    use: "A row of equal items one swipes through, on native scrolling with snap points. `itemWidth` sets the least width, so as many fit as there is room for, and `peek` how much of the next one shows. Add `CarouselControls`, or `CarouselPrevious`, `CarouselNext`, `CarouselDots`, and `CarouselCount` separately; they hide when everything fits. It never plays by itself.",
+    not: "content everyone has to see (stack it, or use `card`s in a grid), or sibling views (`tabs`).",
+    sample: `<Carousel label="Meeting rooms" itemWidth={240}>
+  <CarouselContent>
+    <CarouselItem>…</CarouselItem>
+    <CarouselItem>…</CarouselItem>
+  </CarouselContent>
+  <CarouselControls />
+</Carousel>`,
+  },
+  "navigation-menu": {
+    use: "The head of a website: links and names that open panels of links. All panels are one surface that glides to its next place and size. Where the names do not fit, the same items fold into a `drawer` by themselves. `columns` on the content, `icon` and `description` on a link, `active` for the current page; pass a router link through `render`.",
+    not: "the navigation of an app (`sidebar`), commands (`menu`, `menubar`), or sibling views (`tabs`).",
+    sample: `<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+      <NavigationMenuContent columns={2}>
+        <NavigationMenuLink href="/calendar" description="Meetings and rooms">
+          Calendar
+        </NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/pricing">Pricing</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>`,
+  },
+  menubar: {
+    use: "All commands of a desktop-like app, such as an editor, in a row of menus. While one is open, the pointer and the arrow keys open its neighbor. The rows are those of `menu` under names like `MenubarItem`.",
+    not: "a single menu (`menu`), a website’s navigation (`navigation-menu`), or frequent actions as icons (`toolbar`).",
+    sample: `<Menubar aria-label="Commands">
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        New document
+        <MenubarShortcut>⌘N</MenubarShortcut>
+      </MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>`,
+  },
+  prose: {
+    use: 'Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll.',
+    not: "interface text, or a message in a chat (`message` includes it).",
+    sample: `<Prose>
+  <Markdown components={{ table: ProseTable }}>{article}</Markdown>
+</Prose>`,
   },
   resizable: {
     use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",
