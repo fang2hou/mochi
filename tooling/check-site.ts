@@ -3,6 +3,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { completeLanguages } from "../preview/src/languages";
+import { bareNames } from "./bare-names";
 import { brokenValues } from "./broken-values";
 import { buriedTooltips } from "./buried-tooltips";
 import { brokenTiles } from "./broken-tiles";
@@ -175,6 +176,7 @@ async function visit(language: string, tab: number) {
       for (const lines of await page.evaluate(offCentre, inkSampleOf(language)))
         report(lines);
       for (const name of await page.evaluate(markedNames)) report(name);
+      for (const name of await page.evaluate(bareNames)) report(name);
       for (const value of await page.evaluate(brokenValues)) report(value);
       for (const pair of await page.evaluate(unparallelCorners)) report(pair);
       for (const each of await page.evaluate(buriedTooltips)) report(each);
@@ -295,6 +297,7 @@ async function lookAtTiles(language: string) {
           ...(await page.evaluate(brokenTiles)),
           ...(await page.evaluate(cutLabels)),
           ...(await page.evaluate(cutCorners)),
+          ...(await page.evaluate(bareNames)),
         ];
         for (const problem of found)
           if (before.includes(problem))

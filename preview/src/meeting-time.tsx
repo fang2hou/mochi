@@ -211,7 +211,7 @@ export function MeetingTime({
         () =>
           onDeliver(isUpdate ? "updated" : "sent", {
             start: String(range.start),
-            ...(taken !== undefined && { taken: String(taken.start) }),
+            taken: String(taken?.start ?? Number.NaN),
             when: writtenRange(range, locale),
           }),
         afterDoneMs,

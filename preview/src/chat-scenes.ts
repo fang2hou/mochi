@@ -22,6 +22,7 @@ export interface SceneTexts {
   readonly note: string;
   // The request it begins with, one of `scripts`.
   readonly ask: string;
+  // By the question they answer, or by the name under which a work of the scene asks for them.
   readonly scripts: Readonly<Record<string, Script>>;
 }
 
@@ -50,10 +51,3 @@ const scenes = [
 
 export const chatScenes = (language: SiteLanguage): readonly ChatScene[] =>
   scenes.map((each) => each(language));
-
-export const scriptsOfScenes = (
-  language: SiteLanguage,
-): Readonly<Record<string, Script>> =>
-  Object.fromEntries(
-    chatScenes(language).flatMap(({ scripts }) => Object.entries(scripts)),
-  );
