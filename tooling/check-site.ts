@@ -486,16 +486,17 @@ await Promise.all([
   lookForFlashes(),
   followRing(),
 ]);
+// All of them at once are over forty pages, and on a busy machine some do not load in time.
 await Promise.all(
-  completeLanguages.flatMap((language) => [
-    measureRows(language, "agent-field"),
-    measureRows(language, "chat"),
-    measureRows(language, "ranked-choice"),
-    measureRows(language, "price-offers"),
-    measureRows(language, "alternatives"),
-    measureRows(language, "parcel-track"),
-    narrow(language),
-  ]),
+  completeLanguages.map(async (language) => {
+    await measureRows(language, "agent-field");
+    await measureRows(language, "chat");
+    await measureRows(language, "ranked-choice");
+    await measureRows(language, "price-offers");
+    await measureRows(language, "alternatives");
+    await measureRows(language, "parcel-track");
+    await narrow(language);
+  }),
 );
 await Promise.all(completeLanguages.map(lookAtTiles));
 await Promise.all([...glowing.map(lookAtLights), watchThreads()]);

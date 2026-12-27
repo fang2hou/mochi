@@ -8,6 +8,10 @@ export default {
     check: "인증번호 확인",
     checkNote:
       "482913이나 다른 번호를 입력해 볼 수 있으며, 오류가 난 뒤 다음 숫자를 입력하면 새 번호로 시작합니다.",
+    app: "인증 앱",
+    appNote:
+      'source="authenticator"로 설정하면 비밀번호 관리자가 인증번호를 자동 입력할 수 있으며, 기본값에서는 이 입력란에 나타나지 않습니다.',
+    appHint: "인증 앱에 표시된 6자리 인증번호를 입력해 주세요",
     label: "인증번호",
     sent: "minji@example.com으로 보냈습니다",
     wrong: "인증번호가 올바르지 않습니다",

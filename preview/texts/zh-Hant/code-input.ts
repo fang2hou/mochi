@@ -8,6 +8,10 @@ export default {
     check: "檢查驗證碼",
     checkNote:
       "可先輸入 482913 再嘗試其他驗證碼，發生錯誤後輸入下一碼即會重新開始。",
+    app: "驗證器應用程式",
+    appNote:
+      '設定 source="authenticator" 後，密碼管理工具即可自動填入驗證碼，否則預設不會在此欄位顯示。',
+    appHint: "請輸入驗證器應用程式顯示的 6 位數驗證碼",
     label: "驗證碼",
     sent: "已寄送至 yating@example.com",
     wrong: "驗證碼不正確",
