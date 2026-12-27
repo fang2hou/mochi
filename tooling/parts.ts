@@ -412,7 +412,7 @@ const id = toast.add({
   },
   list: {
     use: "Interactive rows that open an item, with status and actions.",
-    not: "metrics to compare (`table`).",
+    not: "metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).",
   },
   "resizable-frame": {
     use: "A preview box whose width, height, or both (`axis`) people resize with a handle outside its edge to check how content adapts, as in documentation, previews, and playgrounds. Set `defaultSize`, `minSize`, and `maxSize` in pixels as `{ width, height }`, or control the size with `size` and `onSizeChange`, with `onSizeCommitted` firing once at the end. The frame never grows wider than its container, `snaps` replaces the common widths at which dragging catches, and double-clicking or pressing Enter restores the initial size.",

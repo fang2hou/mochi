@@ -16,7 +16,7 @@ It runs a script straight from the site, which adds the parts it is given and co
 
 - writes `components.json`, only if there is none. Beside stock shadcn parts, those of mochi go into a folder of their own, `components/mochi`;
 - adds `@import "./ui/tailwind.css";` below the other imports of the sheet with `@import "tailwindcss"`. It brings `tokens.css`, so the entry file imports neither that nor `base.css`. A `theme-…` or `fonts…` among the parts gets its import too;
-- adds a marked block to `AGENTS.md`, and to `CLAUDE.md` if that exists and does not include `AGENTS.md`. `--no-agents` leaves both alone;
+- adds a marked block to `AGENTS.md`. Where a file is there that an agent reads in its place, that one gets a pointer to it: `CLAUDE.md`, `GEMINI.md`, `AGENTS.override.md`, `.junie/AGENTS.md`, and the first of the older rule files (`.rules`, `.cursorrules`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`, `AGENT.md`). None of them is created. `--no-agents` leaves all alone;
 - prints what is left to do by hand, such as the names for `cn()`.
 
 It may be run again at any time, also to add parts. It replaces nothing but its own block, and answers no when the CLI asks to overwrite a file you have changed. `--css <sheet>` and `--path <folder>` say what it cannot find by itself.
