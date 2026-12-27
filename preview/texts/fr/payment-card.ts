@@ -10,7 +10,7 @@ export default {
       "Les champs hébergés ne dévoilent jamais le numéro. Passez le réseau détecté et le champ actif via network et focus.",
     networks: "Réseaux",
     networksNote:
-      "Le réseau est déduit du numéro et définit la teinte de la carte, le groupement des chiffres et la longueur du code. Les logos appartiennent à leurs propriétaires et ne servent qu’à désigner le réseau.",
+      "Le réseau est déduit du numéro et définit le logo, la teinte de la carte, le groupement des chiffres et la longueur du code.",
     code: "Code de sécurité",
     codeNote:
       'focus="code" retourne la carte. Sur une carte Amex, le code figure au recto.',
@@ -23,7 +23,7 @@ export default {
     listNote: 'size="mini" tient sur une ligne de liste.',
     custom: "Couleur et logo personnalisés",
     customNote:
-      "Passez votre propre visuel via marks à la place des logos de payment-marks.",
+      "color change le fond de la carte et marks remplace le logo fourni par votre propre visuel.",
     errors: "Erreurs",
     numberError: "Vérifiez le numéro de carte",
     expiryError: "Cette carte a expiré",

@@ -1,14 +1,14 @@
 # payment-marks
 
-The marks of Visa, Mastercard, JCB, UnionPay, American Express, Apple Pay, Google Pay, Alipay, WeChat Pay, and PayPay as their owners draw them, for `marks` of `payment-card` (`networkMarks`) and `mark` of `payment-method`. They belong to their owners, are not under the MIT License, only name a way to pay, and mean no connection or endorsement; follow the rules of each brand.
+Simple marks of Visa, Mastercard, JCB, UnionPay, American Express, Apple Pay, Google Pay, Alipay, WeChat Pay, and PayPay on one white plate, from open icon libraries or drawn here. They come with `payment-card` and `payment-method`; import single ones to show what a shop accepts. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.
 
-Not for: decoration, a way to pay you don’t offer, or a changed mark: keep shape, colors, and proportions.
+Not for: decoration, or a way to pay you don’t offer.
 
 ```sh
 bunx --bun shadcn@latest add fang2hou/mochi/payment-marks
 ```
 
-Files: `payment-marks.tsx`, `payment-marks.css`. Comes with: `part`, `payment-card`.
+Files: `payment-marks.tsx`, `payment-marks.css`. Comes with: `part`, `payment-number`.
 
 ## Components
 

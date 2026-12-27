@@ -862,7 +862,7 @@ const id = toast.add({
     use: "Dispatches errors caught by `error-boundary`.",
   },
   "payment-card": {
-    use: 'Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. The name of the network stands in plain letters; for its mark pass `networkMarks` of `payment-marks`, or your own, with `marks`.',
+    use: 'Draws a payment card in the library’s own style: mirrors a form as it is filled in and turns over for the security code, or shows a saved card by its last four digits (`last4`); `size="mini"` for a list row. The mark of the network comes along; pass your own with `marks`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.',
     not: "collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).",
   },
   "payment-card-fields": {
@@ -870,7 +870,7 @@ const id = toast.add({
     not: "a production checkout: card data belongs in the hosted fields of your payment provider.",
   },
   "payment-method": {
-    use: "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. A row has a plain icon; for the mark of a service pass one of `payment-marks`, or your own, with `mark`.",
+    use: "One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along; pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
     not: "plain options (`radio-group`), or processing a payment.",
   },
   "payment-code": {
@@ -880,8 +880,8 @@ const id = toast.add({
     use: "Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.",
   },
   "payment-marks": {
-    use: "The marks of Visa, Mastercard, JCB, UnionPay, American Express, Apple Pay, Google Pay, Alipay, WeChat Pay, and PayPay as their owners draw them, for `marks` of `payment-card` (`networkMarks`) and `mark` of `payment-method`. They belong to their owners, are not under the MIT License, only name a way to pay, and mean no connection or endorsement; follow the rules of each brand.",
-    not: "decoration, a way to pay you don’t offer, or a changed mark: keep shape, colors, and proportions.",
+    use: "Simple marks of Visa, Mastercard, JCB, UnionPay, American Express, Apple Pay, Google Pay, Alipay, WeChat Pay, and PayPay on one white plate, from open icon libraries or drawn here. They come with `payment-card` and `payment-method`; import single ones to show what a shop accepts. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
+    not: "decoration, or a way to pay you don’t offer.",
   },
   "payment-order": {
     use: "Sorts payment methods by what is common in the region of a locale.",
@@ -890,7 +890,7 @@ const id = toast.add({
     use: "Turns a QR matrix into one SVG path with rounded, merging modules.",
   },
   "transit-card": {
-    use: "Rechargeable travel card with a balance that counts and the current trip as a line on the card; `TransitTrips` lists recent trips and `TransitTopUp` offers amounts. Neutral by default; name, color, and mark are props.",
+    use: "Rechargeable travel card with a balance that counts and the current trip as a line on the card; `TransitTrips` lists recent trips and `TransitTopUp` offers amounts. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
     not: "a bank card (`payment-card`), or a copy of a real transit card, whose design is protected.",
   },
   "transit-gate": {

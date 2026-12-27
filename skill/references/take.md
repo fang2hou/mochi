@@ -48,7 +48,9 @@ The repository is public: no account, token or GitHub CLI is needed. The shadcn 
 
 ## Marks of payment services
 
-`payment-marks` is a file of its own, and nothing else brings it: `payment-card` and `payment-method` work without it. Its marks belong to their owners and are not under the MIT License of mochi. They only name a way to pay and mean no connection or endorsement. Before a page with them goes live, read the rules of each brand; some give their mark only to shops that offer the service. Take the ones for what the shop really accepts, do not recolour, bend or animate them, and keep the name of a wallet beside its sign. Where each file comes from stands in [THIRD_PARTY_NOTICES.md](https://github.com/fang2hou/mochi/blob/main/preview/public/THIRD_PARTY_NOTICES.md).
+These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.
+
+`payment-card` and `payment-method` bring the marks of `payment-marks`: simple drawings from open icon libraries, and one drawn for mochi, all on one white plate. The licence of a drawing gives no right to the brand, and the marks mean no connection or endorsement. Pass the official files with `marks` (card) and `mark` (row of the list); some brands give theirs only to shops that offer the service. Show only what the shop really accepts, and keep the name of a wallet beside its sign. Where each drawing comes from stands in [THIRD_PARTY_NOTICES.md](https://github.com/fang2hou/mochi/blob/main/preview/public/THIRD_PARTY_NOTICES.md).
 
 ## Add parts
 

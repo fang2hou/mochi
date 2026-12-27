@@ -1,8 +1,9 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { CardFace, type CardFaceProps, type CardLook } from "./card-face";
 import { classes } from "./part";
+import { type NetworkMarks, networkMarks } from "./payment-marks";
 import {
   networkOf,
   networkRules,
@@ -13,13 +14,10 @@ import { TextMorph } from "./text-morph";
 import { useUiText } from "./ui-text";
 import "./payment-card.css";
 
+export type { NetworkMarks } from "./payment-marks";
 export type { PaymentNetwork } from "./payment-number";
 
 export type PaymentCardPart = "number" | "name" | "expiry" | "code";
-
-// The marks of the networks: `networkMarks` of `payment-marks`, or your own. Without one the card says the name in its
-// own letters.
-export type NetworkMarks = Readonly<Partial<Record<PaymentNetwork, ReactNode>>>;
 
 export interface PaymentCardProps
   extends Omit<CardFaceProps, "back" | "turned" | "children">, CardLook {
@@ -34,6 +32,7 @@ export interface PaymentCardProps
   readonly code?: string;
   // Without it the network is read from the number.
   readonly network?: PaymentNetwork;
+  // Your own in place of those that come along, all of them or some.
   readonly marks?: NetworkMarks;
   // Where the form is being filled in. The card turns over for a code on its back.
   readonly focus?: PaymentCardPart;
@@ -191,14 +190,7 @@ export function PaymentCard({
   const codeInFront = rule.codeLength === 4;
   const [named, setNamed] = useState(network);
   if (network !== undefined && network !== named) setNamed(network);
-  const mark =
-    named === undefined
-      ? undefined
-      : (marks?.[named] ?? (
-          <span className="ui-payment-card__word">
-            {named === "amex" ? "Amex" : networkRules[named].name}
-          </span>
-        ));
+  const mark = named && (marks?.[named] ?? networkMarks[named]);
   const ending = shown.length >= usual ? shown.slice(-4) : "";
   const shared = {
     ...rest,
@@ -220,10 +212,10 @@ export function PaymentCard({
   if (size === "mini")
     return (
       <CardFace {...shared} {...style}>
-        {marks?.[named ?? "visa"] !== undefined && named !== undefined ? (
-          <span className="ui-payment-card__mark">{marks[named]}</span>
-        ) : (
+        {mark === undefined ? (
           <Chip />
+        ) : (
+          <span className="ui-payment-card__mark">{mark}</span>
         )}
         <span className="ui-payment-card__ending">{ending}</span>
       </CardFace>

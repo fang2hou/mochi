@@ -420,12 +420,19 @@ interface PlacesProps {
 }
 
 // The page of a part: its examples one under the other, and their names to jump to.
-export function Examples({ children }: { readonly children: ReactNode }) {
+export function Examples(props: ExamplesProps) {
   const alone = use(Alone);
-  return alone ? children : <ExamplesPage>{children}</ExamplesPage>;
+  return alone ? props.children : <ExamplesPage {...props} />;
 }
 
-function ExamplesPage({ children }: { readonly children: ReactNode }) {
+interface ExamplesProps {
+  // Marks of payment services are seen on it, about which the end of the page says a word.
+  readonly showsMarks?: boolean;
+  readonly children: ReactNode;
+}
+
+function ExamplesPage({ showsMarks = false, children }: ExamplesProps) {
+  const t = useTexts(frameTexts);
   const page = useRef<HTMLDivElement>(null);
   const arrived = useRef(false);
   const [, asked] = useRoute().split("/");
@@ -460,6 +467,7 @@ function ExamplesPage({ children }: { readonly children: ReactNode }) {
       {places.length > 1 && <Places places={places} current={readIn(places)} />}
       <div className="pv-examples__list">
         {children}
+        {showsMarks && <p className="pv-examples__marks">{t.marksNotice}</p>}
         <div className="pv-examples__end" aria-hidden />
       </div>
     </div>

@@ -13,6 +13,14 @@
   min-width: 0;
 }
 
+.pv-examples__marks {
+  max-width: 680px;
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
 /* Marks the end of the last example, without a gap of its own. */
 .pv-examples__end {
   height: 1px;

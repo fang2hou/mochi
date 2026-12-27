@@ -49,19 +49,21 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ## Marks of payment services
 
-The marks in `registry/ui/payment-marks.tsx` belong to their owners and are not under the MIT License of this project. They are there only to name a way to pay. mochi has no connection with their owners, and none of them endorses it. Whoever uses a mark follows the rules of its owner, some of which give it only to merchants and partners who offer the service.
+The marks in `registry/ui/payment-marks.tsx` are simple drawings for examples. The names and marks belong to the owners of the brands: a licence of a drawing gives no right to them. mochi has no connection with the owners, and none of them endorses it. Whoever goes live puts in the official marks by the rules of each brand.
 
-Shapes, proportions and colours are those of the sources; coordinates are rounded, and eight of the marks lie on one white plate drawn for this library. Apple Pay and Google Pay have the outline that belongs to them. All were taken and compared on 27 December 2026.
+The drawings lie on one white plate of this library, without the grounds they have in their sources; coordinates are rounded. Sources and licences were read on 27 December 2026.
 
-| Mark             | Owner            | Source                                                                                                                  | Version                                                           |
-| ---------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Visa             | Visa             | <https://commons.wikimedia.org/wiki/File:Visa_2021.svg>                                                                 | Form of 2021, as in the Visa Brand Standards of September 2025    |
-| Mastercard       | Mastercard       | <https://commons.wikimedia.org/wiki/File:Mastercard_2019_logo.svg>                                                      | Symbol without the word, 2019                                     |
-| JCB              | JCB Co., Ltd.    | <https://www.global.jcb/en/common/images/svg/jcb_emblem_logo.svg>                                                       | Emblem in the head of the site, without the line below it         |
-| UnionPay         | China UnionPay   | <https://commons.wikimedia.org/wiki/File:UnionPay_logo.svg>                                                             | File of January 2018, as in the head of unionpayintl.com          |
-| American Express | American Express | <https://www.aexp-static.com/cdaas/one/statics/axp-static-assets/1.8.0/package/dist/img/logos/dls-logo-bluebox-alt.svg> | Blue box for small sizes, assets 1.8.0                            |
-| Apple Pay        | Apple            | <https://developer.apple.com/apple-pay/marketing/>                                                                      | `Apple_Pay_Mark_RGB_041619.svg`                                   |
-| Google Pay       | Google           | <https://developers.google.com/pay/api/web/guides/brand-guidelines>                                                     | `google-pay-mark_800.svg`                                         |
-| Alipay           | Alipay           | <https://github.com/simple-icons/simple-icons>, CC0 1.0 for the file                                                    | Sign without the word, 16.41.0                                    |
-| WeChat Pay       | Tencent          | <https://td.cdn-go.cn/enterprise_payment/v0.1.2/logo.svg>                                                               | Sign without the word, from the head of pay.weixin.qq.com, v0.1.2 |
-| PayPay           | PayPay           | <https://image.paypay.ne.jp/page/common/images/ico_logo_paypay_sp.svg>                                                  | Sign without the word, from the head of paypay.ne.jp              |
+| Mark             | Source of the drawing                                                     | Licence of the drawing | Version   |
+| ---------------- | ------------------------------------------------------------------------- | ---------------------- | --------- |
+| Visa             | <https://github.com/simple-icons/simple-icons>, `visa.svg`                | CC0 1.0                | 16.41.0   |
+| Mastercard       | <https://github.com/gilbarbara/logos>, `mastercard.svg`, without the word | CC0 1.0                | `875d71c` |
+| JCB              | <https://github.com/activemerchant/payment_icons>, `jcb.svg`              | MIT                    | `3a96c59` |
+| UnionPay         | <https://github.com/gilbarbara/logos>, `unionpay.svg`                     | CC0 1.0                | `875d71c` |
+| American Express | <https://github.com/gilbarbara/logos>, `amex.svg`                         | CC0 1.0                | `875d71c` |
+| Apple Pay        | <https://github.com/gilbarbara/logos>, `apple-pay.svg`                    | CC0 1.0                | `875d71c` |
+| Google Pay       | <https://github.com/gilbarbara/logos>, `google-pay.svg`                   | CC0 1.0                | `875d71c` |
+| Alipay           | <https://github.com/simple-icons/simple-icons>, `alipay.svg`              | CC0 1.0                | 16.41.0   |
+| WeChat Pay       | <https://github.com/activemerchant/payment_icons>, `wechatpay.svg`        | MIT                    | `3a96c59` |
+| PayPay           | Drawn for mochi, after no file                                            | MIT, as mochi          |           |
+
+payment_icons is under the MIT License above: Copyright 2015 Shopify Inc

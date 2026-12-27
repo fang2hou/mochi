@@ -8,7 +8,7 @@ export default {
     basic: "기본 사용법",
     marks: "브랜드 로고",
     marksNote:
-      "로고의 권리는 각 소유자에게 있으며 mochi의 MIT 라이선스가 적용되지 않습니다. 결제 수단을 나타내는 용도로만 쓰일 뿐 각 브랜드와의 연관이나 보증을 뜻하지 않으며, 사용할 때는 해당 브랜드의 규정을 따라야 합니다.",
+      "내장된 종류의 항목에는 로고가 자동으로 붙습니다. 로고만 따로 쓸 때는 payment-marks에서 가져오세요.",
     code: "QR 코드",
     codeNote:
       "until로 만료 시각을 정하고, 사용자가 재발급을 누르면 onRenew가 실행됩니다.",
@@ -39,7 +39,8 @@ export default {
     adviceDo: "자주 쓰는 결제 수단만 먼저 보여 주고 나머지는 접어 둡니다.",
     adviceDont: "모든 결제 수단을 처음부터 한꺼번에 펼치지 마세요.",
     ownMark: "자체 로고",
-    ownMarkNote: "mark에는 아이콘이나 이미지를 직접 넘길 수 있습니다.",
+    ownMarkNote:
+      "mark로 기본 로고 대신 원하는 아이콘이나 이미지를 넣을 수 있습니다.",
     title: "결제 수단",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-method")>;

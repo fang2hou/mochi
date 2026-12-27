@@ -365,7 +365,7 @@ function InApp() {
 export default function TransitCardDemo() {
   const t = useTexts(texts);
   return (
-    <Examples>
+    <Examples showsMarks>
       <Example title={t.basic} of={Basic} />
       <Example title={t.trip} note={t.tripNote} of={Trip} />
       <Example title={t.gate} note={t.gateNote} of={Gate} />

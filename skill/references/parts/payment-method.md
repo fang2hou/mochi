@@ -1,6 +1,6 @@
 # payment-method
 
-One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. A row has a plain icon; for the mark of a service pass one of `payment-marks`, or your own, with `mark`.
+One list of ways to pay whose selected row opens in place with what it needs, ordered by what is common in the locale, the rest behind one more line. The marks of the wallets come along; pass your own with `mark`. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.
 
 Not for: plain options (`radio-group`), or processing a payment.
 
@@ -8,13 +8,13 @@ Not for: plain options (`radio-group`), or processing a payment.
 bunx --bun shadcn@latest add fang2hou/mochi/payment-method
 ```
 
-Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `icon`, `part`, `payment-order`, `press`, `radio-group`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `icon`, `part`, `payment-marks`, `payment-order`, `press`, `radio-group`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 
 - `PaymentMethod`: `value: string`, `kind?: PaymentMethodKind`, `name?: ReactNode`, `note?: ReactNode`, `mark?: ReactNode`, `trailing?: ReactNode`, `disabled?: boolean`, `children?: ReactNode`; plus the props of `<div>`
   - `kind`: Gives it its name, its icon and its place in the list. Without it `name` and `mark` say what it is.
-  - `mark`: A mark of `payment-marks`, one of your own, or a `PaymentCard` in `mini`. Without it stands a plain icon.
+  - `mark`: An icon or image of your own, or a `PaymentCard` in `mini`, in place of the usual one of the kind.
   - `trailing`: At the end of the row, such as a badge.
   - `children`: What it needs. It opens in the row once the row is chosen.
 - `PaymentMethodList`: `value: string | undefined`, `onValueChange: (value: string) => void`, `shown?: number`, `byLocale?: boolean`, `locale?: string`, `label?: string`, `moreLabel?: string`, `disabled?: boolean`, `children: ReactNode`; plus the props of `<div>`
@@ -29,10 +29,14 @@ Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `i
 ## Sample
 
 ```tsx
-import { ApplePayMark } from "./payment-marks";
+import { PaymentCard } from "./payment-card";
 import { PaymentMethod } from "./payment-method";
 
-<PaymentMethod value="apple-pay" kind="apple-pay" mark={<ApplePayMark />}>
-  Confirm the payment on your device.
-</PaymentMethod>;
+<PaymentMethod
+  value="saved"
+  kind="saved"
+  mark={<PaymentCard size="mini" network="visa" last4="4242" />}
+  name="Visa ending 4242"
+  note="Expires 08/29"
+/>;
 ```

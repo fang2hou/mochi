@@ -8,7 +8,7 @@ export default {
     basic: "基本用法",
     marks: "品牌標誌",
     marksNote:
-      "品牌標誌歸各權利人所有，不在 mochi 的 MIT License 涵蓋範圍內。標誌僅用於標示付款方式，不代表與各品牌有任何關聯或獲其背書，使用時須遵守各品牌的規範。",
+      "常見付款方式會自動帶入對應標誌；若需單獨使用，可從 payment-marks 匯入。",
     code: "付款 QR Code",
     codeNote: "until 設定有效期限，使用者點擊重新產生時會觸發 onRenew。",
     expiredCode: "已過期的 QR Code",
@@ -37,7 +37,7 @@ export default {
     adviceDo: "優先列出常用付款方式，其餘收合起來。",
     adviceDont: "不要一次攤開所有付款方式。",
     ownMark: "自訂標誌",
-    ownMarkNote: "mark 可傳入任何圖示或圖片。",
+    ownMarkNote: "mark 可傳入任何圖示或圖片，取代預設標誌。",
     title: "付款方式",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-method")>;

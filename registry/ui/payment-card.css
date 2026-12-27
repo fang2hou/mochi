@@ -44,7 +44,10 @@
     stroke: var(--face-ink-2);
     stroke-width: 1.4px;
     vector-effect: non-scaling-stroke;
-    transition: stroke var(--face-change);
+    transition:
+      stroke var(--face-change),
+      translate var(--face-change),
+      opacity var(--duration-screen) var(--ease);
   }
 
   .ui-payment-card__chip > rect {
@@ -83,14 +86,6 @@
     height: 11.6cqw;
   }
 
-  .ui-payment-card__word {
-    display: block;
-    font-size: 5.8cqw;
-    line-height: 1;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
   .ui-payment-card__number {
     --step: 4.72cqw;
     --gap: 2.7cqw;
@@ -102,7 +97,9 @@
     line-height: 9cqw;
     font-weight: 500;
     transform-origin: 0 50%;
-    transition: scale 320ms var(--ease-in-out);
+    transition:
+      scale 320ms var(--ease-in-out),
+      opacity var(--duration-screen) var(--ease);
   }
 
   /* More digits than usual: all of them grow a little smaller, together. */
@@ -190,6 +187,7 @@
     font-weight: 500;
     white-space: nowrap;
     text-overflow: ellipsis;
+    transition: opacity var(--duration-screen) var(--ease);
   }
 
   /* Nobody's name yet, a dent like those of the digits. */
@@ -217,6 +215,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+    transition: opacity var(--duration-screen) var(--ease);
   }
 
   .ui-payment-card__expiry-label,
@@ -298,10 +297,10 @@
   }
 
   .ui-payment-card[data-focus="code"] .ui-payment-card__frame {
-    --x: 72.6cqw;
-    --y: 19.6cqw;
-    --w: 23.4cqw;
-    --h: 9cqw;
+    --x: 75.2cqw;
+    --y: 19.2cqw;
+    --w: 19.4cqw;
+    --h: 7.6cqw;
   }
 
   /* A card that turns over takes the frame along and leaves it where it was. */
@@ -318,12 +317,41 @@
     line-height: 1;
   }
 
+  /* Printed on the face, smaller than the number, and as far from all around it as its digits are high, at least. */
   .ui-payment-card[data-code-in-front] .ui-payment-card__code {
+    --step: 3.6cqw;
     position: absolute;
-    top: 21.1cqw;
-    right: 7.2cqw;
+    top: 20cqw;
+    right: 7.6cqw;
     width: calc(var(--step) * 4);
     height: 6cqw;
+    font-size: 5.2cqw;
+    line-height: 6cqw;
+    font-weight: 500;
+  }
+
+  /* The row above it makes room. */
+  .ui-payment-card[data-code-in-front] .ui-payment-card__chip {
+    translate: 0 -1.4cqw;
+  }
+
+  .ui-payment-card[data-code-in-front] .ui-payment-card__mark {
+    top: 7cqw;
+  }
+
+  .ui-payment-card[data-code-in-front] .ui-payment-card__mark .ui-payment-mark {
+    height: 8.4cqw;
+  }
+
+  .ui-payment-card[data-code-in-front][data-focus="code"]
+    :is(
+      .ui-payment-card__chip,
+      .ui-payment-card__mark,
+      .ui-payment-card__number,
+      .ui-payment-card__name,
+      .ui-payment-card__expiry
+    ) {
+    opacity: 0.4;
   }
 
   .ui-payment-card__stripe {

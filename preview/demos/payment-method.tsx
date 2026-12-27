@@ -16,7 +16,6 @@ import {
   GooglePayMark,
   JcbMark,
   MastercardMark,
-  networkMarks,
   PayPayMark,
   UnionPayMark,
   VisaMark,
@@ -52,7 +51,7 @@ export const texts = defineTexts({
     basic: "基本",
     marks: "ブランドマーク",
     marksNote:
-      "各マークはそれぞれの権利者に帰属し、mochiのMITライセンスの対象外です。支払い方法を示すためだけのもので、各ブランドとの関係や推奨を意味するものではなく、使用する際は各ブランドの規定に従ってください。",
+      "用意されている支払い方法の行にはマークが自動で付きます。マークを単体で使うにはpayment-marksから読み込みます。",
     code: "QRコード",
     codeNote:
       "untilに有効期限を指定します。再発行が押されるとonRenewが呼ばれます。",
@@ -82,7 +81,8 @@ export const texts = defineTexts({
     adviceDo: "よく使われる支払い方法を先に出し、残りは折りたたんでおきます。",
     adviceDont: "すべての支払い方法を最初から一度に並べないようにします。",
     ownMark: "独自のマーク",
-    ownMarkNote: "markには任意のアイコンや画像を渡せます。",
+    ownMarkNote:
+      "標準のマークの代わりに、任意のアイコンや画像をmarkに渡せます。",
     title: "支払い方法",
   },
   zh: {
@@ -91,7 +91,7 @@ export const texts = defineTexts({
     basic: "基础用法",
     marks: "品牌标识",
     marksNote:
-      "各标识归对应品牌方所有，不在 mochi 的 MIT 许可证范围内。标识仅用于标明支付方式，不代表与各品牌存在关联或获其背书，使用时须遵守各品牌的规范。",
+      "已知类型的支付方式自带标识，单独使用时可从 payment-marks 引入。",
     code: "付款二维码",
     codeNote: "until 指定过期时刻，用户点击刷新时触发 onRenew。",
     expiredCode: "过期二维码",
@@ -120,7 +120,7 @@ export const texts = defineTexts({
     adviceDo: "常用支付方式排在前面，其余收纳到更多选项中。",
     adviceDont: "不要把所有支付方式一次全部铺开。",
     ownMark: "自定义标识",
-    ownMarkNote: "mark 可传入任意图标或图片。",
+    ownMarkNote: "mark 可传入任意图标或图片来替换默认标识。",
     title: "支付方式",
   },
   en: {
@@ -130,7 +130,7 @@ export const texts = defineTexts({
     basic: "Basic",
     marks: "Brand marks",
     marksNote:
-      "The marks belong to their owners and are not covered by mochi’s MIT License. They only identify the payment method and imply no affiliation with or endorsement by the brands; anyone using them must follow each brand’s guidelines.",
+      "Known payment methods include their mark automatically. Standalone marks come from payment-marks.",
     code: "QR code",
     codeNote:
       "until sets when the code expires, and onRenew runs when the user asks for a fresh one.",
@@ -161,7 +161,7 @@ export const texts = defineTexts({
     adviceDo: "Put familiar methods first and tuck the rest away.",
     adviceDont: "Don’t list every method upfront.",
     ownMark: "Custom mark",
-    ownMarkNote: "mark accepts any icon or image.",
+    ownMarkNote: "mark accepts any icon or image in place of the default mark.",
     title: "Payment method",
   },
 });
@@ -195,49 +195,26 @@ function Checkout() {
         <PaymentMethod
           value="saved"
           kind="saved"
-          mark={
-            <PaymentCard
-              size="mini"
-              network="visa"
-              last4="4242"
-              marks={networkMarks}
-            />
-          }
+          mark={<PaymentCard size="mini" network="visa" last4="4242" />}
           name={t.savedName}
           note={t.savedNote}
         />
         <PaymentMethod value="card" kind="card" name={t.addCard}>
-          <PaymentCardForm
-            card={{ marks: networkMarks }}
-            value={card}
-            onValueChange={setCard}
-          />
+          <PaymentCardForm value={card} onValueChange={setCard} />
         </PaymentMethod>
-        <PaymentMethod
-          value="apple-pay"
-          kind="apple-pay"
-          mark={<ApplePayMark />}
-        >
+        <PaymentMethod value="apple-pay" kind="apple-pay">
           {t.openApp}
         </PaymentMethod>
-        <PaymentMethod
-          value="google-pay"
-          kind="google-pay"
-          mark={<GooglePayMark />}
-        >
+        <PaymentMethod value="google-pay" kind="google-pay">
           {t.openApp}
         </PaymentMethod>
-        <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />}>
+        <PaymentMethod value="paypay" kind="paypay">
           {code}
         </PaymentMethod>
-        <PaymentMethod value="alipay" kind="alipay" mark={<AlipayMark />}>
+        <PaymentMethod value="alipay" kind="alipay">
           {code}
         </PaymentMethod>
-        <PaymentMethod
-          value="wechat-pay"
-          kind="wechat-pay"
-          mark={<WeChatPayMark />}
-        >
+        <PaymentMethod value="wechat-pay" kind="wechat-pay">
           {code}
         </PaymentMethod>
         <PaymentMethod value="bank" kind="bank" note={t.bankTime}>
@@ -396,17 +373,9 @@ function ByLocale() {
         onValueChange={setMethod}
       >
         <PaymentMethod value="card" kind="card" />
-        <PaymentMethod
-          value="google-pay"
-          kind="google-pay"
-          mark={<GooglePayMark />}
-        />
-        <PaymentMethod
-          value="wechat-pay"
-          kind="wechat-pay"
-          mark={<WeChatPayMark />}
-        />
-        <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />} />
+        <PaymentMethod value="google-pay" kind="google-pay" />
+        <PaymentMethod value="wechat-pay" kind="wechat-pay" />
+        <PaymentMethod value="paypay" kind="paypay" />
         <PaymentMethod value="cash" kind="cash" />
       </PaymentMethodList>
       <PaymentMethodList
@@ -416,17 +385,9 @@ function ByLocale() {
         onValueChange={setMethod}
       >
         <PaymentMethod value="card" kind="card" />
-        <PaymentMethod
-          value="google-pay"
-          kind="google-pay"
-          mark={<GooglePayMark />}
-        />
-        <PaymentMethod
-          value="wechat-pay"
-          kind="wechat-pay"
-          mark={<WeChatPayMark />}
-        />
-        <PaymentMethod value="alipay" kind="alipay" mark={<AlipayMark />} />
+        <PaymentMethod value="google-pay" kind="google-pay" />
+        <PaymentMethod value="wechat-pay" kind="wechat-pay" />
+        <PaymentMethod value="alipay" kind="alipay" />
         <PaymentMethod value="cash" kind="cash" />
       </PaymentMethodList>
     </Variants>
@@ -453,7 +414,7 @@ export default function PaymentMethodDemo() {
   const [short, setShort] = useState("card");
   const [long, setLong] = useState("card");
   return (
-    <Examples>
+    <Examples showsMarks>
       <Example
         title={t.checkout}
         note={t.checkoutNote}
@@ -471,16 +432,8 @@ export default function PaymentMethodDemo() {
         <DemoDo note={t.adviceDo}>
           <PaymentMethodList value={short} onValueChange={setShort} shown={3}>
             <PaymentMethod value="card" kind="card" />
-            <PaymentMethod
-              value="apple-pay"
-              kind="apple-pay"
-              mark={<ApplePayMark />}
-            />
-            <PaymentMethod
-              value="google-pay"
-              kind="google-pay"
-              mark={<GooglePayMark />}
-            />
+            <PaymentMethod value="apple-pay" kind="apple-pay" />
+            <PaymentMethod value="google-pay" kind="google-pay" />
             <PaymentMethod value="bank" kind="bank" />
             <PaymentMethod value="cash" kind="cash" />
           </PaymentMethodList>
@@ -488,23 +441,11 @@ export default function PaymentMethodDemo() {
         <DemoDont note={t.adviceDont}>
           <PaymentMethodList value={long} onValueChange={setLong} shown={9}>
             <PaymentMethod value="card" kind="card" />
-            <PaymentMethod
-              value="apple-pay"
-              kind="apple-pay"
-              mark={<ApplePayMark />}
-            />
-            <PaymentMethod
-              value="google-pay"
-              kind="google-pay"
-              mark={<GooglePayMark />}
-            />
-            <PaymentMethod value="paypay" kind="paypay" mark={<PayPayMark />} />
-            <PaymentMethod value="alipay" kind="alipay" mark={<AlipayMark />} />
-            <PaymentMethod
-              value="wechat-pay"
-              kind="wechat-pay"
-              mark={<WeChatPayMark />}
-            />
+            <PaymentMethod value="apple-pay" kind="apple-pay" />
+            <PaymentMethod value="google-pay" kind="google-pay" />
+            <PaymentMethod value="paypay" kind="paypay" />
+            <PaymentMethod value="alipay" kind="alipay" />
+            <PaymentMethod value="wechat-pay" kind="wechat-pay" />
             <PaymentMethod value="bank" kind="bank" />
             <PaymentMethod value="cash" kind="cash" />
           </PaymentMethodList>

@@ -8,7 +8,7 @@ export default {
     basic: "Usage de base",
     marks: "Logos des marques",
     marksNote:
-      "Ces logos appartiennent à leurs propriétaires et ne sont pas couverts par la licence MIT de mochi. Ils désignent uniquement le moyen de paiement, sans impliquer d’affiliation ni d’approbation, et leur usage reste soumis aux règles de chaque marque.",
+      "Les moyens reconnus affichent leur logo d’office. Les logos seuls s’importent depuis payment-marks.",
     code: "QR code",
     codeNote:
       "until définit l’expiration du code et onRenew est appelé quand l’utilisateur en demande un nouveau.",
@@ -40,7 +40,8 @@ export default {
     adviceDo: "Mettez en avant les moyens habituels et repliez le reste.",
     adviceDont: "N’affichez pas tous les moyens de paiement d’un seul coup.",
     ownMark: "Logo personnalisé",
-    ownMarkNote: "Passez n’importe quelle icône ou image via mark.",
+    ownMarkNote:
+      "Passez n’importe quelle icône ou image via mark pour remplacer le logo habituel.",
     title: "Moyen de paiement",
   },
 } satisfies FurtherTexts<typeof import("../../demos/payment-method")>;

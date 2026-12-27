@@ -1,15 +1,7 @@
 "use client";
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
-import {
-  Building2,
-  ChevronDown,
-  CreditCard,
-  type LucideIcon,
-  QrCode,
-  Store,
-  WalletMinimal,
-} from "lucide-react";
+import { Building2, ChevronDown, CreditCard, Store } from "lucide-react";
 import {
   Children,
   createContext,
@@ -29,6 +21,13 @@ import {
 } from "./collapsible";
 import { Icon } from "./icon";
 import { classes } from "./part";
+import {
+  AlipayMark,
+  ApplePayMark,
+  GooglePayMark,
+  PayPayMark,
+  WeChatPayMark,
+} from "./payment-marks";
 import { type PaymentMethodKind, usualFirst } from "./payment-order";
 import { pressClass, pressWholeClass } from "./press";
 import { RadioGroup } from "./radio-group";
@@ -94,16 +93,16 @@ const methodTexts = {
   },
 };
 
-const icons: Readonly<Record<PaymentMethodKind, LucideIcon>> = {
-  saved: CreditCard,
-  card: CreditCard,
-  "apple-pay": WalletMinimal,
-  "google-pay": WalletMinimal,
-  paypay: QrCode,
-  alipay: QrCode,
-  "wechat-pay": QrCode,
-  bank: Building2,
-  cash: Store,
+const usualMarks: Readonly<Record<PaymentMethodKind, ReactNode>> = {
+  saved: <Icon icon={CreditCard} size={20} />,
+  card: <Icon icon={CreditCard} size={20} />,
+  "apple-pay": <ApplePayMark />,
+  "google-pay": <GooglePayMark />,
+  paypay: <PayPayMark />,
+  alipay: <AlipayMark />,
+  "wechat-pay": <WeChatPayMark />,
+  bank: <Icon icon={Building2} size={20} />,
+  cash: <Icon icon={Store} size={20} />,
 };
 
 function useMethodName(kind: PaymentMethodKind | undefined) {
@@ -144,7 +143,7 @@ export interface PaymentMethodProps extends Omit<
   readonly kind?: PaymentMethodKind;
   readonly name?: ReactNode;
   readonly note?: ReactNode;
-  // A mark of `payment-marks`, one of your own, or a `PaymentCard` in `mini`. Without it stands a plain icon.
+  // An icon or image of your own, or a `PaymentCard` in `mini`, in place of the usual one of the kind.
   readonly mark?: ReactNode;
   // At the end of the row, such as a badge.
   readonly trailing?: ReactNode;
@@ -180,12 +179,7 @@ export function PaymentMethod({
         className={`ui-payment-method__head ui-touch ui-hover-fade ${pressWholeClass}`}
       >
         <span className="ui-payment-method__mark">
-          {mark ?? (
-            <Icon
-              icon={kind === undefined ? CreditCard : icons[kind]}
-              size={20}
-            />
-          )}
+          {mark ?? usualMarks[kind ?? "card"]}
         </span>
         <span className="ui-payment-method__text ui-ink-box" id={names}>
           <span className="ui-payment-method__name">{name ?? usualName}</span>
