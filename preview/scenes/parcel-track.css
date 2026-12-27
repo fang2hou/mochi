@@ -9,14 +9,14 @@
     zoom: 1;
   }
 
-  .pv-scene--parcel-track .ui-parcel-track__label {
+  .pv-scene--parcel-track .ui-parcel-track__title {
     white-space: nowrap;
     transition: opacity var(--duration-screen) var(--ease);
   }
 
   .pv-scene--parcel-track
     li:not([data-state="current"])
-    > .ui-parcel-track__label {
+    > .ui-parcel-track__title {
     opacity: 0;
   }
 }

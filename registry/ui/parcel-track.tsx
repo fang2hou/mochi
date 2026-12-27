@@ -73,7 +73,7 @@ export function ParcelTrack({
             }
           >
             <span className="ui-parcel-track__mark" aria-hidden />
-            <span className="ui-parcel-track__label">
+            <span className="ui-parcel-track__title">
               {step.label}
               {state === "done" && (
                 <span className="ui-spoken"> {text.done}</span>

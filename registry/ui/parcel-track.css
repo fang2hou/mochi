@@ -79,7 +79,7 @@
     color: var(--color-text-2);
   }
 
-  .ui-parcel-track > li[data-state="current"] > .ui-parcel-track__label {
+  .ui-parcel-track > li[data-state="current"] > .ui-parcel-track__title {
     color: var(--color-text-strong);
     font-weight: 700;
   }
@@ -91,7 +91,7 @@
 
   .ui-parcel-track[data-cancelled]
     > li:not([data-state="current"])
-    > .ui-parcel-track__label {
+    > .ui-parcel-track__title {
     color: var(--color-text-3);
     text-decoration: line-through;
   }
