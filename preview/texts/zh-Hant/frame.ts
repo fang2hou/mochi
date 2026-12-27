@@ -2,6 +2,9 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "review-strip": "覆核進度列",
+    "agent-field": "代理欄位",
+    "document-view": "文件檢視",
     button: "按鈕",
     icon: "圖示",
     "ui-text": "在地化",

@@ -12,6 +12,7 @@
         "fang2hou/mochi/accordion",
         "fang2hou/mochi/action-bar",
         "fang2hou/mochi/activity-row",
+        "fang2hou/mochi/agent-field",
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/agent-steps",
         "fang2hou/mochi/alert-dialog",
@@ -54,6 +55,8 @@
         "fang2hou/mochi/date-picker",
         "fang2hou/mochi/dialog",
         "fang2hou/mochi/dictation",
+        "fang2hou/mochi/document-camera",
+        "fang2hou/mochi/document-view",
         "fang2hou/mochi/drawer",
         "fang2hou/mochi/elapsed-minutes",
         "fang2hou/mochi/elapsed-time",
@@ -124,6 +127,8 @@
         "fang2hou/mochi/resizable",
         "fang2hou/mochi/resizable-frame",
         "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/review-state",
+        "fang2hou/mochi/review-strip",
         "fang2hou/mochi/run-in-background",
         "fang2hou/mochi/run-state",
         "fang2hou/mochi/scroll-area",
@@ -275,6 +280,43 @@
           "path": "registry/ui/activity-row.css",
           "type": "registry:ui",
           "target": "@ui/activity-row.css"
+        }
+      ]
+    },
+    {
+      "name": "agent-field",
+      "type": "registry:ui",
+      "title": "Agent field",
+      "description": "One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/agent-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/agent-field.tsx"
+        },
+        {
+          "path": "registry/ui/agent-field.css",
+          "type": "registry:ui",
+          "target": "@ui/agent-field.css"
         }
       ]
     },
@@ -1277,6 +1319,49 @@
           "path": "registry/ui/dictation.css",
           "type": "registry:ui",
           "target": "@ui/dictation.css"
+        }
+      ]
+    },
+    {
+      "name": "document-camera",
+      "type": "registry:ui",
+      "title": "document-camera",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/document-camera.ts",
+          "type": "registry:ui",
+          "target": "@ui/document-camera.ts"
+        }
+      ]
+    },
+    {
+      "name": "document-view",
+      "type": "registry:ui",
+      "title": "Document view",
+      "description": "A receipt, form, or scan with places that light up and move closer, such as the source of an agent-field.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/document-camera",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/document-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/document-view.tsx"
+        },
+        {
+          "path": "registry/ui/document-view.css",
+          "type": "registry:ui",
+          "target": "@ui/document-view.css"
         }
       ]
     },
@@ -2941,6 +3026,51 @@
           "path": "registry/ui/rest-unseen.css",
           "type": "registry:ui",
           "target": "@ui/rest-unseen.css"
+        }
+      ]
+    },
+    {
+      "name": "review-state",
+      "type": "registry:ui",
+      "title": "review-state",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/review-state.ts",
+          "type": "registry:ui",
+          "target": "@ui/review-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "review-strip",
+      "type": "registry:ui",
+      "title": "Review strip",
+      "description": "Progress and previous/next steps through the few values that need a look in a long form. useReview holds what is checked for the agent-fields below.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/review-state",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/review-strip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/review-strip.tsx"
+        },
+        {
+          "path": "registry/ui/review-strip.css",
+          "type": "registry:ui",
+          "target": "@ui/review-strip.css"
         }
       ]
     },

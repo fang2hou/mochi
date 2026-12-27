@@ -55,7 +55,12 @@ import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
 import { TokensPage } from "./tokens-page";
 
-const chatCode = pageCode(() => import("./chat-page"), "chat");
+const chatCode = pageCode(
+  () => import("./chat-page"),
+  "chat",
+  "chat-expenses",
+  "chat-supplier",
+);
 
 function Navigation() {
   const [route] = useRoute().split("/");

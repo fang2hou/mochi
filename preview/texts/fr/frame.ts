@@ -2,6 +2,9 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "review-strip": "Barre de relecture",
+    "agent-field": "Champ agent",
+    "document-view": "Vue document",
     button: "Bouton",
     icon: "Icône",
     "ui-text": "Localisation",

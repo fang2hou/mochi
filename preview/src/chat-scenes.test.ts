@@ -1,0 +1,41 @@
+import { expect, test } from "bun:test";
+import { type Script, withFigures } from "./chat-script";
+import { expenseTexts } from "./expense-texts";
+import { supplierTexts } from "./supplier-texts";
+
+const languages = ["ja", "zh", "en"] as const;
+
+function questionsAfter(script: Script): readonly string[] {
+  const { next = [], approval } = script;
+  return [
+    ...next,
+    ...(approval === undefined
+      ? []
+      : [approval.then, approval.instead].flatMap(questionsAfter)),
+  ];
+}
+
+test("a scene has an answer to every question it offers", () => {
+  for (const texts of [expenseTexts, supplierTexts])
+    for (const language of languages) {
+      const { ask, scripts } = texts[language];
+      const offered = [ask, ...Object.values(scripts).flatMap(questionsAfter)];
+      expect(offered.filter((each) => scripts[each] === undefined)).toEqual([]);
+    }
+});
+
+test("the lines of a receipt add up to its amount", () => {
+  for (const language of languages)
+    for (const { lines, amount } of expenseTexts[language].receipts)
+      expect(lines.reduce((sum, [, price]) => sum + price, 0)).toBeCloseTo(
+        amount,
+      );
+});
+
+test("what a work came to stands in the script after it", () => {
+  const script = { text: "**{sum}** and {other}", next: ["{sum}"] };
+  expect(withFigures(script, { sum: "$12" })).toEqual({
+    text: "**$12** and {other}",
+    next: ["$12"],
+  });
+});

@@ -133,6 +133,13 @@
     line-height: 22px;
   }
 
+  .pv-talk-start__heading {
+    margin: var(--space-8) 0 0;
+    color: var(--color-text-strong);
+    font-size: var(--text-lg);
+    line-height: 24px;
+  }
+
   .pv-talk-after:empty {
     display: none;
   }

@@ -34,6 +34,9 @@ export interface ChatTexts {
   readonly create: string;
   readonly back: string;
   readonly groups: Readonly<Record<SavedChat["when"], string>>;
+  // Work one can play through, from the request to the result.
+  readonly scenes: string;
+  readonly restart: string;
   readonly questions: string;
   readonly greeting: string;
   readonly greetingNote: string;
@@ -81,6 +84,8 @@ export const chatTexts = defineTexts<ChatTexts>({
     create: "新しい会話",
     back: "コンポーネントに戻る",
     groups: { today: "今日", yesterday: "昨日", earlier: "先週" },
+    scenes: "シナリオ",
+    restart: "最初からやり直す",
     questions: "質問へ移動",
     greeting: "今日は何から始めましょうか？",
     greetingNote:
@@ -502,6 +507,8 @@ export const chatTexts = defineTexts<ChatTexts>({
     create: "新对话",
     back: "返回组件",
     groups: { today: "今天", yesterday: "昨天", earlier: "上周" },
+    scenes: "示例场景",
+    restart: "重新开始",
     questions: "提问目录",
     greeting: "今天想先处理什么？",
     greetingNote:
@@ -897,6 +904,8 @@ export const chatTexts = defineTexts<ChatTexts>({
     create: "New chat",
     back: "Back to components",
     groups: { today: "Today", yesterday: "Yesterday", earlier: "Last week" },
+    scenes: "Scenarios",
+    restart: "Start over",
     questions: "Jump to message",
     greeting: "What can I help with today?",
     greetingNote:

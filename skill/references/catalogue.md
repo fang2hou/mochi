@@ -103,6 +103,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## AI agents
 
+- `agent-field`: One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it. Not for: a field the user fills in alone (`input` in a `field`), or open questions before the work (`questionnaire`).
 - `agent-icons`: Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubAgentIcon`), reasoning (`ThinkingIcon`), and voice conversations (`VoiceIcon`) in custom UI—built-in components include them already. Use `AgentFilledIcon` for an agent without a logo alongside brand logos. Rendered via `Icon`. Not for: a tool call (`Wrench`), dictation (`Mic`), or star, brain, or robot icons.
 - `agent-steps`: Step-by-step log of agent actions; collapses to one line when done. Not for: a user stepper or measurable completion (`progress`).
 - `approval`: Inline permission prompt before an agent acts; the chosen decision replaces the buttons. Includes an input for alternative instructions unless `hideReply` is set. Not for: confirming a user-triggered action (`alert-dialog`).
@@ -115,6 +116,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `composer`: Prompt input for an agent: auto-grows, accepts tools and pasted or dropped files, submits on Enter, and switches Send to Stop while running. `onQueue` enables `message-queue` while busy, `voice` and `row` slot in `dictation`, and `onTalk` starts a `voice-conversation` when empty. Not for: a comment box or form field (`textarea`).
 - `context-meter`: Compact ring showing context window usage in a `composer` row, with a breakdown on hover or press. Not for: other usage or quota bars (`meter`).
 - `dictation`: Voice-to-text input: a mic button beside Send (`DictationButton` in the `voice` slot of `composer`) and a listening bar that replaces the toolbar (`Dictation` in `row`), with audio level, timer, cancel, confirm, and empty-input errors. Pass interim words to `uncertain`. Not for: live voice chat (`voice-conversation`) or audio capture; it neither requests a microphone nor recognizes speech.
+- `document-view`: A receipt, form, or scan with places that light up and move closer, such as the source of an `agent-field`. Not for: a file viewer for PDFs, or sources of an answer (`citation`).
 - `file-changes`: Files changed by an agent, grouped by folder with lines added and removed. Not for: a folder’s file list (`list`) or message attachments (`attachment`).
 - `marker`: Inline non-message divider in a chat thread for states, events, dates, or section breaks. Not for: agent steps (`agent-steps`), an actionable error (`error-banner`), or a layout divider (`separator`).
 - `message`: One turn in an AI chat: user messages in a bubble at the trailing edge, full-width plain-text agent replies with attachments above and actions below, and a `streaming` state while generating. Not for: multi-person group chat (`list`), a Markdown renderer, or a model client; pass rendered output as children.
@@ -125,6 +127,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `questionnaire`: Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`). Not for: confirming an action (`approval`) or a regular form (`field`).
 - `read-aloud`: Last control in `MessageActions` to read a reply aloud, pause, resume, and stop; the app provides the voice. Not for: live voice chat (`voice-conversation`) or a general audio player.
 - `reasoning`: Agent reasoning block: expanded while streaming, one line when done. Not for: the reply itself (`message`) or agent steps (`agent-steps`).
+- `review-strip`: Progress and previous/next steps through the few values that need a look in a long form. `useReview` holds what is checked for the `agent-field`s below. Not for: progress of a running task (`progress`), or steps of the agent (`agent-steps`).
 - `sub-agent`: Delegated subagent showing its assigned task, steps, and final report. Not for: the agent’s own steps (`agent-steps`).
 - `suggestion`: One-press prompt chips at the start of a chat or after a reply. Not for: filters (`toggle-group`), commands (`menu`), or pending approvals (`approval`).
 - `terminal`: Command executed by an agent with streaming output (`Terminal`); use `TerminalOutput` inside `agent-steps`. Not for: a copyable command snippet (`code-block`).

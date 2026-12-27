@@ -1,0 +1,158 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-agent-field {
+    --agent-field-label: 96px;
+
+    scroll-margin-block: var(--space-8);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    transition: background-color var(--fade-out);
+  }
+
+  .ui-agent-field[data-shown] {
+    background: var(--color-fill-quiet);
+  }
+
+  .ui-agent-field__line {
+    --touch-block: 0px;
+    --touch-inline: 0px;
+
+    display: grid;
+    grid-template-columns: var(--agent-field-label) minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-4);
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: var(--space-4) var(--space-6);
+    border: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    text-align: start;
+  }
+
+  button.ui-agent-field__line {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    button.ui-agent-field__line:hover {
+      background: var(--color-row-hover);
+    }
+
+    .ui-agent-field[data-shown] button.ui-agent-field__line:hover {
+      background: none;
+    }
+  }
+
+  button.ui-agent-field__line:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .ui-agent-field__name {
+    color: var(--color-text-3);
+  }
+
+  /* A grid, so that the label stands beside the first line of a long value. */
+  .ui-agent-field__value {
+    display: grid;
+    justify-items: start;
+    min-width: 0;
+    font-size: var(--text-md);
+    overflow-wrap: anywhere;
+  }
+
+  .ui-agent-field[data-state="open"] .ui-agent-field__value,
+  .ui-agent-field[data-shown] .ui-agent-field__value {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-agent-field__empty {
+    color: var(--color-text-3);
+  }
+
+  .ui-agent-field__state {
+    display: grid;
+    align-self: center;
+    justify-items: end;
+    min-width: 16px;
+    color: var(--color-text-3);
+  }
+
+  .ui-agent-field__state > .ui-drawn-check {
+    color: var(--color-success);
+  }
+
+  .ui-agent-field__panel > .ui-collapsible__content {
+    padding: 0;
+  }
+
+  .ui-agent-field__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-1) var(--space-6) var(--space-6);
+  }
+
+  .ui-agent-field__asks {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .ui-agent-field__asks > .ui-icon {
+    flex: none;
+    margin-top: 3px;
+    color: var(--color-ai);
+  }
+
+  .ui-agent-field__actions {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .ui-agent-field__readings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+    gap: var(--space-4);
+  }
+
+  .ui-agent-field__reading.ui-button {
+    flex-direction: column;
+    gap: 0;
+    height: auto;
+    min-height: 36px;
+    padding-block: var(--space-3);
+    line-height: 20px;
+    white-space: normal;
+  }
+
+  .ui-agent-field__note {
+    color: var(--color-text-2);
+    font-size: var(--text-xs);
+    line-height: 18px;
+    font-weight: 400;
+  }
+
+  .ui-agent-field__own {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .ui-agent-field__own > .ui-field-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ui-agent-field__own > .ui-button:only-child {
+    flex: 1;
+  }
+}

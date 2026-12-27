@@ -1,0 +1,44 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    readings: "Choisir entre plusieurs lectures",
+    readingsNote:
+      "Passez readings quand l’agent hésite. Un clic retient la valeur et referme le champ.",
+    changed: "Valeur modifiée",
+    changedNote:
+      "before et source indiquent l’ancienne valeur et le document d’où vient la nouvelle.",
+    certain: "Valeur sûre",
+    certainNote:
+      "Sans asks, le champ reste discret, mais s’ouvre au clic pour une correction manuelle.",
+    empty: "Valeur introuvable",
+    choice: "Choix fermés",
+    choiceNote: "onlyReadings retire le champ de saisie libre.",
+    checked: "Vérifié et corrigé",
+    readOnly: "Lecture seule",
+    amount: "Montant",
+    amountValue: "42,80 €",
+    amountOther: "42,30 €",
+    amountAsks: "Un pli masque un chiffre. La somme des lignes donne 42,80 €.",
+    amountNote: "Correspond au détail",
+    street: "Rue",
+    streetValue: "42 rue de Gerland",
+    streetBefore: "15 quai Rambaud",
+    streetAsks:
+      "Ils ont déménagé en juin. Votre fiche indique encore l’ancienne adresse.",
+    streetSource: "Extrait Kbis",
+    changedFlag: "Modifié",
+    city: "Ville",
+    cityValue: "Lyon",
+    phone: "Téléphone",
+    phoneAsks: "Aucun numéro trouvé dans les documents.",
+    missingFlag: "Manquant",
+    category: "Catégorie",
+    client: "Repas client",
+    travel: "Repas en mission",
+    categoryAsks: "Déjeuner pour deux, juste après un rendez-vous client.",
+    contact: "Contact",
+    contactValue: "Marc Delmas",
+    contactCorrection: "Lucie Garnier",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/agent-field")>;

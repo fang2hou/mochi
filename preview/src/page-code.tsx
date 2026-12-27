@@ -60,11 +60,11 @@ function Unloaded() {
 
 export const pageCode = <Props = object,>(
   load: () => Promise<Module<Props>>,
-  // The file of its texts in a further language.
-  page?: string,
+  // The files of its texts in a further language.
+  ...pages: readonly string[]
 ): LazyModule<ComponentType<Props>> =>
   lazyModule(() =>
-    Promise.all([load(), page === undefined ? null : textsOfPage(page)]).then(
+    Promise.all([load(), ...pages.map(textsOfPage)]).then(
       ([module]) => module.default,
       (error: unknown) => {
         console.error(error);

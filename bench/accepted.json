@@ -37,6 +37,25 @@
     "js": 0.3,
     "css": 0.7
   },
+  "agent-field": {
+    "nodes": 12,
+    "listeners": 0,
+    "observers": 1,
+    "mountRenders": 11,
+    "mountCommits": 1,
+    "mountForced": 0,
+    "updateRenders": 11,
+    "updateCommits": 1,
+    "updateStyled": 45,
+    "updateForced": 1,
+    "actRenders": 28,
+    "actForced": 6,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 11.4,
+    "css": 5.6
+  },
   "agent-icons": {
     "nodes": 4,
     "listeners": 0,
@@ -606,6 +625,25 @@
     "restWork": 0,
     "js": 11,
     "css": 2.9
+  },
+  "document-view": {
+    "nodes": 14,
+    "listeners": 0,
+    "observers": 3,
+    "mountRenders": 10,
+    "mountCommits": 1,
+    "mountForced": 2,
+    "updateRenders": 10,
+    "updateCommits": 1,
+    "updateStyled": 8,
+    "updateForced": 0,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 4.2,
+    "css": 2.5
   },
   "drawer": {
     "nodes": 2,
@@ -1328,6 +1366,25 @@
     "restWork": 0,
     "js": 7.5,
     "css": 1.8
+  },
+  "review-strip": {
+    "nodes": 21,
+    "listeners": 0,
+    "observers": 2,
+    "mountRenders": 14,
+    "mountCommits": 1,
+    "mountForced": 0,
+    "updateRenders": 14,
+    "updateCommits": 1,
+    "updateStyled": 39,
+    "updateForced": 0,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 9.6,
+    "css": 3.9
   },
   "scroll-area": {
     "nodes": 16,

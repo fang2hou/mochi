@@ -6,6 +6,7 @@ import {
   type LucideIcon,
   Reply,
   Paperclip,
+  RotateCcw,
   SquarePen,
   Luggage,
 } from "lucide-react";
@@ -69,12 +70,14 @@ import { useUiLocale } from "../../registry/ui/ui-text";
 import { VoiceConversation } from "../../registry/ui/voice-conversation";
 import { type Chat, type ChatAgent, newId, useChatAgent } from "./chat-agent";
 import { ChatAnswer } from "./chat-answer";
+import { type ChatScene, chatScenes } from "./chat-scenes";
 import type { SentFile } from "./chat-script";
 import { type ChatTexts, chatTexts, type SuggestionIcon } from "./chat-texts";
 import { type AgentTurn, isRunning, isWaiting, type Turn } from "./chat-turns";
 import { useDictation, useReading, useTalk } from "./chat-voice";
 import { useLanguage, useTexts } from "./language";
 import { spacesSentences } from "./languages";
+import { useShownRoute } from "./route";
 import "./chat-page.css";
 
 const starterIcons: Readonly<Record<SuggestionIcon, LucideIcon>> = {
@@ -83,6 +86,9 @@ const starterIcons: Readonly<Record<SuggestionIcon, LucideIcon>> = {
   mails: Reply,
   rooms: CalendarSearch,
 };
+
+const sceneIn = (scenes: readonly ChatScene[], id: string) =>
+  scenes.find((scene) => scene.id === id);
 
 const groups = ["today", "yesterday", "earlier"] as const;
 
@@ -105,6 +111,7 @@ function stateOf(chat: Chat, t: ChatTexts): ReactNode {
 
 function ChatList({ chats, current, onOpen, onCreate }: ChatListProps) {
   const t = useTexts(chatTexts);
+  const scenes = chatScenes(useLanguage());
   const [word, setWord] = useState("");
   const wanted = word.trim().toLowerCase();
   const found = chats.filter((chat) =>
@@ -123,6 +130,24 @@ function ChatList({ chats, current, onOpen, onCreate }: ChatListProps) {
             {t.create}
           </SidebarItem>
         </SidebarGroup>
+        {found.some((chat) => chat.when === "scenes") && (
+          <SidebarGroup heading={t.scenes}>
+            {found
+              .filter((chat) => chat.when === "scenes")
+              .map((chat) => (
+                <SidebarItem
+                  key={chat.id}
+                  href={`#/chat/${chat.id}`}
+                  icon={sceneIn(scenes, chat.id)?.icon}
+                  current={chat.id === current}
+                  trailing={stateOf(chat, t)}
+                  onClick={() => onOpen(chat.id)}
+                >
+                  {chat.title}
+                </SidebarItem>
+              ))}
+          </SidebarGroup>
+        )}
         {groups.map((when) => {
           const own = found.filter((chat) => chat.when === when);
           return own.length === 0 ? null : (
@@ -400,8 +425,31 @@ function Writer({ chat, field, onSend, onStop, onQueue, onTalk }: WriterProps) {
   );
 }
 
-function Start({ onSend }: { readonly onSend: (prompt: string) => void }) {
+interface SceneStartProps {
+  readonly scene: ChatScene;
+  readonly onSend: (prompt: string) => void;
+}
+
+function SceneStart({ scene, onSend }: SceneStartProps) {
+  return (
+    <div className="pv-talk-start">
+      <h2 className="pv-talk-start__greeting">{scene.title}</h2>
+      <p className="pv-talk-start__note">{scene.note}</p>
+      <SuggestionList onSend={onSend}>
+        <Suggestion icon={scene.icon}>{scene.ask}</Suggestion>
+      </SuggestionList>
+    </div>
+  );
+}
+
+interface StartProps {
+  readonly onSend: (prompt: string) => void;
+  readonly onOpen: (scene: string) => void;
+}
+
+function Start({ onSend, onOpen }: StartProps) {
   const t = useTexts(chatTexts);
+  const scenes = chatScenes(useLanguage());
   return (
     <div className="pv-talk-start">
       <h2 className="pv-talk-start__greeting">{t.greeting}</h2>
@@ -410,6 +458,14 @@ function Start({ onSend }: { readonly onSend: (prompt: string) => void }) {
         {t.starters.map(([icon, prompt]) => (
           <Suggestion key={prompt} icon={starterIcons[icon]}>
             {prompt}
+          </Suggestion>
+        ))}
+      </SuggestionList>
+      <h3 className="pv-talk-start__heading">{t.scenes}</h3>
+      <SuggestionList layout="grid" label={t.scenes}>
+        {scenes.map(({ id, icon, title }) => (
+          <Suggestion key={id} icon={icon} onClick={() => onOpen(id)}>
+            {title}
           </Suggestion>
         ))}
       </SuggestionList>
@@ -515,11 +571,13 @@ interface TalkProps {
   // Counts the presses that ask for a new conversation; each brings the focus to the field.
   readonly asked: number;
   readonly thread: ThreadRef;
+  readonly onOpen: (id: string) => void;
 }
 
 // While one conversation fades over to another both are there, each with a field and a thread of its own.
-function Talk({ current, chat, agent, asked, thread }: TalkProps) {
+function Talk({ current, chat, agent, asked, thread, onOpen }: TalkProps) {
   const t = useTexts(chatTexts);
+  const scene = sceneIn(chatScenes(useLanguage()), current);
   const field = useRef<HTMLTextAreaElement>(null);
   const isNew = useRef(chat === undefined);
   const last = chat?.turns.at(-1);
@@ -587,7 +645,9 @@ function Talk({ current, chat, agent, asked, thread }: TalkProps) {
         }
       >
         {chat === undefined ? (
-          <Start onSend={sendSuggestion} />
+          <Start onSend={sendSuggestion} onOpen={onOpen} />
+        ) : chat.turns.length === 0 && scene !== undefined ? (
+          <SceneStart scene={scene} onSend={sendSuggestion} />
         ) : (
           chat.turns.map((turn) => (
             <TurnItem
@@ -665,9 +725,17 @@ const opened = (
 function Chats() {
   const t = useTexts(chatTexts);
   const [chats, agent] = useChatAgent();
+  const [, inAddress] = useShownRoute().split("/");
   const [{ current, thread }, setOpened] = useState(() =>
-    opened(chats[0]?.id ?? newId()),
+    opened(
+      inAddress ?? chats.find((each) => each.when !== "scenes")?.id ?? newId(),
+    ),
   );
+  const [asksFor, setAsksFor] = useState(inAddress);
+  if (inAddress !== asksFor) {
+    setAsksFor(inAddress);
+    if (inAddress !== undefined) setOpened(opened(inAddress));
+  }
   const [asked, setAsked] = useState(0);
   const chat = chats.find((each) => each.id === current);
   const create = () => {
@@ -694,6 +762,16 @@ function Chats() {
               {t.example}
             </Badge>
             <QuestionMenu turns={chat?.turns ?? []} thread={thread} />
+            {chat?.when === "scenes" && chat.turns.length > 0 && (
+              <IconButton
+                label={t.restart}
+                tone="plain"
+                tooltipAlign="end"
+                onClick={() => agent.restart(current)}
+              >
+                <Icon icon={RotateCcw} size={20} />
+              </IconButton>
+            )}
             <IconButton
               label={t.create}
               tone="plain"
@@ -714,6 +792,7 @@ function Chats() {
               agent={agent}
               asked={asked}
               thread={thread}
+              onOpen={(id) => setOpened(opened(id))}
             />
           </ContentTransition>
         </div>

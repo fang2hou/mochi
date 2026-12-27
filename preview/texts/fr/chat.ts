@@ -12,6 +12,8 @@ export default {
       yesterday: "Hier",
       earlier: "La semaine dernière",
     },
+    scenes: "Scénarios",
+    restart: "Recommencer",
     questions: "Aller au message",
     greeting: "Comment puis-je vous aider aujourd’hui ?",
     greetingNote:

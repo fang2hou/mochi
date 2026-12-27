@@ -44,6 +44,9 @@ export interface AgentTurn {
   readonly words?: string;
   // Without any answer the user has written a message instead.
   readonly answers?: Answers;
+  // How far the user is in the work of the answer, as its part keeps it, and that it is handed over.
+  readonly kept?: unknown;
+  readonly delivered?: boolean;
 }
 
 export interface DateTurn {
@@ -97,7 +100,8 @@ export const isWaiting = (turn: Turn | undefined): turn is AgentTurn =>
   turn?.from === "agent" &&
   turn.phase === "finished" &&
   ((turn.script.approval !== undefined && turn.decision === undefined) ||
-    (turn.script.inquiry !== undefined && turn.answers === undefined));
+    (turn.script.inquiry !== undefined && turn.answers === undefined) ||
+    (turn.script.work !== undefined && turn.delivered !== true));
 
 // How long the turn stays as it is before `afterwards` applies.
 export function waitOf(turn: AgentTurn): number {

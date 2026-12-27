@@ -1,0 +1,34 @@
+import { expect, test } from "bun:test";
+import { cameraFor } from "./document-camera";
+
+const frame = { width: 300, height: 400 };
+const page = { width: 552, height: 752 };
+
+test("a whole page fits into its frame, in the middle", () => {
+  expect(cameraFor(frame, page, undefined, 2)).toEqual({
+    x: 12,
+    y: 12,
+    scale: 0.5,
+  });
+  expect(cameraFor(frame, { width: 200, height: 300 }, undefined, 2)).toEqual({
+    x: 50,
+    y: 50,
+    scale: 1,
+  });
+});
+
+test("a place comes to the middle of the height and just into the width", () => {
+  const inside = { x: 240, y: 340, width: 60, height: 20 };
+  expect(cameraFor(frame, page, inside, 2)).toEqual({
+    x: 300 - 24 - 600,
+    y: 200 - 700,
+    scale: 2,
+  });
+  const corner = { x: 0, y: 0, width: 60, height: 20 };
+  expect(cameraFor(frame, page, corner, 2)).toEqual({ x: 12, y: 12, scale: 2 });
+});
+
+test("a wide place stays whole in view", () => {
+  const wide = { x: 0, y: 0, width: 480, height: 20 };
+  expect(cameraFor(frame, page, wide, 2).scale).toBe(0.5);
+});
