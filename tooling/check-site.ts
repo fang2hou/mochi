@@ -251,10 +251,11 @@ async function lookForLeaks(report: Report) {
   try {
     await page.goto(`${site.address}#/`);
     await page.waitForSelector(".pv-tile", { timeout: patienceMs });
-    await page.evaluate(passTiles);
-    await page.waitForFunction(areTilesThere, undefined, {
-      timeout: patienceMs,
-    });
+    const limit = Date.now() + patienceMs;
+    // On a busy machine a tile may be passed before it has been asked for.
+    do await page.evaluate(passTiles);
+    while (!(await page.evaluate(areTilesThere)) && Date.now() < limit);
+    if (!(await page.evaluate(areTilesThere))) throw new Error("Out of time");
     for (const leak of await page.evaluate(leaksOfTiles))
       problems.add(`#/: ${leak}`);
   } catch {

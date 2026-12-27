@@ -32,6 +32,7 @@ import {
   DemoSection,
   uiLanguages,
 } from "./demo";
+import { type FontInUse, FontSample, FontsNear } from "./font-sample";
 import { useTexts } from "./language";
 import { Later } from "./later";
 import { useLookVersion } from "./look-passage";
@@ -271,7 +272,12 @@ function Colours({ tokens }: TokensProps) {
 const typeSamples: Readonly<
   Record<
     UiLanguage | "zh-Hant",
-    { readonly font: string; readonly words: ReactNode; readonly text: string }
+    {
+      readonly font: string;
+      readonly words: ReactNode;
+      readonly plain: string;
+      readonly text: string;
+    }
   >
 > = {
   ja: {
@@ -281,6 +287,7 @@ const typeSamples: Readonly<
         会議の<b>要点</b>
       </>
     ),
+    plain: "会議の要点",
     text: "打ち合わせで決まったことを、その場で短くまとめます。あとから読み返しても、誰が何をいつまでに進めるのかがすぐにわかります。",
   },
   zh: {
@@ -290,6 +297,7 @@ const typeSamples: Readonly<
         会议<b>要点</b>
       </>
     ),
+    plain: "会议要点",
     text: "会上定下的事项当场整理成简短纪要，日后翻阅时，负责人与截止时间一目了然。",
   },
   "zh-Hant": {
@@ -299,6 +307,7 @@ const typeSamples: Readonly<
         會議<b>紀錄</b>
       </>
     ),
+    plain: "會議紀錄",
     text: "開會時用幾行字把重要決議寫清楚。會後看紀錄的人馬上就能知道每項工作由誰負責，什麼時候到期。",
   },
   ko: {
@@ -308,93 +317,161 @@ const typeSamples: Readonly<
         회의 <b>요점</b>
       </>
     ),
+    plain: "회의 요점",
     text: "회의에서 정한 내용을 그 자리에서 짧게 정리합니다. 나중에 다시 읽어도 누가 무엇을 언제까지 하는지 바로 알 수 있습니다.",
   },
   fr: {
     font: "--font-body-latin",
     words: (
       <>
-        Compte <b>rendu</b>
+        Point <b>clé</b>
       </>
     ),
+    plain: "Point clé",
     text: "Notez l’essentiel dès la réunion : décisions prises, tâches prévues et échéances. À la relecture, chacun perçoit aussitôt qui s’occupe de chaque sujet.",
   },
   en: {
     font: "--font-body-latin",
     words: (
       <>
-        Meeting <b>notes</b>
+        Due <b>dates</b>
       </>
     ),
+    plain: "Meeting notes",
     text: "Write down key decisions during the meeting in a few clear lines. Anyone reading later can see right away who owns each task and when it’s due.",
   },
 };
 
-/** The font of the letters and, in a language with a script of its own, the one of that script. */
-function fontNames(
-  language: UiLanguage | "zh-Hant",
-  tokens: TokensProps["tokens"],
-) {
+type SampleLanguage = keyof typeof typeSamples;
+
+const specimens: readonly (readonly [
+  language: SampleLanguage,
+  weights: readonly number[],
+])[] = [
+  ["en", [400, 500, 700]],
+  ["ja", [400, 500, 700]],
+  ["zh", [400, 500, 700]],
+  ["zh-Hant", [400, 500, 700]],
+  ["ko", [400, 700]],
+];
+
+/** In a language with a script of its own, the font of that script and not the one of the Latin letters. */
+function fontName(language: SampleLanguage, tokens: Tokens) {
   const names = (tokens.get(typeSamples[language].font) ?? "")
     .split(",")
     .map((name) => name.trim().replaceAll('"', ""))
     .filter((name) => name !== "Outfit Punctuation");
   const latin = language === "en" || language === "fr";
-  return names.slice(0, latin ? 1 : 2).join(" + ");
+  return names[latin ? 0 : 1] ?? "";
+}
+
+const fontInUse = (
+  language: SampleLanguage,
+  tokens: Tokens,
+  weights: readonly number[],
+  text: string,
+): FontInUse => ({
+  lang: language,
+  family: fontName(language, tokens),
+  stack: tokens.get(typeSamples[language].font) ?? "",
+  weights,
+  text,
+});
+
+function Specimens({ tokens }: TokensProps) {
+  return (
+    <FontsNear
+      className="pv-fonts"
+      fonts={specimens.map(([language, weights]) =>
+        fontInUse(language, tokens, weights, typeSamples[language].plain),
+      )}
+    >
+      {specimens.map(([language, weights]) => (
+        <figure key={language} className="pv-font">
+          <figcaption>{fontName(language, tokens)}</figcaption>
+          {weights.map((weight) => (
+            <div key={weight} className="pv-font__weight" data-weight={weight}>
+              <span className="pv-token__value">{weight}</span>
+              <FontSample lang={language} style={{ fontWeight: weight }}>
+                {typeSamples[language].plain}
+              </FontSample>
+            </div>
+          ))}
+        </figure>
+      ))}
+    </FontsNear>
+  );
 }
 
 function Type({ tokens }: TokensProps) {
   const t = useTexts(tokenTexts);
   return (
     <DemoSection title={t.type} note={t.typeNote}>
-      <Wide>
-        <Table className="pv-type">
-          <colgroup>
-            <col style={{ width: 136 }} />
-          </colgroup>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t.size}</TableHead>
-              {uiLanguages.map(([language, name]) => (
-                <TableHead key={language}>
-                  <span lang={language}>{name}</span>
-                  <span className="pv-type__font">
-                    {fontNames(language, tokens)}
-                  </span>
-                </TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {withPrefix(tokens, "--text-").map(([name, value]) => (
-              <TableRow key={name}>
-                <TableHead scope="row">
-                  <span className="pv-token">
-                    <Code>{name.replace("--", "")}</Code>
-                    <span className="pv-token__value">{value}</span>
-                  </span>
-                </TableHead>
-                {uiLanguages.map(([language]) => (
-                  <TableCell
-                    key={language}
-                    lang={language}
-                    style={{ fontSize: `var(${name})` }}
-                  >
-                    {typeSamples[language].words}
-                  </TableCell>
+      <Specimens tokens={tokens} />
+      <FontsNear
+        fonts={uiLanguages.map(([language, name]) =>
+          fontInUse(
+            language,
+            tokens,
+            [400, 700],
+            name + typeSamples[language].plain,
+          ),
+        )}
+      >
+        <Wide>
+          <Table className="pv-type">
+            <colgroup>
+              <col style={{ width: 136 }} />
+            </colgroup>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t.size}</TableHead>
+                {uiLanguages.map(([language, name]) => (
+                  <TableHead key={language}>
+                    <FontSample lang={language}>{name}</FontSample>
+                  </TableHead>
                 ))}
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </Wide>
-      <div className="pv-type__texts">
+            </TableHeader>
+            <TableBody>
+              {withPrefix(tokens, "--text-").map(([name, value]) => (
+                <TableRow key={name}>
+                  <TableHead scope="row">
+                    <span className="pv-token">
+                      <Code>{name.replace("--", "")}</Code>
+                      <span className="pv-token__value">{value}</span>
+                    </span>
+                  </TableHead>
+                  {uiLanguages.map(([language]) => (
+                    <TableCell
+                      key={language}
+                      style={{ fontSize: `var(${name})` }}
+                    >
+                      <FontSample lang={language}>
+                        {typeSamples[language].words}
+                      </FontSample>
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Wide>
+      </FontsNear>
+      <FontsNear
+        className="pv-type__texts"
+        fonts={uiLanguages.map(([language]) =>
+          fontInUse(language, tokens, [400], typeSamples[language].text),
+        )}
+      >
         {uiLanguages.map(([language]) => (
-          <p key={language} lang={language}>
-            {typeSamples[language].text}
+          <p key={language}>
+            <FontSample lang={language} lines={2}>
+              {typeSamples[language].text}
+            </FontSample>
           </p>
         ))}
-      </div>
+      </FontsNear>
     </DemoSection>
   );
 }
@@ -650,7 +727,7 @@ export function TokensPage() {
           <>
             <ThemesSection />
             <Colours tokens={tokens} />
-            <Later height={863} narrow={1151}>
+            <Later height={1143} narrow={2034}>
               <Type tokens={tokens} />
             </Later>
             <Later height={317} narrow={477}>

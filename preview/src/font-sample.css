@@ -1,0 +1,27 @@
+.pv-font-sample {
+  display: inline-block;
+  position: relative;
+}
+
+/* Outfit is there on every page and has the line of the others, so the sample has its room and asks for no file yet. */
+.pv-font-sample[data-fonts="waiting"] {
+  font-family: "Outfit Punctuation", "Outfit", sans-serif;
+}
+
+/* The Korean font is wider than those of the systems by this much. */
+.pv-font-sample[data-fonts="waiting"]:lang(ko) {
+  letter-spacing: 0.048em;
+}
+
+.pv-font-sample__words {
+  transition: opacity var(--duration-screen) var(--ease-arrive);
+}
+
+.pv-font-sample[data-fonts="waiting"] .pv-font-sample__words {
+  opacity: 0;
+}
+
+.pv-font-sample__bars {
+  position: absolute;
+  inset: 0;
+}
