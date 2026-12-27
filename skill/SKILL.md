@@ -31,6 +31,7 @@ The props, the command and a sample of each part are in `references/parts/<name>
 
    ```sh
    bunx mochi@https://mochi.fang2hou.com/setup.tgz check
+   bunx mochi@https://mochi.fang2hou.com/setup.tgz check --page http://localhost:5173/   # measures the running page
    ```
 
 5. Look at the page in a browser: at rest, hover, focus by keyboard, open, empty, long text, a narrow window. Source alone does not show the look.

@@ -13,7 +13,7 @@ export function crossingWords(): string[] {
   const range = document.createRange();
   for (const box of document.querySelectorAll(boxes)) {
     const edge = box.getBoundingClientRect();
-    if (edge.width === 0) continue;
+    if (edge.width === 0 || box.closest("[data-mochi-ok]") !== null) continue;
     const words = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     while (words.nextNode()) {
       const text = words.currentNode;

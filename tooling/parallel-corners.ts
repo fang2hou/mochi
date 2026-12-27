@@ -1,5 +1,6 @@
-// Runs in the page: names the controls close to a round corner whose own corner is not parallel to it.
-export function unparallelCorners(): string[] {
+// Runs in the page: names the controls close to a round corner whose own corner is not parallel to it. On wish any button
+// counts, also one that is not of ours.
+export function unparallelCorners(isAnyButton: boolean): string[] {
   const allowed = 2.5;
   // Further in than any control of a holder, a corner belongs to the control alone.
   const near = 8;
@@ -8,8 +9,9 @@ export function unparallelCorners(): string[] {
   const inCard = ":is(.ui-button, .ui-icon-button, .ui-field-box)";
   // It is a row of 36 px that grows, and keeps the corners of the row.
   const growing = ".ui-agent-field";
-  const pieces =
-    ":is(.ui-press, .ui-touch, .ui-holder, .ui-badge, .ui-selection-indicator):not([role='radio'], [role='checkbox'], [role='switch'])";
+  const own =
+    ".ui-press, .ui-touch, .ui-holder, .ui-badge, .ui-selection-indicator";
+  const pieces = `:is(${own}${isAnyButton ? ", button, [role='button']" : ""}):not([role='radio'], [role='checkbox'], [role='switch'])`;
   const corners = [
     ["left", "top", "borderTopLeftRadius"],
     ["right", "top", "borderTopRightRadius"],
@@ -17,11 +19,15 @@ export function unparallelCorners(): string[] {
     ["left", "bottom", "borderBottomLeftRadius"],
   ] as const;
   const shown = { opacityProperty: true, visibilityProperty: true };
-  const growth = Number.parseFloat(
+  const growthOfSquircles = Number.parseFloat(
     getComputedStyle(document.documentElement).getPropertyValue(
       "--squircle-offset",
     ),
   );
+  const isSquircle = (element: Element) =>
+    /squircle|superellipse\(2\)/.test(
+      getComputedStyle(element).getPropertyValue("corner-top-left-shape"),
+    );
 
   const isSeen = (colour: string) =>
     colour !== "transparent" && !/[,/] 0\)$/.test(colour);
@@ -61,9 +67,14 @@ export function unparallelCorners(): string[] {
   const found = [...document.querySelectorAll(pieces)].flatMap((piece) => {
     // What is not shown yet may be drawn smaller than it will be.
     if (!piece.checkVisibility(shown)) return [];
+    if (piece.closest("[data-mochi-ok]") !== null) return [];
     const inner = measure(piece);
     const outer = holderOf(piece);
     if (outer === undefined || !(inner.painted || inner.pressed)) return [];
+    // Two circles grow by the distance itself, and a circle around a squircle has no parallel at all.
+    const isDrawnSo = isSquircle(piece);
+    if (isDrawnSo !== isSquircle(outer.at)) return [];
+    const growth = isDrawnSo ? growthOfSquircles : 1;
     const gap = (side: "left" | "right" | "top" | "bottom") =>
       Math.abs(inner.box[side] - outer.box[side]);
     // In the middle of a row it stands in no corner.

@@ -4,6 +4,7 @@
 //   bunx mochi@https://mochi.fang2hou.com/setup.tgz [parts…] [--css <sheet>] [--path <folder>] [--page] [--no-agents]
 //   bunx mochi@https://mochi.fang2hou.com/setup.tgz rename [files or folders…] [--dry-run]
 //   bunx mochi@https://mochi.fang2hou.com/setup.tgz check [--hints]
+//   bunx mochi@https://mochi.fang2hou.com/setup.tgz check --page <address>…
 // A copy of it in the root of a project goes away once it is done, unless it is told to stay with --keep.
 import { spawnSync } from "node:child_process";
 import {
@@ -124,7 +125,7 @@ The parts are in \`${folder}\`, plain CSS on Base UI, connected with Tailwind by
 - An icon, avatar, badge or button beside text stands in the middle of all its lines: \`items-center\`, with the lines in one element of the class \`ui-ink-box\`. Only a tick, a bullet or the sign of a \`Notice\` stays on the first line. In a list of things an icon beside two lines takes \`sign\`, a quiet ground, and so do all icons of that list; in menus and pickers, and where all rows have one line, it is bare.
 - A text alone in a box or button is in its true middle.
 - Corners one inside the other are parallel: the outer radius is the inner one plus the distance. Use \`rounded-card\`, \`rounded-control\`, \`rounded-button\`; never \`rounded-full\` on a button.
-${hasPage ? "- The page itself does not scroll; what scrolls is a `ScrollArea`.\n" : ""}- After every change of styles run \`bunx mochi@https://mochi.fang2hou.com/setup.tgz check\` and mend what it calls an error; each line says what to write instead.
+${hasPage ? "- The page itself does not scroll; what scrolls is a `ScrollArea`.\n" : ""}- After every change of styles run \`bunx mochi@https://mochi.fang2hou.com/setup.tgz check\` and mend what it calls an error; each line says what to write instead. With \`--page <address>\` it measures the running page.
 - Look at every change in a narrow window (390 px) and a wide one, light and dark, with a long text.
 
 Read before larger work: [design](${pages}/design.md), [which part](${pages}/pick.md), [Tailwind](${pages}/tailwind.md), and the props of a part in \`${pages}/parts/<name>.md\`.
@@ -479,13 +480,16 @@ function leave() {
 }
 
 // It stands beside this file in the repository and is put into it on the site; the copy the shadcn CLI brings has none.
-async function check(showsAll) {
+async function check(showsAll, addresses) {
   const checking = await import("./check").catch(() => undefined);
   if (checking === undefined)
     throw new Refusal(
       "This copy cannot check. Run: bunx mochi@https://mochi.fang2hou.com/setup.tgz check",
     );
-  process.exitCode = checking.check({ showsAll });
+  process.exitCode =
+    addresses === undefined
+      ? checking.check({ showsAll })
+      : await checking.look(addresses);
 }
 
 async function main() {
@@ -502,7 +506,10 @@ async function main() {
       hints: { type: "boolean", default: false },
     },
   });
-  if (positionals[0] === "check") return check(values.hints);
+  if (positionals[0] === "check") {
+    await check(values.hints, values.page ? positionals.slice(1) : undefined);
+    return;
+  }
   if (positionals[0] === "rename")
     rename(positionals.slice(1), values["dry-run"]);
   else connect(positionals, values);

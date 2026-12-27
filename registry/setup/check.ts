@@ -13,7 +13,10 @@ import {
   sourceOf,
 } from "./known-names";
 import { nameProblems } from "./name-rules";
+import { look } from "./look";
 import { type Excuse, excusedInParts, isExcused } from "./part-excuses";
+
+export { look };
 
 // Written in when the script is put on the site.
 declare const partFiles: readonly string[] | undefined;

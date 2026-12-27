@@ -62,4 +62,10 @@
   .ui-button-pair[data-form="stacked"] {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* A few pixels too many go into the padding, the same on both sides. */
+  .ui-button-pair[data-form="stacked"] .ui-button-pair__label {
+    flex: none;
+    max-width: 100%;
+  }
 }

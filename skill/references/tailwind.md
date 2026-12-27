@@ -51,6 +51,19 @@ Reads the sheets and components of the project, with or without Tailwind, in abo
 
 The names your own sheets define count as well. What is meant to be so is excused by a comment on the same line or the one above, with the reason: `/* mochi-ok: the color of a customer */`.
 
+```sh
+bunx mochi@https://mochi.fang2hou.com/setup.tgz check --page http://localhost:5173/ http://localhost:5173/orders
+```
+
+Opens the addresses, and nothing else, at 390, 768 and 1280 px in the Chrome, Edge or Chromium of the machine or in the one the project's Playwright has fetched, and measures what is drawn. It takes a second or two for each page, downloads nothing and sends nothing anywhere. It names:
+
+- a line, a sign or a control that is almost in the middle of its ground or of the lines beside it, but not quite;
+- a corner that is not parallel to the one around it;
+- a bare icon beside two lines in a list of things, and an icon far too small or large for its letters;
+- a label that is cut without an ellipsis or passes over its edge, and what makes the page wider than the window.
+
+The exit code is 1 when there is a fault, 2 for a wrong address, 3 when there is no browser (`CHROME_PATH` can name one) and 4 when a page does not load. It sees the page as it opens: what is behind a press, a login or a menu has to have an address of its own. What is meant to be so is excused, with all that is in it, by `data-mochi-ok="why"` on the element.
+
 ## Utilities
 
 | Tokens                   | Utilities                                                         |
