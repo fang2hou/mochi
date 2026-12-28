@@ -292,7 +292,12 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       .reduce<LayerNote>((all, [, note]) => ({ ...all, ...note }), {});
 
   function partIn(element: Element): SeenUse | undefined {
-    const set = sets.find((each) => each !== own && element.matches(each.root));
+    // A part built on another one has its own class after that of the other.
+    const depth = ({ root }: SetDescription) =>
+      [...element.classList].findLastIndex((name) => root === `.${name}`);
+    const [set] = sets
+      .filter((each) => each !== own && element.matches(each.root))
+      .toSorted((a, b) => depth(b) - depth(a));
     if (set === undefined) return undefined;
     const block = [...element.classList].find((name) =>
       set.root.includes(`.${name}`),
