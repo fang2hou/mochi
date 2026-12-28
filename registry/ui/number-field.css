@@ -37,7 +37,7 @@
     }
   }
 
-  .ui-number-field__step:active:not([data-disabled]) {
+  .ui-number-field__step:is(:active, [data-held]):not([data-disabled]) {
     background: var(--color-tag-hover);
   }
 

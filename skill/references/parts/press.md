@@ -10,4 +10,4 @@ bunx --bun shadcn@latest add fang2hou/mochi/press
 
 Files: `press.ts`.
 
-Also exports: `pressScale`, `pressClass`, `pressWholeClass`, `pressApartClass`, `strayRepeats()`, `watchPresses(page: Document): void`.
+Also exports: `pressScale`, `pressClass`, `pressWholeClass`, `pressApartClass`, `hold(controls: readonly Holdable[])`, `strayRepeats()`, `watchPresses(page: Document): void`.

@@ -58,7 +58,9 @@
     }
   }
 
-  .ui-attachment--opens:has(> .ui-attachment__text > button:active) {
+  .ui-attachment--opens:has(
+    > .ui-attachment__text > button:is(:active, [data-held])
+  ) {
     --attachment-ground: var(--color-fill);
   }
 

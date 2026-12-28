@@ -31,7 +31,7 @@
     }
   }
 
-  .ui-context-meter:active {
+  .ui-context-meter:is(:active, [data-held]) {
     --press-shade: 14%;
   }
 

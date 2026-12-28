@@ -48,13 +48,3 @@
     scale: none;
   }
 }
-
-/* Its area for a finger grows away from the logo, which it touches. */
-.pv-head__star {
-  --star-ground: color-mix(
-    in srgb,
-    var(--color-desk),
-    var(--color-quiet-press) 21%
-  );
-  --touch-inline: -1px -9px;
-}

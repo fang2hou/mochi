@@ -7,12 +7,11 @@ import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { CopyCommandWithChoice } from "./copy-command";
 import { demos, groupNames, groups, type Demo } from "./demos";
-import { JointedText } from "./jointed-text";
 import { useLanguage, useTexts } from "./language";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
 import { usePackageManager } from "./package-manager";
-import { StarLink } from "./repository-link";
+import { PageEnd } from "./page-end";
 import { useRoom } from "./room";
 import { fullRows } from "./row-sums";
 import { samePlace } from "./same-place";
@@ -110,7 +109,7 @@ export function OpeningPage() {
     return watch.disconnect;
   }, [keepPlace]);
   return (
-    <ScrollArea className="pv-main pv-main--opening">
+    <ScrollArea className="pv-main pv-main--opening pv-ends">
       <OpeningBanner />
       <div ref={page} className="pv-opening">
         <AgentSetup />
@@ -125,13 +124,8 @@ export function OpeningPage() {
             <Tiles demos={demos.filter((demo) => demo.group === group)} />
           </section>
         ))}
-        <footer className="pv-opening__end">
-          <p>
-            <JointedText text={t.closing} hasBrand />
-          </p>
-          <StarLink withStar />
-        </footer>
       </div>
+      <PageEnd />
     </ScrollArea>
   );
 }

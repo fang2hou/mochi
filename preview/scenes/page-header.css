@@ -19,10 +19,6 @@
   line-height: 36px;
 }
 
-.pv-course .ui-button[data-held] {
-  --press-shade: var(--button-pressed);
-}
-
 .pv-course__page {
   display: grid;
   gap: 14px;

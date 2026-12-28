@@ -1,3 +1,5 @@
+import { paintedBy, splitAt } from "../registry/setup/inside-rules";
+
 export const layerOrder = "@layer theme, base, components, utilities;";
 
 const importPattern =
@@ -101,6 +103,10 @@ const hoversAnywhere = ({ selector, around }: Rule) =>
 const changesInk = ({ selector, body }: Rule) =>
   /:hover|:active|\[data-held/.test(selector) && /--press-ink\s*:/.test(body);
 
+// `:active` is over before a tap of a touchpad is seen; `press.ts` keeps `data-held` until it was.
+const missesTaps = ({ selector }: Rule) =>
+  selector.includes(":active") && !selector.includes("[data-held]");
+
 // How far from the name of a class the others of the same element are looked for.
 const nearby = 120;
 
@@ -200,6 +206,63 @@ function waitsForEmptiness({ body }: Rule): boolean {
   );
 }
 
+const chosen =
+  /\[(?:data-(?:selected|checked|pressed|chosen|current|active)|aria-(?:selected|checked|pressed|current))\b/;
+const paintsGround = ({ body }: Rule) =>
+  /(?:^|[\s;])background(?:-color)?\s*:/.test(body);
+const asides = /:not\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/g;
+
+function weightOf(selector: string): number {
+  let weight = 0;
+  const plain = selector.replace(
+    /:(is|not|has|where)\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)/g,
+    (_, name: string, list: string) => {
+      if (name !== "where")
+        weight += Math.max(...splitAt(list, /,/).map(weightOf));
+      return "";
+    },
+  );
+  const classes = plain.match(/\.[\w-]+|\[[^\]]*\]|(?<!:):[a-z][\w-]*/g) ?? [];
+  const elements =
+    plain
+      .replace(/\[[^\]]*\]/g, "")
+      .match(/::[a-z][\w-]*|(?<![\w.:-])[a-z][\w-]*/g) ?? [];
+  return weight + classes.length * 100 + elements.length;
+}
+
+// A hover rule that weighs more than the one of the chosen row takes its colour away under the pointer.
+export function hoversOverChosen(rules: readonly Rule[]): readonly string[] {
+  const grounds = rules.filter(paintsGround).flatMap(({ selector }, order) =>
+    splitAt(selector, /,/).map((each) => ({
+      selector: each,
+      order,
+      weight: weightOf(each),
+      isChosen: chosen.test(each.replace(asides, "")),
+      paints: new Set(paintedBy(each).flat()),
+    })),
+  );
+  return grounds
+    .filter(
+      (hover) =>
+        hover.selector.includes(":hover") &&
+        !chosen.test(hover.selector) &&
+        [...hover.paints].some((name) => {
+          const rivals = grounds.filter(
+            ({ isChosen, paints }) => isChosen && paints.has(name),
+          );
+          return (
+            rivals.length > 0 &&
+            rivals.every(
+              ({ weight, order }) =>
+                weight < hover.weight ||
+                (weight === hover.weight && order < hover.order),
+            )
+          );
+        }),
+    )
+    .map(({ selector }) => selector);
+}
+
 // It would keep the page busy where nobody can see it.
 const isEndless = ({ body }: Rule) =>
   /(?:^|[\s;])animation(?:-iteration-count)?:[^;]*\binfinite\b/.test(body);
@@ -289,10 +352,19 @@ export function contractProblems(
     if (name.endsWith(".css") && !source.startsWith(layerOrder))
       problems.push(`${name}: the first line must be "${layerOrder}"`);
     if (name.endsWith(".css"))
+      for (const selector of hoversOverChosen(rulesOf(source)))
+        problems.push(
+          `${name}: "${selector}" takes the ground of the chosen one away; leave that one out with :not()`,
+        );
+    if (name.endsWith(".css"))
       for (const rule of rulesOf(source)) {
         if (hoversAnywhere(rule))
           problems.push(
             `${name}: "${rule.selector}" must stand in @media (hover: hover)`,
+          );
+        if (missesTaps(rule))
+          problems.push(
+            `${name}: "${rule.selector}" must say :is(:active, [data-held]), or a short tap is not seen`,
           );
         if (waitsForEmptiness(rule))
           problems.push(

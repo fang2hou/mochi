@@ -167,7 +167,7 @@
     }
   }
 
-  .ui-payment-method-list__more:active {
+  .ui-payment-method-list__more:is(:active, [data-held]) {
     background: var(--color-fill);
   }
 

@@ -2,9 +2,11 @@ import { expect, test } from "bun:test";
 import {
   clientCalls,
   contractProblems,
+  hoversOverChosen,
   importsOf,
   layerOrder,
   needsClientDirective,
+  rulesOf,
   sceneProblems,
 } from "./registry-contracts";
 
@@ -78,10 +80,34 @@ test("an ink that changes with the state of its control is named", () => {
     );
   expect(
     sheet(
-      ".ui-a { --press-ink: currentColor; } .ui-a:active { --press-shade: 8%; }",
+      ".ui-a { --press-ink: currentColor; } .ui-a:is(:active, [data-held]) { --press-shade: 8%; }",
     ),
   ).toEqual([]);
-  expect(sheet(".ui-a:active { --press-ink: currentColor; }")).toHaveLength(1);
+  expect(
+    sheet(".ui-a:is(:active, [data-held]) { --press-ink: currentColor; }"),
+  ).toHaveLength(1);
+});
+
+test("a hover that takes the ground of the chosen one away is named", () => {
+  const found = (hover: string) =>
+    hoversOverChosen(
+      rulesOf(
+        `${hover} { background: grey; } .ui-a__row[data-selected] { background: gold; }`,
+      ),
+    );
+  expect(found(".ui-a__item:hover > .ui-a__row:is(a, button)")).toHaveLength(1);
+  expect(found("button.ui-a__row:hover")).toHaveLength(1);
+  expect(found(".ui-a__row:hover")).toEqual([]);
+  expect(found(".ui-a__row:hover:not(:disabled, [data-selected])")).toEqual([]);
+});
+
+test("a pressed look that a short tap would not show is named", () => {
+  const sheet = (selector: string) =>
+    contractProblems(
+      new Map([["a.css", `${layerOrder}\n${selector} { opacity: 0.5; }`]]),
+    );
+  expect(sheet(".ui-a:is(:active, [data-held])")).toEqual([]);
+  expect(sheet(".ui-a:active")).toHaveLength(1);
 });
 
 test("content that waits until its place is empty is named", () => {

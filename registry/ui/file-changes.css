@@ -67,7 +67,7 @@
     }
   }
 
-  button.ui-file-changes__row:active {
+  button.ui-file-changes__row:is(:active, [data-held]) {
     background: var(--color-fill);
   }
 

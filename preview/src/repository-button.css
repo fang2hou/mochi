@@ -1,0 +1,185 @@
+@property --gilding {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --plain-shade {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 9%;
+}
+
+@property --gold-shade {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+.pv-dough {
+  --plain-shade: 9%;
+  --gold-shade: 0%;
+  --dough-plain: color-mix(
+    in srgb,
+    var(--color-desk),
+    var(--color-quiet-press) var(--plain-shade)
+  );
+  --dough-gold: color-mix(
+    in srgb,
+    var(--color-accent-chip),
+    var(--color-on-accent-fill) var(--gold-shade)
+  );
+
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  transition:
+    --plain-shade var(--fade-out),
+    --gold-shade var(--fade-out);
+}
+
+.pv-dough:is([data-open], [data-out]) {
+  z-index: var(--layer-raised);
+}
+
+.pv-dough:has(.pv-dough__plain:is(:active, [data-held])) {
+  --plain-shade: 21%;
+  transition-duration: var(--duration-press);
+}
+
+.pv-dough:has(.pv-dough__gold:focus-visible) {
+  --gold-shade: 6%;
+}
+
+@media (hover: hover) {
+  .pv-dough:has(.pv-dough__gold:hover) {
+    --gold-shade: 6%;
+  }
+}
+
+.pv-dough:has(.pv-dough__gold:is(:active, [data-held])) {
+  --gold-shade: 11%;
+  transition-duration: var(--duration-press);
+}
+
+/* All that the pointer may cross on its way from one piece to the other. */
+.pv-dough__area {
+  position: absolute;
+  inset-block: -4px;
+  left: 0;
+  width: 0;
+  transform-origin: 0 50%;
+}
+
+.pv-dough:not([data-out], [data-open]) .pv-dough__area {
+  pointer-events: none;
+}
+
+/* The ground is the dough below it, which takes the shades of the press too. */
+.pv-dough__piece {
+  --press-ink: transparent;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-button);
+  corner-shape: squircle;
+  color: var(--color-text-2);
+  font-size: var(--text-body);
+  line-height: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pv-dough__gold {
+  color: var(--color-on-accent-fill);
+}
+
+.pv-dough:not([data-open]) .pv-dough__gold {
+  pointer-events: none;
+}
+
+.pv-dough__piece:focus-visible {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 2px;
+}
+
+/* The ring lies around a piece that is there. */
+.pv-dough__piece::before {
+  opacity: 0;
+}
+
+.pv-dough[data-apart] .pv-dough__piece::before {
+  opacity: 1;
+  transition:
+    opacity var(--fade-in),
+    scale var(--duration-release) var(--spring-release);
+}
+
+.pv-dough__plate {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 36px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: var(--dough-shown, 0);
+}
+
+.pv-dough__side--plain {
+  stop-color: var(--dough-plain);
+}
+
+.pv-dough__side--gold {
+  stop-color: color-mix(
+    in oklab,
+    var(--dough-gold) calc(var(--gilding) * 100%),
+    var(--dough-plain)
+  );
+}
+
+.pv-dough__content {
+  position: absolute;
+  inset-block: 0;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: max-content;
+  pointer-events: none;
+}
+
+.pv-dough__word,
+.pv-dough__gold > .pv-dough__content {
+  opacity: 0;
+}
+
+.pv-dough__gold .pv-gilding__star {
+  --tint-ground: color-mix(
+    in srgb,
+    var(--color-accent-chip),
+    var(--color-on-accent-fill) 11%
+  );
+}
+
+/* Mark and star in one piece, whose area grows away from the logo it touches. */
+.pv-dough[data-form="whole"],
+.pv-dough[data-form="whole"] > .pv-dough__piece {
+  --touch-inline: 0px -9px;
+  width: 58px;
+}
+
+.pv-dough[data-form="whole"] .pv-gilding__star {
+  --star-ground: var(--dough-plain);
+}
+
+.pv-dough[data-form="whole"] > .pv-dough__piece::before {
+  opacity: 1;
+}

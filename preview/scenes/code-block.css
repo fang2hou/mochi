@@ -34,10 +34,6 @@
   color: var(--color-on-accent-tint);
 }
 
-.pv-tea [data-held] {
-  --press-shade: var(--button-pressed);
-}
-
 @container pv-scene (width < 220px) {
   .pv-tea.ui-code-block {
     inset-block-start: 12px;

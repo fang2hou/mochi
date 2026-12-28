@@ -53,6 +53,14 @@ run = "bun tooling/registry.ts"
 description = "Write the sheets of the colour themes from their decisions"
 run = "bun tooling/themes.ts"
 
+[tasks.design-kit]
+description = "Build design/mochi.figcraft, the parts for designers, from the tokens and the running parts; mise run design-kit <part> builds a draft of one"
+run = "bun tooling/design-kit/build.ts"
+
+[tasks."design-kit:check"]
+description = "Compare parts of the design kit with the real ones in Chrome: mise run design-kit:check button list"
+run = "bun tooling/design-kit/check.ts"
+
 [tasks.review]
 description = "Look for breaches of the design in a folder: mise run review preview"
 run = "bun skill/scripts/review.ts"
