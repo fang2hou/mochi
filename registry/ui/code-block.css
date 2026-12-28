@@ -84,7 +84,10 @@
 
   .ui-code-command {
     --holder-height: 40px;
-    --holder-radius: var(--surface-radius-control);
+    --holder-radius: min(
+      var(--block-radius, var(--surface-radius-card)),
+      var(--surface-radius-low)
+    );
     --holder-inset: 6px;
 
     display: flex;

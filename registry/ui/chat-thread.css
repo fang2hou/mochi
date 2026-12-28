@@ -75,7 +75,7 @@
     position: absolute;
     z-index: -1;
     inset: -8px -12px;
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     background: var(--color-accent-tint);
     opacity: 0;

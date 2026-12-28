@@ -21,7 +21,7 @@
     bottom: 0;
     z-index: calc(100 - var(--toast-index));
     width: 100%;
-    --block-radius: var(--surface-radius-control);
+    --block-radius: var(--surface-radius-low);
     --block-inset: var(--space-8);
     border-radius: var(--block-radius);
     corner-shape: squircle;

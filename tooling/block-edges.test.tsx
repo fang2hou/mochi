@@ -97,7 +97,7 @@ test.each(Object.entries(blocks))(
       if (width === 640)
         expect([open.end, inside.end].map(Math.round)).toEqual([20, 16]);
       expect(open.end).toBeGreaterThanOrEqual(open.start - 0.5);
-      expect([open.radius, inside.radius].map(Math.round)).toEqual([63, 26]);
+      expect([open.radius, inside.radius].map(Math.round)).toEqual([37, 26]);
     }
   },
 );

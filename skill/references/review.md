@@ -23,7 +23,7 @@ Parts
 Form ([design](design.md) 1 to 8)
 
 - [ ] Radii by height, squircles, parallel edges, no pill.
-- [ ] Blocks in one column on one ground have one corner and one inset of their words; only what lies inside another block has a smaller corner.
+- [ ] Blocks in one column on one ground have one corner (20) and one inset of their words; only what lies inside another block has a smaller one (14).
 - [ ] What stands at the end of a frame is as far from its edge as the words at the start.
 - [ ] Colors, shadows, sizes from tokens; icons through `Icon`, none on a tile.
 - [ ] Icon in `leading` or `trailing`; equal padding; gaps around hover grounds; one width for one level.

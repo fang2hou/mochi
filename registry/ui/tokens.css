@@ -144,10 +144,11 @@
     --radius-tag: 6px;
     --radius-tool: 10px;
     --radius-control: 14px;
-    --radius-section: 26px;
-    --radius-card: 34px;
-    --radius-dialog: 38px;
-    --radius-sheet: 46px;
+    /* The corner of every block on the page and of what floats over it. */
+    --radius-card: 20px;
+    --radius-section: var(--radius-card);
+    --radius-dialog: var(--radius-card);
+    --radius-sheet: var(--radius-card);
     --radius-full: 9999px;
 
     --size-sign: 36px;
@@ -170,6 +171,8 @@
       var(--radius-dialog) * var(--squircle-extent)
     );
     --surface-radius-sheet: calc(var(--radius-sheet) * var(--squircle-extent));
+    /* For a block that may have one line only: without squircles the corner of a card would make a pill of it. */
+    --surface-radius-low: var(--surface-radius-card);
 
     /* Latin letters and digits are Outfit in every language. Quotes, dashes and the ellipsis are too, but only where no
        Chinese or Japanese stands, which writes the same signs as wide as an ideograph. */
@@ -363,6 +366,7 @@
     :root {
       --squircle-extent: 1.05;
       --squircle-offset: 1;
+      --surface-radius-low: var(--surface-radius-control);
     }
   }
 

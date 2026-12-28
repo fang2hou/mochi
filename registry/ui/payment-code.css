@@ -15,7 +15,7 @@
     width: 176px;
     aspect-ratio: 1;
     padding: var(--space-8);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     background: var(--color-knob);
   }

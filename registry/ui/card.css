@@ -2,8 +2,8 @@
 
 @layer components {
   .ui-card {
+    --card-padding: var(--space-10);
     --card-corner: var(--block-radius, var(--surface-radius-card));
-    --card-padding: var(--block-inset, var(--space-10));
 
     position: relative;
     display: flex;

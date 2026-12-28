@@ -38,7 +38,7 @@ export const ownStyle: Style = {
   title: "Your own",
   className: "own",
   decisions: { main: "#1f6f78", highlight: "#f6c98a", warmth: 0.3 },
-  corners: [6, 8, 10, 14, 26, 34, 38, 46],
+  corners: [6, 8, 10, 14, 20, 20, 20, 20],
   line: 1,
   strongLine: 1.5,
   reading: "Outfit",
