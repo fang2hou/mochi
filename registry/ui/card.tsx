@@ -9,8 +9,6 @@ export interface CardProps extends Omit<SurfaceProps, "radius"> {
   readonly size?: "regular" | "large" | "small";
 }
 
-const radii = { small: "section", regular: "card", large: "dialog" } as const;
-
 export function Card({
   size = "regular",
   className,
@@ -20,7 +18,6 @@ export function Card({
   return (
     <Surface
       render={render}
-      radius={radii[size]}
       className={classes(
         `ui-card ${pressBodyClass}`,
         size !== "regular" && `ui-card--${size}`,

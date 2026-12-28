@@ -1,0 +1,52 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    exampleLog: "필터가 있는 변경 내역",
+    exampleStates: "불러오는 중, 비어 있음, 실패",
+    title: "새로운 소식",
+    subscribe: "구독하기",
+    subscribed: "구독 중",
+    filter: "제품별 필터",
+    api: "API",
+    dashboard: "대시보드",
+    app: "모바일 앱",
+    lastVisit: "마지막 방문일은 12월 1일이에요",
+    actionNeeded: "3월 31일까지 조치 필요",
+    before: "변경 전",
+    after: "변경 후",
+    beforeAfter: "변경 전후 비교",
+    showOlder: "이전 내역 보기",
+    retryTitle: "웹훅을 하루 동안 재전송",
+    retry1: "서버가 내려가 있으면 이제 24시간 동안 다섯 번까지 다시 시도해요.",
+    retry2:
+      "실패한 이벤트는 대시보드에 30일간 보관되어 언제든 다시 보낼 수 있어요.",
+    filterTitle: "고객 정보로 청구서 찾기",
+    filter1: "이제 이름과 이메일 주소, 고객 번호로도 검색할 수 있어요.",
+    filter2: "검색 조건을 저장해 두고 사이드바에서 바로 열어 보세요.",
+    amountTitle: "모든 금액을 정수로 처리",
+    amount1:
+      "API가 각 통화의 최소 단위 정수로 금액을 주고받아 외화에서도 소수점 오차가 생기지 않아요.",
+    amount2: "버전 3은 2027년 3월 31일까지 계속 작동해요.",
+    approveTitle: "휴대폰에서 청구서 승인",
+    approve1: "승인 대기 중인 청구서가 도착하면 즉시 알림을 받아요.",
+    approve2: "잠금 화면에서 바로 승인하거나 반려할 수 있어요.",
+    darkTitle: "다크 모드",
+    dark1:
+      "대시보드가 기기 설정을 따르며 직접 라이트나 다크를 고를 수도 있어요.",
+    correctTitle: "발송 후 청구서 정정",
+    correct1:
+      "정정 청구서는 원본 청구서를 참조하며 두 기록 모두 그대로 보존돼요.",
+    scanTitle: "종이 영수증 촬영 인식",
+    scan1: "앱이 날짜와 금액, 세액을 읽어 오면 확인 후 저장할 수 있어요.",
+    state: "상태",
+    stateLoading: "불러오는 중",
+    stateEmpty: "비어 있음",
+    stateFailed: "실패",
+    emptyTitle: "모바일 앱의 새로운 소식이 아직 없어요",
+    showAll: "모두 보기",
+    failedTitle: "변경 내역을 불러오지 못했어요",
+    failedText: "청구서 처리에는 아무 영향이 없어요.",
+    tryAgain: "다시 시도",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/changelog")>;

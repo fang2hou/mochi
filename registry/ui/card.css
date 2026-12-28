@@ -2,7 +2,8 @@
 
 @layer components {
   .ui-card {
-    --card-padding: var(--space-10);
+    --card-corner: var(--block-radius, var(--surface-radius-card));
+    --card-padding: var(--block-inset, var(--space-10));
 
     position: relative;
     display: flex;
@@ -10,22 +11,23 @@
     gap: var(--space-6);
     min-width: 0;
     /* A lower card would have to flatten its corners. */
-    min-height: round(up, var(--surface-radius-card) * 2, 1px);
+    min-height: round(up, var(--card-corner) * 2, 1px);
     padding: var(--card-padding);
+    border-radius: var(--card-corner);
   }
 
   .ui-card--large {
-    --card-padding: var(--space-12);
+    --card-corner: var(--block-radius, var(--surface-radius-dialog));
+    --card-padding: var(--block-inset, var(--space-12));
 
     gap: var(--space-8);
-    min-height: round(up, var(--surface-radius-dialog) * 2, 1px);
   }
 
   .ui-card--small {
-    --card-padding: var(--space-7);
+    --card-corner: var(--block-radius, var(--surface-radius-section));
+    --card-padding: var(--block-inset, var(--space-7));
 
     gap: var(--space-3);
-    min-height: round(up, var(--surface-radius-section) * 2, 1px);
   }
 
   .ui-card__header {
@@ -113,8 +115,6 @@
   }
 
   .ui-card__media {
-    --card-corner: var(--surface-radius-card);
-
     position: relative;
     flex: none;
     aspect-ratio: var(--media-ratio);
@@ -122,14 +122,6 @@
     background: var(--color-fill-quiet);
     corner-shape: squircle;
     overflow: hidden;
-  }
-
-  .ui-card--small > .ui-card__media {
-    --card-corner: var(--surface-radius-section);
-  }
-
-  .ui-card--large > .ui-card__media {
-    --card-corner: var(--surface-radius-dialog);
   }
 
   .ui-card__media:first-child {
@@ -169,7 +161,7 @@
     position: static;
     padding: 0;
     border: 0;
-    border-radius: var(--surface-radius-card);
+    border-radius: var(--card-corner);
     corner-shape: squircle;
     background: none;
     color: inherit;
@@ -182,14 +174,6 @@
 
   button.ui-card__link {
     width: 100%;
-  }
-
-  .ui-card--small .ui-card__link {
-    border-radius: var(--surface-radius-section);
-  }
-
-  .ui-card--large .ui-card__link {
-    border-radius: var(--surface-radius-dialog);
   }
 
   .ui-card__link::after {

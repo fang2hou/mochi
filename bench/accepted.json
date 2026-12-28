@@ -111,7 +111,7 @@
     "endless": 0,
     "restWork": 0,
     "js": 11.7,
-    "css": 4.4
+    "css": 5.4
   },
   "alert-dialog": {
     "nodes": 2,
@@ -206,7 +206,7 @@
     "endless": 0,
     "restWork": 0,
     "js": 9.3,
-    "css": 5.8
+    "css": 7
   },
   "attachment": {
     "nodes": 14,
@@ -1783,7 +1783,7 @@
     "endless": 0,
     "restWork": 0,
     "js": 11.4,
-    "css": 4.9
+    "css": 5.9
   },
   "popover": {
     "nodes": 2,
@@ -1973,7 +1973,7 @@
     "endless": 0,
     "restWork": 0,
     "js": 16,
-    "css": 7.2
+    "css": 8.7
   },
   "radio-group": {
     "nodes": 20,
@@ -2068,7 +2068,7 @@
     "endless": 0,
     "restWork": 0,
     "js": 13.8,
-    "css": 5.1
+    "css": 6.2
   },
   "recording": {
     "nodes": 32,
@@ -3018,6 +3018,6 @@
     "endless": 1,
     "restWork": 1,
     "js": 10.4,
-    "css": 4.1
+    "css": 5
   }
 }

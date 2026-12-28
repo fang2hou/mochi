@@ -343,6 +343,16 @@
     height: 0;
   }
 
+  /* Around the controls below a text. One without a ground that begins the row has its sign or first letter on the edge
+     of the text, by the `--bare-room` it names, and its ground, when it comes, reaches out. */
+  .ui-under-words {
+    --bare-room: 0px;
+  }
+
+  .ui-under-words > :first-child {
+    margin-inline-start: calc(var(--bare-room) * -1);
+  }
+
   /* Words in one line that end in an ellipsis where they have no room. Clipped at the sides alone, for letters reach over
      the line. */
   .ui-shortened {

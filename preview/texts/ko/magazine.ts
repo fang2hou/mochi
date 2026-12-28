@@ -1,0 +1,72 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    exampleIndex: "주제별 첫 화면",
+    exampleStates: "불러오는 중, 비어 있음, 실패",
+    name: "골목수첩",
+    topics: "주제",
+    city: "도시",
+    kitchen: "부엌",
+    craft: "손작업",
+    minutes: (n: number) => `${n}분 읽기`,
+    back: "전체 글",
+    showMore: "글 더 보기",
+    subscribe: "구독하기",
+    subscribed: "구독 중",
+    letterTitle: "매주 일요일에 만나는 이야기 하나",
+    letterText: "무료이며 언제든 구독을 해지할 수 있어요.",
+    email: "이메일 주소",
+    emailHint: "name@example.com",
+    emailWrong: "name@example.com 같은 형식으로 입력해 주세요.",
+    nightTitle: "가로등 불빛을 낮춘 항구 마을",
+    nightLead:
+      "작은 항구 마을이 한겨울 동안 가로등 밝기를 줄였어요. 예전 불빛으로 돌아가고 싶어 하는 사람은 아무도 없어요.",
+    nightBy: "윤서하",
+    nightBy2: "류선우",
+    breadTitle: "화요일은 빵을 굽는 날",
+    breadLead: "화덕 하나와 마흔 가구, 그리고 문에 붙은 순번표 이야기예요.",
+    breadBy: "오채린",
+    ferryTitle: "오전 6시 10분 연락선",
+    ferryLead:
+      "9년 동안 매일 아침 같은 사람 열두 명이 함께 만을 건너고 있어요.",
+    ferryBy: "류선우",
+    chairTitle: "다리가 셋뿐인 나무 의자",
+    chairLead:
+      "주말을 들여 네 번째 다리를 깎고 나면 의자를 보는 눈이 달라져요.",
+    chairBy: "배정훈",
+    tomatoTitle: "4층 베란다에서 키운 토마토",
+    tomatoLead:
+      "양동이 하나와 남향 벽, 그리고 8월에 물을 줄 이웃만 있으면 충분해요.",
+    tomatoBy: "오채린",
+    yarnTitle: "아끼는 스웨터 수선하기",
+    yarnLead:
+      "일부러 눈에 띄는 색 실을 골라 보세요. 잘 고친 흔적은 감출 필요가 없거든요.",
+    yarnBy: "윤서하",
+    libraryTitle: "밤 10시까지 여는 도서관",
+    libraryLead: "학생들이 집으로 돌아간 뒤 열람실에 남는 풍경을 담았어요.",
+    libraryBy: "배정훈",
+    kettleTitle: "할머니가 물려주신 주전자",
+    kettleLead:
+      "음이 살짝 어긋난 휘파람 소리가 나는데도 세 부엌을 거치며 살아남았어요.",
+    kettleBy: "오채린",
+    bridgeTitle: "자전거만 건너는 다리",
+    bridgeLead:
+      "찻길보다 4분이나 빠른데도 사람들은 다리 한가운데서 멈춰 서곤 해요.",
+    bridgeBy: "류선우",
+    knifeTitle: "새 칼을 사기 전에 숫돌부터",
+    knifeLead:
+      "숫돌과 젖은 행주, 무뎌진 부엌칼과 함께 보내는 조용한 10분이에요.",
+    knifeBy: "배정훈",
+    state: "상태",
+    stateLoading: "불러오는 중",
+    stateEmpty: "비어 있음",
+    stateFailed: "실패",
+    emptyTitle: "아직 손작업 글이 없어요",
+    emptyText: "첫 번째 글은 이번 일요일에 올라와요.",
+    showAll: "전체 글 보기",
+    failedTitle: "글을 불러오지 못했어요",
+    failedText: "네트워크 연결을 확인하고 다시 시도해 주세요.",
+    tryAgain: "다시 시도",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/magazine")>;

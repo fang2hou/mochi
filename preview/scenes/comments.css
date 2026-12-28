@@ -1,0 +1,40 @@
+.pv-remarks {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px 12px;
+  width: 244px;
+  color: var(--color-text-strong);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.pv-remarks p {
+  margin: 0;
+  padding-block: 4px;
+  text-wrap: balance;
+}
+
+.pv-remarks .ui-toggle {
+  margin-top: 4px;
+}
+
+.pv-remarks__answer {
+  transition:
+    opacity var(--duration-release) var(--ease),
+    translate var(--duration-gentle) var(--spring-gentle);
+}
+
+/* First the heart, then the answer. */
+.pv-scene--comments:is([data-beat="1"], [data-beat="2"]) .pv-remarks__answer {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-remarks {
+    gap: 10px 8px;
+    width: calc(100% - 24px);
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
