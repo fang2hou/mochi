@@ -6,7 +6,7 @@ export default {
     periodNote: "onChange est appelé une fois les deux dates choisies.",
     booked: "Tarifs et jours réservés",
     bookedNote:
-      "Une plage ne peut pas inclure un jour marqué unavailable, et dayNote affiche le tarif.",
+      'Avec unit="nights", un séjour peut se terminer sur un jour unavailable, et dayNote affiche le tarif.',
     weekday: "115 €",
     weekend: "150 €",
     limits: "Dates minimale et maximale",

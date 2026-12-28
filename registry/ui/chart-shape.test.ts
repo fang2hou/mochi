@@ -5,6 +5,7 @@ import {
   type ChartLook,
   departureOf,
   mixLooks,
+  nameStep,
   pathsOf,
   spansOf,
   ticksOf,
@@ -65,4 +66,10 @@ test("a strip shows all days, whole months, or what fits", () => {
   expect([600, 540, 320, 100].map((room) => daysThatFit(90, room))).toEqual([
     90, 90, 30, 16,
   ]);
+});
+
+test("the last name of a line keeps clear of the one before", () => {
+  expect(nameStep(30, 430, 40)).toBe(4);
+  expect(nameStep(30, 430, 40, true)).toBe(5);
+  expect(nameStep(1, 0, 40, true)).toBeGreaterThan(0);
 });

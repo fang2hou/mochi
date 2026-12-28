@@ -11,7 +11,7 @@
   }
 
   .ui-calendar[data-noted] {
-    --day-width: 44px;
+    --day-width: minmax(44px, 1fr);
     --day-height: 44px;
     /* The same under a finger, where a day is no wider. */
     --day-note: 11px;
@@ -93,7 +93,7 @@
   .ui-calendar__weekdays,
   .ui-calendar__days {
     display: grid;
-    grid-template-columns: repeat(7, var(--day-width, 34px));
+    grid-template-columns: repeat(7, var(--day-width, minmax(34px, 1fr)));
     column-gap: var(--menu-gap);
   }
 
@@ -246,7 +246,7 @@
   }
 
   /* Taken: struck out, not only faint, and still reached by the keys. */
-  .ui-calendar__day[aria-disabled="true"] {
+  .ui-calendar__day[aria-disabled="true"]:not([aria-pressed="true"]) {
     background: none;
     color: var(--color-text-3);
     text-decoration: line-through;

@@ -655,7 +655,7 @@ const id = toast.add({
   "date-label": { use: "A date in words with its weekday." },
   "elapsed-time": { use: "Live timer from a start time." },
   calendar: {
-    use: 'Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses, and `dayNote` puts a price or a word under a day.',
+    use: 'Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses; with `unit="nights"` a stay may end on the day the next guest arrives. `dayNote` puts a price or a word under a day.',
     not: "a date in a form (`date-picker`).",
   },
   "date-picker": {

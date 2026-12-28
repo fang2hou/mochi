@@ -44,6 +44,7 @@ const timeOf = (iso: string) => {
 export function DatePicker({
   label,
   mode,
+  unit,
   value,
   onChange,
   min,
@@ -85,6 +86,7 @@ export function DatePicker({
     mode === "range"
       ? {
           mode,
+          unit,
           value,
           onChange: (next: typeof value) => {
             onChange(next);

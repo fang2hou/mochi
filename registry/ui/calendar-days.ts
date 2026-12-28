@@ -145,19 +145,24 @@ function plusMonths(from: Day, delta: number): Day {
   return { ...month, day: Math.min(from.day, daysIn(month)) };
 }
 
-// From one day to the other, whichever comes first; undefined where a day that is taken lies in it.
+export type RangeUnit = "days" | "nights";
+
+// From one day to the other, whichever comes first; undefined where a day that is taken lies in it. A stay has at least
+// one night, and the last day may be taken: its night belongs to the next guest.
 export function rangeOf(
   one: string,
   other: string,
   isTaken?: (day: string) => boolean,
+  unit: RangeUnit = "days",
 ): DayRange | undefined {
   const [from, to] = one <= other ? [one, other] : [other, one];
-  const last = parseIso(to);
-  let day = parseIso(from);
+  const ofNights = unit === "nights";
+  if (ofNights && from === to) return undefined;
   if (isTaken !== undefined)
-    for (; day !== undefined && last !== undefined; day = plusDays(day, 1)) {
-      if (isoOf(day) > to) break;
-      if (isTaken(isoOf(day))) return undefined;
+    for (let day = parseIso(from); day !== undefined; day = plusDays(day, 1)) {
+      const iso = isoOf(day);
+      if (iso > to || (ofNights && iso === to)) break;
+      if (isTaken(iso)) return undefined;
     }
   return { from, to };
 }

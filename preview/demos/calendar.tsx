@@ -30,7 +30,7 @@ export const texts = defineTexts({
     periodNote: "開始日と終了日の両方を選ぶとonChangeが呼ばれます。",
     booked: "料金と予約済みの日",
     bookedNote:
-      "unavailableの日をまたいで期間を選ぶことはできず、料金はdayNoteで表示します。",
+      'unit="nights" を指定すると宿泊の終了日に unavailable の日付を選べるようになり、dayNote で料金を表示できます。',
     weekday: "¥8,500",
     weekend: "¥9,800",
     limits: "選択可能な範囲",
@@ -49,7 +49,7 @@ export const texts = defineTexts({
     periodNote: "选定开始和结束日期后才会触发onChange。",
     booked: "房价与已订日期",
     bookedNote:
-      "日期范围不能跨过标记为unavailable的日期，价格通过dayNote显示。",
+      '设置 unit="nights" 后，退房日可以落在 unavailable 的日期上，并通过 dayNote 显示价格。',
     weekday: "¥480",
     weekend: "¥680",
     limits: "最早与最晚日期",
@@ -68,7 +68,7 @@ export const texts = defineTexts({
     periodNote: "onChange runs once both days are chosen.",
     booked: "Prices and booked days",
     bookedNote:
-      "A range can’t cross an unavailable day, and dayNote adds the price.",
+      'With unit="nights", a stay can end on an unavailable date, and dayNote displays the price.',
     weekday: "$129",
     weekend: "$168",
     limits: "Min and max dates",
@@ -111,6 +111,7 @@ function Booking() {
   return (
     <Calendar
       mode="range"
+      unit="nights"
       value={stay}
       onChange={setStay}
       min="2027-02-04"

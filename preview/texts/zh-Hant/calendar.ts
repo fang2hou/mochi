@@ -6,7 +6,7 @@ export default {
     periodNote: "選定開始與結束日期後才會觸發onChange。",
     booked: "房價與已預訂日期",
     bookedNote:
-      "日期範圍不能跨過標記為unavailable的日期，價格透過dayNote顯示。",
+      '設定 unit="nights" 時，住宿結束日可落在 unavailable 的日期，並透過 dayNote 顯示價格。',
     weekday: "$3,200",
     weekend: "$4,200",
     limits: "最早與最晚日期",
