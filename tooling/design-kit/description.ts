@@ -22,6 +22,8 @@ export interface LayerNote {
   readonly inPlace?: true;
   readonly width?: Sizing;
   readonly height?: Sizing;
+  /** Its words keep their own line where no text style has it, such as running text. */
+  readonly ownLine?: true;
   /** The least width of an instance, where a grid of the code gives it. */
   readonly minWidth?: number;
   /** It keeps this layer although it is not seen, such as a tick that only a chosen row shows. */
