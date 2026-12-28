@@ -63,5 +63,6 @@ export default {
     readAgain: "다시 읽기",
     none: "아직 스킬이 없습니다",
     noneText: "스킬은 특정 업무를 처리하는 방법을 에이전트에게 알려 줍니다.",
+    hasUpdate: "새 버전",
   },
 } satisfies FurtherTexts<typeof import("../../demos/skills")>;

@@ -1,0 +1,31 @@
+/* The list goes on below the tile. */
+.pv-abilities.ui-list {
+  position: absolute;
+  inset: 26px 20px auto;
+  padding: 6px;
+  border-radius: calc(var(--radius-button) + 10px * var(--squircle-offset));
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-abilities.ui-list {
+    inset: 14px 6px auto;
+  }
+
+  .pv-abilities__row.pv-abilities__row {
+    --list-actions: 1.2;
+    padding-inline: 6px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .pv-abilities__switch.pv-abilities__switch {
+    inset-inline-end: 8px;
+  }
+
+  .pv-abilities__row .ui-icon {
+    display: none;
+  }
+}

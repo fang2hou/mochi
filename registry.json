@@ -2540,6 +2540,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -3341,7 +3342,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "Interactive rows that open an item, with status and actions.",
+      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them.",
       "categories": ["content"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -4038,7 +4039,11 @@
       "description": "Full-viewport multi-column screen layout; use CenteredPage for a single centered card.",
       "categories": ["layout"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/page.tsx",

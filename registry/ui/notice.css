@@ -109,8 +109,16 @@
     vertical-align: top;
   }
 
+  /* A second line of the title hangs under its first word. */
+  .ui-notice__title:has(> .ui-notice__sign) {
+    --notice-sign: 18px;
+    padding-inline-start: calc(var(--notice-sign) + var(--space-4));
+    text-indent: calc((var(--notice-sign) + var(--space-4)) * -1);
+  }
+
   .ui-notice__title > .ui-notice__sign {
-    width: 18px;
+    width: var(--notice-sign);
+    text-indent: 0;
   }
 
   .ui-notice__head.dark .ui-state--danger {

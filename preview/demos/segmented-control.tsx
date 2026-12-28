@@ -80,7 +80,7 @@ export const texts = defineTexts({
     m3: "採用面談",
     room: "空きスペースへの適応",
     roomNote:
-      '他の要素が広がって余白が減ると、ラベルは shorten="auto" によって一つずつアイコンへ切り替わります。',
+      'shorten="auto"では、他の要素で余白が足りなくなると、すべてのラベルが一斉にアイコンへ切り替わります。',
     projects: "プロジェクト",
     search: "プロジェクトを検索",
     closeSearch: "検索を閉じる",
@@ -132,7 +132,7 @@ export const texts = defineTexts({
     m3: "招聘面试",
     room: "适应可用空间",
     roomNote:
-      '设置 shorten="auto" 后，当其他内容占用空间时，选项名称会逐个收起为图标。',
+      '设置 shorten="auto" 后，一旦其他内容导致空间不足，所有选项名称会同时收起为图标。',
     projects: "项目",
     search: "搜索项目",
     closeSearch: "关闭搜索",
@@ -184,7 +184,7 @@ export const texts = defineTexts({
     m3: "Candidate debrief",
     room: "Adapting to available space",
     roomNote:
-      'With shorten="auto", labels collapse into icons one by one as surrounding content takes up space.',
+      'With shorten="auto", all labels collapse into icons at once when surrounding content leaves too little room.',
     projects: "Projects",
     search: "Search projects",
     closeSearch: "Close search",

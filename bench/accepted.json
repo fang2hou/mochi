@@ -980,12 +980,12 @@
     "updateStyled": 0,
     "updateForced": 0,
     "actRenders": 85,
-    "actForced": 12,
+    "actForced": 13,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 3.7,
-    "css": 3
+    "js": 6.5,
+    "css": 4.4
   },
   "elapsed-time": {
     "nodes": 2,
@@ -1060,8 +1060,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 7.2,
-    "css": 3.9
+    "js": 10.4,
+    "css": 5.4
   },
   "feedback": {
     "nodes": 5,
@@ -1492,13 +1492,13 @@
     "updateCommits": 2,
     "updateStyled": 0,
     "updateForced": 0,
-    "actRenders": 182,
-    "actForced": 14,
+    "actRenders": 188,
+    "actForced": 18,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 5.5,
-    "css": 4.4
+    "js": 8.3,
+    "css": 5.8
   },
   "notice": {
     "nodes": 8,
@@ -1611,8 +1611,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 0.4,
-    "css": 0.7
+    "js": 2.5,
+    "css": 1.8
   },
   "page-contents": {
     "nodes": 27,
@@ -2183,6 +2183,25 @@
     "restWork": 0,
     "js": 3.5,
     "css": 1.9
+  },
+  "secret-field": {
+    "nodes": 8,
+    "listeners": 1,
+    "observers": 1,
+    "mountRenders": 11,
+    "mountCommits": 1,
+    "mountForced": 0,
+    "updateRenders": 11,
+    "updateCommits": 1,
+    "updateStyled": 23,
+    "updateForced": 0,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 4.3,
+    "css": 3.1
   },
   "segmented-control": {
     "nodes": 13,

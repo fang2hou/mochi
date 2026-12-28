@@ -48,7 +48,7 @@ export default {
     m3: "Débrief candidat",
     room: "Adaptation à l’espace disponible",
     roomNote:
-      'Avec shorten="auto", les libellés se réduisent en icônes un par un à mesure que le reste du contenu occupe l’espace.',
+      'Avec shorten="auto", tous les libellés se réduisent en icônes d’un coup dès que le reste du contenu laisse trop peu d’espace.',
     projects: "Projets",
     search: "Rechercher des projets",
     closeSearch: "Fermer la recherche",

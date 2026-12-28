@@ -39,9 +39,9 @@ export default {
     added: (name: string) => `« ${name} » a été ajouté`,
     addedText: "L’agent peut l’utiliser dès votre prochain message.",
     addAnother: "Ajouter un autre",
-    always: "Toujours",
+    always: "Accepter",
     ask: "Demander",
-    never: "Jamais",
+    never: "Refuser",
     forAll: (group: string) => `${group} : appliquer à tous`,
     changed: "Modifié",
     toolChanged: (name: string) => `« ${name} » a changé`,
@@ -97,5 +97,6 @@ export default {
       "Votre compte n’y a peut-être pas accès. Vérifiez auprès du responsable du wiki, puis réassociez le serveur.",
     since: "Ajouté le",
     sinceValue: "3 novembre",
+    allowAsking: "Accepter, mais demander",
   },
 } satisfies FurtherTexts<typeof import("../../demos/mcp-servers")>;

@@ -62,5 +62,6 @@ export default {
     readAgain: "重新讀取",
     none: "尚無技能",
     noneText: "技能用來告訴 Agent 如何按照你的方式處理特定工作。",
+    hasUpdate: "有更新",
   },
 } satisfies FurtherTexts<typeof import("../../demos/skills")>;

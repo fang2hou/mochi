@@ -1,8 +1,6 @@
 import {
-  Ban,
   Check,
   Ellipsis,
-  Hand,
   KeyRound,
   Pencil,
   RotateCw,
@@ -75,6 +73,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "MCP サーバー", zh: "MCP 服务器", en: "MCP servers" },
   group: "screens",
+  topic: "agents",
 };
 
 export const texts = defineTexts({
@@ -114,9 +113,9 @@ export const texts = defineTexts({
     added: (name: string) => `「${name}」を追加しました`,
     addedText: "次のメッセージからエージェントが利用できます。",
     addAnother: "もう1つ追加",
-    always: "常に許可",
-    ask: "毎回確認",
-    never: "許可しない",
+    always: "許可",
+    ask: "確認",
+    never: "禁止",
     forAll: (group: string) => `${group}：すべてに設定`,
     changed: "変更あり",
     toolChanged: (name: string) => `「${name}」の内容が変わりました`,
@@ -172,6 +171,7 @@ export const texts = defineTexts({
       "アカウントにアクセス権がない可能性があります。ウィキの管理者に確認してから再接続してください。",
     since: "追加日",
     sinceValue: "11月3日",
+    allowAsking: "毎回確認して許可",
   },
   zh: {
     exampleAdd: "添加服务器",
@@ -205,9 +205,9 @@ export const texts = defineTexts({
     added: (name: string) => `已添加“${name}”`,
     addedText: "从下一条消息起，智能体即可使用该服务器。",
     addAnother: "继续添加",
-    always: "始终允许",
-    ask: "每次询问",
-    never: "不允许",
+    always: "允许",
+    ask: "询问",
+    never: "禁止",
     forAll: (group: string) => `${group}：应用到全部`,
     changed: "已变更",
     toolChanged: (name: string) => `“${name}”已发生变更`,
@@ -261,6 +261,7 @@ export const texts = defineTexts({
       "你的账号可能没有访问权限。请联系知识库管理员确认后再重新连接。",
     since: "添加日期",
     sinceValue: "11月3日",
+    allowAsking: "允许并每次询问",
   },
   en: {
     exampleAdd: "Adding a server",
@@ -297,9 +298,9 @@ export const texts = defineTexts({
     added: (name: string) => `Added “${name}”`,
     addedText: "The agent can use it starting with your next message.",
     addAnother: "Add another",
-    always: "Always allow",
-    ask: "Ask first",
-    never: "Never",
+    always: "Allow",
+    ask: "Ask",
+    never: "Deny",
     forAll: (group: string) => `${group}: set for all`,
     changed: "Changed",
     toolChanged: (name: string) => `“${name}” has changed`,
@@ -355,6 +356,7 @@ export const texts = defineTexts({
       "Your account may not have access. Check with whoever runs the wiki, then reconnect.",
     since: "Added",
     sinceValue: "November 3",
+    allowAsking: "Allow, but ask first",
   },
 });
 
@@ -711,12 +713,12 @@ function PermissionChoice({
     <SegmentedControl
       size="compact"
       label={label}
-      shorten="auto"
+      widths="own"
       disabled={disabled}
       options={[
-        { value: "always", label: t.always, short: Check },
-        { value: "ask", label: t.ask, short: Hand },
-        { value: "never", label: t.never, short: Ban },
+        { value: "always", label: t.always },
+        { value: "ask", label: t.ask },
+        { value: "never", label: t.never },
       ]}
       value={value}
       onValueChange={onChange}
@@ -798,6 +800,13 @@ function ToolGroup({
   );
 }
 
+// Two buttons of one width, one below the other where their words need the room.
+const sideBySide = {
+  gridAutoFlow: "row",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+  alignSelf: "stretch",
+} as const;
+
 interface ChangedToolProps {
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
@@ -819,12 +828,12 @@ function ChangedTool({ open, onOpenChange, onAllow }: ChangedToolProps) {
             [t.now, <strong key="now">{t.publishNow}</strong>],
           ]}
         />
-        <DialogFooter>
+        <DialogFooter style={sideBySide}>
           <DialogClose render={<Button tone="ghost" />}>
             {t.keepOff}
           </DialogClose>
           <Button tone="primary" onClick={onAllow}>
-            {t.ask}
+            {t.allowAsking}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -981,7 +990,6 @@ function ServerStates() {
     <div style={{ ...column, alignItems: "center", width: "100%" }}>
       <SegmentedControl
         label={t.state}
-        shorten="auto"
         widths="own"
         options={[
           { value: "loading", label: t.stateLoading },

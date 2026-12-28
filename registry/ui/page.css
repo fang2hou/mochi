@@ -124,12 +124,22 @@
     display: grid;
     place-items: center;
     height: 100%;
-    padding: var(--space-16);
-    overflow-y: auto;
     background: var(--surface-color);
   }
 
-  .ui-centered-page > .ui-card {
+  .ui-centered-page > .ui-scroll-area {
+    place-items: inherit;
+    place-self: stretch;
+  }
+
+  .ui-centered-page__view {
+    display: grid;
+    place-items: inherit;
+    padding: var(--space-16);
+    padding-inline-end: calc(var(--space-16) - 16px);
+  }
+
+  .ui-centered-page__view > .ui-card {
     width: min(100%, 640px);
   }
 

@@ -18,6 +18,24 @@ export const groups = [
   "motion",
 ] as const;
 
+// What an example screen is about. They stand in this order, for by name thirty screens would mix a shop with a chat.
+export const screenTopics = [
+  "agents",
+  "account",
+  "docs",
+  "magazine",
+  "pricing",
+  "shop",
+  "booking",
+  "forms",
+  "dashboard",
+  "files",
+  "support",
+  "status",
+] as const;
+
+export type ScreenTopic = (typeof screenTopics)[number];
+
 export type DemoGroup = (typeof groups)[number];
 
 export const groupNames = defineTexts<Readonly<Record<DemoGroup, string>>>({

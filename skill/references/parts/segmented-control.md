@@ -15,7 +15,7 @@ Files: `segmented-control.tsx`. Comes with: `icon`, `segment-forms`, `segment-la
 - `SegmentedControl`: `label: string`, `options: readonly SegmentedOption<Value>[]`, `value: Value | undefined`, `onValueChange: (value: Value) => void`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `disabled?: boolean`, `className?: string`, `style?: CSSProperties`, `iconOnly?: boolean`, `shorten?: SegmentShortening`
   - `fill`: Takes the whole width instead of what the labels need.
   - `widths`: Each item as wide as its own name instead of the widest: for names of clearly unequal length.
-  - `shorten`: Which options stand there in their short form until they are pointed at or have the focus: as many as the room asks for, all but the chosen one, or all.
+  - `shorten`: Which options stand there in their short form until they are pointed at or have the focus: all of them once there is no room for the names, all but the chosen one, or all.
 
 ## Types
 

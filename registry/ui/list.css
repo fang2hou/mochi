@@ -375,6 +375,39 @@
     text-overflow: ellipsis;
   }
 
+  /* Where a row is as high as its content, a name or a line below it goes on in a second line before it is cut. */
+  .ui-list[data-size="regular"]:not([data-columns])
+    > .ui-list__item
+    > .ui-list__row:not(.ui-highlight-row)
+    .ui-list__text:not([data-counted])
+    :is(.ui-list__title, .ui-list__description) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  /* The state stands at the end of the row, and below the words where they have no room beside it. */
+  .ui-list__text[data-status] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+  }
+
+  .ui-list__words {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ui-list__status {
+    display: flex;
+    flex: none;
+    max-width: 100%;
+  }
+
   /* In the middle of its line, for on the baseline the point before its word would let it hang from there. */
   .ui-list__cell > .ui-badge {
     --cell-leading: var(--leading-body);

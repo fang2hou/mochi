@@ -1,6 +1,6 @@
 # list
 
-Interactive rows that open an item, with status and actions.
+Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them.
 
 Not for: metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).
 
@@ -27,8 +27,9 @@ Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highli
 - `ListRow`: `selected?: boolean`, `busy?: boolean`; plus the props of `<button>` and `render`
   - `busy`: Its content is on its way.
 - `ListRowActions`: `always?: boolean`; plus the props of `<div>` and `render`
-- `ListText`: `title: ReactNode`, `description?: ReactNode`, `count?: ReactNode`; plus the props of `<span>`
+- `ListText`: `title: ReactNode`, `description?: ReactNode`, `count?: ReactNode`, `status?: ReactNode`; plus the props of `<span>`
   - `count`: How many wait there. It goes before the title would be cut, and is a dot at the mark where the panel is a rail.
+  - `status`: A badge. It goes below the words where both have no room side by side.
 - `ListCell`: plus the props of `<span>`
 - `ListLabel`: plus the props of `<div>`
 

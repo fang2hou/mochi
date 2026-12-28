@@ -13,13 +13,8 @@ import {
   ReceiptText,
   Trash2,
 } from "lucide-react";
-import {
-  type ComponentProps,
-  type CSSProperties,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
+import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { Card } from "../../registry/ui/card";
 import { ContentTransition } from "../../registry/ui/content-transition";
@@ -34,6 +29,7 @@ import {
 } from "../../registry/ui/dialog";
 import {
   Drawer,
+  DrawerBody,
   DrawerClose,
   DrawerContent,
   DrawerFooter,
@@ -79,6 +75,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "スキル", zh: "技能", en: "Skills" },
   group: "screens",
+  topic: "agents",
 };
 
 export const texts = defineTexts({
@@ -144,6 +141,7 @@ export const texts = defineTexts({
     readAgain: "再読み込み",
     none: "まだスキルがありません",
     noneText: "スキルには、特定の業務の進め方をエージェント向けに記述します。",
+    hasUpdate: "更新あり",
   },
   zh: {
     exampleSkills: "全部技能",
@@ -206,6 +204,7 @@ export const texts = defineTexts({
     readAgain: "重新读取",
     none: "暂无技能",
     noneText: "技能用于告诉智能体如何按你的方式完成特定任务。",
+    hasUpdate: "有更新",
   },
   en: {
     exampleSkills: "All skills",
@@ -269,6 +268,7 @@ export const texts = defineTexts({
     readAgain: "Read again",
     none: "No skills yet",
     noneText: "A skill tells the agent how you handle a specific task.",
+    hasUpdate: "New version",
   },
 });
 
@@ -294,12 +294,6 @@ const column = {
   flexDirection: "column",
   gap: "var(--space-8)",
 } as const;
-
-// The scroll bar runs in the padding of the drawer, so the content keeps its edge.
-const besideContent = {
-  flex: 1,
-  "--scroll-track-inset": "-14px",
-} as CSSProperties;
 
 function SkillText({ skill }: { readonly skill: Skill }) {
   const t = useTexts(texts);
@@ -356,40 +350,35 @@ function SkillDrawer({
           <DrawerTitle>{last.name}</DrawerTitle>
           <DrawerClose />
         </DrawerHeader>
-        <ScrollArea style={besideContent}>
-          <div style={column}>
-            {update !== undefined && (
-              <>
-                <Notice
-                  title={t.newVersion(update.version)}
-                  actions={
-                    <Button
-                      tone="primary"
-                      size="compact"
-                      onClick={() => onUpdate(last)}
-                    >
-                      {t.update}
-                    </Button>
-                  }
-                >
-                  {t.newlyUses(update.uses)}
-                </Notice>
-                <FileChanges
-                  files={update.files}
-                  style={{ maxWidth: "none" }}
-                />
-              </>
-            )}
-            <DescriptionList
-              items={[
-                [t.uses, last.uses],
-                [t.from, last.from],
-                [t.version, last.version],
-              ]}
-            />
-            <SkillText skill={last} />
-          </div>
-        </ScrollArea>
+        <DrawerBody style={column}>
+          {update !== undefined && (
+            <>
+              <Notice
+                title={t.newVersion(update.version)}
+                actions={
+                  <Button
+                    tone="primary"
+                    size="compact"
+                    onClick={() => onUpdate(last)}
+                  >
+                    {t.update}
+                  </Button>
+                }
+              >
+                {t.newlyUses(update.uses)}
+              </Notice>
+              <FileChanges files={update.files} style={{ maxWidth: "none" }} />
+            </>
+          )}
+          <DescriptionList
+            items={[
+              [t.uses, last.uses],
+              [t.from, last.from],
+              [t.version, last.version],
+            ]}
+          />
+          <SkillText skill={last} />
+        </DrawerBody>
         <DrawerFooter>
           {isInstalled ? (
             <Button
@@ -716,10 +705,11 @@ function AllSkills() {
                             <Icon icon={skill.icon} sign />
                             <ListText
                               title={skill.name}
-                              description={
-                                skill.update === undefined
-                                  ? skill.what
-                                  : t.newVersion(skill.update.version)
+                              description={skill.what}
+                              status={
+                                skill.update !== undefined && (
+                                  <Badge>{t.hasUpdate}</Badge>
+                                )
                               }
                             />
                           </ListRow>

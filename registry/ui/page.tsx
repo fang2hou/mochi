@@ -1,5 +1,6 @@
 import type { ComponentProps, CSSProperties } from "react";
 import { classes, type PartProps, usePart } from "./part";
+import { ScrollArea } from "./scroll-area";
 import "./page.css";
 
 // A screen as tall as its window. Each pane in it scrolls by itself, and all of them as one where they stand one under
@@ -36,6 +37,16 @@ export function PageColumn({ className, ...rest }: ComponentProps<"div">) {
 }
 
 // One card in the middle: signing in, a missing page, a screen that broke.
-export function CenteredPage({ className, ...rest }: ComponentProps<"main">) {
-  return <main className={classes("ui-centered-page", className)} {...rest} />;
+export function CenteredPage({
+  className,
+  children,
+  ...rest
+}: ComponentProps<"main">) {
+  return (
+    <main className={classes("ui-centered-page", className)} {...rest}>
+      <ScrollArea viewportClassName="ui-centered-page__view">
+        {children}
+      </ScrollArea>
+    </main>
+  );
 }

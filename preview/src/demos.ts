@@ -6,17 +6,25 @@ import {
   type ItemEntry,
 } from "virtual:preview-index";
 import type { LazyModule } from "../../registry/ui/lazy-module";
-import type { DemoGroup } from "./groups";
+import type { DemoGroup, ScreenTopic } from "./groups";
 import { type SiteLanguage, type Texts, textsIn } from "./language";
 import { pageCode } from "./page-code";
 
 export { componentCount } from "virtual:preview-index";
 export { groupNames, groups, type DemoGroup } from "./groups";
 
-export interface DemoMeta {
+interface PartMeta {
   readonly title: Texts<string>;
-  readonly group: DemoGroup;
+  readonly group: Exclude<DemoGroup, "screens">;
 }
+
+interface ScreenMeta {
+  readonly title: Texts<string>;
+  readonly group: "screens";
+  readonly topic: ScreenTopic;
+}
+
+export type DemoMeta = PartMeta | ScreenMeta;
 
 export interface Demo extends Omit<DemoEntry, "title"> {
   readonly title: Texts<string>;

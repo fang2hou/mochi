@@ -11,6 +11,9 @@ export default describePart({
   width: 480,
   about:
     "A failure that stops the work, with what to do about it. Only one on a page.",
+  sheet: `
+  /* The title hangs by an indent, which a layer has not; in one line both look alike. */
+  [data-cell] .ui-notice__title { padding-inline-start: 0 !important; text-indent: 0 !important; }`,
   render: ({ description }) => (
     <ErrorBanner
       className="kit-error-banner"

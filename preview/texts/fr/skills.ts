@@ -65,5 +65,6 @@ export default {
     none: "Aucun skill pour le moment",
     noneText:
       "Un skill indique à l’agent votre façon d’accomplir une tâche précise.",
+    hasUpdate: "Mise à jour",
   },
 } satisfies FurtherTexts<typeof import("../../demos/skills")>;

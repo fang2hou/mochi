@@ -21,6 +21,7 @@ import {
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
+import { ScrollArea } from "./scroll-area";
 import { type UiTexts, useUiText } from "./ui-text";
 import { classes } from "./part";
 
@@ -189,8 +190,23 @@ export function DrawerDescription({
 
 export type DrawerBodyProps = Readonly<ComponentProps<"div">>;
 
-export function DrawerBody({ className, ...rest }: DrawerBodyProps) {
-  return <div className={classes("ui-drawer__body", className)} {...rest} />;
+// What scrolls between the header and the footer; the bar lies at the edge of the drawer.
+export function DrawerBody({
+  ref,
+  className,
+  children,
+  ...rest
+}: DrawerBodyProps) {
+  return (
+    <ScrollArea
+      className="ui-drawer__scroll"
+      viewportRef={ref}
+      viewportClassName={classes("ui-drawer__body", className)}
+      viewportProps={rest}
+    >
+      {children}
+    </ScrollArea>
+  );
 }
 
 export type DrawerFooterProps = Readonly<ComponentProps<"footer">>;

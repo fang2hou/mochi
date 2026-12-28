@@ -237,24 +237,24 @@ export interface ListTextProps extends Omit<ComponentProps<"span">, "title"> {
   readonly description?: ReactNode;
   // How many wait there. It goes before the title would be cut, and is a dot at the mark where the panel is a rail.
   readonly count?: ReactNode;
+  // A badge. It goes below the words where both have no room side by side.
+  readonly status?: ReactNode;
 }
 
-// A title with a line below it; both truncate.
+// A title with a line below it. In a regular row without columns each takes a second line before it is cut.
 export function ListText({
   title,
   description,
   count,
+  status,
   className,
   ...rest
 }: ListTextProps) {
   const { highlight } = use(ListContext);
   const isName = highlight && description === undefined;
-  return (
-    <span
-      className={classes("ui-list__text ui-ink-box", className)}
-      data-counted={count === undefined ? undefined : ""}
-      {...rest}
-    >
+  const hasStatus = status !== undefined && status !== null && status !== false;
+  const words = (
+    <>
       <span className="ui-list__line">
         <span
           className={classes("ui-list__title", isName && "ui-bold-room")}
@@ -268,6 +268,27 @@ export function ListText({
       </span>
       {description !== undefined && (
         <span className="ui-list__description">{description}</span>
+      )}
+    </>
+  );
+  return (
+    <span
+      className={classes(
+        "ui-list__text",
+        !hasStatus && "ui-ink-box",
+        className,
+      )}
+      data-counted={count === undefined ? undefined : ""}
+      data-status={hasStatus ? "" : undefined}
+      {...rest}
+    >
+      {hasStatus ? (
+        <>
+          <span className="ui-list__words ui-ink-box">{words}</span>
+          <span className="ui-list__status">{status}</span>
+        </>
+      ) : (
+        words
       )}
     </span>
   );

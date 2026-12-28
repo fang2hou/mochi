@@ -137,7 +137,6 @@
     grid-row: 1;
     display: grid;
     place-items: center;
-    align-self: center;
     height: var(--leading-title);
     margin-inline-end: var(--space-5);
     color: var(--color-accent-ink);

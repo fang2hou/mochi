@@ -438,7 +438,7 @@ const id = toast.add({
 />`,
   },
   list: {
-    use: "Interactive rows that open an item, with status and actions.",
+    use: "Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them.",
     not: "metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).",
   },
   "resizable-frame": {

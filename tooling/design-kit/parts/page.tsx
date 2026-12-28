@@ -24,6 +24,9 @@ export default describePart({
   root: ".ui-page, .ui-centered-page",
   variants: { layout: ["columns", "stacked", "centred"] },
   restsAfter: 500,
+  // The room of the scroll bar belongs to the padding here, so the card stands in the middle of what is drawn.
+  sheet: `
+    [data-cell] .ui-centered-page__view { margin: 0 !important; padding: var(--space-16) !important; }`,
   about:
     "A screen as tall as its window: a header and panes side by side, one below another, or one card in the middle.",
   recognise: (element) => ({
@@ -58,9 +61,11 @@ export default describePart({
     // Side by side they are as high as the body.
     "[data-wide] .ui-page__column": { height: "fill" },
     ".ui-page__column:last-child": { slot: "second pane" },
-    ".ui-centered-page > .ui-card": { name: "card" },
+    ".ui-centered-page > .ui-scroll-area": { height: "fill" },
+    ".ui-centered-page__view": { height: "fill" },
+    ".ui-centered-page__view > .ui-card": { name: "card" },
     // What stands in a pane is free; an instance would bring the words of another card.
-    ".ui-page__column > .ui-card, .ui-centered-page > .ui-card": {
+    ".ui-page__column > .ui-card, .ui-centered-page__view > .ui-card": {
       inPlace: true,
     },
     // Its box ends before the column of the actions, empty as that is.

@@ -50,6 +50,7 @@ export const meta: DemoMeta = {
     en: "Connections in chat",
   },
   group: "screens",
+  topic: "agents",
 };
 
 export const texts = defineTexts({

@@ -16,7 +16,7 @@ import {
   Ticket,
   Unplug,
 } from "lucide-react";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ConfirmDialog } from "../../registry/ui/alert-dialog";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
@@ -77,6 +77,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "接続サービス", zh: "服务连接", en: "Connections" },
   group: "screens",
+  topic: "agents",
 };
 
 export const texts = defineTexts({
@@ -677,11 +678,7 @@ function ConnectDialog({
   };
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent
-        size="large"
-        fixedHeight
-        style={{ "--ui-dialog-height": "560px" } as CSSProperties}
-      >
+      <DialogContent size="large">
         <DialogHeader>
           {picked !== undefined && (
             <DialogIcon>
@@ -701,7 +698,7 @@ function ConnectDialog({
               <Access service={picked} />
               <OutcomeNote service={picked} stage={stage} account={t.me} />
             </DialogBody>
-            <DialogFooter style={{ marginTop: "auto" }}>
+            <DialogFooter>
               <ConnectButtons
                 stage={stage}
                 again={attempts > 0}
@@ -936,10 +933,12 @@ function Services() {
                               description={own
                                 .map(({ name }) => name)
                                 .join(t.comma)}
+                              status={
+                                needsSignIn(service) && (
+                                  <Badge tone="warning">{t.signIn}</Badge>
+                                )
+                              }
                             />
-                            {needsSignIn(service) && (
-                              <Badge tone="warning">{t.signIn}</Badge>
-                            )}
                           </ListRow>
                         </ListItem>
                       );
@@ -1002,7 +1001,6 @@ function SignInOutcomes() {
     <div style={{ ...column, alignItems: "center", width: 540 }}>
       <SegmentedControl
         label={t.stage}
-        shorten="auto"
         widths="own"
         options={[
           { value: "waiting", label: t.stageWaiting },

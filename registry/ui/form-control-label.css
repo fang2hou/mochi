@@ -76,9 +76,9 @@
 
   /* What cuts off its content at the edge leaves room for the grounds of the options in it, and what lies in it stays in
      its place. */
-  :is(.ui-drawer__body, .ui-collapsible__panel:not([data-framed])):has(
-    .ui-press-whole:not(.ui-form-control-label--card)
-  ) {
+  .ui-collapsible__panel:not([data-framed]):has(
+      .ui-press-whole:not(.ui-form-control-label--card)
+    ) {
     --choice-room: var(--space-4);
     margin-inline: calc(var(--choice-room) * -1);
     padding-inline: var(--choice-room);
@@ -116,11 +116,6 @@
     ) {
     margin-block: calc(var(--scroll-reach-block) * -1);
     padding-block: var(--scroll-reach-block);
-  }
-
-  .ui-drawer__body:has(.ui-press-whole:not(.ui-form-control-label--card)) {
-    margin-block: calc(var(--space-3) * -1);
-    padding-block: var(--space-3);
   }
 
   /* The padding of a narrow dialog leaves too little beside the track: the viewport reaches 4 px further, and so does

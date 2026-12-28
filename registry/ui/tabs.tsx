@@ -81,8 +81,8 @@ export interface TabsListProps extends Styled<
   readonly fill?: boolean;
   // Each item as wide as its own name instead of the widest: for names of clearly unequal length.
   readonly widths?: SegmentWidths;
-  // Which tabs stand there in their short form until they are pointed at or have the focus: as many as the room asks for,
-  // all but the chosen one, or all.
+  // Which tabs stand there in their short form until they are pointed at or have the focus: all of them once there
+  // is no room for the names, all but the chosen one, or all.
   readonly shorten?: SegmentShortening;
   // Lists with the same name on different screens let the background glide from one to the other.
   readonly thumbGroup?: string;

@@ -48,7 +48,7 @@ export default {
     m3: "面試評量討論",
     room: "適應可用空間",
     roomNote:
-      '設定 shorten="auto" 後，當其他內容需要空間時，選項名稱會逐一收合為圖示。',
+      '設定 shorten="auto" 後，一旦其他內容導致空間不足，所有選項名稱會同時收合為圖示。',
     projects: "專案",
     search: "搜尋專案",
     closeSearch: "關閉搜尋",
