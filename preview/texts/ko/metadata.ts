@@ -27,5 +27,15 @@ export default {
     documents: "문서",
     comments: "댓글",
     open: "미해결",
+    stacked: "API 파라미터",
+    stackedNote:
+      '값이 길 때는 layout="stacked"를 쓰고, 하위 필드는 Collapsible 안에 넣습니다.',
+    required: "필수",
+    customer: "청구서를 받는 고객",
+    due: "결제 마감일이며 생략하면 청구일로부터 30일 뒤로 지정됩니다",
+    address: "청구지 주소이며 생략하면 고객의 기본 주소를 사용합니다",
+    fields: "주소 하위 필드",
+    city: "도시 또는 시군구",
+    postal: "공백이나 하이픈을 제외한 우편번호",
   },
 } satisfies FurtherTexts<typeof import("../../demos/metadata")>;

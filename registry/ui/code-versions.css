@@ -1,0 +1,46 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* The names lie on the ground of the head itself: their row has no track, and its inset is that of the button. */
+  .ui-code-versions__head.ui-code-block__head {
+    padding-inline-start: 0;
+  }
+
+  .ui-code-versions__names.ui-segmented {
+    --color-track: transparent;
+    --control-inset: 6px;
+    --segment-track: 40px;
+    /* The corner is that of the whole block, which is higher than its head. */
+    --holder-corner: var(--surface-radius-control);
+
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .ui-code-versions__lines > * > .ui-code-block__scroll {
+    height: 100%;
+  }
+
+  /* All versions take the room of the longest one. */
+  .ui-code-versions__lines {
+    height: calc(
+      min(var(--code-rows), var(--code-max-rows)) * var(--leading-note) + 26px
+    );
+  }
+
+  .ui-command-versions {
+    display: block;
+    height: auto;
+    padding: 0;
+  }
+
+  .ui-command-versions > .ui-code-command__scroll {
+    height: var(--holder-height);
+  }
+
+  .ui-command-versions .ui-code-command__text {
+    padding: calc((var(--holder-height) - var(--leading-note)) / 2)
+      var(--space-8);
+    line-height: var(--leading-note);
+  }
+}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
+import { ErrorBanner } from "../../registry/ui/error-banner";
 import { Notice } from "../../registry/ui/notice";
 import {
   type DemoMeta,
@@ -50,6 +51,13 @@ export const texts = defineTexts({
     flush: "上部の全幅バー",
     flushNote:
       "ページ全体に関わるコールアウトを、端から端まで隙間なく表示するときに使います。",
+    banner: "エラーバナー",
+    usage: "使用量を読み込めませんでした",
+    exported: "アクション付き",
+    exportedNote: "何が起きたかを簡潔に伝え、再試行などの次の操作を添えます。",
+    retry: "再試行",
+    failed: "議事録を書き出せませんでした",
+    failedNote: "通信状況を確認してから、もう一度お試しください。",
   },
   zh: {
     basic: "基本用法",
@@ -83,6 +91,13 @@ export const texts = defineTexts({
     closable: "带关闭按钮",
     flush: "顶部通栏",
     flushNote: "用于关系到整个页面的页内提示，从左到右铺满整个宽度。",
+    banner: "错误提示条",
+    usage: "用量数据加载失败",
+    exported: "导出失败",
+    exportedNote: "写明出错原因，并附上重试等下一步操作。",
+    retry: "重试",
+    failed: "导出会议纪要失败",
+    failedNote: "请检查网络后重试。",
   },
   en: {
     basic: "Basic",
@@ -119,6 +134,14 @@ export const texts = defineTexts({
     flush: "Flush",
     flushNote:
       "Use this for a notice that concerns the whole page, running from edge to edge.",
+    banner: "Error banner",
+    usage: "Failed to load usage",
+    exported: "Failed export",
+    exportedNote:
+      "State clearly what failed and offer a direct recovery action.",
+    retry: "Try again",
+    failed: "Couldn’t export meeting notes",
+    failedNote: "Check your connection and try again.",
   },
 });
 
@@ -308,6 +331,28 @@ function Conflict() {
   );
 }
 
+function Failed() {
+  const t = useTexts(texts);
+  return <ErrorBanner>{t.usage}</ErrorBanner>;
+}
+
+function ExportFailed() {
+  const t = useTexts(texts);
+  return (
+    <ErrorBanner
+      title={t.failed}
+      style={{ width: 440 }}
+      action={
+        <Button tone="ghost" size="compact">
+          {t.retry}
+        </Button>
+      }
+    >
+      {t.failedNote}
+    </ErrorBanner>
+  );
+}
+
 export default function NoticeDemo() {
   const t = useTexts(texts);
   return (
@@ -320,6 +365,8 @@ export default function NoticeDemo() {
       <Example title={t.withActions} of={WithActions} />
       <Example title={t.narrow} note={t.withActionsNote} of={Narrow} />
       <Example title={t.closable} of={Closable} />
+      <Example title={t.banner} of={Failed} />
+      <Example title={t.exported} note={t.exportedNote} of={ExportFailed} />
       <Example title={t.flush} note={t.flushNote} flush of={AcrossThePage} />
       <Example title={t.scene} ground="desk" of={Conflict} />
     </Examples>

@@ -12,8 +12,7 @@ Files: `error-banner.tsx`. Comes with: `notice`.
 
 ## Components
 
-- `ErrorBanner`: `title?: ReactNode`, `children?: ReactNode`, `action?: ReactNode`, `title?: ReactNode`, `flush?: boolean`; plus the props of `<div>` and `render`
-  - `title`: What failed, where `children` say more about it.
+- `ErrorBanner`: `children?: ReactNode`, `action?: ReactNode`, `title?: ReactNode`, `flush?: boolean`; plus the props of `<div>` and `render`
   - `children`: What failed, in one short sentence, or what to do about it below a `title`.
   - `title`: A text of more than a line or two should have one.
   - `flush`: From edge to edge of what it stands in, such as a bar over a page: no corners, and only a line below.
@@ -21,7 +20,7 @@ Files: `error-banner.tsx`. Comes with: `notice`.
 ## Sample
 
 ```tsx
-import { ErrorBanner } from "./error-banner";
-
-<ErrorBanner>Failed to load usage</ErrorBanner>;
+<ErrorBanner action={<Button size="compact">Try again</Button>}>
+  Failed to load usage
+</ErrorBanner>
 ```

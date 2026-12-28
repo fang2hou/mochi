@@ -100,6 +100,8 @@ The words of the site and of the texts built into the components, for Korean fro
 | `separator`            | 구분선                             |                                                 |
 | `feedback`             | 실행 피드백                        |                                                 |
 | `error-banner`         | 오류 배너                          |                                                 |
+| `timeline`             | 타임라인                           |                                                 |
+| `page-contents`        | 페이지 목차                        |                                                 |
 | `metadata`             | 메타데이터                         |                                                 |
 | `surface`              | 서피스                             |                                                 |
 | `card`                 | 카드                               |                                                 |

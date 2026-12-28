@@ -4,6 +4,7 @@ import { describePart, yesOrNo } from "../description";
 
 export default describePart({
   component: "ErrorBanner",
+  page: "notice",
   code: '<ErrorBanner title="{title}" action={<Button>…</Button>}>{children}</ErrorBanner>',
   root: ".ui-notice.kit-error-banner",
   variants: { description: yesOrNo },

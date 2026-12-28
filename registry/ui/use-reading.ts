@@ -1,0 +1,179 @@
+"use client";
+
+import { cancelFrame, frame } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import {
+  headingAt,
+  readAt,
+  type ReadingView,
+  shareRead,
+} from "./reading-place";
+import { watchSize } from "./together";
+
+export interface ReadingPart {
+  // The `id` of the heading, or of the section it begins.
+  readonly id: string;
+  // Where its link leads, if not to `#` and the `id`.
+  readonly href?: string | undefined;
+}
+
+export const hrefOf = ({ id, href }: ReadingPart) =>
+  href ?? `#${encodeURIComponent(id)}`;
+
+// What scrolls around an element: a box of the page, or the page itself.
+export function scrollerOf(element: Element): Element {
+  const page = element.ownerDocument;
+  const root = page.scrollingElement ?? page.documentElement;
+  for (let each = element.parentElement; each; each = each.parentElement) {
+    if (each === root || each === page.body) break;
+    if (/auto|scroll/.test(getComputedStyle(each).overflowY)) return each;
+  }
+  return root;
+}
+
+interface Page {
+  readonly headings: readonly HTMLElement[];
+  readonly view: ReadingView;
+  // From the top of the page to where its content begins on the screen.
+  readonly origin: number;
+}
+
+function follow(
+  parts: readonly ReadingPart[],
+  read: (page: Page) => void,
+): (() => void) | undefined {
+  const headings = parts.flatMap(({ id }) => document.getElementById(id) ?? []);
+  const [first] = headings;
+  if (first === undefined) return undefined;
+  const scroller = scrollerOf(first);
+  const isPage = scroller === document.scrollingElement;
+  const look = () => {
+    const { scrollTop, scrollHeight, clientHeight } = scroller;
+    const top = isPage ? 0 : scroller.getBoundingClientRect().top;
+    read({
+      headings,
+      view: {
+        scrolled: scrollTop,
+        most: Math.max(0, scrollHeight - clientHeight),
+        height: clientHeight,
+      },
+      origin: top - scrollTop,
+    });
+  };
+  const onScroll = () => frame.read(look);
+  const target = isPage ? document : scroller;
+  target.addEventListener("scroll", onScroll, { passive: true });
+  const size = watchSize(() => {
+    look();
+    return undefined;
+  });
+  size.observe(scroller);
+  for (const child of scroller.children) size.observe(child);
+  look();
+  return () => {
+    target.removeEventListener("scroll", onScroll);
+    size.disconnect();
+    cancelFrame(look);
+  };
+}
+
+const keyOf = (parts: readonly ReadingPart[]) =>
+  parts.map((part) => `${part.id} ${hrefOf(part)}`).join("\n");
+
+// How far the page may settle after a press before it counts as scrolled by hand.
+const settledPx = 8;
+
+// The `id` of the part that is being read. One the reader has asked for, by its link or in the address, is it until they
+// scroll on, also where the page is too short to bring it to the top.
+export function useReadingPlace(
+  parts: readonly ReadingPart[],
+): string | undefined {
+  const [current, setCurrent] = useState<string>();
+  const latest = useRef(parts);
+  const key = keyOf(parts);
+  useEffect(() => {
+    latest.current = parts;
+  });
+  useEffect(() => {
+    let held: { readonly id: string; rest?: number } | undefined;
+    let timer = 0;
+    let now = 0;
+    const settle = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (held !== undefined) held.rest = now;
+      }, 160);
+    };
+    const hold = () => {
+      const { hash } = window.location;
+      const asked = latest.current.find(
+        (part) =>
+          hash !== "" &&
+          new URL(hrefOf(part), window.location.href).hash === hash,
+      );
+      if (asked === undefined || document.getElementById(asked.id) === null)
+        return;
+      held = { id: asked.id };
+      setCurrent(asked.id);
+      settle();
+    };
+    const stop = follow(latest.current, ({ headings, view, origin }) => {
+      const moved = view.scrolled !== now;
+      now = view.scrolled;
+      if (held !== undefined) {
+        if (held.rest === undefined) {
+          if (moved) settle();
+          return;
+        }
+        if (Math.abs(held.rest - now) <= settledPx) return;
+        held = undefined;
+      }
+      const tops = headings.map(
+        (heading) => heading.getBoundingClientRect().top - origin,
+      );
+      setCurrent(headings[headingAt(tops, readAt(view))]?.id);
+    });
+    const onClick = ({ target }: MouseEvent) => {
+      const link = target instanceof Element ? target.closest("a") : null;
+      // The address does not change when its own link is pressed again.
+      if (link?.hash === window.location.hash) hold();
+    };
+    hold();
+    window.addEventListener("hashchange", hold);
+    document.addEventListener("click", onClick);
+    return () => {
+      stop?.();
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", hold);
+      document.removeEventListener("click", onClick);
+    };
+  }, [key]);
+  return current;
+}
+
+// How much has been read, from 0 to 1 in steps of a hundredth: of the `article` the parts stand in, or of all that
+// scrolls.
+export function useReadingShare(parts: readonly ReadingPart[]): number {
+  const [share, setShare] = useState(0);
+  const latest = useRef(parts);
+  const key = keyOf(parts);
+  useEffect(() => {
+    latest.current = parts;
+  });
+  useEffect(
+    () =>
+      follow(latest.current, ({ headings, view, origin }) => {
+        const article = headings[0]
+          ?.closest("article")
+          ?.getBoundingClientRect();
+        const start = article === undefined ? 0 : article.top - origin;
+        const end =
+          article === undefined
+            ? view.most + view.height
+            : article.bottom - origin;
+        setShare(Math.round(shareRead(view, start, end) * 100) / 100);
+      }),
+    [key],
+  );
+  return share;
+}

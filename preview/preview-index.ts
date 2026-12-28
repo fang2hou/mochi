@@ -11,6 +11,7 @@ import {
 import { partsReader } from "./part-props";
 import { groups } from "./src/groups";
 import { headTexts } from "./src/head-texts";
+import { sharedPages } from "./src/shared-pages";
 
 const indexId = "virtual:preview-index";
 const partsId = "virtual:preview-parts";
@@ -87,10 +88,20 @@ function index() {
 function parts() {
   const files = read(uiFolder, /\.tsx?$/);
   const partsOf = partsReader(files);
+  const onPage = (name: string) => [
+    name,
+    ...Object.keys(sharedPages).filter(
+      (other) => sharedPages[other]?.split("/")[0] === name,
+    ),
+  ];
   return Object.fromEntries(
     [...files.keys()]
       .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
-      .map((file) => [file.replace(/\.tsx$/, ""), partsOf(file)]),
+      .map((file) => file.replace(/\.tsx$/, ""))
+      .map((name) => [
+        name,
+        onPage(name).flatMap((each) => partsOf(`${each}.tsx`)),
+      ]),
   );
 }
 

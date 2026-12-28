@@ -74,6 +74,7 @@
         "fang2hou/mochi/code-block",
         "fang2hou/mochi/code-input",
         "fang2hou/mochi/code-text",
+        "fang2hou/mochi/code-versions",
         "fang2hou/mochi/collapsible",
         "fang2hou/mochi/column-layout",
         "fang2hou/mochi/combobox",
@@ -163,6 +164,7 @@
         "fang2hou/mochi/order-summary",
         "fang2hou/mochi/order-sums",
         "fang2hou/mochi/page",
+        "fang2hou/mochi/page-contents",
         "fang2hou/mochi/page-header",
         "fang2hou/mochi/page-slots",
         "fang2hou/mochi/pagination",
@@ -205,6 +207,7 @@
         "fang2hou/mochi/ranked-choice",
         "fang2hou/mochi/ranking",
         "fang2hou/mochi/read-aloud",
+        "fang2hou/mochi/reading-place",
         "fang2hou/mochi/reasoning",
         "fang2hou/mochi/recording",
         "fang2hou/mochi/recording-moments",
@@ -214,6 +217,7 @@
         "fang2hou/mochi/resizable",
         "fang2hou/mochi/resizable-frame",
         "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/reveal-row",
         "fang2hou/mochi/review-state",
         "fang2hou/mochi/review-strip",
         "fang2hou/mochi/round-selection",
@@ -278,6 +282,7 @@
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/time-range-picker",
         "fang2hou/mochi/time-slots",
+        "fang2hou/mochi/timeline",
         "fang2hou/mochi/toast",
         "fang2hou/mochi/together",
         "fang2hou/mochi/toggle",
@@ -298,7 +303,9 @@
         "fang2hou/mochi/use-auto-height",
         "fang2hou/mochi/use-count-up",
         "fang2hou/mochi/use-follow-end",
+        "fang2hou/mochi/use-narrow",
         "fang2hou/mochi/use-now",
+        "fang2hou/mochi/use-reading",
         "fang2hou/mochi/use-scale-correction",
         "fang2hou/mochi/use-steady-text",
         "fang2hou/mochi/use-takeover",
@@ -1872,6 +1879,36 @@
       ]
     },
     {
+      "name": "code-versions",
+      "type": "registry:ui",
+      "title": "code-versions",
+      "description": "Code in several languages (CodeVersions) or a command for several package managers (CommandVersions), chosen at the top; the height stays the same, and blocks with one storageKey share the choice.",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/code-block",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/remembered",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-versions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-versions.tsx"
+        },
+        {
+          "path": "registry/ui/code-versions.css",
+          "type": "registry:ui",
+          "target": "@ui/code-versions.css"
+        }
+      ]
+    },
+    {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
@@ -2618,9 +2655,8 @@
     {
       "name": "error-banner",
       "type": "registry:ui",
-      "title": "Error banner",
+      "title": "error-banner",
       "description": "Section-level error message and next step: a strong Notice in the danger tone.",
-      "categories": ["feedback"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/notice", "fang2hou/mochi/theme"],
       "files": [
@@ -4016,6 +4052,41 @@
       ]
     },
     {
+      "name": "page-contents",
+      "type": "registry:ui",
+      "title": "Page contents",
+      "description": "The table of contents of a long page, marking the heading being read. It stays in view, and becomes one line that opens the list in windows narrower than breakpoint.",
+      "categories": ["navigation"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/list-highlight",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/popover",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/reveal-row",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow",
+        "fang2hou/mochi/use-reading"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/page-contents.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-contents.tsx"
+        },
+        {
+          "path": "registry/ui/page-contents.css",
+          "type": "registry:ui",
+          "target": "@ui/page-contents.css"
+        }
+      ]
+    },
+    {
       "name": "page-header",
       "type": "registry:ui",
       "title": "Page header",
@@ -4985,6 +5056,21 @@
       ]
     },
     {
+      "name": "reading-place",
+      "type": "registry:ui",
+      "title": "reading-place",
+      "description": "Works out from the scroll position which heading is being read and how much has been read.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/reading-place.ts",
+          "type": "registry:ui",
+          "target": "@ui/reading-place.ts"
+        }
+      ]
+    },
+    {
       "name": "reasoning",
       "type": "registry:ui",
       "title": "Reasoning",
@@ -5200,6 +5286,21 @@
           "path": "registry/ui/rest-unseen.css",
           "type": "registry:ui",
           "target": "@ui/rest-unseen.css"
+        }
+      ]
+    },
+    {
+      "name": "reveal-row",
+      "type": "registry:ui",
+      "title": "reveal-row",
+      "description": "Scrolls the list around a row until the row stands clear of the fades.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/glide", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/reveal-row.ts",
+          "type": "registry:ui",
+          "target": "@ui/reveal-row.ts"
         }
       ]
     },
@@ -5737,8 +5838,8 @@
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
+        "fang2hou/mochi/collapsible",
         "fang2hou/mochi/drawer",
-        "fang2hou/mochi/glide",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/kbd",
         "fang2hou/mochi/line-hand",
@@ -5750,13 +5851,15 @@
         "fang2hou/mochi/portal-host",
         "fang2hou/mochi/press",
         "fang2hou/mochi/remembered",
+        "fang2hou/mochi/reveal-row",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/search-field",
         "fang2hou/mochi/sidebar-inset",
         "fang2hou/mochi/sidebar-peek",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/tooltip",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
       ],
       "files": [
         {
@@ -6695,6 +6798,35 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Dated entries one after another: a changelog, comments with replies, the history of a record, a support ticket, or an incident. Turn line off for a conversation, where each entry stands for itself.",
+      "categories": ["content"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/timeline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/timeline.tsx"
+        },
+        {
+          "path": "registry/ui/timeline.css",
+          "type": "registry:ui",
+          "target": "@ui/timeline.css"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -7152,6 +7284,21 @@
       ]
     },
     {
+      "name": "use-narrow",
+      "type": "registry:ui",
+      "title": "use-narrow",
+      "description": "Whether the window is narrower than a breakpoint.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/use-narrow.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-narrow.ts"
+        }
+      ]
+    },
+    {
       "name": "use-now",
       "type": "registry:ui",
       "title": "use-now",
@@ -7163,6 +7310,25 @@
           "path": "registry/ui/use-now.ts",
           "type": "registry:ui",
           "target": "@ui/use-now.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-reading",
+      "type": "registry:ui",
+      "title": "use-reading",
+      "description": "The heading being read (useReadingPlace) and how much of the article has been read (useReadingShare), from the ids of its headings.",
+      "dependencies": ["motion@^14.14.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/reading-place",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-reading.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-reading.ts"
         }
       ]
     },

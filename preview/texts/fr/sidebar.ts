@@ -34,5 +34,17 @@ export default {
     members: "Membres",
     archive: "Archives",
     settings: "Paramètres",
+    nested: "Pages imbriquées",
+    nestedNote:
+      "La branche de la page active s’ouvre par défaut ; passez href si la ligne est elle-même une page.",
+    docs: "Documentation",
+    start: "Démarrage",
+    install: "Installation",
+    theming: "Thèmes",
+    colors: "Couleurs",
+    light: "Mode clair",
+    dark: "Mode sombre",
+    fonts: "Polices",
+    changelog: "Historique",
   },
 } satisfies FurtherTexts<typeof import("../../demos/sidebar")>;

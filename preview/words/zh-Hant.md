@@ -108,6 +108,8 @@ The words of the site and of the texts built into the components, for front-end 
 | `separator`            | 分隔線             |                                |
 | `feedback`             | 操作回饋           |                                |
 | `error-banner`         | 錯誤橫幅           |                                |
+| `timeline`             | 時間軸             |                                |
+| `page-contents`        | 頁面目錄           |                                |
 | `metadata`             | 中繼資料           |                                |
 | `surface`              | 表面容器           |                                |
 | `card`                 | 卡片               |                                |

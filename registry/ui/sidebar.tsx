@@ -1,10 +1,12 @@
 "use client";
 
-import { type LucideIcon, Menu, PanelLeft } from "lucide-react";
+import { ChevronRight, type LucideIcon, Menu, PanelLeft } from "lucide-react";
 import {
+  Children,
   type ComponentProps,
   createContext,
   type CSSProperties,
+  isValidElement,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -17,10 +19,14 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
 import { IconButton, type IconButtonProps } from "./button";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "./collapsible";
 import {
   Drawer,
   DrawerClose,
@@ -29,7 +35,6 @@ import {
   DrawerTitle,
 } from "./drawer";
 import { ListHighlight } from "./list-highlight";
-import { still } from "./glide";
 import { Icon } from "./icon";
 import { Shortcut } from "./kbd";
 import { type LineHand, lineHand } from "./line-hand";
@@ -40,12 +45,14 @@ import { classes, type PartProps, usePart } from "./part";
 import { usePortalContainer } from "./portal-host";
 import { pressClass } from "./press";
 import { useRemembered } from "./remembered";
+import { revealRow } from "./reveal-row";
 import { ScrollArea } from "./scroll-area";
 import { SearchField, type SearchFieldProps } from "./search-field";
 import { type PageMove, pageMove } from "./sidebar-inset";
 import { type PeekHand, watchPeek } from "./sidebar-peek";
 import { Tooltip } from "./tooltip";
 import { type UiTexts, useUiText } from "./ui-text";
+import { useNarrow } from "./use-narrow";
 import "./sidebar.css";
 
 type SidebarWord =
@@ -166,19 +173,6 @@ const useFrame = () => use(SidebarContext) ?? alone;
 
 export function useSidebar(): SidebarState {
   return useFrame();
-}
-
-function useNarrow(breakpoint: number): boolean {
-  const query = `(width < ${breakpoint}px)`;
-  return useSyncExternalStore(
-    (onChange) => {
-      const media = window.matchMedia(query);
-      media.addEventListener("change", onChange);
-      return () => media.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia(query).matches,
-    () => false,
-  );
 }
 
 const isWritten = (target: EventTarget | null) =>
@@ -828,23 +822,6 @@ export function SidebarEmpty({ className, ...rest }: ComponentProps<"p">) {
   return <p className={classes("ui-sidebar__none", className)} {...rest} />;
 }
 
-const fadeRoom = 56;
-
-// By hand, because `scrollIntoView` would also scroll the frame of a drawer that is still on its way in.
-function reveal(item: HTMLElement, arrives: boolean) {
-  const view = item.closest(".ui-scroll-area__viewport");
-  if (view === null) return;
-  const box = item.getBoundingClientRect();
-  const frame = view.getBoundingClientRect();
-  const above = box.top - frame.top - fadeRoom;
-  const below = box.bottom - frame.bottom + fadeRoom;
-  const way = above < 0 ? above : Math.max(below, 0);
-  if (way === 0) return;
-  if (arrives)
-    view.scrollTop += (box.top + box.bottom - frame.top - frame.bottom) / 2;
-  else view.scrollBy({ top: way, behavior: still() ? "auto" : "smooth" });
-}
-
 export interface SidebarItemProps extends PartProps<"a"> {
   readonly current?: boolean;
   readonly icon?: LucideIcon;
@@ -852,6 +829,8 @@ export interface SidebarItemProps extends PartProps<"a"> {
   // says a state and stays; there the name gives way.
   readonly trailing?: ReactNode;
 }
+
+const rowClass = `ui-sidebar__item ui-holder ui-highlight-row ui-neighbour ${pressClass}`;
 
 // A link with `href`, a button without; `render` draws it as the link of a router.
 export function SidebarItem({
@@ -869,42 +848,186 @@ export function SidebarItem({
   const arrived = useRef(false);
   useLayoutEffect(() => {
     const item = label.current?.closest<HTMLElement>(".ui-sidebar__item");
-    if (current && item) reveal(item, !arrived.current);
+    if (current && item) revealRow(item, !arrived.current);
     arrived.current = true;
   }, [current]);
-  return usePart(
-    "a",
-    `ui-sidebar__item ui-holder ui-highlight-row ui-neighbour ${pressClass}`,
-    {
-      href,
-      "aria-current": current ? "page" : undefined,
-      ...rest,
-      render:
-        render ?? (href === undefined ? <button type="button" /> : undefined),
-      onClick: (event: MouseEvent<HTMLAnchorElement>) => {
-        onClick?.(event);
-        const elsewhere = event.metaKey || event.ctrlKey || event.shiftKey;
-        if (narrow && !elsewhere) setOpen(false);
-      },
-      children: (
-        <>
-          {icon !== undefined && <Icon icon={icon} />}
-          <span className="ui-sidebar__words">
-            <span
-              ref={label}
-              className="ui-sidebar__label ui-bold-room"
-              data-text={plainText(children)}
+  return usePart("a", rowClass, {
+    href,
+    "aria-current": current ? "page" : undefined,
+    ...rest,
+    render:
+      render ?? (href === undefined ? <button type="button" /> : undefined),
+    onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+      onClick?.(event);
+      const elsewhere = event.metaKey || event.ctrlKey || event.shiftKey;
+      if (narrow && !elsewhere) setOpen(false);
+    },
+    children: (
+      <>
+        {icon !== undefined && <Icon icon={icon} />}
+        <SidebarWords ref={label} trailing={trailing}>
+          {children}
+        </SidebarWords>
+      </>
+    ),
+  } as PartProps<"a">);
+}
+
+function SidebarWords({
+  ref,
+  trailing,
+  children,
+}: {
+  readonly ref?: Ref<HTMLSpanElement>;
+  readonly trailing: ReactNode;
+  readonly children: ReactNode;
+}) {
+  return (
+    <span className="ui-sidebar__words">
+      <span
+        ref={ref}
+        className="ui-sidebar__label ui-bold-room"
+        data-text={plainText(children)}
+      >
+        {children}
+      </span>
+      {trailing !== undefined && (
+        <span className="ui-sidebar__trailing ui-tabular">{trailing}</span>
+      )}
+    </span>
+  );
+}
+
+// How far the rows of a branch stand in, in pixels: under the name of the row they belong to.
+const BranchContext = createContext(0);
+const besideName = 12;
+const besideIcon = 24;
+
+// Read from the elements themselves, so that HTML from a server is open there already. A component of yours around the
+// rows hides them: say `defaultOpen` then.
+const holdsCurrent = (rows: ReactNode): boolean =>
+  Children.toArray(rows).some(
+    (row) =>
+      isValidElement<{ current?: boolean; children?: ReactNode }>(row) &&
+      (row.props.current === true || holdsCurrent(row.props.children)),
+  );
+
+export interface SidebarBranchProps extends Omit<SidebarItemProps, "children"> {
+  readonly label: ReactNode;
+  // Without them it is open where the current page is, and opens when that page comes to be in it.
+  readonly open?: boolean;
+  readonly defaultOpen?: boolean;
+  readonly onOpenChange?: (open: boolean) => void;
+  // The rows below it: items, and branches again.
+  readonly children: ReactNode;
+}
+
+// A row with rows below it. With `href` it is a page itself, and a button at its end opens the branch; without, the whole
+// row does. The arrow keys to the sides open and close it.
+export function SidebarBranch({
+  label,
+  open: openByPage,
+  defaultOpen,
+  onOpenChange,
+  current = false,
+  icon,
+  trailing,
+  children,
+  ...rest
+}: SidebarBranchProps) {
+  const indent = use(BranchContext);
+  const root = useRef<HTMLDivElement>(null);
+  const isWithin = holdsCurrent(children);
+  const leadsHere = current || isWithin;
+  const [own, setOwn] = useState(defaultOpen ?? leadsHere);
+  const [led, setLed] = useState(leadsHere);
+  if (led !== leadsHere) {
+    setLed(leadsHere);
+    if (leadsHere) setOwn(true);
+  }
+  const open = openByPage ?? own;
+  const change = (next: boolean) => {
+    setOwn(next);
+    onOpenChange?.(next);
+  };
+  const isLink = rest.href !== undefined || rest.render !== undefined;
+  // Closed, it stands for the page that is in it.
+  const chosen = isWithin && !open ? "" : undefined;
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    const row = root.current?.querySelector<HTMLElement>(".ui-sidebar__item");
+    if (!row || event.defaultPrevented) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+      return;
+    const isRtl = getComputedStyle(row).direction === "rtl";
+    const opens = event.key === (isRtl ? "ArrowLeft" : "ArrowRight");
+    const closes = event.key === (isRtl ? "ArrowRight" : "ArrowLeft");
+    const isOwn = row.parentElement?.contains(event.target as Node);
+    if (closes && !isOwn) row.focus();
+    else if (isOwn && ((opens && !open) || (closes && open))) change(opens);
+    else return;
+    event.preventDefault();
+  };
+
+  const chevron = <Icon icon={ChevronRight} className="ui-sidebar__chevron" />;
+  return (
+    <Collapsible
+      ref={root}
+      open={open}
+      onOpenChange={change}
+      onKeyDown={onKeyDown}
+    >
+      <div className="ui-sidebar__branch-row">
+        {isLink ? (
+          <>
+            <SidebarItem
+              {...rest}
+              current={current}
+              icon={icon}
+              trailing={trailing}
+              data-selected={chosen}
             >
-              {children}
-            </span>
-            {trailing !== undefined && (
-              <span className="ui-sidebar__trailing ui-tabular">
-                {trailing}
-              </span>
-            )}
-          </span>
-        </>
-      ),
-    } as PartProps<"a">,
+              {label}
+            </SidebarItem>
+            <CollapsibleTrigger
+              render={
+                <IconButton
+                  label={plainText(label) ?? ""}
+                  tooltip={false}
+                  tone="plain"
+                  size="tiny"
+                  className="ui-sidebar__opener"
+                >
+                  {chevron}
+                </IconButton>
+              }
+            />
+          </>
+        ) : (
+          <CollapsibleTrigger
+            {...(rest as ComponentProps<"button">)}
+            data-selected={chosen}
+            className={classes(rowClass, rest.className)}
+            render={<button type="button" />}
+          >
+            {icon !== undefined && <Icon icon={icon} />}
+            <SidebarWords trailing={trailing}>{label}</SidebarWords>
+            {chevron}
+          </CollapsibleTrigger>
+        )}
+      </div>
+      <BranchContext value={indent + (icon ? besideIcon : besideName)}>
+        <CollapsiblePanel
+          className="ui-sidebar__rows"
+          style={
+            {
+              "--sidebar-indent": `${indent + (icon ? besideIcon : besideName)}px`,
+            } as CSSProperties
+          }
+        >
+          {children}
+        </CollapsiblePanel>
+      </BranchContext>
+    </Collapsible>
   );
 }

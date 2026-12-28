@@ -14,5 +14,10 @@ export default {
     commandNote: "過長的指令會維持單行並提供水平捲動。",
     query: "overdue-invoices.sql",
     comment: "-- 逾期超過 30 天的未付發票，依金額由大到小排序",
+    versions: "多語言切換",
+    versionsNote:
+      "程式碼區塊會維持在最長版本的高度，避免下方內容發生版面位移。",
+    managers: "套件管理工具",
+    managersNote: "具有相同 storageKey 的程式碼區塊會共用並記住選取項目。",
   },
 } satisfies FurtherTexts<typeof import("../../demos/code-block")>;

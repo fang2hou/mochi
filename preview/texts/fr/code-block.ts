@@ -18,5 +18,11 @@ export default {
     query: "factures-echues.sql",
     comment:
       "-- Factures échues depuis plus de 30 jours, montants décroissants",
+    versions: "Plusieurs langages",
+    versionsNote:
+      "Le bloc garde la hauteur de sa version la plus longue pour éviter tout décalage de mise en page.",
+    managers: "Gestionnaires de paquets",
+    managersNote:
+      "Les blocs partageant la même storageKey synchronisent et mémorisent le choix.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/code-block")>;

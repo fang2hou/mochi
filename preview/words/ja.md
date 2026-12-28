@@ -89,6 +89,7 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | interaction: hover / focus             | ホバー / フォーカス                               | ポインターを重ねる、焦点を当てる                                   |
 | action: expand / collapse / dismiss    | 展開・折りたたむ / 閉じる                         | 開き広げる、たたむ、消す                                           |
 | `error-banner` / `error-boundary`      | エラーバナー / エラーバウンダリ                   | エラーバー、ペイン                                                 |
+| `timeline` / `page-contents`           | タイムライン / ページ目次                         |                                                                    |
 | `action-bar` / `anchored-popover`      | アクションバー / アンカーポップオーバー           | フローティングバー、フローティングパネル                           |
 | `date-label` / `citation`              | 日付ラベル / 出典                                 | 引用元                                                             |
 | open point of a meeting                | タスク                                            | 宿題                                                               |

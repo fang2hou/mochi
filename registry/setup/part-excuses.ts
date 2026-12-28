@@ -103,6 +103,11 @@ export const excusedInParts: readonly Excuse[] = [
     "The same part in a second form or file.",
   ),
   inside(
+    /\/code-versions\.(?:tsx|css)$/,
+    "ui-code-block__ ui-code-command__",
+    "A block of code in several versions, in a file of its own for its weight.",
+  ),
+  inside(
     "questionnaire.tsx",
     "ui-form-control-label__control",
     "The row is an option with a field in it, which the label cannot hold.",

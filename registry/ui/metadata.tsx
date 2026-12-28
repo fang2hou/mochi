@@ -71,20 +71,44 @@ export interface DescriptionListProps extends Omit<
   ComponentProps<"dl">,
   "children"
 > {
-  readonly items: readonly (readonly [name: string, value: ReactNode])[];
+  // The note stands beside the name, such as the type of a parameter.
+  readonly items: readonly (readonly [
+    name: string,
+    value: ReactNode,
+    note?: ReactNode,
+  ])[];
+  // `stacked` for values that are a text or have fields of their own: each stands below its name, over the whole width.
+  readonly layout?: "columns" | "stacked";
 }
 
 // Facts under each other, the names in a column of their own.
 export function DescriptionList({
   items,
+  layout = "columns",
   className,
   ...rest
 }: DescriptionListProps) {
   return (
-    <dl {...rest} className={classes("ui-description-list", className)}>
-      {items.map(([name, value]) => (
+    <dl
+      {...rest}
+      className={classes(
+        "ui-description-list",
+        layout === "stacked" && "ui-description-list--stacked",
+        className,
+      )}
+    >
+      {items.map(([name, value, note]) => (
         <div key={name} className="ui-description-list__item">
-          <dt>{name}</dt>
+          <dt>
+            {note === undefined ? (
+              name
+            ) : (
+              <>
+                <span>{name}</span>{" "}
+                <span className="ui-description-list__note">{note}</span>
+              </>
+            )}
+          </dt>
           <dd>{value}</dd>
         </div>
       ))}

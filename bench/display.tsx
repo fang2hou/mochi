@@ -5,6 +5,7 @@ import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { BookOpen, FileText } from "lucide-react";
 import { useState } from "react";
 import { CodeBlock } from "../registry/ui/code-block";
+import { CodeVersions } from "../registry/ui/code-versions";
 import { ContentTransition } from "../registry/ui/content-transition";
 import { DateLabel } from "../registry/ui/date-label";
 import { ElapsedTime } from "../registry/ui/elapsed-time";
@@ -16,6 +17,7 @@ import { InlineMeta } from "../registry/ui/metadata";
 import { Meter } from "../registry/ui/meter";
 import { Notice } from "../registry/ui/notice";
 import { Page, PageBody } from "../registry/ui/page";
+import { PageContents } from "../registry/ui/page-contents";
 import { PageHeader, PageTitle } from "../registry/ui/page-header";
 import { PortalHost } from "../registry/ui/portal-host";
 import { presenceProps, usePresence } from "../registry/ui/presence";
@@ -48,6 +50,7 @@ import {
   TableRow,
 } from "../registry/ui/table";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../registry/ui/tabs";
+import { Timeline, TimelineItem } from "../registry/ui/timeline";
 import { useUiText } from "../registry/ui/ui-text";
 import type { Cases, Turn } from "./case";
 
@@ -104,6 +107,32 @@ export const display = {
         <button type="button">Copy</button>
       </div>
     ),
+  },
+  "code-versions": {
+    mochi: ({ turn }) => (
+      <CodeVersions
+        label="Settings"
+        versions={[
+          { value: "json", label: "JSON", code: `${command}\n// ${turn}` },
+          { value: "yaml", label: "YAML", code: `schedule: ${turn}` },
+        ]}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseTabs.Root defaultValue="json">
+        <BaseTabs.List>
+          <BaseTabs.Tab value="json">JSON</BaseTabs.Tab>
+          <BaseTabs.Tab value="yaml">YAML</BaseTabs.Tab>
+        </BaseTabs.List>
+        <BaseTabs.Panel value="json">
+          <pre>{`${command}\n// ${turn}`}</pre>
+        </BaseTabs.Panel>
+        <BaseTabs.Panel value="yaml">
+          <pre>{`schedule: ${turn}`}</pre>
+        </BaseTabs.Panel>
+      </BaseTabs.Root>
+    ),
+    target: "[role=radio]:last-of-type, [role=tab]:last-of-type",
   },
   "content-transition": {
     mochi: ({ turn }) => (
@@ -322,6 +351,31 @@ export const display = {
     bare: ({ turn }) => <span>Thinking {turn}</span>,
     act: "none",
   },
+  "page-contents": {
+    mochi: ({ turn }) => (
+      <PageContents
+        breakpoint={0}
+        items={people.map((name, index) => ({
+          id: `part-${index}`,
+          label: `${name} ${turn}`,
+        }))}
+      />
+    ),
+    bare: ({ turn }) => (
+      <nav aria-label="On this page">
+        <ul>
+          {people.map((name, index) => (
+            <li key={name}>
+              <a href={`#part-${index}`}>
+                {name} {turn}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ),
+    act: "none",
+  },
   sidebar: {
     mochi: ({ turn }) => (
       <SidebarProvider breakpoint={0}>
@@ -357,6 +411,31 @@ export const display = {
         ))}
       </nav>
     ),
+  },
+  timeline: {
+    mochi: ({ turn }) => (
+      <Timeline>
+        {people.map((name, index) => (
+          <TimelineItem
+            key={name}
+            by={name}
+            title={`changed the plan ${turn}`}
+            at={monday + index * 86_400_000}
+          />
+        ))}
+      </Timeline>
+    ),
+    bare: ({ turn }) => (
+      <ol>
+        {people.map((name, index) => (
+          <li key={name}>
+            <strong>{name}</strong> changed the plan {turn}{" "}
+            <time>{new Date(monday + index * 86_400_000).toDateString()}</time>
+          </li>
+        ))}
+      </ol>
+    ),
+    act: "none",
   },
   skeleton: {
     mochi: ({ turn }) => <Skeleton width={180 + turn} height={12} line={22} />,

@@ -69,4 +69,60 @@
   .ui-description-list__item > dd > .ui-copy-button {
     margin-block: calc(var(--space-2) * -1);
   }
+
+  .ui-description-list__note {
+    color: var(--color-text-3);
+    font-weight: 400;
+  }
+
+  .ui-description-list--stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ui-description-list--stacked > .ui-description-list__item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    min-width: 0;
+    padding-block: var(--space-6);
+  }
+
+  .ui-description-list--stacked
+    > .ui-description-list__item
+    + .ui-description-list__item {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .ui-description-list--stacked > .ui-description-list__item:first-child {
+    padding-block-start: 0;
+  }
+
+  .ui-description-list--stacked > .ui-description-list__item:last-child {
+    padding-block-end: 0;
+  }
+
+  .ui-description-list--stacked > .ui-description-list__item > dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-4);
+    color: var(--color-text-strong);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-description-list--stacked .ui-description-list__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--group-gap);
+  }
+
+  /* Fields of a field, which open below its text. */
+  .ui-description-list--stacked > * > dd > .ui-collapsible {
+    margin-block-start: var(--space-4);
+  }
 }
