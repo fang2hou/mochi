@@ -17,7 +17,7 @@ export const offered: ReadonlySet<string> = new Set([
   "ui-scroll-area__viewport",
 ]);
 
-const splitAt = (selector: string, mark: RegExp): readonly string[] => {
+export const splitAt = (selector: string, mark: RegExp): readonly string[] => {
   const pieces = [""];
   let depth = 0;
   for (const char of selector) {

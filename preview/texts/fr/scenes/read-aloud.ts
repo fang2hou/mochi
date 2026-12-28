@@ -1,5 +1,5 @@
 import type { FurtherTexts } from "../../../src/define-texts";
 
 export default {
-  texts: ["Grand soleil ", "demain, ", "sortez ", "marcher."],
+  texts: { answer: "La salle est libre vendredi." },
 } satisfies FurtherTexts<typeof import("../../../scenes/read-aloud")>;

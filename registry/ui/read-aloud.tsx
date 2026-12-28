@@ -4,10 +4,11 @@ import { Play, Volume2 } from "lucide-react";
 import { type ComponentProps, useEffect, useRef } from "react";
 import { useAnnouncement } from "./announcement";
 import { IconButton } from "./button";
-import { Icon, PauseGlyph, StopGlyph } from "./icon";
+import { Icon, StopGlyph } from "./icon";
 import { classes } from "./part";
 import { presenceProps, usePresence } from "./presence";
 import { useUiText } from "./ui-text";
+import "./rest-unseen";
 import "./read-aloud.css";
 
 export type Reading = "stopped" | "playing" | "paused";
@@ -19,18 +20,21 @@ export interface ReadAloudProps extends Omit<
   readonly state: Reading;
   readonly onStateChange: (state: Reading) => void;
   readonly disabled?: boolean;
+  // For one that stands alone: what is seen is in the middle of its room, at rest the one button, then the pair.
+  readonly centered?: boolean;
   readonly readLabel?: string;
   readonly pauseLabel?: string;
   readonly resumeLabel?: string;
   readonly stopLabel?: string;
 }
 
-// The last of the `MessageActions`: reads the answer aloud, pauses and goes on. Stop comes beside it, where nothing has
-// to make room for it. The voice itself belongs to the app.
+// The last of the `MessageActions`: reads the answer aloud, pauses and goes on. Stop comes beside it, in room that is
+// kept for it from the start. The voice itself belongs to the app.
 export function ReadAloud({
   state,
   onStateChange,
   disabled = false,
+  centered = false,
   readLabel,
   pauseLabel,
   resumeLabel,
@@ -113,7 +117,12 @@ export function ReadAloud({
   const isOn = state !== "stopped";
   const { mounted, closing } = usePresence(isOn, "--duration-fade-out");
   return (
-    <span {...rest} className={classes("ui-read-aloud", className)}>
+    <span
+      {...rest}
+      className={classes("ui-read-aloud", className)}
+      data-reading={state}
+      data-centered={centered || undefined}
+    >
       <IconButton
         ref={main}
         label={
@@ -126,16 +135,20 @@ export function ReadAloud({
         size="compact"
         tone="plain"
         className="ui-read-aloud__main"
-        data-reading={state}
-        data-pressed={isOn || undefined}
         disabled={disabled}
         onClick={() =>
           onStateChange(state === "playing" ? "paused" : "playing")
         }
       >
-        <Icon icon={Volume2} />
-        <PauseGlyph size={16} />
-        <Icon icon={Play} />
+        <span className="ui-read-aloud__body" />
+        <span className="ui-read-aloud__signs">
+          <Icon icon={Volume2} className="ui-read-aloud__speaker" />
+          <span className="ui-read-aloud__bars">
+            <span className="ui-read-aloud__bar" />
+            <span className="ui-read-aloud__bar" />
+          </span>
+          <Icon icon={Play} className="ui-read-aloud__play" />
+        </span>
       </IconButton>
       {mounted && (
         <IconButton

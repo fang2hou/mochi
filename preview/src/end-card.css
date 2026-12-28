@@ -1,0 +1,110 @@
+.pv-end-card {
+  --peek-room: 88px;
+  --blush: var(--color-accent-fill);
+  position: relative;
+  padding-block: var(--peek-room) 40px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* In front of the mochi, which hides behind it. */
+.pv-end-card__sheet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: 144px;
+  padding: var(--space-12) 40px;
+  border-radius: var(--surface-radius-dialog);
+  corner-shape: squircle;
+  background: var(--color-subtle);
+}
+
+.pv-end-card__call {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.pv-end-card__call > span {
+  display: flex;
+}
+
+/* One line always. Its letters get smaller where it would not fit, and never smaller than those of the text; how wide it
+   is in each language is said in their size. */
+.pv-end-card p {
+  --ems: 15.6;
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: clamp(
+    var(--text-body),
+    (100cqi - 24px) / var(--ems),
+    var(--text-title)
+  );
+  font-weight: 700;
+  line-height: var(--leading-title);
+  white-space: nowrap;
+}
+
+@container (width >= 1000px) {
+  .pv-end-card p {
+    font-size: var(--text-page);
+    line-height: var(--leading-page);
+  }
+}
+
+.pv-end-card p:lang(ja) {
+  --ems: 18.2;
+}
+
+.pv-end-card p:lang(ko) {
+  --ems: 16.9;
+}
+
+.pv-end-card p:lang(fr) {
+  --ems: 20.6;
+}
+
+.pv-end-card p :where(.pv-jointed, .pv-jointed__clause) {
+  white-space: nowrap;
+}
+
+.pv-end-card .pv-gilding {
+  --color-fill: light-dark(var(--color-surface), var(--color-track));
+}
+
+/* Quieter than the star: they lead on, and ask for nothing. */
+.pv-end-card__ways {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: var(--space-2) var(--space-4);
+  justify-items: start;
+  min-width: 0;
+}
+
+.pv-end-card__ways .ui-button {
+  color: var(--color-text-2);
+  font-weight: 500;
+}
+
+@container (width < 1000px) {
+  .pv-end-card__sheet,
+  .pv-end-card__call {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-10);
+  }
+
+  .pv-end-card__sheet {
+    padding: var(--space-16) var(--space-3) var(--space-10);
+  }
+
+  .pv-end-card__ways {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+    gap: var(--space-2);
+  }
+}

@@ -1,0 +1,73 @@
+.pv-ends {
+  --end-height: 272px;
+}
+
+@media (width < 1360px) {
+  .pv-ends {
+    --end-height: 320px;
+  }
+}
+
+@media (width < 900px) {
+  .pv-ends {
+    --end-height: 356px;
+  }
+}
+
+/* The end reaches the edge of the sheet; the scrollbar lies over it. So the viewport keeps no room for the grounds of
+   options either, and the fades none for it: the page has enough at its sides. */
+.pv-ends {
+  --scroll-reach-block: 0px;
+  --scroll-reach-inline: 0px;
+}
+
+.pv-ends > .ui-scroll-area__viewport {
+  margin: 0;
+  padding: 0;
+}
+
+/* The page keeps the room of the bar itself, and is never so short that its end would not lie at the foot of the sheet. */
+.pv-ends .pv-page {
+  max-width: none;
+  min-height: calc(100% - var(--end-height));
+  margin-inline: max(0px, (100% - 1136px) / 2)
+    max(16px, (100% - 16px - 1120px) / 2 + 16px);
+}
+
+/* Its room is there before anything in it is. */
+.pv-end {
+  --aside: 16px;
+  --column: 1056px;
+  --side: 32px;
+  position: relative;
+  container-type: inline-size;
+  min-height: var(--end-height);
+  padding-inline: max(var(--side), (100% - var(--aside) - var(--column)) / 2)
+    max(
+      var(--side) + var(--aside),
+      (100% - var(--aside) - var(--column)) / 2 + var(--aside)
+    );
+}
+
+.pv-main--opening .pv-end {
+  --aside: 0px;
+  --column: 1072px;
+}
+
+@media (width < 900px) {
+  .pv-end {
+    --aside: 0px;
+    --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+
+  .pv-ends:not(.pv-main--opening) .pv-end {
+    --side: 20px;
+  }
+}
+
+@media (width < 380px) {
+  .pv-ends:not(.pv-main--opening) .pv-end,
+  .pv-main--opening .pv-end {
+    --side: 8px;
+  }
+}
