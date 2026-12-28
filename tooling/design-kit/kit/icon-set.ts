@@ -1,5 +1,4 @@
 import type { SeenIcon, SeenIconSize, SeenLayer } from "../seen";
-import type { Measures } from "./measures";
 import type { Named, Palette } from "./palette";
 import { scaledPath } from "./paths";
 import type { Script } from "./script";
@@ -17,7 +16,7 @@ export class IconSet {
   readonly #palette: Palette;
   readonly #written = new Map<string, Written>();
 
-  constructor(script: Script, palette: Palette, _measures: Measures) {
+  constructor(script: Script, palette: Palette) {
     this.#script = script;
     this.#palette = palette;
   }

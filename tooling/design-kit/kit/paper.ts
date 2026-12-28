@@ -1,4 +1,5 @@
-import type { Kit } from "./components";
+import type { Collections, Kit } from "./components";
+import { smoothing } from "./corner";
 
 type Props = Readonly<Record<string, unknown>>;
 
@@ -22,11 +23,11 @@ export class Paper {
     parent: number | undefined,
     name: string,
     { fill, line, radius, gap, padding }: BoxLook,
-    { x, y, width, height, ...props }: Props = {},
+    { type = "frame", x, y, width, height, ...props }: Props = {},
   ): number {
     const { script, palette, measures } = this.#kit;
     const id = script.create({
-      type: "frame",
+      type,
       name,
       ...(parent !== undefined && { parent }),
       ...(x !== undefined && { x }),
@@ -41,7 +42,7 @@ export class Paper {
           strokeWeight: 1,
           strokeAlign: "inside",
         }),
-        ...(radius !== undefined && { cornerSmoothing: 0.6 }),
+        ...(radius !== undefined && { cornerSmoothing: smoothing }),
         ...props,
       },
     });
@@ -69,6 +70,22 @@ export class Paper {
       sizingV: "hug",
       ...props,
     });
+  }
+
+  /** As wide as what it holds, also when a part in it takes the whole width, which has made it fixed. */
+  hug(id: number) {
+    this.#kit.script.run("node.set", { ids: [id], sizingH: "hug" });
+  }
+
+  /** Says in which modes a frame and all in it stands. */
+  dress(id: number, modes: Partial<Record<keyof Collections, string>>) {
+    const { script, collections } = this.#kit;
+    for (const [name, mode] of Object.entries(modes))
+      script.run("variable.setMode", {
+        ids: [id],
+        collection: collections[name as keyof Collections],
+        mode,
+      });
   }
 
   text(

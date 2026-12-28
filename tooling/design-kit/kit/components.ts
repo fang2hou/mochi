@@ -1,4 +1,5 @@
 import type { Variant } from "../description";
+import { smoothing } from "./corner";
 import type { Drawn, DrawnSet } from "./drawn";
 import type { IconSet } from "./icon-set";
 import type { Length, Measures } from "./measures";
@@ -7,7 +8,18 @@ import { scaledPath } from "./paths";
 import type { Script } from "./script";
 import type { TextStyle, Typography } from "./typography";
 
+/** The collections whose modes a frame may choose. */
+export interface Collections {
+  readonly style: string;
+  readonly corners: string;
+  readonly density: string;
+  readonly shadows: string;
+  readonly theme: string;
+  readonly appearance: string;
+}
+
 export interface Kit {
+  readonly collections: Collections;
   readonly script: Script;
   readonly palette: Palette;
   readonly measures: Measures;
@@ -36,9 +48,6 @@ export interface WrittenVariant {
     { readonly after: number; readonly size: number }
   >;
 }
-
-/** How far the corner of a squircle runs along its sides, for the tools of a designer. */
-export const smoothing = 0.6;
 
 export const keyOf = (variant: Variant) =>
   Object.entries(variant)

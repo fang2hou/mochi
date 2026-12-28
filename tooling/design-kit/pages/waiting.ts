@@ -18,7 +18,7 @@ export function writeWaiting(
       padding: "space/16",
       gap: "space/3",
     },
-    { x: 0, y: 0 },
+    { x: 0, y: 0, minHeight: 176, mainAlign: "center" },
   );
   paper.text(sheet, group, "page/bold", "color/text/strong");
   paper.text(

@@ -1,5 +1,6 @@
 import type { SeenTokens } from "../seen";
 import type { Script } from "./script";
+import type { StyleIds } from "./style";
 
 const weightNames = { 400: "regular", 500: "medium", 700: "bold" } as const;
 type Weight = keyof typeof weightNames;
@@ -67,11 +68,23 @@ export class Typography {
     return new Typography(mouse, touch, await facesOf());
   }
 
-  write(script: Script) {
+  write(script: Script, style: StyleIds) {
     const type = script.collection("Type", ["Mouse", "Touch"]);
-    const family = script.variable(
-      { collection: type, name: "font/body", type: "string", value: "Outfit" },
-      { description: "--font-body", scopes: ["FONT_FAMILY"] },
+    const familyOf = (name: string, input: string, description: string) =>
+      script.variable(
+        {
+          collection: type,
+          name,
+          type: "string",
+          value: { alias: style.get(input) },
+        },
+        { description, scopes: ["FONT_FAMILY"] },
+      );
+    const reading = familyOf("font/body", "type/reading", "--font-body");
+    const figures = familyOf(
+      "font/figure",
+      "type/figures",
+      "Large figures. --font-body in the library.",
     );
     const weights = new Map(
       this.#faces.map(({ weight, axis }) => [
@@ -153,7 +166,7 @@ export class Typography {
           },
         });
         const bound: Readonly<Record<string, string | undefined>> = {
-          fontFamily: family,
+          fontFamily: name === "figure" ? figures : reading,
           fontWeight: weights.get(weight),
           fontSize: variable,
           lineHeight: line,

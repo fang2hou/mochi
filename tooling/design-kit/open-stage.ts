@@ -2,16 +2,22 @@ import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { type Browser, chromium, type Page } from "playwright-core";
-import { byLength, sheetOf } from "./marks";
+import { byLength, cornerScales, sheetOf, withCorners } from "./marks";
 import type { SeenIcon, SeenSet, SeenTokens } from "./seen";
+import { exampleStyles, ownStyle, type Style, sheetsOf } from "./own";
 import { presetNames } from "../theme-presets";
 
 const root = join(import.meta.dir, "../..");
 const parts = join(import.meta.dir, "parts");
 
-export const looks = presetNames.flatMap((theme) =>
-  [false, true].map((isDark) => ({ theme, isDark })),
-);
+const bothSides = (themes: readonly string[]) =>
+  themes.flatMap((theme) => [false, true].map((isDark) => ({ theme, isDark })));
+
+/** The themes of the library, one's own, and the examples of one's own. */
+export const looks = bothSides([
+  ...presetNames,
+  ...[ownStyle, ...exampleStyles].map(({ className }) => className),
+]);
 
 export const partNames = async () =>
   (await readdir(parts))
@@ -75,12 +81,14 @@ export interface OpenStage {
   readonly look: (look: Look) => Promise<void>;
   /** With marks every colour and length says which token it is. */
   readonly read: (look: Look, isMarked: boolean) => Promise<readonly SeenSet[]>;
+  /** The same part with other corners, one reading for each scale. */
+  readonly readCorners: () => Promise<readonly (readonly SeenSet[])[]>;
   /** An empty page, for work with pictures. */
   readonly blank: () => Promise<Page>;
   readonly close: () => Promise<void>;
 }
 
-export async function openStage(): Promise<OpenStage> {
+export async function openStage(own: Style = ownStyle): Promise<OpenStage> {
   const folder = await mkdtemp(join(tmpdir(), "mochi-design-kit-"));
   await bundle(folder);
   const server = Bun.serve({
@@ -119,6 +127,7 @@ export async function openStage(): Promise<OpenStage> {
   const protocol = await main.context().newCDPSession(main);
   await protocol.send("DOM.enable");
   await protocol.send("CSS.enable");
+  await main.addStyleTag({ content: await sheetsOf([own, ...exampleStyles]) });
   const plain = await main.evaluate(() => window.stage.tokens());
   const dress = async ({ theme, isDark }: Look, marks: string) => {
     await main.evaluate(
@@ -166,6 +175,17 @@ export async function openStage(): Promise<OpenStage> {
     async read(look, isMarked) {
       await dress(look, isMarked ? marked : byLength(plain));
       return main.evaluate(() => window.stage.read());
+    },
+    async readCorners() {
+      const readings = [];
+      for (const scale of cornerScales) {
+        await dress(
+          { theme: "ink", isDark: false },
+          byLength(withCorners(plain, scale.values)),
+        );
+        readings.push(await main.evaluate(() => window.stage.read()));
+      }
+      return readings;
     },
     blank: () => browser.newPage(),
     async close() {

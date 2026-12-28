@@ -1,21 +1,29 @@
 import { mkdir, rename } from "node:fs/promises";
+import { parseArgs } from "node:util";
 import { brand } from "../brand";
 import { presetNames, presets } from "../theme-presets";
 import { groupNames, groups } from "../../preview/src/groups";
 import { addShadowColors, writeShadows } from "./kit/shadows";
-import type { Kit } from "./kit/components";
+import type { Collections, Kit } from "./kit/components";
 import { type DrawnSet, drawSets, type Readings } from "./kit/drawn";
 import { IconSet } from "./kit/icon-set";
 import { Measures } from "./kit/measures";
-import { Palette } from "./kit/palette";
+import { styleValues, writeStyle } from "./kit/style";
+import { valueOf } from "./kit/follow";
+import { ownMode, Palette } from "./kit/palette";
 import { runScript, Script } from "./kit/script";
 import { type SheetNote, writeSheet } from "./kit/sheets";
 import { Typography } from "./kit/typography";
 import { writeCover } from "./pages/cover";
+import { writeExamples } from "./pages/examples";
 import { writeFoundations } from "./pages/foundations";
 import { writeIcons } from "./pages/icons";
+import { writePresenting } from "./pages/presenting";
 import { writeWaiting } from "./pages/waiting";
-import { looks, openStage, type OpenStage } from "./open-stage";
+import { writeYours } from "./pages/yours";
+import { openStage, type OpenStage } from "./open-stage";
+import { decisionsOf, exampleStyles, ownStyle, type Style } from "./own";
+import { Reader } from "./readings";
 import type { SeenLayer } from "./seen";
 
 interface RegistryItem {
@@ -23,20 +31,6 @@ interface RegistryItem {
   readonly title: string;
   readonly description?: string;
   readonly categories?: readonly string[];
-}
-
-const light = { theme: "ink", isDark: false } as const;
-const dark = { theme: "ink", isDark: true } as const;
-
-async function readPart(stage: OpenStage, part: string): Promise<Readings> {
-  await stage.show(part);
-  const marked = [
-    await stage.read(light, true),
-    await stage.read(dark, true),
-  ] as const;
-  const real: Readings["real"][number][] = [];
-  for (const look of looks) real.push(await stage.read(look, false));
-  return { part, marked, real };
 }
 
 function usedIn(layer: SeenLayer): readonly string[] {
@@ -93,23 +87,16 @@ async function fillAreas({ areas }: Kit, file: string) {
   );
 }
 
-/** Reads the parts named, or all of them, and writes the file from nothing. */
-export async function buildKit(
-  stage: OpenStage,
-  out: string,
-  asked: readonly string[] = [],
-) {
-  const { items } = (await Bun.file("registry.json").json()) as {
-    readonly items: readonly RegistryItem[];
-  };
-  const tokens = [];
-  for (const look of looks) tokens.push(await stage.tokens(look));
+/** Reads the parts named and those they hold, or all of them. */
+async function readKit(stage: OpenStage, asked: readonly string[], own: Style) {
+  const reader = new Reader(stage, own);
+  const { inLooks: tokens, icons: seenIcons, touch } = await reader.tokens();
   const [mouse] = tokens;
   if (mouse === undefined) throw new Error("There are no tokens");
   const palette = new Palette(tokens);
   addShadowColors(palette, tokens);
   const measures = new Measures(mouse);
-  const type = await Typography.read(mouse, await stage.touchTokens());
+  const type = await Typography.read(mouse, touch);
 
   const readings: Readings[] = [];
   const isAll = asked.length === 0;
@@ -117,7 +104,7 @@ export async function buildKit(
   const add = async (part: string) => {
     if (read.has(part)) return;
     read.add(part);
-    readings.push(await readPart(stage, part));
+    readings.push(await reader.part(part));
   };
   for (const part of isAll ? stage.parts : asked) await add(part);
   if (!isAll) {
@@ -133,15 +120,69 @@ export async function buildKit(
     drawSets(each, palette, measures, mouse),
   );
   palette.settle();
+  return { palette, measures, type, drawn, seenIcons, mouse };
+}
+
+/** Writes the colours the library works out from three decisions into the mode "Your own" of a file, and nothing else. */
+async function dressKit(stage: OpenStage, file: string, own: Style) {
+  const { palette } = await readKit(stage, [], own);
+  const colors = [
+    ...styleValues(palette, [own])
+      .filter(({ type }) => type === "color")
+      .map(({ name, values }) => [name, values[0]] as const),
+    ...[...palette.rules()].map(
+      ([name, rule]) =>
+        [name, valueOf(rule, (from) => from.replace("input ", ""))] as const,
+    ),
+  ];
+  await runScript(
+    colors.map(([variable, value]) => ({
+      command: "variable.set",
+      params: { variable, mode: ownMode, value },
+    })),
+    file,
+    file,
+  );
+}
+
+/** Reads the parts named, or all of them, and writes the file from nothing. */
+export async function buildKit(
+  stage: OpenStage,
+  out: string,
+  asked: readonly string[] = [],
+  own: Style = ownStyle,
+) {
+  const { items } = (await Bun.file("registry.json").json()) as {
+    readonly items: readonly RegistryItem[];
+  };
+  const isAll = asked.length === 0;
+  const { palette, measures, type, drawn, seenIcons, mouse } = await readKit(
+    stage,
+    asked,
+    own,
+  );
 
   const script = new Script();
   const themes = presetNames.map((name) => presets[name].title);
-  const collections = palette.write(script, themes);
-  measures.write(script);
-  type.write(script);
-  const shadows = writeShadows(script, palette, mouse);
-  const icons = new IconSet(script, palette, measures);
+  const style = writeStyle(script, palette, [own, ...exampleStyles]);
+  const lengths = measures.write(script, style.ids);
+  const colors = palette.write(script, themes, style.ids);
+  type.write(script, style.ids);
+  const { id: depths, styles: shadows } = writeShadows(
+    script,
+    palette,
+    mouse,
+    style.ids,
+  );
+  const collections: Collections = {
+    style: style.id,
+    ...lengths,
+    ...colors,
+    shadows: depths,
+  };
+  const icons = new IconSet(script, palette);
   const kit: Kit = {
+    collections,
     script,
     palette,
     measures,
@@ -156,6 +197,9 @@ export async function buildKit(
   const pages = {
     foundations: script.page("Foundations"),
     icons: script.page("Icons"),
+    yours: script.page("Make it yours"),
+    presenting: script.page("Presenting"),
+    examples: script.page("Examples"),
   };
   const sorted = inOrder(drawn);
   const groupPages = new Map(
@@ -163,7 +207,7 @@ export async function buildKit(
   );
 
   script.run("page.select", { id: pages.icons });
-  writeIcons(kit, await stage.icons());
+  writeIcons(kit, seenIcons);
 
   // A page may hold parts others need, so the order is that of need and each part keeps a place on its own page.
   const below = new Map<string, number>();
@@ -191,7 +235,13 @@ export async function buildKit(
 
   if (isAll) {
     script.run("page.select", { id: pages.foundations });
-    writeFoundations(kit, collections, themes);
+    writeFoundations(kit, themes);
+    script.run("page.select", { id: pages.yours });
+    writeYours(kit);
+    script.run("page.select", { id: pages.presenting });
+    const pieces = writePresenting(kit);
+    script.run("page.select", { id: pages.examples });
+    writeExamples(kit, pieces);
     script.run("page.select", { id: 1 });
     writeCover(kit);
   }
@@ -210,6 +260,9 @@ export async function buildKit(
       script.flush();
     } else script.run("page.delete", { id });
   }
+  if (!isAll)
+    for (const id of [pages.yours, pages.presenting, pages.examples])
+      script.run("page.delete", { id });
   script.run("page.select", { id: 1 });
   await mkdir(out.replace(/\/[^/]*$/, ""), { recursive: true });
   const steps = script.steps();
@@ -220,9 +273,8 @@ export async function buildKit(
   return { steps: steps.length, sets: kit.sets, drawn: sorted };
 }
 
-if (import.meta.main) {
+async function build(asked: readonly string[]) {
   const began = performance.now();
-  const asked = process.argv.slice(2);
   const out =
     asked.length === 0
       ? "design/mochi.figcraft"
@@ -240,4 +292,31 @@ if (import.meta.main) {
   } finally {
     await stage.close();
   }
+}
+
+async function dress(given: readonly string[], file: string | undefined) {
+  const own = { ...ownStyle, decisions: decisionsOf(given) };
+  const out = file ?? "node_modules/.cache/design-kit/own.figcraft";
+  if (file === undefined)
+    await Bun.write(out, Bun.file("design/mochi.figcraft"));
+  const stage = await openStage(own);
+  try {
+    await dressKit(stage, out, own);
+    console.log(`${out}: the mode "${ownMode}" has the new colours`);
+  } finally {
+    await stage.close();
+  }
+}
+
+if (import.meta.main) {
+  const { values, positionals } = parseArgs({
+    options: { own: { type: "boolean" }, file: { type: "string" } },
+    allowPositionals: true,
+    // A cool ground is a number below nothing, and no option.
+    args: process.argv
+      .slice(2)
+      .map((each) => (/^-[\d.]/.test(each) ? ` ${each}` : each)),
+  });
+  if (values.own) await dress(positionals, values.file);
+  else await build(positionals);
 }

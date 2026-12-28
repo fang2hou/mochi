@@ -20,7 +20,7 @@ mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distrib
 | `mise run check:site`              | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine                                               |
 | `mise run check:examples`          | Compile the code of every example as it is copied from the preview                                                                                |
 | `mise run check:texts`             | Name the texts a further language lacks                                                                                                           |
-| `mise run design-kit`              | Build `design/mochi.figcraft`, the parts for designers; with the name of a part a draft of it alone                                               |
+| `mise run design-kit`              | Build `design/mochi.figcraft`, the parts for designers; with the name of a part a draft of it alone, with `--own` a theme from three colours      |
 | `mise run design-kit:check <part>` | Compare parts of it with the real ones in Chrome; asked for by hand, never in a push                                                              |
 | `mise run publish`                 | `check` for `main`, unless its tree has passed, then put it on the site; `--dry-run` does all but the push                                        |
 

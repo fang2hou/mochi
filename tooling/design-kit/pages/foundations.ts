@@ -23,12 +23,8 @@ const headings: Readonly<Record<string, string>> = {
 const others = "Grounds and controls";
 
 /** The tokens themselves: every sample is bound to the variable or the style it shows. */
-export function writeFoundations(
-  kit: Kit,
-  collections: { readonly theme: string; readonly appearance: string },
-  themes: readonly string[],
-) {
-  const { script, measures, type, shadows, palette } = kit;
+export function writeFoundations(kit: Kit, themes: readonly string[]) {
+  const { script, measures, type, shadows, palette, collections } = kit;
   const paper = new Paper(kit);
   let left = 0;
   const sheet = (title: string, about: string, wide = width) => {
@@ -132,7 +128,7 @@ export function writeFoundations(
 
   const sizes = sheet(
     "Spaces, corners and shadows",
-    "What a part needs alone is in the collection Parts under its name; what belongs to all of them is here.",
+    "What belongs to all parts. The numbers come from the collections Corners and Density, and change with their modes.",
   );
   const tokens = measures.tokens;
   const spaces = section(sizes, "Spaces");
@@ -168,18 +164,18 @@ export function writeFoundations(
   const radii = tokens.filter(
     ({ name }) => /^(surface-)?radius\//.test(name) && !/full|bar/.test(name),
   );
-  for (let from = 0; from < radii.length; from += 8) {
+  for (let from = 0; from < radii.length; from += 6) {
     const row = rowOf(corners);
-    for (const { name, value } of radii.slice(from, from + 8)) {
+    for (const { name, value } of radii.slice(from, from + 6)) {
       const tile = paper.stack(row, name, "vertical", { gap: "space/2" });
       paper.frame(
         tile,
         "corner",
         { fill: "color/subtle", line: "color/border/strong", radius: name },
-        { width: swatch.width, height: 88, layout: null },
+        { width: 176, height: 176, layout: null },
       );
       paper.text(tile, `${name}  ${value}`, "tiny/regular", "color/text/2", {
-        width: swatch.width,
+        width: 176,
       });
     }
   }
@@ -199,7 +195,7 @@ export function writeFoundations(
       { fill: "color/popover", radius: "radius/card" },
       {
         width: 200,
-        height: 112,
+        height: 136,
         sizingH: "fixed",
         sizingV: "fixed",
         mainAlign: "center",

@@ -102,6 +102,7 @@ export interface SeenSet {
   readonly variants: Readonly<Record<string, readonly string[]>>;
   readonly rows: readonly string[];
   readonly about: string | undefined;
+  readonly keepsSize: boolean;
   readonly code: string;
   readonly seen: readonly SeenVariant[];
 }

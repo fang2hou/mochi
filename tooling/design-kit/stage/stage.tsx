@@ -178,6 +178,7 @@ export function start(
           variants: set.variants,
           rows: set.rows ?? [],
           about: set.about,
+          keepsSize: set.keepsSize ?? false,
           code: set.code,
           seen: [
             ...before,

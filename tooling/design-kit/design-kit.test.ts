@@ -1,8 +1,18 @@
 import { expect, test } from "bun:test";
+import {
+  cornersApart,
+  drawnRadius,
+  smoothedOutline,
+  smoothing,
+  squircleOutline,
+} from "./kit/corner";
+import { followed, ruleFor } from "./kit/follow";
 import { Locals } from "./kit/locals";
+import { inDensities } from "./kit/measures";
 import { colorNames } from "./kit/palette";
 import { scaledPath } from "./kit/paths";
 import { lengthNamed, lengthsOf, markedColor } from "./marks";
+import { decisionsOf } from "./own";
 
 test("a path in another size keeps its flags and says where it begins", () => {
   expect(scaledPath("m6 9 6 6 6-6", 2)).toBe("M12 18l12 12l12 -12");
@@ -56,4 +66,75 @@ test("three tokens that begin alike are a group", () => {
     "color/ai/line",
     "color/row-hover",
   ]);
+});
+
+// A radius as the browser has it, and the box: a button, a card, a sheet, a field and a swatch too low for theirs.
+const boxes = [
+  [18.5, 120, 36],
+  [62.9, 400, 200],
+  [85.1, 800, 600],
+  [25.9, 320, 40],
+  [85.1, 88, 88],
+] as const;
+
+test("a corner lies less than a quarter of a pixel beside that of the browser", () => {
+  for (const [css, width, height] of boxes) {
+    const drawn = drawnRadius(css, width, height);
+    expect(
+      cornersApart(
+        squircleOutline(css, width, height),
+        smoothedOutline(drawn, smoothing, width, height),
+      ),
+    ).toBeLessThan(0.25);
+  }
+});
+
+test("the measure for corners sees the wrong smoothing, and a radius the box has no room for", () => {
+  const off = (index: number, radius: number, smooth: number) => {
+    const [css, width, height] = boxes[index] ?? boxes[0];
+    return cornersApart(
+      squircleOutline(css, width, height),
+      smoothedOutline(radius, smooth, width, height),
+    );
+  };
+  expect(off(2, 85.1 / 1.85, 0.6)).toBeGreaterThan(0.5);
+  expect(off(3, 25.9 / 1.85, 0.6)).toBeGreaterThan(0.5);
+  expect(off(4, 85.1 / 1.85, 0.6)).toBeGreaterThan(0.5);
+});
+
+test("a rule gives the first style exactly and follows the others", () => {
+  const inputs = new Map([
+    ["main", ["#204060", "#802040", "#208040"]],
+    ["ground", ["#f0f0f0", "#f8f0e8", "#e8f0f8"]],
+  ]);
+  // Half way between the main colour and white.
+  const samples = ["#90a0b0", "#c090a0", "#90c0a0"];
+  const rule = ruleFor(samples, inputs);
+  for (const [index, sample] of samples.entries()) {
+    const made = followed(rule, (name) => inputs.get(name)?.[index] ?? "");
+    const apart = [1, 3, 5].map((at) =>
+      Math.abs(
+        Number.parseInt(made.slice(at, at + 2), 16) -
+          Number.parseInt(sample.slice(at, at + 2), 16),
+      ),
+    );
+    expect(Math.max(...apart)).toBeLessThanOrEqual(index === 0 ? 1 : 3);
+  }
+});
+
+test("a compact control loses what a roomy one gains", () => {
+  expect(inDensities("control", 36)).toEqual([36, 32, 40]);
+  expect(inDensities("control", 20)).toEqual([20, 18, 22]);
+  expect(inDensities("room", 16)).toEqual([16, 12, 20]);
+});
+
+test("three decisions are read, and anything else is refused", () => {
+  expect(decisionsOf(["#1f6f78", "#f6c98a", " -0.5"])).toEqual({
+    main: "#1f6f78",
+    highlight: "#f6c98a",
+    warmth: -0.5,
+  });
+  expect(() => decisionsOf(["teal", "#f6c98a", "0"])).toThrow();
+  expect(() => decisionsOf(["#1f6f78", "#f6c98a", "2"])).toThrow();
+  expect(() => decisionsOf(["#1f6f78", "#f6c98a"])).toThrow();
 });

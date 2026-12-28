@@ -1,11 +1,19 @@
 import type { Variant } from "../description";
+import { presetNames } from "../../theme-presets";
 import { markedColor } from "../marks";
 import type { SeenTokens } from "../seen";
 import { clear, type Color, colorOf, hexOf, isSame } from "./colors";
+import { apart, followed, type Rule, ruleFor, valueOf } from "./follow";
 import { Locals } from "./locals";
 import type { Script } from "./script";
+import { colorInputs, type StyleIds } from "./style";
 
 type Side = "light" | "dark";
+
+/** The mode of a collection that takes its values from `Style`. */
+export const ownMode = "Your own";
+/** The themes of the library stand before those of one's own. */
+const presetCount = presetNames.length;
 
 /** A colour of one side: a value for each theme. */
 interface ThemeColor {
@@ -13,6 +21,8 @@ interface ThemeColor {
   readonly name: string;
   readonly values: readonly string[];
   readonly from?: string;
+  /** A share of another colour, and nothing else. */
+  readonly shade?: { readonly of: string; readonly share: number };
 }
 
 interface Pair {
@@ -129,6 +139,7 @@ export class Palette {
     values: readonly string[],
     css: string | undefined,
     about: string,
+    shade?: ThemeColor["shade"],
   ) {
     for (const [index, side] of (["light", "dark"] as const).entries())
       this.#theme.set(`${side}/${name}`, {
@@ -138,6 +149,7 @@ export class Palette {
           .filter((_, look) => look % 2 === index)
           .map((value) => hexOf(value === "" ? clear : colorOf(value))),
         ...(css !== undefined && { from: css }),
+        ...(shade !== undefined && { shade }),
       });
     this.#pairs.set(name, {
       light: `light/${name}`,
@@ -148,8 +160,13 @@ export class Palette {
   }
 
   /** A colour of the sheet itself, such as that of a shadow. */
-  add(name: string, values: readonly string[], about: string): Named {
-    this.#addBothSides(name, values, undefined, about);
+  add(
+    name: string,
+    values: readonly string[],
+    about: string,
+    shade?: ThemeColor["shade"],
+  ): Named {
+    this.#addBothSides(name, values, undefined, about, shade);
     return () => name;
   }
 
@@ -183,6 +200,7 @@ export class Palette {
             name,
             real.map((each) => each ?? ""),
             `${share} % of ${light.name}, over the ground of what is pointed at or pressed.`,
+            { of: light.name, share: light.alpha },
           );
         return () => name;
       }
@@ -214,10 +232,74 @@ export class Palette {
     }
   }
 
-  write(script: Script, themes: readonly string[]) {
+  /** A colour in the styles of one's own: the one to be made, then the examples. */
+  ownValues = (side: Side, name: string): readonly string[] => {
+    const found = this.#theme.get(`${side}/${name}`);
+    if (found === undefined) throw new Error(`There is no colour ${name}`);
+    return found.values.slice(presetCount);
+  };
+
+  #ruleOf({ side, name, values, shade }: ThemeColor): Rule {
+    if (shade !== undefined)
+      return { kind: "shade", of: `${side}/${shade.of}`, share: shade.share };
+    const own = values.slice(presetCount);
+    // Series and code are told apart by their hues, which no share of a main colour gives.
+    if (/^color\/(series|code)\b/.test(name))
+      return { kind: "fixed", value: own[0] ?? "" };
+    const isLetters = /^color\/on\b/.test(name);
+    return ruleFor(
+      own,
+      new Map(
+        Object.entries(colorInputs)
+          // Letters on a deep ground are as white as paper by chance, and do not follow it.
+          .filter(([input]) => !isLetters || !/ground|surface/.test(input))
+          .map(([input, [token]]) => [
+            `input ${side}/${input}`,
+            this.ownValues(side, token),
+          ]),
+      ),
+    );
+  }
+
+  /** What each colour of one's own theme is made of. */
+  rules = (): ReadonlyMap<string, Rule> =>
+    new Map(
+      [...this.#theme].map(([name, color]) => [name, this.#ruleOf(color)]),
+    );
+
+  /** How far the examples are from what the library works out for them, 0 to 1, by rules alone. */
+  misses = (): readonly number[] => {
+    const rules = this.rules();
+    return [...this.#theme].map(([name, { side, values }]) => {
+      const rule = rules.get(name);
+      const own = values.slice(presetCount);
+      return Math.max(
+        ...own.map((value, index) => {
+          const inputOf = (from: string): string => {
+            const [, input] = /^input \w+\/(\w+)$/.exec(from) ?? [];
+            return input === undefined
+              ? (this.#theme.get(from)?.values[presetCount + index] ?? value)
+              : (this.ownValues(
+                  side,
+                  colorInputs[input as keyof typeof colorInputs][0],
+                )[index] ?? value);
+          };
+          return rule === undefined ? 0 : apart(followed(rule, inputOf), value);
+        }),
+      );
+    });
+  };
+
+  write(script: Script, presets: readonly string[], style: StyleIds) {
+    const themes = [...presets, ownMode];
     const theme = script.collection("Theme", themes);
     const appearance = script.collection("Appearance", ["Light", "Dark"]);
     const ofTheme = new Map<string, string>();
+    const rules = this.rules();
+    const idOf = (name: string) =>
+      name.startsWith("input ")
+        ? style.get(name.replace("input ", ""))
+        : ofTheme.get(name);
     for (const [name, { values, from, side }] of this.#theme)
       ofTheme.set(
         name,
@@ -226,9 +308,10 @@ export class Palette {
             collection: theme,
             name,
             type: "color",
-            values: Object.fromEntries(
-              themes.map((mode, index) => [mode, values[index]]),
-            ),
+            values: Object.fromEntries([
+              ...presets.map((mode, index) => [mode, values[index]]),
+              [ownMode, valueOf(rules.get(name) as Rule, idOf)],
+            ]),
           },
           {
             description:

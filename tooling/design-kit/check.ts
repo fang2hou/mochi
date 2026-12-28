@@ -1,5 +1,6 @@
 import { buildKit } from "./build";
 import { comparePictures, type Pair } from "./compare";
+import { cornersApart, smoothedOutline, squircleOutline } from "./kit/corner";
 import type { WrittenSet } from "./kit/components";
 import type { Drawn } from "./kit/drawn";
 import { runScript } from "./kit/script";
@@ -14,7 +15,14 @@ interface FileNode {
   readonly id: number;
   readonly name: string;
   readonly type?: string;
-  readonly kind?: { readonly type: string };
+  readonly kind?: { readonly type: string; readonly component?: number };
+  /** The layer of the main component it is a copy of. */
+  readonly source?: number;
+  readonly corners?: {
+    readonly radii: readonly number[];
+    readonly smoothing: number;
+  };
+  /** An instance as large as its main does not say it. */
   readonly width: number;
   readonly height: number;
   readonly visible?: boolean;
@@ -32,6 +40,32 @@ const mostApart = 0.045;
 /** Letters half a pixel aside reach 0.2, an icon with too thick a line 0.24. */
 const mostInOnePlace = 0.22;
 
+/** Between the outline of a corner in the browser and in the file, in pixels. */
+const cornerLimit = 0.5;
+/** What a part may be bound to. The others are for the designer and for these to point at. */
+const forParts = ["Appearance", "Size", "Parts", "Type"];
+
+const measured = new Map<string, number>();
+let worstCorner = 0;
+
+function cornerApart(
+  css: number,
+  { corners, width, height }: FileNode,
+  [, , realWidth, realHeight]: Drawn["seen"]["box"],
+): number {
+  const { radii: [radius = 0] = [], smoothing = 0 } = corners ?? {};
+  const given = [css, realWidth, realHeight, radius, smoothing, width, height];
+  const key = given.map((each) => each.toFixed(2)).join();
+  const known = measured.get(key);
+  if (known !== undefined) return known;
+  const far = cornersApart(
+    squircleOutline(css, realWidth, realHeight),
+    smoothedOutline(radius, smoothing, width, height),
+  );
+  measured.set(key, far);
+  return far;
+}
+
 const pictureOf = (component: string) => `${folder}/check-${component}.png`;
 
 async function tool(...given: readonly string[]) {
@@ -43,14 +77,31 @@ async function tool(...given: readonly string[]) {
   if ((await child.exited) !== 0) throw new Error(faults);
 }
 
+/** A layer of an instance says only what is its own; the rest is that of its main. */
+function whole(
+  node: FileNode,
+  nodes: Readonly<Record<string, FileNode>>,
+): FileNode {
+  const from = nodes[String(node.source ?? node.kind?.component)];
+  if (from === undefined) return node;
+  const { width, height, corners } = whole(from, nodes);
+  return {
+    ...node,
+    width: node.width ?? width,
+    height: node.height ?? height,
+    ...(corners && { corners: node.corners ?? corners }),
+  };
+}
+
 function compareLayers(
   drawn: Drawn,
-  node: FileNode,
+  given: FileNode,
   nodes: Readonly<Record<string, FileNode>>,
   path: string,
   isRoot: boolean,
 ): readonly string[] {
   const { seen } = drawn;
+  const node = whole(given, nodes);
   const [x, y, width, height] = seen.box;
   const [, , , , left = 0, top = 0] = node.transform ?? [];
   const faults: string[] = [];
@@ -83,6 +134,15 @@ function compareLayers(
   }
   compare("width", width, node.width, isText ? 1.5 : 1.1);
   if (!isText) compare("height", height, node.height);
+  const { ground } = seen;
+  if (ground?.isSquircle === true && ground.radius > 0) {
+    const far = cornerApart(ground.radius, node, seen.box);
+    worstCorner = Math.max(worstCorner, far);
+    if (far > cornerLimit)
+      faults.push(
+        `${path}: its corner is ${far.toFixed(2)} px from the real one`,
+      );
+  }
   if (seen.use !== undefined && node.kind?.type !== "instance")
     faults.push(`${path}: is no instance`);
   if (
@@ -106,8 +166,15 @@ function compareLayers(
 function rulesOf(
   node: FileNode,
   nodes: Readonly<Record<string, FileNode>>,
+  collectionOf: ReadonlyMap<string, string>,
   path: string,
 ): readonly string[] {
+  const strangers = Object.entries(node.bound ?? {}).flatMap(([field, id]) => {
+    const collection = collectionOf.get(id);
+    return collection === undefined || forParts.includes(collection)
+      ? []
+      : [`${path}: its ${field} is bound to ${collection} itself`];
+  });
   const bound = Object.keys(node.bound ?? {});
   const isBound = (kind: "fill" | "stroke", index: number) =>
     (index === 0 && bound.includes(kind)) ||
@@ -121,6 +188,7 @@ function rulesOf(
   );
   return [
     ...loose,
+    ...strangers,
     ...(node.type === "text" && !node.styles?.text
       ? [`${path}: its text has no style`]
       : []),
@@ -134,7 +202,7 @@ function rulesOf(
         end > node.width + 1
           ? [`${path}: "${child.name}" goes over its edge`]
           : []),
-        ...rulesOf(child, nodes, `${path}/${child.name}`),
+        ...rulesOf(child, nodes, collectionOf, `${path}/${child.name}`),
       ];
     }),
   ];
@@ -183,9 +251,28 @@ try {
     draft,
   );
   await tool("convert", draft, data);
-  const { nodes } = (await Bun.file(data).json()) as {
+  const { nodes, variables } = (await Bun.file(data).json()) as {
     readonly nodes: Readonly<Record<string, FileNode>>;
+    readonly variables: {
+      readonly collections: readonly {
+        readonly id: string;
+        readonly name: string;
+      }[];
+      readonly variables: readonly {
+        readonly id: string;
+        readonly collection: string;
+      }[];
+    };
   };
+  const collectionNames = new Map(
+    variables.collections.map(({ id, name }) => [id, name]),
+  );
+  const collectionOf = new Map(
+    variables.variables.map(({ id, collection }) => [
+      id,
+      collectionNames.get(collection) ?? "",
+    ]),
+  );
   const comparer = await stage.blank();
   for (const part of asked) {
     await stage.show(part);
@@ -216,6 +303,7 @@ try {
       const image = `data:image/png;base64,${Buffer.from(await Bun.file(picture).arrayBuffer()).toString("base64")}`;
       const faults: string[] = [];
       const pairs: Pair[] = [];
+      worstCorner = 0;
       for (const [name, { id, layer }] of each.variants) {
         const node = nodes[String(id)];
         if (node === undefined)
@@ -223,7 +311,7 @@ try {
         const label = name === "" ? each.component : name;
         faults.push(
           ...compareLayers(layer, node, nodes, label, true),
-          ...rulesOf(node, nodes, label),
+          ...rulesOf(node, nodes, collectionOf, label),
         );
         const place = places.find(
           ({ component, variant }) =>
@@ -279,7 +367,7 @@ try {
       const most = (of: "share" | "worst") =>
         `${(Math.max(...apart.map((one) => one[of])) * 100).toFixed(1)} %`;
       console.log(
-        `${each.component}: ${each.variants.size} variants, ${faults.length} faults, at most ${most("share")} apart and ${most("worst")} in one place, ${picture}`,
+        `${each.component}: ${each.variants.size} variants, ${faults.length} faults, at most ${most("share")} apart and ${most("worst")} in one place, corners ${worstCorner.toFixed(2)} px, ${picture}`,
       );
       for (const fault of faults.slice(0, 12)) console.log(`  ${fault}`);
     }

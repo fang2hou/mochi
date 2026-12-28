@@ -52,6 +52,8 @@ export interface SetDescription {
   readonly recognise?: (element: Element) => Partial<Record<string, string>>;
   /** What is white itself stands on the ground of the page. */
   readonly isOnDesk?: (variant: Variant) => boolean;
+  /** It is a drawing more than a box, such as a switch, and has one size in every density. */
+  readonly keepsSize?: true;
   readonly about?: string;
   /** What a developer writes for it. `tone={tone}` takes the property of that name; other braces stay. */
   readonly code: string;

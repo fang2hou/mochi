@@ -5,6 +5,7 @@ export default describePart({
   component: "Switch",
   code: '<Switch label="…" size={size}{checked ? " checked" : ""} />',
   root: ".ui-switch",
+  keepsSize: true,
   variants: {
     size: ["regular", "small"],
     checked: yesOrNo,

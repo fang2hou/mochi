@@ -1,6 +1,6 @@
 import type { Variant } from "../description";
-import { squircleExtent } from "../marks";
 import type { SeenLayer, SeenSet, SeenTokens } from "../seen";
+import { drawnRadius } from "./corner";
 import { type Length, type Measures, zero } from "./measures";
 import type { Named, Palette } from "./palette";
 
@@ -55,6 +55,16 @@ export interface Readings {
     dark: readonly SeenSet[],
   ];
   readonly real: readonly (readonly SeenSet[])[];
+  /** On the light side alone, with the corners of each other scale. */
+  readonly corners: readonly (readonly SeenSet[])[];
+}
+
+/** The number a design tool needs for the corner the browser draws. */
+function radiusOf({ ground, box: [, , width, height] }: SeenLayer): number {
+  if (ground === undefined) return 0;
+  return ground.isSquircle
+    ? drawnRadius(ground.radius, width, height)
+    : ground.radius;
 }
 
 const sideNames = ["top", "right", "bottom", "left"] as const;
@@ -62,7 +72,7 @@ const sideNames = ["top", "right", "bottom", "left"] as const;
 const sameShadow = (value: string) => value.replace(/\s+/g, " ");
 
 export function drawSets(
-  { part, marked, real }: Readings,
+  { part, marked, real, corners }: Readings,
   palette: Palette,
   measures: Measures,
   tokens: SeenTokens,
@@ -76,6 +86,8 @@ export function drawSets(
     variant: Variant,
     [light, dark]: readonly [SeenLayer, SeenLayer],
     looks: readonly SeenLayer[],
+    scales: readonly SeenLayer[],
+    keepsSize: boolean,
   ): Drawn {
     const color = (
       role: string,
@@ -92,7 +104,10 @@ export function drawSets(
     const length = (role: string, value: number | undefined, border = 0) =>
       value === undefined
         ? zero
-        : measures.of(`${place}/${role}`, variant, value, border);
+        : measures.of(`${place}/${role}`, variant, value, {
+            border,
+            keepsSize,
+          });
     const { ground, layout } = light;
     const line = color("line", ({ ground: each }) => each?.line?.color);
     const outer = color(
@@ -144,11 +159,11 @@ export function drawSets(
               width: length("line-width", lineWidth),
               isOutside: line === undefined,
             },
-      radius: length(
-        "radius",
-        ground === undefined
-          ? undefined
-          : ground.radius / (ground.isSquircle ? squircleExtent : 1),
+      radius: measures.corner(
+        `${place}/radius`,
+        variant,
+        radiusOf(light),
+        scales.map(radiusOf),
       ),
       shadow,
       width: length(
@@ -209,6 +224,8 @@ export function drawSets(
           variant,
           [child, at(dark)],
           looks.map(at),
+          scales.map(at),
+          keepsSize,
         );
       }),
     };
@@ -233,6 +250,8 @@ export function drawSets(
           variant,
           [layer, at(darkSets)],
           real.map(at),
+          corners.map(at),
+          set.keepsSize,
         ),
       };
     }),
