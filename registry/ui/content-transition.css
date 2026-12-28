@@ -36,6 +36,12 @@
     min-height: 0;
   }
 
+  /* Its height counts for a share of the room, never for a percentage, where the room only has a `min-height`. */
+  .ui-content-transition__layer:has(> .ui-empty-state) {
+    display: flex;
+    flex-direction: column;
+  }
+
   /* A group only while it exchanges: at rest it would keep a tooltip in it below the line of the surface around it.
      Chrome drops one that only `isolation` asks for while its layers fade, and would add them to the ground. */
   .ui-content-transition[data-exchanging] {

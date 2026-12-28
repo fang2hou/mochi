@@ -2,12 +2,15 @@
 
 @layer components {
   .ui-collapsible__trigger {
+    /* Sign and count stand on the edges of the text around it, and the ground reaches out. */
+    --trigger-room: var(--space-5);
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    width: 100%;
+    width: calc(100% + var(--trigger-room) * 2);
+    margin-inline: calc(var(--trigger-room) * -1);
     min-height: 36px;
-    padding: var(--space-3) var(--space-5);
+    padding: var(--space-3) var(--trigger-room);
     border: 0;
     border-radius: var(--radius-button);
     corner-shape: squircle;
@@ -45,13 +48,19 @@
   .ui-collapsible__chevron {
     display: grid;
     flex: none;
+    margin-inline-start: -2px;
     color: var(--color-text-3);
     rotate: -90deg;
-    transition: rotate var(--duration-screen) var(--ease-move);
+    /* Turned to the side it is slimmer, and begins on the same edge. */
+    translate: -2px 0;
+    transition:
+      rotate var(--duration-screen) var(--ease-move),
+      translate var(--duration-screen) var(--ease-move);
   }
 
   .ui-collapsible__trigger[data-panel-open] > .ui-collapsible__chevron {
     rotate: 0deg;
+    translate: none;
   }
 
   .ui-collapsible__label {

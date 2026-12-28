@@ -20,17 +20,16 @@
 }
 
 .pv-thanks .ui-collapsible {
-  margin: 8px -10px;
+  margin-block: 8px;
 }
 
 .pv-thanks .ui-collapsible__trigger {
-  width: auto;
   background: var(--color-fill-quiet);
   font-size: 14px;
 }
 
 .pv-thanks .ui-collapsible__content {
-  padding: 10px 10px 0;
+  padding: 10px 0 0;
 }
 
 .pv-thanks .ui-collapsible__panel {

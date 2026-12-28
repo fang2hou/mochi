@@ -3,6 +3,7 @@
 @layer components {
   .ui-toggle {
     --toggle-height: 36px;
+    --toggle-room: var(--space-6);
     --toggle-line: transparent;
     --neighbour-block: 0px;
 
@@ -15,7 +16,7 @@
     max-width: 100%;
     height: var(--toggle-height);
     margin: 0;
-    padding: 0 var(--space-6);
+    padding: 0 var(--toggle-room);
     border: 0;
     border-radius: var(--radius-button);
     corner-shape: squircle;
@@ -48,19 +49,20 @@
 
   .ui-toggle--compact {
     --toggle-height: 28px;
-    padding: 0 var(--space-5);
+    --toggle-room: var(--space-5);
     border-radius: var(--radius-button-compact);
     font-size: var(--text-label);
   }
 
   .ui-toggle--tiny {
     --toggle-height: 24px;
-    padding: 0 var(--space-4);
+    --toggle-room: var(--space-4);
     border-radius: var(--radius-button-tiny);
     font-size: var(--text-label);
   }
 
   .ui-toggle--icon {
+    --toggle-room: calc((var(--toggle-height) - 16px) / 2);
     width: var(--toggle-height);
     padding: 0;
     color: var(--color-text-2);
@@ -69,6 +71,10 @@
   .ui-toggle--outline {
     --toggle-line: var(--color-border);
     background: var(--color-control);
+  }
+
+  .ui-toggle--plain {
+    --bare-room: var(--toggle-room);
   }
 
   .ui-toggle--quiet {
