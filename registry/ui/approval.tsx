@@ -260,9 +260,7 @@ export function Approval({
       <p id={requestId} className="ui-approval__request">
         {request}
       </p>
-      {facts.length > 0 && (
-        <DescriptionList items={facts} className="ui-approval__facts" />
-      )}
+      {facts.length > 0 && <DescriptionList items={facts} />}
       {children}
       {(said !== undefined || (first === undefined && !hideReply)) && (
         <div

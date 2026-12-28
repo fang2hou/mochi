@@ -8,8 +8,8 @@
     gap: var(--space-6);
     width: 100%;
     max-width: 560px;
-    padding: var(--space-8);
-    border-radius: var(--surface-radius-section);
+    padding: var(--block-inset, var(--space-10));
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     --surface-color: light-dark(var(--color-surface), var(--color-subtle));
     background: var(--surface-color);
@@ -20,22 +20,23 @@
     line-height: var(--leading-note);
   }
 
+  /* What stands in it is inside a block. */
+  .ui-approval > * {
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
+  }
+
   .ui-approval[data-decision] {
     --line-color: var(--color-border);
   }
 
   .ui-approval__request {
     margin: 0;
-    padding-inline: var(--space-2);
     color: var(--color-text-strong);
     font-size: var(--text-heading);
     line-height: var(--leading-heading);
     font-weight: 700;
     text-wrap-style: var(--title-wrap);
-  }
-
-  .ui-approval__facts {
-    padding-inline: var(--space-2);
   }
 
   /* An empty field goes with the decision, and the card closes over its room. */
@@ -128,7 +129,6 @@
     align-items: center;
     gap: var(--space-3);
     margin: 0;
-    padding-inline: var(--space-2);
     color: var(--color-text-2);
     outline: none;
     animation: ui-approval-in var(--duration-screen) var(--ease-move);

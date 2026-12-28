@@ -37,6 +37,8 @@
   }
 
   .ui-message[data-from="user"] .ui-message__content {
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
     width: fit-content;
     max-width: min(84%, 560px);
     padding: var(--space-4) var(--space-7);

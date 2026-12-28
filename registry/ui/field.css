@@ -8,6 +8,12 @@
     min-width: 0;
   }
 
+  /* Between fields a block stands among controls and not among cards. */
+  :where(form, fieldset):has(> .ui-field) {
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
+  }
+
   .ui-field__label,
   .ui-fieldset__legend {
     display: flex;

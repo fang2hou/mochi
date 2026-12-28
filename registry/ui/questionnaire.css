@@ -4,8 +4,8 @@
   .ui-questionnaire {
     width: 100%;
     max-width: 560px;
-    padding: var(--space-8);
-    border-radius: var(--surface-radius-section);
+    padding: var(--block-inset, var(--space-10));
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     --surface-color: var(--color-surface);
     background: var(--surface-color);
@@ -13,6 +13,12 @@
     color: var(--color-text);
     font-size: var(--text-note);
     line-height: var(--leading-note);
+  }
+
+  /* What stands in it is inside a block. */
+  .ui-questionnaire > * {
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
   }
 
   /* The room around it lets the rings of the focus show. */
@@ -44,7 +50,6 @@
     justify-content: space-between;
     gap: var(--space-8);
     margin-bottom: var(--space-6);
-    padding-inline: var(--space-2);
   }
 
   .ui-questionnaire__title {
@@ -65,7 +70,6 @@
 
   .ui-questionnaire__note {
     margin: calc(var(--space-4) * -1) 0 0;
-    padding-inline: var(--space-2);
     color: var(--color-text-2);
   }
 
@@ -121,7 +125,7 @@
     display: flex;
     flex-direction: column;
     margin: 0;
-    padding: 0 var(--space-2);
+    padding: 0;
     list-style: none;
   }
 
@@ -142,7 +146,7 @@
     flex-direction: column;
     gap: var(--space-2);
     margin: 0;
-    padding: 0 var(--space-2);
+    padding: 0;
     color: var(--color-text-2);
     list-style: none;
   }
@@ -180,8 +184,9 @@
 
   .ui-questionnaire__foot {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--group-gap);
   }
 
   .ui-questionnaire__end {
@@ -201,7 +206,8 @@
     display: grid;
     grid-auto-columns: minmax(88px, 1fr);
     grid-auto-flow: column;
-    gap: var(--space-4);
+    gap: var(--group-gap);
+    margin-inline-start: auto;
   }
 
   .ui-questionnaire__sent {
@@ -210,7 +216,6 @@
     gap: var(--space-3);
     height: 36px;
     margin: 0;
-    padding-inline: var(--space-2);
     color: var(--color-text-2);
     outline: none;
   }

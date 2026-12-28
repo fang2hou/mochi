@@ -159,7 +159,7 @@ export const texts = defineTexts({
     rule1: "缺失之处直接标明，不要猜测。",
     rule2: "未经确认，不对外发送任何内容。",
     newVersion: (version: string) => `版本${version}已可用`,
-    newlyUses: (uses: string) => `新增使用：${uses}`,
+    newlyUses: (uses: string) => `更新后还会使用${uses}`,
     update: "更新",
     uses: "可使用",
     usesNothing: "仅自身文本",
@@ -182,7 +182,7 @@ export const texts = defineTexts({
     invoices: "发票核对",
     invoicesWhat: "核对发票与订单及付款记录",
     invoicesUses: "发票",
-    invoicesNewUses: "邮件（用于发送提醒）",
+    invoicesNewUses: "邮件来发送提醒",
     minutes: "管理层例会与各部门工作会议纪要整理",
     minutesWhat: "将会议录音整理为决议事项与待办任务",
     minutesUses: "日历、云盘",
@@ -222,7 +222,7 @@ export const texts = defineTexts({
     rule1: "Flag anything missing instead of guessing.",
     rule2: "Never send anything without asking first.",
     newVersion: (version: string) => `Version ${version} is available`,
-    newlyUses: (uses: string) => `Newly uses: ${uses}`,
+    newlyUses: (uses: string) => `Now uses: ${uses}`,
     update: "Update",
     uses: "May use",
     usesNothing: "Only its own text",
@@ -511,7 +511,8 @@ function AddSkill({ open, onOpenChange, onAdd }: AddSkillProps) {
                 <div
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
+                    gridTemplateColumns:
+                      "repeat(auto-fit, minmax(min(100%, 152px), 1fr))",
                     gap: "var(--space-4)",
                   }}
                 >
