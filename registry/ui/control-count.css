@@ -1,0 +1,8 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-control-count {
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+  }
+}

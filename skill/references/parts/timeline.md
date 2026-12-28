@@ -2,7 +2,7 @@
 
 Dated entries one after another: a changelog, comments with replies, the history of a record, a support ticket, or an incident. Turn `line` off for a conversation, where each entry stands for itself.
 
-Not for: a chat with an agent (`message`), its steps (`agent-steps`), or a fixed sequence with an end (`parcel-track`).
+Not for: a chat with an agent (`message`), its steps (`agent-steps`), or a fixed sequence with an end (`step-track`).
 
 ```sh
 bunx --bun shadcn@latest add fang2hou/mochi/timeline

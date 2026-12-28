@@ -7,4 +7,4 @@ export default {
     way: "배송 중",
     there: "도착",
   },
-} satisfies FurtherTexts<typeof import("../../../scenes/parcel-track")>;
+} satisfies FurtherTexts<typeof import("../../../scenes/step-track")>;

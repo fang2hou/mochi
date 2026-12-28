@@ -35,5 +35,8 @@ export default {
     people: ["김서연", "이준호", "박지민"],
     teams: ["운영 총괄", "고객지원 리드", "디자이너"],
     quotesLabel: "고객 후기",
+    thumbs: "썸네일",
+    gallery: "리넨 셔츠",
+    views: ["정면", "칼라", "소매", "밑단"],
   },
 } satisfies FurtherTexts<typeof import("../../demos/carousel")>;

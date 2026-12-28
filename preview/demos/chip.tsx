@@ -42,6 +42,15 @@ export const texts = defineTexts({
     editing: "編集中",
     saving: "保存中",
     saved: "自動保存済み",
+    remove: "削除可能",
+    filters: "適用中の絞り込み",
+    filtersLabel: "絞り込み条件",
+    filterSize: "Mサイズ",
+    filterColour: "セージ",
+    filterPrice: "8,000円以下",
+    filterStock: "在庫あり",
+    clearAll: "すべて解除",
+    restore: "リセット",
   },
   zh: {
     basic: "基本用法",
@@ -65,6 +74,15 @@ export const texts = defineTexts({
     editing: "编辑中",
     saving: "正在保存",
     saved: "已自动保存",
+    remove: "可移除",
+    filters: "已选筛选条件",
+    filtersLabel: "筛选条件",
+    filterSize: "M码",
+    filterColour: "鼠尾草绿",
+    filterPrice: "350元以下",
+    filterStock: "有货",
+    clearAll: "清除全部",
+    restore: "重置",
   },
   en: {
     basic: "Basic",
@@ -89,6 +107,15 @@ export const texts = defineTexts({
     editing: "Editing",
     saving: "Saving",
     saved: "Saved",
+    remove: "Removable",
+    filters: "Active filters",
+    filtersLabel: "Filters",
+    filterSize: "Size M",
+    filterColour: "Sage",
+    filterPrice: "Under $80",
+    filterStock: "In stock",
+    clearAll: "Clear all",
+    restore: "Reset",
   },
 });
 
@@ -145,6 +172,52 @@ function Trailing() {
   return <Chip trailing={<Icon icon={X} size={14} />}>{t.name}</Chip>;
 }
 
+function Removable() {
+  const t = useTexts(texts);
+  const [isThere, setIsThere] = useState(true);
+  return isThere ? (
+    <Chip onRemove={() => setIsThere(false)}>{t.name}</Chip>
+  ) : (
+    <Button tone="ghost" size="compact" onClick={() => setIsThere(true)}>
+      {t.restore}
+    </Button>
+  );
+}
+
+function ActiveFilters() {
+  const t = useTexts(texts);
+  const all = [t.filterSize, t.filterColour, t.filterPrice, t.filterStock];
+  const [filters, setFilters] = useState(all);
+  return (
+    <div
+      role="group"
+      aria-label={t.filtersLabel}
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "var(--group-gap)",
+        width: 520,
+      }}
+    >
+      {filters.map((filter) => (
+        <Chip
+          key={filter}
+          onRemove={() => setFilters(filters.filter((each) => each !== filter))}
+        >
+          {filter}
+        </Chip>
+      ))}
+      <Button
+        tone="plain"
+        size="compact"
+        onClick={() => setFilters(filters.length > 0 ? [] : all)}
+      >
+        {filters.length > 0 ? t.clearAll : t.restore}
+      </Button>
+    </div>
+  );
+}
+
 function SavingState() {
   const t = useTexts(texts);
   const [step, setStep] = useState(0);
@@ -183,6 +256,8 @@ export default function ChipDemo() {
       <Example title={t.deeper} of={OnSunken} />
       <Example title={t.leading} of={WithIcon} />
       <Example title={t.trailing} of={Trailing} />
+      <Example title={t.remove} of={Removable} />
+      <Example title={t.filters} of={ActiveFilters} />
       <Example title={t.scene} note={t.sceneNote} of={SavingState} />
     </Examples>
   );

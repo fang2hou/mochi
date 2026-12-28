@@ -97,4 +97,163 @@
     outline: 2px solid var(--color-accent-ink);
     outline-offset: calc(2px - var(--press-edge));
   }
+
+  .ui-radio-group:has(> .ui-radio-tile) {
+    --tile-width: 72px;
+
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--tile-width)), 1fr)
+    );
+    gap: var(--space-4);
+  }
+
+  .ui-radio-group:has(> .ui-radio-tile > .ui-radio-tile__swatch) {
+    --tile-width: 112px;
+  }
+
+  .ui-radio-group:has(> .ui-radio-tile:not([data-lone])) {
+    --tile-width: 124px;
+  }
+
+  .ui-radio-tile {
+    --press-ink: var(--color-text);
+    --press-also: background-color 180ms var(--ease);
+    --touch-block: calc(var(--space-4) / -2);
+    --touch-inline: calc(var(--space-4) / -2);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+    min-height: 44px;
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--surface-radius-control);
+    corner-shape: squircle;
+    background: var(--color-control);
+    color: var(--color-text);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    cursor: pointer;
+  }
+
+  .ui-radio-tile:focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 2px;
+  }
+
+  .ui-radio-tile[data-lone] {
+    justify-content: center;
+    padding-inline: var(--space-4);
+    text-align: center;
+  }
+
+  .ui-radio-tile[data-lone]:has(> .ui-radio-tile__swatch) {
+    text-align: start;
+  }
+
+  .ui-radio-tile__lines {
+    min-width: 0;
+  }
+
+  .ui-radio-tile:not([data-lone]) > .ui-radio-tile__lines {
+    flex: 1;
+  }
+
+  .ui-radio-tile__name {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-radio-tile__note {
+    color: var(--color-text-3);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    overflow-wrap: anywhere;
+  }
+
+  /* The line is a share of the ink over it, so a white one is seen on white and a black one on black. */
+  .ui-radio-tile__swatch {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text) 32%, transparent);
+  }
+
+  .ui-radio-tile__check {
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity var(--fade-out),
+      scale var(--duration-release) var(--spring-release);
+  }
+
+  .ui-radio-tile[data-checked] > .ui-radio-tile__check {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @media (hover: hover) {
+    .ui-radio-tile:hover:not([data-disabled], [data-checked]) {
+      --line-color: var(--color-border-hold);
+    }
+  }
+
+  .ui-radio-tile[data-checked] {
+    --line-color: var(--color-accent-ink);
+    --line-width: 1.5px;
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+  }
+
+  .ui-radio-tile[data-checked] .ui-radio-tile__note {
+    color: inherit;
+  }
+
+  .ui-radio-tile[data-disabled] {
+    cursor: default;
+  }
+
+  .ui-radio-tile[data-disabled]:not([data-gone]) {
+    opacity: 0.55;
+  }
+
+  .ui-radio-tile[data-gone] {
+    background: var(--color-fill-quiet);
+    color: var(--color-text-3);
+  }
+
+  .ui-radio-tile[data-gone]:not([data-lone]) .ui-radio-tile__name {
+    text-decoration: line-through;
+  }
+
+  /* A line through a single letter makes another letter of it, so here it crosses the tile, under the name. */
+  .ui-radio-tile.ui-press[data-gone][data-lone] {
+    background-image: linear-gradient(
+      to top right,
+      transparent calc(50% - 0.75px),
+      var(--color-border-strong) calc(50% - 0.75px) calc(50% + 0.75px),
+      transparent calc(50% + 0.75px)
+    ) !important;
+  }
+
+  .ui-radio-tile[data-gone] > .ui-radio-tile__swatch {
+    opacity: 0.45;
+  }
+
+  @media (forced-colors: active) {
+    .ui-radio-tile::after {
+      border: 1px solid ButtonBorder;
+    }
+
+    .ui-radio-tile[data-checked]::after {
+      border: 3px solid Highlight;
+    }
+
+    .ui-radio-tile__swatch {
+      forced-color-adjust: none;
+    }
+  }
 }

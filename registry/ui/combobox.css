@@ -1,8 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  .ui-combobox__button,
-  .ui-combobox-chip__remove {
+  .ui-combobox__button {
     --touch-block: calc(var(--holder-inset) * -1 - var(--group-gap) / 2);
     --touch-inline: calc(var(--control-gap) * -1)
       calc(var(--holder-inset) * -1 - var(--group-gap) / 2);
@@ -30,8 +29,7 @@
     background: var(--color-tag-hover);
   }
 
-  .ui-combobox__button:focus-visible,
-  .ui-combobox-chip__remove:focus-visible {
+  .ui-combobox__button:focus-visible {
     outline: 2px solid var(--color-accent-ink);
     outline-offset: 1px;
   }
@@ -80,26 +78,9 @@
     cursor: default;
   }
 
-  .ui-combobox-chip {
-    display: inline-flex;
-    align-items: center;
-    --holder-height: 28px;
+  .ui-combobox-chip.ui-chip {
     --holder-radius: var(--chip-radius);
-    --holder-inset: var(--control-inset);
-    gap: var(--control-gap);
-    max-width: 100%;
-    height: var(--holder-height);
-    padding-inline-start: var(--space-5);
-    border: var(--holder-inset) solid transparent;
-    border-inline-start: 0;
-    border-radius: var(--holder-radius);
-    corner-shape: squircle;
-    background: var(--color-fill);
-    color: var(--color-text);
-    font-size: var(--text-note);
-    line-height: var(--leading-note);
-    font-weight: 700;
-    white-space: nowrap;
+
     cursor: default;
     outline: none;
     transition:
@@ -108,30 +89,9 @@
     animation: ui-combobox-chip-in var(--fade-in);
   }
 
-  .ui-combobox-chip:focus {
+  .ui-combobox-chip.ui-chip:focus {
     background: var(--color-accent-chip);
     color: var(--color-on-accent-fill);
-  }
-
-  .ui-combobox-chip__text {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .ui-combobox-chip__remove {
-    height: 100%;
-    aspect-ratio: 1;
-    border-radius: var(--inner-radius);
-    color: inherit;
-    opacity: 0.7;
-  }
-
-  @media (hover: hover) {
-    .ui-combobox-chip__remove:hover {
-      background: color-mix(in srgb, currentColor 10%, transparent);
-      opacity: 1;
-    }
   }
 
   .ui-combobox-search {

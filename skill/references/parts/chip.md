@@ -1,6 +1,6 @@
 # chip
 
-An attribute, topic, or tag alongside others.
+An attribute, topic, or tag alongside others. `onRemove` adds a button that takes it off, such as an active filter.
 
 Not for: status (`badge`) or filter buttons (`toggle`).
 
@@ -8,11 +8,12 @@ Not for: status (`badge`) or filter buttons (`toggle`).
 bunx --bun shadcn@latest add fang2hou/mochi/chip
 ```
 
-Files: `chip.tsx`, `chip.css`. Comes with: `part`.
+Files: `chip.tsx`, `chip.css`. Comes with: `chip-remove`, `part`.
 
 ## Components
 
-- `Chip`: `tone?: ChipTone`, `leading?: ReactNode`, `trailing?: ReactNode`; plus the props of `<span>` and `render`
+- `Chip`: `tone?: ChipTone`, `leading?: ReactNode`, `trailing?: ReactNode`, `onRemove?: () => void`, `removeLabel?: string`; plus the props of `<span>` and `render`
+  - `onRemove`: Puts a button at its end that takes it off, such as a filter.
 
 ## Types
 

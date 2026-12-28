@@ -12,6 +12,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { Chip } from "./chip";
+import { ChipRemove } from "./chip-remove";
 import {
   FieldBox,
   fieldIconSize,
@@ -50,42 +52,36 @@ const texts = {
     clear: "選択を解除",
     open: "候補を開く",
     empty: "該当なし",
-    remove: "削除",
   },
   zh: {
     add: "添加",
     clear: "清除选择",
     open: "展开选项",
     empty: "没有匹配项",
-    remove: "移除",
   },
   "zh-Hant": {
     add: "新增",
     clear: "清除選擇",
     open: "展開選項",
     empty: "沒有符合的項目",
-    remove: "移除",
   },
   ko: {
     add: "추가",
     clear: "선택 해제",
     open: "목록 열기",
     empty: "일치하는 항목 없음",
-    remove: "제거",
   },
   fr: {
     add: "Ajouter",
     clear: "Effacer la sélection",
     open: "Afficher les options",
     empty: "Aucun résultat",
-    remove: "Retirer",
   },
   en: {
     add: "Add",
     clear: "Clear selection",
     open: "Show options",
     empty: "No matches",
-    remove: "Remove",
   },
 };
 
@@ -406,20 +402,15 @@ export function ComboboxChip({
   children,
   ...rest
 }: ComboboxChipProps) {
-  const text = useUiText(texts, { remove: removeLabel });
+  const remove = (
+    <BaseCombobox.ChipRemove render={<ChipRemove label={removeLabel} />} />
+  );
   return (
     <BaseCombobox.Chip
       className={classes("ui-combobox-chip ui-holder ui-chrome", className)}
+      render={<Chip trailing={remove}>{children}</Chip>}
       {...rest}
-    >
-      <span className="ui-combobox-chip__text">{children}</span>
-      <BaseCombobox.ChipRemove
-        className={`ui-combobox-chip__remove ui-hover-fade ${pressClass}`}
-        aria-label={text.remove}
-      >
-        <Icon icon={X} size={12} />
-      </BaseCombobox.ChipRemove>
-    </BaseCombobox.Chip>
+    />
   );
 }
 

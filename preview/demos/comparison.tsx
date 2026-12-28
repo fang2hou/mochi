@@ -1,4 +1,5 @@
 import { Comparison } from "../../registry/ui/comparison";
+import { ScrollArea } from "../../registry/ui/scroll-area";
 import {
   Example,
   Examples,
@@ -43,6 +44,32 @@ export const texts = defineTexts({
     plugValue: "USB-C",
     life: "LED寿命",
     lifeValue: "25,000時間",
+    groups: "グループと固定ヘッダー",
+    groupsNote:
+      "stickyHeadはスクロール中もプラン名を表示したままにし、trueとfalseはチェックとダッシュで示されます。",
+    plans: "料金プラン",
+    solo: "個人",
+    team: "チーム",
+    business: "ビジネス",
+    enterprise: "法人",
+    work: "共同作業",
+    people: "メンバー数",
+    guests: "ゲスト招待",
+    history: "バージョン履歴",
+    days7: "7日間",
+    days30: "30日間",
+    year1: "1年間",
+    noLimit: "無制限",
+    security: "セキュリティ",
+    twoStep: "2段階認証",
+    sso: "シングルサインオン",
+    log: "監査ログ",
+    help: "サポート",
+    email: "メール",
+    phone: "電話",
+    answer: "初回応答",
+    hours24: "24時間",
+    hours4: "4時間",
   },
   zh: {
     differences: "只看差异项",
@@ -73,6 +100,32 @@ export const texts = defineTexts({
     plugValue: "USB-C",
     life: "光源寿命",
     lifeValue: "25,000小时",
+    groups: "分组与吸顶表头",
+    groupsNote:
+      "stickyHead在滚动时让方案名称始终可见，true和false分别显示为勾号和短横线。",
+    plans: "方案",
+    solo: "个人版",
+    team: "团队版",
+    business: "商业版",
+    enterprise: "企业版",
+    work: "团队协作",
+    people: "成员人数",
+    guests: "外部访客",
+    history: "版本历史",
+    days7: "7天",
+    days30: "30天",
+    year1: "1年",
+    noLimit: "不限",
+    security: "安全",
+    twoStep: "两步验证",
+    sso: "单点登录",
+    log: "审计日志",
+    help: "客户支持",
+    email: "邮件",
+    phone: "电话",
+    answer: "首次响应",
+    hours24: "24小时",
+    hours4: "4小时",
   },
   en: {
     differences: "Differences only",
@@ -105,6 +158,32 @@ export const texts = defineTexts({
     plugValue: "USB-C",
     life: "LED lifespan",
     lifeValue: "25,000 hours",
+    groups: "Groups and sticky header",
+    groupsNote:
+      "stickyHead keeps the plan names in view while scrolling, and true and false render as a check and a dash.",
+    plans: "Plans",
+    solo: "Solo",
+    team: "Team",
+    business: "Business",
+    enterprise: "Group",
+    work: "Collaboration",
+    people: "Members",
+    guests: "Guests",
+    history: "Version history",
+    days7: "7 days",
+    days30: "30 days",
+    year1: "1 year",
+    noLimit: "Unlimited",
+    security: "Security",
+    twoStep: "Two-step sign-in",
+    sso: "Single sign-on",
+    log: "Audit log",
+    help: "Support",
+    email: "Email",
+    phone: "Phone",
+    answer: "First response",
+    hours24: "24 hours",
+    hours4: "4 hours",
   },
 });
 
@@ -205,6 +284,125 @@ function NotGiven() {
   );
 }
 
+function InGroups() {
+  const t = useTexts(texts);
+  return (
+    <ScrollArea style={{ width: 560, height: 380 }}>
+      <Comparison
+        stickyHead
+        label={t.plans}
+        current="team"
+        items={[
+          { id: "solo", label: t.solo },
+          { id: "team", label: t.team },
+          { id: "business", label: t.business },
+          { id: "enterprise", label: t.enterprise },
+        ]}
+        rows={[
+          {
+            id: "people",
+            group: t.work,
+            label: t.people,
+            values: {
+              solo: "1",
+              team: "10",
+              business: "50",
+              enterprise: t.noLimit,
+            },
+          },
+          {
+            id: "guests",
+            group: t.work,
+            label: t.guests,
+            values: {
+              solo: false,
+              team: true,
+              business: true,
+              enterprise: true,
+            },
+          },
+          {
+            id: "history",
+            group: t.work,
+            label: t.history,
+            values: {
+              solo: t.days7,
+              team: t.days30,
+              business: t.year1,
+              enterprise: t.noLimit,
+            },
+          },
+          {
+            id: "two-step",
+            group: t.security,
+            label: t.twoStep,
+            values: {
+              solo: false,
+              team: true,
+              business: true,
+              enterprise: true,
+            },
+          },
+          {
+            id: "sso",
+            group: t.security,
+            label: t.sso,
+            values: {
+              solo: false,
+              team: false,
+              business: true,
+              enterprise: true,
+            },
+          },
+          {
+            id: "log",
+            group: t.security,
+            label: t.log,
+            values: {
+              solo: false,
+              team: false,
+              business: t.days30,
+              enterprise: t.year1,
+            },
+          },
+          {
+            id: "email",
+            group: t.help,
+            label: t.email,
+            values: {
+              solo: true,
+              team: true,
+              business: true,
+              enterprise: true,
+            },
+          },
+          {
+            id: "phone",
+            group: t.help,
+            label: t.phone,
+            values: {
+              solo: false,
+              team: false,
+              business: true,
+              enterprise: true,
+            },
+          },
+          {
+            id: "answer",
+            group: t.help,
+            label: t.answer,
+            values: {
+              team: t.hours24,
+              business: t.hours24,
+              enterprise: t.hours4,
+            },
+          },
+        ]}
+      />
+    </ScrollArea>
+  );
+}
+
 export default function ComparisonDemo() {
   const t = useTexts(texts);
   return (
@@ -216,6 +414,7 @@ export default function ComparisonDemo() {
       />
       <Example title={t.current} note={t.currentNote} of={WithChoice} />
       <Example title={t.unknown} note={t.unknownNote} of={NotGiven} />
+      <Example title={t.groups} note={t.groupsNote} of={InGroups} />
     </Examples>
   );
 }

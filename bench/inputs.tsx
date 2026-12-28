@@ -29,6 +29,7 @@ import { InlineEdit } from "../registry/ui/inline-edit";
 import { Input } from "../registry/ui/input";
 import { NumberField } from "../registry/ui/number-field";
 import { Radio, RadioGroup } from "../registry/ui/radio-group";
+import { Rating } from "../registry/ui/rating";
 import { SearchField } from "../registry/ui/search-field";
 import { SecretField } from "../registry/ui/secret-field";
 import { SegmentedControl } from "../registry/ui/segmented-control";
@@ -338,6 +339,20 @@ export const inputs = {
             </BaseRadio.Root>
             {period}
           </label>
+        ))}
+      </BaseRadioGroup>
+    ),
+  },
+  rating: {
+    mochi: ({ turn }) => (
+      <Rating label="Shirt" value={(turn % 5) + 1} onValueChange={nothing} />
+    ),
+    bare: ({ turn }) => (
+      <BaseRadioGroup aria-label="Shirt" value={(turn % 5) + 1}>
+        {[1, 2, 3, 4, 5].map((each) => (
+          <BaseRadio.Root key={each} value={each}>
+            {each}
+          </BaseRadio.Root>
         ))}
       </BaseRadioGroup>
     ),

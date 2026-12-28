@@ -619,7 +619,7 @@ await Promise.all(
     await measureRows(language, "ranked-choice");
     await measureRows(language, "price-offers");
     await measureRows(language, "alternatives");
-    await measureRows(language, "parcel-track");
+    await measureRows(language, "step-track");
     for (const each of narrowPages) await narrow(language, each);
   }),
 );

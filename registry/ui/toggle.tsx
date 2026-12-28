@@ -2,6 +2,7 @@
 
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import type { ReactNode } from "react";
+import { ControlCount, nameWithCount } from "./control-count";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import { ToggleIcon } from "./toggle-icon";
@@ -45,13 +46,13 @@ export function Toggle<Value extends string>({
     );
   return (
     <BaseToggle<Value>
-      aria-label={label}
+      aria-label={nameWithCount(label, count)}
       className={classes(
         "ui-toggle ui-hover-fade ui-neighbour",
         pressClass,
         `ui-toggle--${tone}`,
         `ui-toggle--${size}`,
-        label !== undefined && "ui-toggle--icon",
+        label !== undefined && count === undefined && "ui-toggle--icon",
         className,
       )}
       {...rest}
@@ -68,9 +69,7 @@ export function Toggle<Value extends string>({
           {text}
         </span>
       )}
-      {count !== undefined && (
-        <span className="ui-toggle__count ui-tabular">{count}</span>
-      )}
+      {count !== undefined && <ControlCount value={count} />}
     </BaseToggle>
   );
 }

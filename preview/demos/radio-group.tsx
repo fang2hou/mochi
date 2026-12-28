@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FormControlLabel } from "../../registry/ui/form-control-label";
-import { Radio, RadioGroup } from "../../registry/ui/radio-group";
+import { Radio, RadioGroup, RadioTile } from "../../registry/ui/radio-group";
 import {
   type DemoMeta,
   defineTexts,
@@ -40,6 +40,24 @@ export const texts = defineTexts({
     expressNote: "翌日にお届けします。送料は480円です。",
     pickup: "店舗で受け取る",
     pickupNote: "準備ができたらメールでお知らせします。",
+    tiles: "サイズ",
+    tilesNote: "goneを指定すると、売り切れの選択肢も隠さずに表示できます。",
+    size: "サイズ",
+    restock: "5月再入荷",
+    fewLeft: "残り2点",
+    colours: "カラー",
+    coloursNote:
+      "swatchには任意のCSS背景を指定でき、横のラベルで色名を言葉として伝えます。",
+    colour: "カラー",
+    sage: "セージ",
+    clay: "テラコッタ",
+    oat: "オートミール",
+    stripe: "ブルーストライプ",
+    times: "予約時間",
+    time: "開始時間",
+    seats3: "3席",
+    seats1: "1席",
+    full: "満席",
   },
   zh: {
     basic: "基本用法",
@@ -66,6 +84,23 @@ export const texts = defineTexts({
     expressNote: "次日送达，运费 12 元。",
     pickup: "到店自取",
     pickupNote: "备好后会发短信通知。",
+    tiles: "尺码",
+    tilesNote: "设置gone可让已售罄的选项继续显示。",
+    size: "尺码",
+    restock: "5月补货",
+    fewLeft: "仅剩2件",
+    colours: "颜色",
+    coloursNote: "swatch支持任意CSS背景，旁边的文字会标明颜色名称。",
+    colour: "颜色",
+    sage: "鼠尾草绿",
+    clay: "陶土红",
+    oat: "燕麦色",
+    stripe: "墨蓝条纹",
+    times: "预约时段",
+    time: "开始时间",
+    seats3: "3个名额",
+    seats1: "1个名额",
+    full: "已满",
   },
   en: {
     basic: "Basic",
@@ -92,6 +127,24 @@ export const texts = defineTexts({
     expressNote: "Next business day, $5.",
     pickup: "Store pickup",
     pickupNote: "We’ll email you when your order is ready.",
+    tiles: "Sizes",
+    tilesNote: "gone keeps a sold-out option visible.",
+    size: "Size",
+    restock: "Back in May",
+    fewLeft: "2 left",
+    colours: "Colors",
+    coloursNote:
+      "swatch accepts any CSS background, while the label beside it names the color in words.",
+    colour: "Color",
+    sage: "Sage",
+    clay: "Clay",
+    oat: "Oat",
+    stripe: "Blue stripe",
+    times: "Time slots",
+    time: "Start time",
+    seats3: "3 seats",
+    seats1: "1 seat",
+    full: "Full",
   },
 });
 
@@ -240,6 +293,69 @@ function Delivery() {
   );
 }
 
+function Sizes() {
+  const t = useTexts(texts);
+  return (
+    <RadioGroup defaultValue="m" aria-label={t.size} style={{ width: 340 }}>
+      <RadioTile value="xs">XS</RadioTile>
+      <RadioTile value="s">S</RadioTile>
+      <RadioTile value="m">M</RadioTile>
+      <RadioTile value="l" gone>
+        L
+      </RadioTile>
+    </RadioGroup>
+  );
+}
+
+function Colors() {
+  const t = useTexts(texts);
+  return (
+    <RadioGroup
+      defaultValue="sage"
+      aria-label={t.colour}
+      style={{ width: 340 }}
+    >
+      <RadioTile value="sage" swatch="#a9b9a0">
+        {t.sage}
+      </RadioTile>
+      <RadioTile value="clay" swatch="#a9573c">
+        {t.clay}
+      </RadioTile>
+      <RadioTile value="oat" swatch="#f4eee0">
+        {t.oat}
+      </RadioTile>
+      <RadioTile
+        value="stripe"
+        swatch="repeating-linear-gradient(90deg, #2f4a6d 0 3px, #ffffff 3px 6px)"
+      >
+        {t.stripe}
+      </RadioTile>
+    </RadioGroup>
+  );
+}
+
+function Times() {
+  const t = useTexts(texts);
+  return (
+    <RadioGroup defaultValue="10:30" aria-label={t.time} style={{ width: 420 }}>
+      <RadioTile value="09:00" gone={t.full}>
+        9:00
+      </RadioTile>
+      <RadioTile value="10:30" note={t.seats3}>
+        10:30
+      </RadioTile>
+      <RadioTile value="13:00" note={t.seats1}>
+        13:00
+      </RadioTile>
+      <RadioTile value="14:30">14:30</RadioTile>
+      <RadioTile value="16:00">16:00</RadioTile>
+      <RadioTile value="17:30" note={t.seats3}>
+        17:30
+      </RadioTile>
+    </RadioGroup>
+  );
+}
+
 export default function RadioGroupDemo() {
   const t = useTexts(texts);
   return (
@@ -248,6 +364,9 @@ export default function RadioGroupDemo() {
       <Example title={t.row} of={InRow} />
       <Example title={t.withText} of={WithDescription} />
       <Example title={t.cards} note={t.cardsNote} of={Cards} />
+      <Example title={t.tiles} note={t.tilesNote} of={Sizes} />
+      <Example title={t.colours} note={t.coloursNote} of={Colors} />
+      <Example title={t.times} of={Times} />
       <Example title={t.oneDisabled} of={OneDisabled} />
       <Example title={t.disabled} of={Disabled} />
       <Example title={t.scene} of={Delivery} />

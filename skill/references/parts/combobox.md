@@ -8,7 +8,7 @@ Not for: fewer than about 10 options (`select`).
 bunx --bun shadcn@latest add fang2hou/mochi/combobox
 ```
 
-Files: `combobox.tsx`, `combobox.css`. Comes with: `field-box`, `icon`, `option-list`, `part`, `portal-host`, `press`, `typed-entries`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `combobox.tsx`, `combobox.css`. Comes with: `chip`, `chip-remove`, `field-box`, `icon`, `option-list`, `part`, `portal-host`, `press`, `typed-entries`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -52,8 +52,8 @@ export default describePart(
     layers: {
       ".ui-order-summary__items": { slot: "items" },
       ".ui-order-summary__parts": { name: "parts" },
-      ".ui-order-summary__total dd > .ui-text-morph": { text: "total" },
-      ".ui-order-summary__before": { text: "before" },
+      ".ui-order-summary__sum .ui-price__amount": { text: "total" },
+      ".ui-order-summary__sum s": { text: "before" },
       "p.ui-order-summary__note": { text: "footnote", shown: "footnote" },
     },
   },

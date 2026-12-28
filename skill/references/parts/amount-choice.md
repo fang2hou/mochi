@@ -6,7 +6,7 @@ Round amounts of money to choose from, used by `transit-card` and for gift cards
 bunx --bun shadcn@latest add fang2hou/mochi/amount-choice
 ```
 
-Files: `amount-choice.tsx`, `amount-choice.css`. Comes with: `money-format`, `part`, `press`, `radio-group`, `ui-text`. npm: `@base-ui/react@^1.10.0`.
+Files: `amount-choice.tsx`, `amount-choice.css`. Comes with: `money-format`, `part`, `radio-group`, `ui-text`.
 
 ## Components
 

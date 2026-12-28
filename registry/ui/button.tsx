@@ -2,6 +2,7 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import { Children, type ReactNode } from "react";
+import { ControlCount, nameWithCount } from "./control-count";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import "./button.css";
@@ -74,6 +75,8 @@ export interface IconButtonProps extends BaseButtonProps {
   readonly label: string;
   readonly size?: ButtonSize;
   readonly tone?: IconButtonTone;
+  // How many there are of it, beside the icon: what is in the basket, what is new.
+  readonly count?: number;
   readonly tooltip?: boolean;
   readonly tooltipAlign?: "center" | "end";
   readonly tooltipSide?: "bottom" | "top";
@@ -85,6 +88,7 @@ export function IconButton({
   label,
   size = "regular",
   tone = "quiet",
+  count,
   tooltip = true,
   tooltipAlign = "center",
   tooltipSide = "bottom",
@@ -94,7 +98,7 @@ export function IconButton({
 }: IconButtonProps) {
   return (
     <BaseButton
-      aria-label={label}
+      aria-label={nameWithCount(label, count)}
       data-tooltip={tooltip ? label : undefined}
       data-tooltip-align={tooltipAlign === "end" ? "end" : undefined}
       data-tooltip-side={tooltipSide === "top" ? "top" : undefined}
@@ -103,11 +107,13 @@ export function IconButton({
         pressClass,
         `ui-icon-button--${size}`,
         `ui-icon-button--${tone}`,
+        count !== undefined && "ui-icon-button--counted",
         className,
       )}
       {...rest}
     >
       {children}
+      {count !== undefined && <ControlCount value={count} />}
     </BaseButton>
   );
 }

@@ -51,7 +51,7 @@ export default describePart({
   },
   layers: {
     ".ui-toggle__label": { text: "children" },
-    ".ui-toggle__count": { text: "count", shown: "count" },
+    ".ui-control-count": { text: "count", shown: "count" },
     ".ui-toggle:not(.ui-toggle--icon) > .ui-icon": { shown: "leading" },
     ".ui-toggle--icon > .ui-icon": { name: "icon", swap: "leading icon" },
   },

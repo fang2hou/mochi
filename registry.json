@@ -72,6 +72,7 @@
         "fang2hou/mochi/checkbox",
         "fang2hou/mochi/checkpoint",
         "fang2hou/mochi/chip",
+        "fang2hou/mochi/chip-remove",
         "fang2hou/mochi/citation",
         "fang2hou/mochi/code-block",
         "fang2hou/mochi/code-input",
@@ -89,6 +90,7 @@
         "fang2hou/mochi/context-menu",
         "fang2hou/mochi/context-meter",
         "fang2hou/mochi/context-use",
+        "fang2hou/mochi/control-count",
         "fang2hou/mochi/copy-button",
         "fang2hou/mochi/counted-amount",
         "fang2hou/mochi/crossfade",
@@ -201,6 +203,7 @@
         "fang2hou/mochi/presence",
         "fang2hou/mochi/press",
         "fang2hou/mochi/preview-card",
+        "fang2hou/mochi/price",
         "fang2hou/mochi/price-offers",
         "fang2hou/mochi/progress",
         "fang2hou/mochi/proposed-change",
@@ -210,6 +213,7 @@
         "fang2hou/mochi/radio-group",
         "fang2hou/mochi/ranked-choice",
         "fang2hou/mochi/ranking",
+        "fang2hou/mochi/rating",
         "fang2hou/mochi/read-aloud",
         "fang2hou/mochi/reading-place",
         "fang2hou/mochi/reasoning",
@@ -269,6 +273,7 @@
         "fang2hou/mochi/state-sign",
         "fang2hou/mochi/state-strip",
         "fang2hou/mochi/steady-text",
+        "fang2hou/mochi/step-track",
         "fang2hou/mochi/sub-agent",
         "fang2hou/mochi/success-glow",
         "fang2hou/mochi/suggestion",
@@ -933,11 +938,10 @@
       "type": "registry:ui",
       "title": "amount-choice",
       "description": "Round amounts of money to choose from, used by transit-card and for gift cards.",
-      "dependencies": ["@base-ui/react@^1.10.0"],
+      "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/money-format",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/press",
         "fang2hou/mochi/radio-group",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
@@ -1334,10 +1338,11 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Actions triggered on press; IconButton when the icon alone is clear, with its name as label.",
+      "description": "Actions triggered on press; IconButton when the icon alone is clear, with its name as label and count for how many wait behind it.",
       "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
+        "fang2hou/mochi/control-count",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme"
@@ -1445,11 +1450,12 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A page section with a title, content, and actions.",
+      "description": "A page section with a title, content, and actions. CardMedia is a picture from edge to edge, and CardLink in the title makes the whole card one link while its buttons still work: products, articles, events.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
         "fang2hou/mochi/surface",
         "fang2hou/mochi/theme"
       ],
@@ -1538,7 +1544,7 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "A row of equal items one swipes through, on native scrolling with snap points. itemWidth sets the least width, so as many fit as there is room for, and peek how much of the next one shows. Add CarouselControls, or CarouselPrevious, CarouselNext, CarouselDots, and CarouselCount separately; they hide when everything fits. It never plays by itself.",
+      "description": "A row of equal items one swipes through, on native scrolling with snap points. itemWidth sets the least width, so as many fit as there is room for, and peek how much of the next one shows. Add CarouselControls, or CarouselPrevious, CarouselNext, CarouselDots, and CarouselCount separately, or CarouselThumbs with a small picture for each item; they hide when everything fits. It never plays by itself.",
       "categories": ["layout"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1796,10 +1802,14 @@
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",
-      "description": "An attribute, topic, or tag alongside others.",
+      "description": "An attribute, topic, or tag alongside others. onRemove adds a button that takes it off, such as an active filter.",
       "categories": ["content"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/chip-remove",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/chip.tsx",
@@ -1810,6 +1820,31 @@
           "path": "registry/ui/chip.css",
           "type": "registry:ui",
           "target": "@ui/chip.css"
+        }
+      ]
+    },
+    {
+      "name": "chip-remove",
+      "type": "registry:ui",
+      "title": "chip-remove",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chip-remove.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chip-remove.tsx"
+        },
+        {
+          "path": "registry/ui/chip-remove.css",
+          "type": "registry:ui",
+          "target": "@ui/chip-remove.css"
         }
       ]
     },
@@ -1995,6 +2030,8 @@
       "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/chip",
+        "fang2hou/mochi/chip-remove",
         "fang2hou/mochi/field-box",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/option-list",
@@ -2058,11 +2095,12 @@
       "name": "comparison",
       "type": "registry:ui",
       "title": "Comparison",
-      "description": "Two or three things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so.",
+      "description": "Two to four things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so. Values can be nodes, true and false are a check and a dash, group puts rows under a heading, and stickyHead keeps the names in view.",
       "categories": ["evidence"],
-      "dependencies": [],
+      "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/icon",
         "fang2hou/mochi/locale",
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme",
@@ -2241,6 +2279,25 @@
           "path": "registry/ui/context-use.ts",
           "type": "registry:ui",
           "target": "@ui/context-use.ts"
+        }
+      ]
+    },
+    {
+      "name": "control-count",
+      "type": "registry:ui",
+      "title": "control-count",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/control-count.tsx",
+          "type": "registry:ui",
+          "target": "@ui/control-count.tsx"
+        },
+        {
+          "path": "registry/ui/control-count.css",
+          "type": "registry:ui",
+          "target": "@ui/control-count.css"
         }
       ]
     },
@@ -4090,6 +4147,7 @@
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
+        "fang2hou/mochi/price",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
@@ -4324,26 +4382,19 @@
     {
       "name": "parcel-track",
       "type": "registry:ui",
-      "title": "Parcel track",
-      "description": "Where a parcel is, as four or five steps on a quiet line; also cancelled.",
-      "categories": ["shopping"],
+      "title": "parcel-track",
+      "description": "The former name of step-track, for code written with it.",
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/badge",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/step-track",
+        "fang2hou/mochi/theme"
       ],
       "files": [
         {
           "path": "registry/ui/parcel-track.tsx",
           "type": "registry:ui",
           "target": "@ui/parcel-track.tsx"
-        },
-        {
-          "path": "registry/ui/parcel-track.css",
-          "type": "registry:ui",
-          "target": "@ui/parcel-track.css"
         }
       ]
     },
@@ -4881,6 +4932,33 @@
       ]
     },
     {
+      "name": "price",
+      "type": "registry:ui",
+      "title": "Price",
+      "description": "What something costs: before for a former price, from for the least of several, per for a unit or a period. Screen readers hear which amount is which.",
+      "categories": ["shopping"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/price.tsx",
+          "type": "registry:ui",
+          "target": "@ui/price.tsx"
+        },
+        {
+          "path": "registry/ui/price.css",
+          "type": "registry:ui",
+          "target": "@ui/price.css"
+        }
+      ]
+    },
+    {
       "name": "price-offers",
       "type": "registry:ui",
       "title": "Price offers",
@@ -5051,13 +5129,15 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
-      "description": "One of 2 to 5 options that need a sentence each.",
+      "description": "One of 2 to 5 options that need a sentence each. RadioTile is for short choices all in view, such as sizes, colors (swatch), and times: note adds a line, gone keeps a sold-out one in place.",
       "categories": ["forms"],
-      "dependencies": ["@base-ui/react@^1.10.0"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
       ],
       "files": [
         {
@@ -5119,6 +5199,34 @@
           "path": "registry/ui/ranking.ts",
           "type": "registry:ui",
           "target": "@ui/ranking.ts"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars from 1 to 5: an average to read, rounded to halves and exact beside count, or with onValueChange stars to give.",
+      "categories": ["shopping"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/rating.tsx",
+          "type": "registry:ui",
+          "target": "@ui/rating.tsx"
+        },
+        {
+          "path": "registry/ui/rating.css",
+          "type": "registry:ui",
+          "target": "@ui/rating.css"
         }
       ]
     },
@@ -6454,6 +6562,34 @@
       ]
     },
     {
+      "name": "step-track",
+      "type": "registry:ui",
+      "title": "Step track",
+      "description": "Three to five fixed steps and the one reached: a parcel, a checkout, a long form. With onCurrentChange, steps up to reached can be pressed; a step can be failed, the whole cancelled.",
+      "categories": ["navigation"],
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/step-track.tsx",
+          "type": "registry:ui",
+          "target": "@ui/step-track.tsx"
+        },
+        {
+          "path": "registry/ui/step-track.css",
+          "type": "registry:ui",
+          "target": "@ui/step-track.css"
+        }
+      ]
+    },
+    {
       "name": "sub-agent",
       "type": "registry:ui",
       "title": "Subagent",
@@ -7062,6 +7198,7 @@
       "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
+        "fang2hou/mochi/control-count",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",

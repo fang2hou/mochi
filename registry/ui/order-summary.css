@@ -91,15 +91,14 @@
     font-size: var(--text-body);
   }
 
-  .ui-order-summary__total > dd {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-4);
-  }
+  /* Its figure ends where the others end, so what it was stands before it. */
+  .ui-order-summary__sum {
+    --price-size: var(--text-title);
+    --price-line: var(--leading-title);
+    --price-word: var(--text-body);
 
-  .ui-order-summary__before {
-    color: var(--color-text-3);
-    font-size: var(--text-body);
+    flex-direction: row-reverse;
+    gap: var(--space-4);
     font-weight: 400;
   }
 }

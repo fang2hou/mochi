@@ -6,6 +6,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  CarouselThumbs,
 } from "../../../registry/ui/carousel";
 import { Card, CardHeader, CardTitle } from "../../../registry/ui/card";
 import { describePart } from "../description";
@@ -16,7 +17,7 @@ export default describePart({
   component: "Carousel",
   code: "<Carousel label={label}><CarouselContent><CarouselItem>…</CarouselItem></CarouselContent><CarouselControls /></Carousel>",
   root: ".ui-carousel",
-  variants: { controls: ["dots", "count"] },
+  variants: { controls: ["dots", "count", "thumbs"] },
   width: 360,
   restsAfter: 800,
   about:
@@ -28,7 +29,11 @@ export default describePart({
     /* The space before the slash, as a gap a row can hold. */
     [data-cell] .ui-carousel__count { display: inline-flex !important; align-items: baseline; gap: 0.22em; }`,
   recognise: (element) => ({
-    controls: element.querySelector(".ui-carousel__count") ? "count" : "dots",
+    controls: element.querySelector(".ui-carousel__count")
+      ? "count"
+      : element.querySelector(".ui-carousel__thumbs")
+        ? "thumbs"
+        : "dots",
   }),
   render: ({ controls }) => (
     <Carousel label="Meeting rooms" itemWidth={200} peek={16}>
@@ -43,9 +48,15 @@ export default describePart({
           </CarouselItem>
         ))}
       </CarouselContent>
-      {controls === "dots" ? (
-        <CarouselControls />
-      ) : (
+      {controls === "dots" && <CarouselControls />}
+      {controls === "thumbs" && (
+        <CarouselThumbs>
+          {rooms.map((room) => (
+            <span key={room} />
+          ))}
+        </CarouselThumbs>
+      )}
+      {controls === "count" && (
         <CarouselControls>
           <CarouselPrevious />
           <CarouselCount />
@@ -61,6 +72,7 @@ export default describePart({
     ".ui-carousel__item": { width: "fixed", height: "hug" },
     ".ui-carousel__item > .ui-card": { inPlace: true },
     ".ui-card__title": { width: "fixed" },
+    ".ui-carousel__thumb": { width: "fixed", height: "fixed" },
     ".ui-carousel__dot": { width: "fixed", height: "fixed" },
   },
 });

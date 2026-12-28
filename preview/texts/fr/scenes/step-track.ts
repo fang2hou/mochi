@@ -7,4 +7,4 @@ export default {
     way: "En route",
     there: "Livré",
   },
-} satisfies FurtherTexts<typeof import("../../../scenes/parcel-track")>;
+} satisfies FurtherTexts<typeof import("../../../scenes/step-track")>;

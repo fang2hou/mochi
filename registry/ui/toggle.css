@@ -120,14 +120,12 @@
     outline-offset: 2px;
   }
 
-  .ui-toggle__count {
+  .ui-toggle > .ui-control-count {
     color: var(--color-text-2);
-    font-size: var(--text-label);
-    line-height: var(--leading-label);
     font-weight: 500;
   }
 
-  .ui-toggle[data-pressed] .ui-toggle__count {
+  .ui-toggle[data-pressed] > .ui-control-count {
     color: inherit;
   }
 }
