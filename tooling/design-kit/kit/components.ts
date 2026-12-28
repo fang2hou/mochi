@@ -394,10 +394,13 @@ export class ComponentWriter {
         width: size[0],
         height: size[1],
       });
+      // Without auto layout there is nothing to hug.
+      const kept = (size: typeof around.width) =>
+        around.layout === undefined && size === "hug" ? "fixed" : size;
       script.run("node.set", {
         ids: [parent],
-        sizingH: around.width,
-        sizingV: around.height,
+        sizingH: kept(around.width),
+        sizingV: kept(around.height),
       });
     }
     this.#stretched.length = 0;

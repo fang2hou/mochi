@@ -292,7 +292,12 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       .reduce<LayerNote>((all, [, note]) => ({ ...all, ...note }), {});
 
   function partIn(element: Element): SeenUse | undefined {
-    const set = sets.find((each) => each !== own && element.matches(each.root));
+    // A part built on another one has its own class after that of the other.
+    const depth = ({ root }: SetDescription) =>
+      [...element.classList].findLastIndex((name) => root === `.${name}`);
+    const [set] = sets
+      .filter((each) => each !== own && element.matches(each.root))
+      .toSorted((a, b) => depth(b) - depth(a));
     if (set === undefined) return undefined;
     const block = [...element.classList].find((name) =>
       set.root.includes(`.${name}`),
@@ -979,11 +984,12 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     const around = getComputedStyle(element);
     const width = px(style.width);
     const height = isLine ? px(style.borderTopWidth) : px(style.height);
-    const x = isAlone
-      ? (wide - width) / 2
-      : pseudo === "::before"
-        ? px(around.paddingLeft)
-        : wide - px(around.paddingRight) - width;
+    const x =
+      isAlone && /flex|grid/.test(around.display)
+        ? (wide - width) / 2
+        : pseudo === "::before"
+          ? px(around.paddingLeft)
+          : wide - px(around.paddingRight) - width;
     return {
       ...plain,
       name: isLine ? "line" : "point",
@@ -1280,8 +1286,12 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       points.every((each) => each === undefined);
     const words = fieldWords(element) ?? (element.textContent ?? "").trim();
 
-    if (isWords && isBare && !isRoot && note.slot === undefined)
-      return readText(element, words, box, [width, height], note);
+    if (isWords && isBare && !isRoot && note.slot === undefined) {
+      const text = readText(element, words, box, [width, height], note);
+      return common.absolute === undefined
+        ? text
+        : { ...text, absolute: common.absolute };
+    }
 
     let children: SeenLayer[];
     if (isWords) {
