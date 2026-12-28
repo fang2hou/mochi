@@ -337,8 +337,13 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
           : undefined);
       if (swap !== undefined && found instanceof SVGSVGElement) {
         swaps[swap] = icons.get(outlineOf(found)) ?? "";
+        const { paddingLeft, paddingRight } = getComputedStyle(found);
         sizes[swap] = {
-          size: found.getBoundingClientRect().width,
+          // The drawing alone, without the ground a sign has around it.
+          size:
+            found.getBoundingClientRect().width -
+            parseFloat(paddingLeft) -
+            parseFloat(paddingRight),
           stroke: drawingOf(found).paths[0]?.width ?? 0,
         };
       }
@@ -881,7 +886,10 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       box,
       width: note.width ?? sizing[0],
       height: "hug",
-      text: textOf(element, characters),
+      text: {
+        ...textOf(element, characters),
+        ...(note.ownLine && { hasOwnLine: true as const }),
+      },
       ...(note.text !== undefined && { textProperty: note.text }),
       ...(note.shown !== undefined && {
         shownProperty: switchOf(note),
@@ -1283,37 +1291,38 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       const isBlock =
         !style.display.endsWith("flex") || style.flexDirection === "column";
       const isFilling = isBlock && width !== "hug";
-      children = [
-        readText(
-          element,
-          words,
-          isField
+      // The opacity of the element is on its frame, not once more on its words.
+      const inner = readText(
+        element,
+        words,
+        isField
+          ? [
+              padding[3] ?? 0,
+              padding[0] ?? 0,
+              ownBox.width - (padding[1] ?? 0) - (padding[3] ?? 0),
+              heightOf(element, words, padding),
+            ]
+          : isFilling
             ? [
                 padding[3] ?? 0,
-                padding[0] ?? 0,
+                inside.y - ownBox.y,
                 ownBox.width - (padding[1] ?? 0) - (padding[3] ?? 0),
-                heightOf(element, words, padding),
+                inside.height,
               ]
-            : isFilling
-              ? [
-                  padding[3] ?? 0,
-                  inside.y - ownBox.y,
-                  ownBox.width - (padding[1] ?? 0) - (padding[3] ?? 0),
-                  inside.height,
-                ]
-              : [
-                  inside.x - ownBox.x,
-                  inside.y - ownBox.y,
-                  inside.width,
-                  inside.height,
-                ],
-          [isFilling ? "fill" : "hug", "hug"],
-          {
-            name: note.text ?? "text",
-            ...(note.text !== undefined && { text: note.text }),
-          },
-        ),
-      ];
+            : [
+                inside.x - ownBox.x,
+                inside.y - ownBox.y,
+                inside.width,
+                inside.height,
+              ],
+        [isFilling ? "fill" : "hug", "hug"],
+        {
+          name: note.text ?? "text",
+          ...(note.ownLine && { ownLine: true as const }),
+          ...(note.text !== undefined && { text: note.text }),
+        },
+      );
+      children = [isHidden(element) ? inner : changed(inner, { opacity: 1 })];
     } else {
       children = nodes.flatMap((each) => {
         const child =
@@ -1557,6 +1566,7 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     }
     return {
       ...common,
+      ...(!isRoot && element.matches(".dark") && { isDark: true as const }),
       ...(reachesOut && { height: "fixed" as const, isSampleWidth: true }),
       clips:
         (["hidden", "clip"].includes(style.overflowX) && ground.radius > 0) ||

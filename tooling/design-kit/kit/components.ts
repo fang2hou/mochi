@@ -100,7 +100,11 @@ export class ComponentWriter {
     const { text } = seen;
     if (text === undefined) throw new Error("Not a text");
     const style = this.#kit.type.styleOf(text.size, text.weight);
-    if (!text.isOneLine && Math.abs(style.line - text.line) > 0.1)
+    if (
+      !text.isOneLine &&
+      !text.hasOwnLine &&
+      Math.abs(style.line - text.line) > 0.1
+    )
       throw new Error(
         `${component}: "${text.characters.slice(0, 30)}" has a line of ${text.line} px and its style ${style.line} px`,
       );
@@ -222,6 +226,8 @@ export class ComponentWriter {
         },
       });
       script.dress(id, this.#styleOf(drawn, component).id);
+      if (text.hasOwnLine)
+        script.runLast("node.set", { ids: [id], lineHeight: text.line });
       this.#bindLength(id, "maxWidth", drawn.maxWidth);
       if (drawn.ink !== undefined)
         script.bind(id, "fill", palette.id(drawn.ink()));
@@ -294,6 +300,12 @@ export class ComponentWriter {
     });
     if (seen.picture !== undefined) this.#kit.pictures.push([id, seen.picture]);
     this.#paint(id, drawn);
+    if (seen.isDark)
+      script.run("variable.setMode", {
+        ids: [id],
+        collection: this.#kit.collections.appearance,
+        mode: "Dark",
+      });
     this.#bindLength(id, "width", drawn.width);
     this.#bindLength(id, "height", drawn.height);
     this.#bindLength(id, "minWidth", drawn.minWidth);

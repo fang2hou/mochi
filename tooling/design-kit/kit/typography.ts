@@ -185,8 +185,10 @@ export class Typography {
   }
 
   styleOf(size: number, weight: number): TextStyle {
+    // A `strong` in bold words asks for 900, and the browser draws it with the 700 face.
+    const face = Math.min(weight, 700);
     const found = this.styles.find(
-      (each) => Math.abs(each.css - size) < 0.05 && each.weight === weight,
+      (each) => Math.abs(each.css - size) < 0.05 && each.weight === face,
     );
     if (found === undefined)
       throw new Error(`There is no text style of ${size} px at ${weight}`);

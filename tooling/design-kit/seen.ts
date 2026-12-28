@@ -20,6 +20,7 @@ export interface SeenGround {
 }
 
 export interface SeenText {
+  readonly hasOwnLine?: true;
   readonly characters: string;
   readonly size: number;
   readonly line: number;
@@ -84,6 +85,8 @@ export interface SeenLayer {
   };
   readonly opacity: number;
   readonly clips: boolean;
+  /** It keeps the dark side of the colours in either appearance. */
+  readonly isDark?: true;
   readonly ground?: SeenGround;
   readonly layout?: SeenLayout;
   readonly text?: SeenText;
