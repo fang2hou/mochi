@@ -1,0 +1,32 @@
+.pv-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 136px);
+  gap: var(--space-6);
+}
+
+.pv-shelf .ui-price {
+  justify-self: center;
+}
+
+.pv-shelf__picture {
+  background: light-dark(#f0ebe1, #5a554c);
+}
+
+.pv-shelf__seams {
+  fill: none;
+  stroke: #0000003d;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The one in the middle is whole. Its neighbours run out over the edges and show no price. */
+@container pv-scene (width < 460px) {
+  .pv-shelf {
+    grid-template-columns: repeat(3, 148px);
+  }
+
+  .pv-shelf > :not(:nth-child(2)) .ui-price {
+    visibility: hidden;
+  }
+}
