@@ -107,6 +107,13 @@
     line-height: var(--leading-note);
   }
 
+  /* With nothing to say and nothing to choose there would be an empty strip. */
+  .ui-option-popup[data-empty]:has(> .ui-combobox-empty:empty):not(
+      :has(> .ui-combobox-search, > .ui-combobox-footer)
+    ) {
+    visibility: hidden;
+  }
+
   .ui-combobox-footer {
     flex: none;
     padding-top: var(--space-2);

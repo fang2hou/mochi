@@ -17,6 +17,10 @@
     list-style: none;
   }
 
+  .ui-order-summary__items:empty {
+    display: none;
+  }
+
   .ui-order-summary__items > li {
     display: flex;
     align-items: center;
@@ -27,6 +31,9 @@
     flex: none;
     width: 56px;
     height: 56px;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    overflow: hidden;
   }
 
   .ui-order-summary__picture > * {

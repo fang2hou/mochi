@@ -452,7 +452,7 @@ export interface ComboboxContentProps extends Styled<
   readonly sideOffset?: number;
   // Puts a search field with this placeholder over the options.
   readonly search?: string;
-  // Said when nothing matches.
+  // Said when nothing matches. With an empty text no list opens then, for a field whose choices are only typed.
   readonly empty?: ReactNode;
   // Stays under the options, for a button that creates what was not found.
   readonly footer?: ReactNode;

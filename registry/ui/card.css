@@ -170,10 +170,16 @@
     --touch-inline: 0px;
 
     position: static;
+    padding: 0;
+    border: 0;
     border-radius: var(--surface-radius-card);
     corner-shape: squircle;
+    background: none;
     color: inherit;
+    font: inherit;
+    text-align: start;
     text-decoration: none;
+    cursor: pointer;
     outline: none;
   }
 

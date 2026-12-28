@@ -36,6 +36,11 @@
     text-align: center;
   }
 
+  /* A value may be a part with a width of its own, such as a radio. */
+  .ui-comparison__table td > * {
+    margin-inline: auto;
+  }
+
   .ui-comparison__table tr > :first-child {
     width: 24%;
     padding-inline-start: 0;
