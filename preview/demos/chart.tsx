@@ -1,3 +1,4 @@
+import { dayOf, isoOf } from "../../registry/ui/calendar-days";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import {
@@ -7,6 +8,7 @@ import {
   PieChart,
   Sparkline,
 } from "../../registry/ui/chart";
+import { StateStrip, type StripDay } from "../../registry/ui/state-strip";
 import { StatGroup, StatTile } from "../../registry/ui/stat-tile";
 import {
   Table,
@@ -31,6 +33,16 @@ export const meta: DemoMeta = {
 
 export const texts = defineTexts({
   ja: {
+    strip: "日ごとの稼働状況",
+    stripNote:
+      "すべての日を表示する幅がない場合は、直近の日だけが表示されます。",
+    signIn: "サインイン",
+    sync: "ファイル同期",
+    up: "正常稼働",
+    slow: "性能低下",
+    down: "サービス停止",
+    slowFor: "3時間10分の性能低下",
+    downFor: "42分間のサービス停止",
     bars: "棒グラフ",
     barsNote:
       "xKey で横軸のキーを、config で系列を指定します。Date はページの言語に合わせて表記されます。",
@@ -79,6 +91,15 @@ export const texts = defineTexts({
     scale: 100,
   },
   zh: {
+    strip: "每日运行状态",
+    stripNote: "空间不足以容纳全部天数时，仅显示最近的日期。",
+    signIn: "登录",
+    sync: "文件同步",
+    up: "运行正常",
+    slow: "性能下降",
+    down: "服务中断",
+    slowFor: "性能下降3小时10分钟",
+    downFor: "服务中断42分钟",
     bars: "柱状图",
     barsNote:
       "xKey 指定横轴字段，config 定义数据系列，Date 会按页面语言格式化。",
@@ -125,6 +146,16 @@ export const texts = defineTexts({
     scale: 7,
   },
   en: {
+    strip: "Daily status",
+    stripNote:
+      "When there isn’t room for every day, only the latest days are shown.",
+    signIn: "Sign-in",
+    sync: "File sync",
+    up: "Operational",
+    slow: "Degraded",
+    down: "Outage",
+    slowFor: "Slow for 3 h 10 min",
+    downFor: "Down for 42 min",
     bars: "Bar chart",
     barsNote:
       "xKey sets the field along the axis and config defines the series; Date values follow the page locale.",
@@ -401,6 +432,48 @@ function InTiles() {
   );
 }
 
+const daysBefore = (count: number) => {
+  const day = new Date();
+  day.setDate(day.getDate() - count);
+  return isoOf(dayOf(day));
+};
+
+function StatusDays() {
+  const t = useTexts(texts);
+  const states = {
+    up: { label: t.up, tone: "success" },
+    slow: { label: t.slow, tone: "warning" },
+    down: { label: t.down, tone: "danger" },
+  } as const;
+  const signIn = Array.from({ length: 90 }, (_, index): StripDay => {
+    const before = 89 - index;
+    const day = daysBefore(before);
+    if (before === 12) return { day, state: "slow", note: t.slowFor };
+    if (before === 41) return { day, state: "down", note: t.downFor };
+    return { day, state: "up" };
+  });
+  const sync = Array.from({ length: 90 }, (_, index): StripDay => {
+    const before = 89 - index;
+    const day = daysBefore(before);
+    if (before > 74) return { day, state: null };
+    return before === 5 || before === 6
+      ? { day, state: "slow", note: t.slowFor }
+      : { day, state: "up" };
+  });
+  return (
+    <div style={{ display: "grid", gap: "var(--space-8)", width: 640 }}>
+      <div style={{ display: "grid", gap: "var(--space-3)" }}>
+        <span className="ui-label">{t.signIn}</span>
+        <StateStrip label={t.signIn} data={signIn} config={states} />
+      </div>
+      <div style={{ display: "grid", gap: "var(--space-3)" }}>
+        <span className="ui-label">{t.sync}</span>
+        <StateStrip label={t.sync} data={sync} config={states} />
+      </div>
+    </div>
+  );
+}
+
 function InRows() {
   const t = useTexts(texts);
   return (
@@ -530,6 +603,7 @@ export default function ChartDemo() {
       <Example title={t.newValues} note={t.newValuesNote} of={NewValues} />
       <Example title={t.inTiles} of={InTiles} />
       <Example title={t.inRows} of={InRows} />
+      <Example title={t.strip} note={t.stripNote} of={StatusDays} />
       <Example title={t.belowZero} of={BelowZero} />
       <Example title={t.onTheWay} of={OnTheWay} />
       <Example title={t.noData} of={NoData} />

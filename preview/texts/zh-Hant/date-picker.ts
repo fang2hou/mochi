@@ -2,6 +2,10 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    period: "日期範圍",
+    periodNote: '設定mode="range"後，單一輸入框即可容納開始與結束日期。',
+    reporting: "統計期間",
+    openEnd: "可選的結束日期",
     basic: "基本用法",
     empty: "未選取狀態",
     kept: "隱藏清除按鈕",
@@ -12,7 +16,6 @@ export default {
     langsNote: "日期格式、星期與按鈕文字皆跟隨頁面語系。",
     disabled: "停用",
     due: "截止日期",
-    scene: "起迄日期區間",
     sceneNote: "串聯兩個日期選擇器，讓結束日期不會早於開始日期。",
     start: "開始日期",
     end: "結束日期",

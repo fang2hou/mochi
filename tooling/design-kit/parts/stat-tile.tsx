@@ -1,3 +1,4 @@
+import { StatChange } from "../../../registry/ui/stat-change";
 import { StatGroup, StatTile } from "../../../registry/ui/stat-tile";
 import { describePart, yesOrNo } from "../description";
 
@@ -11,7 +12,7 @@ export default describePart(
     isOnDesk: () => true,
     // One line each, so this is where the last line stands too, under the name the reader knows.
     sheet:
-      "[data-cell] .ui-stat-tile__figure { align-items: baseline !important; }",
+      "[data-cell] .ui-stat-tile__figure { align-items: baseline !important; align-self: auto !important; }",
     recognise: (element) => ({
       primary: String(element.hasAttribute("data-primary")),
       loading: String(element.querySelector("[aria-busy='true']") !== null),
@@ -24,6 +25,9 @@ export default describePart(
           value={loading === "true" ? undefined : "24"}
           unit="items"
           primary={primary === "true"}
+          change={
+            <StatChange value={-0.12} better="down" note="from last week" />
+          }
         />
       </StatGroup>
     ),
@@ -33,6 +37,10 @@ export default describePart(
       // As high as it is, so that its words get the box of one baseline.
       ".ui-stat-tile__figure": { height: "fixed" },
       ".ui-stat-tile__value": { text: "value" },
+      ".ui-stat-tile__change": { name: "change", shown: "show change" },
+      ".ui-stat-change__figure": { width: "hug" },
+      ".ui-stat-change__figure > strong": { text: "change" },
+      ".ui-stat-change > span:last-child": { text: "change note" },
       ".ui-stat-tile__unit": { text: "unit", shown: "unit" },
       // Its grounds are those of the tile.
       ".ui-skeleton": { inPlace: true, name: "skeleton" },

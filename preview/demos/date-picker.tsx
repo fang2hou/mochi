@@ -16,6 +16,11 @@ export const meta: DemoMeta = {
 
 export const texts = defineTexts({
   ja: {
+    period: "期間の選択",
+    periodNote:
+      'mode="range"を指定すると、1つの入力欄で開始日と終了日を扱えます。',
+    reporting: "集計期間",
+    openEnd: "終了日未定の期間",
     basic: "基本",
     empty: "未選択",
     kept: "クリアボタンなし",
@@ -26,13 +31,16 @@ export const texts = defineTexts({
     langsNote: "日付の書式、曜日、ラベルはロケールに従います。",
     disabled: "無効",
     due: "期限",
-    scene: "開始日と終了日",
     sceneNote: "終了日は開始日より前を選べません。",
     start: "開始日",
     end: "終了日",
     open: "未定",
   },
   zh: {
+    period: "日期范围",
+    periodNote: '设置mode="range"后，单个输入框即可容纳开始和结束日期。',
+    reporting: "统计周期",
+    openEnd: "可选的结束日期",
     basic: "基本用法",
     empty: "未选择",
     kept: "隐藏清除按钮",
@@ -43,13 +51,16 @@ export const texts = defineTexts({
     langsNote: "格式、星期和按钮文字都跟随界面语言。",
     disabled: "禁用",
     due: "截止日期",
-    scene: "日期范围",
     sceneNote: "结束日期不能早于开始日期。",
     start: "开始日期",
     end: "结束日期",
     open: "待定",
   },
   en: {
+    period: "Date range",
+    periodNote: 'With mode="range", one field holds both days.',
+    reporting: "Reporting period",
+    openEnd: "Open end date",
     basic: "Basic",
     empty: "Empty",
     kept: "Without clear button",
@@ -61,7 +72,6 @@ export const texts = defineTexts({
       "The date format, weekdays, and button labels follow the page locale.",
     disabled: "Disabled",
     due: "Due date",
-    scene: "Date range",
     sceneNote:
       "Pair two pickers so the end date can’t be set earlier than the start date.",
     start: "Start date",
@@ -92,6 +102,24 @@ function Empty() {
       value={date}
       onChange={setDate}
       style={{ width: 200 }}
+    />
+  );
+}
+
+function Reporting() {
+  const t = useTexts(texts);
+  const [period, setPeriod] = useState({
+    from: "2026-12-07",
+    to: "2026-12-18",
+  });
+  return (
+    <DatePicker
+      mode="range"
+      label={t.reporting}
+      value={period}
+      onChange={setPeriod}
+      max="2026-12-31"
+      style={{ width: 260 }}
     />
   );
 }
@@ -265,11 +293,12 @@ export default function DatePickerDemo() {
     <Examples>
       <Example title={t.basic} of={Basic} />
       <Example title={t.empty} of={Empty} />
+      <Example title={t.period} note={t.periodNote} of={Reporting} />
       <Example title={t.kept} note={t.keptNote} of={Kept} />
       <Example title={t.bounds} note={t.boundsNote} of={Bounds} />
       <Example title={t.disabled} of={Disabled} />
       <Example title={t.langs} note={t.langsNote} of={Languages} />
-      <Example title={t.scene} note={t.sceneNote} of={Period} />
+      <Example title={t.openEnd} note={t.sceneNote} of={Period} />
     </Examples>
   );
 }

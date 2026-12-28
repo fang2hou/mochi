@@ -11,6 +11,7 @@ import {
   ComboboxTrigger,
   ComboboxValue,
 } from "../../registry/ui/combobox";
+import { Field, FieldLabel } from "../../registry/ui/field";
 import { Icon } from "../../registry/ui/icon";
 import {
   type DemoMeta,
@@ -27,6 +28,11 @@ export const meta: DemoMeta = {
 
 export const texts = defineTexts({
   ja: {
+    adding: "新しい項目の追加",
+    addingNote:
+      "カンマや改行で区切られた複数のメールアドレスを一度に貼り付けられます。",
+    inviteTo: "プロジェクトに招待",
+    nameOrMail: "名前またはメールアドレス",
     cities: [
       "札幌市",
       "仙台市",
@@ -76,6 +82,10 @@ export const texts = defineTexts({
     hr: "人事部",
   },
   zh: {
+    adding: "添加新条目",
+    addingNote: "可一次粘贴多个邮箱地址，用逗号或换行分隔。",
+    inviteTo: "邀请加入项目",
+    nameOrMail: "姓名或邮箱地址",
     cities: [
       "北京市",
       "上海市",
@@ -124,6 +134,11 @@ export const texts = defineTexts({
     hr: "人事部",
   },
   en: {
+    adding: "Add new entries",
+    addingNote:
+      "Paste several addresses at once, separated by commas or line breaks.",
+    inviteTo: "Invite to the project",
+    nameOrMail: "Name or email address",
     cities: [
       "Atlanta",
       "Austin",
@@ -179,7 +194,7 @@ export const texts = defineTexts({
 type Person = {
   readonly value: string;
   readonly label: string;
-  readonly team: string;
+  readonly team?: string;
 };
 
 function Basic() {
@@ -328,6 +343,55 @@ function Guests() {
   );
 }
 
+function Invite() {
+  const t = useTexts(texts);
+  const people: readonly Person[] = [
+    { value: "sato", label: t.sato, team: t.sales },
+    { value: "suzuki", label: t.suzuki, team: t.dev },
+    { value: "takahashi", label: t.takahashi, team: t.design },
+    { value: "tanaka", label: t.tanaka, team: t.dev },
+  ];
+  const [invited, setInvited] = useState<Person[]>([
+    { value: "sato", label: t.sato, team: t.sales },
+    { value: "studio@example.com", label: "studio@example.com" },
+  ]);
+  return (
+    <Field style={{ width: 440 }}>
+      <FieldLabel>{t.inviteTo}</FieldLabel>
+      <Combobox
+        multiple
+        items={people}
+        value={invited}
+        onValueChange={setInvited}
+        create={(typed) =>
+          /^\S+@\S+\.\S+$/.test(typed)
+            ? { value: typed, label: typed }
+            : undefined
+        }
+      >
+        <ComboboxChips<Person> placeholder={t.nameOrMail}>
+          {(chosen) =>
+            chosen.map((person) => (
+              <ComboboxChip key={person.value}>{person.label}</ComboboxChip>
+            ))
+          }
+        </ComboboxChips>
+        <ComboboxContent>
+          {(person: Person) => (
+            <ComboboxItem
+              key={person.value}
+              value={person}
+              description={person.team}
+            >
+              {person.label}
+            </ComboboxItem>
+          )}
+        </ComboboxContent>
+      </Combobox>
+    </Field>
+  );
+}
+
 export default function ComboboxDemo() {
   const t = useTexts(texts);
   return (
@@ -337,6 +401,7 @@ export default function ComboboxDemo() {
       <Example title={t.disabled} of={Disabled} />
       <Example title={t.inside} note={t.insideNote} of={Owner} />
       <Example title={t.scene} note={t.sceneNote} of={Guests} />
+      <Example title={t.adding} note={t.addingNote} of={Invite} />
     </Examples>
   );
 }

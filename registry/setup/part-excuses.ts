@@ -73,6 +73,11 @@ export const excusedInParts: readonly Excuse[] = [
     because: "Copies from before it was a token, which has the same value.",
   },
   inside(
+    "bar.css",
+    "ui-meter__ ui-progress__",
+    "The one sheet of a meter and a progress bar.",
+  ),
+  inside(
     /\/(?:address-places|combobox|input|number-field|postal-code-field|search-field|select)\.tsx$/,
     "ui-field-box__plate ui-field-box__control ui-field-trigger__",
     "The frame of all fields, which each of them fills itself.",

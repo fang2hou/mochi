@@ -1,0 +1,35 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-stat-change {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-2);
+    min-width: 0;
+    color: var(--color-text-2);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 500;
+    white-space: normal;
+  }
+
+  .ui-stat-change__figure {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-1);
+    color: var(--color-text-strong);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* These say first what it is compared with. */
+  .ui-stat-change:is(:lang(ja), :lang(zh), :lang(ko))
+    > .ui-stat-change__figure {
+    order: 1;
+  }
+
+  .ui-stat-change__figure > .ui-icon {
+    align-self: center;
+  }
+}

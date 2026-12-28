@@ -8,7 +8,7 @@ Not for: progress (`progress`).
 bunx --bun shadcn@latest add fang2hou/mochi/meter
 ```
 
-Files: `meter.tsx`, `meter.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `meter.tsx`, `meter.css`. Comes with: `bar`, `part`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

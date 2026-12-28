@@ -11,6 +11,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `context-menu`: Commands opened on right-click. Not for: the only way to run a command; add a `menu` too.
 - `menu`: A menu of commands opened by a button. Not for: form selection (`select`), or one to two actions that fit inline (`button`).
 - `menubar`: All commands of a desktop-like app, such as an editor, in a row of menus. While one is open, the pointer and the arrow keys open its neighbor. The rows are those of `menu` under names like `MenubarItem`. Not for: a single menu (`menu`), a website’s navigation (`navigation-menu`), or frequent actions as icons (`toolbar`).
+- `segmented-control`: One of 2 to 4 visible short options, like a view, mode, or period. Not for: full content panels (`tabs`), or multi-select (`toggle-group`).
 - `toggle`: One button that stays pressed: a filter, a pin. Not for: a setting in a form (`switch`).
 - `toggle-group`: Grouped toggles with single or multiple selection. Not for: choosing one option from a small set (`segmented-control`).
 - `toolbar`: Row of controls for one target with arrow-key navigation. Not for: page-level actions (`page-header`).
@@ -20,15 +21,15 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `address-field`: A postal address as on an envelope: postal code, places and number on one line, and building, with data from `source` for `japan` or `china`. Not for: a single place name from a list (`combobox`), or a free-form address (`textarea`).
 - `checkbox`: Opt-in agreement or multi-select list items submitted with a form. Not for: settings that apply immediately (`switch`).
 - `code-input`: One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Password managers stay away; `source="authenticator"` lets them fill the code, and `pasteButton` puts a button of ours in the place of their sign. Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
-- `combobox`: Filtering many options by typing; multi-select renders chips. Not for: fewer than about 10 options (`select`).
+- `combobox`: Filtering many options by typing; multi-select renders chips. With `create` it also takes what is typed and in no list, such as the email address of a guest: the function returns the new value, or undefined where the text cannot be one. With `multiple`, a comma ends an entry and several can be pasted at once. Not for: fewer than about 10 options (`select`).
 - `field`: A label, description, and error message for one control; `Fieldset` for a group. Not for: controls with inline labels (`checkbox`, `radio-group`, `switch`).
+- `file-drop`: Choosing or dropping files in a form. `onFiles` gets the files that keep to `accept`, `maxBytes`, and `multiple`, as soon as they are chosen; the others are listed with the reason. Its children are one `Attachment` for each file taken, with progress and remove button. Not for: files in a chat message (`composer` takes them with `onFiles`).
 - `inline-edit`: Read-first text edited in place, such as a title or name. Not for: a form (`input` in a `field`).
 - `input`: One line of text. Not for: search (`search-field`), numbers (`number-field`), or edit-in-place titles (`inline-edit`).
 - `number-field`: A number with steps and a unit. Not for: numeric strings like ZIP codes (`input`), or approximate values (`slider`).
 - `radio-group`: One of 2 to 5 options that need a sentence each. Not for: single-word options (`segmented-control`).
 - `search-field`: Search or filter input with a clear button.
 - `secret-field`: An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as `saved`; it is shown by them alone until it is replaced. Password managers stay away. Not for: the password of a login (`input` with its type), or one-time codes and PINs (`code-input`).
-- `segmented-control`: One of 2 to 4 visible short options, like a view, mode, or period. Not for: full content panels (`tabs`), or multi-select (`toggle-group`).
 - `select`: One or more of 5 to 20 known options, composed as JSX. Not for: 2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).
 - `simple-select`: Data-driven `select` from an options array, with aligned columns of metrics. Not for: options needing custom layout (`select`).
 - `slider`: A rough amount or a range on a scale. Not for: an exact number (`number-field`).
@@ -38,9 +39,9 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Time
 
 - `availability`: Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone. Not for: a single date (`calendar`), or a start and end time for one person (`time-range-picker`).
-- `calendar`: Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. Not for: a date in a form (`date-picker`).
+- `calendar`: Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses, and `dayNote` puts a price or a word under a day. Not for: a date in a form (`date-picker`).
 - `date-label`: A date in words with its weekday.
-- `date-picker`: A date in a form.
+- `date-picker`: A date in a form, or a first and a last day in one field with `mode="range"`. Takes `unavailable` and `dayNote` like `calendar`. Not for: times of a day (`time-range-picker`).
 - `elapsed-time`: Live timer from a start time.
 - `time-range-picker`: Start and end time picker within a single day.
 
@@ -81,16 +82,16 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Data display
 
 - `avatar`: A person’s photo, short name, or initials; group with `AvatarGroup`.
-- `chart`: Bars, lines, areas, a share of a whole (`PieChart`), and a small `Sparkline` for a tile or a table row. `config` names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; `loading` and `empty` keep the height. Not for: one figure (`stat-tile`), one share of a limit (`meter`, `circular-progress`), or exact comparison of many values (`table`). For more than five series, group the smallest.
+- `chart`: Bars, lines, areas, a share of a whole (`PieChart`), a small `Sparkline` for a tile or a table row, and a bar per day for the state of a service (`StateStrip` in `state-strip`). `config` names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; `loading` and `empty` keep the height. Not for: one figure (`stat-tile`), one share of a limit (`meter`, `circular-progress`), or exact comparison of many values (`table`). For more than five series, group the smallest.
 - `chip`: An attribute, topic, or tag alongside others. Not for: status (`badge`) or filter buttons (`toggle`).
 - `code-block`: Code snippet with filename and copy button (`CodeBlock`), or a one-line command (`CodeCommand`). Not for: keyboard shortcuts (`kbd`) or editable code.
 - `data-table`: Records with sorting (rows glide to their new places), search, row selection with an action bar, column visibility and widths, pages, and a sticky header via `maxHeight`; each is off until its prop turns it on. Below `cardsBelow` (560 px), rows become cards titled by the `primary` column. Without `rowCount` it sorts, searches, and pages `data` itself; with `rowCount` it shows `data` as given and only reports changes, so a server or another table engine can drive it. Not for: a short static table (`table`), or rows that open something (`list`).
 - `icon`: Renders any Lucide icon at five sizes with matched stroke widths. Use `lucide-react` outlines by default; use `lucide-extended-react` filled icons for active states (`pressedIcon` on `toggle`) and duotone icons for large, subtle spots like an `empty-state` (20 px and up, best in light mode). Not for: icons on tinted tiles (except the type icon in `preview-card`), or agent, reasoning, and voice icons (`agent-icons`).
 - `kbd`: Displays a key or shortcut inline or at row end.
-- `list`: Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. Not for: metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).
+- `list`: Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. `unread` on a `ListRow` puts a dot before it, which is announced too and fades once it is false. Not for: metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).
 - `metadata`: Single-line facts or counts distinguished by spacing and weight (`InlineMeta`, `InlineCounts`), or two-column key-value pairs (`DescriptionList`). Not for: status (`badge`), aligned multi-row columns (`list`, `table`), or headline page metrics (`stat-tile`).
 - `prose`: Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll. Not for: interface text, or a message in a chat (`message` includes it).
-- `stat-tile`: A labeled metric; one in a group can be marked primary. Not for: numbers inside a sentence or row.
+- `stat-tile`: A labeled metric; one in a group can be marked primary. `change` takes a `StatChange` against an earlier figure; `null` keeps its line while it loads. Not for: numbers inside a sentence or row.
 - `table`: Records compared column by column. Not for: rows that open something (`list`).
 - `timeline`: Dated entries one after another: a changelog, comments with replies, the history of a record, a support ticket, or an incident. Turn `line` off for a conversation, where each entry stands for itself. Not for: a chat with an agent (`message`), its steps (`agent-steps`), or a fixed sequence with an end (`parcel-track`).
 
@@ -283,6 +284,8 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `soft-plates`: Animates list highlight surfaces in the browser along the path computed by `soft-ground`.
 - `soft-shape`: Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.
 - `spinner-film`: The frames of the kneaded `spinner` as one path, so a transform alone plays them.
+- `stat-change`: How a figure has changed, for `change` of `StatTile`. `value` is a share such as 0.12, unless `format` says otherwise, and `better` says whether up or down is good; without it the change is neutral. Not for: the lines of a changed file (`file-changes`).
+- `state-strip`: One bar per day for the state of a service, as on a status page. `data` lists `{ day, state, note }` from the oldest day on, and `config` gives each state its label and tone. Trouble stands higher as well as in another color, and a narrow strip shows the latest days only. Not for: figures over time (`chart`).
 - `steady-text`: Works out how much of a text that comes in lumps is to be shown, for `use-steady-text`.
 - `success-glow`: Subtle edge glow on a custom control after its checkmark draws: call `successGlow(control, { after })` in the press handler. Configured with `--glow-color`, `--glow-spread`, and `--glow-duration`. Not for: `feedback`, `checkbox`, and `toast`, which include it; background value changes, initial render, errors, or decoration.
 - `text-diff`: Computes shared characters and per-character interpolation paths between two strings, even mid-transition.

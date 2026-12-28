@@ -1,6 +1,6 @@
 # calendar
 
-Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`.
+Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses, and `dayNote` puts a price or a word under a day.
 
 Not for: a date in a form (`date-picker`).
 
@@ -8,18 +8,23 @@ Not for: a date in a form (`date-picker`).
 bunx --bun shadcn@latest add fang2hou/mochi/calendar
 ```
 
-Files: `calendar.tsx`, `calendar.css`. Comes with: `button`, `calendar-days`, `icon`, `part`, `press`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `calendar.tsx`, `calendar.css`. Comes with: `button`, `calendar-days`, `icon`, `part`, `press`, `time-format`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `Calendar`: `value: string`, `onChange: (value: string) => void`, `min?: string`, `max?: string`, `clearable?: boolean`, `weekStart?: Weekday`, `locale?: string`, `dayRef?: Ref<HTMLButtonElement>`, `previousLabel?: string`, `nextLabel?: string`, `todayLabel?: string`, `clearLabel?: string`; plus the props of `<div>`
-  - `value`: Dates are written "2026-12-07"; an empty string is no date.
-  - `locale`: For a part in another language than the page; without it the language of the page holds.
+- `Calendar`: `dayRef?: Ref<HTMLButtonElement>`, `previousLabel?: string`, `nextLabel?: string`, `todayLabel?: string`, `clearLabel?: string`, `min?: string`, `max?: string`, `unavailable?: (day: string) => boolean`, `dayNote?: (day: string) => string | undefined`, `clearable?: boolean`, `weekStart?: Weekday`, `locale?: string`, `mode?: "single" | "range"`, `value: string | DayRange`, `onChange: (value: string) => void | (value: DayRange) => void`; plus the props of `<div>`
   - `dayRef`: The one day the Tab key reaches, for whoever opens the calendar and moves the focus into it.
+  - `unavailable`: A day that is taken: it stays in view, cannot be chosen, and no range goes across it.
+  - `dayNote`: A few letters below the day, such as its price.
+  - `locale`: For a part in another language than the page; without it the language of the page holds.
+  - `mode`: A first and a last day. Two months stand side by side where there is room.
+  - `value`: Dates are written "2026-12-07"; an empty string is no date.
+  - `onChange`: Called once both days are chosen, or with two empty ones when the range is cleared.
 
 ## Types
 
 - `Weekday`: `0 | 1 | 2 | 3 | 4 | 5 | 6`
+- `DayRange`: `{ from: string; to: string }`
 
 ## Sample
 

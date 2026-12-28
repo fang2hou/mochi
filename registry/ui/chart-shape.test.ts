@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import {
   arcOf,
+  daysThatFit,
   type ChartLook,
   departureOf,
   mixLooks,
@@ -58,4 +59,10 @@ test("points go on from where they were, new ones come in beside them", () => {
 
 test("a whole ring is still drawn", () => {
   expect(arcOf(0, 1, 90, 60)).toContain("A90 90 0 1 1");
+});
+
+test("a strip shows all days, whole months, or what fits", () => {
+  expect([600, 540, 320, 100].map((room) => daysThatFit(90, room))).toEqual([
+    90, 90, 30, 16,
+  ]);
 });

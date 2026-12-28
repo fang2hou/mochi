@@ -2,6 +2,11 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    adding: "Ajout de nouvelles entrées",
+    addingNote:
+      "Collez plusieurs adresses en une fois, séparées par des virgules ou des retours à la ligne.",
+    inviteTo: "Inviter au projet",
+    nameOrMail: "Nom ou adresse e-mail",
     cities: [
       "Angers",
       "Bordeaux",

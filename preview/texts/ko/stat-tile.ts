@@ -2,6 +2,13 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    compared: "전월 대비 변화",
+    comparedNote:
+      "better는 증가와 감소 중 어느 쪽이 긍정적인지 지정합니다. 생략하면 변화가 중립으로 표시됩니다.",
+    orders: "주문 수",
+    returns: "반품 수",
+    visitors: "방문자 수",
+    since: "전월 대비",
     basic: "기본",
     main: "핵심 지표 강조",
     noted: "보조 설명 포함",
