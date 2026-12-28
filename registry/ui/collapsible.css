@@ -134,6 +134,6 @@
   }
 
   .ui-collapsible__panel[data-framed] > .ui-collapsible__content {
-    padding: var(--space-6) var(--space-7);
+    padding: var(--space-6) var(--block-inset);
   }
 }
