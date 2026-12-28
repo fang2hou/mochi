@@ -984,11 +984,12 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     const around = getComputedStyle(element);
     const width = px(style.width);
     const height = isLine ? px(style.borderTopWidth) : px(style.height);
-    const x = isAlone && /flex|grid/.test(around.display)
-      ? (wide - width) / 2
-      : pseudo === "::before"
-        ? px(around.paddingLeft)
-        : wide - px(around.paddingRight) - width;
+    const x =
+      isAlone && /flex|grid/.test(around.display)
+        ? (wide - width) / 2
+        : pseudo === "::before"
+          ? px(around.paddingLeft)
+          : wide - px(around.paddingRight) - width;
     return {
       ...plain,
       name: isLine ? "line" : "point",
