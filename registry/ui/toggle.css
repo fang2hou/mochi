@@ -122,6 +122,7 @@
 
   .ui-toggle > .ui-control-count {
     color: var(--color-text-2);
+    line-height: inherit;
     font-weight: 500;
   }
 

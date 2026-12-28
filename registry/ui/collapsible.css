@@ -88,6 +88,8 @@
     --panel-least: round(up, var(--surface-radius-control) * 2, 1px);
     --panel-gap: var(--space-4);
     --panel-half: calc(var(--duration-screen) / 2);
+    /* The panel has the ground a badge has elsewhere. */
+    --badge-ground: var(--color-fill);
     min-height: var(--panel-least);
     margin-block: var(--panel-gap) 0;
     overflow: clip;

@@ -170,11 +170,17 @@
     --touch-inline: 0px;
 
     position: static;
+    padding: 0;
+    border: 0;
     border-radius: var(--surface-radius-card);
     corner-shape: squircle;
+    background: none;
     color: inherit;
+    font: inherit;
+    text-align: inherit;
     text-decoration: none;
     outline: none;
+    cursor: pointer;
   }
 
   .ui-card--small .ui-card__link {
