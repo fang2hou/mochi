@@ -705,7 +705,7 @@ interface StoryCardProps {
 function LeadingStory({ story, onOpen }: StoryCardProps) {
   const isPhone = useNarrow(600);
   return (
-    <Card size="large">
+    <Card>
       <CardMedia ratio={isPhone ? 16 / 9 : 2.5}>{story.picture}</CardMedia>
       <h2 style={largeTitle}>
         <CardLink render={<button type="button" />} onClick={onOpen}>
@@ -721,7 +721,7 @@ function LeadingStory({ story, onOpen }: StoryCardProps) {
 function StoryCard({ story, onOpen }: StoryCardProps) {
   const t = useTexts(texts);
   return (
-    <Card size="small">
+    <Card>
       <CardMedia ratio={16 / 9}>{story.picture}</CardMedia>
       <CardTitle render={<h3 />}>
         <CardLink render={<button type="button" />} onClick={onOpen}>
@@ -965,9 +965,9 @@ function FrontPage() {
 
 function CardToCome() {
   return (
-    <Card size="small">
+    <Card>
       <CardMedia ratio={16 / 9} />
-      <Skeleton width="80%" line="var(--leading-body)" />
+      <Skeleton width="80%" line="var(--leading-title)" />
       <Skeleton width="45%" line="var(--leading-note)" />
     </Card>
   );
