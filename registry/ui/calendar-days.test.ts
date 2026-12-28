@@ -82,6 +82,19 @@ test("a range goes either way, but not across a day that is taken", () => {
   expect(rangeOf("2027-02-27", "2027-03-03", isTaken)).toBeUndefined();
 });
 
+test("a stay of nights ends on a day that is taken, and never on its first one", () => {
+  const isTaken = (iso: string) => iso === "2027-03-01";
+  const stay = (one: string, other: string) =>
+    rangeOf(one, other, isTaken, "nights");
+  expect(stay("2027-02-26", "2027-03-01")).toEqual({
+    from: "2027-02-26",
+    to: "2027-03-01",
+  });
+  expect(stay("2027-02-26", "2027-03-02")).toBeUndefined();
+  expect(stay("2027-03-01", "2027-03-02")).toBeUndefined();
+  expect(stay("2027-02-26", "2027-02-26")).toBeUndefined();
+});
+
 test("each week has the part of the range that lies in the month", () => {
   const range = { from: "2026-12-10", to: "2027-01-04" };
   expect(bandsOf({ year: 2026, month: 11 }, 1, range)).toEqual([

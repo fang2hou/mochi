@@ -25,6 +25,7 @@ import {
   monthsBetween,
   movedDay,
   parseIso,
+  type RangeUnit,
   rangeOf,
   sameMonth,
   shiftMonth,
@@ -45,13 +46,14 @@ import { watchSize } from "./together";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./calendar.css";
 
-export type { DayRange } from "./calendar-days";
+export type { DayRange, RangeUnit } from "./calendar-days";
 
 // What a calendar and the field that opens one have in common.
 export interface CalendarOptions {
   readonly min?: string;
   readonly max?: string;
-  // A day that is taken: it stays in view, cannot be chosen, and no range goes across it.
+  // A day that is taken: it stays in view, cannot be chosen, and no range goes across it. Of nights it is the one that
+  // begins on this day, so a stay may still end there.
   readonly unavailable?: (day: string) => boolean;
   // A few letters below the day, such as its price.
   readonly dayNote?: (day: string) => string | undefined;
@@ -63,6 +65,7 @@ export interface CalendarOptions {
 
 export interface DayChoice {
   readonly mode?: "single";
+  readonly unit?: undefined;
   // Dates are written "2026-12-07"; an empty string is no date.
   readonly value: string;
   readonly onChange: (value: string) => void;
@@ -71,6 +74,8 @@ export interface DayChoice {
 export interface RangeChoice {
   // A first and a last day. Two months stand side by side where there is room.
   readonly mode: "range";
+  // `nights` for a stay: from the day one arrives to the day one leaves, one night at least.
+  readonly unit?: RangeUnit;
   readonly value: DayRange;
   // Called once both days are chosen, or with two empty ones when the range is cleared.
   readonly onChange: (value: DayRange) => void;
@@ -99,6 +104,8 @@ const texts = {
   ja: {
     from: "開始日",
     to: "終了日",
+    arrival: "チェックイン",
+    departure: "チェックアウト",
     previous: "前の月",
     next: "次の月",
     today: "今日",
@@ -107,6 +114,8 @@ const texts = {
   zh: {
     from: "开始日期",
     to: "结束日期",
+    arrival: "入住",
+    departure: "退房",
     previous: "上个月",
     next: "下个月",
     today: "今天",
@@ -115,6 +124,8 @@ const texts = {
   "zh-Hant": {
     from: "開始日期",
     to: "結束日期",
+    arrival: "入住",
+    departure: "退房",
     previous: "上個月",
     next: "下個月",
     today: "今天",
@@ -123,6 +134,8 @@ const texts = {
   ko: {
     from: "시작일",
     to: "종료일",
+    arrival: "체크인",
+    departure: "체크아웃",
     previous: "이전 달",
     next: "다음 달",
     today: "오늘",
@@ -131,6 +144,8 @@ const texts = {
   fr: {
     from: "premier jour",
     to: "dernier jour",
+    arrival: "arrivée",
+    departure: "départ",
     previous: "Mois précédent",
     next: "Mois suivant",
     today: "Aujourd’hui",
@@ -139,6 +154,8 @@ const texts = {
   en: {
     from: "first day",
     to: "last day",
+    arrival: "check-in",
+    departure: "check-out",
     previous: "Previous month",
     next: "Next month",
     today: "Today",
@@ -176,6 +193,7 @@ function useMonthCount(
 
 export function Calendar({
   mode,
+  unit = "days",
   value,
   onChange,
   min,
@@ -211,6 +229,7 @@ export function Calendar({
   const selected = parseIso(chosen.from);
   const now = today();
   const isRange = mode === "range";
+  const ofNights = isRange && unit === "nights";
   const monthWidth = (dayNote === undefined ? 34 : 44) * 7 + dayGap * 6;
   const root = useRef<HTMLDivElement>(null);
   const count = useMonthCount(
@@ -263,6 +282,15 @@ export function Calendar({
   const allowed = (iso: string) =>
     (min === undefined || iso >= min) && (max === undefined || iso <= max);
   const isTaken = (iso: string) => unavailable?.(iso) ?? false;
+  // Where the first day of a stay is chosen, a taken one can still be the last.
+  const isClosed = (iso: string) =>
+    isTaken(iso) &&
+    !(
+      ofNights &&
+      begun !== undefined &&
+      iso > begun &&
+      rangeOf(begun, iso, unavailable, unit) !== undefined
+    );
   const tabStop =
     inView(active) ??
     inView(selected) ??
@@ -299,14 +327,14 @@ export function Calendar({
 
   const pick = (day: Day) => {
     const iso = isoOf(day);
-    if (!allowed(iso) || isTaken(iso)) return;
+    if (!allowed(iso) || isClosed(iso)) return;
     reveal(day);
     if (mode !== "range") {
       onChange(iso);
       return;
     }
     const range =
-      begun === undefined ? undefined : rangeOf(begun, iso, unavailable);
+      begun === undefined ? undefined : rangeOf(begun, iso, unavailable, unit);
     setToward(iso);
     setBegun(range === undefined ? iso : undefined);
     if (range !== undefined) onChange(range);
@@ -320,14 +348,14 @@ export function Calendar({
   const coming =
     begun === undefined || toward === undefined || !allowed(toward)
       ? undefined
-      : rangeOf(begun, toward, unavailable);
+      : rangeOf(begun, toward, unavailable, unit);
   const drawn =
     begun === undefined ? chosen : (coming ?? { from: begun, to: begun });
 
   const drawDay = (day: Day) => {
     const iso = isoOf(day);
     const date = new Date(day.year, day.month, day.day);
-    const taken = isTaken(iso);
+    const taken = isClosed(iso);
     const note = dayNote?.(iso);
     const isStop = iso === isoOf(tabStop);
     const isEnd =
@@ -357,12 +385,15 @@ export function Calendar({
             weekday: true,
           }),
           note,
-          isRange && isEnd && iso === drawn.from && text.from,
+          isRange &&
+            isEnd &&
+            iso === drawn.from &&
+            (ofNights ? text.arrival : text.from),
           isRange &&
             isEnd &&
             iso === drawn.to &&
             begun === undefined &&
-            text.to,
+            (ofNights ? text.departure : text.to),
         ]
           .filter(Boolean)
           .join(", ")}
@@ -519,7 +550,7 @@ export function Calendar({
         <Button
           tone="plain"
           size="compact"
-          disabled={!allowed(isoOf(now)) || isTaken(isoOf(now))}
+          disabled={!allowed(isoOf(now)) || isClosed(isoOf(now))}
           onClick={() => pick(now)}
         >
           {text.today}

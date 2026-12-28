@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { promisify } from "node:util";
 import type { Plugin } from "vite";
@@ -128,6 +128,22 @@ const lineOf = (source: string, at: number) =>
 
 const run = promisify(execFile);
 
+// A build asks for the code of every page at once, and a formatter for each would leave nothing to what runs beside it.
+const lanes = Array.from(
+  { length: Math.max(2, Math.floor(availableParallelism() / 2)) },
+  () => Promise.resolve(),
+);
+let turns = 0;
+
+function inTurn(task: () => Promise<unknown>): Promise<void> {
+  const lane = turns++ % lanes.length;
+  const done = (lanes[lane] ?? Promise.resolve()).then(async () => {
+    await task();
+  });
+  lanes[lane] = done.catch(() => undefined);
+  return done;
+}
+
 async function formatted(
   codes: ReadonlyMap<string, string>,
 ): Promise<ReadonlyMap<string, string>> {
@@ -139,7 +155,7 @@ async function formatted(
         await writeFile(join(folder, path), code);
       }),
     );
-    await run("bun", ["fmt", folder], { cwd: folder });
+    await inTurn(() => run("bun", ["fmt", folder], { cwd: folder }));
     return new Map(
       await Promise.all(
         [...codes.keys()].map(

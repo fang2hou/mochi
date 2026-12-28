@@ -1,0 +1,28 @@
+.pv-tariff {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-8);
+}
+
+.pv-tariff__price {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-note);
+  line-height: var(--leading-note);
+}
+
+.pv-tariff__price > .ui-text-morph {
+  color: var(--color-text-strong);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-tariff__price > .ui-text-morph {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}

@@ -217,9 +217,21 @@ export function departureOf(
   };
 }
 
-// Every how many points a name stands, so that none touches the next.
-export const nameStep = (count: number, room: number, widest: number) =>
-  Math.max(1, Math.ceil((widest + 12) / Math.max(room / count, 1)));
+// Every how many points a name stands, so that none touches the next. Where the points reach the edges the last name
+// ends with its point and comes half its width closer to the one before.
+export const nameStep = (
+  count: number,
+  room: number,
+  widest: number,
+  toTheEdge = false,
+) =>
+  Math.max(
+    1,
+    Math.ceil(
+      (widest * (toTheEdge ? 1.5 : 1) + 12) /
+        Math.max(room / (toTheEdge ? Math.max(count - 1, 1) : count), 1),
+    ),
+  );
 
 const leastDayPx = 6;
 const aMonth = 30;

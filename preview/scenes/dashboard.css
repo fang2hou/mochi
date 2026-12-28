@@ -1,0 +1,50 @@
+.pv-takings {
+  position: absolute;
+  inset-block-start: 22px;
+  inset-inline: 28px;
+  display: grid;
+}
+
+.pv-takings__name {
+  color: var(--color-text-2);
+  font-size: var(--text-note);
+  line-height: var(--leading-note);
+}
+
+.pv-takings__sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-6);
+}
+
+.pv-takings__sum > .ui-text-morph {
+  color: var(--color-text-strong);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 38px;
+}
+
+.pv-takings__line.pv-takings__line {
+  position: absolute;
+  inset-block-end: 22px;
+  inset-inline: 28px;
+  width: auto;
+  height: 64px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-takings,
+  .pv-takings__line.pv-takings__line {
+    inset-inline: 18px;
+  }
+
+  .pv-takings__sum > .ui-text-morph {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .pv-takings__line.pv-takings__line {
+    height: 44px;
+  }
+}

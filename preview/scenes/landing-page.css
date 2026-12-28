@@ -1,0 +1,55 @@
+.pv-promise {
+  position: absolute;
+  inset-block-start: 22px;
+  color: var(--color-text-strong);
+  font-size: 22px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+/* The picture stands on the lower edge, as wide as the tile. */
+.pv-sill {
+  position: absolute;
+  inset-block-end: 0;
+  width: 100%;
+  height: 118px;
+}
+
+.pv-sill__dark {
+  fill: #4b5168;
+  opacity: 0;
+}
+
+.pv-sill__night {
+  opacity: 0;
+}
+
+.pv-sill__dark,
+.pv-sill__night {
+  transition: opacity 700ms var(--ease);
+}
+
+.pv-sill__sun {
+  transition:
+    transform 900ms var(--ease-move),
+    opacity 400ms var(--ease);
+}
+
+.pv-scene--landing-page[data-beat="1"] .pv-sill__dark {
+  opacity: 1;
+}
+
+.pv-scene--landing-page[data-beat="1"] .pv-sill__night {
+  opacity: 1;
+}
+
+.pv-scene--landing-page[data-beat="1"] .pv-sill__sun {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-promise {
+    font-size: 18px;
+  }
+}

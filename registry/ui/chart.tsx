@@ -379,6 +379,7 @@ function useNameStep(
   names: RefObject<HTMLElement | null>,
   count: number,
   widest: string,
+  toTheEdge: boolean,
 ): number {
   const [step, setStep] = useState(() => Math.ceil(count / mostNames) || 1);
   useLayoutEffect(() => {
@@ -389,14 +390,14 @@ function useNameStep(
       const room = row.clientWidth;
       const width = sizer.getBoundingClientRect().width;
       return () => {
-        if (room > 0) setStep(nameStep(count, room, width));
+        if (room > 0) setStep(nameStep(count, room, width, toTheEdge));
         return undefined;
       };
     });
     size.observe(row);
     size.observe(sizer);
     return size.disconnect;
-  }, [names, count, widest]);
+  }, [names, count, widest, toTheEdge]);
   return step;
 }
 
@@ -441,7 +442,7 @@ function Chart(props: ChartProps & { readonly form: Form }) {
       : Math.round(share * (count - 1)),
   );
   const widest = longest(names);
-  const step = useNameStep(nameRow, count, widest);
+  const step = useNameStep(nameRow, count, widest, form !== "bar");
   useLook(frame, look, form === "bar", stacked ? drawStacked : drawBeside);
 
   const isEmpty = !look.points.some(({ values }) =>

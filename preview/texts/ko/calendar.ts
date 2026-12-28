@@ -6,7 +6,7 @@ export default {
     periodNote: "시작일과 종료일을 모두 선택하면 onChange가 호출됩니다.",
     booked: "요금과 예약된 날짜",
     bookedNote:
-      "선택한 기간은 unavailable 날짜를 포함할 수 없으며 요금은 dayNote로 표시합니다.",
+      'unit="nights"를 설정하면 숙박 종료일로 unavailable 날짜를 선택할 수 있으며, dayNote로 요금을 표시합니다.',
     weekday: "13만원",
     weekend: "17만원",
     limits: "선택 가능한 날짜",

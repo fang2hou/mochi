@@ -1405,7 +1405,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Inline month calendar with localized month and weekday names, week start, and days off via <html lang>, UiTextProvider, or locale. mode=\"range\" takes { from, to }, calls onChange once both days are chosen, and shows two months where there is room. unavailable marks days that are taken, which no range crosses, and dayNote puts a price or a word under a day.",
+      "description": "Inline month calendar with localized month and weekday names, week start, and days off via <html lang>, UiTextProvider, or locale. mode=\"range\" takes { from, to }, calls onChange once both days are chosen, and shows two months where there is room. unavailable marks days that are taken, which no range crosses; with unit=\"nights\" a stay may end on the day the next guest arrives. dayNote puts a price or a word under a day.",
       "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [

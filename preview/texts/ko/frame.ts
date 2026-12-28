@@ -2,6 +2,13 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "landing-page": "랜딩 페이지",
+    "pricing-plans": "요금제",
+    dashboard: "개요",
+    orders: "주문",
+    "expense-report": "경비 정산",
+    "holiday-stay": "휴가 숙소",
+    appointment: "예약",
     files: "파일",
     "support-request": "고객 문의",
     "help-center": "도움말 센터",
