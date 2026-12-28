@@ -23,7 +23,7 @@ Files: `combobox.tsx`, `combobox.css`. Comes with: `chip`, `chip-remove`, `field
 - `ComboboxTrigger`: `size?: FieldSize`, `leading?: ReactNode`, `className?: string`; plus the props of Base UI `Combobox.Trigger`
 - `ComboboxContent`: `children: ComponentProps<typeof Combobox.List>["children"]`, `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `search?: string`, `empty?: ReactNode`, `footer?: ReactNode`, `container?: PortalContainer`, `className?: string`; plus the props of Base UI `Combobox.Popup`
   - `search`: Puts a search field with this placeholder over the options.
-  - `empty`: Said when nothing matches.
+  - `empty`: Said when nothing matches. With an empty text no list opens then, for a field whose choices are only typed.
   - `footer`: Stays under the options, for a button that creates what was not found.
 - `ComboboxItem`: `className?: string`, `icon?: LucideIcon`, `iconColor?: IconColor`, `tag?: ReactNode`, `description?: ReactNode`; plus the props of Base UI `Combobox.Item`
   - `iconColor`: The colour of a maker or a product, which its icon has while the option is chosen.
