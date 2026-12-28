@@ -1,17 +1,19 @@
 # Reactions
 
-The mochi as custom emoji for Slack: five meanings, each acted out so that it is meant to be named without being told, and each once more with its word.
+The white mochi as custom emoji for Slack: five meanings, each in two directions. In the first it acts and then its two eyes grow into the two signs. In the second the signs are dough themselves and move as bodies.
 
-| Name                | Word         | Act                                              |
-| ------------------- | ------------ | ------------------------------------------------ |
-| `:mochi-kansha:`    | 感謝         | Hands pressed together, eyes closed, two hearts  |
-| `:mochi-taiouchuu:` | 対応中       | With a headband at the laptop, sweating          |
-| `:mochi-kakunin:`   | 確認しました | A paper with its check, and the magnifying glass |
-| `:mochi-ryoukai:`   | 了解です     | A salute                                         |
-| `:mochi-saikou:`    | 最高です     | Thrown back in awe before a burst of light       |
+| Meaning      | It acts, then it says it                                             | The word is the mochi                                                  |
+| ------------ | -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 感謝         | `:mochi-kansha:` bows down to its hands and comes up blushing        | `:mochi-kansha-word:` both signs bow                                   |
+| 対応中       | `:mochi-taiouchuu:` hammers on a keyboard until the drops fly        | `:mochi-taiouchuu-word:` 対 and 応 pound 中                            |
+| 確認しました | `:mochi-kakunin:` reads two lines, nods, and a tick comes out        | `:mochi-kakunin-word:` a tick is stamped below                         |
+| 了解         | `:mochi-ryoukai:` dozes, shoots upright, salutes and nods            | `:mochi-ryoukai-word:` slouches, stands to attention and nods          |
+| 最高         | `:mochi-saikou:` presses itself flat, leaps and lands among sparkles | `:mochi-saikou-word:` crouches, and one sign leaps right after another |
 
-`:mochi-kansha-word:` and so on are the same with the word. Those of 対応中 and 最高です move.
+`bun brand/reactions/make.ts` draws `emoji/` anew, with `resvg` and `ffmpeg` from Homebrew. A first argument makes only the names it is part of (`""` makes all), a second one is a folder for a page that shows them at 128, 44 and 22 px on both grounds, and a still sheet.
 
-`bun brand/reactions/make.ts` draws `emoji/` and `svg/` anew from `acts/`, `figure.ts` and `parts.ts`, with Chrome and ffmpeg, and puts two pictures for judging them into `sheet/`, which is not checked in. `guesses.json` holds what a model that knew nothing took them for in a blind test; whoever changes an act shows it to somebody new. The colours are those the library works out for its themes. Slack takes square PNG, JPG and GIF files under 128 KB, with 50 frames at most.
+- `acting.ts` and `wording.ts` hold the two directions, `mochi.ts` and `lettering.ts` draw them, `springs.ts` moves them. Outline, face, light and shade are those of the mochi on the site, from `registry/ui/soft-shape.ts` and `voice-look.ts`.
+- The first picture is the word at rest, for whoever has animation switched off. It stands in the middle of the picture by its ink.
+- [Slack](https://slack.com/help/articles/206870177) takes square JPG, PNG and GIF files up to 128 KB, a GIF with 50 frames at most. `film.ts` holds both limits. A pixel of a GIF is there or not, so every edge has its own fine line and no fringe is left on either ground.
 
-The signs are outlines from M PLUS Rounded 1c Black, Copyright 2016 The Rounded M+ Project Authors, under the [SIL Open Font License 1.1](https://openfontlicense.org). `make-signs.py` writes them into `signs.ts`; a new sign is added there.
+The signs are outlines from M PLUS Rounded 1c Medium, Copyright 2016 The Rounded M+ Project Authors, under the [SIL Open Font License 1.1](https://openfontlicense.org). `make-signs.py` writes them into `signs.ts`; a new sign is added there.
