@@ -12,8 +12,8 @@
 
   .ui-booking-card__main,
   .ui-booking-card__stub {
-    padding: var(--space-6) var(--space-8);
-    border-radius: var(--surface-radius-control);
+    padding: var(--space-6) var(--block-inset, var(--space-10));
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     background: var(--booking-ground);
   }

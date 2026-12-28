@@ -5,7 +5,10 @@
     --attachment-height: 56px;
     --attachment-inset: 14px;
     --holder-height: var(--attachment-height);
-    --holder-radius: var(--surface-radius-control);
+    --holder-radius: min(
+      var(--block-radius, var(--surface-radius-card)),
+      var(--surface-radius-low)
+    );
     --holder-inset: 6px;
     --attachment-ground: var(--color-control);
     --attachment-line: var(--color-border);

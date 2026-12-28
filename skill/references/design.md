@@ -28,10 +28,10 @@ What stands at the end of a frame is at least as far from its edge as the words 
 - Right: a bar with `padding-inline: var(--space-10)`, its words at the start and its button at the end.
 - Wrong: `padding: 6px 6px 6px 16px` around a text and a button.
 
-Blocks on the same ground, beside or below each other, have the same corner and the same inset of their words; a smaller corner belongs to what lies inside another block. `Card`, `Notice`, `CodeBlock`, `FileChanges`, `Approval`, `DataTable` and the like do it by where they stand: as a card on the open page, smaller in a card, dialog, drawer or form. A block of your own takes `border-radius: var(--block-radius, var(--surface-radius-card)); padding-inline: var(--block-inset, var(--space-10))`, and one that holds others sets both to `var(--surface-radius-control)` and `var(--space-8)` for them.
+Blocks on the same ground, beside or below each other, have the same corner and the same inset of their words: 16 (`--radius-card`) on the open page, 12 (`--radius-inside`) inside another block, where large fields and option cards have it too. `Card`, `Notice`, `CodeBlock`, `AccordionItem`, a framed `CollapsiblePanel`, `BookingCard`, `StatTile`, `DataTable` and the like do it by where they stand: as a card on the open page, smaller in a card, dialog, drawer or form. A block of your own takes `border-radius: var(--block-radius, var(--surface-radius-card)); padding-inline: var(--block-inset, var(--space-10))`, and one that holds others sets both to `var(--surface-radius-inside)` and `var(--space-8)` on its children. Dialogs and drawers have the corner of a card.
 
 - Right: a `Notice` above a `Card`, both as they come.
-- Wrong: a box with `--surface-radius-control` between two cards.
+- Wrong: a box with `--surface-radius-inside` between two cards.
 
 **4. Only tokens paint (P).** No color, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on that of the button that deletes `--color-on-danger-solid`, on the thumb of a selection `--color-on-thumb`.
 

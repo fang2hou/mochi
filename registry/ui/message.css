@@ -37,16 +37,22 @@
   }
 
   .ui-message[data-from="user"] .ui-message__content {
-    --block-radius: var(--surface-radius-control);
-    --block-inset: var(--space-8);
     width: fit-content;
     max-width: min(84%, 560px);
     padding: var(--space-4) var(--space-7);
-    border-radius: var(--surface-radius-control);
+    border-radius: min(
+      var(--block-radius, var(--surface-radius-card)),
+      var(--surface-radius-low)
+    );
     corner-shape: squircle;
     background: var(--color-fill);
     color: var(--color-text-strong);
     white-space: pre-wrap;
+  }
+
+  .ui-message[data-from="user"] .ui-message__content > * {
+    --block-radius: var(--surface-radius-inside);
+    --block-inset: var(--space-8);
   }
 
   .ui-message[data-streaming] > .ui-message__content > * {

@@ -7,7 +7,7 @@
 
   /* Also the look of a panel an app places itself: the class works without the positioner. */
   .ui-popover {
-    --block-radius: var(--surface-radius-control);
+    --block-radius: var(--surface-radius-inside);
     --block-inset: var(--space-8);
     display: flex;
     flex-direction: column;

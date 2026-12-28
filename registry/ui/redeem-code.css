@@ -32,7 +32,7 @@
 
   .ui-redeem-code__done {
     --holder-height: 40px;
-    --holder-radius: var(--surface-radius-control);
+    --holder-radius: var(--block-radius, var(--surface-radius-control));
     --holder-inset: 6px;
     --line-color: transparent;
 

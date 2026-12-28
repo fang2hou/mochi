@@ -1,12 +1,13 @@
+import { cornerNames } from "./own";
 import type { SeenTokens } from "./seen";
 
 export const squircleExtent = 1.85;
 
 /** How round everything is. The first is the library as it is. */
-export const mochiCorners = [6, 8, 10, 14, 26, 34, 38, 46] as const;
+export const mochiCorners = [6, 8, 10, 12, 14, 16, 16, 16, 16] as const;
 export const cornerScales = [
-  { name: "Soft", values: [4, 5, 6, 8, 14, 18, 20, 24] },
-  { name: "Square", values: [1, 2, 2, 2, 3, 4, 4, 4] },
+  { name: "Soft", values: [4, 5, 6, 7, 8, 9, 9, 9, 9] },
+  { name: "Square", values: [1, 2, 2, 2, 2, 3, 3, 3, 3] },
 ] as const;
 
 const step = 1e-4;
@@ -22,6 +23,10 @@ const isDrawn = (name: string) =>
 /** Which of the corners in `mochiCorners` a token is, or none for a bar. */
 export function cornerIndexOf(name: string, value: string): number {
   if (!isCorner(name)) return -1;
+  // Several corners are equal here and may differ in another style.
+  const role = name.replace(/^.*-/, "").replace("low", "card");
+  if (/^(section|card|dialog|sheet)$/.test(role))
+    return cornerNames.findIndex((each) => each === role);
   const own = Math.round(
     Number.parseFloat(value) / (isDrawn(name) ? squircleExtent : 1),
   );

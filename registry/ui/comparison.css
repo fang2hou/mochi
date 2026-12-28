@@ -65,14 +65,14 @@
   }
 
   .ui-comparison__table thead [data-current] {
-    border-radius: var(--surface-radius-control) var(--surface-radius-control) 0
-      0;
+    border-radius: var(--block-radius, var(--surface-radius-control))
+      var(--block-radius, var(--surface-radius-control)) 0 0;
     corner-shape: squircle;
   }
 
   .ui-comparison__table tbody:last-child > tr:last-child > [data-current] {
-    border-radius: 0 0 var(--surface-radius-control)
-      var(--surface-radius-control);
+    border-radius: 0 0 var(--block-radius, var(--surface-radius-control))
+      var(--block-radius, var(--surface-radius-control));
     corner-shape: squircle;
   }
 

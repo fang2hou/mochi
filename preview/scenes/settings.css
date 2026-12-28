@@ -1,7 +1,7 @@
 .pv-wishes {
   width: 272px;
   padding: var(--space-4) var(--space-8);
-  border-radius: calc(22px * var(--squircle-extent));
+  border-radius: var(--surface-radius-card);
   corner-shape: squircle;
   background: var(--color-surface);
   box-shadow: var(--shadow-floating);

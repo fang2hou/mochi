@@ -786,7 +786,8 @@ function QuickView({ goods, onClose, onAdd }: QuickViewProps) {
                 width: 148,
                 height: 148,
                 overflow: "hidden",
-                borderRadius: "var(--radius-control)",
+                borderRadius: "var(--surface-radius-inside)",
+                cornerShape: "squircle",
               }}
             >
               <Garment shape={last.shape} color={last.color} />

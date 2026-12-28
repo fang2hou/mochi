@@ -6,13 +6,14 @@ import {
   tokensOf,
 } from "../../skill/scripts/theme-colours";
 
-/** Seven corners in the order of `cornerNames`, as they are drawn. */
+/** The corners in the order of `cornerNames`, as they are drawn. */
 type Corners = readonly number[];
 
 export const cornerNames = [
   "tag",
   "compact",
   "button",
+  "inside",
   "control",
   "section",
   "card",
@@ -38,7 +39,7 @@ export const ownStyle: Style = {
   title: "Your own",
   className: "own",
   decisions: { main: "#1f6f78", highlight: "#f6c98a", warmth: 0.3 },
-  corners: [6, 8, 10, 14, 26, 34, 38, 46],
+  corners: [6, 8, 10, 12, 14, 16, 16, 16, 16],
   line: 1,
   strongLine: 1.5,
   reading: "Outfit",
@@ -53,7 +54,7 @@ export const exampleStyles: readonly Style[] = [
     title: "Square and cool",
     className: "square",
     decisions: { main: "#0f4c75", highlight: "#9fdfe6", warmth: -1 },
-    corners: [1, 2, 2, 2, 3, 4, 4, 4],
+    corners: [1, 2, 2, 2, 2, 3, 4, 4, 4],
     line: 1,
     strongLine: 2,
     reading: "Inter",
@@ -65,7 +66,7 @@ export const exampleStyles: readonly Style[] = [
     title: "Round and pastel",
     className: "round",
     decisions: { main: "#8a4fc4", highlight: "#ffc9de", warmth: 0.4 },
-    corners: [10, 14, 18, 20, 30, 40, 44, 52],
+    corners: [10, 14, 18, 20, 20, 30, 40, 44, 52],
     line: 1,
     strongLine: 2,
     reading: "Outfit",
@@ -77,7 +78,7 @@ export const exampleStyles: readonly Style[] = [
     title: "Dense and sober",
     className: "sober",
     decisions: { main: "#33483f", highlight: "#d8d2bd", warmth: 0.5 },
-    corners: [3, 4, 5, 6, 10, 12, 14, 16],
+    corners: [3, 4, 5, 6, 6, 10, 12, 14, 16],
     line: 1,
     strongLine: 1.5,
     reading: "Inter",

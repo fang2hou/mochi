@@ -83,7 +83,7 @@
     width: 100%;
     min-height: 80px;
     padding: var(--space-6) var(--space-8);
-    border-radius: var(--surface-radius-section);
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     background: var(--color-sunken);
   }

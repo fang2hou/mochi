@@ -31,7 +31,7 @@
     height: var(--frame-height);
     min-width: 0;
     overflow: clip;
-    border-radius: var(--surface-radius-section);
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
   }
 

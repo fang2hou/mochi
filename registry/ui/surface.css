@@ -4,14 +4,14 @@
   .ui-surface-area {
     --surface-color: var(--color-surface);
     --surface-line: var(--color-border);
-    border-radius: var(--surface-radius-card);
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     background: var(--surface-color);
   }
 
-  /* A block on the open page has the corner and the inset of a card, one inside another block has these. */
+  /* What stands in it is inside a block. */
   .ui-surface-area > * {
-    --block-radius: var(--surface-radius-control);
+    --block-radius: var(--surface-radius-inside);
     --block-inset: var(--space-8);
   }
 

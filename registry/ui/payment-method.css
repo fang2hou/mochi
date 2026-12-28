@@ -9,15 +9,14 @@
 
   /* A row like a small parcel: chosen, its paper turns gold and opens, and what it needs lies in it. */
   .ui-payment-method {
-    --block-radius: var(--surface-radius-control);
-    --block-inset: var(--space-8);
     --row-inset: var(--space-2);
     --panel-radius: calc(
-      var(--surface-radius-control) - var(--row-inset) * var(--squircle-offset)
+      var(--block-radius, var(--surface-radius-control)) - var(--row-inset) *
+        var(--squircle-offset)
     );
 
     padding: var(--row-inset);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-control));
     corner-shape: squircle;
     background: var(--color-control);
     transition: background-color 180ms var(--ease);
@@ -39,6 +38,11 @@
     --line-width: 1.5px;
     background: var(--color-accent-tint);
     color: var(--color-on-accent-tint);
+  }
+
+  .ui-payment-method > * {
+    --block-radius: var(--surface-radius-inside);
+    --block-inset: var(--space-8);
   }
 
   .ui-payment-method__head {
@@ -137,6 +141,7 @@
 
   .ui-payment-method > .ui-payment-method__panel[data-framed] {
     --panel-gap: 0px;
+    --panel-corner: var(--panel-radius);
     background: var(--color-surface);
     color: var(--color-text);
   }
@@ -154,7 +159,7 @@
     padding: var(--space-3) calc(var(--space-6) + var(--space-2)) var(--space-3)
       calc(var(--space-4) + var(--space-2));
     border: 0;
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-control));
     corner-shape: squircle;
     background: none;
     color: var(--color-text-2);

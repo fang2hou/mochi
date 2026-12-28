@@ -15,7 +15,12 @@
     justify-content: space-between;
     gap: var(--space-1);
     min-width: 0;
-    padding: var(--space-6) min(var(--space-7), 8%) var(--space-5);
+    /* The inset of a block, as far as the figure keeps 184 px, room for eight digits with their sign; a narrower tile gives them up for it. */
+    --tile-inset: min(
+      var(--block-inset, var(--space-10)),
+      max(min(var(--space-7), 8%), 50% - 92px)
+    );
+    padding: var(--space-6) var(--tile-inset) var(--space-5);
     color: var(--color-text-2);
     font-size: var(--text-label);
     font-weight: 700;

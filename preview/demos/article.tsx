@@ -717,7 +717,7 @@ function ArticlePage() {
               isNarrow
                 ? {
                     alignSelf: "stretch",
-                    margin: "var(--space-4) var(--space-4) 0",
+                    margin: "var(--space-8) var(--space-8) 0",
                   }
                 : {
                     flex: "none",

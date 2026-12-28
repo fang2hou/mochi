@@ -1024,7 +1024,7 @@ function FileDialog({ file, folder, onClose, onShare }: FileDialogProps) {
           <div
             style={{
               overflow: "hidden",
-              borderRadius: "var(--surface-radius-control)",
+              borderRadius: "var(--surface-radius-inside)",
               aspectRatio: 1.6,
             }}
           >

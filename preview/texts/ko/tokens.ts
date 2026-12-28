@@ -120,6 +120,7 @@ export default {
       "모든 모서리는 스쿼클 곡선이며 각 값에 --squircle-extent를 곱해 적용합니다.",
     tag: "24px 이하 버튼과 배지",
     tool: "32~36px 버튼",
+    inside: "카드 안의 블록",
     control: "입력 필드와 버튼 그룹",
     section: "페이지 섹션",
     card: "카드",

@@ -37,7 +37,7 @@
     --ui-dialog-width: var(--width-dialog-regular);
     --ui-dialog-height: calc(var(--ui-dialog-width) * 0.625);
     --ui-dialog-padding: var(--space-12);
-    --block-radius: var(--surface-radius-control);
+    --block-radius: var(--surface-radius-inside);
     --block-inset: var(--space-8);
     --ui-dialog-gap: var(--space-10);
     --ui-dialog-measure: 420px;
@@ -95,7 +95,6 @@
     --ui-dialog-width: var(--width-dialog-small);
     --ui-dialog-padding: var(--space-10);
     --ui-dialog-gap: var(--space-8);
-    --ui-dialog-radius: var(--surface-radius-card);
   }
 
   .ui-dialog:is(.ui-dialog--large, .ui-dialog--wide, .ui-dialog--full) {
@@ -212,7 +211,8 @@
     grid-column: 3;
     grid-row: 1 / span 2;
     margin-inline-start: var(--space-6);
-    border-radius: calc(
+    border-radius: max(
+      var(--radius-button),
       var(--ui-dialog-radius) - var(--ui-dialog-padding) *
         var(--squircle-offset)
     );

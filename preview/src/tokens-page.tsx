@@ -498,6 +498,7 @@ function Space({ tokens }: TokensProps) {
 const radii = [
   "tag",
   "tool",
+  "inside",
   "control",
   "section",
   "card",

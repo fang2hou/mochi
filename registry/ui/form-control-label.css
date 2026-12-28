@@ -198,7 +198,7 @@
     --press-also: var(--choice-gold);
 
     padding: var(--space-6) var(--space-7);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-control));
     corner-shape: squircle;
     background: var(--color-control);
   }

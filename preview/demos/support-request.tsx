@@ -325,7 +325,6 @@ function EntryItem({ entry }: { readonly entry: Entry }) {
     >
       <Surface
         tone="sunken"
-        radius="control"
         style={{ padding: "var(--space-5) var(--space-6)" }}
       >
         {text}

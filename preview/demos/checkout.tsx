@@ -390,7 +390,8 @@ function Basket({ goods, onCount, onRemove }: BasketProps) {
                   width: 80,
                   height: 80,
                   overflow: "hidden",
-                  borderRadius: "var(--radius-control)",
+                  borderRadius: "var(--surface-radius-inside)",
+                  cornerShape: "squircle",
                   opacity: each.soldOut ? 0.5 : 1,
                 }}
               >

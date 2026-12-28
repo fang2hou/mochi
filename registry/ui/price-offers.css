@@ -16,7 +16,7 @@
     --touch-inline: 0px;
     /* The badge in it, which stands in the middle of a line of 22 px. */
     --holder-height: 58px;
-    --holder-radius: var(--surface-radius-control);
+    --holder-radius: var(--block-radius, var(--surface-radius-control));
     --holder-inset: calc(var(--space-4) + 1px);
 
     display: flex;
@@ -24,7 +24,7 @@
     gap: var(--space-6);
     min-width: 0;
     padding: var(--space-4) var(--space-6);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-control));
     corner-shape: squircle;
     background: var(--color-control);
     color: var(--color-text);

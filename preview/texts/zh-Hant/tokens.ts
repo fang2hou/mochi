@@ -114,6 +114,7 @@ export default {
       "所有圓角皆為超橢圓（squircle），實際半徑由 token 乘上 --squircle-extent 計算。",
     tag: "24 px 以下按鈕與徽章",
     tool: "32–36 px 按鈕",
+    inside: "卡片內的區塊",
     control: "輸入欄位與按鈕群組",
     section: "頁面區塊",
     card: "卡片",

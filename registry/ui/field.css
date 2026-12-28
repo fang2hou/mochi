@@ -10,7 +10,7 @@
 
   /* Between fields a block stands among controls and not among cards. */
   :where(form, fieldset):has(> .ui-field) > * {
-    --block-radius: var(--surface-radius-control);
+    --block-radius: var(--surface-radius-inside);
     --block-inset: var(--space-8);
   }
 

@@ -18,11 +18,35 @@
   }
 
   .ui-accordion[data-variant="surfaces"] > .ui-accordion__item {
-    --block-radius: var(--surface-radius-control);
-    --block-inset: var(--space-8);
-    border-radius: var(--surface-radius-control);
+    --item-corner: var(--block-radius, var(--surface-radius-card));
+    /* The item has a part of it itself. */
+    --item-inset: calc(var(--block-inset, var(--space-10)) - var(--space-2));
+    border-radius: var(--item-corner);
     corner-shape: squircle;
     background: var(--color-fill-quiet);
+  }
+
+  /* Closed, it is too low for the whole corner, and its trigger runs parallel to what is drawn of it. */
+  .ui-accordion[data-variant="surfaces"]
+    > .ui-accordion__item:not([data-open]) {
+    --item-corner: min(
+      var(--block-radius, var(--surface-radius-card)),
+      var(--surface-radius-low),
+      26px
+    );
+  }
+
+  .ui-accordion[data-variant="surfaces"] .ui-accordion__trigger {
+    padding-inline: var(--item-inset);
+    border-radius: calc(
+      var(--item-corner) - var(--space-2) * var(--squircle-offset)
+    );
+  }
+
+  .ui-accordion[data-variant="surfaces"] .ui-accordion__content {
+    --block-radius: var(--surface-radius-inside);
+    --block-inset: var(--space-8);
+    padding-inline: var(--item-inset);
   }
 
   .ui-accordion[data-variant="lines"] > .ui-accordion__item {

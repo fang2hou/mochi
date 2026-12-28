@@ -148,7 +148,7 @@ export function writeYours(kit: Kit) {
   const third = step(
     "3",
     "Say how round it is",
-    "Corners has the modes Mochi, Soft and Square. For other numbers choose Your own and change the eight corners in Style. Rings and low fields follow.",
+    "Corners has the modes Mochi, Soft and Square. For other numbers choose Your own and change the nine corners in Style. Rings and low fields follow.",
   );
   for (const corners of ["Square", "Soft", "Mochi"]) {
     const id = tile(third, corners, { corners }, 240);

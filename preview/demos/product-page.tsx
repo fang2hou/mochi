@@ -353,7 +353,8 @@ function Gallery({ color }: GalleryProps) {
                 display: "grid",
                 aspectRatio: 1,
                 overflow: "hidden",
-                borderRadius: "var(--radius-control)",
+                borderRadius: "var(--surface-radius-inside)",
+                cornerShape: "squircle",
               }}
             >
               <Shirt color={color} view={view} />

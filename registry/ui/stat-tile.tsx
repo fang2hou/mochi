@@ -39,7 +39,6 @@ export function StatTile({
   return (
     <Surface
       tone={primary ? "accent" : "subtle"}
-      radius="control"
       className={classes("ui-stat-tile", className)}
       data-primary={primary || undefined}
       data-wrap={wrap || undefined}
