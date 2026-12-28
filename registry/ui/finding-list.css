@@ -56,7 +56,7 @@
   }
 
   @media (hover: hover) {
-    button.ui-finding-list__row:hover {
+    button.ui-finding-list__row:hover:not([aria-pressed="true"]) {
       background: var(--color-row-hover);
     }
   }
@@ -64,6 +64,16 @@
   .ui-finding-list__row[aria-pressed="true"] {
     background: var(--color-accent-tint);
     color: var(--color-on-accent-tint);
+  }
+
+  @media (hover: hover) {
+    .ui-finding-list__row[aria-pressed="true"]:hover {
+      background: color-mix(
+        in srgb,
+        var(--color-on-accent-tint) 6%,
+        var(--color-accent-tint)
+      );
+    }
   }
 
   .ui-finding-list__row:focus-visible {
