@@ -82,6 +82,7 @@
   .ui-stat-tile__value {
     color: var(--color-text);
     font-size: var(--text-title);
+    font-weight: 700;
   }
 
   .ui-stat-tile[data-wrap] .ui-stat-tile__value {
