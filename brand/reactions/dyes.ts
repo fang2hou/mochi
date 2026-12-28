@@ -12,10 +12,6 @@ export const ink = "#3e2c18";
 export const blush = "#f3c46a";
 export const rose = "#f08f88";
 export const leaf = "#3f7849";
-// The deep tones of the signs that are dough themselves.
-export const azuki = "#c2504a";
-export const indigo = "#2f6390";
-
 export const white: Dye = {
   dough: "#fffefa",
   shade: "#dccfb0",
@@ -42,6 +38,12 @@ export const kinako: Dye = {
   edge: "#c0943c",
 };
 
+export const mikan: Dye = {
+  dough: "#ffe3cb",
+  shade: "#f8b583",
+  edge: "#cc824c",
+};
+
 const parts = (colour: string) =>
   [1, 3, 5].map((start) => Number.parseInt(colour.slice(start, start + 2), 16));
 const mixed = (from: string, to: string, share: number) => {
@@ -61,8 +63,4 @@ export const dyed = (from: Dye, to: Dye, share: number): Dye => ({
   edge: mixed(from.edge, to.edge, share),
 });
 
-export const water: Dye = {
-  dough: "#a9d7f7",
-  shade: "#a9d7f7",
-  edge: "#4f8dbd",
-};
+export const water = { fill: "#a9d7f7", edge: "#4f8dbd" } as const;

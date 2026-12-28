@@ -57,15 +57,33 @@ function flattened(path: string): Shape {
 
 const known = new Map<Sign, Shape>();
 
+export const boxOf = (sign: Sign) => {
+  const [left, low, wide, tall] = signs[sign].box;
+  return { left, low, wide, tall } as const;
+};
+
 // In a square of 1 by 1 that stands on its lower edge, its middle at 0.
 export function shapeOf(sign: Sign): Shape {
   const found = known.get(sign);
   if (found !== undefined) return found;
-  const shape = flattened(signs[sign]).map((ring) =>
-    ring.map(({ x, y }) => ({ x: x / 1000 - 0.5, y: y / 1000 })),
+  const { wide, tall } = boxOf(sign);
+  const shape = flattened(signs[sign].path).map((ring) =>
+    ring.map(({ x, y }) => ({ x: x / wide - 0.5, y: y / tall })),
   );
   known.set(sign, shape);
   return shape;
+}
+
+// How long the edge of its strokes is, in ems: 3 for a simple sign, 12 for one that is full of strokes.
+export function fullnessOf(sign: Sign): number {
+  const { wide, tall } = boxOf(sign);
+  const lengths = shapeOf(sign).flatMap((ring) =>
+    ring.map((point, index) => {
+      const next = ring[(index + 1) % ring.length] ?? point;
+      return Math.hypot((next.x - point.x) * wide, (next.y - point.y) * tall);
+    }),
+  );
+  return lengths.reduce((sum, length) => sum + length, 0) / 1000;
 }
 
 const pieces = 96;
@@ -103,6 +121,8 @@ export interface Stand {
   readonly waist?: number;
   // How much of what it loses in height it gains around; 0.5 is all of it.
   readonly spread?: number;
+  // By how much it is rolled over its side, in radians.
+  readonly roll?: number;
 }
 
 const bendSteps = 24;
@@ -118,9 +138,11 @@ export function standing({
   bend = 0,
   waist = 0,
   spread = 0.5,
+  roll = 0,
 }: Stand): Warp {
   const height = tall * squash;
   const width = wide / squash ** spread;
+  const middle = height * 0.46;
   return (point) => {
     let along = 0;
     let up = 0;
@@ -134,9 +156,13 @@ export function standing({
         up += (Math.cos(turn) * point.y * height) / bendSteps;
       }
     const aside = point.x * width;
+    const across = along + aside * Math.cos(turn) + lean * up;
+    const above = up - aside * Math.sin(turn);
+    if (roll === 0) return { x: x + across, y: y - above };
+    const high = above - middle;
     return {
-      x: x + along + aside * Math.cos(turn) + lean * up,
-      y: y - up + aside * Math.sin(turn),
+      x: x + across * Math.cos(roll) + high * Math.sin(roll),
+      y: y - middle - (high * Math.cos(roll) - across * Math.sin(roll)),
     };
   };
 }

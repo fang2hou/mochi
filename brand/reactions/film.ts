@@ -5,6 +5,7 @@ import { canvas } from "./shapes";
 export interface Reaction {
   readonly name: string;
   readonly meaning: string;
+  readonly word: readonly string[];
   // Each picture and how long it stands, in hundredths of a second. The first one says the word.
   readonly beats: readonly number[];
   readonly draw: (seconds: number) => string;
@@ -19,7 +20,9 @@ export const mostFrames = 50;
 
 export type Picture = Uint8Array;
 
-async function painted(arts: readonly string[]): Promise<readonly Picture[]> {
+export async function painted(
+  arts: readonly string[],
+): Promise<readonly Picture[]> {
   const rows = Math.ceil(arts.length / columns);
   const [wide, tall] = [columns * canvas * finer, rows * canvas * finer];
   const cells = arts.map(
