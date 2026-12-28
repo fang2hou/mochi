@@ -415,21 +415,15 @@ function Choice({
           {t.name}
         </h1>
         <Rating value={rated.value} count={rated.count} />
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--space-6)",
-          }}
-        >
-          <Price
-            size="large"
-            amount={t.amount}
-            before={t.before}
-            currency={t.currency}
-          />
-          {isSoldOut && <Badge>{t.soldOut}</Badge>}
-        </div>
+        <Price
+          size="large"
+          amount={t.amount}
+          before={t.before}
+          currency={t.currency}
+        />
+        {isSoldOut && (
+          <Badge style={{ alignSelf: "flex-start" }}>{t.soldOut}</Badge>
+        )}
       </div>
       <Fieldset>
         <FieldsetLegend>{t.color}</FieldsetLegend>

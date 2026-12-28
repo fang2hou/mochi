@@ -41,6 +41,10 @@
     margin-inline: auto;
   }
 
+  .ui-comparison__table td:has(> [role="radio"], > [role="checkbox"]) {
+    vertical-align: middle;
+  }
+
   .ui-comparison__table tr > :first-child {
     width: 24%;
     padding-inline-start: 0;
