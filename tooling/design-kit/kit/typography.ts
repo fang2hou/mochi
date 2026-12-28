@@ -40,8 +40,13 @@ async function facesOf(): Promise<readonly Face[]> {
   });
 }
 
+/** Code has no size of its own but a wider line: that of the size after it. */
+const codeSizes = [["label", "note"]] as const;
+const codeWeights = [400, 700] as const;
+
 export interface TextStyle {
   readonly name: string;
+  readonly isCode: boolean;
   readonly id: string;
   readonly css: number;
   readonly line: number;
@@ -53,6 +58,8 @@ export class Typography {
   readonly #touch: SeenTokens;
   readonly #faces: readonly Face[];
   readonly styles: TextStyle[] = [];
+  readonly #leadings = new Map<string, string>();
+  readonly #lines: { readonly high: number; readonly id: string }[] = [];
 
   private constructor(
     mouse: SeenTokens,
@@ -104,9 +111,15 @@ export class Typography {
         ),
       ]),
     );
+    const code = familyOf(
+      "font/code",
+      "type/code",
+      "Code. The monospace font of the system in the library.",
+    );
     const sizes = this.#mouse.lengths.filter(({ name }) =>
       name.startsWith("--text-"),
     );
+    const leadings = this.#leadings;
     let line: string | undefined;
     for (const { name: css } of sizes) {
       const name = css.replace("--text-", "");
@@ -132,6 +145,9 @@ export class Typography {
             codeSyntax: { WEB: `var(${leading})` },
           },
         );
+      if (line !== undefined) leadings.set(name, line);
+      if (line !== undefined && high !== undefined)
+        this.#lines.push({ high, id: line });
       const before = this.styles.at(-1)?.line;
       const lineHeight = high ?? before ?? size * 1.5;
       for (const { weight, axis, scale } of this.#faces) {
@@ -175,6 +191,7 @@ export class Typography {
           script.run("style.bind", { style: id, field, variable: to });
         this.styles.push({
           name: `${name}/${weightNames[weight]}`,
+          isCode: false,
           id,
           css: size,
           line: lineHeight,
@@ -182,17 +199,78 @@ export class Typography {
         });
       }
     }
+    this.#writeCode(script, type, code);
   }
 
-  styleOf(size: number, weight: number): TextStyle {
+  #writeCode(script: Script, type: string, fontFamily: string) {
+    for (const [name, wide] of codeSizes) {
+      const at = (tokens: SeenTokens, css: string) => pixels(tokens, css) ?? 0;
+      const size = at(this.#mouse, `--text-${name}`);
+      const line = at(this.#mouse, `--leading-${wide}`);
+      const fontSize = script.variable(
+        {
+          collection: type,
+          name: `text/${name}/code`,
+          type: "number",
+          values: { Mouse: size, Touch: at(this.#touch, `--text-${name}`) },
+        },
+        {
+          description: `--text-${name}, for code.`,
+          scopes: ["FONT_SIZE"],
+          codeSyntax: { WEB: `var(--text-${name})` },
+        },
+      );
+      for (const weight of codeWeights) {
+        const own = `code/${name}/${weightNames[weight]}`;
+        const id = script.style({
+          type: "text",
+          name: own,
+          description: `Code: --text-${name} / --leading-${wide}, ${weight}.`,
+          value: {
+            fontFamily: "Menlo",
+            fontSize: size,
+            fontWeight: weight,
+            ...(weight === 700 && { fontStyle: "Bold" }),
+            lineHeight: line,
+          },
+        });
+        for (const [field, variable] of Object.entries({
+          fontFamily,
+          fontSize,
+          lineHeight: this.#leadings.get(wide),
+        }))
+          script.run("style.bind", { style: id, field, variable });
+        this.styles.push({
+          name: own,
+          isCode: true,
+          id,
+          css: size,
+          line,
+          weight,
+        });
+      }
+    }
+  }
+
+  styleOf(size: number, weight: number, isCode = false): TextStyle {
     // A `strong` in bold words asks for 900, and the browser draws it with the 700 face.
-    const face = Math.min(weight, 700);
+    const face = isCode ? (weight < 600 ? 400 : 700) : Math.min(weight, 700);
     const found = this.styles.find(
-      (each) => Math.abs(each.css - size) < 0.05 && each.weight === face,
+      (each) =>
+        Math.abs(each.css - size) < 0.05 &&
+        each.weight === face &&
+        each.isCode === isCode,
     );
     if (found === undefined)
-      throw new Error(`There is no text style of ${size} px at ${weight}`);
+      throw new Error(
+        `There is no text style of ${size} px at ${weight}${isCode ? " for code" : ""}`,
+      );
     return found;
+  }
+
+  /** The line of another size, for a text that stands on it. */
+  leadingOf(line: number): string | undefined {
+    return this.#lines.find(({ high }) => Math.abs(high - line) < 0.05)?.id;
   }
 
   named(name: string): TextStyle {

@@ -70,7 +70,8 @@ async function bundle(folder: string) {
 /** More than these only wait for one another. */
 const tabs = 4;
 
-const page = `<!doctype html><html lang="en"><meta charset="utf-8"><title>stage</title><link rel="stylesheet" href="/entry.css"><style>html,body{height:auto;overflow:visible;background:#fff}main{display:flex;flex-wrap:wrap;align-items:flex-start}[data-cell]{flex:none;margin:24px;position:relative}*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}.ui-press{scale:none!important}.ui-skeleton__bar::before{content:none!important}[data-cell] [class*="positioner"]{margin-top:40px!important;position:static!important;transform:none!important;opacity:1!important;--available-width:900px!important;--available-height:900px!important}</style><body><script src="/entry.js"></script></body></html>`;
+// Nothing moves here, and an animation is at its end at once, such as the tick somebody has drawn by choosing.
+const page = `<!doctype html><html lang="en"><meta charset="utf-8"><title>stage</title><link rel="stylesheet" href="/entry.css"><style>html,body{height:auto;overflow:visible;background:#fff}[data-stage]{display:flex;flex-wrap:wrap;align-items:flex-start}[data-cell]{flex:none;margin:24px;position:relative}*,*::before,*::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;caret-color:transparent!important}.ui-press{scale:none!important}:is(code,pre,samp){font-family:Menlo,monospace!important}.ui-skeleton__bar::before{content:none!important}[data-cell] [class*="positioner"]{margin-top:40px!important;position:static!important;transform:none!important;opacity:1!important;--available-width:900px!important;--available-height:900px!important}</style><body><script src="/entry.js"></script></body></html>`;
 
 export type Look = (typeof looks)[number];
 

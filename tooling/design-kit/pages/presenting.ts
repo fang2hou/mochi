@@ -129,25 +129,22 @@ export function writePresenting(kit: Kit): Pieces {
     props: object = {},
     weight = "line/strong",
   ) => {
-    const id = script.create(
-      {
-        parent,
-        name,
-        path,
-        x: 0,
-        y: 0,
-        props: {
-          fill: "none",
-          stroke: "#000000",
-          strokeWeight: 1.5,
-          strokeJoin: "round",
-          absolute: true,
-          constraints: { horizontal: "scale", vertical: "scale" },
-          ...props,
-        },
+    const id = script.create({
+      parent,
+      name,
+      path,
+      x: 0,
+      y: 0,
+      props: {
+        fill: "none",
+        stroke: "#000000",
+        strokeWeight: 1.5,
+        strokeJoin: "round",
+        absolute: true,
+        constraints: { horizontal: "scale", vertical: "scale" },
+        ...props,
       },
-      "vector.create",
-    );
+    });
     script.bind(id, "stroke", palette.id(color));
     script.bind(id, "strokeWeight", measures.id(weight));
     return id;

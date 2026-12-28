@@ -28,6 +28,8 @@ export interface LayerNote {
   readonly minWidth?: number;
   /** It keeps this layer although it is not seen, such as a tick that only a chosen row shows. */
   readonly unseen?: boolean;
+  /** An instance whose own properties are offered beside those of the component, such as the initials of an avatar. */
+  readonly exposed?: true;
   /** All that is drawn in it, one `svg` or several, is one drawing cut off at its edge. */
   readonly drawing?: true;
   /** An element elsewhere in the part whose ground it takes, such as a thumb that slides below the items. */

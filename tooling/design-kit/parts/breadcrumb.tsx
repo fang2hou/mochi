@@ -58,6 +58,7 @@ export default describePart(
     component: "Breadcrumb",
     code: "<Breadcrumb><BreadcrumbList><BreadcrumbItem>…</BreadcrumbItem></BreadcrumbList></Breadcrumb>",
     root: ".ui-breadcrumb",
+    sheet: alone,
     variants: { folded: ["false", "true"] },
     restsAfter: 500,
     about:

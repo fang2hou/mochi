@@ -17,17 +17,14 @@ function draw(
   color: string,
   [x, y]: readonly [number, number],
 ) {
-  const id = script.create(
-    {
-      parent,
-      name,
-      path: scaledPath(path, scale),
-      x,
-      y,
-      props: { fill: "#000000", stroke: "none" },
-    },
-    "vector.create",
-  );
+  const id = script.create({
+    parent,
+    name,
+    path: scaledPath(path, scale),
+    x,
+    y,
+    props: { fill: "#000000", stroke: "none" },
+  });
   script.bind(id, "fill", palette.id(color));
 }
 
@@ -133,4 +130,5 @@ export function writeCover(kit: Kit) {
   );
   sampler.bills(shown);
   kit.script.flush();
+  return size;
 }

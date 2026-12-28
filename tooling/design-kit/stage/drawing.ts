@@ -1,6 +1,7 @@
-import { movedPath } from "../kit/paths";
-import type { SeenDrawing } from "../seen";
-import { isClear, px } from "./values";
+import { closedPath, movedPath } from "../kit/paths";
+import type { SeenDrawing, SeenGradient } from "../seen";
+import { patternIn } from "./grain";
+import { faded, isClear, px, withoutClear } from "./values";
 
 const attribute = (shape: Element, name: string) =>
   px(shape.getAttribute(name) ?? "0");
@@ -72,11 +73,12 @@ export function drawingOf(svg: SVGSVGElement): SeenDrawing {
         return [];
       const paint = (value: string) =>
         value === "none" || isClear(value) ? undefined : value;
+      const [stroke, fill] = [paint(style.stroke), paint(style.fill)];
       return [
         {
-          d,
-          stroke: paint(style.stroke),
-          fill: paint(style.fill),
+          d: stroke === undefined ? closedPath(d) : d,
+          stroke,
+          fill,
           width: px(style.strokeWidth) * scale,
           ...(style.fillRule === "evenodd" && { hasHoles: true as const }),
         },
@@ -85,35 +87,69 @@ export function drawingOf(svg: SVGSVGElement): SeenDrawing {
   };
 }
 
-const faded = (color: string, share: number) => {
-  if (share >= 0.999) return color;
-  const probe = document.createElement("i");
-  probe.style.color = `rgb(from ${color} r g b / calc(alpha * ${share}))`;
-  document.body.append(probe);
-  const { color: result } = getComputedStyle(probe);
-  probe.remove();
-  return result;
+const namedIn = (value: string | null) => {
+  const id = /^url\("?#(.*?)"?\)/.exec(value ?? "")?.[1];
+  return id === undefined ? null : document.getElementById(id);
 };
 
-/** A gradient is drawn as its first stop, and a pattern, such as the grain of a bar, not at all. */
-function paintOf(shape: Element, value: string, share: number) {
+/** A line has the first colour of its gradient. */
+function paintOf(value: string, share: number) {
   if (value === "none") return undefined;
-  const id = /^url\("?#(.*?)"?\)/.exec(value)?.[1];
-  if (id === undefined) return isClear(value) ? undefined : faded(value, share);
-  const found = shape.ownerDocument.getElementById(id);
-  const stop = /Gradient$/.test(found?.tagName ?? "")
-    ? found?.querySelector("stop")
+  if (!value.startsWith("url("))
+    return isClear(value) ? undefined : faded(value, share);
+  const stop = /Gradient$/.test(namedIn(value)?.tagName ?? "")
+    ? namedIn(value)?.querySelector("stop")
     : null;
   if (stop === null || stop === undefined) return undefined;
   const { stopColor, stopOpacity } = getComputedStyle(stop);
   return faded(stopColor, Number(stopOpacity) * share);
 }
 
+function gradientOf(
+  value: string,
+  shape: SVGGraphicsElement,
+  share: number,
+): SeenGradient | undefined {
+  const found = namedIn(value);
+  if (!(found instanceof SVGLinearGradientElement)) return undefined;
+  const { x, y, width, height } = shape.getBBox();
+  const isOnPage =
+    found.gradientUnits.baseVal === SVGUnitTypes.SVG_UNIT_TYPE_USERSPACEONUSE;
+  const point = (across: SVGAnimatedLength, down: SVGAnimatedLength) => {
+    const [a, b] = [across.baseVal.value, down.baseVal.value];
+    return isOnPage
+      ? ([(a - x) / width, (b - y) / height] as const)
+      : ([a, b] as const);
+  };
+  return {
+    from: point(found.x1, found.y1),
+    to: point(found.x2, found.y2),
+    stops: withoutClear(
+      [...found.querySelectorAll("stop")].map((stop) => {
+        const { stopColor, stopOpacity } = getComputedStyle(stop);
+        return {
+          color: faded(stopColor, Number(stopOpacity) * share),
+          at: stop.offset.baseVal,
+        };
+      }),
+    ),
+  };
+}
+
+/** A blur of the browser spreads twice as far as its number says, and a design tool names how far. */
+const blurOf = (shape: Element) =>
+  2 *
+  px(
+    namedIn(getComputedStyle(shape).filter)
+      ?.querySelector("feGaussianBlur")
+      ?.getAttribute("stdDeviation") ?? "0",
+  );
+
 const opacityWithin = (shape: Element, svg: Element) => {
   let all = 1;
   for (
     let each: Element | null = shape;
-    each !== null && each !== svg;
+    each !== null && each !== svg.parentElement;
     each = each.parentElement
   )
     all *= Number(getComputedStyle(each).opacity);
@@ -140,6 +176,69 @@ function seenOutline(d: string, width: number, height: number) {
   return seen.join("");
 }
 
+const boundsOf = (d: string) => {
+  const probe = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const path = document.createElementNS(probe.namespaceURI, "path");
+  path.setAttribute("d", d);
+  probe.append(path);
+  document.body.append(probe);
+  const box = (path as SVGPathElement).getBBox();
+  probe.remove();
+  return box;
+};
+
+const clipOf = (shape: Element) =>
+  namedIn(shape.closest("[clip-path]")?.getAttribute("clip-path") ?? null)
+    ?.querySelector("path")
+    ?.getAttribute("d");
+
+// What covers its clip on every side is cut to the outline of the clip, also where it is the rim around a hole.
+function clipped(d: string, shape: Element) {
+  const outline = clipOf(shape);
+  if (!outline) return d;
+  const [first = "", ...rest] = d.split(/(?=M)/);
+  const [outer, inner] = [boundsOf(first), boundsOf(outline)];
+  const slack = 0.5;
+  const covers =
+    outer.x <= inner.x + slack &&
+    outer.y <= inner.y + slack &&
+    outer.x + outer.width >= inner.x + inner.width - slack &&
+    outer.y + outer.height >= inner.y + inner.height - slack;
+  return covers ? outline + rest.join("") : d;
+}
+
+// A dashed outline is the pieces of it that are drawn.
+function dashed(d: string, shape: SVGGraphicsElement) {
+  const given = getComputedStyle(shape).strokeDasharray;
+  if (given === "none" || !(shape instanceof SVGPathElement)) return d;
+  const length = shape.getTotalLength();
+  const unit = shape.hasAttribute("pathLength")
+    ? length / Number(shape.getAttribute("pathLength"))
+    : 1;
+  const dashes = given.split(/[ ,]+/).map((each) => px(each) * unit);
+  const start = -px(getComputedStyle(shape).strokeDashoffset) * unit;
+  const all = dashes.reduce((sum, each) => sum + each, 0);
+  if (all <= 0) return d;
+  const pieces: string[] = [];
+  let at = start - Math.ceil(start / all) * all;
+  for (let index = 0; at < length; index++) {
+    const end = at + (dashes[index % dashes.length] ?? 0);
+    const [from, to] = [Math.max(0, at), Math.min(length, end)];
+    if (index % 2 === 0 && to >= from && end > 0) {
+      const steps = Math.max(1, Math.ceil((to - from) / 2));
+      const points = Array.from({ length: steps + 1 }, (_, step) => {
+        const { x, y } = shape.getPointAtLength(
+          from + ((to - from) * step) / steps,
+        );
+        return `${x.toFixed(2)} ${y.toFixed(2)}`;
+      });
+      pieces.push(`M${points.join("L")}`);
+    }
+    at = end;
+  }
+  return pieces.join("");
+}
+
 /** Everything drawn in a box, in its pixels: as it is moved, turned and stretched by its place on the page. */
 export function drawingIn(element: Element): SeenDrawing {
   const box = element.getBoundingClientRect();
@@ -151,11 +250,9 @@ export function drawingIn(element: Element): SeenDrawing {
     (svg) => svg.getBoundingClientRect().width > box.width + 1,
   );
   const paths: {
-    d: string;
-    stroke: string | undefined;
-    fill: string | undefined;
-    width: number;
-    hasHoles?: true;
+    -readonly [
+      Key in keyof SeenDrawing["paths"][number]
+    ]: SeenDrawing["paths"][number][Key];
   }[] = [];
   for (const svg of svgs)
     for (const shape of svg.querySelectorAll<SVGGraphicsElement>(shapes)) {
@@ -172,46 +269,69 @@ export function drawingIn(element: Element): SeenDrawing {
       )
         continue;
       const { a, b, c, d, e, f } = matrix;
-      const moved = movedPath(own, [a, b, c, d, e - box.x, f - box.y]);
+      const place = (path: string) =>
+        movedPath(path, [a, b, c, d, e - box.x, f - box.y]);
+      const spread = Math.sqrt(Math.abs(a * d - b * c));
+      const pattern = namedIn(style.fill);
+      if (pattern?.tagName === "pattern") {
+        for (const grain of patternIn(pattern, shape as SVGGeometryElement))
+          paths.push({
+            ...grain,
+            d: place(grain.d),
+            width: grain.width * spread,
+          });
+        continue;
+      }
+      const blur = blurOf(shape) * spread;
+      const within = blur > 0 ? clipOf(shape) : undefined;
+      const moved = place(within ? own : dashed(clipped(own, shape), shape));
       const outline = isClipped
         ? seenOutline(moved, box.width, box.height)
         : moved;
       const stroke = paintOf(
-        shape,
         style.stroke,
         opacity * Number(style.strokeOpacity),
       );
-      const fill = paintOf(
-        shape,
-        style.fill,
-        opacity * Number(style.fillOpacity),
-      );
-      if (outline === "" || (stroke === undefined && fill === undefined))
+      const share = opacity * Number(style.fillOpacity);
+      const gradient = gradientOf(style.fill, shape, share);
+      const fill =
+        gradient === undefined ? paintOf(style.fill, share) : undefined;
+      if (outline === "" || (stroke ?? fill ?? gradient) === undefined)
         continue;
-      const scale =
-        style.vectorEffect === "non-scaling-stroke"
-          ? 1
-          : Math.sqrt(Math.abs(a * d - b * c));
+      const scale = style.vectorEffect === "non-scaling-stroke" ? 1 : spread;
       const width = stroke === undefined ? 0 : px(style.strokeWidth) * scale;
+      const drawn = stroke === undefined ? closedPath(outline) : outline;
+      const isRimBelow =
+        style.paintOrder.startsWith("stroke") &&
+        stroke !== undefined &&
+        fill !== undefined;
+      if (isRimBelow) paths.push({ d: drawn, stroke, fill: undefined, width });
       const last = paths.at(-1);
-      // Many lines of one colour are one layer.
+      // Many lines of one colour are one layer. Areas are not: where two overlap they would cut a hole.
       const hasHoles = style.fillRule === "evenodd";
       if (
         last !== undefined &&
+        fill === undefined &&
+        gradient === undefined &&
+        last.gradient === undefined &&
         !hasHoles &&
         last.hasHoles === undefined &&
+        within === undefined &&
+        last.isBlunt === undefined &&
         last.stroke === stroke &&
         last.fill === fill &&
         Math.abs(last.width - width) < 0.01
       )
-        last.d += outline;
+        last.d += drawn;
       else
         paths.push({
-          d: outline,
-          stroke,
+          d: drawn,
+          stroke: isRimBelow ? undefined : stroke,
           fill,
-          width,
+          width: isRimBelow ? 0 : width,
+          ...(gradient !== undefined && { gradient }),
           ...(hasHoles && { hasHoles }),
+          ...(within && { soft: { blur, within: place(within) } }),
         });
     }
   return { grid: box.width, paths };

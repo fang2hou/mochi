@@ -10,7 +10,8 @@ const points = `
 export default describePart({
   component: "Prose",
   code: "<Prose size={size}>…</Prose>",
-  root: ".ui-prose",
+  // The words of a message are its own.
+  root: ".ui-prose:not(.ui-message__content)",
   variants: { size: ["regular", "compact"] satisfies readonly ProseSize[] },
   width: 520,
   sheet: points,
@@ -38,6 +39,6 @@ export default describePart({
   ),
   layers: {
     ".ui-prose": { width: "fixed", slot: "children" },
-    ".ui-prose :is(p, li, blockquote)": { ownLine: true },
+    ".ui-prose :is(p, li > span, blockquote)": { ownLine: true },
   },
 });

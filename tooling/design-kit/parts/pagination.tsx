@@ -43,12 +43,12 @@ export default describePart(
         color: var(--color-on-thumb);
       }`,
     render: ({ size, current, gap, state }) => (
-      <nav className={`ui-pagination ui-pagination--${size}`}>
+      <nav
+        className={`ui-pagination ui-pagination--${size}`}
+        style={{ "--page-digits": 2 } as object}
+      >
         <div className={segmentedClass({ size: size as Size })}>
-          <div
-            className="ui-pagination__row"
-            style={{ "--page-digits": 2 } as object}
-          >
+          <div className="ui-pagination__row">
             <button
               type="button"
               className={segmentClass("ui-pagination__slot")}

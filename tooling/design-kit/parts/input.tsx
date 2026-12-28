@@ -7,7 +7,7 @@ import { describePart, yesOrNo } from "../description";
 export default describePart({
   component: "Input",
   code: "<Input size={size} placeholder={placeholder} />",
-  root: ".ui-field-box",
+  root: ".ui-field-box:not(.ui-textarea, .ui-composer__box)",
   variants: {
     size: [
       "regular",
@@ -19,6 +19,13 @@ export default describePart({
     state: ["rest", "hover", "focus", "invalid", "readOnly", "disabled"],
   },
   rows: ["size", "filled"],
+  recognise: (element) => ({
+    filled: String(
+      element.querySelector(
+        ":not(:placeholder-shown).ui-field-box__control",
+      ) !== null,
+    ),
+  }),
   width: 240,
   target: ({ state }) =>
     state === "focus" ? ".ui-field-box__control" : ".ui-field-box",

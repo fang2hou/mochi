@@ -66,16 +66,26 @@ export const comparePictures = (
         );
         return context.getImageData(0, 0, width, height);
       };
-      // Beside the box lie the shadow and whatever the part stands in, which the drawing does not have.
+      // Beside the box lie the shadow and whatever the part stands in, which the drawing does not have. A line has no
+      // colour to go by either: half a pixel aside it is two paler ones.
       const areasOf = ({ data, width, height }: ImageData, edge: number) => {
         const found = new Map<number, number>();
+        const colorAt = (at: number) =>
+          ((data[at] ?? 0) << 16) |
+          ((data[at + 1] ?? 0) << 8) |
+          (data[at + 2] ?? 0);
         for (let at = 0; at < data.length; at += 4) {
           const [x, y] = [(at / 4) % width, Math.floor(at / 4 / width)];
           if (Math.min(x, y, width - 1 - x, height - 1 - y) < edge) continue;
-          const color =
-            ((data[at] ?? 0) << 16) |
-            ((data[at + 1] ?? 0) << 8) |
-            (data[at + 2] ?? 0);
+          const color = colorAt(at);
+          if (
+            [-2, 2].some(
+              (far) =>
+                colorAt(at + far * 4) !== color ||
+                colorAt(at + far * width * 4) !== color,
+            )
+          )
+            continue;
           found.set(color, (found.get(color) ?? 0) + 1);
         }
         return found;

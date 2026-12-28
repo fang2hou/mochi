@@ -22,10 +22,7 @@ const inPlace = `
   [data-cell] .ui-drawer--bottom, [data-cell] .ui-drawer--top { width: var(--ui-drawer-sheet-width) !important; }
   [data-cell] .ui-drawer:is(.ui-drawer--bottom, .ui-drawer--top) { background: var(--surface-color); box-shadow: var(--shadow-compact); }
   [data-cell] .ui-drawer::before, [data-cell] .ui-drawer::after { content: none !important; }
-  [data-cell] .ui-drawer:is(.ui-drawer--bottom, .ui-drawer--top) { align-items: center !important; }
-  [data-cell] .ui-drawer:is(.ui-drawer--bottom, .ui-drawer--top) > .ui-drawer__content { align-self: stretch !important; }
-  [data-cell] .ui-drawer--top { flex-direction: column !important; padding-bottom: calc(var(--space-5) * 2 + 4px) !important; }
-  [data-cell] .ui-drawer--top .ui-drawer__handle { position: absolute !important; top: calc(100% - var(--space-5) - 4px); left: calc(50% - 18px); margin: 0 !important; }`;
+`;
 
 export default describePart({
   component: "Drawer",

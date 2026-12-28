@@ -17,12 +17,14 @@ export default describePart({
   recognise: (element) => ({
     state: element.getAttribute("data-state") ?? "ready",
   }),
+  // Wide enough that no name is cut, for a text here cannot give way without also growing.
+  sheet: "[data-cell] .ui-attachment--compact { width: 320px !important; }",
   render: ({ size, state }) => (
     <Attachment
-      name="Harbor-quote.pdf"
+      name="Plan-2027.pdf"
       size={size as AttachmentSize}
       bytes={248_000}
-      progress={state === "uploading" ? 60 : undefined}
+      progress={state === "uploading" ? 50 : undefined}
       failed={state === "failed"}
       onOpen={ignore}
       onRetry={ignore}
@@ -33,16 +35,6 @@ export default describePart({
     ".ui-attachment": { width: "fixed" },
     ".ui-attachment__icon": { name: "sign", swap: "icon" },
     ".ui-attachment__start": { text: "name" },
-    ".ui-attachment--compact:not([data-state='ready']) .ui-attachment__name": {
-      width: "fill",
-    },
-    ".ui-attachment--compact:not([data-state='ready']) .ui-attachment__start": {
-      width: "fill",
-    },
-    ".ui-attachment--compact:not([data-state='ready']) .ui-attachment__detail":
-      {
-        width: "fixed",
-      },
     ".ui-attachment__end": { text: "ending" },
     ".ui-attachment__detail": { text: "detail" },
     ".ui-attachment__error": { text: "reason" },

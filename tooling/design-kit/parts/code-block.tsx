@@ -5,10 +5,9 @@ const code = `const total = lines
   .filter((line) => line.approved)
   .reduce((sum, line) => sum + line.amount, 0);`;
 
-// Code has a line of 20 px and its text style one of 18: each line is a text of its own, as a highlighter would mark it,
-// with the difference around it.
+// Each line is a text of its own, as a highlighter would mark it.
 const lines = `
-  [data-cell] .kit-line { display: block; line-height: var(--leading-label); margin-block: calc((var(--leading-note) - var(--leading-label)) / 2); white-space: pre; }`;
+  [data-cell] .kit-line { display: block; white-space: pre; }`;
 
 export default describePart(
   {
