@@ -29,6 +29,7 @@ export interface Style {
   readonly strongLine: number;
   readonly reading: string;
   readonly figures: string;
+  readonly code: string;
   /** How far below a part its shadow lies, and how soft it is. */
   readonly shadow: { readonly drop: number; readonly blur: number };
 }
@@ -42,6 +43,7 @@ export const ownStyle: Style = {
   strongLine: 1.5,
   reading: "Outfit",
   figures: "Outfit",
+  code: "Menlo",
   shadow: { drop: 12, blur: 32 },
 };
 
@@ -56,6 +58,7 @@ export const exampleStyles: readonly Style[] = [
     strongLine: 2,
     reading: "Inter",
     figures: "Inter",
+    code: "Menlo",
     shadow: { drop: 4, blur: 8 },
   },
   {
@@ -67,6 +70,7 @@ export const exampleStyles: readonly Style[] = [
     strongLine: 2,
     reading: "Outfit",
     figures: "Outfit",
+    code: "Menlo",
     shadow: { drop: 20, blur: 56 },
   },
   {
@@ -78,6 +82,7 @@ export const exampleStyles: readonly Style[] = [
     strongLine: 1.5,
     reading: "Inter",
     figures: "Inter",
+    code: "Menlo",
     shadow: { drop: 0, blur: 0 },
   },
 ];

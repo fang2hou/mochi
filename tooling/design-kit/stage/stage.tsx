@@ -3,6 +3,7 @@ import { type ReactNode, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import * as agentIcons from "../../../registry/ui/agent-icons";
+import * as paymentIcons from "../../../registry/ui/payment-icons";
 import * as stateSigns from "../../../registry/ui/state-sign";
 import { Icon, PauseGlyph, StopGlyph } from "../../../registry/ui/icon";
 import "../../../registry/ui/base.css";
@@ -48,7 +49,7 @@ function Cell({
   const [cell, setCell] = useState<HTMLElement | null>(null);
   return (
     <div
-      data-cell=""
+      data-cell={set.component}
       ref={setCell}
       style={{ width: set.width ?? "max-content" }}
     >
@@ -64,7 +65,8 @@ export function start(
   parts: Parts,
   lucide: Readonly<Record<string, LucideIcon>>,
 ) {
-  const host = document.createElement("main");
+  const host = document.createElement("div");
+  host.dataset["stage"] = "";
   document.body.append(host);
   const marks = document.createElement("style");
   const own = document.createElement("style");
@@ -84,7 +86,7 @@ export function start(
   };
 
   const agents = Object.fromEntries(
-    Object.entries({ ...agentIcons, ...stateSigns }).filter(
+    Object.entries({ ...agentIcons, ...stateSigns, ...paymentIcons }).filter(
       ([name]) => /^[A-Z]/.test(name) && name !== "StateSign",
     ),
   ) as unknown as typeof lucide;
@@ -130,7 +132,12 @@ export function start(
       const sets = parts[part];
       if (sets === undefined) throw new Error(`There is no part ${part}`);
       holding = sets;
-      own.textContent = sets.map(({ sheet = "" }) => sheet).join("\n");
+      // Each sheet speaks to its own set alone.
+      own.textContent = sets
+        .map(({ component, sheet = "" }) =>
+          sheet.replaceAll("[data-cell]", `[data-cell="${component}"]`),
+        )
+        .join("\n");
       const cells = sets.flatMap((set) =>
         allVariants(set).map((variant) => ({ set, variant })),
       );

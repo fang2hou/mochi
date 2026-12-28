@@ -39,26 +39,23 @@ export class IconSet {
     });
     const isOutline = drawing.paths.some(({ stroke }) => stroke !== undefined);
     const field = isOutline ? "stroke" : "fill";
-    const glyph = this.#script.create(
-      {
-        parent: id,
-        name: "glyph",
-        path: drawing.paths
-          .map(({ d }) => scaledPath(d, iconSize / drawing.grid))
-          .join(""),
-        x: 0,
-        y: 0,
-        props: {
-          fill: isOutline ? "none" : "#000000",
-          stroke: isOutline ? "#000000" : "none",
-          strokeWeight: drawing.paths[0]?.width ?? 1.5,
-          strokeCap: "round",
-          strokeJoin: "round",
-          constraints: { horizontal: "scale", vertical: "scale" },
-        },
+    const glyph = this.#script.create({
+      parent: id,
+      name: "glyph",
+      path: drawing.paths
+        .map(({ d }) => scaledPath(d, iconSize / drawing.grid))
+        .join(""),
+      x: 0,
+      y: 0,
+      props: {
+        fill: isOutline ? "none" : "#000000",
+        stroke: isOutline ? "#000000" : "none",
+        strokeWeight: drawing.paths[0]?.width ?? 1.5,
+        strokeCap: "round",
+        strokeJoin: "round",
+        constraints: { horizontal: "scale", vertical: "scale" },
       },
-      "vector.create",
-    );
+    });
     if (drawing.paths.some(({ hasHoles }) => hasHoles))
       this.#script.run("vector.fillRule", { ids: [glyph], rule: "evenOdd" });
     this.#script.bind(glyph, field, this.#palette.id("color/text"));

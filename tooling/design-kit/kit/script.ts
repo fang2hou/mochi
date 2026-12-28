@@ -3,8 +3,20 @@ export type Id = number | string;
 export interface Step {
   readonly command: string;
   readonly params: Readonly<Record<string, unknown>>;
-  readonly expected?: Id;
+  /** The ids it makes, in the order in which it makes them. */
+  readonly expected?: readonly Id[];
 }
+
+type Making = Record<string, unknown> & { children?: Making[] };
+
+/** A layer whose children are still made in the same step, with every layer that may get one: the last, and those around it. */
+interface Tree {
+  readonly ids: Id[];
+  readonly open: { readonly id: Id; readonly making: Making }[];
+}
+
+/** They touch a layer that is there and change nothing for those that come after it. */
+const keepsOpen = ["variable.setMode", "vector.fillRule"];
 
 /** Collects the commands of a file. Ids are counted here as the program counts them, and compared after the run. */
 export class Script {
@@ -16,9 +28,15 @@ export class Script {
   #lastVariable = 0;
   #lastCollection = 0;
   #lastStyle = 0;
+  #tree: Tree | undefined;
 
   run(command: string, params: Step["params"], expected?: Id) {
-    this.#steps.push({ command, params, ...(expected && { expected }) });
+    if (!keepsOpen.includes(command)) this.#tree = undefined;
+    this.#steps.push({
+      command,
+      params,
+      ...(expected && { expected: [expected] }),
+    });
   }
 
   /** For what makes ids nobody counts, such as another icon in an instance. */
@@ -26,10 +44,35 @@ export class Script {
     this.#last.push({ command, params });
   }
 
-  create(params: Step["params"], command = "node.create"): number {
+  /** The program goes over the whole file after every step, so a layer is made in the step of the one around it. */
+  create({ parent, ...params }: Step["params"]): number {
     this.#lastId += 1;
-    this.run(command, { select: false, ...params }, this.#lastId);
-    return this.#lastId;
+    const id = this.#lastId;
+    const making: Making = {
+      ...("path" in params && { type: "vector" }),
+      ...params,
+    };
+    const at =
+      this.#tree?.open.findLastIndex((each) => each.id === parent) ?? -1;
+    const holder = this.#tree?.open[at];
+    if (this.#tree !== undefined && holder !== undefined) {
+      (holder.making.children ??= []).push(making);
+      this.#tree.ids.push(id);
+      this.#tree.open.splice(at + 1, Infinity, { id, making });
+      return id;
+    }
+    const ids = [id];
+    this.#tree = { ids, open: [{ id, making }] };
+    const step = {
+      select: false,
+      ...(parent !== undefined && { parent }),
+    };
+    this.#steps.push({
+      command: "node.create",
+      params: Object.assign(making, step),
+      expected: ids,
+    });
+    return id;
   }
 
   page(name: string): number {
@@ -111,10 +154,20 @@ export class Script {
   }
 }
 
+interface Made {
+  readonly id?: Id;
+  readonly children?: readonly Made[];
+}
+
 interface Answer {
   readonly ok: boolean;
-  readonly result?: { readonly id?: Id; readonly ids?: readonly Id[] };
+  readonly result?: Made & { readonly ids?: readonly Id[] };
 }
+
+const idsOf = ({ id, children = [] }: Made): readonly (Id | undefined)[] => [
+  id,
+  ...children.flatMap(idsOf),
+];
 
 export async function runScript(
   steps: readonly Step[],
@@ -151,10 +204,14 @@ export async function runScript(
     .trim()
     .split("\n")
     .map((line) => JSON.parse(line) as Answer);
-  for (const [index, { expected, command }] of steps.entries())
-    if (expected !== undefined && answers[index]?.result?.id !== expected)
+  for (const [index, { expected, command }] of steps.entries()) {
+    if (expected === undefined) continue;
+    const made = idsOf(answers[index]?.result ?? {});
+    const wrong = expected.findIndex((id, at) => made[at] !== id);
+    if (wrong >= 0)
       throw new Error(
-        `Step ${index} (${command}) made ${answers[index]?.result?.id} and not ${expected}`,
+        `Step ${index} (${command}) made ${made[wrong]} and not ${expected[wrong]}`,
       );
+  }
   return answers;
 }

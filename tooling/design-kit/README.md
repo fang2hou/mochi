@@ -26,12 +26,13 @@ A description says what cannot be read from the page:
 | `takesInk`          | A drawing that takes the colour of the words around it, such as a spinner, also as an instance                                                       |
 | `restsAfter`        | How many milliseconds it moves by a script before it can be read                                                                                     |
 | `code`              | What a developer writes for it, which the program shows beside the component                                                                         |
+| `exposed`           | On a layer that is an instance: its properties are also those of the part, such as the initials of an avatar in a row                                |
 
 `parts/button.tsx` is the model for a part alone, `parts/dialog.tsx` for one that holds others, `parts/select.tsx` for one that opens. A part inside another one becomes an instance as soon as both have a description; until then its layers are drawn in place.
 
 ### Keep it small
 
-- A variant is a prop of the code whose values look different, or a state. What only comes and goes is `shown`, what is another word is `text`, what a project puts in is `slot`. None of these is a variant.
+- A variant is a prop of the code whose values look different, or a state. What only comes and goes is `shown`, what is another word is `text`, what a project puts in is `slot`. None of these is a variant. What is `shown` and has a row of its own is there at first, what stands beside the words is not.
 - States for the plain size, and the other sizes at rest: `omit` says so. Past about sixty variants look for one that is a property.
 - Samples are short words of office life, with no names of companies that exist.
 - The root of a list, a menu or a card is a slot with real instances in it.
@@ -55,9 +56,14 @@ A description says what cannot be read from the page:
 - One token on both sides is bound as it is. A token with some transparency is `shade/<token>/<percent>`. What is mixed, or another token on each side, is a variable of the part, such as `Switch/ground/hover`, with a value for every theme.
 - A length that is no token is in the collection `Parts`, under the name of the part.
 - Rows that break, the lines of a grid and the cells of a table become rows of the auto layout; the widest column takes the room and the others are as wide as they are. Loose words beside an element, a point or a line from `::before`, a border on one side and a ground behind an option are layers of their own. A picture is kept as a PNG of twice its size.
+- A gradient has its stops, a corner that is bitten out its curve, a dashed line its dashes, a word its underline or the line through it, and code the monospace font. The grain of a bar is drawn line by line.
 - Hover, press and focus are those of the browser itself (`CSS.forcePseudoState`).
 
-- What the browser has said is kept in `node_modules/.cache/design-kit/readings/` until the library, the stage, a description or a style changes, so a change of a page of the kit is built in half a minute.
+- What the browser has said is kept in `node_modules/.cache/design-kit/readings/` until the library, the stage, a description or a style changes. The whole file, 200 components in 37,000 steps, is written in about three minutes, for the program looks at every instance after each step; a draft of one part takes seconds. The file has 2 MB and opens at once.
+
+## The pages
+
+A group of the site is a page here, in the same order and under the same name, and the parts stand on it by name. `kit/sheets.ts` lays out a sheet and `build.ts` puts the sheets below each other, so nothing is placed by hand. A page of the site without a component is named below the cover with its reason, in `pages/elsewhere.ts`; the build fails for one that is neither described nor named there. The sheet "Themes" on the page "Foundations" has parts of every kind in the five themes, light and dark: a colour that does not follow its theme shows there.
 
 ## The collections
 
@@ -84,6 +90,17 @@ The page "Make it yours" in the file says it in five steps. Set `Theme`, `Corner
 
 A part whose height must not follow the density, such as a switch, says `keepsSize` in its description.
 
+## What the check still names
+
+`design-kit:check` allows a pixel in place and size, half a pixel in a corner, 4.5 % of a picture, 8 % where it is mostly words, and 22 % of one spot in it, and names more than that. After the build of all parts these are known and stay:
+
+- A pixel or two in the line of the words, for the program sets letters a little wider or narrower than Chrome: `Breadcrumb`, `Menubar`, `NavigationMenu`, `Marker`, `Notice`, `Toast`, `MessageVersions`, `MessageEditor`, `ProposedChange`, `Prose`, `Approval`, `SuggestionList` and `FindingList`; up to 5 px in the figures and the button of the slip of `GiftCard`, `MemberCard` and `TransitCard`.
+- One spot, where such a pixel falls on a line or a sign: `Availability`, `TripTimeline`, `ChatThread`, `ChangeSummary`, `AgentField` and `ModelPicker`. In `Chart` the grain of a bar begins at another place.
+- `Attachment`, compact: the bar and its share take the free room up to the buttons.
+- `Statement`, assumed or missing: its line is dotted and the box 1.4 px lower.
+- `ToolbarButton`: the real one stands on the ground of its toolbar.
+- A box nobody sees is larger or smaller than on the page, and what is in it stands right: `Recording`, `Dictation`, `Questionnaire`, `Terminal`, `SourceList`, `CodeBlock`, `VersionListItem` and `AddressField`.
+
 ## Corners
 
 The browser draws a squircle, a curve of the fourth degree, and first makes the radius fit the box. The nearest corner a design tool has is one with full smoothing and the radius of the browser divided by 1.85, so `--radius-button` is 18.5 px there and 10 px with a smoothing of 100 % here: 0.24 % of the radius beside it at most where the box has room for the curve, and about 0.35 % where it has none and the two corners of a side meet. A box too low for its token has a radius of its own. `design-kit:check` measures the largest distance between the two outlines of every corner and allows half a pixel.
@@ -98,7 +115,11 @@ The pages "Presenting" and "Examples" are drawn here and stand for no code: `pag
 - Three icons are areas and not lines (`Stop`, `Pause`, `AgentFilledIcon`). Exchanged by hand for one with lines, such an icon keeps the colour of the text; the build sets it for the parts that bring one.
 - The options of a segmented control are as wide as each other because they fill it. It does not grow by itself with a longer name.
 - A chosen name turns bold and takes a little more room; the code keeps that room free.
-- A gradient is its first colour, and a pattern, such as the grain of a bar in a chart, is left out: the light over words at work and over a skeleton is not drawn.
+- The light over words at work and over a skeleton is not drawn.
+- A dashed underline is dotted, for a text has no other here. A dashed line on one side of a box is a layer of its own.
+- An outline with bites, such as that of a ticket, is a drawing: it stretches with its card, and the bites with it.
+- An instance of a drawing, such as the bars of a voice, keeps its width.
+- A share, such as that of a meter or a slider, is one of five variants. Another one is drawn by hand.
 - What moves by itself, such as a spinner or a voice, is one picture of its movement.
 - The icon of an option in a short row stands without its name; with a count beside it the name has to stay.
 - Motion, the frosted ground, fades at the end of a scrolling box and the pressed control that gives way are not drawn.
@@ -109,6 +130,8 @@ The pages "Presenting" and "Examples" are drawn here and stand for no code: `pag
 
 - the width of digits (`tnum`) and the exact weight of Outfit: a style falls back to the named weight, and its variable for the weight is no longer bound;
 - the CSS name of a variable as code syntax (it stays in the description), the mark that hides `Theme`, and the scope for font weights;
+- the line height a text has beside its style: the words of a sidebar item, a menubar trigger, a time slot and the row of a file stand up to 5 px too high;
+- the thickness and the distance of an underline;
 - the links to the code;
 - calculations: a colour of "Your own" has the value it had at that moment and follows `Style` no longer. Corners, lines, fonts, density and shadows still do;
 - what was put into a slot, so copy an example board, which holds its screens itself;
