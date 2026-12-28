@@ -36,6 +36,7 @@ import { type FontInUse, FontSample, FontsNear } from "./font-sample";
 import { useTexts } from "./language";
 import { Later } from "./later";
 import { useLookVersion } from "./look-passage";
+import { PageEnd } from "./page-end";
 import { useRoom } from "./room";
 import { frameTexts } from "./texts";
 import { ThemesSection } from "./themes-section";
@@ -720,7 +721,7 @@ export function TokensPage() {
   useRoom(page, widths);
   return (
     <ScrollArea
-      className="pv-main"
+      className="pv-main pv-ends"
       header={
         <header className="pv-top">
           <h1 className="pv-top__title">{t.tokens}</h1>
@@ -753,6 +754,7 @@ export function TokensPage() {
           </>
         )}
       </article>
+      <PageEnd />
     </ScrollArea>
   );
 }

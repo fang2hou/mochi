@@ -7,16 +7,15 @@ import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { CopyCommandWithChoice } from "./copy-command";
 import { demos, groupNames, groups, type Demo } from "./demos";
-import { JointedText } from "./jointed-text";
 import { useLanguage, useTexts } from "./language";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
 import { usePackageManager } from "./package-manager";
-import { StarLink } from "./repository-link";
+import { PageEnd } from "./page-end";
 import { useRoom } from "./room";
 import { fullRows } from "./row-sums";
 import { samePlace } from "./same-place";
-import { frameTexts, openingTexts } from "./texts";
+import { openingTexts } from "./texts";
 import { Tile } from "./tile";
 import "./opening-page.css";
 
@@ -96,7 +95,6 @@ const widths = [960, 820, 760, 640, 480, 400, 320] as const;
 
 export function OpeningPage() {
   const t = useTexts(openingTexts);
-  const { closing } = useTexts(frameTexts);
   const language = useLanguage();
   const names = useTexts(groupNames);
   const page = useRef<HTMLDivElement>(null);
@@ -111,7 +109,7 @@ export function OpeningPage() {
     return watch.disconnect;
   }, [keepPlace]);
   return (
-    <ScrollArea className="pv-main pv-main--opening">
+    <ScrollArea className="pv-main pv-main--opening pv-ends">
       <OpeningBanner />
       <div ref={page} className="pv-opening">
         <AgentSetup />
@@ -126,13 +124,8 @@ export function OpeningPage() {
             <Tiles demos={demos.filter((demo) => demo.group === group)} />
           </section>
         ))}
-        <footer className="pv-opening__end">
-          <p>
-            <JointedText text={closing} hasBrand />
-          </p>
-          <StarLink withStar />
-        </footer>
       </div>
+      <PageEnd />
     </ScrollArea>
   );
 }
