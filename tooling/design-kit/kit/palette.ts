@@ -16,6 +16,15 @@ type Side = "light" | "dark";
  */
 const hasMeaning = /\b(danger|warning|success|ai|day-off|series|code)\b/;
 
+/**
+ * In the dark the library takes a switch from the highlight. Who makes a theme by hand expects the main colour there, as
+ * in the light: as deep as a white thumb needs, and still clear of the page.
+ */
+const switchDepth: Readonly<Record<string, number>> = {
+  "dark/color/switch": 0.38,
+  "dark/color/switch-hover": 0.3,
+};
+
 /** The mode of a collection that takes its values from `Style`. */
 export const ownMode = "Your own";
 /** The themes of the library stand before those of one's own. */
@@ -87,8 +96,11 @@ export class Palette {
   readonly #ids = new Map<string, string>();
   readonly #real: readonly ReadonlyMap<string, string>[];
 
-  /** `looks` has the tokens of every theme, the light side before the dark one. */
-  constructor(looks: readonly SeenTokens[]) {
+  readonly #isByHand: boolean;
+
+  /** `looks` has the tokens of every theme, the light side before the dark one. Colours the library worked out stay as they are. */
+  constructor(looks: readonly SeenTokens[], isByHand = true) {
+    this.#isByHand = isByHand;
     const [first] = looks;
     if (first === undefined) throw new Error("There are no tokens");
     const names = colorNames(first.colors.map(({ name }) => name));
@@ -248,6 +260,14 @@ export class Palette {
   #ruleOf({ side, name, values, shade }: ThemeColor): Rule {
     if (shade !== undefined)
       return { kind: "shade", of: `${side}/${shade.of}`, share: shade.share };
+    const depth = switchDepth[`${side}/${name}`];
+    if (this.#isByHand && depth !== undefined)
+      return {
+        kind: "mix",
+        from: "input dark/main",
+        to: "#000000",
+        share: depth,
+      };
     const own = values.slice(presetCount);
     if (hasMeaning.test(name)) return { kind: "fixed", value: own[0] ?? "" };
     const isLetters = /^color\/on\b/.test(name);

@@ -59,6 +59,8 @@ export class IconSet {
       },
       "vector.create",
     );
+    if (drawing.paths.some(({ hasHoles }) => hasHoles))
+      this.#script.run("vector.fillRule", { ids: [glyph], rule: "evenOdd" });
     this.#script.bind(glyph, field, this.#palette.id("color/text"));
     this.#script.close(id);
     this.#written.set(name, { id, field });

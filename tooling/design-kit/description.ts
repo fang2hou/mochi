@@ -16,12 +16,18 @@ export interface LayerNote {
   /** The property under which it takes any content. */
   readonly slot?: string;
   readonly skip?: boolean;
+  /**
+   * It is drawn here with what is in it and is no instance: an instance shows in its slot what its main has there.
+   */
+  readonly inPlace?: true;
   readonly width?: Sizing;
   readonly height?: Sizing;
   /** The least width of an instance, where a grid of the code gives it. */
   readonly minWidth?: number;
   /** It keeps this layer although it is not seen, such as a tick that only a chosen row shows. */
   readonly unseen?: boolean;
+  /** All that is drawn in it, one `svg` or several, is one drawing cut off at its edge. */
+  readonly drawing?: true;
   /** An element elsewhere in the part whose ground it takes, such as a thumb that slides below the items. */
   readonly groundOf?: string;
   /** Children that share a column in a grid, as selectors: they get a frame of their own. */
@@ -50,6 +56,12 @@ export interface SetDescription {
   readonly layers?: Readonly<Record<string, LayerNote>>;
   /** The variant of an element inside another part, where the classes do not say it. */
   readonly recognise?: (element: Element) => Partial<Record<string, string>>;
+  /** Its drawing has the colour of the text around it, such as that of a spinner. */
+  readonly takesInk?: true;
+  /** The page of the site that shows it, for a file of `registry/ui` that has none of its own. */
+  readonly page?: string;
+  /** What is drawn by a script takes this long, in milliseconds, until it has come to rest. */
+  readonly restsAfter?: number;
   /** What is white itself stands on the ground of the page. */
   readonly isOnDesk?: (variant: Variant) => boolean;
   /** It is a drawing more than a box, such as a switch, and has one size in every density. */

@@ -1,7 +1,7 @@
 import type { Variant } from "../description";
 import { smoothing } from "./corner";
 import type { Drawn, DrawnSet } from "./drawn";
-import type { IconSet } from "./icon-set";
+import { type IconSet, iconSize } from "./icon-set";
 import type { Length, Measures } from "./measures";
 import type { Palette } from "./palette";
 import { scaledPath } from "./paths";
@@ -28,6 +28,7 @@ export interface Kit {
   readonly shadows: ReadonlyMap<string, string>;
   readonly sets: Map<string, WrittenSet>;
   /** Instances whose icon became an area, and the variable of its colour. */
+  readonly pictures: (readonly [id: number, data: string])[];
   readonly areas: { readonly id: number; readonly ink: string }[];
 }
 
@@ -47,6 +48,8 @@ export interface WrittenVariant {
     string,
     { readonly after: number; readonly size: number }
   >;
+  /** Its drawn lines and areas by their place among its ids. */
+  readonly marks: readonly number[];
 }
 
 export const keyOf = (variant: Variant) =>
@@ -60,6 +63,7 @@ const across = {
   left: "left",
   right: "right",
   stretch: "leftRight",
+  share: "scale",
   center: "center",
 };
 const down = {
@@ -77,6 +81,8 @@ export class ComponentWriter {
   }
 
   readonly #icons = new Map<string, { after: number; size: number }>();
+
+  readonly #marks: number[] = [];
 
   readonly #stretched: {
     readonly id: number;
@@ -129,7 +135,8 @@ export class ComponentWriter {
       script.bind(id, `fills/${index}/color`, palette.id(fill()));
     if (drawn.line !== undefined) {
       script.bind(id, "stroke", palette.id(drawn.line.color()));
-      this.#bindLength(id, "strokeWeight", drawn.line.width);
+      if (drawn.line.sides === undefined)
+        this.#bindLength(id, "strokeWeight", drawn.line.width);
     }
     this.#bindLength(id, "cornerRadius", drawn.radius);
     if (drawn.shadow !== undefined) {
@@ -149,13 +156,22 @@ export class ComponentWriter {
       ...(drawn.line !== undefined && {
         stroke: "#000000",
         strokeWeight: drawn.line.width.value,
+        ...(drawn.line.sides !== undefined &&
+          Object.fromEntries(
+            (["Top", "Right", "Bottom", "Left"] as const).map((side, index) => [
+              `stroke${side}Weight`,
+              drawn.line?.sides?.[index] === true ? drawn.line.width.value : 0,
+            ]),
+          )),
         strokeAlign: drawn.line.isOutside ? "outside" : "inside",
       }),
       ...(drawn.radius.value > 0 && {
         cornerRadius: drawn.radius.value,
         cornerSmoothing: ground?.isSquircle ? smoothing : 0,
       }),
-      ...(drawn.opacity.value > 0 && { opacity: drawn.opacity.value / 100 }),
+      ...(drawn.opacity.value > 0
+        ? { opacity: drawn.opacity.value / 100 }
+        : drawn.seen.opacity === 0 && { opacity: 0 }),
     };
   }
 
@@ -263,12 +279,20 @@ export class ComponentWriter {
           strokesIncluded: false,
         }),
         ...(hasLayout || root !== undefined || place.absolute === undefined
-          ? sizing()
+          ? sizing(
+              hasLayout
+                ? seen
+                : {
+                    width: seen.width === "hug" ? "fixed" : seen.width,
+                    height: seen.height === "hug" ? "fixed" : seen.height,
+                  },
+            )
           : {}),
         ...(drawn.minWidth.value > 0 && { minWidth: drawn.minWidth.value }),
         ...(drawn.minHeight.value > 0 && { minHeight: drawn.minHeight.value }),
       },
     });
+    if (seen.picture !== undefined) this.#kit.pictures.push([id, seen.picture]);
     this.#paint(id, drawn);
     this.#bindLength(id, "width", drawn.width);
     this.#bindLength(id, "height", drawn.height);
@@ -306,6 +330,9 @@ export class ComponentWriter {
         },
         "vector.create",
       );
+      if (path.hasHoles)
+        script.run("vector.fillRule", { ids: [mark], rule: "evenOdd" });
+      this.#marks.push(mark);
       if (colors?.stroke !== undefined)
         script.bind(mark, "stroke", palette.id(colors.stroke()));
       if (colors?.fill !== undefined)
@@ -316,7 +343,9 @@ export class ComponentWriter {
       const { absolute, box: at } = child.seen;
       if (
         absolute?.horizontal === "stretch" ||
-        absolute?.vertical === "stretch"
+        absolute?.vertical === "stretch" ||
+        absolute?.horizontal === "center" ||
+        absolute?.vertical === "center"
       )
         this.#stretched.push({
           id: written,
@@ -398,6 +427,10 @@ export class ComponentWriter {
       if (icon !== undefined && Math.abs(icon.size - size.size) > 0.5)
         icons.resize(id + icon.after, size);
     }
+    for (const [index, after] of main.marks.entries())
+      for (const [field, ink] of Object.entries(drawn.inks[index] ?? {}))
+        if (ink !== undefined)
+          script.bind(id + after, field, this.#kit.palette.id(ink()));
     const properties: Record<string, unknown> = {
       ...use.texts,
       ...use.shown,
@@ -410,6 +443,17 @@ export class ComponentWriter {
       this.#kit.areas.push({ id, ink: this.#kit.palette.id(ink()) });
     if (Object.keys(properties).length > 0)
       script.runLast("instance.setProperties", { ids: [id], properties });
+    // Another icon comes in the size of its component.
+    for (const property of Object.keys(use.icons)) {
+      const icon = main.icons.get(property);
+      const size = Math.round(use.sizes[property]?.size ?? iconSize);
+      if (icon !== undefined && size !== iconSize)
+        script.runLast("node.set", {
+          ids: [id + icon.after],
+          width: size,
+          height: size,
+        });
+    }
     return id;
   }
 
@@ -439,8 +483,19 @@ export class ComponentWriter {
         ]),
       );
       this.#icons.clear();
-      written.set(name, { id, layer, icons });
+      const marks = this.#marks.map((mark) => mark - id);
+      this.#marks.length = 0;
+      written.set(name, { id, layer, icons, marks });
     }
+    const properties = [...slots.keys()].map((key) => key.split("\n")[1] ?? "");
+    const twice = properties.find(
+      (name, index) =>
+        properties.indexOf(name) !== index || name in set.variants,
+    );
+    if (twice !== undefined)
+      throw new Error(
+        `${component}: "${twice}" is the name of two properties; call the one that shows a layer "show ${twice}"`,
+      );
     script.flush();
     this.#stretch();
     const ids = [...written.values()].map(({ id }) => id);

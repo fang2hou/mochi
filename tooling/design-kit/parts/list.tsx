@@ -1,10 +1,12 @@
-import { Building2 } from "lucide-react";
+import { Archive, Building2 } from "lucide-react";
+import { IconButton } from "../../../registry/ui/button";
 import { Icon } from "../../../registry/ui/icon";
 import {
   List,
   ListItem,
   ListCell,
   ListRow,
+  ListRowActions,
   ListText,
 } from "../../../registry/ui/list";
 import { describePart, pressStates, yesOrNo } from "../description";
@@ -29,9 +31,12 @@ export default describePart(
       size: sizes,
       divided: yesOrNo,
       selected: yesOrNo,
+      actions: yesOrNo,
       state: pressStates,
     },
-    rows: ["size", "divided", "selected"],
+    omit: ({ actions, state }) =>
+      actions === "true" && state !== "rest" && state !== "hover",
+    rows: ["size", "divided", "selected", "actions"],
     width: 360,
     // The arrow moves under the pointer, and the kit draws what is at rest.
     sheet: "[data-cell] .ui-list__arrow { translate: none !important; }",
@@ -41,9 +46,15 @@ export default describePart(
       size: listOf(element)?.getAttribute("data-size") ?? "regular",
       divided: String(listOf(element)?.hasAttribute("data-divided")),
       selected: String(element.querySelector("[data-selected]") !== null),
+      actions: String(element.querySelector(".ui-list__actions") !== null),
     }),
-    render: ({ size, divided, selected, state }) => (
-      <List size={size as Size} divided={divided === "true"} arrow>
+    render: ({ size, divided, selected, actions, state }) => (
+      <List
+        size={size as Size}
+        divided={divided === "true"}
+        arrow
+        actions={actions === "true" ? 1 : 0}
+      >
         <ListItem />
         <ListItem>
           <ListRow
@@ -54,6 +65,13 @@ export default describePart(
             <ListText title="Northwind Trading" description="Due Mar 12" />
             <ListCell className="ui-tabular">$1,240.00</ListCell>
           </ListRow>
+          {actions === "true" && (
+            <ListRowActions always>
+              <IconButton label="Archive" size="compact" tooltip={false}>
+                <Icon icon={Archive} />
+              </IconButton>
+            </ListRowActions>
+          )}
         </ListItem>
       </List>
     ),

@@ -67,22 +67,31 @@ async function bundle(folder: string) {
   });
 }
 
-const page = `<!doctype html><html lang="en"><meta charset="utf-8"><title>stage</title><link rel="stylesheet" href="/entry.css"><style>html,body{height:auto;overflow:visible;background:#fff}main{display:flex;flex-wrap:wrap;align-items:flex-start}[data-cell]{flex:none;margin:24px;position:relative}*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}.ui-press{scale:none!important}</style><body><script src="/entry.js"></script></body></html>`;
+/** More than these only wait for one another. */
+const tabs = 4;
+
+const page = `<!doctype html><html lang="en"><meta charset="utf-8"><title>stage</title><link rel="stylesheet" href="/entry.css"><style>html,body{height:auto;overflow:visible;background:#fff}main{display:flex;flex-wrap:wrap;align-items:flex-start}[data-cell]{flex:none;margin:24px;position:relative}*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}.ui-press{scale:none!important}.ui-skeleton__bar::before{content:none!important}[data-cell] [class*="positioner"]{margin-top:40px!important;position:static!important;transform:none!important;opacity:1!important;--available-width:900px!important;--available-height:900px!important}</style><body><script src="/entry.js"></script></body></html>`;
 
 export type Look = (typeof looks)[number];
 
-export interface OpenStage {
+/** One tab, which shows one part at a time. */
+export interface Desk {
   readonly page: Page;
-  readonly parts: readonly string[];
-  readonly icons: () => Promise<readonly SeenIcon[]>;
   readonly tokens: (look?: Look) => Promise<SeenTokens>;
-  readonly touchTokens: () => Promise<SeenTokens>;
   readonly show: (part: string) => Promise<void>;
   readonly look: (look: Look) => Promise<void>;
   /** With marks every colour and length says which token it is. */
   readonly read: (look: Look, isMarked: boolean) => Promise<readonly SeenSet[]>;
   /** The same part with other corners, one reading for each scale. */
   readonly readCorners: () => Promise<readonly (readonly SeenSet[])[]>;
+}
+
+export interface OpenStage extends Desk {
+  readonly parts: readonly string[];
+  readonly icons: () => Promise<readonly SeenIcon[]>;
+  readonly touchTokens: () => Promise<SeenTokens>;
+  /** Several tabs, so that parts are read side by side. */
+  readonly desks: () => Promise<readonly Desk[]>;
   /** An empty page, for work with pictures. */
   readonly blank: () => Promise<Page>;
   readonly close: () => Promise<void>;
@@ -120,72 +129,84 @@ export async function openStage(own: Style = ownStyle): Promise<OpenStage> {
       });
     return opened;
   };
-  const main = await open({
-    viewport: { width: 1600, height: 1200 },
-    deviceScaleFactor: 2,
-  });
-  const protocol = await main.context().newCDPSession(main);
-  await protocol.send("DOM.enable");
-  await protocol.send("CSS.enable");
-  await main.addStyleTag({ content: await sheetsOf([own, ...exampleStyles]) });
-  const plain = await main.evaluate(() => window.stage.tokens());
-  const dress = async ({ theme, isDark }: Look, marks: string) => {
-    await main.evaluate(
-      (given) => {
-        window.stage.look(given.theme, given.isDark);
-        window.stage.mark(given.marks);
+  const styles = await sheetsOf([own, ...exampleStyles]);
+  const openDesk = async (): Promise<Desk> => {
+    const main = await open({
+      viewport: { width: 1600, height: 1200 },
+      deviceScaleFactor: 2,
+    });
+    const protocol = await main.context().newCDPSession(main);
+    await protocol.send("DOM.enable");
+    await protocol.send("CSS.enable");
+    await main.addStyleTag({ content: styles });
+    const plain = await main.evaluate(() => window.stage.tokens());
+    const marked = sheetOf(plain);
+    const dress = async ({ theme, isDark }: Look, marks: string) => {
+      await main.evaluate(
+        (given) => {
+          window.stage.look(given.theme, given.isDark);
+          window.stage.mark(given.marks);
+        },
+        { theme, isDark, marks },
+      );
+    };
+    return {
+      page: main,
+      async tokens(look = { theme: "ink", isDark: false }) {
+        await dress(look, "");
+        return main.evaluate(() => window.stage.tokens());
       },
-      { theme, isDark, marks },
-    );
+      async show(part) {
+        const forced = await main.evaluate(
+          (name) => window.stage.show(name),
+          part,
+        );
+        const { root: document } = await protocol.send("DOM.getDocument");
+        for (const force of forced) {
+          const { nodeIds } = await protocol.send("DOM.querySelectorAll", {
+            nodeId: document.nodeId,
+            selector: `[data-force="${force}"]`,
+          });
+          for (const nodeId of nodeIds)
+            await protocol.send("CSS.forcePseudoState", {
+              nodeId,
+              forcedPseudoClasses: force.split(" "),
+            });
+        }
+      },
+      look: (look) => dress(look, ""),
+      async read(look, isMarked) {
+        await dress(look, isMarked ? marked : byLength(plain));
+        return main.evaluate(() => window.stage.read());
+      },
+      async readCorners() {
+        const readings = [];
+        for (const scale of cornerScales) {
+          await dress(
+            { theme: "ink", isDark: false },
+            byLength(withCorners(plain, scale.values)),
+          );
+          readings.push(await main.evaluate(() => window.stage.read()));
+        }
+        return readings;
+      },
+    };
   };
-  const marked = sheetOf(plain);
+  const first = await openDesk();
+  const others: Promise<Desk>[] = [];
   return {
-    page: main,
-    parts: await main.evaluate(() => window.stage.parts),
-    icons: () => main.evaluate(() => window.stage.icons()),
-    async tokens(look = { theme: "ink", isDark: false }) {
-      await dress(look, "");
-      return main.evaluate(() => window.stage.tokens());
+    ...first,
+    parts: await first.page.evaluate(() => window.stage.parts),
+    icons: () => first.page.evaluate(() => window.stage.icons()),
+    async desks() {
+      while (others.length < tabs - 1) others.push(openDesk());
+      return [first, ...(await Promise.all(others))];
     },
     async touchTokens() {
       const touched = await open({ hasTouch: true, isMobile: true });
       const seen = await touched.evaluate(() => window.stage.tokens());
       await touched.context().close();
       return seen;
-    },
-    async show(part) {
-      const forced = await main.evaluate(
-        (name) => window.stage.show(name),
-        part,
-      );
-      const { root: document } = await protocol.send("DOM.getDocument");
-      for (const force of forced) {
-        const { nodeIds } = await protocol.send("DOM.querySelectorAll", {
-          nodeId: document.nodeId,
-          selector: `[data-force="${force}"]`,
-        });
-        for (const nodeId of nodeIds)
-          await protocol.send("CSS.forcePseudoState", {
-            nodeId,
-            forcedPseudoClasses: force.split(" "),
-          });
-      }
-    },
-    look: (look) => dress(look, ""),
-    async read(look, isMarked) {
-      await dress(look, isMarked ? marked : byLength(plain));
-      return main.evaluate(() => window.stage.read());
-    },
-    async readCorners() {
-      const readings = [];
-      for (const scale of cornerScales) {
-        await dress(
-          { theme: "ink", isDark: false },
-          byLength(withCorners(plain, scale.values)),
-        );
-        readings.push(await main.evaluate(() => window.stage.read()));
-      }
-      return readings;
     },
     blank: () => browser.newPage(),
     async close() {

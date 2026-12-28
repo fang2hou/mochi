@@ -42,7 +42,7 @@ export default describePart(
   },
   {
     component: "Dialog",
-    code: "<DialogContent size={size}><DialogHeader><DialogTitle>{title}</DialogTitle><DialogCloseButton /></DialogHeader><DialogBody>…</DialogBody><DialogFooter>…</DialogFooter></DialogContent>",
+    code: "<DialogContent size={size}><DialogHeader><DialogTitle size={titleSize}>{title}</DialogTitle><DialogCloseButton /></DialogHeader><DialogBody>…</DialogBody><DialogFooter>…</DialogFooter></DialogContent>",
     root: ".ui-dialog",
     variants: {
       size: [
@@ -52,11 +52,14 @@ export default describePart(
         "wide",
         "full",
       ] satisfies readonly DialogSize[],
+      titleSize: ["regular", "large"],
       description: ["true", "false"],
     },
-    rows: ["size", "description"],
+    omit: ({ size, titleSize }) =>
+      titleSize === "large" && size !== "large" && size !== "wide",
+    rows: ["size", "titleSize"],
     sheet: inPlace,
-    render: ({ size, description }, cell) => (
+    render: ({ size, titleSize, description }, cell) => (
       <Dialog open modal={false}>
         <DialogContent
           size={size as DialogSize}
@@ -67,7 +70,9 @@ export default describePart(
             <DialogIcon>
               <Icon icon={Send} size={20} />
             </DialogIcon>
-            <DialogTitle>Share meeting notes?</DialogTitle>
+            <DialogTitle size={titleSize as "regular" | "large"}>
+              Share meeting notes?
+            </DialogTitle>
             {description === "true" && (
               <DialogDescription>
                 Everyone who attended gets an email with the decisions.

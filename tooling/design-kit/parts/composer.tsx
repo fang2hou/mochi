@@ -1,6 +1,8 @@
 import { Plus } from "lucide-react";
 import { IconButton } from "../../../registry/ui/button";
+import { Attachment, AttachmentList } from "../../../registry/ui/attachment";
 import { Composer } from "../../../registry/ui/composer";
+import { DictationButton } from "../../../registry/ui/dictation";
 import { Icon } from "../../../registry/ui/icon";
 import { describePart, yesOrNo } from "../description";
 
@@ -34,6 +36,19 @@ export default describePart({
       disabled={state === "disabled"}
       {...(action === "queue" && { onQueue: ignore })}
       {...(action === "talk" && { onTalk: ignore })}
+      attachments={
+        <AttachmentList>
+          <Attachment
+            size="compact"
+            name="quotes.pdf"
+            bytes={248_000}
+            onRemove={ignore}
+          />
+        </AttachmentList>
+      }
+      voice={
+        <DictationButton tooltip={false} disabled={state === "disabled"} />
+      }
       tools={
         <IconButton
           label="Attach"
@@ -50,6 +65,15 @@ export default describePart({
   layers: {
     ".ui-textarea__input:placeholder-shown": { text: "placeholder" },
     ".ui-textarea__input:not(:placeholder-shown)": { text: "value" },
+    ".ui-composer__attachments": {
+      name: "attachments",
+      shown: "show attachments",
+    },
+    ".ui-attachment-list": { slot: "attachments" },
+    ".ui-composer__row > .ui-composer__tools + .ui-icon-button:not(.ui-composer__send, .ui-composer__stop), .ui-composer__stop + .ui-icon-button:not(.ui-composer__send)":
+      {
+        shown: "voice",
+      },
     ".ui-composer__tools": { name: "tools", slot: "tools" },
   },
 });
