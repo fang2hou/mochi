@@ -2,6 +2,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    justNow: "À l’instant",
     exampleInbox: "Boîte de réception",
     exampleBell: "Cloche dans l’en-tête",
     exampleSettings: "Choix des canaux",

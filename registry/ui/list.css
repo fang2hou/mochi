@@ -279,6 +279,15 @@
     --avatar-letters: var(--list-letters, 0);
   }
 
+  /* The room of a regular avatar. */
+  .ui-list__cells > .ui-icon--sign {
+    margin-inline-end: max(
+      0px,
+      var(--list-letters, 0) * var(--text-note) + var(--space-5) * 2 -
+        var(--size-sign)
+    );
+  }
+
   .ui-list__arrow {
     display: grid;
     flex: none;

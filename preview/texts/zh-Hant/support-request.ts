@@ -2,6 +2,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    justNow: "剛剛",
     exampleRequest: "處理並回覆客服案件",
     exampleStates: "載入中、未傳送與已解決",
     subject: "請款單上的地址還是舊的",

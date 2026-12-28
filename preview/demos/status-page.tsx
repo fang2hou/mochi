@@ -1,12 +1,4 @@
-import {
-  Activity,
-  Bell,
-  BellRing,
-  CircleAlert,
-  CircleCheck,
-  CloudOff,
-  Wrench,
-} from "lucide-react";
+import { Activity, Bell, BellRing } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   Accordion,
@@ -51,6 +43,7 @@ import {
 } from "../../registry/ui/page-header";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
+import { SimpleSelect } from "../../registry/ui/simple-select";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { StateStrip, type StripDay } from "../../registry/ui/state-strip";
 import type { StateTone } from "../../registry/ui/state-sign";
@@ -229,7 +222,7 @@ export const texts = defineTexts({
     down: "Down",
     planned: "Maintenance",
     slowFor: "Slow for 2 hr 10 min",
-    slowSince: "Slow since 9:32 AM",
+    slowSince: "Slow since 09:32",
     downFor: "Down for 42 min",
     earlier: "Past incidents",
     past1: "Payments unavailable",
@@ -260,7 +253,7 @@ export const texts = defineTexts({
     stateUnknown: "Error",
     upTitle: "All systems are operational",
     upText: "No incidents in the last 14 days",
-    plannedTitle: "Scheduled maintenance until 3:00 AM",
+    plannedTitle: "Scheduled maintenance until 03:00",
     plannedText: "Payments are paused. We’ll process them right after.",
     downTitle: "Sign-in is currently unavailable",
     downText:
@@ -619,6 +612,7 @@ function AllStates() {
   const t = useTexts(texts);
   const services = useServices();
   const states = useStates();
+  const isPhone = useNarrow(600);
   const [state, setState] = useState<State>("up");
   useEffect(() => {
     if (state !== "retrying") return undefined;
@@ -627,21 +621,24 @@ function AllStates() {
   }, [state]);
   const hit: ServiceId | undefined =
     state === "planned" ? "payments" : state === "down" ? "signIn" : undefined;
+  const choice = {
+    label: t.state,
+    options: [
+      { value: "up", label: t.stateUp },
+      { value: "planned", label: t.statePlanned },
+      { value: "down", label: t.stateDown },
+      { value: "unknown", label: t.stateUnknown },
+    ],
+    value: state === "retrying" ? "unknown" : state,
+    onValueChange: setState,
+  } as const;
   return (
     <div style={{ ...column, alignItems: "center", width: "100%" }}>
-      <SegmentedControl
-        label={t.state}
-        widths="own"
-        shorten="auto"
-        options={[
-          { value: "up", label: t.stateUp, short: CircleCheck },
-          { value: "planned", label: t.statePlanned, short: Wrench },
-          { value: "down", label: t.stateDown, short: CircleAlert },
-          { value: "unknown", label: t.stateUnknown, short: CloudOff },
-        ]}
-        value={state === "retrying" ? "unknown" : state}
-        onValueChange={setState}
-      />
+      {isPhone ? (
+        <SimpleSelect {...choice} />
+      ) : (
+        <SegmentedControl {...choice} widths="own" />
+      )}
       <ContentTransition
         value={state}
         loading={state === "retrying"}
@@ -682,7 +679,7 @@ function AllStates() {
                 {t.upText}
               </Notice>
             )}
-            <Card style={{ padding: "var(--space-6)" }}>
+            <Card style={{ padding: "var(--space-6) var(--space-2)" }}>
               <List size="compact" divided>
                 {services.map(({ id, name }) => {
                   const now =

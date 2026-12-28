@@ -821,7 +821,7 @@ function ShareDialog({ entries, open, onOpenChange }: ShareDialogProps) {
                   label={t.right}
                   size="small"
                   align="end"
-                  style={{ width: 148 }}
+                  style={{ flex: "none", width: "auto" }}
                   value={guest.right}
                   options={rights}
                   onValueChange={(next) =>

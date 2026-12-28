@@ -2,6 +2,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    justNow: "방금",
     exampleRequest: "고객 문의 답변하기",
     exampleStates: "불러오는 중, 전송 실패, 해결 완료",
     subject: "청구서 주소 변경 요청",

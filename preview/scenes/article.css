@@ -1,0 +1,76 @@
+.pv-story {
+  align-self: stretch;
+  justify-self: stretch;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pv-story > svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.pv-story__words {
+  display: grid;
+  gap: 2px;
+  padding: 12px 18px 14px;
+}
+
+.pv-story__words > strong {
+  color: var(--color-text-strong);
+  font-size: 17px;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+.pv-story__words > span {
+  color: var(--color-text-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* At rest the lamp is dim and the stars are out. */
+.pv-story__stars,
+.pv-story__glare {
+  transition: opacity 700ms var(--ease);
+}
+
+.pv-story__glare,
+.pv-scene--article[data-beat="1"] .pv-story__stars {
+  opacity: 0;
+}
+
+.pv-scene--article[data-beat="1"] .pv-story__glare {
+  opacity: 0.42;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-story__words {
+    padding: 10px 12px;
+  }
+
+  .pv-story__words > strong {
+    font-size: 15px;
+    line-height: 20px;
+  }
+}
+
+@container pv-scene (width >= 300px) {
+  .pv-story {
+    display: grid;
+    grid-template: 1fr / minmax(0, 1fr) 56%;
+  }
+
+  .pv-story > svg {
+    grid-area: 1 / 2 / -1;
+    height: 100%;
+  }
+
+  .pv-story__words {
+    align-self: center;
+    grid-row: 1;
+    padding: 0 20px;
+  }
+}

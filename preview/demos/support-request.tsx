@@ -61,6 +61,7 @@ export const meta: DemoMeta = {
 
 export const texts = defineTexts({
   ja: {
+    justNow: "たった今",
     exampleRequest: "問い合わせへの対応",
     exampleStates: "読み込み中、未送信、解決済み",
     subject: "請求書の住所が旧住所のまま",
@@ -133,6 +134,7 @@ export const texts = defineTexts({
     sentNow: "送信済み",
   },
   zh: {
+    justNow: "刚刚",
     exampleRequest: "处理并回复工单",
     exampleStates: "加载中、未发送与已解决",
     subject: "账单上的地址还是旧的",
@@ -199,6 +201,7 @@ export const texts = defineTexts({
     sentNow: "已发送",
   },
   en: {
+    justNow: "Just now",
     exampleRequest: "Answering a request",
     exampleStates: "Loading, not sent, solved",
     subject: "Old address on invoice",
@@ -276,7 +279,8 @@ interface Entry {
   readonly id: string;
   readonly kind: "said" | "note" | "status" | "owner";
   readonly by: string;
-  readonly at: number;
+  // Without it, it has just been written.
+  readonly at?: number;
   readonly text: string;
   readonly files?: readonly string[];
 }
@@ -289,7 +293,7 @@ const column = {
 
 function EntryItem({ entry }: { readonly entry: Entry }) {
   const t = useTexts(texts);
-  const { kind, by, at, text, files = [] } = entry;
+  const { kind, by, at = t.justNow, text, files = [] } = entry;
   if (kind === "status" || kind === "owner")
     return (
       <TimelineItem
@@ -578,7 +582,6 @@ function Request() {
         ...entry,
         id: `new-${nextId.current++}`,
         by: t.ben,
-        at: Date.now(),
       })),
     ]);
   const statuses = {

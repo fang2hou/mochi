@@ -2,6 +2,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    justNow: "À l’instant",
     exampleRequest: "Répondre à une demande",
     exampleStates: "Chargement, non envoyé, résolu",
     subject: "Facture à l’ancienne adresse",

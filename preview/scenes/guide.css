@@ -1,0 +1,84 @@
+/* The foot of a page whose text runs out at the top. */
+.pv-guide.ui-surface-area {
+  position: absolute;
+  inset-block: -24px 20px;
+  width: min(320px, calc(100% - 40px));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px;
+}
+
+.pv-guide > i {
+  flex: none;
+  height: 8px;
+  border-radius: var(--radius-bar);
+  background: var(--color-fill);
+}
+
+.pv-guide > i + i {
+  width: 62%;
+}
+
+.pv-guide__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--color-text-strong);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pv-guide__rating > :first-child {
+  margin-inline-end: auto;
+}
+
+.pv-guide__next.ui-surface-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+.pv-guide__next small,
+.pv-guide__next strong {
+  display: block;
+}
+
+.pv-guide__next small {
+  color: var(--color-text-2);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.pv-guide__next strong {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.pv-guide__next > svg {
+  transition: translate var(--duration-gentle) var(--spring-gentle);
+}
+
+.pv-scene--guide[data-beat="2"] .pv-guide__next > svg {
+  translate: 4px 0;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-guide.ui-surface-area {
+    width: calc(100% - 24px);
+    padding: 12px;
+  }
+
+  .pv-guide__next.ui-surface-area {
+    padding: 8px 10px;
+  }
+
+  .pv-guide__next strong {
+    font-size: 14px;
+  }
+}

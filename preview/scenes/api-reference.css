@@ -1,0 +1,61 @@
+.pv-endpoint.ui-surface-area {
+  width: 256px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-floating);
+}
+
+.pv-endpoint code {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.pv-endpoint__path {
+  display: block;
+  color: var(--color-text-strong);
+}
+
+.pv-endpoint__path > b {
+  margin-inline-end: 4px;
+}
+
+.pv-endpoint__answer {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.pv-endpoint__answer > * {
+  transition:
+    opacity 320ms var(--ease),
+    translate var(--duration-gentle) var(--ease-arrive);
+}
+
+.pv-endpoint__made {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-text-2);
+}
+
+.pv-endpoint__made > b {
+  color: var(--color-text-strong);
+  font-weight: 500;
+}
+
+/* The request is on its way, then the status comes, then what was made. */
+.pv-scene--api-reference[data-beat="1"] .pv-endpoint__answer > *,
+.pv-scene--api-reference[data-beat="2"] .pv-endpoint__made {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-endpoint.ui-surface-area {
+    width: calc(100% - 24px);
+    padding: 8px 12px;
+  }
+
+  .pv-endpoint code {
+    font-size: 12px;
+    line-height: 18px;
+  }
+}

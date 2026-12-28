@@ -2,6 +2,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    justNow: "剛剛",
     exampleInbox: "收件匣",
     exampleBell: "頂端通知鈴鐺",
     exampleSettings: "通知接收方式",

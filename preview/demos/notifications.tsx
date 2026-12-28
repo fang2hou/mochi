@@ -70,6 +70,7 @@ export const meta: DemoMeta = {
 
 export const texts = defineTexts({
   ja: {
+    justNow: "たった今",
     exampleInbox: "受信箱",
     exampleBell: "ヘッダーのベル",
     exampleSettings: "受け取り方の設定",
@@ -164,6 +165,7 @@ export const texts = defineTexts({
     tryAgain: "再試行",
   },
   zh: {
+    justNow: "刚刚",
     exampleInbox: "收件箱",
     exampleBell: "顶栏通知铃铛",
     exampleSettings: "通知接收方式",
@@ -255,6 +257,7 @@ export const texts = defineTexts({
     tryAgain: "重试",
   },
   en: {
+    justNow: "Just now",
     exampleInbox: "Inbox",
     exampleBell: "Bell in the header",
     exampleSettings: "Choosing what comes where",
@@ -301,7 +304,7 @@ export const texts = defineTexts({
     reviewLine: "Invited you to Year in review",
     reviewVerb: "invited you",
     reviewText: "Half an hour, no slides. Bring one thing you’re proud of.",
-    reviewWhen: "Thu, Dec 18, 4:00 to 4:30 PM",
+    reviewWhen: "Thu, Dec 18, 16:00 to 16:30",
     where: "Where",
     reviewWhere: "Garden Room",
     accept: "Accept",
@@ -338,7 +341,7 @@ export const texts = defineTexts({
     setSignIn: "New sign-ins",
     switchName: (matter: string, place: string) => `${matter}, ${place}`,
     quiet: "Quiet hours after work",
-    quietText: "Pause mobile notifications from 6:00 PM to 9:00 AM",
+    quietText: "Pause mobile notifications from 18:00 to 09:00",
     state: "State",
     stateLoading: "Loading",
     stateEmpty: "Empty",
@@ -480,9 +483,7 @@ function NewsList({ news, unread, opened, onOpen }: NewsListProps) {
             onClick={() => onOpen(id)}
           >
             {by === undefined ? (
-              <Avatar name={matter} aria-hidden>
-                <Icon icon={ReceiptText} size={20} />
-              </Avatar>
+              <Icon icon={ReceiptText} sign />
             ) : (
               <Avatar name={by} size="regular" aria-hidden />
             )}
@@ -508,13 +509,11 @@ function Matter({ news }: { readonly news: News }) {
   const { by, matter, verb, text, at, facts, answers } = news;
   const [outcome, setOutcome] = useState<string>();
   const [draft, setDraft] = useState("");
-  const [replies, setReplies] = useState<
-    readonly { readonly text: string; readonly at: number }[]
-  >([]);
+  const [replies, setReplies] = useState<readonly string[]>([]);
   const send = () => {
     const said = draft.trim();
     if (said === "") return;
-    setReplies((now) => [...now, { text: said, at: Date.now() }]);
+    setReplies((now) => [...now, said]);
     setDraft("");
   };
   return (
@@ -530,9 +529,9 @@ function Matter({ news }: { readonly news: News }) {
         >
           {text}
         </TimelineItem>
-        {replies.map((reply) => (
-          <TimelineItem key={reply.at} by={t.me} at={reply.at}>
-            {reply.text}
+        {replies.map((reply, index) => (
+          <TimelineItem key={index} by={t.me} at={t.justNow}>
+            {reply}
           </TimelineItem>
         ))}
       </Timeline>
@@ -843,7 +842,6 @@ function Settings() {
                   <TableCell key={place} numeric>
                     <Switch
                       size="small"
-                      style={{ marginInlineStart: "auto" }}
                       label={t.switchName(name, placeName)}
                       disabled={id === "signIn mail"}
                       checked={on.includes(id)}

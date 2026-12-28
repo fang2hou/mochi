@@ -2,6 +2,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    justNow: "방금",
     exampleInbox: "수신함",
     exampleBell: "헤더 알림 벨",
     exampleSettings: "수신 방법 설정",

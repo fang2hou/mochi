@@ -77,6 +77,13 @@
     grid-area: 1 / 1;
   }
 
+  /* The bold form is wider by so much, and has as much more room: both break at the same words, or a name in one line
+     would stand in a row of two. */
+  .ui-page-contents__words::after,
+  .ui-page-contents__row[aria-current] .ui-page-contents__words > span {
+    margin-inline-end: -2%;
+  }
+
   .ui-page-contents__words::after {
     content: attr(data-text) / "";
     font-weight: 700;

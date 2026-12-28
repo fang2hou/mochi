@@ -447,8 +447,8 @@ export const texts = defineTexts({
     thanks: "Glad to hear it.",
     sorry: "Write to us below and we’ll sort it out.",
     person: "Still need help?",
-    personOpen: "We usually reply within 10 minutes, until 6:00 PM.",
-    personClosed: "We’re back tomorrow at 9:00 AM and reply to every message.",
+    personOpen: "We usually reply within 10 minutes, until 18:00.",
+    personClosed: "We’re back tomorrow at 09:00 and reply to every message.",
     write: "Write to us",
     number: "(415) 555-0142",
     sam: "Sam Ortiz",
@@ -464,7 +464,7 @@ export const texts = defineTexts({
     send: "Send",
     cancelForm: "Cancel",
     sentTitle: "We have your message",
-    sentText: (mail: string) => `Sam will reply to ${mail} by about 2:40 PM.`,
+    sentText: (mail: string) => `Sam will reply to ${mail} by about 14:40.`,
     done: "Done",
     state: "State",
     stateLoading: "Loading",
@@ -614,8 +614,12 @@ function ArticleList({ heading, articles, onOpen }: ArticleListProps) {
   const subjects = useSubjects();
   return (
     <section>
-      {heading !== undefined && <ListLabel>{heading}</ListLabel>}
-      <Card style={{ padding: "var(--space-6)" }}>
+      {heading !== undefined && (
+        <ListLabel style={{ paddingInline: "var(--space-10)" }}>
+          {heading}
+        </ListLabel>
+      )}
+      <Card style={{ padding: "var(--space-6) var(--space-2)" }}>
         <List divided arrow>
           {articles.map(({ id, subject, title }) => (
             <ListItem key={id}>
