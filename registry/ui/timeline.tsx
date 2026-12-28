@@ -162,7 +162,7 @@ export function TimelineItem({
           <div className="ui-timeline__content">{children}</div>
         )}
         {actions !== undefined && (
-          <div className="ui-timeline__actions">{actions}</div>
+          <div className="ui-timeline__actions ui-under-words">{actions}</div>
         )}
         {replies !== undefined && (
           <Entries line={false} isAnswer aria-label={text.replies}>

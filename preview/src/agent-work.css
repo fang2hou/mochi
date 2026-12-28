@@ -149,7 +149,10 @@
 }
 
 .pv-work__section {
-  padding-inline: var(--space-6);
+  --trigger-room: var(--space-6);
+
+  width: 100%;
+  margin-inline: 0;
 }
 
 .pv-work__sections .ui-collapsible__content {

@@ -1,0 +1,47 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    exampleTalk: "답글이 달린 댓글창",
+    exampleStates: "비어 있음, 등록 실패, 마감",
+    comments: "댓글",
+    sort: "정렬",
+    newest: "최신순",
+    liked: "공감순",
+    write: "댓글 쓰기",
+    writeHint: "사시는 동네는 어떤가요?",
+    post: "등록",
+    posting: "등록 중",
+    reply: "답글",
+    replyTo: (name: string) => `${name} 님에게 답글`,
+    cancel: "취소",
+    like: "공감",
+    author: "글쓴이",
+    delete: "삭제",
+    deleted: "댓글을 삭제했어요",
+    undo: "실행 취소",
+    me: "노수빈",
+    by1: "조현기",
+    text1:
+      "우리 마을도 2년 전에 바꿨어요. 아무도 미리 안 알려 주는 점이 하나 있는데, 목소리만 듣고도 인사를 나누게 돼요.",
+    nora: "윤서하",
+    answer1: "글을 쓸 때 알았더라면 좋았겠어요. 후속 기사에 인용해도 될까요?",
+    answer2: "물론이죠. 11월에 한번 놀러 오세요, 그때가 제일 좋거든요.",
+    by2: "표유진",
+    text2:
+      "마을에서 소음도 측정했나요? 길이 어두워지면 차들이 더 천천히 달린다는 글을 읽은 적이 있어요.",
+    answer3: "따로 측정하진 않았지만 버스 기사님들도 똑같이 말씀하세요.",
+    by3: "남기훈",
+    text3:
+      "별을 사백 개 세고 나니 버스가 떠난다니, 제 어린 시절을 한 문장으로 옮겨 놓은 것 같아요.",
+    state: "상태",
+    stateEmpty: "비어 있음",
+    stateFailed: "등록 실패",
+    stateClosed: "마감",
+    emptyTitle: "아직 댓글이 없어요",
+    emptyText: "이 글을 읽은 생각을 글쓴이에게 들려주세요.",
+    failedBadge: "등록 안 됨",
+    tryAgain: "다시 시도",
+    closed: "12월 27일에 댓글 마감",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/comments")>;

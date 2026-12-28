@@ -144,6 +144,11 @@
     padding-inline-start: 1.6em;
   }
 
+  /* Also where the text itself stands in a list, such as a timeline. */
+  .ui-prose > ul:not([class]) {
+    list-style-type: disc;
+  }
+
   .ui-prose li:not([class]) > :where(ul, ol) {
     margin-block: var(--space-2) 0;
   }

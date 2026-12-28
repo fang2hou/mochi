@@ -114,8 +114,13 @@
     --press-ink: var(--color-quiet-press);
     --button-hover: 9%;
     --button-pressed: 21%;
+    --bare-room: calc(var(--space-7) + 1px);
     background: none;
     color: var(--color-text);
+  }
+
+  .ui-button--plain.ui-button--tiny {
+    --bare-room: calc(var(--space-5) + 1px);
   }
 
   :is(.ui-button--plain, .ui-icon-button--plain):is(
@@ -220,11 +225,16 @@
   }
 
   .ui-icon-button--plain {
+    --bare-room: calc((var(--icon-button-size) - 16px) / 2);
     --press-ink: var(--color-quiet-press);
     --button-hover: 9%;
     --button-pressed: 21%;
     background: none;
     color: var(--color-text-2);
+  }
+
+  .ui-icon-button--plain.ui-icon-button--counted {
+    --bare-room: calc(var(--space-4) + 1px);
   }
 
   .ui-icon-button--ghost {

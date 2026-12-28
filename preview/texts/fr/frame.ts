@@ -2,6 +2,12 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    guide: "Guide",
+    "api-reference": "Référence API",
+    changelog: "Nouveautés",
+    magazine: "Magazine",
+    article: "Article",
+    comments: "Commentaires",
     "page-contents": "Sommaire",
     timeline: "Chronologie",
     skills: "Skills",
