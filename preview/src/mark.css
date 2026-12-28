@@ -4,8 +4,11 @@
 .dark,
 .light,
 [class*="ui-theme-"] {
-  --pv-mochi: light-dark(#ffffff, #f3ece0);
-  --pv-mochi-shade: light-dark(#f2efe7, #dfd5c5);
+  --pv-mochi: light-dark(#ffffff, var(--color-dough));
+  --pv-mochi-shade: light-dark(
+    #f2efe7,
+    oklab(from var(--color-dough) calc(l - 0.07) calc(a + 0.005) calc(b * 1.45))
+  );
   --pv-kinako: light-dark(
     var(--color-accent-fill),
     color-mix(in oklab, var(--color-accent-fill) 92%, var(--color-desk))

@@ -75,6 +75,15 @@ export function PeekingMochi() {
             <clipPath id={`${id}body`}>
               <path d={outline} />
             </clipPath>
+            <linearGradient
+              id={`${id}light`}
+              className="pv-peek__light"
+              x2="0"
+              y2="1"
+            >
+              <stop offset="0.15" />
+              <stop offset="0.75" />
+            </linearGradient>
             <filter
               id={`${id}soft`}
               filterUnits="userSpaceOnUse"
@@ -87,7 +96,7 @@ export function PeekingMochi() {
             </filter>
             <g clipPath={`url(#${id}body)`}>
               <rect
-                className="pv-peek__dough"
+                fill={`url(#${id}light)`}
                 width={mochiWidth}
                 height={mochiHeight}
               />

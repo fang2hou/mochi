@@ -4,7 +4,7 @@
   .ui-small-mochi {
     display: block;
     overflow: visible;
-    fill: var(--color-knob);
+    fill: var(--color-dough);
   }
 
   .ui-small-mochi > circle {

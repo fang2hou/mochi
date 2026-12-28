@@ -229,7 +229,7 @@ export const tooLow = (
       : [`${ink} on ${on} over ${under}: ${ratio.toFixed(2)}`];
   });
 
-type Family = "paper" | "main" | "highlight" | "code" | Role;
+type Family = "paper" | "main" | "highlight" | "code" | "dough" | Role;
 
 const highlightAtNight =
   /^(?:switch(?:-hover)?|selection|thumb|knob|on-(?:thumb|accent-tint|accent-fill|hit|selection))$/;
@@ -240,6 +240,7 @@ function familyOf(name: string, side: Side): Family {
     (each) => name === each || name.startsWith(`${each}-`),
   );
   if (role !== undefined) return role;
+  if (name === "dough") return "dough";
   if (/^accent-(?:ink|pressed)$/.test(name)) return "main";
   if (/^(?:accent-|hit)/.test(name)) return "highlight";
   if (name.startsWith("code-") && name !== "code-comment") return "code";
@@ -380,6 +381,9 @@ function dyed(
   plan: Plan,
 ): Oklch {
   switch (family) {
+    // Rice is rice: tinted by a cool theme, it would look cold and grey in the dark.
+    case "dough":
+      return was;
     case "paper":
       return {
         ...was,
