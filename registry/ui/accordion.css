@@ -18,6 +18,8 @@
   }
 
   .ui-accordion[data-variant="surfaces"] > .ui-accordion__item {
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
     background: var(--color-fill-quiet);

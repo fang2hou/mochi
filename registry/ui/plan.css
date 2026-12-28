@@ -4,9 +4,10 @@
   .ui-plan {
     width: 100%;
     max-width: 560px;
-    padding: var(--space-4);
-    /* Parallel to its head, a row 36 px high, whose corners are never rounder than 18 px. */
-    border-radius: calc(
+    padding: calc(var(--block-inset, var(--space-10)) - 8px);
+    /* At least parallel to its head, a row 36 px high, whose corners are never rounder than 18 px. */
+    border-radius: max(
+      var(--block-radius, var(--surface-radius-card)),
       min(18px * var(--squircle-extent), 18px) + var(--space-4) *
         var(--squircle-offset)
     );
@@ -25,7 +26,7 @@
     width: 100%;
     height: 36px;
     margin: 0;
-    padding: 0 var(--space-5);
+    padding: 0 var(--space-4);
     border: 0;
     border-radius: calc(18px * var(--squircle-extent));
     corner-shape: squircle;
@@ -84,6 +85,6 @@
 
   .ui-plan__bar {
     display: flex;
-    padding: var(--space-1) var(--space-5) var(--space-3);
+    padding: var(--space-1) var(--space-4) var(--space-3);
   }
 }

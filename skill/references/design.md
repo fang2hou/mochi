@@ -21,7 +21,17 @@ Each rule can be answered with yes or no. **P** marks what `scripts/review.ts` f
 
 A card with a wide button at its foot has one padding on every side and takes its corner from the button: the class `ui-encloses` with `--enclosed-inset: 12px; padding: var(--enclosed-inset); border-radius: var(--enclosing-radius)`. On paper its line is neutral; only a warning or an error tints it, and what is chosen has `--color-accent-ink`.
 
-A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px). Inside one holder with a ground, such as a toolbar, a joined `ToggleGroup` or a `SegmentedControl`, the gap between the controls equals that inset (`--control-gap`). Neighbors of one group without a shared ground, such as chips, badges, names and plain buttons in a row, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand. A small button in a bar whose text may run over several lines, such as a `Notice`, has 16 px at the sides and at least 10 px above and below.
+A control inside another one, such as a button in a field, keeps the same room above, below and at the end: at least `--control-inset` (4 px). Inside one holder with a ground, such as a toolbar, a joined `ToggleGroup` or a `SegmentedControl`, the gap between the controls equals that inset (`--control-gap`). Neighbors of one group without a shared ground, such as chips, badges, names and plain buttons in a row, stand at least `--group-gap` (6 px) apart, and two groups at least twice as far. The parts do it; put such a button into `leading` or `trailing` instead of placing it by hand.
+
+What stands at the end of a frame is at least as far from its edge as the words at the start, measured from the ground one sees, and for a button without a ground from its sign. Only a holder, such as a field, has its control at the same inset above, below and at the end.
+
+- Right: a bar with `padding-inline: var(--space-10)`, its words at the start and its button at the end.
+- Wrong: `padding: 6px 6px 6px 16px` around a text and a button.
+
+Blocks on the same ground, beside or below each other, have the same corner and the same inset of their words; a smaller corner belongs to what lies inside another block. `Notice`, `CodeBlock`, `FileChanges`, `Approval`, `DataTable` and the like do it by where they stand: as a card on the open page, smaller in a card, dialog, drawer or form. A block of your own takes `border-radius: var(--block-radius, var(--surface-radius-card)); padding-inline: var(--block-inset, var(--space-10))`, and one that holds others sets both to `var(--surface-radius-control)` and `var(--space-8)` for them.
+
+- Right: a `Notice` above a `Card`, both as they come.
+- Wrong: a box with `--surface-radius-control` between two cards.
 
 **4. Only tokens paint (P).** No color, shadow or font size is written by hand. Letters take a token for letters, never that of a ground: `--color-surface` turns dark with the page. On a solid fill they are `--color-on-solid`, on that of the button that deletes `--color-on-danger-solid`, on the thumb of a selection `--color-on-thumb`.
 

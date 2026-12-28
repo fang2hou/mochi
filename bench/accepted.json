@@ -611,20 +611,20 @@
     "nodes": 24,
     "listeners": 5,
     "observers": 7,
-    "mountRenders": 18,
+    "mountRenders": 19,
     "mountCommits": 1,
     "mountForced": 2,
-    "updateRenders": 18,
+    "updateRenders": 19,
     "updateCommits": 1,
     "updateStyled": 0,
-    "updateForced": 0,
+    "updateForced": 1,
     "actRenders": 32,
-    "actForced": 5,
-    "layers": 9,
+    "actForced": 4,
+    "layers": 5,
     "endless": 0,
     "restWork": 0,
-    "js": 10.4,
-    "css": 4.4
+    "js": 10.8,
+    "css": 5.3
   },
   "code-input": {
     "nodes": 32,
@@ -1756,15 +1756,15 @@
     "mountForced": 2,
     "updateRenders": 42,
     "updateCommits": 6,
-    "updateStyled": 147,
+    "updateStyled": 99,
     "updateForced": 6,
     "actRenders": 0,
-    "actForced": 1,
+    "actForced": 2,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 5.8,
-    "css": 2.5
+    "js": 6.8,
+    "css": 3.1
   },
   "plan": {
     "nodes": 59,
@@ -2527,7 +2527,7 @@
     "css": 1.9
   },
   "sub-agent": {
-    "nodes": 23,
+    "nodes": 24,
     "listeners": 0,
     "observers": 4,
     "mountRenders": 21,
@@ -2535,15 +2535,15 @@
     "mountForced": 2,
     "updateRenders": 21,
     "updateCommits": 1,
-    "updateStyled": 73,
+    "updateStyled": 62,
     "updateForced": 1,
     "actRenders": 56,
     "actForced": 7,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 11.9,
-    "css": 4.4
+    "js": 13,
+    "css": 5.3
   },
   "suggestion": {
     "nodes": 6,

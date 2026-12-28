@@ -4,8 +4,9 @@
   .ui-file-changes {
     width: 100%;
     max-width: 560px;
-    padding: var(--space-4);
-    border-radius: var(--surface-radius-section);
+    --files-inset: var(--block-inset, var(--space-10));
+    padding: calc(var(--files-inset) - 8px) calc(var(--files-inset) - 10px);
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     --surface-color: var(--color-surface);
     background: var(--surface-color);
