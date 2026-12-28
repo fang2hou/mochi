@@ -106,7 +106,11 @@ export function RadioTile({
       <span className="ui-radio-tile__lines ui-ink-box">
         <span className="ui-radio-tile__name ui-tabular">
           {children}
-          {gone === true && <span className="ui-spoken"> {text.gone}</span>}
+          {gone === true && (
+            <span className="ui-beside-words">
+              <span className="ui-spoken"> {text.gone}</span>
+            </span>
+          )}
         </span>
         {hasSecond && (
           <span className="ui-radio-tile__note ui-tabular"> {second}</span>
