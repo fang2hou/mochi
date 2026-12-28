@@ -27,11 +27,13 @@
   .ui-separator[data-labelled]::after {
     content: "";
     flex: 1;
+    min-width: var(--space-6);
     border-top: 1px solid var(--color-border);
   }
 
   .ui-separator__label {
-    flex: none;
+    min-width: 0;
+    text-align: center;
     color: var(--color-text-3);
     font-size: var(--text-label);
     line-height: var(--leading-label);
