@@ -37,6 +37,7 @@ export default {
     input: "텍스트 필드",
     textarea: "텍스트 영역",
     field: "폼 필드",
+    "file-drop": "파일 드롭",
     "inline-edit": "인라인 편집",
     "search-field": "검색 필드",
     "number-field": "숫자 필드",

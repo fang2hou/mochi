@@ -1,5 +1,5 @@
 import { Calendar } from "../../../registry/ui/calendar";
-import { describePart, pressStates } from "../description";
+import { describePart, pressStates, yesOrNo } from "../description";
 
 const ignore = () => undefined;
 
@@ -12,7 +12,7 @@ export default describePart(
     code: "<Calendar value={value} onChange={setValue} />",
     root: ".ui-calendar__day",
     variants: {
-      kind: ["default", "chosen", "today", "off"],
+      kind: ["default", "chosen", "today", "off", "within", "taken"],
       state: pressStates,
     },
     target: ".ui-calendar__day[data-day='1']",
@@ -22,24 +22,40 @@ export default describePart(
         : kind === "off"
           ? { "data-red": "" }
           : {},
+    omit: ({ kind, state }) =>
+      state === "disabled" && (kind === "within" || kind === "taken"),
     recognise: (element) => ({
-      kind:
-        element.getAttribute("aria-pressed") === "true"
-          ? "chosen"
-          : element.hasAttribute("aria-current")
-            ? "today"
-            : element.hasAttribute("data-red")
-              ? "off"
-              : "default",
+      kind: element.hasAttribute("data-within")
+        ? "within"
+        : element.hasAttribute("aria-disabled")
+          ? "taken"
+          : element.getAttribute("aria-pressed") === "true"
+            ? "chosen"
+            : element.hasAttribute("aria-current")
+              ? "today"
+              : element.hasAttribute("data-red")
+                ? "off"
+                : "default",
     }),
-    render: ({ kind, state }) => (
-      <Calendar
-        value={kind === "chosen" ? `${month}-01` : `${month}-15`}
-        min={state === "disabled" ? `${month}-10` : undefined}
-        onChange={ignore}
-        locale="en-US"
-      />
-    ),
+    render: ({ kind, state }) =>
+      kind === "within" ? (
+        <Calendar
+          mode="range"
+          value={{ from: "2026-05-30", to: `${month}-03` }}
+          onChange={ignore}
+          locale="en-US"
+        />
+      ) : (
+        <Calendar
+          unavailable={
+            kind === "taken" ? (day) => day === `${month}-01` : undefined
+          }
+          value={kind === "chosen" ? `${month}-01` : `${month}-15`}
+          min={state === "disabled" ? `${month}-10` : undefined}
+          onChange={ignore}
+          locale="en-US"
+        />
+      ),
     layers: {
       ".ui-calendar__day": { width: "fixed", height: "fixed", text: "day" },
     },
@@ -63,6 +79,34 @@ export default describePart(
         height: "fixed",
       },
       ".ui-calendar__day": { width: "fixed" },
+      ".ui-calendar__weekday": { width: "fixed" },
+    },
+  },
+  {
+    component: "RangeCalendar",
+    code: '<Calendar mode="range" value={value} onChange={setValue} />',
+    root: ".ui-calendar[data-mode='range']",
+    variants: { priced: yesOrNo },
+    width: 700,
+    about: "Two months to pick a first and a last day from.",
+    // The names leave the room of the buttons, which lie over them on the page.
+    sheet: `
+      [data-cell] .ui-calendar__weekday { display: block !important; text-align: center; }
+      [data-cell] .ui-icon-button + .ui-calendar__title { margin-inline-start: 44px; padding-inline-end: 44px; }
+      [data-cell] .ui-calendar__title:has(+ .ui-icon-button) { margin-inline-end: 44px; padding-inline-start: 44px; }`,
+    render: ({ priced }) => (
+      <Calendar
+        mode="range"
+        value={{ from: `${month}-17`, to: `${month}-26` }}
+        onChange={ignore}
+        dayNote={priced === "true" ? () => "$129" : undefined}
+        locale="en-US"
+      />
+    ),
+    layers: {
+      ".ui-calendar__days": { name: "days", height: "fixed" },
+      ".ui-calendar__day": { width: "fixed", height: "fixed" },
+      "[data-noted] .ui-calendar__day": { inPlace: true },
       ".ui-calendar__weekday": { width: "fixed" },
     },
   },

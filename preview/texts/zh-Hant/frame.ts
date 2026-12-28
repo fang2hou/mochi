@@ -37,6 +37,7 @@ export default {
     input: "文字欄位",
     textarea: "多行文字欄位",
     field: "欄位",
+    "file-drop": "檔案拖放",
     "inline-edit": "行內編輯",
     "search-field": "搜尋欄位",
     "number-field": "數字欄位",

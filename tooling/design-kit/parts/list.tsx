@@ -32,11 +32,16 @@ export default describePart(
       divided: yesOrNo,
       selected: yesOrNo,
       actions: yesOrNo,
+      unread: yesOrNo,
       state: pressStates,
     },
-    omit: ({ actions, state }) =>
-      actions === "true" && state !== "rest" && state !== "hover",
-    rows: ["size", "divided", "selected", "actions"],
+    omit: ({ size, divided, selected, actions, unread, state }) =>
+      (unread === "true" &&
+        (size !== "regular" ||
+          [divided, selected, actions].includes("true") ||
+          (state !== "rest" && state !== "hover"))) ||
+      (actions === "true" && state !== "rest" && state !== "hover"),
+    rows: ["size", "divided", "selected", "actions", "unread"],
     width: 360,
     // The arrow moves under the pointer, and the kit draws what is at rest.
     sheet: "[data-cell] .ui-list__arrow { translate: none !important; }",
@@ -46,9 +51,10 @@ export default describePart(
       size: listOf(element)?.getAttribute("data-size") ?? "regular",
       divided: String(listOf(element)?.hasAttribute("data-divided")),
       selected: String(element.querySelector("[data-selected]") !== null),
+      unread: String(element.querySelector("[data-unread='true']") !== null),
       actions: String(element.querySelector(".ui-list__actions") !== null),
     }),
-    render: ({ size, divided, selected, actions, state }) => (
+    render: ({ size, divided, selected, actions, unread, state }) => (
       <List
         size={size as Size}
         divided={divided === "true"}
@@ -59,6 +65,7 @@ export default describePart(
         <ListItem>
           <ListRow
             selected={selected === "true"}
+            unread={unread === "true" || undefined}
             disabled={state === "disabled"}
           >
             <Icon icon={Building2} sign={size === "regular"} />

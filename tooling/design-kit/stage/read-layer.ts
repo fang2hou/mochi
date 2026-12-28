@@ -926,7 +926,13 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
         ),
       };
     });
-    return [...rows, ...children.filter(({ absolute }) => absolute)];
+    // What comes before all rows is a ground, such as the band behind the days of a stay.
+    const start = children.findIndex(({ absolute }) => !absolute);
+    return [
+      ...children.slice(0, start),
+      ...rows,
+      ...children.slice(start).filter(({ absolute }) => absolute),
+    ];
   }
 
   /** Words beside other elements, which have no element of their own. */

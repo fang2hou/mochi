@@ -3,6 +3,7 @@
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { classes } from "./part";
 import "./rest-unseen";
+import "./bar.css";
 import "./progress.css";
 
 export type ProgressTone = "success" | "accent" | "warning" | "danger" | "ai";

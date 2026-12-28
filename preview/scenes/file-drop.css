@@ -1,0 +1,54 @@
+.pv-handing {
+  position: relative;
+  width: 210px;
+  zoom: 1.2;
+}
+
+.pv-handing .ui-file-drop__ground {
+  min-height: 112px;
+}
+
+.pv-handing__file {
+  position: absolute;
+  inset-block-end: -14px;
+  inset-inline-end: -10px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button-compact);
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-text-strong);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    rotate 520ms var(--spring-gentle),
+    translate 520ms var(--spring-gentle);
+}
+
+/* Held over the box, and let go. */
+.pv-scene--file-drop[data-beat="1"] .pv-handing__file {
+  rotate: -4deg;
+  translate: -34px -22px;
+}
+
+.pv-scene--file-drop[data-beat="2"] .pv-handing__file {
+  translate: -34px -16px;
+}
+
+.pv-scene--file-drop[data-beat="1"] .ui-file-drop__ground {
+  --line-color: var(--color-accent-ink);
+  background: var(--color-accent-tint);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-handing {
+    width: calc(100% - 28px);
+    zoom: 0.9;
+  }
+}

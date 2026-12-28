@@ -21,6 +21,7 @@ import {
   ComboboxInput,
   ComboboxItem,
 } from "../registry/ui/combobox";
+import { FileDrop } from "../registry/ui/file-drop";
 import { DatePicker } from "../registry/ui/date-picker";
 import { Field, FieldLabel, FieldMessage } from "../registry/ui/field";
 import { FormControlLabel } from "../registry/ui/form-control-label";
@@ -228,6 +229,18 @@ export const inputs = {
     ),
     act: "type",
     target: "input",
+  },
+  "file-drop": {
+    mochi: ({ turn }) => (
+      <FileDrop multiple disabled={isOdd(turn)} onFiles={nothing} />
+    ),
+    bare: ({ turn }) => (
+      <label>
+        Choose files
+        <input type="file" multiple disabled={isOdd(turn)} />
+      </label>
+    ),
+    act: "none",
   },
   "date-picker": {
     mochi: ({ turn }) => (

@@ -37,6 +37,7 @@ export default {
     input: "Champ texte",
     textarea: "Zone de texte",
     field: "Champ",
+    "file-drop": "Dépôt de fichiers",
     "inline-edit": "Édition en ligne",
     "search-field": "Recherche",
     "number-field": "Champ numérique",

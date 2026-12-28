@@ -26,11 +26,18 @@ export const meta: DemoMeta = {
 
 export const texts = defineTexts({
   ja: {
+    period: "期間の選択",
+    periodNote: "開始日と終了日の両方を選ぶとonChangeが呼ばれます。",
+    booked: "料金と予約済みの日",
+    bookedNote:
+      "unavailableの日をまたいで期間を選ぶことはできず、料金はdayNoteで表示します。",
+    weekday: "¥8,500",
+    weekend: "¥9,800",
+    limits: "選択可能な範囲",
     basic: "基本",
     basicNote:
       "月や曜日の表記、週の開始曜日、休日の色はページのロケールに従います。",
-    range: "選択できる期間",
-    rangeNote: "min と max で選択できる期間を指定します。",
+    limitsNote: "min と max で選択できる期間を指定します。",
     noClear: "クリアボタンなし",
     locales: "ロケールの指定",
     localesNote: "ページと違うロケールで表示するときだけ locale を指定します。",
@@ -38,11 +45,18 @@ export const texts = defineTexts({
     date: "日付",
   },
   zh: {
+    period: "日期范围",
+    periodNote: "选定开始和结束日期后才会触发onChange。",
+    booked: "房价与已订日期",
+    bookedNote:
+      "日期范围不能跨过标记为unavailable的日期，价格通过dayNote显示。",
+    weekday: "¥480",
+    weekend: "¥680",
+    limits: "最早与最晚日期",
     basic: "基本用法",
     basicNote:
       "月份、星期、每周起始日和休息日自动跟随页面语言，按方向键可跨月移动。",
-    range: "可选范围",
-    rangeNote: "只能选今天起两周内的日期。",
+    limitsNote: "只能选今天起两周内的日期。",
     noClear: "隐藏清除按钮",
     locales: "指定语言与地区",
     localesNote: "默认跟随页面语言，单独展示其他语言时再传 locale。",
@@ -50,11 +64,18 @@ export const texts = defineTexts({
     date: "日期",
   },
   en: {
+    period: "Date range",
+    periodNote: "onChange runs once both days are chosen.",
+    booked: "Prices and booked days",
+    bookedNote:
+      "A range can’t cross an unavailable day, and dayNote adds the price.",
+    weekday: "$129",
+    weekend: "$168",
+    limits: "Min and max dates",
     basic: "Basic",
     basicNote:
       "Month names, the first day of the week, and weekends follow the page locale automatically.",
-    range: "Min and max dates",
-    rangeNote:
+    limitsNote:
       "You can restrict selection to a date window, such as the next two weeks.",
     noClear: "Without clear button",
     locales: "Custom locale",
@@ -70,7 +91,36 @@ function Basic() {
   return <Calendar value={date} onChange={setDate} />;
 }
 
-function Range() {
+function Period() {
+  const [period, setPeriod] = useState({
+    from: "2026-12-07",
+    to: "2026-12-18",
+  });
+  return <Calendar mode="range" value={period} onChange={setPeriod} />;
+}
+
+function Booking() {
+  const t = useTexts(texts);
+  const [stay, setStay] = useState({ from: "2027-02-10", to: "2027-02-13" });
+  const booked = ["2027-02-16", "2027-02-17", "2027-02-18", "2027-03-05"];
+  const priceOf = (day: string) => {
+    if (booked.includes(day)) return undefined;
+    const weekday = new Date(`${day}T12:00`).getDay();
+    return weekday === 5 || weekday === 6 ? t.weekend : t.weekday;
+  };
+  return (
+    <Calendar
+      mode="range"
+      value={stay}
+      onChange={setStay}
+      min="2027-02-04"
+      unavailable={(day) => booked.includes(day)}
+      dayNote={(day) => (day < "2027-02-04" ? undefined : priceOf(day))}
+    />
+  );
+}
+
+function Limits() {
   const [date, setDate] = useState("");
   const inTwoWeeks = new Date();
   inTwoWeeks.setDate(inTwoWeeks.getDate() + 14);
@@ -173,7 +223,9 @@ export default function CalendarDemo() {
   return (
     <Examples>
       <Example title={t.basic} note={t.basicNote} of={Basic} />
-      <Example title={t.range} note={t.rangeNote} of={Range} />
+      <Example title={t.period} note={t.periodNote} of={Period} />
+      <Example title={t.booked} note={t.bookedNote} of={Booking} />
+      <Example title={t.limits} note={t.limitsNote} of={Limits} />
       <Example title={t.noClear} of={WithoutClear} />
       <Example title={t.locales} note={t.localesNote} of={OtherLocales} />
     </Examples>

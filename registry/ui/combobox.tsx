@@ -1,8 +1,17 @@
 "use client";
 
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import { ChevronDown, Search, X } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import { ChevronDown, Plus, Search, X } from "lucide-react";
+import {
+  type ClipboardEvent,
+  type ComponentProps,
+  createContext,
+  type ReactNode,
+  use,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   FieldBox,
   fieldIconSize,
@@ -29,6 +38,7 @@ import {
   useTriggerRef,
 } from "./portal-host";
 import { pressClass } from "./press";
+import { hasSeveral, takeEntries } from "./typed-entries";
 import { useUiText } from "./ui-text";
 import "./combobox.css";
 
@@ -36,36 +46,42 @@ type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
 
 const texts = {
   ja: {
+    add: "追加",
     clear: "選択を解除",
     open: "候補を開く",
     empty: "該当なし",
     remove: "削除",
   },
   zh: {
+    add: "添加",
     clear: "清除选择",
     open: "展开选项",
     empty: "没有匹配项",
     remove: "移除",
   },
   "zh-Hant": {
+    add: "新增",
     clear: "清除選擇",
     open: "展開選項",
     empty: "沒有符合的項目",
     remove: "移除",
   },
   ko: {
+    add: "추가",
     clear: "선택 해제",
     open: "목록 열기",
     empty: "일치하는 항목 없음",
     remove: "제거",
   },
   fr: {
+    add: "Ajouter",
     clear: "Effacer la sélection",
     open: "Afficher les options",
     empty: "Aucun résultat",
     remove: "Retirer",
   },
   en: {
+    add: "Add",
     clear: "Clear selection",
     open: "Show options",
     empty: "No matches",
@@ -77,17 +93,181 @@ export type ComboboxProps<
   Value,
   Multiple extends boolean | undefined = false,
   Item = Value,
-> = BaseCombobox.Root.Props<Value, Multiple, Item>;
+> = BaseCombobox.Root.Props<Value, Multiple, Item> & {
+  // Makes a choice of what was typed and stands in no list, or undefined where it cannot be one. Give it only with a
+  // plain list of `items`. With `multiple` a comma ends an entry, and several can be pasted at once.
+  readonly create?: (typed: string) => Value | undefined;
+};
+
+interface Creation {
+  readonly value: unknown;
+  // How long the text in the field is, which takes a line of its own where it has no room beside the chips.
+  readonly letters: number;
+  readonly onPaste: (event: ClipboardEvent<HTMLInputElement>) => void;
+}
+
+const CreationContext = createContext<Creation | undefined>(undefined);
 
 export function Combobox<
   Value,
   Multiple extends boolean | undefined = false,
   Item = Value,
->({ autoHighlight = true, ...rest }: ComboboxProps<Value, Multiple, Item>) {
+>({
+  autoHighlight = true,
+  create,
+  ...rest
+}: ComboboxProps<Value, Multiple, Item>) {
   return (
     <TriggerHost>
-      <BaseCombobox.Root autoHighlight={autoHighlight} {...rest} />
+      {create === undefined ? (
+        <BaseCombobox.Root autoHighlight={autoHighlight} {...rest} />
+      ) : (
+        <CreatingRoot
+          autoHighlight={autoHighlight}
+          {...(rest as BaseCombobox.Root.Props<unknown, boolean>)}
+          create={create}
+        />
+      )}
     </TriggerHost>
+  );
+}
+
+const textOf = (value: unknown) =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";
+
+const labelOf = (value: unknown): string => {
+  if (typeof value !== "object" || value === null) return textOf(value);
+  const { label, value: own } = value as { label?: unknown; value?: unknown };
+  return textOf(label ?? own);
+};
+
+const nothing: readonly unknown[] = [];
+
+const inOneCase = (text: string) => text.trim().toLocaleLowerCase();
+
+function CreatingRoot({
+  create,
+  items,
+  value: givenValue,
+  defaultValue,
+  onValueChange,
+  inputValue,
+  defaultInputValue = "",
+  onInputValueChange,
+  onOpenChange,
+  itemToStringLabel = labelOf,
+  isItemEqualToValue = Object.is,
+  multiple = false,
+  children,
+  ...rest
+}: BaseCombobox.Root.Props<unknown, boolean> & {
+  readonly create: (typed: string) => unknown;
+}) {
+  const [ownValue, setOwnValue] = useState<unknown>(
+    defaultValue ?? (multiple ? [] : null),
+  );
+  const [ownText, setOwnText] = useState(String(defaultInputValue));
+  const value = givenValue === undefined ? ownValue : givenValue;
+  const typed = inputValue === undefined ? ownText : String(inputValue);
+  const pasted = useRef<string>(undefined);
+  const known = (items ?? nothing) as readonly unknown[];
+  const chosen = Array.isArray(value) ? (value as readonly unknown[]) : [];
+
+  const isSame = (one: unknown, other: unknown) =>
+    isItemEqualToValue(one, other) ||
+    inOneCase(itemToStringLabel(one)) === inOneCase(itemToStringLabel(other));
+  const find = (entry: string, among: readonly unknown[]) =>
+    among.find(
+      (item) => inOneCase(itemToStringLabel(item)) === inOneCase(entry),
+    );
+  const entry = typed.trim();
+  // One value for one text, however often the field is drawn.
+  const [made, setMade] = useState<{ entry: string; value: unknown }>({
+    entry: "",
+    value: undefined,
+  });
+  if (made.entry !== entry)
+    setMade({ entry, value: entry === "" ? undefined : create(entry) });
+  const isKnown = [known, chosen].some((all) => find(entry, all) !== undefined);
+  const created = isKnown || made.entry !== entry ? undefined : made.value;
+  const offered = useMemo(
+    () => (created === undefined ? known : [...known, created]),
+    [known, created],
+  );
+
+  type Details = Parameters<NonNullable<typeof onValueChange>>[1];
+  const changeValue = (next: unknown, details: Details) => {
+    onValueChange?.(next, details);
+    if (!details.isCanceled) setOwnValue(next);
+  };
+  const changeText = (next: string, details: Details) => {
+    onInputValueChange?.(next, details);
+    setOwnText(next);
+  };
+  // Takes what is known or can be made, and says what is left.
+  const take = (text: string, details: Details): string => {
+    const { values, left } = takeEntries(
+      text,
+      chosen,
+      (each) => find(each, known) ?? create(each),
+      isSame,
+    );
+    if (values.length > chosen.length) changeValue(values, details);
+    return left;
+  };
+
+  const creation = {
+    value: created,
+    letters: typed.length,
+    onPaste: ({
+      clipboardData,
+      currentTarget,
+    }: ClipboardEvent<HTMLInputElement>) => {
+      const { selectionStart, selectionEnd, value: before } = currentTarget;
+      // A field of one line loses the ends of the lines, so they are read here.
+      pasted.current =
+        before.slice(0, selectionStart ?? before.length) +
+        clipboardData.getData("text/plain") +
+        before.slice(selectionEnd ?? before.length);
+    },
+  };
+  return (
+    <CreationContext value={creation}>
+      <BaseCombobox.Root
+        {...rest}
+        multiple={multiple}
+        items={offered}
+        value={value}
+        onValueChange={changeValue}
+        inputValue={typed}
+        onInputValueChange={(next, details) => {
+          const text = pasted.current ?? next;
+          pasted.current = undefined;
+          changeText(
+            multiple && details.reason === "input-change" && hasSeveral(text)
+              ? take(text, details)
+              : next,
+            details,
+          );
+        }}
+        onOpenChange={(open, details) => {
+          onOpenChange?.(open, details);
+          // Whoever goes on to the next field has finished the entry.
+          if (
+            !open &&
+            multiple &&
+            created !== undefined &&
+            (details.reason === "focus-out" ||
+              details.reason === "outside-press")
+          )
+            take(typed, details);
+        }}
+        itemToStringLabel={itemToStringLabel}
+        isItemEqualToValue={isItemEqualToValue}
+      >
+        {children}
+      </BaseCombobox.Root>
+    </CreationContext>
   );
 }
 
@@ -174,10 +354,12 @@ export function ComboboxChips<Value>({
   placeholder,
   className,
   style,
+  onPaste,
   ref,
   ...rest
 }: ComboboxChipsProps<Value>) {
   const input = useTriggerRef(ref);
+  const creation = use(CreationContext);
   return (
     <BaseCombobox.InputGroup
       className={classes("ui-combobox-chips", className)}
@@ -193,7 +375,16 @@ export function ComboboxChips<Value>({
                 ref={input}
                 className="ui-field-box__control ui-combobox-chips__input"
                 placeholder={values.length === 0 ? placeholder : undefined}
+                style={
+                  creation && {
+                    flexBasis: `max(96px, ${creation.letters + 1}ch)`,
+                  }
+                }
                 {...rest}
+                onPaste={(event) => {
+                  onPaste?.(event);
+                  if (!event.defaultPrevented) creation?.onPaste(event);
+                }}
               />
             </>
           )}
@@ -346,10 +537,14 @@ export function ComboboxItem({
   children,
   ...rest
 }: ComboboxItemProps) {
+  const text = useUiText(texts);
+  const created = use(CreationContext)?.value;
+  const isCreated = created !== undefined && created === rest.value;
   return (
     <BaseCombobox.Item className={optionClass(className)} {...rest}>
+      {isCreated && <span className="ui-spoken">{text.add}</span>}
       <OptionRow
-        icon={icon}
+        icon={isCreated ? Plus : icon}
         iconColor={iconColor}
         tag={tag}
         description={description}

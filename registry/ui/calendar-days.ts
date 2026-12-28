@@ -9,6 +9,12 @@ export interface Day extends Month {
   readonly day: number;
 }
 
+// A first and a last day, written "2026-12-07". Both are there, or both are empty.
+export interface DayRange {
+  readonly from: string;
+  readonly to: string;
+}
+
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 const isoPattern = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -137,6 +143,58 @@ function plusDays({ year, month, day }: Day, delta: number): Day {
 function plusMonths(from: Day, delta: number): Day {
   const month = shiftMonth(from, delta);
   return { ...month, day: Math.min(from.day, daysIn(month)) };
+}
+
+// From one day to the other, whichever comes first; undefined where a day that is taken lies in it.
+export function rangeOf(
+  one: string,
+  other: string,
+  isTaken?: (day: string) => boolean,
+): DayRange | undefined {
+  const [from, to] = one <= other ? [one, other] : [other, one];
+  const last = parseIso(to);
+  let day = parseIso(from);
+  if (isTaken !== undefined)
+    for (; day !== undefined && last !== undefined; day = plusDays(day, 1)) {
+      if (isoOf(day) > to) break;
+      if (isTaken(isoOf(day))) return undefined;
+    }
+  return { from, to };
+}
+
+export interface WeekBand {
+  readonly week: number;
+  // The columns before it and behind it, of seven.
+  readonly before: number;
+  readonly after: number;
+}
+
+// The part of each week of a month that lies in the range.
+export function bandsOf(
+  month: Month,
+  weekStart: Weekday,
+  { from, to }: DayRange,
+): readonly WeekBand[] {
+  const blanks = blanksBefore(month, weekStart);
+  const days = Array.from(
+    { length: daysIn(month) },
+    (_, index) => index,
+  ).filter((index) => {
+    const iso = isoOf({ ...month, day: index + 1 });
+    return iso >= from && iso <= to;
+  });
+  const bands = new Map<number, WeekBand>();
+  for (const index of days) {
+    const place = blanks + index;
+    const week = Math.floor(place / 7);
+    const column = place % 7;
+    bands.set(week, {
+      week,
+      before: bands.get(week)?.before ?? column,
+      after: 6 - column,
+    });
+  }
+  return [...bands.values()];
 }
 
 export function movedDay(

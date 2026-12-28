@@ -17,6 +17,8 @@ export interface StatTileProps extends Omit<
   readonly value: ReactNode;
   readonly unit?: ReactNode;
   readonly note?: ReactNode;
+  // A `StatChange`; null keeps its line while it loads.
+  readonly change?: ReactNode;
   // The figure the group is about.
   readonly primary?: boolean;
   // For a value of words or of two amounts, which may break its line.
@@ -28,6 +30,7 @@ export function StatTile({
   value,
   unit,
   note,
+  change,
   primary = false,
   wrap = false,
   className,
@@ -60,6 +63,15 @@ export function StatTile({
           </>
         )}
       </dd>
+      {change !== undefined && (
+        <dd className="ui-stat-tile__change">
+          {change === null || value === undefined ? (
+            <Skeleton width="min(72px, 100%)" height={10} />
+          ) : (
+            change
+          )}
+        </dd>
+      )}
     </Surface>
   );
 }

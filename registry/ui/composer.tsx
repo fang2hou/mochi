@@ -3,7 +3,6 @@
 import { ArrowUp } from "lucide-react";
 import {
   type ClipboardEvent,
-  type DragEvent,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -19,6 +18,7 @@ import { classes } from "./part";
 import { presenceProps, usePresence } from "./presence";
 import { Transcript } from "./transcript";
 import { Textarea, type TextareaProps } from "./textarea";
+import { useFileDrop } from "./use-file-drop";
 import { useUiText } from "./ui-text";
 import "./composer.css";
 
@@ -210,7 +210,6 @@ export function Composer({
     const view = field.current?.closest(".ui-scroll-area__viewport");
     if (view) view.scrollTop = view.scrollHeight;
   }, [isCovered, written, uncertain]);
-  const [dropping, setDropping] = useState(false);
   const takesFiles = onFiles !== undefined && !disabled;
   // A cell copied from a sheet comes as text and as a picture of it; the text is what was meant.
   const pasteFiles = (event: ClipboardEvent<HTMLTextAreaElement>) => {
@@ -221,32 +220,16 @@ export function Composer({
     event.preventDefault();
     onFiles([...files]);
   };
-  const dragOver = (event: DragEvent) => {
-    if (!takesFiles || !event.dataTransfer.types.includes("Files")) return;
-    event.preventDefault();
-    setDropping(true);
-  };
-  const dragLeave = (event: DragEvent) => {
-    const to = event.relatedTarget;
-    if (!(to instanceof Node && event.currentTarget.contains(to)))
-      setDropping(false);
-  };
-  const drop = (event: DragEvent) => {
-    setDropping(false);
-    if (!takesFiles || event.dataTransfer.files.length === 0) return;
-    event.preventDefault();
-    onFiles([...event.dataTransfer.files]);
-    field.current?.focus();
-  };
+  const drop = useFileDrop(
+    takesFiles
+      ? (files) => {
+          onFiles(files);
+          field.current?.focus();
+        }
+      : undefined,
+  );
   return (
-    <div
-      className={classes("ui-composer", className)}
-      style={style}
-      data-dropping={dropping || undefined}
-      onDragOver={dragOver}
-      onDragLeave={dragLeave}
-      onDrop={drop}
-    >
+    <div className={classes("ui-composer", className)} style={style} {...drop}>
       <Textarea
         {...rest}
         ref={(element) => {

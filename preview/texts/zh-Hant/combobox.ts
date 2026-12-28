@@ -2,6 +2,10 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    adding: "新增項目",
+    addingNote: "可一次貼上多個電子郵件地址，並以逗號或換行分隔。",
+    inviteTo: "邀請加入專案",
+    nameOrMail: "姓名或電子郵件地址",
     cities: [
       "基隆",
       "臺北",

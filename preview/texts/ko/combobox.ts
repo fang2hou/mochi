@@ -2,6 +2,11 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    adding: "새 항목 추가",
+    addingNote:
+      "쉼표나 줄바꿈으로 구분된 여러 이메일 주소를 한 번에 붙여넣을 수 있습니다.",
+    inviteTo: "프로젝트에 초대",
+    nameOrMail: "이름 또는 이메일 주소",
     cities: [
       "강릉",
       "경주",

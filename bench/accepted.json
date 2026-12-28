@@ -399,7 +399,7 @@
     "css": 2.3
   },
   "calendar": {
-    "nodes": 55,
+    "nodes": 57,
     "listeners": 0,
     "observers": 2,
     "mountRenders": 16,
@@ -407,15 +407,15 @@
     "mountForced": 0,
     "updateRenders": 16,
     "updateCommits": 1,
-    "updateStyled": 12,
+    "updateStyled": 8,
     "updateForced": 0,
     "actRenders": 15,
-    "actForced": 1,
+    "actForced": 2,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 4.8,
-    "css": 2.6
+    "js": 7.3,
+    "css": 3.2
   },
   "card": {
     "nodes": 4,
@@ -692,15 +692,15 @@
     "mountForced": 0,
     "updateRenders": 23,
     "updateCommits": 2,
-    "updateStyled": 29,
+    "updateStyled": 20,
     "updateForced": 0,
     "actRenders": 1,
     "actForced": 0,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 6.3,
-    "css": 3.4
+    "js": 8.3,
+    "css": 4.2
   },
   "command": {
     "nodes": 35,
@@ -885,12 +885,12 @@
     "updateStyled": 0,
     "updateForced": 0,
     "actRenders": 156,
-    "actForced": 14,
+    "actForced": 15,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 6.4,
-    "css": 3.2
+    "js": 9,
+    "css": 3.8
   },
   "dialog": {
     "nodes": 2,
@@ -1119,6 +1119,25 @@
     "restWork": 0,
     "js": 3.9,
     "css": 1.9
+  },
+  "file-drop": {
+    "nodes": 15,
+    "listeners": 1,
+    "observers": 2,
+    "mountRenders": 7,
+    "mountCommits": 1,
+    "mountForced": 0,
+    "updateRenders": 7,
+    "updateCommits": 1,
+    "updateStyled": 25,
+    "updateForced": 0,
+    "actRenders": 0,
+    "actForced": 0,
+    "layers": 2,
+    "endless": 0,
+    "restWork": 0,
+    "js": 7.5,
+    "css": 3.9
   },
   "finding-list": {
     "nodes": 14,

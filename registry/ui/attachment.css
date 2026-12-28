@@ -242,6 +242,12 @@
     padding-block: 0;
   }
 
+  /* One below the other, each as wide as the list. */
+  .ui-attachment-list--rows > li,
+  .ui-attachment-list--rows > li > .ui-attachment:not([data-leaving]) {
+    width: 100%;
+  }
+
   @starting-style {
     .ui-attachment-list > li {
       opacity: 0;

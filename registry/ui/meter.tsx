@@ -2,6 +2,7 @@
 
 import { Meter as BaseMeter } from "@base-ui/react/meter";
 import { classes } from "./part";
+import "./bar.css";
 import "./meter.css";
 
 export type MeterTone = "accent" | "success" | "warning" | "danger" | "ai";

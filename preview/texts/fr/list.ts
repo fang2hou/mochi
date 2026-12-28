@@ -2,6 +2,15 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    unread: "Lignes non lues",
+    notices: "Notifications",
+    comment: "Camille Laurent a commenté le budget",
+    commentLine: "Peut-on reporter les frais de déplacement à mars ?",
+    approved: "Votre demande de congé a été approuvée",
+    approvedLine: "Du 9 au 13 février",
+    invited: "Julien Moreau vous a invité à une réunion",
+    invitedLine: "Demain à 10 h 00",
+    markRead: "Tout marquer comme lu",
     basic: "Exemple de base",
     compact: "Lignes compactes",
     busy: "Ligne en chargement",
