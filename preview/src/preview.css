@@ -150,10 +150,6 @@
   gap: var(--space-10);
 }
 
-.pv-head .pv-head__repository {
-  background: var(--color-track);
-}
-
 .pv-head__speed {
   gap: var(--space-4);
   color: var(--color-text-3);
@@ -722,15 +718,10 @@
     gap: 0;
   }
 
-  .pv-head :is(.pv-head__settings, .pv-head__repository) {
+  .pv-head .pv-head__settings {
     display: inline-flex;
     width: 40px;
     height: 40px;
-  }
-
-  .pv-head .pv-head__repository {
-    background: none;
-    color: var(--color-text-2);
   }
 
   .pv-sheet {
