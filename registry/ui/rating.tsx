@@ -1,0 +1,158 @@
+"use client";
+
+import { Radio as BaseRadio } from "@base-ui/react/radio";
+import type { ComponentProps, CSSProperties } from "react";
+import { type ByLanguage, textIn } from "./locale";
+import { classes } from "./part";
+import { pressClass } from "./press";
+import { RadioGroup } from "./radio-group";
+import { useUiLocale } from "./ui-text";
+import "./rating.css";
+
+export interface RatingProps extends Omit<
+  ComponentProps<"div">,
+  "children" | "defaultValue"
+> {
+  // From 1 to 5, and between them for an average. `null` while nobody has given any.
+  readonly value: number | null;
+  // How many have given stars. With it the average stands in figures too.
+  readonly count?: number;
+  // With it the stars are there to be given.
+  readonly onValueChange?: (value: number) => void;
+  readonly size?: "small" | "regular" | "large";
+  // What is rated, for a screen reader.
+  readonly label?: string;
+  // The name in a form.
+  readonly name?: string;
+  readonly disabled?: boolean;
+  readonly starsText?: (value: string) => string;
+  readonly countText?: (count: string) => string;
+}
+
+const most = 5;
+const stars = [1, 2, 3, 4, 5] as const;
+
+// On a grid of 24, as wide as high, with the round points of the icons.
+const star =
+  "M11.1 3.2a1 1 0 0 1 1.8 0l2.2 4.6a1 1 0 0 0 .8.55l5 .7a1 1 0 0 1 .55 1.7l-3.65 3.5a1 1 0 0 0-.3.9l.9 5a1 1 0 0 1-1.45 1.05l-4.5-2.4a1 1 0 0 0-.9 0l-4.5 2.4a1 1 0 0 1-1.45-1.05l.9-5a1 1 0 0 0-.3-.9L2.55 10.75a1 1 0 0 1 .55-1.7l5-.7a1 1 0 0 0 .8-.55Z";
+
+const starsTexts: ByLanguage<(value: string) => string> = {
+  ja: (value) => `5つ星のうち${value}`,
+  zh: (value) => `${value}星（满分5星）`,
+  "zh-Hant": (value) => `${value}顆星（滿分5顆星）`,
+  ko: (value) => `별 5개 중 ${value}개`,
+  fr: (value) => `${value} sur 5 étoiles`,
+  en: (value) => `${value} out of 5 stars`,
+};
+
+const countTexts: ByLanguage<(count: string) => string> = {
+  ja: (count) => `${count}件のレビュー`,
+  zh: (count) => `${count}条评价`,
+  "zh-Hant": (count) => `${count}則評價`,
+  ko: (count) => `리뷰 ${count}개`,
+  fr: (count) => `${count} avis`,
+  en: (count) => (count === "1" ? "1 review" : `${count} reviews`),
+};
+
+// Stars, to read or to give.
+export function Rating({
+  value,
+  count,
+  onValueChange,
+  size = onValueChange === undefined ? "regular" : "large",
+  label,
+  name,
+  disabled,
+  starsText,
+  countText,
+  className,
+  ...rest
+}: RatingProps) {
+  const locale = useUiLocale();
+  const starsOf = starsText ?? textIn(starsTexts, locale);
+  const countOf = countText ?? textIn(countTexts, locale);
+  const root = classes(
+    "ui-rating",
+    size !== "regular" && `ui-rating--${size}`,
+    className,
+  );
+  if (onValueChange !== undefined)
+    return (
+      <RadioGroup<number | null>
+        aria-label={label}
+        {...rest}
+        className={classes("ui-rating--given", root)}
+        name={name}
+        disabled={disabled}
+        value={value}
+        onValueChange={(next) => {
+          if (next !== null) onValueChange(next);
+        }}
+      >
+        {stars.map((each) => (
+          <BaseRadio.Root
+            key={each}
+            value={each}
+            aria-label={starsOf(String(each))}
+            className={`ui-rating__star ${pressClass}`}
+            data-filled={(value !== null && each <= value) || undefined}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d={star} />
+            </svg>
+          </BaseRadio.Root>
+        ))}
+      </RadioGroup>
+    );
+  const shown = value ?? 0;
+  const half = Math.round(shown * 2) / 2;
+  const figure = shown.toLocaleString(locale, {
+    minimumFractionDigits: count === undefined ? 0 : 1,
+    maximumFractionDigits: 1,
+  });
+  const number = count?.toLocaleString(locale);
+  const spoken = [
+    label,
+    value !== null && starsOf(figure),
+    number !== undefined && countOf(number),
+  ].filter(Boolean);
+  return (
+    <div {...rest} className={root}>
+      <span className="ui-spoken">{spoken.join(", ")}</span>
+      <span
+        className="ui-rating__row"
+        style={{ "--rated": half / most } as CSSProperties}
+        aria-hidden
+      >
+        <Row />
+        <Row isFilled />
+      </span>
+      {number !== undefined && (
+        <span className="ui-rating__figures ui-tabular" aria-hidden>
+          {value !== null && <strong>{figure}</strong>}
+          <span>{number}</span>
+        </span>
+      )}
+    </div>
+  );
+}
+
+function Row({ isFilled = false }: { readonly isFilled?: boolean }) {
+  return (
+    <svg
+      className={classes(
+        "ui-rating__stars",
+        isFilled && "ui-rating__stars--filled",
+      )}
+      viewBox="0 0 120 24"
+    >
+      {stars.map((each) => (
+        <path
+          key={each}
+          d={star}
+          transform={`translate(${(each - 1) * 24} 0)`}
+        />
+      ))}
+    </svg>
+  );
+}

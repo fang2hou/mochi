@@ -4,7 +4,9 @@ export default {
   titles: {
     "page-contents": "페이지 목차",
     timeline: "타임라인",
-    "parcel-track": "배송 조회",
+    rating: "평점",
+    price: "가격",
+    "step-track": "단계 표시줄",
     "order-summary": "주문 요약",
     "price-offers": "판매처별 가격",
     comparison: "비교표",

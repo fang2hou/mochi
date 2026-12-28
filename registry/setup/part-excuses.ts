@@ -172,5 +172,23 @@ export const excusedInParts: readonly Excuse[] = [
     "ui-agent-steps__list",
     "The steps lie one level deeper, on the same line.",
   ),
+  {
+    in: "press.ts",
+    rule: "class",
+    names: ["ui-press-cover ", "ui-press-body "],
+    because: "A mark for the script alone, which finds the body of a link.",
+  },
+  {
+    in: "parcel-track.tsx",
+    rule: "class",
+    because:
+      "The classes from before `step-track`, for the sheets of a project.",
+  },
+  {
+    in: "amount-choice.tsx",
+    rule: "class",
+    names: ["ui-amount-choice "],
+    because: "The name of a root, by which a page can place it.",
+  },
   inside("transit-card.css", "ui-list__cells", "Trips in a narrow list."),
 ];

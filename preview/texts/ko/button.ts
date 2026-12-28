@@ -56,5 +56,10 @@ export default {
     advice: "사용 가이드",
     adviceDo: "가장 중요한 동작 하나에만 primary를 사용합니다.",
     adviceDont: "primary 버튼 두 개를 나란히 배치하지 않습니다.",
+    count: "개수 표시",
+    countNote:
+      "스크린 리더는 label 뒤에 count를 읽어 주므로 셀 항목이 없을 때는 생략합니다.",
+    basket: "장바구니",
+    news: "알림",
   },
 } satisfies FurtherTexts<typeof import("../../demos/button")>;

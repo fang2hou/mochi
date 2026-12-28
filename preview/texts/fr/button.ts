@@ -58,5 +58,10 @@ export default {
     advice: "Bonnes pratiques",
     adviceDo: "Réservez la teinte principale à l’unique action attendue.",
     adviceDont: "Ne placez pas deux boutons principaux côte à côte.",
+    count: "Avec compteur",
+    countNote:
+      "Les lecteurs d’écran annoncent count après label, et il suffit de l’omettre lorsqu’il n’y a rien à compter.",
+    basket: "Panier",
+    news: "Notifications",
   },
 } satisfies FurtherTexts<typeof import("../../demos/button")>;

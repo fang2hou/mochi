@@ -2,6 +2,7 @@
 
 import type { ComponentProps, ReactNode } from "react";
 import { classes } from "./part";
+import { Price } from "./price";
 import { TextMorph } from "./text-morph";
 import { useUiText } from "./ui-text";
 import "./order-summary.css";
@@ -45,12 +46,12 @@ export function OrderSummary({
 }: OrderSummaryProps) {
   const text = useUiText(
     {
-      ja: { total: "合計", before: "変更前" },
-      zh: { total: "合计", before: "变更前" },
-      "zh-Hant": { total: "合計", before: "變更前" },
-      ko: { total: "합계", before: "변경 전" },
-      fr: { total: "Total", before: "Avant" },
-      en: { total: "Total", before: "Before" },
+      ja: { total: "合計", now: "現在", before: "変更前" },
+      zh: { total: "合计", now: "当前", before: "变更前" },
+      "zh-Hant": { total: "合計", now: "目前", before: "變更前" },
+      ko: { total: "합계", now: "현재", before: "변경 전" },
+      fr: { total: "Total", now: "Actuel", before: "Avant" },
+      en: { total: "Total", now: "Now", before: "Before" },
     },
     { total: totalLabel, before: beforeLabel },
   );
@@ -89,12 +90,13 @@ export function OrderSummary({
         <div className="ui-order-summary__total">
           <dt>{text.total}</dt>
           <dd>
-            {before !== undefined && before !== total && (
-              <s className="ui-order-summary__before ui-tabular">
-                <span className="ui-spoken">{text.before}</span> {before}
-              </s>
-            )}{" "}
-            <TextMorph text={total} />
+            <Price
+              className="ui-order-summary__sum"
+              amount={total}
+              before={before}
+              nowLabel={text.now}
+              beforeLabel={text.before}
+            />
           </dd>
         </div>
       </dl>

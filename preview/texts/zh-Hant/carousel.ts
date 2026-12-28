@@ -33,5 +33,8 @@ export default {
     people: ["林雅筑", "陳冠宇", "張家豪"],
     teams: ["營運總監", "客服組長", "設計師"],
     quotesLabel: "客戶回饋",
+    thumbs: "縮圖",
+    gallery: "亞麻襯衫",
+    views: ["正面", "領口", "袖口", "下擺"],
   },
 } satisfies FurtherTexts<typeof import("../../demos/carousel")>;

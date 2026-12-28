@@ -98,6 +98,14 @@ const turns: Readonly<Record<string, number>> = {
   "to left": 270,
 };
 
+/** Towards a corner the middle of the gradient runs through the two others, so its turn follows the box. */
+function cornerTurn(head: string, width: number, height: number) {
+  if (!/^to [a-z]+ [a-z]+$/.test(head)) return undefined;
+  const steep = (Math.atan2(height, width) * 180) / Math.PI;
+  const turn = head.includes("top") ? steep : 180 - steep;
+  return head.includes("right") ? turn : -turn;
+}
+
 /** Reads `linear-gradient(…)` over a box of this size, as CSS lays it out. */
 export function wayOf(
   image: string,
@@ -108,7 +116,9 @@ export function wayOf(
     /^(repeating-)?linear-gradient\((.*)\)$/.exec(image) ?? [];
   if (inside === "") return undefined;
   const [head = "", ...rest] = splitList(inside);
-  const angle = /^-?[\d.]+deg$/.test(head) ? px(head) : turns[head];
+  const angle = /^-?[\d.]+deg$/.test(head)
+    ? px(head)
+    : (turns[head] ?? cornerTurn(head, width, height));
   const given = angle === undefined ? [head, ...rest] : rest;
   const turn = ((angle ?? 180) * Math.PI) / 180;
   const across = [Math.sin(turn), -Math.cos(turn)] as const;

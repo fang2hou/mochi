@@ -13,7 +13,7 @@ import {
   useFeedback,
 } from "../../registry/ui/feedback";
 import { DescriptionList } from "../../registry/ui/metadata";
-import { ParcelTrack } from "../../registry/ui/parcel-track";
+import { StepTrack } from "../../registry/ui/step-track";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { formatClock, formatDate } from "../../registry/ui/time-format";
 import { useUiLocale } from "../../registry/ui/ui-text";
@@ -89,7 +89,7 @@ export function ShoppingParcel({ work, kept, onKeep, isLast }: WorkProps) {
           </span>
         </div>
       </div>
-      <ParcelTrack
+      <StepTrack
         label={t.track}
         cancelled={cancelled}
         current="ordered"

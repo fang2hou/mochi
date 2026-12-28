@@ -2,7 +2,7 @@ import { Fragment, useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { CopyButton } from "../../registry/ui/copy-button";
 import { DescriptionList } from "../../registry/ui/metadata";
-import { ParcelTrack } from "../../registry/ui/parcel-track";
+import { StepTrack } from "../../registry/ui/step-track";
 import {
   Example,
   Examples,
@@ -12,8 +12,8 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "配送状況", zh: "物流进度", en: "Parcel track" },
-  group: "shopping",
+  title: { ja: "ステップトラック", zh: "步骤条", en: "Step track" },
+  group: "navigation",
 };
 
 export const texts = defineTexts({
@@ -38,6 +38,27 @@ export const texts = defineTexts({
     arrival: "お届け予定",
     sendTo: "お届け先",
     address: "〒150-0001 東京都渋谷区神宮前1-2-3 青葉ハイツ402",
+    press: "前のステップへの移動",
+    pressNote:
+      "reachedまでのステップを押せるようになり、onCurrentChangeで移動先を切り替えます。",
+    checkout: "購入手続き",
+    addressStep: "お届け先",
+    shippingStep: "配送",
+    paymentStep: "支払い",
+    checkStep: "確認",
+    place: "東京都渋谷区",
+    speed: "お急ぎ便",
+    failedTitle: "失敗したステップ",
+    declined: "カード決済不可",
+    retry: "別のカードに変更",
+    form: "ステップ形式のフォーム",
+    claim: "出張費の精算",
+    tripStep: "出張",
+    costsStep: "費用",
+    receiptsStep: "領収書",
+    sendStep: "申請",
+    next: "次へ",
+    back: "前へ",
   },
   zh: {
     way: "配送途中",
@@ -60,6 +81,27 @@ export const texts = defineTexts({
     arrival: "预计送达",
     sendTo: "收货地址",
     address: "上海市徐汇区桂林路128弄6号502室",
+    press: "返回已完成步骤",
+    pressNote:
+      "reached及之前的步骤均可点击，通过onCurrentChange切换到目标步骤。",
+    checkout: "结账",
+    addressStep: "地址",
+    shippingStep: "配送",
+    paymentStep: "支付",
+    checkStep: "核对",
+    place: "上海静安区",
+    speed: "次日达",
+    failedTitle: "失败的步骤",
+    declined: "扣款失败",
+    retry: "更换银行卡",
+    form: "分步表单",
+    claim: "差旅费报销",
+    tripStep: "行程",
+    costsStep: "费用",
+    receiptsStep: "票据",
+    sendStep: "提交",
+    next: "下一步",
+    back: "上一步",
   },
   en: {
     way: "In transit",
@@ -83,13 +125,34 @@ export const texts = defineTexts({
     arrival: "Delivery",
     sendTo: "Ship to",
     address: "218 Maple St, Apt 4B, Brooklyn, NY 11215",
+    press: "Go back to a step",
+    pressNote:
+      "Steps up to reached can be pressed, and onCurrentChange moves to the chosen step.",
+    checkout: "Checkout",
+    addressStep: "Address",
+    shippingStep: "Delivery",
+    paymentStep: "Payment",
+    checkStep: "Review",
+    place: "Brooklyn, NY",
+    speed: "Express",
+    failedTitle: "Failed step",
+    declined: "Card declined",
+    retry: "Use another card",
+    form: "Multi-step form",
+    claim: "Travel expenses",
+    tripStep: "Trip",
+    costsStep: "Costs",
+    receiptsStep: "Receipts",
+    sendStep: "Submit",
+    next: "Continue",
+    back: "Back",
   },
 });
 
 function OnItsWay() {
   const t = useTexts(texts);
   return (
-    <ParcelTrack
+    <StepTrack
       style={{ width: 460 }}
       label={t.label}
       current="shipped"
@@ -107,7 +170,7 @@ function WithOrderDetails() {
   const t = useTexts(texts);
   return (
     <div style={{ display: "grid", gap: "var(--space-8)", width: 460 }}>
-      <ParcelTrack
+      <StepTrack
         label={t.label}
         current="ordered"
         steps={[
@@ -156,7 +219,7 @@ function MovingOn() {
       <Button tone="secondary" onClick={() => setAt(isLast ? 0 : at + 1)}>
         {isLast ? t.restart : t.move}
       </Button>
-      <ParcelTrack
+      <StepTrack
         style={{ width: "100%" }}
         label={t.label}
         current={steps[at]?.id ?? "ordered"}
@@ -169,7 +232,7 @@ function MovingOn() {
 function Cancelled() {
   const t = useTexts(texts);
   return (
-    <ParcelTrack
+    <StepTrack
       cancelled
       style={{ width: 460 }}
       label={t.label}
@@ -184,12 +247,111 @@ function Cancelled() {
   );
 }
 
-export default function ParcelTrackDemo() {
+function GoingBack() {
+  const t = useTexts(texts);
+  const [current, setCurrent] = useState("payment");
+  return (
+    <StepTrack
+      style={{ width: 460 }}
+      label={t.checkout}
+      current={current}
+      reached="payment"
+      onCurrentChange={setCurrent}
+      steps={[
+        { id: "address", label: t.addressStep, note: t.place },
+        { id: "shipping", label: t.shippingStep, note: t.speed },
+        { id: "payment", label: t.paymentStep },
+        { id: "check", label: t.checkStep },
+      ]}
+    />
+  );
+}
+
+function FailedStep() {
+  const t = useTexts(texts);
+  const [current, setCurrent] = useState("payment");
+  return (
+    <div
+      style={{
+        display: "grid",
+        justifyItems: "start",
+        gap: "var(--space-8)",
+        width: 460,
+      }}
+    >
+      <StepTrack
+        style={{ width: "100%" }}
+        label={t.checkout}
+        current={current}
+        reached="payment"
+        onCurrentChange={setCurrent}
+        steps={[
+          { id: "address", label: t.addressStep, note: t.place },
+          { id: "shipping", label: t.shippingStep, note: t.speed },
+          {
+            id: "payment",
+            label: t.paymentStep,
+            note: t.declined,
+            failed: true,
+          },
+          { id: "check", label: t.checkStep },
+        ]}
+      />
+      <Button tone="secondary">{t.retry}</Button>
+    </div>
+  );
+}
+
+function FormInSteps() {
+  const t = useTexts(texts);
+  const [at, setAt] = useState(1);
+  const [furthest, setFurthest] = useState(1);
+  const steps = [
+    { id: "trip", label: t.tripStep },
+    { id: "costs", label: t.costsStep },
+    { id: "receipts", label: t.receiptsStep },
+    { id: "send", label: t.sendStep },
+  ];
+  const goTo = (next: number) => {
+    setAt(next);
+    setFurthest(Math.max(furthest, next));
+  };
+  return (
+    <div style={{ display: "grid", gap: "var(--space-8)", width: 460 }}>
+      <div style={{ display: "flex", gap: "var(--space-4)" }}>
+        <Button tone="ghost" disabled={at === 0} onClick={() => goTo(at - 1)}>
+          {t.back}
+        </Button>
+        <Button
+          tone="primary"
+          disabled={at === steps.length - 1}
+          onClick={() => goTo(at + 1)}
+        >
+          {t.next}
+        </Button>
+      </div>
+      <StepTrack
+        label={t.claim}
+        current={steps[at]?.id ?? "trip"}
+        reached={steps[furthest]?.id}
+        onCurrentChange={(id) =>
+          goTo(steps.findIndex((step) => step.id === id))
+        }
+        steps={steps}
+      />
+    </div>
+  );
+}
+
+export default function StepTrackDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
       <Example title={t.way} note={t.wayNote} of={OnItsWay} />
       <Example title={t.moving} of={MovingOn} />
+      <Example title={t.press} note={t.pressNote} of={GoingBack} />
+      <Example title={t.form} of={FormInSteps} />
+      <Example title={t.failedTitle} of={FailedStep} />
       <Example title={t.cancelled} of={Cancelled} />
       <Example title={t.withFacts} of={WithOrderDetails} />
     </Examples>

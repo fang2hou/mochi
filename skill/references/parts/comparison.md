@@ -1,6 +1,6 @@
 # comparison
 
-Two or three things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so.
+Two to four things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so. Values can be nodes, `true` and `false` are a check and a dash, `group` puts rows under a heading, and `stickyHead` keeps the names in view.
 
 Not for: rows of data to sort or select (`data-table`), or facts about one thing (`metadata`).
 
@@ -8,18 +8,19 @@ Not for: rows of data to sort or select (`data-table`), or facts about one thing
 bunx --bun shadcn@latest add fang2hou/mochi/comparison
 ```
 
-Files: `comparison.tsx`, `comparison.css`. Comes with: `collapsible`, `locale`, `part`, `ui-text`.
+Files: `comparison.tsx`, `comparison.css`. Comes with: `collapsible`, `icon`, `locale`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `Comparison`: `label: string`, `items: readonly ComparedItem[]`, `rows: readonly ComparedRow[]`, `current?: string`, `unknownText?: string`, `alikeText?: (count: number) => string`; plus the props of `<div>`
-  - `items`: Two or three, in the order of the columns.
+- `Comparison`: `label: string`, `items: readonly ComparedItem[]`, `rows: readonly ComparedRow[]`, `current?: string`, `stickyHead?: boolean`, `unknownText?: string`, `yesText?: string`, `noText?: string`, `alikeText?: (count: number) => string`; plus the props of `<div>`
+  - `items`: Two to four, in the order of the columns.
   - `current`: The one that is chosen; its column has a ground.
+  - `stickyHead`: The names of the items stay in view while the rows scroll by. `--comparison-top` is what lies over them there.
 
 ## Types
 
 - `ComparedItem`: `{ id: string; label: string; picture?: ReactNode }`
-- `ComparedRow`: `{ id: string; label: string; values: Readonly<Record<string, string | undefined>>; best?: string }`
+- `ComparedRow`: `{ id: string; label: string; values: Readonly<Record<string, ReactNode>>; best?: string; group?: string }`
 
 ## Sample
 

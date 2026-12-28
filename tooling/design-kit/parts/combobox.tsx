@@ -96,8 +96,8 @@ export default describePart(
       </div>
     ),
     layers: {
-      ".ui-combobox-chip__text": { text: "children" },
-      ".ui-combobox-chip__remove": { name: "remove" },
+      ".ui-combobox-chip > .ui-shortened": { text: "children" },
+      ".ui-chip-remove": { name: "remove" },
     },
   },
   {

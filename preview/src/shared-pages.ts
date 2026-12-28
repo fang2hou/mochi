@@ -2,4 +2,5 @@
 export const sharedPages: Readonly<Record<string, string>> = {
   "code-versions": "code-block/languages",
   "error-banner": "notice/failed",
+  "parcel-track": "step-track/on-its-way",
 };

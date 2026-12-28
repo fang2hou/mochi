@@ -1,7 +1,7 @@
-import { ParcelTrack } from "../../registry/ui/parcel-track";
+import { StepTrack } from "../../registry/ui/step-track";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
-import "./parcel-track.css";
+import "./step-track.css";
 
 export const texts = defineTexts({
   ja: {
@@ -24,12 +24,12 @@ export const texts = defineTexts({
   },
 });
 
-export default function ParcelTrackScene() {
+export default function StepTrackScene() {
   const t = useTexts(texts);
   const beat = useBeats(1700);
   return (
-    <Scene name="parcel-track" beat={beat} ground="desk">
-      <ParcelTrack
+    <Scene name="step-track" beat={beat} ground="desk">
+      <StepTrack
         label={t.label}
         current={beat === 1 ? "there" : "way"}
         steps={[

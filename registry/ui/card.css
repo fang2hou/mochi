@@ -2,6 +2,8 @@
 
 @layer components {
   .ui-card {
+    --card-padding: var(--space-10);
+
     position: relative;
     display: flex;
     flex-direction: column;
@@ -9,13 +11,21 @@
     min-width: 0;
     /* A lower card would have to flatten its corners. */
     min-height: round(up, var(--surface-radius-card) * 2, 1px);
-    padding: var(--space-10);
+    padding: var(--card-padding);
   }
 
   .ui-card--large {
+    --card-padding: var(--space-12);
+
     gap: var(--space-8);
     min-height: round(up, var(--surface-radius-dialog) * 2, 1px);
-    padding: var(--space-12);
+  }
+
+  .ui-card--small {
+    --card-padding: var(--space-7);
+
+    gap: var(--space-3);
+    min-height: round(up, var(--surface-radius-section) * 2, 1px);
   }
 
   .ui-card__header {
@@ -55,6 +65,19 @@
     line-height: var(--leading-page);
   }
 
+  .ui-card--small .ui-card__title {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .ui-card:is(.ui-card--small, :has(> .ui-card__media)) .ui-card__title {
+    display: -webkit-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
   .ui-card__description {
     margin: 0;
     color: var(--color-text-2);
@@ -90,5 +113,135 @@
     --scroll-track-inset: -14px;
     --scroll-track-inset-x: -14px;
     flex: 1;
+  }
+
+  .ui-card__media {
+    --card-corner: var(--surface-radius-card);
+
+    position: relative;
+    flex: none;
+    aspect-ratio: var(--media-ratio);
+    margin-inline: calc(var(--card-padding) * -1);
+    background: var(--color-fill-quiet);
+    corner-shape: squircle;
+    overflow: hidden;
+  }
+
+  .ui-card--small > .ui-card__media {
+    --card-corner: var(--surface-radius-section);
+  }
+
+  .ui-card--large > .ui-card__media {
+    --card-corner: var(--surface-radius-dialog);
+  }
+
+  .ui-card__media:first-child {
+    margin-block: calc(var(--card-padding) * -1) var(--space-2);
+    border-radius: var(--card-corner) var(--card-corner) 0 0;
+  }
+
+  .ui-card__media:last-child {
+    margin-block: var(--space-2) calc(var(--card-padding) * -1);
+    border-radius: 0 0 var(--card-corner) var(--card-corner);
+  }
+
+  .ui-card__media:only-child {
+    margin-block: calc(var(--card-padding) * -1);
+    border-radius: var(--card-corner);
+  }
+
+  .ui-card__media > :not(.ui-card__actions) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ui-card__media > .ui-card__actions {
+    position: absolute;
+    inset-block-start: var(--space-7);
+    inset-inline-end: var(--space-7);
+  }
+
+  /* The area of the link is its `::after`, as large as the card, for neither it nor the title is a place to stand in.
+     What only lies on the card lets the press through to it. */
+  .ui-card__link {
+    --touch-block: 0px;
+    --touch-inline: 0px;
+
+    position: static;
+    border-radius: var(--surface-radius-card);
+    corner-shape: squircle;
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+
+  .ui-card--small .ui-card__link {
+    border-radius: var(--surface-radius-section);
+  }
+
+  .ui-card--large .ui-card__link {
+    border-radius: var(--surface-radius-dialog);
+  }
+
+  .ui-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+  }
+
+  .ui-card__link:focus-visible::after {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 2px;
+  }
+
+  .ui-card:has(.ui-card__link) > * {
+    pointer-events: none;
+  }
+
+  .ui-card__link,
+  .ui-card:has(.ui-card__link)
+    :is(a, button, input, label, summary, [role="radio"], [role="switch"]) {
+    pointer-events: auto;
+  }
+
+  :where(.ui-card:has(.ui-card__link))
+    :where(a, button, input, label, summary):where(:not(.ui-card__link)) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ui-card:has(.ui-card__link) {
+    --card-line: transparent;
+
+    box-shadow: 0 0 0 1px var(--card-line);
+    transition:
+      scale var(--duration-gentle) var(--spring-gentle),
+      box-shadow var(--fade-out);
+  }
+
+  .ui-card[data-outlined]:has(.ui-card__link) {
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .ui-card:has(.ui-card__link:hover) {
+      --card-line: var(--color-border-hold);
+      --line-color: var(--color-border-hold);
+    }
+  }
+
+  /* `press.ts` says so, and for the link alone. */
+  .ui-card[data-held] {
+    transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease-arrive);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: var(--press-scale);
+      will-change: scale;
+    }
   }
 }

@@ -1,11 +1,13 @@
 import {
   ArrowRight,
+  Bell,
   Download,
   MoreHorizontal,
   Pencil,
   Pin,
   Plus,
   Settings,
+  ShoppingCart,
   Trash2,
   X,
 } from "lucide-react";
@@ -88,6 +90,11 @@ export const texts = defineTexts({
     adviceDo: "主要な操作だけを primary にします。",
     adviceDont:
       "primary を並べません。どちらが主要な操作かわからなくなります。",
+    count: "件数付き",
+    countNote:
+      "スクリーンリーダーはlabelの後にcountを読み上げるため、件数がないときは省略します。",
+    basket: "カート",
+    news: "通知",
   },
   zh: {
     basic: "基本用法",
@@ -138,6 +145,10 @@ export const texts = defineTexts({
     advice: "只放一个主按钮",
     adviceDo: "只留一个 primary，一眼就能看出主操作。",
     adviceDont: "不要并排放置多个 primary，以免用户难以分辨主操作。",
+    count: "带数量",
+    countNote: "屏幕阅读器会在label之后朗读count，没有数量时请省略。",
+    basket: "购物车",
+    news: "通知",
   },
   en: {
     basic: "Basic",
@@ -195,6 +206,11 @@ export const texts = defineTexts({
     advice: "Guidelines",
     adviceDo: "Use primary only for the main action.",
     adviceDont: "Don’t put two primary buttons side by side.",
+    count: "With count",
+    countNote:
+      "Screen readers announce count after label, so omit it when there is nothing to count.",
+    basket: "Cart",
+    news: "Notifications",
   },
 });
 
@@ -273,6 +289,20 @@ function IconTones() {
         <Icon icon={Trash2} size={20} />
       </IconButton>
     </Variants>
+  );
+}
+
+function WithCount() {
+  const t = useTexts(texts);
+  return (
+    <div style={{ display: "flex", gap: "var(--group-gap)" }}>
+      <IconButton label={t.news} tone="plain" count={3}>
+        <Icon icon={Bell} size={20} />
+      </IconButton>
+      <IconButton label={t.basket} count={2}>
+        <Icon icon={ShoppingCart} size={20} />
+      </IconButton>
+    </div>
   );
 }
 
@@ -430,6 +460,7 @@ export default function ButtonDemo() {
       <Example title={t.withIcon} of={WithIcon} />
       <Example title={t.iconOnly} note={t.iconOnlyNote} of={IconOnly} />
       <Example title={t.iconTones} of={IconTones} />
+      <Example title={t.count} note={t.countNote} of={WithCount} />
       <Example title={t.link} note={t.linkNote} of={AsLink} />
       <Example title={t.pressed} of={Pressed} />
       <Example title={t.disabled} of={Disabled} />

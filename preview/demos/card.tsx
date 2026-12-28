@@ -1,4 +1,5 @@
-import { Check, Pencil, Plus } from "lucide-react";
+import { Check, Heart, Pencil, Plus } from "lucide-react";
+import { HeartFilled } from "lucide-extended-react";
 import { Badge } from "../../registry/ui/badge";
 import { Button, IconButton } from "../../registry/ui/button";
 import {
@@ -7,6 +8,8 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
+  CardLink,
+  CardMedia,
   CardTitle,
 } from "../../registry/ui/card";
 import { Icon } from "../../registry/ui/icon";
@@ -17,7 +20,11 @@ import {
   ListRow,
   ListText,
 } from "../../registry/ui/list";
+import { InlineMeta } from "../../registry/ui/metadata";
+import { Price } from "../../registry/ui/price";
+import { Rating } from "../../registry/ui/rating";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import { Toggle } from "../../registry/ui/toggle";
 import {
   type DemoMeta,
   defineTexts,
@@ -75,6 +82,24 @@ export const texts = defineTexts({
     tanaka: "田中",
     takahashi: "高橋",
     ito: "伊藤",
+    goods: "商品",
+    goodsNote:
+      "タイトルのCardLinkでカード全体がクリック可能になり、内部のボタンもそのまま動作します。",
+    shirt: "ゆったりリネンシャツ",
+    save: "お気に入りに追加",
+    amount: 6800,
+    before: 8500,
+    article: "記事",
+    articleTitle: "目が疲れにくいデスクライトの置き方",
+    articleDate: "12月12日",
+    articleTime: "読了約6分",
+    event: "イベント",
+    eventTitle: "古いランプを自分で直すワークショップ",
+    eventAt: "1月22日（木）18:30",
+    eventPlace: "蔵前アトリエ",
+    eventSeats: "残り4席",
+    eventJoin: "参加申込",
+    currency: "JPY",
   },
   zh: {
     basic: "基本用法",
@@ -117,6 +142,23 @@ export const texts = defineTexts({
     tanaka: "王思远",
     takahashi: "赵一帆",
     ito: "周可欣",
+    goods: "商品",
+    goodsNote: "标题中的CardLink让整张卡片都可点击，内部的按钮仍可正常操作。",
+    shirt: "宽松亚麻衬衫",
+    save: "加入收藏",
+    amount: 299,
+    before: 399,
+    article: "文章",
+    articleTitle: "台灯怎么放，眼睛才不容易累",
+    articleDate: "12月12日",
+    articleTime: "阅读需6分钟",
+    event: "活动",
+    eventTitle: "亲手修好旧台灯",
+    eventAt: "1月22日（周四）18:30",
+    eventPlace: "梧桐街手作工坊",
+    eventSeats: "仅剩4个名额",
+    eventJoin: "报名",
+    currency: "CNY",
   },
   en: {
     basic: "Basic",
@@ -162,6 +204,24 @@ export const texts = defineTexts({
     tanaka: "Theo",
     takahashi: "Ines",
     ito: "Ruth",
+    goods: "Product",
+    goodsNote:
+      "CardLink on the title makes the whole card clickable while buttons inside it still work.",
+    shirt: "Relaxed linen shirt",
+    save: "Save for later",
+    amount: 68,
+    before: 85,
+    article: "Article",
+    articleTitle: "Where to place a desk lamp so your eyes don’t tire",
+    articleDate: "Dec 12",
+    articleTime: "6 min read",
+    event: "Event",
+    eventTitle: "Repair your own lamp",
+    eventAt: "Thu, Jan 22, 6:30 PM",
+    eventPlace: "Pine Street Workshop",
+    eventSeats: "4 seats left",
+    eventJoin: "Sign up",
+    currency: "USD",
   },
 });
 
@@ -220,6 +280,13 @@ function Sizes() {
   return (
     <Variants by="size" wide>
       <Card size="regular">
+        <CardHeader>
+          <CardTitle>{t.notices}</CardTitle>
+          <CardDescription>{t.noticesText}</CardDescription>
+        </CardHeader>
+        {t.digest}
+      </Card>
+      <Card size="small">
         <CardHeader>
           <CardTitle>{t.notices}</CardTitle>
           <CardDescription>{t.noticesText}</CardDescription>
@@ -319,6 +386,138 @@ function Agenda() {
   );
 }
 
+function Shirt({ color }: { readonly color: string }) {
+  return (
+    <svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <rect width="200" height="160" fill="var(--color-subtle)" />
+      <path
+        fill={color}
+        d="M82 30 58 42 36 74l20 14 8-10v58h72V78l8 10 20-14-22-32-24-12c-4 8-10 12-18 12s-14-4-18-12Z"
+      />
+      <path
+        fill="none"
+        stroke="#00000038"
+        strokeWidth="2"
+        strokeLinecap="round"
+        d="M100 42v94M82 30l18 26 18-26M64 78l2-14M136 78l-2-14"
+      />
+    </svg>
+  );
+}
+
+function Product() {
+  const t = useTexts(texts);
+  return (
+    <Card size="small" outlined style={{ width: 220 }}>
+      <CardMedia ratio={5 / 4}>
+        <Shirt color="#a9b9a0" />
+        <CardActions>
+          <Toggle
+            label={t.save}
+            size="small"
+            pressedIcon={<Icon icon={HeartFilled} />}
+          >
+            <Icon icon={Heart} />
+          </Toggle>
+        </CardActions>
+      </CardMedia>
+      <CardTitle>
+        <CardLink href="#/card/product">{t.shirt}</CardLink>
+      </CardTitle>
+      <Rating value={4.3} count={128} size="small" />
+      <Price amount={t.amount} before={t.before} currency={t.currency} />
+    </Card>
+  );
+}
+
+function Desk() {
+  return (
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <rect width="320" height="180" fill="#35404a" />
+      <path fill="#f3d07d" opacity="0.34" d="M176 62 92 180h190Z" />
+      <path fill="#1f262c" d="M0 142h320v38H0Z" />
+      <path
+        fill="none"
+        stroke="#d9d3c5"
+        strokeWidth="5"
+        strokeLinecap="round"
+        d="M242 140V92l-52-38"
+      />
+      <path
+        fill="#d9d3c5"
+        d="M160 58c4-18 34-26 44-10l-22 26ZM222 140h40v5h-40Z"
+      />
+    </svg>
+  );
+}
+
+function Article() {
+  const t = useTexts(texts);
+  return (
+    <Card outlined style={{ width: 320 }}>
+      <CardMedia ratio={16 / 9}>
+        <Desk />
+      </CardMedia>
+      <h3
+        style={{
+          margin: 0,
+          color: "var(--color-text-strong)",
+          fontSize: "var(--text-subtitle)",
+          lineHeight: "var(--leading-subtitle)",
+        }}
+      >
+        <CardLink href="#/card/article">{t.articleTitle}</CardLink>
+      </h3>
+      <InlineMeta items={[t.articleDate, t.articleTime]} />
+    </Card>
+  );
+}
+
+function Lamps() {
+  return (
+    <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <rect width="320" height="160" fill="#c96f4a" />
+      <g fill="none" stroke="#3e2c18" strokeWidth="4">
+        <path d="M80 0v52M160 0v82M240 0v40" />
+      </g>
+      <path
+        fill="#f6e6c0"
+        d="M52 80a28 28 0 0 1 56 0ZM126 116a34 34 0 0 1 68 0ZM216 64a24 24 0 0 1 48 0Z"
+      />
+    </svg>
+  );
+}
+
+function EventCard() {
+  const t = useTexts(texts);
+  return (
+    <Card outlined style={{ width: 320 }}>
+      <CardMedia ratio={2}>
+        <Lamps />
+      </CardMedia>
+      <CardHeader>
+        <CardTitle>
+          <CardLink href="#/card/event-card">{t.eventTitle}</CardLink>
+        </CardTitle>
+        <CardDescription>{t.eventAt}</CardDescription>
+        <CardDescription>{t.eventPlace}</CardDescription>
+      </CardHeader>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <Badge>{t.eventSeats}</Badge>
+        <Button tone="primary" size="small">
+          {t.eventJoin}
+        </Button>
+      </div>
+    </Card>
+  );
+}
+
 export default function CardDemo() {
   const t = useTexts(texts);
   return (
@@ -329,6 +528,9 @@ export default function CardDemo() {
       <Example title={t.sizes} note={t.sizesNote} ground="desk" of={Sizes} />
       <Example title={t.accent} ground="desk" of={Accent} />
       <Example title={t.danger} ground="desk" of={Danger} />
+      <Example title={t.goods} note={t.goodsNote} ground="desk" of={Product} />
+      <Example title={t.article} ground="desk" of={Article} />
+      <Example title={t.event} ground="desk" of={EventCard} />
       <Example title={t.scene} note={t.sceneNote} ground="desk" of={Agenda} />
     </Examples>
   );

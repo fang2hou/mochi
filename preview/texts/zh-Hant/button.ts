@@ -50,5 +50,9 @@ export default {
     advice: "使用原則",
     adviceDo: "只有最主要的操作才使用 primary。",
     adviceDont: "不要將兩個 primary 按鈕並排放置。",
+    count: "顯示數量",
+    countNote: "螢幕閱讀器會在label之後朗讀count，沒有數量時請省略。",
+    basket: "購物車",
+    news: "通知",
   },
 } satisfies FurtherTexts<typeof import("../../demos/button")>;

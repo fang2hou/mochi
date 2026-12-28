@@ -1,0 +1,20 @@
+.pv-scene--step-track .ui-step-track {
+  width: 230px;
+  zoom: 1.2;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--step-track .ui-step-track {
+    width: calc(100% - 24px);
+    zoom: 1;
+  }
+
+  .pv-scene--step-track .ui-step-track__title {
+    white-space: nowrap;
+    transition: opacity var(--duration-screen) var(--ease);
+  }
+
+  .pv-scene--step-track li:not([data-state="current"]) > .ui-step-track__title {
+    opacity: 0;
+  }
+}

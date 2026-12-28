@@ -36,7 +36,8 @@ import { ProposedChange } from "../registry/ui/proposed-change";
 import { Questionnaire } from "../registry/ui/questionnaire";
 import { Comparison } from "../registry/ui/comparison";
 import { OrderSummary } from "../registry/ui/order-summary";
-import { ParcelTrack } from "../registry/ui/parcel-track";
+import { StepTrack } from "../registry/ui/step-track";
+import { Price } from "../registry/ui/price";
 import { PriceOffers } from "../registry/ui/price-offers";
 import { RankedChoice } from "../registry/ui/ranked-choice";
 import { ReadAloud } from "../registry/ui/read-aloud";
@@ -782,9 +783,20 @@ export const agents = {
     ),
     act: "none",
   },
-  "parcel-track": {
+  price: {
     mochi: ({ turn }) => (
-      <ParcelTrack
+      <Price amount={turn % 2 === 0 ? 68 : 72} before={85} currency="USD" />
+    ),
+    bare: ({ turn }) => (
+      <span>
+        <span>{turn % 2 === 0 ? "$68" : "$72"}</span> <s>$85</s>
+      </span>
+    ),
+    act: "none",
+  },
+  "step-track": {
+    mochi: ({ turn }) => (
+      <StepTrack
         label="Parcel"
         current={turn % 2 === 0 ? "packed" : "way"}
         steps={[

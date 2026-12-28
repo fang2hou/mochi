@@ -100,7 +100,8 @@
   }
 
   /* All of them together are always equally wide: what one loses the next one gets. */
-  .ui-carousel__dot {
+  .ui-carousel__dot,
+  .ui-carousel__thumb {
     --near: max(
       0,
       1 -
@@ -109,6 +110,9 @@
           var(--carousel-dot) - var(--carousel-at)
         )
     );
+  }
+
+  .ui-carousel__dot {
     --touch-inline: 0px;
 
     display: grid;
@@ -148,6 +152,56 @@
   .ui-carousel__dot:focus-visible {
     outline: 2px solid var(--color-accent-ink);
     outline-offset: 0;
+  }
+
+  .ui-carousel__thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 52px);
+    gap: var(--group-gap);
+  }
+
+  /* The line of the chosen one follows the finger as the long dot does. */
+  .ui-carousel__thumb {
+    --line-color: color-mix(
+      in oklab,
+      var(--color-accent-ink) calc(var(--near) * 100%),
+      var(--color-border)
+    );
+    --line-width: calc(1px + 1px * var(--near));
+    --line-fade: 0s;
+
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: var(--color-fill-quiet);
+    cursor: pointer;
+  }
+
+  .ui-carousel__thumb:focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 2px;
+  }
+
+  .ui-carousel__thumb > :first-child {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    corner-shape: inherit;
+    object-fit: cover;
+    overflow: hidden;
+  }
+
+  @media (hover: hover) {
+    .ui-carousel__thumb:hover {
+      --line-color: color-mix(
+        in oklab,
+        var(--color-accent-ink) calc(var(--near) * 100%),
+        var(--color-border-hold)
+      );
+    }
   }
 
   .ui-carousel__count {

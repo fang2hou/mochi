@@ -2,7 +2,7 @@ import type { PartNote } from "./catalogue";
 
 export const partNotes: Readonly<Record<string, PartNote>> = {
   button: {
-    use: "Actions triggered on press; `IconButton` when the icon alone is clear, with its name as `label`.",
+    use: "Actions triggered on press; `IconButton` when the icon alone is clear, with its name as `label` and `count` for how many wait behind it.",
     not: "async actions (`feedback`), or on-off states (`toggle`).",
   },
   "page-contents": {
@@ -179,7 +179,7 @@ import { Icon } from "./icon";
     not: "settings that apply immediately (`switch`).",
   },
   "radio-group": {
-    use: "One of 2 to 5 options that need a sentence each.",
+    use: "One of 2 to 5 options that need a sentence each. `RadioTile` is for short choices all in view, such as sizes, colors (`swatch`), and times: `note` adds a line, `gone` keeps a sold-out one in place.",
     not: "single-word options (`segmented-control`).",
   },
   switch: {
@@ -290,7 +290,7 @@ const id = toast.add({
     not: "attributes, tags, or people (`chip`), or actions (`button`).",
   },
   chip: {
-    use: "An attribute, topic, or tag alongside others.",
+    use: "An attribute, topic, or tag alongside others. `onRemove` adds a button that takes it off, such as an active filter.",
     not: "status (`badge`) or filter buttons (`toggle`).",
   },
   "text-morph": {
@@ -395,7 +395,7 @@ const id = toast.add({
     not: "ordinary content (`card`).",
   },
   card: {
-    use: "A page section with a title, content, and actions.",
+    use: "A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events.",
     not: "nested cards (use `surface` or spacing), or list rows (`list`).",
   },
   "scroll-area": {
@@ -517,7 +517,7 @@ const id = toast.add({
 />`,
   },
   carousel: {
-    use: "A row of equal items one swipes through, on native scrolling with snap points. `itemWidth` sets the least width, so as many fit as there is room for, and `peek` how much of the next one shows. Add `CarouselControls`, or `CarouselPrevious`, `CarouselNext`, `CarouselDots`, and `CarouselCount` separately; they hide when everything fits. It never plays by itself.",
+    use: "A row of equal items one swipes through, on native scrolling with snap points. `itemWidth` sets the least width, so as many fit as there is room for, and `peek` how much of the next one shows. Add `CarouselControls`, or `CarouselPrevious`, `CarouselNext`, `CarouselDots`, and `CarouselCount` separately, or `CarouselThumbs` with a small picture for each item; they hide when everything fits. It never plays by itself.",
     not: "content everyone has to see (stack it, or use `card`s in a grid), or sibling views (`tabs`).",
     sample: `<Carousel label="Meeting rooms" itemWidth={240}>
   <CarouselContent>
@@ -839,7 +839,7 @@ const id = toast.add({
     not: "options told only by how they differ (`alternatives`), or a long list of results (`list`, `data-table`).",
   },
   comparison: {
-    use: "Two or three things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so.",
+    use: "Two to four things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so. Values can be nodes, `true` and `false` are a check and a dash, `group` puts rows under a heading, and `stickyHead` keeps the names in view.",
     not: "rows of data to sort or select (`data-table`), or facts about one thing (`metadata`).",
   },
   "price-offers": {
@@ -850,9 +850,36 @@ const id = toast.add({
     use: "What is bought and every part of its sum before one pays, also with the total from before a change.",
     not: "a paid ticket or room (`booking-card`), or figures of a report (`stat-tile`).",
   },
+  "step-track": {
+    use: "Three to five fixed steps and the one reached: a parcel, a checkout, a long form. With `onCurrentChange`, steps up to `reached` can be pressed; a step can be `failed`, the whole `cancelled`.",
+    not: "the steps of an agent (`agent-steps`), a share of work done (`progress`), or views in any order (`tabs`).",
+    sample: `<StepTrack
+  label="Checkout"
+  current={step}
+  reached={furthest}
+  onCurrentChange={setStep}
+  steps={[
+    { id: "address", label: "Address", note: "Brooklyn" },
+    { id: "payment", label: "Payment" },
+    { id: "review", label: "Review" },
+  ]}
+/>`,
+  },
   "parcel-track": {
-    use: "Where a parcel is, as four or five steps on a quiet line; also cancelled.",
-    not: "the steps of an agent (`agent-steps`), or a share of work done (`progress`).",
+    use: "The former name of `step-track`, for code written with it.",
+    not: "new code (`step-track`).",
+  },
+  price: {
+    use: "What something costs: `before` for a former price, `from` for the least of several, `per` for a unit or a period. Screen readers hear which amount is which.",
+    not: "the sum of an order (`order-summary`), or a figure of a report (`stat-tile`).",
+    sample: `<Price amount={68} before={85} currency="USD" />
+<Price amount={5.8} per="per 100 g" size="small" currency="USD" />`,
+  },
+  rating: {
+    use: "Stars from 1 to 5: an average to read, rounded to halves and exact beside `count`, or with `onValueChange` stars to give.",
+    not: "a thumb up or down on an answer (`message`), or a rough amount (`slider`).",
+    sample: `<Rating value={4.3} count={128} />
+<Rating label="How do you like it?" value={stars} onValueChange={setStars} />`,
   },
   "booking-card": {
     use: "A booked ticket or room with its way, number, and price; also held or cancelled.",
@@ -880,7 +907,7 @@ const id = toast.add({
   },
   timeline: {
     use: "Dated entries one after another: a changelog, comments with replies, the history of a record, a support ticket, or an incident. Turn `line` off for a conversation, where each entry stands for itself.",
-    not: "a chat with an agent (`message`), its steps (`agent-steps`), or a fixed sequence with an end (`parcel-track`).",
+    not: "a chat with an agent (`message`), its steps (`agent-steps`), or a fixed sequence with an end (`step-track`).",
   },
   "version-list": {
     use: "The versions of a text, to look at and restore.",

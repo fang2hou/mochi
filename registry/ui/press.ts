@@ -17,6 +17,10 @@ export const pressWholeClass = "ui-press-whole";
 // For a part of a pressed body that answers to no press itself, such as the slip under a card.
 export const pressApartClass = "ui-press-apart";
 
+// For a link whose area is the whole body around it, and for that body, which gives way in its place.
+export const pressCoverClass = "ui-press-cover";
+export const pressBodyClass = "ui-press-body";
+
 const toggles = ':is([role="radio"], [role="checkbox"], [role="switch"])';
 const locked = ":is([data-disabled], [data-readonly])";
 
@@ -25,8 +29,12 @@ function pressedAt(target: Pick<Element, "closest">): readonly HTMLElement[] {
   const whole = target.closest<HTMLElement>(`.${pressWholeClass}`);
   if (whole === null) {
     const control = target.closest<HTMLElement>(
-      `.${pressClass}, .${pressApartClass}`,
+      `.${pressClass}, .${pressApartClass}, .${pressCoverClass}`,
     );
+    if (control?.classList.contains(pressCoverClass)) {
+      const body = control.closest<HTMLElement>(`.${pressBodyClass}`);
+      return body === null ? [] : [body];
+    }
     return control === null ||
       control.matches(`.${pressApartClass}, :disabled, ${locked}`)
       ? []
@@ -185,7 +193,9 @@ function begin(event: PointerEvent | KeyboardEvent) {
   const [first] = controls;
   if (first === undefined) return;
   for (const control of controls) {
-    if (!control.classList.contains(pressClass)) continue;
+    const { classList } = control;
+    if (!classList.contains(pressClass) && !classList.contains(pressBodyClass))
+      continue;
     const scale = pressScale(control.offsetWidth, control.offsetHeight);
     control.style.setProperty("--press-scale", scale.toFixed(4));
     reportRestingBox(control);
