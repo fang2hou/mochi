@@ -18,7 +18,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-SIGNS = "了解承知確認OKいね賛成ぜひ感謝助かる把握恐縮学び対応中見てます完保留お待ちを会議離席質問相談至急最高さが疲れ様祝援大事に笑泣なんと"
+SIGNS = "了解承知OKいね賛成ぜひ感謝助かる把握学び対応中見てます完最高さがお疲れ様祝援大事に笑泣なんと"
 SHA256 = "8c4bf1b2b3ec7eb1956b0603197a95dafa5981e4b17053f7948d149ecc37972d"
 # The lower edge of the square of a sign.
 ASCENT_FOOT = -120

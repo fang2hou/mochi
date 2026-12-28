@@ -45,15 +45,9 @@ const messages = [
     "#9db8d6",
     "10:15",
     "申込画面で日付が選べません。",
-    "kakuninchuu 2 taiouchuu 1",
+    "taiouchuu 2 mitemasu 1",
   ],
-  [
-    "伊藤",
-    "#a9cba4",
-    "10:48",
-    "見積書を共有しました。",
-    "kakunin 3 tasukaru 2",
-  ],
+  ["伊藤", "#a9cba4", "10:48", "見積書を共有しました。", "haaku 3 tasukaru 2"],
   [
     "中村",
     "#e3a79f",
@@ -99,9 +93,9 @@ h2{margin:40px 0 12px;font-size:18px;line-height:28px}
 .pair>div{padding:20px 12px;border-radius:16px;min-width:0}
 .light{background:#fff;color:#1d1c1d}
 .dark{background:#1a1d21;color:#d1d2d3}
-.large{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 4px}
+.large{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 4px}
 .small{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
-figure{margin:0;display:grid;justify-items:center;gap:6px;min-width:0}
+figure{width:140px;margin:0;display:grid;justify-items:center;gap:6px}
 figcaption{display:grid;justify-items:center;text-align:center;font-size:13px;line-height:18px}
 code{font:11px/16px ui-monospace,Menlo,monospace;opacity:.7}
 .chat{padding:12px 20px!important}

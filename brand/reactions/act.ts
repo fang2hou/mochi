@@ -1,7 +1,7 @@
 import type { Dye } from "./dyes";
 import type { Reaction } from "./film";
 import { type Body, atRest, pictured, type Pose } from "./mochi";
-import { clamp, mix, soft, type Spring, type Step, track } from "./springs";
+import { soft, type Spring, type Step, track } from "./springs";
 import { set } from "./word";
 
 export const firm: Spring = { pull: 24, calm: 0.8 };
@@ -22,8 +22,6 @@ export interface Moment {
 interface Drawn {
   readonly arms?: Body["arms"];
   readonly nubs?: Body["nubs"];
-  // More bodies than the one, or others in its place.
-  readonly bodies?: readonly Body[];
   // What lies before the body and behind its hands, and what lies over all but the face.
   readonly before?: string;
   readonly over?: string;
@@ -44,8 +42,6 @@ export interface Act {
   readonly waist?: number;
   readonly moves: Moves;
   readonly also?: Readonly<Record<string, readonly Step[]>>;
-  // When the tick comes out, where that is before the word.
-  readonly tickAt?: number;
   readonly draw?: (moment: Moment) => Drawn;
 }
 
@@ -79,7 +75,6 @@ export function act({
   waist,
   moves,
   also = {},
-  tickAt,
   draw,
 }: Act): Reaction {
   const length = reads + takes + settles;
@@ -99,13 +94,6 @@ export function act({
     [reads, 0, { pull: 27, calm: 0.9 }],
     [reads + takes, 1, { pull: 24, calm: 0.9 }],
   ]);
-  const tick =
-    tickAt === undefined
-      ? undefined
-      : track(length, 1, [
-          [reads, 0, { pull: 27, calm: 0.9 }],
-          [reads + tickAt, 1, { pull: 30, calm: 0.42 }],
-        ]);
   const marks = set(word);
   const wobble = track(length, 1, [
     [reads, 1, firm],
@@ -127,7 +115,6 @@ export function act({
       const {
         arms,
         nubs,
-        bodies,
         before,
         over,
         pose: changed,
@@ -145,16 +132,12 @@ export function act({
           ? ""
           : `<g opacity="${(1 - soft(covered * 1.8)).toFixed(2)}">${art}</g>`;
       return pictured(
-        bodies ?? [body],
+        body,
         {
           share: covered,
           squash: wobble(now),
           dye,
-          marks: marks.map((mark) =>
-            tick !== undefined && mark.colour !== undefined
-              ? { ...mark, come: tick(now) * mix(0.72, 1, clamp(covered)) }
-              : mark,
-          ),
+          marks,
         },
         { before: fading(before), over: fading(over) },
       );

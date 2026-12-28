@@ -2,7 +2,7 @@ import { act, firm, lively, quick, slow } from "../act";
 import { kinako, rose, sakura, sora, yomogi } from "../dyes";
 import { leap, sway, swell, within } from "../moves";
 import { passed } from "../springs";
-import { book, cloud, drops, heart, rays, spark } from "../things";
+import { book, cloud, heart, rays, spark } from "../things";
 
 // What one answers with.
 export const answers = [
@@ -87,42 +87,6 @@ export const answers = [
         },
       ],
     }),
-  }),
-  // Its eyes run along a line, it nods, and out comes the tick.
-  act({
-    name: "kakunin",
-    meaning: "確認しました",
-    word: ["確認", "✓"],
-    dye: yomogi,
-    takes: 1.3,
-    size: 110,
-    tickAt: 0.5,
-    moves: {
-      faceX: [
-        [0.04, -0.18, { pull: 34, calm: 1 }],
-        [0.16, 0.18, { pull: 19, calm: 1 }],
-        [0.4, 0, firm],
-      ],
-      lean: [
-        [0.04, -0.17, quick],
-        [0.16, 0.17, { pull: 19, calm: 1 }],
-        [0.4, 0, firm],
-      ],
-      faceY: [
-        [0.4, -0.06, quick],
-        [0.52, 0.16, quick],
-      ],
-      squash: [
-        [0.4, 0.8, { pull: 30, calm: 0.8 }],
-        [0.5, 1.1, lively],
-        [0.8, 1, firm],
-      ],
-      eyes: [
-        [0.04, 1.3, firm],
-        [0.4, 1, firm],
-      ],
-      joy: [[0.46, 1, firm]],
-    },
   }),
   // Two arms make the ring that says it.
   act({
@@ -397,52 +361,6 @@ export const answers = [
           50 + 13 * swell(at, 0.5, 0.84),
           [-52, -26, 0, 26, 52],
         ),
-      };
-    },
-  }),
-  // Sinks flat to the ground, trembling, and dares one look.
-  act({
-    name: "kyoushuku",
-    meaning: "恐縮です",
-    word: ["恐縮"],
-    dye: sakura,
-    takes: 1.32,
-    size: 92,
-    moves: {
-      squash: [[0.05, 0.6, { pull: 15, calm: 0.9 }]],
-      faceY: [
-        [0.05, -0.17, { pull: 15, calm: 0.9 }],
-        [0.92, -0.05, firm],
-      ],
-      brow: [[0.05, -1, firm]],
-      sulk: [[0.05, 1, firm]],
-      lids: [
-        [0.14, 1, firm],
-        [0.9, 0, firm],
-      ],
-      blush: [[0.05, 0, firm]],
-    },
-    also: { hands: [[0.16, 1, firm]] },
-    draw: ({ at, also }) => {
-      const hands = within(also("hands"));
-      return {
-        pose: { x: 1.2 * sway(at, 9) * hands * (at < 0.86 ? 1 : 0) },
-        nubs: ([-1, 1] as const).map((side) => ({
-          x: side * 27,
-          y: 4,
-          wide: 27 * hands,
-          tall: 14 * hands,
-        })),
-        over: drops(at, {
-          from: 0.2,
-          to: 1.24,
-          aside: 20,
-          height: 78,
-          far: 22,
-          high: 18,
-          every: 0.4,
-          size: 5.6,
-        }),
       };
     },
   }),

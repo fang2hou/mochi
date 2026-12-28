@@ -1,4 +1,4 @@
-import { ink, kinako, mikan, rose, water, white } from "./dyes";
+import { ink, kinako, rose, water, white } from "./dyes";
 import { clamp } from "./springs";
 
 // The few things a body cannot say by itself. Each is drawn as it is at one moment, and not at all where it has no size.
@@ -8,7 +8,7 @@ const at = (x: number, y: number, turn = 0) =>
   `transform="translate(${n(x)} ${n(y)}) rotate(${n(turn)})"`;
 
 // A drop whose tip points where `turn` says, upwards by itself.
-export const drop = (x: number, y: number, size: number, turn = 0) => {
+const drop = (x: number, y: number, size: number, turn = 0) => {
   if (size < 0.8) return "";
   const spot = (across: number, up: number) =>
     `${n(across * size)} ${n(up * size)}`;
@@ -94,12 +94,6 @@ export function keyboard(share: number, foot: number): string {
   return `<rect x="${n(64 - wide / 2)}" y="${n(foot - tall)}" width="${n(wide)}" height="${n(tall)}" rx="${n(5 * share)}" fill="${ink}" stroke="${white.edge}" stroke-width="2"/>${keys}`;
 }
 
-// Its glass is empty, so that the eye behind it is seen.
-export const lens = (x: number, y: number, size: number) =>
-  size < 2
-    ? ""
-    : `<g ${at(x, y)}><path d="M${n(size * 0.78)} ${n(size * 0.78)}L${n(size * 1.6)} ${n(size * 1.6)}" stroke="${ink}" stroke-width="${n(size * 0.46)}"/><circle r="${n(size)}" fill="#eaf4fd" stroke="${ink}" stroke-width="${n(size * 0.26)}"/></g>`;
-
 export const cup = (x: number, y: number, size: number, steam: number) => {
   if (size < 0.1) return "";
   const wisp = (aside: number, late: number) => {
@@ -132,7 +126,6 @@ export const rays = (
   near: number,
   far: number,
   turns: readonly number[],
-  { colour = kinako.edge, wide = 5 } = {},
 ) =>
   far - near < 1
     ? ""
@@ -142,7 +135,7 @@ export const rays = (
             Math.sin((turn * Math.PI) / 180),
             Math.cos((turn * Math.PI) / 180),
           ];
-          return `<path d="M${n(x + side * near)} ${n(y - up * near)}L${n(x + side * far)} ${n(y - up * far)}" stroke="${colour}" stroke-width="${n(wide)}"/>`;
+          return `<path d="M${n(x + side * near)} ${n(y - up * near)}L${n(x + side * far)} ${n(y - up * far)}" stroke="${kinako.edge}" stroke-width="5.00"/>`;
         })
         .join("");
 
@@ -180,37 +173,3 @@ export const tears = (now: number, share: number) => {
   const pool = `<ellipse cx="64" cy="121" rx="${n((52 + 2 * wave) * share)}" ry="${n(4.4 * share)}" fill="${water.fill}" stroke="${water.edge}" stroke-width="2"/>`;
   return pool + stream(water.edge, 11.5) + stream(water.fill, 7.5);
 };
-
-// The upper part of the sign of a question, as dough that grows from its lower end.
-export const hook = (x: number, low: number, share: number, turn: number) => {
-  if (share < 0.04) return "";
-  const path = `M0 0C0 -14 20 -16 20 -32A20 19 0 0 0 -20 -32`;
-  const stroke = (colour: string, wide: number, up = 0) =>
-    `<path d="${path}" transform="translate(0 ${-up})" pathLength="1" stroke-dasharray="${n(share)} 2" fill="none" stroke="${colour}" stroke-width="${n(wide)}"/>`;
-  const wide = 15 * Math.min(1, 0.4 + share);
-  return `<g ${at(x, low, turn)}>${stroke(white.edge, wide + 4.6)}${stroke(white.shade, wide)}${stroke(white.dough, wide - 3, 1.2)}</g>`;
-};
-
-// What is said, without its words.
-export const bubble = (x: number, y: number, size: number, now: number) => {
-  if (size < 0.1) return "";
-  const dots = [-10, 0, 10]
-    .map(
-      (aside, index) =>
-        `<circle cx="${aside}" cy="${n(-2 * Math.max(0, Math.sin(now * 11 - index)))}" r="3.2" fill="${ink}"/>`,
-    )
-    .join("");
-  return `<g ${at(x, y)}><g transform="scale(${n(size)})"><path d="M-14 -15H14A13 15 0 0 1 14 15H-4L-14 25L-14 15A13 15 0 0 1 -14 -15Z" fill="#fff" stroke="${mikan.edge}" stroke-width="2.6"/>${dots}</g></g>`;
-};
-
-// What the air leaves behind somebody who runs to the right.
-export const rush = (now: number, share: number) =>
-  share < 0.05
-    ? ""
-    : [58, 78, 98]
-        .map((y, index) => {
-          const flown = (now * 3.4 + index * 0.37) % 1;
-          const from = 34 - 34 * flown;
-          return `<path d="M${n(from)} ${y}h${n(-20 * share * Math.sin(Math.PI * flown))}" stroke="${mikan.edge}" stroke-width="5"/>`;
-        })
-        .join("");

@@ -1,9 +1,8 @@
 import { act, firm, lively, quick } from "../act";
-import { mikan, white, yomogi } from "../dyes";
-import { atRest, type Body } from "../mochi";
-import { leap, sway, swell, within } from "../moves";
-import { mix, passed, soft } from "../springs";
-import { drops, keyboard, lens } from "../things";
+import { white, yomogi } from "../dyes";
+import { sway, swell, within } from "../moves";
+import { passed, soft } from "../springs";
+import { drops, keyboard } from "../things";
 
 // How the work stands.
 export const work = [
@@ -40,39 +39,6 @@ export const work = [
           tall: 17 * keys,
         })),
         over: drops(at, { from: 0.2, to: 1.2, aside: 34, height: 58, far: 18 }),
-      };
-    },
-  }),
-  // Follows a trail with a glass, behind which one eye is huge.
-  act({
-    name: "kakuninchuu",
-    meaning: "確認中",
-    word: ["確認", "中"],
-    dye: white,
-    takes: 1.34,
-    size: 92,
-    moves: {
-      squash: [[0.03, 1.1, firm]],
-      x: [
-        [0.06, -16, { pull: 16, calm: 1 }],
-        [0.4, 3, { pull: 9, calm: 1 }],
-        [0.98, 0, firm],
-      ],
-      faceX: [
-        [0.06, -0.06, firm],
-        [0.4, 0.05, { pull: 9, calm: 1 }],
-      ],
-      faceY: [[0.05, 0.08, firm]],
-    },
-    also: { glass: [[0.04, 1, { pull: 28, calm: 0.6 }]] },
-    draw: ({ at, pose, also }) => {
-      const glass = within(also("glass"), 1.1);
-      const x = pose.x + (0.145 + pose.faceX) * pose.size;
-      const up = (0.42 + pose.faceY) * pose.size * 0.68 * pose.squash;
-      const blink = 1 - 0.85 * swell(at, 0.62, 0.74);
-      return {
-        nubs: [{ x: x + 27, y: up - 27, wide: 19 * glass, tall: 18 * glass }],
-        over: `${lens(64 + x, 121 - up, 19 * glass)}<ellipse cx="${64 + x}" cy="${121 - up}" rx="${8.4 * glass}" ry="${11 * glass * blink}" fill="#3e2c18"/><circle cx="${64 + x + 3}" cy="${121 - up - 4 * blink}" r="${2.7 * glass * blink}" fill="#fff"/>`,
       };
     },
   }),
@@ -145,156 +111,5 @@ export const work = [
         thick: 14,
       })),
     }),
-  }),
-  // Leaps, and simply stays up there, blinking.
-  act({
-    name: "horyuu",
-    meaning: "保留",
-    word: ["保留"],
-    dye: white,
-    takes: 1.4,
-    size: 84,
-    moves: {
-      squash: [
-        [0.03, 0.7, firm],
-        [0.2, 1.24, quick],
-        [0.42, 0.96, firm],
-      ],
-      lift: [[0.2, 40, { pull: 17, calm: 0.8 }]],
-      wonder: [[0.24, 0.7, firm]],
-      eyes: [[0.24, 1.16, firm]],
-    },
-    draw: ({ at, pose }) => {
-      const hangs = passed(at, 0.42, 0.56);
-      const high = within(pose.lift / 40);
-      return {
-        pose: {
-          lift: pose.lift + 3 * sway(at - 0.42, 0.9) * hangs,
-          faceX: 0.09 * sway(at - 0.5, 1.1) * hangs,
-          lids: swell(at, 0.64, 0.76) + swell(at, 0.84, 0.96),
-        },
-        before:
-          high < 0.1
-            ? ""
-            : `<ellipse cx="64" cy="118" rx="${25 * high}" ry="${3.6 * high}" fill="${white.shade}" stroke="${white.edge}" stroke-width="1.6"/>`,
-      };
-    },
-  }),
-  // The flat of a hand, held right out at you.
-  act({
-    name: "omachi",
-    meaning: "少しお待ちください",
-    word: ["お待", "ちを"],
-    dye: mikan,
-    takes: 1.3,
-    size: 90,
-    moves: {
-      squash: [
-        [0.03, 0.84, quick],
-        [0.18, 1.08, lively],
-      ],
-      x: [[0.16, -12, firm]],
-      lean: [[0.16, -0.14, firm]],
-      faceX: [[0.16, -0.11, firm]],
-      faceY: [[0.16, 0.1, firm]],
-      brow: [[0.16, -0.8, firm]],
-      eyes: [[0.16, 1.1, firm]],
-      wonder: [[0.16, 0.6, firm]],
-    },
-    also: {
-      palm: [
-        [0.18, 1, { pull: 28, calm: 0.42 }],
-        [0.62, 0.86, quick],
-        [0.74, 1.04, { pull: 28, calm: 0.42 }],
-      ],
-    },
-    draw: ({ also }) => {
-      const palm = within(also("palm"), 1.2);
-      const finger = (x: number, y: number, turn: number, tall = 24) => ({
-        x: 35 + x * palm,
-        y: 18 + y * palm,
-        wide: 11.5 * palm,
-        tall: tall * palm,
-        turn,
-      });
-      return {
-        nubs: [
-          finger(-13.5, 31, -14, 22),
-          finger(-4.6, 36, -4),
-          finger(4.8, 36, 5),
-          finger(13.6, 31, 15, 22),
-          finger(-21, 14, -58, 20),
-          { x: 35, y: 18 + 10 * palm, wide: 40 * palm, tall: 36 * palm },
-        ],
-      };
-    },
-  }),
-  // Falls into three, and each has its say.
-  act({
-    name: "kaigichuu",
-    meaning: "会議中",
-    word: ["会議", "中"],
-    dye: white,
-    takes: 1.4,
-    size: 98,
-    moves: { squash: [[0.03, 0.74, { pull: 24, calm: 0.9 }]] },
-    also: { apart: [[0.14, 1, { pull: 24, calm: 0.6 }]] },
-    draw: ({ at, pose, also }) => {
-      const apart = within(also("apart"), 1.1);
-      if (apart < 0.04) return {};
-      return {
-        bodies: [-1, 1, 0].map((side): Body => {
-          const turn = 0.36 + (side + 1) * 0.28;
-          const says = swell(at, turn, turn + 0.34);
-          return {
-            pose: {
-              ...atRest,
-              size: mix(98, side === 0 ? 52 : 45, within(apart)),
-              x: side * 36.5 * apart,
-              lift: (side === 0 ? 0 : 22) * apart + 9 * says,
-              squash: mix(pose.squash, 1.06, within(apart)) + 0.16 * says,
-              faceX:
-                (side === 0 ? 0.12 * (at > 0.62 ? 1 : -1) : -side * 0.12) *
-                within(apart),
-              cheer: says,
-              eyes: 1.1,
-            },
-          };
-        }),
-      };
-    },
-  }),
-  // Hops out of the picture and, after a while, back in from the other side.
-  act({
-    name: "riseki",
-    meaning: "離席",
-    word: ["離席"],
-    dye: white,
-    takes: 1.4,
-    size: 84,
-    moves: {
-      squash: [[0.03, 0.8, quick]],
-      joy: [[0.9, 1, firm]],
-    },
-    draw: ({ at, pose }) => {
-      const hop =
-        leap(at, 0.12, 0.34, 20) +
-        leap(at, 0.38, 0.6, 20) +
-        leap(at, 0.84, 1.06, 20) +
-        leap(at, 1.1, 1.3, 14);
-      const x =
-        at < 0.72
-          ? 56 * passed(at, 0.12, 0.34) + 70 * passed(at, 0.38, 0.6)
-          : -126 + 70 * passed(at, 0.84, 1.06) + 56 * passed(at, 1.1, 1.3);
-      return {
-        pose: {
-          x,
-          lift: hop,
-          squash: pose.squash + hop / 60,
-          lean: 0.22 * within(hop / 12),
-          faceX: 0.12 * within(at * 8) * (at < 1.3 ? 1 : 0),
-        },
-      };
-    },
   }),
 ];

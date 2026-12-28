@@ -119,7 +119,7 @@ export interface Body {
   readonly nubs?: readonly Nub[];
 }
 
-// Where a sign, or something else drawn in ink, comes out of a face.
+// Where a sign comes out of the face.
 export interface Mark {
   readonly shape: Shape;
   readonly x: number;
@@ -127,10 +127,7 @@ export interface Mark {
   readonly wide: number;
   readonly tall: number;
   readonly thick: number;
-  readonly colour?: string;
   readonly from: "left" | "right" | "mouth";
-  // How far it has come, where that is not the share of the word.
-  readonly come?: number;
 }
 
 export interface Word {
@@ -191,7 +188,7 @@ const faceUnit = 1.2;
 const lineWide = 4.6;
 let drawn = 0;
 
-function faceOf({ pose }: Body, warp: Warp, share: number, said: number) {
+function faceOf({ pose }: Body, warp: Warp, share: number) {
   const unit = (pose.size / mochiWidth) * faceUnit;
   const at = (x: number, y: number) =>
     warp({ x: x / 100 + pose.faceX, y: y / 68 + pose.faceY });
@@ -252,7 +249,7 @@ function faceOf({ pose }: Body, warp: Warp, share: number, said: number) {
         eye("right") +
         placed(
           places.mouth,
-          1 - clamp(said * 1.6),
+          1,
           form(
             mouth.reduce(
               (now, [next, by]) => blended(now, next, clamp(by)),
@@ -264,7 +261,7 @@ function faceOf({ pose }: Body, warp: Warp, share: number, said: number) {
 }
 
 export function pictured(
-  bodies: readonly Body[],
+  body: Body,
   word: Word,
   {
     before = "",
@@ -273,123 +270,104 @@ export function pictured(
 ): string {
   const { share, squash: wobble } = word;
   const dye = dyed(white, word.dye, share * 1.7);
-  // What comes out of the mouth before the word takes its place.
-  const said = Math.max(0, ...word.marks.map(({ come }) => come ?? 0));
   const edges: string[] = [];
-  const doughs: string[] = [];
   const hands: string[] = [];
-  const faces: string[] = [];
-  const all = bodies.map((body) => {
-    const { pose } = body;
-    const { size } = pose;
-    const [x, y] = [middle + pose.x, ground - pose.lift];
-    const stands = standing({
-      x,
-      y,
-      wide: size,
-      tall: (size * mochiHeight) / mochiWidth,
-      squash: pose.squash,
-      lean: pose.lean,
-      bend: pose.bend,
-      roll: pose.roll,
-      waist: body.waist ?? 0,
-    });
-    // Rolled over, it still lies on the ground.
-    const sunk =
-      pose.roll === 0
-        ? 0
-        : Math.max(...outline.map((point) => stands(point).y)) - y;
-    const warp: Warp = (point) => {
-      const place = stands(point);
-      return { x: place.x, y: place.y - sunk };
-    };
-    const placed = (ring: readonly Point[], inset: number, up: number) =>
-      between(ring.map(warp), slabbed(ring, inset, up, wobble), share);
-    const form = pathOf([placed(outline, 0, 0)]);
-    const light = pathOf([placed(lit, 7, 3.5)]);
-    const shine = placed(gloss, 8, 0);
-    const face = faceOf(body, warp, share, said);
-    const id = `m${drawn++}`;
-    const rosy = clamp(pose.blush * (1 - soft(share * 1.6)));
-    edges.push(
-      `<path d="${form}" fill="${dye.edge}" stroke="${dye.edge}" stroke-width="${lineWide}"/>`,
-    );
-    doughs.push(
-      `<clipPath id="${id}"><path d="${form}"/></clipPath><g clip-path="url(#${id})"><path d="${form}" fill="${dye.dough}"/><path d="M-160 -160H288V288H-160Z${light}" fill="${dye.shade}" fill-rule="evenodd" filter="url(#soft)"/>${
-        rosy === 0
-          ? ""
-          : face.cheeks
-              .map(
-                (place) =>
-                  `<ellipse cx="${n(place.x)}" cy="${n(place.y)}" rx="${n(size * 0.075)}" ry="${n(size * 0.048)}" fill="${body.cheek ?? blush}" opacity="${n(rosy)}" filter="url(#soft)"/>`,
-              )
-              .join("")
-      }<path d="${pathOf([shine.slice(84, 91)]).replace("Z", "")}" fill="none" stroke="#fff" stroke-width="${n(size * 0.034)}"/></g>`,
-    );
-    for (const { from, over: elbow, to, thick = 13, out = 1 } of body.arms ??
-      []) {
-      const grown = clamp(out, 0, 1.15) * (1 - soft(share * 3));
-      if (grown < 0.08) continue;
-      const wide = thick * Math.min(1, 0.5 + grown / 2);
-      const bow = Array.from({ length: 13 }, (_, index) => {
-        const t = (index / 12) * grown;
-        const [a, b, c] = [(1 - t) ** 2, 2 * t * (1 - t), t * t];
-        return warp({
-          x: a * from[0] + b * elbow[0] + c * to[0],
-          y: a * from[1] + b * elbow[1] + c * to[1],
-        });
-      });
-      const path = pathOf([bow]).replace("Z", "");
-      const root = bow[0] ?? { x: 0, y: 0 };
-      const stroke = (colour: string, width: number, up = 0) =>
-        `<path d="${path}"${up === 0 ? "" : ` transform="translate(${n(-up * 0.4)} ${n(-up)})"`} fill="none" stroke="${colour}" stroke-width="${n(width)}"/>`;
-      edges.push(stroke(dye.edge, wide + lineWide));
-      hands.push(
-        // Over the body it has a line of its own, which ends where it grows out.
-        `<g clip-path="url(#${id})">${stroke(dye.edge, wide + 3)}</g>${stroke(dye.shade, wide)}${stroke(dye.dough, wide - 2.6, 0.9)}<circle cx="${n(root.x)}" cy="${n(root.y)}" r="${n(wide * 0.62)}" fill="${dye.dough}" clip-path="url(#${id})" filter="url(#fine)"/>`,
-      );
-    }
-    for (const { x: aside, y: up, wide, tall, turn = 0 } of body.nubs ?? []) {
-      const kept = 1 - soft(share * 3);
-      if (wide * kept < 1.5) continue;
-      const [rx, ry] = [(wide * kept) / 2, (tall * kept) / 2];
-      hands.push(
-        `<g transform="translate(${n(x + aside)} ${n(y - up)}) rotate(${n(turn)})"><ellipse rx="${n(rx)}" ry="${n(ry)}" fill="${dye.shade}" stroke="${dye.edge}" stroke-width="2.4"/><ellipse cy="${n(-ry * 0.16)}" rx="${n(rx * 0.97)}" ry="${n(ry * 0.84)}" fill="${dye.dough}"/></g>`,
-      );
-    }
-    faces.push(face.features);
-    return face.places;
+  const { pose } = body;
+  const { size } = pose;
+  const [x, y] = [middle + pose.x, ground - pose.lift];
+  const stands = standing({
+    x,
+    y,
+    wide: size,
+    tall: (size * mochiHeight) / mochiWidth,
+    squash: pose.squash,
+    lean: pose.lean,
+    bend: pose.bend,
+    roll: pose.roll,
+    waist: body.waist ?? 0,
   });
-
-  // Of several, the first gives the sign on the left and the last the one on the right.
-  const several = all.length > 1;
-  const placeOf = (from: Mark["from"]): Point => {
-    const places = from === "right" ? all.at(-1) : all[0];
-    const own = places?.[several ? "mouth" : from] ?? { x: middle, y: middle };
-    return several && from === "mouth" ? { x: middle, y: own.y } : own;
+  // Rolled over, it still lies on the ground.
+  const sunk =
+    pose.roll === 0
+      ? 0
+      : Math.max(...outline.map((point) => stands(point).y)) - y;
+  const warp: Warp = (point) => {
+    const place = stands(point);
+    return { x: place.x, y: place.y - sunk };
   };
+  const placed = (ring: readonly Point[], inset: number, up: number) =>
+    between(ring.map(warp), slabbed(ring, inset, up, wobble), share);
+  const form = pathOf([placed(outline, 0, 0)]);
+  const light = pathOf([placed(lit, 7, 3.5)]);
+  const shine = placed(gloss, 8, 0);
+  const face = faceOf(body, warp, share);
+  const id = `m${drawn++}`;
+  const rosy = clamp(pose.blush * (1 - soft(share * 1.6)));
+  edges.push(
+    `<path d="${form}" fill="${dye.edge}" stroke="${dye.edge}" stroke-width="${lineWide}"/>`,
+  );
+  const dough = `<clipPath id="${id}"><path d="${form}"/></clipPath><g clip-path="url(#${id})"><path d="${form}" fill="${dye.dough}"/><path d="M-160 -160H288V288H-160Z${light}" fill="${dye.shade}" fill-rule="evenodd" filter="url(#soft)"/>${
+    rosy === 0
+      ? ""
+      : face.cheeks
+          .map(
+            (place) =>
+              `<ellipse cx="${n(place.x)}" cy="${n(place.y)}" rx="${n(size * 0.075)}" ry="${n(size * 0.048)}" fill="${body.cheek ?? blush}" opacity="${n(rosy)}" filter="url(#soft)"/>`,
+          )
+          .join("")
+  }<path d="${pathOf([shine.slice(84, 91)]).replace("Z", "")}" fill="none" stroke="#fff" stroke-width="${n(size * 0.034)}"/></g>`;
+  for (const { from, over: elbow, to, thick = 13, out = 1 } of body.arms ??
+    []) {
+    const grown = clamp(out, 0, 1.15) * (1 - soft(share * 3));
+    if (grown < 0.08) continue;
+    const wide = thick * Math.min(1, 0.5 + grown / 2);
+    const bow = Array.from({ length: 13 }, (_, index) => {
+      const t = (index / 12) * grown;
+      const [a, b, c] = [(1 - t) ** 2, 2 * t * (1 - t), t * t];
+      return warp({
+        x: a * from[0] + b * elbow[0] + c * to[0],
+        y: a * from[1] + b * elbow[1] + c * to[1],
+      });
+    });
+    const path = pathOf([bow]).replace("Z", "");
+    const root = bow[0] ?? { x: 0, y: 0 };
+    const stroke = (colour: string, width: number, up = 0) =>
+      `<path d="${path}"${up === 0 ? "" : ` transform="translate(${n(-up * 0.4)} ${n(-up)})"`} fill="none" stroke="${colour}" stroke-width="${n(width)}"/>`;
+    edges.push(stroke(dye.edge, wide + lineWide));
+    hands.push(
+      // Over the body it has a line of its own, which ends where it grows out.
+      `<g clip-path="url(#${id})">${stroke(dye.edge, wide + 3)}</g>${stroke(dye.shade, wide)}${stroke(dye.dough, wide - 2.6, 0.9)}<circle cx="${n(root.x)}" cy="${n(root.y)}" r="${n(wide * 0.62)}" fill="${dye.dough}" clip-path="url(#${id})" filter="url(#fine)"/>`,
+    );
+  }
+  for (const { x: aside, y: up, wide, tall, turn = 0 } of body.nubs ?? []) {
+    const kept = 1 - soft(share * 3);
+    if (wide * kept < 1.5) continue;
+    const [rx, ry] = [(wide * kept) / 2, (tall * kept) / 2];
+    hands.push(
+      `<g transform="translate(${n(x + aside)} ${n(y - up)}) rotate(${n(turn)})"><ellipse rx="${n(rx)}" ry="${n(ry)}" fill="${dye.shade}" stroke="${dye.edge}" stroke-width="2.4"/><ellipse cy="${n(-ry * 0.16)}" rx="${n(rx * 0.97)}" ry="${n(ry * 0.84)}" fill="${dye.dough}"/></g>`,
+    );
+  }
+
   const marks = word.marks
     .map((mark) => {
-      const come = mark.come ?? share;
-      if (come <= 0.02) return "";
-      const place = placeOf(mark.from);
-      const grown = mix(0.13, 1, come);
+      if (share <= 0.02) return "";
+      const place = face.places[mark.from];
+      const grown = mix(0.13, 1, share);
       // Small, it is a round blob as the eye it comes from.
-      const blob = (1 - clamp(come)) ** 2.2 * 0.8;
+      const blob = (1 - clamp(share)) ** 2.2 * 0.8;
       const wide = (mark.wide * grown) / wobble ** wobbles;
       const tall = mark.tall * grown * wobble;
       const x = mix(
         place.x,
         middle + (mark.x - middle) / wobble ** wobbles,
-        come,
+        share,
       );
-      const y = mix(place.y, slab.foot - (slab.foot - mark.y) * wobble, come);
+      const y = mix(place.y, slab.foot - (slab.foot - mark.y) * wobble, share);
       const thick = mix(mark.thick * grown, Math.min(wide, tall), blob);
-      const colour = mark.colour ?? ink;
-      return `<path fill="${colour}" stroke="${colour}" stroke-width="${n(thick)}" d="${pathOf(mark.shape, standing({ x, y: y + (tall * (1 - blob)) / 2, wide: wide * (1 - blob), tall: tall * (1 - blob) }))}"/>`;
+      return `<path fill="${ink}" stroke="${ink}" stroke-width="${n(thick)}" d="${pathOf(mark.shape, standing({ x, y: y + (tall * (1 - blob)) / 2, wide: wide * (1 - blob), tall: tall * (1 - blob) }))}"/>`;
     })
     .join("");
-  return `<g stroke-linejoin="round" stroke-linecap="round">${edges.join("")}${doughs.join("")}${before}${hands.join("")}${over}<g fill="${ink}">${faces.join("")}</g>${marks}</g>`;
+  return `<g stroke-linejoin="round" stroke-linecap="round">${edges.join("")}${dough}${before}${hands.join("")}${over}<g fill="${ink}">${face.features}</g>${marks}</g>`;
 }
 
 const blur = (id: string, by: number) =>

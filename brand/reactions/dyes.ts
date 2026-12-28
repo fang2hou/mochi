@@ -11,7 +11,6 @@ export interface Dye {
 export const ink = "#3e2c18";
 export const blush = "#f3c46a";
 export const rose = "#f08f88";
-export const leaf = "#3f7849";
 export const white: Dye = {
   dough: "#fffefa",
   shade: "#dccfb0",
@@ -36,12 +35,6 @@ export const kinako: Dye = {
   dough: "#ffe9ac",
   shade: "#f2c661",
   edge: "#c0943c",
-};
-
-export const mikan: Dye = {
-  dough: "#ffe3cb",
-  shade: "#f8b583",
-  edge: "#cc824c",
 };
 
 const parts = (colour: string) =>

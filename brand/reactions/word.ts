@@ -1,32 +1,12 @@
-import { leaf } from "./dyes";
 import type { Mark } from "./mochi";
-import {
-  boxOf,
-  canvas,
-  fullnessOf,
-  type Shape,
-  shapeOf,
-  type Sign,
-} from "./shapes";
+import { boxOf, canvas, fullnessOf, shapeOf, type Sign } from "./shapes";
 import { clamp, mix } from "./springs";
-
-const tick: Shape = [
-  [
-    { x: -0.5, y: 0.52 },
-    { x: -0.36, y: 0.66 },
-    { x: -0.13, y: 0.36 },
-    { x: 0.37, y: 1 },
-    { x: 0.5, y: 0.87 },
-    { x: -0.11, y: 0 },
-  ],
-];
 
 // The room for one sign: alone, as one of two beside each other, or in two rows.
 const cells = {
   one: { wide: 84, tall: 84 },
   pair: { wide: 47, tall: 80 },
   rows: { wide: 44, tall: 45 },
-  three: { wide: 34, tall: 45 },
 } as const;
 const between = 1.5;
 const ruled = 940;
@@ -83,36 +63,12 @@ function rowOf(
   };
 }
 
-// Sets one or two rows into the true middle of the picture, by their ink. A tick stands for a row of its own.
+// Sets one or two rows into the true middle of the picture, by their ink.
 export function set(rows: readonly string[]): readonly Mark[] {
   const lines = rows.map((row, index): Row => {
-    if (row === "✓")
-      return {
-        marks: [
-          {
-            shape: tick,
-            from: "mouth",
-            x: 0,
-            y: 15,
-            wide: 42,
-            tall: 27,
-            thick: 5,
-            colour: leaf,
-          },
-        ],
-        tall: 30,
-      };
     const signs = [...row] as Sign[];
     const cell =
-      rows.length > 1
-        ? signs.length > 2
-          ? cells.three
-          : cells.rows
-        : signs.length > 2
-          ? cells.three
-          : signs.length > 1
-            ? cells.pair
-            : cells.one;
+      rows.length > 1 ? cells.rows : signs.length > 1 ? cells.pair : cells.one;
     return rowOf(signs, cell, index > 0);
   });
   const gap = 5;
