@@ -2,6 +2,11 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    files: "Fichiers",
+    "support-request": "Demande d’assistance",
+    "help-center": "Centre d’aide",
+    "status-page": "Page d’état",
+    notifications: "Notifications",
     guide: "Guide",
     "api-reference": "Référence API",
     changelog: "Nouveautés",

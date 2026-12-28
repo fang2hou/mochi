@@ -2,6 +2,11 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    files: "파일",
+    "support-request": "고객 문의",
+    "help-center": "도움말 센터",
+    "status-page": "서비스 상태 페이지",
+    notifications: "알림",
     guide: "가이드",
     "api-reference": "API 레퍼런스",
     changelog: "변경 내역",

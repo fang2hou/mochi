@@ -1,0 +1,55 @@
+.pv-kept-files {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.pv-paper {
+  position: relative;
+  width: 136px;
+  padding: 6px 6px var(--space-5);
+  border-radius: calc(var(--radius-button) + 6px * var(--squircle-offset));
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+  text-align: center;
+  transition: translate 420ms var(--spring-gentle);
+}
+
+.pv-paper > svg {
+  display: block;
+  width: 100%;
+  border-radius: calc(var(--radius-button) * var(--squircle-extent));
+  corner-shape: squircle;
+}
+
+.pv-paper__name {
+  display: block;
+  margin-block-start: var(--space-4);
+  color: var(--color-text-strong);
+  font-size: var(--text-note);
+  line-height: var(--leading-note);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pv-paper > .ui-checkbox {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: 14px;
+}
+
+/* One is chosen, then the other. */
+.pv-scene--files[data-beat="2"] .pv-paper:nth-child(1),
+.pv-scene--files[data-beat="3"] .pv-paper {
+  translate: 0 -6px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-paper:nth-child(1) {
+    display: none;
+  }
+
+  .pv-paper {
+    width: 128px;
+  }
+}
