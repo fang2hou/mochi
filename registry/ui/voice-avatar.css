@@ -74,18 +74,18 @@
   /* One dough in two colours, drawn flat: an even body, and a shade that stays close to the edge and is widest at the
      foot. Light and shade lie at the same places in both, so only their colours change. The shade is a deeper tone of
      the body and no ink, as light goes through dough. White, it has the warmth of the paper and nothing of the
-     highlight. */
+     highlight, and in the dark that of fresh dough under a lamp. */
   .ui-voice-avatar {
     /* The dough hurries through the pale tones between its two colours, on either way. */
     --dough-change: var(--duration-screen) cubic-bezier(0.75, 0, 0.5, 0.9);
-    --dough: var(--color-knob);
+    --dough: var(--color-dough);
     /* In a and b, for a browser may forget the hue of so pale a colour. */
     --dough-shade: light-dark(
       oklab(
         from var(--color-sunken) 0.892 calc(a * 3.1 + b * 0.41) calc(b * 3.02)
       ),
       oklab(
-        from var(--color-knob) 0.875 calc(a * 2.17 + b * 0.17) calc(b * 2.14)
+        from var(--color-dough) calc(l - 0.085) calc(a + 0.008) calc(b * 1.65)
       )
     );
     --dough-shade-high: light-dark(
@@ -93,7 +93,7 @@
         from var(--color-sunken) 0.925 calc(a * 2.38 + b * 0.27) calc(b * 2.38)
       ),
       oklab(
-        from var(--color-knob) 0.89 calc(a * 1.98 + b * 0.14) calc(b * 1.95)
+        from var(--color-dough) calc(l - 0.06) calc(a + 0.005) calc(b * 1.45)
       )
     );
     --dough-cast: light-dark(
