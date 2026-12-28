@@ -4,6 +4,10 @@ export default {
   titles: {
     "page-contents": "페이지 목차",
     timeline: "타임라인",
+    skills: "스킬",
+    "mcp-servers": "MCP 서버",
+    "connections-in-chat": "채팅 중 연결",
+    connections: "서비스 연결",
     "parcel-track": "배송 조회",
     "order-summary": "주문 요약",
     "price-offers": "판매처별 가격",
@@ -39,6 +43,7 @@ export default {
     field: "폼 필드",
     "inline-edit": "인라인 편집",
     "search-field": "검색 필드",
+    "secret-field": "시크릿 입력란",
     "number-field": "숫자 필드",
     "address-field": "주소 필드",
     select: "셀렉트",
@@ -200,6 +205,7 @@ export default {
     closing: "더 많은 사람이 mochi를 볼 수 있게",
   },
   groupNames: {
+    screens: "예시",
     actions: "액션",
     forms: "입력",
     time: "날짜와 시간",

@@ -4,6 +4,10 @@ export default {
   titles: {
     "page-contents": "頁面目錄",
     timeline: "時間軸",
+    skills: "技能",
+    "mcp-servers": "MCP 伺服器",
+    "connections-in-chat": "對話中連接",
+    connections: "服務連接",
     "parcel-track": "包裹追蹤",
     "order-summary": "訂單明細",
     "price-offers": "通路比價",
@@ -39,6 +43,7 @@ export default {
     field: "欄位",
     "inline-edit": "行內編輯",
     "search-field": "搜尋欄位",
+    "secret-field": "金鑰輸入框",
     "number-field": "數字欄位",
     "address-field": "地址欄位",
     select: "下拉選單",
@@ -199,6 +204,7 @@ export default {
     closing: "讓更多人看到 mochi",
   },
   groupNames: {
+    screens: "範例",
     actions: "操作",
     forms: "表單",
     time: "時間",

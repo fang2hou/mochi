@@ -63,6 +63,11 @@ import { Icon } from "./icon";
   "search-field": {
     use: "Search or filter input with a clear button.",
   },
+  "secret-field": {
+    use: "An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as `saved`; it is shown by them alone until it is replaced. Password managers stay away.",
+    not: "the password of a login (`input` with its type), or one-time codes and PINs (`code-input`).",
+    sample: `<SecretField saved="4f2a" value={key} onValueChange={setKey} />`,
+  },
   "number-field": {
     use: "A number with steps and a unit.",
     not: "numeric strings like ZIP codes (`input`), or approximate values (`slider`).",

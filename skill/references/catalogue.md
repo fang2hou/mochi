@@ -27,6 +27,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `number-field`: A number with steps and a unit. Not for: numeric strings like ZIP codes (`input`), or approximate values (`slider`).
 - `radio-group`: One of 2 to 5 options that need a sentence each. Not for: single-word options (`segmented-control`).
 - `search-field`: Search or filter input with a clear button.
+- `secret-field`: An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as `saved`; it is shown by them alone until it is replaced. Password managers stay away. Not for: the password of a login (`input` with its type), or one-time codes and PINs (`code-input`).
 - `segmented-control`: One of 2 to 4 visible short options, like a view, mode, or period. Not for: full content panels (`tabs`), or multi-select (`toggle-group`).
 - `select`: One or more of 5 to 20 known options, composed as JSX. Not for: 2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).
 - `simple-select`: Data-driven `select` from an options array, with aligned columns of metrics. Not for: options needing custom layout (`select`).

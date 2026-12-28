@@ -4,6 +4,10 @@ export default {
   titles: {
     "page-contents": "Sommaire",
     timeline: "Chronologie",
+    skills: "Skills",
+    "mcp-servers": "Serveurs MCP",
+    "connections-in-chat": "Associer en chat",
+    connections: "Services associés",
     "parcel-track": "Suivi de colis",
     "order-summary": "Récapitulatif de commande",
     "price-offers": "Offres de prix",
@@ -39,6 +43,7 @@ export default {
     field: "Champ",
     "inline-edit": "Édition en ligne",
     "search-field": "Recherche",
+    "secret-field": "Champ secret",
     "number-field": "Champ numérique",
     "address-field": "Champ d’adresse",
     select: "Liste déroulante",
@@ -200,6 +205,7 @@ export default {
     closing: "Faire découvrir mochi à plus de monde",
   },
   groupNames: {
+    screens: "Exemples",
     actions: "Actions",
     forms: "Formulaires",
     time: "Dates et heures",

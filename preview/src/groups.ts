@@ -1,6 +1,7 @@
 import { defineTexts } from "./define-texts";
 
 export const groups = [
+  "screens",
   "actions",
   "forms",
   "time",
@@ -21,6 +22,7 @@ export type DemoGroup = (typeof groups)[number];
 
 export const groupNames = defineTexts<Readonly<Record<DemoGroup, string>>>({
   ja: {
+    screens: "使用例",
     actions: "アクション",
     forms: "フォーム",
     time: "日時",
@@ -37,6 +39,7 @@ export const groupNames = defineTexts<Readonly<Record<DemoGroup, string>>>({
     motion: "モーション",
   },
   zh: {
+    screens: "示例",
     actions: "操作",
     forms: "表单",
     time: "时间",
@@ -53,6 +56,7 @@ export const groupNames = defineTexts<Readonly<Record<DemoGroup, string>>>({
     motion: "动效",
   },
   en: {
+    screens: "Examples",
     actions: "Actions",
     forms: "Forms",
     time: "Time",
