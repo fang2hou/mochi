@@ -10,6 +10,12 @@ import { colorInputs, type StyleIds } from "./style";
 
 type Side = "light" | "dark";
 
+/**
+ * What deletes stays red whatever the main colour is, and series and code are told apart by their hues. By chance such a
+ * colour may lie on the way from an input, so none of them is asked for a rule.
+ */
+const hasMeaning = /\b(danger|warning|success|ai|day-off|series|code)\b/;
+
 /** The mode of a collection that takes its values from `Style`. */
 export const ownMode = "Your own";
 /** The themes of the library stand before those of one's own. */
@@ -243,9 +249,7 @@ export class Palette {
     if (shade !== undefined)
       return { kind: "shade", of: `${side}/${shade.of}`, share: shade.share };
     const own = values.slice(presetCount);
-    // Series and code are told apart by their hues, which no share of a main colour gives.
-    if (/^color\/(series|code)\b/.test(name))
-      return { kind: "fixed", value: own[0] ?? "" };
+    if (hasMeaning.test(name)) return { kind: "fixed", value: own[0] ?? "" };
     const isLetters = /^color\/on\b/.test(name);
     return ruleFor(
       own,

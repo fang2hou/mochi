@@ -123,7 +123,7 @@ export function writeYours(kit: Kit) {
   const second = step(
     "2",
     "Choose six colours",
-    "In Style, for light and for dark: main, highlight, ground, surface, line and text. The other colours of the theme are mixed from them. Colours of charts and of code stay.",
+    "In Style, for light and for dark: main, highlight, ground, surface, line and text. The other colours of the theme are mixed from them. Warnings, errors, charts and code keep theirs.",
   );
   for (const side of ["Light", "Dark"]) {
     const id = tile(second, side, { ...own, appearance: side }, 420);

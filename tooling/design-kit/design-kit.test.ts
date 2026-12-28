@@ -9,9 +9,10 @@ import {
 import { followed, ruleFor } from "./kit/follow";
 import { Locals } from "./kit/locals";
 import { inDensities } from "./kit/measures";
-import { colorNames } from "./kit/palette";
+import { colorNames, Palette } from "./kit/palette";
 import { scaledPath } from "./kit/paths";
 import { lengthNamed, lengthsOf, markedColor } from "./marks";
+import { looks } from "./open-stage";
 import { decisionsOf } from "./own";
 
 test("a path in another size keeps its flags and says where it begins", () => {
@@ -120,6 +121,37 @@ test("a rule gives the first style exactly and follows the others", () => {
     );
     expect(Math.max(...apart)).toBeLessThanOrEqual(index === 0 ? 1 : 3);
   }
+});
+
+test("what deletes keeps its colour, even where it is that of the main button", () => {
+  const seen = looks.map((_, index) => {
+    const main = `rgb(${120 + index} 30 ${index * 5})`;
+    const value = (name: string) =>
+      /accent-ink|danger/.test(name) ? main : `rgb(${index} ${index} ${index})`;
+    return {
+      goldColors: [],
+      lengths: [],
+      shadows: [],
+      colors: [
+        "accent-ink",
+        "accent-fill",
+        "accent-tint",
+        "text",
+        "text-strong",
+        "text-2",
+        "desk",
+        "surface",
+        "border",
+        "danger-solid",
+      ].map((name) => ({ name: `--color-${name}`, value: value(name) })),
+    };
+  });
+  const rules = new Palette(seen).rules();
+  expect(rules.get("light/color/accent/ink")).toEqual({
+    kind: "same",
+    as: "input light/main",
+  });
+  expect(rules.get("light/color/danger-solid")?.kind).toBe("fixed");
 });
 
 test("a compact control loses what a roomy one gains", () => {

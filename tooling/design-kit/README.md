@@ -53,8 +53,8 @@ A part binds to `Appearance`, `Size`, `Parts` and `Type` and never to `Style`; `
 
 The page "Make it yours" in the file says it in five steps. Set `Theme`, `Corners` and `Shadows` of a frame or a page to "Your own" and change the values in `Style`; choose a mode of `Density`. The font and the lines of `Style` hold in every theme.
 
-- By hand: FigCraft can mix a variable with a fixed colour or take a share of it, so in "Your own" every colour but the series of charts and those of code follows the six inputs of its side. `kit/follow.ts` finds the rule for each: exact for the values in the file, and fitted to the three examples for others, where it is about 4 % beside what the library works out. Look at the contrast afterwards.
-- By the library: `mise run design-kit --own '#1f6f78' '#f6c98a' 0.3` works out main colour, highlight and ground, from -1, cool, to 1, warm, as the site does, contrast, dark side and series included. It writes a copy of the kit with them, or with `--file <path>` the mode "Your own" of that file and nothing else in it. Close the file in the app before.
+- By hand: FigCraft can mix a variable with a fixed colour or take a share of it, so in "Your own" every colour follows the six inputs of its side, but for those with a meaning: danger, warning, success, AI, days off, the series of charts and code. `kit/follow.ts` finds the rule for each: exact for the values in the file, and fitted to the three examples for others, where it is about 5 % beside what the library works out, and a single ground, such as that of a search hit, up to 20 %. Look at the contrast afterwards.
+- By the library: `mise run design-kit --own '#1f6f78' '#f6c98a' 0.3` works out main colour, highlight and ground, from -1, cool, to 1, warm, as the site does, contrast, dark side and the colours with a meaning included. It writes a copy of the kit with them, or with `--file <path>` the mode "Your own" of that file and nothing else in it. Close the file in the app before.
 
 A part whose height must not follow the density, such as a switch, says `keepsSize` in its description.
 
