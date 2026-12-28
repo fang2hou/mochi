@@ -61,6 +61,10 @@
     white-space: nowrap;
   }
 
+  .ui-table__cell[data-numeric] > .ui-switch {
+    margin-inline-start: auto;
+  }
+
   .ui-table__header .ui-table__head {
     height: 33px;
     padding-block: 0;

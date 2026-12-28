@@ -1,0 +1,55 @@
+.pv-request {
+  position: relative;
+  width: 288px;
+  padding: var(--space-10);
+  border-radius: var(--surface-radius-card);
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+.pv-request__state {
+  position: absolute;
+  inset-block-start: calc(var(--space-10) + 6px);
+  inset-inline-end: var(--space-10);
+  display: grid;
+  justify-items: end;
+}
+
+.pv-request__state > .ui-badge {
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-screen) var(--ease);
+}
+
+.pv-request__state > .ui-badge[data-shown="false"] {
+  opacity: 0;
+}
+
+.pv-request__entry {
+  transition:
+    opacity 280ms var(--ease),
+    translate 420ms var(--ease-arrive);
+}
+
+/* The question alone, then the answer, then it is solved. */
+.pv-scene--support-request[data-beat="1"] .pv-request__entry:nth-child(2) {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-request {
+    width: calc(100% - 20px);
+    padding: var(--space-6);
+  }
+
+  .pv-request__state {
+    position: static;
+    justify-items: start;
+    margin-block-end: var(--space-4);
+  }
+
+  .pv-request__entry:nth-child(1) {
+    display: none;
+  }
+}
