@@ -239,6 +239,40 @@ function dashed(d: string, shape: SVGGraphicsElement) {
   return pieces.join("");
 }
 
+/** The shapes up to a line from top to bottom; the one it crosses ends there. */
+function cutAt(d: string, right: number) {
+  const probe = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  return d
+    .split(/(?=M)/)
+    .flatMap((piece) => {
+      const { x, width } = boundsOf(piece);
+      if (x >= right - 0.01) return [];
+      if (x + width <= right + 0.01) return [piece];
+      probe.setAttribute("d", piece);
+      const length = probe.getTotalLength();
+      const steps = Math.ceil(length * 2);
+      const points = Array.from({ length: steps }, (_, step) =>
+        probe.getPointAtLength((length * step) / steps),
+      );
+      const last = points.findLastIndex((each) => each.x > right);
+      const kept = [...points.slice(last + 1), ...points.slice(0, last)].filter(
+        (each) => each.x <= right,
+      );
+      return [
+        `M${kept.map((at) => `${at.x.toFixed(2)} ${at.y.toFixed(2)}`).join("L")}`,
+      ];
+    })
+    .join("");
+}
+
+/** How much of its width a row filled up to a share, such as one of stars, shows. */
+const shownShare = (svg: SVGSVGElement) =>
+  1 -
+  Number(
+    /^inset\(\S+ ([\d.]+)%/.exec(getComputedStyle(svg).clipPath)?.[1] ?? 0,
+  ) /
+    100;
+
 /** Everything drawn in a box, in its pixels: as it is moved, turned and stretched by its place on the page. */
 export function drawingIn(element: Element): SeenDrawing {
   const box = element.getBoundingClientRect();
@@ -285,9 +319,11 @@ export function drawingIn(element: Element): SeenDrawing {
       const blur = blurOf(shape) * spread;
       const within = blur > 0 ? clipOf(shape) : undefined;
       const moved = place(within ? own : dashed(clipped(own, shape), shape));
-      const outline = isClipped
+      const shown = shownShare(svg);
+      const inBox = isClipped
         ? seenOutline(moved, box.width, box.height)
         : moved;
+      const outline = shown < 1 ? cutAt(inBox, box.width * shown) : inBox;
       const stroke = paintOf(
         style.stroke,
         opacity * Number(style.strokeOpacity),
@@ -306,6 +342,19 @@ export function drawingIn(element: Element): SeenDrawing {
         stroke !== undefined &&
         fill !== undefined;
       if (isRimBelow) paths.push({ d: drawn, stroke, fill: undefined, width });
+      // A shape that ends at the cut has no line there, and what is open has no ground.
+      const isCut =
+        shown < 1 &&
+        outline !== inBox &&
+        stroke !== undefined &&
+        fill !== undefined;
+      if (isCut)
+        paths.push({
+          d: closedPath(outline),
+          stroke: undefined,
+          fill,
+          width: 0,
+        });
       const last = paths.at(-1);
       // Many lines of one colour are one layer. Areas are not: where two overlap they would cut a hole.
       const hasHoles = style.fillRule === "evenodd";
@@ -327,7 +376,7 @@ export function drawingIn(element: Element): SeenDrawing {
         paths.push({
           d: drawn,
           stroke: isRimBelow ? undefined : stroke,
-          fill,
+          fill: isCut ? undefined : fill,
           width: isRimBelow ? 0 : width,
           ...(gradient !== undefined && { gradient }),
           ...(hasHoles && { hasHoles }),
