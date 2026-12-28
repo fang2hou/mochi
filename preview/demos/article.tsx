@@ -52,7 +52,9 @@ export const texts = defineTexts({
     topic: "街",
     title: "街灯を落とした港町",
     lead: "小さな港町がひと冬だけ街灯の明かりを絞りました。元の明るさに戻したい人はもういません。",
-    authors: "佐伯のぞみ、田村航平",
+    by1: "佐伯のぞみ",
+    and: "、",
+    by2: "田村航平",
     date: "2026年12月13日",
     minutes: "読了5分",
     caption1: "街灯を変えたあとの夜11時の港通りです。",
@@ -111,7 +113,9 @@ export const texts = defineTexts({
     topic: "城市",
     title: "把路灯调暗的海边小镇",
     lead: "一座海港小镇试着把路灯调暗了一个冬天，如今没人想换回从前的灯光。",
-    authors: "林知夏、周明远",
+    by1: "林知夏",
+    and: "、",
+    by2: "周明远",
     date: "2026年12月13日",
     minutes: "5分钟读完",
     caption1: "改造后的海港路，晚上十一点。",
@@ -167,7 +171,9 @@ export const texts = defineTexts({
     topic: "City",
     title: "The town that dimmed its lights",
     lead: "A small harbor town tried softer street lamps for one winter. Nobody wants the old ones back.",
-    authors: "Nora Lindgren and Samuel Okafor",
+    by1: "Nora Lindgren",
+    and: " and ",
+    by2: "Samuel Okafor",
     date: "December 13, 2026",
     minutes: "5 min read",
     caption1: "Harbor Street at eleven in the evening, after the change.",
@@ -251,6 +257,9 @@ function Street({ bright = false }: { readonly bright?: boolean }) {
         fill="#f3c969"
         d="M36 104h7v10h-7ZM47 104h7v10h-7ZM102 114h8v11h-8ZM264 114h7v10h-7ZM276 114h7v10h-7Z"
       />
+      {!bright && (
+        <path fill="#f0c664" opacity="0.26" d="M172 76h36l44 104H128Z" />
+      )}
       <path
         fill="none"
         stroke="#121a26"
@@ -261,10 +270,7 @@ function Street({ bright = false }: { readonly bright?: boolean }) {
       {bright ? (
         <circle cx="190" cy="68" r="17" fill="#fffdf2" />
       ) : (
-        <>
-          <path fill="#f0c664" opacity="0.26" d="M172 76h36l44 104H128Z" />
-          <path fill="#f6dc93" d="M180 60h20l8 16h-36Z" />
-        </>
+        <path fill="#f6dc93" d="M180 60h20l8 16h-36Z" />
       )}
       <path fill="#121a26" d="M0 172h320v8H0Z" />
     </Picture>
@@ -524,7 +530,11 @@ function ArticleText() {
           </Avatar>
         </AvatarGroup>
         <span className="ui-ink-box">
-          <strong style={{ display: "block" }}>{t.authors}</strong>
+          <strong style={{ display: "block" }}>
+            <span style={{ whiteSpace: "nowrap" }}>{t.by1}</span>
+            {t.and}
+            <span style={{ whiteSpace: "nowrap" }}>{t.by2}</span>
+          </strong>
           <InlineMeta uniform items={[t.date, t.minutes]} />
         </span>
       </div>

@@ -183,6 +183,22 @@ export const texts = defineTexts({
 
 type Product = "api" | "dashboard" | "app";
 
+function AmountChange() {
+  const t = useTexts(texts);
+  const [shown, setShown] = useState("after");
+  return (
+    <CodeVersions
+      label={t.beforeAfter}
+      value={shown}
+      onValueChange={setShown}
+      versions={[
+        { value: "before", label: t.before, code: `"total": "124.00"` },
+        { value: "after", label: t.after, code: `"total": 12400` },
+      ]}
+    />
+  );
+}
+
 interface Update {
   readonly at: Date;
   readonly product: Product;
@@ -223,15 +239,7 @@ function useUpdates(): readonly Update[] {
       title: t.amountTitle,
       points: [t.amount1, t.amount2],
       trailing: <Badge tone="warning">{t.actionNeeded}</Badge>,
-      code: (
-        <CodeVersions
-          label={t.beforeAfter}
-          versions={[
-            { value: "after", label: t.after, code: `"total": 12400` },
-            { value: "before", label: t.before, code: `"total": "124.00"` },
-          ]}
-        />
-      ),
+      code: <AmountChange />,
     },
     {
       at: new Date(2026, 10, 5),
@@ -472,7 +480,7 @@ function BeforeTheEntries() {
         value={isLoading ? "loading" : state}
         onValueChange={setState}
       />
-      <Card style={{ width: 640, maxWidth: "100%", height: 320 }}>
+      <Card style={{ width: 640, maxWidth: "100%", minHeight: 320 }}>
         <ContentTransition
           value={state}
           loading={isLoading}
@@ -508,7 +516,6 @@ function BeforeTheEntries() {
                   {t.showAll}
                 </Button>
               }
-              style={{ height: "100%" }}
             />
           ) : (
             <Entries updates={updates.slice(0, 2)} />

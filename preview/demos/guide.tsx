@@ -192,7 +192,7 @@ export const texts = defineTexts({
     eventsLead: "涵盖从invoice.created到invoice.paid的全部事件。",
     limits: "错误与限额",
     limitsLead: "说明各错误码的含义，以及每分钟允许发送的请求数。",
-    receiveLead: "账单一经付款，我们立即通知你的服务器，无需轮询查询。",
+    receiveLead: "账单一经付款，我们立即通知你的服务器，无需轮询。",
     install: "安装库",
     installText: "官方库会自动校验签名，且没有任何外部依赖。",
     endpoint: "添加接收地址",
@@ -810,7 +810,7 @@ function BeforeTheText() {
         value={isLoading ? "loading" : state}
         onValueChange={setState}
       />
-      <Card style={{ width: 640, maxWidth: "100%", height: 320 }}>
+      <Card style={{ width: 640, maxWidth: "100%", minHeight: 320 }}>
         <ContentTransition
           value={state}
           loading={isLoading}
@@ -851,7 +851,6 @@ function BeforeTheText() {
                   {t.openLatest}
                 </Button>
               }
-              style={{ height: "100%" }}
             />
           )}
         </ContentTransition>
