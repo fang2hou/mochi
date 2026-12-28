@@ -45,6 +45,7 @@
         "fang2hou/mochi/avatar",
         "fang2hou/mochi/avatar-initials",
         "fang2hou/mochi/badge",
+        "fang2hou/mochi/bar",
         "fang2hou/mochi/bar-code",
         "fang2hou/mochi/beside",
         "fang2hou/mochi/booking-card",
@@ -61,6 +62,7 @@
         "fang2hou/mochi/carousel",
         "fang2hou/mochi/carousel-stops",
         "fang2hou/mochi/chart",
+        "fang2hou/mochi/chart-reading",
         "fang2hou/mochi/chart-shape",
         "fang2hou/mochi/chat-flow",
         "fang2hou/mochi/chat-follow",
@@ -113,6 +115,8 @@
         "fang2hou/mochi/field",
         "fang2hou/mochi/field-box",
         "fang2hou/mochi/file-changes",
+        "fang2hou/mochi/file-drop",
+        "fang2hou/mochi/file-limits",
         "fang2hou/mochi/file-name",
         "fang2hou/mochi/file-tree",
         "fang2hou/mochi/finding-list",
@@ -259,8 +263,10 @@
         "fang2hou/mochi/spinner",
         "fang2hou/mochi/spinner-film",
         "fang2hou/mochi/stable-width-text",
+        "fang2hou/mochi/stat-change",
         "fang2hou/mochi/stat-tile",
         "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/state-strip",
         "fang2hou/mochi/steady-text",
         "fang2hou/mochi/sub-agent",
         "fang2hou/mochi/success-glow",
@@ -297,11 +303,13 @@
         "fang2hou/mochi/transit-gate",
         "fang2hou/mochi/trip-gaps",
         "fang2hou/mochi/trip-timeline",
+        "fang2hou/mochi/typed-entries",
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-address",
         "fang2hou/mochi/use-audio-level",
         "fang2hou/mochi/use-auto-height",
         "fang2hou/mochi/use-count-up",
+        "fang2hou/mochi/use-file-drop",
         "fang2hou/mochi/use-follow-end",
         "fang2hou/mochi/use-narrow",
         "fang2hou/mochi/use-now",
@@ -1218,6 +1226,19 @@
       ]
     },
     {
+      "name": "bar",
+      "type": "registry:ui",
+      "title": "bar",
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/bar.css",
+          "type": "registry:ui",
+          "target": "@ui/bar.css"
+        }
+      ]
+    },
+    {
       "name": "bar-code",
       "type": "registry:ui",
       "title": "bar-code",
@@ -1378,7 +1399,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Inline month calendar with localized month and weekday names, week start, and days off via <html lang>, UiTextProvider, or locale.",
+      "description": "Inline month calendar with localized month and weekday names, week start, and days off via <html lang>, UiTextProvider, or locale. mode=\"range\" takes { from, to }, calls onChange once both days are chosen, and shows two months where there is room. unavailable marks days that are taken, which no range crosses, and dayNote puts a price or a word under a day.",
       "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1389,6 +1410,7 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
+        "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text"
       ],
       "files": [
@@ -1563,10 +1585,11 @@
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Bars, lines, areas, a share of a whole (PieChart), and a small Sparkline for a tile or a table row. config names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; loading and empty keep the height.",
+      "description": "Bars, lines, areas, a share of a whole (PieChart), a small Sparkline for a tile or a table row, and a bar per day for the state of a service (StateStrip in state-strip). config names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; loading and empty keep the height.",
       "categories": ["content"],
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/chart-reading",
         "fang2hou/mochi/chart-shape",
         "fang2hou/mochi/content-transition",
         "fang2hou/mochi/glide",
@@ -1588,6 +1611,20 @@
           "path": "registry/ui/chart.css",
           "type": "registry:ui",
           "target": "@ui/chart.css"
+        }
+      ]
+    },
+    {
+      "name": "chart-reading",
+      "type": "registry:ui",
+      "title": "chart-reading",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/chart-reading.ts",
+          "type": "registry:ui",
+          "target": "@ui/chart-reading.ts"
         }
       ]
     },
@@ -1953,7 +1990,7 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Filtering many options by typing; multi-select renders chips.",
+      "description": "Filtering many options by typing; multi-select renders chips. With create it also takes what is typed and in no list, such as the email address of a guest: the function returns the new value, or undefined where the text cannot be one. With multiple, a comma ends an entry and several can be pasted at once.",
       "categories": ["forms"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1964,6 +2001,7 @@
         "fang2hou/mochi/portal-host",
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/typed-entries",
         "fang2hou/mochi/ui-text"
       ],
       "files": [
@@ -2059,7 +2097,8 @@
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/transcript",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-file-drop"
       ],
       "files": [
         {
@@ -2373,7 +2412,7 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
-      "description": "A date in a form.",
+      "description": "A date in a form, or a first and a last day in one field with mode=\"range\". Takes unavailable and dayNote like calendar.",
       "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2814,6 +2853,52 @@
           "path": "registry/ui/file-changes.css",
           "type": "registry:ui",
           "target": "@ui/file-changes.css"
+        }
+      ]
+    },
+    {
+      "name": "file-drop",
+      "type": "registry:ui",
+      "title": "File drop",
+      "description": "Choosing or dropping files in a form. onFiles gets the files that keep to accept, maxBytes, and multiple, as soon as they are chosen; the others are listed with the reason. Its children are one Attachment for each file taken, with progress and remove button.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/attachment",
+        "fang2hou/mochi/file-limits",
+        "fang2hou/mochi/file-name",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-file-drop"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/file-drop.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-drop.tsx"
+        },
+        {
+          "path": "registry/ui/file-drop.css",
+          "type": "registry:ui",
+          "target": "@ui/file-drop.css"
+        }
+      ]
+    },
+    {
+      "name": "file-limits",
+      "type": "registry:ui",
+      "title": "file-limits",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/file-limits.ts",
+          "type": "registry:ui",
+          "target": "@ui/file-limits.ts"
         }
       ]
     },
@@ -3340,7 +3425,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "Interactive rows that open an item, with status and actions.",
+      "description": "Interactive rows that open an item, with status and actions. unread on a ListRow puts a dot before it, which is announced too and fades once it is false.",
       "categories": ["content"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3349,7 +3434,8 @@
         "fang2hou/mochi/list-highlight",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
       ],
       "files": [
         {
@@ -3708,7 +3794,11 @@
       "description": "Share of a fixed limit, like storage or quota.",
       "categories": ["feedback"],
       "dependencies": ["@base-ui/react@^1.10.0"],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/bar",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/meter.tsx",
@@ -4821,6 +4911,7 @@
       "categories": ["feedback"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
+        "fang2hou/mochi/bar",
         "fang2hou/mochi/part",
         "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/theme"
@@ -5642,7 +5733,7 @@
       "type": "registry:ui",
       "title": "Segmented control",
       "description": "One of 2 to 4 visible short options, like a view, mode, or period.",
-      "categories": ["forms"],
+      "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
@@ -6206,10 +6297,35 @@
       ]
     },
     {
+      "name": "stat-change",
+      "type": "registry:ui",
+      "title": "stat-change",
+      "description": "How a figure has changed, for change of StatTile. value is a share such as 0.12, unless format says otherwise, and better says whether up or down is good; without it the change is neutral.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/stat-change.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat-change.tsx"
+        },
+        {
+          "path": "registry/ui/stat-change.css",
+          "type": "registry:ui",
+          "target": "@ui/stat-change.css"
+        }
+      ]
+    },
+    {
       "name": "stat-tile",
       "type": "registry:ui",
       "title": "Stat tile",
-      "description": "A labeled metric; one in a group can be marked primary.",
+      "description": "A labeled metric; one in a group can be marked primary. change takes a StatChange against an earlier figure; null keeps its line while it loads.",
       "categories": ["content"],
       "dependencies": [],
       "registryDependencies": [
@@ -6252,6 +6368,37 @@
           "path": "registry/ui/state-sign.css",
           "type": "registry:ui",
           "target": "@ui/state-sign.css"
+        }
+      ]
+    },
+    {
+      "name": "state-strip",
+      "type": "registry:ui",
+      "title": "state-strip",
+      "description": "One bar per day for the state of a service, as on a status page. data lists { day, state, note } from the oldest day on, and config gives each state its label and tone. Trouble stands higher as well as in another color, and a narrow strip shows the latest days only.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/calendar-days",
+        "fang2hou/mochi/chart-reading",
+        "fang2hou/mochi/chart-shape",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/tooltip",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/state-strip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/state-strip.tsx"
+        },
+        {
+          "path": "registry/ui/state-strip.css",
+          "type": "registry:ui",
+          "target": "@ui/state-strip.css"
         }
       ]
     },
@@ -7186,6 +7333,20 @@
       ]
     },
     {
+      "name": "typed-entries",
+      "type": "registry:ui",
+      "title": "typed-entries",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/typed-entries.ts",
+          "type": "registry:ui",
+          "target": "@ui/typed-entries.ts"
+        }
+      ]
+    },
+    {
       "name": "ui-text",
       "type": "registry:ui",
       "title": "Localization",
@@ -7265,6 +7426,20 @@
           "path": "registry/ui/use-count-up.ts",
           "type": "registry:ui",
           "target": "@ui/use-count-up.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-file-drop",
+      "type": "registry:ui",
+      "title": "use-file-drop",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/use-file-drop.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-file-drop.ts"
         }
       ]
     },

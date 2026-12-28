@@ -31,6 +31,15 @@ export const meta: DemoMeta = {
 
 export const texts = defineTexts({
   ja: {
+    unread: "未読の行",
+    notices: "通知",
+    comment: "佐藤美咲さんが予算にコメントしました",
+    commentLine: "出張費を3月に回せますか？",
+    approved: "休暇申請が承認されました",
+    approvedLine: "2月9日から2月13日",
+    invited: "高橋健太さんが会議に招待しました",
+    invitedLine: "明日10:00",
+    markRead: "すべて既読にする",
     basic: "基本",
     compact: "コンパクト表示",
     busy: "処理中の行",
@@ -82,6 +91,15 @@ export const texts = defineTexts({
     press: "広報部",
   },
   zh: {
+    unread: "未读行",
+    notices: "通知",
+    comment: "林舒评论了预算方案",
+    commentLine: "差旅费能挪到3月吗？",
+    approved: "你的请假申请已通过",
+    approvedLine: "2月9日至2月13日",
+    invited: "周明邀请你参加会议",
+    invitedLine: "明天10:00",
+    markRead: "全部标为已读",
     basic: "基本用法",
     compact: "紧凑行高",
     busy: "单行加载中",
@@ -133,6 +151,15 @@ export const texts = defineTexts({
     press: "公关部",
   },
   en: {
+    unread: "Unread rows",
+    notices: "Notifications",
+    comment: "Maya Reed commented on the budget",
+    commentLine: "Can we move the travel costs to March?",
+    approved: "Your leave request was approved",
+    approvedLine: "Feb 9 to Feb 13",
+    invited: "Theo Lang invited you to a meeting",
+    invitedLine: "Tomorrow, 10:00 AM",
+    markRead: "Mark all as read",
     basic: "Basic",
     compact: "Compact rows",
     busy: "Loading row",
@@ -206,6 +233,50 @@ function Basic() {
         </ListRow>
       </ListItem>
     </List>
+  );
+}
+
+function Notifications() {
+  const t = useTexts(texts);
+  const [read, setRead] = useState<readonly string[]>(["approved"]);
+  const open = (id: string) => setRead([...read, id]);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-4)", width: 360 }}>
+      <Button
+        tone="ghost"
+        size="small"
+        style={{ justifySelf: "end" }}
+        onClick={() => setRead(["comment", "invited", "approved"])}
+      >
+        {t.markRead}
+      </Button>
+      <List aria-label={t.notices}>
+        <ListItem>
+          <ListRow
+            unread={!read.includes("comment")}
+            onClick={() => open("comment")}
+          >
+            <ListText title={t.comment} description={t.commentLine} />
+          </ListRow>
+        </ListItem>
+        <ListItem>
+          <ListRow
+            unread={!read.includes("invited")}
+            onClick={() => open("invited")}
+          >
+            <ListText title={t.invited} description={t.invitedLine} />
+          </ListRow>
+        </ListItem>
+        <ListItem>
+          <ListRow
+            unread={!read.includes("approved")}
+            onClick={() => open("approved")}
+          >
+            <ListText title={t.approved} description={t.approvedLine} />
+          </ListRow>
+        </ListItem>
+      </List>
+    </div>
   );
 }
 
@@ -524,6 +595,7 @@ export default function ListDemo() {
       <Example title={t.basic} of={Basic} />
       <Example title={t.compact} of={Compact} />
       <Example title={t.choosing} of={Selected} />
+      <Example title={t.unread} of={Notifications} />
       <Example title={t.busy} of={Busy} />
       <Example title={t.columns} note={t.columnsNote} of={Columns} />
       <Example title={t.rowActions} note={t.rowActionsNote} of={Actions} />

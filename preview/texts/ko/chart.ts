@@ -2,6 +2,15 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    strip: "일별 가동 상태",
+    stripNote: "모든 날짜를 표시할 공간이 부족하면 최근 날짜만 표시됩니다.",
+    signIn: "로그인",
+    sync: "파일 동기화",
+    up: "정상 가동",
+    slow: "성능 저하",
+    down: "서비스 중단",
+    slowFor: "3시간 10분 동안 성능 저하",
+    downFor: "42분 동안 서비스 중단",
     bars: "막대 차트",
     barsNote:
       "xKey는 가로축 키를, config는 데이터 계열을 지정하며 Date 값은 페이지 언어에 맞춰 표시됩니다.",

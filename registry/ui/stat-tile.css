@@ -109,4 +109,33 @@
       transparent
     );
   }
+
+  .ui-stat-tile__change {
+    min-width: 0;
+    min-height: var(--leading-label);
+    margin: 0;
+  }
+
+  /* Label, figure and change stand in the same three rows in all tiles, also where one has no change. */
+  .ui-stat-group:has(.ui-stat-tile__change) {
+    grid-template-rows: repeat(3, auto);
+  }
+
+  .ui-stat-group:has(.ui-stat-tile__change) > .ui-stat-tile {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+
+  .ui-stat-group:has(.ui-stat-tile__change)
+    > .ui-stat-tile
+    > .ui-stat-tile__figure {
+    align-self: end;
+  }
+
+  .ui-stat-tile[data-primary] .ui-stat-change {
+    color: inherit;
+  }
 }

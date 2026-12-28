@@ -18,6 +18,7 @@ import { ListHighlight } from "./list-highlight";
 import { Icon } from "./icon";
 import { classes, type PartProps, usePart } from "./part";
 import { pressClass } from "./press";
+import { useUiText } from "./ui-text";
 import "./list.css";
 
 export interface ListLayout {
@@ -185,12 +186,28 @@ export interface ListRowProps extends PartProps<"button"> {
   readonly selected?: boolean;
   // Its content is on its way.
   readonly busy?: boolean;
+  // Nobody has read it yet: a dot before it, which fades once it is false.
+  readonly unread?: boolean;
 }
+
+const unreadText = {
+  ja: { unread: "未読" },
+  zh: { unread: "未读" },
+  "zh-Hant": { unread: "未讀" },
+  ko: { unread: "읽지 않음" },
+  fr: { unread: "Non lu" },
+  en: { unread: "Unread" },
+};
+
+const Unread = () => (
+  <span className="ui-spoken">{useUiText(unreadText).unread}</span>
+);
 
 // The row itself: a button, or with `render` a link, or a plain `<div />` whose controls lie in it.
 export function ListRow({
   selected = false,
   busy = false,
+  unread,
   children,
   render = <button type="button" />,
   ...rest
@@ -200,6 +217,7 @@ export function ListRow({
     "data-selected": selected ? "" : undefined,
     "aria-current": selected || undefined,
     "aria-busy": busy || undefined,
+    "data-unread": unread,
   };
   const name = classes(
     "ui-list__row ui-neighbour",
@@ -212,6 +230,7 @@ export function ListRow({
     render,
     children: (
       <>
+        {unread && <Unread />}
         <span className="ui-list__cells">{children}</span>
         {arrow && (
           <span className="ui-list__arrow">

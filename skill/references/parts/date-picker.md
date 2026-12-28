@@ -1,6 +1,8 @@
 # date-picker
 
-A date in a form.
+A date in a form, or a first and a last day in one field with `mode="range"`. Takes `unavailable` and `dayNote` like `calendar`.
+
+Not for: times of a day (`time-range-picker`).
 
 ```sh
 bunx --bun shadcn@latest add fang2hou/mochi/date-picker
@@ -10,13 +12,13 @@ Files: `date-picker.tsx`, `date-picker.css`. Comes with: `calendar`, `calendar-d
 
 ## Components
 
-- `DatePicker`: `label: string`, `value: string`, `onChange: (value: string) => void`, `min?: string`, `max?: string`, `clearable?: boolean`, `weekStart?: Weekday`, `locale?: string`, `placeholder?: string`; plus the props of `<button>`
-  - `value`: Dates are written "2026-12-07"; an empty string is no date.
+- `DatePicker`: `label: string`, `placeholder?: string`, `min?: string`, `max?: string`, `unavailable?: (day: string) => boolean`, `dayNote?: (day: string) => string | undefined`, `clearable?: boolean`, `weekStart?: Weekday`, `locale?: string`, `mode?: "single" | "range"`, `value: string | DayRange`, `onChange: (value: string) => void | (value: DayRange) => void`; plus the props of `<button>`
+  - `unavailable`: A day that is taken: it stays in view, cannot be chosen, and no range goes across it.
+  - `dayNote`: A few letters below the day, such as its price.
   - `locale`: For a part in another language than the page; without it the language of the page holds.
-
-## Types
-
-- `Weekday`: `0 | 1 | 2 | 3 | 4 | 5 | 6`
+  - `mode`: A first and a last day. Two months stand side by side where there is room.
+  - `value`: Dates are written "2026-12-07"; an empty string is no date.
+  - `onChange`: Called once both days are chosen, or with two empty ones when the range is cleared.
 
 ## Sample
 

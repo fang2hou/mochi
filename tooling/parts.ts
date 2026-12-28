@@ -51,6 +51,15 @@ import { Icon } from "./icon";
     use: "One line of text.",
     not: "search (`search-field`), numbers (`number-field`), or edit-in-place titles (`inline-edit`).",
   },
+  "file-drop": {
+    use: "Choosing or dropping files in a form. `onFiles` gets the files that keep to `accept`, `maxBytes`, and `multiple`, as soon as they are chosen; the others are listed with the reason. Its children are one `Attachment` for each file taken, with progress and remove button.",
+    not: "files in a chat message (`composer` takes them with `onFiles`).",
+    sample: `<FileDrop multiple accept="image/*, .pdf" maxBytes={10_000_000} onFiles={upload}>
+  {files.map((file) => (
+    <Attachment key={file.id} name={file.name} progress={file.progress} onRemove={() => remove(file.id)} />
+  ))}
+</FileDrop>`,
+  },
   textarea: { use: "Multi-line text that grows with content." },
   field: {
     use: "A label, description, and error message for one control; `Fieldset` for a group.",
@@ -87,7 +96,7 @@ import { Icon } from "./icon";
     not: "options needing custom layout (`select`).",
   },
   combobox: {
-    use: "Filtering many options by typing; multi-select renders chips.",
+    use: "Filtering many options by typing; multi-select renders chips. With `create` it also takes what is typed and in no list, such as the email address of a guest: the function returns the new value, or undefined where the text cannot be one. With `multiple`, a comma ends an entry and several can be pasted at once.",
     not: "fewer than about 10 options (`select`).",
   },
   "address-field": {
@@ -433,7 +442,7 @@ const id = toast.add({
 />`,
   },
   list: {
-    use: "Interactive rows that open an item, with status and actions.",
+    use: "Interactive rows that open an item, with status and actions. `unread` on a `ListRow` puts a dot before it, which is announced too and fades once it is false.",
     not: "metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).",
   },
   "resizable-frame": {
@@ -485,8 +494,16 @@ const id = toast.add({
     not: "a few views (`tabs`), or a table that brings its own (`data-table`).",
     sample: `<Pagination page={page} pageCount={24} onPageChange={setPage} />`,
   },
+  "stat-change": {
+    use: "How a figure has changed, for `change` of `StatTile`. `value` is a share such as 0.12, unless `format` says otherwise, and `better` says whether up or down is good; without it the change is neutral.",
+    not: "the lines of a changed file (`file-changes`).",
+  },
+  "state-strip": {
+    use: "One bar per day for the state of a service, as on a status page. `data` lists `{ day, state, note }` from the oldest day on, and `config` gives each state its label and tone. Trouble stands higher as well as in another color, and a narrow strip shows the latest days only.",
+    not: "figures over time (`chart`).",
+  },
   chart: {
-    use: "Bars, lines, areas, a share of a whole (`PieChart`), and a small `Sparkline` for a tile or a table row. `config` names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; `loading` and `empty` keep the height.",
+    use: "Bars, lines, areas, a share of a whole (`PieChart`), a small `Sparkline` for a tile or a table row, and a bar per day for the state of a service (`StateStrip` in `state-strip`). `config` names each series in order, and the five series colors come from the theme, each with its own pattern or marker. Values, dates, the tooltip, the keyboard, and a text table for screen readers follow the page language; `loading` and `empty` keep the height.",
     not: "one figure (`stat-tile`), one share of a limit (`meter`, `circular-progress`), or exact comparison of many values (`table`). For more than five series, group the smallest.",
     sample: `<BarChart
   label="Sales by month"
@@ -619,7 +636,7 @@ const id = toast.add({
     not: "alerts (`toast`), or recoverable errors (`error-banner`).",
   },
   "stat-tile": {
-    use: "A labeled metric; one in a group can be marked primary.",
+    use: "A labeled metric; one in a group can be marked primary. `change` takes a `StatChange` against an earlier figure; `null` keeps its line while it loads.",
     not: "numbers inside a sentence or row.",
   },
   "empty-state": {
@@ -633,10 +650,13 @@ const id = toast.add({
   "date-label": { use: "A date in words with its weekday." },
   "elapsed-time": { use: "Live timer from a start time." },
   calendar: {
-    use: "Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`.",
+    use: 'Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses, and `dayNote` puts a price or a word under a day.',
     not: "a date in a form (`date-picker`).",
   },
-  "date-picker": { use: "A date in a form." },
+  "date-picker": {
+    use: 'A date in a form, or a first and a last day in one field with `mode="range"`. Takes `unavailable` and `dayNote` like `calendar`.',
+    not: "times of a day (`time-range-picker`).",
+  },
   "time-range-picker": {
     use: "Start and end time picker within a single day.",
   },

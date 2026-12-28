@@ -220,3 +220,14 @@ export function departureOf(
 // Every how many points a name stands, so that none touches the next.
 export const nameStep = (count: number, room: number, widest: number) =>
   Math.max(1, Math.ceil((widest + 12) / Math.max(room / count, 1)));
+
+const leastDayPx = 6;
+const aMonth = 30;
+
+// How many of so many days a strip shows: all, or else whole months of thirty, or else what fits. A narrower bar could
+// neither be seen nor pointed at.
+export function daysThatFit(count: number, room: number): number {
+  const fitting = Math.max(Math.floor(room / leastDayPx), 1);
+  if (fitting >= count) return count;
+  return fitting < aMonth ? fitting : fitting - (fitting % aMonth);
+}

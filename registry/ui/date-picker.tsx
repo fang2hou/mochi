@@ -2,13 +2,18 @@
 
 import { Calendar as CalendarGlyph } from "lucide-react";
 import { type ComponentProps, useRef, useState } from "react";
-import { Calendar } from "./calendar";
-import { parseIso, type Weekday } from "./calendar-days";
+import {
+  Calendar,
+  type CalendarOptions,
+  type DayChoice,
+  type RangeChoice,
+} from "./calendar";
+import { parseIso } from "./calendar-days";
 import { Icon } from "./icon";
 import { type ByLanguage, textIn } from "./locale";
 import { classes } from "./part";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
-import { formatDate } from "./time-format";
+import { formatDate, formatDateRange } from "./time-format";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./date-picker.css";
 
@@ -21,29 +26,30 @@ const calendarName: ByLanguage<(label: string) => string> = {
   en: (label) => `${label} calendar`,
 };
 
-export interface DatePickerProps extends Omit<
-  ComponentProps<"button">,
-  "children" | "onChange" | "value"
-> {
+interface DatePickerOwnProps
+  extends
+    CalendarOptions,
+    Omit<ComponentProps<"button">, "children" | "onChange" | "value"> {
   readonly label: string;
-  // Dates are written "2026-12-07"; an empty string is no date.
-  readonly value: string;
-  readonly onChange: (value: string) => void;
-  readonly min?: string;
-  readonly max?: string;
-  readonly clearable?: boolean;
-  readonly weekStart?: Weekday;
-  // For a part in another language than the page; without it the language of the page holds.
-  readonly locale?: string;
   readonly placeholder?: string;
 }
 
+export type DatePickerProps = DatePickerOwnProps & (DayChoice | RangeChoice);
+
+const timeOf = (iso: string) => {
+  const day = parseIso(iso);
+  return day && new Date(day.year, day.month, day.day).getTime();
+};
+
 export function DatePicker({
   label,
+  mode,
   value,
   onChange,
   min,
   max,
+  unavailable,
+  dayNote,
   clearable,
   weekStart,
   locale: givenLocale,
@@ -54,28 +60,44 @@ export function DatePicker({
   const locale = useUiLocale(givenLocale);
   const text = useUiText(
     {
-      ja: { placeholder: "日付を選択" },
-      zh: { placeholder: "选择日期" },
-      "zh-Hant": { placeholder: "選擇日期" },
-      ko: { placeholder: "날짜 선택" },
-      fr: { placeholder: "Choisir une date" },
-      en: { placeholder: "Select a date" },
+      ja: { placeholder: "日付を選択", period: "期間を選択" },
+      zh: { placeholder: "选择日期", period: "选择日期范围" },
+      "zh-Hant": { placeholder: "選擇日期", period: "選擇日期範圍" },
+      ko: { placeholder: "날짜 선택", period: "기간 선택" },
+      fr: { placeholder: "Choisir une date", period: "Choisir des dates" },
+      en: { placeholder: "Select a date", period: "Select dates" },
     },
-    { placeholder },
+    undefined,
     locale,
   );
   const [open, setOpen] = useState(false);
   const [direction, setDirection] = useState<string>();
   const day = useRef<HTMLButtonElement>(null);
-  const selected = parseIso(value);
+  const from = timeOf(mode === "range" ? value.from : value);
+  const to = mode === "range" ? timeOf(value.to) : undefined;
   const shown =
-    selected === undefined
-      ? text.placeholder
-      : formatDate(
-          new Date(selected.year, selected.month, selected.day).getTime(),
-          locale,
-          { year: true },
-        );
+    from === undefined
+      ? (placeholder ?? (mode === "range" ? text.period : text.placeholder))
+      : to === undefined
+        ? formatDate(from, locale, { year: true })
+        : formatDateRange(from, to, locale);
+  const choice =
+    mode === "range"
+      ? {
+          mode,
+          value,
+          onChange: (next: typeof value) => {
+            onChange(next);
+            setOpen(false);
+          },
+        }
+      : {
+          value,
+          onChange: (next: string) => {
+            onChange(next);
+            setOpen(false);
+          },
+        };
 
   return (
     <Popover
@@ -99,7 +121,7 @@ export function DatePicker({
       >
         <span
           className="ui-date-trigger__value ui-tabular"
-          data-placeholder={selected === undefined || undefined}
+          data-placeholder={from === undefined || undefined}
         >
           {shown}
         </span>
@@ -112,13 +134,11 @@ export function DatePicker({
         aria-label={textIn(calendarName, locale)(label)}
       >
         <Calendar
-          value={value}
-          onChange={(next) => {
-            onChange(next);
-            setOpen(false);
-          }}
+          {...choice}
           min={min}
           max={max}
+          unavailable={unavailable}
+          dayNote={dayNote}
           clearable={clearable}
           weekStart={weekStart}
           locale={givenLocale}

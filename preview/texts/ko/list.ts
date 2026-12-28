@@ -2,6 +2,15 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    unread: "읽지 않은 항목",
+    notices: "알림",
+    comment: "김서연 님이 예산안에 댓글을 남겼습니다",
+    commentLine: "출장비를 3월로 옮길 수 있을까요?",
+    approved: "휴가 신청이 승인되었습니다",
+    approvedLine: "2월 9일부터 2월 13일까지",
+    invited: "박지훈 님이 회의에 초대했습니다",
+    invitedLine: "내일 오전 10:00",
+    markRead: "모두 읽음으로 표시",
     basic: "기본",
     compact: "조밀한 행",
     busy: "불러오는 행",

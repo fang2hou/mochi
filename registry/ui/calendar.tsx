@@ -3,16 +3,21 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   type ComponentProps,
+  type CSSProperties,
+  Fragment,
   type KeyboardEvent,
   type Ref,
+  type RefObject,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { Button, IconButton } from "./button";
 import {
+  bandsOf,
   blanksBefore,
   type Day,
+  type DayRange,
   daysIn,
   isoOf,
   isRedWeekday,
@@ -20,6 +25,7 @@ import {
   monthsBetween,
   movedDay,
   parseIso,
+  rangeOf,
   sameMonth,
   shiftMonth,
   today,
@@ -35,22 +41,45 @@ import {
   formatMonth,
   weekdayName,
 } from "./time-format";
+import { watchSize } from "./together";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./calendar.css";
 
-export interface CalendarProps extends Omit<
-  ComponentProps<"div">,
-  "children" | "defaultValue" | "onChange"
-> {
-  // Dates are written "2026-12-07"; an empty string is no date.
-  readonly value: string;
-  readonly onChange: (value: string) => void;
+export type { DayRange } from "./calendar-days";
+
+// What a calendar and the field that opens one have in common.
+export interface CalendarOptions {
   readonly min?: string;
   readonly max?: string;
+  // A day that is taken: it stays in view, cannot be chosen, and no range goes across it.
+  readonly unavailable?: (day: string) => boolean;
+  // A few letters below the day, such as its price.
+  readonly dayNote?: (day: string) => string | undefined;
   readonly clearable?: boolean;
   readonly weekStart?: Weekday;
   // For a part in another language than the page; without it the language of the page holds.
   readonly locale?: string;
+}
+
+export interface DayChoice {
+  readonly mode?: "single";
+  // Dates are written "2026-12-07"; an empty string is no date.
+  readonly value: string;
+  readonly onChange: (value: string) => void;
+}
+
+export interface RangeChoice {
+  // A first and a last day. Two months stand side by side where there is room.
+  readonly mode: "range";
+  readonly value: DayRange;
+  // Called once both days are chosen, or with two empty ones when the range is cleared.
+  readonly onChange: (value: DayRange) => void;
+}
+
+interface CalendarOwnProps
+  extends
+    CalendarOptions,
+    Omit<ComponentProps<"div">, "children" | "defaultValue" | "onChange"> {
   // The one day the Tab key reaches, for whoever opens the calendar and moves the focus into it.
   readonly dayRef?: Ref<HTMLButtonElement>;
   readonly previousLabel?: string;
@@ -59,16 +88,100 @@ export interface CalendarProps extends Omit<
   readonly clearLabel?: string;
 }
 
+export type CalendarProps = CalendarOwnProps & (DayChoice | RangeChoice);
+
 interface Shown {
   readonly month: Month;
   readonly direction: "none" | "back" | "forward";
 }
 
+const texts = {
+  ja: {
+    from: "開始日",
+    to: "終了日",
+    previous: "前の月",
+    next: "次の月",
+    today: "今日",
+    clear: "クリア",
+  },
+  zh: {
+    from: "开始日期",
+    to: "结束日期",
+    previous: "上个月",
+    next: "下个月",
+    today: "今天",
+    clear: "清除",
+  },
+  "zh-Hant": {
+    from: "開始日期",
+    to: "結束日期",
+    previous: "上個月",
+    next: "下個月",
+    today: "今天",
+    clear: "清除",
+  },
+  ko: {
+    from: "시작일",
+    to: "종료일",
+    previous: "이전 달",
+    next: "다음 달",
+    today: "오늘",
+    clear: "지우기",
+  },
+  fr: {
+    from: "premier jour",
+    to: "dernier jour",
+    previous: "Mois précédent",
+    next: "Mois suivant",
+    today: "Aujourd’hui",
+    clear: "Effacer",
+  },
+  en: {
+    from: "first day",
+    to: "last day",
+    previous: "Previous month",
+    next: "Next month",
+    today: "Today",
+    clear: "Clear",
+  },
+};
+
+const noRange: DayRange = { from: "", to: "" };
+const inset = 16;
+const dayGap = 2;
+
+// Two months where both have their full width, as soon as that is known.
+function useMonthCount(
+  root: RefObject<HTMLElement | null>,
+  fullWidth: number | undefined,
+): 1 | 2 {
+  const [count, setCount] = useState<1 | 2>(2);
+  useLayoutEffect(() => {
+    const own = root.current;
+    if (own === null || fullWidth === undefined) return undefined;
+    const measure = () => {
+      const width = own.offsetWidth;
+      if (width > 0) setCount(width >= fullWidth ? 2 : 1);
+    };
+    measure();
+    const size = watchSize(() => {
+      measure();
+      return undefined;
+    });
+    size.observe(own);
+    return size.disconnect;
+  }, [root, fullWidth]);
+  return fullWidth === undefined ? 1 : count;
+}
+
 export function Calendar({
+  mode,
   value,
   onChange,
   min,
   max,
+  unavailable,
+  dayNote,
   clearable = true,
   weekStart: givenWeekStart,
   locale: givenLocale,
@@ -78,43 +191,13 @@ export function Calendar({
   todayLabel,
   clearLabel,
   className,
+  style,
+  ref,
   ...rest
 }: CalendarProps) {
   const locale = useUiLocale(givenLocale);
   const text = useUiText(
-    {
-      ja: {
-        previous: "前の月",
-        next: "次の月",
-        today: "今日",
-        clear: "クリア",
-      },
-      zh: { previous: "上个月", next: "下个月", today: "今天", clear: "清除" },
-      "zh-Hant": {
-        previous: "上個月",
-        next: "下個月",
-        today: "今天",
-        clear: "清除",
-      },
-      ko: {
-        previous: "이전 달",
-        next: "다음 달",
-        today: "오늘",
-        clear: "지우기",
-      },
-      fr: {
-        previous: "Mois précédent",
-        next: "Mois suivant",
-        today: "Aujourd’hui",
-        clear: "Effacer",
-      },
-      en: {
-        previous: "Previous month",
-        next: "Next month",
-        today: "Today",
-        clear: "Clear",
-      },
-    },
+    texts,
     {
       previous: previousLabel,
       next: nextLabel,
@@ -124,55 +207,85 @@ export function Calendar({
     locale,
   );
   const weekStart = givenWeekStart ?? weekStartOf(locale);
-  const selected = parseIso(value);
+  const chosen = mode === "range" ? value : { from: value, to: value };
+  const selected = parseIso(chosen.from);
   const now = today();
+  const isRange = mode === "range";
+  const monthWidth = (dayNote === undefined ? 34 : 44) * 7 + dayGap * 6;
+  const root = useRef<HTMLDivElement>(null);
+  const count = useMonthCount(
+    root,
+    isRange ? monthWidth * 2 + inset * 2 : undefined,
+  );
 
   const [shown, setShown] = useState<Shown>(() => ({
     month: selected ?? within(now, min, max),
     direction: "none",
   }));
   const [active, setActive] = useState<Day>();
-  const [received, setReceived] = useState(value);
-  const days = useRef<HTMLDivElement>(null);
+  const [received, setReceived] = useState(chosen);
+  // The first of two days, until the other one is chosen, and the day the pointer or the focus is on.
+  const [begun, setBegun] = useState<string>();
+  const [toward, setToward] = useState<string>();
+  const stop = useRef<HTMLButtonElement>(null);
   const takesFocus = useRef(false);
 
+  // The second month is never one in which nothing can be chosen, as long as there is one before.
+  const reachesPast =
+    count === 2 &&
+    max !== undefined &&
+    isoOf({ ...shiftMonth(shown.month, 1), day: 1 }) > max &&
+    (min === undefined || isoOf({ ...shown.month, day: 1 }) > min);
+  const first = reachesPast ? shiftMonth(shown.month, -1) : shown.month;
+  const months = [first, shiftMonth(first, 1)].slice(0, count);
+  const last = months.at(-1) ?? first;
+
   const show = (month: Month) => {
-    const distance = monthsBetween(shown.month, month);
+    const distance = monthsBetween(first, month);
     if (distance === 0) return;
     setShown({ month, direction: distance < 0 ? "back" : "forward" });
   };
+  const reveal = (day: Day) => {
+    if (monthsBetween(first, day) < 0) show(day);
+    else if (monthsBetween(last, day) > 0) show(shiftMonth(day, 1 - count));
+  };
 
-  if (value !== received) {
-    setReceived(value);
-    if (selected !== undefined) show(selected);
+  if (chosen.from !== received.from || chosen.to !== received.to) {
+    setReceived(chosen);
+    setBegun(undefined);
+    if (selected !== undefined) reveal(selected);
   }
 
-  const { month } = shown;
-  const inMonth = (day: Day | undefined) =>
-    day !== undefined && sameMonth(day, month) ? day.day : undefined;
+  const inView = (day: Day | undefined) =>
+    day !== undefined && months.some((month) => sameMonth(day, month))
+      ? day
+      : undefined;
   const allowed = (iso: string) =>
     (min === undefined || iso >= min) && (max === undefined || iso <= max);
-  const firstAllowed = within({ ...month, day: 1 }, min, max);
-  const focusDay =
-    inMonth(active) ??
-    inMonth(selected) ??
-    (allowed(isoOf(now)) ? inMonth(now) : undefined) ??
-    inMonth(firstAllowed) ??
-    1;
+  const isTaken = (iso: string) => unavailable?.(iso) ?? false;
+  const tabStop =
+    inView(active) ??
+    inView(selected) ??
+    (allowed(isoOf(now)) ? inView(now) : undefined) ??
+    inView(within({ ...first, day: 1 }, min, max)) ??
+    ({ ...first, day: 1 } satisfies Day);
 
   // A day in another month exists only once that month is drawn.
   useLayoutEffect(() => {
     if (!takesFocus.current) return;
     takesFocus.current = false;
-    days.current
-      ?.querySelector<HTMLElement>(`[data-day="${active?.day}"]`)
-      ?.focus();
+    stop.current?.focus();
   }, [active]);
 
   const moveFocus = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape" && begun !== undefined) {
+      event.stopPropagation();
+      setBegun(undefined);
+      return;
+    }
     const moved = movedDay(
       event.key,
-      { ...month, day: focusDay },
+      tabStop,
       weekStart,
       getComputedStyle(event.currentTarget).direction === "rtl",
     );
@@ -181,113 +294,238 @@ export function Calendar({
     takesFocus.current = true;
     const next = within(moved, min, max);
     setActive(next);
-    show(next);
+    reveal(next);
   };
 
   const pick = (day: Day) => {
     const iso = isoOf(day);
-    if (!allowed(iso)) return;
-    show(day);
-    onChange(iso);
+    if (!allowed(iso) || isTaken(iso)) return;
+    reveal(day);
+    if (mode !== "range") {
+      onChange(iso);
+      return;
+    }
+    const range =
+      begun === undefined ? undefined : rangeOf(begun, iso, unavailable);
+    setToward(iso);
+    setBegun(range === undefined ? iso : undefined);
+    if (range !== undefined) onChange(range);
+  };
+  const clear = () => {
+    setBegun(undefined);
+    if (mode === "range") onChange(noRange);
+    else onChange("");
   };
 
-  const beforeMonth = isoOf({ ...month, day: 1 });
-  const afterMonth = isoOf({ ...month, day: daysIn(month) });
+  const coming =
+    begun === undefined || toward === undefined || !allowed(toward)
+      ? undefined
+      : rangeOf(begun, toward, unavailable);
+  const drawn =
+    begun === undefined ? chosen : (coming ?? { from: begun, to: begun });
 
+  const drawDay = (day: Day) => {
+    const iso = isoOf(day);
+    const date = new Date(day.year, day.month, day.day);
+    const taken = isTaken(iso);
+    const note = dayNote?.(iso);
+    const isStop = iso === isoOf(tabStop);
+    const isEnd =
+      begun === undefined
+        ? iso === drawn.from || iso === drawn.to
+        : iso === begun;
+    const isWithin =
+      isRange && drawn.from !== "" && iso >= drawn.from && iso <= drawn.to;
+    return (
+      <button
+        key={day.day}
+        ref={
+          isStop
+            ? (element) => {
+                stop.current = element;
+                if (typeof dayRef === "function") dayRef(element);
+                else if (dayRef) dayRef.current = element;
+              }
+            : undefined
+        }
+        type="button"
+        className={`ui-calendar__day ui-hover-fade ui-tabular ui-neighbour ${pressClass}`}
+        aria-label={[
+          formatDate(date.getTime(), locale, {
+            year: true,
+            month: "long",
+            weekday: true,
+          }),
+          note,
+          isRange && isEnd && iso === drawn.from && text.from,
+          isRange &&
+            isEnd &&
+            iso === drawn.to &&
+            begun === undefined &&
+            text.to,
+        ]
+          .filter(Boolean)
+          .join(", ")}
+        aria-pressed={isEnd || (isWithin && begun === undefined)}
+        aria-current={iso === isoOf(now) ? "date" : undefined}
+        aria-disabled={taken || undefined}
+        disabled={!allowed(iso)}
+        tabIndex={isStop ? 0 : -1}
+        data-day={day.day}
+        data-red={isRedWeekday(date.getDay(), locale) || undefined}
+        data-within={(isWithin && !isEnd) || undefined}
+        onClick={() => pick(day)}
+        onFocus={() => {
+          setActive(day);
+          setToward(iso);
+        }}
+        onPointerEnter={
+          begun === undefined
+            ? undefined
+            : ({ pointerType }) => {
+                if (pointerType !== "touch") setToward(iso);
+              }
+        }
+      >
+        {note === undefined ? (
+          formatDigits(day.day, locale)
+        ) : (
+          <>
+            <span>{formatDigits(day.day, locale)}</span>
+            <span className="ui-calendar__note">{note}</span>
+          </>
+        )}
+      </button>
+    );
+  };
+
+  const drawMonth = (month: Month, index: number) => {
+    const Box = isRange ? "div" : Fragment;
+    return (
+      <Box key={index}>
+        <div className="ui-calendar__weekdays" aria-hidden>
+          {Array.from({ length: 7 }, (_, place) => {
+            const weekday = (weekStart + place) % 7;
+            return (
+              <span
+                key={weekday}
+                className="ui-calendar__weekday"
+                data-red={isRedWeekday(weekday, locale) || undefined}
+              >
+                {weekdayName(weekday, locale)}
+              </span>
+            );
+          })}
+        </div>
+        <div
+          key={`${month.year}-${month.month}`}
+          className="ui-calendar__days"
+          data-direction={shown.direction}
+          onKeyDown={moveFocus}
+          onPointerLeave={
+            begun === undefined ? undefined : () => setToward(undefined)
+          }
+        >
+          {isRange &&
+            drawn.from !== drawn.to &&
+            bandsOf(month, weekStart, drawn).map(({ week, before, after }) => (
+              <span
+                key={`band-${week}`}
+                aria-hidden
+                className="ui-calendar__band"
+                data-coming={begun !== undefined || undefined}
+                style={
+                  {
+                    gridRow: `${week + 1} / span 1`,
+                    "--band-before": before,
+                    "--band-after": after,
+                  } as CSSProperties
+                }
+              />
+            ))}
+          {Array.from(
+            { length: blanksBefore(month, weekStart) },
+            (_, blank) => (
+              <span key={`blank-${blank}`} aria-hidden />
+            ),
+          )}
+          {Array.from({ length: daysIn(month) }, (_, day) =>
+            drawDay({ ...month, day: day + 1 }),
+          )}
+        </div>
+      </Box>
+    );
+  };
+
+  const grids = months.map(drawMonth);
   return (
     <div
       lang={givenLocale}
       {...rest}
+      ref={(element) => {
+        root.current = element;
+        if (typeof ref === "function") return ref(element);
+        if (ref) ref.current = element;
+        return undefined;
+      }}
       className={classes("ui-calendar ui-chrome", className)}
+      data-mode={mode}
+      data-noted={dayNote === undefined ? undefined : ""}
+      style={
+        isRange
+          ? ({
+              "--calendar-month": `${monthWidth}px`,
+              "--calendar-months": count,
+              ...style,
+            } as CSSProperties)
+          : style
+      }
     >
       <div className="ui-calendar__head">
         <IconButton
           label={text.previous}
           size="compact"
           tone="plain"
-          disabled={min !== undefined && beforeMonth <= min}
-          onClick={() => show(shiftMonth(month, -1))}
+          disabled={min !== undefined && isoOf({ ...first, day: 1 }) <= min}
+          onClick={() => show(shiftMonth(first, -1))}
         >
           <Icon icon={ChevronLeft} />
         </IconButton>
-        <strong className="ui-calendar__title ui-tabular" aria-live="polite">
-          {formatMonth(month.year, month.month, locale)}
-        </strong>
+        {months.map((month, index) => (
+          <strong
+            key={index}
+            className="ui-calendar__title ui-tabular"
+            style={isRange ? { gridColumn: index + 1 } : undefined}
+            aria-live="polite"
+          >
+            {formatMonth(month.year, month.month, locale)}
+          </strong>
+        ))}
         <IconButton
           label={text.next}
           size="compact"
           tone="plain"
           tooltipAlign="end"
-          disabled={max !== undefined && afterMonth >= max}
-          onClick={() => show(shiftMonth(month, 1))}
+          disabled={
+            max !== undefined && isoOf({ ...last, day: daysIn(last) }) >= max
+          }
+          onClick={() => show(shiftMonth(first, 1))}
         >
           <Icon icon={ChevronRight} />
         </IconButton>
       </div>
-      <div className="ui-calendar__weekdays" aria-hidden>
-        {Array.from({ length: 7 }, (_, index) => {
-          const weekday = (weekStart + index) % 7;
-          return (
-            <span
-              key={weekday}
-              className="ui-calendar__weekday"
-              data-red={isRedWeekday(weekday, locale) || undefined}
-            >
-              {weekdayName(weekday, locale)}
-            </span>
-          );
-        })}
-      </div>
-      <div
-        key={`${month.year}-${month.month}`}
-        ref={days}
-        className="ui-calendar__days"
-        data-direction={shown.direction}
-        onKeyDown={moveFocus}
-      >
-        {Array.from({ length: blanksBefore(month, weekStart) }, (_, index) => (
-          <span key={`blank-${index}`} aria-hidden />
-        ))}
-        {Array.from({ length: daysIn(month) }, (_, index) => {
-          const day: Day = { ...month, day: index + 1 };
-          const iso = isoOf(day);
-          const date = new Date(day.year, day.month, day.day);
-          return (
-            <button
-              key={day.day}
-              ref={day.day === focusDay ? dayRef : undefined}
-              type="button"
-              className={`ui-calendar__day ui-hover-fade ui-tabular ui-neighbour ${pressClass}`}
-              aria-label={formatDate(date.getTime(), locale, {
-                year: true,
-                month: "long",
-                weekday: true,
-              })}
-              aria-pressed={iso === value}
-              aria-current={iso === isoOf(now) ? "date" : undefined}
-              disabled={!allowed(iso)}
-              tabIndex={day.day === focusDay ? 0 : -1}
-              data-day={day.day}
-              data-red={isRedWeekday(date.getDay(), locale) || undefined}
-              onClick={() => pick(day)}
-              onFocus={() => setActive(day)}
-            >
-              {formatDigits(day.day, locale)}
-            </button>
-          );
-        })}
-      </div>
+      {isRange ? <div className="ui-calendar__months">{grids}</div> : grids}
       <div className="ui-calendar__foot">
         <Button
           tone="plain"
           size="compact"
-          disabled={!allowed(isoOf(now))}
+          disabled={!allowed(isoOf(now)) || isTaken(isoOf(now))}
           onClick={() => pick(now)}
         >
           {text.today}
         </Button>
         {clearable && (
-          <Button tone="plain" size="compact" onClick={() => onChange("")}>
+          <Button tone="plain" size="compact" onClick={clear}>
             {text.clear}
           </Button>
         )}

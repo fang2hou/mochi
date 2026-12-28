@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
+import { StatChange } from "../../registry/ui/stat-change";
 import { StatGroup, StatTile } from "../../registry/ui/stat-tile";
 import {
   type DemoMeta,
@@ -17,6 +18,13 @@ export const meta: DemoMeta = {
 
 export const texts = defineTexts({
   ja: {
+    compared: "前月からの変化",
+    comparedNote:
+      "増加と減少のどちらが望ましいかをbetterで指定します。省略すると変化は中立として扱われます。",
+    orders: "注文数",
+    returns: "返品数",
+    visitors: "訪問者数",
+    since: "前月比",
     basic: "基本",
     main: "強調表示",
     noted: "補足テキスト付き",
@@ -36,6 +44,13 @@ export const texts = defineTexts({
     spent: "¥12,400",
   },
   zh: {
+    compared: "较上月变化",
+    comparedNote:
+      "better用于指定上升还是下降为正向变化。未指定时，变化显示为中性。",
+    orders: "订单数",
+    returns: "退货数",
+    visitors: "访客数",
+    since: "较上月",
     basic: "基本用法",
     main: "主指标",
     noted: "带说明",
@@ -55,6 +70,13 @@ export const texts = defineTexts({
     spent: "¥12,400",
   },
   en: {
+    compared: "Change from last month",
+    comparedNote:
+      "better says whether up or down is good. Without it, the change is neutral.",
+    orders: "Orders",
+    returns: "Returns",
+    visitors: "Visitors",
+    since: "from last month",
     basic: "Basic",
     main: "Primary metric",
     noted: "With note",
@@ -106,6 +128,31 @@ function WithNote() {
     <Card style={{ width: 620 }}>
       <StatGroup>
         <StatTile label={t.time} note={t.change} value="46.5" unit={t.hours} />
+      </StatGroup>
+    </Card>
+  );
+}
+
+function Compared() {
+  const t = useTexts(texts);
+  return (
+    <Card style={{ width: 620 }}>
+      <StatGroup>
+        <StatTile
+          label={t.orders}
+          value="264"
+          change={<StatChange value={0.12} better="up" note={t.since} />}
+        />
+        <StatTile
+          label={t.returns}
+          value="19"
+          change={<StatChange value={0.08} better="down" note={t.since} />}
+        />
+        <StatTile
+          label={t.visitors}
+          value="1,820"
+          change={<StatChange value={-0.034} note={t.since} />}
+        />
       </StatGroup>
     </Card>
   );
@@ -181,6 +228,12 @@ export default function StatTileDemo() {
       <Example title={t.basic} ground="desk" of={Basic} />
       <Example title={t.main} note={t.mainNote} ground="desk" of={Main} />
       <Example title={t.noted} ground="desk" of={WithNote} />
+      <Example
+        title={t.compared}
+        note={t.comparedNote}
+        ground="desk"
+        of={Compared}
+      />
       <Example title={t.long} ground="desk" of={LongValue} />
       <Example
         title={t.loading}

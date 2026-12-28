@@ -1,6 +1,6 @@
 # combobox
 
-Filtering many options by typing; multi-select renders chips.
+Filtering many options by typing; multi-select renders chips. With `create` it also takes what is typed and in no list, such as the email address of a guest: the function returns the new value, or undefined where the text cannot be one. With `multiple`, a comma ends an entry and several can be pasted at once.
 
 Not for: fewer than about 10 options (`select`).
 
@@ -8,11 +8,12 @@ Not for: fewer than about 10 options (`select`).
 bunx --bun shadcn@latest add fang2hou/mochi/combobox
 ```
 
-Files: `combobox.tsx`, `combobox.css`. Comes with: `field-box`, `icon`, `option-list`, `part`, `portal-host`, `press`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `combobox.tsx`, `combobox.css`. Comes with: `field-box`, `icon`, `option-list`, `part`, `portal-host`, `press`, `typed-entries`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 
-- `Combobox`: plus the props of Base UI `Combobox.Root`
+- `Combobox`: `create?: (typed: string) => Value | undefined`; plus the props of Base UI `Combobox.Root`
+  - `create`: Makes a choice of what was typed and stands in no list, or undefined where it cannot be one. Give it only with a plain list of `items`. With `multiple` a comma ends an entry, and several can be pasted at once.
 - `ComboboxValue`
 - `ComboboxCollection`
 - `ComboboxInput`: `size?: FieldSize`, `leading?: ReactNode`, `clearable?: boolean`, `clearLabel?: string`, `openLabel?: string`, `className?: string`, `style?: React.CSSProperties`; plus the props of Base UI `Combobox.Input`

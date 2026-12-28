@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test";
 import {
+  bandsOf,
   blanksBefore,
   isRedWeekday,
   monthsBetween,
   movedDay,
   parseIso,
+  rangeOf,
   weekOfRegion,
   weekStartOf,
 } from "./calendar-days";
@@ -69,4 +71,27 @@ test("reads only complete dates", () => {
   expect(
     monthsBetween({ year: 2026, month: 11 }, { year: 2027, month: 0 }),
   ).toBe(1);
+});
+
+test("a range goes either way, but not across a day that is taken", () => {
+  const isTaken = (iso: string) => iso === "2027-03-01";
+  expect(rangeOf("2027-02-20", "2027-02-10", isTaken)).toEqual({
+    from: "2027-02-10",
+    to: "2027-02-20",
+  });
+  expect(rangeOf("2027-02-27", "2027-03-03", isTaken)).toBeUndefined();
+});
+
+test("each week has the part of the range that lies in the month", () => {
+  const range = { from: "2026-12-10", to: "2027-01-04" };
+  expect(bandsOf({ year: 2026, month: 11 }, 1, range)).toEqual([
+    { week: 1, before: 3, after: 0 },
+    { week: 2, before: 0, after: 0 },
+    { week: 3, before: 0, after: 0 },
+    { week: 4, before: 0, after: 3 },
+  ]);
+  expect(bandsOf({ year: 2027, month: 0 }, 1, range)).toEqual([
+    { week: 0, before: 4, after: 0 },
+    { week: 1, before: 0, after: 6 },
+  ]);
 });

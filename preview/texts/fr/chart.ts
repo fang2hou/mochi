@@ -2,6 +2,16 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    strip: "État quotidien",
+    stripNote:
+      "Lorsque l’espace ne suffit pas pour afficher tous les jours, seuls les plus récents apparaissent.",
+    signIn: "Connexion",
+    sync: "Synchronisation de fichiers",
+    up: "Opérationnel",
+    slow: "Dégradé",
+    down: "Panne",
+    slowFor: "Ralenti pendant 3 h 10 min",
+    downFor: "En panne pendant 42 min",
     bars: "Histogramme",
     barsNote:
       "xKey indique la clé de l’axe horizontal et config définit les séries ; les objets Date suivent la langue de la page.",

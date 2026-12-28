@@ -10,11 +10,60 @@
     padding: var(--space-4);
   }
 
+  .ui-calendar[data-noted] {
+    --day-width: 44px;
+    --day-height: 44px;
+    /* The same under a finger, where a day is no wider. */
+    --day-note: 11px;
+
+    width: 336px;
+  }
+
+  /* As wide as its months, or as the place it stands in, where one month takes all of it. */
+  .ui-calendar[data-mode="range"] {
+    --day-width: minmax(0, 1fr);
+
+    width: calc(
+      var(--calendar-month) * 2 + var(--space-8) + var(--space-4) * 2
+    );
+    max-width: 100%;
+  }
+
+  .ui-calendar__months,
+  .ui-calendar[data-mode="range"] > .ui-calendar__head {
+    display: grid;
+    grid-template-columns: repeat(var(--calendar-months), minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+
   .ui-calendar__head,
   .ui-calendar__foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+
+  /* Each name stands over the middle of its month, and the two buttons lie over the outer ends. */
+  .ui-calendar[data-mode="range"] > .ui-calendar__head > * {
+    grid-row: 1;
+  }
+
+  .ui-calendar[data-mode="range"] > .ui-calendar__head > .ui-calendar__title {
+    text-align: center;
+  }
+
+  .ui-calendar[data-mode="range"]
+    > .ui-calendar__head
+    > .ui-icon-button:first-child {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .ui-calendar[data-mode="range"]
+    > .ui-calendar__head
+    > .ui-icon-button:last-child {
+    grid-column: -2;
+    justify-self: end;
   }
 
   .ui-calendar__head > .ui-icon-button,
@@ -44,7 +93,7 @@
   .ui-calendar__weekdays,
   .ui-calendar__days {
     display: grid;
-    grid-template-columns: repeat(7, 34px);
+    grid-template-columns: repeat(7, var(--day-width, 34px));
     column-gap: var(--menu-gap);
   }
 
@@ -54,7 +103,8 @@
 
   /* Six weeks for every month, so nothing below moves from one month to the next. */
   .ui-calendar__days {
-    grid-template-rows: repeat(6, 32px);
+    position: relative;
+    grid-template-rows: repeat(6, var(--day-height, 32px));
     row-gap: var(--menu-gap);
   }
 
@@ -112,6 +162,56 @@
     cursor: pointer;
   }
 
+  /* A figure and its note stand in the middle together, by their ink. */
+  .ui-calendar[data-noted] .ui-calendar__day {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    line-height: 18px;
+  }
+
+  .ui-calendar__note {
+    max-width: 100%;
+    overflow-x: clip;
+    color: var(--color-text-2);
+    font-size: var(--day-note);
+    line-height: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-calendar__day:is([aria-pressed="true"], [data-within], [aria-disabled])
+    > .ui-calendar__note {
+    color: inherit;
+  }
+
+  /* One band for each week, below its days. */
+  .ui-calendar__band {
+    --band-column: calc((100% + var(--menu-gap)) / 7);
+
+    position: absolute;
+    grid-column: 1 / -1;
+    inset-block: 0;
+    inset-inline: calc(var(--band-before) * var(--band-column))
+      calc(var(--band-after) * var(--band-column));
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: var(--color-accent-tint);
+    pointer-events: none;
+    transition:
+      inset-inline var(--duration-pop-in) var(--ease),
+      opacity var(--fade-in);
+  }
+
+  .ui-calendar__band[data-coming] {
+    opacity: 0.6;
+  }
+
+  @starting-style {
+    .ui-calendar__band {
+      opacity: 0;
+    }
+  }
+
   .ui-calendar__weekday[data-red],
   .ui-calendar__day[data-red] {
     color: var(--color-day-off);
@@ -123,7 +223,7 @@
     }
   }
 
-  .ui-calendar__day:is(:active, [data-held]):not(:disabled) {
+  .ui-calendar__day:is(:active, [data-held]):not(:disabled, [aria-disabled]) {
     --press-shade: 8%;
   }
 
@@ -131,16 +231,39 @@
     background: var(--color-fill);
   }
 
-  .ui-calendar__day[aria-pressed="true"] {
+  .ui-calendar__day[data-within] {
+    color: var(--color-on-accent-tint);
+  }
+
+  .ui-calendar__day[data-within][aria-current="date"] {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  @media (hover: hover) {
+    .ui-calendar__day[data-within]:hover {
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+  }
+
+  /* Taken: struck out, not only faint, and still reached by the keys. */
+  .ui-calendar__day[aria-disabled="true"] {
+    background: none;
+    color: var(--color-text-3);
+    text-decoration: line-through;
+    cursor: default;
+  }
+
+  .ui-calendar__day[aria-pressed="true"]:not([data-within]) {
     --press-ink: var(--color-accent-pressed);
     background: var(--color-accent-ink);
     color: var(--color-on-solid);
     font-weight: 700;
   }
 
-  .ui-calendar__day[aria-pressed="true"]:is(:active, [data-held]):not(
-      :disabled
-    ) {
+  .ui-calendar__day[aria-pressed="true"]:not([data-within]):is(
+      :active,
+      [data-held]
+    ):not(:disabled) {
     --press-shade: 100%;
   }
 
@@ -153,5 +276,11 @@
   .ui-calendar__day:focus-visible {
     outline: 2px solid var(--color-accent-ink);
     outline-offset: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-calendar__band {
+      transition-property: opacity;
+    }
   }
 }

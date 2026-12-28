@@ -2,6 +2,11 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    period: "Plage de dates",
+    periodNote:
+      'Avec mode="range", un seul champ réunit la date de début et la date de fin.',
+    reporting: "Période du rapport",
+    openEnd: "Date de fin ouverte",
     basic: "Exemple de base",
     empty: "Vide",
     kept: "Sans bouton effacer",
@@ -14,7 +19,6 @@ export default {
       "Le format de date, les jours et les boutons s’adaptent à la langue de la page.",
     disabled: "Désactivé",
     due: "Échéance",
-    scene: "Période",
     sceneNote:
       "Associez deux sélecteurs pour empêcher une date de fin antérieure à la date de début.",
     start: "Date de début",

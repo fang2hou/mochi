@@ -2,6 +2,15 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    unread: "未讀列",
+    notices: "通知",
+    comment: "陳怡君在預算案中留言",
+    commentLine: "差旅費可以移到3月嗎？",
+    approved: "你的休假申請已核准",
+    approvedLine: "2月9日至2月13日",
+    invited: "張哲銘邀請你參加會議",
+    invitedLine: "明天上午10:00",
+    markRead: "全部標示為已讀",
     basic: "基本用法",
     compact: "緊湊列高",
     busy: "單列載入中",

@@ -2,6 +2,13 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    compared: "Évolution sur un mois",
+    comparedNote:
+      "better indique si une hausse ou une baisse est positive. Sans cette propriété, la variation reste neutre.",
+    orders: "Commandes",
+    returns: "Retours",
+    visitors: "Visiteurs",
+    since: "sur un mois",
     basic: "Exemple de base",
     main: "Indicateur principal",
     noted: "Avec note",

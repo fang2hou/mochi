@@ -2,6 +2,15 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    strip: "每日運作狀態",
+    stripNote: "空間不足以容納所有天數時，僅會顯示最近的日期。",
+    signIn: "登入",
+    sync: "檔案同步",
+    up: "運作正常",
+    slow: "效能降低",
+    down: "服務中斷",
+    slowFor: "效能降低3小時10分鐘",
+    downFor: "服務中斷42分鐘",
     bars: "長條圖",
     barsNote: "xKey 指定橫軸欄位，config 定義資料數列，Date 會依頁面語言顯示。",
     grouped: "分組長條圖",

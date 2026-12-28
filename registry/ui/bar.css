@@ -1,0 +1,72 @@
+@layer theme, base, components, utilities;
+
+/* What a meter and a progress bar have in common. They are two parts, for a screen reader says something else of each. */
+@layer components {
+  :is(.ui-meter, .ui-progress) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    /* As wide as the place it stands in or as it is told, and in a row it gives way before the words beside it. */
+    flex: 0 9999 auto;
+    align-items: baseline;
+    gap: var(--space-3) var(--space-6);
+    width: 100%;
+    min-width: 96px;
+  }
+
+  .ui-meter--accent,
+  .ui-progress--accent {
+    --bar-fill: var(--color-accent-ink);
+  }
+
+  .ui-meter--success,
+  .ui-progress--success {
+    --bar-fill: var(--color-success);
+  }
+
+  .ui-meter--warning,
+  .ui-progress--warning {
+    --bar-fill: var(--color-warning);
+  }
+
+  .ui-meter--danger,
+  .ui-progress--danger {
+    --bar-fill: var(--color-danger);
+  }
+
+  .ui-meter--ai,
+  .ui-progress--ai {
+    --bar-fill: var(--color-ai);
+  }
+
+  .ui-meter__track,
+  .ui-progress__track {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: var(--radius-bar);
+    background: var(--color-track);
+    overflow: hidden;
+  }
+
+  .ui-meter__fill,
+  .ui-progress__fill {
+    border-radius: inherit;
+    background: var(--bar-fill);
+  }
+
+  .ui-meter__label,
+  .ui-progress__label {
+    min-width: 0;
+    color: var(--color-text);
+    font-size: var(--text-note);
+    line-height: var(--leading-note);
+    font-weight: 700;
+  }
+
+  .ui-meter__value,
+  .ui-progress__value {
+    grid-column: 2;
+    color: var(--color-text-2);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+  }
+}

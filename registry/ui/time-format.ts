@@ -228,6 +228,19 @@ export function formatDate(
   }).format(epochMs);
 }
 
+// Two days as one text, which names a shared month or year once.
+export function formatDateRange(
+  fromMs: number,
+  toMs: number,
+  locale = "ja",
+): string {
+  return dateFormat(locale, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).formatRange(fromMs, toMs);
+}
+
 // The month stands alone as a title, where the languages that write it small within a sentence
 // begin with a capital. Scripts with other rules, such as Georgian, stay as they are.
 const smallInitial =

@@ -204,6 +204,30 @@
     );
   }
 
+  /* In the room before the content, so no row moves when it has been read. */
+  .ui-list__row[data-unread] > .ui-list__cells::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - 3px);
+    inset-inline-start: calc(var(--space-6) / 2 - 3px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent-ink);
+    transition:
+      opacity var(--fade-out),
+      scale var(--fade-out);
+  }
+
+  .ui-list__row[data-unread="false"] > .ui-list__cells::before {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  .ui-list__row[data-selected] > .ui-list__cells::before {
+    background: currentColor;
+  }
+
   :is(.ui-list, .ui-list-header)[data-columns] .ui-list__cells {
     display: grid;
     grid-template-columns: var(--list-columns);
