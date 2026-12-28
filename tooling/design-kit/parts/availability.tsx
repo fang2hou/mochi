@@ -27,12 +27,10 @@ const people = [
   },
 ];
 
-// The same picture said plainly: an opening is a gold plate rather than a hole in the grey around it, a square of the
-// legend has its edge inside, and an hour fills its row.
+// The same picture said plainly: a square of the legend has its edge inside, and an hour fills its row.
 const plainly = `
-  [data-cell] .ui-availability__open { background: var(--color-accent-tint) !important; margin: 1px 2px; height: calc(var(--for) * var(--hour) - 2px) !important; border-radius: var(--radius-button-tiny); corner-shape: squircle; }
-  [data-cell] .ui-availability__open::before, [data-cell] .ui-availability__open::after { display: none !important; }
   [data-cell] .ui-availability__legend > span::before { border: 0 !important; box-shadow: inset 0 0 0 1px var(--color-border-strong); border-radius: 3px; corner-shape: round; }
+  [data-cell] .ui-availability__chosen { border: 0; translate: none; top: calc(var(--at) * var(--hour) + 1px); left: calc(var(--column) * 100% / var(--days) + 4px); width: calc(100% / var(--days) - 8px); height: calc(var(--for) * var(--hour) - 2px); }
   [data-cell] .ui-availability__hours { padding-top: calc(var(--head) - 9px); }
   [data-cell] .ui-availability__hours > span { translate: none; padding-bottom: calc(var(--hour) - var(--leading-label)); }
   [data-cell] .ui-availability__zone-name { padding-block: calc((var(--head) - var(--leading-label)) / 2); }`;

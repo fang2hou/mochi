@@ -62,5 +62,6 @@ export default describePart({
     ".ui-field, .ui-field__message, .ui-field-box, .ui-postal-code__box, .ui-address-places":
       { inPlace: true },
     ".ui-field-box__plate": { width: "fixed", height: "fixed" },
+    ".ui-address-places__row": { height: "fixed" },
   },
 });

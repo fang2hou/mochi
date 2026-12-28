@@ -24,12 +24,6 @@ export default describePart({
   root: ".ui-page, .ui-centered-page",
   variants: { layout: ["columns", "stacked", "centred"] },
   restsAfter: 500,
-  // The stage lays every `main` out in a row, which the two here are not.
-  sheet: `
-    [data-cell] .ui-page__body,
-    [data-cell] .ui-centered-page {
-      display: grid;
-    }`,
   about:
     "A screen as tall as its window: a header and panes side by side, one below another, or one card in the middle.",
   recognise: (element) => ({
@@ -37,6 +31,7 @@ export default describePart({
   }),
   render: ({ layout }) => (
     <div
+      data-wide={layout === "columns" || undefined}
       style={{
         width: layout === "stacked" ? 360 : 960,
         height: layout === "stacked" ? 420 : 360,
@@ -60,6 +55,8 @@ export default describePart({
   layers: {
     ".ui-page, .ui-centered-page": { width: "fixed", height: "fixed" },
     ".ui-page__column:first-child": { slot: "first pane", width: "fixed" },
+    // Side by side they are as high as the body.
+    "[data-wide] .ui-page__column": { height: "fill" },
     ".ui-page__column:last-child": { slot: "second pane" },
     ".ui-centered-page > .ui-card": { name: "card" },
     // What stands in a pane is free; an instance would bring the words of another card.

@@ -1,4 +1,4 @@
-import { CreditCard, Landmark, Store, Wallet } from "lucide-react";
+import { CreditCard } from "lucide-react";
 import { Icon } from "../../../registry/ui/icon";
 import {
   PaymentMethod,
@@ -58,27 +58,19 @@ export default describePart(
     isOnDesk: () => true,
     render: () => (
       <PaymentMethodList value="card" onValueChange={ignore} byLocale={false}>
-        <PaymentMethod
-          value="card"
-          name="Credit or debit card"
-          mark={<Icon icon={CreditCard} size={20} />}
-        />
+        <PaymentMethod value="card" kind="card" name="Credit or debit card" />
         <PaymentMethod
           value="bank"
           name="Bank transfer"
+          kind="bank"
           note="Takes two days"
-          mark={<Icon icon={Landmark} size={20} />}
         />
         <PaymentMethod
-          value="wallet"
-          name="Wallet"
-          mark={<Icon icon={Wallet} size={20} />}
+          value="delivery"
+          kind="cash-on-delivery"
+          name="Cash on delivery"
         />
-        <PaymentMethod
-          value="cash"
-          name="Cash at a store"
-          mark={<Icon icon={Store} size={20} />}
-        />
+        <PaymentMethod value="cash" kind="cash" name="Cash at a store" />
         <PaymentMethod value="gift" kind="gift-card" />
         <PaymentMethod value="later" kind="klarna" />
       </PaymentMethodList>

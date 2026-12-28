@@ -39,8 +39,8 @@ export default describePart(
         style={{ height: 240 }}
       />
     ),
-    sheet:
-      "[data-cell] .ui-time-column__slot { align-items: center !important; }",
+    sheet: `${inView}
+  [data-cell] .ui-time-column__slot { align-items: center !important; }`,
     layers: {
       ".ui-time-column__slot": { width: "fixed", height: "fixed" },
       ".ui-time-column__slot > span:first-child": { text: "time" },

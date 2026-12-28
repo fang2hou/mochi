@@ -31,7 +31,13 @@ export default describePart({
   ),
   layers: {
     ".ui-dictation": { width: "fixed" },
-    ".ui-audio-visualizer": { name: "voice", width: "fill" },
+    // An instance keeps the width of its drawing.
+    ".ui-audio-visualizer": {
+      name: "voice",
+      width: "fill",
+      drawing: true,
+      inPlace: true,
+    },
     ".ui-dictation__asking": { text: "waiting" },
     ".ui-dictation__time > .ui-tabular": { text: "time" },
     ".ui-dictation__end": { text: "message" },

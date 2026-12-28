@@ -8,7 +8,7 @@ import { describePart, yesOrNo } from "../description";
 
 export default describePart({
   component: "Progress",
-  code: '<Progress value={60} tone={tone} label="…" />',
+  code: '<Progress value={value} tone={tone} label="…" />',
   root: ".ui-progress",
   variants: {
     tone: [
@@ -19,15 +19,20 @@ export default describePart({
       "ai",
     ] satisfies readonly ProgressTone[],
     labelled: yesOrNo,
+    value: ["50", "0", "25", "75", "100"],
   },
+  rows: ["tone", "labelled"],
   width: 240,
   about:
-    "How far something has come. Drag the end of the fill to where it stands.",
+    "How far something has come. For a value between two of these, drag the end of the fill.",
   recognise: (element) => ({
     labelled: String(element.querySelector(".ui-progress__label") !== null),
+    value: String(
+      Math.round(Number(element.getAttribute("aria-valuenow")) / 25) * 25,
+    ),
   }),
-  render: ({ tone, labelled }) => (
-    <Progress value={60} tone={tone as ProgressTone} label="Upload">
+  render: ({ tone, labelled, value }) => (
+    <Progress value={Number(value)} tone={tone as ProgressTone} label="Upload">
       {labelled === "true" && (
         <>
           <ProgressLabel>Upload</ProgressLabel>
@@ -38,6 +43,5 @@ export default describePart({
   ),
   layers: {
     ".ui-progress__label": { text: "label" },
-    ".ui-progress__value": { text: "value" },
   },
 });

@@ -102,6 +102,7 @@ export default describePart(
   },
   {
     component: "ComboboxChips",
+    sheet: inPlace,
     code: "<ComboboxChips placeholder={placeholder}>{(values) => …}</ComboboxChips>",
     root: ".ui-combobox-chips",
     variants: {
