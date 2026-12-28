@@ -34,5 +34,17 @@ export default {
     members: "멤버",
     archive: "보관함",
     settings: "설정",
+    nested: "중첩된 페이지",
+    nestedNote:
+      "현재 페이지가 속한 항목은 펼쳐진 상태로 시작하며, 행 자체가 페이지라면 href를 전달합니다.",
+    docs: "문서",
+    start: "시작하기",
+    install: "설치",
+    theming: "테마 설정",
+    colors: "색상",
+    light: "라이트 모드",
+    dark: "다크 모드",
+    fonts: "글꼴",
+    changelog: "변경 내역",
   },
 } satisfies FurtherTexts<typeof import("../../demos/sidebar")>;

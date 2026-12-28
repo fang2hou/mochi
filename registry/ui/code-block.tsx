@@ -66,11 +66,7 @@ export function CodeBlock({
         </span>
         <CopyButton text={code} label={copyLabel} />
       </figcaption>
-      <ScrollArea horizontal className="ui-code-block__scroll">
-        <pre className="ui-code-block__code" translate="no">
-          <code>{children ?? code}</code>
-        </pre>
-      </ScrollArea>
+      <CodeLines>{children ?? code}</CodeLines>
     </figure>
   );
 }
@@ -106,12 +102,31 @@ export function CodeCommand({
       {...rest}
       className={classes("ui-code-command ui-lined ui-holder", className)}
     >
-      <ScrollArea horizontal className="ui-code-command__scroll">
-        <code className="ui-code-command__text" translate="no">
-          {command.trim().replaceAll(/\s*\\?\n\s*/g, " ")}
-        </code>
-      </ScrollArea>
+      <CommandLine>{inOneLine(command)}</CommandLine>
       <CopyButton text={command.trim()} label={copyLabel} />
     </div>
   );
 }
+
+export const inOneLine = (command: string) =>
+  command.trim().replaceAll(/\s*\\?\n\s*/g, " ");
+
+interface Lines {
+  readonly children: ReactNode;
+}
+
+export const CodeLines = ({ children }: Lines) => (
+  <ScrollArea horizontal className="ui-code-block__scroll">
+    <pre className="ui-code-block__code" translate="no">
+      <code>{children}</code>
+    </pre>
+  </ScrollArea>
+);
+
+export const CommandLine = ({ children }: Lines) => (
+  <ScrollArea horizontal className="ui-code-command__scroll">
+    <code className="ui-code-command__text" translate="no">
+      {children}
+    </code>
+  </ScrollArea>
+);

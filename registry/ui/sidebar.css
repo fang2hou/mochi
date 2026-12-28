@@ -318,6 +318,7 @@
     width: 100%;
     height: var(--sidebar-row);
     padding: 0 var(--space-5);
+    padding-inline-start: calc(var(--space-5) + var(--sidebar-indent, 0px));
     border: 0;
     border-radius: var(--sidebar-radius);
     corner-shape: squircle;
@@ -422,6 +423,60 @@
   /* A state stays, and the name gives way to it. */
   .ui-sidebar__words:has(.ui-badge, .ui-spinner) {
     flex-wrap: nowrap;
+  }
+
+  .ui-sidebar__branch-row {
+    position: relative;
+  }
+
+  .ui-sidebar__rows > .ui-collapsible__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--menu-gap);
+    padding-block: var(--menu-gap) 0;
+  }
+
+  .ui-sidebar__chevron {
+    flex: none;
+    color: var(--color-text-3);
+    transition: rotate var(--duration-screen) var(--ease-move);
+  }
+
+  .ui-sidebar__chevron:dir(rtl) {
+    scale: -1 1;
+  }
+
+  [aria-expanded="true"] > .ui-sidebar__chevron {
+    rotate: 90deg;
+  }
+
+  /* Over the end of its row, with the room at its side that it has above and below. */
+  .ui-sidebar__opener {
+    --opener-inset: calc((var(--sidebar-row) - var(--icon-button-size)) / 2);
+
+    position: absolute;
+    inset-block-start: var(--opener-inset);
+    inset-inline-end: var(--opener-inset);
+  }
+
+  /* An open branch is no pressed button. */
+  .ui-sidebar__opener.ui-icon-button[aria-expanded="true"]:not([data-held]) {
+    --press-shade: 0%;
+
+    @media (hover: hover) {
+      &:hover {
+        --press-shade: var(--button-hover);
+      }
+    }
+  }
+
+  .ui-sidebar__item:has(+ .ui-sidebar__opener) {
+    padding-inline-end: 32px;
+  }
+
+  /* Every arrow stands above the next one, in a button or in the row itself. */
+  .ui-sidebar__item:has(> .ui-sidebar__chevron) {
+    padding-inline-end: calc(var(--sidebar-row) / 2 - 8px);
   }
 
   .ui-sidebar__none {

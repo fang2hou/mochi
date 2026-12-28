@@ -100,6 +100,8 @@ The words of the site and of the texts built into the components, for French fro
 | `separator`            | Séparateur                                     |                                                      |
 | `feedback`             | Retour d’action                                |                                                      |
 | `error-banner`         | Bannière d’erreur                              |                                                      |
+| `timeline`             | Chronologie                                    |                                                      |
+| `page-contents`        | Sommaire                                       |                                                      |
 | `metadata`             | Métadonnées                                    |                                                      |
 | `surface`              | Surface                                        |                                                      |
 | `card`                 | Carte                                          |                                                      |

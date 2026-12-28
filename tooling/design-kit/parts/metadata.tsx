@@ -44,10 +44,11 @@ export default describePart(
     component: "DescriptionList",
     code: '<DescriptionList items={[["…", "…"]]} />',
     root: ".ui-description-list",
-    variants: {},
+    variants: { layout: ["columns", "stacked"] },
     width: 280,
-    render: () => (
+    render: ({ layout }) => (
       <DescriptionList
+        layout={layout === "stacked" ? "stacked" : "columns"}
         items={[
           ["Vendor", "Harbor Logistics"],
           ["Due", "March 20"],

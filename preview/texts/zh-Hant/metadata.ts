@@ -27,5 +27,15 @@ export default {
     documents: "文件",
     comments: "留言",
     open: "待處理",
+    stacked: "API 參數",
+    stackedNote:
+      '較長的內容可使用 layout="stacked"，並將巢狀欄位放進 Collapsible。',
+    required: "必填",
+    customer: "接收請款單的客戶",
+    due: "最後付款日，未填寫時為開立後 30 天",
+    address: "帳單地址，未填寫時使用客戶地址",
+    fields: "地址子欄位",
+    city: "縣市與鄉鎮市區",
+    postal: "不含空格或連字號的郵遞區號",
   },
 } satisfies FurtherTexts<typeof import("../../demos/metadata")>;

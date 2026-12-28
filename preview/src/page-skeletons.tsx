@@ -52,8 +52,8 @@ function ExamplesShape() {
   return (
     <div className="pv-page">
       <div className="pv-examples">
-        <div className="pv-places">
-          <div className="pv-places__label">
+        <div className="pv-examples__contents">
+          <div className="pv-examples-skeleton__label">
             <Skeleton width={72} line="var(--leading-note)" />
           </div>
           <div className="pv-examples-skeleton__places">

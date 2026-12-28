@@ -38,5 +38,13 @@ export default {
     flush: "Bord à bord",
     flushNote:
       "S’utilise pour un encart qui concerne toute la page ; il s’étend d’un bord à l’autre.",
+    banner: "Bannière d’erreur",
+    usage: "Impossible de charger la consommation",
+    exported: "Échec d’export",
+    exportedNote:
+      "Indiquez clairement ce qui a échoué et proposez tout de suite de quoi relancer.",
+    retry: "Réessayer",
+    failed: "Impossible d’exporter le compte rendu",
+    failedNote: "Vérifiez votre connexion puis réessayez.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/notice")>;

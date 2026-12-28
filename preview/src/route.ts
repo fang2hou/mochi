@@ -5,8 +5,25 @@ import {
   useSyncExternalStore,
 } from "react";
 import { afterPaint } from "./loading";
+import { sharedPages } from "./shared-pages";
 
-const routeOf = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+let known = { hash: "", route: "" };
+
+function routeOf(): string {
+  if (known.hash !== location.hash)
+    known = { hash: location.hash, route: routeAt() };
+  return known.route;
+}
+
+function routeAt(): string {
+  // A link to a heading of an example stays on its page.
+  if (/^#[^/]/.test(location.hash) && known.route !== "") {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (document.getElementById(id) !== null) return known.route;
+  }
+  const route = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  return sharedPages[route.split("/")[0] ?? ""] ?? route;
+}
 
 const subscribe = (onChange: () => void) => {
   addEventListener("hashchange", onChange);

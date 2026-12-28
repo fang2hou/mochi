@@ -1,4 +1,5 @@
 import { CodeBlock, CodeCommand } from "../../registry/ui/code-block";
+import { CodeVersions, CommandVersions } from "../../registry/ui/code-versions";
 import {
   type DemoMeta,
   defineTexts,
@@ -26,6 +27,12 @@ export const texts = defineTexts({
     commandNote: "折り返さず1行で表示します。",
     query: "未払いの請求書.sql",
     comment: "-- 支払期日を30日以上過ぎた請求書を、金額の大きい順に",
+    versions: "複数言語の切り替え",
+    versionsNote:
+      "コードブロックの高さは最も長いコードに揃うため、下のコンテンツが動きません。",
+    managers: "パッケージマネージャー",
+    managersNote:
+      "同じ storageKey を持つコードブロック同士で選択状態が共有され、次回も保持されます。",
   },
   zh: {
     basic: "基本用法",
@@ -40,6 +47,10 @@ export const texts = defineTexts({
     commandNote: "始终单行显示，不换行。",
     query: "逾期未付发票.sql",
     comment: "-- 逾期超过 30 天的发票，按金额从大到小",
+    versions: "多语言代码",
+    versionsNote: "代码块高度始终与最长的一段保持一致，下方内容不会跳动。",
+    managers: "包管理器",
+    managersNote: "带有相同 storageKey 的代码块会共享并记住当前选择。",
   },
   en: {
     basic: "Basic",
@@ -55,6 +66,12 @@ export const texts = defineTexts({
     commandNote: "Long commands scroll horizontally on a single line.",
     query: "overdue-invoices.sql",
     comment: "-- Invoices over 30 days past due, largest first",
+    versions: "Multiple languages",
+    versionsNote:
+      "The block stays as tall as its longest version, so content below has no layout shift.",
+    managers: "Package managers",
+    managersNote:
+      "Blocks with the same storageKey share the selection and remember it.",
   },
 });
 
@@ -129,6 +146,61 @@ function LongCode() {
   );
 }
 
+function Languages() {
+  const t = useTexts(texts);
+  return (
+    <CodeVersions
+      style={{ width: 640 }}
+      label={t.versions}
+      storageKey="code-language"
+      versions={[
+        {
+          value: "curl",
+          label: "cURL",
+          code: `curl https://api.example.com/v1/invoices \\
+  -H "Authorization: Bearer $API_KEY" \\
+  -d customer=cus_4182 \\
+  -d amount=12400`,
+        },
+        {
+          value: "typescript",
+          label: "TypeScript",
+          code: `const invoice = await client.invoices.create({
+  customer: "cus_4182",
+  amount: 12400,
+});`,
+        },
+        {
+          value: "python",
+          label: "Python",
+          code: `invoice = client.invoices.create(
+    customer="cus_4182",
+    amount=12400,
+)
+print(invoice.id)`,
+        },
+      ]}
+    />
+  );
+}
+
+function PackageManagers() {
+  const t = useTexts(texts);
+  return (
+    <CommandVersions
+      style={{ width: 640 }}
+      label={t.managers}
+      storageKey="package-manager"
+      versions={[
+        { value: "npm", label: "npm", code: "npm install motion" },
+        { value: "pnpm", label: "pnpm", code: "pnpm add motion" },
+        { value: "yarn", label: "yarn", code: "yarn add motion" },
+        { value: "bun", label: "bun", code: "bun add motion" },
+      ]}
+    />
+  );
+}
+
 function Command() {
   return (
     <CodeCommand
@@ -155,8 +227,10 @@ export default function CodeBlockDemo() {
       <Example title={t.file} note={t.fileNote} of={WithFileName} />
       <Example title={t.painted} note={t.paintedNote} of={Painted} />
       <Example title={t.long} note={t.longNote} of={LongCode} />
+      <Example title={t.versions} note={t.versionsNote} of={Languages} />
       <Example title={t.command} of={Command} />
       <Example title={t.longCommand} note={t.commandNote} of={LongCommand} />
+      <Example title={t.managers} note={t.managersNote} of={PackageManagers} />
     </Examples>
   );
 }

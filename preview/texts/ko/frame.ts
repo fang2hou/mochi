@@ -2,6 +2,8 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "page-contents": "페이지 목차",
+    timeline: "타임라인",
     "parcel-track": "배송 조회",
     "order-summary": "주문 요약",
     "price-offers": "판매처별 가격",
@@ -73,7 +75,6 @@ export default {
     kbd: "단축키 표시",
     separator: "구분선",
     feedback: "실행 피드백",
-    "error-banner": "오류 배너",
     metadata: "메타데이터",
     surface: "서피스",
     card: "카드",

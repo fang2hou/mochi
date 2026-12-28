@@ -3,6 +3,7 @@ import { Button } from "../../../registry/ui/button";
 import { Icon } from "../../../registry/ui/icon";
 import {
   Sidebar,
+  SidebarBranch,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -48,6 +49,40 @@ export default describePart(
       ".ui-sidebar__item > .ui-icon": { name: "icon", shown: "icon" },
       ".ui-sidebar__label": { text: "children" },
       ".ui-sidebar__trailing": { text: "count", shown: "count" },
+    },
+  },
+  {
+    component: "SidebarBranch",
+    code: '<SidebarBranch icon={icon} label="{label}"><SidebarItem>…</SidebarItem></SidebarBranch>',
+    root: ".ui-sidebar__item[aria-expanded]",
+    variants: { open: yesOrNo, state: ["rest", "hover", "pressed", "focus"] },
+    width: 240,
+    recognise: (element) => ({
+      open: String(element.matches('[aria-expanded="true"]')),
+    }),
+    render: ({ open }) => (
+      <SidebarProvider>
+        <div
+          style={
+            {
+              "--sidebar-row": "32px",
+              "--sidebar-radius": "var(--radius-button)",
+            } as object
+          }
+        >
+          <SidebarBranch icon={FileText} label="Guides" open={open === "true"}>
+            <SidebarItem>First steps</SidebarItem>
+          </SidebarBranch>
+        </div>
+      </SidebarProvider>
+    ),
+    layers: {
+      ".ui-sidebar__item": { width: "fixed", height: "fixed" },
+      ".ui-sidebar__item > .ui-icon:first-child": {
+        name: "icon",
+        shown: "icon",
+      },
+      ".ui-sidebar__label": { text: "label" },
     },
   },
   {

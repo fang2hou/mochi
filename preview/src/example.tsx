@@ -18,6 +18,7 @@ import { Button } from "../../registry/ui/button";
 import { CopyButton } from "../../registry/ui/copy-button";
 import { Icon } from "../../registry/ui/icon";
 import { DisableOverlays } from "../../registry/ui/portal-host";
+import { PageContents } from "../../registry/ui/page-contents";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { installCommand } from "../../tooling/brand";
@@ -38,6 +39,9 @@ const Alone = createContext(false);
 // The examples up to this one are built with the page, the others follow.
 const BuiltFirst = createContext<ReadonlySet<string>>(new Set());
 const firstExamples = 2;
+
+// The part the page is about.
+const PageName = createContext<string | undefined>(undefined);
 
 // Where a page is only a small picture of itself, its examples stand there without frame, name or code, and nothing
 // they open leaves the picture.
@@ -199,9 +203,9 @@ interface SectionProps {
 }
 
 function Section({ id, title, note, children }: SectionProps) {
-  const [part] = useRoute().split("/");
+  const part = use(PageName);
   return (
-    <section className="pv-example" data-example={id}>
+    <section id={`${part}-${id}`} className="pv-example" data-example={id}>
       <header className="pv-example__head">
         <h2 className="pv-example__title ui-chrome">
           <a href={`#/${part}/${id}`} className="ui-touch">
@@ -349,98 +353,6 @@ const placesOf = (children: ReactNode): readonly Place[] =>
     )
     .map(({ props }) => ({ id: props.id ?? adviceId, title: props.title }));
 
-// The example whose beginning has passed the upper third of the page last. The ones at the end never get that far:
-// there it is the one that was asked for, or else the last.
-function usePlaceRead(
-  page: React.RefObject<HTMLElement | null>,
-  asked: string | undefined,
-) {
-  const [passed, setPassed] = useState(0);
-  const [atEnd, setAtEnd] = useState(false);
-  useEffect(() => {
-    const sections = [
-      ...(page.current?.querySelectorAll("[data-example]") ?? []),
-    ];
-    const above = new Set<Element>();
-    const beginnings = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries)
-          if (isIntersecting) above.add(target);
-          else above.delete(target);
-        setPassed(
-          Math.max(
-            0,
-            sections.findLastIndex((each) => above.has(each)),
-          ),
-        );
-      },
-      // All that begins above the line counts, however far up.
-      { rootMargin: "1000000px 0px -66% 0px" },
-    );
-    for (const section of sections) beginnings.observe(section);
-    const end = new IntersectionObserver(([entry]) =>
-      setAtEnd(entry?.isIntersecting ?? false),
-    );
-    const last = page.current?.querySelector(".pv-examples__end");
-    if (last) end.observe(last);
-    return () => {
-      beginnings.disconnect();
-      end.disconnect();
-    };
-  }, [page]);
-  return (places: readonly Place[]): string | undefined => {
-    if (!atEnd) return places[passed]?.id;
-    const wanted = places.findIndex(({ id }) => id === asked);
-    return places[wanted > passed ? wanted : places.length - 1]?.id;
-  };
-}
-
-function Places({ places, current }: PlacesProps) {
-  const t = useTexts(frameTexts);
-  const [part] = useRoute().split("/");
-  const list = useRef<HTMLUListElement>(null);
-  useEffect(() => {
-    const link = list.current?.querySelector<HTMLElement>("[aria-current]");
-    const lane = link?.closest(".ui-scroll-area__lane");
-    if (!link || !lane) return;
-    const { left, width } = link.getBoundingClientRect();
-    const room = lane.getBoundingClientRect();
-    lane.scrollBy({
-      left: left + width / 2 - room.left - room.width / 2,
-      behavior: reduced() ? "instant" : "smooth",
-    });
-  }, [current]);
-  return (
-    <nav className="pv-places ui-chrome" aria-label={t.onThisPage}>
-      <span className="ui-label pv-places__label" aria-hidden>
-        {t.onThisPage}
-      </span>
-      <ScrollArea horizontal className="pv-places__scroll">
-        <ul ref={list}>
-          {places.map(({ id, title }) => (
-            <li key={id}>
-              <a
-                href={`#/${part}/${id}`}
-                aria-current={id === current ? "location" : undefined}
-                className="ui-hover-fade ui-touch"
-              >
-                <span className="ui-bold-room" data-text={title}>
-                  {title}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </ScrollArea>
-    </nav>
-  );
-}
-
-interface PlacesProps {
-  readonly places: readonly Place[];
-  readonly current: string | undefined;
-}
-
 // The page of a part: its examples one under the other, and their names to jump to.
 export function Examples(props: ExamplesProps) {
   const alone = use(Alone);
@@ -457,8 +369,9 @@ function ExamplesPage({ showsMarks = false, children }: ExamplesProps) {
   const t = useTexts(frameTexts);
   const page = useRef<HTMLDivElement>(null);
   const arrived = useRef(false);
-  const [, asked] = useRoute().split("/");
-  const readIn = usePlaceRead(page, asked);
+  const [part, asked] = useRoute().split("/");
+  // The page that is left stays there for a moment beside the next one.
+  const [prefix] = useState(part);
   const places = placesOf(children);
   const first = new Set(
     places
@@ -494,11 +407,22 @@ function ExamplesPage({ showsMarks = false, children }: ExamplesProps) {
           goTo(location.hash.split("/")[2], true);
       }}
     >
-      {places.length > 1 && <Places places={places} current={readIn(places)} />}
+      {places.length > 1 && (
+        <PageContents
+          className="pv-examples__contents"
+          label={t.onThisPage}
+          items={places.map(({ id, title }) => ({
+            id: `${prefix}-${id}`,
+            label: title,
+            href: `#/${prefix}/${id}`,
+          }))}
+        />
+      )}
       <div className="pv-examples__list">
-        <BuiltFirst value={first}>{children}</BuiltFirst>
+        <PageName value={prefix}>
+          <BuiltFirst value={first}>{children}</BuiltFirst>
+        </PageName>
         {showsMarks && <p className="pv-examples__marks">{t.marksNotice}</p>}
-        <div className="pv-examples__end" aria-hidden />
       </div>
     </div>
   );

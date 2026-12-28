@@ -19,6 +19,10 @@ Files: `code-block.tsx`, `code-block.css`. Comes with: `copy-button`, `part`, `s
   - `label`: For a screen reader, where no file name says what it is.
 - `CodeCommand`: `command: string`, `label?: string`, `copyLabel?: string`; plus the props of `<div>`
   - `label`: For a screen reader, where no file name says what it is.
+- `CodeLines`
+- `CommandLine`
+
+Also exports: `inOneLine`.
 
 ## Sample
 
