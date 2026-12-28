@@ -34,7 +34,7 @@ export default describePart({
     ".ui-approval__buttons:has(:nth-child(3)) > .ui-button": { minWidth: 116 },
     ".ui-approval": { width: "fixed" },
     ".ui-approval__request": { text: "request" },
-    ".ui-approval__facts": { name: "facts", inPlace: true },
+    ".ui-approval > .ui-description-list": { name: "facts", inPlace: true },
     ".ui-approval__result .ui-meta__item": { text: "outcome" },
   },
 });

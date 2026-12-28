@@ -1,0 +1,56 @@
+.pv-calendar-request {
+  position: relative;
+  width: 264px;
+}
+
+.pv-calendar-request > .ui-icon {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: -26px;
+  inset-inline-start: 16px;
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: calc(14px * var(--squircle-extent));
+  corner-shape: squircle;
+  background: var(--color-accent-tint);
+  color: var(--color-on-accent-tint);
+  transition: rotate 420ms var(--spring-lively);
+}
+
+.pv-scene--connections-in-chat[data-beat="2"] .pv-calendar-request > .ui-icon {
+  rotate: -8deg;
+}
+
+.pv-calendar-request > .ui-approval {
+  padding: 30px 16px 16px;
+  gap: 14px;
+  box-shadow: var(--shadow-floating);
+}
+
+.pv-scene--connections-in-chat[data-beat="1"] .ui-button--primary {
+  --press-shade: var(--button-pressed);
+  scale: 0.95;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-calendar-request {
+    width: calc(100% - 20px);
+    margin-block-start: 20px;
+    --text-heading: 13px;
+    --leading-heading: 20px;
+  }
+
+  .pv-calendar-request > .ui-icon {
+    inset-block-start: -24px;
+    padding: 8px;
+  }
+
+  .pv-calendar-request > .ui-approval {
+    padding: 26px 8px 12px;
+    gap: 8px;
+  }
+
+  .pv-calendar-request .ui-button--quiet {
+    display: none;
+  }
+}

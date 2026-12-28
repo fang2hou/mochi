@@ -64,6 +64,8 @@
 
   .ui-drawer {
     --ui-drawer-width: 420px;
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
     --ui-drawer-sheet-width: 640px;
     --ui-drawer-away-x: 0px;
     --ui-drawer-away-y: 0px;
@@ -295,10 +297,16 @@
     border-radius: var(--surface-radius-control);
   }
 
+  /* The room around the content belongs to what scrolls, so no focus ring and no ground of an option is cut off. */
+  .ui-drawer__scroll {
+    --ui-drawer-ring: var(--space-3);
+    flex: 1 1 auto;
+    margin: calc(var(--ui-drawer-ring) * -1) calc(var(--space-12) * -1);
+  }
+
   .ui-drawer__body {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
+    padding: var(--ui-drawer-ring) calc(var(--space-12) - 16px)
+      var(--ui-drawer-ring) var(--space-12);
     overscroll-behavior: contain;
   }
 

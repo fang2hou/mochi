@@ -33,9 +33,6 @@ const roundingPx = 1;
 const sum = (values: readonly number[]) =>
   values.reduce((all, value) => all + value, 0);
 
-const saving = ({ full, short }: SegmentForms) =>
-  short === undefined ? 0 : full.width - short.width;
-
 const shownAs = ({ full, short }: SegmentForms, isOpen: boolean) =>
   isOpen ? full : (short ?? full);
 
@@ -54,26 +51,22 @@ export function wishedOpen(
   });
 }
 
-// The name that gives most room goes first, so that as few as possible go; of two alike the later one, for a row is
-// read from its start. The chosen name is the last, but for the one that is asked for.
-function goingOrder(
+// Which names may stand there in full, from the most to none. With `auto` the names go short together or not at all: a
+// short form beside full names says nothing about its item. Only the one that is asked for opens alone.
+function choices(
   names: readonly SegmentForms[],
-  open: readonly boolean[],
-  { chosen, pointed }: SegmentAsk,
-): readonly number[] {
-  const rank = (index: number) =>
-    index === pointed ? 2 : index === chosen ? 1 : 0;
-  const savings = names.map(saving);
-  return names
-    .flatMap(({ short }, index) =>
-      short !== undefined && open[index] ? [index] : [],
-    )
-    .sort(
-      (one, other) =>
-        rank(one) - rank(other) ||
-        (savings[other] ?? 0) - (savings[one] ?? 0) ||
-        other - one,
-    );
+  ask: SegmentAsk,
+): readonly (readonly boolean[])[] {
+  const all = wishedOpen(names, ask);
+  if (ask.shorten === "never") return [all];
+  const only = (shown: number) =>
+    names.map(({ short }, index) => short === undefined || index === shown);
+  return [
+    all,
+    only(ask.pointed),
+    ...(ask.shorten === "others" ? [only(ask.chosen)] : []),
+    only(-1),
+  ];
 }
 
 // `before` says which names stood there in full until now.
@@ -84,36 +77,16 @@ export function fittingOpen(
   room: number,
   before?: readonly boolean[],
 ): readonly boolean[] {
-  const wished = wishedOpen(names, ask);
   const free = room - gap * (names.length - 1) + roundingPx;
-  const without = (order: readonly number[], count: number) => {
-    const gone = new Set(order.slice(0, count));
-    return wished.map((isOpen, index) => isOpen && !gone.has(index));
+  const fits = (open: readonly boolean[]) => {
+    const comesBack = open.some(
+      (isOpen, index) => isOpen && before?.[index] === false,
+    );
+    const needed = sum(pick(names, open).map(leastWidth));
+    return needed <= free - (comesBack ? settlePx : 0);
   };
-  const needed = (open: readonly boolean[]) =>
-    sum(pick(names, open).map(leastWidth));
-  const countIn = (order: readonly number[], space: number) => {
-    let count = 0;
-    while (count < order.length && needed(without(order, count)) > space)
-      count++;
-    return count;
-  };
-  const order = goingOrder(names, wished, ask);
-  const least = countIn(order, free);
-  // Even alone the name that is asked for has no room, so the row stays as it is at rest.
-  if (order[least - 1] === ask.pointed && ask.shorten !== "never")
-    return fittingOpen(
-      names.map((name, index) =>
-        index === ask.pointed ? { full: name.short ?? name.full } : name,
-      ),
-      { ...ask, pointed: -1 },
-      gap,
-      room,
-      before,
-    ).map((isOpen, index) => isOpen && index !== ask.pointed);
-  const shortBefore = order.filter((index) => before?.[index] === false).length;
-  const careful = countIn(order, free - settlePx);
-  return without(order, Math.max(least, Math.min(shortBefore, careful)));
+  const possible = choices(names, ask);
+  return possible.find(fits) ?? possible.at(-1) ?? [];
 }
 
 // Short names are as wide as the widest of them, and those in full as the widest in full. One that has no short form

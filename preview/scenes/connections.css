@@ -1,0 +1,49 @@
+.pv-services.ui-list {
+  width: 272px;
+  padding: 6px;
+  border-radius: calc(var(--radius-button) + 6px * var(--squircle-offset));
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+.pv-services.ui-list:lang(fr) {
+  width: 300px;
+}
+
+.pv-services__row.pv-services__row {
+  min-height: 48px;
+}
+
+.pv-services__state {
+  display: grid;
+  justify-items: end;
+}
+
+.pv-services__state > .ui-badge {
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-screen) var(--ease);
+}
+
+.pv-services__state > .ui-badge[data-shown="false"] {
+  opacity: 0;
+}
+
+.pv-scene--connections[data-beat="1"] .ui-badge[data-shown="true"] {
+  scale: 0.95;
+}
+
+/* The row in question alone, its state below the name. */
+@container pv-scene (width < 220px) {
+  .pv-services.ui-list.ui-list {
+    width: calc(100% - 24px);
+  }
+
+  .pv-services__spare {
+    display: none;
+  }
+
+  .pv-services__state {
+    justify-items: start;
+  }
+}

@@ -15,7 +15,7 @@ Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transi
 - `Tabs`: `value?: Value`, `defaultValue?: Value`, `onValueChange?: (value: Value) => void`, `className?: string`; plus the props of Base UI `Tabs.Root`
 - `TabsList`: `label: string`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `shorten?: SegmentShortening`, `thumbGroup?: string`, `className?: string`; plus the props of Base UI `Tabs.List`
   - `widths`: Each item as wide as its own name instead of the widest: for names of clearly unequal length.
-  - `shorten`: Which tabs stand there in their short form until they are pointed at or have the focus: as many as the room asks for, all but the chosen one, or all.
+  - `shorten`: Which tabs stand there in their short form until they are pointed at or have the focus: all of them once there is no room for the names, all but the chosen one, or all.
   - `thumbGroup`: Lists with the same name on different screens let the background glide from one to the other.
 - `TabsTab`: `className?: string`, `short?: SegmentShort`, `iconColor?: IconColor`, `children?: string`; plus the props of Base UI `Tabs.Tab`
   - `short`: What `shorten` may leave of the name: a shorter text, or an icon, which also stays beside the full name.

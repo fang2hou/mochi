@@ -14,7 +14,9 @@ const inPlace = `
   [data-cell] .ui-toast::after { display: none !important; }
   [data-cell] .ui-notice__row { flex-direction: column !important; align-items: flex-start !important; }
   [data-cell] .ui-notice__text { flex-basis: auto !important; align-self: stretch; }
-  [data-cell] .ui-toast__sign { display: inline-flex !important; align-items: center; }`;
+  [data-cell] .ui-toast__sign { display: inline-flex !important; align-items: center; }
+  /* The title hangs by an indent, which a layer has not; in one line both look alike. */
+  [data-cell] .ui-notice__title { padding-inline-start: 0 !important; text-indent: 0 !important; }`;
 
 export default describePart({
   component: "Toast",

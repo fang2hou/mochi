@@ -21,6 +21,7 @@ const inPlace = `
   [data-cell] .ui-drawer--right, [data-cell] .ui-drawer--left { width: var(--ui-drawer-width) !important; height: 640px !important; }
   [data-cell] .ui-drawer--bottom, [data-cell] .ui-drawer--top { width: var(--ui-drawer-sheet-width) !important; }
   [data-cell] .ui-drawer:is(.ui-drawer--bottom, .ui-drawer--top) { background: var(--surface-color); box-shadow: var(--shadow-compact); }
+  [data-cell] :is(.ui-drawer__scroll, .ui-drawer__body) { margin: 0 !important; padding: 0 !important; }
   [data-cell] .ui-drawer::before, [data-cell] .ui-drawer::after { content: none !important; }
 `;
 
@@ -64,6 +65,8 @@ export default describePart({
       height: "fill",
     },
     ".ui-drawer--left .ui-drawer__content": { name: "content", height: "fill" },
+    ".ui-drawer--right .ui-drawer__scroll": { height: "fill" },
+    ".ui-drawer--left .ui-drawer__scroll": { height: "fill" },
     ".ui-drawer--right .ui-drawer__body": {
       name: "body",
       slot: "children",

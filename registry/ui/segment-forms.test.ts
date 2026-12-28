@@ -32,23 +32,24 @@ const openIn = (
 const total = (widths: readonly number[]) =>
   widths.reduce((all, width) => all + width, 0);
 
-test("the name that gives most room goes first and the chosen one last", () => {
+test("without room for all of them the names go short together", () => {
   expect(openIn(340)).toBe("FFFF");
-  expect(openIn(338)).toBe("FFsF");
-  expect(openIn(268)).toBe("FssF");
-  expect(openIn(228)).toBe("sssF");
-  expect(openIn(268, { chosen: 2 })).toBe("ssFF");
+  expect(openIn(338)).toBe("sssF");
+  expect(openIn(338, { chosen: 2 })).toBe("sssF");
 });
 
-test("of two alike the later one goes first", () => {
-  const alike = [item(80, 40), item(80, 40), item(80, 40)];
-  expect(shown(fittingOpen(alike, ask(), 0, 200))).toBe("FFs");
-});
-
-test("a name comes back a little later than it goes", () => {
-  const short = [true, true, false, true];
-  expect(openIn(341, {}, short)).toBe("FFsF");
+test("the names come back a little later than they go", () => {
+  const short = [false, false, false, true];
+  expect(openIn(341, {}, short)).toBe("sssF");
   expect(openIn(348, {}, short)).toBe("FFFF");
+});
+
+test("where the others are short anyway, the chosen name goes last", () => {
+  const given = { shorten: "others", chosen: 0 } as const;
+  expect(openIn(230, given)).toBe("FssF");
+  expect(openIn(228, given)).toBe("sssF");
+  expect(openIn(260, { ...given, pointed: 2 })).toBe("ssFF");
+  expect(openIn(235, { ...given, pointed: 2 })).toBe("FssF");
 });
 
 test("what is pointed at opens, others make room, and without room it stays", () => {

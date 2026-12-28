@@ -8,10 +8,10 @@
 
   .ui-code-versions__names.ui-segmented {
     --color-track: transparent;
-    --control-inset: 6px;
-    --segment-track: 40px;
+    --control-inset: calc(var(--code-inset, var(--space-8)) - 10px);
+    --segment-track: var(--code-head, 40px);
     /* The corner is that of the whole block, which is higher than its head. */
-    --holder-corner: var(--surface-radius-control);
+    --holder-corner: var(--block-radius, var(--surface-radius-card));
 
     flex: 0 1 auto;
     min-width: 0;
@@ -32,6 +32,9 @@
     display: block;
     height: auto;
     padding: 0;
+    --code-inset: var(--block-inset, var(--space-10));
+    --code-head: calc(var(--code-inset) * 2 + 8px);
+    border-radius: var(--block-radius, var(--surface-radius-card));
   }
 
   .ui-command-versions > .ui-code-command__scroll {
@@ -40,7 +43,7 @@
 
   .ui-command-versions .ui-code-command__text {
     padding: calc((var(--holder-height) - var(--leading-note)) / 2)
-      var(--space-8);
+      var(--code-inset);
     line-height: var(--leading-note);
   }
 }

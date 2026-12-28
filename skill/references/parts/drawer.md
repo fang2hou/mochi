@@ -8,7 +8,7 @@ Not for: prompts (`alert-dialog`) or short tasks (`dialog`).
 bunx --bun shadcn@latest add fang2hou/mochi/drawer
 ```
 
-Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `drawer-pull`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `drawer-pull`, `icon`, `part`, `portal-host`, `scroll-area`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

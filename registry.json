@@ -235,6 +235,7 @@
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/search-field",
+        "fang2hou/mochi/secret-field",
         "fang2hou/mochi/seen",
         "fang2hou/mochi/segment-forms",
         "fang2hou/mochi/segment-layout",
@@ -2635,6 +2636,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -3482,7 +3484,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "Interactive rows that open an item, with status and actions. unread on a ListRow puts a dot before it, which is announced too and fades once it is false.",
+      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them. unread on a ListRow puts a dot before it, which is announced too and fades once it is false.",
       "categories": ["content"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -4185,7 +4187,11 @@
       "description": "Full-viewport multi-column screen layout; use CenteredPage for a single centered card.",
       "categories": ["layout"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/page.tsx",
@@ -5697,6 +5703,36 @@
           "path": "registry/ui/search-field.css",
           "type": "registry:ui",
           "target": "@ui/search-field.css"
+        }
+      ]
+    },
+    {
+      "name": "secret-field",
+      "type": "registry:ui",
+      "title": "Secret field",
+      "description": "An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as saved; it is shown by them alone until it is replaced. Password managers stay away.",
+      "categories": ["forms"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/field-box",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/no-login",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/secret-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/secret-field.tsx"
+        },
+        {
+          "path": "registry/ui/secret-field.css",
+          "type": "registry:ui",
+          "target": "@ui/secret-field.css"
         }
       ]
     },

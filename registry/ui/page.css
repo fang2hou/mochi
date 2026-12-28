@@ -122,14 +122,27 @@
   .ui-centered-page {
     --surface-color: var(--color-desk);
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     height: 100%;
-    padding: var(--space-16);
-    overflow-y: auto;
     background: var(--surface-color);
   }
 
-  .ui-centered-page > .ui-card {
+  .ui-centered-page > .ui-scroll-area {
+    place-items: inherit;
+    place-self: stretch;
+  }
+
+  /* The place of the card is handed down through the area, which would take it for the place of the view itself. */
+  .ui-centered-page__view {
+    display: grid;
+    align-self: stretch;
+    place-items: inherit;
+    padding: var(--space-16);
+    padding-inline-end: calc(var(--space-16) - 16px);
+  }
+
+  .ui-centered-page__view > .ui-card {
     width: min(100%, 640px);
   }
 

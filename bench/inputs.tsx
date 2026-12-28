@@ -31,6 +31,7 @@ import { NumberField } from "../registry/ui/number-field";
 import { Radio, RadioGroup } from "../registry/ui/radio-group";
 import { Rating } from "../registry/ui/rating";
 import { SearchField } from "../registry/ui/search-field";
+import { SecretField } from "../registry/ui/secret-field";
 import { SegmentedControl } from "../registry/ui/segmented-control";
 import {
   Select,
@@ -362,6 +363,24 @@ export const inputs = {
     ),
     bare: ({ turn }) => (
       <BaseInput type="search" aria-label={`Search ${turn}`} />
+    ),
+    act: "type",
+  },
+  "secret-field": {
+    mochi: ({ turn }) => (
+      <SecretField
+        aria-label="Key"
+        defaultValue="wk-7Qx4mN"
+        disabled={isOdd(turn)}
+      />
+    ),
+    bare: ({ turn }) => (
+      <BaseInput
+        type="password"
+        aria-label="Key"
+        defaultValue="wk-7Qx4mN"
+        disabled={isOdd(turn)}
+      />
     ),
     act: "type",
   },

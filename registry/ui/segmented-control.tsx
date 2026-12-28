@@ -60,8 +60,8 @@ interface ControlBase<Value extends string> {
 
 interface ControlWithNames {
   readonly iconOnly?: false;
-  // Which options stand there in their short form until they are pointed at or have the focus: as many as the room asks
-  // for, all but the chosen one, or all.
+  // Which options stand there in their short form until they are pointed at or have the focus: all of them once
+  // there is no room for the names, all but the chosen one, or all.
   readonly shorten?: SegmentShortening;
 }
 

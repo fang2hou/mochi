@@ -6,7 +6,7 @@ Full-viewport multi-column screen layout; use `CenteredPage` for a single center
 bunx --bun shadcn@latest add fang2hou/mochi/page
 ```
 
-Files: `page.tsx`, `page.css`. Comes with: `part`.
+Files: `page.tsx`, `page.css`. Comes with: `part`, `scroll-area`.
 
 ## Components
 

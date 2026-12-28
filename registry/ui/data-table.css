@@ -2,7 +2,7 @@
 
 @layer components {
   .ui-data-table {
-    --data-edge: var(--space-7);
+    --data-edge: var(--block-inset, var(--space-10));
 
     position: relative;
     display: flex;
@@ -79,7 +79,7 @@
   }
 
   .ui-data-table[data-form="table"] .ui-data-table__scroll {
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     background: var(--color-surface);
     overflow: clip;
@@ -258,7 +258,7 @@
   .ui-data-table__card {
     overflow-wrap: anywhere;
     padding: var(--space-6) var(--data-edge);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     background: var(--color-surface);
     transition: background-color var(--fade-out);

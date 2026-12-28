@@ -179,9 +179,13 @@ try {
     await tab.page.context().close();
     return names;
   })();
-  const parts = (await readdir("preview/demos")).map((file) =>
-    file.replace(/\.tsx$/, ""),
+  // A page of whole screens has no part of its own.
+  const own = new Set(
+    (await readdir("registry/ui")).map((file) => file.replace(/\.tsx?$/, "")),
   );
+  const parts = (await readdir("preview/demos"))
+    .map((file) => file.replace(/\.tsx$/, ""))
+    .filter((name) => own.has(name));
   const missing = parts.filter(
     (name) => !all.includes(name) && !withoutCase.has(name),
   );

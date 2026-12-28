@@ -48,7 +48,7 @@ export default {
     m3: "채용 면접 결과 논의",
     room: "여유 공간에 맞춘 표시",
     roomNote:
-      '다른 콘텐츠가 공간을 차지하면 shorten="auto" 설정에 따라 항목 이름이 하나씩 아이콘으로 바뀝니다.',
+      '다른 콘텐츠 때문에 공간이 부족해지면 shorten="auto" 설정에 따라 모든 항목 이름이 한꺼번에 아이콘으로 바뀝니다.',
     projects: "프로젝트",
     search: "프로젝트 검색",
     closeSearch: "검색 닫기",
