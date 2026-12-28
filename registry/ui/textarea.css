@@ -12,6 +12,8 @@
     height: auto;
     padding: 0;
     --holder-radius: var(--block-radius, var(--surface-radius-control));
+    --holder-height: calc(var(--holder-radius) * 2);
+    --holder-inset: var(--space-3);
   }
 
   .ui-textarea:has(
@@ -138,5 +140,9 @@
     color: var(--color-text-2);
     font-size: var(--text-label);
     line-height: var(--leading-label);
+  }
+
+  .ui-textarea__foot button {
+    border-radius: var(--inner-radius);
   }
 }
