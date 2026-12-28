@@ -7,6 +7,7 @@ import {
 } from "../registry/setup/browser";
 import { asideTexts } from "./aside-texts";
 import { bareSigns } from "./bare-signs";
+import { brokenValues } from "./broken-values";
 import { clippedTexts } from "./clipped-texts";
 import { crossingWords } from "./crossing-words";
 import { unparallelCorners } from "./parallel-corners";
@@ -124,3 +125,14 @@ test("no word passes over the edge of its button", () =>
     "",
     "width: 240px",
   ));
+
+test("a value is one word, and a phrase with a figure is not", async () => {
+  await tab.run(() => {
+    document.body.innerHTML = ["6時10分", "6時10分の連絡船"]
+      .map((text) => `<p style="width: 40px">${text}</p>`)
+      .join("");
+  });
+  const found = await tab.run(brokenValues);
+  expect(found).toHaveLength(1);
+  expect(found[0]).toContain("“6時10分”");
+});
