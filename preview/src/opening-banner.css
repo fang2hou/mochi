@@ -10,8 +10,9 @@
   padding-inline-end: 0;
 }
 
-/* The page below covers that ground from edge to edge, and by a pixel under the banner, so no seam shows it. */
-.pv-main--opening .pv-opening {
+/* All of the page below covers that ground from edge to edge, each piece by a pixel under the one before it, so no seam
+   shows it. */
+.pv-main--opening :is(.pv-opening, .pv-end) {
   border-image: linear-gradient(var(--color-surface) 0 0) fill 0 / 0 / 1px 100vw
     0;
 }

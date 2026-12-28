@@ -66,6 +66,26 @@ export const standing = ({ foot, length, lean }: Aim): Dough => {
   };
 };
 
+const flattest = 0.17;
+const longest = 0.19;
+const longestPulled = 0.36;
+const halfPulled = 70;
+
+// What the page does to dough that sits on it. `haste` is how fast the page moves up, from -1 to 1: up presses it flat,
+// down draws it out. `pulled` is by how many pixels the page is pulled past its end, which draws it out whatever the
+// haste. Flat it stands up a little, or its eyes would sink behind the edge.
+export function carried(aim: Aim, haste: number, pulled: number): Aim {
+  const longer =
+    pulled > 0
+      ? (longestPulled * pulled) / (pulled + halfPulled)
+      : -haste * (haste > 0 ? flattest : longest);
+  return {
+    ...aim,
+    foot: aim.foot + Math.max(-longer, 0) * 0.45,
+    length: aim.length * (1 + longer),
+  };
+}
+
 export function kneaded(from: Dough, aim: Aim, passed: number): Dough {
   let dough = from;
   for (let left = Math.min(passed, longestMs); left > 0; left -= stepMs) {

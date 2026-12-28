@@ -53,11 +53,11 @@ export function EndCard({ after }: EndProps) {
   const [route] = useRoute().split("/");
   const next = nextAfter(after);
   return (
-    <div className="pv-end-card">
+    <div className="pv-end-card ui-chrome">
       <PeekingMochi />
       <div className="pv-end-card__sheet">
         <div className="pv-end-card__call">
-          <p className="ui-ink-box">
+          <p className="ui-ink-box ui-content">
             <JointedText text={t.closing} hasBrand />
           </p>
           <span data-delights>
