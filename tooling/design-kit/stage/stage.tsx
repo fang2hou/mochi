@@ -70,6 +70,7 @@ export function start(
   const own = document.createElement("style");
   document.head.append(marks, own);
   let root: Root | undefined;
+  let holding: readonly SetDescription[] = [];
   let shown: {
     readonly set: SetDescription;
     readonly variant: Variant;
@@ -128,6 +129,7 @@ export function start(
     async show(part) {
       const sets = parts[part];
       if (sets === undefined) throw new Error(`There is no part ${part}`);
+      holding = sets;
       own.textContent = sets.map(({ sheet = "" }) => sheet).join("\n");
       const cells = sets.flatMap((set) =>
         allVariants(set).map((variant) => ({ set, variant })),
@@ -183,7 +185,10 @@ export function start(
         ReturnType<typeof createReader>
       >();
       for (const { set, variant, cell } of shown) {
-        const reader = readers.get(set) ?? createReader(known, set);
+        const reader =
+          readers.get(set) ??
+          // What two descriptions fit is the one of the part on show.
+          createReader({ ...known, sets: [...holding, ...known.sets] }, set);
         readers.set(set, reader);
         const before = sets.get(set)?.seen ?? [];
         sets.set(set, {

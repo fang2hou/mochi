@@ -73,6 +73,10 @@ const sideNames = ["top", "right", "bottom", "left"] as const;
 
 const sameShadow = (value: string) => value.replace(/\s+/g, " ");
 
+// A line drawn inside, listed before a shadow, is read as a line; what is left is the token.
+const beneathLine = (value: string) =>
+  value.replace(/^(?:[^,(]*\([^)]*\)[^,]*?\binset\b[^,]*,\s*)+/, "");
+
 export function drawSets(
   { part, marked, real, corners }: Readings,
   palette: Palette,
@@ -138,7 +142,10 @@ export function drawSets(
     const shadow =
       cast === undefined
         ? undefined
-        : shadows.get(sameShadow(looks[0]?.ground?.shadow ?? cast));
+        : (shadows.get(sameShadow(looks[0]?.ground?.shadow ?? cast)) ??
+          shadows.get(
+            sameShadow(beneathLine(looks[0]?.ground?.shadow ?? cast)),
+          ));
     if (cast !== undefined && shadow === undefined)
       throw new Error(`${place}: its shadow is no token (${cast})`);
     const paints = (
