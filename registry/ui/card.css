@@ -139,6 +139,13 @@
     border-radius: 0 0 var(--card-corner) var(--card-corner);
   }
 
+  /* Alone in it, a picture is the card, and a low one leaves no strip of ground below. */
+  .ui-card:has(> .ui-card__media:only-child) {
+    --card-padding: 0px;
+
+    min-height: 0;
+  }
+
   .ui-card__media:only-child {
     margin-block: calc(var(--card-padding) * -1);
     border-radius: var(--card-corner);
