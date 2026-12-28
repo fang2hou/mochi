@@ -257,10 +257,11 @@ export function drawingIn(element: Element): SeenDrawing {
           : Math.sqrt(Math.abs(a * d - b * c));
       const width = stroke === undefined ? 0 : px(style.strokeWidth) * scale;
       const last = paths.at(-1);
-      // Many lines of one colour are one layer.
+      // Many lines of one colour are one layer. Areas are not: where two overlap they would cut a hole.
       const hasHoles = style.fillRule === "evenodd";
       if (
         last !== undefined &&
+        fill === undefined &&
         !hasHoles &&
         last.hasHoles === undefined &&
         last.stroke === stroke &&

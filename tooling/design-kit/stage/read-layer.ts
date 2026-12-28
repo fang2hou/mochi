@@ -984,7 +984,7 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     const around = getComputedStyle(element);
     const width = px(style.width);
     const height = isLine ? px(style.borderTopWidth) : px(style.height);
-    const x = isAlone
+    const x = isAlone && /flex|grid/.test(around.display)
       ? (wide - width) / 2
       : pseudo === "::before"
         ? px(around.paddingLeft)
@@ -1285,8 +1285,12 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       points.every((each) => each === undefined);
     const words = fieldWords(element) ?? (element.textContent ?? "").trim();
 
-    if (isWords && isBare && !isRoot && note.slot === undefined)
-      return readText(element, words, box, [width, height], note);
+    if (isWords && isBare && !isRoot && note.slot === undefined) {
+      const text = readText(element, words, box, [width, height], note);
+      return common.absolute === undefined
+        ? text
+        : { ...text, absolute: common.absolute };
+    }
 
     let children: SeenLayer[];
     if (isWords) {
