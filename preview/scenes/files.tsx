@@ -23,7 +23,7 @@ export default function FilesScene() {
   const beat = useBeats(400, 500, 900);
   return (
     <Scene name="files" beat={beat} ground="desk">
-      <div className="pv-papers">
+      <div className="pv-kept-files">
         <div className="pv-paper">
           <svg viewBox="0 0 160 120" aria-hidden>
             <path fill="#dfe7ec" d="M0 0h160v120H0Z" />

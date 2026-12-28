@@ -2,8 +2,9 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
-    "support-request": "Support request",
-    "help-center": "Help center",
+    files: "檔案",
+    "support-request": "客服案件",
+    "help-center": "說明中心",
     "status-page": "服務狀態頁",
     notifications: "通知",
     "page-contents": "頁面目錄",

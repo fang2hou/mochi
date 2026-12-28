@@ -7,7 +7,7 @@ export default {
     exampleStates: "Chargement, vide, erreur",
     files: "Fichiers",
     folders: "Dossiers",
-    search: "Rechercher des fichiers",
+    search: "Rechercher",
     upload: "Téléverser",
     uploadTo: (name: string) => `Téléverser dans ${name}`,
     done: "Terminé",

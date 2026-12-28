@@ -88,7 +88,7 @@ export const texts = defineTexts({
     theo: "高橋 颯太",
     priya: "村上 凛",
     samuel: "岡田 誠一",
-    nora: "森 菜々子",
+    nora: "松井 菜々子",
     budget: "2027年度予算案",
     budgetLine: "「2027年度予算案」にコメント",
     budgetVerb: "がコメントしました",
@@ -480,7 +480,9 @@ function NewsList({ news, unread, opened, onOpen }: NewsListProps) {
             onClick={() => onOpen(id)}
           >
             {by === undefined ? (
-              <Icon icon={ReceiptText} sign />
+              <Avatar name={matter} aria-hidden>
+                <Icon icon={ReceiptText} size={20} />
+              </Avatar>
             ) : (
               <Avatar name={by} size="regular" aria-hidden />
             )}
@@ -841,6 +843,7 @@ function Settings() {
                   <TableCell key={place} numeric>
                     <Switch
                       size="small"
+                      style={{ marginInlineStart: "auto" }}
                       label={t.switchName(name, placeName)}
                       disabled={id === "signIn mail"}
                       checked={on.includes(id)}

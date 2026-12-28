@@ -23,10 +23,13 @@ export function useFollowEnd(): RefCallback<HTMLElement> {
       subtree: true,
       characterData: true,
     });
+    const size = new ResizeObserver(toEnd);
+    for (const child of view.children) size.observe(child);
     view.addEventListener("scroll", onScroll, { passive: true });
     toEnd();
     return () => {
       growth.disconnect();
+      size.disconnect();
       view.removeEventListener("scroll", onScroll);
     };
   }, []);

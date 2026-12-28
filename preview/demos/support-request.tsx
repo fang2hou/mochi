@@ -7,7 +7,7 @@ import {
   Paperclip,
   UserRoundCheck,
 } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Accordion,
   AccordionItem,
@@ -43,6 +43,7 @@ import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Surface } from "../../registry/ui/surface";
 import { Textarea } from "../../registry/ui/textarea";
 import { Timeline, TimelineItem } from "../../registry/ui/timeline";
+import { useFollowEnd } from "../../registry/ui/use-follow-end";
 import { useNarrow } from "../../registry/ui/use-narrow";
 import {
   type DemoMeta,
@@ -536,7 +537,7 @@ function Request() {
   const [owner, setOwner] = useState<Owner>("ben");
   const isPhone = useNarrow(700);
   const nextId = useRef(1);
-  const view = useRef<HTMLDivElement>(null);
+  const view = useFollowEnd();
   const [entries, setEntries] = useState<readonly Entry[]>([
     {
       id: "ask",
@@ -569,10 +570,6 @@ function Request() {
       files: [t.noteFile],
     },
   ]);
-  useLayoutEffect(() => {
-    const own = view.current;
-    if (own !== null) own.scrollTop = own.scrollHeight;
-  }, [entries.length]);
 
   const add = (...added: readonly Omit<Entry, "id" | "by" | "at">[]) =>
     setEntries((now) => [
@@ -621,7 +618,9 @@ function Request() {
                 add(statusEntry(next));
               }}
               align="end"
-              style={isPhone ? { flex: "1 1 200px" } : { width: 208 }}
+              style={
+                isPhone ? { flex: "1 1 auto", width: "auto" } : { width: 208 }
+              }
             />
             <SimpleSelect
               label={t.assignee}
@@ -645,7 +644,9 @@ function Request() {
                 });
               }}
               align="end"
-              style={isPhone ? { flex: "1 1 112px" } : { width: 148 }}
+              style={
+                isPhone ? { flex: "1 1 auto", width: "auto" } : { width: 148 }
+              }
             />
           </PageHeaderActions>
         </PageHeader>

@@ -10,7 +10,13 @@ import {
   UserPlus,
   X,
 } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Attachment } from "../../registry/ui/attachment";
 import { Avatar } from "../../registry/ui/avatar";
 import {
@@ -815,6 +821,7 @@ function ShareDialog({ entries, open, onOpenChange }: ShareDialogProps) {
                   label={t.right}
                   size="small"
                   align="end"
+                  style={{ width: 148 }}
                   value={guest.right}
                   options={rights}
                   onValueChange={(next) =>
@@ -878,7 +885,7 @@ function AsList({ entries, chosen, onChoose, onOpen }: EntriesProps) {
   const locale = useUiLocale();
   return (
     <ScrollArea
-      style={{ height: "100%" }}
+      style={inPadding}
       header={
         <ListHeader {...layout}>
           <span>{t.name}</span>
@@ -943,10 +950,16 @@ function AsList({ entries, chosen, onChoose, onOpen }: EntriesProps) {
   );
 }
 
+// The bar stands in the padding of the panel, so both edges of the rows are level.
+const inPadding = {
+  height: "100%",
+  "--scroll-track-inset": "-14px",
+} as CSSProperties;
+
 function AsTiles({ entries, chosen, onChoose, onOpen }: EntriesProps) {
   const t = useTexts(texts);
   return (
-    <ScrollArea style={{ height: "100%" }}>
+    <ScrollArea style={inPadding}>
       <div
         style={{
           display: "grid",

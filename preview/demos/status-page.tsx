@@ -1,4 +1,12 @@
-import { Activity, Bell, BellRing } from "lucide-react";
+import {
+  Activity,
+  Bell,
+  BellRing,
+  CircleAlert,
+  CircleCheck,
+  CloudOff,
+  Wrench,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   Accordion,
@@ -7,7 +15,7 @@ import {
   AccordionTrigger,
 } from "../../registry/ui/accordion";
 import { Badge } from "../../registry/ui/badge";
-import { Button } from "../../registry/ui/button";
+import { Button, IconButton } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { Checkbox, CheckboxGroup } from "../../registry/ui/checkbox";
 import { ContentTransition } from "../../registry/ui/content-transition";
@@ -47,6 +55,7 @@ import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { StateStrip, type StripDay } from "../../registry/ui/state-strip";
 import type { StateTone } from "../../registry/ui/state-sign";
 import { Timeline, TimelineItem } from "../../registry/ui/timeline";
+import { useNarrow } from "../../registry/ui/use-narrow";
 import {
   type DemoMeta,
   defineTexts,
@@ -524,6 +533,7 @@ function Earlier() {
 
 function Now() {
   const t = useTexts(texts);
+  const isPhone = useNarrow(600);
   const [isAsking, setIsAsking] = useState(false);
   const [followed, setFollowed] = useState<readonly ServiceId[]>([]);
   const isFollowing = followed.length > 0;
@@ -533,13 +543,23 @@ function Now() {
         <PageHeader>
           <PageTitle icon={Activity} title={t.title} />
           <PageHeaderActions>
-            <Button
-              tone={isFollowing ? "secondary" : "primary"}
-              leading={<Icon icon={isFollowing ? BellRing : Bell} />}
-              onClick={() => setIsAsking(true)}
-            >
-              {isFollowing ? t.following : t.follow}
-            </Button>
+            {isPhone ? (
+              <IconButton
+                label={isFollowing ? t.following : t.follow}
+                tone={isFollowing ? "secondary" : "primary"}
+                onClick={() => setIsAsking(true)}
+              >
+                <Icon icon={isFollowing ? BellRing : Bell} />
+              </IconButton>
+            ) : (
+              <Button
+                tone={isFollowing ? "secondary" : "primary"}
+                leading={<Icon icon={isFollowing ? BellRing : Bell} />}
+                onClick={() => setIsAsking(true)}
+              >
+                {isFollowing ? t.following : t.follow}
+              </Button>
+            )}
           </PageHeaderActions>
         </PageHeader>
         <PageBody
@@ -612,11 +632,12 @@ function AllStates() {
       <SegmentedControl
         label={t.state}
         widths="own"
+        shorten="auto"
         options={[
-          { value: "up", label: t.stateUp },
-          { value: "planned", label: t.statePlanned },
-          { value: "down", label: t.stateDown },
-          { value: "unknown", label: t.stateUnknown },
+          { value: "up", label: t.stateUp, short: CircleCheck },
+          { value: "planned", label: t.statePlanned, short: Wrench },
+          { value: "down", label: t.stateDown, short: CircleAlert },
+          { value: "unknown", label: t.stateUnknown, short: CloudOff },
         ]}
         value={state === "retrying" ? "unknown" : state}
         onValueChange={setState}

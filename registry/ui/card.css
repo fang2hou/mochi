@@ -13,6 +13,10 @@
     /* A lower card would have to flatten its corners. */
     min-height: round(up, var(--card-corner) * 2, 1px);
     padding: var(--card-padding);
+  }
+
+  /* Over the radius a surface has by itself. */
+  .ui-card.ui-surface-area {
     border-radius: var(--card-corner);
   }
 
@@ -161,7 +165,7 @@
     position: static;
     padding: 0;
     border: 0;
-    border-radius: var(--surface-radius-card);
+    border-radius: var(--card-corner);
     corner-shape: squircle;
     background: none;
     color: inherit;
@@ -174,14 +178,6 @@
 
   button.ui-card__link {
     width: 100%;
-  }
-
-  .ui-card--small .ui-card__link {
-    border-radius: var(--surface-radius-section);
-  }
-
-  .ui-card--large .ui-card__link {
-    border-radius: var(--surface-radius-dialog);
   }
 
   .ui-card__link::after {

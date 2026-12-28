@@ -838,7 +838,7 @@ function ArticleText({ article }: { readonly article: Article }) {
   const t = useTexts(texts);
   const [rating, setRating] = useState<Rating>();
   return (
-    <Card size="large">
+    <Card>
       <Prose>
         <h1>{article.title}</h1>
         <p>{article.lead}</p>
@@ -864,7 +864,9 @@ function ArticleText({ article }: { readonly article: Article }) {
               ? t.thanks
               : t.sorry}
         </strong>
-        <MessageRating value={rating} onValueChange={setRating} />
+        <div style={{ display: "flex", gap: "var(--group-gap)" }}>
+          <MessageRating value={rating} onValueChange={setRating} />
+        </div>
       </div>
     </Card>
   );
@@ -973,31 +975,21 @@ function HelpCenter() {
                         style={{
                           display: "grid",
                           gridTemplateColumns:
-                            "repeat(auto-fit, minmax(min(100%, 156px), 1fr))",
+                            "repeat(auto-fit, minmax(max(144px, 30%), 1fr))",
                           gap: "var(--space-6)",
                         }}
                       >
                         {subjects.map(({ id, icon, name }) => (
                           <Card key={id} size="small">
-                            <div
-                              style={{
-                                display: "flex",
-                                flex: 1,
-                                alignItems: "center",
-                                gap: "var(--space-6)",
-                                minHeight: 40,
-                              }}
-                            >
-                              <Icon icon={icon} size={20} />
-                              <CardTitle>
-                                <CardLink
-                                  render={<button type="button" />}
-                                  onClick={() => goSubject(id)}
-                                >
-                                  {name}
-                                </CardLink>
-                              </CardTitle>
-                            </div>
+                            <Icon icon={icon} size={20} />
+                            <CardTitle style={{ marginTop: "auto" }}>
+                              <CardLink
+                                render={<button type="button" />}
+                                onClick={() => goSubject(id)}
+                              >
+                                {name}
+                              </CardLink>
+                            </CardTitle>
                           </Card>
                         ))}
                       </div>

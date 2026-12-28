@@ -40,13 +40,13 @@ export default {
     approved: "Approuvé. Théo a été prévenu.",
     declined: "Refusé. Théo a été prévenu.",
     move: "Déménagement des bureaux",
-    moveLine: "Vous a mentionné(e) dans Déménagement des bureaux",
-    moveVerb: "vous a mentionné(e)",
+    moveLine: "Vous mentionne dans Déménagement des bureaux",
+    moveVerb: "vous mentionne",
     moveText:
       "Claire, tu connais le nouveau propriétaire. Pourrais-tu lui demander quand nous aurons les clés ?",
     review: "Bilan de l’année",
-    reviewLine: "Vous a invité(e) à Bilan de l’année",
-    reviewVerb: "vous a invité(e)",
+    reviewLine: "Vous invite à Bilan de l’année",
+    reviewVerb: "vous invite",
     reviewText:
       "Une demi-heure, sans présentation. Venez avec une réalisation dont vous êtes fiers.",
     reviewWhen: "Jeu. 18 déc., de 16:00 à 16:30",
