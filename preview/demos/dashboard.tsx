@@ -325,7 +325,8 @@ function Figures({ days, earlier }: FiguresProps) {
       style={
         isPhone
           ? { gridAutoFlow: "row", gridTemplateColumns: "repeat(2, 1fr)" }
-          : undefined
+          : // A figure of eight digits needs more room than a count.
+            { gridTemplateColumns: "1.4fr 1fr 1fr" }
       }
     >
       {tile("sales", t.sales, money, "up")}

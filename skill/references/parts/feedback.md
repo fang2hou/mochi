@@ -16,7 +16,7 @@ Files: `feedback.tsx`, `feedback.css`. Comes with: `button`, `part`, `rest-unsee
 - `DrawnCheck`: `size?: 16 | 20`; plus the props of `<svg>`
 - `FeedbackButton`: `tone: ButtonTone`, `size?: ButtonSize`, `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`, `feedback: Feedback`, `workingLabel?: string`, `doneLabel?: string`; plus the props of Base UI `Button`
 
-Also exports: `useFeedback(): { readonly state: Feedback; readonly run: (task: () => Promise<boolean | void>) => Promise<void>; }`.
+Also exports: `useFeedback({ onError = console.error, }: FeedbackOptions = {}): { readonly state: Feedback; readonly run: (task: () => Promise<boolean | void>) => Promise<void>; }`.
 
 ## Types
 

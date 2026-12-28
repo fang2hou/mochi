@@ -21,13 +21,24 @@ export type Feedback = "idle" | "working" | "done";
 const doneHoldMs = 1600;
 const checkDrawnMs = 340;
 
-export function useFeedback(): {
+export interface FeedbackOptions {
+  // Is given what the task has thrown, for the page to say so. Without it the error goes to the console.
+  readonly onError?: (error: unknown) => void;
+}
+
+export function useFeedback({
+  onError = console.error,
+}: FeedbackOptions = {}): {
   readonly state: Feedback;
   readonly run: (task: () => Promise<boolean | void>) => Promise<void>;
 } {
   const [state, setState] = useState<Feedback>("idle");
   const timer = useRef<number>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  const told = useRef(onError);
+  useEffect(() => {
+    told.current = onError;
+  }, [onError]);
   const run = useCallback(async (task: () => Promise<boolean | void>) => {
     window.clearTimeout(timer.current);
     setState("working");
@@ -35,7 +46,7 @@ export function useFeedback(): {
     try {
       succeeded = (await task()) !== false;
     } catch (error) {
-      console.error(error);
+      told.current(error);
     }
     setState(succeeded ? "done" : "idle");
     if (succeeded)

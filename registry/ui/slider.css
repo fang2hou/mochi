@@ -28,6 +28,14 @@
     font-weight: 700;
   }
 
+  /* Among groups with a legend it is one of them. */
+  .ui-fieldset ~ .ui-slider .ui-slider__label,
+  .ui-slider:has(~ .ui-fieldset) .ui-slider__label {
+    color: var(--color-text);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
   .ui-slider__value {
     margin-inline-start: auto;
     color: var(--color-text);

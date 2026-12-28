@@ -115,9 +115,20 @@
     color: var(--color-text-3);
   }
 
-  .ui-payment-method__text {
+  /* What stands at the end goes below the name where the name has not all of its line beside it. */
+  .ui-payment-method__words {
+    display: flex;
     flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
     min-width: 0;
+  }
+
+  .ui-payment-method__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .ui-payment-method__name {
@@ -136,7 +147,9 @@
   }
 
   .ui-payment-method__trailing {
+    display: flex;
     flex: none;
+    max-width: 100%;
   }
 
   .ui-payment-method > .ui-payment-method__panel[data-framed] {
