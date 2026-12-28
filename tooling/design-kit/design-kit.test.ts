@@ -1,0 +1,172 @@
+import { expect, test } from "bun:test";
+import {
+  cornersApart,
+  drawnRadius,
+  smoothedOutline,
+  smoothing,
+  squircleOutline,
+} from "./kit/corner";
+import { followed, ruleFor } from "./kit/follow";
+import { Locals } from "./kit/locals";
+import { inDensities } from "./kit/measures";
+import { colorNames, Palette } from "./kit/palette";
+import { scaledPath } from "./kit/paths";
+import { lengthNamed, lengthsOf, markedColor } from "./marks";
+import { looks } from "./open-stage";
+import { decisionsOf } from "./own";
+
+test("a path in another size keeps its flags and says where it begins", () => {
+  expect(scaledPath("m6 9 6 6 6-6", 2)).toBe("M12 18l12 12l12 -12");
+  expect(scaledPath("M4 4a2 2 0 01.5.5z", 2)).toBe("M8 8a4 4 0 0 1 1 1z");
+});
+
+test("a value is named by the fewest properties that decide on it", () => {
+  const locals = new Locals<number>();
+  for (const size of ["small", "large"])
+    for (const state of ["rest", "hover"])
+      locals.note("Part/height", { size, state }, size, 1);
+  expect([...locals.settle().keys()]).toEqual([
+    "Part/height/small",
+    "Part/height/large",
+  ]);
+});
+
+test("a marked length is found again, and no other one is taken for it", () => {
+  const tokens = lengthsOf({
+    colors: [],
+    goldColors: [],
+    shadows: [],
+    lengths: [
+      { name: "--space-4", value: "8px" },
+      { name: "--group-gap", value: "8px" },
+    ],
+  });
+  expect(tokens.map(({ marked }) => lengthNamed(tokens, marked)?.name)).toEqual(
+    ["--space-4", "--group-gap"],
+  );
+  expect(lengthNamed(tokens, 8)).toBeUndefined();
+});
+
+test("every colour token has a mark of its own", () => {
+  const marks = Array.from({ length: 400 }, (_, index) =>
+    markedColor(index).join(),
+  );
+  expect(new Set(marks).size).toBe(marks.length);
+});
+
+test("three tokens that begin alike are a group", () => {
+  const names = colorNames([
+    "--color-ai",
+    "--color-ai-tint",
+    "--color-ai-line",
+    "--color-row-hover",
+  ]);
+  expect([...names.values()]).toEqual([
+    "color/ai",
+    "color/ai/tint",
+    "color/ai/line",
+    "color/row-hover",
+  ]);
+});
+
+// A radius as the browser has it, and the box: a button, a card, a sheet, a field and a swatch too low for theirs.
+const boxes = [
+  [18.5, 120, 36],
+  [62.9, 400, 200],
+  [85.1, 800, 600],
+  [25.9, 320, 40],
+  [85.1, 88, 88],
+] as const;
+
+test("a corner lies less than a quarter of a pixel beside that of the browser", () => {
+  for (const [css, width, height] of boxes) {
+    const drawn = drawnRadius(css, width, height);
+    expect(
+      cornersApart(
+        squircleOutline(css, width, height),
+        smoothedOutline(drawn, smoothing, width, height),
+      ),
+    ).toBeLessThan(0.25);
+  }
+});
+
+test("the measure for corners sees the wrong smoothing, and a radius the box has no room for", () => {
+  const off = (index: number, radius: number, smooth: number) => {
+    const [css, width, height] = boxes[index] ?? boxes[0];
+    return cornersApart(
+      squircleOutline(css, width, height),
+      smoothedOutline(radius, smooth, width, height),
+    );
+  };
+  expect(off(2, 85.1 / 1.85, 0.6)).toBeGreaterThan(0.5);
+  expect(off(3, 25.9 / 1.85, 0.6)).toBeGreaterThan(0.5);
+  expect(off(4, 85.1 / 1.85, 0.6)).toBeGreaterThan(0.5);
+});
+
+test("a rule gives the first style exactly and follows the others", () => {
+  const inputs = new Map([
+    ["main", ["#204060", "#802040", "#208040"]],
+    ["ground", ["#f0f0f0", "#f8f0e8", "#e8f0f8"]],
+  ]);
+  // Half way between the main colour and white.
+  const samples = ["#90a0b0", "#c090a0", "#90c0a0"];
+  const rule = ruleFor(samples, inputs);
+  for (const [index, sample] of samples.entries()) {
+    const made = followed(rule, (name) => inputs.get(name)?.[index] ?? "");
+    const apart = [1, 3, 5].map((at) =>
+      Math.abs(
+        Number.parseInt(made.slice(at, at + 2), 16) -
+          Number.parseInt(sample.slice(at, at + 2), 16),
+      ),
+    );
+    expect(Math.max(...apart)).toBeLessThanOrEqual(index === 0 ? 1 : 3);
+  }
+});
+
+test("what deletes keeps its colour, even where it is that of the main button", () => {
+  const seen = looks.map((_, index) => {
+    const main = `rgb(${120 + index} 30 ${index * 5})`;
+    const value = (name: string) =>
+      /accent-ink|danger/.test(name) ? main : `rgb(${index} ${index} ${index})`;
+    return {
+      goldColors: [],
+      lengths: [],
+      shadows: [],
+      colors: [
+        "accent-ink",
+        "accent-fill",
+        "accent-tint",
+        "text",
+        "text-strong",
+        "text-2",
+        "desk",
+        "surface",
+        "border",
+        "danger-solid",
+      ].map((name) => ({ name: `--color-${name}`, value: value(name) })),
+    };
+  });
+  const rules = new Palette(seen).rules();
+  expect(rules.get("light/color/accent/ink")).toEqual({
+    kind: "same",
+    as: "input light/main",
+  });
+  expect(rules.get("light/color/danger-solid")?.kind).toBe("fixed");
+});
+
+test("a compact control loses what a roomy one gains", () => {
+  expect(inDensities("control", 36)).toEqual([36, 32, 40]);
+  expect(inDensities("control", 20)).toEqual([20, 18, 22]);
+  expect(inDensities("room", 16)).toEqual([16, 12, 20]);
+});
+
+test("three decisions are read, and anything else is refused", () => {
+  expect(decisionsOf(["#1f6f78", "#f6c98a", " -0.5"])).toEqual({
+    main: "#1f6f78",
+    highlight: "#f6c98a",
+    warmth: -0.5,
+  });
+  expect(() => decisionsOf(["teal", "#f6c98a", "0"])).toThrow();
+  expect(() => decisionsOf(["#1f6f78", "#f6c98a", "2"])).toThrow();
+  expect(() => decisionsOf(["#1f6f78", "#f6c98a"])).toThrow();
+});

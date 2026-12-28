@@ -4,23 +4,25 @@ mochi: React 19 components on Base UI (`@base-ui/react`) with plain CSS, distrib
 
 ## Commands
 
-| Command                    | What it does                                                                                                                                      |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mise run install`         | Install dependencies and turn on the pre-push hook                                                                                                |
-| `mise run dev`             | The preview with hot reload; `PORT=…` chooses the port                                                                                            |
-| `mise run serve`           | Build the preview and serve the static result                                                                                                     |
-| `mise run check`           | `bun lint`, `bun fmt --check`, `bun check`, `bun test`, registry, themes, design, `check:examples`, `check:texts` and `check:site`, side by side  |
-| `mise run fonts`           | Write the font sheets of IBM Plex and copy their files into the preview                                                                           |
-| `mise run fonts:make`      | Make the files of Outfit, M PLUS 1p and LINE Seed KR and their sheets anew; needed only when a decision about them changes                        |
-| `mise run registry`        | Write `registry.json` and the catalogue of the skill from the files                                                                               |
-| `mise run themes`          | Write the sheets of the themes from `tokens.css` and their decisions                                                                              |
-| `mise run review <folder>` | Look for breaches of the design in source                                                                                                         |
-| `mise run check:design`    | Names that stand for nothing, insides of other parts and values written by hand, with the right way; in a second, so after every change of styles |
-| `mise run perf`            | What the changed parts cost beside bare Base UI or HTML; `mise run perf <part>` for one, `--all` for every part                                   |
-| `mise run check:site`      | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine                                               |
-| `mise run check:examples`  | Compile the code of every example as it is copied from the preview                                                                                |
-| `mise run check:texts`     | Name the texts a further language lacks                                                                                                           |
-| `mise run publish`         | `check` for `main`, unless its tree has passed, then put it on the site; `--dry-run` does all but the push                                        |
+| Command                            | What it does                                                                                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mise run install`                 | Install dependencies and turn on the pre-push hook                                                                                                |
+| `mise run dev`                     | The preview with hot reload; `PORT=…` chooses the port                                                                                            |
+| `mise run serve`                   | Build the preview and serve the static result                                                                                                     |
+| `mise run check`                   | `bun lint`, `bun fmt --check`, `bun check`, `bun test`, registry, themes, design, `check:examples`, `check:texts` and `check:site`, side by side  |
+| `mise run fonts`                   | Write the font sheets of IBM Plex and copy their files into the preview                                                                           |
+| `mise run fonts:make`              | Make the files of Outfit, M PLUS 1p and LINE Seed KR and their sheets anew; needed only when a decision about them changes                        |
+| `mise run registry`                | Write `registry.json` and the catalogue of the skill from the files                                                                               |
+| `mise run themes`                  | Write the sheets of the themes from `tokens.css` and their decisions                                                                              |
+| `mise run review <folder>`         | Look for breaches of the design in source                                                                                                         |
+| `mise run check:design`            | Names that stand for nothing, insides of other parts and values written by hand, with the right way; in a second, so after every change of styles |
+| `mise run perf`                    | What the changed parts cost beside bare Base UI or HTML; `mise run perf <part>` for one, `--all` for every part                                   |
+| `mise run check:site`              | Build the preview and open every page in every language in Chrome; `--webkit` takes Safari's engine                                               |
+| `mise run check:examples`          | Compile the code of every example as it is copied from the preview                                                                                |
+| `mise run check:texts`             | Name the texts a further language lacks                                                                                                           |
+| `mise run design-kit`              | Build `design/mochi.figcraft`, the parts for designers; with the name of a part a draft of it alone, with `--own` a theme from three colours      |
+| `mise run design-kit:check <part>` | Compare parts of it with the real ones in Chrome; asked for by hand, never in a push                                                              |
+| `mise run publish`                 | `check` for `main`, unless its tree has passed, then put it on the site; `--dry-run` does all but the push                                        |
 
 Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. No GitHub workflow, no tags, no releases. A tool's defaults stand; an override needs a one-sentence reason in the pull request.
 
@@ -30,6 +32,7 @@ Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biom
 - `preview/texts/`: the texts of the further languages.
 - `preview/`: the Vite app. `preview/demos/<name>.tsx` is one demo per component; `preview/scenes/<name>.tsx` is what its tile on the opening page shows; `preview/src` is the frame, `preview/example-code.ts` makes the code of the examples.
 - `tooling/`: the registry generator and its contract check.
+- `design/mochi.figcraft`: the design kit, written by `mise run design-kit` from the tokens and the running parts, and never by hand. The generator is `tooling/design-kit/`, one description for each part in `parts/`, and its `README.md` says how to add one. Neither goes to a project or onto the site.
 - `brand/`: the letters of the name. They are outlines from the font Tokyo Matcha by Khurasan Studio, free for personal and commercial use; the font itself is neither here nor on the site. `mochi.vectorcraft` is the source, one artboard per ground, and the SVGs are its export: `vectorcraft-cli run --in brand/mochi.vectorcraft --cmd document.export --params '{"path":"brand/mochi.svg","range":"all","includeArtboardFill":false,"svg":{"decimals":2}}'`. `tooling/brand.ts` holds the paths of `mochi-letters.svg`; bring a change there by hand.
 - No font sheet is edited by hand. `fonts.css` (Outfit), `fonts-ja.css` (M PLUS 1p) and `fonts-ko.css` (LINE Seed KR) and their files are made by `mise run fonts:make` from pinned sources and checked in; the decisions are at the head of `tooling/make-fonts.py`. `fonts-zh.css` and `fonts-zh-hant.css` are written by `mise run fonts` from the official packages of IBM Plex, whose name is reserved, so its files stay as they are; their line is in `tooling/plex-fonts.ts`.
 - `theme-<name>.css`: written by `mise run themes`, never by hand. `skill/scripts/theme-colours.ts` is the one calculation, for the sheets, the maker on the tokens page and `skill/scripts/theme.ts`; `tooling/theme-presets.ts` has the decisions of each preset and, under `hand`, what the eye has corrected. A change in `tokens.css` asks for `mise run themes`.
