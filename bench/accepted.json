@@ -125,12 +125,12 @@
     "updateStyled": 0,
     "updateForced": 0,
     "actRenders": 107,
-    "actForced": 7,
+    "actForced": 9,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 3.9,
-    "css": 3.7
+    "js": 5.1,
+    "css": 4.6
   },
   "alternatives": {
     "nodes": 20,
@@ -220,12 +220,12 @@
     "updateStyled": 0,
     "updateForced": 0,
     "actRenders": 0,
-    "actForced": 1,
+    "actForced": 2,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 4.6,
-    "css": 3.3
+    "js": 5.7,
+    "css": 3.6
   },
   "attendee-list": {
     "nodes": 12,
@@ -540,15 +540,15 @@
     "mountForced": 0,
     "updateRenders": 3,
     "updateCommits": 1,
-    "updateStyled": 23,
+    "updateStyled": 16,
     "updateForced": 0,
     "actRenders": 0,
-    "actForced": 1,
+    "actForced": 0,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 2.7,
-    "css": 0.8
+    "js": 4.2,
+    "css": 0.9
   },
   "checkpoint": {
     "nodes": 13,
@@ -756,8 +756,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 7.5,
-    "css": 4.3
+    "js": 8.2,
+    "css": 5.3
   },
   "content-transition": {
     "nodes": 4,
@@ -904,12 +904,12 @@
     "updateStyled": 0,
     "updateForced": 0,
     "actRenders": 83,
-    "actForced": 7,
+    "actForced": 9,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 5.5,
-    "css": 3.7
+    "js": 6.5,
+    "css": 4.6
   },
   "dictation": {
     "nodes": 69,
@@ -1113,12 +1113,12 @@
     "updateStyled": 0,
     "updateForced": 0,
     "actRenders": 11,
-    "actForced": 4,
+    "actForced": 5,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 3.9,
-    "css": 1.9
+    "js": 4.9,
+    "css": 2.1
   },
   "file-drop": {
     "nodes": 15,
@@ -1359,13 +1359,13 @@
     "updateCommits": 1,
     "updateStyled": 0,
     "updateForced": 0,
-    "actRenders": 115,
-    "actForced": 14,
+    "actRenders": 122,
+    "actForced": 17,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 3.6,
-    "css": 1.8
+    "js": 4,
+    "css": 1.9
   },
   "menubar": {
     "nodes": 4,
@@ -1378,13 +1378,13 @@
     "updateCommits": 1,
     "updateStyled": 0,
     "updateForced": 0,
-    "actRenders": 142,
-    "actForced": 14,
+    "actRenders": 149,
+    "actForced": 17,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 3.6,
-    "css": 2
+    "js": 4,
+    "css": 2.1
   },
   "message": {
     "nodes": 6,
@@ -1482,7 +1482,7 @@
     "css": 0.4
   },
   "model-picker": {
-    "nodes": 12,
+    "nodes": 13,
     "listeners": 0,
     "observers": 1,
     "mountRenders": 18,
@@ -1490,15 +1490,15 @@
     "mountForced": 0,
     "updateRenders": 18,
     "updateCommits": 1,
-    "updateStyled": 41,
-    "updateForced": 1,
-    "actRenders": 130,
-    "actForced": 14,
+    "updateStyled": 32,
+    "updateForced": 0,
+    "actRenders": 137,
+    "actForced": 18,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 7.9,
-    "css": 2.2
+    "js": 9.5,
+    "css": 2.3
   },
   "navigation-menu": {
     "nodes": 10,
@@ -1744,8 +1744,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 7.9,
-    "css": 2
+    "js": 8.7,
+    "css": 2.6
   },
   "payment-method": {
     "nodes": 30,
@@ -2272,12 +2272,12 @@
     "updateStyled": 1,
     "updateForced": 0,
     "actRenders": 137,
-    "actForced": 15,
+    "actForced": 16,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 4.8,
-    "css": 3.5
+    "js": 5.8,
+    "css": 3.8
   },
   "selection-indicator": {
     "nodes": 9,
@@ -2367,12 +2367,12 @@
     "updateStyled": 1,
     "updateForced": 0,
     "actRenders": 137,
-    "actForced": 15,
+    "actForced": 16,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 5.2,
-    "css": 3.1
+    "js": 6.2,
+    "css": 4
   },
   "skeleton": {
     "nodes": 3,
@@ -2399,18 +2399,18 @@
     "observers": 10,
     "mountRenders": 23,
     "mountCommits": 1,
-    "mountForced": 10,
+    "mountForced": 11,
     "updateRenders": 30,
     "updateCommits": 2,
-    "updateStyled": 98,
+    "updateStyled": 85,
     "updateForced": 1,
     "actRenders": 0,
     "actForced": 0,
     "layers": 17,
     "endless": 9,
     "restWork": 0,
-    "js": 10.3,
-    "css": 3.8
+    "js": 11.4,
+    "css": 5.4
   },
   "slider": {
     "nodes": 7,
@@ -2812,7 +2812,7 @@
     "css": 0.4
   },
   "tool-call": {
-    "nodes": 20,
+    "nodes": 21,
     "listeners": 0,
     "observers": 3,
     "mountRenders": 21,
@@ -2827,8 +2827,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 11.7,
-    "css": 4.6
+    "js": 13.3,
+    "css": 5.7
   },
   "toolbar": {
     "nodes": 12,
@@ -2888,7 +2888,7 @@
     "css": 4.6
   },
   "transit-card": {
-    "nodes": 35,
+    "nodes": 37,
     "listeners": 0,
     "observers": 2,
     "mountRenders": 12,
@@ -2896,15 +2896,15 @@
     "mountForced": 0,
     "updateRenders": 12,
     "updateCommits": 1,
-    "updateStyled": 348,
+    "updateStyled": 174,
     "updateForced": 0,
     "actRenders": 0,
     "actForced": 0,
     "layers": 3,
     "endless": 0,
     "restWork": 0,
-    "js": 16,
-    "css": 5
+    "js": 17.5,
+    "css": 6.1
   },
   "transit-gate": {
     "nodes": 20,
