@@ -709,7 +709,7 @@ const id = toast.add({
     not: "a ratio or quota (`meter`), or a static recording waveform.",
   },
   "read-aloud": {
-    use: "Last control in `MessageActions` to read a reply aloud, pause, resume, and stop; the app provides the voice.",
+    use: "Last control in `MessageActions` to read a reply aloud, pause, resume, and stop; the app provides the voice. It keeps room for the stop button from the start; set `centered` where it stands alone.",
     not: "live voice chat (`voice-conversation`) or a general audio player.",
   },
   "message-queue": {

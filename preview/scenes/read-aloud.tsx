@@ -1,35 +1,35 @@
-import { Volume2 } from "lucide-react";
-import { IconPieces } from "../src/icon-pieces";
+import {
+  Message,
+  MessageActions,
+  MessageContent,
+  MessageCopyButton,
+} from "../../registry/ui/message";
+import { ReadAloud } from "../../registry/ui/read-aloud";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./read-aloud.css";
 
 export const texts = defineTexts({
-  ja: ["明日は", "晴れ、", "洗濯", "日和です。"],
-  zh: ["明天", "放晴，", "适合", "出去走走。"],
-  en: ["Sunny ", "tomorrow, ", "take ", "a walk."],
+  ja: { answer: "会議室は金曜日に空いています。" },
+  zh: { answer: "会议室周五下午空着。" },
+  en: { answer: "The room is free on Friday." },
 });
 
 export default function ReadAloudScene() {
-  const words = useTexts(texts);
-  const beat = useBeats(420, 420, 420, 700);
-  const at = beat === 0 ? 1 : beat - 1;
+  const t = useTexts(texts);
+  const beat = useBeats(900, 700);
   return (
     <Scene name="read-aloud" beat={beat}>
-      <div className="pv-read">
-        <IconPieces icon={Volume2} size={36} pieces={3} />
-        <p>
-          {words.map((word, index) => (
-            <span
-              key={word}
-              data-said={index <= at || undefined}
-              data-now={index === at || undefined}
-            >
-              {word}
-            </span>
-          ))}
-        </p>
-      </div>
+      <Message from="agent" className="pv-read">
+        <MessageContent>{t.answer}</MessageContent>
+        <MessageActions>
+          <MessageCopyButton />
+          <ReadAloud
+            state={beat === 1 ? "paused" : "playing"}
+            onStateChange={() => undefined}
+          />
+        </MessageActions>
+      </Message>
     </Scene>
   );
 }
