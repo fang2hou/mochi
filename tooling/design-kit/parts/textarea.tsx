@@ -14,7 +14,7 @@ export default describePart({
     state === "focus" ? ".ui-textarea__input" : ".ui-field-box",
   recognise: (element) => ({
     filled: String(
-      element.querySelector(":not(:placeholder-shown)textarea") !== null,
+      element.querySelector("textarea:not(:placeholder-shown)") !== null,
     ),
   }),
   render: ({ filled, state }) => (

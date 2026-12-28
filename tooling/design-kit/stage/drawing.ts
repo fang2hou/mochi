@@ -113,7 +113,7 @@ const opacityWithin = (shape: Element, svg: Element) => {
   let all = 1;
   for (
     let each: Element | null = shape;
-    each !== null && each !== svg;
+    each !== null && each !== svg.parentElement;
     each = each.parentElement
   )
     all *= Number(getComputedStyle(each).opacity);
@@ -138,6 +138,68 @@ function seenOutline(d: string, width: number, height: number) {
   });
   probe.remove();
   return seen.join("");
+}
+
+const boundsOf = (d: string) => {
+  const probe = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const path = document.createElementNS(probe.namespaceURI, "path");
+  path.setAttribute("d", d);
+  probe.append(path);
+  document.body.append(probe);
+  const box = (path as SVGPathElement).getBBox();
+  probe.remove();
+  return box;
+};
+
+// What covers its clip on every side is cut to the outline of the clip, also where it is the rim around a hole.
+function clipped(d: string, shape: Element) {
+  const id = /^url\("?#(.*?)"?\)/.exec(
+    shape.closest("[clip-path]")?.getAttribute("clip-path") ?? "",
+  )?.[1];
+  const to = id && document.getElementById(id)?.querySelector("path");
+  const outline = to ? to.getAttribute("d") : null;
+  if (!outline) return d;
+  const [first = "", ...rest] = d.split(/(?=M)/);
+  const [outer, inner] = [boundsOf(first), boundsOf(outline)];
+  const slack = 0.5;
+  const covers =
+    outer.x <= inner.x + slack &&
+    outer.y <= inner.y + slack &&
+    outer.x + outer.width >= inner.x + inner.width - slack &&
+    outer.y + outer.height >= inner.y + inner.height - slack;
+  return covers ? outline + rest.join("") : d;
+}
+
+// A dashed outline is the pieces of it that are drawn.
+function dashed(d: string, shape: SVGGraphicsElement) {
+  const given = getComputedStyle(shape).strokeDasharray;
+  if (given === "none" || !(shape instanceof SVGPathElement)) return d;
+  const length = shape.getTotalLength();
+  const unit = shape.hasAttribute("pathLength")
+    ? length / Number(shape.getAttribute("pathLength"))
+    : 1;
+  const dashes = given.split(/[ ,]+/).map((each) => px(each) * unit);
+  const start = -px(getComputedStyle(shape).strokeDashoffset) * unit;
+  const all = dashes.reduce((sum, each) => sum + each, 0);
+  if (all <= 0) return d;
+  const pieces: string[] = [];
+  let at = start - Math.ceil(start / all) * all;
+  for (let index = 0; at < length; index++) {
+    const end = at + (dashes[index % dashes.length] ?? 0);
+    const [from, to] = [Math.max(0, at), Math.min(length, end)];
+    if (index % 2 === 0 && to >= from && end > 0) {
+      const steps = Math.max(1, Math.ceil((to - from) / 2));
+      const points = Array.from({ length: steps + 1 }, (_, step) => {
+        const { x, y } = shape.getPointAtLength(
+          from + ((to - from) * step) / steps,
+        );
+        return `${x.toFixed(2)} ${y.toFixed(2)}`;
+      });
+      pieces.push(`M${points.join("L")}`);
+    }
+    at = end;
+  }
+  return pieces.join("");
 }
 
 /** Everything drawn in a box, in its pixels: as it is moved, turned and stretched by its place on the page. */
@@ -172,7 +234,8 @@ export function drawingIn(element: Element): SeenDrawing {
       )
         continue;
       const { a, b, c, d, e, f } = matrix;
-      const moved = movedPath(own, [a, b, c, d, e - box.x, f - box.y]);
+      const cut = dashed(clipped(own, shape), shape);
+      const moved = movedPath(cut, [a, b, c, d, e - box.x, f - box.y]);
       const outline = isClipped
         ? seenOutline(moved, box.width, box.height)
         : moved;

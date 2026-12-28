@@ -1458,9 +1458,17 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
             const room =
               before === undefined
                 ? 0
-                : each.box[0] - before.box[0] - before.box[2];
+                : each.box[0] -
+                  before.box[0] -
+                  before.box[2] -
+                  (margins.get(before)?.[1] ?? 0);
             if (room > 0)
-              margins.set(each, [0, 0, 0, Math.round(room * 2) / 2]);
+              margins.set(each, [
+                0,
+                margins.get(each)?.[1] ?? 0,
+                0,
+                Math.round(room * 2) / 2,
+              ]);
           }
         const [first, second] = flow;
         const isRow =
