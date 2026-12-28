@@ -16,7 +16,7 @@ export default describePart(
   {
     component: "Button",
     code: "<Button tone={tone} size={size}>{children}</Button>",
-    root: ".ui-button",
+    root: ".ui-button:not(.ui-suggestion)",
     variants: {
       tone: [
         "primary",
