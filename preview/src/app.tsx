@@ -46,7 +46,7 @@ import { LanguageSwitch } from "./language-switch";
 import { loadsAhead, loadWhenIdle, nothingToLoad } from "./loading";
 import { Mark, Wordmark } from "./mark";
 import { OpeningPage } from "./opening-page";
-import { RepositoryButton, StarButton } from "./repository-link";
+import { RepositoryButton } from "./repository-button";
 import { FrameSkeleton, PageSkeleton } from "./page-skeletons";
 import { chatCode, codeFor, pageName, pageOf, propsCode } from "./pages";
 import { PartPage } from "./part-page";
@@ -252,7 +252,7 @@ function Head({ navigation }: HeadProps) {
             <Mark size={28} />
             <Wordmark />
           </a>
-          <StarButton />
+          <RepositoryButton />
         </div>
       </div>
       <div className="pv-head__end">
@@ -270,7 +270,6 @@ function Head({ navigation }: HeadProps) {
           <SideControl />
         </div>
         <Settings />
-        <RepositoryButton />
       </div>
     </header>
   );

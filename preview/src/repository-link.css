@@ -48,23 +48,3 @@
     scale: none;
   }
 }
-
-/* Its area for a finger grows away from the logo, which it touches. */
-.pv-head__star {
-  --star-ground: color-mix(
-    in srgb,
-    var(--color-desk),
-    var(--color-quiet-press) 21%
-  );
-  --touch-inline: -1px -9px;
-  width: auto;
-  min-width: var(--icon-button-size);
-  padding: 0 9px;
-}
-
-/* Below this the mark would push the pair against the buttons at the end of the head. */
-@media (width < 345px) {
-  .pv-head__star > :first-child {
-    display: none;
-  }
-}
