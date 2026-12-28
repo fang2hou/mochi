@@ -21,6 +21,16 @@ export default describePart(
         <CollapsiblePanel>Maya Reed</CollapsiblePanel>
       </Collapsible>
     ),
+    // The turned sign stands 2 px aside, and a row here has one gap.
+    sheet: `
+      .ui-collapsible__trigger:not([data-panel-open]) > .ui-collapsible__chevron {
+        margin-inline: -4px 2px;
+        translate: none;
+      }
+      .ui-collapsible__trigger:not([data-panel-open]) > .ui-collapsible__label {
+        margin-inline-end: 2px;
+      }
+    `,
     layers: {
       ".ui-collapsible__trigger": { width: "fixed" },
       ".ui-collapsible__label": { text: "children" },
@@ -42,6 +52,16 @@ export default describePart(
         </CollapsiblePanel>
       </Collapsible>
     ),
+    // The ground of the line reaches out of the part, and nothing does so here.
+    sheet: `
+      .ui-collapsible > .ui-collapsible__trigger {
+        width: 100%;
+        margin-inline: 0;
+      }
+      .ui-collapsible__trigger + .ui-collapsible__panel {
+        margin-inline: var(--space-5);
+      }
+    `,
     layers: { ".ui-collapsible__content": { name: "panel", slot: "children" } },
   },
 );

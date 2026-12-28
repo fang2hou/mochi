@@ -98,8 +98,9 @@ A part whose height must not follow the density, such as a switch, says `keepsSi
 - One spot, where such a pixel falls on a line or a sign: `Availability`, `TripTimeline`, `ChatThread`, `ChangeSummary`, `AgentField` and `ModelPicker`. In `Chart` the grain of a bar begins at another place.
 - `Attachment`, compact: the bar and its share take the free room up to the buttons.
 - `Statement`, assumed or missing: its line is dotted and the box 1.4 px lower.
+- `Comparison`: the sign of the line that opens the rest begins 4 px later, for nothing here stands to the left of its part.
 - `ToolbarButton`: the real one stands on the ground of its toolbar.
-- A box nobody sees is larger or smaller than on the page, and what is in it stands right: `Recording`, `Dictation`, `Questionnaire`, `Terminal`, `SourceList`, `CodeBlock`, `VersionListItem` and `AddressField`.
+- A box nobody sees is larger or smaller than on the page, and what is in it stands right: `Recording`, `Dictation`, `Questionnaire`, `Terminal`, `SourceList`, `CodeBlock`, `VersionListItem`, `MemberLink` and `AddressField`.
 
 ## Corners
 

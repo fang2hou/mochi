@@ -51,7 +51,7 @@ const edges = `
     margin-inline: 0 !important;
   }
   [data-cell] .ui-data-table__table .ui-data-table__box {
-    padding-inline: var(--data-edge) !important;
+    padding-inline: var(--data-edge) var(--space-4) !important;
   }`;
 
 export default describePart(
