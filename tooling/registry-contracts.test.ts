@@ -78,10 +78,21 @@ test("an ink that changes with the state of its control is named", () => {
     );
   expect(
     sheet(
-      ".ui-a { --press-ink: currentColor; } .ui-a:active { --press-shade: 8%; }",
+      ".ui-a { --press-ink: currentColor; } .ui-a:is(:active, [data-held]) { --press-shade: 8%; }",
     ),
   ).toEqual([]);
-  expect(sheet(".ui-a:active { --press-ink: currentColor; }")).toHaveLength(1);
+  expect(
+    sheet(".ui-a:is(:active, [data-held]) { --press-ink: currentColor; }"),
+  ).toHaveLength(1);
+});
+
+test("a pressed look that a short tap would not show is named", () => {
+  const sheet = (selector: string) =>
+    contractProblems(
+      new Map([["a.css", `${layerOrder}\n${selector} { opacity: 0.5; }`]]),
+    );
+  expect(sheet(".ui-a:is(:active, [data-held])")).toEqual([]);
+  expect(sheet(".ui-a:active")).toHaveLength(1);
 });
 
 test("content that waits until its place is empty is named", () => {

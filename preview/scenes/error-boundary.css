@@ -60,10 +60,6 @@
   padding-inline: 8px;
 }
 
-.pv-panes .ui-button[data-held] {
-  --press-shade: var(--button-pressed);
-}
-
 .pv-panes__chart {
   display: flex;
   align-items: flex-end;

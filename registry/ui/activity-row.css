@@ -59,7 +59,7 @@
     }
   }
 
-  button.ui-activity-row__row:active {
+  button.ui-activity-row__row:is(:active, [data-held]) {
     background: var(--color-fill);
   }
 
@@ -107,7 +107,7 @@
   }
 
   /* It stands beside the row and goes along with it: about what the left end of a pressed row moves. */
-  .ui-activity-row:has(> .ui-collapsible > button:active)
+  .ui-activity-row:has(> .ui-collapsible > button:is(:active, [data-held]))
     > .ui-activity-row__icon {
     transition: translate var(--duration-press) var(--ease-arrive);
 

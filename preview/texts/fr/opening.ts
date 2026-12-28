@@ -27,7 +27,6 @@ export default {
     dark: "Activer le mode sombre",
     darkNote:
       "La page suit le thème du système par défaut. Ajoutez la classe dark ou light sur un élément pour forcer ce mode à l’intérieur.",
-    closing: "Faire découvrir mochi à plus de monde",
   },
   agentSetupTexts: {
     title: "Confier l’installation à votre agent",
