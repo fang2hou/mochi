@@ -10,7 +10,7 @@ const parts: readonly Source[] = [
   ),
   sourceOf(
     "ui/tailwind.css",
-    "@theme { --color-surface: var(--color-surface); --radius-card: 14px; }",
+    "@theme { --color-surface: var(--color-surface); --radius-card: 16px; }",
     "tailwind",
   ),
   sourceOf(

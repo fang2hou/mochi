@@ -69,7 +69,7 @@ A group of the site is a page here, in the same order and under the same name, a
 
 | Collection   | Modes                         | What it holds                                                                                 |
 | ------------ | ----------------------------- | --------------------------------------------------------------------------------------------- |
-| `Style`      | Your own, and three examples  | What a designer changes: six colours a side, eight corners, two lines, a shadow, two fonts    |
+| `Style`      | Your own, and three examples  | What a designer changes: six colours a side, nine corners, two lines, a shadow, two fonts     |
 | `Corners`    | Mochi, Soft, Square, Your own | The eight steps, and those between them that a ring or a low box needs                        |
 | `Density`    | Regular, Compact, Roomy       | Heights of controls and room                                                                  |
 | `Size`       | one                           | Spaces, corners, lines and widths under the names of the library; they point to the two above |

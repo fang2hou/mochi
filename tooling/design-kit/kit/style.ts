@@ -33,6 +33,7 @@ const cornerWords: Readonly<Record<(typeof cornerNames)[number], string>> = {
   tag: "Badges and the smallest buttons.",
   compact: "Buttons of 28 px.",
   button: "Buttons and tools.",
+  inside: "Blocks, large fields and option cards inside a card.",
   control: "Fields, menus and grouped buttons.",
   section: "A part of a page.",
   card: "Cards.",

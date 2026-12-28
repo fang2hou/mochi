@@ -145,9 +145,9 @@
     --radius-tool: 10px;
     --radius-control: 14px;
     /* The corner of every block on the page and of what floats over it. */
-    --radius-card: 14px;
+    --radius-card: 16px;
     /* A block inside another one, and what is chosen or typed in there. */
-    --radius-inside: 10px;
+    --radius-inside: 12px;
     --radius-section: var(--radius-card);
     --radius-dialog: var(--radius-card);
     --radius-sheet: var(--radius-card);
