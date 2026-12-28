@@ -2,6 +2,10 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "support-request": "Support request",
+    "help-center": "Help center",
+    "status-page": "Page d’état",
+    notifications: "Notifications",
     "page-contents": "Sommaire",
     timeline: "Chronologie",
     skills: "Skills",

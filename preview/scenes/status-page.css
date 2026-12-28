@@ -1,0 +1,47 @@
+.pv-service {
+  display: grid;
+  gap: var(--space-8);
+  width: 272px;
+}
+
+.pv-service__now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  color: var(--color-text-strong);
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    opacity 280ms var(--ease),
+    translate 520ms var(--spring-gentle);
+}
+
+.pv-service__days {
+  transition: clip-path 1100ms var(--ease-move);
+}
+
+/* The days pass as far as today, and then it is said. */
+.pv-scene--status-page[data-beat="1"] .pv-service__now {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+.pv-scene--status-page[data-beat="1"] .pv-service__days {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-service {
+    width: calc(100% - 28px);
+  }
+
+  .pv-service__now {
+    gap: var(--space-3);
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

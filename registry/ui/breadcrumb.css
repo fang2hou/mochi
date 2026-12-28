@@ -73,6 +73,9 @@
   }
 
   .ui-breadcrumb__link {
+    border: 0;
+    background: none;
+    font: inherit;
     border-radius: var(--radius-button-compact);
     corner-shape: squircle;
     color: var(--color-text-2);
