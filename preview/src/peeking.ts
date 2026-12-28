@@ -5,7 +5,15 @@ import {
   mouthPath,
 } from "../../registry/ui/voice-look";
 import { everyFrame } from "../../registry/ui/voice-motion";
-import { type Aim, kneaded, type Pose, poseOf, rests, standing } from "./dough";
+import {
+  type Aim,
+  carried,
+  kneaded,
+  type Pose,
+  poseOf,
+  rests,
+  standing,
+} from "./dough";
 import { isAtRest, onRest } from "./rest";
 
 export interface PeekingParts {
@@ -36,6 +44,8 @@ const aims = {
   hop: { foot: seen - 1, length: 1, pull: 12.5, calm: 0.62 },
 } as const;
 type Act = keyof typeof aims;
+// Behind the edge it lies as it is, or a pull would draw it into view.
+const hidden: ReadonlySet<Act> = new Set(["away", "gather", "duck"]);
 
 const gatherMs = 230;
 const slowGatherMs = 320;
@@ -64,6 +74,9 @@ const tapReach = 1.5;
 const lookAside = 4.6;
 const lookUp = 3;
 const gazeMs = 95;
+// In pixels per second: how fast the page moves when the dough begins to give way no further.
+const swift = 1500;
+const hasteMs = 55;
 const joyFadeMs = 60;
 
 const percent = (share: number) => `${(share * 100).toFixed(2)}%`;
@@ -144,6 +157,7 @@ export function sitStill(parts: PeekingParts) {
 export function letPeek(room: HTMLElement, parts: PeekingParts): () => void {
   const ending = new AbortController();
   const { signal } = ending;
+  const page = room.closest(".ui-scroll-area__viewport");
   const live = livelyEyes(Math.random);
   let act: Act = "away";
   let since = 0;
@@ -154,6 +168,10 @@ export function letPeek(room: HTMLElement, parts: PeekingParts): () => void {
   let lean = 0;
   let dough = standing(sit("away"));
   let at = awake;
+  let place = page?.scrollTop ?? 0;
+  let placeBefore = place;
+  let pulled = 0;
+  let haste = 0;
   let pointer: { readonly x: number; readonly y: number } | undefined;
   let tap: { readonly id: number; readonly holds: boolean } | undefined;
   let gladUntil = 0;
@@ -164,6 +182,10 @@ export function letPeek(room: HTMLElement, parts: PeekingParts): () => void {
     side: 1,
   };
 
+  const aim = () => {
+    const own = sit(act, lean, since);
+    return hidden.has(act) ? own : carried(own, haste, pulled);
+  };
   const go = (next: Act, leaning = 0) => {
     act = next;
     since = 0;
@@ -213,7 +235,9 @@ export function letPeek(room: HTMLElement, parts: PeekingParts): () => void {
   const settle = () => {
     letGo();
     go(act === "away" || act === "duck" ? "away" : "up");
-    dough = standing(sit(act));
+    haste = 0;
+    placeBefore = place;
+    dough = standing(aim());
   };
 
   const decide = () => {
@@ -273,8 +297,18 @@ export function letPeek(room: HTMLElement, parts: PeekingParts): () => void {
     if (isBack) settle();
     const passed = isBack ? 0 : sinceLast;
     since += passed;
+    if (passed > 0) {
+      const speed = ((place - placeBefore) / passed) * 1000;
+      placeBefore = place;
+      haste = towards(
+        haste,
+        pulled > 0 ? 0 : Math.tanh(speed / swift),
+        passed,
+        hasteMs,
+      );
+    }
     decide();
-    dough = kneaded(dough, sit(act, lean, since), passed);
+    dough = kneaded(dough, aim(), passed);
     if (now >= glance.to) {
       const next = now + 3200 + Math.random() * 5200;
       glance = {
@@ -284,7 +318,10 @@ export function letPeek(room: HTMLElement, parts: PeekingParts): () => void {
       };
     }
     const glad = isGlad || now < gladUntil || act === "held";
-    const gaze = gazeNow(now);
+    const { x: gazeX, y: gazeY } = gazeNow(now);
+    // Along the way of the page.
+    const along = pulled > 0 ? 1 : haste;
+    const gaze = { x: gazeX, y: Math.max(gazeY - along * lookUp, -lookUp) };
     const { lids, stillFor } = live(now, "listening", !glad);
     const next: Face = {
       x: towards(at.x, gaze.x, passed, gazeMs),
@@ -295,8 +332,8 @@ export function letPeek(room: HTMLElement, parts: PeekingParts): () => void {
     const faceRests =
       next.x === gaze.x && next.y === gaze.y && next.joy === (glad ? 1 : 0);
     at = next;
-    const isDone = rests(dough, sit(act, lean, since));
-    if (isDone) dough = standing(sit(act, lean, since));
+    const isDone = haste === 0 && rests(dough, aim());
+    if (isDone) dough = standing(aim());
     drawPose(parts, poseOf(dough), at);
     if (act === "away" && !hasArrived) return Infinity;
     if (act !== "up" && act !== "held") return 0;
@@ -326,6 +363,16 @@ export function letPeek(room: HTMLElement, parts: PeekingParts): () => void {
   const isDelighting = (target: EventTarget | null) =>
     target instanceof Element && target.closest("[data-delights]") !== null;
 
+  // Before anybody else hears of it and writes, so it is read from a layout that is there.
+  page?.addEventListener(
+    "scroll",
+    () => {
+      place = page.scrollTop;
+      pulled = Math.max(place - (page.scrollHeight - page.clientHeight), 0);
+      loop.wake();
+    },
+    { signal, passive: true, capture: true },
+  );
   room.addEventListener(
     "pointermove",
     ({ clientX, clientY, pointerType, target }) => {
