@@ -91,6 +91,7 @@
     --color-thumb: light-dark(var(--color-surface), #e9d1d2);
     --color-on-thumb: light-dark(var(--color-text), #281b1c);
     --color-knob: light-dark(var(--color-surface), #fdf0f0);
+    --color-dough: light-dark(var(--color-surface), #f7e9cc);
     --color-switch: light-dark(var(--color-accent-ink), #ad767a);
     --color-switch-hover: light-dark(var(--color-accent-pressed), #be8387);
     --color-on-solid: light-dark(var(--color-surface), #211914);
