@@ -6,11 +6,12 @@ import {
   smoothing,
   squircleOutline,
 } from "./kit/corner";
+import { colorOf } from "./kit/colors";
 import { followed, ruleFor } from "./kit/follow";
 import { Locals } from "./kit/locals";
 import { inDensities } from "./kit/measures";
 import { colorNames, Palette } from "./kit/palette";
-import { scaledPath } from "./kit/paths";
+import { movedPath, scaledPath } from "./kit/paths";
 import { lengthNamed, lengthsOf, markedColor } from "./marks";
 import { looks } from "./open-stage";
 import { decisionsOf } from "./own";
@@ -18,6 +19,16 @@ import { decisionsOf } from "./own";
 test("a path in another size keeps its flags and says where it begins", () => {
   expect(scaledPath("m6 9 6 6 6-6", 2)).toBe("M12 18l12 12l12 -12");
   expect(scaledPath("M4 4a2 2 0 01.5.5z", 2)).toBe("M8 8a4 4 0 0 1 1 1z");
+});
+
+test("a path is where its place on the page puts it", () => {
+  expect(movedPath("M2 0V10", [2, 0, 0, 0.5, 3, 4])).toBe("M7 4L7 9");
+});
+
+test("a colour in oklab is the one a screen shows", () => {
+  const { red, green, blue, alpha } = colorOf("oklab(1 0 0 / 0.5)");
+  expect([red, green, blue].map(Math.round)).toEqual([255, 255, 255]);
+  expect(alpha).toBe(0.5);
 });
 
 test("a value is named by the fewest properties that decide on it", () => {
@@ -143,6 +154,7 @@ test("what deletes keeps its colour, even where it is that of the main button", 
         "surface",
         "border",
         "danger-solid",
+        "switch",
       ].map((name) => ({ name: `--color-${name}`, value: value(name) })),
     };
   });
@@ -152,6 +164,9 @@ test("what deletes keeps its colour, even where it is that of the main button", 
     as: "input light/main",
   });
   expect(rules.get("light/color/danger-solid")?.kind).toBe("fixed");
+  expect(rules.get("dark/color/switch")).toMatchObject({
+    from: "input dark/main",
+  });
 });
 
 test("a compact control loses what a roomy one gains", () => {

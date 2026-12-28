@@ -667,12 +667,15 @@ export function writePresenting(kit: Kit): Pieces {
         { crossAlign: "center" },
       );
       const word = state ?? "";
-      sampler.part(
+      const badge = sampler.part(
         side,
         "Badge",
         { tone: states[word as keyof typeof states], size: "row" },
         { children: `${word[0]?.toUpperCase()}${word.slice(1)}` },
       );
+      // On the ground of a board the quiet one of a badge would not be seen.
+      if (badge !== undefined)
+        script.bind(badge, "fill", palette.id("color/fill"));
       const date = paper.text(side, "March 12", "note/regular", "color/text/2");
       return {
         id,

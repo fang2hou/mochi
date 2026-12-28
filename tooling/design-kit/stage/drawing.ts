@@ -1,3 +1,4 @@
+import { movedPath } from "../kit/paths";
 import type { SeenDrawing } from "../seen";
 import { isClear, px } from "./values";
 
@@ -77,10 +78,143 @@ export function drawingOf(svg: SVGSVGElement): SeenDrawing {
           stroke: paint(style.stroke),
           fill: paint(style.fill),
           width: px(style.strokeWidth) * scale,
+          ...(style.fillRule === "evenodd" && { hasHoles: true as const }),
         },
       ];
     }),
   };
+}
+
+const faded = (color: string, share: number) => {
+  if (share >= 0.999) return color;
+  const probe = document.createElement("i");
+  probe.style.color = `rgb(from ${color} r g b / calc(alpha * ${share}))`;
+  document.body.append(probe);
+  const { color: result } = getComputedStyle(probe);
+  probe.remove();
+  return result;
+};
+
+/** A gradient is drawn as its first stop, and a pattern, such as the grain of a bar, not at all. */
+function paintOf(shape: Element, value: string, share: number) {
+  if (value === "none") return undefined;
+  const id = /^url\("?#(.*?)"?\)/.exec(value)?.[1];
+  if (id === undefined) return isClear(value) ? undefined : faded(value, share);
+  const found = shape.ownerDocument.getElementById(id);
+  const stop = /Gradient$/.test(found?.tagName ?? "")
+    ? found?.querySelector("stop")
+    : null;
+  if (stop === null || stop === undefined) return undefined;
+  const { stopColor, stopOpacity } = getComputedStyle(stop);
+  return faded(stopColor, Number(stopOpacity) * share);
+}
+
+const opacityWithin = (shape: Element, svg: Element) => {
+  let all = 1;
+  for (
+    let each: Element | null = shape;
+    each !== null && each !== svg;
+    each = each.parentElement
+  )
+    all *= Number(getComputedStyle(each).opacity);
+  return all;
+};
+
+// Of a long film only the picture in the window is drawn.
+function seenOutline(d: string, width: number, height: number) {
+  const probe = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  document.body.append(probe);
+  const seen = d.split(/(?=M)/).filter((piece) => {
+    const path = document.createElementNS(probe.namespaceURI, "path");
+    path.setAttribute("d", piece);
+    probe.append(path);
+    const box = (path as SVGPathElement).getBBox();
+    return (
+      box.x < width - 0.01 &&
+      box.y < height - 0.01 &&
+      box.x + box.width > 0.01 &&
+      box.y + box.height > 0.01
+    );
+  });
+  probe.remove();
+  return seen.join("");
+}
+
+/** Everything drawn in a box, in its pixels: as it is moved, turned and stretched by its place on the page. */
+export function drawingIn(element: Element): SeenDrawing {
+  const box = element.getBoundingClientRect();
+  const svgs =
+    element instanceof SVGSVGElement
+      ? [element]
+      : [...element.querySelectorAll("svg")];
+  const isClipped = svgs.some(
+    (svg) => svg.getBoundingClientRect().width > box.width + 1,
+  );
+  const paths: {
+    d: string;
+    stroke: string | undefined;
+    fill: string | undefined;
+    width: number;
+    hasHoles?: true;
+  }[] = [];
+  for (const svg of svgs)
+    for (const shape of svg.querySelectorAll<SVGGraphicsElement>(shapes)) {
+      const style = getComputedStyle(shape);
+      const own = pathOf(shape);
+      const matrix = shape.getScreenCTM();
+      const opacity = opacityWithin(shape, svg);
+      if (
+        own === undefined ||
+        matrix === null ||
+        opacity === 0 ||
+        style.visibility === "hidden" ||
+        shape.closest("defs, mask, clipPath, pattern") !== null
+      )
+        continue;
+      const { a, b, c, d, e, f } = matrix;
+      const moved = movedPath(own, [a, b, c, d, e - box.x, f - box.y]);
+      const outline = isClipped
+        ? seenOutline(moved, box.width, box.height)
+        : moved;
+      const stroke = paintOf(
+        shape,
+        style.stroke,
+        opacity * Number(style.strokeOpacity),
+      );
+      const fill = paintOf(
+        shape,
+        style.fill,
+        opacity * Number(style.fillOpacity),
+      );
+      if (outline === "" || (stroke === undefined && fill === undefined))
+        continue;
+      const scale =
+        style.vectorEffect === "non-scaling-stroke"
+          ? 1
+          : Math.sqrt(Math.abs(a * d - b * c));
+      const width = stroke === undefined ? 0 : px(style.strokeWidth) * scale;
+      const last = paths.at(-1);
+      // Many lines of one colour are one layer.
+      const hasHoles = style.fillRule === "evenodd";
+      if (
+        last !== undefined &&
+        !hasHoles &&
+        last.hasHoles === undefined &&
+        last.stroke === stroke &&
+        last.fill === fill &&
+        Math.abs(last.width - width) < 0.01
+      )
+        last.d += outline;
+      else
+        paths.push({
+          d: outline,
+          stroke,
+          fill,
+          width,
+          ...(hasHoles && { hasHoles }),
+        });
+    }
+  return { grid: box.width, paths };
 }
 
 /** What makes two drawings the same, whatever their size and colour. */

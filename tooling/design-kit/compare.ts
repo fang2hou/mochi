@@ -66,9 +66,12 @@ export const comparePictures = (
         );
         return context.getImageData(0, 0, width, height);
       };
-      const areasOf = ({ data }: ImageData) => {
+      // Beside the box lie the shadow and whatever the part stands in, which the drawing does not have.
+      const areasOf = ({ data, width, height }: ImageData, edge: number) => {
         const found = new Map<number, number>();
         for (let at = 0; at < data.length; at += 4) {
+          const [x, y] = [(at / 4) % width, Math.floor(at / 4 / width)];
+          if (Math.min(x, y, width - 1 - x, height - 1 - y) < edge) continue;
           const color =
             ((data[at] ?? 0) << 16) |
             ((data[at + 1] ?? 0) << 8) |
@@ -126,9 +129,16 @@ export const comparePictures = (
           }
           difference.data.set([255, 255 - far, 255 - far, 255], at);
         }
-        const [there, here] = [areasOf(one), areasOf(two)];
+        const [
+          there = new Map<number, number>(),
+          here = new Map<number, number>(),
+        ] = [one, two].map((each) => areasOf(each, room * scale));
         const lost = [...there]
-          .filter(([, size]) => size > (width * height) / 33)
+          // White is mostly the page seen past the corners.
+          .filter(
+            ([color, size]) =>
+              size > (width * height) / (color === 0xffffff ? 8 : 33),
+          )
           .filter(([color, size]) => {
             let found = 0;
             for (const [other, much] of here)

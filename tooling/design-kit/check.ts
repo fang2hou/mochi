@@ -5,6 +5,7 @@ import type { WrittenSet } from "./kit/components";
 import type { Drawn } from "./kit/drawn";
 import { runScript } from "./kit/script";
 import { openStage } from "./open-stage";
+import type { SeenLayer } from "./seen";
 
 interface Paint {
   readonly type: string;
@@ -37,6 +38,8 @@ interface FileNode {
 const folder = "node_modules/.cache/design-kit";
 /** A text is up to a pixel wider here, for its box ends on a whole one, and what follows it moves along. */
 const mostApart = 0.045;
+/** Of small words alone hardly anything is ground, and either engine sets them a little wider. */
+const mostApartInWords = 0.08;
 /** Letters half a pixel aside reach 0.2, an icon with too thick a line 0.24. */
 const mostInOnePlace = 0.22;
 
@@ -93,12 +96,31 @@ function whole(
   };
 }
 
+const isWordsAlone = ({
+  ground,
+  children,
+  use,
+  drawing,
+  icon,
+}: SeenLayer): boolean =>
+  ground?.background === undefined &&
+  use === undefined &&
+  drawing === undefined &&
+  icon === undefined &&
+  children.every(isWordsAlone);
+
+const textsIn = ({ seen, children }: Drawn): number =>
+  (seen.text === undefined ? 0 : 1) +
+  children.reduce((all, each) => all + textsIn(each), 0);
+
 function compareLayers(
   drawn: Drawn,
   given: FileNode,
   nodes: Readonly<Record<string, FileNode>>,
   path: string,
   isRoot: boolean,
+  textsBefore = 0,
+  higher = 0,
 ): readonly string[] {
   const { seen } = drawn;
   const node = whole(given, nodes);
@@ -106,12 +128,16 @@ function compareLayers(
   const [, , , , left = 0, top = 0] = node.transform ?? [];
   const faults: string[] = [];
   const isText = seen.text !== undefined;
+  const texts = textsIn(drawn);
+  // A line has the height of its style, which a small control sets lower; its middle stays.
+  const hugsLines = texts > 0 && (isText || seen.height === "hug") && !isRoot;
   const compare = (what: string, real: number, own: number, by = 0.75) => {
     if (Math.abs(real - own) > by)
       faults.push(
         `${path}: ${what} ${own.toFixed(1)}, really ${real.toFixed(1)}`,
       );
   };
+  const more = hugsLines ? node.height - height : 0;
   // Lines have the height of their style here, and only their middle is that of the page.
   const isLetters = seen.layout?.cross === "baseline" && seen.name === "words";
   if (isLetters) {
@@ -124,16 +150,17 @@ function compareLayers(
       "x",
       x + (isText ? width / 2 : 0),
       left + (isText ? node.width / 2 : 0),
-      1,
+      1 + textsBefore,
     );
     compare(
       "y",
       y + (isText ? height / 2 : 0),
-      top + (isText ? node.height / 2 : 0),
+      top + (isText ? node.height / 2 : 0) - higher,
+      0.75 + (hugsLines ? Math.max(0.35, Math.abs(more) / 2) : 0),
     );
   }
-  compare("width", width, node.width, isText ? 1.5 : 1.1);
-  if (!isText) compare("height", height, node.height);
+  compare("width", width, node.width, isText ? 1.5 : 1.1 * Math.max(1, texts));
+  if (!isText) compare("height", height, node.height, hugsLines ? 4.1 : 0.75);
   const { ground } = seen;
   if (ground?.isSquircle === true && ground.radius > 0) {
     const far = cornerApart(ground.radius, node, seen.box);
@@ -158,7 +185,17 @@ function compareLayers(
       const own = nodes[String(node.children?.[index])];
       return own === undefined
         ? [`${path}: lacks ${child.seen.name}`]
-        : compareLayers(child, own, nodes, `${path}/${child.seen.name}`, false);
+        : compareLayers(
+            child,
+            own,
+            nodes,
+            `${path}/${child.seen.name}`,
+            false,
+            drawn.children
+              .slice(0, index)
+              .reduce((all, each) => all + textsIn(each), 0),
+            seen.layout?.cross === "center" ? more / 2 : 0,
+          );
     }),
   ];
 }
@@ -181,7 +218,7 @@ function rulesOf(
     bound.includes(`${kind}s/${index}/color`);
   const loose = (["fill", "stroke"] as const).flatMap((kind) =>
     (node[`${kind}s`] ?? []).flatMap((paint, index) =>
-      paint.visible === false || isBound(kind, index)
+      paint.visible === false || paint.type === "image" || isBound(kind, index)
         ? []
         : [`${path}: its ${kind} is no variable`],
     ),
@@ -208,19 +245,32 @@ function rulesOf(
   ];
 }
 
-const asked = process.argv.slice(2);
-if (asked.length === 0) {
+const given = process.argv.slice(2);
+if (given.length === 0) {
   console.error(
     "Name the parts to compare, such as `mise run design-kit:check button list`.",
   );
   process.exit(1);
 }
 
+const began = performance.now();
+const since = () => `${((performance.now() - began) / 1000).toFixed(1)} s`;
 const stage = await openStage();
 let hasFaults = false;
 try {
   const draft = `${folder}/check.figcraft`;
-  const { drawn, sets } = await buildKit(stage, draft, asked);
+  const unread: string[] = [];
+  const { drawn, sets } = await buildKit(
+    stage,
+    draft,
+    given,
+    undefined,
+    unread,
+  );
+  console.log(`Read and written after ${since()}`);
+  for (const fault of unread) console.log(fault);
+  hasFaults ||= unread.length > 0;
+  const asked = given.filter((name) => drawn.some(({ part }) => part === name));
   const own = drawn.filter(({ part }) => asked.includes(part));
   const written = own.map(({ set }) => sets.get(set.component) as WrittenSet);
   // The real part is drawn with everything a property can show, so the component shows it as well.
@@ -303,12 +353,14 @@ try {
       const image = `data:image/png;base64,${Buffer.from(await Bun.file(picture).arrayBuffer()).toString("base64")}`;
       const faults: string[] = [];
       const pairs: Pair[] = [];
+      const words = new Set<string>();
       worstCorner = 0;
       for (const [name, { id, layer }] of each.variants) {
         const node = nodes[String(id)];
         if (node === undefined)
           throw new Error(`${each.component} lacks ${name}`);
         const label = name === "" ? each.component : name;
+        if (isWordsAlone(layer.seen)) words.add(label);
         faults.push(
           ...compareLayers(layer, node, nodes, label, true),
           ...rulesOf(node, nodes, collectionOf, label),
@@ -354,7 +406,7 @@ try {
       for (const { name, share, worst, lost } of apart) {
         if (lost.length > 0)
           faults.push(`${name}: lacks the colour ${lost.join(", ")}`);
-        if (share > mostApart)
+        if (share > (words.has(name) ? mostApartInWords : mostApart))
           faults.push(
             `${name}: ${(share * 100).toFixed(1)} % of the picture differs`,
           );
@@ -379,4 +431,5 @@ try {
 } finally {
   await stage.close();
 }
+console.log(`Compared after ${since()}`);
 if (hasFaults) process.exitCode = 1;

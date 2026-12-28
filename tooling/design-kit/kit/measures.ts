@@ -122,7 +122,8 @@ export class Measures {
       parts.length === 1 && only !== undefined
         ? lengthNamed(this.#tokens, only)
         : undefined;
-    if (token !== undefined)
+    // The lines of text are in `Type`, for a box that is as high as one only their number counts.
+    if (token !== undefined && !/^--(text|leading)-/.test(token.name))
       return {
         value: Math.min(token.value, 9999),
         name: () => groupOf(token.name),

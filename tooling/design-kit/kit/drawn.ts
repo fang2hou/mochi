@@ -1,5 +1,5 @@
 import type { Variant } from "../description";
-import type { SeenLayer, SeenSet, SeenTokens } from "../seen";
+import type { SeenDrawing, SeenLayer, SeenSet, SeenTokens } from "../seen";
 import { drawnRadius } from "./corner";
 import { type Length, type Measures, zero } from "./measures";
 import type { Named, Palette } from "./palette";
@@ -8,6 +8,7 @@ export interface DrawnLine {
   readonly color: Named;
   readonly width: Length;
   readonly isOutside: boolean;
+  readonly sides: readonly boolean[] | undefined;
 }
 
 /** A layer whose values know their names. */
@@ -32,6 +33,7 @@ export interface Drawn {
     readonly stroke: Named | undefined;
     readonly fill: Named | undefined;
   }[];
+  readonly inks: Drawn["paths"];
   readonly children: readonly Drawn[];
 }
 
@@ -139,6 +141,20 @@ export function drawSets(
         : shadows.get(sameShadow(looks[0]?.ground?.shadow ?? cast));
     if (cast !== undefined && shadow === undefined)
       throw new Error(`${place}: its shadow is no token (${cast})`);
+    const paints = (
+      role: string,
+      of: (layer: SeenLayer) => SeenDrawing["paths"] | undefined,
+    ) =>
+      (of(light) ?? []).map((_, index) => {
+        const at = index === 0 ? "" : `-${index + 1}`;
+        return {
+          stroke: color(
+            `${role}stroke${at}`,
+            (layer) => of(layer)?.[index]?.stroke,
+          ),
+          fill: color(`${role}fill${at}`, (layer) => of(layer)?.[index]?.fill),
+        };
+      });
     const names = light.children.map(({ name }) => name);
     const [, , width, height] = light.box;
     const isBox =
@@ -158,6 +174,7 @@ export function drawSets(
               color: (line ?? outer) as Named,
               width: length("line-width", lineWidth),
               isOutside: line === undefined,
+              sides: ground?.line?.sides,
             },
       radius: measures.corner(
         `${place}/radius`,
@@ -198,14 +215,8 @@ export function drawSets(
       ),
       padding: [0, 1, 2, 3].map((side) => length(roleOf(side), ...room(side))),
       ink: color("ink", ({ text, icon }) => text?.color ?? icon?.color),
-      paths:
-        light.drawing?.paths.map((_, index) => ({
-          stroke: color(
-            "stroke",
-            ({ drawing }) => drawing?.paths[index]?.stroke,
-          ),
-          fill: color("fill", ({ drawing }) => drawing?.paths[index]?.fill),
-        })) ?? [],
+      paths: paints("", ({ drawing }) => drawing?.paths),
+      inks: paints("ink-", ({ use }) => use?.inks),
       children: light.children.map((child, index) => {
         const at = (layer: SeenLayer) => {
           const found = layer.children[index];

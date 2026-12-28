@@ -3,6 +3,7 @@ import { type ReactNode, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import * as agentIcons from "../../../registry/ui/agent-icons";
+import * as stateSigns from "../../../registry/ui/state-sign";
 import { Icon, PauseGlyph, StopGlyph } from "../../../registry/ui/icon";
 import "../../../registry/ui/base.css";
 import "../../../registry/ui/fonts.css";
@@ -82,7 +83,9 @@ export function start(
   };
 
   const agents = Object.fromEntries(
-    Object.entries(agentIcons).filter(([name]) => /^[A-Z]/.test(name)),
+    Object.entries({ ...agentIcons, ...stateSigns }).filter(
+      ([name]) => /^[A-Z]/.test(name) && name !== "StateSign",
+    ),
   ) as unknown as typeof lucide;
   const icons = new Map<string, string>();
   const seenIcons: SeenIcon[] = [];
@@ -137,6 +140,12 @@ export function start(
       await document.fonts.ready;
       await nextFrame();
       await nextFrame();
+      await new Promise((done) =>
+        setTimeout(
+          done,
+          Math.max(...sets.map(({ restsAfter = 0 }) => restsAfter)),
+        ),
+      );
       const found = [...host.querySelectorAll("[data-cell]")];
       shown = cells.map((each, index) => ({
         ...each,
@@ -144,6 +153,10 @@ export function start(
       }));
       const asked = new Set<string>();
       for (const { set, variant, cell } of shown) {
+        // Words in a line say how high their letters are, and a component is as high as its line.
+        const top = cell.querySelector<HTMLElement>(set.root);
+        if (top !== null && getComputedStyle(top).display === "inline")
+          top.style.display = "inline-block";
         const force = forced[variant["state"] ?? ""];
         const marked = Object.entries(set.marks?.(variant) ?? {});
         const { target: asks = set.root } = set;
@@ -178,6 +191,7 @@ export function start(
           variants: set.variants,
           rows: set.rows ?? [],
           about: set.about,
+          page: set.page,
           keepsSize: set.keepsSize ?? false,
           code: set.code,
           seen: [

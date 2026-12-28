@@ -4,7 +4,14 @@ import type { Sizing, Variant } from "./description";
 export interface SeenGround {
   readonly background: string | undefined;
   readonly shade: string | undefined;
-  readonly line: { readonly color: string; readonly width: number } | undefined;
+  readonly line:
+    | {
+        readonly color: string;
+        readonly width: number;
+        /** Top, right, bottom, left, where it is not all around. */
+        readonly sides?: readonly boolean[];
+      }
+    | undefined;
   readonly outerLine:
     { readonly color: string; readonly width: number } | undefined;
   readonly shadow: string | undefined;
@@ -29,6 +36,8 @@ export interface SeenDrawing {
     readonly stroke: string | undefined;
     readonly fill: string | undefined;
     readonly width: number;
+    /** What lies in it twice is a hole. */
+    readonly hasHoles?: true;
   }[];
   readonly grid: number;
 }
@@ -55,6 +64,8 @@ export interface SeenUse {
   readonly shown: Readonly<Record<string, boolean>>;
   readonly icons: Readonly<Record<string, string>>;
   readonly sizes: Readonly<Record<string, SeenIconSize>>;
+  /** The colours of its drawing, where it takes those of the text around it. */
+  readonly inks: SeenDrawing["paths"];
 }
 
 export interface SeenLayer {
@@ -68,7 +79,7 @@ export interface SeenLayer {
   /** It is as wide as the place it was drawn in, and in the file as wide as somebody makes it. */
   readonly isSampleWidth?: boolean;
   readonly absolute?: {
-    readonly horizontal: "left" | "right" | "stretch" | "center";
+    readonly horizontal: "left" | "right" | "stretch" | "center" | "share";
     readonly vertical: "top" | "bottom" | "stretch" | "center";
   };
   readonly opacity: number;
@@ -83,6 +94,8 @@ export interface SeenLayer {
     readonly stroke: number;
   };
   readonly drawing?: SeenDrawing;
+  /** A picture as a data address. */
+  readonly picture?: string;
   readonly use?: SeenUse;
   readonly textProperty?: string;
   readonly shownProperty?: string;
@@ -102,6 +115,7 @@ export interface SeenSet {
   readonly variants: Readonly<Record<string, readonly string[]>>;
   readonly rows: readonly string[];
   readonly about: string | undefined;
+  readonly page: string | undefined;
   readonly keepsSize: boolean;
   readonly code: string;
   readonly seen: readonly SeenVariant[];

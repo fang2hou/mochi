@@ -61,3 +61,68 @@ export function scaledPath(path: string, scale: number): string {
   }
   return result.join("");
 }
+
+type Matrix = readonly [
+  a: number,
+  b: number,
+  c: number,
+  d: number,
+  e: number,
+  f: number,
+];
+
+const tidy = (value: number) => String(Math.round(value * 1e3) / 1e3);
+
+/** Path data moved, turned and stretched. Every point is counted from the corner of the drawing afterwards. */
+export function movedPath(path: string, matrix: Matrix): string {
+  const [a, b, c, d, e, f] = matrix;
+  const point = (x: number, y: number) =>
+    `${tidy(a * x + c * y + e)} ${tidy(b * x + d * y + f)}`;
+  const isEven =
+    Math.abs(Math.hypot(a, b) - Math.hypot(c, d)) < 1e-6 * Math.hypot(a, b) &&
+    Math.abs(a * c + b * d) < 1e-6;
+  const isPlain = Math.abs(b) < 1e-9 && Math.abs(c) < 1e-9;
+  const turn = (Math.atan2(b, a) * 180) / Math.PI;
+  let [x, y, startX, startY] = [0, 0, 0, 0];
+  return scaledPath(path, 1).replace(
+    /([a-z])([^a-z]*)/gi,
+    (_, command: string, given: string) => {
+      const kind = command.toUpperCase();
+      const isRelative = command !== kind;
+      const values =
+        given.trim() === "" ? [] : given.trim().split(/\s+/).map(Number);
+      const [fromX, fromY] = isRelative ? [x, y] : [0, 0];
+      if (kind === "Z") {
+        [x, y] = [startX, startY];
+        return "Z";
+      }
+      if (kind === "H" || kind === "V") {
+        const [value = 0] = values;
+        if (kind === "H") x = value + fromX;
+        else y = value + fromY;
+        return `L${point(x, y)}`;
+      }
+      if (kind === "A") {
+        const [rx = 0, ry = 0, angle = 0, large, sweep, toX = 0, toY = 0] =
+          values;
+        [x, y] = [toX + fromX, toY + fromY];
+        if (!isEven && !(isPlain && angle === 0))
+          throw new Error("An arc cannot be both turned and stretched");
+        const isMirrored = a * d - b * c < 0;
+        const size = isEven
+          ? [rx * Math.hypot(a, b), ry * Math.hypot(a, b)]
+          : [rx * Math.abs(a), ry * Math.abs(d)];
+        return `A${size.map(tidy).join(" ")} ${tidy(isMirrored ? turn - angle : angle + (isPlain ? 0 : turn))} ${large} ${isMirrored ? 1 - (sweep ?? 0) : sweep} ${point(x, y)}`;
+      }
+      const points: string[] = [];
+      const [ownX, ownY] = [fromX, fromY];
+      for (let at = 0; at < values.length; at += 2) {
+        x = (values[at] ?? 0) + ownX;
+        y = (values[at + 1] ?? 0) + ownY;
+        points.push(point(x, y));
+      }
+      if (kind === "M") [startX, startY] = [x, y];
+      return `${kind}${points.join(" ")}`;
+    },
+  );
+}

@@ -87,35 +87,74 @@ async function fillAreas({ areas }: Kit, file: string) {
   );
 }
 
+async function placePictures({ pictures }: Kit, file: string) {
+  if (pictures.length === 0) return;
+  const paths = new Map<string, string>();
+  for (const data of new Set(pictures.map(([, each]) => each))) {
+    const path = `${process.cwd()}/node_modules/.cache/design-kit/picture-${paths.size}.png`;
+    await Bun.write(path, await (await fetch(data)).arrayBuffer());
+    paths.set(data, path);
+  }
+  await runScript(
+    pictures.map(([target, data]) => ({
+      command: "image.place",
+      params: { target, path: paths.get(data), mode: "fill" },
+    })),
+    file,
+    file,
+  );
+}
+
 /** Reads the parts named and those they hold, or all of them. */
-async function readKit(stage: OpenStage, asked: readonly string[], own: Style) {
-  const reader = new Reader(stage, own);
+async function readKit(
+  stage: OpenStage,
+  asked: readonly string[],
+  own: Style,
+  faults?: string[],
+) {
+  const reader = new Reader(stage, own, asked.length > 0);
   const { inLooks: tokens, icons: seenIcons, touch } = await reader.tokens();
   const [mouse] = tokens;
   if (mouse === undefined) throw new Error("There are no tokens");
-  const palette = new Palette(tokens);
+  const palette = new Palette(tokens, own === ownStyle);
   addShadowColors(palette, tokens);
   const measures = new Measures(mouse);
   const type = await Typography.read(mouse, touch);
 
   const readings: Readings[] = [];
   const isAll = asked.length === 0;
-  const read = new Set<string>();
-  const add = async (part: string) => {
-    if (read.has(part)) return;
-    read.add(part);
-    readings.push(await reader.part(part));
-  };
-  for (const part of isAll ? stage.parts : asked) await add(part);
-  if (!isAll) {
-    const owners = await stage.page.evaluate(() => window.stage.owners());
-    for (const reading of readings)
-      for (const set of reading.marked[0])
-        for (const name of new Set(
-          set.seen.flatMap(({ layer }) => usedIn(layer)),
-        ))
-          await add(owners[name] ?? "");
+  const owners = await stage.page.evaluate(() => window.stage.owners());
+  const unread: string[] = [];
+  const known = new Set<string>();
+  let wanted: readonly string[] = isAll ? stage.parts : asked;
+  // The parts named, then those they hold, then those these hold.
+  while (wanted.length > 0) {
+    for (const part of wanted) known.add(part);
+    const found = await reader.parts(wanted, (part, reason) =>
+      unread.push(
+        `${part}: ${String(reason)
+          .split("\n")[0]
+          ?.replace(/^.*?Error: /, "")}`,
+      ),
+    );
+    readings.push(...found);
+    wanted = [
+      ...new Set(
+        found.flatMap(({ marked: [sets] }) =>
+          sets.flatMap(({ seen }) =>
+            seen.flatMap(({ layer }) => usedIn(layer)),
+          ),
+        ),
+      ),
+    ]
+      .map((component) => owners[component] ?? "")
+      .filter(
+        (part, index, all) => !known.has(part) && all.indexOf(part) === index,
+      );
   }
+  if (unread.length > 0 && faults === undefined)
+    throw new Error(unread.join("\n"));
+  faults?.push(...unread);
   const drawn = readings.flatMap((each) =>
     drawSets(each, palette, measures, mouse),
   );
@@ -151,6 +190,7 @@ export async function buildKit(
   out: string,
   asked: readonly string[] = [],
   own: Style = ownStyle,
+  faults?: string[],
 ) {
   const { items } = (await Bun.file("registry.json").json()) as {
     readonly items: readonly RegistryItem[];
@@ -160,6 +200,7 @@ export async function buildKit(
     stage,
     asked,
     own,
+    faults,
   );
 
   const script = new Script();
@@ -190,6 +231,7 @@ export async function buildKit(
     icons,
     shadows,
     sets: new Map(),
+    pictures: [],
     areas: [],
   };
 
@@ -212,23 +254,28 @@ export async function buildKit(
   // A page may hold parts others need, so the order is that of need and each part keeps a place on its own page.
   const below = new Map<string, number>();
   for (const part of new Set(sorted.map((each) => each.part))) {
-    const item = items.find(({ name }) => name === part);
-    const group = groups.find((each) => item?.categories?.includes(each));
+    const own = sorted.filter((each) => each.part === part);
+    const page =
+      own.find(({ set }) => set.page !== undefined)?.set.page ?? part;
+    const [item, shownBy] = [part, page].map((each) =>
+      items.find(({ name }) => name === each),
+    );
+    const group = groups.find((each) => shownBy?.categories?.includes(each));
     if (item === undefined || group === undefined)
-      throw new Error(`The registry does not know ${part}`);
+      throw new Error(
+        `The registry has no page for ${part}; name the one that shows it with \`page\``,
+      );
     script.run("page.select", { id: groupPages.get(group) });
     const note: SheetNote = {
-      title: item.title,
+      title:
+        page === part
+          ? item.title
+          : own.map(({ set }) => set.component).join(", "),
       about: item.description ?? "",
-      address: `${brand.site}#/${part}`,
+      address: `${brand.site}#/${page}`,
     };
     const top = below.get(group) ?? 0;
-    const height = writeSheet(
-      kit,
-      sorted.filter((each) => each.part === part),
-      note,
-      top,
-    );
+    const height = writeSheet(kit, own, note, top);
     script.flush();
     below.set(group, top + height + 96);
   }
@@ -269,6 +316,7 @@ export async function buildKit(
   const draft = out.replace(/([^/]+)$/, "draft-$1");
   await runScript(steps, draft);
   await fillAreas(kit, draft);
+  await placePictures(kit, draft);
   await rename(draft, out);
   return { steps: steps.length, sets: kit.sets, drawn: sorted };
 }
