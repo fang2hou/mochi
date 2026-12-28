@@ -2,6 +2,13 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "landing-page": "登陸頁",
+    "pricing-plans": "方案",
+    dashboard: "總覽",
+    orders: "訂單",
+    "expense-report": "費用報帳",
+    "holiday-stay": "度假住宿",
+    appointment: "預約",
     "page-contents": "頁面目錄",
     timeline: "時間軸",
     skills: "技能",

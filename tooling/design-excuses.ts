@@ -48,6 +48,11 @@ export const excusedHere: readonly Excuse[] = [
     because: "The cloth of the drawn garments and the paper they lie on.",
   },
   {
+    in: /^preview\/(?:demos|scenes)\/(?:dashboard|holiday-stay|landing-page|orders)\.(?:css|tsx)$/,
+    rule: "color",
+    because: "Drawn pictures of things, which keep their colours in the dark.",
+  },
+  {
     in: "preview/src/typed-text.tsx",
     rule: "inside",
     because: "Words in place of a field, for no scene takes the focus.",

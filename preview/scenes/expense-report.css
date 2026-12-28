@@ -1,0 +1,93 @@
+.pv-voucher {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+/* The empty place the receipt drops into. */
+.pv-voucher__place {
+  flex: none;
+  box-sizing: border-box;
+  width: 84px;
+  height: 104px;
+  padding: 8px;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-button);
+  corner-shape: squircle;
+}
+
+.pv-voucher__place > svg {
+  display: block;
+  width: 64px;
+  height: 84px;
+  overflow: visible;
+  transform: translate(10px, -12px) rotate(9deg);
+  transition: transform 520ms var(--ease-move);
+}
+
+.pv-scene--expense-report[data-beat="1"] .pv-voucher__place > svg {
+  transform: none;
+}
+
+.pv-voucher__paper {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+  stroke-width: 1px;
+}
+
+.pv-voucher__print,
+.pv-voucher__sum {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 3px;
+  stroke-linecap: round;
+}
+
+.pv-voucher__sum {
+  stroke: var(--color-text-strong);
+}
+
+.pv-voucher__words {
+  display: grid;
+  justify-items: start;
+  font-size: var(--text-note);
+  line-height: var(--leading-note);
+}
+
+.pv-voucher__words > strong {
+  margin-block-end: var(--space-4);
+  color: var(--color-text-strong);
+  font-size: 30px;
+  line-height: 38px;
+}
+
+.pv-voucher__state {
+  display: grid;
+  justify-items: start;
+}
+
+.pv-voucher__state > .ui-badge {
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-screen) var(--ease) 240ms;
+}
+
+.pv-voucher__state > .ui-badge[data-shown="false"] {
+  opacity: 0;
+}
+
+/* The receipt and its sum; the state shows in how it lies. */
+@container pv-scene (width < 220px) {
+  .pv-voucher {
+    gap: var(--space-6);
+  }
+
+  .pv-voucher__words > strong {
+    margin: 0;
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .pv-voucher__words > span {
+    display: none;
+  }
+}

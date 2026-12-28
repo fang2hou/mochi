@@ -2,6 +2,13 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "landing-page": "Page de présentation",
+    "pricing-plans": "Offres",
+    dashboard: "Vue d’ensemble",
+    orders: "Commandes",
+    "expense-report": "Note de frais",
+    "holiday-stay": "Séjour de vacances",
+    appointment: "Rendez-vous",
     "page-contents": "Sommaire",
     timeline: "Chronologie",
     skills: "Skills",
