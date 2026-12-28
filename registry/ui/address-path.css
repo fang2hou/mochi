@@ -30,7 +30,7 @@
   }
 
   @media (hover: hover) {
-    .ui-address-path__piece:hover:not(:disabled) {
+    .ui-address-path__piece:hover:not(:disabled, [data-current]) {
       background: var(--color-row-hover);
     }
   }
@@ -51,6 +51,18 @@
   .ui-address-path__piece[data-current] {
     background: var(--color-accent-tint);
     color: var(--color-on-accent-tint);
+  }
+
+  @media (hover: hover) {
+    .ui-address-path__piece[data-current]:hover:not(:disabled) {
+      --press-shade: 6%;
+    }
+  }
+
+  .ui-address-path__piece[data-current]:is(:active, [data-held]):not(
+      :disabled
+    ) {
+    --press-shade: 14%;
   }
 
   .ui-address-path__piece[data-later] {
