@@ -115,7 +115,7 @@ export const texts = defineTexts({
     earlier1: "2人目の管理者の追加",
     earlier1Text:
       "10月8日に解決済み。佐藤さんがチーム設定で権限を変更しました。",
-    earlier2: "2025年分のエクスポート",
+    earlier2: "昨年分のエクスポート",
     earlier2Text:
       "1月14日に解決済み。高橋さんが全請求書を1つのファイルで送付しました。",
     state: "状態",
