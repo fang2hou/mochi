@@ -38,7 +38,7 @@ const closesAfterMs = 200;
 const showsInMs = 110;
 const hidesInMs = 170;
 
-const unseenAt = (value: number) => value.toFixed(3);
+const shareOf = (value: number) => value.toFixed(3);
 
 // The button for the repository: opens under the pointer and with the focus, and paints each frame of the way.
 export function kneadRepository(parts: DoughParts): () => void {
@@ -75,17 +75,17 @@ export function kneadRepository(parts: DoughParts): () => void {
     parts.gradient.setAttribute("x2", (middle + reach).toFixed(2));
     parts.goldStop.style.setProperty(
       "--gilding",
-      unseenAt(smooth((parted + 42) / 44)),
+      shareOf(smooth((parted + 42) / 44)),
     );
-    root.style.setProperty("--dough-shown", unseenAt(shown));
+    root.style.setProperty("--dough-shown", shareOf(shown));
     root.toggleAttribute("data-apart", aim === "divided" && !holds);
     const seen = isStill ? shown : 1;
     if (word) {
       const free = (holds ? end.at : first.at) - (lengths.first - padAtWords);
-      word.style.opacity = unseenAt(isWordy ? smooth(free / 7) * seen : 0);
+      word.style.opacity = shareOf(isWordy ? smooth(free / 7) * seen : 0);
     }
     if (goldContent) {
-      goldContent.style.opacity = unseenAt(smooth((parted + 12) / 14) * seen);
+      goldContent.style.opacity = shareOf(smooth((parted + 12) / 14) * seen);
       const moved = (second.at - lengths.second + end.at - lengths.end) / 2;
       goldContent.style.transform = `translateX(${moved.toFixed(2)}px)`;
     }
