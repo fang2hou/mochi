@@ -28,9 +28,19 @@ export default describePart(
     }),
     render: ({ current }) => (
       <SidebarProvider>
-        <SidebarItem icon={Inbox} trailing="12" current={current === "true"}>
-          Inbox
-        </SidebarItem>
+        {/* What a row has from the list around it. */}
+        <div
+          style={
+            {
+              "--sidebar-row": "32px",
+              "--sidebar-radius": "var(--radius-button)",
+            } as object
+          }
+        >
+          <SidebarItem icon={Inbox} trailing="12" current={current === "true"}>
+            Inbox
+          </SidebarItem>
+        </div>
       </SidebarProvider>
     ),
     layers: {

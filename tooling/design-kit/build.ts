@@ -15,11 +15,11 @@ import { runScript, Script } from "./kit/script";
 import { type SheetNote, writeSheet } from "./kit/sheets";
 import { Typography } from "./kit/typography";
 import { writeCover } from "./pages/cover";
+import { writeElsewhere } from "./pages/elsewhere";
 import { writeExamples } from "./pages/examples";
 import { writeFoundations } from "./pages/foundations";
 import { writeIcons } from "./pages/icons";
 import { writePresenting } from "./pages/presenting";
-import { writeWaiting } from "./pages/waiting";
 import { writeYours } from "./pages/yours";
 import { openStage, type OpenStage } from "./open-stage";
 import { decisionsOf, exampleStyles, ownStyle, type Style } from "./own";
@@ -251,8 +251,12 @@ export async function buildKit(
   script.run("page.select", { id: pages.icons });
   writeIcons(kit, seenIcons);
 
-  // A page may hold parts others need, so the order is that of need and each part keeps a place on its own page.
-  const below = new Map<string, number>();
+  // A part is written before those that hold it, whatever pages they are on. The sheets of a page take their places by
+  // name afterwards.
+  const sheets = new Map<
+    string,
+    { readonly title: string; readonly id: number }[]
+  >();
   for (const part of new Set(sorted.map((each) => each.part))) {
     const own = sorted.filter((each) => each.part === part);
     const page =
@@ -274,10 +278,26 @@ export async function buildKit(
       about: item.description ?? "",
       address: `${brand.site}#/${page}`,
     };
-    const top = below.get(group) ?? 0;
-    const height = writeSheet(kit, own, note, top);
+    const sheet = { title: note.title, id: writeSheet(kit, own, note) };
     script.flush();
-    below.set(group, top + height + 96);
+    sheets.set(group, [...(sheets.get(group) ?? []), sheet]);
+  }
+  for (const [group, page] of groupPages) {
+    const byName = (sheets.get(group) ?? []).toSorted((a, b) =>
+      a.title.localeCompare(b.title, "en"),
+    );
+    if (byName.length === 0) {
+      script.run("page.delete", { id: page });
+      continue;
+    }
+    script.run("page.select", { id: page });
+    const ids = byName.map(({ id }) => id);
+    if (ids.length < 2) continue;
+    for (const [index, id] of ids.entries())
+      script.run("node.set", { ids: [id], y: index });
+    script.runLast("distribute.vertical", { ids, spacing: 96 });
+    // The list of layers begins with the uppermost.
+    script.run("layers.reparent", { ids: ids.toReversed(), parent: page });
   }
 
   if (isAll) {
@@ -290,30 +310,29 @@ export async function buildKit(
     script.run("page.select", { id: pages.examples });
     writeExamples(kit, pieces);
     script.run("page.select", { id: 1 });
-    writeCover(kit);
+    const { width, height } = writeCover(kit);
+    const described = new Set(drawn.map(({ part }) => part));
+    writeElsewhere(
+      kit,
+      items.filter(
+        ({ name, categories }) =>
+          !described.has(name) &&
+          groups.some((group) => categories?.includes(group)),
+      ),
+      width,
+      height + 96,
+    );
   }
   script.flush();
-  for (const [group, id] of groupPages) {
-    if (below.has(group)) continue;
-    if (isAll) {
-      script.run("page.select", { id });
-      writeWaiting(
-        kit,
-        groupNames.en[group],
-        items
-          .filter((item) => item.categories?.includes(group))
-          .map(({ title }) => title),
-      );
-      script.flush();
-    } else script.run("page.delete", { id });
-  }
   if (!isAll)
     for (const id of [pages.yours, pages.presenting, pages.examples])
       script.run("page.delete", { id });
   script.run("page.select", { id: 1 });
-  await mkdir(out.replace(/\/[^/]*$/, ""), { recursive: true });
+  // The program takes the name of the document from that of the file.
+  const drafts = "node_modules/.cache/design-kit/draft";
+  await mkdir(drafts, { recursive: true });
   const steps = script.steps();
-  const draft = out.replace(/([^/]+)$/, "draft-$1");
+  const draft = `${drafts}/${out.split("/").at(-1)}`;
   await runScript(steps, draft);
   await fillAreas(kit, draft);
   await placePictures(kit, draft);

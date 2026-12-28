@@ -3,8 +3,9 @@ import { ComponentWriter, type Kit } from "./components";
 import type { DrawnSet } from "./drawn";
 import { Paper } from "./paper";
 
-/** The room a set keeps around its variants, which the program gives it. */
+/** The room a set keeps around its variants, which the program gives it, and that of the ground under one alone. */
 const setRoom = 20;
+const deskRoom = 10;
 const between = 24;
 const labelLine = 18;
 /** More than a letter of a label takes, for the room beside the rows. */
@@ -120,12 +121,11 @@ export interface SheetNote {
   readonly address: string;
 }
 
-/** One sheet for each part: its purpose, and under it its sets with all their variants. */
+/** One sheet for each part: its purpose, and under it its sets with all their variants. Its place is given later. */
 export function writeSheet(
   kit: Kit,
   sets: readonly DrawnSet[],
   { title, about, address }: SheetNote,
-  y: number,
 ): number {
   const paper = new Paper(kit);
   const writer = new ComponentWriter(kit);
@@ -139,13 +139,12 @@ export function writeSheet(
       padding: "space/16",
       gap: "space/16",
     },
-    { x: 0, y },
+    { x: 0, y: 0 },
   );
   const head = paper.stack(sheet, "head", "vertical", { gap: "space/3" });
   paper.text(head, title, "page/bold", "color/text/strong");
   paper.text(head, about, "body/regular", "color/text/2", { width: 720 });
   paper.text(head, address, "note/regular", "color/text/3");
-  let height = 32 + 32 + 6 + 44 + 6 + 20 + 32;
   for (const drawn of sets) {
     const { set } = drawn;
     const grid = gridOf(drawn);
@@ -158,7 +157,11 @@ export function writeSheet(
     const labels = hasRows
       ? Math.ceil(first + wide(([, ...own]) => own.join(", ")))
       : 0;
-    const above = labelLine + 14;
+    const above = grid.columns.some(({ name }) => name !== "")
+      ? labelLine + 14
+      : 0;
+    const isAlone = Object.keys(set.variants).length === 0;
+    const room = !isAlone ? setRoom : grid.desks.length > 0 ? deskRoom : 0;
     const block = paper.stack(sheet, `${set.component} variants`, "vertical", {
       gap: "space/6",
     });
@@ -168,19 +171,19 @@ export function writeSheet(
       "variants",
       {},
       {
-        width: labels + grid.width + 2 * setRoom,
-        height: above + grid.height + 2 * setRoom,
+        width: labels + grid.width + 2 * room,
+        height: above + grid.height + 2 * room,
         layout: null,
       },
     );
     for (const { name, left } of grid.columns)
       if (name !== "")
         paper.text(field, name, "label/bold", "color/text/3", {
-          x: labels + setRoom + left,
+          x: labels + room + left,
           y: 0,
         });
     for (const { names, top, height: high, begins } of grid.rows) {
-      const middle = above + setRoom + top + (high - labelLine) / 2;
+      const middle = above + room + top + (high - labelLine) / 2;
       const [group = "", ...own] = names;
       if (own.length === 0)
         paper.text(field, group, "label/bold", "color/text/3", {
@@ -205,23 +208,29 @@ export function writeSheet(
         "desk",
         { fill: "color/desk", radius: "radius/control" },
         {
-          x: labels + setRoom + x - 10,
-          y: above + setRoom + down - 10,
-          width: width + 20,
-          height: high + 20,
+          x: labels + room + x - deskRoom,
+          y: above + room + down - deskRoom,
+          width: width + 2 * deskRoom,
+          height: high + 2 * deskRoom,
           layout: null,
         },
       );
-    writer.writeSet(
+    const { id } = writer.writeSet(
       drawn,
       field,
       (index) => {
         const [left = 0, top = 0] = grid.cells[index] ?? [];
-        return [labels + setRoom + left, above + setRoom + top];
+        return [labels + room + left, above + room + top];
       },
       set.about ?? `${about} ${address}`,
     );
-    height += 32 + 28 + 12 + above + grid.height + 2 * setRoom;
+    // What an instance shows makes a variant higher after its set was measured.
+    if (!isAlone)
+      kit.script.runLast("node.set", {
+        ids: [id],
+        width: grid.width + 2 * room,
+        height: grid.height + 2 * room,
+      });
   }
-  return Math.ceil(height);
+  return sheet;
 }

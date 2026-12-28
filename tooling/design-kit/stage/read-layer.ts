@@ -5,6 +5,8 @@ import type {
   Variant,
 } from "../description";
 import type {
+  SeenDecoration,
+  SeenDrawing,
   SeenGround,
   SeenIconSize,
   SeenLayer,
@@ -13,7 +15,17 @@ import type {
   SeenUse,
 } from "../seen";
 import { drawingIn, drawingOf, outlineOf } from "./drawing";
-import { isClear, keywordOf, lengthOf, px, shadeOf, shadowsOf } from "./values";
+import { grainOf } from "./grain";
+import { biteOutline, coversOf, hasBites, seamOf } from "./outline";
+import {
+  gradientOf,
+  isClear,
+  keywordOf,
+  lengthOf,
+  px,
+  shadeOf,
+  shadowsOf,
+} from "./values";
 
 export interface Known {
   readonly sets: readonly SetDescription[];
@@ -60,6 +72,20 @@ const isSquircle = (style: CSSStyleDeclaration) =>
     style.getPropertyValue("corner-top-left-shape"),
   );
 
+const cornerNames = ["top-left", "top-right", "bottom-right", "bottom-left"];
+
+function cornersOf(style: CSSStyleDeclaration) {
+  const { a: stretch } = new DOMMatrix(style.transform);
+  const all = cornerNames.map(
+    (corner) => px(style.getPropertyValue(`border-${corner}-radius`)) * stretch,
+  );
+  const radius = Math.max(...all);
+  return {
+    radius,
+    ...(all.some((each) => Math.abs(each - radius) > 0.01) && { corners: all }),
+  };
+}
+
 function groundOf(element: Element, pseudo?: string): SeenGround {
   const style = getComputedStyle(element, pseudo);
   const shadows = shadowsOf(style.boxShadow);
@@ -77,24 +103,36 @@ function groundOf(element: Element, pseudo?: string): SeenGround {
     width: px(style.getPropertyValue(`border-${side}-width`)),
     color: style.getPropertyValue(`border-${side}-color`),
   }));
-  const drawn = borders.map(({ width, color }) => width > 0 && !isClear(color));
+  const isSeam = seamOf(style, 0) !== undefined;
+  const drawn = borders.map(
+    ({ width, color }) => width > 0 && !isClear(color) && !isSeam,
+  );
   const border = borders[drawn.indexOf(true)];
   const cast = shadows.some((each) => each.blur > 0);
+  const { width, height } = element.getBoundingClientRect();
+  const isInLetters = style.backgroundClip.includes("text");
+  const gradient =
+    isInLetters || pseudo !== undefined
+      ? undefined
+      : gradientOf(style.backgroundImage, width, height);
   return {
     background: isClear(style.backgroundColor)
       ? undefined
       : style.backgroundColor,
     // The light over words lies in the letters alone.
-    shade: style.backgroundClip.includes("text")
-      ? undefined
-      : shadeOf(style.backgroundImage),
+    // One that has not begun to rise has no height yet.
+    shade:
+      isInLetters || / 0(px|%)?$/.test(style.backgroundSize)
+        ? undefined
+        : shadeOf(style.backgroundImage),
+    ...(gradient !== undefined && { gradient }),
     line: border
       ? { ...border, ...(!drawn.every(Boolean) && { sides: drawn }) }
       : line && { color: line.color, width: line.spread },
     outerLine: outer && { color: outer.color, width: outer.spread },
     shadow: cast ? style.boxShadow : undefined,
     // A thumb that is stretched on its way divides its corners by the stretch.
-    radius: px(style.borderTopLeftRadius) * new DOMMatrix(style.transform).a,
+    ...cornersOf(style),
     isSquircle: isSquircle(style),
   };
 }
@@ -105,10 +143,49 @@ const switchOf = ({ shown, text, slot }: LayerNote) =>
     ? `show ${shown}`
     : shown;
 
-const isSeen = ({ background, shade, line, outerLine, shadow }: SeenGround) =>
-  [background, shade, line, outerLine, shadow].some(
+const isSeen = ({
+  background,
+  shade,
+  gradient,
+  line,
+  outerLine,
+  shadow,
+}: SeenGround) =>
+  [background, shade, gradient, line, outerLine, shadow].some(
     (each) => each !== undefined,
   );
+
+/** The line of an element runs on through the words of what is in it, but not into boxes of their own. */
+function decorationOf(element: Element): SeenDecoration | undefined {
+  for (
+    let each: Element | null = element;
+    each !== null;
+    each = each.parentElement
+  ) {
+    const style = getComputedStyle(each);
+    const line = style.textDecorationLine;
+    if (line === "underline" || line === "line-through") {
+      const thickness = px(style.textDecorationThickness);
+      const offset = px(style.textUnderlineOffset);
+      return {
+        line: line === "underline" ? "underline" : "strikethrough",
+        isBroken: ["dashed", "dotted"].includes(style.textDecorationStyle),
+        thickness: thickness > 0 ? thickness : undefined,
+        offset: offset > 0 && line === "underline" ? offset : undefined,
+        color:
+          style.textDecorationColor === getComputedStyle(element).color
+            ? undefined
+            : style.textDecorationColor,
+      };
+    }
+    if (
+      /^inline-(block|flex|grid)$/.test(style.display) ||
+      ["absolute", "fixed"].includes(style.position)
+    )
+      return undefined;
+  }
+  return undefined;
+}
 
 /** How high the words of a field are, which it does not say itself. */
 function heightOf(field: Element, words: string, padding: readonly number[]) {
@@ -172,8 +249,11 @@ function textOf(element: Element, characters: string): SeenText {
     ) >
       line * 1.6;
   const isCut = style.textOverflow === "ellipsis";
+  const decoration = decorationOf(element);
   return {
     characters,
+    ...(style.fontFamily.endsWith("monospace") && { isCode: true as const }),
+    ...(decoration !== undefined && { decoration }),
     size: lengthOf(element, "font-size"),
     line,
     weight: Number(style.fontWeight),
@@ -197,16 +277,24 @@ function textOf(element: Element, characters: string): SeenText {
   };
 }
 
+const isReversed = (element: Element) => {
+  const { display, flexDirection } = getComputedStyle(element);
+  return display.endsWith("flex") && flexDirection.endsWith("-reverse");
+};
+
 // The elements in the flow as the browser lays them out: those without a box of their own give way to their children.
 function childrenOf(element: Element): readonly (Element | Text)[] {
-  return [...element.childNodes].flatMap((child): (Element | Text)[] => {
-    if (child instanceof Text)
-      return child.data.replace(/\u200b/g, "").trim() === "" ? [] : [child];
-    if (!(child instanceof Element)) return [];
-    const { display } = getComputedStyle(child);
-    if (display === "contents") return [...childrenOf(child)];
-    return display === "none" ? [] : [child];
-  });
+  const children = [...element.childNodes].flatMap(
+    (child): (Element | Text)[] => {
+      if (child instanceof Text)
+        return child.data.replace(/\u200b/g, "").trim() === "" ? [] : [child];
+      if (!(child instanceof Element)) return [];
+      const { display } = getComputedStyle(child);
+      if (display === "contents") return [...childrenOf(child)];
+      return display === "none" ? [] : [child];
+    },
+  );
+  return isReversed(element) ? children.toReversed() : children;
 }
 
 /** The words that stand beside other elements, such as those of a label beside its note. */
@@ -270,7 +358,7 @@ const hasSignInMiddle = (element: Element) =>
 
 const parentIsColumn = ({ parentElement }: Element) =>
   parentElement !== null &&
-  getComputedStyle(parentElement).flexDirection === "column";
+  /^column/.test(getComputedStyle(parentElement).flexDirection);
 
 /** A row at the end of a column: here it fills the column and begins at its end. */
 const isAtEnd = (element: Element) => {
@@ -278,6 +366,35 @@ const isAtEnd = (element: Element) => {
   return (
     ["end", "flex-end", "flow-end"].includes(alignSelf) &&
     !display.startsWith("inline")
+  );
+};
+
+const parentIsBlock = ({ parentElement }: Element) =>
+  parentElement !== null &&
+  ["block", "flow-root", "list-item"].includes(
+    getComputedStyle(parentElement).display,
+  );
+
+const roomIn = (element: Element) =>
+  element.clientWidth -
+  lengthOf(element, "padding-left") -
+  lengthOf(element, "padding-right");
+
+/** A layer that stands in the middle of a column whose others do not. */
+const isInMiddle = (element: Element) => {
+  if (isAbsolute(element)) return false;
+  if (!parentIsColumn(element) && !parentIsBlock(element)) return false;
+  const { alignSelf } = getComputedStyle(element);
+  const around = getComputedStyle(element.parentElement ?? element).alignItems;
+  return (
+    (parentIsColumn(element) &&
+      alignSelf === "center" &&
+      around !== "center") ||
+    (["left", "right"].every(
+      (side) => keywordOf(element, `margin-${side}`) === "auto",
+    ) &&
+      element.getBoundingClientRect().width <
+        roomIn(element.parentElement ?? element) - 1)
   );
 };
 
@@ -293,8 +410,12 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
 
   function partIn(element: Element): SeenUse | undefined {
     // A part built on another one has its own class after that of the other.
-    const depth = ({ root }: SetDescription) =>
-      [...element.classList].findLastIndex((name) => root === `.${name}`);
+    const depth = ({ root }: SetDescription) => {
+      const itself = root.replaceAll(/:(?:not|has)\(.*\)/g, "");
+      return [...element.classList].findLastIndex((name) =>
+        new RegExp(`\\.${name}(?![\\w-])`).test(itself),
+      );
+    };
     const [set] = sets
       .filter((each) => each !== own && element.matches(each.root))
       .toSorted((a, b) => depth(b) - depth(a));
@@ -561,7 +682,12 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       "flow-end": "max",
       end: "max",
     };
-    const along = isGrid ? style.justifyItems : style.justifyContent;
+    const asWritten = isGrid ? style.justifyItems : style.justifyContent;
+    // What is turned round begins at the far end.
+    const along = isReversed(element)
+      ? ({ "flex-end": "start", "flow-end": "start" }[asWritten] ??
+        (["normal", "flex-start"].includes(asWritten) ? "end" : asWritten))
+      : asWritten;
     const [only] = flow;
     const isLast =
       ["block", "table-cell"].includes(style.display) &&
@@ -660,7 +786,9 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
             : "left",
       vertical:
         set["top"] && set["bottom"]
-          ? "stretch"
+          ? keywordOf(element, "margin-top") === "auto"
+            ? "center"
+            : "stretch"
           : set["bottom"]
             ? "bottom"
             : "top",
@@ -809,7 +937,9 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     note: LayerNote,
   ): SeenLayer {
     const range = document.createRange();
-    range.selectNodeContents(words);
+    // A space at either end is room between two layers.
+    range.setStart(words, words.data.length - words.data.trimStart().length);
+    range.setEnd(words, words.data.trimEnd().length);
     const at = range.getBoundingClientRect();
     const text = textOf(element, words.data.replace(/\s+/g, " ").trim());
     const isWrapped = at.height > text.line * 1.6;
@@ -984,12 +1114,21 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     const around = getComputedStyle(element);
     const width = px(style.width);
     const height = isLine ? px(style.borderTopWidth) : px(style.height);
+    const words = document.createRange();
+    words.selectNodeContents(element);
     const x =
-      isAlone && /flex|grid/.test(around.display)
-        ? (wide - width) / 2
-        : pseudo === "::before"
-          ? px(around.paddingLeft)
-          : wide - px(around.paddingRight) - width;
+      pseudo === "::after" &&
+      !isAlone &&
+      style.display.startsWith("inline") &&
+      !/flex|grid/.test(around.display)
+        ? words.getBoundingClientRect().right -
+          element.getBoundingClientRect().x +
+          px(style.marginLeft)
+        : isAlone && /flex|grid/.test(around.display)
+          ? (wide - width) / 2
+          : pseudo === "::before"
+            ? px(around.paddingLeft)
+            : wide - px(around.paddingRight) - width;
     return {
       ...plain,
       name: isLine ? "line" : "point",
@@ -1114,6 +1253,47 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     };
   }
 
+  /** The only one of a column that stands in its middle gets a row of its own, as wide as the column. */
+  function inMiddle(layer: SeenLayer, parent: Element): SeenLayer {
+    const { shownProperty, slotProperty, ...child } = layer;
+    const [x, y, width, height] = layer.box;
+    const left =
+      lengthOf(parent, "padding-left") +
+      px(getComputedStyle(parent).borderLeftWidth);
+    const right =
+      lengthOf(parent, "padding-right") +
+      px(getComputedStyle(parent).borderRightWidth);
+    return {
+      ...plain,
+      name: `${layer.name} place`,
+      box: [
+        left,
+        y,
+        parent.getBoundingClientRect().width - left - right,
+        height,
+      ],
+      width: "fill",
+      height: layer.height === "fill" ? "fill" : "hug",
+      layout: {
+        direction: "horizontal",
+        gap: 0,
+        padding: [0, 0, 0, 0],
+        border: [0, 0, 0, 0],
+        main: "center",
+        cross: "min",
+      },
+      ...(shownProperty !== undefined && { shownProperty }),
+      ...(slotProperty !== undefined && { slotProperty }),
+      children: [
+        {
+          ...child,
+          width: child.width === "fill" ? "hug" : child.width,
+          box: [x - left, 0, width, height],
+        },
+      ],
+    };
+  }
+
   function acrossParent(layer: SeenLayer, parent: Element): SeenLayer {
     const [x, y, , height] = layer.box;
     const left =
@@ -1137,12 +1317,46 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     };
   }
 
+  /** The ground of words in a line is as high as their letters and not as the line. */
+  function withLineAround(element: Element, layer: SeenLayer | undefined) {
+    if (
+      layer?.layout?.direction !== "vertical" ||
+      layer.absolute !== undefined ||
+      getComputedStyle(element).display !== "inline" ||
+      layer.ground === undefined ||
+      !isSeen(layer.ground)
+    )
+      return layer;
+    const room = (layer.box[3] - element.getBoundingClientRect().height) / 2;
+    if (room < 0.5) return layer;
+    const { shownProperty, ...ground } = layer;
+    const [x, y, width, height] = layer.box;
+    const line = withRoomAround(
+      {
+        ...ground,
+        box: [x, y + room, width, height - 2 * room],
+        height: "fixed",
+        layout: { ...layer.layout, main: "center" },
+        children: layer.children.map((each) => ({
+          ...each,
+          box: [each.box[0], each.box[1] - room, each.box[2], each.box[3]],
+        })),
+      },
+      [room, 0, room, 0],
+    );
+    return {
+      ...line,
+      height: "hug" as const,
+      ...(shownProperty !== undefined && { shownProperty }),
+    };
+  }
+
   function read(
     element: Element,
     origin: DOMRect,
     parent?: Element,
   ): SeenLayer | undefined {
-    const found = readLayer(element, origin, parent);
+    const found = withLineAround(element, readLayer(element, origin, parent));
     const layer =
       found !== undefined &&
       parent !== undefined &&
@@ -1151,7 +1365,10 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
         ? acrossParent(found, parent)
         : found;
     if (layer === undefined) return layer;
-    const isAuto = keywordOf(element, "margin-left") === "auto";
+    if (parent !== undefined && isInMiddle(element))
+      return inMiddle(layer, parent);
+    const isAuto =
+      keywordOf(element, "margin-left") === "auto" && !parentIsColumn(element);
     margins.set(
       layer,
       sides.map((side) =>
@@ -1246,12 +1463,20 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     }
 
     const use = isRoot || note.inPlace === true ? undefined : partIn(element);
+    // A label that keeps its width has room for its other words, which an instance does not know.
+    const steady =
+      width === "hug" && element.querySelector(".ui-stable-width-text") !== null
+        ? Math.round(box[2] * 2) / 2
+        : undefined;
     if (use !== undefined)
       return {
         ...common,
         use,
         ground: groundOf(element),
-        ...(note.minWidth !== undefined && { minWidth: note.minWidth }),
+        ...((note.minWidth ?? steady) !== undefined && {
+          minWidth: note.minWidth ?? steady,
+        }),
+        ...(note.exposed && { isExposed: true as const }),
       };
 
     const ownBox = boxOf(element);
@@ -1283,7 +1508,8 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     const isBare =
       !isSeen(ground) &&
       padding.every((each) => each === 0) &&
-      points.every((each) => each === undefined);
+      points.every((each) => each === undefined) &&
+      groundBehind(element, box) === undefined;
     const words = fieldWords(element) ?? (element.textContent ?? "").trim();
 
     if (isWords && isBare && !isRoot && note.slot === undefined) {
@@ -1298,8 +1524,9 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       const range = document.createRange();
       range.selectNodeContents(element);
       const inside = range.getBoundingClientRect();
-      const isBlock =
-        !style.display.endsWith("flex") || style.flexDirection === "column";
+      const isBlock = style.display.endsWith("grid")
+        ? ["normal", "stretch", "legacy"].includes(style.justifyItems)
+        : !style.display.endsWith("flex") || style.flexDirection === "column";
       const isFilling = isBlock && width !== "hug";
       // The opacity of the element is on its frame, not once more on its words.
       const inner = readText(
@@ -1456,8 +1683,57 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       );
       flow = children.filter((each) => each.absolute === undefined);
     }
-    const behind = groundBehind(element, box);
-    const over = [dividerOf(element, box), ringOf(element, box)].filter(
+    const grain = grainOf(style, box[2], box[3]);
+    const covers =
+      element.childElementCount === 0 && style.overflowX === "clip"
+        ? coversOf(element, common)
+        : [];
+    const bites = hasBites(style)
+      ? [
+          {
+            d: biteOutline(style, box[2], box[3]),
+            stroke: undefined,
+            fill: ground.background,
+            width: 0,
+          },
+        ]
+      : [];
+    const seam = seamOf(style, box[2]);
+    const drawn = (
+      name: string,
+      paths: SeenDrawing["paths"],
+      vertical: "stretch" | "top" = "stretch",
+    ) =>
+      paths.length === 0
+        ? undefined
+        : {
+            ...plain,
+            name,
+            box: [
+              0,
+              0,
+              box[2],
+              vertical === "top" ? px(style.borderTopWidth) : box[3],
+            ] as const,
+            width: "fixed" as const,
+            height: "fixed" as const,
+            absolute: { horizontal: "stretch", vertical } as const,
+            drawing: { grid: box[2], paths },
+          };
+    const behind = [
+      drawn("outline", bites),
+      drawn("grain", grain?.paths ?? []),
+      drawn("covers", covers),
+      drawn("seam", seam === undefined ? [] : [seam], "top"),
+      groundBehind(element, box),
+    ].filter((each) => each !== undefined);
+    const divider = dividerOf(element, box);
+    // Children with a place of their own are painted over a line that comes before them.
+    const isCovered =
+      elements.length > 0 &&
+      elements.every((each) => getComputedStyle(each).position !== "static");
+    if (isCovered && divider !== undefined) behind.push(divider);
+    const over = [isCovered ? undefined : divider, ringOf(element, box)].filter(
       (each) => each !== undefined,
     );
     const least = (property: string) => {
@@ -1505,6 +1781,26 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
           `${own.component}: the gaps in "${nameOf(element)}" differ (${flow.map(({ name, box: [x, y, w, h] }) => `${name} ${[x, y, w, h].map((each) => Math.round(each * 10) / 10).join(" ")}`).join(", ")}); give it a \`column\``,
         );
     }
+    const [line] = flow;
+    if (
+      flow.length === 1 &&
+      layout?.direction === "vertical" &&
+      line?.text !== undefined
+    ) {
+      const { align } = line.text;
+      const apart = line.box[1] + line.box[3] / 2 - box[3] / 2;
+      layout = {
+        ...layout,
+        ...(minWidth !== undefined &&
+          line.width === "hug" &&
+          align !== "left" && { cross: align === "right" ? "max" : "center" }),
+        // Its line is as high as the box, and that of its style is not.
+        ...(isWords &&
+          height === "fixed" &&
+          line.text.isOneLine &&
+          Math.abs(apart) < 1 && { main: "center" }),
+      };
+    }
     // The program has no component that is a slot itself.
     if (isRoot && layout !== undefined && note.slot !== undefined) {
       const { slotProperty } = common;
@@ -1536,8 +1832,22 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       children = [holder];
       delete (common as { slotProperty?: string }).slotProperty;
     }
-    if (isOnBaseline && layout !== undefined)
-      layout = { ...layout, cross: "center" };
+    if (isOnBaseline && layout !== undefined) {
+      const [only] = flow;
+      const apart =
+        only === undefined || flow.length > 1
+          ? 0
+          : only.box[1] + only.box[3] / 2 - box[3] / 2;
+      // A strut may hold the line lower than the middle: twice as much room above brings it there.
+      const [top = 0, ...others] = layout.padding;
+      layout = {
+        ...layout,
+        cross: "center",
+        ...(apart > 1 && {
+          padding: [top + 2 * apart, ...others] as typeof layout.padding,
+        }),
+      };
+    }
     // Lines that reach out of their box by their ink stay in its middle only when it keeps its height.
     const reachesOut =
       element.matches(".ui-ink-box") &&
@@ -1587,6 +1897,8 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       ...(!isRoot && element.matches(".dark") && { isDark: true as const }),
       ...(reachesOut && { height: "fixed" as const, isSampleWidth: true }),
       clips:
+        grain !== undefined ||
+        covers.length > 0 ||
         (["hidden", "clip"].includes(style.overflowX) && ground.radius > 0) ||
         (style.overflowY !== "visible" &&
           children.some(
@@ -1596,9 +1908,12 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
           )),
       ...(minHeight !== undefined && { minHeight }),
       ...(minWidth !== undefined && { minWidth }),
-      ground,
+      ground:
+        bites.length > 0
+          ? { ...ground, background: undefined, radius: 0, corners: undefined }
+          : ground,
       ...(layout !== undefined && { layout }),
-      children: [...(behind ? [behind] : []), ...children, ...over],
+      children: [...behind, ...children, ...over],
     };
   }
 

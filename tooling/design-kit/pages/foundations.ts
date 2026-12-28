@@ -206,18 +206,18 @@ export function writeFoundations(kit: Kit, themes: readonly string[]) {
     paper.text(card, css.replace("--shadow-", ""), "body/medium", "color/text");
   }
 
-  const cell = 392;
+  const wall = 1260;
   const gap = 32;
   const looks = sheet(
     "Themes",
     "One and the same frame, with nothing but the modes of its two collections set.",
-    themes.length * cell + (themes.length - 1) * gap,
+    2 * wall + gap,
   );
   const sampler = new Sampler(kit, paper);
-  for (const side of ["Light", "Dark"]) {
-    const line = paper.stack(looks, side, "horizontal", {}, { gap });
-    for (const theme of themes) {
-      const frame = sampler.page(line, `${theme}, ${side.toLowerCase()}`);
+  for (const theme of themes) {
+    const line = paper.stack(looks, theme, "horizontal", {}, { gap });
+    for (const side of ["Light", "Dark"]) {
+      const frame = sampler.wall(line, `${theme}, ${side.toLowerCase()}`);
       script.run("variable.setMode", {
         ids: [frame],
         collection: collections.theme,

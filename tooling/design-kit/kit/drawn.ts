@@ -1,5 +1,12 @@
 import type { Variant } from "../description";
-import type { SeenDrawing, SeenLayer, SeenSet, SeenTokens } from "../seen";
+import type {
+  SeenDrawing,
+  SeenGradient,
+  SeenLayer,
+  SeenSet,
+  SeenTokens,
+} from "../seen";
+import { squircleExtent } from "../marks";
 import { drawnRadius } from "./corner";
 import { type Length, type Measures, zero } from "./measures";
 import type { Named, Palette } from "./palette";
@@ -11,12 +18,26 @@ export interface DrawnLine {
   readonly sides: readonly boolean[] | undefined;
 }
 
+export interface DrawnGradient {
+  readonly seen: SeenGradient;
+  readonly stops: readonly Named[];
+}
+
+interface DrawnPath {
+  readonly stroke: Named | undefined;
+  readonly fill: Named | undefined;
+  readonly gradient: DrawnGradient | undefined;
+}
+
 /** A layer whose values know their names. */
 export interface Drawn {
   readonly seen: SeenLayer;
   readonly fills: readonly Named[];
+  readonly gradient: DrawnGradient | undefined;
   readonly line: DrawnLine | undefined;
   readonly radius: Length;
+  /** From the top left with the clock, where they are not alike. */
+  readonly corners: readonly Length[] | undefined;
   /** The CSS name of the token its shadow comes from. */
   readonly shadow: string | undefined;
   readonly width: Length;
@@ -29,10 +50,9 @@ export interface Drawn {
   /** Top, right, bottom, left. */
   readonly padding: readonly Length[];
   readonly ink: Named | undefined;
-  readonly paths: readonly {
-    readonly stroke: Named | undefined;
-    readonly fill: Named | undefined;
-  }[];
+  /** That of the line through or under its words. */
+  readonly decoration: Named | undefined;
+  readonly paths: readonly DrawnPath[];
   readonly inks: Drawn["paths"];
   readonly children: readonly Drawn[];
 }
@@ -68,6 +88,28 @@ function radiusOf({ ground, box: [, , width, height] }: SeenLayer): number {
     ? drawnRadius(ground.radius, width, height)
     : ground.radius;
 }
+
+/** Of two corners on one side both give way where it is too short for them, as in the browser. */
+export function cornersOf({
+  ground,
+  box: [, , width, height],
+}: SeenLayer): readonly number[] | undefined {
+  if (ground?.corners === undefined) return undefined;
+  const [a = 0, b = 0, c = 0, d = 0] = ground.corners;
+  const share = Math.min(
+    1,
+    ...[
+      [width, a + b],
+      [height, b + c],
+      [width, c + d],
+      [height, d + a],
+    ].map(([side = 0, sum = 0]) => (sum === 0 ? 1 : side / sum)),
+  );
+  const extent = ground.isSquircle ? squircleExtent : 1;
+  return ground.corners.map((each) => (each * share) / extent);
+}
+
+const cornerSides = ["top-left", "top-right", "bottom-right", "bottom-left"];
 
 const sideNames = ["top", "right", "bottom", "left"] as const;
 
@@ -148,10 +190,28 @@ export function drawSets(
           ));
     if (cast !== undefined && shadow === undefined)
       throw new Error(`${place}: its shadow is no token (${cast})`);
+    const gradientOf = (
+      role: string,
+      of: (layer: SeenLayer) => SeenGradient | undefined,
+    ): DrawnGradient | undefined => {
+      const seen = of(light);
+      return (
+        seen && {
+          seen,
+          stops: seen.stops.map(
+            (_, index) =>
+              color(
+                `${role}-${index + 1}`,
+                (layer) => of(layer)?.stops[index]?.color,
+              ) as Named,
+          ),
+        }
+      );
+    };
     const paints = (
       role: string,
       of: (layer: SeenLayer) => SeenDrawing["paths"] | undefined,
-    ) =>
+    ): readonly DrawnPath[] =>
       (of(light) ?? []).map((_, index) => {
         const at = index === 0 ? "" : `-${index + 1}`;
         return {
@@ -160,6 +220,10 @@ export function drawSets(
             (layer) => of(layer)?.[index]?.stroke,
           ),
           fill: color(`${role}fill${at}`, (layer) => of(layer)?.[index]?.fill),
+          gradient: gradientOf(
+            `${role}gradient${at}`,
+            (layer) => of(layer)?.[index]?.gradient,
+          ),
         };
       });
     const names = light.children.map(({ name }) => name);
@@ -174,6 +238,7 @@ export function drawSets(
         color("ground", ({ ground: each }) => each?.background),
         color("shade", ({ ground: each }) => each?.shade),
       ].filter((each) => each !== undefined),
+      gradient: gradientOf("gradient", ({ ground: each }) => each?.gradient),
       line:
         lineWidth === undefined
           ? undefined
@@ -188,6 +253,14 @@ export function drawSets(
         variant,
         radiusOf(light),
         scales.map(radiusOf),
+      ),
+      corners: cornersOf(light)?.map((corner, index) =>
+        measures.corner(
+          `${place}/radius-${cornerSides[index]}`,
+          variant,
+          corner,
+          scales.map((each) => cornersOf(each)?.[index] ?? corner),
+        ),
       ),
       shadow,
       width: length(
@@ -222,6 +295,7 @@ export function drawSets(
       ),
       padding: [0, 1, 2, 3].map((side) => length(roleOf(side), ...room(side))),
       ink: color("ink", ({ text, icon }) => text?.color ?? icon?.color),
+      decoration: color("decoration", ({ text }) => text?.decoration?.color),
       paths: paints("", ({ drawing }) => drawing?.paths),
       inks: paints("ink-", ({ use }) => use?.inks),
       children: light.children.map((child, index) => {

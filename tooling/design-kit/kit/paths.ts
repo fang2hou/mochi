@@ -126,3 +126,10 @@ export function movedPath(path: string, matrix: Matrix): string {
     },
   );
 }
+
+/** Path data whose every piece is closed. The browser fills an open one too, a design tool leaves it empty. */
+export const closedPath = (path: string): string =>
+  movedPath(path, [1, 0, 0, 1, 0, 0])
+    .split(/(?=M)/)
+    .map((piece) => (piece.endsWith("Z") ? piece : `${piece}Z`))
+    .join("");

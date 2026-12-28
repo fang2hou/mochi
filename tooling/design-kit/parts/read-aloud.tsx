@@ -16,7 +16,10 @@ export default describePart({
   // The gold under both buttons lies on a layer of its own, not on a pseudo element of it.
   sheet: `
     [data-cell] .ui-read-aloud__body { background: var(--color-accent-tint); }
-    [data-cell] [data-reading="playing"] .ui-read-aloud__body { background: var(--color-accent-fill); }`,
+    [data-cell] [data-reading="playing"] .ui-read-aloud__body { background: var(--color-accent-fill); }
+    [data-cell] [data-reading="playing"]:has([data-force]) .ui-read-aloud__body { background: color-mix(in srgb, currentColor 6%, var(--color-accent-fill)); }
+    [data-cell] [data-reading="paused"]:has([data-force]) .ui-read-aloud__body { background: color-mix(in srgb, currentColor 6%, var(--color-accent-tint)); }
+    [data-cell] [data-reading="stopped"] .ui-read-aloud__main[data-force] { background: var(--color-accent-tint) !important; }`,
   target: ".ui-read-aloud__main",
   layers: {
     ".ui-read-aloud": { width: "fixed" },

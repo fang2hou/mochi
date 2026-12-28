@@ -10,6 +10,7 @@ import type { SeenLayer } from "./seen";
 interface Paint {
   readonly type: string;
   readonly visible?: boolean;
+  readonly stops?: readonly unknown[];
 }
 
 interface FileNode {
@@ -31,6 +32,7 @@ interface FileNode {
   readonly children?: readonly number[];
   readonly fills?: readonly Paint[];
   readonly strokes?: readonly Paint[];
+  readonly is_mask?: boolean;
   readonly bound?: Readonly<Record<string, string>>;
   readonly styles?: { readonly text?: string | null };
 }
@@ -56,7 +58,9 @@ function cornerApart(
   { corners, width, height }: FileNode,
   [, , realWidth, realHeight]: Drawn["seen"]["box"],
 ): number {
-  const { radii: [radius = 0] = [], smoothing = 0 } = corners ?? {};
+  const { radii = [], smoothing = 0 } = corners ?? {};
+  // The round ones of a sheet whose other corners are square.
+  const radius = Math.max(0, ...radii);
   const given = [css, realWidth, realHeight, radius, smoothing, width, height];
   const key = given.map((each) => each.toFixed(2)).join();
   const known = measured.get(key);
@@ -216,9 +220,16 @@ function rulesOf(
   const isBound = (kind: "fill" | "stroke", index: number) =>
     (index === 0 && bound.includes(kind)) ||
     bound.includes(`${kind}s/${index}/color`);
+  const hasBoundStops = (index: number, { stops = [] }: Paint) =>
+    stops.length > 0 &&
+    stops.every((_, at) => bound.includes(`fills/${index}/stops/${at}/color`));
   const loose = (["fill", "stroke"] as const).flatMap((kind) =>
     (node[`${kind}s`] ?? []).flatMap((paint, index) =>
-      paint.visible === false || paint.type === "image" || isBound(kind, index)
+      paint.visible === false ||
+      paint.type === "image" ||
+      node.is_mask === true ||
+      isBound(kind, index) ||
+      hasBoundStops(index, paint)
         ? []
         : [`${path}: its ${kind} is no variable`],
     ),

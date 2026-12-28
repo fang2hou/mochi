@@ -44,6 +44,7 @@ export default describePart(
       ".ui-attendee-list__person": { width: "fixed" },
       ".ui-attendee-list__name": { text: "name" },
       ".ui-attendee-list__note": { shown: "note" },
+      ".ui-avatar": { exposed: true },
     },
   },
   {

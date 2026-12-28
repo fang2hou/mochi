@@ -83,8 +83,11 @@
   }
 
   .ui-attachment[data-state="failed"] > .ui-attachment__icon {
-    background: var(--color-danger-fill);
     color: var(--color-danger);
+  }
+
+  .ui-attachment[data-state="failed"] > .ui-icon--sign {
+    background: var(--color-danger-fill);
   }
 
   /* The same room above, below and before it. */

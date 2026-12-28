@@ -1,6 +1,7 @@
+import type { SeenLayer } from "../seen";
 import type { Variant } from "../description";
 import { smoothing } from "./corner";
-import type { Drawn, DrawnSet } from "./drawn";
+import type { Drawn, DrawnGradient, DrawnSet } from "./drawn";
 import { type IconSet, iconSize } from "./icon-set";
 import type { Length, Measures } from "./measures";
 import type { Palette } from "./palette";
@@ -57,6 +58,20 @@ export const keyOf = (variant: Variant) =>
     .map(([name, value]) => `${name}=${value}`)
     .join(", ");
 
+const cornerFields = [
+  "topLeftRadius",
+  "topRightRadius",
+  "bottomRightRadius",
+  "bottomLeftRadius",
+];
+
+const gradientPaint = ({ seen: { from, to, stops } }: DrawnGradient) => ({
+  type: "linearGradient",
+  from,
+  to,
+  stops: stops.map(({ at }) => ({ color: "#000000", position: at })),
+});
+
 type Slots = Map<string, { readonly kind: string; readonly layers: number[] }>;
 
 const across = {
@@ -72,6 +87,66 @@ const down = {
   stretch: "topBottom",
   center: "center",
 };
+
+interface Leaf {
+  readonly isWords: boolean;
+  /** Not a mere ground, line or ring. */
+  readonly isContent: boolean;
+  /** Its switches that show a row of their own, and not something beside the words. */
+  readonly rows: readonly string[];
+  readonly switches: readonly string[];
+}
+
+const leavesOf = (
+  layer: SeenLayer,
+  switchesAround: readonly string[] = [],
+  rowsAround: readonly string[] = [],
+  around?: SeenLayer,
+): readonly Leaf[] => {
+  const { shownProperty } = layer;
+  const own = shownProperty === undefined ? [] : [shownProperty];
+  const isRow =
+    around?.layout?.direction === "vertical" &&
+    around.children.length > 1 &&
+    layer.absolute === undefined;
+  const switches = [...switchesAround, ...own];
+  const rows = isRow ? [...rowsAround, ...own] : rowsAround;
+  return layer.children.length > 0
+    ? layer.children.flatMap((each) => leavesOf(each, switches, rows, layer))
+    : [
+        {
+          isWords: layer.text !== undefined,
+          isContent: [
+            layer.text,
+            layer.icon,
+            layer.use,
+            layer.picture,
+            layer.drawing,
+          ].some((each) => each !== undefined),
+          switches,
+          rows,
+        },
+      ];
+};
+
+/**
+ * What can be left out and has a row of its own is there at first, so that one sees the whole part, and what stands
+ * beside the words is not. Where nothing would be left its first words are there.
+ */
+export function shownAtFirst(variants: readonly SeenLayer[]) {
+  const leaves = variants.flatMap((each) => leavesOf(each));
+  const words = leaves.find(({ isWords }) => isWords);
+  const isEmpty = leaves.every(
+    ({ isContent, switches }) => !isContent || switches.length > 0,
+  );
+  return [
+    ...new Set(
+      leaves.flatMap((leaf) =>
+        isEmpty && leaf === words ? leaf.switches : leaf.rows,
+      ),
+    ),
+  ];
+}
 
 export class ComponentWriter {
   readonly #kit: Kit;
@@ -99,7 +174,11 @@ export class ComponentWriter {
   #styleOf({ seen }: Drawn, component: string): TextStyle {
     const { text } = seen;
     if (text === undefined) throw new Error("Not a text");
-    const style = this.#kit.type.styleOf(text.size, text.weight);
+    const style = this.#kit.type.styleOf(
+      text.size,
+      text.weight,
+      text.isCode === true,
+    );
     if (
       !text.isOneLine &&
       !text.hasOwnLine &&
@@ -133,16 +212,30 @@ export class ComponentWriter {
     };
   }
 
+  #bindGradient(id: number, gradient: DrawnGradient | undefined, at: number) {
+    for (const [index, stop] of (gradient?.stops ?? []).entries())
+      this.#kit.script.bind(
+        id,
+        `fills/${at}/stops/${index}/color`,
+        this.#kit.palette.id(stop()),
+      );
+  }
+
   #paint(id: number, drawn: Drawn) {
     const { script, palette } = this.#kit;
     for (const [index, fill] of drawn.fills.entries())
       script.bind(id, `fills/${index}/color`, palette.id(fill()));
+    this.#bindGradient(id, drawn.gradient, drawn.fills.length);
     if (drawn.line !== undefined) {
       script.bind(id, "stroke", palette.id(drawn.line.color()));
       if (drawn.line.sides === undefined)
         this.#bindLength(id, "strokeWeight", drawn.line.width);
     }
-    this.#bindLength(id, "cornerRadius", drawn.radius);
+    if (drawn.corners === undefined)
+      this.#bindLength(id, "cornerRadius", drawn.radius);
+    else
+      for (const [index, corner] of drawn.corners.entries())
+        this.#bindLength(id, cornerFields[index] ?? "", corner);
     if (drawn.shadow !== undefined) {
       const shadow = this.#kit.shadows.get(drawn.shadow);
       if (shadow === undefined) throw new Error(`No shadow ${drawn.shadow}`);
@@ -154,9 +247,16 @@ export class ComponentWriter {
   #looks(drawn: Drawn) {
     const { ground } = drawn.seen;
     return {
-      ...(drawn.fills.length === 0
+      ...(drawn.fills.length === 0 && drawn.gradient === undefined
         ? { fill: "none" }
-        : { fills: drawn.fills.map(() => "#000000") }),
+        : {
+            fills: [
+              ...drawn.fills.map(() => "#000000"),
+              ...(drawn.gradient === undefined
+                ? []
+                : [gradientPaint(drawn.gradient)]),
+            ],
+          }),
       ...(drawn.line !== undefined && {
         stroke: "#000000",
         strokeWeight: drawn.line.width.value,
@@ -169,8 +269,9 @@ export class ComponentWriter {
           )),
         strokeAlign: drawn.line.isOutside ? "outside" : "inside",
       }),
-      ...(drawn.radius.value > 0 && {
-        cornerRadius: drawn.radius.value,
+      ...((drawn.radius.value > 0 || drawn.corners !== undefined) && {
+        cornerRadius:
+          drawn.corners?.map(({ value }) => value) ?? drawn.radius.value,
         cornerSmoothing: ground?.isSquircle ? smoothing : 0,
       }),
       ...(drawn.opacity.value > 0
@@ -225,12 +326,38 @@ export class ComponentWriter {
           ...(seen.opacity < 1 && { opacity: seen.opacity }),
         },
       });
-      script.dress(id, this.#styleOf(drawn, component).id);
-      if (text.hasOwnLine)
+      const style = this.#styleOf(drawn, component);
+      script.dress(id, style.id);
+      const leading = this.#kit.type.leadingOf(text.line);
+      if (leading !== undefined && Math.abs(style.line - text.line) > 0.1)
+        script.bind(id, "lineHeight", leading);
+      else if (text.hasOwnLine)
         script.runLast("node.set", { ids: [id], lineHeight: text.line });
       this.#bindLength(id, "maxWidth", drawn.maxWidth);
       if (drawn.ink !== undefined)
         script.bind(id, "fill", palette.id(drawn.ink()));
+      if (text.decoration !== undefined) {
+        const { line, isBroken, thickness, offset } = text.decoration;
+        // A text style has no line of its own and takes one away.
+        script.runLast("node.set", {
+          ids: [id],
+          textDecoration: line,
+          ...(isBroken && { textDecorationStyle: "dotted" }),
+          ...(thickness !== undefined && {
+            textDecorationThickness: thickness,
+          }),
+          ...(offset !== undefined && { textDecorationOffset: offset }),
+          ...(drawn.decoration !== undefined && {
+            textDecorationColor: "#000000",
+          }),
+        });
+        if (drawn.decoration !== undefined)
+          script.runLast("variable.bind", {
+            ids: [id],
+            field: "textDecorationColor",
+            variable: palette.id(drawn.decoration()),
+          });
+      }
       belongs(seen.textProperty, "text", id);
       belongs(seen.shownProperty, "boolean", id);
       return id;
@@ -252,6 +379,8 @@ export class ComponentWriter {
     if (seen.use !== undefined) {
       const id = this.#use(drawn, parent, place, box);
       belongs(seen.shownProperty, "boolean", id);
+      if (seen.isExposed)
+        script.runLast("component.exposeInstance", { id, exposed: true });
       return id;
     }
 
@@ -271,8 +400,8 @@ export class ComponentWriter {
       parent,
       name: root?.name ?? seen.name,
       ...(root !== undefined && { x: root.x, y: root.y }),
-      ...(seen.width === "fixed" || !hasLayout ? { width: box.width } : {}),
-      ...(seen.height === "fixed" || !hasLayout ? { height: box.height } : {}),
+      // Also where it will hug: what fills it or stands at its end takes its place before it has shrunk.
+      ...box,
       props: {
         ...props,
         ...(isShape && { clip: undefined }),
@@ -320,36 +449,7 @@ export class ComponentWriter {
         if (room !== undefined) this.#bindLength(id, `padding${side}`, room);
       }
     }
-    for (const [index, path] of (seen.drawing?.paths ?? []).entries()) {
-      const colors = drawn.paths[index];
-      const mark = script.create(
-        {
-          parent: id,
-          name: "mark",
-          path: scaledPath(
-            path.d,
-            box.width / (seen.drawing?.grid ?? box.width),
-          ),
-          x: 0,
-          y: 0,
-          props: {
-            fill: path.fill === undefined ? "none" : "#000000",
-            stroke: path.stroke === undefined ? "none" : "#000000",
-            strokeWeight: path.width,
-            strokeCap: "round",
-            strokeJoin: "round",
-          },
-        },
-        "vector.create",
-      );
-      if (path.hasHoles)
-        script.run("vector.fillRule", { ids: [mark], rule: "evenOdd" });
-      this.#marks.push(mark);
-      if (colors?.stroke !== undefined)
-        script.bind(mark, "stroke", palette.id(colors.stroke()));
-      if (colors?.fill !== undefined)
-        script.bind(mark, "fill", palette.id(colors.fill()));
-    }
+    this.#draw(drawn, id, box);
     for (const child of drawn.children) {
       const written = this.write(child, id, component, slots);
       const { absolute, box: at } = child.seen;
@@ -369,6 +469,71 @@ export class ComponentWriter {
     belongs(seen.shownProperty, "boolean", id);
     belongs(seen.slotProperty, "slot", id);
     return id;
+  }
+
+  #draw(
+    { seen: { drawing, absolute }, paths }: Drawn,
+    parent: number,
+    box: { readonly width: number; readonly height: number },
+  ) {
+    if (drawing === undefined) return;
+    const { script, palette } = this.#kit;
+    const scale = box.width / drawing.grid;
+    const along = absolute?.horizontal === "stretch" && {
+      constraints: { horizontal: "scale", vertical: "scale" },
+    };
+    for (const [index, path] of drawing.paths.entries()) {
+      const colors = paths[index];
+      let holder = parent;
+      if (path.soft !== undefined) {
+        holder = script.create({
+          type: "frame",
+          parent,
+          name: "soft",
+          x: 0,
+          y: 0,
+          ...box,
+          props: { fill: "none", clip: false },
+        });
+        script.create({
+          parent: holder,
+          name: "edge",
+          path: scaledPath(path.soft.within, scale),
+          x: 0,
+          y: 0,
+          props: { fill: "#000000", stroke: "none", isMask: true },
+        });
+      }
+      const mark = script.create({
+        parent: holder,
+        name: "mark",
+        path: scaledPath(path.d, scale),
+        x: 0,
+        y: 0,
+        props: {
+          ...along,
+          ...(colors?.gradient === undefined
+            ? { fill: path.fill === undefined ? "none" : "#000000" }
+            : { fills: [gradientPaint(colors.gradient)] }),
+          stroke: path.stroke === undefined ? "none" : "#000000",
+          strokeWeight: path.width,
+          strokeCap: path.isBlunt ? "none" : "round",
+          strokeJoin: "round",
+          ...(path.dashes !== undefined && { dashes: path.dashes }),
+          ...(path.soft !== undefined && {
+            effects: [{ type: "layerBlur", radius: path.soft.blur * scale }],
+          }),
+        },
+      });
+      if (path.hasHoles)
+        script.run("vector.fillRule", { ids: [mark], rule: "evenOdd" });
+      this.#marks.push(mark);
+      if (colors?.stroke !== undefined)
+        script.bind(mark, "stroke", palette.id(colors.stroke()));
+      if (colors?.fill !== undefined)
+        script.bind(mark, "fill", palette.id(colors.fill()));
+      this.#bindGradient(mark, colors?.gradient, 0);
+    }
   }
 
   // What reaches from edge to edge is measured while its parent has the size it has in the browser, for the words in it
@@ -432,6 +597,7 @@ export class ComponentWriter {
       }),
       ...(height === "fixed" &&
         Math.abs(own.box[3] - box.height) > 0.6 && { height: box.height }),
+      ...(drawn.seen.opacity < own.opacity && { opacity: drawn.seen.opacity }),
     };
     if (Object.keys(props).length > 0)
       script.run("node.set", { ids: [id], ...props });
@@ -443,9 +609,11 @@ export class ComponentWriter {
         icons.resize(id + icon.after, size);
     }
     for (const [index, after] of main.marks.entries())
-      for (const [field, ink] of Object.entries(drawn.inks[index] ?? {}))
+      for (const field of ["stroke", "fill"] as const) {
+        const ink = drawn.inks[index]?.[field];
         if (ink !== undefined)
           script.bind(id + after, field, this.#kit.palette.id(ink()));
+      }
     const properties: Record<string, unknown> = {
       ...use.texts,
       ...use.shown,
@@ -525,6 +693,7 @@ export class ComponentWriter {
       ...(hasVariants && { fill: "none" }),
     });
     const order = ["text", "slot", "boolean", "instanceSwap"];
+    const atFirst = shownAtFirst(variants.map(({ layer }) => layer.seen));
     for (const [key, { kind, layers }] of [...slots].toSorted(
       ([, a], [, b]) => order.indexOf(a.kind) - order.indexOf(b.kind),
     )) {
@@ -545,7 +714,7 @@ export class ComponentWriter {
         name,
         type: kind,
         layer: head,
-        ...(kind === "boolean" && { default: false }),
+        ...(kind === "boolean" && { default: atFirst.includes(name) }),
       });
       for (const layer of others)
         script.run("component.bindProperty", {

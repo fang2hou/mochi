@@ -39,7 +39,8 @@ export default describePart(
     }
     [data-cell] .ui-alternatives__check {
       position: absolute;
-      top: calc(50% - 8px);
+      inset-block: 0;
+      margin-block: auto;
       inset-inline-end: var(--space-6);
       width: 16px;
       height: 16px;

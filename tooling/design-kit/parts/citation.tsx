@@ -28,7 +28,7 @@ export default describePart(
     sheet: `
     [data-cell] .ui-source-list__row { margin-inline: 0; }
     [data-cell] .ui-source-list > .ui-label { padding-inline-start: 6px; }
-    [data-cell] .ui-source-list__lines { display: flex; align-items: baseline; gap: var(--space-4); }`,
+    [data-cell] .ui-source-list__lines { display: flex; flex-direction: row; align-items: baseline; gap: var(--space-4); }`,
     render: () => <SourceList sources={sources.slice(0, 1)} />,
     layers: {
       ".ui-source-list__row": { width: "fixed" },
@@ -47,7 +47,7 @@ export default describePart(
     sheet: `
     [data-cell] .ui-source-list__row { margin-inline: 0; }
     [data-cell] .ui-source-list > .ui-label { padding-inline-start: 6px; }
-    [data-cell] .ui-source-list__lines { display: flex; align-items: baseline; gap: var(--space-4); }`,
+    [data-cell] .ui-source-list__lines { display: flex; flex-direction: row; align-items: baseline; gap: var(--space-4); }`,
     render: () => <SourceList sources={sources} />,
     layers: {
       ".ui-source-list": { width: "fixed" },

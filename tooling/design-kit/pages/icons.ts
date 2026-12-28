@@ -4,7 +4,7 @@ import { Paper } from "../kit/paper";
 import type { SeenIcon } from "../seen";
 
 const columns = 10;
-const cell = { width: 112, height: 72 };
+const cell = { width: 128, height: 72 };
 
 /** All icons on one sheet, each with its name under it. */
 export function writeIcons(kit: Kit, icons: readonly SeenIcon[]) {
@@ -25,7 +25,7 @@ export function writeIcons(kit: Kit, icons: readonly SeenIcon[]) {
   paper.text(head, "Icons", "page/bold", "color/text/strong");
   paper.text(
     head,
-    "Every icon the parts bring, from Lucide and from `agent-icons`. A part shows its icon through a property that exchanges it. Drawn at 16 px with a line of 1.5 px, which stays 1.5 px at 12 and 14 px and is 1.75 px at 20 px.",
+    "Every icon the parts bring, from Lucide and those of the library. A part shows its icon through a property that exchanges it. Drawn at 16 px with a line of 1.5 px, which stays 1.5 px at 12 and 14 px and is 1.75 px at 20 px.",
     "body/regular",
     "color/text/2",
     { width: 720 },

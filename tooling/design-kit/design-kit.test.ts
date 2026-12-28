@@ -1,3 +1,5 @@
+import { shownAtFirst } from "./kit/components";
+import type { SeenLayer } from "./seen";
 import { expect, test } from "bun:test";
 import {
   cornersApart,
@@ -11,7 +13,9 @@ import { followed, ruleFor } from "./kit/follow";
 import { Locals } from "./kit/locals";
 import { inDensities } from "./kit/measures";
 import { colorNames, Palette } from "./kit/palette";
-import { movedPath, scaledPath } from "./kit/paths";
+import { closedPath, movedPath, scaledPath } from "./kit/paths";
+import { cornersOf } from "./kit/drawn";
+import { Script } from "./kit/script";
 import { lengthNamed, lengthsOf, markedColor } from "./marks";
 import { looks } from "./open-stage";
 import { decisionsOf } from "./own";
@@ -23,6 +27,50 @@ test("a path in another size keeps its flags and says where it begins", () => {
 
 test("a path is where its place on the page puts it", () => {
   expect(movedPath("M2 0V10", [2, 0, 0, 0.5, 3, 4])).toBe("M7 4L7 9");
+});
+
+test("every piece of an area is closed, also one the drawing leaves open", () => {
+  expect(closedPath("m1 1h2v2zM5 5L6 6L5 7")).toBe(
+    "M1 1L3 1L3 3ZM5 5L6 6L5 7Z",
+  );
+});
+
+test("layers are made in the step of the one around them, and counted all the same", () => {
+  const script = new Script();
+  const outer = script.create({ type: "frame" });
+  const inner = script.create({ type: "frame", parent: outer });
+  script.create({ type: "text", parent: inner });
+  expect(script.create({ type: "text", parent: outer })).toBe(outer + 3);
+  const [step, ...others] = script.steps();
+  expect(others).toEqual([]);
+  expect(step?.expected).toEqual([2, 3, 4, 5]);
+  expect(step?.params).toMatchObject({
+    children: [{ children: [{ type: "text" }] }, { type: "text" }],
+  });
+});
+
+test("two corners on a side too short for them give way alike", () => {
+  const ground = {
+    background: undefined,
+    shade: undefined,
+    line: undefined,
+    outerLine: undefined,
+    shadow: undefined,
+    radius: 30,
+    corners: [30, 30, 0, 0],
+    isSquircle: false,
+  };
+  const layer = {
+    name: "sheet",
+    box: [0, 0, 40, 100],
+    width: "fixed",
+    height: "fixed",
+    opacity: 1,
+    clips: false,
+    children: [],
+    ground,
+  } as const;
+  expect(cornersOf(layer)).toEqual([20, 20, 0, 0]);
 });
 
 test("a colour in oklab is the one a screen shows", () => {
@@ -184,4 +232,21 @@ test("three decisions are read, and anything else is refused", () => {
   expect(() => decisionsOf(["teal", "#f6c98a", "0"])).toThrow();
   expect(() => decisionsOf(["#1f6f78", "#f6c98a", "2"])).toThrow();
   expect(() => decisionsOf(["#1f6f78", "#f6c98a"])).toThrow();
+});
+
+test("what is optional is there at first where it has a row, or where nothing else is", () => {
+  const layer = (own: object, children: readonly unknown[] = []) =>
+    ({ children, ...own }) as unknown as SeenLayer;
+  const title = layer({ text: {}, shownProperty: "show title" });
+  const close = layer({ shownProperty: "close" });
+  expect(shownAtFirst([layer({}, [title, close, layer({})])])).toEqual([
+    "show title",
+  ]);
+  expect(shownAtFirst([layer({}, [title, layer({ text: {} })])])).toEqual([]);
+  const column = { layout: { direction: "vertical" } };
+  const rows = [
+    layer({ text: {} }),
+    layer({ text: {}, shownProperty: "note" }),
+  ];
+  expect(shownAtFirst([layer(column, rows)])).toEqual(["note"]);
 });

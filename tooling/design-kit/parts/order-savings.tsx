@@ -20,7 +20,7 @@ export default describePart(
     about: "How many points to use: typed, dragged or all at once.",
     render: () => (
       <PointsAmount
-        value={600}
+        value={750}
         onValueChange={ignore}
         left={1500}
         balance={1800}

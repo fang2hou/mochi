@@ -20,6 +20,7 @@ export default describePart({
   // The buttons reach 6 px out past the words; here the words come in by as much, which looks the same.
   sheet: `
     [data-cell] .ui-message[data-from="agent"] > .ui-message__content { padding-inline-start: 6px; }
+    [data-cell] .ui-message__content > p:has(> .ui-thinking) { display: flex; padding-block: 8px 2px; }
     [data-cell] .ui-message__actions { margin-inline: 0; }`,
   recognise: (element) => ({
     from: element.getAttribute("data-from") ?? "agent",
@@ -44,7 +45,8 @@ export default describePart({
     </Message>
   ),
   layers: {
-    ".ui-message__content > p": { text: "children" },
+    ".ui-message__content > p": { text: "children", ownLine: true },
+    ".ui-thinking": { inPlace: true },
     ".ui-message__actions": {
       name: "actions",
       shown: "actions",

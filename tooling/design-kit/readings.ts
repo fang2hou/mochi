@@ -22,7 +22,7 @@ const forTokens = [
 
 const forDrawings = [
   ...forTokens,
-  `${library}/{agent-icons,state-sign,icon,part}.{tsx,ts,css}`,
+  `${library}/{agent-icons,payment-icons,state-sign,icon,part}.{tsx,ts,css}`,
   `${library}/fonts.css`,
   "tooling/design-kit/description.ts",
   "tooling/design-kit/kit/paths.ts",

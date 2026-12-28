@@ -1,3 +1,5 @@
+import type { SeenGradient } from "../seen";
+
 export const px = (value: string) => Number.parseFloat(value) || 0;
 
 /** The computed length before layout rounds it, so that the mark a token carries is still there. */
@@ -19,7 +21,7 @@ export function keywordOf(element: Element, property: string) {
 export const isClear = (color: string) =>
   color === "transparent" || /^rgba\(.*, 0\)$|\/ 0\)$/.test(color);
 
-const splitList = (value: string) => {
+export const splitList = (value: string) => {
   const parts: string[] = [];
   let depth = 0;
   let begun = "";
@@ -56,6 +58,152 @@ export function shadowsOf(value: string): readonly Shadow[] {
     const [x = 0, y = 0, blur = 0, spread = 0] = lengths.split(" ").map(px);
     return [{ color, x, y, blur, spread, isInset }];
   });
+}
+
+const probe = <Result>(read: (element: HTMLElement) => Result): Result => {
+  const element = document.createElement("i");
+  document.body.append(element);
+  const result = read(element);
+  element.remove();
+  return result;
+};
+
+export const faded = (color: string, share: number) =>
+  share >= 0.999
+    ? color
+    : probe((element) => {
+        element.style.color = `rgb(from ${color} r g b / calc(alpha * ${share}))`;
+        return getComputedStyle(element).color;
+      });
+
+interface Stop {
+  readonly color: string;
+  /** From the beginning of the gradient, in pixels. */
+  readonly at: number;
+}
+
+/** The way of a gradient over a box: its direction, where it begins, and its stops. */
+interface Way {
+  readonly isRepeated: boolean;
+  readonly across: readonly [x: number, y: number];
+  readonly begins: readonly [x: number, y: number];
+  readonly length: number;
+  readonly stops: readonly Stop[];
+}
+
+const turns: Readonly<Record<string, number>> = {
+  "to top": 0,
+  "to right": 90,
+  "to bottom": 180,
+  "to left": 270,
+};
+
+/** Reads `linear-gradient(…)` over a box of this size, as CSS lays it out. */
+export function wayOf(
+  image: string,
+  width: number,
+  height: number,
+): Way | undefined {
+  const [, repeated, inside = ""] =
+    /^(repeating-)?linear-gradient\((.*)\)$/.exec(image) ?? [];
+  if (inside === "") return undefined;
+  const [head = "", ...rest] = splitList(inside);
+  const angle = /^-?[\d.]+deg$/.test(head) ? px(head) : turns[head];
+  const given = angle === undefined ? [head, ...rest] : rest;
+  const turn = ((angle ?? 180) * Math.PI) / 180;
+  const across = [Math.sin(turn), -Math.cos(turn)] as const;
+  const length = Math.abs(width * across[0]) + Math.abs(height * across[1]);
+  const placeOf = (text: string) => {
+    const share = /(-?[\d.]+)%/.exec(text)?.[1] ?? "0";
+    const [, sign = "", more = "0"] = /([+-] )?(-?[\d.]+)px/.exec(text) ?? [];
+    return (
+      (Number(share) / 100) * length +
+      Number(more) * (sign.startsWith("-") ? -1 : 1)
+    );
+  };
+  const open: { color: string; at: number | undefined }[] = given.flatMap(
+    (stop) => {
+      const color = /^(?:[a-z-]+\([^)]*\)|[a-z]+)/.exec(stop)?.[0] ?? "";
+      const places = stop
+        .slice(color.length)
+        .match(/calc\([^)]*\)|-?[\d.]+(?:px|%)/g);
+      return (places ?? [undefined]).map((place) => ({
+        color,
+        at: place === undefined ? undefined : placeOf(place),
+      }));
+    },
+  );
+  const [first] = open;
+  const last = open.at(-1);
+  if (first === undefined || last === undefined) return undefined;
+  first.at ??= 0;
+  last.at ??= length;
+  const stops: Stop[] = [];
+  for (const [index, { color, at }] of open.entries()) {
+    const before = stops.at(-1)?.at ?? 0;
+    const next = open.findIndex(
+      (each, i) => i > index && each.at !== undefined,
+    );
+    const place =
+      at ?? before + ((open[next]?.at ?? length) - before) / (next - index + 1);
+    stops.push({
+      color,
+      at: stops.length === 0 ? place : Math.max(before, place),
+    });
+  }
+  return {
+    isRepeated: repeated !== undefined,
+    across,
+    begins: [
+      width / 2 - (across[0] * length) / 2,
+      height / 2 - (across[1] * length) / 2,
+    ],
+    length,
+    stops,
+  };
+}
+
+/** Nothing has a colour in the browser, where it only thins out its neighbour; a design tool would mix in black. */
+export const withoutClear = <Each extends { readonly color: string }>(
+  stops: readonly Each[],
+): readonly Each[] =>
+  stops.map((stop, index) => {
+    if (!isClear(stop.color)) return stop;
+    const near = [stops[index - 1], stops[index + 1]].find(
+      (each) => each !== undefined && !isClear(each.color),
+    );
+    return near === undefined ? stop : { ...stop, color: faded(near.color, 0) };
+  });
+
+export function gradientOf(
+  image: string,
+  width: number,
+  height: number,
+): SeenGradient | undefined {
+  const way = wayOf(image, width, height);
+  if (
+    way === undefined ||
+    way.isRepeated ||
+    way.stops.every(({ color }) => isClear(color)) ||
+    shadeOf(image) !== undefined
+  )
+    return undefined;
+  const { across, begins, length, stops } = way;
+  const pointAt = (far: number) =>
+    [
+      (begins[0] + across[0] * far) / width,
+      (begins[1] + across[1] * far) / height,
+    ] as const;
+  return {
+    from: pointAt(0),
+    to: pointAt(length),
+    stops: withoutClear(
+      stops.map(({ color, at }) => ({
+        color,
+        at: Math.min(1, Math.max(0, at / length)),
+      })),
+    ),
+  };
 }
 
 /** The colour of a ground that is one colour from end to end, as the shade of a pressed control is. */

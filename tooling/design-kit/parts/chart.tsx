@@ -26,7 +26,7 @@ const still = `
   [data-cell] .ui-chart__scale {
     display: block;
     position: relative;
-    width: 25px;
+    width: 28px;
   }
   [data-cell] .ui-chart__scale > span {
     position: absolute;
@@ -37,9 +37,8 @@ const still = `
   }
   [data-cell] .ui-chart__names {
     grid-column: 1 / -1 !important;
-    margin-inline-start: 25px;
+    margin-inline-start: 28px;
   }
-  [data-cell] .ui-chart__mark { stroke-width: 1 !important; }
   [data-cell] .ui-chart__bar {
     border-inline: 0 !important;
     transform: scaleX(0.92);

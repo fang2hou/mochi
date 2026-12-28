@@ -1,9 +1,17 @@
 import type { Sizing, Variant } from "./description";
 
+/** From one point of a box to another, both as shares of it. */
+export interface SeenGradient {
+  readonly from: readonly [x: number, y: number];
+  readonly to: readonly [x: number, y: number];
+  readonly stops: readonly { readonly color: string; readonly at: number }[];
+}
+
 /** What the browser says about one layer, in raw values. Colours are text, lengths are pixels. */
 export interface SeenGround {
   readonly background: string | undefined;
   readonly shade: string | undefined;
+  readonly gradient?: SeenGradient;
   readonly line:
     | {
         readonly color: string;
@@ -16,11 +24,25 @@ export interface SeenGround {
     { readonly color: string; readonly width: number } | undefined;
   readonly shadow: string | undefined;
   readonly radius: number;
+  /** Top left, top right, bottom right, bottom left, where they are not alike. */
+  readonly corners?: readonly number[];
   readonly isSquircle: boolean;
+}
+
+export interface SeenDecoration {
+  readonly line: "underline" | "strikethrough";
+  readonly isBroken: boolean;
+  /** In pixels, where the sheet says it. */
+  readonly thickness: number | undefined;
+  readonly offset: number | undefined;
+  /** Where it is not that of the letters. */
+  readonly color: string | undefined;
 }
 
 export interface SeenText {
   readonly hasOwnLine?: true;
+  readonly isCode?: true;
+  readonly decoration?: SeenDecoration;
   readonly characters: string;
   readonly size: number;
   readonly line: number;
@@ -36,9 +58,16 @@ export interface SeenDrawing {
     readonly d: string;
     readonly stroke: string | undefined;
     readonly fill: string | undefined;
+    readonly gradient?: SeenGradient;
     readonly width: number;
     /** What lies in it twice is a hole. */
     readonly hasHoles?: true;
+    /** Its lines end where they end, and not in a half circle. */
+    readonly isBlunt?: true;
+    /** How long its dashes and gaps are. */
+    readonly dashes?: readonly number[];
+    /** Drawn out of focus inside another outline. */
+    readonly soft?: { readonly blur: number; readonly within: string };
   }[];
   readonly grid: number;
 }
@@ -100,6 +129,7 @@ export interface SeenLayer {
   /** A picture as a data address. */
   readonly picture?: string;
   readonly use?: SeenUse;
+  readonly isExposed?: true;
   readonly textProperty?: string;
   readonly shownProperty?: string;
   readonly swapProperty?: string;

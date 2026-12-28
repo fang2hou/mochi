@@ -14,36 +14,42 @@ import "./member-card.css";
 const memberTexts = {
   ja: {
     points: "ポイント",
+    balance: "残高",
     worth: "{amount}相当",
     next: "{name}まであと{left}",
     stamps: "スタンプ{of}個中{got}個",
   },
   zh: {
     points: "积分",
+    balance: "余额",
     worth: "可抵 {amount}",
     next: "距{name}还差 {left}",
     stamps: "已集 {got} 个章，共 {of} 个",
   },
   "zh-Hant": {
     points: "點數",
+    balance: "餘額",
     worth: "可折抵 {amount}",
     next: "還差 {left}升為{name}",
     stamps: "已蓋 {got} 個章，共 {of} 個",
   },
   ko: {
     points: "포인트",
+    balance: "잔액",
     worth: "{amount} 상당",
     next: "{name}까지 {left}",
     stamps: "스탬프 {of}개 중 {got}개",
   },
   fr: {
     points: "Points",
+    balance: "Solde",
     worth: "soit {amount}",
     next: "{left} avant {name}",
     stamps: "{got} tampons sur {of}",
   },
   en: {
     points: "Points",
+    balance: "Balance",
     worth: "worth {amount}",
     next: "{left} to {name}",
     stamps: "{got} of {of} stamps",
@@ -81,6 +87,7 @@ export interface MemberCardProps extends Omit<TillCardProps, "children"> {
   // The line at the foot, such as a reward or when points expire.
   readonly note?: ReactNode;
   readonly pointsLabel?: string;
+  readonly balanceLabel?: string;
   // With `{amount}` in it.
   readonly worthLabel?: string;
   // With `{left}` and `{name}` in it.
@@ -106,6 +113,7 @@ export function MemberCard({
   stamps,
   note,
   pointsLabel,
+  balanceLabel,
   worthLabel,
   nextLabel,
   stampsLabel,
@@ -117,6 +125,7 @@ export function MemberCard({
     memberTexts,
     {
       points: pointsLabel,
+      balance: balanceLabel ?? pointsLabel,
       worth: worthLabel,
       next: nextLabel,
       stamps: stampsLabel,
@@ -165,7 +174,9 @@ export function MemberCard({
       </span>
       {figure !== undefined && (
         <span className="ui-member-card__points">
-          <span className="ui-member-card__label">{words.points}</span>
+          <span className="ui-member-card__label">
+            {balance === undefined ? words.points : words.balance}
+          </span>
           <span className="ui-member-card__sum">
             <CountedAmount
               className="ui-member-card__figure"

@@ -117,6 +117,13 @@ export function styleValues(
       [],
       ({ figures }) => figures,
     ),
+    of(
+      "type/code",
+      "string",
+      "The font of code. The site takes that of the system: Menlo on a Mac, Consolas on Windows.",
+      [],
+      ({ code }) => code,
+    ),
   ];
 }
 

@@ -266,15 +266,7 @@ export function writeExamples(kit: Kit, pieces: Pieces) {
     { value: "Current account" },
     fill,
   );
-  const receipt = paper.stack(
-    review,
-    "setting",
-    "horizontal",
-    { gap: "space/4" },
-    { ...fill, crossAlign: "center" },
-  );
-  sampler.part(receipt, "Checkbox", { checked: "true" });
-  paper.text(receipt, "Send receipts", "body/regular", "color/text", fill);
+  sampler.option(review, "checkbox", "Send receipts", true);
   room(review);
   sum(review, "Total", "$1,558.50");
   wide(review, "primary", "Continue");
@@ -289,13 +281,7 @@ export function writeExamples(kit: Kit, pieces: Pieces) {
     "color/text/2",
     { ...fill, textAutoResize: "height" },
   );
-  sampler.part(
-    code,
-    "Input",
-    { size: "large", filled: "true", state: "focus" },
-    { value: "204 816" },
-    fill,
-  );
+  sampler.part(code, "CodeInput", { filled: "full" });
   sampler.part(
     code,
     "Button",
@@ -400,17 +386,8 @@ export function writeExamples(kit: Kit, pieces: Pieces) {
     "One week before",
     "Three days before",
     "On the day",
-  ].entries()) {
-    const row = paper.stack(
-      today,
-      words,
-      "horizontal",
-      { gap: "space/4" },
-      { ...fill, crossAlign: "center" },
-    );
-    paper.text(row, words, "body/regular", "color/text", fill);
-    sampler.part(row, "Switch", { checked: String(index === 1) });
-  }
+  ].entries())
+    sampler.option(today, "switch", words, index === 1);
   foot(today, [
     ["secondary", "Cancel"],
     ["secondary", "Save"],
@@ -425,15 +402,7 @@ export function writeExamples(kit: Kit, pieces: Pieces) {
     "color/text/2",
     { ...fill, textAutoResize: "height" },
   );
-  const also = paper.stack(
-    better,
-    "setting",
-    "horizontal",
-    { gap: "space/4" },
-    { ...fill, crossAlign: "center" },
-  );
-  sampler.part(also, "Checkbox", { checked: "true" });
-  paper.text(also, "Again on the day", "body/regular", "color/text", fill);
+  sampler.option(better, "checkbox", "Again on the day", true);
   foot(better, [
     ["ghost", "Cancel"],
     ["primary", "Save"],
