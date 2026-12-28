@@ -241,7 +241,8 @@ export interface ListTextProps extends Omit<ComponentProps<"span">, "title"> {
   readonly status?: ReactNode;
 }
 
-// A title with a line below it. In a regular row without columns each takes a second line before it is cut.
+// A title with a line below it. In a regular row without columns the title is never cut, and the line below it only
+// after three lines.
 export function ListText({
   title,
   description,
