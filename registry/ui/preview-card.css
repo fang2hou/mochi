@@ -63,7 +63,7 @@
   }
 
   .ui-preview-card > * {
-    --block-radius: var(--surface-radius-control);
+    --block-radius: var(--surface-radius-inside);
     --block-inset: var(--space-8);
     flex-shrink: 0;
   }

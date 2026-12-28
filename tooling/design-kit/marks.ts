@@ -4,7 +4,7 @@ import type { SeenTokens } from "./seen";
 export const squircleExtent = 1.85;
 
 /** How round everything is. The first is the library as it is. */
-export const mochiCorners = [6, 8, 10, 14, 20, 20, 20, 20] as const;
+export const mochiCorners = [6, 8, 10, 14, 14, 14, 14, 14] as const;
 export const cornerScales = [
   { name: "Soft", values: [4, 5, 6, 8, 14, 18, 20, 24] },
   { name: "Square", values: [1, 2, 2, 2, 3, 4, 4, 4] },

@@ -5,6 +5,7 @@ const radii: Readonly<Record<string, string>> = {
   tag: "--radius-button-tiny",
   tool: "--radius-button",
   control: "--surface-radius-control",
+  inside: "--surface-radius-inside",
   section: "--surface-radius-section",
   card: "--surface-radius-card",
   dialog: "--surface-radius-dialog",

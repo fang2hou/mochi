@@ -137,7 +137,7 @@
   }
 
   .ui-collapsible__panel[data-framed] > .ui-collapsible__content {
-    --block-radius: var(--surface-radius-control);
+    --block-radius: var(--surface-radius-inside);
     --block-inset: var(--space-8);
     padding: var(--space-6) var(--panel-inset);
   }

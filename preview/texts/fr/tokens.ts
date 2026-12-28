@@ -120,6 +120,7 @@ export default {
       "Tous les coins sont des squircles, avec un rayon multiplié par --squircle-extent.",
     tag: "Boutons jusqu’à 24 px et badges",
     tool: "Boutons de 32 à 36 px",
+    inside: "Blocs dans une carte",
     control: "Champs et groupes de boutons",
     section: "Sections de page",
     card: "Cartes",

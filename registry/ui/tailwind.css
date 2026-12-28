@@ -776,6 +776,8 @@
   --corner-control: squircle;
   --radius-card: var(--surface-radius-card);
   --corner-card: squircle;
+  --radius-inside: var(--surface-radius-inside);
+  --corner-inside: squircle;
   --radius-section: var(--surface-radius-section);
   --corner-section: squircle;
   --radius-dialog: var(--surface-radius-dialog);

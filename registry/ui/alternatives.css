@@ -23,7 +23,7 @@
     column-gap: var(--space-4);
     min-width: 0;
     padding: var(--space-4) var(--space-6);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-control));
     corner-shape: squircle;
     background: var(--color-control);
     color: var(--color-text);

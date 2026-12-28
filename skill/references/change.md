@@ -30,7 +30,7 @@ Never edit `tokens.css`. Write a sheet of the project's own, such as `src/theme.
 - The names stay; only values change. The names are in `tokens.css`.
 - A role is a family: `--color-accent-ink` (text and solid fills), `-pressed`, `-tint` and `-fill` (grounds, the second for what is pressed), `-line` (outline). Change the members together, and check on both sides that text on them keeps a contrast of 4.5. The letters on a ground are a token too: `--color-on-solid` on solid fills, `--color-on-danger-solid` on `--color-danger-solid`, `--color-on-accent-tint`, `--color-on-accent-fill`, `--color-on-thumb` and the other `--color-on-…`.
 - A button's radius is `--radius-tool` (10), times `--squircle-extent`. Change the plain number, not the product, and keep the group radius 4 larger. `--squircle-offset` belongs to the shape of the corner and stays.
-- The corner of every block is `--radius-card` (20): cards, notices, code, dialogs and drawers follow it. Keep it above `--radius-control` (14), the corner of a block inside another one.
+- The corner of every block is `--radius-card` (14): cards, notices, code, dialogs and drawers follow it. `--radius-inside` (10) is that of a block, a large field or an option card inside another block; keep it below, and equal to `--radius-tool`, or a button beside them looks different.
 - The `--text-…` tokens have a second value under `@media (pointer: coarse)`. All of them grow by one ratio, 16 to 14, and `--leading-…`, the line of each size, goes along. A project that changes one writes both values in that ratio, and leaves `--text-body` at 16 px or more there.
 
 ## One place

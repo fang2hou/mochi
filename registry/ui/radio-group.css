@@ -129,7 +129,7 @@
     min-width: 0;
     min-height: 44px;
     padding: var(--space-4) var(--space-6);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-control));
     corner-shape: squircle;
     background: var(--color-control);
     color: var(--color-text);

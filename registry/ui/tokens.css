@@ -145,7 +145,9 @@
     --radius-tool: 10px;
     --radius-control: 14px;
     /* The corner of every block on the page and of what floats over it. */
-    --radius-card: 20px;
+    --radius-card: 14px;
+    /* A block inside another one, and what is chosen or typed in there. */
+    --radius-inside: 10px;
     --radius-section: var(--radius-card);
     --radius-dialog: var(--radius-card);
     --radius-sheet: var(--radius-card);
@@ -171,6 +173,9 @@
       var(--radius-dialog) * var(--squircle-extent)
     );
     --surface-radius-sheet: calc(var(--radius-sheet) * var(--squircle-extent));
+    --surface-radius-inside: calc(
+      var(--radius-inside) * var(--squircle-extent)
+    );
     /* For a block that may have one line only: without squircles the corner of a card would make a pill of it. */
     --surface-radius-low: var(--surface-radius-card);
 

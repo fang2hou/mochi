@@ -22,7 +22,7 @@
 
   /* What stands in it is inside a block. */
   .ui-approval > * {
-    --block-radius: var(--surface-radius-control);
+    --block-radius: var(--surface-radius-inside);
     --block-inset: var(--space-8);
   }
 
@@ -70,7 +70,7 @@
   .ui-approval__said {
     margin: 0;
     padding: 9px var(--space-6);
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-control));
     corner-shape: squircle;
     background: var(--color-fill-quiet);
     color: var(--color-text);

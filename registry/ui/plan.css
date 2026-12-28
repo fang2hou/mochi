@@ -5,12 +5,8 @@
     width: 100%;
     max-width: 560px;
     padding: calc(var(--block-inset, var(--space-10)) - 8px);
-    /* At least parallel to its head, a row 36 px high, whose corners are never rounder than 18 px. */
-    border-radius: max(
-      var(--block-radius, var(--surface-radius-card)),
-      min(18px * var(--squircle-extent), 18px) + var(--space-4) *
-        var(--squircle-offset)
-    );
+    --plan-corner: var(--block-radius, var(--surface-radius-card));
+    border-radius: var(--plan-corner);
     corner-shape: squircle;
     --surface-color: var(--color-surface);
     background: var(--surface-color);
@@ -28,7 +24,10 @@
     margin: 0;
     padding: 0 var(--space-4);
     border: 0;
-    border-radius: calc(18px * var(--squircle-extent));
+    border-radius: max(
+      var(--radius-tag),
+      var(--plan-corner) - var(--space-4) * var(--squircle-offset)
+    );
     corner-shape: squircle;
     background: none;
     color: inherit;
