@@ -18,7 +18,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-SIGNS = "感謝対応見た了解神"
+SIGNS = "感謝対応中確認了解最高"
 SHA256 = "eedef669badebcf3b736253ea3d563e2a0ed97b82d39f0bded428d31f40dbf94"
 TARGET = Path(__file__).parent / "signs.ts"
 

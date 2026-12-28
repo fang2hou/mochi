@@ -1,0 +1,22 @@
+{
+  "mochi-kansha": {
+    "alone": "“Thank you so much” (ありがとう・感謝): 90%",
+    "spoken": "“Thank you, I'm grateful”, 98%. Fit: yes"
+  },
+  "mochi-taiouchuu": {
+    "alone": "“Working hard on it right now” (対応中): 88%",
+    "spoken": "“I'm working on it now”, 97%. Fit: yes"
+  },
+  "mochi-kakunin": {
+    "alone": "“I've looked at it, checked and OK” (確認しました): 85%. It could also mean “I'm checking it now” (確認中).",
+    "spoken": "“Checked, I've looked at it”, 82%. Fit: yes. (Asked before the tick was moved in from the edge.)"
+  },
+  "mochi-ryoukai": {
+    "alone": "“Roger, will do” (了解です): 95%",
+    "spoken": "“Got it, will do”, 98%. Fit: yes"
+  },
+  "mochi-saikou": {
+    "alone": "“Wow, amazing!” (すごい！): 93%",
+    "spoken": "“Awesome, this is the best!”, 97%. Fit: yes"
+  }
+}
