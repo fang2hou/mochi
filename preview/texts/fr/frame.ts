@@ -2,6 +2,8 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "page-contents": "Sommaire",
+    timeline: "Chronologie",
     "parcel-track": "Suivi de colis",
     "order-summary": "Récapitulatif de commande",
     "price-offers": "Offres de prix",
@@ -73,7 +75,6 @@ export default {
     kbd: "Touche clavier",
     separator: "Séparateur",
     feedback: "Retour d’action",
-    "error-banner": "Bannière d’erreur",
     metadata: "Métadonnées",
     surface: "Surface",
     card: "Carte",

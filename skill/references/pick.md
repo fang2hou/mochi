@@ -39,6 +39,10 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | find the way through a website         | `navigation-menu`                                                 | `menubar`, `menu`                   |
 | reach every command of an editor       | `menubar`                                                         | `navigation-menu`                   |
 | read an article or a long answer       | `prose`                                                           | a rule for each `p` and `ul`        |
+| see where one is in a long page        | `page-contents`                                                   | a `sidebar`, a `tabs` row           |
+| go through pages with pages below      | `sidebar` with `SidebarBranch`                                    | an `accordion` of links             |
+| see what happened, entry by entry      | `timeline`                                                        | a `table`, one `message` each       |
+| read code in the language one uses     | `code-versions`                                                   | `tabs` around `code-block`s         |
 | talk with an agent over many turns     | `chat-thread` with `message` in it                                | `scroll-area` with code to scroll   |
 | start without knowing what to ask      | `suggestion`                                                      | an example as a placeholder         |
 | know a date or a state in the talk     | `marker`                                                          | a `message`, a `badge`              |

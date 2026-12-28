@@ -32,5 +32,15 @@ export default {
     documents: "Documents",
     comments: "Commentaires",
     open: "Ouverts",
+    stacked: "Paramètres d’API",
+    stackedNote:
+      'Utilisez layout="stacked" pour les valeurs longues et placez les champs imbriqués dans un Collapsible.',
+    required: "Requis",
+    customer: "Client destinataire de la facture",
+    due: "Date limite de paiement ; 30 jours après la date de facture par défaut",
+    address: "Adresse de facturation ; utilise celle du client par défaut",
+    fields: "Champs de l’adresse",
+    city: "Ville ou commune",
+    postal: "Code postal sans espace ni tiret",
   },
 } satisfies FurtherTexts<typeof import("../../demos/metadata")>;

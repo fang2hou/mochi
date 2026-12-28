@@ -47,6 +47,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `breadcrumb`: The path from the top level to the current page. Write every level: what does not fit folds in the middle into a menu by itself, and the current page (`BreadcrumbPage`) truncates last. Pass a router link through `render` on `BreadcrumbLink`. Not for: steps of a process (`agent-steps`), or switching between sibling views (`tabs`).
 - `navigation-menu`: The head of a website: links and names that open panels of links. All panels are one surface that glides to its next place and size. Where the names do not fit, the same items fold into a `drawer` by themselves. `columns` on the content, `icon` and `description` on a link, `active` for the current page; pass a router link through `render`. Not for: the navigation of an app (`sidebar`), commands (`menu`, `menubar`), or sibling views (`tabs`).
+- `page-contents`: The table of contents of a long page, marking the heading being read. It stays in view, and becomes one line that opens the list in windows narrower than `breakpoint`. Not for: navigation between pages (`sidebar`), or views of one page (`tabs`).
 - `pagination`: Pages of a long list, with previous and next. The row keeps its width while paging, and switches to a short form (`3 / 20`) where the numbers do not fit. `link` renders pages as anchors. Not for: a few views (`tabs`), or a table that brings its own (`data-table`).
 - `sidebar`: Grouped, searchable app or site navigation beside the main content; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. `resizable` lets users drag the edge to resize, `storageKey` persists both states, and narrow viewports switch to a drawer automatically. `SidebarInset` holds the main page, laying out long content once instead of on every frame while expanding or collapsing. Not for: views on one page (`tabs`), records (`list`), or commands (`menu`).
 - `tabs`: Switches between related content panels. Panels never drive container width; in a shrink-to-fit parent, the tab list or explicit `width` sets it. Not for: choosing a value (`segmented-control`), or navigating between pages (links).
@@ -66,7 +67,6 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 - `badge`: Status in a word or two, with a point in the color of its tone; `leading={null}` leaves it out for a number. Not for: attributes, tags, or people (`chip`), or actions (`button`).
 - `empty-state`: Placeholder for an empty list or view, with a first action. Not for: loading (`skeleton`) or errors (`error-banner`).
-- `error-banner`: Section-level error message and next step: a strong `Notice` in the danger tone. Not for: informational callouts (`notice`), or field errors (`field`).
 - `error-boundary`: Isolates a UI section so runtime errors leave the rest of the page working.
 - `feedback`: Async action button showing an inline spinner, animated checkmark, and single border pulse (`FeedbackButton`, `useFeedback`). Not for: background page loading (`skeleton`, `progress`).
 - `meter`: Share of a fixed limit, like storage or quota. Not for: progress (`progress`).
@@ -91,6 +91,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `prose`: Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll. Not for: interface text, or a message in a chat (`message` includes it).
 - `stat-tile`: A labeled metric; one in a group can be marked primary. Not for: numbers inside a sentence or row.
 - `table`: Records compared column by column. Not for: rows that open something (`list`).
+- `timeline`: Dated entries one after another: a changelog, comments with replies, the history of a record, a support ticket, or an incident. Turn `line` off for a conversation, where each entry stands for itself. Not for: a chat with an agent (`message`), its steps (`agent-steps`), or a fixed sequence with an end (`parcel-track`).
 
 ## Layout
 
@@ -215,6 +216,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `chat-flow`: Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.
+- `code-versions`: Code in several languages (`CodeVersions`) or a command for several package managers (`CommandVersions`), chosen at the top; the height stays the same, and blocks with one `storageKey` share the choice. Not for: different files (`tabs` around a `code-block` each).
 - `column-layout`: Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.
 - `composer-keys`: Checks if a key press submits a message: plain Enter only, never during IME composition.
 - `context-use`: Calculates context usage ratio, low-context thresholds, and locale-formatted counts.
@@ -224,6 +226,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `digits-input`: A field for a grouped number that keeps the caret in place while typing.
 - `drawer-pull`: Turns a pull further than open into the stretch of a `drawer`, with growing resistance up to a limit.
 - `elapsed-minutes`: Live whole minutes elapsed since a given time.
+- `error-banner`: Section-level error message and next step: a strong `Notice` in the danger tone. Not for: informational callouts (`notice`), or field errors (`field`).
 - `error-reports`: Dispatches errors caught by `error-boundary`.
 - `file-name`: File type, formatted size, and middle-truncated filename preserving the extension.
 - `file-tree`: Builds a folder and file tree from paths, summing their changed lines.
@@ -256,8 +259,10 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `postal-icon`: Renders the 〒 postal mark with a stroke matching the icon set, for use with `Icon`.
 - `press`: Classes and scale for press feedback on a custom control (`pressClass`, `pressScale`), or on a label and its control together (`pressWholeClass`). Not for: `button`, `toggle`, `menu`, `list`, and other components that include it.
 - `questionnaire-state`: Tracks question completion, form payload, formatted answer summary, and next-question navigation.
+- `reading-place`: Works out from the scroll position which heading is being read and how much has been read.
 - `redeem-text`: Reads a code however it was typed: spaces, hyphens, lowercase, full-width characters, and look-alikes.
 - `rest-unseen`: Pauses every endless `ui-` animation while it is out of view; imported beside the sheet that has one.
+- `reveal-row`: Scrolls the list around a row until the row stands clear of the fades.
 - `round-selection`: Gives what is selected in a text round corners, over several lines too (`useRoundSelection`), as `inline-edit` does in its field.
 - `run-state`: Whether agent steps are running, done, or failed.
 - `scan-code`: Barcode (Code 128) or QR code for a scanner, dark on light in either color scheme. Not for: a payment code that expires (`payment-code`).
@@ -290,7 +295,9 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `use-auto-height`: Sizes a text input’s height to fit its content.
 - `use-count-up`: Counts a figure to its new value without rendering per frame.
 - `use-follow-end`: Follows growing content at the end of a `scroll-area` until the user scrolls up.
+- `use-narrow`: Whether the window is narrower than a breakpoint.
 - `use-now`: Live current time for timers and counters.
+- `use-reading`: The heading being read (`useReadingPlace`) and how much of the article has been read (`useReadingShare`), from the ids of its headings.
 - `use-steady-text`: Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.
 - `use-takeover`: Focus management for a mode that replaces the current view: claims focus, closes on Escape, and restores focus.
 - `use-wake-lock`: Keeps the screen awake while something has to be scanned.

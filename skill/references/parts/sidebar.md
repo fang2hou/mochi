@@ -8,7 +8,7 @@ Not for: views on one page (`tabs`), records (`list`), or commands (`menu`).
 bunx --bun shadcn@latest add fang2hou/mochi/sidebar
 ```
 
-Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `drawer`, `glide`, `icon`, `kbd`, `line-hand`, `list-highlight`, `option-list`, `panel-line`, `panel-sizes`, `part`, `portal-host`, `press`, `remembered`, `scroll-area`, `search-field`, `sidebar-inset`, `sidebar-peek`, `tooltip`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `collapsible`, `drawer`, `icon`, `kbd`, `line-hand`, `list-highlight`, `option-list`, `panel-line`, `panel-sizes`, `part`, `portal-host`, `press`, `remembered`, `reveal-row`, `scroll-area`, `search-field`, `sidebar-inset`, `sidebar-peek`, `tooltip`, `ui-text`, `use-narrow`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -34,6 +34,10 @@ Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `drawer`, `glide`, `i
 - `SidebarGroup`: `heading?: ReactNode`; plus the props of `<section>`
 - `SidebarEmpty`: plus the props of `<p>`
 - `SidebarItem`: `current?: boolean`, `icon?: LucideIcon`, `trailing?: ReactNode`; plus the props of `<a>` and `render`
+  - `trailing`: A short text or a count at the end of the row, there whole or not at all: the name comes first. A badge or a spinner says a state and stays; there the name gives way.
+- `SidebarBranch`: `label: ReactNode`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `children: ReactNode`, `current?: boolean`, `icon?: LucideIcon`, `trailing?: ReactNode`; plus the props of `<a>` and `render`
+  - `open`: Without them it is open where the current page is, and opens when that page comes to be in it.
+  - `children`: The rows below it: items, and branches again.
   - `trailing`: A short text or a count at the end of the row, there whole or not at all: the name comes first. A badge or a spinner says a state and stays; there the name gives way.
 
 Also exports: `useSidebar(): SidebarState`.

@@ -2,6 +2,8 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    "page-contents": "頁面目錄",
+    timeline: "時間軸",
     "parcel-track": "包裹追蹤",
     "order-summary": "訂單明細",
     "price-offers": "通路比價",
@@ -73,7 +75,6 @@ export default {
     kbd: "按鍵標示",
     separator: "分隔線",
     feedback: "操作回饋",
-    "error-banner": "錯誤橫幅",
     metadata: "中繼資料",
     surface: "表面容器",
     card: "卡片",

@@ -13,6 +13,7 @@ import { useState } from "react";
 import { Icon } from "../../registry/ui/icon";
 import {
   Sidebar,
+  SidebarBranch,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -71,6 +72,18 @@ export const texts = defineTexts({
     members: "メンバー",
     archive: "アーカイブ",
     settings: "設定",
+    nested: "階層化されたページ",
+    nestedNote:
+      "現在のページを含む階層は最初から展開され、親の行自体もページにする場合は href を渡します。",
+    docs: "ドキュメント",
+    start: "はじめに",
+    install: "インストール",
+    theming: "テーマ設定",
+    colors: "カラー",
+    light: "ライトモード",
+    dark: "ダークモード",
+    fonts: "フォント",
+    changelog: "更新履歴",
   },
   zh: {
     basic: "基本用法",
@@ -105,6 +118,17 @@ export const texts = defineTexts({
     members: "成员",
     archive: "归档",
     settings: "设置",
+    nested: "多级页面",
+    nestedNote: "包含当前页面的分组默认展开，若该行本身也是页面可传入 href。",
+    docs: "文档",
+    start: "快速开始",
+    install: "安装",
+    theming: "主题定制",
+    colors: "颜色",
+    light: "浅色模式",
+    dark: "深色模式",
+    fonts: "字体",
+    changelog: "更新日志",
   },
   en: {
     basic: "Basic",
@@ -139,6 +163,18 @@ export const texts = defineTexts({
     members: "Members",
     archive: "Archive",
     settings: "Settings",
+    nested: "Nested pages",
+    nestedNote:
+      "The branch with the current page starts expanded; pass href if the row is a page itself.",
+    docs: "Documentation",
+    start: "Getting started",
+    install: "Installation",
+    theming: "Theming",
+    colors: "Colors",
+    light: "Light mode",
+    dark: "Dark mode",
+    fonts: "Fonts",
+    changelog: "Changelog",
   },
 });
 
@@ -215,6 +251,62 @@ function WithCounts() {
             </SidebarItem>
             <SidebarItem icon={Star} trailing={128}>
               {t.starred}
+            </SidebarItem>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+function NestedPages() {
+  const t = useTexts(texts);
+  const [page, setPage] = useState("light");
+  return (
+    <SidebarProvider breakpoint={0}>
+      <Sidebar label={t.docs}>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarBranch label={t.start}>
+              <SidebarItem
+                current={page === "install"}
+                onClick={() => setPage("install")}
+              >
+                {t.install}
+              </SidebarItem>
+            </SidebarBranch>
+            <SidebarBranch
+              label={t.theming}
+              render={<button type="button" />}
+              current={page === "theming"}
+              onClick={() => setPage("theming")}
+            >
+              <SidebarBranch label={t.colors}>
+                <SidebarItem
+                  current={page === "light"}
+                  onClick={() => setPage("light")}
+                >
+                  {t.light}
+                </SidebarItem>
+                <SidebarItem
+                  current={page === "dark"}
+                  onClick={() => setPage("dark")}
+                >
+                  {t.dark}
+                </SidebarItem>
+              </SidebarBranch>
+              <SidebarItem
+                current={page === "fonts"}
+                onClick={() => setPage("fonts")}
+              >
+                {t.fonts}
+              </SidebarItem>
+            </SidebarBranch>
+            <SidebarItem
+              current={page === "changelog"}
+              onClick={() => setPage("changelog")}
+            >
+              {t.changelog}
             </SidebarItem>
           </SidebarGroup>
         </SidebarContent>
@@ -427,6 +519,12 @@ export default function SidebarDemo() {
       <Example title={t.basic} note={t.basicNote} ground="desk" of={Basic} />
       <Example title={t.grouped} ground="desk" of={Groups} />
       <Example title={t.counted} ground="desk" of={WithCounts} />
+      <Example
+        title={t.nested}
+        note={t.nestedNote}
+        ground="desk"
+        of={NestedPages}
+      />
       <Example title={t.framed} ground="desk" of={HeaderAndFooter} />
       <Example title={t.searched} ground="desk" of={WithSearch} />
       <Example title={t.hiding} note={t.hidingNote} flush of={HideAndWiden} />

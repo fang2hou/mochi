@@ -5,6 +5,25 @@ export const partNotes: Readonly<Record<string, PartNote>> = {
     use: "Actions triggered on press; `IconButton` when the icon alone is clear, with its name as `label`.",
     not: "async actions (`feedback`), or on-off states (`toggle`).",
   },
+  "page-contents": {
+    use: "The table of contents of a long page, marking the heading being read. It stays in view, and becomes one line that opens the list in windows narrower than `breakpoint`.",
+    not: "navigation between pages (`sidebar`), or views of one page (`tabs`).",
+  },
+  "use-reading": {
+    use: "The heading being read (`useReadingPlace`) and how much of the article has been read (`useReadingShare`), from the ids of its headings.",
+    sample: `const share = useReadingShare([{ id: "intro" }, { id: "setup" }]);
+
+<Progress label="Read so far" value={share * 100} />`,
+  },
+  "reading-place": {
+    use: "Works out from the scroll position which heading is being read and how much has been read.",
+  },
+  "reveal-row": {
+    use: "Scrolls the list around a row until the row stands clear of the fades.",
+  },
+  "use-narrow": {
+    use: "Whether the window is narrower than a breakpoint.",
+  },
   icon: {
     use: "Renders any Lucide icon at five sizes with matched stroke widths. Use `lucide-react` outlines by default; use `lucide-extended-react` filled icons for active states (`pressedIcon` on `toggle`) and duotone icons for large, subtle spots like an `empty-state` (20 px and up, best in light mode).",
     not: "icons on tinted tiles (except the type icon in `preview-card`), or agent, reasoning, and voice icons (`agent-icons`).",
@@ -358,6 +377,9 @@ const id = toast.add({
   "error-banner": {
     use: "Section-level error message and next step: a strong `Notice` in the danger tone.",
     not: "informational callouts (`notice`), or field errors (`field`).",
+    sample: `<ErrorBanner action={<Button size="compact">Try again</Button>}>
+  Failed to load usage
+</ErrorBanner>`,
   },
   surface: {
     use: "Background container with themed corners for custom layouts.",
@@ -836,6 +858,10 @@ const id = toast.add({
     use: "A change an agent proposes in running text, to accept or keep as is in its place, and a bar for several that belong together.",
     not: "changed files (`file-changes`), or permission for an action (`approval`).",
   },
+  timeline: {
+    use: "Dated entries one after another: a changelog, comments with replies, the history of a record, a support ticket, or an incident. Turn `line` off for a conversation, where each entry stands for itself.",
+    not: "a chat with an agent (`message`), its steps (`agent-steps`), or a fixed sequence with an end (`parcel-track`).",
+  },
   "version-list": {
     use: "The versions of a text, to look at and restore.",
     not: "points of a conversation (`checkpoint`), or versions of a sent message (`message-editor`).",
@@ -855,6 +881,18 @@ const id = toast.add({
   "code-block": {
     use: "Code snippet with filename and copy button (`CodeBlock`), or a one-line command (`CodeCommand`).",
     not: "keyboard shortcuts (`kbd`) or editable code.",
+  },
+  "code-versions": {
+    use: "Code in several languages (`CodeVersions`) or a command for several package managers (`CommandVersions`), chosen at the top; the height stays the same, and blocks with one `storageKey` share the choice.",
+    not: "different files (`tabs` around a `code-block` each).",
+    sample: `<CodeVersions
+  label="Create an invoice"
+  storageKey="code-language"
+  versions={[
+    { value: "curl", label: "cURL", code: curl },
+    { value: "python", label: "Python", code: python },
+  ]}
+/>`,
   },
   "chat-thread": {
     use: "Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, and prepends older messages without scroll jump.",

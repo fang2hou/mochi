@@ -1,0 +1,46 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    changelog: "Journal des modifications",
+    v3Title: "Les exports tournent désormais en arrière-plan",
+    v3a: "Vous pouvez continuer à travailler pendant la préparation d’un gros fichier",
+    v3b: "Un export terminé reste disponible pendant sept jours",
+    v2Title: "Partage des factures par lien",
+    v2a: "Chaque lien peut avoir une date d’expiration",
+    v1Title: "Recherche plus rapide",
+    v1a: "Les résultats s’affichent dès la saisie",
+    comments: "Commentaires et réponses",
+    anna: "Camille Laurent",
+    ben: "Lucas Moreau",
+    clara: "Chloé Bernard",
+    me: "Thomas Petit",
+    comment1:
+      "La troisième question porte sur deux sujets à la fois, on la coupe en deux ?",
+    reply1: "Bien vu, je l’ai divisée en deux questions.",
+    comment2: "La date de clôture tombe un jour férié, décalons-la d’un jour.",
+    reply: "Répondre",
+    write: "Écrire une réponse",
+    post: "Publier",
+    history: "Historique d’un enregistrement",
+    created: "a créé ce client",
+    owner: "a transféré le compte à Lucas Moreau",
+    limit: "a porté le plafond de crédit à 25 000 €",
+    file: "a joint le contrat signé",
+    ticket: "Ticket d’assistance",
+    ask: "Depuis ce matin, impossible de télécharger le rapport mensuel : seule une page blanche s’ouvre.",
+    internal: "Interne",
+    note: "Même erreur sur deux autres comptes, apparue après la mise à jour d’hier soir.",
+    priority: "Priorité définie sur haute",
+    answer:
+      "Nous avons identifié la cause et déployons un correctif, vous pourrez de nouveau le télécharger d’ici midi.",
+    incident: "Suivi d’incident",
+    resolved: "Résolu",
+    resolvedText: "La connexion fonctionne normalement depuis 30 minutes.",
+    found: "Cause identifiée",
+    foundText:
+      "Un certificat expiré bloquait la connexion, nous sommes en train de le remplacer.",
+    looking: "Analyse en cours",
+    lookingText: "Certains utilisateurs ne parviennent pas à se connecter.",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/timeline")>;

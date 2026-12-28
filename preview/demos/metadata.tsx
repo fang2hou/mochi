@@ -1,5 +1,15 @@
 import { FileText } from "lucide-react";
-import { InlineMeta, InlineCounts } from "../../registry/ui/metadata";
+import { Badge } from "../../registry/ui/badge";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "../../registry/ui/collapsible";
+import {
+  DescriptionList,
+  InlineCounts,
+  InlineMeta,
+} from "../../registry/ui/metadata";
 import { Icon } from "../../registry/ui/icon";
 import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
 import { Separator } from "../../registry/ui/separator";
@@ -48,6 +58,16 @@ export const texts = defineTexts({
     documents: "文書",
     comments: "コメント",
     open: "未対応",
+    stacked: "API パラメーター",
+    stackedNote:
+      '長い値には layout="stacked" を使い、ネストした項目は Collapsible に収めます。',
+    required: "必須",
+    customer: "請求書を受け取る顧客",
+    due: "支払期日（省略時は請求日の30日後）",
+    address: "請求先住所（省略時は顧客の住所を使用）",
+    fields: "住所の各項目",
+    city: "市区町村",
+    postal: "スペースやハイフンなしの郵便番号",
   },
   zh: {
     basic: "基本用法",
@@ -73,6 +93,16 @@ export const texts = defineTexts({
     documents: "文档",
     comments: "评论",
     open: "待处理",
+    stacked: "API 参数",
+    stackedNote:
+      '较长的值可使用 layout="stacked"，并将嵌套字段放入 Collapsible 中。',
+    required: "必填",
+    customer: "接收账单的客户",
+    due: "最后付款日，未填时为开票后 30 天",
+    address: "账单地址，未填时使用客户地址",
+    fields: "地址字段",
+    city: "城市或区县",
+    postal: "不含空格或连字符的邮政编码",
   },
   en: {
     basic: "Basic",
@@ -100,6 +130,16 @@ export const texts = defineTexts({
     documents: "Documents",
     comments: "Comments",
     open: "Open",
+    stacked: "API parameters",
+    stackedNote:
+      'Use layout="stacked" for longer values, and place nested fields inside a Collapsible.',
+    required: "Required",
+    customer: "Customer who receives the invoice",
+    due: "Payment due date; defaults to 30 days after the invoice date",
+    address: "Billing address; defaults to the customer’s address",
+    fields: "Address fields",
+    city: "City or town",
+    postal: "Postal code without spaces or hyphens",
   },
 });
 
@@ -121,6 +161,46 @@ function Counts() {
         [t.meetings, 24],
         [t.hours, 18],
         [t.tasks, 5],
+      ]}
+    />
+  );
+}
+
+function Parameters() {
+  const t = useTexts(texts);
+  return (
+    <DescriptionList
+      layout="stacked"
+      style={{ width: 480 }}
+      items={[
+        [
+          "customer",
+          t.customer,
+          <>
+            <code>string</code>
+            <Badge leading={null}>{t.required}</Badge>
+          </>,
+        ],
+        ["due_on", t.due, <code key="type">date</code>],
+        [
+          "address",
+          <>
+            {t.address}
+            <Collapsible>
+              <CollapsibleTrigger>{t.fields}</CollapsibleTrigger>
+              <CollapsiblePanel framed>
+                <DescriptionList
+                  layout="stacked"
+                  items={[
+                    ["city", t.city, <code key="type">string</code>],
+                    ["postal_code", t.postal, <code key="type">string</code>],
+                  ]}
+                />
+              </CollapsiblePanel>
+            </Collapsible>
+          </>,
+          <code key="type">object</code>,
+        ],
       ]}
     />
   );
@@ -168,6 +248,7 @@ export default function MetadataDemo() {
       <Example title={t.basic} note={t.kindsNote} of={Basic} />
       <Example title={t.even} note={t.evenNote} of={Even} />
       <Example title={t.counts} of={Counts} />
+      <Example title={t.stacked} note={t.stackedNote} of={Parameters} />
       <Example title={t.scene} of={InAList} />
       <Advice title={t.compare}>
         <DemoDo note={t.spaced}>

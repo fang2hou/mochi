@@ -1,0 +1,36 @@
+.pv-scene--timeline .ui-timeline {
+  --leading-body: 32px;
+  --text-note: 16px;
+
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.pv-scene--timeline .ui-timeline__title {
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.pv-scene--timeline .ui-timeline__item {
+  transition:
+    opacity 280ms var(--ease),
+    translate 420ms var(--ease-arrive);
+}
+
+/* It comes, it is cut, and two minutes later it is gone. */
+.pv-scene--timeline[data-beat="1"] .ui-timeline__item:nth-child(n + 2),
+.pv-scene--timeline[data-beat="2"] .ui-timeline__item:nth-child(n + 3) {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-scene--timeline .ui-timeline {
+    --leading-body: 22px;
+    --text-note: 12px;
+    --timeline-apart: 10px;
+
+    column-gap: 8px;
+    font-size: 15px;
+  }
+}

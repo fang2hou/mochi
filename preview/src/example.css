@@ -21,12 +21,6 @@
   line-height: var(--leading-label);
 }
 
-/* Marks the end of the last example, without a gap of its own. */
-.pv-examples__end {
-  height: 1px;
-  margin-top: -48px;
-}
-
 .pv-example {
   display: flex;
   flex-direction: column;
@@ -68,8 +62,7 @@
   }
 }
 
-.pv-example__title a:focus-visible,
-.pv-places a:focus-visible {
+.pv-example__title a:focus-visible {
   outline: 2px solid var(--color-accent-ink);
   outline-offset: 2px;
 }
@@ -331,79 +324,20 @@
   background: var(--color-surface);
 }
 
-.pv-places {
-  position: sticky;
-  z-index: 3;
-  top: 0;
-  display: flex;
+.pv-examples__contents {
   grid-area: 1 / 2;
-  flex-direction: column;
-  align-self: start;
-  gap: var(--space-3);
-  min-width: 0;
   max-height: calc(100dvh - 144px);
   padding-top: var(--space-3);
 }
 
 /* While the page moves its examples are still as wide as before or already as wide as after, and the list goes over them. */
-[data-moving] .pv-places::before {
+[data-moving] .pv-examples__contents::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0 0 auto calc(var(--space-12) * -1);
   height: 100dvh;
   background: var(--color-surface);
-}
-
-.pv-places__label {
-  padding-inline: var(--space-5);
-}
-
-.pv-places__scroll {
-  --scroll-track-inset: -14px;
-  --scroll-track-inset-x: -14px;
-}
-
-.pv-places__scroll > .ui-scroll-area__track {
-  display: none !important;
-}
-
-.pv-places ul {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pv-places a {
-  display: flex;
-  align-items: center;
-  min-height: 28px;
-  padding: var(--space-2) var(--space-5);
-  border-radius: var(--radius-button-compact);
-  corner-shape: squircle;
-  color: var(--color-text-3);
-  font-size: var(--text-note);
-  line-height: var(--leading-note);
-  text-decoration: none;
-}
-
-.pv-places a:focus-visible {
-  outline-offset: -2px;
-}
-
-.pv-places a[aria-current] {
-  color: var(--color-text-strong);
-  font-weight: 700;
-}
-
-@media (hover: hover) {
-  .pv-places a:hover {
-    background: var(--color-row-hover);
-    color: var(--color-text-strong);
-  }
 }
 
 @media (width < 1200px) {
@@ -418,20 +352,19 @@
   }
 
   .pv-example {
-    scroll-margin-top: 56px;
+    scroll-margin-top: 64px;
   }
 
-  /* One line of names that stays under the head of the page. */
-  .pv-places {
+  /* One line that stays under the head of the page. */
+  .pv-examples__contents {
     grid-area: auto;
-    margin-inline-start: calc(var(--space-5) * -1);
     padding-block: var(--space-3);
     background: var(--color-surface);
     /* It sticks below the padding of the viewport, where the page would show above it. */
     box-shadow: 0 calc(var(--scroll-reach-block) * -1) var(--color-surface);
   }
 
-  .pv-places::after {
+  .pv-examples__contents::after {
     content: "";
     position: absolute;
     inset: 100% 0 auto;
@@ -441,22 +374,6 @@
       color-mix(in srgb, var(--color-surface) 0%, transparent)
     );
     pointer-events: none;
-  }
-
-  .pv-places__label,
-  .pv-places__scroll
-    > :is(.ui-scroll-area__fade--top, .ui-scroll-area__fade--bottom) {
-    display: none;
-  }
-
-  .pv-places ul {
-    flex-direction: row;
-    width: max-content;
-  }
-
-  .pv-places a {
-    min-height: 32px;
-    white-space: nowrap;
   }
 }
 
@@ -472,12 +389,6 @@
 
   .pv-example__lines pre {
     padding-inline: var(--space-8);
-  }
-}
-
-@media (pointer: coarse) {
-  .pv-places a {
-    min-height: 40px;
   }
 }
 

@@ -33,5 +33,12 @@ export default {
     closable: "搭配關閉按鈕",
     flush: "貼齊邊緣",
     flushNote: "用於攸關整個頁面的頁內提示，會從左到右貼齊兩側邊緣。",
+    banner: "錯誤橫幅",
+    usage: "無法載入用量資料",
+    exported: "匯出失敗提示",
+    exportedNote: "清楚說明失敗原因，並在旁邊提供可立即重試的操作。",
+    retry: "再試一次",
+    failed: "無法匯出會議記錄",
+    failedNote: "請確認網路連線後再試一次。",
   },
 } satisfies FurtherTexts<typeof import("../../demos/notice")>;

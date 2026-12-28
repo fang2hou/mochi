@@ -15,7 +15,9 @@ Files: `metadata.tsx`, `metadata.css`. Comes with: `part`.
 - `InlineMeta`: `items: readonly ReactNode[]`, `uniform?: boolean`; plus the props of `<span>`
   - `uniform`: None leads: all in one weight, as in the quiet line below a title.
 - `InlineCounts`: `items: readonly (readonly [label: ReactNode, value: ReactNode])[]`; plus the props of `<span>`
-- `DescriptionList`: `items: readonly (readonly [name: string, value: ReactNode])[]`; plus the props of `<dl>`
+- `DescriptionList`: `items: readonly (readonly [ name: string, value: ReactNode, note?: ReactNode, ])[]`, `layout?: "columns" | "stacked"`; plus the props of `<dl>`
+  - `items`: The note stands beside the name, such as the type of a parameter.
+  - `layout`: `stacked` for values that are a text or have fields of their own: each stands below its name, over the whole width.
 
 ## Sample
 

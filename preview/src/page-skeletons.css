@@ -62,6 +62,10 @@
   max-width: 640px;
 }
 
+.pv-examples-skeleton__label {
+  padding-inline: var(--space-5);
+}
+
 .pv-examples-skeleton__places {
   display: flex;
   flex-direction: column;
@@ -119,11 +123,18 @@
 }
 
 @media (width < 1200px) {
+  /* The line has the name of one heading. */
+  .pv-examples-skeleton__label {
+    display: none;
+  }
+
   .pv-examples-skeleton__places {
-    flex-direction: row;
-    gap: var(--space-10);
-    height: 32px;
-    align-items: center;
+    height: 40px;
+    justify-content: center;
+  }
+
+  .pv-examples-skeleton__places > :not(:first-child) {
+    display: none;
   }
 }
 

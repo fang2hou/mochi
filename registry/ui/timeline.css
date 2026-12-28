@@ -1,0 +1,165 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* The marks share a column as wide as the widest of them, for a name in ideographs has a wider avatar. */
+  .ui-timeline {
+    --timeline-apart: var(--space-12);
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-6);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    list-style: none;
+  }
+
+  .ui-timeline[data-line] {
+    --timeline-apart: var(--space-10);
+  }
+
+  .ui-timeline__item {
+    --timeline-head: var(--leading-body);
+
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    min-width: 0;
+    scroll-margin-block: var(--space-12);
+    interpolate-size: allow-keywords;
+    transition:
+      height var(--duration-screen) var(--ease-move),
+      opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-timeline__item:has(> .ui-timeline__mark .ui-avatar) {
+    --timeline-head: 32px;
+  }
+
+  .ui-timeline__item:has(> .ui-timeline__mark .ui-avatar--tiny) {
+    --timeline-head: 24px;
+  }
+
+  @starting-style {
+    .ui-timeline__item[data-arrives] {
+      height: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-timeline__mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--color-text-3);
+  }
+
+  .ui-timeline:not([data-line]) > .ui-timeline__item > .ui-timeline__mark {
+    align-items: flex-start;
+  }
+
+  .ui-timeline__sign {
+    display: grid;
+    flex: none;
+    place-items: center;
+    height: var(--timeline-head);
+  }
+
+  .ui-timeline__point {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+  }
+
+  /* From one mark to the next, with the same room at both ends. */
+  .ui-timeline[data-line]
+    > .ui-timeline__item:not(:last-child)
+    > .ui-timeline__mark::after {
+    content: "";
+    flex: 1;
+    margin-block: var(--space-1);
+    border-inline-start: 1px solid var(--color-border-strong);
+  }
+
+  .ui-timeline__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ui-timeline__item:not(:last-child) > .ui-timeline__body {
+    padding-block-end: var(--timeline-apart);
+  }
+
+  .ui-timeline__head {
+    display: flex;
+    column-gap: var(--space-4);
+    align-items: center;
+    min-width: 0;
+    padding-block: calc((var(--timeline-head) - var(--leading-body)) / 2);
+  }
+
+  .ui-timeline__words {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .ui-timeline__title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-timeline__title > strong {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-timeline__title :is(h1, h2, h3, h4) {
+    margin: 0;
+    font: inherit;
+  }
+
+  .ui-timeline__time {
+    color: var(--color-text-3);
+    font-size: var(--text-note);
+    white-space: nowrap;
+  }
+
+  .ui-timeline__trailing {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: var(--leading-body);
+  }
+
+  .ui-timeline__content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-timeline[data-line] > .ui-timeline__item > * > .ui-timeline__content {
+    padding-block-start: var(--space-2);
+  }
+
+  .ui-timeline__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--group-gap);
+    padding-block-start: var(--space-4);
+  }
+
+  .ui-timeline__body > .ui-timeline {
+    --timeline-apart: var(--space-8);
+
+    column-gap: var(--space-5);
+    padding-block-start: var(--space-8);
+  }
+}
