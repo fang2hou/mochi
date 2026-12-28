@@ -1,0 +1,35 @@
+.pv-welcome {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.pv-welcome__words {
+  margin-bottom: var(--space-6);
+  color: var(--color-text-strong);
+  font-size: var(--text-page);
+  line-height: var(--leading-page);
+  text-wrap-style: balance;
+}
+
+.pv-welcome__words:lang(ja) {
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+}
+
+@container pv-scene (width < 220px) {
+  .pv-welcome {
+    padding-inline: var(--space-6);
+    text-align: center;
+  }
+
+  .pv-welcome > .ui-avatar {
+    display: none;
+  }
+
+  .pv-welcome__words {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-title);
+    line-height: var(--leading-title);
+  }
+}
