@@ -4958,7 +4958,7 @@
       "name": "read-aloud",
       "type": "registry:ui",
       "title": "Read aloud",
-      "description": "Last control in MessageActions to read a reply aloud, pause, resume, and stop; the app provides the voice.",
+      "description": "Last control in MessageActions to read a reply aloud, pause, resume, and stop; the app provides the voice. It keeps room for the stop button from the start; set centered where it stands alone.",
       "categories": ["voice"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -4967,6 +4967,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/presence",
+        "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],

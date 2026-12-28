@@ -23,6 +23,9 @@ export const meta: DemoMeta = {
 export const texts = defineTexts({
   ja: {
     basic: "基本",
+    centered: "単独で中央に置く",
+    centeredNote:
+      "単独で使うときは centered を指定すると、停止ボタンの有無にかかわらず中央に揃います。",
     scene: "回答の読み上げ",
     sceneNote:
       "MessageActions の末尾に置くと、停止ボタンが出ても隣のボタンがずれません。このデモでは音声を再生せず、6秒で終了します。",
@@ -33,6 +36,9 @@ export const texts = defineTexts({
   },
   zh: {
     basic: "基本用法",
+    centered: "单独居中",
+    centeredNote:
+      "单独使用时加上 centered，无论停止按钮是否出现，都会居中显示。",
     scene: "语音朗读",
     sceneNote:
       "朗读时停止按钮出现在最右侧，不挤动前面的按钮。这是界面演示，没有声音，6 秒后自动结束。",
@@ -42,6 +48,9 @@ export const texts = defineTexts({
   },
   en: {
     basic: "Basic",
+    centered: "Centered on its own",
+    centeredNote:
+      "Set centered when it stands alone, so it stays in the middle with or without the stop button.",
     scene: "Read aloud",
     sceneNote:
       "Place ReadAloud last in MessageActions so the stop button doesn’t shift neighboring icons. This demo plays no audio and finishes after six seconds.",
@@ -53,8 +62,21 @@ export const texts = defineTexts({
 });
 
 function Basic() {
+  const t = useTexts(texts);
   const [state, setState] = useState<Reading>("stopped");
-  return <ReadAloud state={state} onStateChange={setState} />;
+  return (
+    <Message from="agent" style={{ width: 360 }}>
+      <MessageContent>{t.answer}</MessageContent>
+      <MessageActions>
+        <ReadAloud state={state} onStateChange={setState} />
+      </MessageActions>
+    </Message>
+  );
+}
+
+function Centered() {
+  const [state, setState] = useState<Reading>("stopped");
+  return <ReadAloud state={state} onStateChange={setState} centered />;
 }
 
 function States() {
@@ -63,15 +85,24 @@ function States() {
   const [third, setThird] = useState<Reading>("paused");
   return (
     <Variants by="state">
-      <ReadAloud state={first} onStateChange={setFirst} />
-      <ReadAloud state={second} onStateChange={setSecond} />
-      <ReadAloud state={third} onStateChange={setThird} />
+      <ReadAloud state={first} onStateChange={setFirst} centered />
+      <ReadAloud state={second} onStateChange={setSecond} centered />
+      <ReadAloud state={third} onStateChange={setThird} centered />
     </Variants>
   );
 }
 
 function Disabled() {
-  return <ReadAloud state="stopped" onStateChange={() => undefined} disabled />;
+  const t = useTexts(texts);
+  return (
+    <Message from="agent" style={{ width: 360 }}>
+      <MessageContent>{t.answer}</MessageContent>
+      <MessageActions>
+        <MessageCopyButton />
+        <ReadAloud state="stopped" onStateChange={() => undefined} disabled />
+      </MessageActions>
+    </Message>
+  );
 }
 
 function Answer() {
@@ -112,6 +143,7 @@ export default function ReadAloudDemo() {
   return (
     <Examples>
       <Example title={t.basic} of={Basic} />
+      <Example title={t.centered} note={t.centeredNote} of={Centered} />
       <Example title={t.states} of={States} />
       <Example title={t.disabled} of={Disabled} />
       <Example title={t.scene} note={t.sceneNote} of={Answer} />
