@@ -443,6 +443,13 @@
     max-width: 100%;
   }
 
+  /* Beside a name a field that opens a list is as wide as what is chosen in it. */
+  .ui-list:not([data-columns]) .ui-list__cells > .ui-field-trigger {
+    flex: none;
+    width: auto;
+    max-width: 50%;
+  }
+
   .ui-list__status {
     display: flex;
     flex: none;

@@ -66,6 +66,11 @@
     overflow-wrap: anywhere;
   }
 
+  /* Also in a browser that knows no phrases, for in a narrow card a last line of one letter is worse than an early break. */
+  .ui-card__title:lang(ja) {
+    text-wrap-style: balance;
+  }
+
   .ui-card--large .ui-card__title {
     font-size: var(--text-page);
     line-height: var(--leading-page);

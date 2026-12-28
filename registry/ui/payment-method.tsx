@@ -340,15 +340,19 @@ export function PaymentMethod({
             />
           )}
         </span>
-        <span className="ui-payment-method__text ui-ink-box" id={names}>
-          <span className="ui-payment-method__name">{name ?? usual.name}</span>
-          {line !== undefined && (
-            <span className="ui-payment-method__note">{line}</span>
+        <span className="ui-payment-method__words">
+          <span className="ui-payment-method__text ui-ink-box" id={names}>
+            <span className="ui-payment-method__name">
+              {name ?? usual.name}
+            </span>
+            {line !== undefined && (
+              <span className="ui-payment-method__note">{line}</span>
+            )}
+          </span>
+          {trailing !== undefined && (
+            <span className="ui-payment-method__trailing">{trailing}</span>
           )}
         </span>
-        {trailing !== undefined && (
-          <span className="ui-payment-method__trailing">{trailing}</span>
-        )}
         <BaseRadio.Root
           value={value}
           disabled={disabled}

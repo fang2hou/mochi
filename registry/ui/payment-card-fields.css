@@ -8,7 +8,8 @@
       "expiry code"
       "name name" / minmax(0, 1fr) minmax(0, 1fr);
     column-gap: var(--space-6);
-    row-gap: var(--space-2);
+    /* A message stands closer to its own field than the next label to it. */
+    row-gap: var(--space-6);
     min-width: 0;
   }
 

@@ -183,7 +183,9 @@ export function ConfirmDialog({
             </DialogIcon>
           )}
           <DialogTitle>{title}</DialogTitle>
-          {body !== undefined && <DialogDescription>{body}</DialogDescription>}
+          {body !== undefined && (
+            <DialogDescription render={<div />}>{body}</DialogDescription>
+          )}
           <DialogCloseButton label={closeLabel} disabled={locked} />
         </DialogHeader>
         <DialogFooter>

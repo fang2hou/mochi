@@ -1226,8 +1226,13 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     return undefined;
   }
 
-  // A line between two rows, which the lower one draws in the gap above it.
-  function dividerOf(element: Element, box: Box): SeenLayer | undefined {
+  // A line between two rows, which the lower one draws in the gap above it. Only for a row that is a component by itself
+  // can one say whether there is a row above; inside a part the line belongs to its look.
+  function dividerOf(
+    element: Element,
+    box: Box,
+    isRoot: boolean,
+  ): SeenLayer | undefined {
     const style = getComputedStyle(element, "::before");
     const width = px(style.borderTopWidth);
     if (
@@ -1246,7 +1251,7 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       width: "fixed",
       height: "fixed",
       absolute: { horizontal: "stretch", vertical: "top" },
-      shownProperty: "divider",
+      ...(isRoot && { shownProperty: "divider" }),
       ground: {
         background: style.borderTopColor,
         shade: undefined,
@@ -1733,7 +1738,7 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
       drawn("seam", seam === undefined ? [] : [seam], "top"),
       groundBehind(element, box),
     ].filter((each) => each !== undefined);
-    const divider = dividerOf(element, box);
+    const divider = dividerOf(element, box, isRoot);
     // Children with a place of their own are painted over a line that comes before them.
     const isCovered =
       elements.length > 0 &&

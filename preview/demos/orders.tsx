@@ -637,15 +637,24 @@ function useOrderColumns(
       id: "customer",
       header: t.customer,
       primary: true,
-      size: 184,
+      size: 192,
       cell: (order) => (
         <Button
           tone="plain"
           size="compact"
-          style={{ marginInlineStart: "calc(var(--space-7) * -1 - 1px)" }}
+          style={{
+            flex: "0 1 auto",
+            height: "auto",
+            minHeight: 28,
+            maxWidth: "calc(100% + var(--space-7) * 2 + 2px)",
+            paddingBlock: 4,
+            marginInline: "calc(var(--space-7) * -1 - 1px)",
+            lineHeight: "var(--leading-label)",
+            textAlign: "start",
+          }}
           onClick={() => onOpen?.(order)}
         >
-          {order.customer}
+          <span style={{ whiteSpace: "normal" }}>{order.customer}</span>
         </Button>
       ),
     },
