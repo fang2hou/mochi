@@ -9,6 +9,8 @@
 
   /* A row like a small parcel: chosen, its paper turns gold and opens, and what it needs lies in it. */
   .ui-payment-method {
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
     --row-inset: var(--space-2);
     --panel-radius: calc(
       var(--surface-radius-control) - var(--row-inset) * var(--squircle-offset)
@@ -47,7 +49,8 @@
     align-items: center;
     gap: var(--space-6);
     min-height: 48px;
-    padding: var(--space-3) var(--space-6) var(--space-3) var(--space-4);
+    /* The control stands as far from the edge as the mark. */
+    padding: var(--space-3) var(--space-8) var(--space-3) var(--space-4);
     border-radius: var(--panel-radius);
     corner-shape: squircle;
     cursor: pointer;

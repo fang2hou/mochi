@@ -4,6 +4,9 @@
   .ui-surface-area {
     --surface-color: var(--color-surface);
     --surface-line: var(--color-border);
+    /* A block on the open page has the corner and the inset of a card, one inside another block has these. */
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
     border-radius: var(--surface-radius-card);
     corner-shape: squircle;
     background: var(--surface-color);

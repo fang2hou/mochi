@@ -94,6 +94,8 @@
      higher than the room it has, a negative margin takes back; it is not yet seen, or no longer, while it lies over
      what follows. Its upper edge and its text stand where they will be from the first frame on. */
   .ui-collapsible__panel[data-framed] {
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
     --panel-least: round(up, var(--surface-radius-control) * 2, 1px);
     --panel-gap: var(--space-4);
     --panel-half: calc(var(--duration-screen) / 2);

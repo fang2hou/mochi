@@ -21,7 +21,9 @@
     bottom: 0;
     z-index: calc(100 - var(--toast-index));
     width: 100%;
-    border-radius: calc(var(--radius-button) + 4px * var(--squircle-offset));
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
+    border-radius: var(--block-radius);
     corner-shape: squircle;
     box-shadow: var(--shadow-compact);
     translate: var(--toast-swipe-movement-x) var(--ui-toast-y);

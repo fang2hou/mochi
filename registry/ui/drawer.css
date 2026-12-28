@@ -64,6 +64,8 @@
 
   .ui-drawer {
     --ui-drawer-width: 420px;
+    --block-radius: var(--surface-radius-control);
+    --block-inset: var(--space-8);
     --ui-drawer-sheet-width: 640px;
     --ui-drawer-away-x: 0px;
     --ui-drawer-away-y: 0px;

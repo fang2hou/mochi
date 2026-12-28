@@ -30,7 +30,7 @@
 
     height: 360px;
     margin: 0;
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     background: var(--color-sunken);
   }
@@ -100,8 +100,8 @@
 
   .ui-document-view__zoom {
     position: absolute;
-    right: var(--space-4);
-    bottom: var(--space-4);
+    right: var(--space-5);
+    bottom: var(--space-5);
     background: var(--color-popover);
     box-shadow: var(--shadow-floating);
   }
