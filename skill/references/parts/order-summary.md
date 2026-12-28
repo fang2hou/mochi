@@ -8,7 +8,7 @@ Not for: a paid ticket or room (`booking-card`), or figures of a report (`stat-t
 bunx --bun shadcn@latest add fang2hou/mochi/order-summary
 ```
 
-Files: `order-summary.tsx`, `order-summary.css`. Comes with: `part`, `text-morph`, `ui-text`.
+Files: `order-summary.tsx`, `order-summary.css`. Comes with: `part`, `price`, `text-morph`, `ui-text`.
 
 ## Components
 

@@ -467,6 +467,34 @@ export function CarouselDots({ className, ...rest }: ComponentProps<"div">) {
   );
 }
 
+// The dots as pictures: one small one for each item, in their order.
+export function CarouselThumbs({
+  className,
+  children,
+  ...rest
+}: ComponentProps<"div">) {
+  const { index, goTo, itemLabel } = useCarousel();
+  return (
+    <div className={classes("ui-carousel__thumbs", className)} {...rest}>
+      {Children.toArray(children)
+        .filter((picture) => isValidElement(picture))
+        .map((picture, at) => (
+          <button
+            key={picture.key}
+            type="button"
+            aria-label={itemLabel(at)}
+            aria-current={at === index || undefined}
+            className={`ui-carousel__thumb ui-lined ${pressClass}`}
+            style={{ "--carousel-dot": at } as CSSProperties}
+            onClick={() => goTo(at)}
+          >
+            {picture}
+          </button>
+        ))}
+    </div>
+  );
+}
+
 // The place as a figure, for more items than dots can show.
 export function CarouselCount({ className, ...rest }: ComponentProps<"span">) {
   const { index, perView, count } = useCarousel();

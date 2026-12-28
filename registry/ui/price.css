@@ -1,0 +1,63 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-price {
+    --price-size: var(--text-lead);
+    --price-line: var(--leading-heading);
+    --price-word: var(--text-note);
+
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-3);
+    min-width: 0;
+    max-width: 100%;
+    color: var(--color-text-2);
+    font-size: var(--price-word);
+    line-height: var(--price-line);
+  }
+
+  .ui-price--small {
+    --price-size: var(--text-note);
+    --price-line: var(--leading-note);
+    --price-word: var(--text-label);
+  }
+
+  .ui-price--large {
+    --price-size: var(--text-figure);
+    --price-line: var(--leading-figure);
+    --price-word: var(--text-body);
+  }
+
+  .ui-price__now,
+  .ui-price__earlier {
+    white-space: nowrap;
+  }
+
+  .ui-price__word {
+    white-space: pre;
+  }
+
+  /* The line belongs to the figure; a word of another size in it must not make it higher. */
+  .ui-price__now {
+    font-size: var(--price-size);
+  }
+
+  .ui-price__now > .ui-price__word {
+    font-size: var(--price-word);
+    line-height: 1;
+  }
+
+  .ui-price__amount {
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-price--small .ui-price__amount {
+    font-weight: 500;
+  }
+
+  .ui-price__earlier {
+    color: var(--color-text-3);
+  }
+}

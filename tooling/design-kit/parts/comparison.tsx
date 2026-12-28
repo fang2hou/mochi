@@ -5,9 +5,11 @@ export default describePart({
   component: "Comparison",
   code: '<Comparison label="Desks" items={items} rows={rows} />',
   root: ".ui-comparison",
-  variants: { current: yesOrNo },
+  variants: { current: yesOrNo, groups: yesOrNo },
   width: 440,
-  render: ({ current }) => (
+  sheet:
+    "[data-cell] .ui-comparison__sign { display: flex; justify-content: center; align-items: center; }",
+  render: ({ current, groups }) => (
     <Comparison
       label="Desks"
       current={current === "true" ? "oak" : undefined}
@@ -19,6 +21,7 @@ export default describePart({
         {
           id: "width",
           label: "Width",
+          group: groups === "true" ? "Size" : undefined,
           values: { oak: "140 cm", birch: "120 cm" },
           best: "oak",
         },
@@ -29,6 +32,12 @@ export default describePart({
           best: "birch",
         },
         { id: "load", label: "Load", values: { oak: "60 kg" } },
+        {
+          id: "drawer",
+          label: "Drawer",
+          group: groups === "true" ? "Comes with it" : undefined,
+          values: { oak: true, birch: false },
+        },
         {
           id: "warranty",
           label: "Warranty",

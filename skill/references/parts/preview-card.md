@@ -18,8 +18,7 @@ Files: `preview-card.tsx`, `preview-card.css`. Comes with: `floating-placement`,
 - `PreviewCardHeader`: `mark?: ReactNode`; plus the props of `<div>`
   - `mark`: What kind of thing it is, at a glance: an `Avatar`, of the person or around an icon and named after the kind.
 - `PreviewCardTitle`: plus the props of `<div>` and `render`
-- `PreviewCardMeta`: `items: readonly ReactNode[]`, `uniform?: boolean`; plus the props of `<span>`
-  - `uniform`: None leads: all in one weight, as in the quiet line below a title.
+- `PreviewCardMeta`: `items: readonly ReactNode[]`; plus the props of `<span>`
 - `PreviewCardText`: plus the props of `<div>` and `render`
 
 ## Types

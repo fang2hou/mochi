@@ -51,5 +51,8 @@ export default {
       "Designer produit",
     ],
     quotesLabel: "Témoignages",
+    thumbs: "Miniatures",
+    gallery: "Chemise en lin",
+    views: ["Face", "Col", "Poignet", "Ourlet"],
   },
 } satisfies FurtherTexts<typeof import("../../demos/carousel")>;

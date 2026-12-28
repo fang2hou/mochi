@@ -4,7 +4,9 @@ export default {
   titles: {
     "page-contents": "Sommaire",
     timeline: "Chronologie",
-    "parcel-track": "Suivi de colis",
+    rating: "Note",
+    price: "Prix",
+    "step-track": "Suivi d’étapes",
     "order-summary": "Récapitulatif de commande",
     "price-offers": "Offres de prix",
     comparison: "Comparatif",

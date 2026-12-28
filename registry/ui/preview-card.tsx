@@ -120,7 +120,7 @@ export function PreviewCardTitle(props: PartProps<"div">) {
 export function PreviewCardMeta({
   className,
   ...rest
-}: Omit<InlineMetaProps, "even">) {
+}: Omit<InlineMetaProps, "uniform">) {
   return (
     <InlineMeta
       uniform

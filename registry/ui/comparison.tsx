@@ -1,11 +1,18 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { Check, Minus } from "lucide-react";
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  useId,
+} from "react";
 import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "./collapsible";
+import { Icon } from "./icon";
 import { type ByLanguage, textIn } from "./locale";
 import { classes } from "./part";
 import { useUiLocale, useUiText } from "./ui-text";
@@ -20,10 +27,13 @@ export interface ComparedItem {
 export interface ComparedRow {
   readonly id: string;
   readonly label: string;
-  // By the id of the item. One that is missing was not given by the maker, and it says so.
-  readonly values: Readonly<Record<string, string | undefined>>;
+  // By the id of the item. `true` and `false` are drawn as a tick and a dash. One that is missing was not given by the
+  // maker, and it says so.
+  readonly values: Readonly<Record<string, ReactNode>>;
   // Which of them does best here. Leave it out where that is a matter of taste.
   readonly best?: string;
+  // The heading it stands under with the other rows that name it.
+  readonly group?: string;
 }
 
 export interface ComparisonProps extends Omit<
@@ -31,12 +41,16 @@ export interface ComparisonProps extends Omit<
   "children"
 > {
   readonly label: string;
-  // Two or three, in the order of the columns.
+  // Two to four, in the order of the columns.
   readonly items: readonly ComparedItem[];
   readonly rows: readonly ComparedRow[];
   // The one that is chosen; its column has a ground.
   readonly current?: string;
+  // The names of the items stay in view while the rows scroll by. `--comparison-top` is what lies over them there.
+  readonly stickyHead?: boolean;
   readonly unknownText?: string;
+  readonly yesText?: string;
+  readonly noText?: string;
   readonly alikeText?: (count: number) => string;
 }
 
@@ -49,6 +63,15 @@ const alikeTexts: ByLanguage<(count: number) => string> = {
   en: (count) =>
     count === 1 ? "1 matching detail" : `${count} matching details`,
 };
+
+// In the order in which they first come; the rows without a heading stand first.
+function inGroups(rows: readonly ComparedRow[]) {
+  const groups = new Map<string | undefined, ComparedRow[]>();
+  if (rows.some(({ group }) => group === undefined)) groups.set(undefined, []);
+  for (const row of rows)
+    groups.set(row.group, [...(groups.get(row.group) ?? []), row]);
+  return [...groups];
+}
 
 const isAlike = (
   { values }: ComparedRow,
@@ -64,7 +87,10 @@ export function Comparison({
   items,
   rows,
   current,
+  stickyHead = false,
   unknownText,
+  yesText,
+  noText,
   alikeText,
   className,
   ...rest
@@ -72,22 +98,37 @@ export function Comparison({
   const locale = useUiLocale();
   const text = useUiText(
     {
-      ja: { unknown: "記載なし" },
-      zh: { unknown: "未标明" },
-      "zh-Hant": { unknown: "未標示" },
-      ko: { unknown: "정보 없음" },
-      fr: { unknown: "Non précisé" },
-      en: { unknown: "Not given" },
+      ja: { unknown: "記載なし", yes: "あり", no: "なし" },
+      zh: { unknown: "未标明", yes: "支持", no: "不支持" },
+      "zh-Hant": { unknown: "未標示", yes: "支援", no: "不支援" },
+      ko: { unknown: "정보 없음", yes: "지원", no: "미지원" },
+      fr: { unknown: "Non précisé", yes: "Oui", no: "Non" },
+      en: { unknown: "Not given", yes: "Yes", no: "No" },
     },
-    { unknown: unknownText },
+    { unknown: unknownText, yes: yesText, no: noText },
   );
   const alike = rows.filter((row) => isAlike(row, items));
   const apart = rows.filter((row) => !isAlike(row, items));
+  const id = useId();
+  const drawn = (value: ReactNode) => {
+    if (typeof value !== "boolean") return value ?? text.unknown;
+    return (
+      <span className="ui-comparison__sign" data-no={!value || undefined}>
+        <Icon icon={value ? Check : Minus} />
+        <span className="ui-spoken">{value ? text.yes : text.no}</span>
+      </span>
+    );
+  };
   return (
-    <div {...rest} className={classes("ui-comparison", className)}>
+    <div
+      {...rest}
+      className={classes("ui-comparison", className)}
+      data-sticky={stickyHead || undefined}
+    >
       <table
         className="ui-comparison__table"
         aria-label={label}
+        data-many={items.length > 3 || undefined}
         style={{ "--items": items.length } as CSSProperties}
       >
         <thead>
@@ -109,29 +150,49 @@ export function Comparison({
             ))}
           </tr>
         </thead>
-        <tbody>
-          {apart.map((row) => (
-            <tr key={row.id}>
-              <th scope="row">{row.label}</th>
-              {items.map(({ id }) => {
-                const value = row.values[id];
-                return (
+        {inGroups(apart).map(([group, among], index) => (
+          <tbody
+            key={group ?? ""}
+            aria-labelledby={group === undefined ? undefined : `${id}${index}`}
+          >
+            {group !== undefined && (
+              <tr className="ui-comparison__group">
+                <th id={`${id}${index}`} scope="rowgroup">
+                  {group}
+                </th>
+                {items.map((item) => (
                   <td
-                    key={id}
-                    className="ui-tabular"
-                    data-current={id === current || undefined}
-                    data-best={
-                      (value !== undefined && row.best === id) || undefined
-                    }
-                    data-unknown={value === undefined || undefined}
-                  >
-                    {value ?? text.unknown}
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
+                    key={item.id}
+                    aria-hidden
+                    data-current={item.id === current || undefined}
+                  />
+                ))}
+              </tr>
+            )}
+            {among.map((row) => (
+              <tr key={row.id}>
+                <th scope="row">{row.label}</th>
+                {items.map((item) => {
+                  const value = row.values[item.id];
+                  return (
+                    <td
+                      key={item.id}
+                      className="ui-tabular"
+                      data-current={item.id === current || undefined}
+                      data-best={
+                        (value !== undefined && row.best === item.id) ||
+                        undefined
+                      }
+                      data-unknown={value === undefined || undefined}
+                    >
+                      {drawn(value)}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        ))}
       </table>
       {alike.length > 0 && (
         <Collapsible>
@@ -143,7 +204,7 @@ export function Comparison({
               {alike.map((row) => (
                 <div key={row.id}>
                   <dt>{row.label}</dt>
-                  <dd>{row.values[items[0]?.id ?? ""]}</dd>
+                  <dd>{drawn(row.values[items[0]?.id ?? ""])}</dd>
                 </div>
               ))}
             </dl>

@@ -4,7 +4,9 @@ export default {
   titles: {
     "page-contents": "頁面目錄",
     timeline: "時間軸",
-    "parcel-track": "包裹追蹤",
+    rating: "評分",
+    price: "價格",
+    "step-track": "步驟列",
     "order-summary": "訂單明細",
     "price-offers": "通路比價",
     comparison: "比較表",

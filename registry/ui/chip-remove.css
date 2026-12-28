@@ -1,0 +1,61 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-chip:has(> .ui-chip-remove) {
+    --holder-height: 28px;
+    --holder-radius: var(--radius-button-compact);
+    --holder-inset: var(--control-inset);
+
+    gap: var(--control-gap);
+    height: var(--holder-height);
+    padding: 0;
+    padding-inline-start: var(--space-5);
+    border: var(--holder-inset) solid transparent;
+    border-inline-start: 0;
+    border-radius: var(--holder-radius);
+    corner-shape: squircle;
+    font-size: var(--text-note);
+    line-height: var(--leading-note);
+  }
+
+  .ui-chip--neutral:has(> .ui-chip-remove) {
+    color: var(--color-text);
+  }
+
+  .ui-chip-remove {
+    --touch-block: calc(var(--holder-inset) * -1 - var(--group-gap) / 2);
+    --touch-inline: calc(var(--control-gap) * -1)
+      calc(var(--holder-inset) * -1 - var(--group-gap) / 2);
+
+    display: grid;
+    flex: none;
+    place-items: center;
+    height: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--inner-radius);
+    corner-shape: squircle;
+    background: none;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .ui-chip-remove:hover {
+      background-color: color-mix(in srgb, currentColor 10%, transparent);
+      opacity: 1;
+    }
+  }
+
+  .ui-chip-remove:is(:active, [data-held]) {
+    background-color: color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  .ui-chip-remove:focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 1px;
+  }
+}

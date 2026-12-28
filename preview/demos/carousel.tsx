@@ -9,6 +9,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  CarouselThumbs,
 } from "../../registry/ui/carousel";
 import { Surface } from "../../registry/ui/surface";
 import {
@@ -59,6 +60,9 @@ export const texts = defineTexts({
     people: ["佐藤 美咲", "高橋 健太", "山本 彩"] as [string, string, string],
     teams: ["業務推進部 マネージャー", "サポートリーダー", "デザイナー"],
     quotesLabel: "導入の声",
+    thumbs: "サムネイル",
+    gallery: "リネンシャツ",
+    views: ["正面", "襟元", "袖口", "裾"],
   },
   zh: {
     basic: "基本用法",
@@ -92,6 +96,9 @@ export const texts = defineTexts({
     people: ["林舒", "陈远", "周嘉宁"] as [string, string, string],
     teams: ["运营负责人", "客服主管", "设计师"],
     quotesLabel: "用户评价",
+    thumbs: "缩略图",
+    gallery: "亚麻衬衫",
+    views: ["正面", "领口", "袖口", "下摆"],
   },
   en: {
     basic: "Basic",
@@ -139,6 +146,9 @@ export const texts = defineTexts({
     ],
     teams: ["Head of Operations", "Support Lead", "Product Designer"],
     quotesLabel: "Customer stories",
+    thumbs: "Thumbnails",
+    gallery: "Linen shirt",
+    views: ["Front", "Collar", "Cuff", "Hem"],
   },
 });
 
@@ -485,6 +495,71 @@ function AllFit() {
   );
 }
 
+function Shirt({ part }: { readonly part: string }) {
+  return (
+    <svg viewBox={part} preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <rect width="200" height="160" fill="var(--color-subtle)" />
+      <path
+        fill="#a9b9a0"
+        d="M82 30 58 42 36 74l20 14 8-10v58h72V78l8 10 20-14-22-32-24-12c-4 8-10 12-18 12s-14-4-18-12Z"
+      />
+      <path
+        fill="none"
+        stroke="#00000038"
+        strokeWidth="2"
+        strokeLinecap="round"
+        d="M100 42v94M82 30l18 26 18-26M64 78l2-14M136 78l-2-14"
+      />
+    </svg>
+  );
+}
+
+function Gallery() {
+  const t = useTexts(texts);
+  const whole = "0 0 200 160";
+  const collar = "70 20 60 48";
+  const cuff = "30 52 50 40";
+  const hem = "70 100 60 48";
+  const picture = {
+    display: "grid",
+    aspectRatio: "5 / 4",
+    borderRadius: "var(--surface-radius-control)",
+    overflow: "hidden",
+  };
+  return (
+    <Carousel label={t.gallery} peek={0} style={{ width: 340 }}>
+      <CarouselContent>
+        <CarouselItem>
+          <div role="img" aria-label={t.views[0]} style={picture}>
+            <Shirt part={whole} />
+          </div>
+        </CarouselItem>
+        <CarouselItem>
+          <div role="img" aria-label={t.views[1]} style={picture}>
+            <Shirt part={collar} />
+          </div>
+        </CarouselItem>
+        <CarouselItem>
+          <div role="img" aria-label={t.views[2]} style={picture}>
+            <Shirt part={cuff} />
+          </div>
+        </CarouselItem>
+        <CarouselItem>
+          <div role="img" aria-label={t.views[3]} style={picture}>
+            <Shirt part={hem} />
+          </div>
+        </CarouselItem>
+      </CarouselContent>
+      <CarouselThumbs>
+        <Shirt part={whole} />
+        <Shirt part={collar} />
+        <Shirt part={cuff} />
+        <Shirt part={hem} />
+      </CarouselThumbs>
+    </Carousel>
+  );
+}
+
 export default function CarouselDemo() {
   const t = useTexts(texts);
   return (
@@ -495,6 +570,7 @@ export default function CarouselDemo() {
       <Example title={t.count} note={t.countNote} of={WithCount} />
       <Example title={t.controlled} note={t.controlledNote} of={Controlled} />
       <Example title={t.few} note={t.fewNote} of={AllFit} />
+      <Example title={t.thumbs} of={Gallery} />
     </Examples>
   );
 }

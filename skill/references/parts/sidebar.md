@@ -19,7 +19,8 @@ Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `collapsible`, `drawe
   - `defaultWidth`: A sidebar that is neither hidden nor drawn takes its width from `--sidebar-width` in the sheet.
   - `storageKey`: Remembers in this browser, under this name, how wide it is and whether it is hidden.
   - `shortcut`: Hides and shows it together with Cmd or Ctrl. One sidebar inside the page of another leaves the key to that one.
-- `SidebarTrigger`: `size?: ButtonSize`, `tone?: IconButtonTone`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`, `children?: ReactNode`; plus the props of Base UI `Button`
+- `SidebarTrigger`: `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`, `children?: ReactNode`; plus the props of Base UI `Button`
+  - `count`: How many there are of it, beside the icon: what is in the basket, what is new.
 - `Sidebar`: `label?: string`; plus the props of `<nav>`
   - `label`: Its name, which is also the title of the drawer.
 - `SidebarInset`: plus the props of `<main>`

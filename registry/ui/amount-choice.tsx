@@ -1,11 +1,9 @@
 "use client";
 
-import { Radio as BaseRadio } from "@base-ui/react/radio";
 import type { CSSProperties } from "react";
 import { formatMoney } from "./money-format";
 import { classes } from "./part";
-import { pressClass } from "./press";
-import { RadioGroup } from "./radio-group";
+import { RadioGroup, RadioTile } from "./radio-group";
 import { useUiLocale } from "./ui-text";
 import "./amount-choice.css";
 
@@ -49,14 +47,14 @@ export function AmountChoice({
       }}
     >
       {sums.map((sum) => (
-        <BaseRadio.Root
+        <RadioTile
           key={sum}
           value={sum}
           disabled={disabled || sum > most}
-          className={`ui-amount-choice__sum ui-lined ui-tabular ${pressClass}`}
+          className="ui-amount-choice__sum"
         >
           {formatMoney(sum, { currency, locale, short: true })}
-        </BaseRadio.Root>
+        </RadioTile>
       ))}
     </RadioGroup>
   );

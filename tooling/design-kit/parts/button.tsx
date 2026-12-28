@@ -60,7 +60,7 @@ export default describePart(
   {
     component: "IconButton",
     code: '<IconButton label="…" tone={tone} size={size}><Icon icon={…} /></IconButton>',
-    root: ".ui-icon-button",
+    root: ".ui-icon-button:not(.ui-icon-button--counted)",
     variants: {
       tone: [
         "quiet",
@@ -88,5 +88,33 @@ export default describePart(
       </IconButton>
     ),
     layers: { ".ui-icon": { name: "icon", swap: "children" } },
+  },
+  {
+    component: "CountedIconButton",
+    code: '<IconButton label="…" tone={tone} count={3}><Icon icon={…} /></IconButton>',
+    root: ".ui-icon-button--counted",
+    variants: {
+      tone: ["quiet", "plain", "ghost", "secondary"],
+      size: sizes,
+      state: pressStates,
+    },
+    omit: ({ size, state }) => size !== "regular" && state !== "rest",
+    rows: ["size", "tone"],
+    render: ({ tone, size, state }) => (
+      <IconButton
+        label="Cart"
+        tone={tone as IconButtonTone}
+        size={size as ButtonSize}
+        count={3}
+        disabled={state === "disabled"}
+        tooltip={false}
+      >
+        <Icon icon={Plus} size={iconSizes[size as ButtonSize]} />
+      </IconButton>
+    ),
+    layers: {
+      ".ui-icon": { name: "icon", swap: "children" },
+      ".ui-control-count": { text: "count" },
+    },
   },
 );

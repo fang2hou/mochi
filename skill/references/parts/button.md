@@ -1,6 +1,6 @@
 # button
 
-Actions triggered on press; `IconButton` when the icon alone is clear, with its name as `label`.
+Actions triggered on press; `IconButton` when the icon alone is clear, with its name as `label` and `count` for how many wait behind it.
 
 Not for: async actions (`feedback`), or on-off states (`toggle`).
 
@@ -8,12 +8,13 @@ Not for: async actions (`feedback`), or on-off states (`toggle`).
 bunx --bun shadcn@latest add fang2hou/mochi/button
 ```
 
-Files: `button.tsx`, `button.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.
+Files: `button.tsx`, `button.css`. Comes with: `control-count`, `part`, `press`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 
 - `Button`: `tone: ButtonTone`, `size?: ButtonSize`, `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`; plus the props of Base UI `Button`
-- `IconButton`: `label: string`, `size?: ButtonSize`, `tone?: IconButtonTone`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `children: ReactNode`; plus the props of Base UI `Button`
+- `IconButton`: `label: string`, `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `children: ReactNode`; plus the props of Base UI `Button`
+  - `count`: How many there are of it, beside the icon: what is in the basket, what is new.
 
 ## Types
 
