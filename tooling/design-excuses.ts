@@ -43,6 +43,11 @@ export const excusedHere: readonly Excuse[] = [
       "The frame of the preview, which draws names as outlines, the mochi in small and its code without a bar.",
   },
   {
+    in: /^preview\/(?:demos|scenes)\/(?:checkout|product-listing|product-page)\.(?:css|tsx)$/,
+    rule: "color",
+    because: "The cloth of the drawn garments and the paper they lie on.",
+  },
+  {
     in: "preview/src/typed-text.tsx",
     rule: "inside",
     because: "Words in place of a field, for no scene takes the focus.",

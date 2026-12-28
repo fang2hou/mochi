@@ -58,8 +58,7 @@
     font-size: var(--text-title);
     line-height: var(--leading-title);
     font-weight: 700;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
 
   .ui-card--large .ui-card__title {
@@ -74,8 +73,6 @@
 
   .ui-card:is(.ui-card--small, :has(> .ui-card__media)) .ui-card__title {
     display: -webkit-box;
-    white-space: normal;
-    overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
@@ -169,10 +166,14 @@
     background: none;
     color: inherit;
     font: inherit;
-    text-align: inherit;
+    text-align: start;
     text-decoration: none;
-    outline: none;
     cursor: pointer;
+    outline: none;
+  }
+
+  button.ui-card__link {
+    width: 100%;
   }
 
   .ui-card__link::after {
