@@ -766,7 +766,7 @@ function ProductScreen() {
                 />
               </div>
             </Card>
-            <Card style={{ padding: "var(--space-6)" }}>
+            <Card style={{ padding: "var(--space-4)" }}>
               <Details />
             </Card>
             <Reviews />
