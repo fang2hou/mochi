@@ -2,6 +2,12 @@ import type { FrameTexts, FurtherTexts } from "../../src/define-texts";
 
 export default {
   titles: {
+    guide: "가이드",
+    "api-reference": "API 레퍼런스",
+    changelog: "변경 내역",
+    magazine: "매거진",
+    article: "기사",
+    comments: "댓글",
     "page-contents": "페이지 목차",
     timeline: "타임라인",
     skills: "스킬",

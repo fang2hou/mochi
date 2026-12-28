@@ -1,0 +1,80 @@
+/* A front page: its name, the picture from edge to edge, and what it is about. */
+.pv-cover {
+  align-self: stretch;
+  justify-self: stretch;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--color-text-strong);
+  text-align: center;
+}
+
+.pv-cover__name {
+  padding: 14px 12px 12px;
+  font-size: 22px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.pv-cover > svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.pv-cover__story {
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.pv-cover__ship {
+  transition: transform 1100ms var(--ease-arrive);
+}
+
+/* It leaves at the right and comes in again from the left. */
+.pv-scene--magazine[data-beat="1"] .pv-cover__ship {
+  transform: translateX(250px);
+  transition: transform 700ms var(--ease-move);
+}
+
+.pv-scene--magazine[data-beat="2"] .pv-cover__ship {
+  transform: translateX(-250px);
+  transition: none;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-cover__name {
+    padding-block: 10px 8px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .pv-cover__story {
+    padding-block: 8px;
+    font-size: 13px;
+  }
+}
+
+@container pv-scene (width >= 300px) {
+  .pv-cover {
+    display: grid;
+    grid-template: 1fr 1fr / minmax(0, 1fr) 56%;
+  }
+
+  .pv-cover > svg {
+    grid-area: 1 / 2 / -1;
+    height: 100%;
+  }
+
+  .pv-cover__name {
+    align-self: end;
+    padding: 0 16px 4px;
+  }
+
+  .pv-cover__story {
+    padding: 0 16px;
+  }
+}
