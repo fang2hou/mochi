@@ -1,6 +1,6 @@
 # Pick
 
-Start from what the person has to do, not from a part. [The catalogue](catalogue.md) has one line for each part, with what it is not for; the tables here settle the choices that are often made wrongly.
+Start from what the person has to do, not from a part. [The catalogue](catalogue.md) has one line for each part, with what it is not for; the tables here settle the choices that are often made wrongly: [the usual ones and those of a chat](#by-need), [shopping](#shopping-and-paying), [time](#dates-and-time), [checking an agent](#checking-what-an-agent-made), [forms](#forms-beyond-a-line-of-text) and [motion](#motion-in-a-part-of-your-own).
 
 ## By need
 
@@ -67,6 +67,79 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | check what an agent changed            | `file-changes`                                                    | `table` of paths                    |
 | go back in a conversation              | `checkpoint`                                                      | `alert-dialog` before it            |
 | check where a statement comes from     | `citation`                                                        | a bare link at the end              |
+
+## Shopping and paying
+
+| Somebody has to…                          | Take                                                          | Not                                 |
+| ----------------------------------------- | ------------------------------------------------------------- | ----------------------------------- |
+| choose a size, a color or a time slot     | `RadioTile` from `radio-group`; sold out: `gone`              | `select`, a tile that disappears    |
+| choose a round sum                        | `amount-choice`                                               | `radio-group`, `slider`             |
+| know what one thing costs                 | `price`, with `before`, `from` or `per`                       | a crossed-out number in a text      |
+| find where the same thing is cheapest     | `price-offers`                                                | `table`, `alternatives`             |
+| see what an order adds up to              | `order-summary`                                               | `metadata`, `stat-tile`             |
+| take points, cards and codes off it       | `order-savings`, between `order-summary` and `payment-method` | a `field` for each                  |
+| type a promo or gift code                 | `redeem-code`                                                 | `code-input`, `input` with a button |
+| choose how to pay                         | `payment-method`                                              | `select`, a logo for each in a row  |
+| see the card one types in, or a saved one | `payment-card`                                                | a picture of a card                 |
+| show a member card at the till            | `member-card`; several: `CardWallet` from `till-card`         | `payment-card`                      |
+| link a card to an account by its number   | `member-link`                                                 | `code-input`                        |
+| choose, give or spend a gift card         | `gift-card`                                                   | `payment-card`                      |
+| see the balance and trips of a fare card  | `transit-card`                                                | `payment-card`, `table`             |
+| see where a parcel is                     | `step-track`                                                  | `progress`, `timeline`              |
+| read or give stars                        | `rating`                                                      | `slider`, thumbs                    |
+
+## Dates and time
+
+| Somebody has to…                         | Take                                                  | Not                                |
+| ---------------------------------------- | ----------------------------------------------------- | ---------------------------------- |
+| give a date in a form                    | `date-picker`; a first and a last day: `mode="range"` | `<input type="date">`, two of them |
+| see a month and choose in it             | `calendar`                                            | a `popover` where there is room    |
+| find a time when several people are free | `availability`                                        | `calendar`, `time-range-picker`    |
+| know who can come, and at what hour      | `attendee-list`                                       | `list`, `avatar`s alone            |
+| read a date in words                     | `date-label`                                          | a date written by hand             |
+| see how long something has been going on | `elapsed-time`                                        | `progress`                         |
+| see a trip of a day with its gaps        | `trip-timeline`                                       | `timeline`, `step-track`           |
+| keep a ticket or a room that is booked   | `booking-card`                                        | `card` with rows, `approval`       |
+
+Parts that write a moment take `timeZone`. Without it the zone of the reader holds, which is right for a chat or a history; give it where the place counts, as for a departure.
+
+## Checking what an agent made
+
+| Somebody has to…                                | Take                                    | Not                              |
+| ----------------------------------------------- | --------------------------------------- | -------------------------------- |
+| check a value an agent filled in                | `agent-field`                           | `input` with a `badge`           |
+| go through the few values that are unsure       | `review-strip` above the `agent-field`s | `pagination`, `progress`         |
+| see the place in the document it comes from     | `document-view`                         | a link to the file               |
+| read what was found in a document, fact by fact | `finding-list`                          | `citation`, `prose`              |
+| see where each sentence of a text comes from    | `traced-text`                           | `citation` after every sentence  |
+| settle two sources that contradict              | `source-conflict`                       | `alternatives`                   |
+| take another way of doing the same              | `alternatives`                          | `radio-group`                    |
+| choose by what counts most                      | `ranked-choice`                         | `alternatives`, `comparison`     |
+| see two to four things by what differs          | `comparison`                            | `table`                          |
+| accept a change in a text                       | `proposed-change`                       | `file-changes`, `approval`       |
+| go back to an earlier text                      | `version-list`                          | `checkpoint`, `timeline`         |
+| hear what was said, and find the moment         | `recording`                             | `audio-visualizer`, `read-aloud` |
+
+## Forms beyond a line of text
+
+| Somebody has to…                    | Take                                             | Not                             |
+| ----------------------------------- | ------------------------------------------------ | ------------------------------- |
+| give a postal address               | `address-field`                                  | an `input` for each line        |
+| give a number, with steps or a unit | `number-field`                                   | `<input type="number">`         |
+| set a rough amount or a range       | `slider`                                         | `number-field`                  |
+| give a key or a token to keep       | `secret-field`                                   | `input type="password"`         |
+| hand over files                     | `file-drop`; in a chat the `composer` takes them | `<input type="file">`           |
+| change a title where it stands      | `inline-edit`                                    | a `dialog` with one field       |
+| search in what is on the page       | `search-field`                                   | `command`, `input` with an icon |
+
+## Motion in a part of your own
+
+| Something has to…                          | Take                                               | Not                           |
+| ------------------------------------------ | -------------------------------------------------- | ----------------------------- |
+| come and go                                | `presence`                                         | `{open && …}`                 |
+| become other content                       | `content-transition`                               | two parts one after the other |
+| become another word or number              | `text-morph`; from a known set `stable-width-text` | `content-transition`          |
+| mark what is chosen in a row, or in a list | `selection-indicator`, `list-highlight`            | a ground on each item         |
 
 ## Frames of pages
 

@@ -29,7 +29,7 @@ const further: Readonly<Record<string, readonly Change[]>> = {
   "preview/src/tokens-page.tsx": [
     ["(-strong|-pressed)?$)/", "(-ink|-strong|-pressed)?$)/"],
   ],
-  "AGENTS.md": [
+  "rules/text.md": [
     ["page title `4xl`/32", "page title `page`/32"],
     ["example title `3xl`/28", "example title `title`/28"],
     ["heading in a section `lg`/24", "heading in a section `heading`/24"],
