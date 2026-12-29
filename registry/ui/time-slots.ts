@@ -1,3 +1,5 @@
+import { epochOf, momentOf, type TimeZone } from "./time-zone";
+
 export interface TimeRange {
   readonly start: number;
   readonly end: number;
@@ -7,24 +9,9 @@ export const slotMinutes = 15;
 const dayMinutes = 24 * 60;
 const longestMinutes = 12 * 60;
 
-function midnight(epoch: number): Date {
-  const date = new Date(epoch);
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-function onDay(day: Date, minutes: number): number {
-  return new Date(
-    day.getFullYear(),
-    day.getMonth(),
-    day.getDate(),
-    0,
-    minutes,
-  ).getTime();
-}
-
-function minutesIntoDay(epoch: number): number {
-  const date = new Date(epoch);
-  return date.getHours() * 60 + date.getMinutes();
+function minutesIntoDay(epoch: number, timeZone: TimeZone): number {
+  const { hour, minute } = momentOf(epoch, timeZone);
+  return hour * 60 + minute;
 }
 
 function withValue(values: number[], value: number): number[] {
@@ -34,9 +21,12 @@ function withValue(values: number[], value: number): number[] {
 }
 
 // Where the columns open while nothing is chosen.
-export function usualRange(): TimeRange {
-  const day = midnight(Date.now());
-  return { start: onDay(day, 9 * 60), end: onDay(day, 10 * 60) };
+export function usualRange(timeZone?: TimeZone): TimeRange {
+  const day = momentOf(Date.now(), timeZone);
+  return {
+    start: epochOf(day, 9 * 60, timeZone),
+    end: epochOf(day, 10 * 60, timeZone),
+  };
 }
 
 const twoDigits = (value: number) => String(value).padStart(2, "0");
@@ -51,9 +41,9 @@ export function minutesOf(clock: string): number | undefined {
 }
 
 // "2026-12-07T09:30", on the clock of whoever chose it.
-export function localTimeOf(epoch: number): string {
-  const day = new Date(epoch);
-  return `${day.getFullYear()}-${twoDigits(day.getMonth() + 1)}-${twoDigits(day.getDate())}T${clockOf(minutesIntoDay(epoch))}`;
+export function localTimeOf(epoch: number, timeZone?: TimeZone): string {
+  const { year, month, day } = momentOf(epoch, timeZone);
+  return `${year}-${twoDigits(month + 1)}-${twoDigits(day)}T${clockOf(minutesIntoDay(epoch, timeZone))}`;
 }
 
 // The times of one day in even steps, from `min` to `max`, and `chosen` where it lies between two of them.
@@ -71,22 +61,22 @@ export function daySlots(
   return own === undefined ? slots : withValue(slots, own);
 }
 
-export function startSlots(start: number): number[] {
-  const day = midnight(start);
+export function startSlots(start: number, timeZone?: TimeZone): number[] {
+  const day = momentOf(start, timeZone);
   const grid = Array.from({ length: dayMinutes / slotMinutes }, (_, index) =>
-    onDay(day, index * slotMinutes),
+    epochOf(day, index * slotMinutes, timeZone),
   );
   return withValue(grid, start);
 }
 
-export function endSlots(range: TimeRange): number[] {
-  const day = midnight(range.start);
-  const first =
-    Math.floor(minutesIntoDay(range.start) / slotMinutes + 1) * slotMinutes;
-  const last = minutesIntoDay(range.start) + longestMinutes;
+export function endSlots(range: TimeRange, timeZone?: TimeZone): number[] {
+  const day = momentOf(range.start, timeZone);
+  const begin = minutesIntoDay(range.start, timeZone);
+  const first = Math.floor(begin / slotMinutes + 1) * slotMinutes;
+  const last = begin + longestMinutes;
   const grid: number[] = [];
   for (let minutes = first; minutes <= last; minutes += slotMinutes)
-    grid.push(onDay(day, minutes));
+    grid.push(epochOf(day, minutes, timeZone));
   return withValue(
     grid.filter((value) => value > range.start),
     range.end,

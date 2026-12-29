@@ -1,0 +1,12 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-local-time {
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-local-time[data-waits] {
+    visibility: hidden;
+    opacity: 0;
+  }
+}

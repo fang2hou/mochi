@@ -33,7 +33,7 @@ Take the form of the project's own package manager, which its lock file names; o
 | `--commit <commit>`                                  | Takes mochi as it was at a commit of `main`, with `update` too |
 | `--path <folder>`, `--css <sheet>`, `--entry <file>` | Say what it cannot find by itself                              |
 
-Then set the language: `<html lang="ja">`. The parts bring their own texts in Japanese, Chinese, Korean, French and English and follow it. Dates and calendars follow any tag, region included (`en-GB`, `de`, `zh-TW`); the words of the parts are English in every other language. Under server rendering, wrapping the app in `<UiTextProvider language="ja">` with the same tag as `<html lang>` is required because the server cannot read `<html lang>` and otherwise renders English.
+Then set the language: `<html lang="ja">`. The parts bring their own texts in Japanese, Chinese, Korean, French and English and follow it. Dates and calendars follow any tag, region included (`en-GB`, `de`, `zh-TW`); the words of the parts are English in every other language. Under server rendering, wrapping the app in `<UiTextProvider language="ja">` with the same tag as `<html lang>` is required because the server cannot read `<html lang>` and otherwise renders English. Nor does it know the time zone of the reader: parts that write a moment, such as `timeline`, show it once the page has hydrated, or at once in the zone given as `timeZone`.
 
 Where a package runner may not take a package from an address, the shadcn CLI brings a file that starts the same command and removes itself once it is done (`--keep` lets it stay):
 

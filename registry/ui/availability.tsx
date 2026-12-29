@@ -35,7 +35,9 @@ import {
   weekdayName,
 } from "./time-format";
 import { slotMinutes, type TimeRange } from "./time-slots";
+import { epochOf, momentOf, type TimeZone } from "./time-zone";
 import { useUiLocale, useUiText } from "./ui-text";
+import { useTimeZone } from "./use-time-zone";
 import "./availability.css";
 
 export type { AvailabilityPerson, BusyTime } from "./availability-times";
@@ -64,6 +66,8 @@ export interface AvailabilityProps extends Omit<
   readonly proposals?: readonly TimeRange[];
   // The clock of somebody elsewhere, at the other side of the days.
   readonly zone?: AvailabilityZone;
+  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  readonly timeZone?: string;
   readonly label?: string;
   readonly freeText?: string;
   readonly oneText?: string;
@@ -83,16 +87,17 @@ const minuteMs = 60_000;
 const hourMs = 60 * minuteMs;
 const namedFromMinutes = 30;
 
-const spanOf = (day: number, from: number, to: number): TimeRange => {
-  const date = new Date(day);
-  const at = (hour: number) =>
-    new Date(
-      date.getFullYear(),
-      date.getMonth(),
-      date.getDate(),
-      hour,
-    ).getTime();
-  return { start: at(from), end: at(to) };
+const spanOf = (
+  day: number,
+  from: number,
+  to: number,
+  timeZone: TimeZone,
+): TimeRange => {
+  const date = momentOf(day, timeZone);
+  return {
+    start: epochOf(date, from * 60, timeZone),
+    end: epochOf(date, to * 60, timeZone),
+  };
 };
 
 const placeOf = ({ start, end }: TimeRange, day: TimeRange) =>
@@ -113,6 +118,7 @@ export function Availability({
   onValueChange,
   proposals = [],
   zone,
+  timeZone: givenZone,
   label,
   freeText,
   oneText,
@@ -169,9 +175,10 @@ export function Availability({
     },
     { label, free: freeText, one: oneText, several: severalText },
   );
+  const { timeZone, waits } = useTimeZone(givenZone);
   const spans = useMemo(
-    () => days.map((day) => spanOf(day, from, to)),
-    [days, from, to],
+    () => days.map((day) => spanOf(day, from, to, timeZone)),
+    [days, from, to, timeZone],
   );
   const plane = useRef<HTMLDivElement>(null);
   const lane = useRef<HTMLDivElement>(null);
@@ -331,7 +338,7 @@ export function Availability({
   const said =
     value === undefined || day === undefined
       ? ""
-      : `${formatDate(value.start, locale, { weekday: true })} ${formatClock(value.start, locale)}–${formatClock(value.end, locale)}, ${
+      : `${formatDate(value.start, locale, { weekday: true, timeZone })} ${formatClock(value.start, locale, timeZone)}–${formatClock(value.end, locale, timeZone)}, ${
           missing.length === 0
             ? text.free
             : textIn(missingWords, locale)(whose(missing))
@@ -352,7 +359,7 @@ export function Availability({
         } as CSSProperties
       }
     >
-      <div className="ui-availability__week">
+      <div className="ui-availability__week ui-local-time" data-waits={waits}>
         <div className="ui-availability__hours ui-tabular" aria-hidden>
           {hours.map((hour) => (
             <span key={hour}>{formatDigits(hour, locale, 2)}:00</span>
@@ -366,12 +373,12 @@ export function Availability({
         >
           <div className="ui-availability__heads" aria-hidden>
             {days.map((each) => {
-              const date = new Date(each);
+              const date = momentOf(each, timeZone);
               return (
                 <span key={each} className="ui-availability__head">
-                  <span>{weekdayName(date.getDay(), locale)}</span>{" "}
+                  <span>{weekdayName(date.weekday, locale)}</span>{" "}
                   <strong className="ui-tabular">
-                    {formatDigits(date.getDate(), locale)}
+                    {formatDigits(date.day, locale)}
                   </strong>
                 </span>
               );
@@ -454,8 +461,8 @@ export function Availability({
                 {value !== undefined && day !== undefined && (
                   <>
                     <span className="ui-availability__time ui-tabular">
-                      {formatClock(value.start, locale)}–
-                      {formatClock(value.end, locale)}
+                      {formatClock(value.start, locale, timeZone)}–
+                      {formatClock(value.end, locale, timeZone)}
                     </span>
                     {missing.length > 0 && (
                       <span className="ui-availability__without">

@@ -9,6 +9,7 @@ import { Icon } from "./icon";
 import { classes } from "./part";
 import { formatClock } from "./time-format";
 import { useUiLocale, useUiText } from "./ui-text";
+import { useTimeZone } from "./use-time-zone";
 import "./version-list.css";
 
 export interface TextVersion {
@@ -31,6 +32,8 @@ export interface VersionListProps extends Omit<
   readonly onShow: (id: string) => void;
   // Brings an earlier one back. Add it as a new version, so that nothing gets lost.
   readonly onReturn?: (id: string) => void;
+  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  readonly timeZone?: string;
   readonly label?: string;
   readonly currentText?: string;
   readonly returnLabel?: string;
@@ -42,6 +45,7 @@ export function VersionList({
   shown,
   onShow,
   onReturn,
+  timeZone: givenZone,
   label,
   currentText,
   returnLabel,
@@ -49,6 +53,7 @@ export function VersionList({
   ...rest
 }: VersionListProps) {
   const locale = useUiLocale();
+  const { timeZone, waits } = useTimeZone(givenZone);
   const text = useUiText(
     {
       ja: { label: "履歴", current: "現在", return: "この版に戻す" },
@@ -81,9 +86,12 @@ export function VersionList({
           >
             <span className="ui-version-list__lines ui-ink-box">
               <span className="ui-version-list__name">{name}</span>
-              <span className="ui-version-list__facts ui-tabular">
+              <span
+                className="ui-version-list__facts ui-tabular ui-local-time"
+                data-waits={waits}
+              >
                 {byAgent && <Icon icon={AgentIcon} size={12} />}
-                {formatClock(at, locale)}
+                {formatClock(at, locale, timeZone)}
               </span>
             </span>
           </button>

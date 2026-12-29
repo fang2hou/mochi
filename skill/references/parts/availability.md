@@ -8,15 +8,16 @@ Not for: a single date (`calendar`), or a start and end time for one person (`ti
 bunx mochi@https://mochi.fang2hou.com/setup.tgz availability
 ```
 
-Files: `availability.tsx`, `availability.css`. Comes with: `availability-times`, `glide`, `icon`, `locale`, `part`, `pointer-drag`, `scroll-area`, `time-format`, `time-slots`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `availability.tsx`, `availability.css`. Comes with: `availability-times`, `glide`, `icon`, `locale`, `part`, `pointer-drag`, `scroll-area`, `time-format`, `time-slots`, `time-zone`, `ui-text`, `use-time-zone`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `Availability`: `days: readonly number[]`, `from?: number`, `to?: number`, `people: readonly AvailabilityPerson[]`, `minutes?: number`, `value?: TimeRange | undefined`, `onValueChange?: (range: TimeRange) => void`, `proposals?: readonly TimeRange[]`, `zone?: AvailabilityZone`, `label?: string`, `freeText?: string`, `oneText?: string`, `severalText?: string`; plus the props of `<div>`
+- `Availability`: `days: readonly number[]`, `from?: number`, `to?: number`, `people: readonly AvailabilityPerson[]`, `minutes?: number`, `value?: TimeRange | undefined`, `onValueChange?: (range: TimeRange) => void`, `proposals?: readonly TimeRange[]`, `zone?: AvailabilityZone`, `timeZone?: string`, `label?: string`, `freeText?: string`, `oneText?: string`, `severalText?: string`; plus the props of `<div>`
   - `days`: Midnight of each day shown. Where there is no room for all of them they scroll sideways.
   - `minutes`: How long the meeting is. A press takes a time of this length.
   - `proposals`: Shine out of the times that are free for everybody.
   - `zone`: The clock of somebody elsewhere, at the other side of the days.
+  - `timeZone`: Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
 
 ## Types
 

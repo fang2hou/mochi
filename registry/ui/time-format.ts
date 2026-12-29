@@ -5,6 +5,7 @@ import {
   localeOf,
   textIn,
 } from "./locale";
+import { momentOf, type TimeZone } from "./time-zone";
 
 interface TimeUnits {
   readonly hourOfDay: string;
@@ -140,18 +141,25 @@ export function weekdayLetters(locale: string): number {
   return Math.max(...weekdaysIn(locale).map((name) => [...name].length));
 }
 
-export function formatClock(epochMs: number, locale = "en"): string {
-  const date = new Date(epochMs);
-  return `${formatDigits(date.getHours(), locale, 2)}:${formatDigits(date.getMinutes(), locale, 2)}`;
+export function formatClock(
+  epochMs: number,
+  locale = "en",
+  timeZone?: TimeZone,
+): string {
+  const { hour, minute } = momentOf(epochMs, timeZone);
+  return `${formatDigits(hour, locale, 2)}:${formatDigits(minute, locale, 2)}`;
 }
 
-export function formatSpokenClock(epochMs: number, locale = "en"): string {
+export function formatSpokenClock(
+  epochMs: number,
+  locale = "en",
+  timeZone?: TimeZone,
+): string {
   const { hourOfDay, minuteOfHour, gap } = textIn(units, locale);
-  if (hourOfDay === "") return formatClock(epochMs, locale);
-  const date = new Date(epochMs);
-  const hour = `${date.getHours()}${hourOfDay}`;
-  const minutes = date.getMinutes();
-  return minutes === 0 ? hour : `${hour}${gap}${minutes}${minuteOfHour}`;
+  if (hourOfDay === "") return formatClock(epochMs, locale, timeZone);
+  const { hour, minute } = momentOf(epochMs, timeZone);
+  const words = `${hour}${hourOfDay}`;
+  return minute === 0 ? words : `${words}${gap}${minute}${minuteOfHour}`;
 }
 
 export function formatElapsed(ms: number, locale = "en"): string {
@@ -213,18 +221,25 @@ export interface DateFormatOptions {
   readonly year?: boolean;
   readonly month?: "short" | "long";
   readonly weekday?: boolean;
+  readonly timeZone?: TimeZone;
 }
 
 export function formatDate(
   epochMs: number,
   locale = "en",
-  { year = false, month = "short", weekday = false }: DateFormatOptions = {},
+  {
+    year = false,
+    month = "short",
+    weekday = false,
+    timeZone,
+  }: DateFormatOptions = {},
 ): string {
   return dateFormat(locale, {
     year: year ? "numeric" : undefined,
     month,
     day: "numeric",
     weekday: weekday ? "long" : undefined,
+    timeZone,
   }).format(epochMs);
 }
 

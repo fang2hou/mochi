@@ -46,6 +46,7 @@ import {
 } from "./table";
 import { watchSize } from "./together";
 import { type UiTexts, useUiLocale, useUiText } from "./ui-text";
+import { useTimeZone } from "./use-time-zone";
 import { useJoinedRef } from "./use-joined-ref";
 import "./data-table.css";
 
@@ -193,6 +194,8 @@ export interface DataTableProps<Row> extends Omit<
   // Beside the search field, such as another filter.
   readonly toolbar?: ReactNode;
   readonly empty?: ReactNode;
+  // For the dates in the cells, such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  readonly timeZone?: string;
 }
 
 function useOwn<Value>(
@@ -320,11 +323,13 @@ export function DataTable<Row>({
   onClickCapture,
   onKeyDownCapture,
   onMouseDown,
+  timeZone: givenZone,
   ref,
   ...rest
 }: DataTableProps<Row>) {
   const text = useUiText(texts);
   const locale = useUiLocale();
+  const { timeZone, waits } = useTimeZone(givenZone);
   const root = useRef<HTMLDivElement>(null);
   const isNarrow = useNarrow(root, cardsBelow);
   const [sort, setSort] = useOwn<DataTableSort | null>(
@@ -410,9 +415,16 @@ export function DataTable<Row>({
     if (column.cell !== undefined) return column.cell(row);
     const value = valueOf(row, column);
     if (typeof value === "number") return value.toLocaleString(locale);
-    return value instanceof Date
-      ? value.toLocaleDateString(locale)
-      : String(value ?? "");
+    if (!(value instanceof Date)) return String(value ?? "");
+    return (
+      <time
+        dateTime={value.toISOString()}
+        className="ui-local-time"
+        data-waits={waits}
+      >
+        {value.toLocaleDateString(locale, { timeZone })}
+      </time>
+    );
   };
   const box = (row: Row, id: string) => (
     <Checkbox
@@ -536,9 +548,7 @@ export function DataTable<Row>({
         );
       })}
       {rows.length === 0 && (
-        <div className="ui-data-table__empty" role="status">
-          {nothing}
-        </div>
+        <div className="ui-data-table__empty">{nothing}</div>
       )}
     </div>
   ) : (
@@ -672,6 +682,11 @@ export function DataTable<Row>({
             </IconButton>
           </ActionBar>
         </div>
+      )}
+      {searchable && (
+        <span className="ui-spoken" role="status">
+          {!loading && total === 0 && query.trim() !== "" && nothing}
+        </span>
       )}
       {(hasTools || selectable) && (
         <div className="ui-data-table__tools">
