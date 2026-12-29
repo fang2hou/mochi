@@ -8,14 +8,15 @@ Not for: points of a conversation (`checkpoint`), or versions of a sent message 
 bunx mochi@https://mochi.fang2hou.com/setup.tgz version-list
 ```
 
-Files: `version-list.tsx`, `version-list.css`. Comes with: `agent-icons`, `badge`, `button`, `icon`, `part`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `version-list.tsx`, `version-list.css`. Comes with: `agent-icons`, `badge`, `button`, `icon`, `part`, `time-format`, `ui-text`, `use-time-zone`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `VersionList`: `versions: readonly TextVersion[]`, `shown?: string`, `onShow: (id: string) => void`, `onReturn?: (id: string) => void`, `label?: string`, `currentText?: string`, `returnLabel?: string`; plus the props of `<ol>`
+- `VersionList`: `versions: readonly TextVersion[]`, `shown?: string`, `onShow: (id: string) => void`, `onReturn?: (id: string) => void`, `timeZone?: string`, `label?: string`, `currentText?: string`, `returnLabel?: string`; plus the props of `<ol>`
   - `versions`: The newest first; the first is the one in use.
   - `shown`: The one that is looked at.
   - `onReturn`: Brings an earlier one back. Add it as a new version, so that nothing gets lost.
+  - `timeZone`: Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
 
 ## Types
 

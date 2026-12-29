@@ -8,11 +8,11 @@ Not for: a short static table (`table`), or rows that open something (`list`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz data-table
 ```
 
-Files: `data-table.tsx`, `data-table.css`. Comes with: `action-bar`, `button`, `checkbox`, `content-transition`, `data-rows`, `glide`, `icon`, `line-hand`, `menu`, `page-slots`, `pagination`, `panel-line`, `part`, `press`, `scroll-area`, `search-field`, `skeleton`, `skeleton-shape`, `table`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
+Files: `data-table.tsx`, `data-table.css`. Comes with: `action-bar`, `button`, `checkbox`, `content-transition`, `data-rows`, `glide`, `icon`, `line-hand`, `menu`, `page-slots`, `pagination`, `panel-line`, `part`, `press`, `scroll-area`, `search-field`, `skeleton`, `skeleton-shape`, `table`, `together`, `ui-text`, `use-joined-ref`, `use-time-zone`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `DataTable`: `columns: readonly DataTableColumn<Row>[]`, `data: readonly Row[]`, `getRowId?: (row: Row) => string`, `searchable?: boolean`, `selectable?: boolean`, `resizable?: boolean`, `columnMenu?: boolean`, `pageSize?: number`, `rowCount?: number`, `loading?: boolean`, `maxHeight?: number`, `cardsBelow?: number`, `sort?: DataTableSort | null`, `defaultSort?: DataTableSort`, `onSortChange?: (sort: DataTableSort | null) => void`, `query?: string`, `onQueryChange?: (query: string) => void`, `page?: number`, `onPageChange?: (page: number) => void`, `selected?: readonly string[]`, `onSelectedChange?: (selected: readonly string[]) => void`, `actions?: ( selected: readonly string[], clear: () => void, ) => ReactNode`, `toolbar?: ReactNode`, `empty?: ReactNode`; plus the props of `<div>`
+- `DataTable`: `columns: readonly DataTableColumn<Row>[]`, `data: readonly Row[]`, `getRowId?: (row: Row) => string`, `searchable?: boolean`, `selectable?: boolean`, `resizable?: boolean`, `columnMenu?: boolean`, `pageSize?: number`, `rowCount?: number`, `loading?: boolean`, `maxHeight?: number`, `cardsBelow?: number`, `sort?: DataTableSort | null`, `defaultSort?: DataTableSort`, `onSortChange?: (sort: DataTableSort | null) => void`, `query?: string`, `onQueryChange?: (query: string) => void`, `page?: number`, `onPageChange?: (page: number) => void`, `selected?: readonly string[]`, `onSelectedChange?: (selected: readonly string[]) => void`, `actions?: ( selected: readonly string[], clear: () => void, ) => ReactNode`, `toolbar?: ReactNode`, `empty?: ReactNode`, `timeZone?: string`; plus the props of `<div>`
   - `getRowId`: Without it a row is known by its `id`.
   - `columnMenu`: Lets one choose which columns are shown.
   - `rowCount`: The rows on the server. Then `data` is the page to show as it is, and sort, query and page are only reported.
@@ -20,6 +20,7 @@ Files: `data-table.tsx`, `data-table.css`. Comes with: `action-bar`, `button`, `
   - `cardsBelow`: In a place narrower than this each row is a card. With 0 it stays a table.
   - `actions`: The buttons of the bar that comes while rows are chosen.
   - `toolbar`: Beside the search field, such as another filter.
+  - `timeZone`: For the dates in the cells, such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
 
 ## Types
 

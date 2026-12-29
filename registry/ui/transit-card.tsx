@@ -19,6 +19,7 @@ import { SmallMochi } from "./small-mochi";
 import { TextMorph } from "./text-morph";
 import { formatDate } from "./time-format";
 import { useUiLocale, useUiText } from "./ui-text";
+import { useTimeZone } from "./use-time-zone";
 import "./transit-card.css";
 
 const transitTexts = {
@@ -183,6 +184,8 @@ const kindIcons: Readonly<Record<TransitEntry["kind"], LucideIcon>> = {
 
 export interface TransitTripsProps extends TransitMoney {
   readonly entries: readonly TransitEntry[];
+  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  readonly timeZone?: string;
   readonly label?: string;
   readonly topUpLabel?: string;
   readonly className?: string;
@@ -195,9 +198,11 @@ export function TransitTrips({
   locale: givenLocale,
   label,
   topUpLabel,
+  timeZone: givenZone,
   className,
   style,
 }: TransitTripsProps) {
+  const { timeZone, waits } = useTimeZone(givenZone);
   const locale = useUiLocale(givenLocale);
   const words = useUiText(
     transitTexts,
@@ -227,8 +232,11 @@ export function TransitTrips({
                   </>
                 )}
               </span>
-              <span className="ui-transit-trips__date">
-                {formatDate(at, locale)}
+              <span
+                className="ui-transit-trips__date ui-local-time"
+                data-waits={waits}
+              >
+                {formatDate(at, locale, { timeZone })}
               </span>
             </span>
             <span

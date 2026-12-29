@@ -17,13 +17,16 @@ import { Icon } from "./icon";
 import { classes } from "./part";
 import { StateSign, type StateTone } from "./state-sign";
 import { formatClock, formatDate } from "./time-format";
+import { momentOf } from "./time-zone";
 import { useUiLocale, useUiText } from "./ui-text";
+import { useTimeZone } from "./use-time-zone";
 import "./timeline.css";
 
 interface Place {
   readonly isAnswer: boolean;
   // Whether the entries it began with are there; one that comes later grows in its place.
   readonly begun: RefObject<boolean>;
+  readonly timeZone?: string | undefined;
 }
 
 const TimelineContext = createContext<Place>({
@@ -35,6 +38,8 @@ export interface TimelineProps extends ComponentProps<"ol"> {
   // Joins the marks: one thing after another, such as releases or the history of a record. Off for a talk, where each
   // entry stands for itself.
   readonly line?: boolean;
+  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  readonly timeZone?: string;
 }
 
 // What happened and what somebody said, in the order in which the entries are given.
@@ -45,6 +50,7 @@ export function Timeline(props: TimelineProps) {
 function Entries({
   line = true,
   isAnswer = false,
+  timeZone,
   className,
   children,
   ...rest
@@ -53,7 +59,10 @@ function Entries({
   useEffect(() => {
     begun.current = true;
   }, []);
-  const place = useMemo(() => ({ isAnswer, begun }), [isAnswer]);
+  const place = useMemo(
+    () => ({ isAnswer, begun, timeZone }),
+    [isAnswer, timeZone],
+  );
   return (
     <ol
       role="list"
@@ -102,7 +111,7 @@ export function TimelineItem({
   children,
   ...rest
 }: TimelineItemProps) {
-  const { isAnswer, begun } = use(TimelineContext);
+  const { isAnswer, begun, timeZone } = use(TimelineContext);
   const [arrives] = useState(() => begun.current);
   const text = useUiText(
     {
@@ -165,7 +174,12 @@ export function TimelineItem({
           <div className="ui-timeline__actions ui-under-words">{actions}</div>
         )}
         {replies !== undefined && (
-          <Entries line={false} isAnswer aria-label={text.replies}>
+          <Entries
+            line={false}
+            isAnswer
+            timeZone={timeZone}
+            aria-label={text.replies}
+          >
             {replies}
           </Entries>
         )}
@@ -176,11 +190,17 @@ export function TimelineItem({
 
 function Moment({ at }: { readonly at: number }) {
   const locale = useUiLocale();
-  const date = new Date(at);
-  const year = date.getFullYear() !== new Date().getFullYear();
+  const { timeZone, waits } = useTimeZone(use(TimelineContext).timeZone);
+  const yearOf = (epochMs: number) => momentOf(epochMs, timeZone).year;
+  const year = yearOf(at) !== yearOf(Date.now());
   return (
-    <time dateTime={date.toISOString()}>
-      {formatDate(at, locale, { year })} {formatClock(at, locale)}
+    <time
+      dateTime={new Date(at).toISOString()}
+      className="ui-local-time"
+      data-waits={waits}
+    >
+      {formatDate(at, locale, { year, timeZone })}{" "}
+      {formatClock(at, locale, timeZone)}
     </time>
   );
 }

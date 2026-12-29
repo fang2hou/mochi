@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentProps, useRef, useState } from "react";
+import { type ComponentProps, useMemo, useRef } from "react";
 import { FormValue } from "./form-value";
 import { hasOwnWords } from "./locale";
 import { classes } from "./part";
@@ -17,6 +17,7 @@ import {
 } from "./time-slots";
 import { useUiLocale, useUiText } from "./ui-text";
 import { useFormValue } from "./use-form-value";
+import { useTimeZone } from "./use-time-zone";
 import "./time-range-picker.css";
 
 export interface TimeRangePickerProps extends Omit<
@@ -40,6 +41,8 @@ export interface TimeRangePickerProps extends Omit<
   readonly onChange?: (value: TimeRange) => void;
   readonly startLabel?: string;
   readonly endLabel?: string;
+  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  readonly timeZone?: string;
   // For a part in another language than the page; without it the language of the page holds.
   readonly locale?: string;
 }
@@ -57,6 +60,7 @@ export function TimeRangePicker({
   disabled = false,
   startLabel,
   endLabel,
+  timeZone: givenZone,
   locale: givenLocale,
   className,
   ref,
@@ -72,7 +76,8 @@ export function TimeRangePicker({
     },
     ref,
   );
-  const [usual] = useState(usualRange);
+  const { timeZone, waits } = useTimeZone(givenZone);
+  const usual = useMemo(() => usualRange(timeZone), [timeZone]);
   const range = chosen ?? usual;
   const isChosen = chosen !== undefined && !unselected;
   const start = useRef<HTMLDivElement>(null);
@@ -130,25 +135,27 @@ export function TimeRangePicker({
     },
     locale,
   );
-  const starts = startSlots(range.start).map((value) => ({
+  const starts = startSlots(range.start, timeZone).map((value) => ({
     value,
-    label: formatClock(value, locale),
-    spoken: formatSpokenClock(value, locale),
+    label: formatClock(value, locale, timeZone),
+    spoken: formatSpokenClock(value, locale, timeZone),
   }));
-  const ends = endSlots(range).map((value) => {
+  const ends = endSlots(range, timeZone).map((value) => {
     const duration = formatDuration(value - range.start, locale);
     return {
       value,
-      label: formatClock(value, locale),
+      label: formatClock(value, locale, timeZone),
       detail: duration,
-      spoken: `${formatSpokenClock(value, locale)}${text.comma}${duration}`,
+      spoken: `${formatSpokenClock(value, locale, timeZone)}${text.comma}${duration}`,
     };
   });
   return (
     <FormValue
       isGroup
       value={
-        isChosen ? `${localTimeOf(range.start)}/${localTimeOf(range.end)}` : ""
+        isChosen
+          ? `${localTimeOf(range.start, timeZone)}/${localTimeOf(range.end, timeZone)}`
+          : ""
       }
       name={name}
       required={required}
@@ -169,7 +176,11 @@ export function TimeRangePicker({
             aria-describedby={field["aria-describedby"]}
             {...rest}
             ref={hold}
-            className={classes("ui-time-range ui-chrome", className)}
+            className={classes(
+              "ui-time-range ui-chrome ui-local-time",
+              className,
+            )}
+            data-waits={waits}
             data-long-units={!hasOwnWords(locale) || undefined}
             data-disabled={field.disabled || undefined}
             onFocus={(event) => {
@@ -183,6 +194,8 @@ export function TimeRangePicker({
             }}
           >
             <TimeColumn
+              // Anew once the zone is known, so that it opens at the chosen time.
+              key={`start ${waits}`}
               {...states}
               name={text.start}
               label={text.startTime}
@@ -194,6 +207,7 @@ export function TimeRangePicker({
               onSelect={(next) => change(withStart(range, next))}
             />
             <TimeColumn
+              key={`end ${waits}`}
               {...states}
               name={text.end}
               label={text.endTime}

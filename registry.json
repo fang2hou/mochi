@@ -299,6 +299,7 @@
         "fang2hou/mochi/time-picker",
         "fang2hou/mochi/time-range-picker",
         "fang2hou/mochi/time-slots",
+        "fang2hou/mochi/time-zone",
         "fang2hou/mochi/timeline",
         "fang2hou/mochi/toast",
         "fang2hou/mochi/together",
@@ -330,6 +331,7 @@
         "fang2hou/mochi/use-scale-correction",
         "fang2hou/mochi/use-steady-text",
         "fang2hou/mochi/use-takeover",
+        "fang2hou/mochi/use-time-zone",
         "fang2hou/mochi/use-wake-lock",
         "fang2hou/mochi/version-list",
         "fang2hou/mochi/voice-avatar",
@@ -1146,7 +1148,9 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/time-slots",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/time-zone",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-time-zone"
       ],
       "files": [
         {
@@ -1622,9 +1626,11 @@
         "fang2hou/mochi/skeleton-shape",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-zone",
         "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-joined-ref"
+        "fang2hou/mochi/use-joined-ref",
+        "fang2hou/mochi/use-time-zone"
       ],
       "files": [
         {
@@ -2450,7 +2456,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-joined-ref"
+        "fang2hou/mochi/use-joined-ref",
+        "fang2hou/mochi/use-time-zone"
       ],
       "files": [
         {
@@ -2477,7 +2484,9 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/time-zone",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-time-zone"
       ],
       "files": [
         {
@@ -7235,7 +7244,11 @@
       "title": "time-format",
       "description": "Locale-aware clock times, durations, and dates.",
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/locale", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-zone"
+      ],
       "files": [
         {
           "path": "registry/ui/time-format.ts",
@@ -7291,7 +7304,8 @@
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/time-slots",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-form-value"
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/use-time-zone"
       ],
       "files": [
         {
@@ -7311,12 +7325,32 @@
       "type": "registry:ui",
       "title": "time-slots",
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-zone"
+      ],
       "files": [
         {
           "path": "registry/ui/time-slots.ts",
           "type": "registry:ui",
           "target": "@ui/time-slots.ts"
+        }
+      ]
+    },
+    {
+      "name": "time-zone",
+      "type": "registry:ui",
+      "title": "time-zone",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/calendar-days",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/time-zone.ts",
+          "type": "registry:ui",
+          "target": "@ui/time-zone.ts"
         }
       ]
     },
@@ -7334,7 +7368,9 @@
         "fang2hou/mochi/state-sign",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/time-zone",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-time-zone"
       ],
       "files": [
         {
@@ -7621,7 +7657,8 @@
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-time-zone"
       ],
       "files": [
         {
@@ -7696,7 +7733,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/trip-gaps",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-time-zone"
       ],
       "files": [
         {
@@ -7969,6 +8007,28 @@
       ]
     },
     {
+      "name": "use-time-zone",
+      "type": "registry:ui",
+      "title": "use-time-zone",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-zone"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-time-zone.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-time-zone.ts"
+        },
+        {
+          "path": "registry/ui/use-time-zone.css",
+          "type": "registry:ui",
+          "target": "@ui/use-time-zone.css"
+        }
+      ]
+    },
+    {
       "name": "use-wake-lock",
       "type": "registry:ui",
       "title": "use-wake-lock",
@@ -7998,7 +8058,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-time-zone"
       ],
       "files": [
         {

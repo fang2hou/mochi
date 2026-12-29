@@ -31,7 +31,9 @@ import { tokenMs } from "./presence";
 import { SkeletonGroup, SkeletonShape } from "./skeleton-shape";
 import { TextMorph } from "./text-morph";
 import { watchSize } from "./together";
+import type { TimeZone } from "./time-zone";
 import { type UiTexts, useUiLocale, useUiText } from "./ui-text";
+import { useTimeZone } from "./use-time-zone";
 import { useJoinedRef } from "./use-joined-ref";
 import "./chart.css";
 
@@ -142,12 +144,13 @@ function numberWriter(
 function nameWriter(
   locale: string,
   format: ChartNameFormat | undefined,
+  timeZone: TimeZone,
 ): (value: ChartValue) => string {
   if (typeof format === "function") return format;
-  const dates = new Intl.DateTimeFormat(
-    locale,
-    format ?? { month: "short", day: "numeric" },
-  );
+  const dates = new Intl.DateTimeFormat(locale, {
+    timeZone,
+    ...(format ?? { month: "short", day: "numeric" }),
+  });
   return (value) =>
     value instanceof Date ? dates.format(value) : String(value ?? "");
 }
@@ -245,6 +248,8 @@ export interface ChartProps extends Omit<ComponentProps<"figure">, "children"> {
   readonly stacked?: boolean;
   readonly valueFormat?: ChartNumberFormat;
   readonly xFormat?: ChartNameFormat;
+  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  readonly timeZone?: string;
   // Without it the names of the series show as soon as there are two.
   readonly legend?: boolean;
   // The figures and names along the edges.
@@ -416,6 +421,7 @@ function Chart(props: ChartProps & { readonly form: Form }) {
     stacked = false,
     valueFormat,
     xFormat,
+    timeZone: givenZone,
     legend,
     axes = true,
     domain: _domain,
@@ -432,7 +438,11 @@ function Chart(props: ChartProps & { readonly form: Form }) {
   const { look, ticks } = lookOf(props, series, form);
   const write = numberWriter(locale, valueFormat);
   const writeShort = numberWriter(locale, valueFormat, true);
-  const writeName = nameWriter(locale, xFormat);
+  const { timeZone, waits } = useTimeZone(
+    typeof xFormat === "object" ? (xFormat.timeZone ?? givenZone) : givenZone,
+  );
+  const namesWait = waits && data.some((datum) => datum[xKey] instanceof Date);
+  const writeName = nameWriter(locale, xFormat, timeZone);
   const names = data.map((datum) => writeName(datum[xKey]));
   const frame = useRef<HTMLDivElement>(null);
   const nameRow = useRef<HTMLDivElement>(null);
@@ -569,7 +579,12 @@ function Chart(props: ChartProps & { readonly form: Form }) {
           )}
         </div>
         {axes && (
-          <div ref={nameRow} aria-hidden className="ui-chart__names ui-chrome">
+          <div
+            ref={nameRow}
+            aria-hidden
+            className="ui-chart__names ui-chrome ui-local-time"
+            data-waits={namesWait || undefined}
+          >
             <span data-sizer className="ui-chart__sizer">
               {widest}
             </span>
@@ -598,7 +613,10 @@ function Chart(props: ChartProps & { readonly form: Form }) {
           </div>
         )}
       </div>
-      <div className="ui-spoken">
+      <div
+        className="ui-spoken ui-local-time"
+        data-waits={namesWait || undefined}
+      >
         <table>
           <caption>{text.chart}</caption>
           <thead>

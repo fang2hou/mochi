@@ -154,6 +154,11 @@ export const excusedInParts: readonly Excuse[] = [
   ),
   inside(
     "option-list.css",
+    "ui-scroll-area__",
+    "The bar lies over the room at the end of the rows, so they are as far from both edges.",
+  ),
+  inside(
+    "option-list.css",
     "ui-icon__stop",
     "The colours of a mark go with the ground of the row.",
   ),

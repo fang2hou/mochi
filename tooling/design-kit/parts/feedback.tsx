@@ -16,7 +16,12 @@ export default describePart(
     variants: {
       tone: ["primary", "secondary", "ghost"] satisfies readonly ButtonTone[],
       size: ["regular", "small", "compact"] satisfies readonly ButtonSize[],
-      feedback: ["idle", "working", "done"] satisfies readonly Feedback[],
+      feedback: [
+        "idle",
+        "working",
+        "done",
+        "failed",
+      ] satisfies readonly Feedback[],
     },
     rows: ["size", "tone"],
     about:

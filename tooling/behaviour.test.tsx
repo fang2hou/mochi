@@ -18,7 +18,8 @@ import {
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import type { ComposerProps } from "../registry/ui/composer";
-import { type CaseName, cases } from "./behaviour-page";
+import { type CaseName, cases, newYear } from "./behaviour-page";
+import { overlays } from "./held-page";
 
 // What the parts do when they are used, a second time as well as the first. A case is what stands on the page.
 let script = "";
@@ -57,13 +58,16 @@ interface Shown {
   readonly served?: string;
   readonly now?: Date;
   readonly options?: BrowserContextOptions;
+  // Nothing in the console, where React names what the page would have drawn otherwise than its server.
+  readonly isQuiet?: boolean;
 }
 
 async function on(
   name: CaseName,
   look: (page: Page, told: () => Promise<readonly string[]>) => Promise<void>,
-  { engine = "chrome", served, now, options }: Shown = {},
+  { engine = "chrome", served, now, options, isQuiet = false }: Shown = {},
 ) {
+  const errors: string[] = [];
   const page = await browsers[engine]!.newPage({
     viewport: { width: 900, height: 700 },
     reducedMotion: "reduce",
@@ -71,6 +75,9 @@ async function on(
   });
   try {
     page.setDefaultTimeout(20_000);
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
     if (now !== undefined) await page.clock.setFixedTime(now);
     await page.goto("about:blank");
     await page.setContent("<html lang=en><div id=root></div></html>");
@@ -85,6 +92,7 @@ async function on(
       () => document.getElementById("root")!.childElementCount > 0,
     );
     await look(page, () => page.evaluate(() => window.behaviour.told));
+    if (isQuiet) expect(errors).toEqual([]);
   } finally {
     await page.close();
   }
@@ -97,6 +105,26 @@ const focused = (page: Page) =>
     const { activeElement: at } = document;
     return at?.getAttribute("aria-label") ?? at?.textContent;
   });
+
+// Runs in the page: whether the focus is on what is wanted, or without a wish what it is on.
+function nameOfFocus(wanted: string): string | boolean {
+  const at = document.activeElement;
+  const named = (at?.getAttribute("aria-labelledby") ?? "")
+    .split(" ")
+    .map((id) => document.getElementById(id)?.textContent ?? "")
+    .join(" ");
+  const kind = at?.getAttribute("role") ?? at?.localName;
+  const found = `${kind} ${at?.getAttribute("aria-label") ?? (named || at?.textContent)}`;
+  return wanted === "" ? found : found === wanted;
+}
+
+async function expectFocus(page: Page, wanted: string) {
+  await page
+    .waitForFunction(nameOfFocus, wanted, { timeout: 5000 })
+    .catch(async () =>
+      expect(await page.evaluate(nameOfFocus, "")).toBe(wanted),
+    );
+}
 
 // Waits for as many words as there should be, and compares them all.
 async function expectTold(page: Page, wanted: readonly string[]) {
@@ -152,6 +180,100 @@ test.concurrent("today is the day of the reader and not of the server", () => {
   );
 });
 
+// What each part writes for the same moment.
+const written = (page: Page) =>
+  page.evaluate(() => {
+    const text = (where: string) =>
+      document.querySelector(where)?.textContent?.trim();
+    return {
+      timeline: text(".ui-timeline time"),
+      reply: text(".ui-timeline .ui-timeline time"),
+      chart: text(".ui-chart__tick"),
+      trips: text(".ui-transit-trips__date"),
+      label: text(".ui-date-label"),
+      version: text(".ui-version-list__facts"),
+      trip: text(".ui-trip-timeline__time > :first-child"),
+      week: text(".ui-availability__head"),
+      chosen: text(".ui-availability__time"),
+      range: text(".ui-time-column--start [aria-selected=true]"),
+      sent: document.querySelector<HTMLInputElement>("[name=time]")?.value,
+      cell: text("tbody time"),
+    };
+  });
+
+const inLosAngeles = {
+  timeline: "Dec 31 16:30",
+  reply: "Dec 31 17:30",
+  chart: "Dec 31",
+  trips: "Dec 31",
+  label: "Dec 31Thu",
+  version: "16:30",
+  trip: "16:30",
+  week: "Thu 31",
+  chosen: "16:30–17:30",
+  range: "16:30",
+  sent: "2026-12-31T16:30/2026-12-31T17:30",
+  cell: "12/31/2026",
+};
+const inTokyo: typeof inLosAngeles = {
+  timeline: "Jan 1 09:30",
+  reply: "Jan 1 10:30",
+  chart: "Jan 1",
+  trips: "Jan 1",
+  label: "Jan 1Fri",
+  version: "09:30",
+  trip: "09:30",
+  week: "Fri 1",
+  chosen: "09:30–10:30",
+  range: "09:30",
+  sent: "2027-01-01T09:30/2027-01-01T10:30",
+  cell: "1/1/2027",
+};
+
+test.concurrent.each([
+  ["moments", "of the reader", inLosAngeles],
+  ["moments-in-tokyo", "it is given", inTokyo],
+] as const)("%s from a server are in the zone %s", (name, _, wanted) => {
+  const now = new Date(newYear);
+  setSystemTime(now);
+  const served = fromServer(name);
+  setSystemTime();
+  // What may be another time for the reader is not seen before it is right.
+  expect(served.includes("data-waits")).toBe(name === "moments");
+  return on(
+    name,
+    async (page, told) => {
+      await page.waitForFunction(
+        () => document.querySelector("[data-waits]") === null,
+      );
+      expect(await written(page)).toEqual(wanted);
+      expect(await told()).toEqual([]);
+    },
+    {
+      served,
+      now,
+      isQuiet: true,
+      options: { timezoneId: "America/Los_Angeles" },
+    },
+  );
+});
+
+test.concurrent(
+  "a chosen row is as far from both edges of a list that scrolls",
+  () =>
+    on("long-list", async (page) => {
+      await page.locator("[role=option][data-selected]").waitFor();
+      const room = await page.evaluate(() => {
+        const list = document.querySelector(".ui-option-popup")!;
+        const [outer, row] = [list, list.querySelector("[data-selected]")!].map(
+          (each) => each.getBoundingClientRect(),
+        );
+        return [row!.left - outer!.left, outer!.right - row!.right];
+      });
+      expect(room[0]).toBeCloseTo(room[1]!, 1);
+    }),
+);
+
 test.concurrent("a text edited in its place is saved each time", () =>
   on("edit", async (page, told) => {
     const field = page.getByRole("textbox");
@@ -180,7 +302,7 @@ for (const engine of ["chrome", "webkit"] as const) {
     `a choice with the mouse gives the focus back in ${engine}`,
     () =>
       on(
-        "menu",
+        "row-menu",
         async (page) => {
           await page.getByText("Lunch order").hover();
           await page.getByText("More").click();
@@ -331,3 +453,337 @@ test.concurrent("a composer takes no head or foot, for it has its own", () => {
   expectTypeOf<ComposerProps>().not.toHaveProperty("header");
   expectTypeOf<ComposerProps>().not.toHaveProperty("footer");
 });
+
+// What opens over the page: what it is for a screen reader, and where the focus is then.
+const opened: Readonly<
+  Record<
+    keyof typeof overlays,
+    readonly [
+      role: "dialog" | "alertdialog" | "menu" | "listbox",
+      focus: string,
+      trigger?: string,
+    ]
+  >
+> = {
+  dialog: ["dialog", "dialog Plan"],
+  "alert-dialog": ["alertdialog", "alertdialog Plan"],
+  drawer: ["dialog", "dialog Plan"],
+  popover: ["dialog", "input Name"],
+  menu: ["menu", "menuitem Rename"],
+  select: ["listbox", "option Garden", "combobox Open"],
+  "combobox-trigger": ["listbox", "combobox Search rooms", "combobox Open"],
+  "date-picker": ["dialog", "button Monday, December 7, 2026", "combobox Open"],
+  "time-picker": ["dialog", "option 09:00", "combobox Open"],
+  command: ["dialog", "combobox Command palette"],
+};
+const isModal = (role: string, part: string) =>
+  role === "alertdialog" || ["dialog", "drawer", "command"].includes(part);
+
+for (const engine of ["chrome", "webkit"] as const)
+  test.concurrent.each(Object.entries(opened))(
+    `%s takes the focus and gives it back, twice, in ${engine}`,
+    (part, [role, focus, trigger = "button Open"]) =>
+      on(
+        part as CaseName,
+        async (page) => {
+          const popup = page.getByRole(role);
+          await page.locator("button, [role=combobox]").focus();
+          for (const by of ["key", "mouse", "key"]) {
+            if (by === "key") await page.keyboard.press("Enter");
+            else await page.locator("button, [role=combobox]").click();
+            await popup.waitFor();
+            // By the mouse a menu or a list marks nothing before the pointer is on it.
+            if (by === "key" || !/menu|listbox/.test(role))
+              await expectFocus(page, focus);
+            if (isModal(role, part)) {
+              for (let turn = 0; turn < 4; turn += 1) {
+                await page.keyboard.press("Tab");
+                expect(
+                  await popup.evaluate((own) =>
+                    own.contains(document.activeElement),
+                  ),
+                ).toBe(true);
+              }
+            }
+            await page.keyboard.press("Escape");
+            await popup.waitFor({ state: "detached" });
+            await expectFocus(page, trigger);
+          }
+          await page.keyboard.press("Tab");
+          await expectFocus(page, "input After");
+        },
+        { engine },
+      ),
+  );
+
+async function press(page: Page, ...keys: readonly string[]) {
+  for (const key of keys) await page.keyboard.press(key);
+}
+
+test.concurrent("a menu goes by arrow and letter, and into what it holds", () =>
+  on("menu", async (page) => {
+    await page.getByText("Open").focus();
+    await press(page, "Enter");
+    await expectFocus(page, "menuitem Rename");
+    await press(page, "s", "ArrowRight");
+    await expectFocus(page, "menuitem Copy link");
+    await press(page, "ArrowLeft");
+    await expectFocus(page, "menuitem Share");
+    await press(page, "ArrowDown");
+    await expectFocus(page, "menuitem Archive");
+    await press(page, "Enter");
+    await expectFocus(page, "button Open");
+    await press(page, "Enter");
+    await expectFocus(page, "menuitem Rename");
+    await press(page, "Enter");
+    await expectTold(page, ["ran Archive", "ran Rename"]);
+  }),
+);
+
+test.concurrent("a context menu gives the focus back, twice", () =>
+  on("context-menu", async (page) => {
+    const menu = page.getByRole("menu");
+    for (const key of ["Escape", "Enter"]) {
+      await page.getByText("Invoice").click({ button: "right" });
+      await menu.waitFor();
+      await press(page, "ArrowDown");
+      await expectFocus(page, "menuitem Download");
+      await press(page, key);
+      await menu.waitFor({ state: "detached" });
+      await expectFocus(page, "button Invoice");
+    }
+    await expectTold(page, ["ran Download"]);
+  }),
+);
+
+test.concurrent(
+  "a select goes by arrow and letter and opens at its choice",
+  () =>
+    on("select", async (page) => {
+      await page.getByRole("combobox").focus();
+      await press(page, "Enter");
+      await expectFocus(page, "option Garden");
+      await press(page, "l");
+      await expectFocus(page, "option Library");
+      await press(page, "Enter");
+      await expectFocus(page, "combobox Open");
+      await press(page, "Enter");
+      await expectFocus(page, "option Library");
+      await press(page, "ArrowUp");
+      await expectFocus(page, "option Harbour");
+      await press(page, "Enter");
+      await expectFocus(page, "combobox Open");
+      await expectTold(page, ["chose Library", "chose Harbour"]);
+    }),
+);
+
+test.concurrent(
+  "a combobox finds, says when it finds nothing, and finds again",
+  () =>
+    on("combobox", async (page) => {
+      const field = page.getByRole("combobox");
+      const find = async (letters: string, room: string) => {
+        await field.fill("");
+        await field.pressSequentially(letters);
+        await page.locator("[role=option][data-highlighted]").waitFor();
+        expect(await page.getByRole("option").allInnerTexts()).toEqual([room]);
+        await field.press("Enter");
+        await page.getByRole("listbox").waitFor({ state: "detached" });
+        expect(await field.inputValue()).toBe(room);
+      };
+      await find("lib", "Library");
+      await field.fill("cellar");
+      await page.getByRole("status").getByText("No such room").waitFor();
+      await find("gar", "Garden");
+      await expectFocus(page, "combobox Room");
+      await expectTold(page, ["chose Library", "chose null", "chose Garden"]);
+    }),
+);
+
+test.concurrent("tabs go round by arrow, and the Tab key into the panel", () =>
+  on("tabs", async (page) => {
+    await page.getByLabel("Before").focus();
+    await press(page, "Tab", "ArrowLeft", "ArrowRight", "ArrowRight");
+    await expectFocus(page, "tab Paid");
+    await press(page, "Tab");
+    await expectFocus(page, "tabpanel Paid");
+    await press(page, "Shift+Tab", "End");
+    await expectFocus(page, "tab Late");
+    await press(page, "Tab", "Tab");
+    await expectFocus(page, "input After");
+    await expectTold(page, ["late", "open", "paid", "late"]);
+  }),
+);
+
+test.concurrent("an accordion takes what is folded out of reach", () =>
+  on("accordion", async (page) => {
+    const first = page.getByRole("button", { name: "Shipping" });
+    for (const _ of [1, 2]) {
+      await first.focus();
+      await press(page, "Enter");
+      await page.getByRole("region", { name: "Shipping" }).waitFor();
+      expect(await first.getAttribute("aria-expanded")).toBe("true");
+      await press(page, "Tab");
+      await expectFocus(page, "a More");
+      await first.focus();
+      await press(page, " ");
+      await page.getByText("Within two days").waitFor({ state: "hidden" });
+      await press(page, "Tab");
+      await expectFocus(page, "button Returns");
+    }
+  }),
+);
+
+test.concurrent("a table sorts by key and says what is chosen and found", () =>
+  on("data-table", async (page) => {
+    const days = page.getByRole("columnheader", { name: "Days" });
+    const expectRows = async (names: readonly string[], sort: string) => {
+      await days.and(page.locator(`[aria-sort=${sort}]`)).waitFor();
+      expect(
+        await page.locator("tbody tr > :nth-child(2)").allInnerTexts(),
+      ).toEqual([...names]);
+    };
+    const said = (words: string) =>
+      page.getByRole("status").getByText(words, { exact: true }).waitFor();
+    await days.getByRole("button").focus();
+    await press(page, "Enter");
+    await expectRows(["Mika", "Aiko"], "descending");
+    await press(page, "Enter");
+    await expectRows(["Jonas", "Aiko"], "ascending");
+    await page.getByRole("checkbox").nth(1).focus();
+    await press(page, " ");
+    await said("1 selected");
+    const search = page.getByRole("searchbox");
+    for (const _ of [1, 2]) {
+      await search.fill("zz");
+      await said("No matching rows");
+      await search.press("Escape");
+      expect(await search.inputValue()).toBe("");
+      await said("1 to 2 of 3");
+    }
+    await expectTold(page, ["selected b"]);
+  }),
+);
+
+test.concurrent("a carousel goes by key to its ends and says where it is", () =>
+  on("carousel", async (page) => {
+    await page.getByLabel("Before").focus();
+    await press(page, "Tab", "ArrowRight", "ArrowRight", "ArrowRight");
+    await page.getByRole("status").getByText("3 of 3").waitFor();
+    await press(page, "ArrowLeft");
+    await page.getByRole("status").getByText("2 of 3").waitFor();
+    await page.getByRole("button", { name: "Next" }).click();
+    await page.getByRole("status").getByText("3 of 3").waitFor();
+    await expectTold(page, [
+      "moved to 1",
+      "moved to 2",
+      "moved to 1",
+      "moved to 2",
+    ]);
+  }),
+);
+
+test.concurrent(
+  "a calendar goes by day, week and month, not past its last",
+  () =>
+    on("calendar", async (page) => {
+      await page.getByRole("button", { name: "December 30, 2026" }).focus();
+      await press(page, "ArrowRight", "ArrowRight");
+      await expectFocus(page, "button Friday, January 1, 2027");
+      await page.locator("[aria-live]").getByText("January 2027").waitFor();
+      await press(page, "Enter", "ArrowDown", "Enter", "PageDown");
+      await expectFocus(page, "button Wednesday, January 20, 2027");
+      await press(page, "PageUp");
+      await expectFocus(page, "button Sunday, December 20, 2026");
+      await expectTold(page, ["chose 2027-01-01", "chose 2027-01-08"]);
+    }),
+);
+
+test.concurrent(
+  "a toast is read out, reached by key, and gives the focus back",
+  () =>
+    on("toast", async (page) => {
+      const words = page
+        .getByRole("region", { name: "Notifications" })
+        .and(page.locator("[aria-live=polite]"))
+        .getByText("Moved to the archive");
+      for (const _ of [1, 2]) {
+        await page.getByRole("button", { name: "Archive" }).focus();
+        await press(page, "Enter");
+        await words.waitFor();
+        await press(page, "F6");
+        await expectFocus(page, "region Notifications");
+        await press(page, "Tab", "Tab");
+        await expectFocus(page, "button Undo");
+        await press(page, "Enter", "Escape");
+        await words.waitFor({ state: "detached" });
+        await expectFocus(page, "button Archive");
+      }
+      await expectTold(page, ["undone", "undone"]);
+    }),
+);
+
+for (const engine of ["chrome", "webkit"] as const)
+  test.concurrent(
+    `a composer sends by Enter and not while one composes in ${engine}`,
+    () =>
+      on(
+        "composer",
+        async (page) => {
+          const field = page.getByRole("textbox", { name: "Message" });
+          await field.focus();
+          await press(page, "Enter");
+          await page.keyboard.type("First");
+          await press(page, "Shift+Enter");
+          await page.keyboard.type("line");
+          // The Enter that confirms Japanese: Chrome says that one composes, Safari sends this code after it is over.
+          await field.evaluate((own) => {
+            for (const how of [{ isComposing: true }, { keyCode: 229 }])
+              own.dispatchEvent(
+                new KeyboardEvent("keydown", {
+                  key: "Enter",
+                  bubbles: true,
+                  cancelable: true,
+                  ...how,
+                }),
+              );
+          });
+          expect(await field.inputValue()).toBe("First\nline");
+          await press(page, "Enter");
+          expect(await field.inputValue()).toBe("");
+          await page.keyboard.type("Second");
+          await page.getByRole("button", { name: "Send" }).click();
+          await expectFocus(page, "textarea Message");
+          await expectTold(page, ["sent First\nline", "sent Second"]);
+        },
+        { engine },
+      ),
+  );
+
+test.concurrent(
+  "a command palette goes into a page and back and begins anew",
+  () =>
+    on("command", async (page) => {
+      const field = page.getByRole("combobox");
+      await page.getByText("Open").focus();
+      await press(page, "ControlOrMeta+k");
+      await expectFocus(page, "combobox Command palette");
+      await page.keyboard.type("zz");
+      await page.getByRole("status").getByText("No matches").waitFor();
+      await press(page, "Escape");
+      expect(await field.inputValue()).toBe("");
+      await page.keyboard.type("theme");
+      await press(page, "Enter");
+      await expectFocus(page, "combobox Change theme");
+      await press(page, "Escape");
+      await expectFocus(page, "combobox Command palette");
+      await page.keyboard.type("arch");
+      await press(page, "Enter");
+      await expectFocus(page, "button Open");
+      await press(page, "ControlOrMeta+k");
+      await expectFocus(page, "combobox Command palette");
+      expect(await field.inputValue()).toBe("");
+      await press(page, "Enter");
+      await expectTold(page, ["ran Archive", "ran Reply"]);
+    }),
+);

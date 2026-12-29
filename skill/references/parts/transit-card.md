@@ -8,7 +8,7 @@ Not for: a bank card (`payment-card`), or a copy of a real transit card, whose d
 bunx mochi@https://mochi.fang2hou.com/setup.tgz transit-card
 ```
 
-Files: `transit-card.tsx`, `transit-card.css`. Comes with: `amount-choice`, `card-face`, `counted-amount`, `icon`, `list`, `money-format`, `part`, `small-mochi`, `text-morph`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `transit-card.tsx`, `transit-card.css`. Comes with: `amount-choice`, `card-face`, `counted-amount`, `icon`, `list`, `money-format`, `part`, `small-mochi`, `text-morph`, `time-format`, `ui-text`, `use-time-zone`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -22,7 +22,8 @@ Files: `transit-card.tsx`, `transit-card.css`. Comes with: `amount-choice`, `car
   - `selected`: A line around the card that has been chosen.
   - `tilt`: Leans a little towards the pointer. Off in a list.
   - `currency`: A code such as `JPY` or `EUR`.
-- `TransitTrips`: `entries: readonly TransitEntry[]`, `label?: string`, `topUpLabel?: string`, `className?: string`, `style?: CSSProperties`, `currency: string`, `locale?: string`
+- `TransitTrips`: `entries: readonly TransitEntry[]`, `timeZone?: string`, `label?: string`, `topUpLabel?: string`, `className?: string`, `style?: CSSProperties`, `currency: string`, `locale?: string`
+  - `timeZone`: Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
   - `currency`: A code such as `JPY` or `EUR`.
 - `TransitTopUp`: `sums: readonly number[]`, `value: number`, `onValueChange: (value: number) => void`, `balance: number`, `most?: number`, `disabled?: boolean`, `sumsLabel?: string`, `afterLabel?: string`, `currency: string`, `locale?: string`; plus the props of `<div>`
   - `most`: The most the card holds. A sum that would go beyond it cannot be chosen.

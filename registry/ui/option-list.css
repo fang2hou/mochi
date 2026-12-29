@@ -52,6 +52,21 @@
     --scroll-track-inset: -2px;
   }
 
+  /* The bar lies over the room at the end of the rows, so these are as far from both edges. A press beside the thumb
+     belongs to the row. */
+  .ui-option-scroll.ui-scroll-area
+    > :is(.ui-scroll-area__viewport, .ui-scroll-area__header) {
+    margin-inline-end: 0;
+  }
+
+  .ui-option-scroll > .ui-scroll-area__track {
+    pointer-events: none;
+  }
+
+  .ui-option-scroll .ui-scroll-area__thumb {
+    pointer-events: auto;
+  }
+
   .ui-option-list {
     display: flex;
     flex-direction: column;

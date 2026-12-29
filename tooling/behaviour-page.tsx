@@ -1,5 +1,7 @@
+import { Bed } from "lucide-react";
 import { type ComponentType, StrictMode } from "react";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
+import { Availability } from "../registry/ui/availability";
 import { Calendar } from "../registry/ui/calendar";
 import {
   Carousel,
@@ -7,8 +9,11 @@ import {
   CarouselItem,
   CarouselNext,
 } from "../registry/ui/carousel";
+import { BarChart } from "../registry/ui/chart";
 import { ChipRemove } from "../registry/ui/chip-remove";
 import { CodeBlock } from "../registry/ui/code-block";
+import { DataTable } from "../registry/ui/data-table";
+import { DateLabel } from "../registry/ui/date-label";
 import { Dialog, DialogContent, DialogTitle } from "../registry/ui/dialog";
 import { FeedbackButton, useFeedback } from "../registry/ui/feedback";
 import { InlineEdit } from "../registry/ui/inline-edit";
@@ -27,15 +32,23 @@ import { ScrollArea } from "../registry/ui/scroll-area";
 import { SearchField } from "../registry/ui/search-field";
 import { SecretField } from "../registry/ui/secret-field";
 import { SidebarSearch } from "../registry/ui/sidebar";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../registry/ui/select";
+import { TimeRangePicker } from "../registry/ui/time-range-picker";
+import { Timeline, TimelineItem } from "../registry/ui/timeline";
+import { TransitTrips } from "../registry/ui/transit-card";
+import { TripTimeline } from "../registry/ui/trip-timeline";
 import { UiTextProvider } from "../registry/ui/ui-text";
+import { VersionList } from "../registry/ui/version-list";
+import { heldParts } from "./held-page";
+import { tell, told } from "./told";
 import "../registry/ui/tokens.css";
 import "../registry/ui/base.css";
-
-// What the parts have told the page, in its order.
-const told: string[] = [];
-const tell = (what: string) => {
-  told.push(what);
-};
 
 // A ref with a clean-up of its own, as React lets a project write one.
 const followed = (name: string) => () => {
@@ -64,7 +77,96 @@ function Saving() {
 
 const line = "a line of code that is much wider than its box ".repeat(4);
 
+// In Tokyo it is the first day of 2027, half past nine in the morning, and in Los Angeles still the last afternoon of 2026.
+export const newYear = Date.UTC(2027, 0, 1, 0, 30);
+const hour = 3_600_000;
+
+const moments = (zone: { readonly timeZone?: string }) => () => (
+  <UiTextProvider language="en">
+    <Timeline {...zone}>
+      <TimelineItem
+        title="Opened"
+        at={newYear}
+        replies={<TimelineItem title="Seen" at={newYear + hour} />}
+      />
+    </Timeline>
+    <BarChart
+      {...zone}
+      data={[{ day: new Date(newYear), sales: 4 }]}
+      config={{ sales: { label: "Sales" } }}
+      xKey="day"
+    />
+    <TransitTrips
+      {...zone}
+      currency="JPY"
+      entries={[{ id: "a", kind: "shop", at: newYear, amount: -300 }]}
+    />
+    <DateLabel {...zone} at={newYear} />
+    <VersionList
+      {...zone}
+      versions={[{ id: "a", name: "First", at: newYear }]}
+      onShow={() => undefined}
+    />
+    <TripTimeline
+      {...zone}
+      days={[
+        {
+          id: "a",
+          label: "Day",
+          start: newYear,
+          stops: [
+            {
+              id: "a",
+              icon: Bed,
+              start: newYear,
+              end: newYear + hour,
+              title: "Hotel",
+            },
+          ],
+        },
+      ]}
+    />
+    <Availability
+      {...zone}
+      days={[newYear]}
+      people={[]}
+      value={{ start: newYear, end: newYear + hour }}
+    />
+    <TimeRangePicker
+      {...zone}
+      name="time"
+      value={{ start: newYear, end: newYear + hour }}
+      onValueChange={() => undefined}
+    />
+    <DataTable
+      {...zone}
+      cardsBelow={0}
+      columns={[{ id: "day", header: "Day" }]}
+      data={[{ id: "a", day: new Date(newYear) }]}
+    />
+  </UiTextProvider>
+);
+
+const hours = Array.from({ length: 40 }, (_, index) => `Hour ${index}`);
+
 export const cases = {
+  moments: moments({}),
+  "moments-in-tokyo": moments({ timeZone: "Asia/Tokyo" }),
+  "long-list": () => (
+    <Select defaultOpen defaultValue="Hour 20">
+      <SelectTrigger aria-label="Hour">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {hours.map((each) => (
+          <SelectItem key={each} value={each}>
+            {each}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  ),
+  ...heldParts,
   words: () => (
     <>
       <Pagination page={2} pageCount={9} onPageChange={() => undefined} />
@@ -91,7 +193,7 @@ export const cases = {
       onCancel={() => tell("cancelled")}
     />
   ),
-  menu: () => (
+  "row-menu": () => (
     <List>
       <ListItem>
         <ListRow render={<button />}>
@@ -196,7 +298,18 @@ if (typeof document !== "undefined") {
       const Case = cases[name];
       if (served === undefined) {
         root = createRoot(place);
-        root.render(<Case />);
+        // Between two fields, for one to see where the Tab key goes on.
+        root.render(
+          name in heldParts ? (
+            <>
+              <input aria-label="Before" />
+              <Case />
+              <input aria-label="After" />
+            </>
+          ) : (
+            <Case />
+          ),
+        );
         return;
       }
       place.innerHTML = served;

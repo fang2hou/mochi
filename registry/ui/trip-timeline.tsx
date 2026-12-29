@@ -30,6 +30,7 @@ import {
   withLeaving,
 } from "./trip-gaps";
 import { useUiLocale } from "./ui-text";
+import { useTimeZone, type ZoneInUse } from "./use-time-zone";
 import "./trip-timeline.css";
 
 export interface TripStop {
@@ -69,6 +70,8 @@ export interface TripTimelineProps extends Omit<
   readonly onOpenChange?: (stop: string | null) => void;
   // With less than this between two stops the gap is marked as tight.
   readonly tightMinutes?: number;
+  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  readonly timeZone?: string;
 }
 
 const gapWords: ByLanguage<
@@ -164,12 +167,14 @@ export function TripTimeline({
   open,
   onOpenChange,
   tightMinutes = 15,
+  timeZone,
   className,
   ...rest
 }: TripTimelineProps) {
   const [own, setOwn] = useState<string | null>(null);
   const opened = open === undefined ? own : open;
   const shown = useLeaving(days);
+  const zone = useTimeZone(timeZone);
   return (
     <div
       {...rest}
@@ -188,6 +193,7 @@ export function TripTimeline({
               onOpenChange?.(stop);
             }}
             tightMinutes={tightMinutes}
+            zone={zone}
           />
         ))}
       </div>
@@ -201,9 +207,10 @@ interface DayProps {
   readonly opened: string | null;
   readonly onOpen: (stop: string | null) => void;
   readonly tightMinutes: number;
+  readonly zone: ZoneInUse;
 }
 
-function Day({ day, leaving, opened, onOpen, tightMinutes }: DayProps) {
+function Day({ day, leaving, opened, onOpen, tightMinutes, zone }: DayProps) {
   const { stops } = day;
   const shown = useLeaving(stops);
   const moved = useMoved(stops);
@@ -244,6 +251,7 @@ function Day({ day, leaving, opened, onOpen, tightMinutes }: DayProps) {
               endsQuietly={(goes ? shown.map((each) => each.item) : stops).some(
                 ({ start }) => start === item.end,
               )}
+              zone={zone}
               open={opened === item.id}
               onOpenChange={(next) => onOpen(next ? item.id : null)}
             />
@@ -261,6 +269,7 @@ interface StopProps {
   readonly added: boolean;
   readonly moved: boolean;
   readonly endsQuietly: boolean;
+  readonly zone: ZoneInUse;
   readonly open: boolean;
   readonly onOpenChange: (open: boolean) => void;
 }
@@ -272,6 +281,7 @@ function Stop({
   added,
   moved,
   endsQuietly,
+  zone: { timeZone, waits },
   open,
   onOpenChange,
 }: StopProps) {
@@ -319,13 +329,18 @@ function Stop({
           data-opens={opens}
           style={heightFor(minutesOf(stop))}
         >
-          <span className="ui-trip-timeline__time ui-tabular">
+          <span
+            // Anew once the zone is known, for the figures would run from one time to the other.
+            key={String(waits)}
+            className="ui-trip-timeline__time ui-tabular ui-local-time"
+            data-waits={waits}
+          >
             {opens !== "start" && (
-              <TextMorph text={formatClock(start, locale)} />
+              <TextMorph text={formatClock(start, locale, timeZone)} />
             )}
             {opens !== "end" && !endsQuietly && (
               <span className="ui-trip-timeline__end">
-                <TextMorph text={formatClock(end, locale)} />
+                <TextMorph text={formatClock(end, locale, timeZone)} />
               </span>
             )}
           </span>{" "}
