@@ -8,7 +8,7 @@ Not for: the password of a login (`input` with its type), or one-time codes and 
 bunx --bun shadcn@latest add fang2hou/mochi/secret-field
 ```
 
-Files: `secret-field.tsx`, `secret-field.css`. Comes with: `button`, `field-box`, `icon`, `input`, `no-login`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `secret-field.tsx`, `secret-field.css`. Comes with: `button`, `field-box`, `icon`, `input`, `no-login`, `part`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -121,12 +121,4 @@
     width: max-content;
     white-space: pre;
   }
-
-  .ui-code-block .ui-scroll-area__lane:focus-visible,
-  .ui-code-command .ui-scroll-area__lane:focus-visible {
-    border-radius: var(--radius-button-tiny);
-    corner-shape: squircle;
-    outline: 2px solid var(--color-accent-ink);
-    outline-offset: -2px;
-  }
 }

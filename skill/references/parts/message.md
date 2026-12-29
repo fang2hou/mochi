@@ -8,7 +8,7 @@ Not for: multi-person group chat (`list`), a Markdown renderer, or a model clien
 bunx --bun shadcn@latest add fang2hou/mochi/message
 ```
 
-Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `prose`, `rest-unseen`, `thumb-icons`, `toggle-icon`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy-button`, `feedback`, `icon`, `part`, `prose`, `rest-unseen`, `thumb-icons`, `toggle-icon`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -18,7 +18,7 @@ Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy
   - `speaker`: Who speaks, for a screen reader.
 - `MessageContent`: plus the props of `<div>`
 - `MessageActions`: plus the props of `<div>`
-- `MessageCopyButton`: `tone?: "plain" | "quiet"`, `labelled?: boolean`, `label?: string`, `copyingLabel?: string`, `copiedLabel?: string`, `className?: string`, `style?: CSSProperties`, `text?: CopyButtonProps["text"]`
+- `MessageCopyButton`: `tone?: "plain" | "quiet"`, `labelled?: boolean`, `label?: string`, `copyingLabel?: string`, `copiedLabel?: string`, `failedLabel?: string`, `className?: string`, `style?: CSSProperties`, `text?: CopyButtonProps["text"]`
   - `labelled`: Shows the word beside the icon.
   - `text`: Without it the words of the message are copied as they stand.
 - `MessageRetryButton`: `label?: string`; plus the props of Base UI `IconButton`
@@ -28,7 +28,7 @@ Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy
 ## Types
 
 - `MessageFrom`: `"user" | "agent"`
-- `CopyButtonProps`: `{ text: string | (() => string); tone?: "plain" | "quiet"; labelled?: boolean; label?: string; copyingLabel?: string; copiedLabel?: string; className?: string; style?: CSSProperties }`
+- `CopyButtonProps`: `{ text: string | (() => string); tone?: "plain" | "quiet"; labelled?: boolean; label?: string; copyingLabel?: string; copiedLabel?: string; failedLabel?: string; className?: string; style?: CSSProperties }`
 - `Rating`: `"good" | "bad"`
 
 ## Sample

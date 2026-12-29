@@ -9,6 +9,7 @@ import { isComposing } from "./is-composing";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import { useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./search-field.css";
 
 const texts = {
@@ -29,13 +30,7 @@ const glassSize: Record<FieldSize, IconSize> = {
 
 export interface SearchFieldProps extends Omit<
   InputProps,
-  | "type"
-  | "leading"
-  | "trailing"
-  | "value"
-  | "defaultValue"
-  | "onValueChange"
-  | "ref"
+  "type" | "leading" | "trailing" | "value" | "defaultValue" | "onValueChange"
 > {
   readonly label?: string;
   readonly clearLabel?: string;
@@ -55,10 +50,12 @@ export function SearchField({
   onKeyDown,
   size = "large",
   className,
+  ref,
   ...rest
 }: SearchFieldProps) {
   const text = useUiText(texts, { label, clear: clearLabel });
   const field = useRef<HTMLInputElement>(null);
+  const hold = useJoinedRef(field, ref);
   const [own, setOwn] = useState(defaultValue);
   const current = value ?? own;
   const change = (next: string) => {
@@ -71,9 +68,10 @@ export function SearchField({
   };
   return (
     <Input
-      ref={field}
+      ref={hold}
       type="search"
       role="searchbox"
+      autoComplete="off"
       size={size}
       className={classes("ui-search-field", className)}
       aria-label={text.label}

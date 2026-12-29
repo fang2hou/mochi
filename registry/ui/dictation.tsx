@@ -13,6 +13,7 @@ import { useUiText } from "./ui-text";
 import { useTakeover } from "./use-takeover";
 import { AudioVisualizer } from "./audio-visualizer";
 import type { Loudness } from "./voice-motion";
+import { useJoinedRef } from "./use-joined-ref";
 import "./dictation.css";
 
 // `asking`: the browser asks the user for the microphone. `refused`: there is none. `silent`: nothing was heard.
@@ -95,6 +96,7 @@ export function Dictation({
   brokenText,
   className,
   onKeyDown,
+  ref,
   ...rest
 }: DictationProps) {
   const text = useUiText(
@@ -211,7 +213,7 @@ export function Dictation({
       aria-label={text.label}
       tabIndex={-1}
       {...rest}
-      ref={root}
+      ref={useJoinedRef(root, ref)}
       className={classes("ui-dictation", className)}
       data-phase={phase}
       onKeyDown={(event) => {

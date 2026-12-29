@@ -63,6 +63,8 @@ export function watchLatestPlace({
   const isWorking = () => {
     const { activeElement } = page;
     if (activeElement === null || !column.contains(activeElement)) return false;
+    // Whoever scrolls a wide code or table is reading.
+    if (activeElement.matches("[data-scrolls-sideways]")) return false;
     const box = activeElement.getBoundingClientRect();
     const seen = view.getBoundingClientRect();
     return box.bottom > seen.top && box.top < seen.bottom;

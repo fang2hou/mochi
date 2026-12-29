@@ -25,7 +25,7 @@ Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `collapsible`, `drawe
   - `label`: Its name, which is also the title of the drawer.
 - `SidebarInset`: plus the props of `<main>`
 - `SidebarHeader`: plus the props of `<div>`
-- `SidebarSearch`: `ref?: Ref<HTMLDivElement>`, `children?: ReactNode`, `focusKey?: string`, `label?: string`, `clearLabel?: string`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `size?: FieldSize`, `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`, `className?: string`, `style?: React.CSSProperties`, `inputClassName?: string`; plus the props of Base UI `Input`
+- `SidebarSearch`: `children?: ReactNode`, `focusKey?: string`, `label?: string`, `clearLabel?: string`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `size?: FieldSize`, `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`, `className?: string`, `style?: React.CSSProperties`, `inputClassName?: string`; plus the props of Base UI `Input`
   - `children`: Another control in the place of the search field.
   - `focusKey`: A key such as "/" that leads into the field from anywhere on the page, and brings a hidden sidebar in for it.
   - `onEnter`: Enter that was meant for the field, not for the input method.

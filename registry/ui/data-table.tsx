@@ -46,6 +46,7 @@ import {
 } from "./table";
 import { watchSize } from "./together";
 import { type UiTexts, useUiLocale, useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./data-table.css";
 
 export type { DataTableColumn, DataTableSort } from "./data-rows";
@@ -316,6 +317,10 @@ export function DataTable<Row>({
   toolbar,
   empty,
   className,
+  onClickCapture,
+  onKeyDownCapture,
+  onMouseDown,
+  ref,
   ...rest
 }: DataTableProps<Row>) {
   const text = useUiText(texts);
@@ -635,17 +640,24 @@ export function DataTable<Row>({
 
   return (
     <div
-      ref={root}
+      ref={useJoinedRef(root, ref)}
       className={classes("ui-data-table", className)}
       data-form={form}
       data-choosing={isChoosing || undefined}
-      onClickCapture={holdShift}
+      onClickCapture={(event) => {
+        holdShift(event);
+        onClickCapture?.(event);
+      }}
       onMouseDown={(event) => {
+        onMouseDown?.(event);
         // With Shift the browser would mark the text between the two boxes.
         if (event.shiftKey && (event.target as Element).closest(".ui-checkbox"))
           event.preventDefault();
       }}
-      onKeyDownCapture={holdShift}
+      onKeyDownCapture={(event) => {
+        holdShift(event);
+        onKeyDownCapture?.(event);
+      }}
       {...rest}
     >
       {selectable && (

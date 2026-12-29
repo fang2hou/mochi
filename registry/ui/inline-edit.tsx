@@ -13,6 +13,7 @@ import {
 import { isComposing } from "./is-composing";
 import { classes } from "./part";
 import { drawSelection, followSelection } from "./selection-drawing";
+import { useJoinedRef } from "./use-joined-ref";
 import "./inline-edit.css";
 
 export interface InlineEditProps {
@@ -56,8 +57,12 @@ export function InlineEdit({
   const mirror = useRef<HTMLSpanElement>(null);
   const marks = useRef<HTMLSpanElement>(null);
   const painted = useRef<string>(undefined);
+  // Saved or left by a key, so the blur that may follow has nothing more to say.
   const settled = useRef(false);
+  const kept = useRef(initial);
   const [value, setValue] = useState(initial);
+
+  const hold = useJoinedRef(field, ref);
 
   // Written straight into the page, so the selection is there in the frame in which it changes.
   const paint = useCallback(() => {
@@ -117,22 +122,22 @@ export function InlineEdit({
     };
   }, [paint, repaint]);
 
-  const settle = (save: boolean) => {
-    if (settled.current) return;
+  const save = (next: string) => {
     settled.current = true;
-    if (save) onSave?.(field.current?.value ?? value);
-    else onCancel?.();
+    kept.current = next;
+    onSave?.(next);
   };
 
   const handleKey = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (isComposing(event)) return;
     if (event.key === "Enter") {
       event.preventDefault();
-      if (saveOnBlur) settle(true);
-      else onSave?.(event.currentTarget.value);
+      save(event.currentTarget.value);
     } else if (event.key === "Escape" && onCancel !== undefined) {
       event.preventDefault();
-      settle(false);
+      settled.current = true;
+      setValue(kept.current);
+      onCancel();
     }
   };
 
@@ -154,11 +159,7 @@ export function InlineEdit({
         {`${value || (placeholder ?? "")}\u200b`}
       </span>
       <textarea
-        ref={(element) => {
-          field.current = element;
-          if (typeof ref === "function") ref(element);
-          else if (ref) ref.current = element;
-        }}
+        ref={hold}
         id={id}
         rows={1}
         autoComplete="off"
@@ -169,13 +170,17 @@ export function InlineEdit({
         maxLength={maxLength}
         onChange={(event) => {
           const next = event.target.value.replace(/\r?\n/g, " ");
+          settled.current = false;
           setValue(next);
           onValueChange?.(next);
         }}
         onScroll={paint}
         onKeyDown={handleKey}
-        onBlur={() => {
-          if (saveOnBlur) settle(true);
+        onFocus={() => {
+          settled.current = false;
+        }}
+        onBlur={(event) => {
+          if (saveOnBlur && !settled.current) save(event.currentTarget.value);
         }}
       />
     </span>

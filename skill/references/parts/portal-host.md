@@ -8,7 +8,7 @@ Not for: an ordinary page; nothing is needed there.
 bunx --bun shadcn@latest add fang2hou/mochi/portal-host
 ```
 
-Files: `portal-host.tsx`. Comes with: `press`.
+Files: `portal-host.tsx`. Comes with: `press`, `use-joined-ref`.
 
 ## Components
 

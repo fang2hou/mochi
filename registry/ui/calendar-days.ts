@@ -115,6 +115,11 @@ export function today(): Day {
   return dayOf(new Date());
 }
 
+// The same on a server and in the browser, wherever the two are.
+export function todayInUtc(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export function shiftMonth({ year, month }: Month, delta: number): Month {
   const shifted = new Date(year, month + delta, 1);
   return { year: shifted.getFullYear(), month: shifted.getMonth() };

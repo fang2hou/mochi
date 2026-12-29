@@ -22,6 +22,7 @@ import { useTakeover } from "./use-takeover";
 import { VoiceAvatar, type VoiceState } from "./voice-avatar";
 import { AudioVisualizer } from "./audio-visualizer";
 import type { Loudness } from "./voice-motion";
+import { useJoinedRef } from "./use-joined-ref";
 import "./voice-conversation.css";
 
 export type { VoiceState } from "./voice-avatar";
@@ -112,6 +113,7 @@ export function VoiceConversation({
   speakingText,
   mutedText,
   className,
+  ref,
   ...rest
 }: VoiceConversationProps) {
   const text = useUiText(
@@ -205,7 +207,7 @@ export function VoiceConversation({
       aria-label={text.label}
       tabIndex={-1}
       {...rest}
-      ref={root}
+      ref={useJoinedRef(root, ref)}
       className={classes("ui-voice-conversation", className)}
       data-state={state}
     >

@@ -8,7 +8,7 @@ Not for: a date in a form (`date-picker`).
 bunx --bun shadcn@latest add fang2hou/mochi/calendar
 ```
 
-Files: `calendar.tsx`, `calendar.css`. Comes with: `button`, `calendar-days`, `icon`, `part`, `press`, `time-format`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `calendar.tsx`, `calendar.css`. Comes with: `button`, `calendar-days`, `icon`, `part`, `press`, `time-format`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

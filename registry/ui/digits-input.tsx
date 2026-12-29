@@ -9,6 +9,7 @@ import {
 } from "react";
 import { Input } from "./input";
 import { digitsOf } from "./payment-number";
+import { useJoinedRef } from "./use-joined-ref";
 
 export interface DigitsInputProps extends Omit<
   ComponentProps<typeof Input>,
@@ -36,6 +37,7 @@ export function DigitsInput({
   format,
   read,
   onDigits,
+  ref,
   ...rest
 }: DigitsInputProps) {
   const field = useRef<HTMLInputElement>(null);
@@ -67,7 +69,7 @@ export function DigitsInput({
   return (
     <Input
       {...rest}
-      ref={field}
+      ref={useJoinedRef(field, ref)}
       inputMode="numeric"
       inputClassName="ui-tabular"
       value={text}

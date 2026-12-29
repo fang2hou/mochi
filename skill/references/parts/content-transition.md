@@ -8,7 +8,7 @@ Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`t
 bunx --bun shadcn@latest add fang2hou/mochi/content-transition
 ```
 
-Files: `content-transition.tsx`, `content-transition.css`. Comes with: `content-transition-layers`, `part`.
+Files: `content-transition.tsx`, `content-transition.css`. Comes with: `content-transition-layers`, `part`, `use-joined-ref`.
 
 ## Components
 

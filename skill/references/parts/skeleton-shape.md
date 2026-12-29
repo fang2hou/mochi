@@ -8,7 +8,7 @@ Not for: a single value (`skeleton`), pending button actions (`feedback`), or un
 bunx --bun shadcn@latest add fang2hou/mochi/skeleton-shape
 ```
 
-Files: `skeleton-shape.tsx`, `skeleton-shape.css`. Comes with: `announcement`, `card`, `list`, `part`, `skeleton`, `table`, `ui-text`.
+Files: `skeleton-shape.tsx`, `skeleton-shape.css`. Comes with: `announcement`, `card`, `list`, `part`, `skeleton`, `table`, `ui-text`, `use-joined-ref`.
 
 ## Components
 

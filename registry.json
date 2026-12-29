@@ -317,6 +317,7 @@
         "fang2hou/mochi/use-count-up",
         "fang2hou/mochi/use-file-drop",
         "fang2hou/mochi/use-follow-end",
+        "fang2hou/mochi/use-joined-ref",
         "fang2hou/mochi/use-narrow",
         "fang2hou/mochi/use-now",
         "fang2hou/mochi/use-reading",
@@ -766,7 +767,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-address"
+        "fang2hou/mochi/use-address",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -1101,6 +1103,7 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/seen",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref",
         "fang2hou/mochi/voice-motion"
       ],
       "files": [
@@ -1319,7 +1322,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
         "fang2hou/mochi/tooltip",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -1417,7 +1421,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/together",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -1559,7 +1564,8 @@
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -1606,7 +1612,8 @@
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -1922,7 +1929,8 @@
         "fang2hou/mochi/spinner",
         "fang2hou/mochi/success-glow",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -2076,7 +2084,8 @@
         "fang2hou/mochi/skeleton-shape",
         "fang2hou/mochi/text-match",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -2137,7 +2146,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/transcript",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-file-drop"
+        "fang2hou/mochi/use-file-drop",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -2180,7 +2190,8 @@
       "registryDependencies": [
         "fang2hou/mochi/content-transition-layers",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -2424,7 +2435,8 @@
         "fang2hou/mochi/table",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -2501,7 +2513,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Modal dialog that blocks the page until completed or closed, with five size presets up to near-fullscreen.",
+      "description": "Modal dialog that blocks the page until completed or closed, with five size presets up to near-fullscreen. Pressing outside does not close it, preventing accidental loss of typed input unless disablePointerDismissal={false} is set. Escape and the close button always close it unless locked.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2511,7 +2523,8 @@
         "fang2hou/mochi/portal-host",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -2544,6 +2557,7 @@
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref",
         "fang2hou/mochi/use-takeover",
         "fang2hou/mochi/voice-motion"
       ],
@@ -2569,7 +2583,8 @@
       "registryDependencies": [
         "fang2hou/mochi/input",
         "fang2hou/mochi/payment-number",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -2813,11 +2828,13 @@
       "categories": ["actions"],
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/announcement",
         "fang2hou/mochi/button",
         "fang2hou/mochi/part",
         "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/spinner",
+        "fang2hou/mochi/state-sign",
         "fang2hou/mochi/success-glow",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
@@ -3350,7 +3367,8 @@
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/part",
         "fang2hou/mochi/selection-drawing",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -3747,7 +3765,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/thumb-icons",
         "fang2hou/mochi/toggle-icon",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -3810,7 +3829,8 @@
         "fang2hou/mochi/message-editor",
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -4304,7 +4324,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
         "fang2hou/mochi/toggle-icon",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -4792,7 +4813,11 @@
       "description": "Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window.",
       "categories": ["setup"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/press", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref"
+      ],
       "files": [
         {
           "path": "registry/ui/portal-host.tsx",
@@ -4837,7 +4862,8 @@
         "fang2hou/mochi/postal-icon",
         "fang2hou/mochi/presence",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -5647,7 +5673,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/together"
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -5691,7 +5718,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -5721,7 +5749,8 @@
         "fang2hou/mochi/no-login",
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -6200,7 +6229,8 @@
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/table",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -7299,7 +7329,8 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -7361,7 +7392,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/thread-path",
         "fang2hou/mochi/together",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -7523,7 +7555,7 @@
       "name": "ui-text",
       "type": "registry:ui",
       "title": "Localization",
-      "description": "Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via UiTextProvider or <html lang> alone.",
+      "description": "Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via UiTextProvider or <html lang> alone. Server rendering requires UiTextProvider because <html lang> cannot be read on the server; without it, server-rendered HTML falls back to English.",
       "categories": ["setup"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/locale", "fang2hou/mochi/theme"],
@@ -7628,6 +7660,20 @@
           "path": "registry/ui/use-follow-end.ts",
           "type": "registry:ui",
           "target": "@ui/use-follow-end.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-joined-ref",
+      "type": "registry:ui",
+      "title": "use-joined-ref",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/use-joined-ref.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-joined-ref.ts"
         }
       ]
     },
@@ -7825,6 +7871,7 @@
         "fang2hou/mochi/toggle",
         "fang2hou/mochi/transcript",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref",
         "fang2hou/mochi/use-takeover",
         "fang2hou/mochi/voice-avatar",
         "fang2hou/mochi/voice-motion"

@@ -418,6 +418,7 @@ export function AgentField({
                   <div className="ui-agent-field__own">
                     {!onlyReadings && (
                       <Input
+                        autoComplete="off"
                         aria-label={hasReadings ? text.other : label}
                         placeholder={hasReadings ? text.other : undefined}
                         value={draft}

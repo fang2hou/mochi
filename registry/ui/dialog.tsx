@@ -24,6 +24,7 @@ import {
 import { ScrollArea, type ScrollAreaProps } from "./scroll-area";
 import { type UiTexts, useUiText } from "./ui-text";
 import { classes } from "./part";
+import { useJoinedRef } from "./use-joined-ref";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
   readonly className?: string;
@@ -57,67 +58,57 @@ const boxOf = (element: HTMLElement, view: Window) => {
 export function useEasedHeight<Target extends HTMLElement>(
   ref: Ref<Target> | undefined,
 ): RefCallback<Target> {
-  return useCallback(
-    (element: Target | null) => {
-      const pass = (value: Target | null) => {
-        if (typeof ref === "function") ref(value);
-        else if (ref) ref.current = value;
+  const ease = useCallback((element: Target | null) => {
+    if (element === null) return undefined;
+    const view = element.ownerDocument.defaultView ?? window;
+    const room = () => `${view.innerWidth} ${view.innerHeight}`;
+    let settled: ReturnType<typeof boxOf> | undefined;
+    let settledIn = room();
+    let easing = false;
+    const observer = new view.ResizeObserver(() => {
+      if (easing) return;
+      const from = settled;
+      const to = boxOf(element, view);
+      const resized = settledIn !== room();
+      settled = to;
+      settledIn = room();
+      if (
+        from === undefined ||
+        resized ||
+        (from.width === to.width && from.height === to.height) ||
+        view.matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        return;
+      const style = view.getComputedStyle(element);
+      easing = true;
+      const motion = element.animate(
+        [from, to].map((box) => ({
+          ...box,
+          maxHeight: "none",
+          overflow: "clip",
+        })),
+        {
+          duration: milliseconds(
+            style.getPropertyValue("--duration-screen") || "240ms",
+          ),
+          easing: style.getPropertyValue("--ease-arrive").trim() || "ease-out",
+        },
+      );
+      const done = () => {
+        easing = false;
       };
-      pass(element);
-      if (element === null) return undefined;
-      const view = element.ownerDocument.defaultView ?? window;
-      const room = () => `${view.innerWidth} ${view.innerHeight}`;
-      let settled: ReturnType<typeof boxOf> | undefined;
-      let settledIn = room();
-      let easing = false;
-      const observer = new view.ResizeObserver(() => {
-        if (easing) return;
-        const from = settled;
-        const to = boxOf(element, view);
-        const resized = settledIn !== room();
-        settled = to;
-        settledIn = room();
-        if (
-          from === undefined ||
-          resized ||
-          (from.width === to.width && from.height === to.height) ||
-          view.matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          return;
-        const style = view.getComputedStyle(element);
-        easing = true;
-        const motion = element.animate(
-          [from, to].map((box) => ({
-            ...box,
-            maxHeight: "none",
-            overflow: "clip",
-          })),
-          {
-            duration: milliseconds(
-              style.getPropertyValue("--duration-screen") || "240ms",
-            ),
-            easing:
-              style.getPropertyValue("--ease-arrive").trim() || "ease-out",
-          },
-        );
-        const done = () => {
-          easing = false;
-        };
-        motion.addEventListener("finish", done);
-        motion.addEventListener("cancel", done);
-      });
-      observer.observe(element);
-      return () => {
-        observer.disconnect();
-        pass(null);
-      };
-    },
-    [ref],
-  );
+      motion.addEventListener("finish", done);
+      motion.addEventListener("cancel", done);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return useJoinedRef(ease, ref);
 }
 
+// A press outside leaves it open, or a slip would lose what was typed; `disablePointerDismissal={false}` has it close.
 export type DialogProps = Readonly<ComponentProps<typeof BaseDialog.Root>> & {
-  // Neither Escape, a press outside nor a close button closes it; only `open` does.
+  // Neither Escape nor a close button closes it; only `open` does.
   readonly locked?: boolean;
 };
 

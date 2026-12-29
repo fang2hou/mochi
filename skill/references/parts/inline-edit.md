@@ -8,7 +8,7 @@ Not for: a form (`input` in a `field`).
 bunx --bun shadcn@latest add fang2hou/mochi/inline-edit
 ```
 
-Files: `inline-edit.tsx`, `inline-edit.css`. Comes with: `is-composing`, `part`, `selection-drawing`.
+Files: `inline-edit.tsx`, `inline-edit.css`. Comes with: `is-composing`, `part`, `selection-drawing`, `use-joined-ref`.
 
 ## Components
 

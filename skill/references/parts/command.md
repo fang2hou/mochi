@@ -8,7 +8,7 @@ Not for: picking a form value (`combobox`), or a few actions on one thing (`menu
 bunx --bun shadcn@latest add fang2hou/mochi/command
 ```
 
-Files: `command.tsx`, `command.css`. Comes with: `button`, `content-transition`, `dialog`, `icon`, `is-composing`, `kbd`, `option-list`, `part`, `remembered`, `skeleton`, `skeleton-shape`, `text-match`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `command.tsx`, `command.css`. Comes with: `button`, `content-transition`, `dialog`, `icon`, `is-composing`, `kbd`, `option-list`, `part`, `remembered`, `skeleton`, `skeleton-shape`, `text-match`, `ui-text`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -33,7 +33,7 @@ Files: `command.tsx`, `command.css`. Comes with: `button`, `content-transition`,
 - `CommandDialog`: `onOpenChange?: (open: boolean) => void`, `hotkey?: string`, `label?: string`, `className?: string`, `children: ReactNode`, `locked?: boolean`; plus the props of Base UI `Dialog.Root`
   - `hotkey`: Opens and closes it with ⌘ on Apple devices and Ctrl elsewhere.
   - `children`: A `Command`.
-  - `locked`: Neither Escape, a press outside nor a close button closes it; only `open` does.
+  - `locked`: Neither Escape nor a close button closes it; only `open` does.
 
 Also exports: `useRecentCommands( key: string, limit = 3, ): readonly [recent: readonly string[], add: (command: string) => void]`.
 

@@ -20,11 +20,12 @@ import { Transcript } from "./transcript";
 import { Textarea, type TextareaProps } from "./textarea";
 import { useFileDrop } from "./use-file-drop";
 import { useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./composer.css";
 
 export interface ComposerProps extends Omit<
   TextareaProps,
-  "head" | "foot" | "onSubmit" | "aria-label"
+  "header" | "footer" | "cover" | "inert" | "onSubmit" | "aria-label"
 > {
   // Enter or the button. Text of its own is cleared by the composer; with `value` the caller clears it.
   readonly onSend: (value: string) => void;
@@ -161,6 +162,7 @@ export function Composer({
   const [own, setOwn] = useState(defaultValue);
   const written = value ?? own;
   const field = useRef<HTMLTextAreaElement>(null);
+  const hold = useJoinedRef(field, ref);
   const isCovered = row !== undefined && row !== null && row !== false;
   const isFilled = sendable ?? written.trim() !== "";
   const isEmpty = written.trim() === "" && !isFilled;
@@ -232,12 +234,7 @@ export function Composer({
     <div className={classes("ui-composer", className)} style={style} {...drop}>
       <Textarea
         {...rest}
-        ref={(element) => {
-          field.current = element;
-          if (typeof ref === "function") return ref(element);
-          if (ref) ref.current = element;
-          return undefined;
-        }}
+        ref={hold}
         className="ui-composer__box"
         inert={isCovered}
         aria-label={text.label}

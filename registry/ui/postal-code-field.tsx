@@ -20,6 +20,7 @@ import { PostalIcon } from "./postal-icon";
 import { typedCode } from "./postal-code";
 import { tokenMs } from "./presence";
 import { useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./postal-code-field.css";
 
 const texts = {
@@ -188,12 +189,7 @@ export function PostalCodeField({
         }
       >
         <BaseInput
-          ref={(element: HTMLInputElement | null) => {
-            field.current = element;
-            if (typeof ref === "function") return ref(element);
-            if (ref) ref.current = element;
-            return undefined;
-          }}
+          ref={useJoinedRef(field, ref)}
           className="ui-field-box__control ui-postal-code__input"
           type="text"
           inputMode="numeric"

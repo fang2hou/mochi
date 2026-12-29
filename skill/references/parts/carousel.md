@@ -8,7 +8,7 @@ Not for: content everyone has to see (stack it, or use `card`s in a grid), or si
 bunx --bun shadcn@latest add fang2hou/mochi/carousel
 ```
 
-Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `carousel-stops`, `glide`, `icon`, `part`, `press`, `scroll-fade`, `text-morph`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `carousel-stops`, `glide`, `icon`, `part`, `press`, `scroll-fade`, `text-morph`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

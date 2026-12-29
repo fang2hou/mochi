@@ -63,7 +63,7 @@ export function cutFileName(
 const sizeUnits = ["KB", "MB", "GB", "TB"] as const;
 const byteUnits = ["ko", "Mo", "Go", "To"] as const;
 
-export function formatFileSize(bytes: number, locale = "ja"): string {
+export function formatFileSize(bytes: number, locale = "en"): string {
   const amount = (value: number, digits: number) =>
     new Intl.NumberFormat(localeOf(locale), {
       maximumFractionDigits: digits,

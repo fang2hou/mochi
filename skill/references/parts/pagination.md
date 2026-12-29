@@ -8,7 +8,7 @@ Not for: a few views (`tabs`), or a table that brings its own (`data-table`).
 bunx --bun shadcn@latest add fang2hou/mochi/pagination
 ```
 
-Files: `pagination.tsx`, `pagination.css`. Comes with: `button`, `icon`, `page-slots`, `part`, `press`, `segmented`, `selection-indicator`, `text-morph`, `together`, `toggle-icon`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `pagination.tsx`, `pagination.css`. Comes with: `button`, `icon`, `page-slots`, `part`, `press`, `segmented`, `selection-indicator`, `text-morph`, `together`, `toggle-icon`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

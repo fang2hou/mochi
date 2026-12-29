@@ -37,8 +37,10 @@ function subscribeToDocumentLanguage(onChange: () => void) {
 }
 
 const documentTag = () => document.documentElement.lang;
+// A server cannot read the page: without a provider it writes English.
 const serverTag = () => "";
 
+// Around an app that is rendered on a server, or its words change in the browser.
 interface UiTextProviderProps {
   // Any language tag, such as "ja", "en-GB" or "zh-TW".
   readonly language: string;
@@ -60,7 +62,7 @@ export function useUiLocale(given?: string): string {
   return localeOf(given ?? provided ?? fromDocument);
 }
 
-// The language of the words, one of the four a part brings; any other locale reads English.
+// The language of the words, one of the five a part brings; any other locale reads English.
 export function useUiLanguage(): UiLanguage {
   return languageOf(useUiLocale());
 }

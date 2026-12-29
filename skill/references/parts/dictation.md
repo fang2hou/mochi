@@ -8,7 +8,7 @@ Not for: live voice chat (`voice-conversation`) or audio capture; it neither req
 bunx --bun shadcn@latest add fang2hou/mochi/dictation
 ```
 
-Files: `dictation.tsx`, `dictation.css`. Comes with: `announcement`, `audio-visualizer`, `button`, `content-transition`, `elapsed-time`, `icon`, `part`, `text-morph`, `ui-text`, `use-takeover`, `voice-motion`. npm: `lucide-react@^1.91.0`.
+Files: `dictation.tsx`, `dictation.css`. Comes with: `announcement`, `audio-visualizer`, `button`, `content-transition`, `elapsed-time`, `icon`, `part`, `text-morph`, `ui-text`, `use-joined-ref`, `use-takeover`, `voice-motion`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

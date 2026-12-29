@@ -71,6 +71,8 @@ The registry check enforces the ones it can; the others hold all the same.
 
 - Where Base UI has parts, offer composable parts in the shadcn manner (`Dialog`, `DialogContent`, `DialogTitle`, …) that pass on `className`, `ref`, `render` and the other props. Strict types, `readonly` props.
 - Text a component brings itself comes in Japanese, Simplified and Traditional Chinese, Korean, French and English through `useUiText({ ja: {…}, zh: {…}, "zh-Hant": {…}, ko: {…}, fr: {…}, en: {…} }, { key: prop })` from `./ui-text`, each written natively, and each replaceable by a prop.
+- What a project gives a part never takes something away from it: its handler is called first, and the part does its own unless `defaultPrevented` says no; its ref stands beside the one of the part by `useJoinedRef`, which also keeps its clean-up. A field hands its `ref` to the input.
+- A server knows neither the language of the page nor the day of the reader: without `UiTextProvider` it writes English, and what depends on the day waits for the browser.
 - Keyboard, focus return, roles and names as Base UI gives them. IME composition never submits or closes anything (`isComposing`).
 
 **Look**
@@ -257,5 +259,5 @@ The registry check enforces the ones it can; the others hold all the same.
 ## Working rules
 
 - Clean code, few comments (only a why that is not obvious), configuration files without comments. English in code, commits (Conventional Commits) and pull requests.
-- Few small tests, of pure logic only.
+- Few small tests, of pure logic, and of what a part does when it is used: `tooling/behaviour.test.tsx` presses, types and follows the focus in cases that stand in `behaviour-page.tsx`, and `served-examples.test.ts` draws every example on a server.
 - No company, bank or provider names, no secrets. Never commit renders or screenshots; `preview/public/share.jpg`, the picture of a shared link, is the one exception.

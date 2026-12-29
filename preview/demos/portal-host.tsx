@@ -4,7 +4,7 @@ import {
   Pencil,
   PictureInPicture2,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Button, IconButton } from "../../registry/ui/button";
 import {
@@ -231,10 +231,11 @@ function InAFrame() {
 function PictureInPictureWindow() {
   const t = useTexts(texts);
   const [small, setSmall] = useState<Window>();
-  const api =
-    "documentPictureInPicture" in window
-      ? window.documentPictureInPicture
-      : undefined;
+  const api = useSyncExternalStore(
+    () => () => undefined,
+    () => window.documentPictureInPicture,
+    () => undefined,
+  );
   const open = async () => {
     if (api === undefined) return;
     const opened = await api.requestWindow({ width: 420, height: 320 });

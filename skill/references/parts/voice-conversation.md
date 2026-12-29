@@ -8,7 +8,7 @@ Not for: dictating one message (`dictation`) or a call with people.
 bunx --bun shadcn@latest add fang2hou/mochi/voice-conversation
 ```
 
-Files: `voice-conversation.tsx`, `voice-conversation.css`. Comes with: `announcement`, `audio-visualizer`, `button`, `content-transition`, `glide`, `icon`, `part`, `presence`, `toggle`, `transcript`, `ui-text`, `use-takeover`, `voice-avatar`, `voice-motion`. npm: `lucide-react@^1.91.0`.
+Files: `voice-conversation.tsx`, `voice-conversation.css`. Comes with: `announcement`, `audio-visualizer`, `button`, `content-transition`, `glide`, `icon`, `part`, `presence`, `toggle`, `transcript`, `ui-text`, `use-joined-ref`, `use-takeover`, `voice-avatar`, `voice-motion`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

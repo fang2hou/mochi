@@ -8,7 +8,7 @@ Not for: dialog bodies (`DialogScroll`), or menus and selects, which scroll on t
 bunx --bun shadcn@latest add fang2hou/mochi/scroll-area
 ```
 
-Files: `scroll-area.tsx`, `scroll-area.css`. Comes with: `part`, `scroll-fade`, `together`.
+Files: `scroll-area.tsx`, `scroll-area.css`. Comes with: `part`, `scroll-fade`, `together`, `use-joined-ref`.
 
 ## Components
 

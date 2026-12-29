@@ -145,7 +145,7 @@ export function formatClock(epochMs: number, locale = "en"): string {
   return `${formatDigits(date.getHours(), locale, 2)}:${formatDigits(date.getMinutes(), locale, 2)}`;
 }
 
-export function formatSpokenClock(epochMs: number, locale = "ja"): string {
+export function formatSpokenClock(epochMs: number, locale = "en"): string {
   const { hourOfDay, minuteOfHour, gap } = textIn(units, locale);
   if (hourOfDay === "") return formatClock(epochMs, locale);
   const date = new Date(epochMs);
@@ -168,14 +168,14 @@ const inUnit = (
     value,
   );
 
-export function formatMinutes(ms: number, locale = "ja"): string {
+export function formatMinutes(ms: number, locale = "en"): string {
   const minutes = Math.max(0, Math.floor(ms / minuteMs));
   return hasOwnWords(locale)
     ? `${minutes}${textIn(units, locale).minutes}`
     : inUnit(minutes, "minute", locale);
 }
 
-export function formatDuration(ms: number, locale = "ja"): string {
+export function formatDuration(ms: number, locale = "en"): string {
   const total = Math.round(ms / minuteMs);
   const hours = Math.floor(total / 60);
   const minutes = total % 60;
@@ -194,7 +194,7 @@ export function formatDuration(ms: number, locale = "ja"): string {
 }
 
 // How long a piece of work took, to the second: 38秒, 1分12秒.
-export function formatSeconds(ms: number, locale = "ja"): string {
+export function formatSeconds(ms: number, locale = "en"): string {
   const total = Math.max(0, Math.round(ms / 1000));
   const minutes = Math.floor(total / 60);
   const seconds = total % 60;
@@ -217,7 +217,7 @@ export interface DateFormatOptions {
 
 export function formatDate(
   epochMs: number,
-  locale = "ja",
+  locale = "en",
   { year = false, month = "short", weekday = false }: DateFormatOptions = {},
 ): string {
   return dateFormat(locale, {
@@ -232,7 +232,7 @@ export function formatDate(
 export function formatDateRange(
   fromMs: number,
   toMs: number,
-  locale = "ja",
+  locale = "en",
 ): string {
   return dateFormat(locale, {
     year: "numeric",
@@ -249,7 +249,7 @@ const smallInitial =
 export function formatMonth(
   year: number,
   month: number,
-  locale = "ja",
+  locale = "en",
 ): string {
   return dateFormat(locale, { year: "numeric", month: "long" })
     .format(new Date(year, month, 1))

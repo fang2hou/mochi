@@ -1,6 +1,6 @@
 # dialog
 
-Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen.
+Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen. Pressing outside does not close it, preventing accidental loss of typed input unless `disablePointerDismissal={false}` is set. Escape and the close button always close it unless `locked`.
 
 Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 
@@ -8,12 +8,12 @@ Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`po
 bunx --bun shadcn@latest add fang2hou/mochi/dialog
 ```
 
-Files: `dialog.tsx`, `dialog.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `scroll-area`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `dialog.tsx`, `dialog.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `scroll-area`, `ui-text`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 
 - `Dialog`: `locked?: boolean`; plus the props of Base UI `Dialog.Root`
-  - `locked`: Neither Escape, a press outside nor a close button closes it; only `open` does.
+  - `locked`: Neither Escape nor a close button closes it; only `open` does.
 - `DialogTrigger`: plus the props of Base UI `Dialog.Trigger`
 - `DialogContent`: `className?: string`, `size?: DialogSize`, `fixedHeight?: boolean`, `container?: PortalContainer`, `keepMounted?: boolean`, `backdropClassName?: string`; plus the props of Base UI `Dialog.Popup`
   - `size`: `small` for a short question, `large` for a form in groups, `wide` for two columns, `full` for work that needs the window. On a phone the last three take the whole screen.

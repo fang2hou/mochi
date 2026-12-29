@@ -36,8 +36,11 @@ export const stopsOf = (count: number, perView: number) =>
   Math.max(count - perView, 0) + 1;
 
 // Where the stop `index` lies; the last one ends with the last item, so the way to it is shorter.
-export const offsetOf = (index: number, { step, most, stops }: CarouselWay) =>
-  index >= stops - 1 ? most : Math.min(index * step, most);
+// With a single stop, as before the items are counted, it stays at the start.
+export function offsetOf(index: number, { step, most, stops }: CarouselWay) {
+  if (stops <= 1) return 0;
+  return index >= stops - 1 ? most : Math.min(index * step, most);
+}
 
 // The place between the stops, as 1.5 half way from the second to the third.
 export function placeOf(scrolled: number, way: CarouselWay): number {

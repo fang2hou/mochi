@@ -8,7 +8,7 @@ Not for: the steps of a task (`plan`).
 bunx --bun shadcn@latest add fang2hou/mochi/message-queue
 ```
 
-Files: `message-queue.tsx`, `message-queue.css`. Comes with: `announcement`, `button`, `content-transition`, `icon`, `message-editor`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `message-queue.tsx`, `message-queue.css`. Comes with: `announcement`, `button`, `content-transition`, `icon`, `message-editor`, `part`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

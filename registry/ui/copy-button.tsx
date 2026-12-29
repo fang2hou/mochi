@@ -18,6 +18,7 @@ export interface CopyButtonProps {
   readonly label?: string;
   readonly copyingLabel?: string;
   readonly copiedLabel?: string;
+  readonly failedLabel?: string;
   readonly className?: string;
   readonly style?: CSSProperties;
 }
@@ -29,19 +30,55 @@ export function CopyButton({
   label,
   copyingLabel,
   copiedLabel,
+  failedLabel,
   className,
   style,
 }: CopyButtonProps) {
   const words = useUiText(
     {
-      ja: { label: "コピー", copying: "コピー中", copied: "コピーしました" },
-      zh: { label: "复制", copying: "正在复制", copied: "已复制" },
-      "zh-Hant": { label: "複製", copying: "正在複製", copied: "已複製" },
-      ko: { label: "복사", copying: "복사 중", copied: "복사됨" },
-      fr: { label: "Copier", copying: "Copie", copied: "Copié" },
-      en: { label: "Copy", copying: "Copying", copied: "Copied" },
+      ja: {
+        label: "コピー",
+        copying: "コピー中",
+        copied: "コピーしました",
+        failed: "コピーできませんでした",
+      },
+      zh: {
+        label: "复制",
+        copying: "正在复制",
+        copied: "已复制",
+        failed: "复制失败",
+      },
+      "zh-Hant": {
+        label: "複製",
+        copying: "正在複製",
+        copied: "已複製",
+        failed: "無法複製",
+      },
+      ko: {
+        label: "복사",
+        copying: "복사 중",
+        copied: "복사됨",
+        failed: "복사 실패",
+      },
+      fr: {
+        label: "Copier",
+        copying: "Copie",
+        copied: "Copié",
+        failed: "Impossible de copier",
+      },
+      en: {
+        label: "Copy",
+        copying: "Copying",
+        copied: "Copied",
+        failed: "Couldn’t copy",
+      },
     },
-    { label, copying: copyingLabel, copied: copiedLabel },
+    {
+      label,
+      copying: copyingLabel,
+      copied: copiedLabel,
+      failed: failedLabel,
+    },
   );
   const { state, run } = useFeedback();
   const button = (
@@ -54,6 +91,7 @@ export function CopyButton({
       feedback={state}
       workingLabel={words.copying}
       doneLabel={words.copied}
+      failedLabel={words.failed}
       leading={<Icon icon={Copy} size={labelled ? 14 : 16} />}
       onClick={() =>
         void run(async () =>

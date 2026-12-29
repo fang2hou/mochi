@@ -10,7 +10,6 @@ const languages: readonly UiLanguage[] = ["ja", "zh", "ko", "fr", "en"];
 const locales = new Map<string, string>();
 
 function knownLocale(tag: string): string {
-  if (tag === "") return "ja";
   try {
     return Intl.DateTimeFormat.supportedLocalesOf(tag)[0] ?? "en";
   } catch {
@@ -19,7 +18,7 @@ function knownLocale(tag: string): string {
 }
 
 // `Intl` throws on a malformed tag and answers an unknown one in the language of the machine,
-// which differs between server and browser; both become English here.
+// which differs between server and browser; both become English here, and so does a page that names none.
 export function localeOf(tag: string): string {
   const known = locales.get(tag);
   if (known !== undefined) return known;

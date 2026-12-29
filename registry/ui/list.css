@@ -326,7 +326,7 @@
   }
 
   .ui-list__item:is(
-      :focus-within,
+      :has(:focus-visible),
       :has([aria-expanded="true"]),
       :has([data-popup-open])
     )
