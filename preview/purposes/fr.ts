@@ -2,8 +2,12 @@ import type { Purposes } from "../src/purposes";
 
 export default {
   accordion: {
-    use: "Sections empilées s’ouvrant et se fermant sous un titre",
+    use: "Empiler plusieurs sections titrées dépliables",
     words: [
+      "déplier",
+      "replier",
+      "afficher plus",
+      "ouvrir",
       "sections repliables",
       "questions-réponses",
       "blocs ouvrants",
@@ -11,8 +15,11 @@ export default {
     ],
   },
   "action-bar": {
-    use: "Barre flottante d’actions groupées sur une sélection",
+    use: "Proposer des actions groupées dès une sélection",
     words: [
+      "action groupée",
+      "sélection multiple",
+      "par lot",
       "commandes groupées",
       "traitement par lot",
       "barre sur sélection",
@@ -20,16 +27,19 @@ export default {
     ],
   },
   "address-field": {
-    use: "Adresse postale structurée avec code et bâtiment",
+    use: "Saisir une adresse postale aidée par le code postal",
     words: [
-      "adresse postale",
       "code postal",
+      "adresse",
+      "livraison",
+      "rue",
+      "adresse postale",
       "adresse de livraison",
       "saisie postale",
     ],
   },
   "agent-field": {
-    use: "Valeur remplie par l’IA avec sa source à vérifier",
+    use: "Vérifier et corriger une valeur remplie par l’IA",
     words: [
       "saisie automatique IA",
       "valeur extraite",
@@ -38,7 +48,7 @@ export default {
     ],
   },
   "agent-icons": {
-    use: "Signes dédiés à l’IA, sous-agents, pensée et voix",
+    use: "Marquer l’IA, la réflexion et la voix sur mesure",
     words: [
       "symboles IA",
       "pictogrammes d’assistant",
@@ -47,8 +57,12 @@ export default {
     ],
   },
   "agent-steps": {
-    use: "Journal repliable des actions exécutées par l’agent",
+    use: "Dérouler pas à pas le travail d’un agent",
     words: [
+      "travail de l'agent",
+      "étapes",
+      "exécution",
+      "suivi",
       "journal d’exécution",
       "trace des opérations",
       "déroulé IA",
@@ -56,16 +70,39 @@ export default {
     ],
   },
   "alert-dialog": {
-    use: "Confirmation modale avant une action irréversible",
+    use: "Demander confirmation avant un acte irréversible",
     words: [
+      "modale",
+      "fenêtre",
+      "popup",
+      "dialogue",
+      "superposition",
+      "alerte",
+      "attention",
+      "avertissement",
+      "prudence",
+      "supprimer",
+      "effacer",
+      "retirer",
+      "détruire",
+      "confirmer",
+      "validation",
+      "sûr",
+      "certifier",
+      "boîte de dialogue",
+      "ouverture",
       "confirmation de suppression",
       "modale d’avertissement",
       "action critique",
     ],
   },
   alternatives: {
-    use: "Deux ou trois variantes IA expliquant leurs écarts",
+    use: "Comparer deux ou trois pistes de l’IA et choisir",
     words: [
+      "comparer",
+      "comparaison",
+      "côte à côte",
+      "écarts",
       "variantes proposées",
       "choix d’options IA",
       "pistes de solution",
@@ -73,7 +110,7 @@ export default {
     ],
   },
   "anchored-popover": {
-    use: "Panneau flottant ancré par code au texte sélectionné",
+    use: "Ouvrir un encart sur un mot choisi ou tout point",
     words: [
       "menu sur sélection",
       "bulle sur coordonnées",
@@ -82,7 +119,7 @@ export default {
     ],
   },
   "api-reference": {
-    use: "Écran complet de documentation technique d’interface",
+    use: "Consulter les routes, paramètres et réponses",
     words: [
       "documentation développeur",
       "référence technique",
@@ -91,7 +128,7 @@ export default {
     ],
   },
   appointment: {
-    use: "Écran complet de prise de rendez-vous sur créneau",
+    use: "Choisir un créneau libre pour prendre rendez-vous",
     words: [
       "prise de rendez-vous",
       "créneau disponible",
@@ -100,8 +137,16 @@ export default {
     ],
   },
   approval: {
-    use: "Demande d’accord dans le fil avant qu’un agent agisse",
+    use: "Demander l’accord sur place avant qu’une IA agisse",
     words: [
+      "confirmer",
+      "validation",
+      "sûr",
+      "certifier",
+      "autoriser",
+      "permission",
+      "approuver",
+      "accord",
       "validation humaine",
       "autorisation d’action",
       "accord préalable",
@@ -109,7 +154,7 @@ export default {
     ],
   },
   article: {
-    use: "Écran complet de lecture longue avec images et notes",
+    use: "Lire un long récit enrichi d’images et de notes",
     words: [
       "billet éditorial",
       "récit illustré",
@@ -118,8 +163,12 @@ export default {
     ],
   },
   attachment: {
-    use: "Vignette de fichier joint avec poids et envoi en cours",
+    use: "Afficher un fichier joint et son état d’envoi",
     words: [
+      "téléverser",
+      "joindre",
+      "fichier",
+      "déposer",
       "document joint",
       "aperçu d’envoi",
       "média attaché",
@@ -127,8 +176,12 @@ export default {
     ],
   },
   "attendee-list": {
-    use: "Invités d’une réunion avec réponse et heure locale",
+    use: "Voir les réponses et l’heure locale des invités",
     words: [
+      "disponibilité",
+      "réunion",
+      "créneau libre",
+      "agenda",
       "participants",
       "réponses à l’invitation",
       "fuseau horaire",
@@ -136,7 +189,7 @@ export default {
     ],
   },
   "audio-visualizer": {
-    use: "Rangée de barres réagissant au volume de la voix",
+    use: "Animer des barres selon le volume réel de la voix",
     words: [
       "niveau sonore",
       "barres vocales",
@@ -145,8 +198,12 @@ export default {
     ],
   },
   availability: {
-    use: "Grille hebdomadaire croisant les créneaux de chacun",
+    use: "Croiser plusieurs agendas pour trouver un créneau",
     words: [
+      "disponibilité",
+      "réunion",
+      "créneau libre",
+      "agenda",
       "sondage d’horaires",
       "créneaux communs",
       "planning partagé",
@@ -154,8 +211,13 @@ export default {
     ],
   },
   avatar: {
-    use: "Photo, nom court ou initiales d’une personne ou groupe",
+    use: "Représenter des gens par photo ou initiales",
     words: [
+      "avatar",
+      "photo",
+      "profil",
+      "initiales",
+      "utilisateur",
       "photo de profil",
       "médaillon initiales",
       "portrait utilisateur",
@@ -163,8 +225,17 @@ export default {
     ],
   },
   badge: {
-    use: "Mot d’état court accompagné d’un point de couleur",
+    use: "Résumer l’état d’un élément en un mot ou deux",
     words: [
+      "état",
+      "statut",
+      "avancement",
+      "étape",
+      "compteur",
+      "nombre",
+      "non lus",
+      "quantité",
+      "pastille",
       "pastille de statut",
       "témoin coloré",
       "indicateur d’état",
@@ -172,8 +243,12 @@ export default {
     ],
   },
   "booking-card": {
-    use: "Billet ou chambre réservée avec numéro, prix et état",
+    use: "Afficher un billet ou hôtel réservé avec son statut",
     words: [
+      "voyage",
+      "itinéraire",
+      "trajet",
+      "étapes",
       "confirmation de réservation",
       "billet de voyage",
       "bon d’hôtel",
@@ -181,7 +256,7 @@ export default {
     ],
   },
   breadcrumb: {
-    use: "Chemin hiérarchique repliant les niveaux du milieu",
+    use: "Retracer le chemin depuis l’accueil jusqu’ici",
     words: [
       "fil d’Ariane",
       "chemin de navigation",
@@ -190,8 +265,18 @@ export default {
     ],
   },
   button: {
-    use: "Déclencheur d’action au clic, avec texte ou icône seule",
+    use: "Lancer une action d’un simple clic",
     words: [
+      "compteur",
+      "nombre",
+      "non lus",
+      "quantité",
+      "pastille",
+      "envoyer",
+      "soumettre",
+      "lancer",
+      "valider",
+      "appliquer",
       "commande au clic",
       "bouton icône",
       "action principale",
@@ -199,7 +284,7 @@ export default {
     ],
   },
   "button-pair": {
-    use: "Deux actions de même poids adaptées aux cadres étroits",
+    use: "Loger côte à côte deux actions de même poids",
     words: [
       "duo d’actions",
       "accepter ou refuser",
@@ -208,8 +293,13 @@ export default {
     ],
   },
   calendar: {
-    use: "Grille mensuelle affichée sur place pour un ou des jours",
+    use: "Garder un mois affiché pour choisir des dates",
     words: [
+      "date",
+      "jour",
+      "calendrier",
+      "période",
+      "échéance",
       "vue mensuelle",
       "grille des jours",
       "choix sur le mois",
@@ -217,8 +307,12 @@ export default {
     ],
   },
   card: {
-    use: "Bloc encadré regroupant visuel, titre et actions",
+    use: "Regrouper un titre, du contenu et des actions",
     words: [
+      "boîte",
+      "panneau",
+      "encadré",
+      "fond",
       "encadré de contenu",
       "vignette",
       "pavé d’information",
@@ -226,7 +320,7 @@ export default {
     ],
   },
   caret: {
-    use: "Curseur clignotant dessiné pour un éditeur sur mesure",
+    use: "Tracer un curseur clignotant dans votre éditeur",
     words: [
       "barre d’insertion",
       "pointeur d’écriture",
@@ -235,8 +329,12 @@ export default {
     ],
   },
   carousel: {
-    use: "Rangée d’éléments égaux défilant par crans au doigt",
+    use: "Faire défiler au doigt une rangée d’éléments",
     words: [
+      "carrousel",
+      "diaporama",
+      "faire glisser",
+      "galerie",
       "galerie horizontale",
       "défilement par crans",
       "rail de cartes",
@@ -244,7 +342,7 @@ export default {
     ],
   },
   changelog: {
-    use: "Écran complet listant les nouveautés au fil des sorties",
+    use: "Parcourir les nouveautés au fil des versions",
     words: [
       "notes de version",
       "journal des sorties",
@@ -253,8 +351,12 @@ export default {
     ],
   },
   chart: {
-    use: "Graphiques en barres, courbes, secteurs et mini-courbes",
+    use: "Tracer barres, courbes, secteurs ou mini-tendances",
     words: [
+      "graphique",
+      "courbe",
+      "diagramme",
+      "statistiques",
       "graphique en barres",
       "courbe d’évolution",
       "diagramme circulaire",
@@ -262,8 +364,12 @@ export default {
     ],
   },
   "chat-thread": {
-    use: "Conteneur défilant qui suit les réponses IA en direct",
+    use: "Épingler la question et suivre le fil en direct",
     words: [
+      "discussion",
+      "messagerie",
+      "assistant",
+      "échange",
       "flux de conversation",
       "défilement automatique",
       "conteneur d’échanges",
@@ -271,8 +377,11 @@ export default {
     ],
   },
   checkbox: {
-    use: "Case d’accord ou de choix multiples envoyés ensemble",
+    use: "Cocher un accord ou plusieurs choix avant l’envoi",
     words: [
+      "choix multiple",
+      "plusieurs",
+      "cases à cocher",
       "sélection multiple",
       "case d’acceptation",
       "coche de formulaire",
@@ -280,7 +389,7 @@ export default {
     ],
   },
   checkout: {
-    use: "Écran complet de livraison, remise et paiement final",
+    use: "Valider adresse et règlement pour commander",
     words: [
       "tunnel d’achat",
       "validation du panier",
@@ -289,12 +398,25 @@ export default {
     ],
   },
   checkpoint: {
-    use: "Repère entre deux tours permettant d’y revenir",
-    words: ["restauration", "retour arrière", "sauvegarde d’état", "jalon"],
+    use: "Poser un repère pour revenir plus tôt dans le fil",
+    words: [
+      "annuler",
+      "rétablir",
+      "revenir",
+      "défaire",
+      "restauration",
+      "retour arrière",
+      "sauvegarde d’état",
+      "jalon",
+    ],
   },
   chip: {
-    use: "Étiquette d’attribut ou filtre actif supprimable",
+    use: "Poser une étiquette ou un filtre qu’on retire",
     words: [
+      "étiquette",
+      "mot-clé",
+      "attribut",
+      "sujet",
       "étiquette amovible",
       "pastille de filtre",
       "mot-clé actif",
@@ -302,8 +424,13 @@ export default {
     ],
   },
   citation: {
-    use: "Numéro de source dans le texte et liste des références",
+    use: "Numéroter les phrases pour nommer leurs sources",
     words: [
+      "source",
+      "référence",
+      "citation",
+      "note",
+      "preuve",
       "renvoi de source",
       "note de référence",
       "origine des faits",
@@ -311,8 +438,12 @@ export default {
     ],
   },
   "code-block": {
-    use: "Extrait de code ou commande avec bouton de copie",
+    use: "Présenter un extrait source prêt à être copié",
     words: [
+      "code source",
+      "coloration",
+      "extrait",
+      "console",
       "extrait de code source",
       "ligne à copier",
       "coloration syntaxique",
@@ -320,26 +451,42 @@ export default {
     ],
   },
   "code-input": {
-    use: "Cases de code à usage unique compatibles remplissage",
+    use: "Saisir un numéro de vérification à usage unique",
     words: [
+      "code unique",
+      "double facteur",
+      "code secret",
+      "vérification",
       "code de vérification",
       "double authentification",
-      "code secret",
       "validation par SMS",
     ],
   },
   collapsible: {
-    use: "Bloc unique à déplier sans élargir son conteneur",
+    use: "Ouvrir ou refermer une seule section sans élargir",
     words: [
-      "section ouvrante",
+      "déplier",
+      "replier",
       "afficher plus",
+      "ouvrir",
+      "section ouvrante",
       "volet unique",
       "détail masqué",
     ],
   },
   combobox: {
-    use: "Sélection filtrable au clavier parmi de nombreux choix",
+    use: "Taper pour filtrer une longue liste de choix",
     words: [
+      "liste déroulante",
+      "sélecteur",
+      "menu déroulant",
+      "choix multiple",
+      "plusieurs",
+      "cases à cocher",
+      "chercher",
+      "recherche",
+      "filtrer",
+      "trouver",
       "saisie semi-automatique",
       "liste filtrable",
       "choix multiple à puces",
@@ -347,8 +494,16 @@ export default {
     ],
   },
   command: {
-    use: "Palette de recherche rapide d’actions et de pages",
+    use: "Taper un mot pour lancer toute action de l’app",
     words: [
+      "raccourci",
+      "touche",
+      "clavier",
+      "combinaison",
+      "chercher",
+      "recherche",
+      "filtrer",
+      "trouver",
       "palette de commandes",
       "lanceur clavier",
       "recherche globale",
@@ -356,7 +511,7 @@ export default {
     ],
   },
   comments: {
-    use: "Écran complet d’échanges et réponses sous un contenu",
+    use: "Lire et répondre dans un fil de discussion imbriqué",
     words: [
       "espace de discussion",
       "réactions des lecteurs",
@@ -365,8 +520,12 @@ export default {
     ],
   },
   comparison: {
-    use: "Deux à quatre éléments face à face selon leurs écarts",
+    use: "Mettre deux à quatre choix face à face par atouts",
     words: [
+      "comparer",
+      "comparaison",
+      "côte à côte",
+      "écarts",
       "tableau comparatif",
       "différences côte à côte",
       "matrice de fonctions",
@@ -374,8 +533,16 @@ export default {
     ],
   },
   composer: {
-    use: "Champ de prompt auto-extensible avec fichiers et arrêt",
+    use: "Écrire à l’IA avec pièces jointes et voix",
     words: [
+      "discussion",
+      "messagerie",
+      "assistant",
+      "échange",
+      "consigne",
+      "question",
+      "zone de saisie",
+      "demander",
       "saisie pour l’agent",
       "boîte de question IA",
       "barre d’envoi",
@@ -383,7 +550,7 @@ export default {
     ],
   },
   connections: {
-    use: "Écran complet de gestion des services tiers reliés",
+    use: "Gérer les comptes et services tiers reliés",
     words: [
       "intégrations externes",
       "applications reliées",
@@ -392,7 +559,7 @@ export default {
     ],
   },
   "connections-in-chat": {
-    use: "Écran complet reliant un service externe dans le fil",
+    use: "Relier un compte externe sans quitter la discussion",
     words: [
       "liaison de compte",
       "autorisation en discussion",
@@ -401,8 +568,13 @@ export default {
     ],
   },
   "content-transition": {
-    use: "Enchaîne deux vues en fondu en adaptant la hauteur",
+    use: "Fondre deux vues sur place en adaptant la hauteur",
     words: [
+      "animation",
+      "fondu",
+      "transition",
+      "mouvement",
+      "apparition",
       "changement de bloc animé",
       "adaptation de hauteur",
       "fondu enchaîné",
@@ -410,8 +582,11 @@ export default {
     ],
   },
   "context-menu": {
-    use: "Commandes ouvertes sous le pointeur au clic droit",
+    use: "Ouvrir des actions à l’endroit d’un clic droit",
     words: [
+      "clic droit",
+      "menu contextuel",
+      "menu secondaire",
       "clic secondaire",
       "actions du pointeur",
       "options au clic droit",
@@ -419,7 +594,7 @@ export default {
     ],
   },
   "context-meter": {
-    use: "Petit anneau affichant l’occupation du contexte IA",
+    use: "Voir la part de mémoire occupée par l’échange",
     words: [
       "fenêtre de contexte",
       "consommation de jetons",
@@ -428,7 +603,7 @@ export default {
     ],
   },
   dashboard: {
-    use: "Écran complet d’indicateurs clés et tableaux métier",
+    use: "Suivre chiffres clés, courbes d’activité et relevés",
     words: [
       "vue d’ensemble métier",
       "suivi d’activité",
@@ -437,8 +612,24 @@ export default {
     ],
   },
   "data-table": {
-    use: "Grille de données avec tri, recherche et sélection",
+    use: "Trier, chercher, cocher et paginer de gros tableaux",
     words: [
+      "action groupée",
+      "sélection multiple",
+      "par lot",
+      "chercher",
+      "recherche",
+      "filtrer",
+      "trouver",
+      "tableau",
+      "grille",
+      "lignes",
+      "colonnes",
+      "relevé",
+      "trier",
+      "tri",
+      "paginer",
+      "filtrer les colonnes",
       "grille de données",
       "tri de colonnes",
       "sélection de lignes",
@@ -446,12 +637,27 @@ export default {
     ],
   },
   "date-label": {
-    use: "Date écrite en toutes lettres avec le jour de semaine",
-    words: ["date complète", "jour et mois", "date formatée", "quantième"],
+    use: "Écrire une date en toutes lettres avec son jour",
+    words: [
+      "date",
+      "jour",
+      "calendrier",
+      "période",
+      "échéance",
+      "date complète",
+      "jour et mois",
+      "date formatée",
+      "quantième",
+    ],
   },
   "date-picker": {
-    use: "Champ pour choisir un jour ou une période au formulaire",
+    use: "Choisir un jour ou une période dans un formulaire",
     words: [
+      "date",
+      "jour",
+      "calendrier",
+      "période",
+      "échéance",
       "choix de date",
       "période du calendrier",
       "saisie de dates",
@@ -459,8 +665,15 @@ export default {
     ],
   },
   dialog: {
-    use: "Fenêtre modale centrée bloquant le reste de l’écran",
+    use: "Ouvrir une tâche dans une fenêtre au premier plan",
     words: [
+      "modale",
+      "fenêtre",
+      "popup",
+      "dialogue",
+      "superposition",
+      "boîte de dialogue",
+      "ouverture",
       "fenêtre modale",
       "formulaire superposé",
       "écran surgissant",
@@ -468,17 +681,25 @@ export default {
     ],
   },
   dictation: {
-    use: "Bouton micro et barre d’écoute pour saisir à la voix",
+    use: "Dicter un message à la voix dans la zone de saisie",
     words: [
+      "micro",
+      "dictée",
+      "voix vers texte",
+      "transcription",
       "reconnaissance vocale",
       "saisie vocale",
-      "transcription",
       "parler pour écrire",
     ],
   },
   "document-view": {
-    use: "Pièce ou reçu mettant en lumière les zones extraites",
+    use: "Grossir les zones lues sur une pièce numérisée",
     words: [
+      "source",
+      "référence",
+      "citation",
+      "note",
+      "preuve",
       "visionneuse de justificatif",
       "lecture de reçu",
       "zones surlignées",
@@ -486,17 +707,24 @@ export default {
     ],
   },
   drawer: {
-    use: "Panneau glissant du bord sans quitter le contexte",
+    use: "Glisser un volet du bord en gardant la page visible",
     words: [
+      "tiroir",
       "panneau latéral",
+      "volet",
+      "feuille basse",
       "feuille inférieure",
       "volet coulissant",
       "panneau de détail",
     ],
   },
   "elapsed-time": {
-    use: "Chronomètre comptant en direct depuis un départ",
+    use: "Compter en direct le temps écoulé depuis un départ",
     words: [
+      "durée",
+      "chronomètre",
+      "temps écoulé",
+      "minuteur",
       "chronomètre actif",
       "durée en cours",
       "compteur de secondes",
@@ -504,8 +732,11 @@ export default {
     ],
   },
   "empty-state": {
-    use: "Encadré d’accueil avec action quand une vue est vide",
+    use: "Expliquer une vue vide et proposer un premier geste",
     words: [
+      "vide",
+      "aucune donnée",
+      "rien",
       "aucun résultat",
       "liste vierge",
       "écran de départ",
@@ -513,8 +744,17 @@ export default {
     ],
   },
   "error-boundary": {
-    use: "Isole une erreur d’exécution sans bloquer la page",
+    use: "Contenir une panne locale sans casser toute la page",
     words: [
+      "échec",
+      "erreur",
+      "échoué",
+      "panne",
+      "problème",
+      "plantage",
+      "panne d'écran",
+      "secours",
+      "isoler erreur",
       "capture d’erreur",
       "repli de secours",
       "isolation de panne",
@@ -522,7 +762,7 @@ export default {
     ],
   },
   "expense-report": {
-    use: "Écran complet de saisie et suivi des notes de frais",
+    use: "Rassembler reçus et montants pour remboursement",
     words: [
       "notes de frais",
       "remboursement",
@@ -531,8 +771,18 @@ export default {
     ],
   },
   feedback: {
-    use: "Bouton affichant chargement puis coche de réussite",
+    use: "Indiquer l’attente puis la réussite sur place",
     words: [
+      "réussi",
+      "enregistré",
+      "terminé",
+      "succès",
+      "fait",
+      "envoyer",
+      "soumettre",
+      "lancer",
+      "valider",
+      "appliquer",
       "action asynchrone",
       "bouton à chargement",
       "confirmation intégrée",
@@ -540,8 +790,17 @@ export default {
     ],
   },
   field: {
-    use: "Entoure un contrôle de son libellé, aide et erreur",
+    use: "Entourer un contrôle de son titre et d’une aide",
     words: [
+      "échec",
+      "erreur",
+      "échoué",
+      "panne",
+      "problème",
+      "invalide",
+      "requis",
+      "obligatoire",
+      "saisie erronée",
       "ligne de formulaire",
       "message d’erreur",
       "libellé de saisie",
@@ -549,8 +808,11 @@ export default {
     ],
   },
   "file-changes": {
-    use: "Fichiers modifiés par l’IA groupés avec lignes changées",
+    use: "Lister par dossier les fichiers touchés par une IA",
     words: [
+      "différences",
+      "fichiers modifiés",
+      "ajouts retraits",
       "résumé des modifications",
       "fichiers touchés",
       "ajouts et retraits",
@@ -558,11 +820,20 @@ export default {
     ],
   },
   "file-drop": {
-    use: "Zone de dépôt de fichiers avec contrôle de taille",
-    words: ["téléversement", "glisser-déposer", "envoi de document", "dépôt"],
+    use: "Glisser ou choisir des fichiers dans un formulaire",
+    words: [
+      "téléverser",
+      "joindre",
+      "fichier",
+      "déposer",
+      "téléversement",
+      "glisser-déposer",
+      "envoi de document",
+      "dépôt",
+    ],
   },
   files: {
-    use: "Écran complet d’exploration de dossiers et documents",
+    use: "Explorer des dossiers et classer ses documents",
     words: [
       "gestionnaire de documents",
       "espace de stockage",
@@ -571,7 +842,7 @@ export default {
     ],
   },
   "finding-list": {
-    use: "Faits extraits renvoyant chacun au passage d’origine",
+    use: "Relier chaque fait extrait à son passage source",
     words: [
       "points relevés",
       "faits repérés",
@@ -580,7 +851,7 @@ export default {
     ],
   },
   "gift-card": {
-    use: "Carte cadeau avec message, échéance et solde vivant",
+    use: "Présenter un bon offert avec mot doux et solde",
     words: [
       "bon cadeau numérique",
       "avoir boutique",
@@ -589,7 +860,7 @@ export default {
     ],
   },
   guide: {
-    use: "Écran complet de tutoriel expliquant une marche à suivre",
+    use: "Suivre un tutoriel étape par étape dès le début",
     words: [
       "marche à suivre",
       "manuel de prise en main",
@@ -598,7 +869,7 @@ export default {
     ],
   },
   "help-center": {
-    use: "Écran complet de foire aux questions et guides d’aide",
+    use: "Chercher des réponses dans les fiches d’aide",
     words: [
       "base de connaissances",
       "portail d’entraide",
@@ -607,7 +878,7 @@ export default {
     ],
   },
   "holiday-stay": {
-    use: "Écran complet de location saisonnière et réservation",
+    use: "Choisir dates et voyageurs pour louer un séjour",
     words: [
       "hébergement de vacances",
       "fiche d’hôtel",
@@ -616,7 +887,7 @@ export default {
     ],
   },
   icon: {
-    use: "Affiche toute icône Lucide en cinq tailles calibrées",
+    use: "Dessiner des pictogrammes nets de taille assortie",
     words: [
       "pictogramme vectoriel",
       "symbole graphique",
@@ -625,8 +896,11 @@ export default {
     ],
   },
   "inline-edit": {
-    use: "Texte comme un titre modifiable directement sur place",
+    use: "Lire un titre ou un nom puis cliquer pour l’éditer",
     words: [
+      "renommer",
+      "modifier sur place",
+      "éditer le titre",
       "modification directe",
       "renommer sur place",
       "titre modifiable",
@@ -634,7 +908,7 @@ export default {
     ],
   },
   input: {
-    use: "Saisie d’une seule ligne de texte court au formulaire",
+    use: "Saisir une seule courte ligne de texte",
     words: [
       "ligne de saisie",
       "texte court",
@@ -643,8 +917,12 @@ export default {
     ],
   },
   kbd: {
-    use: "Représente une touche ou un raccourci dans une ligne",
+    use: "Montrer une touche ou un raccourci du clavier",
     words: [
+      "raccourci",
+      "touche",
+      "clavier",
+      "combinaison",
       "raccourci clavier",
       "combinaison de touches",
       "symbole de touche",
@@ -652,7 +930,7 @@ export default {
     ],
   },
   "landing-page": {
-    use: "Écran complet de présentation commerciale d’un produit",
+    use: "Présenter un produit et donner envie d’essayer",
     words: [
       "page d’accueil produit",
       "vitrine commerciale",
@@ -661,7 +939,7 @@ export default {
     ],
   },
   "lazy-module": {
-    use: "Précharge un bloc lourd au survol sans clignotement",
+    use: "Précharger un écran lourd au survol ou au repos",
     words: [
       "préchargement",
       "import dynamique",
@@ -670,7 +948,7 @@ export default {
     ],
   },
   list: {
-    use: "Lignes cliquables ouvrant un élément avec son état",
+    use: "Aligner des lignes cliquables avec état et actions",
     words: [
       "rangées cliquables",
       "répertoire d’entrées",
@@ -679,7 +957,7 @@ export default {
     ],
   },
   "list-highlight": {
-    use: "Fond mobile suivant le survol dans une liste verticale",
+    use: "Glisser le fond actif d’une colonne faite maison",
     words: [
       "suivi du pointeur",
       "fond de ligne mobile",
@@ -688,7 +966,7 @@ export default {
     ],
   },
   magazine: {
-    use: "Écran complet de une éditoriale richement illustrée",
+    use: "Feuilleter la une illustrée d’une revue en ligne",
     words: [
       "une de presse",
       "revue numérique",
@@ -697,7 +975,7 @@ export default {
     ],
   },
   marker: {
-    use: "Ligne non-message signalant date ou événement du fil",
+    use: "Insérer une coupure de date ou d’état dans le fil",
     words: [
       "coupure temporelle",
       "événement système",
@@ -706,7 +984,7 @@ export default {
     ],
   },
   "mcp-servers": {
-    use: "Écran complet gérant les serveurs de contexte reliés",
+    use: "Gérer les serveurs d’outils reliés à l’agent",
     words: [
       "serveurs d’outils IA",
       "fournisseurs de contexte",
@@ -715,8 +993,12 @@ export default {
     ],
   },
   "member-card": {
-    use: "Carte de fidélité à points ou tampons avec code-barres",
+    use: "Montrer points ou tampons et tirer le code-barres",
     words: [
+      "points",
+      "fidélité",
+      "tampons",
+      "carte membre",
       "programme de fidélité",
       "cagnotte de points",
       "carte à tampons",
@@ -724,7 +1006,7 @@ export default {
     ],
   },
   "member-link": {
-    use: "Vérifie et rattache un numéro de fidélité à la saisie",
+    use: "Vérifier et relier un numéro de fidélité saisi",
     words: [
       "rattacher un compte fidélité",
       "numéro d’adhérent",
@@ -733,8 +1015,11 @@ export default {
     ],
   },
   menu: {
-    use: "Liste de commandes déclenchée par un bouton d’action",
+    use: "Dérouler des commandes au clic sur un contrôle",
     words: [
+      "liste déroulante",
+      "sélecteur",
+      "menu déroulant",
       "menu d’actions",
       "commandes déroulantes",
       "liste d’opérations",
@@ -742,7 +1027,7 @@ export default {
     ],
   },
   menubar: {
-    use: "Barre supérieure de menus déroulants style bureau",
+    use: "Aligner toutes les commandes en haut de l’écran",
     words: [
       "barre de menus",
       "menus d’application",
@@ -751,8 +1036,12 @@ export default {
     ],
   },
   message: {
-    use: "Bulle utilisateur ou réponse IA en flux dans le fil",
+    use: "Montrer un tour d’échange avec réponse en flux",
     words: [
+      "discussion",
+      "messagerie",
+      "assistant",
+      "échange",
       "bulle de dialogue",
       "tour de parole",
       "réponse générée",
@@ -760,7 +1049,7 @@ export default {
     ],
   },
   "message-editor": {
-    use: "Réécriture sur place d’un message envoyé et ses états",
+    use: "Réécrire un message envoyé et revoir ses versions",
     words: [
       "modifier un envoi",
       "corriger une question",
@@ -769,7 +1058,7 @@ export default {
     ],
   },
   "message-queue": {
-    use: "Messages mis en réserve pendant que l’agent répond",
+    use: "Mettre ses prochains envois en file d’attente",
     words: [
       "envois différés",
       "messages en réserve",
@@ -778,7 +1067,7 @@ export default {
     ],
   },
   metadata: {
-    use: "Faits compacts sur une ligne ou liste clé-valeur",
+    use: "Aligner de courts détails en paires clé-valeur",
     words: [
       "paires clé-valeur",
       "liste de définition",
@@ -787,7 +1076,7 @@ export default {
     ],
   },
   meter: {
-    use: "Part utilisée d’un quota fixe comme le stockage",
+    use: "Visualiser la part utilisée d’un quota ou espace",
     words: [
       "barre de quota",
       "occupation d’espace",
@@ -796,7 +1085,7 @@ export default {
     ],
   },
   "model-picker": {
-    use: "Menus discrets de modèle IA et d’effort de réflexion",
+    use: "Choisir le modèle IA et l’effort de réflexion",
     words: [
       "sélection de modèle",
       "niveau de réflexion",
@@ -805,8 +1094,11 @@ export default {
     ],
   },
   "navigation-menu": {
-    use: "En-tête de site web aux panneaux glissant en douceur",
+    use: "Ouvrir les rubriques principales en haut du site",
     words: [
+      "navigation",
+      "en-tête de site",
+      "menu principal",
       "méga-menu",
       "navigation principale",
       "barre de site",
@@ -814,8 +1106,26 @@ export default {
     ],
   },
   notice: {
-    use: "Message d’information posé durablement dans une page",
+    use: "Laisser un avertissement important sur la page",
     words: [
+      "échec",
+      "erreur",
+      "échoué",
+      "panne",
+      "problème",
+      "alerte",
+      "attention",
+      "avertissement",
+      "prudence",
+      "réussi",
+      "enregistré",
+      "terminé",
+      "succès",
+      "fait",
+      "notification",
+      "message",
+      "avis",
+      "annonce",
       "bandeau d’information",
       "avertissement fixe",
       "note encadrée",
@@ -823,8 +1133,12 @@ export default {
     ],
   },
   notifications: {
-    use: "Écran complet regroupant les alertes et nouveautés",
+    use: "Consulter ses alertes récentes et non lues",
     words: [
+      "notification",
+      "message",
+      "avis",
+      "annonce",
       "boîte de réception",
       "centre d’alertes",
       "nouvelles récentes",
@@ -832,8 +1146,13 @@ export default {
     ],
   },
   "number-field": {
-    use: "Saisie de nombre exact avec unité et boutons de pas",
+    use: "Saisir un nombre exact avec boutons de pas et unité",
     words: [
+      "quantité",
+      "montant",
+      "plus moins",
+      "compteur",
+      "pas",
       "compteur numérique",
       "saisie de quantité",
       "valeur chiffrée",
@@ -841,8 +1160,16 @@ export default {
     ],
   },
   "order-savings": {
-    use: "Déduction successive des points, cartes et codes",
+    use: "Déduire points et remises du montant à régler",
     words: [
+      "code promo",
+      "bon",
+      "réduction",
+      "chèque cadeau",
+      "points",
+      "fidélité",
+      "tampons",
+      "carte membre",
       "utilisation de points",
       "remises cumulées",
       "réductions panier",
@@ -850,16 +1177,20 @@ export default {
     ],
   },
   "order-summary": {
-    use: "Détail des articles et du montant avant règlement",
+    use: "Vérifier articles, frais et total avant de payer",
     words: [
+      "total",
+      "panier",
+      "récapitulatif",
+      "reçu",
+      "facture",
       "récapitulatif de commande",
       "sous-total",
       "détail du panier",
-      "facture",
     ],
   },
   orders: {
-    use: "Écran complet de suivi des commandes et expéditions",
+    use: "Suivre les achats clients, paiements et colis",
     words: [
       "gestion des ventes",
       "historique d’achats",
@@ -868,7 +1199,7 @@ export default {
     ],
   },
   page: {
-    use: "Structure plein écran multi-colonne ou carte centrée",
+    use: "Bâtir un écran multi-colonnes ou une carte centrée",
     words: [
       "gabarit d’écran",
       "structure multi-colonne",
@@ -877,16 +1208,19 @@ export default {
     ],
   },
   "page-contents": {
-    use: "Plan fixe de la page marquant la section en lecture",
+    use: "Repérer la section lue dans un sommaire fixe",
     words: [
+      "sommaire",
       "table des matières",
+      "plan",
+      "titres",
       "plan de l’article",
       "ancres de section",
       "navigation de lecture",
     ],
   },
   "page-header": {
-    use: "Bandeau supérieur réunissant chemin, titre et actions",
+    use: "Coiffer un écran du chemin, titre et actions clés",
     words: [
       "bandeau de titre",
       "haut d’écran",
@@ -895,17 +1229,23 @@ export default {
     ],
   },
   pagination: {
-    use: "Navigation page par page au bas d’une longue liste",
+    use: "Parcourir une longue liste page après page",
     words: [
-      "numéros de page",
+      "pagination",
       "page suivante",
+      "page précédente",
+      "numéros de page",
       "découpage en pages",
       "navigation de liste",
     ],
   },
   "payment-card": {
-    use: "Visuel de carte bancaire suivant la saisie et le dos",
+    use: "Illustrer une carte bancaire qui suit la saisie",
     words: [
+      "payer",
+      "paiement",
+      "carte bancaire",
+      "règlement",
       "aperçu carte bleue",
       "retournement cryptogramme",
       "carte enregistrée",
@@ -913,17 +1253,28 @@ export default {
     ],
   },
   "payment-method": {
-    use: "Moyens de paiement triés par pays s’ouvrant sur place",
+    use: "Choisir un moyen de règlement et le renseigner",
     words: [
-      "moyen de règlement",
+      "payer",
+      "paiement",
       "carte bancaire",
+      "règlement",
+      "moyen de règlement",
       "portefeuille",
       "choix de paiement",
     ],
   },
   plan: {
-    use: "Liste évolutive des tâches prévues par un agent IA",
+    use: "Suivre la liste des tâches menées par un agent",
     words: [
+      "travail de l'agent",
+      "étapes",
+      "exécution",
+      "suivi",
+      "tâches",
+      "liste à faire",
+      "plan",
+      "programme",
       "liste de tâches IA",
       "feuille de route",
       "suivi de mission",
@@ -931,8 +1282,12 @@ export default {
     ],
   },
   popover: {
-    use: "Petit panneau ancré pour des filtres ou trois champs",
+    use: "Ouvrir quelques réglages près du contrôle pressé",
     words: [
+      "astuce",
+      "infobulle",
+      "aide au survol",
+      "indice",
       "bulle flottante",
       "panneau de filtre",
       "encadré contextuel",
@@ -940,7 +1295,7 @@ export default {
     ],
   },
   "portal-host": {
-    use: "Garde menus et fenêtres dans une vue incrustée",
+    use: "Garder les bulles dans une fenêtre détachée",
     words: [
       "fenêtre incrustée",
       "cible de rendu",
@@ -949,8 +1304,13 @@ export default {
     ],
   },
   presence: {
-    use: "Gère l’animation d’entrée et de sortie d’un bloc",
+    use: "Animer l’apparition et le départ de vos blocs",
     words: [
+      "animation",
+      "fondu",
+      "transition",
+      "mouvement",
+      "apparition",
       "transition d’apparition",
       "montage animé",
       "fondu de sortie",
@@ -958,8 +1318,12 @@ export default {
     ],
   },
   "preview-card": {
-    use: "Aperçu au survol d’un lien avec résumé et attributs",
+    use: "Apercevoir le résumé d’un lien simplement au survol",
     words: [
+      "aperçu",
+      "coup d'œil",
+      "carte au survol",
+      "résumé",
       "aperçu de lien",
       "bulle de survol",
       "résumé d’adresse",
@@ -967,8 +1331,13 @@ export default {
     ],
   },
   price: {
-    use: "Montant lisible avec ancien tarif, base ou période",
+    use: "Afficher un tarif avec ancien prix, unité ou départ",
     words: [
+      "prix",
+      "tarif",
+      "coût",
+      "remise",
+      "montant",
       "affichage tarifaire",
       "tarif remisé",
       "coût unitaire",
@@ -976,8 +1345,17 @@ export default {
     ],
   },
   "price-offers": {
-    use: "Même article comparé entre marchands au coût total",
+    use: "Comparer un même article chez divers marchands",
     words: [
+      "comparer",
+      "comparaison",
+      "côte à côte",
+      "écarts",
+      "prix",
+      "tarif",
+      "coût",
+      "remise",
+      "montant",
       "comparateur de marchands",
       "meilleur tarif livré",
       "offres vendeurs",
@@ -985,11 +1363,11 @@ export default {
     ],
   },
   "pricing-plans": {
-    use: "Écran complet comparant des formules d’abonnement",
+    use: "Comparer les offres et choisir son abonnement",
     words: ["tarifs", "formules", "abonnements", "grille tarifaire"],
   },
   "product-listing": {
-    use: "Écran complet de catalogue marchand avec tri et filtres",
+    use: "Filtrer et trier des articles dans une boutique",
     words: [
       "grille marchande",
       "catalogue produits",
@@ -998,7 +1376,7 @@ export default {
     ],
   },
   "product-page": {
-    use: "Écran complet de fiche article avec galerie et achat",
+    use: "Voir photos, détails et tarif puis mettre au panier",
     words: [
       "fiche produit",
       "détail d’article",
@@ -1007,8 +1385,14 @@ export default {
     ],
   },
   progress: {
-    use: "Barre d’avancement d’une tâche à la fin connue",
+    use: "Montrer jusqu’où une tâche en cours a déjà avancé",
     words: [
+      "chargement",
+      "attente",
+      "patienter",
+      "charger",
+      "sablier",
+      "en cours",
       "barre d’avancement",
       "pourcentage accompli",
       "état d’envoi",
@@ -1016,8 +1400,11 @@ export default {
     ],
   },
   "proposed-change": {
-    use: "Retouche proposée par l’IA à accepter dans le texte",
+    use: "Accepter ou écarter sur place une retouche proposée",
     words: [
+      "suggestion",
+      "proposition",
+      "accepter ou refuser",
       "suggestion de réécriture",
       "correction en place",
       "révision proposée",
@@ -1025,7 +1412,7 @@ export default {
     ],
   },
   prose: {
-    use: "Mise en forme typographique de texte long issu du HTML",
+    use: "Mettre en page un long écrit avec titres et notes",
     words: [
       "texte enrichi",
       "rendu éditorial",
@@ -1034,7 +1421,7 @@ export default {
     ],
   },
   questionnaire: {
-    use: "Questions de précision posées étape par étape par l’IA",
+    use: "Répondre pas à pas aux questions de précision d’IA",
     words: [
       "questions de cadrage",
       "assistant à étapes",
@@ -1043,8 +1430,12 @@ export default {
     ],
   },
   "radio-group": {
-    use: "Choix unique parmi deux à cinq options ou vignettes",
+    use: "Choisir une option quand chacune demande une phrase",
     words: [
+      "choix unique",
+      "choisir un",
+      "bouton radio",
+      "option",
       "choix exclusif",
       "vignettes de taille",
       "nuancier de choix",
@@ -1052,7 +1443,7 @@ export default {
     ],
   },
   "ranked-choice": {
-    use: "Trois options qui se reclassent selon vos priorités",
+    use: "Classer trois pistes selon ses propres priorités",
     words: [
       "tri par critères",
       "classement pondéré",
@@ -1061,8 +1452,12 @@ export default {
     ],
   },
   rating: {
-    use: "Note de une à cinq étoiles à lire ou à attribuer",
+    use: "Donner ou consulter une note sur cinq étoiles",
     words: [
+      "étoiles",
+      "note",
+      "avis",
+      "évaluation",
       "notation par étoiles",
       "moyenne des avis",
       "score sur cinq",
@@ -1070,8 +1465,10 @@ export default {
     ],
   },
   "read-aloud": {
-    use: "Lit une réponse IA à voix haute avec pause et arrêt",
+    use: "Écouter une réponse lue à voix haute",
     words: [
+      "lecture vocale",
+      "voix haute",
       "synthèse vocale",
       "écouter la réponse",
       "voix de lecture",
@@ -1079,8 +1476,11 @@ export default {
     ],
   },
   reasoning: {
-    use: "Bloc de réflexion IA déplié en direct puis replié",
+    use: "Dévoiler la réflexion de l’IA avant sa réponse",
     words: [
+      "réflexion",
+      "raisonnement",
+      "analyse en cours",
       "chaîne de pensée",
       "trace de réflexion",
       "monologue interne",
@@ -1088,8 +1488,12 @@ export default {
     ],
   },
   recording: {
-    use: "Enregistrement vocal avec onde, texte et moments clés",
+    use: "Écouter un audio calé sur l’onde et les paroles",
     words: [
+      "micro",
+      "dictée",
+      "voix vers texte",
+      "transcription",
       "lecteur avec transcription",
       "mémo vocal",
       "audio de réunion",
@@ -1097,17 +1501,23 @@ export default {
     ],
   },
   "redeem-code": {
-    use: "Saisie d’un code promo ou cadeau affichant son effet",
+    use: "Appliquer un bon promotionnel et voir l’avantage",
     words: [
+      "code promo",
+      "bon",
+      "réduction",
+      "chèque cadeau",
       "code promotionnel",
       "bon de réduction",
-      "chèque cadeau",
       "coupon avantage",
     ],
   },
   resizable: {
-    use: "Panneaux fendus horizontalement ou verticalement",
+    use: "Tirer la frontière entre deux volets pour partager",
     words: [
+      "vue divisée",
+      "deux volets",
+      "redimensionner",
       "double panneau",
       "vue partagée",
       "séparation glissante",
@@ -1115,7 +1525,7 @@ export default {
     ],
   },
   "resizable-frame": {
-    use: "Cadre d’aperçu étirable par l’extérieur pour tester",
+    use: "Tirer le bord d’un cadre pour tester l’adaptation",
     words: [
       "testeur de largeur",
       "aperçu adaptatif",
@@ -1124,7 +1534,7 @@ export default {
     ],
   },
   "review-strip": {
-    use: "Barre suivant et précédent entre valeurs à relire",
+    use: "Sauter d’un champ à vérifier à l’autre",
     words: [
       "navigation de relecture",
       "contrôle des champs IA",
@@ -1133,17 +1543,23 @@ export default {
     ],
   },
   "scroll-area": {
-    use: "Zone à défilement fluide avec fondus sur les bords",
+    use: "Parcourir un long contenu aux bords fondus",
     words: [
-      "conteneur défilant",
+      "défilement",
       "barre de défilement",
+      "parcourir",
+      "conteneur défilant",
       "débordement masqué",
       "vue glissante",
     ],
   },
   "search-field": {
-    use: "Champ de filtrage ou requête muni d’un bouton effacer",
+    use: "Filtrer par mot-clé avec effacement rapide",
     words: [
+      "chercher",
+      "recherche",
+      "filtrer",
+      "trouver",
       "barre de recherche",
       "saisie de filtre",
       "champ à effacement",
@@ -1151,17 +1567,24 @@ export default {
     ],
   },
   "secret-field": {
-    use: "Saisie masquée de clé ou jeton gardant la fin visible",
+    use: "Saisir une clé confidentielle en la masquant",
     words: [
+      "mot de passe",
       "clé secrète",
+      "jeton",
+      "masqué",
       "jeton d’accès",
       "saisie masquée",
       "identifiant secret",
     ],
   },
   "segmented-control": {
-    use: "Choix visible entre deux à quatre modes très courts",
+    use: "Choisir entre deux à quatre courts choix alignés",
     words: [
+      "choix unique",
+      "choisir un",
+      "bouton radio",
+      "option",
       "sélecteur de mode",
       "bascule de vue",
       "choix en pilule",
@@ -1169,8 +1592,18 @@ export default {
     ],
   },
   select: {
-    use: "Choix composé parmi cinq à vingt options connues",
+    use: "Choisir parmi vos options à icône ou deux lignes",
     words: [
+      "liste déroulante",
+      "sélecteur",
+      "menu déroulant",
+      "choix unique",
+      "choisir un",
+      "bouton radio",
+      "option",
+      "choix multiple",
+      "plusieurs",
+      "cases à cocher",
       "menu d’options",
       "sélection dans une liste",
       "choix de formulaire",
@@ -1178,7 +1611,7 @@ export default {
     ],
   },
   "selection-indicator": {
-    use: "Fond glissant sous l’élément actif d’un contrôle",
+    use: "Glisser le fond actif sous votre rangée maison",
     words: [
       "pastille glissante",
       "repère actif animé",
@@ -1187,8 +1620,12 @@ export default {
     ],
   },
   separator: {
-    use: "Filet visuel séparant deux groupes d’éléments proches",
+    use: "Tracer un filet discret entre deux groupes",
     words: [
+      "séparateur",
+      "filet",
+      "ligne",
+      "coupure",
       "filet de séparation",
       "ligne horizontale",
       "trait diviseur",
@@ -1196,12 +1633,21 @@ export default {
     ],
   },
   settings: {
-    use: "Écran complet de préférences et réglages du compte",
+    use: "Régler son compte et ses préférences d’application",
     words: ["préférences", "paramètres du compte", "configuration", "profil"],
   },
   "shimmer-text": {
-    use: "Court libellé d’activité parcouru d’un reflet doux",
+    use: "Signaler un travail actif par un reflet léger",
     words: [
+      "chargement",
+      "attente",
+      "patienter",
+      "charger",
+      "sablier",
+      "en cours",
+      "réflexion",
+      "raisonnement",
+      "analyse en cours",
       "statut lumineux",
       "texte d’attente animé",
       "reflet en cours",
@@ -1209,8 +1655,11 @@ export default {
     ],
   },
   sidebar: {
-    use: "Navigation latérale groupée, filtrable et repliable",
+    use: "Naviguer dans l’app via un volet latéral pliable",
     words: [
+      "navigation",
+      "en-tête de site",
+      "menu principal",
       "menu latéral",
       "colonne de navigation",
       "rail d’icônes",
@@ -1218,7 +1667,7 @@ export default {
     ],
   },
   "sign-in": {
-    use: "Écran complet d’authentification et d’accès au compte",
+    use: "Ouvrir sa session par courriel ou compte externe",
     words: [
       "connexion utilisateur",
       "formulaire d’accès",
@@ -1227,8 +1676,15 @@ export default {
     ],
   },
   "simple-select": {
-    use: "Choix alimenté par des données aux chiffres alignés",
+    use: "Transformer des données chiffrées en choix prêts",
     words: [
+      "liste déroulante",
+      "sélecteur",
+      "menu déroulant",
+      "choix unique",
+      "choisir un",
+      "bouton radio",
+      "option",
       "menu de sélection",
       "choix rapide",
       "colonnes alignées",
@@ -1236,8 +1692,14 @@ export default {
     ],
   },
   skeleton: {
-    use: "Barre d’attente calibrée sur un mot, image ou bouton",
+    use: "Réserver la barre grise d’un mot ou d’une image",
     words: [
+      "chargement",
+      "attente",
+      "patienter",
+      "charger",
+      "sablier",
+      "en cours",
       "rectangle d’attente",
       "espace réservé court",
       "barre fantôme",
@@ -1245,8 +1707,14 @@ export default {
     ],
   },
   "skeleton-shape": {
-    use: "Silhouettes d’attente calées sur des cartes ou listes",
+    use: "Dessiner la silhouette grise d’un bloc attendu",
     words: [
+      "chargement",
+      "attente",
+      "patienter",
+      "charger",
+      "sablier",
+      "en cours",
       "gabarit de chargement",
       "silhouette d’article",
       "attente structurée",
@@ -1254,7 +1722,7 @@ export default {
     ],
   },
   skills: {
-    use: "Écran complet des capacités activables pour un agent",
+    use: "Activer des capacités supplémentaires pour l’IA",
     words: [
       "catalogue de capacités",
       "modules d’agent",
@@ -1263,8 +1731,13 @@ export default {
     ],
   },
   slider: {
-    use: "Piste glissante pour une valeur approximative",
+    use: "Tirer un curseur pour choisir une valeur souple",
     words: [
+      "plage",
+      "curseur",
+      "échelle",
+      "volume",
+      "intervalle",
       "jauge glissante",
       "plage de valeurs",
       "réglage progressif",
@@ -1272,8 +1745,12 @@ export default {
     ],
   },
   "source-conflict": {
-    use: "Deux sources contradictoires côte à côte à trancher",
+    use: "Confronter deux sources opposées pour trancher",
     words: [
+      "comparer",
+      "comparaison",
+      "côte à côte",
+      "écarts",
       "contradiction de sources",
       "versions opposées",
       "arbitrage de preuves",
@@ -1281,8 +1758,14 @@ export default {
     ],
   },
   spinner: {
-    use: "Roue d’attente indéterminée accordée au texte courant",
+    use: "Indiquer par rotation une attente imprévisible",
     words: [
+      "chargement",
+      "attente",
+      "patienter",
+      "charger",
+      "sablier",
+      "en cours",
       "roue de chargement",
       "indicateur d’attente",
       "activité en cours",
@@ -1290,7 +1773,7 @@ export default {
     ],
   },
   "stable-width-text": {
-    use: "Anime un jeu connu de libellés sans bouger la largeur",
+    use: "Changer de mot connu sans décaler les voisins",
     words: [
       "largeur constante",
       "libellé sans saut",
@@ -1299,8 +1782,12 @@ export default {
     ],
   },
   "stat-tile": {
-    use: "Chiffre clé intitulé avec son écart sur la période",
+    use: "Mettre en avant un chiffre clé et son écart récent",
     words: [
+      "indicateur",
+      "chiffre clé",
+      "mesure",
+      "tendance",
       "indicateur chiffré",
       "carte de mesure",
       "variation clé",
@@ -1308,7 +1795,7 @@ export default {
     ],
   },
   "status-page": {
-    use: "Écran complet de disponibilité et suivi des incidents",
+    use: "Suivre l’état des services et l’historique",
     words: [
       "disponibilité des services",
       "santé du système",
@@ -1317,8 +1804,12 @@ export default {
     ],
   },
   "step-track": {
-    use: "Suivi de trois à cinq étapes fixes d’un parcours",
+    use: "Situer l’avancement sur trois à cinq étapes fixes",
     words: [
+      "étapes",
+      "progression",
+      "assistant",
+      "parcours",
       "barre d’étapes",
       "avancement de dossier",
       "suivi de colis",
@@ -1326,7 +1817,7 @@ export default {
     ],
   },
   "sub-agent": {
-    use: "Tâche déléguée par l’IA avec étapes et bilan final",
+    use: "Suivre la mission déléguée à un sous-agent",
     words: [
       "agent délégué",
       "tâche confiée",
@@ -1335,8 +1826,12 @@ export default {
     ],
   },
   suggestion: {
-    use: "Puces de relance envoyées d’une pression dans le fil",
+    use: "Proposer des questions prêtes à envoyer en un geste",
     words: [
+      "consigne",
+      "question",
+      "zone de saisie",
+      "demander",
       "idées de questions",
       "réponses rapides",
       "amorces de discussion",
@@ -1344,7 +1839,7 @@ export default {
     ],
   },
   "support-request": {
-    use: "Écran complet d’ouverture d’une demande d’assistance",
+    use: "Décrire un problème pour contacter l’assistance",
     words: [
       "ticket d’assistance",
       "signalement de bogue",
@@ -1353,8 +1848,12 @@ export default {
     ],
   },
   surface: {
-    use: "Conteneur stylé aux angles du thème pour vos blocs",
+    use: "Poser un fond sobre pour votre propre agencement",
     words: [
+      "boîte",
+      "panneau",
+      "encadré",
+      "fond",
       "fond thématique",
       "bloc de base",
       "cadre personnalisé",
@@ -1362,8 +1861,12 @@ export default {
     ],
   },
   switch: {
-    use: "Réglage binaire oui-non qui s’applique à l’instant",
+    use: "Activer ou couper un réglage avec effet immédiat",
     words: [
+      "interrupteur",
+      "activer",
+      "désactiver",
+      "marche arrêt",
       "bascule immédiate",
       "activation directe",
       "réglage marche-arrêt",
@@ -1371,8 +1874,13 @@ export default {
     ],
   },
   table: {
-    use: "Lignes et colonnes statiques pour comparer des données",
+    use: "Lire et comparer des lignes et des colonnes",
     words: [
+      "tableau",
+      "grille",
+      "lignes",
+      "colonnes",
+      "relevé",
       "grille de valeurs",
       "lignes comparées",
       "données tabulaires",
@@ -1380,7 +1888,7 @@ export default {
     ],
   },
   tabs: {
-    use: "Bascule entre panneaux voisins à largeur maîtrisée",
+    use: "Basculer entre plusieurs vues au même endroit",
     words: [
       "changement de vue",
       "panneaux par vue",
@@ -1389,7 +1897,7 @@ export default {
     ],
   },
   team: {
-    use: "Écran complet de gestion des membres et des rôles",
+    use: "Gérer les membres, leurs rôles et les invitations",
     words: [
       "annuaire d’équipe",
       "gestion des rôles",
@@ -1398,17 +1906,25 @@ export default {
     ],
   },
   terminal: {
-    use: "Sortie console en direct d’une commande de l’agent",
+    use: "Suivre en direct une commande lancée par l’agent",
     words: [
+      "terminal",
+      "ligne de commande",
+      "console",
+      "sortie",
       "console système",
       "sortie de commande",
       "journal d’exécution",
-      "ligne de commande",
     ],
   },
   "text-morph": {
-    use: "Anime sur place les lettres modifiées d’un texte court",
+    use: "Transformer sur place des chiffres ou des mots",
     words: [
+      "animation",
+      "fondu",
+      "transition",
+      "mouvement",
+      "apparition",
       "transition de caractères",
       "compteur animé",
       "changement de lettres",
@@ -1416,8 +1932,12 @@ export default {
     ],
   },
   textarea: {
-    use: "Saisie sur plusieurs lignes grandissant avec l’écrit",
+    use: "Écrire plusieurs lignes dans un cadre extensible",
     words: [
+      "texte long",
+      "commentaire",
+      "plusieurs lignes",
+      "note",
       "texte multiligne",
       "commentaire libre",
       "rédaction longue",
@@ -1425,12 +1945,23 @@ export default {
     ],
   },
   "time-range-picker": {
-    use: "Choix d’une heure de début et de fin sur un jour",
-    words: ["créneau horaire", "heures d’ouverture", "début et fin", "horaire"],
+    use: "Choisir une heure de début et de fin sur un jour",
+    words: [
+      "heure",
+      "horaire",
+      "créneau",
+      "début et fin",
+      "créneau horaire",
+      "heures d’ouverture",
+    ],
   },
   timeline: {
-    use: "Entrées datées en série pour un historique ou suivi",
+    use: "Parcourir par date l’historique d’un dossier",
     words: [
+      "historique",
+      "journal",
+      "activité",
+      "événements",
       "fil historique",
       "journal d’événements",
       "suivi chronologique",
@@ -1438,8 +1969,30 @@ export default {
     ],
   },
   toast: {
-    use: "Message temporaire d’arrière-plan ou avec annulation",
+    use: "Annoncer une action finie avant de disparaître",
     words: [
+      "échec",
+      "erreur",
+      "échoué",
+      "panne",
+      "problème",
+      "alerte",
+      "attention",
+      "avertissement",
+      "prudence",
+      "réussi",
+      "enregistré",
+      "terminé",
+      "succès",
+      "fait",
+      "annuler",
+      "rétablir",
+      "revenir",
+      "défaire",
+      "notification",
+      "message",
+      "avis",
+      "annonce",
       "notification fugace",
       "alerte d’annulation",
       "bandeau éphémère",
@@ -1447,7 +2000,7 @@ export default {
     ],
   },
   toggle: {
-    use: "Commande restant enfoncée comme un filtre ou épingle",
+    use: "Maintenir une action enfoncée comme une épingle",
     words: [
       "état maintenu",
       "épinglage rapide",
@@ -1456,8 +2009,11 @@ export default {
     ],
   },
   "toggle-group": {
-    use: "Groupe de boutons maintenant un ou plusieurs choix",
+    use: "Assembler plusieurs actions restant enfoncées",
     words: [
+      "choix multiple",
+      "plusieurs",
+      "cases à cocher",
       "barre de filtres actifs",
       "choix d’options groupées",
       "boutons maintenus",
@@ -1465,8 +2021,12 @@ export default {
     ],
   },
   "tool-call": {
-    use: "Exécution d’un seul outil par l’agent avec résultat",
+    use: "Voir l’appel et le résultat d’un outil d’agent",
     words: [
+      "travail de l'agent",
+      "étapes",
+      "exécution",
+      "suivi",
       "exécution de fonction",
       "action externe",
       "journal d’outil",
@@ -1474,7 +2034,7 @@ export default {
     ],
   },
   toolbar: {
-    use: "Rangée d’actions pilotable au clavier pour une cible",
+    use: "Aligner au clavier les outils d’une même cible",
     words: [
       "barre de mise en forme",
       "rangée d’icônes",
@@ -1483,17 +2043,25 @@ export default {
     ],
   },
   tooltip: {
-    use: "Court libellé ou raccourci affiché au survol et focus",
+    use: "Révéler le nom d’un contrôle au survol",
     words: [
+      "astuce",
+      "infobulle",
       "aide au survol",
+      "indice",
       "rappel de raccourci",
       "légende d’icône",
       "bulle d’aide",
     ],
   },
   "traced-text": {
-    use: "Texte rédigé par l’IA ouvrant ses citations exactes",
+    use: "Cliquer une phrase pour lire sa source exacte",
     words: [
+      "source",
+      "référence",
+      "citation",
+      "note",
+      "preuve",
       "texte sourcé",
       "vérification sur pièce",
       "extrait original sous la phrase",
@@ -1501,7 +2069,7 @@ export default {
     ],
   },
   "transit-card": {
-    use: "Carte de transport rechargeable avec solde et trajets",
+    use: "Consulter son solde de transport et recharger",
     words: [
       "titre de transport",
       "recharge de solde",
@@ -1510,20 +2078,31 @@ export default {
     ],
   },
   "trip-timeline": {
-    use: "Itinéraire à l’échelle du temps modifiable sur place",
-    words: ["itinéraire", "programme de voyage", "étapes du trajet", "horaire"],
+    use: "Ajuster les étapes d’un voyage au fil des heures",
+    words: [
+      "voyage",
+      "itinéraire",
+      "trajet",
+      "étapes",
+      "programme de voyage",
+      "étapes du trajet",
+      "horaire",
+    ],
   },
   "ui-text": {
-    use: "Traduit les textes natifs et règle la langue des dates",
+    use: "Adapter libellés internes et dates à la langue",
     words: [
+      "traduire",
+      "langue",
+      "multilingue",
+      "localisation",
       "traduction intégrée",
       "adaptation linguistique",
       "format régional",
-      "multilingue",
     ],
   },
   "use-scale-correction": {
-    use: "Préserve les coins galbés lorsqu’un bloc change d’échelle",
+    use: "Garder des coins nets pendant un zoom animé",
     words: [
       "maintien des arrondis",
       "compensation de zoom",
@@ -1532,8 +2111,12 @@ export default {
     ],
   },
   "version-list": {
-    use: "États antérieurs d’un texte à consulter ou rétablir",
+    use: "Revenir à une version antérieure d’un écrit",
     words: [
+      "historique",
+      "journal",
+      "activité",
+      "événements",
       "historique de révisions",
       "brouillons passés",
       "rétablir un état",
@@ -1541,7 +2124,7 @@ export default {
     ],
   },
   "voice-avatar": {
-    use: "Personnage mochi bicolore animé selon la parole IA",
+    use: "Afficher un visage vocal qui écoute, pense et parle",
     words: [
       "personnage parlant",
       "mascotte vocale",
@@ -1550,7 +2133,7 @@ export default {
     ],
   },
   "voice-conversation": {
-    use: "Mode vocal en direct remplaçant le fil par la parole",
+    use: "Parler de vive voix avec l’IA et ses sous-titres",
     words: [
       "échange oral en direct",
       "dialogue mains libres",
