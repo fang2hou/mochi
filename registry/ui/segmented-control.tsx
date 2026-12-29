@@ -11,6 +11,7 @@ import { segmentIconSize, SegmentName } from "./segment-name";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionIndicator } from "./selection-indicator";
 import { Skeleton } from "./skeleton";
+import { useFormChoice } from "./use-form-value";
 
 interface OptionBase<Value extends string> {
   readonly value: Value;
@@ -46,8 +47,12 @@ export type SegmentedOption<Value extends string> = OptionBase<Value> &
 interface ControlBase<Value extends string> {
   readonly label: string;
   readonly options: readonly SegmentedOption<Value>[];
-  readonly value: Value | undefined;
-  readonly onValueChange: (value: Value) => void;
+  readonly value?: Value | undefined;
+  readonly defaultValue?: Value;
+  readonly onValueChange?: (value: Value) => void;
+  // The name in a form.
+  readonly name?: string;
+  readonly required?: boolean;
   readonly size?: SegmentedSize;
   // Takes the whole width instead of what the labels need.
   readonly fill?: boolean;
@@ -77,7 +82,10 @@ export function SegmentedControl<Value extends string>({
   label,
   options,
   value,
+  defaultValue,
   onValueChange,
+  name,
+  required,
   size,
   fill,
   widths,
@@ -87,17 +95,17 @@ export function SegmentedControl<Value extends string>({
   className,
   style,
 }: SegmentedControlProps<Value>) {
+  const { group } = useFormChoice({ value, defaultValue, onValueChange });
   const shortening = shorten === "never" ? undefined : shorten;
   return (
     <RadioGroup<Value | null>
       className={segmentedClass({ size, fill, className })}
       style={style}
       aria-label={label}
-      value={value ?? null}
+      {...group}
+      name={name}
+      required={required}
       disabled={disabled}
-      onValueChange={(next) => {
-        if (next !== null) onValueChange(next);
-      }}
     >
       <div
         className={segmentRowClass}

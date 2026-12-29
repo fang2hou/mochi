@@ -13,7 +13,10 @@ export function markedNames(): readonly string[] {
         problems.add(
           `.${name} is a name and can be marked; it needs ui-chrome, on itself or around it`,
         );
-  for (const field of document.querySelectorAll("input, textarea"))
+  // Nobody writes in one that is hidden and only carries the value of a part into the form.
+  for (const field of document.querySelectorAll(
+    "input:not([aria-hidden='true']), textarea",
+  ))
     if (!markable(field))
       problems.add(`A field cannot be marked: ${field.className}`);
   return [...problems];

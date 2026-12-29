@@ -6,7 +6,7 @@ Multi-line text that grows with content.
 bunx mochi@https://mochi.fang2hou.com/setup.tgz textarea
 ```
 
-Files: `textarea.tsx`, `textarea.css`. Comes with: `field-box`, `is-composing`, `part`, `scroll-area`. npm: `@base-ui/react@^1.10.0`.
+Files: `textarea.tsx`, `textarea.css`. Comes with: `field-box`, `is-composing`, `part`, `scroll-area`, `use-form-value`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

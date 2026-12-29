@@ -8,12 +8,13 @@ Not for: options needing custom layout (`select`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz simple-select
 ```
 
-Files: `simple-select.tsx`. Comes with: `badge`, `field-box`, `icon`, `option-list`, `select`. npm: `lucide-react@^1.91.0`.
+Files: `simple-select.tsx`. Comes with: `badge`, `field-box`, `icon`, `option-list`, `select`, `use-form-value`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `SimpleSelect`: `label: string`, `value: Value | undefined`, `options: readonly SimpleSelectOption<Value>[]`, `onValueChange: (value: Value) => void`, `placeholder?: string`, `columns?: OptionColumnsProps`, `size?: FieldSize`, `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `disabled?: boolean`, `className?: string`, `style?: CSSProperties`, `menuClassName?: string`
+- `SimpleSelect`: `label: string`, `value?: Value | undefined`, `defaultValue?: Value`, `options: readonly SimpleSelectOption<Value>[]`, `onValueChange?: (value: Value) => void`, `name?: string`, `required?: boolean`, `placeholder?: string`, `columns?: OptionColumnsProps`, `size?: FieldSize`, `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `disabled?: boolean`, `className?: string`, `style?: CSSProperties`, `menuClassName?: string`
   - `onValueChange`: Also told when the option already chosen is chosen again.
+  - `name`: The name in a form.
   - `columns`: With these the menu is a table: what the figures are per, then the name of each figure.
 
 ## Types

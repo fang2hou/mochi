@@ -25,6 +25,7 @@ import { Skeleton } from "./skeleton";
 import { Toggle } from "./toggle";
 import { ToggleGroup } from "./toggle-group";
 import { useUiText } from "./ui-text";
+import { useFormChoice } from "./use-form-value";
 import "./ranked-choice.css";
 
 export type { Criterion, Scores } from "./ranking";
@@ -58,6 +59,9 @@ export interface RankedChoiceProps extends Omit<
   readonly value?: string | null;
   readonly defaultValue?: string;
   readonly onValueChange?: (value: string) => void;
+  // The name in a form.
+  readonly name?: string;
+  readonly required?: boolean;
   // One sentence on why this one leads now.
   readonly because?: ReactNode;
   // So many more are still being looked for.
@@ -125,6 +129,8 @@ export function RankedChoice({
   value,
   defaultValue,
   onValueChange,
+  name,
+  required,
   because,
   pending = 0,
   disabled = false,
@@ -158,12 +164,15 @@ export function RankedChoice({
     { counting: countingLabel, first: firstText, drawback: drawbackLabel },
   );
   const [ownCounting, setOwnCounting] = useState(defaultCounting);
-  const [own, setOwn] = useState(defaultValue);
+  const list = useRef<HTMLDivElement>(null);
+  const { chosen: own, group } = useFormChoice(
+    { value, defaultValue, onValueChange },
+    list,
+  );
   const counts = counting ?? ownCounting;
   const order = ranked(items, criteria, counts);
-  const chosen = value === undefined ? (own ?? order[0]?.item.value) : value;
+  const chosen = own === undefined ? order[0]?.item.value : own;
   const id = useId();
-  const list = useRef<HTMLDivElement>(null);
   const note = useOvertaking(list, order.map(({ item }) => item.value).join());
   const shown = [
     ...criteria.filter((each) => counts.includes(each.id)),
@@ -200,16 +209,13 @@ export function RankedChoice({
         </p>
       )}
       <RadioGroup
-        ref={list}
+        {...group}
+        name={name}
+        required={required}
         aria-label={label}
         className="ui-ranked-choice__list"
         value={chosen ?? null}
         disabled={disabled}
-        onValueChange={(next) => {
-          if (typeof next !== "string") return;
-          setOwn(next);
-          onValueChange?.(next);
-        }}
       >
         {order.map(({ item, shares }, place) => (
           <Radio.Root

@@ -1,0 +1,17 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-time-picker {
+    width: max(132px, var(--anchor-width, 0px));
+    height: min(280px, var(--available-height, 280px));
+    overflow: hidden;
+  }
+
+  .ui-time-picker > .ui-time-column {
+    flex: 1;
+  }
+
+  .ui-time-picker__clear {
+    flex: none;
+  }
+}

@@ -33,6 +33,44 @@ function withValue(values: number[], value: number): number[] {
     : [...values, value].toSorted((a, b) => a - b);
 }
 
+// Where the columns open while nothing is chosen.
+export function usualRange(): TimeRange {
+  const day = midnight(Date.now());
+  return { start: onDay(day, 9 * 60), end: onDay(day, 10 * 60) };
+}
+
+const twoDigits = (value: number) => String(value).padStart(2, "0");
+
+// "09:30", as a field of the browser writes a time.
+export const clockOf = (minutes: number): string =>
+  `${twoDigits(Math.floor(minutes / 60))}:${twoDigits(minutes % 60)}`;
+
+export function minutesOf(clock: string): number | undefined {
+  const [, hours, minutes] = /^([01]\d|2[0-3]):([0-5]\d)/.exec(clock) ?? [];
+  return hours === undefined ? undefined : Number(hours) * 60 + Number(minutes);
+}
+
+// "2026-12-07T09:30", on the clock of whoever chose it.
+export function localTimeOf(epoch: number): string {
+  const day = new Date(epoch);
+  return `${day.getFullYear()}-${twoDigits(day.getMonth() + 1)}-${twoDigits(day.getDate())}T${clockOf(minutesIntoDay(epoch))}`;
+}
+
+// The times of one day in even steps, from `min` to `max`, and `chosen` where it lies between two of them.
+export function daySlots(
+  step: number,
+  min?: string,
+  max?: string,
+  chosen?: string,
+): readonly number[] {
+  const first = minutesOf(min ?? "") ?? 0;
+  const last = minutesOf(max ?? "") ?? dayMinutes - 1;
+  const slots: number[] = [];
+  for (let at = first; at <= last; at += Math.max(1, step)) slots.push(at);
+  const own = minutesOf(chosen ?? "");
+  return own === undefined ? slots : withValue(slots, own);
+}
+
 export function startSlots(start: number): number[] {
   const day = midnight(start);
   const grid = Array.from({ length: dayMinutes / slotMinutes }, (_, index) =>

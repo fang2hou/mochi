@@ -2,16 +2,20 @@
 
 Start and end time picker within a single day.
 
+Not for: one single time (`time-picker`).
+
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz time-range-picker
 ```
 
-Files: `time-range-picker.tsx`, `time-range-picker.css`. Comes with: `locale`, `part`, `scroll-area`, `time-format`, `time-slots`, `ui-text`.
+Files: `time-range-picker.tsx`, `time-range-picker.css`. Comes with: `form-value`, `locale`, `part`, `time-column`, `time-format`, `time-slots`, `ui-text`, `use-form-value`.
 
 ## Components
 
-- `TimeRangePicker`: `range: TimeRange`, `unselected?: boolean`, `onChange: (range: TimeRange) => void`, `startLabel?: string`, `endLabel?: string`, `locale?: string`; plus the props of `<div>`
-  - `unselected`: The range only says where the columns open; nothing is selected yet.
+- `TimeRangePicker`: `value?: TimeRange | undefined`, `defaultValue?: TimeRange`, `onValueChange?: (value: TimeRange) => void`, `unselected?: boolean`, `name?: string`, `required?: boolean`, `invalid?: boolean`, `disabled?: boolean`, `range?: TimeRange`, `onChange?: (value: TimeRange) => void`, `startLabel?: string`, `endLabel?: string`, `locale?: string`; plus the props of `<div>`
+  - `value`: Without one nothing is chosen yet, and the columns open in the morning of today.
+  - `unselected`: The value only says where the columns open; nothing is selected yet.
+  - `name`: The name in a form, which is sent "2026-12-07T09:00/2026-12-07T10:00".
   - `locale`: For a part in another language than the page; without it the language of the page holds.
 
 ## Types
@@ -23,5 +27,9 @@ Files: `time-range-picker.tsx`, `time-range-picker.css`. Comes with: `locale`, `
 ```tsx
 import { TimeRangePicker } from "./time-range-picker";
 
-<TimeRangePicker range={range} onChange={setRange} style={{ height: 280 }} />;
+<TimeRangePicker
+  value={range}
+  onValueChange={setRange}
+  style={{ height: 280 }}
+/>;
 ```

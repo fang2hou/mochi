@@ -6,12 +6,15 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
+  useRef,
   useState,
 } from "react";
 import { FieldBox } from "./field-box";
 import { isComposing } from "./is-composing";
 import { classes } from "./part";
 import { ScrollArea } from "./scroll-area";
+import { useTextReset } from "./use-form-value";
+import { useJoinedRef } from "./use-joined-ref";
 import "./textarea.css";
 
 export interface TextareaProps extends Omit<
@@ -52,8 +55,12 @@ export function Textarea({
   value,
   defaultValue,
   placeholder,
+  ref,
   ...rest
 }: TextareaProps) {
+  const field = useRef<HTMLTextAreaElement>(null);
+  const hold = useJoinedRef(field, ref);
+  useTextReset(field, value ?? defaultValue ?? "");
   const [written, setWritten] = useState(defaultValue ?? "");
   const submitOnEnter = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     onKeyDown?.(event);
@@ -90,6 +97,7 @@ export function Textarea({
           }}
           render={
             <textarea
+              ref={hold}
               rows={minRows}
               placeholder={placeholder}
               className={classes("ui-textarea__input", inputClassName)}

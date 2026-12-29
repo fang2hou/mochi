@@ -850,6 +850,20 @@ export default {
       "synthèse sourcée",
     ],
   },
+  form: {
+    use: "Regrouper, vérifier et envoyer plusieurs champs",
+    words: [
+      "formulaire",
+      "envoyer",
+      "validation",
+      "champs obligatoires",
+      "inscription",
+      "contact",
+      "erreur serveur",
+      "saisie",
+      "réinitialiser",
+    ],
+  },
   "gift-card": {
     use: "Présenter un bon offert avec mot doux et solde",
     words: [
@@ -1942,6 +1956,20 @@ export default {
       "commentaire libre",
       "rédaction longue",
       "boîte extensible",
+    ],
+  },
+  "time-picker": {
+    use: "Sélectionner une heure dans un formulaire",
+    words: [
+      "heure",
+      "horaire",
+      "horloge",
+      "saisie d’heure",
+      "heure de rendez-vous",
+      "alarme",
+      "rappel",
+      "choix de l’heure",
+      "créneau",
     ],
   },
   "time-range-picker": {

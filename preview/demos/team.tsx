@@ -373,7 +373,7 @@ function MemberRow({ person, onRole, onRemove }: MemberRowProps) {
                 label={t.role}
                 value={person.role}
                 options={roles}
-                onChange={onRole}
+                onValueChange={onRole}
               />
               <MenuSeparator />
               <MenuItem tone="danger" onClick={onRemove}>

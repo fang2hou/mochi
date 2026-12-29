@@ -88,7 +88,7 @@ export const texts = defineTexts({
 
 function Basic() {
   const [date, setDate] = useState(() => isoOf(today()));
-  return <Calendar value={date} onChange={setDate} />;
+  return <Calendar value={date} onValueChange={setDate} />;
 }
 
 function Period() {
@@ -96,7 +96,7 @@ function Period() {
     from: "2026-12-07",
     to: "2026-12-18",
   });
-  return <Calendar mode="range" value={period} onChange={setPeriod} />;
+  return <Calendar mode="range" value={period} onValueChange={setPeriod} />;
 }
 
 function Booking() {
@@ -113,7 +113,7 @@ function Booking() {
       mode="range"
       unit="nights"
       value={stay}
-      onChange={setStay}
+      onValueChange={setStay}
       min="2027-02-04"
       unavailable={(day) => booked.includes(day)}
       dayNote={(day) => (day < "2027-02-04" ? undefined : priceOf(day))}
@@ -128,7 +128,7 @@ function Limits() {
   return (
     <Calendar
       value={date}
-      onChange={setDate}
+      onValueChange={setDate}
       min={isoOf(today())}
       max={isoOf(dayOf(inTwoWeeks))}
     />
@@ -137,7 +137,7 @@ function Limits() {
 
 function WithoutClear() {
   const [date, setDate] = useState(() => isoOf(today()));
-  return <Calendar value={date} onChange={setDate} clearable={false} />;
+  return <Calendar value={date} onValueChange={setDate} clearable={false} />;
 }
 
 const locales = [
@@ -193,7 +193,7 @@ function OtherLocales() {
           gap: "var(--space-8)",
         }}
       >
-        <Calendar locale={locale} value={date} onChange={setDate} />
+        <Calendar locale={locale} value={date} onValueChange={setDate} />
         <div
           style={{
             display: "grid",
@@ -206,7 +206,7 @@ function OtherLocales() {
             label={t.date}
             locale={locale}
             value={date}
-            onChange={setDate}
+            onValueChange={setDate}
           />
           <DateLabel
             locale={locale}

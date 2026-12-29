@@ -2,13 +2,14 @@
 
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
-import { type ComponentProps, useId, useState } from "react";
+import { type ComponentProps, useId } from "react";
 import { Badge } from "./badge";
 import { byEndPrice, endPrice, type OfferPart } from "./end-prices";
 import { DrawnCheck } from "./feedback";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import { useUiText } from "./ui-text";
+import { useFormChoice } from "./use-form-value";
 import "./price-offers.css";
 
 export type { OfferPart } from "./end-prices";
@@ -37,6 +38,9 @@ export interface PriceOffersProps extends Omit<
   readonly value?: string | null;
   readonly defaultValue?: string;
   readonly onValueChange?: (value: string) => void;
+  // The name in a form.
+  readonly name?: string;
+  readonly required?: boolean;
   readonly disabled?: boolean;
   readonly itemLabel?: string;
   readonly cheapestText?: string;
@@ -50,10 +54,13 @@ export function PriceOffers({
   value,
   defaultValue,
   onValueChange,
+  name,
+  required,
   disabled = false,
   itemLabel,
   cheapestText,
   className,
+  ref,
   ...rest
 }: PriceOffersProps) {
   const text = useUiText(
@@ -68,21 +75,22 @@ export function PriceOffers({
     { item: itemLabel, cheapest: cheapestText },
   );
   const order = byEndPrice(offers);
-  const [own, setOwn] = useState(defaultValue);
-  const chosen = value === undefined ? (own ?? order[0]?.value) : value;
+  const { chosen: own, group } = useFormChoice(
+    { value, defaultValue, onValueChange },
+    ref,
+  );
+  const chosen = own === undefined ? order[0]?.value : own;
   const id = useId();
   return (
     <RadioGroup
       aria-label={label}
       {...rest}
+      {...group}
+      name={name}
+      required={required}
       className={classes("ui-price-offers", className)}
       value={chosen ?? null}
       disabled={disabled}
-      onValueChange={(next) => {
-        if (typeof next !== "string") return;
-        setOwn(next);
-        onValueChange?.(next);
-      }}
     >
       {order.map((offer, place) => (
         <Radio.Root

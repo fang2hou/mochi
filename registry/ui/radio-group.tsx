@@ -8,6 +8,7 @@ import { Icon } from "./icon";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import { useUiText } from "./ui-text";
+import { useFormValue } from "./use-form-value";
 import "./radio-group.css";
 
 export interface RadioGroupProps<Value> extends Omit<
@@ -18,12 +19,23 @@ export interface RadioGroupProps<Value> extends Omit<
 }
 
 export function RadioGroup<Value>({
+  value,
+  defaultValue,
+  onValueChange,
   className,
+  ref,
   ...rest
 }: RadioGroupProps<Value>) {
+  const [chosen, change, hold] = useFormValue(
+    { value, defaultValue: defaultValue ?? (null as Value), onValueChange },
+    ref,
+  );
   return (
     <BaseRadioGroup<Value>
+      ref={hold}
       className={classes("ui-radio-group", className)}
+      value={chosen}
+      onValueChange={change}
       {...rest}
     />
   );

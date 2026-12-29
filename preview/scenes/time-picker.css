@@ -1,0 +1,45 @@
+.pv-home-time {
+  position: absolute;
+  inset-block-start: 14px;
+  width: 168px;
+  zoom: 1.1;
+}
+
+.pv-home-time__name {
+  display: block;
+  margin-block-end: var(--space-2);
+  color: var(--color-text-strong);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+}
+
+.pv-home-time > .ui-date-trigger {
+  --line-color: var(--color-accent-ink);
+  --line-width: 1.5px;
+}
+
+.pv-home-time > .ui-popover {
+  height: 160px;
+  margin-block-start: 6px;
+}
+
+.pv-home-time .ui-time-column__slot {
+  transition:
+    background-color var(--duration-screen) var(--ease),
+    color var(--duration-screen) var(--ease);
+}
+
+.pv-home-time .ui-scroll-area__track {
+  display: none;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-home-time {
+    width: calc(100% - 28px);
+    zoom: 1;
+  }
+
+  .pv-home-time__name {
+    display: none;
+  }
+}

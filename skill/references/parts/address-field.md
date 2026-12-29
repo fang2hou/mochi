@@ -12,9 +12,10 @@ Files: `address-field.tsx`. Comes with: `address-building`, `address-places`, `a
 
 ## Components
 
-- `AddressField`: `postalCode?: boolean`, `label?: ReactNode`, `description?: ReactNode`, `postalCodeDescription?: ReactNode`, `postalCodeError?: string`, `error?: string`, `buildingError?: string`, `buildingPlaceholder?: string`, `size?: "large" | "regular"`, `disabled?: boolean`, `required?: boolean`, `autoComplete?: string`, `texts?: Partial<AddressTexts>`, `country: AddressCountry`, `source: AddressSource`, `value?: AddressValue`, `defaultValue?: AddressValue`, `onValueChange?: (value: AddressValue) => void`; plus the props of `<div>`
+- `AddressField`: `postalCode?: boolean`, `label?: ReactNode`, `description?: ReactNode`, `postalCodeDescription?: ReactNode`, `postalCodeError?: string`, `error?: string`, `buildingError?: string`, `buildingPlaceholder?: string`, `size?: "large" | "regular"`, `disabled?: boolean`, `required?: boolean`, `autoComplete?: string`, `name?: string`, `texts?: Partial<AddressTexts>`, `country: AddressCountry`, `source: AddressSource`, `value?: AddressValue`, `defaultValue?: AddressValue`, `onValueChange?: (value: AddressValue) => void`; plus the props of `<div>`
   - `postalCode`: Whether the code is asked for; as the country has it unless it is said here.
   - `autoComplete`: What goes before the tokens for the browser, such as "shipping", or "off".
+  - `name`: The name in a form, which is sent `name.postalCode`, `name.places`, `name.street` and `name.building`.
 
 ## Sample
 

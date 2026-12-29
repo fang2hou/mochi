@@ -21,6 +21,7 @@ import {
   ListText,
 } from "../registry/ui/list";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../registry/ui/menu";
+import { PageContents } from "../registry/ui/page-contents";
 import { Pagination } from "../registry/ui/pagination";
 import { ScrollArea } from "../registry/ui/scroll-area";
 import { SearchField } from "../registry/ui/search-field";
@@ -125,6 +126,23 @@ export const cases = {
           <button>Inside</button>
         </div>
       </ScrollArea>
+    </div>
+  ),
+  // One name twice, and only the first is where one reads. In these fonts its bold form is a fraction wider than Safari
+  // makes a box as wide as its words.
+  contents: () => (
+    <div lang="zh" style={{ fontFamily: "Arial, PingFang SC" }}>
+      <PageContents
+        breakpoint={0}
+        items={[
+          { id: "first", label: "Schema 校验" },
+          { id: "second", label: "Schema 校验" },
+        ]}
+      />
+      <h2 id="first">Schema 校验</h2>
+      <h2 id="second" style={{ marginTop: 2000 }}>
+        Schema 校验
+      </h2>
     </div>
   ),
   refs: () => (

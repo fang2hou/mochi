@@ -66,29 +66,35 @@
     outline-offset: -2px;
   }
 
-  /* The bold form keeps its room in both directions, for a name may take two lines. */
+  /* The room is that of the row and never that of the words: a box as wide as its words is a fraction too narrow for
+     them in Safari once they are bold. */
   .ui-page-contents__words {
     display: grid;
-    min-width: 0;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
     overflow-wrap: anywhere;
   }
 
   .ui-page-contents__words > span,
+  .ui-page-contents__words::before,
   .ui-page-contents__words::after {
     grid-area: 1 / 1;
   }
 
-  /* The bold form is wider by so much, and has as much more room: both break at the same words, or a name in one line
-     would stand in a row of two. */
   .ui-page-contents__words::after,
-  .ui-page-contents__row[aria-current] .ui-page-contents__words > span {
-    margin-inline-end: -2%;
+  .ui-page-contents__row[aria-current] .ui-page-contents__words::before {
+    content: attr(data-text) / "";
+    visibility: hidden;
   }
 
   .ui-page-contents__words::after {
-    content: attr(data-text) / "";
     font-weight: 700;
-    visibility: hidden;
+  }
+
+  /* Either form may need a line more than the other, so a row has the height of both, chosen or not. */
+  .ui-page-contents__row[aria-current] .ui-page-contents__words::before {
+    font-weight: 400;
   }
 
   .ui-page-contents__line {

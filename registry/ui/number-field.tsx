@@ -8,6 +8,7 @@ import { Icon } from "./icon";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import { useUiText } from "./ui-text";
+import { useFormValue } from "./use-form-value";
 import "./number-field.css";
 
 const texts = {
@@ -47,10 +48,18 @@ export function NumberField({
   placeholder,
   decreaseLabel,
   increaseLabel,
+  value,
+  defaultValue,
+  onValueChange,
   ref,
   className,
   ...rest
 }: NumberFieldProps) {
+  const [number, change, hold] = useFormValue<
+    number | null,
+    [BaseNumberField.Root.ChangeEventDetails],
+    HTMLInputElement
+  >({ value, defaultValue: defaultValue ?? null, onValueChange }, ref);
   const text = useUiText(texts, {
     decrease: decreaseLabel,
     increase: increaseLabel,
@@ -58,6 +67,8 @@ export function NumberField({
   return (
     <BaseNumberField.Root
       className={classes("ui-number-field", className)}
+      value={number}
+      onValueChange={change}
       {...rest}
     >
       <BaseNumberField.Group
@@ -94,7 +105,7 @@ export function NumberField({
         }
       >
         <BaseNumberField.Input
-          ref={ref}
+          ref={hold}
           aria-label={label}
           placeholder={placeholder}
           className="ui-field-box__control ui-tabular"

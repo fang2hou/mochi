@@ -42,6 +42,7 @@ import {
 import { pressClass, pressWholeClass } from "./press";
 import { RadioGroup } from "./radio-group";
 import { languageOf, type UiLanguage, useUiLocale, useUiText } from "./ui-text";
+import { useFormChoice } from "./use-form-value";
 import "./payment-method.css";
 
 export type { PaymentMethodKind } from "./payment-order";
@@ -376,8 +377,12 @@ export interface PaymentMethodListProps extends Omit<
   ComponentProps<"div">,
   "children" | "defaultValue"
 > {
-  readonly value: string | undefined;
-  readonly onValueChange: (value: string) => void;
+  readonly value?: string | undefined;
+  readonly defaultValue?: string;
+  readonly onValueChange?: (value: string) => void;
+  // The name in a form.
+  readonly name?: string;
+  readonly required?: boolean;
   // How many stand in the list; the others wait under one more line.
   readonly shown?: number;
   // Off for an order of your own.
@@ -405,7 +410,8 @@ const kindOf = ({ props }: MethodElement) => props.kind;
 
 // One list of the ways to pay, with those that are usual in the country first.
 export function PaymentMethodList({
-  value,
+  value: givenValue,
+  defaultValue,
   onValueChange,
   shown = 4,
   byLocale = true,
@@ -417,8 +423,14 @@ export function PaymentMethodList({
   disabled = false,
   className,
   children,
+  ref,
   ...rest
 }: PaymentMethodListProps) {
+  const { chosen, group } = useFormChoice(
+    { value: givenValue, defaultValue, onValueChange },
+    ref,
+  );
+  const value = chosen ?? undefined;
   const locale = useUiLocale(givenLocale);
   const words = useUiText(methodTexts, { label, more: moreLabel }, givenLocale);
   const methods = useMemo(() => {
@@ -451,14 +463,13 @@ export function PaymentMethodList({
   );
   return (
     <Listed value={listed}>
-      <RadioGroup<string>
+      <RadioGroup<string | null>
         lang={givenLocale}
         {...rest}
+        {...group}
         aria-label={words.label}
         disabled={disabled}
         data-mark-tone={markTone}
-        value={value ?? ""}
-        onValueChange={(next) => onValueChange(next)}
         className={classes("ui-payment-method-list", className)}
       >
         {methods.slice(0, cut)}

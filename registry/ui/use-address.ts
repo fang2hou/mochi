@@ -111,6 +111,7 @@ export function useAddress({
 }: AddressOptions) {
   const [own, setOwn] = useState(defaultValue);
   const address = value ?? own;
+  const [first] = useState(address);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [level, setLevel] = useState(0);
@@ -663,6 +664,13 @@ export function useAddress({
         ...(isFilledIn("building") && { building: "" }),
       });
       revisit(0);
+    },
+    // As it was at first, with nothing open, asked or said.
+    begin: () => {
+      cancel();
+      setSaid(undefined);
+      setOpen(false);
+      if (latest.current !== first) change(first);
     },
     retry: () => {
       setLoaded(undefined);

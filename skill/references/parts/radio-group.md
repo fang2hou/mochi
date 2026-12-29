@@ -8,7 +8,7 @@ Not for: single-word options (`segmented-control`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz radio-group
 ```
 
-Files: `radio-group.tsx`, `radio-group.css`. Comes with: `icon`, `part`, `press`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `radio-group.tsx`, `radio-group.css`. Comes with: `icon`, `part`, `press`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

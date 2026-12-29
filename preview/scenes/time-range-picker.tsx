@@ -11,8 +11,8 @@ export default function TimeRangePickerScene() {
     <Scene name="time-range-picker" beat={beat}>
       <TimeRangePicker
         className="pv-slot"
-        range={{ start: at(14, 0), end: at(15, beat === 1 ? 15 : 0) }}
-        onChange={() => undefined}
+        value={{ start: at(14, 0), end: at(15, beat === 1 ? 15 : 0) }}
+        onValueChange={() => undefined}
       />
     </Scene>
   );

@@ -1,0 +1,86 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* From a control to the next label it is equally far everywhere in one form: the line below a field, which waits for
+     its error, is part of that way, and where some fields have it the others keep the same room free. */
+  .ui-form,
+  .ui-form-row {
+    --form-gap: var(--space-8);
+    --form-field-end: 0px;
+  }
+
+  .ui-form:has(.ui-field__message),
+  .ui-form:has(.ui-field__message) .ui-form-row {
+    --form-gap: var(--space-2);
+    --form-row-gap: var(--space-4);
+    --form-field-end: calc(var(--space-3) + var(--leading-label));
+  }
+
+  /* An error keeps its distance from the next label. */
+  .ui-form:has(.ui-field__message)
+    > :is(.ui-field, .ui-form-row)
+    + :not(.ui-form-actions, .ui-form__failure, .ui-button) {
+    margin-block-start: var(--space-2);
+  }
+
+  .ui-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--form-gap);
+    min-width: 0;
+  }
+
+  .ui-form-row {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--form-field-least)), 1fr)
+    );
+    align-items: start;
+    gap: var(--form-row-gap, var(--form-gap)) var(--space-8);
+  }
+
+  :is(.ui-form, .ui-form-row) > .ui-field:not(:has(.ui-field__message)) {
+    margin-block-end: var(--form-field-end);
+  }
+
+  .ui-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--group-gap);
+  }
+
+  .ui-form:has(.ui-field__message) > .ui-form-actions {
+    margin-block-start: var(--space-4);
+  }
+
+  .ui-form-actions[data-align="end"] {
+    justify-content: flex-end;
+  }
+
+  /* Below the buttons, so what was pressed stays where it is. Without a failure it takes no room, not even the gap. */
+  .ui-form__failure {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-block-start: calc(var(--form-gap) * -1);
+    opacity: 0;
+    transition:
+      grid-template-rows var(--duration-screen) var(--ease-move),
+      opacity var(--duration-screen) var(--ease-move);
+  }
+
+  .ui-form__failure[data-shown] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .ui-form__failure > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ui-form__failure > div > * {
+    margin-block-start: var(--space-8);
+  }
+}

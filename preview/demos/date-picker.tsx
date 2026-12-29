@@ -87,7 +87,7 @@ function Basic() {
     <DatePicker
       label={t.due}
       value={date}
-      onChange={setDate}
+      onValueChange={setDate}
       style={{ width: 200 }}
     />
   );
@@ -100,7 +100,7 @@ function Empty() {
     <DatePicker
       label={t.due}
       value={date}
-      onChange={setDate}
+      onValueChange={setDate}
       style={{ width: 200 }}
     />
   );
@@ -117,7 +117,7 @@ function Reporting() {
       mode="range"
       label={t.reporting}
       value={period}
-      onChange={setPeriod}
+      onValueChange={setPeriod}
       max="2026-12-31"
       style={{ width: 260 }}
     />
@@ -131,7 +131,7 @@ function Kept() {
     <DatePicker
       label={t.due}
       value={date}
-      onChange={setDate}
+      onValueChange={setDate}
       clearable={false}
       style={{ width: 200 }}
     />
@@ -145,7 +145,7 @@ function Bounds() {
     <DatePicker
       label={t.due}
       value={date}
-      onChange={setDate}
+      onValueChange={setDate}
       min="2026-12-07"
       max="2026-12-25"
       style={{ width: 200 }}
@@ -160,7 +160,7 @@ function Disabled() {
     <DatePicker
       label={t.due}
       value={date}
-      onChange={setDate}
+      onValueChange={setDate}
       disabled
       style={{ width: 200 }}
     />
@@ -185,13 +185,13 @@ function Languages() {
           <DatePicker
             label="期限"
             value={date}
-            onChange={setDate}
+            onValueChange={setDate}
             style={field}
           />
           <DatePicker
             label="期限"
             value={empty}
-            onChange={setEmpty}
+            onValueChange={setEmpty}
             style={field}
           />
         </div>
@@ -201,13 +201,13 @@ function Languages() {
           <DatePicker
             label="截止日期"
             value={date}
-            onChange={setDate}
+            onValueChange={setDate}
             style={field}
           />
           <DatePicker
             label="截止日期"
             value={empty}
-            onChange={setEmpty}
+            onValueChange={setEmpty}
             style={field}
           />
         </div>
@@ -217,13 +217,13 @@ function Languages() {
           <DatePicker
             label="마감일"
             value={date}
-            onChange={setDate}
+            onValueChange={setDate}
             style={field}
           />
           <DatePicker
             label="마감일"
             value={empty}
-            onChange={setEmpty}
+            onValueChange={setEmpty}
             style={field}
           />
         </div>
@@ -233,13 +233,13 @@ function Languages() {
           <DatePicker
             label="Due date"
             value={date}
-            onChange={setDate}
+            onValueChange={setDate}
             style={field}
           />
           <DatePicker
             label="Due date"
             value={empty}
-            onChange={setEmpty}
+            onValueChange={setEmpty}
             style={field}
           />
         </div>
@@ -267,7 +267,7 @@ function Period() {
           label={t.start}
           value={start}
           clearable={false}
-          onChange={(next) => {
+          onValueChange={(next) => {
             setStart(next);
             if (end !== "" && next > end) setEnd(next);
           }}
@@ -278,7 +278,7 @@ function Period() {
         <DatePicker
           label={t.end}
           value={end}
-          onChange={setEnd}
+          onValueChange={setEnd}
           min={start}
           placeholder={t.open}
         />

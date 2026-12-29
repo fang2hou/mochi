@@ -2,10 +2,17 @@
 
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
-import { type ComponentProps, useRef } from "react";
+import {
+  type ComponentProps,
+  createContext,
+  use,
+  useMemo,
+  useRef,
+} from "react";
 import { successGlow } from "./success-glow";
 import { classes } from "./part";
 import { pressClass } from "./press";
+import { useFormValue } from "./use-form-value";
 import "./checkbox.css";
 
 export interface CheckboxProps extends Omit<
@@ -19,21 +26,42 @@ export interface CheckboxProps extends Omit<
 
 const checkDrawnMs = 160;
 
+// Whether the boxes of a group have to hold one, and none does yet.
+const GroupContext = createContext<{ readonly isMissing: boolean } | undefined>(
+  undefined,
+);
+
 export function Checkbox({
   label,
   className,
+  checked,
+  defaultChecked,
   onCheckedChange,
+  required,
+  ref,
   ...rest
 }: CheckboxProps) {
   const mark = useRef<SVGSVGElement>(null);
+  const group = use(GroupContext);
+  const [isChecked, change, hold] = useFormValue(
+    {
+      value: checked,
+      defaultValue: defaultChecked ?? false,
+      onValueChange: onCheckedChange,
+    },
+    ref,
+  );
   return (
     <BaseCheckbox.Root
+      ref={hold}
       aria-label={label}
       className={classes("ui-checkbox", pressClass, className)}
-      onCheckedChange={(checked, details) => {
-        onCheckedChange?.(checked, details);
+      checked={group === undefined ? isChecked : undefined}
+      required={required ?? group?.isMissing}
+      onCheckedChange={(next, details) => {
+        change(next, details);
         const box = mark.current?.parentElement;
-        if (checked && box)
+        if (next && box)
           successGlow(box, { after: checkDrawnMs, holds: "[data-checked]" });
       }}
       {...rest}
@@ -59,15 +87,38 @@ export interface CheckboxGroupProps extends Omit<
   ComponentProps<typeof BaseCheckboxGroup>,
   "className"
 > {
+  // One of them at least has to be chosen.
+  readonly required?: boolean;
   readonly className?: string;
 }
 
+const none: string[] = [];
+
 // Holds the chosen values. A `Checkbox` with `parent` in it stands for all of `allValues`.
-export function CheckboxGroup({ className, ...rest }: CheckboxGroupProps) {
+export function CheckboxGroup({
+  value,
+  defaultValue = none,
+  onValueChange,
+  required = false,
+  className,
+  ref,
+  ...rest
+}: CheckboxGroupProps) {
+  const [chosen, change, hold] = useFormValue(
+    { value, defaultValue, onValueChange },
+    ref,
+  );
+  const isMissing = required && chosen.length === 0;
+  const group = useMemo(() => ({ isMissing }), [isMissing]);
   return (
-    <BaseCheckboxGroup
-      className={classes("ui-checkbox-group", className)}
-      {...rest}
-    />
+    <GroupContext value={group}>
+      <BaseCheckboxGroup
+        ref={hold}
+        className={classes("ui-checkbox-group", className)}
+        value={chosen}
+        onValueChange={change}
+        {...rest}
+      />
+    </GroupContext>
   );
 }

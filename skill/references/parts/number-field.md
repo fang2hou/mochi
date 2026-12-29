@@ -8,7 +8,7 @@ Not for: numeric strings like ZIP codes (`input`), or approximate values (`slide
 bunx mochi@https://mochi.fang2hou.com/setup.tgz number-field
 ```
 
-Files: `number-field.tsx`, `number-field.css`. Comes with: `field-box`, `icon`, `part`, `press`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `number-field.tsx`, `number-field.css`. Comes with: `field-box`, `icon`, `part`, `press`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

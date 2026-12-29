@@ -568,7 +568,7 @@ function Overview() {
                 clearable={false}
                 max={lastDay}
                 value={range}
-                onChange={setRange}
+                onValueChange={setRange}
                 style={{ width: isPhone ? "100%" : 232 }}
               />
             </div>

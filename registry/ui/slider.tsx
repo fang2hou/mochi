@@ -3,6 +3,7 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import type { ReactNode } from "react";
 import { classes } from "./part";
+import { useFormValue } from "./use-form-value";
 import "./slider.css";
 
 type SliderValue = number | readonly number[];
@@ -29,16 +30,34 @@ export function Slider<Value extends SliderValue>({
   label,
   showValue = false,
   thumbLabels,
+  value,
+  defaultValue,
+  onValueChange,
   className,
+  ref,
   "aria-label": name,
   ...rest
 }: SliderProps<Value>) {
-  const thumbs = countOf(rest.value ?? rest.defaultValue);
+  type Own = BaseSlider.Root.Props<Value>;
+  const [current, change, hold] = useFormValue(
+    {
+      value,
+      defaultValue: defaultValue ?? ((rest.min ?? 0) as Value),
+      onValueChange: onValueChange as
+        | ((value: Value, details: BaseSlider.Root.ChangeEventDetails) => void)
+        | undefined,
+    },
+    ref,
+  );
+  const thumbs = countOf(current);
   const joined = (formatted: readonly string[]) => formatted.join(" – ");
   return (
     <BaseSlider.Root
       thumbAlignment="edge"
+      ref={hold}
       className={classes("ui-slider ui-chrome", className)}
+      value={current}
+      onValueChange={change as Own["onValueChange"]}
       {...rest}
     >
       {(label !== undefined || showValue !== false) && (

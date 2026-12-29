@@ -75,6 +75,7 @@ The registry check enforces the ones it can; the others hold all the same.
 - Text a component brings itself comes in Japanese, Simplified and Traditional Chinese, Korean, French and English through `useUiText({ ja: {…}, zh: {…}, "zh-Hant": {…}, ko: {…}, fr: {…}, en: {…} }, { key: prop })` from `./ui-text`, each written natively, and each replaceable by a prop.
 - What a project gives a part never takes something away from it: its handler is called first, and the part does its own unless `defaultPrevented` says no; its ref stands beside the one of the part by `useJoinedRef`, which also keeps its clean-up. A field hands its `ref` to the input.
 - A server knows neither the language of the page nor the day of the reader: without `UiTextProvider` it writes English, and what depends on the day waits for the browser.
+- A part with a value has `value`, `defaultValue` and `onValueChange` (`checked` where it is one box), and `name`, `required`, `disabled` and `invalid` beside them. It takes the value from `useFormValue`, which also hears the reset of the form, for Base UI does not, or from `useFormChoice` for one of several; a part without a control of its own in Base UI stands in `FormValue`, which ties it to its `Field`. A former name stays as a prop marked `@deprecated`. `tooling/form-parts.test.tsx` holds one row for each such part: label, description, value, `required`, error and reset; a new one gets its row.
 - Keyboard, focus return, roles and names as Base UI gives them. IME composition never submits or closes anything (`isComposing`).
 
 **Look**

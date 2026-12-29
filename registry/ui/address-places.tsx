@@ -413,6 +413,7 @@ export function AddressPlaces({
             aria-activedescendant={
               open && marked !== undefined ? `${listId}-${marked}` : undefined
             }
+            required={required && path.length === 0}
             aria-required={required}
             className="ui-field-box__control ui-address-places__names"
             data-resting={(!asksNext && query === "") || undefined}

@@ -5,7 +5,7 @@ const ignore = () => undefined;
 
 export default describePart({
   component: "DatePicker",
-  code: '<DatePicker label="{label}" value={value} onChange={setValue} />',
+  code: '<DatePicker label="{label}" value={value} onValueChange={setValue} />',
   root: ".ui-date-trigger",
   variants: {
     filled: yesOrNo,
@@ -19,7 +19,7 @@ export default describePart({
     <DatePicker
       label="Due date"
       value={filled === "true" ? "2027-03-12" : ""}
-      onChange={ignore}
+      onValueChange={ignore}
       disabled={state === "disabled"}
       locale="en-US"
     />

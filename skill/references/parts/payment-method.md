@@ -8,7 +8,7 @@ Not for: plain options (`radio-group`), or processing a payment.
 bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-method
 ```
 
-Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `icon`, `part`, `payment-icons`, `payment-mark`, `payment-order`, `press`, `radio-group`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `icon`, `part`, `payment-icons`, `payment-mark`, `payment-order`, `press`, `radio-group`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -17,7 +17,8 @@ Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `i
   - `mark`: The mark of the brand from `payment-marks` and its neighbours, a `PaymentCard` in `mini`, or an image of your own. Without it stands the icon of the group.
   - `trailing`: At the end of the row, such as a badge.
   - `children`: What it needs. It opens in the row once the row is chosen.
-- `PaymentMethodList`: `value: string | undefined`, `onValueChange: (value: string) => void`, `shown?: number`, `byLocale?: boolean`, `lastUsed?: string`, `locale?: string`, `label?: string`, `moreLabel?: string`, `markTone?: PaymentMarkTone`, `disabled?: boolean`, `children: ReactNode`; plus the props of `<div>`
+- `PaymentMethodList`: `value?: string | undefined`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `name?: string`, `required?: boolean`, `shown?: number`, `byLocale?: boolean`, `lastUsed?: string`, `locale?: string`, `label?: string`, `moreLabel?: string`, `markTone?: PaymentMarkTone`, `disabled?: boolean`, `children: ReactNode`; plus the props of `<div>`
+  - `name`: The name in a form.
   - `shown`: How many stand in the list; the others wait under one more line.
   - `byLocale`: Off for an order of your own.
   - `lastUsed`: The `value` of the one used last time. It stands first and says so.

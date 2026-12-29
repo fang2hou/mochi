@@ -842,6 +842,20 @@ export default {
       "audit notes",
     ],
   },
+  form: {
+    use: "Collect, check and send several fields together",
+    words: [
+      "form",
+      "submit",
+      "validation",
+      "required fields",
+      "sign-up",
+      "contact form",
+      "server error",
+      "input form",
+      "reset",
+    ],
+  },
   "gift-card": {
     use: "Show a gift card with message and live balance",
     words: [
@@ -1910,6 +1924,20 @@ export default {
       "comment input",
       "long text box",
       "growing input",
+    ],
+  },
+  "time-picker": {
+    use: "Pick one time of the day inside a form",
+    words: [
+      "time",
+      "hour",
+      "clock",
+      "time input",
+      "appointment time",
+      "alarm",
+      "reminder time",
+      "time select",
+      "schedule time",
     ],
   },
   "time-range-picker": {

@@ -22,8 +22,16 @@ export function AddressBuilding({
   placeholder,
   error,
 }: AddressBuildingProps) {
-  const { state, country, text, size, disabled, autoComplete, building } =
-    useAddressContext();
+  const {
+    state,
+    country,
+    text,
+    size,
+    disabled,
+    autoComplete,
+    nameOf,
+    building,
+  } = useAddressContext();
   const labels = textIn(country.lineLabels, useUiLocale());
   return (
     <Field invalid={error !== undefined} disabled={disabled}>
@@ -33,6 +41,7 @@ export function AddressBuilding({
       <Input
         ref={building}
         size={size}
+        name={nameOf("building")}
         lang={country.language}
         value={state.address.building}
         onValueChange={(next) => state.change({ building: next })}

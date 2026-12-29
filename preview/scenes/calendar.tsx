@@ -13,7 +13,7 @@ export default function CalendarScene() {
       <Calendar
         className="pv-month"
         value={isoOf({ ...now, day: beat === 1 ? day + 1 : day })}
-        onChange={() => undefined}
+        onValueChange={() => undefined}
       />
     </Scene>
   );

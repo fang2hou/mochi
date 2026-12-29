@@ -10,6 +10,7 @@ import { Input, type InputProps } from "./input";
 import { noLogin } from "./no-login";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
+import { useFormReset } from "./use-form-value";
 import { useJoinedRef } from "./use-joined-ref";
 import "./secret-field.css";
 
@@ -34,7 +35,8 @@ export interface SecretFieldProps extends Omit<
   readonly value?: string;
   readonly defaultValue?: string;
   readonly onValueChange?: (value: string) => void;
-  // The last characters of the secret that is kept, never the whole of it. The field shows them until it is replaced.
+  // The last characters of the secret that is kept, never the whole of it. The field shows them until it is replaced,
+  // and until then a form is sent an empty text.
   readonly saved?: string;
   readonly showLabel?: string;
   readonly hideLabel?: string;
@@ -84,6 +86,7 @@ export function SecretField({
     });
     field.current?.focus();
   };
+  useFormReset(field, () => setReplaced(undefined));
   const icon = fieldIconSize[size];
   return (
     <Input
@@ -99,8 +102,10 @@ export function SecretField({
       autoCorrect="off"
       spellCheck={false}
       {...rest}
+      {...(isKept && { placeholder: `••••••••${saved}` })}
+      data-kept={isKept || undefined}
       readOnly={isKept}
-      value={isKept ? `••••••••${saved}` : current}
+      value={isKept ? "" : current}
       onValueChange={change}
       trailing={
         isKept ? (
