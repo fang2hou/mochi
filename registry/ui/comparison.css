@@ -65,8 +65,10 @@
   }
 
   .ui-comparison__table thead [data-current] {
-    border-radius: var(--block-radius, var(--surface-radius-control))
+    --head-corner: var(--block-radius, var(--surface-radius-control))
       var(--block-radius, var(--surface-radius-control)) 0 0;
+
+    border-radius: var(--head-corner);
     corner-shape: squircle;
   }
 
@@ -107,13 +109,53 @@
   .ui-comparison[data-sticky] thead {
     position: sticky;
     z-index: 1;
-    top: var(--comparison-top, 0px);
+    top: var(--comparison-top, var(--sticky-top, 0px));
     background: var(--surface-color, var(--color-surface));
-    box-shadow: 0 1px 0 var(--color-border);
   }
 
-  /* What scrolls fades out under the names and not over them. */
-  .ui-scroll-area:has(.ui-comparison[data-sticky]) {
+  /* The rows go out under the names, so no line of theirs stands beside an edge of the head. No higher than the empty
+     room at the top of a row, for it is there at rest too. */
+  .ui-comparison[data-sticky] thead > tr > * {
+    --head-ground: var(--surface-color, var(--color-surface));
+
+    position: relative;
+  }
+
+  .ui-comparison[data-sticky] thead > tr > *::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--space-5);
+    background: linear-gradient(
+      var(--head-ground),
+      color-mix(in srgb, var(--head-ground) 0%, transparent)
+    );
+    pointer-events: none;
+  }
+
+  /* The cell covers the rows behind its corners, and the plate in it is round. */
+  .ui-comparison[data-sticky] thead > tr > [data-current] {
+    --head-ground: var(--head-below, var(--color-accent-tint));
+
+    isolation: isolate;
+    border-radius: 0;
+    background: var(--surface-color, var(--color-surface));
+  }
+
+  .ui-comparison[data-sticky] thead [data-current]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: var(--head-corner);
+    corner-shape: squircle;
+    background: var(--color-accent-tint);
+  }
+
+  /* What scrolls fades out under the names and not over them. An area further out keeps its fade. */
+  .ui-scroll-area:has(.ui-comparison[data-sticky]):not(
+      :has(.ui-scroll-area .ui-comparison[data-sticky])
+    ) {
     --scroll-fade-top: 0px;
   }
 
@@ -215,12 +257,9 @@
       padding-block: var(--space-4);
     }
 
-    .ui-comparison__table
-      :is(thead, tbody:last-child > tr:last-child)
-      > [data-current],
     .ui-comparison__table thead [data-current] {
-      border-radius: var(--radius-button);
-      corner-shape: squircle;
+      --head-corner: var(--radius-button);
+      --head-below: var(--surface-color, var(--color-surface));
     }
 
     .ui-comparison__table tbody [data-current] {

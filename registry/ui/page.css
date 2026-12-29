@@ -3,6 +3,7 @@
 @layer components {
   .ui-page {
     --surface-color: var(--color-desk);
+    --sticky-top: 0px;
     container: ui-page / inline-size;
     display: flex;
     flex-direction: column;

@@ -10,6 +10,7 @@ import { bareSigns } from "./bare-signs";
 import { brokenValues } from "./broken-values";
 import { clippedTexts } from "./clipped-texts";
 import { crossingWords } from "./crossing-words";
+import { overTheBar } from "./over-the-bar";
 import { unparallelCorners } from "./parallel-corners";
 import { almostCentred } from "./true-middle";
 import { unevenLines } from "./uneven-lines";
@@ -124,6 +125,16 @@ test("no word passes over the edge of its button", () =>
       `<button style="width: 60px; white-space: nowrap; ${style}">A long name for a button</button>`,
     "",
     "width: 240px",
+  ));
+
+test("what stays in an example stands below the bar of the page", () =>
+  both(
+    overTheBar,
+    (style) =>
+      `<div style="height: 200px; overflow-y: auto"><nav style="position: sticky; top: 0; height: 40px"></nav><div style="${style}; height: 900px; padding-top: 80px"><div style="position: sticky; top: var(--sticky-top, 0px); height: 40px">Names</div></div></div>`,
+    "",
+    "--sticky-top: 40px",
+    "nav",
   ));
 
 test("a value is one word, and a phrase with a figure is not", async () => {

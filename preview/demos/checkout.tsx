@@ -776,7 +776,7 @@ const asked = { flex: "1.6 1 340px", minWidth: 0 } as const;
 
 const summed = {
   position: "sticky",
-  top: 0,
+  top: "var(--sticky-top, 0px)",
   flex: "1 1 240px",
   minWidth: 0,
 } as const;

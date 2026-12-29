@@ -3,16 +3,17 @@
 @layer components {
   .ui-page-contents {
     --contents-row: 28px;
+    --contents-start: var(--contents-top, var(--sticky-top, 0px));
 
     position: sticky;
     z-index: var(--layer-raised);
-    top: var(--contents-top, 0px);
+    top: var(--contents-start);
     display: flex;
     flex-direction: column;
     align-self: start;
     gap: var(--space-3);
     min-width: 0;
-    max-height: calc(100dvh - var(--contents-top, 0px));
+    max-height: calc(100dvh - var(--contents-start));
   }
 
   .ui-page-contents__label {

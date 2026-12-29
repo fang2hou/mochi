@@ -46,7 +46,8 @@ export interface ComparisonProps extends Omit<
   readonly rows: readonly ComparedRow[];
   // The one that is chosen; its column has a ground.
   readonly current?: string;
-  // The names of the items stay in view while the rows scroll by. `--comparison-top` is what lies over them there.
+  // The names of the items stay in view while the rows scroll by. `--comparison-top` is what lies over them there,
+  // or `--sticky-top` for all parts of a page that stay in view.
   readonly stickyHead?: boolean;
   readonly unknownText?: string;
   readonly yesText?: string;

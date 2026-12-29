@@ -340,6 +340,32 @@
   background: var(--color-surface);
 }
 
+/* A line across the whole example is gone before it comes under the fade at the top, where it would stand out. */
+@supports (animation-timeline: view()) {
+  .pv-example__stage[data-flush] {
+    view-timeline: --stage block;
+    view-timeline-inset: var(--below-contents, 48px) 0px;
+  }
+
+  .pv-example__stage[data-flush] .ui-page-header {
+    animation: pv-line-goes linear both;
+    animation-timeline: --stage;
+    animation-range: exit-crossing 24px exit-crossing 56px;
+  }
+
+  :is(.pv-example__code, .pv-example__needs) {
+    animation: pv-line-goes linear both;
+    animation-timeline: view(block var(--below-contents, 48px) 0px);
+    animation-range: exit-crossing -32px exit-crossing 0px;
+  }
+}
+
+@keyframes pv-line-goes {
+  to {
+    border-color: transparent;
+  }
+}
+
 @media (width < 1200px) {
   .pv-examples {
     grid-template-columns: minmax(0, 1fr);
@@ -352,7 +378,13 @@
   }
 
   .pv-example {
-    scroll-margin-top: 64px;
+    scroll-margin-top: var(--below-contents);
+  }
+
+  /* What stays in view in an example stops where the fade ends, and all of the example goes under it. */
+  .pv-examples__contents ~ .pv-examples__list .pv-example__stage {
+    --sticky-top: var(--below-contents);
+    isolation: isolate;
   }
 
   /* One line that stays under the head of the page. */
@@ -364,16 +396,30 @@
     box-shadow: 0 calc(var(--scroll-reach-block) * -1) var(--color-surface);
   }
 
-  .pv-examples__contents::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    height: var(--space-8);
-    background: linear-gradient(
-      var(--color-surface),
-      color-mix(in srgb, var(--color-surface) 0%, transparent)
-    );
-    pointer-events: none;
+  .pv-ends {
+    --contents-height: 52px;
+    --below-contents: calc(var(--contents-height) + var(--space-16));
+  }
+
+  /* The one fade of the page begins below that line. */
+  .pv-ends:has(
+      > .ui-scroll-area__viewport
+        > .pv-page
+        > .pv-examples
+        > .pv-examples__contents
+    )
+    > .ui-scroll-area__fade--top {
+    box-sizing: border-box;
+    height: var(--below-contents);
+    padding-block-start: var(--contents-height);
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+}
+
+@media (width < 1200px) and (pointer: coarse) {
+  .pv-ends {
+    --contents-height: 56px;
   }
 }
 

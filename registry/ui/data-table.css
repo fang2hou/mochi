@@ -45,7 +45,7 @@
   .ui-data-table__bar {
     position: sticky;
     z-index: var(--layer-raised);
-    inset-block-start: var(--space-4);
+    inset-block-start: calc(var(--sticky-top, 0px) + var(--space-4));
     height: 0;
     margin-block-end: calc(var(--space-5) * -1);
   }
