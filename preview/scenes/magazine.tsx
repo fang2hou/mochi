@@ -1,3 +1,4 @@
+import { JointedText } from "../src/jointed-text";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./magazine.css";
@@ -40,7 +41,9 @@ export default function MagazineScene() {
             d="M28 150h34M74 164h46M182 158h40M246 146h42M270 166h26"
           />
         </svg>
-        <span className="pv-cover__story">{t.ferry}</span>
+        <span className="pv-cover__story">
+          <JointedText text={t.ferry} />
+        </span>
       </div>
     </Scene>
   );

@@ -1,11 +1,9 @@
 .pv-till {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-12);
-  width: 296px;
-}
-
-.pv-till:lang(ko) {
-  width: 316px;
+  width: calc(100cqi - 32px);
+  max-width: 316px;
 }
 
 .pv-till__goods {
@@ -15,14 +13,17 @@
 }
 
 .pv-till__goods > svg {
+  flex: 0 1 44px;
   width: 44px;
-  height: 44px;
+  min-width: 0;
+  aspect-ratio: 1;
   border-radius: var(--radius-button);
   corner-shape: squircle;
   background: light-dark(#f0ebe1, #5a554c);
 }
 
 .pv-till__goods > .ui-price {
+  flex: none;
   margin-inline-start: auto;
 }
 
@@ -31,6 +32,12 @@
   stroke: #0000003d;
   stroke-width: 3px;
   stroke-linecap: round;
+}
+
+@container pv-scene (width < 290px) {
+  .pv-till__goods > .ui-price {
+    zoom: 0.85;
+  }
 }
 
 /* The steps alone say nothing there: what one buys and its sum do. */
@@ -43,6 +50,10 @@
     width: auto;
   }
 
+  .pv-till__goods > svg {
+    flex: none;
+  }
+
   .pv-till__goods {
     flex-wrap: wrap;
     justify-content: center;
@@ -52,5 +63,6 @@
 
   .pv-till__goods > .ui-price {
     margin-inline: auto;
+    zoom: 1;
   }
 }

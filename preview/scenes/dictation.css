@@ -57,7 +57,7 @@
   color: var(--color-accent-ink);
 }
 
-.pv-spoken:lang(fr) {
+.pv-spoken:is(:lang(fr), :lang(ko)) {
   font-size: 23px;
   line-height: 32px;
 }
@@ -79,7 +79,7 @@
     display: none;
   }
 
-  .pv-spoken:lang(fr) {
+  .pv-spoken:is(:lang(fr), :lang(ko)) {
     font-size: 15px;
     line-height: 24px;
   }

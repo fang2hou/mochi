@@ -12,6 +12,15 @@
   transition: translate var(--duration-screen) var(--ease);
 }
 
+/* All four have to fit, or the row is off its middle, and names are longer than initials. */
+.pv-joined > .ui-avatar-group:lang(ja) {
+  zoom: 1.1;
+}
+
+.pv-joined > .ui-avatar-group:is(:lang(zh), :lang(ko)) {
+  zoom: 0.9;
+}
+
 .pv-joined__new {
   opacity: 0;
   translate: 16px 0;
@@ -34,6 +43,16 @@
   font-size: var(--text-title);
   line-height: var(--leading-title);
   font-weight: 700;
+}
+
+@container pv-scene (width < 290px) {
+  .pv-joined > .ui-avatar-group:lang(ja) {
+    zoom: 0.95;
+  }
+
+  .pv-joined > .ui-avatar-group:is(:lang(zh), :lang(ko)) {
+    zoom: 0.8;
+  }
 }
 
 @container pv-scene (width < 220px) {
