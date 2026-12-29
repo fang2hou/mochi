@@ -3,7 +3,7 @@
 Turns a QR matrix into one SVG path with rounded, merging modules.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/soft-code
+bunx mochi@https://mochi.fang2hou.com/setup.tgz soft-code
 ```
 
 Files: `soft-code.ts`.

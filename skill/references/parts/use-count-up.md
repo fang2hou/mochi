@@ -3,7 +3,7 @@
 Counts a figure to its new value without rendering per frame.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/use-count-up
+bunx mochi@https://mochi.fang2hou.com/setup.tgz use-count-up
 ```
 
 Files: `use-count-up.ts`. Comes with: `glide`.

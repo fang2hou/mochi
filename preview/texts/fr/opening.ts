@@ -1,10 +1,5 @@
-import {
-  createCommand,
-  componentsJson,
-  listCommand,
-  themeImports,
-} from "../../../tooling/agent-setup";
-import { brand, installCommand, setupCommand } from "../../../tooling/brand";
+import { createCommand, listCommand } from "../../../tooling/agent-setup";
+import { brand, setupCommand } from "../../../tooling/brand";
 import { block, repositoryAddress, skillAgents } from "../../src/agent-prompt";
 import { perAgent } from "../../src/agent-setup-texts";
 import type { FurtherTexts } from "../../src/define-texts";
@@ -15,15 +10,15 @@ export default {
     ground:
       "Réponse immédiate, transitions soignées : un kit UI pensé pour l’ère des applications agentiques.",
     start: "Premiers pas",
-    folder: "Configurer le dossier des composants",
-    folderNote:
-      "Créez components.json à la racine du projet pour indiquer au CLI où copier les fichiers.",
     add: "Ajouter des composants",
     addNote:
-      "Installez toute la bibliothèque ou uniquement les composants dont vous avez besoin.",
-    theme: "Importer les tokens et les styles de base",
-    themeNote:
-      "Ajoutez ces imports une seule fois en haut de votre fichier d’entrée. Chaque composant importe ensuite son propre CSS.",
+      "Tout ou selon vos besoins, avec ou sans Tailwind CSS. Sources, paquets et styles sont configurés d’un coup.",
+    page: "Styliser toute la page",
+    pageNote:
+      "Pour une nouvelle app : applique la police, la taille de texte, le fond et le défilement à toute la page.",
+    update: "Mettre à jour",
+    updateNote:
+      "Voyez d’abord ce qui changerait avant de l’appliquer. Vos modifications locales sont conservées et fusionnées.",
     dark: "Activer le mode sombre",
     darkNote:
       "La page suit le thème du système par défaut. Ajoutez la classe dark ou light sur un élément pour forcer ce mode à l’intérieur.",
@@ -69,14 +64,13 @@ export default {
     other,
   }) => `Configurez mochi dans ce projet, avec son skill d’agent et son serveur MCP.
 
-mochi est une bibliothèque de composants React 19 construite sur Base UI et du CSS pur. Le CLI shadcn copie directement le code source des composants dans le projet.
+mochi est une bibliothèque de composants React 19 construite sur Base UI et du CSS pur. Le code source des composants est copié directement dans le projet.
 Dépôt : ${repositoryAddress}
 Aperçu en ligne : ${brand.site}
 
 Règles de base
 - Inspectez d’abord le projet et respectez ses conventions existantes.
 - Demandez-moi confirmation avant d’écraser, remplacer ou supprimer un fichier ou un réglage, ou de modifier quoi que ce soit hors de ce projet.
-- Ne passez jamais --overwrite. Si le CLI propose d’écraser un fichier, répondez non et montrez-moi le diff.
 - Les commandes ci-dessous utilisent ${manager}. Si le fichier lockfile du projet correspond à un autre gestionnaire de paquets, suivez ce lockfile et adaptez les commandes (bunx, pnpm dlx ou npx). S’il n’y a pas de lockfile, utilisez ${manager} s’il est installé, sinon un gestionnaire disponible sur la machine.
 - Vérifiez que git est installé.
 - Ne créez aucun commit.
@@ -86,24 +80,13 @@ mochi nécessite React 19, TypeScript et un bundler qui prend en charge les impo
 ${block(createCommand(manager))}
 
 2. Ajouter mochi
-Suivez A si le projet utilise Tailwind CSS v4, sinon B.
-
-A. Avec Tailwind CSS v4
-Exécutez cette commande à la racine du projet. Le script ajoute le composant, le relie à la feuille de style qui importe Tailwind et ajoute un bloc balisé de règles de design dans AGENTS.md. Il crée components.json uniquement s’il n’existe pas encore et ne laisse aucun fichier à lui dans le projet.
+Exécutez cette commande à la racine du projet. Elle copie le composant avec tout ce dont il a besoin, installe les paquets npm, relie les styles (dans la feuille de style qui importe Tailwind CSS v4 s’il y en a une, sinon dans le fichier d’entrée) et ajoute un bloc balisé de règles de design dans AGENTS.md. Elle crée components.json uniquement s’il n’existe pas encore et ne laisse aucun fichier à elle dans le projet.
 ${block(setupCommand(manager, "button"))}
 - La page conserve sa police, sa taille de texte et son défilement. Pour une nouvelle application, demandez-moi si mochi doit styliser toute la page ; si oui, ajoutez --page.
 - Si je ne souhaite pas modifier AGENTS.md ou CLAUDE.md, ajoutez --no-agents.
-- Montrez-moi les notes affichées par le script à la fin et demandez-moi confirmation avant de les appliquer. N’importez pas tokens.css ni base.css vous-même.
-
-B. Sans Tailwind CSS v4
-S’il n’y a pas de fichier components.json à la racine du projet, créez-le avec ce contenu. Les composants sont copiés dans le dossier défini sous aliases (adaptez src/ui si le projet place ses sources ailleurs) :
-${block(componentsJson, "json")}
-Si components.json existe déjà, ne le modifiez pas, passez --path src/mochi à la commande ci-dessous et mettez à jour les chemins d’import en conséquence.
-${block(`${installCommand(manager, "button")} --yes`)}
-Importez une seule fois les tokens et les styles de base dans le fichier d’entrée de l’application (src/main.tsx, ou app/layout.tsx sous Next.js), après Tailwind v3 si le projet l’utilise et avant les feuilles de style propres à l’application :
-${block(themeImports, "ts")}
-
-Dans les deux cas, renseignez l’attribut lang sur la balise <html> selon la langue de l’interface.
+- Montrez-moi les notes affichées par la commande à la fin et demandez-moi confirmation avant de les appliquer. N’importez pas tokens.css ni base.css vous-même.
+- Utilisez la même commande pour ajouter d’autres composants par la suite. Si mochi est déjà présent dans le projet, les composants installés sont d’abord mis à jour : lancez-la donc d’abord avec --dry-run et montrez-moi le résultat.
+- Renseignez l’attribut lang sur la balise <html> selon la langue de l’interface.
 
 3. Installer le skill
 Si le skill mochi est déjà installé, cette commande le remplace : demandez-moi confirmation au préalable. Exécutez la commande correspondant à votre agent :

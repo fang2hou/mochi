@@ -1,0 +1,651 @@
+@layer theme, base, components, utilities;
+@import "./tokens.css";
+
+/* All the parts need of a page: the tokens and the shared rules, held to the parts. The page keeps its own reset, font, size and scrolling; `base.css` in place of this sheet takes over the page too. Written by `mise run registry`; do not edit. */
+
+/* Registered, so that the shade of a pressed control fades although it is worked out from other colours. */
+@property --press-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --press-shade {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@layer components {
+  /* Every text is interface or content. `ui-chrome` is interface, with all that is in it: what one presses and the
+     names that lead, which nobody marks and no copy brings along. `ui-word` is the same as long as it stands alone, such
+     as a badge or a key cap, but in a sentence, a cell or a message it is a word of it. `ui-content` gives a text back
+     inside a shell. The pointer follows by itself: the arrow or the text bar. */
+  :where(
+    .ui-chrome,
+    .ui-word,
+    .ui-label,
+    .ui-spoken,
+    :is(.ui-meter, .ui-progress) > [role="presentation"]:not([class])
+  ) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :where(p, td, dd, .ui-content) :where(.ui-word) {
+    -webkit-user-select: inherit;
+    user-select: inherit;
+    -webkit-touch-callout: inherit;
+  }
+
+  :where(.ui-content) {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  .ui-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-label {
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 700;
+    color: var(--color-text-3);
+    white-space: nowrap;
+    flex: none;
+  }
+
+  /* Keeps the room of the bold form of a name, which stands in `data-text`, so nothing moves when it turns bold. */
+  .ui-bold-room[data-text]::after {
+    content: attr(data-text) / "";
+    display: block;
+    height: 0;
+    overflow: hidden;
+    font-weight: 700;
+    visibility: hidden;
+  }
+
+  /* Lines beside a mark: the middle of the box is the middle of their letters, whatever the sizes and the script, so
+     `align-items: center` is all it takes. What the first line has above its letters and the last one below them goes,
+     and the same room comes back on both sides. `cap` and `lh` rather than `text-box`, which does nothing in a line
+     that is a flex box and cuts the letters of one that ends in an ellipsis. */
+  .ui-ink-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: calc(
+      (1lh - 1cap - (var(--ink-over) + var(--ink-under)) * 1em) / 2
+    );
+    /* An even height, like that of the lines and of the marks, has its middle on a whole pixel. */
+    block-size: calc-size(auto, round(size, 2px));
+  }
+
+  .ui-ink-box > :first-child {
+    margin-block-start: calc((1cap - 1lh) / 2 + var(--ink-over) * 1em);
+  }
+
+  .ui-ink-box > :last-child {
+    margin-block-end: calc((1cap - 1lh) / 2 + var(--ink-under) * 1em);
+  }
+
+  .ui-surface {
+    corner-shape: squircle;
+  }
+
+  /* The line of a surface, over everything in it: the last of its layers, so it needs no place above the page. What is
+     raised on purpose, such as a tooltip, still passes over it. A box that scrolls itself takes a border instead, for
+     this line would scroll away with the content. */
+  :where(.ui-lined) {
+    --line-color: var(--color-border);
+    --line-width: 1px;
+    --line-fade: var(--fade-out);
+
+    position: relative;
+  }
+
+  .ui-lined::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    box-shadow: inset 0 0 0 var(--line-width) var(--line-color);
+    transition: box-shadow var(--line-fade);
+    pointer-events: none;
+  }
+
+  /* For a screen reader alone. */
+  .ui-spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Around what lies out of the flow in a line of words. Safari before 27 leaves the gap between digits and ideographs
+     out of the width of a line that holds more than words, pictures and empty boxes, and its end falls into a second
+     line. */
+  .ui-beside-words {
+    display: inline-block;
+    width: 0;
+    height: 0;
+  }
+
+  /* Around the controls below a text. One without a ground that begins the row has its sign or first letter on the edge
+     of the text, by the `--bare-room` it names, and its ground, when it comes, reaches out. */
+  .ui-under-words {
+    --bare-room: 0px;
+  }
+
+  .ui-under-words > :first-child {
+    margin-inline-start: calc(var(--bare-room) * -1);
+  }
+
+  /* Words in one line that end in an ellipsis where they have no room. Clipped at the sides alone, for letters reach over
+     the line. */
+  .ui-shortened {
+    min-width: 0;
+    overflow-x: clip;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* What holds a control inside itself. It says its height, its radius and its inset; the control in it takes
+     `--inner-radius`, which keeps the two curves parallel. No corner is rounder than half the height, whatever radius
+     it was given, so the outer one is counted as it is drawn. The inset itself is a transparent border: borders fall
+     on whole device pixels, so the room is the same on every side at every scale. */
+  .ui-holder {
+    --holder-corner: min(var(--holder-radius), var(--holder-height) / 2);
+    --inner-radius: calc(
+      var(--holder-corner) - var(--holder-inset, var(--control-inset)) *
+        var(--squircle-offset)
+    );
+  }
+
+  /* The other way round: a card whose size follows its content, with a regular or small button in its corner. It says
+     the inset, pads itself by it on every side, and takes `--enclosing-radius`. */
+  .ui-encloses {
+    --enclosing-radius: calc(
+      min(var(--radius-button), var(--enclosed-height, 32px) / 2) +
+        var(--enclosed-inset) * var(--squircle-offset)
+    );
+  }
+
+  .ui-hover-fade {
+    transition-property:
+      background-color, border-color, color, box-shadow, opacity;
+    transition-duration: var(--duration-fade-out);
+    transition-timing-function: var(--ease);
+  }
+
+  .ui-hover-fade:is(
+    [data-highlighted],
+    :focus-visible,
+    [aria-expanded="true"],
+    [aria-checked="true"],
+    [aria-selected="true"],
+    [aria-pressed="true"],
+    [data-popup-open],
+    [data-checked],
+    [data-selected],
+    [data-pressed]
+  ) {
+    transition-duration: var(--duration-fade-in);
+    transition-timing-function: var(--ease);
+  }
+
+  @media (hover: hover) {
+    .ui-hover-fade:hover,
+    .ui-hover-fade:hover .ui-hover-fade:not(.ui-press) {
+      transition-duration: var(--duration-fade-in);
+      transition-timing-function: var(--ease);
+    }
+  }
+
+  .ui-hover-fade:is(:active, [data-held]) {
+    transition-duration: var(--duration-press);
+  }
+
+  /* `ui-touch` is for what can be pressed and does not give way, such as a row of a list that opens. Our own look
+     answers the finger, not the grey of the browser, and a double tap does not zoom. */
+  :where(.ui-press, .ui-touch) {
+    position: relative;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ui-touch {
+    isolation: isolate;
+  }
+
+  /* A row of a list or an item of a track, whose ground follows the pointer. It takes in the gap to the one before it,
+     square at the corners: where nothing answers in between, the ground would go out on the way from one to the next and
+     come up again. With the focus ring, which `::before` carries, the area is `::after`: a menu gives the focus to the row
+     under the pointer, and one that lost its area by that would hand the pointer back. */
+  :where(.ui-neighbour) {
+    --neighbour-block: var(--menu-gap);
+    --neighbour-inline: 0px;
+    /* The next one comes up faster than the one left goes, or at the speed of a hand no ground would ever be all there. */
+    --ease: linear;
+    --duration-fade-in: var(--duration-press);
+    --fade-in: var(--duration-fade-in) var(--ease);
+    --fade-out: var(--duration-fade-out) var(--ease);
+  }
+
+  .ui-neighbour[data-highlighted] {
+    --fade-out: var(--fade-in);
+  }
+
+  @media (hover: hover) {
+    .ui-neighbour:hover {
+      --fade-out: var(--fade-in);
+    }
+  }
+
+  .ui-neighbour:not(:focus-visible)::before,
+  .ui-neighbour:focus-visible:not([data-tooltip])::after {
+    --neighbour-edge: calc(var(--press-edge, 0px) * -1);
+
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: calc(var(--neighbour-edge) - var(--neighbour-block))
+      var(--neighbour-edge);
+    inset-inline: calc(var(--neighbour-edge) - var(--neighbour-inline))
+      var(--neighbour-edge);
+    border-radius: 0;
+  }
+
+  /* What answers a finger: 44 px where there is room, but beside the control only half the gap to a neighbour. A part
+     whose controls stand closer or freer sets `--touch-block` and `--touch-inline`, the insets of the area, itself. */
+  @media (pointer: coarse) {
+    :where(.ui-press, .ui-touch) {
+      --touch-block: min(var(--press-edge, 0px) * -1, (100% - 44px) / 2);
+      --touch-inline: min(
+        var(--press-edge, 0px) * -1,
+        max(var(--group-gap) / -2 - var(--press-edge, 0px), (100% - 44px) / 2)
+      );
+    }
+
+    /* What is only spoken beside it takes no room. */
+    :where(.ui-press, .ui-touch):first-child:where(
+        :nth-last-child(1 of :not(.ui-spoken))
+      ) {
+      --touch-inline: min(
+        var(--press-edge, 0px) * -1,
+        max(var(--group-gap) * -1 - var(--press-edge, 0px), (100% - 44px) / 2)
+      );
+    }
+
+    .ui-touch::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+    }
+
+    :is(.ui-press, .ui-touch):not(:focus-visible)::before {
+      inset-block: var(--touch-block);
+      inset-inline: var(--touch-inline);
+    }
+  }
+
+  /* A pressed control shrinks as one body, plate, line, icon and letters, by the few pixels that `press.ts` works out
+     as `--press-scale`, and springs back. The browser draws it once and moves the picture: letters drawn anew at each
+     size would jump from place to place. So the layer stays while the control is held, and is gone at rest.
+     `--press-line` is the colour of its line, `--press-shade` how much of `--press-ink` lies over its ground, and
+     `--press-also` what else of it changes over time; the transitions of a control are all set here. */
+  :where(.ui-press) {
+    /* Not quite 1: the browser puts what it scales on whole pixels, so a control between two pixels would jump there
+       when the press begins. */
+    --press-rest: 1.00001;
+    --press-scale: 0.97;
+    --press-line: transparent;
+    --press-ink: currentColor;
+    --press-shade: 0%;
+    --press-also: visibility 0s;
+  }
+
+  .ui-press.ui-press {
+    isolation: isolate;
+    scale: var(--press-rest);
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--press-ink) var(--press-shade), transparent) 0 0
+    ) !important;
+    transition:
+      scale var(--duration-release) var(--spring-release),
+      background-color var(--fade-out),
+      border-color var(--fade-out),
+      color var(--fade-out),
+      box-shadow var(--fade-out),
+      opacity var(--fade-out),
+      --press-ink var(--fade-out),
+      --press-shade var(--fade-out),
+      var(--press-also);
+  }
+
+  /* As large as the control at rest, also while it is pressed: it takes the pointer at the edge the control has just
+     left, and carries the focus ring, which stands still. */
+  .ui-press::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--press-edge, 0px) * -1);
+    border-radius: inherit;
+    corner-shape: inherit;
+    transition: scale var(--duration-release) var(--spring-release);
+  }
+
+  .ui-press:focus-visible {
+    outline-color: transparent !important;
+  }
+
+  .ui-press:focus-visible::before {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: inherit;
+  }
+
+  /* A button on a card that can be pressed itself does not press the card. A label with `ui-press-whole` gives way only
+     when `press.ts` says so, which knows what in it is pressed for itself. A short press is shown to its end, also when
+     its click has disabled the control. */
+  .ui-press.ui-press:is(
+      [data-held="after"],
+      :is(
+        [data-held],
+        :active:not(
+          .ui-press-whole,
+          :has(:is(.ui-press, .ui-press-apart):active)
+        )
+      ):not(:disabled, [data-disabled], [data-readonly])
+    ) {
+    transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease-arrive);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: var(--press-scale);
+      will-change: scale;
+    }
+
+    &::before {
+      transition: scale var(--duration-press) var(--ease-arrive);
+
+      @media (prefers-reduced-motion: no-preference) {
+        scale: calc(1 / var(--press-scale));
+      }
+    }
+
+    &:focus-visible::before {
+      will-change: scale;
+    }
+  }
+}
+
+@layer base {
+  :where(
+    :where([class^="ui-"], [class*=" ui-"]),
+    :where([class^="ui-"], [class*=" ui-"]) *
+  ),
+  :where(
+    :where([class^="ui-"], [class*=" ui-"]),
+    :where([class^="ui-"], [class*=" ui-"]) *
+  )::before,
+  :where(
+    :where([class^="ui-"], [class*=" ui-"]),
+    :where([class^="ui-"], [class*=" ui-"]) *
+  )::after {
+    box-sizing: border-box;
+  }
+
+  :where(
+    :where([class^="ui-"], [class*=" ui-"]),
+    :where([class^="ui-"], [class*=" ui-"]) *
+  ):where(button) {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* The theme colors the text of `:root`, `.dark` and `.light`; here that is left to the page. */
+  :where(:root, .dark, .light) {
+    color: inherit;
+  }
+
+  body,
+  [lang] {
+    --title-wrap: balance;
+    --ink-over: 0;
+    --ink-under: 0;
+  }
+
+  body:is(:lang(ja), :lang(zh)),
+  [lang]:is(:lang(ja), :lang(zh)) {
+    --title-wrap: auto;
+  }
+
+  @supports (word-break: auto-phrase) {
+    body:lang(ja),
+    [lang]:lang(ja) {
+      --title-wrap: balance;
+    }
+  }
+
+  body:lang(ja),
+  [lang]:lang(ja) {
+    --ink-over: 0.1;
+    --ink-under: 0.1;
+  }
+
+  body:lang(zh),
+  [lang]:lang(zh) {
+    --ink-over: 0.12;
+    --ink-under: 0.09;
+  }
+
+  body:lang(ko),
+  [lang]:lang(ko) {
+    --ink-over: 0.11;
+    --ink-under: 0.08;
+  }
+
+  body:is(:lang(ar), :lang(fa)),
+  [lang]:is(:lang(ar), :lang(fa)) {
+    --ink-over: 0.03;
+    --ink-under: 0.33;
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]):not(
+    :where([class^="ui-"], [class*=" ui-"]):not(
+        [class*="ui-scroll-area"],
+        [class*="ui-sidebar"]
+      )
+      *
+  ) {
+    line-break: strict;
+    word-break: auto-phrase;
+    text-autospace: no-autospace;
+    overflow-wrap: break-word;
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]):not(
+      :where([class^="ui-"], [class*=" ui-"]):not(
+          [class*="ui-scroll-area"],
+          [class*="ui-sidebar"]
+        )
+        *
+    ):is(:lang(ja), :lang(zh)) {
+    text-autospace: normal;
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]):not(
+      :where([class^="ui-"], [class*=" ui-"]):not(
+          [class*="ui-scroll-area"],
+          [class*="ui-sidebar"]
+        )
+        *
+    ):lang(ko) {
+    word-break: keep-all;
+  }
+
+  /* What names no size takes the one the parts are drawn for. `:is()` counts for more than the reset of a button. */
+  :where([class^="ui-"], [class*=" ui-"]):not(
+      :where([class^="ui-"], [class*=" ui-"]):not(
+          [class*="ui-scroll-area"],
+          [class*="ui-sidebar"]
+        )
+        *
+    ):is(
+      .ui-accordion,
+      .ui-action-bar,
+      .ui-button,
+      .ui-button-pair,
+      .ui-calendar,
+      .ui-card-face,
+      .ui-card-wallet,
+      .ui-centered-page,
+      .ui-chat-thread,
+      .ui-collapsible,
+      .ui-command,
+      .ui-comparison,
+      .ui-composer,
+      .ui-conversation,
+      .ui-dialog,
+      .ui-dictation,
+      .ui-drawer,
+      .ui-drawer__viewport,
+      .ui-member-link,
+      .ui-menu,
+      .ui-menu__positioner,
+      .ui-menubar,
+      .ui-message,
+      .ui-navigation-menu,
+      .ui-navigation-menu__positioner,
+      .ui-order-savings,
+      .ui-option-positioner,
+      .ui-page,
+      .ui-page-header,
+      .ui-payment-code,
+      .ui-popover,
+      .ui-popover__positioner,
+      .ui-preview-card,
+      .ui-preview-card__positioner,
+      .ui-radio-group,
+      .ui-redeem-code,
+      .ui-resizable,
+      .ui-resizable-frame,
+      .ui-surface-area,
+      .ui-tabs,
+      .ui-till-card,
+      .ui-toast,
+      .ui-toast-stack,
+      .ui-traced-text,
+      .ui-transit-top-up,
+      .ui-voice-conversation
+    ) {
+    color: var(--color-text);
+    font-size: var(--text-body);
+    line-height: var(--leading-body, 22px);
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]) {
+    scrollbar-width: none;
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]):is(h1, h2, h3),
+  :where([class^="ui-"], [class*=" ui-"]) :is(h1, h2, h3) {
+    text-wrap-style: var(--title-wrap);
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]):is(
+    input,
+    textarea,
+    [contenteditable]:not([contenteditable="false"])
+  ),
+  .ui-typed {
+    text-wrap-style: auto;
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]):is(
+      input,
+      textarea,
+      [contenteditable]:not([contenteditable="false"])
+    ):not(:lang(ko)),
+  .ui-typed:not(:lang(ko)) {
+    word-break: normal;
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]) :is(pre, code, samp) {
+    text-autospace: no-autospace;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="ui-"], [class*=" ui-"]),
+    :where([class^="ui-"], [class*=" ui-"]) *,
+    :where([class^="ui-"], [class*=" ui-"])::before,
+    :where([class^="ui-"], [class*=" ui-"])::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Safari on a phone would zoom the page for a field with smaller letters. */
+  @media (pointer: coarse) {
+    :where([class^="ui-"], [class*=" ui-"]):is(
+      input,
+      textarea,
+      select,
+      [contenteditable]:not([contenteditable="false"])
+    ),
+    .ui-typed {
+      font-size: max(16px, 1em) !important;
+    }
+  }
+
+  :where(
+    :where([class^="ui-"], [class*=" ui-"]),
+    :where([class^="ui-"], [class*=" ui-"]) *
+  ):where(
+    button,
+    summary,
+    label,
+    legend,
+    a.ui-press,
+    [role="button"],
+    [role="tablist"],
+    [role="menu"],
+    [role="listbox"],
+    [role="toolbar"],
+    [role="tooltip"]
+  ) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :where(
+    :where([class^="ui-"], [class*=" ui-"]),
+    :where([class^="ui-"], [class*=" ui-"]) *
+  ):where(input, textarea, [contenteditable]:not([contenteditable="false"])) {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]):where(:not(:root))::selection,
+  :where([class^="ui-"], [class*=" ui-"]) *::selection {
+    background-color: var(--color-selection);
+    color: var(--color-on-selection);
+  }
+
+  :where([class^="ui-"], [class*=" ui-"])::placeholder {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  :where([class^="ui-"], [class*=" ui-"]):placeholder-shown::selection {
+    background-color: transparent;
+  }
+}

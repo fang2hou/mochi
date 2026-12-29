@@ -1,10 +1,5 @@
-import {
-  createCommand,
-  componentsJson,
-  listCommand,
-  themeImports,
-} from "../../../tooling/agent-setup";
-import { brand, installCommand, setupCommand } from "../../../tooling/brand";
+import { createCommand, listCommand } from "../../../tooling/agent-setup";
+import { brand, setupCommand } from "../../../tooling/brand";
 import { block, repositoryAddress, skillAgents } from "../../src/agent-prompt";
 import { perAgent } from "../../src/agent-setup-texts";
 import type { FurtherTexts } from "../../src/define-texts";
@@ -15,14 +10,15 @@ export default {
     ground:
       "손끝에 착 붙는 반응과 섬세한 전환, 새 시대의 에이전트 앱을 위한 UI 키트",
     start: "시작하기",
-    folder: "컴포넌트 경로 설정",
-    folderNote:
-      "프로젝트 루트에 components.json을 만들어 컴포넌트가 저장될 폴더를 CLI에 알려 줍니다.",
     add: "컴포넌트 설치",
-    addNote: "전체를 한 번에 받거나 필요한 컴포넌트만 골라 설치합니다.",
-    theme: "토큰과 기본 스타일 불러오기",
-    themeNote:
-      "진입점 파일 맨 위에 한 번만 추가하세요. 각 컴포넌트의 CSS는 컴포넌트가 알아서 불러옵니다.",
+    addNote:
+      "전체를 받거나 필요한 것만 고르세요. Tailwind CSS 유무와 관계없이 소스, 패키지, 스타일이 한 번에 설정됩니다.",
+    page: "페이지 전체 스타일",
+    pageNote:
+      "새 앱에 적합합니다. 페이지 전체의 글꼴, 글자 크기, 배경, 스크롤까지 함께 적용합니다.",
+    update: "컴포넌트 업데이트",
+    updateNote:
+      "바뀔 내용을 먼저 확인한 뒤 반영하세요. 직접 수정한 코드는 유지된 채 병합됩니다.",
     dark: "다크 모드 적용",
     darkNote:
       "기본으로 시스템 설정을 따릅니다. 특정 영역만 고정하려면 해당 요소에 dark나 light 클래스를 붙이세요.",
@@ -68,14 +64,13 @@ export default {
     other,
   }) => `이 프로젝트에 mochi를 설정하고 에이전트 스킬과 MCP 서버까지 연결해 주세요.
 
-mochi는 Base UI와 순수 CSS로 만든 React 19 컴포넌트 라이브러리입니다. shadcn CLI가 컴포넌트 소스 파일을 프로젝트 안에 직접 복사합니다.
+mochi는 Base UI와 순수 CSS로 만든 React 19 컴포넌트 라이브러리입니다. 컴포넌트 소스 파일을 프로젝트 안에 직접 복사합니다.
 저장소: ${repositoryAddress}
 미리보기: ${brand.site}
 
 기본 규칙
 - 먼저 프로젝트 구조를 살펴보고 기존 규칙과 관례를 따르세요.
 - 기존 파일이나 설정을 덮어쓰거나 지울 때, 또는 프로젝트 바깥을 건드릴 때는 먼저 물어보세요.
-- --overwrite 옵션은 절대 쓰지 마세요. CLI가 덮어쓸지 물으면 아니오를 선택하고 변경 차이를 보여 주세요.
 - 아래 명령어는 ${manager} 기준입니다. 프로젝트에 다른 패키지 매니저의 잠금 파일이 있으면 그에 맞춰 명령어를 바꿔 실행하세요(bunx, pnpm dlx, npx). 잠금 파일이 없을 때는 ${manager}이 설치되어 있으면 그대로 쓰고, 설치되어 있지 않으면 현재 환경에서 쓸 수 있는 패키지 매니저를 쓰세요.
 - git이 설치되어 있는지 확인하세요.
 - 커밋은 만들지 마세요.
@@ -85,24 +80,13 @@ mochi는 React 19, TypeScript, 그리고 CSS import를 지원하는 번들러(Vi
 ${block(createCommand(manager))}
 
 2. mochi 추가
-Tailwind CSS v4를 쓰는 프로젝트라면 A를, 아니라면 B를 따르세요.
-
-A. Tailwind CSS v4를 쓰는 경우
-프로젝트 루트에서 아래 명령어를 실행하세요. 스크립트가 컴포넌트를 추가하고, Tailwind를 불러오는 스타일시트와 연결하며, AGENTS.md에 구분 표시가 된 디자인 규칙 블록을 추가합니다. components.json은 없을 때만 새로 만들고, 스크립트 자체 파일은 프로젝트에 남기지 않습니다.
+프로젝트 루트에서 아래 명령어를 실행하세요. 컴포넌트와 필요한 파일을 모두 복사하고, npm 패키지를 설치하며, 스타일을 연결하고(Tailwind CSS v4를 불러오는 스타일시트가 있으면 그곳에, 없으면 진입점 파일에), AGENTS.md에 구분 표시가 된 디자인 규칙 블록을 추가합니다. components.json은 없을 때만 새로 만들고, 자체 파일은 프로젝트에 남기지 않습니다.
 ${block(setupCommand(manager, "button"))}
 - 기본적으로 페이지의 글꼴, 글자 크기, 스크롤 방식은 그대로 유지됩니다. 새 앱이라면 mochi 스타일을 페이지 전체에 적용할지 먼저 물어보고, 적용하기로 하면 --page를 붙이세요.
 - 제가 AGENTS.md나 CLAUDE.md를 수정하지 않기를 원하면 --no-agents를 붙이세요.
-- 스크립트가 마지막에 출력하는 안내를 보여 주고, 그 내용을 적용하기 전에 먼저 물어보세요. tokens.css나 base.css를 직접 import하지 마세요.
-
-B. Tailwind CSS v4를 쓰지 않는 경우
-프로젝트 루트에 components.json이 없다면 아래 내용으로 만드세요. 컴포넌트는 aliases에 지정한 폴더에 들어갑니다(소스 폴더 구조가 다르면 src/ui를 프로젝트에 맞게 바꾸세요).
-${block(componentsJson, "json")}
-components.json이 이미 있다면 건드리지 말고, 아래 명령어에 --path src/mochi를 넘긴 뒤 import 경로도 그에 맞춰 바꾸세요.
-${block(`${installCommand(manager, "button")} --yes`)}
-앱의 진입점 파일(src/main.tsx, Next.js라면 app/layout.tsx)에서 토큰과 기본 스타일을 한 번 불러오세요. Tailwind v3를 쓰는 프로젝트라면 Tailwind 뒤에, 앱 자체 스타일시트보다는 앞에 두어야 합니다.
-${block(themeImports, "ts")}
-
-어느 쪽이든 <html>의 lang 속성을 앱 UI 언어에 맞게 지정하세요.
+- 명령어가 마지막에 출력하는 안내를 보여 주고, 그 내용을 적용하기 전에 먼저 물어보세요. tokens.css나 base.css를 직접 import하지 마세요.
+- 나중에 다른 컴포넌트를 추가할 때도 같은 명령어를 쓰세요. 프로젝트에 이미 mochi가 있으면 설치된 컴포넌트부터 먼저 업데이트하므로, 우선 --dry-run을 붙여 실행하고 결과를 보여 주세요.
+- <html>의 lang 속성을 앱 UI 언어에 맞게 지정하세요.
 
 3. 스킬 설치
 mochi 스킬이 이미 설치되어 있으면 아래 명령어가 기존 파일을 덮어쓰므로 먼저 물어보세요. 사용 중인 에이전트에 맞는 명령어를 실행하세요.

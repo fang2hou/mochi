@@ -133,3 +133,18 @@ test("a comment excuses the line below it, and a line says where and what instea
     "1 error, 0 hints",
   ]);
 });
+
+test("a name that only a later mochi has says that the copy is older", () => {
+  const text = ".a { font-size: var(--text-body); }";
+  const all = [
+    ...parts,
+    sourceOf("ui/fonts.css", ":root { --font-body: Outfit; }", "fonts"),
+    sourceOf("a.css", text),
+  ];
+  const instead = (today: readonly string[]) =>
+    problemsOf(all, namesOf(all, today), () => false, []).map(
+      (each) => each.instead,
+    );
+  expect(instead(["--text-body"])[0]).toStartWith("this copy is older");
+  expect(instead([])[0]).not.toStartWith("this copy is older");
+});

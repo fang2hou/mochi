@@ -5,7 +5,7 @@ One value an agent filled in, with its source, the earlier value, and likely rea
 Not for: a field the user fills in alone (`input` in a `field`), or open questions before the work (`questionnaire`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/agent-field
+bunx mochi@https://mochi.fang2hou.com/setup.tgz agent-field
 ```
 
 Files: `agent-field.tsx`, `agent-field.css`. Comes with: `agent-icons`, `badge`, `button`, `collapsible`, `feedback`, `glide`, `icon`, `input`, `metadata`, `number-groups`, `part`, `presence`, `press`, `text-morph`, `ui-text`. npm: `lucide-react@^1.91.0`.

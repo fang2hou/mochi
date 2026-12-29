@@ -3,7 +3,7 @@
 Moves a chosen place name from the panel up into the path row of `address-places`.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/address-movement
+bunx mochi@https://mochi.fang2hou.com/setup.tgz address-movement
 ```
 
 Files: `address-movement.ts`. Comes with: `glide`, `presence`.

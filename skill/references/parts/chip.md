@@ -5,7 +5,7 @@ An attribute, topic, or tag alongside others. `onRemove` adds a button that take
 Not for: status (`badge`) or filter buttons (`toggle`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/chip
+bunx mochi@https://mochi.fang2hou.com/setup.tgz chip
 ```
 
 Files: `chip.tsx`, `chip.css`. Comes with: `chip-remove`, `part`.

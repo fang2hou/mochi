@@ -5,7 +5,7 @@ A recording with its wave, its words, and marks for the moments that count; also
 Not for: the voice of somebody speaking now (`audio-visualizer`), or reading an answer aloud (`read-aloud`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/recording
+bunx mochi@https://mochi.fang2hou.com/setup.tgz recording
 ```
 
 Files: `recording.tsx`, `recording.css`. Comes with: `button`, `glide`, `icon`, `part`, `recording-moments`, `scroll-area`, `time-format`, `ui-text`, `voice-motion`. npm: `lucide-react@^1.91.0`.

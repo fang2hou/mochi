@@ -5,29 +5,6 @@ import {
   shadcnRunners,
 } from "./package-managers";
 
-export const componentsJson = `{
-  "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "new-york",
-  "rsc": false,
-  "tsx": true,
-  "tailwind": {
-    "config": "",
-    "css": "",
-    "baseColor": "neutral",
-    "cssVariables": true
-  },
-  "aliases": {
-    "components": "src/ui",
-    "ui": "src/ui",
-    "lib": "src/ui",
-    "hooks": "src/ui",
-    "utils": "src/ui/utils"
-  }
-}`;
-
-export const themeImports = `import "./ui/tokens.css";
-import "./ui/base.css";`;
-
 export const agentIds = ["claude", "codex", "other"] as const;
 
 export type AgentId = (typeof agentIds)[number];

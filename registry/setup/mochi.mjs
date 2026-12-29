@@ -1,26 +1,26 @@
-#!/usr/bin/env node
-// Adds parts of mochi to a project with Tailwind v4, connects them with its sheet and leaves a note for its agents.
-// It may be run again at any time, straight from the site:
-//   bunx mochi@https://mochi.fang2hou.com/setup.tgz [parts…] [--css <sheet>] [--path <folder>] [--page] [--no-agents]
+// Brings parts of mochi into a React project, with Tailwind or without, connects their styles, keeps the copies up to
+// date and leaves a note for agents. It is run straight from the site (`start.mjs` beside it):
+//   bunx mochi@https://mochi.fang2hou.com/setup.tgz [parts…] [--page] [--dry-run]
+//   bunx mochi@https://mochi.fang2hou.com/setup.tgz update [--dry-run]
+//   bunx mochi@https://mochi.fang2hou.com/setup.tgz check [--hints] | check --page <address>…
 //   bunx mochi@https://mochi.fang2hou.com/setup.tgz rename [files or folders…] [--dry-run]
-//   bunx mochi@https://mochi.fang2hou.com/setup.tgz check [--hints]
-//   bunx mochi@https://mochi.fang2hou.com/setup.tgz check --page <address>…
-// A copy of it in the root of a project goes away once it is done, unless it is told to stay with --keep.
 import { spawnSync } from "node:child_process";
 import {
   existsSync,
   readdirSync,
   readFileSync,
   realpathSync,
-  rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { bring, reportOf } from "./install";
+import { Refusal } from "./library";
+import { looseElements, withLayeredReset } from "./loose-rules";
 
-const repository = "fang2hou/mochi";
+const repository = "https://github.com/fang2hou/mochi.git";
 
 /** The names that were Tailwind's or shadcn's too, and what they are called now. */
 export const renamedTokens = Object.freeze({
@@ -103,6 +103,38 @@ export function withImport(sheet, path) {
     : `${sheet.slice(0, at)}\n${line}${sheet.slice(at)}`;
 }
 
+/**
+ * The entry file of an app with the sheets imported in this order, below those that are there already and above the
+ * sheets of the project, in the hand of the file.
+ * @param {string} source
+ * @param {readonly string[]} paths
+ * @returns {string}
+ */
+export function withScriptImports(source, paths) {
+  const imports = [
+    ...source.matchAll(
+      /^import\s*(?:[^"';]*?\sfrom\s*)?(["'])([^"']+)\1(;?).*$/gm,
+    ),
+  ];
+  const own = imports.filter(([, , path]) => paths.includes(path));
+  const missing = paths.filter((path) =>
+    own.every(([, , present]) => present !== path),
+  );
+  if (missing.length === 0) return source;
+  const [, quote = '"', , end = ";"] = imports[0] ?? [];
+  const lines = missing.map((path) => `import ${quote}${path}${quote}${end}`);
+  const sheet = imports.find(([, , path]) => path.endsWith(".css"));
+  if (own.length === 0 && sheet !== undefined)
+    return `${source.slice(0, sheet.index)}${lines.join("\n")}\n${source.slice(sheet.index)}`;
+  const last = own.at(-1) ?? imports.at(-1);
+  if (last === undefined) {
+    const lead = /^\s*(["'])use \w+\1;?[^\n]*\n+/.exec(source)?.[0] ?? "";
+    return `${lead}${lines.join("\n")}\n${source.slice(lead.length)}`;
+  }
+  const at = last.index + last[0].length;
+  return `${source.slice(0, at)}\n${lines.join("\n")}${source.slice(at)}`;
+}
+
 const begin = "<!-- BEGIN:mochi -->";
 const end = "<!-- END:mochi -->";
 const site = "https://mochi.fang2hou.com/";
@@ -126,14 +158,15 @@ export const proof = `- After every change of styles run \`bunx mochi@${site}set
 /**
  * @param {string} folder where the parts are
  * @param {boolean} hasPage whether mochi has the page too
+ * @param {boolean} hasTailwind
  * @returns {string}
  */
-export function agentNote(folder, hasPage) {
+export function agentNote(folder, hasPage, hasTailwind = true) {
   return `${begin}
 
 ## Interface: mochi
 
-The parts are in \`${folder}\`, plain CSS on Base UI, connected with Tailwind by \`${folder}/tailwind.css\`. Only some of them may be here; \`bunx mochi@${site}setup.tgz card switch\` adds the ones it names, with all they need. The list of parts: ${site}llms.txt
+The parts are in \`${folder}\`, plain CSS on Base UI${hasTailwind ? `, connected with Tailwind by \`${folder}/tailwind.css\`` : ""}. Only some of them may be here; \`bunx mochi@${site}setup.tgz card switch\` adds the ones it names, with all they need, and \`update\` in place of the names brings all of them up to date; changes made here are kept. The list of parts: ${site}llms.txt
 
 ${basics}
 ${hasPage ? "- The page itself does not scroll; what scrolls is a `ScrollArea`.\n" : ""}${proof}
@@ -190,33 +223,67 @@ function* filesIn(path) {
 const read = (path) => readFileSync(path, "utf8");
 const slashed = (path) => path.split(sep).join("/");
 
+let isTrial = false;
+
 function write(path, text, done) {
   if (existsSync(path) && read(path) === text) return;
-  writeFileSync(path, text);
-  done.push(path);
+  if (!isTrial) writeFileSync(path, text);
+  if (!done.includes(path)) done.push(path);
 }
-
-class Refusal extends Error {}
 
 const startsTailwind = (sheet) =>
   /@import\s+(?:url\()?["']tailwindcss(?:["']|\/)/.test(
     sheet.replace(/\/\*[\s\S]*?\*\//g, ""),
   );
 
-function sheetOfTailwind(wanted, config) {
-  const named = wanted ?? config?.tailwind?.css;
-  if (named !== undefined && named !== "") {
-    if (existsSync(named) && startsTailwind(read(named))) return named;
-    throw new Refusal(`${named} does not import "tailwindcss".`);
+/** The file every page of the app goes through, by the custom of the frameworks. */
+function entryOf(wanted) {
+  if (wanted !== undefined) {
+    if (existsSync(wanted)) return wanted;
+    throw new Refusal(`${wanted} is not there.`);
   }
+  const page = existsSync("index.html") ? read("index.html") : "";
+  const script = [...page.matchAll(/<script\b[^>]*>/g)]
+    .filter(([tag]) => /type=["']module["']/.test(tag))
+    .map(([tag]) => /src=["']\/?([^"']+)["']/.exec(tag)?.[1])
+    .find((path) => path !== undefined && existsSync(path));
+  return (
+    script ??
+    [
+      "src/app/layout",
+      "app/layout",
+      "src/pages/_app",
+      "pages/_app",
+      "app/root",
+      "src/main",
+      "src/index",
+    ]
+      .flatMap((path) =>
+        [".tsx", ".jsx", ".ts", ".js"].map((end) => path + end),
+      )
+      .find((path) => existsSync(path))
+  );
+}
+
+/** The sheet that brings Tailwind v4 into the project, if there is one. */
+function sheetOfTailwind(wanted, config, entry) {
+  if (wanted !== undefined) {
+    if (existsSync(wanted) && startsTailwind(read(wanted))) return wanted;
+    throw new Refusal(`${wanted} does not import "tailwindcss".`);
+  }
+  const named = config?.tailwind?.css;
+  if (named && existsSync(named) && startsTailwind(read(named))) return named;
   const found = [...filesIn(".")].filter(
     (path) => extname(path) === ".css" && startsTailwind(read(path)),
   );
-  if (found.length === 1) return found[0];
+  if (found.length < 2) return found[0];
+  const code = entry === undefined ? "" : read(entry);
+  const imported = found.filter((path) =>
+    code.includes(`/${path.split(/[\\/]/).at(-1)}`),
+  );
+  if (imported.length === 1) return imported[0];
   throw new Refusal(
-    found.length === 0
-      ? 'No sheet imports "tailwindcss". Install Tailwind v4 first: https://tailwindcss.com/docs/installation'
-      : `Several sheets import Tailwind (${found.join(", ")}). Name one with --css.`,
+    `Several sheets import Tailwind (${found.join(", ")}). Name one with --css.`,
   );
 }
 
@@ -235,7 +302,8 @@ function folderOf(alias) {
 const manifest = () =>
   existsSync("package.json") ? JSON.parse(read("package.json")) : {};
 
-const packagesOf = ({ dependencies, devDependencies }) => ({
+const packagesOf = ({ dependencies, devDependencies, peerDependencies }) => ({
+  ...peerDependencies,
   ...dependencies,
   ...devDependencies,
 });
@@ -250,7 +318,7 @@ function firstConfig(sheet) {
     tsx: true,
     tailwind: {
       config: "",
-      css: slashed(relative(".", sheet)),
+      css: sheet === undefined ? "" : slashed(relative(".", sheet)),
       baseColor: "neutral",
       cssVariables: true,
     },
@@ -264,51 +332,53 @@ function firstConfig(sheet) {
   };
 }
 
-const runners = {
-  bun: ["bunx", "--bun"],
-  pnpm: ["pnpm", "dlx"],
-  npm: ["npx", "--yes"],
+const adding = {
+  bun: ["bun", "add"],
+  pnpm: ["pnpm", "add"],
+  yarn: ["yarn", "add"],
+  npm: ["npm", "install"],
 };
 
 const lockFiles = {
   bun: ["bun.lock", "bun.lockb"],
   pnpm: ["pnpm-lock.yaml"],
+  yarn: ["yarn.lock"],
   npm: ["package-lock.json"],
 };
 
-// The package manager of the project, else the one that has started this script.
+// The package manager of the project or of the repository around it, else the one that has started this script.
 function manager() {
-  const names = Object.keys(runners);
+  const names = Object.keys(adding);
+  for (let folder = resolve("."); ; folder = dirname(folder)) {
+    const found = names.find((name) =>
+      lockFiles[name].some((file) => existsSync(join(folder, file))),
+    );
+    if (found !== undefined) return found;
+    if (dirname(folder) === folder || existsSync(join(folder, ".git"))) break;
+  }
   const caller = process.env.npm_config_user_agent ?? "";
   return (
-    names.find((name) => lockFiles[name].some((file) => existsSync(file))) ??
     names.find((name) => caller.startsWith(`${name}/`)) ??
     (process.versions.bun === undefined ? "npm" : "bun")
   );
 }
 
-// The CLI asks before it replaces a file somebody has changed. The answer is always no.
-function add(items, folder, from) {
-  const [command, ...rest] = runners[manager()];
-  const { status } = spawnSync(
-    command,
-    [
-      ...rest,
-      "shadcn@latest",
-      "add",
-      ...items.map((item) => `${from}/${item}`),
-      "--yes",
-      ...(folder === undefined ? [] : ["--path", folder]),
-    ],
-    {
-      input: "n\n".repeat(500),
-      stdio: ["pipe", "inherit", "inherit"],
-      shell: process.platform === "win32",
-    },
-  );
+function install(packages) {
+  if (packages.length === 0) return;
+  const [command, ...rest] = adding[manager()];
+  const isWindows = process.platform === "win32";
+  // A shell of Windows takes the ^ of a version for its own.
+  const names = isWindows ? packages.map((each) => `"${each}"`) : packages;
+  const said = [command, ...rest, ...packages].join(" ");
+  console.log(`\n${isTrial ? "Would run" : "Running"}: ${said}`);
+  if (isTrial) return;
+  const { status } = spawnSync(command, [...rest, ...names], {
+    stdio: "inherit",
+    shell: isWindows,
+  });
   if (status !== 0)
     throw new Refusal(
-      "The shadcn CLI stopped, see above. Nothing was connected.",
+      `The files are in place, but the packages are not. Run this again: ${said}`,
     );
 }
 
@@ -336,9 +406,13 @@ const insteadOfAgents = [
   ],
 ];
 
-function writeNotes(folder, hasPage, done) {
+function writeNotes(folder, hasPage, hasTailwind, done) {
   const agents = existsSync("AGENTS.md") ? read("AGENTS.md") : "";
-  write("AGENTS.md", withNote(agents, agentNote(folder, hasPage)), done);
+  write(
+    "AGENTS.md",
+    withNote(agents, agentNote(folder, hasPage, hasTailwind)),
+    done,
+  );
   for (const group of insteadOfAgents) {
     const file = group.find(isFile);
     if (file === undefined || isSameFile(file, "AGENTS.md")) continue;
@@ -418,10 +492,11 @@ export function setsPage(css) {
   return false;
 }
 
-function remarks(sheet, folder, hasPage) {
+function remarksOnTailwind(sheet, folder) {
   const said = [];
   const css = read(sheet);
-  const ours = namesIn(read(join(folder, "tokens.css")));
+  const tokens = join(folder, "tokens.css");
+  const ours = existsSync(tokens) ? namesIn(read(tokens)) : new Set();
   const shared = [...namesIn(css)].filter((name) => ours.has(name));
   if (shared.length > 0)
     said.push(
@@ -431,73 +506,203 @@ function remarks(sheet, folder, hasPage) {
     said.push(
       `${sheet} has a "dark" variant of its own, which stays. Take it out to have the one of mochi, which also follows color-scheme.`,
     );
-  if (hasPage && setsPage(css))
-    said.push(
-      `${sheet} sets the font or the ground of the page outside a layer, which goes before mochi. Take that out to have the one of the theme.`,
-    );
   const cn = snippetForCn();
   if (cn !== undefined) said.push(cn);
   const twice = [...filesIn(".")].filter(
     (path) =>
       /\.[jt]sx?$/.test(path) &&
-      /import\s+["'][^"']*\/(?:tokens|base)\.css["']/.test(read(path)),
+      /import\s+["'][^"']*\/(?:tokens|base|parts-base)\.css["']/.test(
+        read(path),
+      ),
   );
   if (twice.length > 0)
     said.push(
-      `${twice.join(", ")}: take out the import of tokens.css and base.css, which come with ${sheet} now.`,
+      `${twice.join(", ")}: take out the import of tokens.css, base.css and parts-base.css, which come with ${sheet} now.`,
     );
-  said.push(
-    hasPage
-      ? "mochi has the page too: its font, 14 px, its ground and the height of the window. What scrolls is a ScrollArea."
-      : "The page keeps its own font, size and scrolling. With --page mochi takes it over too.",
-  );
   return said;
 }
 
+const sheetsOf = (entry) =>
+  entry === undefined
+    ? []
+    : [...read(entry).matchAll(/import\s*["'](\.[^"']+\.css)["']/g)]
+        .map(([, path]) => join(dirname(entry), path))
+        .filter((path) => existsSync(path));
+
+/** What the project says about bare elements goes before the parts as long as it stands in no layer. */
+function settleReset(sheets, done) {
+  const said = [];
+  for (const path of sheets) {
+    const css = read(path);
+    const layered = withLayeredReset(css);
+    if (layered !== css) {
+      write(path, layered, done);
+      said.push(
+        `${path}: the rule for * stands in @layer base now, or it would take the padding out of every part. Your own classes go before it as they did.`,
+      );
+    }
+    const loose = looseElements(css);
+    if (loose.length > 0)
+      said.push(
+        `${path} draws ${loose.join(", ")} outside a layer, in the parts too, such as the title of a dialog. Put these rules into @layer base { … }, and they hold for the page alone.`,
+      );
+  }
+  return said;
+}
+
+function remarkOnPage(hasPage, sheets) {
+  if (!hasPage)
+    return [
+      "The page keeps its own font, size and scrolling. With --page mochi takes it over too.",
+    ];
+  const setting = sheets.filter((path) => setsPage(read(path)));
+  return [
+    "mochi has the page too: its font, 14 px, its ground and the height of the window. What scrolls is a ScrollArea, and the element around the app needs height: 100%.",
+    ...(setting.length === 0
+      ? []
+      : [
+          `${setting.join(", ")} sets the font or the ground of the page outside a layer, which goes before mochi. Take that out to have the one of the theme.`,
+        ]),
+  ];
+}
+
+const readable = /\.(?:css|scss|less|[cm]?[jt]sx?|mdx?|html|vue|svelte|astro)$/;
+
+function fetchParts(asked, folder, otherFolder, options) {
+  console.log("Fetching mochi from GitHub…");
+  const outcome = bring({
+    ...{ asked, folder, otherFolder, isTrial },
+    ...{ from: options.from, commit: options.commit },
+    project: [...filesIn(".")]
+      .filter((path) => readable.test(path))
+      .map((path) => [path, read(path)]),
+    packages: packagesOf(manifest()),
+  });
+  const { commit, date } = outcome;
+  const lines = reportOf(outcome, isTrial);
+  console.log(
+    `\nmochi ${commit.slice(0, 9)} of ${date} in ${slashed(outcome.folder)}${lines.length === 0 ? ": all of it is there and up to date" : isTrial ? ", nothing is written" : ""}`,
+  );
+  for (const line of lines) console.log(line);
+  if ([...outcome.steps.values()].some(({ conflicts }) => conflicts > 0))
+    process.exitCode = 1;
+  return outcome;
+}
+
+function needsReact() {
+  const react = packagesOf(manifest()).react;
+  if (react === undefined)
+    throw new Refusal(
+      "No React project here: package.json does not name react. Run this in the folder of the app.",
+    );
+  const major = Number(/^\D*(\d+)/.exec(react)?.[1] ?? Number.NaN);
+  if (major < 19)
+    throw new Refusal(`mochi needs React 19, and this project has ${react}.`);
+}
+
 function connect(parts, options) {
+  needsReact();
   const done = [];
   const existing = existsSync("components.json")
     ? JSON.parse(read("components.json"))
     : undefined;
-  const sheet = sheetOfTailwind(options.css, existing);
+  const entry = entryOf(options.entry);
+  const sheet = sheetOfTailwind(options.css, existing, entry);
   const config = existing ?? firstConfig(sheet);
   const own = folderOf(config.aliases.ui);
-  const folder =
-    options.path ??
-    partsAlreadyHere() ??
-    (existing === undefined ? own : join(dirname(own), "mochi"));
+  const beside = join(dirname(own), "mochi");
+  const known = options.path ?? partsAlreadyHere();
+  const code = entry === undefined ? "" : read(entry);
+  const imports = (text, name) => text.includes(`/${name}.css`);
+  const tookPage =
+    options.page || imports(sheet === undefined ? code : read(sheet), "base");
+  const base =
+    sheet !== undefined ? ["tailwind"] : tookPage ? [] : ["parts-base"];
+
+  const { folder, packages, docs, steps } = fetchParts(
+    ["theme", ...base, ...parts],
+    known ?? (existing === undefined ? own : beside),
+    known === undefined && existing === undefined ? beside : undefined,
+    options,
+  );
+  const hasPage =
+    tookPage || (sheet === undefined && !steps.has("parts-base.css"));
   if (existing === undefined)
     write("components.json", `${JSON.stringify(config, null, 2)}\n`, done);
 
-  add(
-    ["tailwind", ...parts],
-    resolve(folder) === resolve(own) ? undefined : slashed(folder),
-    options.from,
-  );
-
-  const sheets = [
-    "tailwind",
-    ...(options.page ? ["base"] : []),
-    ...parts.filter((part) => /^(?:fonts|theme-)/.test(part)),
-  ];
-  const text = sheets.reduce((css, name) => {
-    const path = slashed(relative(dirname(sheet), join(folder, `${name}.css`)));
-    return withImport(css, path.startsWith(".") ? path : `./${path}`);
-  }, read(sheet));
-  write(sheet, text, done);
-  const hasPage = /@import[^;]*\/base\.css["']/.test(text);
+  const extra = parts.filter((part) => /^(?:fonts|theme-)/.test(part));
+  const place = sheet ?? entry;
+  const names =
+    sheet !== undefined
+      ? ["tailwind", ...(options.page ? ["base"] : []), ...extra]
+      : hasPage
+        ? ["tokens", ...extra, "base"]
+        : ["parts-base", ...extra];
+  const pathOf = (name) => {
+    const path = slashed(
+      relative(dirname(place ?? "."), join(folder, `${name}.css`)),
+    );
+    return path.startsWith(".") ? path : `./${path}`;
+  };
+  if (sheet !== undefined)
+    write(
+      sheet,
+      names.reduce((css, name) => withImport(css, pathOf(name)), read(sheet)),
+      done,
+    );
+  else if (entry !== undefined)
+    write(
+      entry,
+      withScriptImports(
+        hasPage ? code.replace(pathOf("parts-base"), pathOf("tokens")) : code,
+        names.map(pathOf),
+      ),
+      done,
+    );
+  const others = [
+    ...new Set([...(sheet === undefined ? [] : [sheet]), ...sheetsOf(entry)]),
+  ].filter((path) => resolve(dirname(path)) !== resolve(folder));
+  const settled = settleReset(others, done);
   if (!options["no-agents"])
-    writeNotes(slashed(relative(".", folder)), hasPage, done);
+    writeNotes(
+      slashed(relative(".", folder)),
+      hasPage,
+      sheet !== undefined,
+      done,
+    );
+  install(packages);
 
-  console.log(
-    done.length === 0
-      ? "\nmochi is connected already; nothing was changed."
-      : `\nmochi is connected. Written: ${done.join(", ")}`,
-  );
-  for (const each of remarks(sheet, folder, hasPage)) console.log(`- ${each}`);
+  if (done.length > 0)
+    console.log(`\n${isTrial ? "Would write" : "Written"}: ${done.join(", ")}`);
+  const notes = [
+    ...(place === undefined
+      ? [
+          `The entry file of the app was not found. Name it with --entry, or import there: ${names.map((name) => slashed(join(folder, `${name}.css`))).join(", ")}`,
+        ]
+      : []),
+    ...settled,
+    ...(sheet === undefined ? [] : remarksOnTailwind(sheet, folder)),
+    ...remarkOnPage(hasPage, others),
+    ...docs.filter((each) => !each.startsWith("Now run it")),
+  ];
+  console.log(["", ...notes.map((each) => `- ${each}`)].join("\n"));
 }
 
-function rename(places, isTrial) {
+function update(options) {
+  const folder = options.path ?? partsAlreadyHere();
+  if (folder === undefined || !existsSync(join(folder, "tokens.css")))
+    throw new Refusal(
+      "No parts of mochi here yet. Name the ones to add, such as: button dialog",
+    );
+  const { packages, steps } = fetchParts([], folder, undefined, options);
+  install(packages);
+  if ([...steps.values()].some(({ kind }) => kind !== "keep"))
+    console.log(
+      `\n${isTrial ? "Without --dry-run all of this is done." : "Now run the type check, and `check` of this command, which names what your own code asks for and mochi no longer has."}`,
+    );
+}
+
+function rename(places) {
   const wanted =
     places.length > 0
       ? places
@@ -505,7 +710,6 @@ function rename(places, isTrial) {
   let changed = 0;
   for (const path of wanted.flatMap((each) => [...filesIn(each)])) {
     if (!/\.(?:css|scss|[cm]?[jt]sx?|mdx?|html)$/.test(path)) continue;
-    if (resolve(path) === resolve(process.argv[1])) continue;
     const before = read(path);
     const after = withNewNames(before);
     if (after === before) continue;
@@ -521,13 +725,7 @@ function rename(places, isTrial) {
   );
 }
 
-// Brought by the shadcn CLI, the script lies among the files of the project.
-function leave() {
-  const own = realpathSync(process.argv[1]);
-  if (dirname(own) === realpathSync(".")) rmSync(own);
-}
-
-// It stands beside this file in the repository and is put into it on the site; the copy the shadcn CLI brings has none.
+// It is put into this file on the site.
 async function check(showsAll, addresses) {
   const checking = await import("./check").catch(() => undefined);
   if (checking === undefined)
@@ -540,28 +738,45 @@ async function check(showsAll, addresses) {
       : await checking.look(addresses);
 }
 
+const help = `Run it in the folder of a React app.
+
+  <parts…>               add parts by name, or all; those that are there are brought up to date first
+  update                 bring all parts up to date and keep what was changed here
+  check                  say what breaks the design; --page <address>… measures running pages
+  rename [files…]        change the old names of tokens in the project
+
+  --dry-run              only show what would happen
+  --commit <commit>      take mochi as it was at a commit
+  --page                 let mochi style the whole page
+  --no-agents            leave AGENTS.md and the like alone
+  --path <folder>        where the parts go
+  --css <sheet>          the sheet that imports Tailwind
+  --entry <file>         the entry file of the app`;
+
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
       css: { type: "string" },
+      entry: { type: "string" },
       path: { type: "string" },
       from: { type: "string", default: repository },
+      commit: { type: "string" },
       page: { type: "boolean", default: false },
       "no-agents": { type: "boolean", default: false },
       "dry-run": { type: "boolean", default: false },
-      keep: { type: "boolean", default: false },
       hints: { type: "boolean", default: false },
+      help: { type: "boolean", default: false },
     },
   });
-  if (positionals[0] === "check") {
-    await check(values.hints, values.page ? positionals.slice(1) : undefined);
-    return;
-  }
-  if (positionals[0] === "rename")
-    rename(positionals.slice(1), values["dry-run"]);
+  isTrial = values["dry-run"];
+  const [first, ...rest] = positionals;
+  if (values.help) console.log(help);
+  else if (first === "check")
+    await check(values.hints, values.page ? rest : undefined);
+  else if (first === "rename") rename(rest);
+  else if (first === "update") update(values);
   else connect(positionals, values);
-  if (!values.keep && !values["dry-run"]) leave();
 }
 
 if (
@@ -571,7 +786,10 @@ if (
   try {
     await main();
   } catch (error) {
-    if (!(error instanceof Refusal)) throw error;
+    const isKnown =
+      error instanceof Refusal ||
+      String(error?.code).startsWith("ERR_PARSE_ARGS");
+    if (!isKnown) throw error;
     console.error(error.message);
     process.exitCode = 1;
   }

@@ -3,7 +3,7 @@
 Runs something only while an element (`whileSeen`) or the tab (`whilePageSeen`) can be seen.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/seen
+bunx mochi@https://mochi.fang2hou.com/setup.tgz seen
 ```
 
 Files: `seen.ts`.

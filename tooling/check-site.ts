@@ -43,7 +43,7 @@ const inkSampleOf = (language: string) =>
 const tabsPerLanguage = Math.max(1, Math.floor(12 / completeLanguages.length));
 const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
-const limitMs = 240_000;
+const limitMs = 420_000;
 const watchedFrames = 16;
 // The longest values stand in the field of an agent. The tokens page has whole cards in a column that an open sidebar
 // makes much narrower than the window.

@@ -267,8 +267,8 @@ export function hoversOverChosen(rules: readonly Rule[]): readonly string[] {
 const isEndless = ({ body }: Rule) =>
   /(?:^|[\s;])animation(?:-iteration-count)?:[^;]*\binfinite\b/.test(body);
 
-// What can be marked is decided by the classes in `base.css` alone, which `tailwind.css` repeats. A state in which something is dragged may say it too.
-const decideMarking = new Set(["base.css", "tailwind.css"]);
+// What can be marked is decided by the classes in `base.css` alone, which `parts-base.css` repeats. A state in which something is dragged may say it too.
+const decideMarking = new Set(["base.css", "parts-base.css"]);
 const decidesMarking = ({ selector, body }: Rule) =>
   !selector.startsWith("@") &&
   !selector.includes("[data-swiping]") &&

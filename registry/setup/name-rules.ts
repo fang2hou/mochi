@@ -9,6 +9,8 @@ import {
   type Source,
 } from "./known-names";
 
+const olderCopy =
+  "this copy is older than the name; `update` of the setup brings it";
 const renameHint = "; `rename` of the setup changes all old names";
 
 // From an opening bracket to its partner, over strings and templates.
@@ -70,16 +72,19 @@ function classProblems(source: Source, names: Names): readonly Problem[] {
     for (const { 0: name, index } of text.matchAll(className)) {
       const isBegun = text.startsWith("${", index + name.length);
       if (isBegun ? startsOne(name, known) : known.has(name)) continue;
-      const near = nearest(name, known);
+      const isLater = names.today.has(name);
+      const near = isLater ? undefined : nearest(name, known);
       found.set(at + index, {
         path: source.path,
         line: lineAt(source.text, at + index),
         rule: "class",
-        isUnsure: near === undefined,
+        // A part names classes of parts that are not here.
+        isUnsure: near === undefined && !(isLater && !isOurs),
         found: `${name}${isBegun ? "…" : ""} is in no sheet`,
-        instead:
-          near ??
-          "a class of the part, or one of your own without the prefix ui-",
+        instead: isLater
+          ? `${olderCopy}, or a part that is not here`
+          : (near ??
+            "a class of the part, or one of your own without the prefix ui-"),
       });
     }
   return [...found.values()];
@@ -106,7 +111,8 @@ function tokenProblems(source: Source, names: Names): readonly Problem[] {
       return [];
     // What a library of the project sets is not for us to judge.
     if (source.part === undefined && !families.test(name)) return [];
-    const near = later ?? nearest(name, names.ofMochi);
+    const isLater = later === undefined && names.today.has(name);
+    const near = isLater ? olderCopy : (later ?? nearest(name, names.ofMochi));
     return [
       {
         path: source.path,
@@ -162,6 +168,9 @@ function utilityProblems(source: Source, names: Names): readonly Problem[] {
         const later = wanted
           .map((each) => newNameOf(each + value)?.slice(each.length))
           .find((each) => each !== undefined);
+        const isLater =
+          later === undefined &&
+          wanted.some((each) => names.today.has(each + value));
         const near =
           later ??
           nearest(
@@ -173,14 +182,14 @@ function utilityProblems(source: Source, names: Names): readonly Problem[] {
             ),
           );
         // Without a close name it may be a class of a plugin.
-        if (near === undefined) return [];
+        if (near === undefined && !isLater) return [];
         return [
           {
             path: source.path,
             line: lineAt(source.text, list.at + index),
             rule: "utility",
             found: `${word} names no token`,
-            instead: `${kind}-${near}`,
+            instead: isLater ? olderCopy : `${kind}-${near}`,
           },
         ];
       }

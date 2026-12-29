@@ -3,7 +3,7 @@
 Calculates `chat-thread` scroll targets from element dimensions.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/chat-follow
+bunx mochi@https://mochi.fang2hou.com/setup.tgz chat-follow
 ```
 
 Files: `chat-follow.ts`.

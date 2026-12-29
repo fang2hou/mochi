@@ -3,7 +3,7 @@
 Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/segment-layout
+bunx mochi@https://mochi.fang2hou.com/setup.tgz segment-layout
 ```
 
 Files: `segment-layout.ts`. Comes with: `glide`, `together`.

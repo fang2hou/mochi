@@ -5,7 +5,7 @@ Three options in the order of what counts to somebody. What they say counts more
 Not for: options told only by how they differ (`alternatives`), or a long list of results (`list`, `data-table`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/ranked-choice
+bunx mochi@https://mochi.fang2hou.com/setup.tgz ranked-choice
 ```
 
 Files: `ranked-choice.tsx`, `ranked-choice.css`. Comes with: `agent-icons`, `badge`, `feedback`, `glide`, `icon`, `part`, `presence`, `press`, `ranking`, `skeleton`, `toggle`, `toggle-group`, `ui-text`. npm: `@base-ui/react@^1.10.0`.

@@ -8,7 +8,7 @@ import {
 } from "./catalogue";
 import { basics } from "../registry/setup/mochi.mjs";
 import { groupNames, groups } from "../preview/src/groups";
-import { installCommand } from "./brand";
+import { setupCommand } from "./brand";
 import { defaultManager } from "./package-managers";
 import { partNotes } from "./parts";
 import type { RegistryItem } from "./registry-items";
@@ -34,7 +34,7 @@ export function skillPages(input: {
   const { parts, problems } = buildCatalogue({
     ...input,
     notes: partNotes,
-    command: (...parts) => installCommand(defaultManager, ...parts),
+    command: (...parts) => setupCommand(defaultManager, ...parts),
   });
   return {
     pages: new Map([

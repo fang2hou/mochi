@@ -5,7 +5,7 @@ A menu of commands opened by a button.
 Not for: form selection (`select`), or one to two actions that fit inline (`button`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/menu
+bunx mochi@https://mochi.fang2hou.com/setup.tgz menu
 ```
 
 Files: `menu.tsx`, `menu.css`. Comes with: `floating-placement`, `icon`, `part`, `portal-host`, `presence`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

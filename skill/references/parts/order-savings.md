@@ -5,7 +5,7 @@ Points, gift cards, and codes taken off an order one after another, each with wh
 Not for: calculating prices on a server; `takeOff` in `order-sums` is for display.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/order-savings
+bunx mochi@https://mochi.fang2hou.com/setup.tgz order-savings
 ```
 
 Files: `order-savings.tsx`, `order-savings.css`. Comes with: `button`, `collapsible`, `counted-amount`, `money-format`, `number-field`, `order-sums`, `part`, `press`, `slider`, `switch`, `text-morph`, `ui-text`.

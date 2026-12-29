@@ -3,7 +3,7 @@
 Renders the panel below `address-places` with the pressable place names of the active level.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/address-panel
+bunx mochi@https://mochi.fang2hou.com/setup.tgz address-panel
 ```
 
 Files: `address-panel.tsx`, `address-panel.css`. Comes with: `address`, `button`, `content-transition`, `icon`, `option-list`, `part`, `scroll-area`, `skeleton`, `skeleton-shape`. npm: `lucide-react@^1.91.0`.

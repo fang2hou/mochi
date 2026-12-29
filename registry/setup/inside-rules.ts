@@ -3,6 +3,7 @@
 import { blocksOf } from "../../skill/scripts/source-rules";
 import {
   blockOf,
+  isShared,
   lineAt,
   type Names,
   type Problem,
@@ -67,7 +68,7 @@ export function insideProblems(
   names: Names,
 ): readonly Problem[] {
   // The sheet for Tailwind is made from the others.
-  if (source.part === "tailwind") return [];
+  if (isShared(source.part)) return [];
   const homeOf = (name: string) => names.homes.get(blockOf(name));
   const isForeign = (name: string) => {
     const home = homeOf(name);

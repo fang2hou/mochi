@@ -5,7 +5,7 @@ A date in a form, or a first and a last day in one field with `mode="range"`. Ta
 Not for: times of a day (`time-range-picker`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/date-picker
+bunx mochi@https://mochi.fang2hou.com/setup.tgz date-picker
 ```
 
 Files: `date-picker.tsx`, `date-picker.css`. Comes with: `calendar`, `calendar-days`, `icon`, `locale`, `part`, `popover`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.

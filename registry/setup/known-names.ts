@@ -33,6 +33,10 @@ export const lineAt = (text: string, at: number) =>
 /** `ui-card__title` and `ui-card--quiet` belong to the block `ui-card`. */
 export const blockOf = (name: string) => name.replace(/(?:__|--).*$/, "");
 
+/** Sheets that repeat the classes of others. */
+export const isShared = (part: string | undefined) =>
+  part === "tailwind" || part === "parts-base";
+
 export interface Names {
   readonly classes: ReadonlySet<string>;
   /** Those of the sheets and those the code of mochi writes, for a sheet of the project to hold on to. */
@@ -43,6 +47,8 @@ export interface Names {
   readonly homes: ReadonlyMap<string, string>;
   /** Of each `data-` name that mochi writes or asks for, the values. */
   readonly values: ReadonlyMap<string, ReadonlySet<string>>;
+  /** The tokens and classes of mochi as it is today, for copies that are older. */
+  readonly today: ReadonlySet<string>;
 }
 
 const setByBaseUi =
@@ -63,7 +69,7 @@ function homesOf(sheets: readonly Source[]): ReadonlyMap<string, string> {
   const counts = new Map<string, Map<string, number>>();
   const names = new Set(sheets.map(({ part }) => part ?? ""));
   for (const { text, part = "" } of sheets) {
-    if (part === "tailwind") continue;
+    if (isShared(part)) continue;
     for (const [, name = ""] of text.matchAll(/\.(ui-[\w-]+)/g)) {
       const block = blockOf(name);
       const own = counts.get(block) ?? new Map<string, number>();
@@ -123,7 +129,10 @@ const definedTokens = ({ text, isSheet }: Source): readonly string[] =>
     ),
   ].map(([, name, property]) => name ?? property ?? "");
 
-export function namesOf(sources: readonly Source[]): Names {
+export function namesOf(
+  sources: readonly Source[],
+  today: Iterable<string> = [],
+): Names {
   const parts = sources.filter(({ part }) => part !== undefined);
   const classes = new Set<string>();
   const handles = new Set<string>();
@@ -149,6 +158,7 @@ export function namesOf(sources: readonly Source[]): Names {
     ),
     homes: homesOf(parts.filter(({ isSheet }) => isSheet)),
     values: valuesOf(parts),
+    today: new Set(today),
   };
 }
 

@@ -5,7 +5,7 @@ Progress and previous/next steps through the few values that need a look in a lo
 Not for: progress of a running task (`progress`), or steps of the agent (`agent-steps`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/review-strip
+bunx mochi@https://mochi.fang2hou.com/setup.tgz review-strip
 ```
 
 Files: `review-strip.tsx`, `review-strip.css`. Comes with: `button`, `feedback`, `icon`, `locale`, `part`, `review-state`, `text-morph`, `ui-text`. npm: `lucide-react@^1.91.0`.

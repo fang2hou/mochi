@@ -5,7 +5,7 @@ The former name of `step-track`, for code written with it.
 Not for: new code (`step-track`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/parcel-track
+bunx mochi@https://mochi.fang2hou.com/setup.tgz parcel-track
 ```
 
 Files: `parcel-track.tsx`. Comes with: `part`, `step-track`.

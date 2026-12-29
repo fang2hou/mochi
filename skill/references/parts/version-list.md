@@ -5,7 +5,7 @@ The versions of a text, to look at and restore.
 Not for: points of a conversation (`checkpoint`), or versions of a sent message (`message-editor`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/version-list
+bunx mochi@https://mochi.fang2hou.com/setup.tgz version-list
 ```
 
 Files: `version-list.tsx`, `version-list.css`. Comes with: `agent-icons`, `badge`, `button`, `icon`, `part`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.

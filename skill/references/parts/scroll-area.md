@@ -5,7 +5,7 @@ Scroll container with edge fades and custom scrollbar.
 Not for: dialog bodies (`DialogScroll`), or menus and selects, which scroll on their own.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/scroll-area
+bunx mochi@https://mochi.fang2hou.com/setup.tgz scroll-area
 ```
 
 Files: `scroll-area.tsx`, `scroll-area.css`. Comes with: `part`, `scroll-fade`, `together`, `use-joined-ref`.

@@ -3,7 +3,7 @@
 Keeps the screen awake while something has to be scanned.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/use-wake-lock
+bunx mochi@https://mochi.fang2hou.com/setup.tgz use-wake-lock
 ```
 
 Files: `use-wake-lock.ts`. Comes with: `seen`.

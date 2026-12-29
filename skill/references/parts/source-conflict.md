@@ -5,7 +5,7 @@ Two sources that contradict each other, side by side in their own words, for the
 Not for: choosing between ways to do something (`alternatives`), or questions before the work (`questionnaire`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/source-conflict
+bunx mochi@https://mochi.fang2hou.com/setup.tgz source-conflict
 ```
 
 Files: `source-conflict.tsx`, `source-conflict.css`. Comes with: `button`, `feedback`, `icon`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.

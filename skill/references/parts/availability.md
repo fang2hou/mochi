@@ -5,7 +5,7 @@ Free and busy times of several people across a week, with what is open to everyo
 Not for: a single date (`calendar`), or a start and end time for one person (`time-range-picker`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/availability
+bunx mochi@https://mochi.fang2hou.com/setup.tgz availability
 ```
 
 Files: `availability.tsx`, `availability.css`. Comes with: `availability-times`, `glide`, `icon`, `locale`, `part`, `pointer-drag`, `scroll-area`, `time-format`, `time-slots`, `ui-text`. npm: `lucide-react@^1.91.0`.

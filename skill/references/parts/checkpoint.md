@@ -5,7 +5,7 @@ Restore point between two turns in a conversation.
 Not for: date dividers (`date-label`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/checkpoint
+bunx mochi@https://mochi.fang2hou.com/setup.tgz checkpoint
 ```
 
 Files: `checkpoint.tsx`, `checkpoint.css`. Comes with: `button`, `marker`, `metadata`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.

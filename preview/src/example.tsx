@@ -21,7 +21,7 @@ import { DisableOverlays } from "../../registry/ui/portal-host";
 import { PageContents } from "../../registry/ui/page-contents";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { StableWidthText } from "../../registry/ui/stable-width-text";
-import { installCommand } from "../../tooling/brand";
+import { setupCommand } from "../../tooling/brand";
 import { packageCommand } from "../../tooling/package-managers";
 import { painted } from "./code-block";
 import { DemoCompare } from "./compare";
@@ -165,7 +165,7 @@ function Needs({ parts, packages }: NeedsProps) {
   const t = useTexts(frameTexts);
   const manager = usePackageManager();
   const commands = [
-    ...(parts.length > 0 ? [installCommand(manager, ...parts)] : []),
+    ...(parts.length > 0 ? [setupCommand(manager, ...parts)] : []),
     ...(packages.length > 0 ? [packageCommand(manager, ...packages)] : []),
   ];
   return (

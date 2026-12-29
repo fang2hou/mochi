@@ -5,7 +5,7 @@ Marks of PayPay, Rakuten Pay, d Barai, au PAY, Merpay, FamiPay, iD, QUICPay, Rak
 Not for: decoration, or a way to pay you don’t offer.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/payment-marks-japan
+bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-marks-japan
 ```
 
 Files: `payment-marks-japan.tsx`. Comes with: `payment-mark`.

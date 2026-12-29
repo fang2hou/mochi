@@ -4,35 +4,13 @@ For a project with Tailwind v4. The parts stay plain CSS; the utilities learn th
 
 ## Set up
 
-Tailwind first, as its own documentation says, then one command in the root of the project, new or not:
+Tailwind first, as its own documentation says, then the one command that adds parts ([take](take.md)):
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz button card
-pnpm dlx https://mochi.fang2hou.com/setup.tgz button card
-npx --allow-remote=root https://mochi.fang2hou.com/setup.tgz button card
 ```
 
-It runs a script straight from the site, which adds the parts it is given and connects them. It is always the script of today, whatever the runner has kept from an earlier run. It leaves nothing of itself behind, and:
-
-- writes `components.json`, only if there is none. Beside stock shadcn parts, those of mochi go into a folder of their own, `components/mochi`;
-- adds `@import "./ui/tailwind.css";` below the other imports of the sheet with `@import "tailwindcss"`. It brings `tokens.css`, so the entry file imports neither that nor `base.css`. A `theme-…` or `fonts…` among the parts gets its import too;
-- adds a marked block to `AGENTS.md`. Where a file is there that an agent reads in its place, that one gets a pointer to it: `CLAUDE.md`, `GEMINI.md`, `AGENTS.override.md`, `.junie/AGENTS.md`, and the first of the older rule files (`.rules`, `.cursorrules`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`, `AGENT.md`). None of them is created. `--no-agents` leaves all alone;
-- prints what is left to do by hand, such as the names for `cn()`.
-
-It may be run again at any time, also to add parts. It replaces nothing but its own block, and answers no when the CLI asks to overwrite a file you have changed. `--css <sheet>` and `--path <folder>` say what it cannot find by itself.
-
-Where a package runner may not take a package from an address, the shadcn CLI brings the same script, which removes itself once it is done (`--keep` lets it stay):
-
-```sh
-npx shadcn@latest add fang2hou/mochi/setup --yes
-node mochi.mjs button card   # or: bun mochi.mjs button card
-```
-
-## The page
-
-The page stays as it is: its font, size, colors and scrolling are those of the project. The parts take its font, unless `--font-body` or a font item says another, and keep their own sizes, colors and shared rules. Dialogs, drawers and menus work in a page that scrolls by itself.
-
-`--page` lets mochi have the whole page, as in a project without Tailwind: `base.css` is imported too, the page is 14 px on the ground of the theme and as high as the window, and what scrolls is a `ScrollArea`. That suits a new app. To go back, take the import of `base.css` out and run the script once more, so that the note for agents follows.
+It adds `@import "./ui/tailwind.css";` below the other imports of the sheet with `@import "tailwindcss"`. That brings `tokens.css` and `parts-base.css`, so the entry file imports neither them nor `base.css`. It prints what is left to do by hand, such as the names for `cn()`. `--css <sheet>` names the sheet where there are several.
 
 ## Check
 
@@ -42,12 +20,12 @@ bunx mochi@https://mochi.fang2hou.com/setup.tgz check          # --hints shows e
 
 Reads the sheets and components of the project, with or without Tailwind, in about a second and changes nothing. The exit code is 1 when there is an error, 2 when no parts are found.
 
-| Rule                                     | What it names                                                        | The right way                                              |
-| ---------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `class`, `token`, `utility`              | A `ui-` class in no sheet, a token or a utility that nobody defines  | The nearest name, which it says; an old one goes by rename |
-| `value`, `variant`                       | A `data-` value or a word for a prop that the part does not know     | One of those it lists                                      |
-| `inside`                                 | A rule or markup for what is inside a part (`.mine .ui-card__title`) | `className` on that piece, a prop, a token, or its root    |
-| `color`, `text-size`, `radius` and so on | A value by hand where a token stands                                 | The token. An error in a part, a hint in your own files    |
+| Rule                                     | What it names                                                        | The right way                                                                                             |
+| ---------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `class`, `token`, `utility`              | A `ui-` class in no sheet, a token or a utility that nobody defines  | The nearest name, which it says; an old one goes by `rename`, one that only a later mochi has by `update` |
+| `value`, `variant`                       | A `data-` value or a word for a prop that the part does not know     | One of those it lists                                                                                     |
+| `inside`                                 | A rule or markup for what is inside a part (`.mine .ui-card__title`) | `className` on that piece, a prop, a token, or its root                                                   |
+| `color`, `text-size`, `radius` and so on | A value by hand where a token stands                                 | The token. An error in a part, a hint in your own files                                                   |
 
 The names your own sheets define count as well. What is meant to be so is excused by a comment on the same line or the one above, with the reason: `/* mochi-ok: the color of a customer */`.
 

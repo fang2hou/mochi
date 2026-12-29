@@ -3,7 +3,7 @@
 Detects the network of a card number, groups its digits, and catches typing mistakes in the number and expiry.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/payment-number
+bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-number
 ```
 
 Files: `payment-number.ts`.

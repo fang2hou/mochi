@@ -3,7 +3,7 @@
 The row of a promo or gift code in `order-savings`: the field of `redeem-code` until a code holds, then the code with what it takes off and a button to take it back.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/order-code
+bunx mochi@https://mochi.fang2hou.com/setup.tgz order-code
 ```
 
 Files: `order-code.tsx`, `order-code.css`. Comes with: `icon`, `order-savings`, `part`, `payment-icons`, `redeem-code`, `text-morph`.

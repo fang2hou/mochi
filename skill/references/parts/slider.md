@@ -5,7 +5,7 @@ A rough amount or a range on a scale.
 Not for: an exact number (`number-field`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/slider
+bunx mochi@https://mochi.fang2hou.com/setup.tgz slider
 ```
 
 Files: `slider.tsx`, `slider.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.

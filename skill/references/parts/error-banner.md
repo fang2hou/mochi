@@ -5,7 +5,7 @@ Section-level error message and next step: a strong `Notice` in the danger tone.
 Not for: informational callouts (`notice`), or field errors (`field`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/error-banner
+bunx mochi@https://mochi.fang2hou.com/setup.tgz error-banner
 ```
 
 Files: `error-banner.tsx`. Comes with: `notice`.

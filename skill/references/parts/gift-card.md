@@ -5,7 +5,7 @@ Gift card with its message, balance, and expiry, whose code comes out at the til
 Not for: a promo code (`redeem-code`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/gift-card
+bunx mochi@https://mochi.fang2hou.com/setup.tgz gift-card
 ```
 
 Files: `gift-card.tsx`, `gift-card.css`. Comes with: `card-face`, `counted-amount`, `icon`, `money-format`, `part`, `payment-icons`, `press`, `radio-group`, `small-mochi`, `till-card`, `ui-text`. npm: `@base-ui/react@^1.10.0`.

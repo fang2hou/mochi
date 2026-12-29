@@ -5,7 +5,7 @@ One of 2 to 5 options that need a sentence each. `RadioTile` is for short choice
 Not for: single-word options (`segmented-control`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/radio-group
+bunx mochi@https://mochi.fang2hou.com/setup.tgz radio-group
 ```
 
 Files: `radio-group.tsx`, `radio-group.css`. Comes with: `icon`, `part`, `press`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

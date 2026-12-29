@@ -5,7 +5,7 @@ Code in several languages (`CodeVersions`) or a command for several package mana
 Not for: different files (`tabs` around a `code-block` each).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/code-versions
+bunx mochi@https://mochi.fang2hou.com/setup.tgz code-versions
 ```
 
 Files: `code-versions.tsx`, `code-versions.css`. Comes with: `code-block`, `content-transition`, `copy-button`, `icon`, `part`, `remembered`, `segmented-control`, `text-morph`. npm: `lucide-react@^1.91.0`.

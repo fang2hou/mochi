@@ -2,14 +2,8 @@ import { expect, test } from "bun:test";
 import { Glob } from "bun";
 import { join } from "node:path";
 import { agentPrompt } from "../preview/src/agent-prompt";
-import {
-  agentCommands,
-  componentsJson,
-  createCommand,
-  listCommand,
-  themeImports,
-} from "./agent-setup";
-import { installCommand, setupCommand } from "./brand";
+import { agentCommands, createCommand, listCommand } from "./agent-setup";
+import { setupCommand } from "./brand";
 import {
   defaultManager,
   packageManagers,
@@ -20,11 +14,11 @@ const readme = await Bun.file(join(import.meta.dir, "../README.md")).text();
 
 test("every package manager has its form of a command", () => {
   expect(
-    packageManagers.map((manager) => installCommand(manager, "button")),
+    packageManagers.map((manager) => setupCommand(manager, "button")),
   ).toEqual([
-    "bunx --bun shadcn@latest add fang2hou/mochi/button",
-    "pnpm dlx shadcn@latest add fang2hou/mochi/button",
-    "npx shadcn@latest add fang2hou/mochi/button",
+    "bunx mochi@https://mochi.fang2hou.com/setup.tgz button",
+    "pnpm dlx https://mochi.fang2hou.com/setup.tgz button",
+    "npx --allow-remote=root https://mochi.fang2hou.com/setup.tgz button",
   ]);
 });
 
@@ -47,7 +41,7 @@ test("the MCP server is started by the package manager", () => {
 
 test("the README and the skill name the command of the setup", async () => {
   const page = await Bun.file(
-    join(import.meta.dir, "../skill/references/tailwind.md"),
+    join(import.meta.dir, "../skill/references/take.md"),
   ).text();
   for (const manager of packageManagers) {
     const command = setupCommand(manager, "button", "card");
@@ -63,8 +57,7 @@ test("the README says the same as the home page", () => {
   const commands = Object.values(agentCommands(defaultManager)).flatMap(
     ({ skill, mcp }) => [skill, mcp],
   );
-  for (const text of [componentsJson, themeImports, ...commands])
-    expect(byHand).toContain(text);
+  for (const text of commands) expect(byHand).toContain(text);
   for (const runner of Object.values(shadcnRunners))
     expect(byHand).toContain(`\`${runner} shadcn@latest …\``);
 });

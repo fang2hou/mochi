@@ -5,7 +5,7 @@ Modal dialog that blocks the page until completed or closed, with five `size` pr
 Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/dialog
+bunx mochi@https://mochi.fang2hou.com/setup.tgz dialog
 ```
 
 Files: `dialog.tsx`, `dialog.css`. Comes with: `button`, `icon`, `part`, `portal-host`, `scroll-area`, `ui-text`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

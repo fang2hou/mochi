@@ -5,7 +5,7 @@ Animates in-place changes to short text, numbers, titles, or commands: shared ch
 Not for: fixed-set labels needing constant width (`stable-width-text`), larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/text-morph
+bunx mochi@https://mochi.fang2hou.com/setup.tgz text-morph
 ```
 
 Files: `text-morph.tsx`, `text-morph.css`. Comes with: `letter-transition`, `part`.

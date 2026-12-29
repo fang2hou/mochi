@@ -53,7 +53,8 @@ export default {
     byDay: "Couleur en mode clair",
     byNight: "Couleur en mode sombre",
     use: "Utiliser dans un projet",
-    usePreset: "Installez le thème et importez-le après tokens.css.",
+    usePreset:
+      "Cette commande installe le thème et configure aussi son import.",
     useNothing: "Inclus dans tokens.css : aucun fichier de thème à ajouter.",
     useOwn:
       "Enregistrez sous le nom theme.css et importez le fichier après tokens.css.",

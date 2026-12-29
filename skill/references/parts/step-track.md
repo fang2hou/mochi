@@ -5,7 +5,7 @@ Three to five fixed steps and the one reached: a parcel, a checkout, a long form
 Not for: the steps of an agent (`agent-steps`), a share of work done (`progress`), or views in any order (`tabs`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/step-track
+bunx mochi@https://mochi.fang2hou.com/setup.tgz step-track
 ```
 
 Files: `step-track.tsx`, `step-track.css`. Comes with: `badge`, `part`, `press`, `state-sign`, `ui-text`.

@@ -5,7 +5,7 @@ A receipt, form, or scan with places that light up and move closer, such as the 
 Not for: a file viewer for PDFs, or sources of an answer (`citation`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/document-view
+bunx mochi@https://mochi.fang2hou.com/setup.tgz document-view
 ```
 
 Files: `document-view.tsx`, `document-view.css`. Comes with: `button`, `document-camera`, `icon`, `part`, `scroll-fade`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.

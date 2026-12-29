@@ -1,10 +1,5 @@
-import {
-  createCommand,
-  componentsJson,
-  listCommand,
-  themeImports,
-} from "../../../tooling/agent-setup";
-import { brand, installCommand, setupCommand } from "../../../tooling/brand";
+import { createCommand, listCommand } from "../../../tooling/agent-setup";
+import { brand, setupCommand } from "../../../tooling/brand";
 import { block, repositoryAddress, skillAgents } from "../../src/agent-prompt";
 import { perAgent } from "../../src/agent-setup-texts";
 import type { FurtherTexts } from "../../src/define-texts";
@@ -14,13 +9,14 @@ export default {
     line: "手感柔軟有彈性的 React 元件",
     ground: "操作反應即時，轉場細膩，是為新世代 Agent 應用打造的 UI 套件。",
     start: "開始使用",
-    folder: "設定元件路徑",
-    folderNote:
-      "在專案根目錄建立 components.json，指定 shadcn CLI 存放元件檔案的位置。",
     add: "安裝元件",
-    addNote: "可一次安裝全部元件，或只挑選需要的單一元件。",
-    theme: "匯入設計 token 與基礎樣式",
-    themeNote: "在進入點檔案頂端匯入一次即可，各元件會自行載入所需的 CSS。",
+    addNote:
+      "可一次安裝全部或只挑需要的元件。無論是否使用 Tailwind CSS，原始碼、套件與樣式都會一次設定完成。",
+    page: "套用整頁樣式",
+    pageNote: "適合新專案，一併設定整頁的字型、字級、背景與捲動方式。",
+    update: "更新元件",
+    updateNote:
+      "先預覽變更內容，再執行更新。你在本機修改的部分會保留並自動合併。",
     dark: "啟用深色模式",
     darkNote:
       "頁面預設跟隨系統外觀；在任意元素加上 dark 或 light class，即可固定該區塊的深淺色模式。",
@@ -64,14 +60,13 @@ export default {
     other,
   }) => `請在這個專案中設定 mochi，並一併安裝對應的 Agent Skill 與 MCP 伺服器。
 
-mochi 是基於 Base UI 與原生 CSS 打造的 React 19 元件庫，透過 shadcn CLI 將元件原始碼直接複製進專案中。
+mochi 是基於 Base UI 與原生 CSS 打造的 React 19 元件庫，會將元件原始碼直接複製進專案中。
 原始碼儲存庫：${repositoryAddress}
 線上預覽：${brand.site}
 
 基本原則
 - 先檢查專案現況，並遵循既有的目錄結構與開發慣例。
 - 覆寫、替換或刪除任何檔案與設定前，或是修改專案目錄以外的內容前，都請先詢問我。
-- 絕對不要加上 --overwrite。若 CLI 詢問是否覆寫檔案，請回答 no 並將差異（diff）顯示給我看。
 - 下方指令預設使用 ${manager}。若專案的 lockfile 屬於其他套件管理工具，請改用對應的指令（bunx、pnpm dlx 或 npx）。若沒有 lockfile，在已安裝 ${manager} 的環境下請使用它，否則改用機器上現有的套件管理工具。
 - 確認系統已安裝 git。
 - 不要建立任何 git commit。
@@ -81,24 +76,13 @@ mochi 需要 React 19、TypeScript，以及支援匯入 CSS 的打包工具（�
 ${block(createCommand(manager))}
 
 2. 加入 mochi
-若專案使用 Tailwind CSS v4，請依 A 操作；否則請依 B 操作。
-
-A. 使用 Tailwind CSS v4
-請在專案根目錄執行下方指令。腳本會加入元件、串接匯入 Tailwind 的樣式表，並在 AGENTS.md 加入一段標記好的設計規範區塊。僅在沒有 components.json 時才會建立該檔案，且不會在專案中留下腳本自身的檔案。
+請在專案根目錄執行下方指令。它會複製元件與所需的全部檔案、安裝 npm 套件、串接樣式（若有匯入 Tailwind CSS v4 的樣式表則接在該處，否則接在進入點檔案），並在 AGENTS.md 加入一段標記好的設計規範區塊。僅在沒有 components.json 時才會建立該檔案，且不會在專案中留下自身的檔案。
 ${block(setupCommand(manager, "button"))}
 - 頁面預設會保留原有的字型、字級與捲動方式。若是新建立的應用程式，請先詢問我是否要讓 mochi 套用整頁樣式；若需要請加上 --page。
 - 若我不希望修改 AGENTS.md 或 CLAUDE.md，請加上 --no-agents。
-- 請將腳本最後印出的提示顯示給我看，並先詢問我再依提示處理。請勿自行匯入 tokens.css 或 base.css。
-
-B. 未使用 Tailwind CSS v4
-若專案根目錄尚無 components.json，請以下方內容建立。元件會放在 aliases 指定的資料夾（若專案原始碼不在 src，請自行調整 src/ui 路徑）：
-${block(componentsJson, "json")}
-若 components.json 已經存在，請保留原檔不要修改，並在下方指令加上 --path src/mochi，同時配合調整後續的匯入路徑。
-${block(`${installCommand(manager, "button")} --yes`)}
-在應用程式的進入點檔案（例如 src/main.tsx，Next.js 則為 app/layout.tsx）匯入一次設計 token 與基礎樣式；若專案有使用 Tailwind v3，請放在 Tailwind 之後、專案自有樣式表之前：
-${block(themeImports, "ts")}
-
-無論採用哪種方式，都請將 <html> 的 lang 屬性設為應用程式實際使用的介面語系。
+- 請將指令最後印出的提示顯示給我看，並先詢問我再依提示處理。請勿自行匯入 tokens.css 或 base.css。
+- 後續要加入更多元件時，請使用同一個指令。若專案中已經安裝 mochi，它會先更新既有元件，因此請先加上 --dry-run 執行並將結果顯示給我看。
+- 請將 <html> 的 lang 屬性設為應用程式實際使用的介面語系。
 
 3. 安裝 Skill
 若先前已安裝過 mochi Skill，執行此指令會覆蓋舊檔，請先詢問我。請依你所屬的 Agent 執行對應指令：

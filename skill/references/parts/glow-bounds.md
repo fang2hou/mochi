@@ -3,7 +3,7 @@
 Measures how far `success-glow` can extend on each side of a control, and makes the mask with which it runs out.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/glow-bounds
+bunx mochi@https://mochi.fang2hou.com/setup.tgz glow-bounds
 ```
 
 Files: `glow-bounds.ts`.

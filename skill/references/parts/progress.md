@@ -5,7 +5,7 @@ Task completion progress.
 Not for: usage against a quota (`meter`), or indeterminate work (`spinner`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/progress
+bunx mochi@https://mochi.fang2hou.com/setup.tgz progress
 ```
 
 Files: `progress.tsx`, `progress.css`. Comes with: `bar`, `part`, `rest-unseen`. npm: `@base-ui/react@^1.10.0`.

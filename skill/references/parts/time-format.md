@@ -3,7 +3,7 @@
 Locale-aware clock times, durations, and dates.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/time-format
+bunx mochi@https://mochi.fang2hou.com/setup.tgz time-format
 ```
 
 Files: `time-format.ts`. Comes with: `locale`.

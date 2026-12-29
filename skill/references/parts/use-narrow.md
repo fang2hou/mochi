@@ -3,7 +3,7 @@
 Whether the window is narrower than a breakpoint.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/use-narrow
+bunx mochi@https://mochi.fang2hou.com/setup.tgz use-narrow
 ```
 
 Files: `use-narrow.ts`.

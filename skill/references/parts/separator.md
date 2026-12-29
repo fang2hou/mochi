@@ -5,7 +5,7 @@ Divider between groups where spacing isn’t enough.
 Not for: dividers between inline facts (use spacing, color, or `chip`), or under a page header.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/separator
+bunx mochi@https://mochi.fang2hou.com/setup.tgz separator
 ```
 
 Files: `separator.tsx`, `separator.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.

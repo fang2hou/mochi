@@ -5,7 +5,7 @@ Bars, lines, areas, a share of a whole (`PieChart`), a small `Sparkline` for a t
 Not for: one figure (`stat-tile`), one share of a limit (`meter`, `circular-progress`), or exact comparison of many values (`table`). For more than five series, group the smallest.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/chart
+bunx mochi@https://mochi.fang2hou.com/setup.tgz chart
 ```
 
 Files: `chart.tsx`, `chart.css`. Comes with: `chart-reading`, `chart-shape`, `content-transition`, `glide`, `part`, `presence`, `skeleton-shape`, `text-morph`, `together`, `ui-text`, `use-joined-ref`.

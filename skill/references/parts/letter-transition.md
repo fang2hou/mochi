@@ -3,7 +3,7 @@
 Renders `text-morph` character transitions while keeping the full text intact in the DOM.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/letter-transition
+bunx mochi@https://mochi.fang2hou.com/setup.tgz letter-transition
 ```
 
 Files: `letter-transition.ts`. Comes with: `glide`, `presence`, `text-diff`, `together`.

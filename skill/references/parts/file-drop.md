@@ -5,7 +5,7 @@ Choosing or dropping files in a form. `onFiles` gets the files that keep to `acc
 Not for: files in a chat message (`composer` takes them with `onFiles`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/file-drop
+bunx mochi@https://mochi.fang2hou.com/setup.tgz file-drop
 ```
 
 Files: `file-drop.tsx`, `file-drop.css`. Comes with: `attachment`, `file-limits`, `file-name`, `icon`, `locale`, `part`, `press`, `ui-text`, `use-file-drop`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

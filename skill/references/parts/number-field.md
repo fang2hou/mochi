@@ -5,7 +5,7 @@ A number with steps and a unit.
 Not for: numeric strings like ZIP codes (`input`), or approximate values (`slider`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/number-field
+bunx mochi@https://mochi.fang2hou.com/setup.tgz number-field
 ```
 
 Files: `number-field.tsx`, `number-field.css`. Comes with: `field-box`, `icon`, `part`, `press`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

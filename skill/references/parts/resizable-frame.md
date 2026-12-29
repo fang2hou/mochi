@@ -5,7 +5,7 @@ A preview box whose width, height, or both (`axis`) people resize with a handle 
 Not for: app panes that share a space (`resizable`), or text fields that grow with their text (`textarea`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/resizable-frame
+bunx mochi@https://mochi.fang2hou.com/setup.tgz resizable-frame
 ```
 
 Files: `resizable-frame.tsx`, `resizable-frame.css`. Comes with: `frame-handle`, `frame-nudge`, `frame-size`, `panel-line`, `part`, `pointer-drag`, `tooltip`, `ui-text`.

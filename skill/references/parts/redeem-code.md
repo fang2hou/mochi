@@ -5,7 +5,7 @@ One field for a promo or gift code: reads it however it was pasted, shows what i
 Not for: a one-time code (`code-input`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/redeem-code
+bunx mochi@https://mochi.fang2hou.com/setup.tgz redeem-code
 ```
 
 Files: `redeem-code.tsx`, `redeem-code.css`. Comes with: `button`, `content-transition`, `feedback`, `field`, `icon`, `input`, `no-login`, `part`, `payment-icons`, `redeem-text`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.

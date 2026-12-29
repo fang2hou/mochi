@@ -335,16 +335,16 @@
     {
       "name": "setup",
       "type": "registry:item",
-      "title": "Setup for Tailwind",
-      "description": "A script that adds parts to a project with Tailwind v4, connects them with its sheet and leaves a note for its agents. It removes itself when it is done.",
+      "title": "Setup",
+      "description": "A script that adds parts to a project, with Tailwind or without, connects their styles and brings them up to date later. It removes itself when it is done.",
       "files": [
         {
-          "path": "registry/setup/mochi.mjs",
+          "path": "registry/setup/start.mjs",
           "type": "registry:file",
           "target": "~/mochi.mjs"
         }
       ],
-      "docs": "Now run it with Bun or Node; it adds the parts you name, connects them with Tailwind and removes itself:\nbun mochi.mjs button card\nnode mochi.mjs button card"
+      "docs": "Now run it with Bun or Node; it adds the parts you name, connects their styles and removes itself:\nbun mochi.mjs button card\nnode mochi.mjs button card"
     },
     {
       "name": "accordion",
@@ -4434,6 +4434,20 @@
       ]
     },
     {
+      "name": "parts-base",
+      "type": "registry:ui",
+      "title": "Base for the parts alone",
+      "description": "Tokens and shared rules for a page that keeps its own looks: import it in place of tokens.css and base.css.",
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/parts-base.css",
+          "type": "registry:ui",
+          "target": "@ui/parts-base.css"
+        }
+      ]
+    },
+    {
       "name": "payment-card",
       "type": "registry:ui",
       "title": "Payment card",
@@ -6803,7 +6817,10 @@
       "type": "registry:ui",
       "title": "Tailwind",
       "description": "Tokens and base styles for a project with Tailwind v4, whose utilities know the tokens: bg-surface, text-note, rounded-card. The item setup installs and connects it.",
-      "registryDependencies": ["fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/parts-base",
+        "fang2hou/mochi/theme"
+      ],
       "files": [
         {
           "path": "registry/ui/tailwind.css",

@@ -5,7 +5,7 @@ A label, description, and error message for one control; `Fieldset` for a group.
 Not for: controls with inline labels (`checkbox`, `radio-group`, `switch`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/field
+bunx mochi@https://mochi.fang2hou.com/setup.tgz field
 ```
 
 Files: `field.tsx`, `field.css`. Comes with: `icon`, `part`, `state-sign`. npm: `@base-ui/react@^1.10.0`.

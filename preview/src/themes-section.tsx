@@ -5,7 +5,7 @@ import { Radio, RadioGroup } from "../../registry/ui/radio-group";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { Slider } from "../../registry/ui/slider";
 import { colour, hexOf, themeClass } from "../../skill/scripts/theme-colours";
-import { installCommand } from "../../tooling/brand";
+import { setupCommand } from "../../tooling/brand";
 import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { CodeBlock } from "./code-block";
 import { ColourField } from "./colour-field";
@@ -178,17 +178,10 @@ function Use() {
           <p>{asTheyCome ? t.useNothing : t.usePreset}</p>
           <CopyCommandWithChoice
             block
-            command={installCommand(
+            command={setupCommand(
               manager,
               asTheyCome ? "theme" : themeItem(name),
             )}
-          />
-          <CodeBlock
-            code={[
-              `import "./ui/tokens.css";`,
-              ...(asTheyCome ? [] : [`import "./ui/${themeItem(name)}.css";`]),
-              `import "./ui/base.css";`,
-            ].join("\n")}
           />
         </div>
       )}

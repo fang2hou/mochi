@@ -5,7 +5,7 @@ All commands of a desktop-like app, such as an editor, in a row of menus. While 
 Not for: a single menu (`menu`), a website’s navigation (`navigation-menu`), or frequent actions as icons (`toolbar`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/menubar
+bunx mochi@https://mochi.fang2hou.com/setup.tgz menubar
 ```
 
 Files: `menubar.tsx`, `menubar.css`. Comes with: `menu`, `part`, `press`. npm: `@base-ui/react@^1.10.0`.

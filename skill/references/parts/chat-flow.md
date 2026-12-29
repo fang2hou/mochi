@@ -3,7 +3,7 @@
 Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/chat-flow
+bunx mochi@https://mochi.fang2hou.com/setup.tgz chat-flow
 ```
 
 Files: `chat-flow.ts`.

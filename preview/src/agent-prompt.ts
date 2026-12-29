@@ -1,11 +1,9 @@
 import {
   agentCommands,
-  componentsJson,
   createCommand,
   listCommand,
-  themeImports,
 } from "../../tooling/agent-setup";
-import { brand, installCommand, setupCommand } from "../../tooling/brand";
+import { brand, setupCommand } from "../../tooling/brand";
 import type { PackageManager } from "../../tooling/package-managers";
 import { defineTexts, textsIn } from "./define-texts";
 import type { SiteLanguage } from "./languages";
@@ -29,14 +27,13 @@ export const prompts = defineTexts<(commands: Commands) => string>({
     other,
   }) => `このプロジェクトで mochi を使えるようにセットアップしてください。
 
-mochi は Base UI と素の CSS で作られた React 19 向けコンポーネント集で、shadcn CLI を使ってソースコードごとプロジェクトに取り込みます。
+mochi は Base UI と素の CSS で作られた React 19向けコンポーネント集で、ソースコードを直接プロジェクトに取り込みます。
 リポジトリ: ${repositoryAddress}
 デモサイト: ${brand.site}
 
 作業ルール
 - まずプロジェクトの構成を確認し、既存のコードスタイルに合わせてください。
 - 既存のファイルや設定を上書き、置換、削除するときや、プロジェクト外のファイルを変更するときは、必ず事前に私に確認してください。
-- --overwrite は使わないでください。CLI に上書きしてよいか聞かれたら「いいえ」を選び、差分を私に見せてください。
 - 以下のコマンドは ${manager} 用です。ロックファイルが別のパッケージマネージャーのものならそちらに合わせ、bunx、pnpm dlx、npx などを適宜読み替えてください。ロックファイルがない場合は、${manager} がインストールされていれば ${manager} を、なければマシンで使えるパッケージマネージャーを使ってください。
 - git が使える状態で作業してください。
 - コミットはしないでください。
@@ -46,24 +43,13 @@ React 19、TypeScript、CSS を import できるバンドラー（Vite や Next.
 ${block(createCommand(manager))}
 
 2. mochi を追加する
-Tailwind CSS v4 を使っている場合は A、それ以外は B の手順で進めてください。
-
-A. Tailwind CSS v4 を使っている場合
-プロジェクトのルートで次のコマンドを実行してください。スクリプトがコンポーネントを追加し、Tailwind を読み込んでいる CSS とつなぎ、AGENTS.md に目印付きのデザインルールを追記します。components.json はない場合だけ作成され、スクリプト自身のファイルはプロジェクトに残りません。
+プロジェクトのルートで次のコマンドを実行してください。コンポーネントと必要なファイル一式をコピーし、npm パッケージをインストールし、スタイルをつなぎ（Tailwind CSS v4を読み込む CSS があればそこへ、なければエントリーファイルへ）、AGENTS.md に目印付きのデザインルールを追記します。components.json はない場合だけ作成され、コマンド自身のファイルはプロジェクトに残りません。
 ${block(setupCommand(manager, "button"))}
 - ページのフォント、文字サイズ、スクロールは既存のままで変わりません。新規アプリの場合は、ページ全体に mochi のスタイルを当てるか私に確認し、当てるなら --page を付けてください。
 - 私が AGENTS.md や CLAUDE.md を変更したくない場合は --no-agents を付けてください。
-- 最後にスクリプトが表示する案内を私に見せ、その対応を行う前に確認してください。tokens.css や base.css は自分で import しないでください。
-
-B. Tailwind CSS v4 を使っていない場合
-プロジェクトのルートに components.json がなければ、次の内容で作成してください。コンポーネントは aliases で指定したディレクトリに追加されます。プロジェクトのソース構成に合わせて src/ui のパスは調整してください。
-${block(componentsJson, "json")}
-すでに components.json がある場合は書き換えず、次のコマンドに --path src/mochi を付け、以降のパスもそれに合わせてください。
-${block(`${installCommand(manager, "button")} --yes`)}
-エントリーファイル（src/main.tsx、Next.js なら app/layout.tsx）でベース CSS を一度だけ import します。プロジェクト独自のスタイルより前、Tailwind CSS v3 を使っている場合はその後に置いてください。
-${block(themeImports, "ts")}
-
-どちらの場合も、<html> の lang 属性はアプリの表示言語に合わせてください。
+- 最後にコマンドが表示する案内を私に見せ、その対応を行う前に確認してください。tokens.css や base.css は自分で import しないでください。
+- あとからコンポーネントを追加するときも同じコマンドを使います。すでにプロジェクトに mochi がある場合は先に既存分が更新されるため、まず --dry-run を付けて実行し、結果を私に見せてください。
+- <html> の lang 属性はアプリの表示言語に合わせてください。
 
 3. スキルを追加する
 すでに mochi のスキルがある場合は上書きされるため、実行前に私に確認してください。あなた自身のエージェントに合ったコマンドを実行します。
@@ -96,14 +82,13 @@ ${block(other.mcp, "json")}
     other,
   }) => `帮我在当前项目里装好 mochi，并配好对应的 Skill 和 MCP。
 
-mochi 是基于 Base UI 和纯 CSS 的 React 19 组件库，通过 shadcn CLI 直接把组件源码加进项目。
+mochi 是基于 Base UI 和纯 CSS 的 React 19 组件库，直接把组件源码复制进项目。
 仓库：${repositoryAddress}
 在线预览：${brand.site}
 
 动手前的约定
 - 先看一眼项目结构，保持现有的代码风格。
 - 需要覆盖、替换、删除已有文件或配置，或者改动项目目录外的文件时，先问过我再动。
-- 不要加 --overwrite。如果 CLI 询问是否覆盖已有文件，选“否”，并把差异发给我看。
 - 下面的命令用的是 ${manager}。如果项目锁文件对应别的包管理器，以锁文件为准，相应调整命令（bunx、pnpm dlx、npx）。如果项目没有锁文件，已安装 ${manager} 就用 ${manager}，否则改用机器上可用的包管理器。
 - 环境里需要已安装 git。
 - 不要提交代码。
@@ -113,24 +98,13 @@ mochi 是基于 Base UI 和纯 CSS 的 React 19 组件库，通过 shadcn CLI �
 ${block(createCommand(manager))}
 
 2. 添加 mochi
-如果项目使用 Tailwind CSS v4，按 A 操作；否则按 B。
-
-A. 使用 Tailwind CSS v4
-在项目根目录运行下面的命令。脚本会添加组件，接入引入了 Tailwind 的样式文件，并在 AGENTS.md 中写入一段带标记的设计规则。只有在没有 components.json 时才会新建它，脚本自身不会在项目里留下任何文件。
+在项目根目录运行下面的命令。它会复制组件及所需的全部文件，安装 npm 依赖包，接入样式（如果有引入 Tailwind CSS v4 的样式文件就接在那里，否则接在入口文件），并在 AGENTS.md 中写入一段带标记的设计规则。只有在没有 components.json 时才会新建它，不会在项目里留下自身的任何文件。
 ${block(setupCommand(manager, "button"))}
 - 页面原有的字体、字号和滚动方式默认保持不变。如果是新项目，先问我要不要让 mochi 接管整页样式；需要的话加上 --page。
 - 如果我不希望改动 AGENTS.md 或 CLAUDE.md，加上 --no-agents。
-- 把脚本最后输出的提示发给我看，先问过我再按提示修改。不要自己去引入 tokens.css 或 base.css。
-
-B. 未使用 Tailwind CSS v4
-如果根目录没有 components.json，按下面的内容新建一个。组件会装进 aliases 指定的目录；如果源码不在 src 下，把里面的 src/ui 改成实际路径。
-${block(componentsJson, "json")}
-如果已经有这个文件，不要改它，直接在下面的命令后面加上 --path src/mochi，后面的导入路径也跟着调整。
-${block(`${installCommand(manager, "button")} --yes`)}
-在入口文件（src/main.tsx，Next.js 是 app/layout.tsx）里引入一次基础样式：放在项目自定义样式前面；如果用了 Tailwind v3，放在 Tailwind 样式后面。
-${block(themeImports, "ts")}
-
-无论哪种方式，都把 <html> 的 lang 属性设成产品界面的语言。
+- 把命令最后输出的提示发给我看，先问过我再按提示修改。不要自己去引入 tokens.css 或 base.css。
+- 后续添加更多组件也用同一条命令。如果项目里已经装过 mochi，它会先更新已有组件，所以请先加上 --dry-run 运行，把结果发给我看。
+- 把 <html> 的 lang 属性设成产品界面的语言。
 
 3. 安装 Skill
 如果项目里已经装过 mochi 的 Skill，运行命令会直接覆盖，执行前先跟我确认。按你对应的 Agent 选择命令：
@@ -163,14 +137,13 @@ ${block(other.mcp, "json")}
     other,
   }) => `Set up mochi in this project, along with its agent skill and MCP server.
 
-mochi is a React 19 component library built on Base UI and plain CSS. The shadcn CLI copies component source files directly into the project.
+mochi is a React 19 component library built on Base UI and plain CSS. Component source files are copied directly into the project.
 Repository: ${repositoryAddress}
 Live preview: ${brand.site}
 
 Ground rules
 - Inspect the project first and follow its existing conventions.
 - Ask me before overwriting, replacing, or deleting any file or setting, or changing anything outside this project.
-- Never pass --overwrite. If the CLI prompts to overwrite a file, answer no and show me the diff.
 - Commands below use ${manager}. If the project's lockfile belongs to a different package manager, follow the lockfile and change the commands accordingly (bunx, pnpm dlx, or npx). If there is no lockfile, use ${manager} if installed; otherwise use a package manager available on the machine.
 - Make sure git is installed.
 - Do not create any commits.
@@ -180,24 +153,13 @@ mochi requires React 19, TypeScript, and a bundler that supports CSS imports (li
 ${block(createCommand(manager))}
 
 2. Add mochi
-Use A if the project uses Tailwind CSS v4, otherwise B.
-
-A. With Tailwind CSS v4
-Run this in the project root. The script adds the component, connects it to the stylesheet that imports Tailwind, and adds a marked block of design rules to AGENTS.md. It creates components.json only if there is none, and leaves no file of its own behind.
+Run this in the project root. It copies the component with everything it needs, installs the npm packages, connects the styles (in the stylesheet that imports Tailwind CSS v4 if there is one, otherwise in the entry file), and adds a marked block of design rules to AGENTS.md. It creates components.json only if there is none, and leaves no file of its own behind.
 ${block(setupCommand(manager, "button"))}
 - The page keeps its own font, text size, and scrolling. For a new app, ask me whether mochi should style the whole page; if so, add --page.
 - If I do not want AGENTS.md or CLAUDE.md changed, add --no-agents.
-- Show me the notes the script prints at the end, and ask before acting on them. Do not import tokens.css or base.css yourself.
-
-B. Without Tailwind CSS v4
-If there is no components.json in the project root, create one with this content. Components go into the folder set under aliases (change src/ui if this project puts source files elsewhere):
-${block(componentsJson, "json")}
-If components.json already exists, leave it alone, pass --path src/mochi to the command below, and update the import paths to match.
-${block(`${installCommand(manager, "button")} --yes`)}
-Import the tokens and base styles once in the app's entry file (src/main.tsx, or app/layout.tsx in Next.js), after Tailwind v3 if the project uses it and before the app's own stylesheets:
-${block(themeImports, "ts")}
-
-In both cases, set the lang attribute on <html> to match the app's UI language.
+- Show me the notes the command prints at the end, and ask before acting on them. Do not import tokens.css or base.css yourself.
+- Use the same command to add more components later. If mochi is already in the project, installed components are updated first, so run it with --dry-run first and show me the result.
+- Set the lang attribute on <html> to match the app's UI language.
 
 3. Install the skill
 If the mochi skill is already installed, this command replaces it, so ask me first. Run the command for your agent:

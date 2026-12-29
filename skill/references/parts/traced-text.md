@@ -5,7 +5,7 @@ A text an agent wrote whose sentences lead back to their sources: a press lays t
 Not for: small source numbers in an answer (`citation`), or single values (`agent-field`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/traced-text
+bunx mochi@https://mochi.fang2hou.com/setup.tgz traced-text
 ```
 
 Files: `traced-text.tsx`, `traced-text.css`. Comes with: `agent-icons`, `badge`, `button`, `icon`, `marked-text`, `part`, `presence`, `scroll-area`, `selected-lines`, `sheet-shape`, `thread-path`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.

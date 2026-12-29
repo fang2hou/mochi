@@ -5,7 +5,7 @@ Step-by-step clarifying questions from an agent (single choice, multi-select, or
 Not for: confirming an action (`approval`) or a regular form (`field`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/questionnaire
+bunx mochi@https://mochi.fang2hou.com/setup.tgz questionnaire
 ```
 
 Files: `questionnaire.tsx`, `questionnaire.css`. Comes with: `button`, `checkbox`, `composer-keys`, `content-transition`, `feedback`, `form-control-label`, `icon`, `is-composing`, `part`, `questionnaire-state`, `radio-group`, `stable-width-text`, `text-morph`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.

@@ -5,7 +5,7 @@ Short active-status text with a soft white shimmer sweep while work runs; custom
 Not for: static callouts (`badge`, `notice`), or long-form body text.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/shimmer-text
+bunx mochi@https://mochi.fang2hou.com/setup.tgz shimmer-text
 ```
 
 Files: `shimmer-text.tsx`, `shimmer-text.css`. Comes with: `part`, `rest-unseen`.

@@ -3,7 +3,7 @@
 Renders the chosen place pieces inside `address-places` as pressable items in a row.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/address-path
+bunx mochi@https://mochi.fang2hou.com/setup.tgz address-path
 ```
 
 Files: `address-path.tsx`, `address-path.css`. Comes with: `address`, `address-movement`, `locale`, `part`, `press`, `ui-text`, `use-address`.

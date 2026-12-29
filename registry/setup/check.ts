@@ -20,6 +20,7 @@ export { look };
 
 // Written in when the script is put on the site.
 declare const partFiles: readonly string[] | undefined;
+declare const namesToday: readonly string[] | undefined;
 
 export interface Checked extends Problem {
   readonly isHint: boolean;
@@ -166,10 +167,13 @@ export function checkFolder(root: string): readonly Checked[] | undefined {
     sourceOf(path, text, partOf(path)),
   );
   const packages = sheetsOfPackages(root, [...texts.values()]);
-  const names = namesOf([
-    ...all,
-    ...[...packages.found].map(([path, text]) => sourceOf(path, text)),
-  ]);
+  const names = namesOf(
+    [
+      ...all,
+      ...[...packages.found].map(([path, text]) => sourceOf(path, text)),
+    ],
+    typeof namesToday === "undefined" ? [] : namesToday,
+  );
   const isPart = (specifier: string, from: string) => {
     const place = specifier.startsWith(".")
       ? relative(root, resolve(root, dirname(from), specifier)).replaceAll(
