@@ -10,5 +10,6 @@ export const sharedPages: Readonly<Record<string, string>> = {
   "simple-select": "select/basic",
   "skeleton-shape": "skeleton/basic",
   "stable-width-text": "text-morph/stable-width",
+  "time-range-picker": "time-picker/range",
   "toggle-group": "toggle/group",
 };

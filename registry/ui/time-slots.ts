@@ -1,5 +1,3 @@
-import { epochOf, momentOf, type TimeZone } from "./time-zone";
-
 export interface TimeRange {
   readonly start: number;
   readonly end: number;
@@ -7,26 +5,11 @@ export interface TimeRange {
 
 export const slotMinutes = 15;
 const dayMinutes = 24 * 60;
-const longestMinutes = 12 * 60;
-
-function minutesIntoDay(epoch: number, timeZone: TimeZone): number {
-  const { hour, minute } = momentOf(epoch, timeZone);
-  return hour * 60 + minute;
-}
 
 function withValue(values: number[], value: number): number[] {
   return values.includes(value)
     ? values
     : [...values, value].toSorted((a, b) => a - b);
-}
-
-// Where the columns open while nothing is chosen.
-export function usualRange(timeZone?: TimeZone): TimeRange {
-  const day = momentOf(Date.now(), timeZone);
-  return {
-    start: epochOf(day, 9 * 60, timeZone),
-    end: epochOf(day, 10 * 60, timeZone),
-  };
 }
 
 const twoDigits = (value: number) => String(value).padStart(2, "0");
@@ -38,12 +21,6 @@ export const clockOf = (minutes: number): string =>
 export function minutesOf(clock: string): number | undefined {
   const [, hours, minutes] = /^([01]\d|2[0-3]):([0-5]\d)/.exec(clock) ?? [];
   return hours === undefined ? undefined : Number(hours) * 60 + Number(minutes);
-}
-
-// "2026-12-07T09:30", on the clock of whoever chose it.
-export function localTimeOf(epoch: number, timeZone?: TimeZone): string {
-  const { year, month, day } = momentOf(epoch, timeZone);
-  return `${year}-${twoDigits(month + 1)}-${twoDigits(day)}T${clockOf(minutesIntoDay(epoch, timeZone))}`;
 }
 
 // The times of one day in even steps, from `min` to `max`, and `chosen` where it lies between two of them.
@@ -61,34 +38,111 @@ export function daySlots(
   return own === undefined ? slots : withValue(slots, own);
 }
 
-export function startSlots(start: number, timeZone?: TimeZone): number[] {
-  const day = momentOf(start, timeZone);
-  const grid = Array.from({ length: dayMinutes / slotMinutes }, (_, index) =>
-    epochOf(day, index * slotMinutes, timeZone),
+// Two times of the day. An end that is not after the start is on the next day, so no range is ever backwards.
+export interface ClockRange {
+  readonly start: string;
+  readonly end: string;
+}
+
+export interface ClockLimits {
+  readonly step: number;
+  readonly min?: string | undefined;
+  readonly max?: string | undefined;
+  readonly unavailable?: ((time: string) => boolean) | undefined;
+}
+
+export const clockOnAnyDay = (minutes: number): string =>
+  clockOf(minutes % dayMinutes);
+
+// The end counted from the midnight before the start, so one on the next day lies past 24:00.
+export const endAfter = (start: number, end: number): number =>
+  end > start ? end : end + dayMinutes;
+
+export const isNextDay = (minutes: number): boolean => minutes >= dayMinutes;
+
+// The last end there is: `max`, or a day after the start less one step.
+const lastEnd = (start: number, { max, step }: ClockLimits) =>
+  minutesOf(max ?? "") ?? start + dayMinutes - Math.max(1, step);
+
+const marksBetween = (start: number, end: number, limits: ClockLimits) => {
+  const step = Math.max(1, limits.step);
+  const origin = minutesOf(limits.min ?? "") ?? 0;
+  const marks: number[] = [];
+  for (
+    let at = origin + (Math.floor((start - origin) / step) + 1) * step;
+    at < end;
+    at += step
+  )
+    marks.push(at);
+  return marks;
+};
+
+// Whether nothing between the two is taken. A range may end where something taken begins.
+export function isFree(
+  start: number,
+  end: number,
+  limits: ClockLimits,
+): boolean {
+  const { unavailable } = limits;
+  return (
+    end > start &&
+    end <= lastEnd(start, limits) &&
+    start >= (minutesOf(limits.min ?? "") ?? 0) &&
+    ![start, ...marksBetween(start, end, limits)].some((at) =>
+      unavailable?.(clockOnAnyDay(at)),
+    )
   );
-  return withValue(grid, start);
 }
 
-export function endSlots(range: TimeRange, timeZone?: TimeZone): number[] {
-  const day = momentOf(range.start, timeZone);
-  const begin = minutesIntoDay(range.start, timeZone);
-  const first = Math.floor(begin / slotMinutes + 1) * slotMinutes;
-  const last = begin + longestMinutes;
-  const grid: number[] = [];
-  for (let minutes = first; minutes <= last; minutes += slotMinutes)
-    grid.push(epochOf(day, minutes, timeZone));
-  return withValue(
-    grid.filter((value) => value > range.start),
-    range.end,
+export function endsAfter(
+  start: number,
+  limits: ClockLimits,
+  chosen?: number,
+): readonly number[] {
+  const last = lastEnd(start, limits);
+  const ends = marksBetween(start, last, limits);
+  if (last > start) ends.push(last);
+  return chosen === undefined ? ends : withValue(ends, chosen);
+}
+
+// The end that keeps the length, or the latest one before something taken; none where not even one step is free.
+export function endOfLength(
+  start: number,
+  length: number,
+  limits: ClockLimits,
+): number | undefined {
+  return isFree(start, start + length, limits)
+    ? start + length
+    : endsAfter(start, limits).findLast(
+        (end) => end < start + length && isFree(start, end, limits),
+      );
+}
+
+// The start that keeps the length before an end, or the earliest one after something taken.
+export function startOfLength(
+  end: number,
+  length: number,
+  limits: ClockLimits,
+): number | undefined {
+  return [Math.max(0, end - length), ...daySlots(limits.step, limits.min)].find(
+    (start) => start >= end - length && isFree(start, end, limits),
   );
 }
 
-export function withStart(range: TimeRange, start: number): TimeRange {
-  return { start, end: start + (range.end - range.start) };
-}
-
-export function withEnd(range: TimeRange, end: number): TimeRange | undefined {
-  return end > range.start ? { start: range.start, end } : undefined;
+// What somebody typed: "9", "930", "9:30", "９時３０分" or "2:30 pm".
+export function typedMinutes(text: string): number | undefined {
+  const plain = text.normalize("NFKC").toLowerCase();
+  const [first = "", second] = plain.match(/\d+/g) ?? [];
+  const isRun = second === undefined && first.length > 2;
+  const hours = Number(isRun ? first.slice(0, -2) : first);
+  const minutes = Number(isRun ? first.slice(-2) : (second ?? 0));
+  if (first === "" || first.length > 4 || hours > 24 || minutes > 59)
+    return undefined;
+  const isLate = /p|午後|下午|오후/.test(plain) && hours < 12;
+  const isEarly = /a|午前|上午|오전/.test(plain) && hours === 12;
+  return (
+    ((hours + (isLate ? 12 : isEarly ? -12 : 0)) * 60 + minutes) % dayMinutes
+  );
 }
 
 const pageStep = 4;

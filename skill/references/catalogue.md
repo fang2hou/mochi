@@ -107,14 +107,13 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Dates and scheduling
 
 - `attendee-list`: People asked to a meeting: whether each can, the local time there, and later the answers. Not for: picking people (`combobox`), or a general list of records (`list`).
-- `availability`: Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone. Not for: a single date (`calendar`), or a start and end time for one person (`time-range-picker`).
+- `availability`: Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone. Not for: a single date (`calendar`), or a start and end time for one person (`time-picker`).
 - `booking-card`: A booked ticket or room with its way, number, and price; also held or cancelled. Not for: asking for permission to book (`approval`), or a preview on hover (`preview-card`).
 - `calendar`: Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onValueChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses; with `unit="nights"` a stay may end on the day the next guest arrives. `dayNote` puts a price or a word under a day. Not for: a date in a form (`date-picker`).
 - `date-label`: A date in words with its weekday.
-- `date-picker`: A date in a form, or a first and a last day in one field with `mode="range"`. Takes `unavailable` and `dayNote` like `calendar`. Not for: a time of the day (`time-picker`), or a start and an end on one day (`time-range-picker`).
+- `date-picker`: A date in a form, or a first and a last day in one field with `mode="range"`. Takes `unavailable` and `dayNote` like `calendar`. Not for: times of the day (`time-picker`).
 - `elapsed-time`: Live timer counting up from a start time, formatted as a clock with seconds or as whole minutes with `unit="minutes"`.
-- `time-picker`: One time of the day in a form, written "09:30". `min`, `max` and `step` set the list, and `unavailable` marks times that are taken. Not for: a start with an end (`time-range-picker`), or a free time in several calendars (`availability`).
-- `time-range-picker`: Start and end time picker within a single day. Not for: one single time (`time-picker`).
+- `time-picker`: One time of the day in a form, written "09:30", or with `mode="range"` a start and an end in one field; the end keeps the length and may be on the next day. `min`, `max` and `step` set the list, `unavailable` marks times that are taken, and with `inline` the times stand open in the page. Not for: a free time in several calendars (`availability`).
 - `trip-timeline`: A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes. Not for: steps of an agent (`agent-steps`), or a calendar (`calendar`).
 
 ## Pricing and payment

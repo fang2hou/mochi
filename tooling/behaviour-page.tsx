@@ -47,6 +47,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../registry/ui/select";
+import { type ClockRange, TimePicker } from "../registry/ui/time-picker";
 import { TimeRangePicker } from "../registry/ui/time-range-picker";
 import { Timeline, TimelineItem } from "../registry/ui/timeline";
 import { TransitTrips } from "../registry/ui/transit-card";
@@ -196,7 +197,26 @@ function InAnotherWindow({ children }: { readonly children: ReactNode }) {
 
 const hours = Array.from({ length: 40 }, (_, index) => `Hour ${index}`);
 
+const chose = ({ start, end }: ClockRange) => tell(`chose ${start} to ${end}`);
+
 export const cases = {
+  "time-range": () => (
+    <TimePicker
+      mode="range"
+      label="Meeting"
+      defaultValue={{ start: "10:00", end: "11:30" }}
+      unavailable={(time) => time >= "12:00" && time < "13:00"}
+      onValueChange={chose}
+    />
+  ),
+  night: () => (
+    <TimePicker
+      mode="range"
+      label="Shift"
+      defaultValue={{ start: "21:00", end: "22:30" }}
+      onValueChange={chose}
+    />
+  ),
   moments: moments({}),
   "moments-in-tokyo": moments({ timeZone: "Asia/Tokyo" }),
   "long-list": () => (

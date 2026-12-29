@@ -290,7 +290,6 @@
         "fang2hou/mochi/time-column",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/time-picker",
-        "fang2hou/mochi/time-range-picker",
         "fang2hou/mochi/time-slots",
         "fang2hou/mochi/time-zone",
         "fang2hou/mochi/timeline",
@@ -7200,19 +7199,26 @@
       "name": "time-picker",
       "type": "registry:ui",
       "title": "Time picker",
-      "description": "One time of the day in a form, written \"09:30\". min, max and step set the list, and unavailable marks times that are taken.",
+      "description": "One time of the day in a form, written \"09:30\", or with mode=\"range\" a start and an end in one field; the end keeps the length and may be on the next day. min, max and step set the list, unavailable marks times that are taken, and with inline the times stand open in the page.",
       "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
+        "fang2hou/mochi/field-box",
+        "fang2hou/mochi/form-value",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/is-composing",
         "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
         "fang2hou/mochi/picker-field",
+        "fang2hou/mochi/popover",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-column",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/time-slots",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-form-value"
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -7230,20 +7236,16 @@
     {
       "name": "time-range-picker",
       "type": "registry:ui",
-      "title": "Time range picker",
-      "description": "Start and end time picker within a single day.",
-      "categories": ["time"],
+      "title": "time-range-picker",
+      "description": "A former name. Use TimePicker of time-picker, with mode=\"range\" and inline.",
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/form-value",
-        "fang2hou/mochi/locale",
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/time-column",
         "fang2hou/mochi/time-format",
+        "fang2hou/mochi/time-picker",
         "fang2hou/mochi/time-slots",
-        "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/time-zone",
         "fang2hou/mochi/use-time-zone"
       ],
       "files": [
@@ -7251,11 +7253,6 @@
           "path": "registry/ui/time-range-picker.tsx",
           "type": "registry:ui",
           "target": "@ui/time-range-picker.tsx"
-        },
-        {
-          "path": "registry/ui/time-range-picker.css",
-          "type": "registry:ui",
-          "target": "@ui/time-range-picker.css"
         }
       ]
     },
@@ -7264,10 +7261,7 @@
       "type": "registry:ui",
       "title": "time-slots",
       "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/time-zone"
-      ],
+      "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [
         {
           "path": "registry/ui/time-slots.ts",

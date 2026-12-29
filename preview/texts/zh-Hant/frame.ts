@@ -138,7 +138,6 @@ export default {
     calendar: "日曆",
     "date-picker": "日期選擇器",
     "time-picker": "時間選擇器",
-    "time-range-picker": "時間範圍選擇器",
     presence: "進退場動畫",
     "content-transition": "內容轉場",
     "lazy-module": "延遲載入",

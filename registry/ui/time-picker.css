@@ -14,4 +14,159 @@
   .ui-time-picker__clear {
     flex: none;
   }
+
+  .ui-time-picker--range {
+    width: max(var(--time-sheet), min(var(--anchor-width, 0px), 320px));
+    height: min(306px, var(--available-height, 306px));
+  }
+
+  .ui-time-picker--range,
+  .ui-time-sheet {
+    --time-sheet: 266px;
+  }
+
+  .ui-time-picker--range[data-long-units],
+  .ui-time-sheet[data-long-units] {
+    --time-sheet: 310px;
+  }
+
+  .ui-time-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    width: calc(var(--time-sheet) - var(--space-5));
+    height: 266px;
+  }
+
+  .ui-time-sheet--single {
+    width: 132px;
+  }
+
+  .ui-time-sheet--single > .ui-time-column {
+    flex: 1;
+  }
+
+  .ui-time-sheet[data-disabled] {
+    opacity: 0.55;
+  }
+
+  .ui-time-sheet__columns {
+    display: flex;
+    flex: 1;
+    gap: var(--space-4);
+    min-height: 0;
+  }
+
+  .ui-time-sheet__start {
+    flex: none;
+    width: 76px;
+  }
+
+  .ui-time-sheet__end {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Each time has its own ground, as far from the frame as a control in a field, and the letters stand where those of
+     other fields do. */
+  .ui-time-field {
+    --half-room: calc(var(--space-6) - var(--holder-inset));
+    padding-inline: var(--holder-inset) var(--space-5);
+  }
+
+  .ui-time-field[data-disabled] {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .ui-time-field__times {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .ui-time-field__half,
+  .ui-time-sheet__heading {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-2);
+    box-sizing: border-box;
+    border-radius: var(--inner-radius);
+    corner-shape: squircle;
+    color: var(--color-text);
+    transition: background-color var(--fade-out);
+  }
+
+  .ui-time-field__half {
+    height: calc(100% - 2 * var(--holder-inset));
+    padding-inline: var(--half-room);
+  }
+
+  .ui-time-field__half:is([data-marked], :focus-within),
+  .ui-time-sheet__heading {
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+    transition: background-color var(--fade-in);
+  }
+
+  .ui-time-sheet__heading {
+    height: 28px;
+    padding-inline: var(--space-5);
+    border-radius: var(--radius-button-compact);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .ui-time-field__day {
+    white-space: nowrap;
+  }
+
+  .ui-time-field__to {
+    min-width: 14px;
+    margin-inline: var(--space-2);
+    text-align: center;
+    color: var(--color-text-2);
+  }
+
+  .ui-time-field__time {
+    width: 4.5ch;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    outline: none;
+    appearance: none;
+    cursor: inherit;
+  }
+
+  .ui-time-field__time::placeholder {
+    color: var(--color-text-3);
+    opacity: 1;
+  }
+
+  /* The ground around the time says that it is marked. */
+  .ui-time-field__time:not([data-typing])::selection {
+    background: transparent;
+    color: var(--color-on-accent-tint);
+  }
+
+  .ui-time-field:has([aria-invalid="true"]) {
+    --line-color: var(--color-danger);
+  }
+
+  /* The longest lengths in the larger letters of a finger. */
+  @media (pointer: coarse) {
+    .ui-time-picker--range,
+    .ui-time-sheet {
+      --time-sheet: 290px;
+    }
+  }
 }

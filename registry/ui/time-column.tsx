@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  type FocusEventHandler,
   type KeyboardEvent,
+  type ReactNode,
   type Ref,
   useLayoutEffect,
   useRef,
@@ -16,6 +18,8 @@ export interface TimeSlotOption {
   readonly value: number;
   readonly label: string;
   readonly spoken: string;
+  // Follows the time, such as the day it falls on when that is another one.
+  readonly note?: string | undefined;
   readonly detail?: string;
   // It stays in view and cannot be chosen.
   readonly isTaken?: boolean;
@@ -24,6 +28,10 @@ export interface TimeSlotOption {
 export interface TimeColumnProps {
   // Stands over the times; without it `label` alone names them.
   readonly name?: string;
+  // Stands in the place of the name, such as what one types the time into.
+  readonly heading?: ReactNode;
+  // Of two columns the one a time is chosen in now; its name is in strong ink and the other one quiet.
+  readonly isAsked?: boolean;
   readonly label: string;
   readonly className?: string;
   readonly isInvalid?: boolean;
@@ -35,10 +43,15 @@ export interface TimeColumnProps {
   readonly selected: number | undefined;
   readonly anchor: number;
   readonly onSelect: (value: number) => void;
+  readonly onFocus?: FocusEventHandler;
+  // A digit pressed on a time, before it is written anywhere.
+  readonly onDigit?: () => void;
 }
 
 export function TimeColumn({
   name,
+  heading,
+  isAsked,
   label,
   className,
   isInvalid = false,
@@ -49,6 +62,8 @@ export function TimeColumn({
   selected,
   anchor,
   onSelect,
+  onFocus,
+  onDigit,
 }: TimeColumnProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const revealed = useRef(false);
@@ -72,6 +87,7 @@ export function TimeColumn({
     revealed.current = true;
   }, [anchorIndex]);
 
+  const showBar = () => viewport.current?.removeAttribute("data-placed");
   const pick = ({ value, isTaken = false }: TimeSlotOption) => {
     if (!isTaken) onSelect(value);
   };
@@ -80,6 +96,10 @@ export function TimeColumn({
     if ((event.key === "Enter" || event.key === " ") && slot !== undefined) {
       event.preventDefault();
       pick(slot);
+      return;
+    }
+    if (/^\d$/.test(event.key) && !event.metaKey && !event.ctrlKey) {
+      onDigit?.();
       return;
     }
     const next = movedIndex(event.key, focusIndex, slots.length);
@@ -94,12 +114,17 @@ export function TimeColumn({
   };
 
   return (
-    <div className={classes("ui-time-column", className)}>
-      {name !== undefined && (
-        <span className="ui-time-column__name" aria-hidden>
-          {name}
-        </span>
-      )}
+    <div className={classes("ui-time-column", className)} onFocus={onFocus}>
+      {heading ||
+        (name !== undefined && (
+          <span
+            className="ui-time-column__name"
+            data-asked={isAsked}
+            aria-hidden
+          >
+            {name}
+          </span>
+        ))}
       <ScrollArea
         className="ui-time-column__scroll"
         viewportRef={viewport}
@@ -111,6 +136,8 @@ export function TimeColumn({
           "aria-required": isRequired || undefined,
           "aria-disabled": disabled || undefined,
           onKeyDown: keyDown,
+          onWheel: showBar,
+          onTouchMove: showBar,
         }}
       >
         {slots.map((slot, index) => (
@@ -132,6 +159,9 @@ export function TimeColumn({
             onFocus={() => setActive(index)}
           >
             <span>{slot.label}</span>
+            {slot.note !== undefined && (
+              <span className="ui-time-column__detail">{slot.note}</span>
+            )}
             {slot.detail !== undefined && (
               <span className="ui-time-column__detail">{slot.detail}</span>
             )}
@@ -151,13 +181,22 @@ function reveal(
   option: HTMLElement,
   mode: "center" | "nearest",
 ): void {
-  const top = option.offsetTop;
-  const bottom = top + option.offsetHeight;
+  const next = option.nextElementSibling ?? option.previousElementSibling;
+  const row =
+    next instanceof HTMLElement
+      ? Math.abs(next.offsetTop - option.offsetTop)
+      : option.offsetHeight;
+  const { offsetTop: top, offsetHeight: height } = option;
+  // The list was put there and not scrolled, so its bar does not show.
+  view.toggleAttribute("data-placed", true);
+  // Whole rows, so that the rows of two columns stand on the same lines.
   if (mode === "center") {
-    view.scrollTop = top - (view.clientHeight - option.offsetHeight) / 2;
+    view.scrollTop =
+      Math.round((top - (view.clientHeight - height) / 2) / row) * row;
     return;
   }
-  if (top < view.scrollTop) view.scrollTop = top;
-  else if (bottom > view.scrollTop + view.clientHeight)
-    view.scrollTop = bottom - view.clientHeight;
+  // One row more is in view on either side, for the fades lie there.
+  const last = top + height + row - view.clientHeight;
+  if (top - row < view.scrollTop) view.scrollTop = top - row;
+  else if (last > view.scrollTop) view.scrollTop = Math.ceil(last / row) * row;
 }

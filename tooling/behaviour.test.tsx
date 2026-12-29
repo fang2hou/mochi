@@ -195,7 +195,7 @@ const written = (page: Page) =>
       trip: text(".ui-trip-timeline__time > :first-child"),
       week: text(".ui-availability__head"),
       chosen: text(".ui-availability__time"),
-      range: text(".ui-time-column--start [aria-selected=true]"),
+      range: text(".ui-time-sheet__start [aria-selected=true]"),
       sent: document.querySelector<HTMLInputElement>("[name=time]")?.value,
       cell: text("tbody time"),
     };
@@ -212,7 +212,7 @@ const inLosAngeles = {
   week: "Thu 31",
   chosen: "16:30–17:30",
   range: "16:30",
-  sent: "2026-12-31T16:30/2026-12-31T17:30",
+  sent: "16:30/17:30",
   cell: "12/31/2026",
 };
 const inTokyo: typeof inLosAngeles = {
@@ -226,7 +226,7 @@ const inTokyo: typeof inLosAngeles = {
   week: "Fri 1",
   chosen: "09:30–10:30",
   range: "09:30",
-  sent: "2027-01-01T09:30/2027-01-01T10:30",
+  sent: "09:30/10:30",
   cell: "1/1/2027",
 };
 
@@ -848,3 +848,108 @@ test.concurrent(
     });
   },
 );
+
+for (const engine of ["chrome", "webkit"] as const) {
+  test.concurrent(`a range of times is chosen by presses in ${engine}`, () =>
+    on(
+      "time-range",
+      async (page) => {
+        const panel = page.getByRole("dialog");
+        const [start, end] = [
+          page.getByLabel("Start time"),
+          page.getByLabel("End time"),
+        ];
+        const marked = (name: string) =>
+          page.locator(`[data-marked] [aria-label="${name}"]`).waitFor();
+        const row = (column: string, time: string) =>
+          panel.getByRole("listbox", { name: column }).getByText(time, {
+            exact: true,
+          });
+        await end.click();
+        await marked("End time");
+        await start.click();
+        await marked("Start time");
+        await row("Start", "10:15").click();
+        await marked("End time");
+        await panel.getByRole("option", { selected: true }).nth(1).waitFor();
+        await expectTold(page, ["chose 10:15 to 11:45"]);
+        // Lunch is taken: a range may end where it begins, and one across it is refused.
+        await start.click();
+        await row("Start", "11:00").click();
+        await row("End", "13:00").click({ force: true });
+        await marked("End time");
+        await row("End", "11:30").click();
+        await panel.waitFor({ state: "detached" });
+        await expectFocus(page, "combobox End time");
+        await end.click();
+        await page.getByText("Clear").click();
+        await panel.waitFor({ state: "detached" });
+        expect([await start.inputValue(), await end.inputValue()]).toEqual([
+          "",
+          "",
+        ]);
+        await expectTold(page, [
+          "chose 10:15 to 11:45",
+          "chose 11:00 to 12:00",
+          "chose 11:00 to 11:30",
+          "chose  to ",
+        ]);
+      },
+      { engine },
+    ),
+  );
+
+  test.concurrent(`a range of times is typed in ${engine}`, () =>
+    on(
+      "night",
+      async (page) => {
+        const panel = page.getByRole("dialog");
+        const start = page.getByLabel("Start time");
+        await start.focus();
+        await press(page, "ArrowDown");
+        await panel.waitFor();
+        await page.keyboard.type("２２３０");
+        await start.evaluate((own) => {
+          for (const how of [{ isComposing: true }, { keyCode: 229 }])
+            own.dispatchEvent(
+              new KeyboardEvent("keydown", {
+                key: "Enter",
+                bubbles: true,
+                cancelable: true,
+                ...how,
+              }),
+            );
+        });
+        await expectFocus(page, "combobox Start time");
+        await press(page, "Enter");
+        await expectFocus(page, "combobox End time");
+        await page.locator(".ui-time-field").getByText("+1 day").waitFor();
+        await page.keyboard.type("99");
+        await press(page, "Enter");
+        await page.locator("[aria-invalid=true]").waitFor();
+        await press(page, "Escape");
+        await panel.waitFor({ state: "detached" });
+        await expectFocus(page, "combobox End time");
+        expect(await page.getByLabel("End time").inputValue()).toBe("00:00");
+        await press(page, "ArrowDown", "ArrowDown");
+        await expectFocus(page, "option +1 day, 00:00, 1 h 30 min");
+        // From a row into the field and back, and Escape still ends in the field.
+        await page.keyboard.type("7");
+        await press(page, "ArrowDown", "Escape");
+        await panel.waitFor({ state: "detached" });
+        await expectFocus(page, "combobox End time");
+        await press(page, "ArrowDown", "ArrowDown");
+        await page.keyboard.type("6");
+        await press(page, "Enter");
+        await panel.waitFor({ state: "detached" });
+        await expectFocus(page, "combobox End time");
+        await expectTold(page, [
+          "chose 22:30 to 00:00",
+          "chose 22:30 to 07:00",
+          "chose 22:30 to 06:00",
+        ]);
+      },
+      { engine },
+    ),
+  );
+}

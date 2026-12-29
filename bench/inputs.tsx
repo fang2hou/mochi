@@ -45,7 +45,6 @@ import { Slider } from "../registry/ui/slider";
 import { Switch } from "../registry/ui/switch";
 import { Textarea } from "../registry/ui/textarea";
 import { TimePicker } from "../registry/ui/time-picker";
-import { TimeRangePicker } from "../registry/ui/time-range-picker";
 import type { Cases, Turn } from "./case";
 import { AmountChoice } from "../registry/ui/amount-choice";
 import { CountedAmount } from "../registry/ui/counted-amount";
@@ -117,7 +116,6 @@ function BareSegments({ turn }: Turn) {
 }
 
 const monthDays = Array.from({ length: 35 }, (_, day) => (day % 31) + 1);
-const halfHour = 1_800_000;
 const morning = new Date(2026, 11, 17, 10).getTime();
 
 export const inputs = {
@@ -284,19 +282,32 @@ export const inputs = {
   },
   "time-picker": {
     mochi: ({ turn }) => (
-      <TimePicker
-        label="Start"
-        value={isOdd(turn) ? "09:30" : "10:00"}
-        onValueChange={nothing}
-      />
+      <>
+        <TimePicker
+          label="Start"
+          value={isOdd(turn) ? "09:30" : "10:00"}
+          onValueChange={nothing}
+        />
+        <TimePicker
+          mode="range"
+          label="Meeting"
+          value={{ start: isOdd(turn) ? "09:30" : "10:00", end: "11:30" }}
+          onValueChange={nothing}
+        />
+      </>
     ),
     bare: ({ turn }) => (
-      <input
-        type="time"
-        aria-label="Start"
-        value={isOdd(turn) ? "09:30" : "10:00"}
-        onChange={nothing}
-      />
+      <>
+        {[isOdd(turn) ? "09:30" : "10:00", "11:30"].map((value, field) => (
+          <input
+            key={field}
+            type="time"
+            aria-label="Start"
+            value={value}
+            onChange={nothing}
+          />
+        ))}
+      </>
     ),
   },
   "inline-edit": {
@@ -491,33 +502,6 @@ export const inputs = {
       />
     ),
     act: "type",
-  },
-  "time-range-picker": {
-    mochi: ({ turn }) => (
-      <TimeRangePicker
-        value={{
-          start: morning + turn * halfHour,
-          end: morning + (turn + 3) * halfHour,
-        }}
-        onValueChange={nothing}
-        style={{ height: 280 }}
-      />
-    ),
-    bare: ({ turn }) => (
-      <div>
-        {[turn, turn + 3].map((chosen, column) => (
-          <ul key={column} style={{ height: 280, overflow: "auto" }}>
-            {Array.from({ length: 48 }, (_, slot) => (
-              <li key={slot}>
-                <button type="button" aria-pressed={slot === 20 + chosen}>
-                  {`${Math.floor(slot / 2)}:${isOdd(slot) ? "30" : "00"}`}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    ),
   },
   "payment-card": {
     mochi: ({ turn }) => (

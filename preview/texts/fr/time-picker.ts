@@ -2,7 +2,26 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    range: "Plage horaire",
+    meeting: "Réunion",
+    booking: "Réservation de salle",
+    to: "–",
+    withCalendar: "Avec Calendar",
+    dayTime: "Date et heure",
+    done: "Terminé",
     basic: "Exemple de base",
+    openNote:
+      "Avec inline, la liste d’heures reste affichée dans la page sans champ d’ouverture.",
+    open: "Affichage intégré",
+    rangeLimitsNote:
+      "Une plage ne peut pas chevaucher un créneau indisponible, mais peut se terminer là où il commence.",
+    rangeLimits: "Limites et créneaux indisponibles",
+    nightShift: "Horaires de nuit",
+    nightNote:
+      "Une heure de fin antérieure ou égale à l’heure de début passe au lendemain.",
+    night: "Passage de minuit",
+    rangeNote:
+      "Modifier l’heure de début décale l’heure de fin afin de conserver la durée.",
     start: "Heure de début",
     empty: "Vide",
     kept: "Sans bouton effacer",
@@ -33,7 +52,7 @@ export default {
     adviceDont1:
       "N’offrez pas chaque minute : la liste devient trop longue à parcourir.",
     adviceDo2:
-      "Pour un début et une fin, utilisez TimeRangePicker afin de conserver la durée.",
+      'Utiliser mode="range" pour saisir une heure de début et de fin tout en conservant la durée.',
     adviceDont2:
       "Ne placez pas deux sélecteurs d’heure côte à côte pour un même rendez-vous.",
     end: "Heure de fin",

@@ -675,15 +675,18 @@ const id = toast.add({
   },
   "date-picker": {
     use: 'A date in a form, or a first and a last day in one field with `mode="range"`. Takes `unavailable` and `dayNote` like `calendar`.',
-    not: "a time of the day (`time-picker`), or a start and an end on one day (`time-range-picker`).",
+    not: "times of the day (`time-picker`).",
   },
   "time-picker": {
-    use: 'One time of the day in a form, written "09:30". `min`, `max` and `step` set the list, and `unavailable` marks times that are taken.',
-    not: "a start with an end (`time-range-picker`), or a free time in several calendars (`availability`).",
-  },
-  "time-range-picker": {
-    use: "Start and end time picker within a single day.",
-    not: "one single time (`time-picker`).",
+    use: 'One time of the day in a form, written "09:30", or with `mode="range"` a start and an end in one field; the end keeps the length and may be on the next day. `min`, `max` and `step` set the list, `unavailable` marks times that are taken, and with `inline` the times stand open in the page.',
+    not: "a free time in several calendars (`availability`).",
+    sample: `<TimePicker label="Start time" defaultValue="09:30" />
+
+<TimePicker
+  mode="range"
+  label="Meeting"
+  defaultValue={{ start: "10:00", end: "11:30" }}
+/>`,
   },
   "content-transition": {
     use: "Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration.",
@@ -929,7 +932,7 @@ const id = toast.add({
   },
   availability: {
     use: "Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone.",
-    not: "a single date (`calendar`), or a start and end time for one person (`time-range-picker`).",
+    not: "a single date (`calendar`), or a start and end time for one person (`time-picker`).",
   },
   approval: {
     use: "Inline permission prompt before an agent acts; the chosen decision replaces the buttons. Includes an input for alternative instructions unless `hideReply` is set.",

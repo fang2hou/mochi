@@ -10,7 +10,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | choose one of 2 to 5 sentences         | `radio-group` with `FormControlLabel`                       | `segmented-control`                 |
 | choose one of 5 to 20                  | `select`, from an array with `options`                      | `<select>`, `menu`                  |
 | find one of many                       | `combobox`                                                  | `select`                            |
-| choose one time of the day             | `time-picker`; a start and an end: `time-range-picker`      | `select`, two `time-picker`s        |
+| choose a time of the day               | `time-picker`; a start and an end: `mode="range"`           | `select`, two `time-picker`s        |
 | fill in several values, then send      | `form` with a `field` for each                              | a `div` with a state for each value |
 | type a code from a message             | `code-input`                                                | an `input` for each digit           |
 | turn a setting on, at once             | `switch` in a `FormControlLabel` with `controlAtEnd`        | `checkbox`                          |
@@ -94,7 +94,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | ---------------------------------------- | ----------------------------------------------------- | ---------------------------------- |
 | give a date in a form                    | `date-picker`; a first and a last day: `mode="range"` | `<input type="date">`, two of them |
 | see a month and choose in it             | `calendar`                                            | a `popover` where there is room    |
-| find a time when several people are free | `availability`                                        | `calendar`, `time-range-picker`    |
+| find a time when several people are free | `availability`                                        | `calendar`, `time-picker`          |
 | know who can come, and at what hour      | `attendee-list`                                       | `list`, `avatar`s alone            |
 | read a date in words                     | `date-label`                                          | a date written by hand             |
 | see how long something has been going on | `elapsed-time`                                        | `progress`                         |
