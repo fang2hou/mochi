@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
-import { completeLanguages } from "../preview/src/languages";
+import { completeLanguages, type SiteLanguage } from "../preview/src/languages";
 import { bannerFaults } from "./banner-look";
 import { bareNames } from "./bare-names";
 import { brokenValues } from "./broken-values";
@@ -32,15 +32,18 @@ import { squareGrounds } from "./square-grounds";
 import { almostCentred, showHoverGrounds, turnParts } from "./true-middle";
 import { unsteadyCard, unsteadySteps } from "./steady-thread";
 import { unparallelCorners } from "./parallel-corners";
+import { visitsOf } from "./site-visits";
 import { detoursOf, type RingFrame } from "./ring-ways";
 
-// Opens every page of the built preview in every language and names whatever goes wrong there.
+// Opens the pages of the built preview and names whatever goes wrong there. Which one in which language: `site-visits.ts`.
 const root = join(import.meta.dir, "..");
 // A letter as high and as deep as most of its script; Latin ones stand on the baseline.
 const inkSampleOf = (language: string) =>
   /^(?:ja|zh)/.test(language) ? "国" : language === "ko" ? "한" : "H";
-// As many at once however many languages there are, for a crowd of pages runs out of patience.
-const tabsPerLanguage = Math.max(1, Math.floor(12 / completeLanguages.length));
+// A crowd of pages runs out of patience.
+const tabs = 12;
+// A tab that begins in another language loads the site anew.
+const visitsInATab = 24;
 const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
 const limitMs = 420_000;
@@ -61,15 +64,11 @@ const allowedOff = 0.65;
 const glowing = ["", "code-block", "approval", "terminal", "feedback"];
 
 const args = process.argv.slice(2);
-if (args.some((each) => each !== "--webkit")) {
-  console.error("Usage: mise run check:site [--webkit]");
-  process.exit(1);
-}
 
 const parts = (await readdir(join(root, "preview/demos")))
   .filter((file) => file.endsWith(".tsx"))
   .map((file) => file.replace(/\.tsx$/, ""));
-const routes = [
+const screens = [
   "",
   "tokens",
   "chat",
@@ -79,12 +78,30 @@ const routes = [
   "chat/meeting",
   "chat/shopping",
   "chat/proposal",
-  ...parts.flatMap((part) =>
-    existsSync(join(root, `registry/ui/${part}.tsx`))
-      ? [part, `${part}/props`]
-      : [part],
-  ),
 ];
+const allVisits = visitsOf(
+  parts,
+  screens,
+  (part) => existsSync(join(root, `registry/ui/${part}.tsx`)),
+  completeLanguages,
+);
+// Pages to look at alone, in every language; the opening page is called "opening".
+const wanted = args
+  .filter((each) => each !== "--webkit")
+  .map((each) => (each === "opening" ? "" : each));
+if (wanted.some((each) => !screens.includes(each) && !parts.includes(each))) {
+  console.error("Usage: mise run check:site [--webkit] [page…]");
+  process.exit(1);
+}
+const isWanted = (route: string) =>
+  wanted.length === 0 || wanted.includes(route.replace(/\/props$/, ""));
+
+const visits =
+  wanted.length === 0
+    ? allVisits
+    : wanted.flatMap((route) =>
+        completeLanguages.map((language) => ({ language, route })),
+      );
 
 const problems = new Set<string>();
 type Report = (problem: string) => void;
@@ -121,7 +138,16 @@ function isThere(route: string): boolean {
   const leaves = document.querySelector(
     ":is(.pv-frame__body, .ui-sidebar-inset__content > *, .pv-part-page__view):is([data-leaving], [data-exchanging], :has(> [data-skeleton])), .pv-later:not([data-here])",
   );
-  if (leaves !== null) return false;
+  if (leaves !== null) {
+    // Nobody has to wait for one page to fade into the other.
+    for (const fade of document.getAnimations())
+      if (
+        fade instanceof CSSTransition ||
+        fade.effect?.getComputedTiming().endTime !== Infinity
+      )
+        fade.finish();
+    return false;
+  }
   const has = (selector: string) => document.querySelector(selector) !== null;
   if (part === "chat") return has(".ui-chat-thread, [data-broken]");
   if (part === "") return has(".pv-main--opening");
@@ -177,13 +203,15 @@ const browser = await (
   process.exit(1);
 });
 
-// As wide as on a desk, on a tablet and on a phone, with every ground under the pointer, as it stands and with every switch and
-// fold turned. The page is made narrow and not the window, which would take several times as long.
+// In Japanese as under a finger and in English as under a mouse, with every ground under the pointer: at rest as wide as
+// what one holds there, and with every switch and fold turned on a phone and on a desk. The page is made narrow and not
+// the window, which would take several times as long.
 async function lookAtMiddles(
   page: Page,
   isTouched: boolean,
   report: (problem: string) => void,
 ) {
+  const [own, other] = isTouched ? ["390px", ""] : ["", "390px"];
   const look = async (width: string) => {
     await page.evaluate((next) => {
       document.body.style.width = next;
@@ -194,18 +222,18 @@ async function lookAtMiddles(
     for (const row of await page.evaluate(bareSigns)) report(row);
   };
   await page.evaluate(showHoverGrounds, isTouched);
-  await look("");
-  await look("768px");
-  await look("390px");
+  await look(own);
   await page.evaluate(turnParts);
-  await look("390px");
-  await look("");
+  await look(own);
+  await look(other);
+  // The next page is opened in the same tab.
+  await page.evaluate(() => document.body.style.removeProperty("width"));
 }
 
-async function visit(language: string, tab: number) {
-  const own = routes.filter((_, index) => index % tabsPerLanguage === tab);
+async function visit(language: string, own: readonly string[]) {
+  const name = `${language} ${own[0]}`;
   const stand = (route: string) =>
-    standing.set(`${language} ${tab}`, `#/${route} (${language})`);
+    standing.set(name, `#/${route} (${language})`);
   stand(own[0] ?? "");
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
@@ -263,55 +291,34 @@ async function visit(language: string, tab: number) {
     }
   }
   await context.close();
-  standing.delete(`${language} ${tab}`);
+  standing.delete(name);
 }
 
-// Alone and once, for so many tiles take Safari's engine a while, and what leaks is the same in every language.
-async function lookForLeaks(report: Report) {
-  const page = await browser.newPage({ reducedMotion: "reduce" });
-  standing.set("tiles", "the tiles of the opening page");
-  try {
-    await page.goto(`${site.address}#/`);
-    await page.waitForSelector(".pv-tile", { timeout: patienceMs });
-    const limit = Date.now() + patienceMs;
-    // On a busy machine a tile may be passed before it has been asked for.
-    do await page.evaluate(passTiles);
-    while (!(await page.evaluate(areTilesThere)) && Date.now() < limit);
-    if (!(await page.evaluate(areTilesThere))) throw new Error("Out of time");
-    for (const leak of await page.evaluate(leaksOfTiles))
-      problems.add(`#/: ${leak}`);
-  } catch {
-    report("#/: The tiles do not load");
-  }
-  await page.close();
-  standing.delete("tiles");
-}
+const rowRoutes = Object.keys(rowsOf) as (keyof typeof rowsOf)[];
 
-// Label, value and badge of a row are painted around one middle, in the font of every language.
+// Label, value and badge of a row are painted around one middle. What is wrong in a row is so in every script, and what is
+// wrong in a font in every row, so each row is measured in two scripts in turn.
 async function measureRows(language: string, route: keyof typeof rowsOf) {
   const page = await browser.newPage({
     reducedMotion: "reduce",
     deviceScaleFactor: 3,
   });
-  standing.set(
-    `rows ${route} ${language}`,
-    `the rows of #/${route} (${language})`,
-  );
+  const name = `the rows of #/${route} (${language})`;
+  const report = (problem: string) =>
+    problems.add(`#/${route} (${language}): ${problem}`);
+  standing.set(name, name);
   try {
     await page.goto(`${site.address}?lang=${language}#/${route}`);
     await page.waitForFunction(isThere, route, { timeout: patienceMs });
     await page.evaluate(() => document.fonts.ready);
     const rows = await inkOfRows(page, inkSampleOf(language), rowsOf[route]);
-    if (rows.length === 0) problems.add(`#/${route} (${language}): No rows`);
-    for (const problem of unevenRows(rows))
-      problems.add(`#/${route} (${language}): ${problem}`);
+    if (rows.length === 0) report("No rows");
+    for (const problem of unevenRows(rows)) report(problem);
   } catch (error) {
-    problems.add(
-      `#/${route} (${language}): The rows cannot be measured. ${String(error)}`,
-    );
+    report(`The rows cannot be measured. ${String(error)}`);
   }
   await page.close();
-  standing.delete(`rows ${route} ${language}`);
+  standing.delete(name);
 }
 
 async function narrow(
@@ -360,32 +367,63 @@ async function lookBelowTheBar(route: string, report: Report) {
   standing.delete(name);
 }
 
-// Two tiles in a row on a small phone and on a wide one, and three on a desk, with the larger letters of a finger. At rest and while every scene plays.
-async function lookAtTiles(language: string, report: Report) {
-  const name = `tiles ${language}`;
-  standing.set(name, `the tiles of the opening page (${language})`);
-  const page = await browser.newPage({ hasTouch: true });
+// Beside the desk, with three tiles in a row, each language has them two in a row on a wide phone or on a small one, where
+// the longest words are.
+const narrowTiles: Record<SiteLanguage, number> = {
+  ja: 360,
+  zh: 470,
+  "zh-Hant": 360,
+  en: 470,
+  ko: 470,
+  fr: 360,
+};
+
+// On a busy machine two looks may otherwise see one and the same frame of a movement.
+const paintedTwice = () =>
+  new Promise((done) =>
+    requestAnimationFrame(() => requestAnimationFrame(done)),
+  );
+
+// With the larger letters of a finger, at rest and while every scene plays. They load on the desk, where it takes a third
+// of the time, and all of them are near at once in a window as high as the page; Safari's engine takes them one after the
+// other.
+async function lookAtTiles(language: SiteLanguage, report: Report) {
+  const name = `the tiles of the opening page (${language})`;
+  standing.set(name, name);
+  const page = await browser.newPage({
+    hasTouch: true,
+    viewport: { width: 1280, height: inSafari ? 900 : 40_000 },
+  });
+  page.setDefaultTimeout(patienceMs);
+  const areThere = async () => {
+    while (!(await page.evaluate(areTilesThere)))
+      await (inSafari ? page.evaluate(passTiles) : page.waitForTimeout(100));
+  };
   try {
     await page.goto(`${site.address}?lang=${language}#/`);
     await page.waitForSelector(".pv-tile", { timeout: patienceMs });
+    await areThere();
+    for (const leak of await page.evaluate(leaksOfTiles))
+      problems.add(`#/: ${leak}`);
     await page.addStyleTag({
       content: ".pv-tile__stage { content-visibility: visible !important; }",
     });
-    for (const width of [360, 470, 1280]) {
+    for (const width of [1280, narrowTiles[language]]) {
       await page.setViewportSize({ width, height: 900 });
-      // On a busy machine a tile may be passed before it has been asked for.
-      do await page.evaluate(passTiles);
-      while (!(await page.evaluate(areTilesThere)));
+      await areThere();
       await page.evaluate(() => {
         for (const tile of document.querySelectorAll(".pv-tile"))
           tile.dispatchEvent(
             new PointerEvent("pointerover", { bubbles: true }),
           );
       });
-      // What is on its way passes over edges, so only what is found twice running counts.
+      // What is on its way passes over edges, so only what is found twice running counts, and what is still there at the
+      // end needs no second try.
+      const twice = new Set<string>();
       let before: readonly string[] = [];
       for (let look = 0; look < 5; look += 1) {
         await page.waitForTimeout(400);
+        await page.evaluate(paintedTwice);
         const found = [
           ...(await page.evaluate(brokenTiles)),
           ...(await page.evaluate(cutLabels)),
@@ -396,9 +434,13 @@ async function lookAtTiles(language: string, report: Report) {
             : []),
         ];
         for (const problem of found)
-          if (before.includes(problem))
-            problems.add(`#/ (${language}, ${width} px): ${problem}`);
+          if (before.includes(problem)) twice.add(problem);
         before = found;
+      }
+      for (const problem of twice) {
+        const named = `#/ (${language}, ${width} px): ${problem}`;
+        if (before.includes(problem)) problems.add(named);
+        else report(named);
       }
     }
   } catch (error) {
@@ -638,40 +680,69 @@ async function followRing(report: Report) {
   standing.delete("ring");
 }
 
-await Promise.all(
-  completeLanguages.flatMap((language) =>
-    Array.from({ length: tabsPerLanguage }, (_, tab) => visit(language, tab)),
-  ),
+const chunks = completeLanguages.flatMap((language) => {
+  const own = visits
+    .filter((each) => each.language === language)
+    .map(({ route }) => route);
+  return Array.from(
+    { length: Math.ceil(own.length / visitsInATab) },
+    (_, index) => () =>
+      visit(
+        language,
+        own.slice(index * visitsInATab, (index + 1) * visitsInATab),
+      ),
+  );
+});
+type Job = readonly [route: string, run: () => Promise<void>];
+const run = (jobs: readonly Job[], tabs = jobs.length) => {
+  const left = jobs.filter(([route]) => isWanted(route));
+  return Promise.all(
+    Array.from({ length: tabs }, async () => {
+      for (let next = left.shift(); next; next = left.shift()) await next[1]();
+    }),
+  );
+};
+
+await run(
+  [
+    ...glowing.map((route): Job => [
+      route,
+      () => timed((report) => lookAtLights(route, report)),
+    ]),
+    ...staying.map((route): Job => [
+      route,
+      () => timed((report) => lookBelowTheBar(route, report)),
+    ]),
+    ...rowRoutes.flatMap((route, index) =>
+      (index % 2 === 0 ? ["ja", "en"] : ["zh", "ko"]).map((language): Job => [
+        route,
+        () => measureRows(language, route),
+      ]),
+    ),
+    ...completeLanguages.flatMap((language) =>
+      narrowPages.map((each): Job => [
+        each.route,
+        () => narrow(language, each),
+      ]),
+    ),
+    ...chunks.map((chunk): Job => [wanted[0] ?? "", chunk]),
+  ],
+  tabs,
 );
-await Promise.all([
-  timed(lookForLeaks),
-  timed(watchSteps),
-  timed(lookForFlashes),
-  timed(followRing),
-  timed(switchSides),
-  ...staying.map((route) => timed((report) => lookBelowTheBar(route, report))),
+// What measures time and movement, without the crowd.
+await run([
+  ["", () => timed(watchSteps)],
+  ["", () => timed(switchSides)],
+  ["select", () => timed(lookForFlashes)],
+  ["code-input", () => timed(followRing)],
+  ["chat", async () => void (await watchThreads())],
 ]);
-// All of them at once are over forty pages, and on a busy machine some do not load in time.
-await Promise.all(
-  completeLanguages.map(async (language) => {
-    await measureRows(language, "agent-field");
-    await measureRows(language, "chat");
-    await measureRows(language, "ranked-choice");
-    await measureRows(language, "price-offers");
-    await measureRows(language, "alternatives");
-    await measureRows(language, "step-track");
-    for (const each of narrowPages) await narrow(language, each);
-  }),
+await run(
+  completeLanguages.map((language): Job => [
+    "",
+    () => timed((report) => lookAtTiles(language, report)),
+  ]),
 );
-await Promise.all(
-  completeLanguages.map((language) =>
-    timed((report) => lookAtTiles(language, report)),
-  ),
-);
-await Promise.all([
-  ...glowing.map((route) => timed((report) => lookAtLights(route, report))),
-  watchThreads(),
-]);
 limit.refresh();
 for (const check of missed) await check((problem) => problems.add(problem));
 await browser.close();
@@ -679,7 +750,5 @@ await site.stop();
 
 for (const problem of [...problems].sort()) console.error(problem);
 const seconds = Math.round((performance.now() - start) / 1000);
-console.log(
-  `${routes.length * completeLanguages.length} pages, ${problems.size} problems, ${seconds} s`,
-);
+console.log(`${visits.length} pages, ${problems.size} problems, ${seconds} s`);
 process.exit(problems.size === 0 ? 0 : 1);

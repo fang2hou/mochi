@@ -110,6 +110,6 @@ description = "Measure what the parts changed against origin/main cost beside th
 run = "bun tooling/perf.ts"
 
 [tasks."check:site"]
-description = "Build the preview and open every page of it in Chrome, or in Safari's engine with --webkit"
+description = "Build the preview and open every page of it in Chrome, or in Safari's engine with --webkit; mise run check:site <page> looks at some alone"
 depends = ["build"]
 run = "bun tooling/check-site.ts"
