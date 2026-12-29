@@ -3,6 +3,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
 import { completeLanguages } from "../preview/src/languages";
+import { bannerFaults } from "./banner-look";
 import { bareNames } from "./bare-names";
 import { brokenValues } from "./broken-values";
 import { buriedTooltips } from "./buried-tooltips";
@@ -396,6 +397,17 @@ async function watchSteps(report: Report) {
   standing.delete("steps");
 }
 
+async function switchSides(report: Report) {
+  standing.set("sides", "the banner in both sides");
+  try {
+    for (const fault of await bannerFaults(browser, `${site.address}#/`))
+      report(`#/: ${fault}`);
+  } catch (error) {
+    report(`#/: The banner cannot be compared. ${String(error)}`);
+  }
+  standing.delete("sides");
+}
+
 async function lookAtLights(route: string, report: Report) {
   const page = await browser.newPage();
   standing.set(`light ${route}`, `the light on #/${route}`);
@@ -610,6 +622,7 @@ await Promise.all([
   timed(watchSteps),
   timed(lookForFlashes),
   timed(followRing),
+  timed(switchSides),
 ]);
 // All of them at once are over forty pages, and on a busy machine some do not load in time.
 await Promise.all(

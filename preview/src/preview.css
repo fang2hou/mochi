@@ -3,6 +3,13 @@
   color-scheme: light dark;
 }
 
+[data-turning],
+[data-turning] *,
+[data-turning] *::before,
+[data-turning] *::after {
+  transition-property: none !important;
+}
+
 /* The old picture of the page fades over the living one, which is pressed and scrolled all the while. */
 ::view-transition {
   pointer-events: none;
