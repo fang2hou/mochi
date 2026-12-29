@@ -171,7 +171,7 @@ A box that opens grows downwards from an upper edge that stands still. Its headi
 
 ## Behavior
 
-**19. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room. A fade shows as much as there is content hidden behind it: it creeps in with the first pixels and is whole after a little more than its own height. `--scroll-fade-top`, `--scroll-fade-bottom` and `--scroll-fade-side` set the size, and the distance follows.
+**19. What scrolls is a `ScrollArea` (P)**, so that its fades are there from the first frame and the bar never takes room. A fade shows as much as there is content hidden behind it: it creeps in with the first pixels and is whole after a little more than its own height. `--scroll-fade-top`, `--scroll-fade-bottom` and `--scroll-fade-side` set the size, and the distance follows. Where a bar of the page stays above the content, set `--sticky-top` around the content to its height: the parts that stay in view there, such as `PageContents`, the head of a `Comparison` and the bar of a `DataTable`, stop below it.
 
 - Right: `<ScrollArea>…</ScrollArea>`
 - Wrong: `overflow-y: auto`; a fade of your own that is switched on by `data-more-above` or at the first scrolled pixel.

@@ -15,7 +15,7 @@ Files: `comparison.tsx`, `comparison.css`. Comes with: `collapsible`, `icon`, `l
 - `Comparison`: `label: string`, `items: readonly ComparedItem[]`, `rows: readonly ComparedRow[]`, `current?: string`, `stickyHead?: boolean`, `unknownText?: string`, `yesText?: string`, `noText?: string`, `alikeText?: (count: number) => string`; plus the props of `<div>`
   - `items`: Two to four, in the order of the columns.
   - `current`: The one that is chosen; its column has a ground.
-  - `stickyHead`: The names of the items stay in view while the rows scroll by. `--comparison-top` is what lies over them there.
+  - `stickyHead`: The names of the items stay in view while the rows scroll by. `--comparison-top` is what lies over them there, or `--sticky-top` for all parts of a page that stay in view.
 
 ## Types
 

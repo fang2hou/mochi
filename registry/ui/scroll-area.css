@@ -15,7 +15,9 @@
     min-height: 0;
   }
 
+  /* What stays in view in here has nothing of the page around it above itself. */
   .ui-scroll-area__viewport {
+    --sticky-top: 0px;
     flex: 1;
     min-height: 0;
     overflow-x: hidden;

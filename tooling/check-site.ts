@@ -18,6 +18,7 @@ import { flashesOver } from "./flashes";
 import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
 import { looseFades } from "./loose-fades";
+import { overTheBar } from "./over-the-bar";
 import { markedNames } from "./marked-names";
 import { narrowLines } from "./narrow-lines";
 import { restless } from "./restless";
@@ -50,6 +51,8 @@ const narrowPages = [
   { route: "agent-field", widths: [390, 470, 700], cards: "" },
   { route: "tokens", widths: [375, 910, 1000], cards: ".ui-surface-area" },
 ] as const;
+// A part that stays in view by itself, and one that comes past in a screen of its own.
+const staying = ["page-contents", "article"];
 // One script of ideographs, in the sizes of a finger, and one of capitals, in those of a mouse.
 const measuredMiddles = ["ja", "en"];
 // How far, in px, a row may stand off the middle of its ground.
@@ -329,6 +332,29 @@ async function narrow(
     }
   } catch {
     problems.add(`#/${route} (${language}): The narrow page does not load`);
+  }
+  await page.close();
+  standing.delete(name);
+}
+
+// As wide as a tablet the names of the examples are one line that stays, and what stays in an example keeps below it.
+async function lookBelowTheBar(route: string, report: Report) {
+  const name = `bar #/${route}`;
+  standing.set(name, name);
+  const page = await browser.newPage({
+    viewport: { width: 700, height: 860 },
+    reducedMotion: "reduce",
+  });
+  try {
+    await page.goto(`${site.address}?lang=en#/${route}`);
+    await page.waitForFunction(isThere, route, { timeout: patienceMs });
+    for (const part of await page.evaluate(
+      overTheBar,
+      ".pv-examples__contents",
+    ))
+      report(`#/${route}: ${part}`);
+  } catch (error) {
+    report(`#/${route}: What stays cannot be looked at. ${String(error)}`);
   }
   await page.close();
   standing.delete(name);
@@ -623,6 +649,7 @@ await Promise.all([
   timed(lookForFlashes),
   timed(followRing),
   timed(switchSides),
+  ...staying.map((route) => timed((report) => lookBelowTheBar(route, report))),
 ]);
 // All of them at once are over forty pages, and on a busy machine some do not load in time.
 await Promise.all(
