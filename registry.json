@@ -123,7 +123,9 @@
         "fang2hou/mochi/file-tree",
         "fang2hou/mochi/finding-list",
         "fang2hou/mochi/floating-placement",
+        "fang2hou/mochi/form",
         "fang2hou/mochi/form-control-label",
+        "fang2hou/mochi/form-value",
         "fang2hou/mochi/frame-handle",
         "fang2hou/mochi/frame-nudge",
         "fang2hou/mochi/frame-size",
@@ -191,6 +193,7 @@
         "fang2hou/mochi/payment-method",
         "fang2hou/mochi/payment-number",
         "fang2hou/mochi/payment-order",
+        "fang2hou/mochi/picker-field",
         "fang2hou/mochi/plan",
         "fang2hou/mochi/plate-motion",
         "fang2hou/mochi/point-marks",
@@ -291,7 +294,9 @@
         "fang2hou/mochi/thread-path",
         "fang2hou/mochi/thumb-icons",
         "fang2hou/mochi/till-card",
+        "fang2hou/mochi/time-column",
         "fang2hou/mochi/time-format",
+        "fang2hou/mochi/time-picker",
         "fang2hou/mochi/time-range-picker",
         "fang2hou/mochi/time-slots",
         "fang2hou/mochi/timeline",
@@ -317,6 +322,7 @@
         "fang2hou/mochi/use-count-up",
         "fang2hou/mochi/use-file-drop",
         "fang2hou/mochi/use-follow-end",
+        "fang2hou/mochi/use-form-value",
         "fang2hou/mochi/use-joined-ref",
         "fang2hou/mochi/use-narrow",
         "fang2hou/mochi/use-now",
@@ -768,6 +774,7 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-address",
+        "fang2hou/mochi/use-form-value",
         "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
@@ -920,7 +927,8 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -946,7 +954,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/radio-group",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -1409,12 +1418,13 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Inline month calendar with localized month and weekday names, week start, and days off via <html lang>, UiTextProvider, or locale. mode=\"range\" takes { from, to }, calls onChange once both days are chosen, and shows two months where there is room. unavailable marks days that are taken, which no range crosses; with unit=\"nights\" a stay may end on the day the next guest arrives. dayNote puts a price or a word under a day.",
+      "description": "Inline month calendar with localized month and weekday names, week start, and days off via <html lang>, UiTextProvider, or locale. mode=\"range\" takes { from, to }, calls onValueChange once both days are chosen, and shows two months where there is room. unavailable marks days that are taken, which no range crosses; with unit=\"nights\" a stay may end on the day the next guest arrives. dayNote puts a price or a word under a day.",
       "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
         "fang2hou/mochi/calendar-days",
+        "fang2hou/mochi/form-value",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
@@ -1422,6 +1432,7 @@
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value",
         "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
@@ -1762,7 +1773,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/success-glow",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -1930,6 +1942,7 @@
         "fang2hou/mochi/success-glow",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value",
         "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
@@ -2048,7 +2061,8 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/typed-entries",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -2488,10 +2502,8 @@
       "registryDependencies": [
         "fang2hou/mochi/calendar",
         "fang2hou/mochi/calendar-days",
-        "fang2hou/mochi/icon",
         "fang2hou/mochi/locale",
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/popover",
+        "fang2hou/mochi/picker-field",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/ui-text"
@@ -2501,11 +2513,6 @@
           "path": "registry/ui/date-picker.tsx",
           "type": "registry:ui",
           "target": "@ui/date-picker.tsx"
-        },
-        {
-          "path": "registry/ui/date-picker.css",
-          "type": "registry:ui",
-          "target": "@ui/date-picker.css"
         }
       ]
     },
@@ -2863,7 +2870,9 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/state-sign",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -2949,7 +2958,8 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-file-drop"
+        "fang2hou/mochi/use-file-drop",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -3147,6 +3157,35 @@
       ]
     },
     {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "The fields of one form: onFormSubmit gets all values by name once every field is right, and may answer with errors by field and a failure. Focus goes to the first wrong field. FormRow puts short fields side by side, FormActions holds the buttons, FormSubmit shows the sending, and errorsOf takes the issues of a schema library.",
+      "categories": ["fields"],
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/use-joined-ref"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/form.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form.tsx"
+        },
+        {
+          "path": "registry/ui/form.css",
+          "type": "registry:ui",
+          "target": "@ui/form.css"
+        }
+      ]
+    },
+    {
       "name": "form-control-label",
       "type": "registry:ui",
       "title": "form-control-label",
@@ -3167,6 +3206,20 @@
           "path": "registry/ui/form-control-label.css",
           "type": "registry:ui",
           "target": "@ui/form-control-label.css"
+        }
+      ]
+    },
+    {
+      "name": "form-value",
+      "type": "registry:ui",
+      "title": "form-value",
+      "dependencies": ["@base-ui/react@^1.10.0"],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/form-value.tsx",
+          "type": "registry:ui",
+          "target": "@ui/form-value.tsx"
         }
       ]
     },
@@ -3394,7 +3447,9 @@
         "fang2hou/mochi/field-box",
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -4041,7 +4096,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -4492,7 +4548,8 @@
         "fang2hou/mochi/payment-card",
         "fang2hou/mochi/payment-number",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -4662,7 +4719,8 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/radio-group",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -4704,6 +4762,32 @@
           "path": "registry/ui/payment-order.ts",
           "type": "registry:ui",
           "target": "@ui/payment-order.ts"
+        }
+      ]
+    },
+    {
+      "name": "picker-field",
+      "type": "registry:ui",
+      "title": "picker-field",
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/form-value",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/popover",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/picker-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/picker-field.tsx"
+        },
+        {
+          "path": "registry/ui/picker-field.css",
+          "type": "registry:ui",
+          "target": "@ui/picker-field.css"
         }
       ]
     },
@@ -4877,6 +4961,7 @@
         "fang2hou/mochi/presence",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value",
         "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
@@ -5012,7 +5097,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -5177,7 +5263,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -5213,7 +5300,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/toggle",
         "fang2hou/mochi/toggle-group",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -5255,7 +5343,8 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/radio-group",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -5764,6 +5853,7 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value",
         "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
@@ -5930,7 +6020,8 @@
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/skeleton",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -5953,7 +6044,8 @@
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -6193,7 +6285,8 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/select",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -6266,7 +6359,11 @@
       "description": "A rough amount or a range on a scale.",
       "categories": ["choices"],
       "dependencies": ["@base-ui/react@^1.10.0"],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value"
+      ],
       "files": [
         {
           "path": "registry/ui/slider.tsx",
@@ -6743,7 +6840,8 @@
       "registryDependencies": [
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -6943,7 +7041,9 @@
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/part",
         "fang2hou/mochi/scroll-area",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -7106,6 +7206,30 @@
       ]
     },
     {
+      "name": "time-column",
+      "type": "registry:ui",
+      "title": "time-column",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-slots"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/time-column.tsx",
+          "type": "registry:ui",
+          "target": "@ui/time-column.tsx"
+        },
+        {
+          "path": "registry/ui/time-column.css",
+          "type": "registry:ui",
+          "target": "@ui/time-column.css"
+        }
+      ]
+    },
+    {
       "name": "time-format",
       "type": "registry:ui",
       "title": "time-format",
@@ -7121,6 +7245,37 @@
       ]
     },
     {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time picker",
+      "description": "One time of the day in a form, written \"09:30\". min, max and step set the list, and unavailable marks times that are taken.",
+      "categories": ["time"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/picker-field",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-column",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/time-slots",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/time-picker.tsx"
+        },
+        {
+          "path": "registry/ui/time-picker.css",
+          "type": "registry:ui",
+          "target": "@ui/time-picker.css"
+        }
+      ]
+    },
+    {
       "name": "time-range-picker",
       "type": "registry:ui",
       "title": "Time range picker",
@@ -7128,13 +7283,15 @@
       "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/form-value",
         "fang2hou/mochi/locale",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/time-column",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/time-slots",
-        "fang2hou/mochi/ui-text"
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-form-value"
       ],
       "files": [
         {
@@ -7677,6 +7834,23 @@
           "path": "registry/ui/use-follow-end.ts",
           "type": "registry:ui",
           "target": "@ui/use-follow-end.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-form-value",
+      "type": "registry:ui",
+      "title": "use-form-value",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-form-value.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-form-value.ts"
         }
       ]
     },

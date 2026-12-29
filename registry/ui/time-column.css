@@ -1,0 +1,99 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-time-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-height: 0;
+  }
+
+  .ui-time-column__name {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 28px;
+    padding: 0 var(--space-5);
+    color: var(--color-text-2);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 700;
+  }
+
+  .ui-time-column__scroll {
+    --scroll-track-inset: 0px;
+    flex: 1;
+  }
+
+  .ui-time-column__scroll > .ui-scroll-area__fade {
+    display: none;
+  }
+
+  /* The list opens at the chosen time; a font that arrives later must not scroll it. */
+  .ui-time-column__list {
+    overflow-anchor: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .ui-time-column__slot {
+    --neighbour-block: var(--space-1);
+    --touch-block: calc(var(--space-1) / -2);
+    --touch-inline: 0px;
+
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: 32px;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    color: var(--color-text);
+    font-size: var(--text-body);
+    line-height: 32px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .ui-time-column__slot[aria-disabled] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  @media (hover: hover) {
+    .ui-time-column__slot:not([aria-disabled], [aria-selected="true"]):hover {
+      background: var(--color-row-hover);
+    }
+  }
+
+  .ui-time-column__slot:focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: -2px;
+  }
+
+  .ui-time-column__slot[aria-selected="true"] {
+    background: var(--color-accent-ink);
+    color: var(--color-on-solid);
+    font-weight: 700;
+  }
+
+  .ui-time-column__slot[aria-selected="true"]:focus-visible {
+    outline-color: var(--color-text);
+  }
+
+  .ui-time-column__detail {
+    unicode-bidi: plaintext;
+    color: var(--color-text-3);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 400;
+  }
+
+  .ui-time-column__slot[aria-selected="true"] > .ui-time-column__detail {
+    color: light-dark(var(--color-accent-tint), var(--color-on-solid));
+  }
+}

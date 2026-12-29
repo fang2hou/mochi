@@ -25,6 +25,7 @@ import {
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
+import { useFormValue } from "./use-form-value";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
 
@@ -35,11 +36,36 @@ export type SelectProps<
 
 export function Select<Value, Multiple extends boolean | undefined = false>({
   modal = false,
+  value,
+  defaultValue,
+  onValueChange,
+  inputRef,
   ...rest
 }: SelectProps<Value, Multiple>) {
+  type Own = SelectProps<Value, Multiple>;
+  const [chosen, change, hold] = useFormValue(
+    {
+      value,
+      defaultValue: (defaultValue ??
+        (rest.multiple === true ? [] : null)) as Own["value"],
+      onValueChange: onValueChange as
+        | ((
+            value: Own["value"],
+            details: BaseSelect.Root.ChangeEventDetails,
+          ) => void)
+        | undefined,
+    },
+    inputRef,
+  );
   return (
     <TriggerHost>
-      <BaseSelect.Root modal={modal} {...rest} />
+      <BaseSelect.Root
+        modal={modal}
+        inputRef={hold}
+        value={chosen}
+        onValueChange={change}
+        {...rest}
+      />
     </TriggerHost>
   );
 }

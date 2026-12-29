@@ -2,7 +2,15 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Upload } from "lucide-react";
-import { Children, type ComponentProps, type ReactNode, useState } from "react";
+import {
+  Children,
+  type ComponentProps,
+  type ReactNode,
+  type Ref,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Attachment, AttachmentList } from "./attachment";
 import { type FileLimits, namesOfKinds, sortFiles } from "./file-limits";
 import { formatFileSize } from "./file-name";
@@ -12,6 +20,7 @@ import { classes } from "./part";
 import { pressClass } from "./press";
 import { useFileDrop } from "./use-file-drop";
 import { useUiLocale, useUiText } from "./ui-text";
+import { useFormReset, useFormValue } from "./use-form-value";
 import "./file-drop.css";
 
 export interface FileDropProps
@@ -30,8 +39,13 @@ export interface FileDropProps
       | "type"
       | "value"
     > {
+  // The files that are there, for a form that sends them. The part shows them itself unless it has `children`.
+  readonly value?: readonly File[] | undefined;
+  readonly defaultValue?: readonly File[];
+  readonly onValueChange?: (value: readonly File[]) => void;
   // The files that keep to the limits, as soon as they are chosen or dropped. The others are listed with the reason.
-  readonly onFiles: (files: readonly File[]) => void;
+  // Without a `value` the app keeps them then, and a form does not send them.
+  readonly onFiles?: (files: readonly File[]) => void;
   // As in HTML: ".pdf, image/*".
   readonly accept?: string;
   // The largest size of one file.
@@ -132,8 +146,18 @@ interface Refused {
 }
 
 let refusals = 0;
+const noFiles: readonly File[] = [];
+
+const listOf = (files: readonly File[]) => {
+  const data = new DataTransfer();
+  for (const file of files) data.items.add(file);
+  return data.files;
+};
 
 export function FileDrop({
+  value,
+  defaultValue = noFiles,
+  onValueChange,
   onFiles,
   accept,
   maxBytes,
@@ -143,8 +167,44 @@ export function FileDrop({
   label,
   className,
   style,
+  ref,
   ...rest
 }: FileDropProps) {
+  const isKept = value !== undefined || onFiles === undefined;
+  const input = useRef<HTMLInputElement>(null);
+  const [files, change, hold] = useFormValue<
+    readonly File[],
+    [],
+    HTMLInputElement
+  >({ value, defaultValue, onValueChange }, ref as Ref<HTMLInputElement>);
+  // The field of the browser holds the same files, so it sends them and knows when one is missing.
+  const isOurs = useRef(false);
+  const put = (next: readonly File[]) => {
+    if (input.current === null) return;
+    isOurs.current = true;
+    input.current.files = listOf(next);
+    input.current.dispatchEvent(new Event("change", { bubbles: true }));
+    isOurs.current = false;
+  };
+  const agree = () => {
+    const field = input.current;
+    if (!isKept || field === null) return;
+    const there = [...(field.files ?? [])];
+    if (
+      there.length !== files.length ||
+      there.some((file, place) => file !== files[place])
+    )
+      field.files = listOf(files);
+  };
+  useLayoutEffect(agree);
+  useFormReset(input, () => {
+    setRefused([]);
+    agree();
+  });
+  const keep = (next: readonly File[]) => {
+    change(next);
+    put(next);
+  };
   const locale = useUiLocale();
   const text = useUiText(texts);
   const [refused, setRefused] = useState<readonly Refused[]>([]);
@@ -159,7 +219,9 @@ export function FileDrop({
         reason: text[why].replace("{size}", size),
       })),
     );
-    if (sorted.taken.length > 0) onFiles(sorted.taken);
+    if (sorted.taken.length === 0) return;
+    onFiles?.(sorted.taken);
+    if (isKept) keep(multiple ? [...files, ...sorted.taken] : sorted.taken);
   };
   const drop = useFileDrop(disabled ? undefined : take);
   return (
@@ -176,11 +238,15 @@ export function FileDrop({
           accept={accept}
           multiple={multiple}
           disabled={disabled}
+          ref={(element: HTMLInputElement | null) => {
+            input.current = element;
+            return hold(element);
+          }}
           onChange={(event) => {
-            const { files } = event.currentTarget;
-            const chosen = [...(files ?? [])];
+            if (isOurs.current) return;
+            const chosen = [...(event.currentTarget.files ?? [])];
             // Or the same file could not be chosen again.
-            event.currentTarget.value = "";
+            event.currentTarget.files = listOf(isKept ? files : noFiles);
             if (chosen.length > 0) take(chosen);
           }}
         />
@@ -214,7 +280,20 @@ export function FileDrop({
         )}
       </label>
       <AttachmentList className="ui-attachment-list--rows ui-file-drop__files">
-        {Children.toArray(children)}
+        {children === undefined && isKept
+          ? files.map((file, place) => (
+              <Attachment
+                key={`${file.name}-${file.size}-${file.lastModified}`}
+                name={file.name}
+                bytes={file.size}
+                onRemove={
+                  disabled
+                    ? undefined
+                    : () => keep(files.filter((_, each) => each !== place))
+                }
+              />
+            ))
+          : Children.toArray(children)}
         {refused.map(({ key, name, reason }) => (
           <Attachment
             key={`refused-${key}`}

@@ -472,7 +472,7 @@ function Choice({ booked, onBook, onKeep }: ChoiceProps) {
           <Calendar
             aria-label={t.day}
             value={day}
-            onChange={(chosen) => {
+            onValueChange={(chosen) => {
               setDay(chosen);
               setTime("");
             }}

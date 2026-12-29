@@ -8,7 +8,7 @@ Not for: an exact number (`number-field`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz slider
 ```
 
-Files: `slider.tsx`, `slider.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `slider.tsx`, `slider.css`. Comes with: `part`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

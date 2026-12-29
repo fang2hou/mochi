@@ -8,13 +8,13 @@ Not for: a production checkout: card data belongs in the hosted fields of your p
 bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-card-fields
 ```
 
-Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `digits-input`, `field`, `field-box`, `input`, `part`, `payment-card`, `payment-number`, `ui-text`.
+Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `digits-input`, `field`, `field-box`, `input`, `part`, `payment-card`, `payment-number`, `ui-text`, `use-form-value`.
 
 ## Components
 
-- `PaymentCardFields`: `value: PaymentCardDetails`, `onValueChange: (value: PaymentCardDetails) => void`, `onPartChange?: (part: PaymentCardPart | undefined) => void`, `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`, `size?: FieldSize`, `disabled?: boolean`, `numberLabel?: string`, `nameLabel?: string`, `expiryLabel?: string`, `codeLabel?: string`, `expiryHint?: string`; plus the props of `<div>`
+- `PaymentCardFields`: `value?: PaymentCardDetails | undefined`, `defaultValue?: PaymentCardDetails`, `onValueChange?: (value: PaymentCardDetails) => void`, `onPartChange?: (part: PaymentCardPart | undefined) => void`, `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`, `size?: FieldSize`, `disabled?: boolean`, `numberLabel?: string`, `nameLabel?: string`, `expiryLabel?: string`, `codeLabel?: string`, `expiryHint?: string`; plus the props of `<div>`
   - `onPartChange`: For the card beside the fields.
-- `PaymentCardForm`: `card?: Pick< PaymentCardProps, "accepted" | "color" | "marks" | "markTone" | "tilt" >`, `value: PaymentCardDetails`, `onValueChange: (value: PaymentCardDetails) => void`, `onPartChange?: (part: PaymentCardPart | undefined) => void`, `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`, `size?: FieldSize`, `disabled?: boolean`, `numberLabel?: string`, `nameLabel?: string`, `expiryLabel?: string`, `codeLabel?: string`, `expiryHint?: string`; plus the props of `<div>`
+- `PaymentCardForm`: `card?: Pick< PaymentCardProps, "accepted" | "color" | "marks" | "markTone" | "tilt" >`, `value?: PaymentCardDetails | undefined`, `defaultValue?: PaymentCardDetails`, `onValueChange?: (value: PaymentCardDetails) => void`, `onPartChange?: (part: PaymentCardPart | undefined) => void`, `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`, `size?: FieldSize`, `disabled?: boolean`, `numberLabel?: string`, `nameLabel?: string`, `expiryLabel?: string`, `codeLabel?: string`, `expiryHint?: string`; plus the props of `<div>`
   - `card`: What else the card is to look like.
   - `onPartChange`: For the card beside the fields.
 

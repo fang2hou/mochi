@@ -8,7 +8,7 @@ Not for: 2 to 4 short options (`segmented-control`), searchable lists (`combobox
 bunx mochi@https://mochi.fang2hou.com/setup.tgz select
 ```
 
-Files: `select.tsx`. Comes with: `field-box`, `icon`, `option-list`, `part`, `portal-host`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `select.tsx`. Comes with: `field-box`, `icon`, `option-list`, `part`, `portal-host`, `use-form-value`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -8,12 +8,13 @@ Not for: settings of a form (`radio-group`), or a long list to search (`combobox
 bunx mochi@https://mochi.fang2hou.com/setup.tgz alternatives
 ```
 
-Files: `alternatives.tsx`, `alternatives.css`. Comes with: `agent-icons`, `badge`, `feedback`, `icon`, `part`, `press`, `text-morph`, `ui-text`. npm: `@base-ui/react@^1.10.0`.
+Files: `alternatives.tsx`, `alternatives.css`. Comes with: `agent-icons`, `badge`, `feedback`, `icon`, `part`, `press`, `text-morph`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 
-- `Alternatives`: `label: string`, `items: readonly Alternative[]`, `value?: string | null`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `disabled?: boolean`, `chosenText?: string`, `recommendedText?: string`; plus the props of `<div>`
+- `Alternatives`: `label: string`, `items: readonly Alternative[]`, `value?: string | null`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `name?: string`, `required?: boolean`, `disabled?: boolean`, `chosenText?: string`, `recommendedText?: string`; plus the props of `<div>`
   - `items`: Two or three; more of them belong in a list.
+  - `name`: The name in a form.
 
 ## Types
 

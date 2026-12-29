@@ -36,6 +36,7 @@ import {
   weekStartOf,
 } from "./calendar-days";
 import { Icon } from "./icon";
+import { FormValue } from "./form-value";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import {
@@ -46,6 +47,7 @@ import {
 } from "./time-format";
 import { watchSize } from "./together";
 import { useUiLocale, useUiText } from "./ui-text";
+import { useFormValue } from "./use-form-value";
 import { useJoinedRef } from "./use-joined-ref";
 import "./calendar.css";
 
@@ -70,8 +72,11 @@ export interface DayChoice {
   readonly mode?: "single";
   readonly unit?: undefined;
   // Dates are written "2026-12-07"; an empty string is no date.
-  readonly value: string;
-  readonly onChange: (value: string) => void;
+  readonly value?: string | undefined;
+  readonly defaultValue?: string;
+  readonly onValueChange?: (value: string) => void;
+  /** @deprecated It is `onValueChange` now. */
+  readonly onChange?: (value: string) => void;
 }
 
 export interface RangeChoice {
@@ -79,14 +84,26 @@ export interface RangeChoice {
   readonly mode: "range";
   // `nights` for a stay: from the day one arrives to the day one leaves, one night at least.
   readonly unit?: RangeUnit;
-  readonly value: DayRange;
+  readonly value?: DayRange | undefined;
+  readonly defaultValue?: DayRange;
   // Called once both days are chosen, or with two empty ones when the range is cleared.
-  readonly onChange: (value: DayRange) => void;
+  readonly onValueChange?: (value: DayRange) => void;
+  /** @deprecated It is `onValueChange` now. */
+  readonly onChange?: (value: DayRange) => void;
+}
+
+// The value in a form: a day as it is, a range "2026-12-07/2026-12-09".
+export interface DayFormProps {
+  readonly name?: string;
+  readonly required?: boolean;
+  readonly invalid?: boolean;
+  readonly disabled?: boolean;
 }
 
 interface CalendarOwnProps
   extends
     CalendarOptions,
+    DayFormProps,
     Omit<ComponentProps<"div">, "children" | "defaultValue" | "onChange"> {
   // The one day the Tab key reaches, for whoever opens the calendar and moves the focus into it.
   readonly dayRef?: Ref<HTMLButtonElement>;
@@ -179,6 +196,42 @@ const texts = {
 };
 
 const noRange: DayRange = { from: "", to: "" };
+
+export const sentDays = ({ from, to }: DayRange, isRange: boolean): string =>
+  isRange && from !== "" ? `${from}/${to}` : from;
+
+// What was chosen, as a range in either mode; a single day is both of its ends.
+export function useDays(
+  {
+    mode,
+    value,
+    defaultValue,
+    onValueChange,
+    onChange,
+  }: DayChoice | RangeChoice,
+  given?: Ref<HTMLElement>,
+) {
+  const tell = onValueChange ?? onChange;
+  const [chosen, change, hold] = useFormValue<
+    string | DayRange,
+    [],
+    HTMLElement
+  >(
+    {
+      value,
+      defaultValue: defaultValue ?? (mode === "range" ? noRange : ""),
+      onValueChange: tell as ((value: string | DayRange) => void) | undefined,
+    },
+    given,
+  );
+  const days =
+    typeof chosen === "string" ? { from: chosen, to: chosen } : chosen;
+  return [
+    days,
+    (next: DayRange) => change(mode === "range" ? next : next.from),
+    hold,
+  ] as const;
+}
 const inset = 16;
 const dayGap = 2;
 
@@ -208,9 +261,79 @@ function useMonthCount(
 
 export function Calendar({
   mode,
-  unit = "days",
   value,
+  defaultValue,
+  onValueChange,
   onChange,
+  name,
+  required = false,
+  invalid = false,
+  disabled = false,
+  dayRef,
+  ref,
+  ...rest
+}: CalendarProps) {
+  const [days, change, hold] = useDays(
+    { mode, value, defaultValue, onValueChange, onChange } as DayChoice,
+    ref,
+  );
+  const day = useRef<HTMLButtonElement>(null);
+  const tabStop = useJoinedRef(day, dayRef);
+  return (
+    <FormValue
+      isGroup
+      value={sentDays(days, mode === "range")}
+      name={name}
+      required={required}
+      disabled={disabled}
+      focus={() => day.current?.focus()}
+    >
+      {(field) => (
+        <CalendarSheet
+          role="group"
+          aria-labelledby={field["aria-labelledby"]}
+          aria-describedby={field["aria-describedby"]}
+          {...rest}
+          ref={hold}
+          isRange={mode === "range"}
+          days={days}
+          onDays={change}
+          dayRef={tabStop}
+          invalid={invalid || field["aria-invalid"] === true}
+          disabled={field.disabled}
+          onFocus={(event) => {
+            rest.onFocus?.(event);
+            field.onFocus(event);
+          }}
+          onBlur={(event) => {
+            rest.onBlur?.(event);
+            if (!event.currentTarget.contains(event.relatedTarget))
+              field.onBlur(event);
+          }}
+        />
+      )}
+    </FormValue>
+  );
+}
+
+interface CalendarSheetProps
+  extends
+    CalendarOptions,
+    Omit<CalendarOwnProps, "name" | "required" | keyof CalendarOptions> {
+  readonly isRange: boolean;
+  readonly unit?: RangeUnit | undefined;
+  readonly days: DayRange;
+  readonly onDays: (days: DayRange) => void;
+}
+
+// The calendar without a place in a form, for a part that has its own there.
+export function CalendarSheet({
+  isRange,
+  unit = "days",
+  days: chosen,
+  onDays,
+  invalid = false,
+  disabled = false,
   min,
   max,
   unavailable,
@@ -227,7 +350,7 @@ export function Calendar({
   style,
   ref,
   ...rest
-}: CalendarProps) {
+}: CalendarSheetProps) {
   const locale = useUiLocale(givenLocale);
   const text = useUiText(
     texts,
@@ -240,10 +363,8 @@ export function Calendar({
     locale,
   );
   const weekStart = givenWeekStart ?? weekStartOf(locale);
-  const chosen = mode === "range" ? value : { from: value, to: value };
   const selected = parseIso(chosen.from);
   const { now, isKnown } = useToday();
-  const isRange = mode === "range";
   const ofNights = isRange && unit === "nights";
   const monthWidth = (dayNote === undefined ? 34 : 44) * 7 + dayGap * 6;
   const root = useRef<HTMLDivElement>(null);
@@ -298,7 +419,9 @@ export function Calendar({
       ? day
       : undefined;
   const allowed = (iso: string) =>
-    (min === undefined || iso >= min) && (max === undefined || iso <= max);
+    !disabled &&
+    (min === undefined || iso >= min) &&
+    (max === undefined || iso <= max);
   const isTaken = (iso: string) => unavailable?.(iso) ?? false;
   // Where the first day of a stay is chosen, a taken one can still be the last.
   const isClosed = (iso: string) =>
@@ -347,20 +470,19 @@ export function Calendar({
     const iso = isoOf(day);
     if (!allowed(iso) || isClosed(iso)) return;
     reveal(day);
-    if (mode !== "range") {
-      onChange(iso);
+    if (!isRange) {
+      onDays({ from: iso, to: iso });
       return;
     }
     const range =
       begun === undefined ? undefined : rangeOf(begun, iso, unavailable, unit);
     setToward(iso);
     setBegun(range === undefined ? iso : undefined);
-    if (range !== undefined) onChange(range);
+    if (range !== undefined) onDays(range);
   };
   const clear = () => {
     setBegun(undefined);
-    if (mode === "range") onChange(noRange);
-    else onChange("");
+    onDays(noRange);
   };
 
   const coming =
@@ -505,7 +627,9 @@ export function Calendar({
       {...rest}
       ref={useJoinedRef(root, ref)}
       className={classes("ui-calendar ui-chrome", className)}
-      data-mode={mode}
+      data-mode={isRange ? "range" : undefined}
+      data-invalid={invalid || undefined}
+      data-disabled={disabled || undefined}
       data-noted={dayNote === undefined ? undefined : ""}
       style={
         isRange
@@ -561,7 +685,12 @@ export function Calendar({
           {text.today}
         </Button>
         {clearable && (
-          <Button tone="plain" size="compact" onClick={clear}>
+          <Button
+            tone="plain"
+            size="compact"
+            disabled={disabled}
+            onClick={clear}
+          >
             {text.clear}
           </Button>
         )}

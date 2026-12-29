@@ -6,20 +6,68 @@ import {
   type ComponentProps,
   type CSSProperties,
   type ReactNode,
+  useImperativeHandle,
+  useRef,
   useState,
 } from "react";
 import { classes } from "./part";
 import { Icon } from "./icon";
 import { DangerSign } from "./state-sign";
+import { useFormReset } from "./use-form-value";
+import { useJoinedRef } from "./use-joined-ref";
 import "./field.css";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
 
 export type FieldProps = Styled<ComponentProps<typeof BaseField.Root>>;
 
-export function Field({ className, ...rest }: FieldProps) {
+type Fillable = HTMLInputElement | HTMLTextAreaElement;
+
+// A form that begins anew is not yet wrong. Base UI keeps the errors, so the field is checked once more while its
+// controls say that nobody checks them.
+function withoutChecks(root: HTMLElement | null, check: () => void) {
+  const all = root?.querySelectorAll<Fillable>("input, textarea") ?? [];
+  const controls = [...all].filter((each) => each.willValidate);
+  for (const each of controls)
+    Object.defineProperty(each, "willValidate", {
+      value: false,
+      configurable: true,
+    });
+  check();
+  for (const each of controls) Reflect.deleteProperty(each, "willValidate");
+}
+
+export function Field({
+  className,
+  validate,
+  actionsRef,
+  ref,
+  ...rest
+}: FieldProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const actions = useRef<BaseField.Root.Actions>(null);
+  const begins = useRef(false);
+  useImperativeHandle(actionsRef, () => ({
+    validate: () => actions.current?.validate(),
+  }));
+  // After the parts in it have taken their first value.
+  useFormReset(root, () =>
+    setTimeout(() => {
+      begins.current = true;
+      withoutChecks(root.current, () => actions.current?.validate());
+      begins.current = false;
+    }),
+  );
   return (
-    <BaseField.Root className={classes("ui-field", className)} {...rest} />
+    <BaseField.Root
+      ref={useJoinedRef(root, ref)}
+      actionsRef={actions}
+      validate={(value, values) =>
+        begins.current ? null : (validate?.(value, values) ?? null)
+      }
+      className={classes("ui-field", className)}
+      {...rest}
+    />
   );
 }
 
@@ -33,12 +81,26 @@ export interface FieldLabelProps extends Styled<
 export function FieldLabel({
   note,
   className,
+  onClick,
   children,
   ...rest
 }: FieldLabelProps) {
+  // Several controls have no single one that the label could press, so it goes to the first.
+  const goToFirst: FieldLabelProps["onClick"] = (event) => {
+    onClick?.(event);
+    const label = event.currentTarget;
+    if (event.defaultPrevented || label.control !== null) return;
+    label
+      .closest(".ui-field")
+      ?.querySelector<HTMLElement>(
+        ':is(button, input, textarea, [tabindex="0"]):not(:disabled, [tabindex="-1"], [aria-disabled="true"])',
+      )
+      ?.focus({ preventScroll: true });
+  };
   return (
     <BaseField.Label
       className={classes("ui-field__label", className)}
+      onClick={goToFirst}
       {...rest}
     >
       {children}

@@ -326,7 +326,9 @@ export interface MenuRadioOptionsProps<Value extends string> {
     readonly value: Value;
     readonly label: string;
   }[];
-  readonly onChange: (value: Value) => void;
+  readonly onValueChange?: (value: Value) => void;
+  /** @deprecated It is `onValueChange` now. */
+  readonly onChange?: (value: Value) => void;
   readonly separated?: boolean;
 }
 
@@ -334,13 +336,17 @@ export function MenuRadioOptions<Value extends string>({
   label,
   value,
   options,
-  onChange,
+  onChange: formerChange,
+  onValueChange = formerChange,
   separated = false,
 }: MenuRadioOptionsProps<Value>) {
   return (
     <>
       {separated && <MenuSeparator />}
-      <MenuRadioGroup value={value} onValueChange={(next) => onChange(next)}>
+      <MenuRadioGroup
+        value={value}
+        onValueChange={(next) => onValueChange?.(next)}
+      >
         <MenuLabel>{label}</MenuLabel>
         {options.map((option) => (
           <MenuRadioItem key={option.value} value={option.value} closeOnClick>

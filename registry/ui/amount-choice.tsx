@@ -5,12 +5,17 @@ import { formatMoney } from "./money-format";
 import { classes } from "./part";
 import { RadioGroup, RadioTile } from "./radio-group";
 import { useUiLocale } from "./ui-text";
+import { useFormChoice } from "./use-form-value";
 import "./amount-choice.css";
 
 export interface AmountChoiceProps {
   readonly sums: readonly number[];
-  readonly value: number | undefined;
-  readonly onValueChange: (value: number) => void;
+  readonly value?: number | undefined;
+  readonly defaultValue?: number;
+  readonly onValueChange?: (value: number) => void;
+  // The name in a form.
+  readonly name?: string;
+  readonly required?: boolean;
   // A larger sum cannot be chosen.
   readonly most?: number;
   readonly disabled?: boolean | undefined;
@@ -25,7 +30,10 @@ export interface AmountChoiceProps {
 export function AmountChoice({
   sums,
   value,
+  defaultValue,
   onValueChange,
+  name,
+  required,
   most = Infinity,
   disabled = false,
   currency,
@@ -35,16 +43,16 @@ export function AmountChoice({
   style,
 }: AmountChoiceProps) {
   const locale = useUiLocale(givenLocale);
+  const { group } = useFormChoice({ value, defaultValue, onValueChange });
   return (
     <RadioGroup<number | null>
       aria-label={label}
       className={classes("ui-amount-choice", className)}
       style={style}
       disabled={disabled}
-      value={value ?? null}
-      onValueChange={(next) => {
-        if (next !== null) onValueChange(next);
-      }}
+      {...group}
+      name={name}
+      required={required}
     >
       {sums.map((sum) => (
         <RadioTile

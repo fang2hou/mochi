@@ -67,6 +67,25 @@ import { Icon } from "./icon";
     use: "A label, description, and error message for one control; `Fieldset` for a group.",
     not: "controls with inline labels (`checkbox`, `radio-group`, `switch`).",
   },
+  form: {
+    use: "The fields of one form: `onFormSubmit` gets all values by name once every field is right, and may answer with `errors` by field and a `failure`. Focus goes to the first wrong field. `FormRow` puts short fields side by side, `FormActions` holds the buttons, `FormSubmit` shows the sending, and `errorsOf` takes the issues of a schema library.",
+    not: "one control alone (`field`), settings that take effect at once (`switch`), or a text for an agent (`composer`).",
+    sample: `<Form
+  onFormSubmit={async (values) => {
+    const taken = await invite(values);
+    return taken ? { errors: { mail: "Is a member already" } } : undefined;
+  }}
+>
+  <Field name="mail">
+    <FieldLabel>Email</FieldLabel>
+    <Input type="email" required />
+    <FieldMessage />
+  </Field>
+  <FormActions>
+    <FormSubmit>Invite</FormSubmit>
+  </FormActions>
+</Form>`,
+  },
   "inline-edit": {
     use: "Read-first text edited in place, such as a title or name.",
     not: "a form (`input` in a `field`).",
@@ -657,15 +676,20 @@ const id = toast.add({
   "date-label": { use: "A date in words with its weekday." },
   "elapsed-time": { use: "Live timer from a start time." },
   calendar: {
-    use: 'Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses; with `unit="nights"` a stay may end on the day the next guest arrives. `dayNote` puts a price or a word under a day.',
+    use: 'Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onValueChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses; with `unit="nights"` a stay may end on the day the next guest arrives. `dayNote` puts a price or a word under a day.',
     not: "a date in a form (`date-picker`).",
   },
   "date-picker": {
     use: 'A date in a form, or a first and a last day in one field with `mode="range"`. Takes `unavailable` and `dayNote` like `calendar`.',
-    not: "times of a day (`time-range-picker`).",
+    not: "a time of the day (`time-picker`), or a start and an end on one day (`time-range-picker`).",
+  },
+  "time-picker": {
+    use: 'One time of the day in a form, written "09:30". `min`, `max` and `step` set the list, and `unavailable` marks times that are taken.',
+    not: "a start with an end (`time-range-picker`), or a free time in several calendars (`availability`).",
   },
   "time-range-picker": {
     use: "Start and end time picker within a single day.",
+    not: "one single time (`time-picker`).",
   },
   "content-transition": {
     use: "Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration.",

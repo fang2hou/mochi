@@ -8,7 +8,7 @@ Not for: search (`search-field`), numbers (`number-field`), or edit-in-place tit
 bunx mochi@https://mochi.fang2hou.com/setup.tgz input
 ```
 
-Files: `input.tsx`. Comes with: `field-box`, `is-composing`, `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `input.tsx`. Comes with: `field-box`, `is-composing`, `part`, `use-form-value`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

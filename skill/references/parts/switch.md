@@ -8,7 +8,7 @@ Not for: choices submitted with a form (`checkbox`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz switch
 ```
 
-Files: `switch.tsx`, `switch.css`. Comes with: `part`, `press`. npm: `@base-ui/react@^1.10.0`.
+Files: `switch.tsx`, `switch.css`. Comes with: `part`, `press`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

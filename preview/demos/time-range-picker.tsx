@@ -65,8 +65,8 @@ function Basic() {
   });
   return (
     <TimeRangePicker
-      range={range}
-      onChange={setRange}
+      value={range}
+      onValueChange={setRange}
       style={{ height: 280 }}
     />
   );
@@ -76,14 +76,14 @@ function Unset() {
   const [range, setRange] = useState<TimeRange>();
   return (
     <TimeRangePicker
-      range={
+      value={
         range ?? {
           start: new Date(2026, 11, 17, 10, 0).getTime(),
           end: new Date(2026, 11, 17, 11, 30).getTime(),
         }
       }
       unselected={range === undefined}
-      onChange={setRange}
+      onValueChange={setRange}
       style={{ height: 280 }}
     />
   );
@@ -105,32 +105,32 @@ function Languages() {
     >
       <UiTextProvider language="ja">
         <TimeRangePicker
-          range={range}
-          onChange={setRange}
+          value={range}
+          onValueChange={setRange}
           lang="ja"
           style={{ height: 280 }}
         />
       </UiTextProvider>
       <UiTextProvider language="zh">
         <TimeRangePicker
-          range={range}
-          onChange={setRange}
+          value={range}
+          onValueChange={setRange}
           lang="zh"
           style={{ height: 280 }}
         />
       </UiTextProvider>
       <UiTextProvider language="ko">
         <TimeRangePicker
-          range={range}
-          onChange={setRange}
+          value={range}
+          onValueChange={setRange}
           lang="ko"
           style={{ height: 280 }}
         />
       </UiTextProvider>
       <UiTextProvider language="en">
         <TimeRangePicker
-          range={range}
-          onChange={setRange}
+          value={range}
+          onValueChange={setRange}
           lang="en"
           style={{ height: 280 }}
         />
@@ -192,13 +192,13 @@ function DayAndTime() {
       >
         <Calendar
           value={isoOf(dayOf(new Date(schedule.start)))}
-          onChange={pickDay}
+          onValueChange={pickDay}
           clearable={false}
           style={{ width: 252, padding: 0 }}
         />
         <TimeRangePicker
-          range={schedule}
-          onChange={setSchedule}
+          value={schedule}
+          onValueChange={setSchedule}
           style={{ height: 280 }}
         />
       </div>

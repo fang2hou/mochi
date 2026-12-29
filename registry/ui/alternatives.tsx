@@ -2,7 +2,7 @@
 
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
-import { type ComponentProps, type ReactNode, useId, useState } from "react";
+import { type ComponentProps, type ReactNode, useId } from "react";
 import { AgentIcon } from "./agent-icons";
 import { Badge } from "./badge";
 import { DrawnCheck } from "./feedback";
@@ -11,6 +11,7 @@ import { classes } from "./part";
 import { pressClass } from "./press";
 import { TextMorph } from "./text-morph";
 import { useUiText } from "./ui-text";
+import { useFormChoice } from "./use-form-value";
 import "./alternatives.css";
 
 export interface Alternative {
@@ -36,6 +37,9 @@ export interface AlternativesProps extends Omit<
   readonly value?: string | null;
   readonly defaultValue?: string;
   readonly onValueChange?: (value: string) => void;
+  // The name in a form.
+  readonly name?: string;
+  readonly required?: boolean;
   readonly disabled?: boolean;
   readonly chosenText?: string;
   readonly recommendedText?: string;
@@ -49,10 +53,13 @@ export function Alternatives({
   value,
   defaultValue,
   onValueChange,
+  name,
+  required,
   disabled = false,
   chosenText,
   recommendedText,
   className,
+  ref,
   ...rest
 }: AlternativesProps) {
   const text = useUiText(
@@ -66,21 +73,20 @@ export function Alternatives({
     },
     { chosen: chosenText, recommended: recommendedText },
   );
-  const [own, setOwn] = useState(defaultValue);
-  const chosen = value === undefined ? own : value;
+  const { chosen, group } = useFormChoice(
+    { value, defaultValue, onValueChange },
+    ref,
+  );
   const id = useId();
   return (
     <RadioGroup
       aria-label={label}
       {...rest}
+      {...group}
+      name={name}
+      required={required}
       className={classes("ui-alternatives", className)}
-      value={chosen ?? null}
       disabled={disabled}
-      onValueChange={(next) => {
-        if (typeof next !== "string") return;
-        setOwn(next);
-        onValueChange?.(next);
-      }}
     >
       {items.map((item) => {
         const isChosen = item.value === chosen;

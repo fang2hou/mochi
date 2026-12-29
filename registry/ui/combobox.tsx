@@ -42,6 +42,7 @@ import {
 import { pressClass } from "./press";
 import { hasSeveral, takeEntries } from "./typed-entries";
 import { useUiText } from "./ui-text";
+import { useFormValue } from "./use-form-value";
 import "./combobox.css";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
@@ -111,16 +112,41 @@ export function Combobox<
 >({
   autoHighlight = true,
   create,
+  value,
+  defaultValue,
+  onValueChange,
+  inputRef,
   ...rest
 }: ComboboxProps<Value, Multiple, Item>) {
+  type Own = BaseCombobox.Root.Props<Value, Multiple, Item>;
+  const [chosen, change, hold] = useFormValue(
+    {
+      value,
+      defaultValue: (defaultValue ??
+        (rest.multiple === true ? [] : null)) as Own["value"],
+      onValueChange: onValueChange as
+        | ((
+            value: Own["value"],
+            details: BaseCombobox.Root.ChangeEventDetails,
+          ) => void)
+        | undefined,
+    },
+    inputRef,
+  );
+  const held = {
+    ...rest,
+    autoHighlight,
+    inputRef: hold,
+    value: chosen,
+    onValueChange: change as Own["onValueChange"],
+  };
   return (
     <TriggerHost>
       {create === undefined ? (
-        <BaseCombobox.Root autoHighlight={autoHighlight} {...rest} />
+        <BaseCombobox.Root {...held} />
       ) : (
         <CreatingRoot
-          autoHighlight={autoHighlight}
-          {...(rest as BaseCombobox.Root.Props<unknown, boolean>)}
+          {...(held as BaseCombobox.Root.Props<unknown, boolean>)}
           create={create}
         />
       )}
@@ -144,8 +170,7 @@ const inOneCase = (text: string) => text.trim().toLocaleLowerCase();
 function CreatingRoot({
   create,
   items,
-  value: givenValue,
-  defaultValue,
+  value,
   onValueChange,
   inputValue,
   defaultInputValue = "",
@@ -159,11 +184,7 @@ function CreatingRoot({
 }: BaseCombobox.Root.Props<unknown, boolean> & {
   readonly create: (typed: string) => unknown;
 }) {
-  const [ownValue, setOwnValue] = useState<unknown>(
-    defaultValue ?? (multiple ? [] : null),
-  );
   const [ownText, setOwnText] = useState(String(defaultInputValue));
-  const value = givenValue === undefined ? ownValue : givenValue;
   const typed = inputValue === undefined ? ownText : String(inputValue);
   const pasted = useRef<string>(undefined);
   const known = (items ?? nothing) as readonly unknown[];
@@ -192,10 +213,6 @@ function CreatingRoot({
   );
 
   type Details = Parameters<NonNullable<typeof onValueChange>>[1];
-  const changeValue = (next: unknown, details: Details) => {
-    onValueChange?.(next, details);
-    if (!details.isCanceled) setOwnValue(next);
-  };
   const changeText = (next: string, details: Details) => {
     onInputValueChange?.(next, details);
     setOwnText(next);
@@ -208,7 +225,7 @@ function CreatingRoot({
       (each) => find(each, known) ?? create(each),
       isSame,
     );
-    if (values.length > chosen.length) changeValue(values, details);
+    if (values.length > chosen.length) onValueChange?.(values, details);
     return left;
   };
 
@@ -234,7 +251,7 @@ function CreatingRoot({
         multiple={multiple}
         items={offered}
         value={value}
-        onValueChange={changeValue}
+        onValueChange={onValueChange}
         inputValue={typed}
         onInputValueChange={(next, details) => {
           const text = pasted.current ?? next;

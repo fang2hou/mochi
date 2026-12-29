@@ -18,9 +18,9 @@ import { Card } from "../../registry/ui/card";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { DatePicker } from "../../registry/ui/date-picker";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
 import { FileDrop } from "../../registry/ui/file-drop";
+import { Form, FormSubmit } from "../../registry/ui/form";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
@@ -433,7 +433,7 @@ function Trip({ report, problems, onChange }: StepProps) {
           clearable={false}
           max="2026-12-18"
           value={report.dates}
-          onChange={(dates) => onChange({ dates })}
+          onValueChange={(dates) => onChange({ dates })}
         />
         <FieldMessage />
       </Field>
@@ -836,7 +836,6 @@ function Problems({ problems }: ProblemsProps) {
 function ExpenseReport() {
   const t = useTexts(texts);
   const money = useMoney();
-  const { state, run } = useFeedback();
   const first: Report = {
     purpose: t.purposeValue,
     place: t.placeValue,
@@ -872,10 +871,10 @@ function ExpenseReport() {
     setStep(next);
     if (order.indexOf(next) > order.indexOf(reached)) setReached(next);
   };
-  const goOn = () => {
+  const goOn = async () => {
     if (problems[step].length > 0) {
       setIsChecked(true);
-      return;
+      return false;
     }
     if (step !== "check") {
       // Who came to change one thing goes back to the check.
@@ -884,20 +883,19 @@ function ExpenseReport() {
           ? "check"
           : (order[order.indexOf(step) + 1] ?? "check"),
       );
-      return;
+      return false;
     }
     const wrong = order.find((each) => problems[each].length > 0);
     if (wrong !== undefined) {
       go(wrong);
       setIsChecked(true);
-      return;
+      return false;
     }
-    void run(async () => {
-      await new Promise((resolve) => {
-        window.setTimeout(resolve, 1400);
-      });
-      window.setTimeout(() => setIsSent(true), 700);
+    await new Promise((resolve) => {
+      window.setTimeout(resolve, 1400);
     });
+    window.setTimeout(() => setIsSent(true), 700);
+    return undefined;
   };
   const part = {
     report,
@@ -962,73 +960,71 @@ function ExpenseReport() {
                 onCurrentChange={(next) => go(next as Step)}
               />
             )}
-            <Card>
-              <ContentTransition value={isSent ? "sent" : step}>
-                {isSent ? (
-                  <EmptyState
-                    icon={CircleCheckBig}
-                    title={t.sentTitle(t.manager)}
-                    description={t.sentText(money(totalOf(report.costs)))}
-                    actions={
-                      <Button
-                        tone="primary"
-                        onClick={() => {
-                          setReport({
-                            ...first,
-                            purpose: "",
-                            place: "",
-                            project: undefined,
-                            costs: [{ id: 9, kind: "train", amount: null }],
-                            receipts: [],
-                          });
-                          setStep("trip");
-                          setReached("trip");
-                          setIsSent(false);
-                        }}
-                      >
-                        {t.newReport}
-                      </Button>
-                    }
-                  />
-                ) : step === "trip" ? (
-                  <Trip {...part} />
-                ) : step === "costs" ? (
-                  <Costs {...part} />
-                ) : step === "receipts" ? (
-                  <Receipts {...part} />
-                ) : (
-                  <Check report={report} onEdit={go} />
-                )}
-              </ContentTransition>
-              {!isSent && (
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "flex-end",
-                    gap: "var(--group-gap)",
-                  }}
-                >
-                  {step !== "trip" && (
-                    <Button
-                      tone="ghost"
-                      onClick={() =>
-                        go(order[order.indexOf(step) - 1] ?? "trip")
+            <Form onFormSubmit={goOn}>
+              <Card>
+                <ContentTransition value={isSent ? "sent" : step}>
+                  {isSent ? (
+                    <EmptyState
+                      icon={CircleCheckBig}
+                      title={t.sentTitle(t.manager)}
+                      description={t.sentText(money(totalOf(report.costs)))}
+                      actions={
+                        <Button
+                          tone="primary"
+                          onClick={() => {
+                            setReport({
+                              ...first,
+                              purpose: "",
+                              place: "",
+                              project: undefined,
+                              costs: [{ id: 9, kind: "train", amount: null }],
+                              receipts: [],
+                            });
+                            setStep("trip");
+                            setReached("trip");
+                            setIsSent(false);
+                          }}
+                        >
+                          {t.newReport}
+                        </Button>
                       }
-                    >
-                      {t.back}
-                    </Button>
+                    />
+                  ) : step === "trip" ? (
+                    <Trip {...part} />
+                  ) : step === "costs" ? (
+                    <Costs {...part} />
+                  ) : step === "receipts" ? (
+                    <Receipts {...part} />
+                  ) : (
+                    <Check report={report} onEdit={go} />
                   )}
-                  <FeedbackButton
-                    tone="primary"
-                    feedback={state}
-                    onClick={goOn}
+                </ContentTransition>
+                {!isSent && (
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "flex-end",
+                      gap: "var(--group-gap)",
+                    }}
                   >
-                    {step === "check" ? t.send : t.next}
-                  </FeedbackButton>
-                </div>
-              )}
-              {shown.length > 0 && <Problems problems={shown} />}
-            </Card>
+                    {step !== "trip" && (
+                      <Button
+                        tone="ghost"
+                        onClick={() =>
+                          go(order[order.indexOf(step) - 1] ?? "trip")
+                        }
+                      >
+                        {t.back}
+                      </Button>
+                    )}
+                    <FormSubmit>
+                      {step === "check" ? t.send : t.next}
+                    </FormSubmit>
+                  </div>
+                )}
+                {shown.length > 0 && <Problems problems={shown} />}
+              </Card>
+            </Form>
           </main>
         </ScrollArea>
       </Page>

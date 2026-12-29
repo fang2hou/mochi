@@ -7,7 +7,7 @@ import { Collapsible, CollapsiblePanel } from "../../registry/ui/collapsible";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { CopyButton } from "../../registry/ui/copy-button";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
+import { Form, FormSubmit } from "../../registry/ui/form";
 import { Fieldset, FieldsetLegend } from "../../registry/ui/field";
 import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Icon } from "../../registry/ui/icon";
@@ -799,7 +799,6 @@ function CheckoutScreen() {
   const [isRefused, setRefused] = useState(false);
   const [isDeclined, setDeclined] = useState(false);
   const [isChecked, setChecked] = useState(false);
-  const { state, run } = useFeedback();
 
   const delivery = place !== "pickup" && speed === "express" ? t.express : 0;
   const total = sumOf(goods) + delivery;
@@ -830,26 +829,26 @@ function CheckoutScreen() {
     const isPaid = method !== "saved";
     setRefused((now) => now || !isPaid);
     setDeclined(!isPaid);
-    if (isPaid) window.setTimeout(() => go("done"), 900);
-    return isPaid;
+    if (!isPaid) return false;
+    window.setTimeout(() => go("done"), 900);
+    return undefined;
   };
   const isCardWrong =
     numberProblem(card.number) !== undefined ||
     card.name.trim() === "" ||
     expiryProblem(card.expiry, new Date()) !== undefined ||
     card.code.length < 3;
-  const press = () => {
+  const goOn = () => {
+    if (step !== "payment") {
+      go(step === "basket" ? "delivery" : "payment");
+      return false;
+    }
     if (method === "card" && isCardWrong) {
       setChecked(true);
-      requestAnimationFrame(() =>
-        viewport.current
-          ?.querySelector<HTMLElement>("input[aria-invalid=true]")
-          ?.focus(),
-      );
-      return;
+      return false;
     }
     setDeclined(false);
-    void run(pay);
+    return pay();
   };
 
   return (
@@ -900,59 +899,54 @@ function CheckoutScreen() {
                 }
               />
             ) : (
-              <div style={sideBySide}>
-                <ContentTransition value={step} style={asked}>
-                  {step === "basket" && (
-                    <Basket
-                      goods={goods}
-                      onCount={(shape, count) =>
-                        setGoods((now) =>
-                          now.map((each) =>
-                            each.shape === shape ? { ...each, count } : each,
-                          ),
-                        )
-                      }
-                      onRemove={remove}
-                    />
-                  )}
-                  {step === "delivery" && (
-                    <Delivery
-                      place={place}
-                      onPlace={setPlace}
-                      speed={speed}
-                      onSpeed={setSpeed}
-                    />
-                  )}
-                  {step === "payment" && (
-                    <Payment
-                      method={method}
-                      onMethod={(next) => {
-                        setMethod(next);
-                        setDeclined(false);
-                      }}
-                      isRefused={isRefused}
-                      isDeclined={isDeclined}
-                      card={card}
-                      onCard={setCard}
-                      isChecked={isChecked}
-                    />
-                  )}
-                </ContentTransition>
-                <div style={summed}>
-                  <Sum goods={goods} delivery={delivery}>
-                    <FeedbackButton
-                      tone="primary"
-                      feedback={state}
-                      onClick={() => {
-                        if (step === "payment") press();
-                        else go(step === "basket" ? "delivery" : "payment");
-                      }}
-                    >
-                      {step === "payment" ? t.pay(money(total)) : t.next}
-                    </FeedbackButton>
-                  </Sum>
+              <Form onFormSubmit={goOn}>
+                <div style={sideBySide}>
+                  <ContentTransition value={step} style={asked}>
+                    {step === "basket" && (
+                      <Basket
+                        goods={goods}
+                        onCount={(shape, count) =>
+                          setGoods((now) =>
+                            now.map((each) =>
+                              each.shape === shape ? { ...each, count } : each,
+                            ),
+                          )
+                        }
+                        onRemove={remove}
+                      />
+                    )}
+                    {step === "delivery" && (
+                      <Delivery
+                        place={place}
+                        onPlace={setPlace}
+                        speed={speed}
+                        onSpeed={setSpeed}
+                      />
+                    )}
+                    {step === "payment" && (
+                      <Payment
+                        method={method}
+                        onMethod={(next) => {
+                          setMethod(next);
+                          setDeclined(false);
+                        }}
+                        isRefused={isRefused}
+                        isDeclined={isDeclined}
+                        card={card}
+                        onCard={setCard}
+                        isChecked={isChecked}
+                      />
+                    )}
+                  </ContentTransition>
+                  <div style={summed}>
+                    <Sum goods={goods} delivery={delivery}>
+                      <FormSubmit>
+                        {step === "payment" ? t.pay(money(total)) : t.next}
+                      </FormSubmit>
+                    </Sum>
+                  </div>
                 </div>
-              </div>
+              </Form>
             )}
           </PageColumn>
         </ScrollArea>

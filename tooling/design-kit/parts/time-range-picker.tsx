@@ -19,7 +19,7 @@ const inView = `
 export default describePart(
   {
     component: "TimeSlot",
-    code: "<TimeRangePicker range={range} onChange={setRange} />",
+    code: "<TimeRangePicker value={range} onValueChange={setRange} />",
     root: ".ui-time-column__slot:has(> .ui-time-column__detail)",
     variants: {
       chosen: yesOrNo,
@@ -32,8 +32,8 @@ export default describePart(
     marks: ({ chosen }) => ({ "aria-selected": chosen ?? "false" }),
     render: () => (
       <TimeRangePicker
-        range={range}
-        onChange={ignore}
+        value={range}
+        onValueChange={ignore}
         unselected
         locale="en-US"
         style={{ height: 240 }}
@@ -49,7 +49,7 @@ export default describePart(
   },
   {
     component: "TimeRangePicker",
-    code: "<TimeRangePicker range={range} onChange={setRange} />",
+    code: "<TimeRangePicker value={range} onValueChange={setRange} />",
     root: ".ui-time-range",
     variants: {},
     restsAfter: 300,
@@ -57,8 +57,8 @@ export default describePart(
     about: "A start and an end, each from a column that scrolls.",
     render: () => (
       <TimeRangePicker
-        range={range}
-        onChange={ignore}
+        value={range}
+        onValueChange={ignore}
         locale="en-US"
         style={{ height: 240 }}
       />

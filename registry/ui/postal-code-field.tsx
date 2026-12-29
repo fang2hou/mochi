@@ -20,6 +20,7 @@ import { PostalIcon } from "./postal-icon";
 import { typedCode } from "./postal-code";
 import { tokenMs } from "./presence";
 import { useUiText } from "./ui-text";
+import { useTextReset } from "./use-form-value";
 import { useJoinedRef } from "./use-joined-ref";
 import "./postal-code-field.css";
 
@@ -130,6 +131,7 @@ export function PostalCodeField({
   const [left, setLeft] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   const typed = useRef(code);
+  useTextReset(field, code);
   const caret = useRef<number>(undefined);
   const [, setTurn] = useState(0);
   useArrival(field, code, typed);
@@ -197,7 +199,7 @@ export function PostalCodeField({
           autoComplete={autoComplete}
           autoCorrect="off"
           spellCheck={false}
-          aria-required={required}
+          required={required}
           aria-busy={loading || undefined}
           value={composed ?? code}
           onChange={({ currentTarget, nativeEvent }) => {

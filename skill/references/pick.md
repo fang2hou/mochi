@@ -10,6 +10,8 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | choose one of 2 to 5 sentences         | `radio-group` with `FormControlLabel`                             | `segmented-control`                 |
 | choose one of 5 to 20                  | `select`, or `simple-select` from an array                        | `<select>`, `menu`                  |
 | find one of many                       | `combobox`                                                        | `select`                            |
+| choose one time of the day             | `time-picker`; a start and an end: `time-range-picker`            | `select`, two `time-picker`s        |
+| fill in several values, then send      | `form` with a `field` for each                                    | a `div` with a state for each value |
 | type a code from a message             | `code-input`                                                      | an `input` for each digit           |
 | turn a setting on, at once             | `switch` in a `FormControlLabel` with `controlAtEnd`              | `checkbox`                          |
 | agree, or pick several, then send      | `checkbox` in a `FormControlLabel`                                | `switch`                            |
@@ -70,7 +72,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 
 - **A screen of an app**: `Page` holds a `PageHeader` (`PageTitle`, `PageHeaderNav`, `PageHeaderActions`) and a `PageBody` with `columns`. Each column scrolls by itself: a `ScrollArea` around a `PageColumn` of `Card`s. Where a column would get less than `minColumnWidth`, they stand one under the other and scroll as one.
 - **Settings**: one column, one `Card` for each subject. In a card, a `Field` for each value, and a `FormControlLabel` with `controlAtEnd` for each `Switch`. Things with one button each, such as connected apps or devices, are plain rows at the edge of the card and no `ListRow`: `Icon` with `sign`, the name and its note in `ui-ink-box min-w-0 flex-1`, the button. Two `Fieldset`s in one card stand further apart than the lines in each, `var(--space-12)`. Settings that take effect at once have no save button; the others share one `FeedbackButton` at the end of their card. Put it into a row of its own at the right; the buttons of a `CardFooter` share the whole width, which suits a small card.
-- **Fields under each other** have no part: a `div` with `display: flex; flex-direction: column; gap: var(--space-8)`.
+- **Fields under each other**: `form` with a `Field` for each value and its `name`. It keeps the distances, gives `onFormSubmit` all values once they are right, and puts the `errors` it answers under their fields. Short fields that belong together stand in a `FormRow`, the buttons in `FormActions` with `FormSubmit` at the end. No state for each field, no `disabled` on the button until all is filled in, and no check of your own before sending: `required`, `type`, or `validate` of the `Field`.
 - **Sign-in, not found, broken**: `CenteredPage` with one `Card size="large"`.
 - **A preview whose width people change**, such as an example in documentation: `resizable-frame`, never `resize` of the browser. Panes of an app are `resizable`.
 - **A list with its detail**: two columns, a `list` and a `Card`; on a narrow window the detail is a `drawer`. Where people like different widths, the two stand in a `resizable` group.

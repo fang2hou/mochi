@@ -1,21 +1,20 @@
 "use client";
 
 import { Calendar as CalendarGlyph } from "lucide-react";
-import { type ComponentProps, useRef, useState } from "react";
+import { useRef } from "react";
 import {
-  Calendar,
   type CalendarOptions,
+  CalendarSheet,
   type DayChoice,
   type RangeChoice,
+  sentDays,
+  useDays,
 } from "./calendar";
 import { parseIso } from "./calendar-days";
-import { Icon } from "./icon";
 import { type ByLanguage, textIn } from "./locale";
-import { classes } from "./part";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { PickerField, type PickerFieldOwnProps } from "./picker-field";
 import { formatDate, formatDateRange } from "./time-format";
 import { useUiLocale, useUiText } from "./ui-text";
-import "./date-picker.css";
 
 const calendarName: ByLanguage<(label: string) => string> = {
   ja: (label) => `${label}のカレンダー`,
@@ -26,13 +25,7 @@ const calendarName: ByLanguage<(label: string) => string> = {
   en: (label) => `${label} calendar`,
 };
 
-interface DatePickerOwnProps
-  extends
-    CalendarOptions,
-    Omit<ComponentProps<"button">, "children" | "onChange" | "value"> {
-  readonly label: string;
-  readonly placeholder?: string;
-}
+interface DatePickerOwnProps extends CalendarOptions, PickerFieldOwnProps {}
 
 export type DatePickerProps = DatePickerOwnProps & (DayChoice | RangeChoice);
 
@@ -41,11 +34,14 @@ const timeOf = (iso: string) => {
   return day && new Date(day.year, day.month, day.day).getTime();
 };
 
+// A form is sent the day as "2026-12-07", a range as "2026-12-07/2026-12-09".
 export function DatePicker({
   label,
   mode,
   unit,
   value,
+  defaultValue,
+  onValueChange,
   onChange,
   min,
   max,
@@ -55,7 +51,7 @@ export function DatePicker({
   weekStart,
   locale: givenLocale,
   placeholder,
-  className,
+  ref,
   ...rest
 }: DatePickerProps) {
   const locale = useUiLocale(givenLocale);
@@ -71,72 +67,41 @@ export function DatePicker({
     undefined,
     locale,
   );
-  const [open, setOpen] = useState(false);
-  const [direction, setDirection] = useState<string>();
+  const [days, change, hold] = useDays(
+    { mode, value, defaultValue, onValueChange, onChange } as DayChoice,
+    ref,
+  );
   const day = useRef<HTMLButtonElement>(null);
-  const from = timeOf(mode === "range" ? value.from : value);
-  const to = mode === "range" ? timeOf(value.to) : undefined;
-  const shown =
+  const isRange = mode === "range";
+  const from = timeOf(days.from);
+  const to = isRange ? timeOf(days.to) : undefined;
+  const written =
     from === undefined
-      ? (placeholder ?? (mode === "range" ? text.period : text.placeholder))
+      ? (placeholder ?? (isRange ? text.period : text.placeholder))
       : to === undefined
         ? formatDate(from, locale, { year: true })
         : formatDateRange(from, to, locale);
-  const choice =
-    mode === "range"
-      ? {
-          mode,
-          unit,
-          value,
-          onChange: (next: typeof value) => {
-            onChange(next);
-            setOpen(false);
-          },
-        }
-      : {
-          value,
-          onChange: (next: string) => {
-            onChange(next);
-            setOpen(false);
-          },
-        };
-
   return (
-    <Popover
-      open={open}
-      onOpenChange={(next, { trigger }) => {
-        setOpen(next);
-        // The popup is drawn elsewhere on the page and would lose the direction around the field.
-        if (next && trigger !== undefined)
-          setDirection(getComputedStyle(trigger).direction);
-      }}
+    <PickerField
+      lang={givenLocale}
+      {...rest}
+      ref={hold}
+      label={label}
+      icon={CalendarGlyph}
+      written={written}
+      sent={from === undefined ? "" : sentDays(days, isRange)}
+      popupLabel={textIn(calendarName, locale)(label)}
+      initialFocus={day}
     >
-      <PopoverTrigger
-        lang={givenLocale}
-        aria-label={`${label} ${shown}`}
-        {...rest}
-        className={classes(
-          "ui-date-trigger",
-          "ui-lined ui-hover-fade ui-touch",
-          className,
-        )}
-      >
-        <span
-          className="ui-date-trigger__value ui-tabular"
-          data-placeholder={from === undefined || undefined}
-        >
-          {shown}
-        </span>
-        <Icon icon={CalendarGlyph} />
-      </PopoverTrigger>
-      <PopoverContent
-        align="start"
-        initialFocus={day}
-        dir={direction}
-        aria-label={textIn(calendarName, locale)(label)}
-      >
-        <Calendar
-          {...choice}
+      {(close) => (
+        <CalendarSheet
+          isRange={isRange}
+          unit={unit}
+          days={days}
+          onDays={(next) => {
+            change(next);
+            close();
+          }}
           min={min}
           max={max}
           unavailable={unavailable}
@@ -146,7 +111,7 @@ export function DatePicker({
           locale={givenLocale}
           dayRef={day}
         />
-      </PopoverContent>
-    </Popover>
+      )}
+    </PickerField>
   );
 }

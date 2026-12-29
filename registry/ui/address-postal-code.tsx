@@ -69,6 +69,7 @@ export function AddressPostalCode({
     disabled,
     required,
     autoComplete,
+    nameOf: nameIn,
     postalCode,
   } = useAddressContext();
   const locale = useUiLocale();
@@ -148,6 +149,7 @@ export function AddressPostalCode({
       required={required}
       loading={state.looking}
       autoComplete={tokenOf(autoComplete, "postal-code")}
+      name={nameIn("postalCode")}
     />
   );
 }

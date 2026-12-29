@@ -361,7 +361,7 @@ function OneOfSeveral() {
             { value: "created", label: t.orders.created },
             { value: "title", label: t.orders.title },
           ]}
-          onChange={setOrder}
+          onValueChange={setOrder}
         />
       </MenuContent>
     </Menu>

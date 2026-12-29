@@ -476,7 +476,7 @@ function Choice({ booked, onBook, onKeep }: ChoiceProps) {
           mode="range"
           unit="nights"
           value={stay}
-          onChange={setStay}
+          onValueChange={setStay}
           min={firstDay}
           max={lastDay}
           unavailable={(day) => takenNights.includes(day)}

@@ -8,7 +8,7 @@ Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz code-input
 ```
 
-Files: `code-input.tsx`, `code-input.css`. Comes with: `button`, `code-text`, `feedback`, `glide`, `icon`, `is-composing`, `no-login`, `part`, `rest-unseen`, `spinner`, `success-glow`, `ui-text`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `code-input.tsx`, `code-input.css`. Comes with: `button`, `code-text`, `feedback`, `glide`, `icon`, `is-composing`, `no-login`, `part`, `rest-unseen`, `spinner`, `success-glow`, `ui-text`, `use-form-value`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

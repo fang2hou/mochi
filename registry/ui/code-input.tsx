@@ -34,6 +34,7 @@ import { classes } from "./part";
 import { Spinner } from "./spinner";
 import { successGlow } from "./success-glow";
 import { type UiTexts, useUiText } from "./ui-text";
+import { useTextReset, writeInto } from "./use-form-value";
 import { useJoinedRef } from "./use-joined-ref";
 import "./rest-unseen";
 import "./code-input.css";
@@ -138,14 +139,6 @@ const shakeHead = (button: HTMLElement) =>
     { duration: 320, easing: "ease-out" },
   );
 
-const setNative = (field: HTMLInputElement, text: string) => {
-  Object.getOwnPropertyDescriptor(
-    HTMLInputElement.prototype,
-    "value",
-  )?.set?.call(field, text);
-  field.dispatchEvent(new Event("input", { bubbles: true }));
-};
-
 // One real field lies over cells that only draw what is in it, so paste, autofill, keyboards and screen readers find
 // what they know.
 export function CodeInput({
@@ -192,6 +185,7 @@ export function CodeInput({
   const [newFrom, setNewFrom] = useState(0);
   const isTyped = useRef(false);
   const code = codeOf(value ?? own, validationType, length);
+  useTextReset(field, code);
   const shown =
     draft === undefined ? code : codeOf(draft, validationType, length);
   const isFromManager = source === "authenticator";
@@ -335,7 +329,7 @@ export function CodeInput({
       pasted,
       length,
     );
-    setNative(event.currentTarget, next.code);
+    writeInto(event.currentTarget, next.code);
     setMoved({ to: next.caret });
   };
 
@@ -357,7 +351,7 @@ export function CodeInput({
       if (button.current !== null) shakeHead(button.current);
       return;
     }
-    setNative(input, whole);
+    writeInto(input, whole);
     setMoved({ to: length });
   };
 

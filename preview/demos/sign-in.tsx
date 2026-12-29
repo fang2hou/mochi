@@ -21,6 +21,7 @@ import { ContentTransition } from "../../registry/ui/content-transition";
 import { EmptyState } from "../../registry/ui/empty-state";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
+import { Form, FormSubmit } from "../../registry/ui/form";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import { Notice } from "../../registry/ui/notice";
@@ -231,9 +232,6 @@ interface AddressStepProps {
 
 function AddressStep({ start, onSent, onSignedIn }: AddressStepProps) {
   const t = useTexts(texts);
-  const [address, setAddress] = useState(start);
-  const [isWrong, setWrong] = useState(false);
-  const sending = useFeedback();
   const passkey = useFeedback();
   const company = useFeedback();
   return (
@@ -241,40 +239,30 @@ function AddressStep({ start, onSent, onSignedIn }: AddressStepProps) {
       <CardHeader>
         <CardTitle>{t.title}</CardTitle>
       </CardHeader>
-      <form
-        noValidate
-        style={{ ...column, gap: "var(--space-2)" }}
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (!/^\S+@\S+\.\S+$/.test(address.trim())) {
-            setWrong(true);
-            return;
-          }
-          void sending.run(async () => {
-            await answer(900);
-            onSent(address.trim());
-          });
+      <Form<{ mail: string }>
+        onFormSubmit={async ({ mail }) => {
+          await answer(900);
+          onSent(mail.trim());
         }}
       >
-        <Field invalid={isWrong}>
+        <Field
+          name="mail"
+          validate={(mail) =>
+            /^\S+@\S+\.\S+$/.test(String(mail).trim()) ? null : t.mailWrong
+          }
+        >
           <FieldLabel>{t.mail}</FieldLabel>
           <Input
             size="large"
-            type="email"
             autoComplete="email webauthn"
+            inputMode="email"
             placeholder={t.myMail}
-            value={address}
-            onValueChange={(next) => {
-              setAddress(next);
-              setWrong(false);
-            }}
+            defaultValue={start}
           />
-          <FieldMessage error={isWrong ? t.mailWrong : undefined} />
+          <FieldMessage />
         </Field>
-        <FeedbackButton type="submit" tone="primary" feedback={sending.state}>
-          {t.next}
-        </FeedbackButton>
-      </form>
+        <FormSubmit>{t.next}</FormSubmit>
+      </Form>
       <Separator>{t.or}</Separator>
       <div style={{ ...column, gap: "var(--space-4)" }}>
         <FeedbackButton

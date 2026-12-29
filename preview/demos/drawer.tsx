@@ -325,7 +325,7 @@ function Filtering() {
                   label={t.period}
                   value={period}
                   options={periods}
-                  onChange={setPeriod}
+                  onValueChange={setPeriod}
                 />
               </MenuContent>
             </Menu>

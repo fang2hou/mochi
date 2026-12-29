@@ -7,6 +7,7 @@ import { classes } from "./part";
 import { pressClass } from "./press";
 import { RadioGroup } from "./radio-group";
 import { useUiLocale } from "./ui-text";
+import { useFormChoice } from "./use-form-value";
 import "./rating.css";
 
 export interface RatingProps extends Omit<
@@ -14,16 +15,18 @@ export interface RatingProps extends Omit<
   "children" | "defaultValue"
 > {
   // From 1 to 5, and between them for an average. `null` while nobody has given any.
-  readonly value: number | null;
+  readonly value?: number | null;
+  readonly defaultValue?: number;
   // How many have given stars. With it the average stands in figures too.
   readonly count?: number;
-  // With it the stars are there to be given.
+  // With it, or with a `name`, the stars are there to be given.
   readonly onValueChange?: (value: number) => void;
   readonly size?: "small" | "regular" | "large";
   // What is rated, for a screen reader.
   readonly label?: string;
   // The name in a form.
   readonly name?: string;
+  readonly required?: boolean;
   readonly disabled?: boolean;
   readonly starsText?: (value: string) => string;
   readonly countText?: (count: string) => string;
@@ -56,27 +59,39 @@ const countTexts: ByLanguage<(count: string) => string> = {
 
 // Stars, to read or to give.
 export function Rating({
-  value,
+  value: givenValue,
+  defaultValue,
   count,
   onValueChange,
-  size = onValueChange === undefined ? "regular" : "large",
-  label,
   name,
+  required,
+  size,
+  label,
   disabled,
   starsText,
   countText,
   className,
+  ref,
   ...rest
 }: RatingProps) {
+  const isGiven = [onValueChange, name, required, defaultValue].some(
+    (each) => each !== undefined,
+  );
+  const { chosen, group } = useFormChoice(
+    { value: givenValue, defaultValue, onValueChange },
+    ref,
+  );
+  const value = chosen ?? null;
   const locale = useUiLocale();
   const starsOf = starsText ?? textIn(starsTexts, locale);
   const countOf = countText ?? textIn(countTexts, locale);
+  const drawnSize = size ?? (isGiven ? "large" : "regular");
   const root = classes(
     "ui-rating",
-    size !== "regular" && `ui-rating--${size}`,
+    drawnSize !== "regular" && `ui-rating--${drawnSize}`,
     className,
   );
-  if (onValueChange !== undefined)
+  if (isGiven)
     return (
       <RadioGroup<number | null>
         aria-label={label}
@@ -84,10 +99,8 @@ export function Rating({
         className={classes("ui-rating--given", root)}
         name={name}
         disabled={disabled}
-        value={value}
-        onValueChange={(next) => {
-          if (next !== null) onValueChange(next);
-        }}
+        required={required}
+        {...group}
       >
         {stars.map((each) => (
           <BaseRadio.Root
@@ -117,7 +130,7 @@ export function Rating({
     number !== undefined && countOf(number),
   ].filter(Boolean);
   return (
-    <div {...rest} className={root}>
+    <div {...rest} ref={ref} className={root}>
       <span className="ui-spoken">{spoken.join(", ")}</span>
       <span
         className="ui-rating__row"

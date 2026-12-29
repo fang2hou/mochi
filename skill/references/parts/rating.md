@@ -8,14 +8,14 @@ Not for: a thumb up or down on an answer (`message`), or a rough amount (`slider
 bunx mochi@https://mochi.fang2hou.com/setup.tgz rating
 ```
 
-Files: `rating.tsx`, `rating.css`. Comes with: `locale`, `part`, `press`, `radio-group`, `ui-text`. npm: `@base-ui/react@^1.10.0`.
+Files: `rating.tsx`, `rating.css`. Comes with: `locale`, `part`, `press`, `radio-group`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 
-- `Rating`: `value: number | null`, `count?: number`, `onValueChange?: (value: number) => void`, `size?: "small" | "regular" | "large"`, `label?: string`, `name?: string`, `disabled?: boolean`, `starsText?: (value: string) => string`, `countText?: (count: string) => string`; plus the props of `<div>`
+- `Rating`: `value?: number | null`, `defaultValue?: number`, `count?: number`, `onValueChange?: (value: number) => void`, `size?: "small" | "regular" | "large"`, `label?: string`, `name?: string`, `required?: boolean`, `disabled?: boolean`, `starsText?: (value: string) => string`, `countText?: (count: string) => string`; plus the props of `<div>`
   - `value`: From 1 to 5, and between them for an average. `null` while nobody has given any.
   - `count`: How many have given stars. With it the average stands in figures too.
-  - `onValueChange`: With it the stars are there to be given.
+  - `onValueChange`: With it, or with a `name`, the stars are there to be given.
   - `label`: What is rated, for a screen reader.
   - `name`: The name in a form.
 

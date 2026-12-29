@@ -30,7 +30,7 @@ Files: `menu.tsx`, `menu.css`. Comes with: `floating-placement`, `icon`, `part`,
 - `MenuSubContent`: `className?: string`, `label?: string`, `container?: PortalContainer`, `positionerClassName?: string`; plus the props of Base UI `Menu.Popup`, `Placement`
   - `label`: The accessible name, for a trigger that shows only an icon.
 - `MenuShortcut`: plus the props of `<span>`
-- `MenuRadioOptions`: `label: string`, `value: Value`, `options: readonly { readonly value: Value; readonly label: string; }[]`, `onChange: (value: Value) => void`, `separated?: boolean`
+- `MenuRadioOptions`: `label: string`, `value: Value`, `options: readonly { readonly value: Value; readonly label: string; }[]`, `onValueChange?: (value: Value) => void`, `onChange?: (value: Value) => void`, `separated?: boolean`
 
 ## Types
 

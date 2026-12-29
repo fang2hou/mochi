@@ -9,7 +9,7 @@ const month = "2026-06";
 export default describePart(
   {
     component: "CalendarDay",
-    code: "<Calendar value={value} onChange={setValue} />",
+    code: "<Calendar value={value} onValueChange={setValue} />",
     root: ".ui-calendar__day",
     variants: {
       kind: ["default", "chosen", "today", "off", "within", "taken"],
@@ -42,7 +42,7 @@ export default describePart(
         <Calendar
           mode="range"
           value={{ from: "2026-05-30", to: `${month}-03` }}
-          onChange={ignore}
+          onValueChange={ignore}
           locale="en-US"
         />
       ) : (
@@ -52,7 +52,7 @@ export default describePart(
           }
           value={kind === "chosen" ? `${month}-01` : `${month}-15`}
           min={state === "disabled" ? `${month}-10` : undefined}
-          onChange={ignore}
+          onValueChange={ignore}
           locale="en-US"
         />
       ),
@@ -62,14 +62,14 @@ export default describePart(
   },
   {
     component: "Calendar",
-    code: "<Calendar value={value} onChange={setValue} />",
+    code: "<Calendar value={value} onValueChange={setValue} />",
     root: ".ui-calendar",
     variants: {},
     about: "A month to pick a day from.",
     sheet:
       "[data-cell] .ui-calendar__weekday { display: block !important; text-align: center; }",
     render: () => (
-      <Calendar value={`${month}-17`} onChange={ignore} locale="en-US" />
+      <Calendar value={`${month}-17`} onValueChange={ignore} locale="en-US" />
     ),
     layers: {
       ".ui-calendar__title": { text: "month" },
@@ -84,7 +84,7 @@ export default describePart(
   },
   {
     component: "RangeCalendar",
-    code: '<Calendar mode="range" value={value} onChange={setValue} />',
+    code: '<Calendar mode="range" value={value} onValueChange={setValue} />',
     root: ".ui-calendar[data-mode='range']",
     variants: { priced: yesOrNo },
     width: 700,
@@ -98,7 +98,7 @@ export default describePart(
       <Calendar
         mode="range"
         value={{ from: `${month}-17`, to: `${month}-26` }}
-        onChange={ignore}
+        onValueChange={ignore}
         dayNote={priced === "true" ? () => "$129" : undefined}
         locale="en-US"
       />

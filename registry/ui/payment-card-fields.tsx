@@ -26,6 +26,7 @@ import {
   ruleOf,
 } from "./payment-number";
 import { useUiText } from "./ui-text";
+import { useFormValue } from "./use-form-value";
 import "./payment-card-fields.css";
 
 export interface PaymentCardDetails {
@@ -90,10 +91,11 @@ const fieldTexts = {
 
 export interface PaymentCardFieldsProps extends Omit<
   ComponentProps<"div">,
-  "onChange"
+  "defaultValue" | "onChange"
 > {
-  readonly value: PaymentCardDetails;
-  readonly onValueChange: (value: PaymentCardDetails) => void;
+  readonly value?: PaymentCardDetails | undefined;
+  readonly defaultValue?: PaymentCardDetails;
+  readonly onValueChange?: (value: PaymentCardDetails) => void;
   // For the card beside the fields.
   readonly onPartChange?: (part: PaymentCardPart | undefined) => void;
   readonly errors?: Readonly<Partial<Record<PaymentCardPart, string>>>;
@@ -109,7 +111,8 @@ export interface PaymentCardFieldsProps extends Omit<
 // The fields of a card for a prototype, or for a page whose payment provider allows it. They check, keep and send
 // nothing. In a shop card data belongs into the fields of the payment provider, which stand in the same place.
 export function PaymentCardFields({
-  value,
+  value: givenValue,
+  defaultValue = emptyCard,
   onValueChange,
   onPartChange,
   errors = {},
@@ -123,8 +126,13 @@ export function PaymentCardFields({
   className,
   onFocus,
   onBlur,
+  ref,
   ...rest
 }: PaymentCardFieldsProps) {
+  const [value, setValue, hold] = useFormValue(
+    { value: givenValue, defaultValue, onValueChange },
+    ref,
+  );
   const words = useUiText(fieldTexts, {
     number: numberLabel,
     name: nameLabel,
@@ -135,7 +143,7 @@ export function PaymentCardFields({
   const network = networkOf(value.number);
   const { codeLength } = ruleOf(network);
   const change = (part: Partial<PaymentCardDetails>) =>
-    onValueChange({ ...value, ...part });
+    setValue({ ...value, ...part });
   const partOf = (event: FocusEvent<HTMLDivElement>) =>
     (event.target as Element).closest<HTMLElement>("[data-part]")?.dataset[
       "part"
@@ -155,6 +163,7 @@ export function PaymentCardFields({
   return (
     <div
       {...rest}
+      ref={hold}
       className={classes("ui-payment-card-fields", className)}
       onFocus={(event) => {
         onFocus?.(event);
@@ -237,17 +246,29 @@ export function PaymentCardForm({
   className,
   style,
   onPartChange,
-  value,
+  value: givenValue,
+  defaultValue = emptyCard,
+  onValueChange,
   ...rest
 }: PaymentCardFormProps) {
+  const [value, setValue, hold] = useFormValue<
+    PaymentCardDetails,
+    [],
+    HTMLDivElement
+  >({ value: givenValue, defaultValue, onValueChange });
   const [focus, setFocus] = useState<PaymentCardPart>();
   return (
-    <div className={classes("ui-payment-card-form", className)} style={style}>
+    <div
+      ref={hold}
+      className={classes("ui-payment-card-form", className)}
+      style={style}
+    >
       <div className="ui-payment-card-form__row">
         <PaymentCard {...card} {...value} focus={focus} />
         <PaymentCardFields
           {...rest}
           value={value}
+          onValueChange={setValue}
           onPartChange={(part) => {
             setFocus(part);
             onPartChange?.(part);

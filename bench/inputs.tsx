@@ -1,6 +1,7 @@
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Field as BaseField } from "@base-ui/react/field";
+import { Form as BaseForm } from "@base-ui/react/form";
 import { Input as BaseInput } from "@base-ui/react/input";
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
@@ -24,6 +25,7 @@ import {
 import { FileDrop } from "../registry/ui/file-drop";
 import { DatePicker } from "../registry/ui/date-picker";
 import { Field, FieldLabel, FieldMessage } from "../registry/ui/field";
+import { Form, FormSubmit } from "../registry/ui/form";
 import { FormControlLabel } from "../registry/ui/form-control-label";
 import { InlineEdit } from "../registry/ui/inline-edit";
 import { Input } from "../registry/ui/input";
@@ -45,6 +47,7 @@ import { SimpleSelect } from "../registry/ui/simple-select";
 import { Slider } from "../registry/ui/slider";
 import { Switch } from "../registry/ui/switch";
 import { Textarea } from "../registry/ui/textarea";
+import { TimePicker } from "../registry/ui/time-picker";
 import { TimeRangePicker } from "../registry/ui/time-range-picker";
 import type { Cases, Turn } from "./case";
 import { AmountChoice } from "../registry/ui/amount-choice";
@@ -165,7 +168,7 @@ export const inputs = {
   },
   calendar: {
     mochi: ({ turn }) => (
-      <Calendar value={`2026-12-${10 + (turn % 9)}`} onChange={nothing} />
+      <Calendar value={`2026-12-${10 + (turn % 9)}`} onValueChange={nothing} />
     ),
     bare: ({ turn }) => (
       <table>
@@ -249,7 +252,7 @@ export const inputs = {
       <DatePicker
         label="Due"
         value={`2026-12-${10 + (turn % 9)}`}
-        onChange={nothing}
+        onValueChange={nothing}
       />
     ),
     bare: ({ turn }) => (
@@ -277,6 +280,46 @@ export const inputs = {
       </BaseField.Root>
     ),
     act: "type",
+  },
+  form: {
+    mochi: ({ turn }) => (
+      <Form>
+        <Field name="space">
+          <FieldLabel>Space</FieldLabel>
+          <Input defaultValue="Sales" />
+          <FieldMessage>Everyone sees it {turn}</FieldMessage>
+        </Field>
+        <FormSubmit>Save</FormSubmit>
+      </Form>
+    ),
+    bare: ({ turn }) => (
+      <BaseForm>
+        <BaseField.Root name="space">
+          <BaseField.Label>Space</BaseField.Label>
+          <BaseField.Control defaultValue="Sales" />
+          <BaseField.Description>Everyone sees it {turn}</BaseField.Description>
+        </BaseField.Root>
+        <button type="submit">Save</button>
+      </BaseForm>
+    ),
+    act: "type",
+  },
+  "time-picker": {
+    mochi: ({ turn }) => (
+      <TimePicker
+        label="Start"
+        value={isOdd(turn) ? "09:30" : "10:00"}
+        onValueChange={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <input
+        type="time"
+        aria-label="Start"
+        value={isOdd(turn) ? "09:30" : "10:00"}
+        onChange={nothing}
+      />
+    ),
   },
   "inline-edit": {
     mochi: ({ turn }) => (
@@ -485,11 +528,11 @@ export const inputs = {
   "time-range-picker": {
     mochi: ({ turn }) => (
       <TimeRangePicker
-        range={{
+        value={{
           start: morning + turn * halfHour,
           end: morning + (turn + 3) * halfHour,
         }}
-        onChange={nothing}
+        onValueChange={nothing}
         style={{ height: 280 }}
       />
     ),

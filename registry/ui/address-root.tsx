@@ -17,6 +17,7 @@ import {
   type AddressState,
   useAddress,
 } from "./use-address";
+import { useFormReset } from "./use-form-value";
 import { useJoinedRef } from "./use-joined-ref";
 import "./address-root.css";
 
@@ -29,6 +30,7 @@ export interface AddressContextValue {
   readonly disabled: boolean;
   readonly required: boolean;
   readonly autoComplete: string;
+  readonly nameOf: (part: "postalCode" | "building") => string | undefined;
   readonly root: RefObject<HTMLDivElement | null>;
   // The field each part has put there, for the caret that goes from one to the next.
   readonly building: RefObject<HTMLInputElement | null>;
@@ -55,6 +57,8 @@ export interface AddressProps
   readonly required?: boolean;
   // What goes before the tokens for the browser, such as "shipping", or "off".
   readonly autoComplete?: string;
+  // The name in a form, which is sent `name.postalCode`, `name.places`, `name.street` and `name.building`.
+  readonly name?: string;
   readonly texts?: Partial<AddressTexts>;
 }
 
@@ -69,6 +73,7 @@ export function Address({
   disabled = false,
   required = false,
   autoComplete = "",
+  name,
   texts,
   className,
   children,
@@ -86,6 +91,8 @@ export function Address({
     defaultValue,
     onValueChange,
   });
+  useFormReset(root, state.begin);
+  const { path, street } = state.address;
   const context = {
     state,
     country,
@@ -95,6 +102,8 @@ export function Address({
     disabled,
     required,
     autoComplete,
+    nameOf: (part: string) =>
+      name === undefined ? undefined : `${name}.${part}`,
     root,
     building,
     postalCode,
@@ -108,6 +117,19 @@ export function Address({
         className={classes("ui-address", className)}
       >
         {children}
+        {name !== undefined &&
+          !disabled &&
+          Object.entries({
+            places: path.map((place) => place.name).join(""),
+            street,
+          }).map(([part, written]) => (
+            <input
+              key={part}
+              type="hidden"
+              name={`${name}.${part}`}
+              value={written}
+            />
+          ))}
         <AddressFilled
           autoComplete={disabled ? "off" : autoComplete}
           withLine={!state.isFar && state.address.street === ""}

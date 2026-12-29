@@ -20,9 +20,9 @@ export default function DatePickerScene() {
   return (
     <Scene name="date-picker" beat={beat} ground="sunken">
       <div className="pv-due">
-        <DatePicker label={t} value={date} onChange={ignore} />
+        <DatePicker label={t} value={date} onValueChange={ignore} />
         <div className="ui-popover" data-open={beat === 2 ? undefined : ""}>
-          <Calendar value={date} onChange={ignore} />
+          <Calendar value={date} onValueChange={ignore} />
         </div>
       </div>
     </Scene>

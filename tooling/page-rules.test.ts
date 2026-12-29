@@ -10,6 +10,7 @@ import { bareSigns } from "./bare-signs";
 import { brokenValues } from "./broken-values";
 import { clippedTexts } from "./clipped-texts";
 import { crossingWords } from "./crossing-words";
+import { markedNames } from "./marked-names";
 import { overTheBar } from "./over-the-bar";
 import { unparallelCorners } from "./parallel-corners";
 import { almostCentred } from "./true-middle";
@@ -146,4 +147,15 @@ test("a value is one word, and a phrase with a figure is not", async () => {
   const found = await tab.run(brokenValues);
   expect(found).toHaveLength(1);
   expect(found[0]).toContain("“6時10分”");
+});
+
+test("a field can be marked, unless it is hidden and only carries a value", async () => {
+  const problemsOf = async (hidden: string) => {
+    await tab.run((html) => {
+      document.body.innerHTML = html;
+    }, `<div style="-webkit-user-select: none; user-select: none"><input style="-webkit-user-select: none; user-select: none" ${hidden}></div>`);
+    return (await tab.run(markedNames)).length;
+  };
+  expect(await problemsOf("")).toBe(1);
+  expect(await problemsOf('aria-hidden="true"')).toBe(0);
 });

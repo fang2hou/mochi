@@ -1,10 +1,17 @@
 "use client";
 
 import { Input as BaseInput } from "@base-ui/react/input";
-import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
+import {
+  type ComponentProps,
+  type KeyboardEvent,
+  type ReactNode,
+  useRef,
+} from "react";
 import { FieldBox, type FieldSize } from "./field-box";
 import { isComposing } from "./is-composing";
 import { classes } from "./part";
+import { useTextReset } from "./use-form-value";
+import { useJoinedRef } from "./use-joined-ref";
 
 export interface InputProps extends Omit<
   ComponentProps<typeof BaseInput>,
@@ -33,8 +40,11 @@ export function Input({
   style,
   inputClassName,
   onKeyDown,
+  ref,
   ...rest
 }: InputProps) {
+  const field = useRef<HTMLInputElement>(null);
+  useTextReset(field, String(rest.value ?? rest.defaultValue ?? ""));
   return (
     <FieldBox
       size={size}
@@ -44,6 +54,7 @@ export function Input({
       style={style}
     >
       <BaseInput
+        ref={useJoinedRef(field, ref)}
         className={classes("ui-field-box__control", inputClassName)}
         onKeyDown={(event) => {
           onKeyDown?.(event);
