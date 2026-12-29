@@ -98,16 +98,18 @@ A part that has gone into another one keeps its old name for a while: the file i
 
 <!-- BEGIN:former, written by `mise run registry` -->
 
-| Former name       | Its file            | Now                                                                  |
-| ----------------- | ------------------- | -------------------------------------------------------------------- |
-| `AnchoredPopover` | `anchored-popover`  | Use `Popover` of `popover`, with `anchor` on its `PopoverContent`.   |
-| `Checkpoint`      | `checkpoint`        | `Checkpoint` stands in `marker`.                                     |
-| `ElapsedMinutes`  | `elapsed-minutes`   | Use `ElapsedTime` of `elapsed-time`, with `unit="minutes"`.          |
-| `ErrorBanner`     | `error-banner`      | `ErrorBanner` stands in `notice`.                                    |
-| `SimpleSelect`    | `simple-select`     | Use `Select` of `select`, with `options`.                            |
-| `StableWidthText` | `stable-width-text` | Use `TextMorph` of `text-morph`, with `variants`.                    |
-| `TimeRangePicker` | `time-range-picker` | Use `TimePicker` of `time-picker`, with `mode="range"` and `inline`. |
-| `ToggleGroup`     | `toggle-group`      | `ToggleGroup` stands in `toggle`.                                    |
+| Former name       | Its file            | Now                                                                                   |
+| ----------------- | ------------------- | ------------------------------------------------------------------------------------- |
+| `Alternatives`    | `alternatives`      | Use `RadioGroup` of `radio-group`, with a `RadioTile` for each item.                  |
+| `AmountChoice`    | `amount-choice`     | Use `RadioGroup` of `radio-group`, with a `RadioTile` for each sum and `formatMoney`. |
+| `AnchoredPopover` | `anchored-popover`  | Use `Popover` of `popover`, with `anchor` on its `PopoverContent`.                    |
+| `Checkpoint`      | `checkpoint`        | `Checkpoint` stands in `marker`.                                                      |
+| `ElapsedMinutes`  | `elapsed-minutes`   | Use `ElapsedTime` of `elapsed-time`, with `unit="minutes"`.                           |
+| `ErrorBanner`     | `error-banner`      | `ErrorBanner` stands in `notice`.                                                     |
+| `SimpleSelect`    | `simple-select`     | Use `Select` of `select`, with `options`.                                             |
+| `StableWidthText` | `stable-width-text` | Use `TextMorph` of `text-morph`, with `variants`.                                     |
+| `TimeRangePicker` | `time-range-picker` | Use `TimePicker` of `time-picker`, with `mode="range"` and `inline`.                  |
+| `ToggleGroup`     | `toggle-group`      | `ToggleGroup` stands in `toggle`.                                                     |
 
 <!-- END:former -->
 

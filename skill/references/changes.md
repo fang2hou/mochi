@@ -3,6 +3,8 @@
 What a project has to change in its own code when it takes a later version, the latest first. `update` of the setup shows the lines that concern the parts a project has ([change](change.md#take-a-later-version)).
 
 - 2026-12-30 `time-range-picker`: `TimeRangePicker` is `TimePicker` with `mode="range"` and `inline`. Its value is two times of the day, `{ start: "10:00", end: "11:30" }`, and no moments; an end that is not after the start is on the next day, and the app adds day and zone. The former name goes on with moments, but its form sends `10:00/11:30`, and `unselected` opens in the morning.
+- 2026-12-30 `alternatives`: `Alternatives` is a `RadioGroup` with a `RadioTile` for each item: `label` of the group is `aria-label`, `label` of an item is the content of the tile, and `recommendedText` is a text in `recommended`. `chosenText` is gone. A tile with `gone` shows it in place of the note.
+- 2026-12-30 `amount-choice`: `AmountChoice` is a `RadioGroup` with a `RadioTile` for each sum, written with `formatMoney`; a sum over `most` is `disabled`.
 - 2026-12-30 `simple-select`: `SimpleSelect` is `Select` with `options`; no other prop changes.
 - 2026-12-30 `stable-width-text`: `StableWidthText` is `TextMorph` with `variants`, and `current` is `text`.
 - 2026-12-30 `anchored-popover`: `AnchoredPopover` is `Popover` whose `PopoverContent` has an `anchor`: `onClose` is `onOpenChange`, `placement` is `side` and `align`, `gap` is `sideOffset`, `label` is `aria-label`, `focusOnOpen` is `initialFocus`, `returnFocus={false}` is `finalFocus={false}`, and `staysOnAxis` is `collisionAvoidance={{ fallbackAxisSide: "none" }}`.

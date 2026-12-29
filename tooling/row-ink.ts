@@ -6,7 +6,7 @@ export const rowsOf = {
   "agent-field": `:is(.ui-agent-field__line, ${inRows})`,
   chat: `:is(.ui-sidebar__item, ${inRows})`,
   "ranked-choice": `:is(.ui-ranked-choice__head, ${inRows})`,
-  alternatives: ".ui-alternatives__item[data-lone]",
+  "radio-group": ".ui-radio-tile[data-lone]",
   "price-offers": ":is(.ui-price-offers__item, .ui-price-offers__end)",
   "step-track": `:is(.ui-description-list__item, ${inRows})`,
 };

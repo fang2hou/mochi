@@ -98,7 +98,7 @@ export default describePart(
     root: ".ui-transit-top-up",
     variants: {},
     width: 360,
-    sheet: "[data-cell] .ui-amount-choice__sum { text-align: center; }",
+    sheet: "[data-cell] .ui-radio-tile { text-align: center; }",
     render: () => (
       <TransitTopUp
         sums={[5, 10, 20, 50]}

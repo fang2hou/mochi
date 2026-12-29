@@ -3,7 +3,9 @@
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { Check } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import { type ComponentProps, type ReactNode, useId } from "react";
+import { AgentIcon } from "./agent-icons";
+import { Badge } from "./badge";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { pressClass } from "./press";
@@ -69,43 +71,83 @@ export interface RadioTileProps extends Omit<
   // What it looks like, as a CSS background: a colour, a gradient or a picture. The name beside it says it in words.
   readonly swatch?: string;
   readonly note?: ReactNode;
+  // How it differs from the chosen one, such as "+30 min" and "+$12". Work it out anew with every choice; from three
+  // tiles on they change in view, so each is a `TextMorph`.
+  readonly differences?: readonly ReactNode[];
+  // What an agent says for it, in a few words.
+  readonly reason?: ReactNode;
+  // At most one in a group. A text says so in words of its own: "Best price".
+  readonly recommended?: boolean | string;
   // It cannot be had any more. A text says so in place of the note: "Back in May".
   readonly gone?: boolean | string;
   readonly goneText?: string;
   readonly className?: string;
 }
 
-// One of several short choices, all in view, side by side in a `RadioGroup`.
+// Past these letters a tile asks for more width: a sum such as "₩100,000" is not broken, an address gets a line.
+const shortName = 7;
+const shortNote = 16;
+
+// One of several choices, all in view, side by side in a `RadioGroup`: a size, a time, an address or a proposal.
 export function RadioTile({
   children,
   swatch,
   note,
+  differences,
+  reason,
+  recommended = false,
   gone = false,
   goneText,
   disabled,
   className,
+  "aria-describedby": describedBy,
   ...rest
 }: RadioTileProps) {
   const text = useUiText(
     {
-      ja: { gone: "売り切れ" },
-      zh: { gone: "已售罄" },
-      "zh-Hant": { gone: "已售完" },
-      ko: { gone: "품절" },
-      fr: { gone: "Épuisé" },
-      en: { gone: "Sold out" },
+      ja: { gone: "売り切れ", chosen: "選択中", recommended: "おすすめ" },
+      zh: { gone: "已售罄", chosen: "已选", recommended: "推荐" },
+      "zh-Hant": { gone: "已售完", chosen: "已選取", recommended: "推薦" },
+      ko: { gone: "품절", chosen: "선택됨", recommended: "추천" },
+      fr: {
+        gone: "Épuisé",
+        chosen: "Sélectionné",
+        recommended: "Recommandé",
+      },
+      en: { gone: "Sold out", chosen: "Selected", recommended: "Recommended" },
     },
-    { gone: goneText },
+    {
+      gone: goneText,
+      recommended: typeof recommended === "string" ? recommended : undefined,
+    },
   );
+  const id = useId();
   const isGone = gone !== false;
   const second = typeof gone === "string" ? gone : note;
-  const hasSecond = second !== undefined;
+  const isTold =
+    differences !== undefined || reason !== undefined || recommended !== false;
+  const isLone = second === undefined && !isTold;
+  const isWide = typeof children === "string" && children.length > shortName;
+  const needsLine =
+    isTold || (typeof second === "string" && second.length > shortNote);
+  const told = [
+    second !== undefined && `${id}-note`,
+    differences !== undefined && !isGone && `${id}-differences`,
+    reason !== undefined && `${id}-reason`,
+    recommended !== false && `${id}-recommended`,
+  ];
   return (
     <BaseRadio.Root
       disabled={disabled === true || isGone}
+      aria-labelledby={
+        isLone || rest["aria-label"] !== undefined ? undefined : id
+      }
+      aria-describedby={isLone ? describedBy : classes(...told, describedBy)}
       className={classes("ui-radio-tile ui-lined", pressClass, className)}
       data-gone={isGone ? "" : undefined}
-      data-lone={hasSecond ? undefined : ""}
+      data-lone={isLone ? "" : undefined}
+      data-wide={isWide ? "" : undefined}
+      data-line={needsLine ? "" : undefined}
       {...rest}
     >
       {swatch !== undefined && (
@@ -116,7 +158,7 @@ export function RadioTile({
         />
       )}
       <span className="ui-radio-tile__lines ui-ink-box">
-        <span className="ui-radio-tile__name ui-tabular">
+        <span id={id} className="ui-radio-tile__name ui-tabular">
           {children}
           {gone === true && (
             <span className="ui-beside-words">
@@ -124,11 +166,40 @@ export function RadioTile({
             </span>
           )}
         </span>
-        {hasSecond && (
-          <span className="ui-radio-tile__note ui-tabular"> {second}</span>
+        {second !== undefined && (
+          <span id={`${id}-note`} className="ui-radio-tile__note ui-tabular">
+            {" "}
+            {second}
+          </span>
+        )}
+        {differences !== undefined && !isGone && (
+          <span
+            id={`${id}-differences`}
+            className="ui-radio-tile__differences ui-tabular"
+          >
+            <span className="ui-radio-tile__apart">
+              {differences.map((difference, index) => (
+                <span key={index}>{difference}</span>
+              ))}
+            </span>
+            <span className="ui-radio-tile__chosen">{text.chosen}</span>
+          </span>
+        )}
+        {reason !== undefined && (
+          <span id={`${id}-reason`} className="ui-radio-tile__reason">
+            <Icon icon={AgentIcon} size={14} />
+            <span className="ui-ink-box">
+              <span>{reason}</span>
+            </span>
+          </span>
+        )}
+        {recommended !== false && (
+          <span id={`${id}-recommended`} className="ui-radio-tile__badge">
+            <Badge>{text.recommended}</Badge>
+          </span>
         )}
       </span>
-      {hasSecond && !isGone && (
+      {!isLone && !isGone && (
         <Icon icon={Check} className="ui-radio-tile__check" />
       )}
     </BaseRadio.Root>

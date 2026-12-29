@@ -97,19 +97,6 @@ export default {
       "warning modal",
     ],
   },
-  alternatives: {
-    use: "Compare two or three AI approaches and switch",
-    words: [
-      "compare",
-      "comparison",
-      "versus",
-      "side by side",
-      "option cards",
-      "tradeoff picker",
-      "AI choices",
-      "variant comparison",
-    ],
-  },
   "api-reference": {
     use: "Browse endpoints, parameters, and responses",
     words: [
@@ -1384,7 +1371,7 @@ export default {
     ],
   },
   "radio-group": {
-    use: "Pick one option when each needs full wording",
+    use: "Pick one from worded rows, tiles, or proposals",
     words: [
       "single choice",
       "choose one",
@@ -1393,6 +1380,14 @@ export default {
       "mutually exclusive",
       "option tiles",
       "size swatches",
+      "compare",
+      "comparison",
+      "versus",
+      "side by side",
+      "option cards",
+      "tradeoff picker",
+      "AI choices",
+      "variant comparison",
     ],
   },
   "ranked-choice": {

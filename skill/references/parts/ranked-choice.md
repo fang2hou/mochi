@@ -2,7 +2,7 @@
 
 Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback.
 
-Not for: options told only by how they differ (`alternatives`), or a long list of results (`list`, `data-table`).
+Not for: options told only by how they differ (`radio-group`), or a long list of results (`list`, `data-table`).
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz ranked-choice

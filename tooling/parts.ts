@@ -219,7 +219,7 @@ import { Icon } from "./icon";
     not: "settings that apply immediately (`switch`).",
   },
   "radio-group": {
-    use: "One of 2 to 5 options that need a sentence each. `RadioTile` is for short choices all in view, such as sizes, colors (`swatch`), and times: `note` adds a line, `gone` keeps a sold-out one in place.",
+    use: "Single selection from 2 to 5 visible options. Use `Radio` when each option needs a sentence, and `RadioTile` for compact choices—sizes, colors (`swatch`), times, amounts—or for two to three proposals: `note` adds a secondary line, `differences` shows how an option differs from the current selection, `reason` gives an agent's rationale, `recommended` marks a suggested option, and `gone` keeps a sold-out option in place.",
     not: "single-word options (`segmented-control`).",
   },
   switch: {
@@ -847,17 +847,13 @@ const id = toast.add({
     use: "A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes.",
     not: "steps of an agent (`agent-steps`), or a calendar (`calendar`).",
   },
-  alternatives: {
-    use: "Two or three ways to do the same thing, each told by how it differs from the chosen one, with the reason an agent gives for it. A press takes it at once.",
-    not: "settings of a form (`radio-group`), or a long list to search (`combobox`).",
-  },
   "attendee-list": {
     use: "People asked to a meeting: whether each can, the local time there, and later the answers.",
     not: "picking people (`combobox`), or a general list of records (`list`).",
   },
   "ranked-choice": {
     use: "Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback.",
-    not: "options told only by how they differ (`alternatives`), or a long list of results (`list`, `data-table`).",
+    not: "options told only by how they differ (`radio-group`), or a long list of results (`list`, `data-table`).",
   },
   comparison: {
     use: "Two to four things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so. Values can be nodes, `true` and `false` are a check and a dash, `group` puts rows under a heading, and `stickyHead` keeps the names in view.",
@@ -865,7 +861,7 @@ const id = toast.add({
   },
   "price-offers": {
     use: "One thing at several shops with shipping, tax, coupons and points, the lowest total first.",
-    not: "ways to pay (`payment-method`), or plans of a service (`alternatives`).",
+    not: "ways to pay (`payment-method`), or plans of a service (`radio-group`).",
   },
   "order-summary": {
     use: "What is bought and every part of its sum before one pays, also with the total from before a change.",
@@ -912,7 +908,7 @@ const id = toast.add({
   },
   "source-conflict": {
     use: "Two sources that contradict each other, side by side in their own words, for the user to decide.",
-    not: "choosing between ways to do something (`alternatives`), or questions before the work (`questionnaire`).",
+    not: "choosing between ways to do something (`radio-group`), or questions before the work (`questionnaire`).",
   },
   "traced-text": {
     use: "A text an agent wrote whose sentences lead back to their sources: a press lays the very words of the source on a sheet right below the sentence, and no line of the text moves. What is assumed or missing stands out before. A thread in the margin shows every place a change touches. Sheet and thread need 14 px of padding around the text. In place of the box below the paragraph, `StatementSource` is now the sheet and takes several statements in `of` and several `SourceQuote`; `CarriedWords` marks the words that carry each other; several facts in `place` are a list. A bar that rests over the text stands in the `scroll-margin-block` of the statements, and the sheet keeps clear of it.",
@@ -1138,7 +1134,7 @@ const id = toast.add({
     not: "a payment card number (`payment-card-fields`).",
   },
   "gift-card": {
-    use: "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `amount-choice` the sums.",
+    use: "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `radio-group` the sums.",
     not: "a promo code (`redeem-code`).",
   },
   "redeem-code": {
@@ -1161,9 +1157,6 @@ const id = toast.add({
   },
   "bar-code": {
     use: "Encodes text as Code 128 and returns the bars as one SVG path.",
-  },
-  "amount-choice": {
-    use: "Round amounts of money to choose from, used by `transit-card` and for gift cards.",
   },
   "counted-amount": {
     use: "An amount or a count that counts to its new value.",

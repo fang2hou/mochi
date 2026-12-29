@@ -46,7 +46,6 @@ import { Switch } from "../registry/ui/switch";
 import { Textarea } from "../registry/ui/textarea";
 import { TimePicker } from "../registry/ui/time-picker";
 import type { Cases, Turn } from "./case";
-import { AmountChoice } from "../registry/ui/amount-choice";
 import { CountedAmount } from "../registry/ui/counted-amount";
 import { DigitsInput } from "../registry/ui/digits-input";
 import { GiftCard } from "../registry/ui/gift-card";
@@ -610,23 +609,6 @@ export const inputs = {
       </div>
     ),
     act: "none",
-  },
-  "amount-choice": {
-    mochi: ({ turn }) => (
-      <AmountChoice
-        label="Amount"
-        sums={[10, 20]}
-        value={isOdd(turn) ? 10 : 20}
-        onValueChange={nothing}
-        currency="USD"
-      />
-    ),
-    bare: ({ turn }) => (
-      <BaseRadioGroup value={isOdd(turn) ? 10 : 20}>
-        <BaseRadio.Root value={10}>$10</BaseRadio.Root>
-        <BaseRadio.Root value={20}>$20</BaseRadio.Root>
-      </BaseRadioGroup>
-    ),
   },
   "counted-amount": {
     mochi: ({ turn }) => <CountedAmount value={100 + (turn % 2)} />,

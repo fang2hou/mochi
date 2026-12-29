@@ -2,7 +2,7 @@
 
 One thing at several shops with shipping, tax, coupons and points, the lowest total first.
 
-Not for: ways to pay (`payment-method`), or plans of a service (`alternatives`).
+Not for: ways to pay (`payment-method`), or plans of a service (`radio-group`).
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz price-offers

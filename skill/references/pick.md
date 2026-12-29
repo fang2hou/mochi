@@ -73,9 +73,9 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | Somebody has to…                          | Take                                                          | Not                                 |
 | ----------------------------------------- | ------------------------------------------------------------- | ----------------------------------- |
 | choose a size, a color or a time slot     | `RadioTile` from `radio-group`; sold out: `gone`              | `select`, a tile that disappears    |
-| choose a round sum                        | `amount-choice`                                               | `radio-group`, `slider`             |
+| choose a round sum                        | `RadioTile` from `radio-group`, with `formatMoney`            | `slider`, `number-field`            |
 | know what one thing costs                 | `price`, with `before`, `from` or `per`                       | a crossed-out number in a text      |
-| find where the same thing is cheapest     | `price-offers`                                                | `table`, `alternatives`             |
+| find where the same thing is cheapest     | `price-offers`                                                | `table`, `radio-group`              |
 | see what an order adds up to              | `order-summary`                                               | `metadata`, `stat-tile`             |
 | take points, cards and codes off it       | `order-savings`, between `order-summary` and `payment-method` | a `field` for each                  |
 | type a promo or gift code                 | `redeem-code`                                                 | `code-input`, `input` with a button |
@@ -105,20 +105,20 @@ Parts that write a moment take `timeZone`. Without it the zone of the reader hol
 
 ## Checking what an agent made
 
-| Somebody has to…                                | Take                                    | Not                              |
-| ----------------------------------------------- | --------------------------------------- | -------------------------------- |
-| check a value an agent filled in                | `agent-field`                           | `input` with a `badge`           |
-| go through the few values that are unsure       | `review-strip` above the `agent-field`s | `pagination`, `progress`         |
-| see the place in the document it comes from     | `document-view`                         | a link to the file               |
-| read what was found in a document, fact by fact | `finding-list`                          | `citation`, `prose`              |
-| see where each sentence of a text comes from    | `traced-text`                           | `citation` after every sentence  |
-| settle two sources that contradict              | `source-conflict`                       | `alternatives`                   |
-| take another way of doing the same              | `alternatives`                          | `radio-group`                    |
-| choose by what counts most                      | `ranked-choice`                         | `alternatives`, `comparison`     |
-| see two to four things by what differs          | `comparison`                            | `table`                          |
-| accept a change in a text                       | `proposed-change`                       | `file-changes`, `approval`       |
-| go back to an earlier text                      | `version-list`                          | `marker`, `timeline`             |
-| hear what was said, and find the moment         | `recording`                             | `audio-visualizer`, `read-aloud` |
+| Somebody has to…                                | Take                                                    | Not                              |
+| ----------------------------------------------- | ------------------------------------------------------- | -------------------------------- |
+| check a value an agent filled in                | `agent-field`                                           | `input` with a `badge`           |
+| go through the few values that are unsure       | `review-strip` above the `agent-field`s                 | `pagination`, `progress`         |
+| see the place in the document it comes from     | `document-view`                                         | a link to the file               |
+| read what was found in a document, fact by fact | `finding-list`                                          | `citation`, `prose`              |
+| see where each sentence of a text comes from    | `traced-text`                                           | `citation` after every sentence  |
+| settle two sources that contradict              | `source-conflict`                                       | `radio-group`                    |
+| take another way of doing the same              | `RadioTile` from `radio-group`: `differences`, `reason` | `select`, `SelectItem`           |
+| choose by what counts most                      | `ranked-choice`                                         | `radio-group`, `comparison`      |
+| see two to four things by what differs          | `comparison`                                            | `table`                          |
+| accept a change in a text                       | `proposed-change`                                       | `file-changes`, `approval`       |
+| go back to an earlier text                      | `version-list`                                          | `marker`, `timeline`             |
+| hear what was said, and find the moment         | `recording`                                             | `audio-visualizer`, `read-aloud` |
 
 ## Forms beyond a line of text
 

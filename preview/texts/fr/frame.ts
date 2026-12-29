@@ -48,7 +48,6 @@ export default {
     "booking-card": "Carte de réservation",
     "attendee-list": "Liste des participants",
     availability: "Disponibilités",
-    alternatives: "Alternatives",
     "trip-timeline": "Déroulé de trajet",
     "review-strip": "Barre de relecture",
     "agent-field": "Champ agent",

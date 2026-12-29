@@ -8,7 +8,6 @@ import {
   Warehouse,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { type Alternative, Alternatives } from "../../registry/ui/alternatives";
 import { Button } from "../../registry/ui/button";
 import {
   DrawnCheck,
@@ -16,6 +15,11 @@ import {
   useFeedback,
 } from "../../registry/ui/feedback";
 import { Notice } from "../../registry/ui/notice";
+import {
+  RadioGroup,
+  RadioTile,
+  type RadioTileProps,
+} from "../../registry/ui/radio-group";
 import { TextMorph } from "../../registry/ui/text-morph";
 import {
   formatClock,
@@ -82,6 +86,35 @@ const homeSameEvening = (choice: TripChoice): TripChoice => ({
   hotel: undefined,
 });
 
+interface Way extends Pick<RadioTileProps, "note" | "gone"> {
+  readonly value: string;
+  readonly label: string;
+  readonly differences: readonly string[];
+}
+
+interface WaysProps {
+  readonly label: string;
+  readonly ways: readonly Way[];
+  readonly value: string;
+  readonly onValueChange: (value: string) => void;
+}
+
+const Ways = ({ label: name, ways, ...rest }: WaysProps) => (
+  <RadioGroup aria-label={name} {...rest}>
+    {ways.map(({ label, differences, ...way }) => (
+      <RadioTile
+        key={way.value}
+        {...way}
+        differences={differences.map((text, index) => (
+          <TextMorph key={index} text={text} />
+        ))}
+      >
+        {label}
+      </RadioTile>
+    ))}
+  </RadioGroup>
+);
+
 const keysOf = <Key extends string>(record: Readonly<Record<Key, unknown>>) =>
   Object.keys(record) as Key[];
 
@@ -140,7 +173,7 @@ export function TripPlan({
     ids: readonly Id[],
     timeOf: (id: Id) => { readonly start: number; readonly end: number },
     chosen: Id,
-  ): readonly Alternative[] =>
+  ): readonly Way[] =>
     ids.map((id) => {
       const { start, end } = timeOf(id);
       const by = (start - timeOf(chosen).start) / 60_000;
@@ -155,7 +188,7 @@ export function TripPlan({
         ],
       };
     });
-  const hotelsNow = (chosen: HotelId): readonly Alternative[] =>
+  const hotelsNow = (chosen: HotelId): readonly Way[] =>
     keysOf(hotelWay).map((id) => {
       const more = t.prices[id] - t.prices[chosen];
       return {
@@ -163,25 +196,25 @@ export function TripPlan({
         label: t.hotels[id].name,
         note: `${t.fromCustomer(minutes(hotelWay[id]))}`,
         differences: [more === 0 ? t.samePrice : money.differ(more)],
-        gone: id === gone ? t.soldOut : undefined,
+        gone: id === gone && t.soldOut,
       };
     });
   const choices = (place: TripPlace) => {
     if (delivered) return undefined;
     if (place === "out" && !isChange)
       return (
-        <Alternatives
+        <Ways
           label={t.chooseOut}
-          items={trainsOf(keysOf(outbound), (id) => outbound[id], choice.out)}
+          ways={trainsOf(keysOf(outbound), (id) => outbound[id], choice.out)}
           value={choice.out}
           onValueChange={(id) => change({ out: id as OutboundId })}
         />
       );
     if (place === "back" && !isBefore)
       return (
-        <Alternatives
+        <Ways
           label={t.chooseBack}
-          items={trainsOf(
+          ways={trainsOf(
             isChange ? keysOf(sameEvening) : keysOf(back),
             trainBack,
             choice.back,
@@ -192,9 +225,9 @@ export function TripPlan({
       );
     if (place === "hotel" && choice.hotel !== undefined && !isChange)
       return (
-        <Alternatives
+        <Ways
           label={t.chooseHotel}
-          items={hotelsNow(choice.hotel)}
+          ways={hotelsNow(choice.hotel)}
           value={choice.hotel}
           onValueChange={(id) => change({ hotel: id as HotelId })}
         />

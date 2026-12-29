@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { type Alternative, Alternatives } from "../../registry/ui/alternatives";
 import {
   type Attendee,
   AttendeeList,
@@ -16,6 +15,7 @@ import {
 } from "../../registry/ui/feedback";
 import { still } from "../../registry/ui/glide";
 import { Notice } from "../../registry/ui/notice";
+import { RadioGroup, RadioTile } from "../../registry/ui/radio-group";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import {
   formatClock,
@@ -150,13 +150,17 @@ export function MeetingTime({
       return t.early(name, formatClock(start + t.offset * minuteMs, locale));
     return reason === "straight" ? t.straight(name) : t.best;
   };
-  const items: readonly Alternative[] = proposals.map((proposal, index) => ({
-    value: String(proposal.start),
-    label: `${formatClock(proposal.start, locale)}–${formatClock(proposal.end, locale)}`,
-    note: formatDate(proposal.start, locale, { weekday: true }),
-    reason: <JointedText text={reasonOf(proposal)} />,
-    recommended: index === 0 && !isUpdate,
-  }));
+  const tiles = proposals.map((proposal, index) => (
+    <RadioTile
+      key={proposal.start}
+      value={String(proposal.start)}
+      note={formatDate(proposal.start, locale, { weekday: true })}
+      reason={<JointedText text={reasonOf(proposal)} />}
+      recommended={index === 0 && !isUpdate}
+    >
+      {`${formatClock(proposal.start, locale)}–${formatClock(proposal.end, locale)}`}
+    </RadioTile>
+  ));
   const stateOf = (id: PersonId): AttendeeState | undefined => {
     if (range === undefined || !isWhole) return undefined;
     if (id === "far" && isNightThere(range.start, t.offset)) return "night";
@@ -244,19 +248,18 @@ export function MeetingTime({
         value={proposals.map(({ start }) => start).join()}
         loading={!isWhole}
         skeleton={
-          <Alternatives
+          <RadioGroup
             className="pv-meeting__coming"
-            label={t.proposals}
-            items={items}
             value={null}
             inert
             aria-hidden
-          />
+          >
+            {tiles}
+          </RadioGroup>
         }
       >
-        <Alternatives
-          label={t.proposals}
-          items={items}
+        <RadioGroup
+          aria-label={t.proposals}
           value={range === undefined ? null : String(range.start)}
           disabled={delivered}
           onValueChange={(value) => {
@@ -265,7 +268,9 @@ export function MeetingTime({
             );
             if (chosen !== undefined) take(chosen);
           }}
-        />
+        >
+          {tiles}
+        </RadioGroup>
       </ContentTransition>
       <Availability
         days={weekDays}

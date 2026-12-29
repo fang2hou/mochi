@@ -3,8 +3,6 @@ import { createRoot } from "react-dom/client";
 import { AddressField } from "../registry/ui/address-field";
 import { addressFiles } from "../registry/ui/address-files";
 import { japan } from "../registry/ui/address-japan";
-import { Alternatives } from "../registry/ui/alternatives";
-import { AmountChoice } from "../registry/ui/amount-choice";
 import { Calendar } from "../registry/ui/calendar";
 import { Checkbox, CheckboxGroup } from "../registry/ui/checkbox";
 import { CodeInput } from "../registry/ui/code-input";
@@ -304,27 +302,6 @@ const cases: readonly Case[] = [
     sends: ["2", "4"],
     steps: [["press", "role=radio >> nth=3"]],
     draw: (props) => <Rating label="Label" {...props} />,
-  },
-  {
-    part: "amount-choice",
-    first: 10,
-    sends: ["10", "50"],
-    steps: [["press", "role=radio >> nth=2"]],
-    draw: (props) => (
-      <AmountChoice
-        label="Label"
-        sums={[10, 20, 50]}
-        currency="USD"
-        {...props}
-      />
-    ),
-  },
-  {
-    part: "alternatives",
-    first: "apple",
-    sends: ["apple", "cherry"],
-    steps: [["press", "text=cherry"]],
-    draw: (props) => <Alternatives label="Label" items={options} {...props} />,
   },
   {
     part: "price-offers",

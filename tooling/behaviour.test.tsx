@@ -953,3 +953,24 @@ for (const engine of ["chrome", "webkit"] as const) {
     ),
   );
 }
+
+test.concurrent(
+  "a tile keeps its name apart from what it says for itself",
+  () =>
+    on("proposals", async (page) => {
+      const [early, late] = ["09:33", "10:03"].map((name) =>
+        page.getByRole("radio", { name, exact: true }),
+      );
+      const says = (tile = early) =>
+        tile?.evaluate((element) =>
+          (element.getAttribute("aria-describedby") ?? "")
+            .split(" ")
+            .map((id) => document.getElementById(id)?.innerText.trim())
+            .join(", "),
+        );
+      expect(await says()).toBe("Arrives 11:59, Selected, Leaves room, Best");
+      await late?.click();
+      await page.getByText("30 min earlier").waitFor();
+      expect(await says(late)).toBe("Selected");
+    }),
+);

@@ -11,7 +11,6 @@ import { china } from "../../registry/ui/address-china";
 import { AddressField } from "../../registry/ui/address-field";
 import { addressFiles } from "../../registry/ui/address-files";
 import { japan } from "../../registry/ui/address-japan";
-import { Alternatives } from "../../registry/ui/alternatives";
 import { Button } from "../../registry/ui/button";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import {
@@ -39,6 +38,7 @@ import {
   type PaymentMethodKind,
   PaymentMethodList,
 } from "../../registry/ui/payment-method";
+import { RadioGroup, RadioTile } from "../../registry/ui/radio-group";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { formatDate } from "../../registry/ui/time-format";
 import { useUiLocale } from "../../registry/ui/ui-text";
@@ -158,19 +158,24 @@ export function PlaceChoice({
     onPlaceChange({ ...place, other: { ...other, ...next } });
   return (
     <div className="pv-shopping__place">
-      <Alternatives
-        label={label}
+      <RadioGroup
+        aria-label={label}
         disabled={disabled}
         value={place.id}
-        onValueChange={(id) => onPlaceChange({ ...place, id: id as PlaceId })}
-        items={(["home", "gift", "pickup", "other"] as const)
+        onValueChange={(id) => onPlaceChange({ ...place, id })}
+      >
+        {(["home", "gift", "pickup", "other"] as const)
           .filter((id) => id !== without)
-          .map((id) => ({
-            value: id,
-            label: t.places[id].name,
-            note: id === "other" ? undefined : t.places[id].address,
-          }))}
-      />
+          .map((id) => (
+            <RadioTile
+              key={id}
+              value={id}
+              note={id === "other" ? undefined : t.places[id].address}
+            >
+              {t.places[id].name}
+            </RadioTile>
+          ))}
+      </RadioGroup>
       {place.id === "other" &&
         (postal === undefined ? (
           <div className="pv-shopping__address">
