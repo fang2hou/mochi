@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { headingAt, readAt, shareRead } from "./reading-place";
+import { headingAt, inHundredths, readAt, shareRead } from "./reading-place";
 
 const height = 600;
 const most = 1400;
@@ -26,4 +26,8 @@ test("the share is that of the text and not of the page", () => {
   expect(shareRead(view(500), 200, 1400)).toBe(0.5);
   expect(shareRead(view(900), 200, 1400)).toBe(1);
   expect(shareRead(view(0), 0, 400)).toBe(1);
+});
+
+test("a figure says that all is read at the end and not before", () => {
+  expect([0, 0.996, 0.9996, 1].map(inHundredths)).toEqual([0, 0.99, 1, 1]);
 });

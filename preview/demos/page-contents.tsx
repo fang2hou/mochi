@@ -2,7 +2,7 @@ import { PageContents } from "../../registry/ui/page-contents";
 import { Progress } from "../../registry/ui/progress";
 import { Prose } from "../../registry/ui/prose";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { useReadingShare } from "../../registry/ui/use-reading";
+import { useReadingBar, useReadingShare } from "../../registry/ui/use-reading";
 import {
   type DemoMeta,
   defineTexts,
@@ -174,14 +174,21 @@ function OnOneLine() {
 
 function ReadingProgress() {
   const t = useTexts(texts);
-  const share = useReadingShare([
+  const parts = [
     { id: "progress-before" },
     { id: "progress-booking" },
     { id: "progress-hotels" },
-  ]);
+  ];
+  const share = useReadingShare(parts);
+  const bar = useReadingBar(parts);
   return (
     <div style={{ width: 360 }}>
-      <Progress label={t.read} tone="accent" value={share * 100} />
+      <Progress
+        label={t.read}
+        tone="accent"
+        value={share * 100}
+        fillRef={bar}
+      />
       <ScrollArea style={{ height: 240, marginTop: "var(--space-6)" }}>
         <article>
           <Prose size="compact">

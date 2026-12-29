@@ -22,10 +22,10 @@ import { Progress } from "../../registry/ui/progress";
 import { Prose } from "../../registry/ui/prose";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
+import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Surface } from "../../registry/ui/surface";
-import { TextMorph } from "../../registry/ui/text-morph";
 import { useNarrow } from "../../registry/ui/use-narrow";
-import { useReadingShare } from "../../registry/ui/use-reading";
+import { useReadingBar, useReadingShare } from "../../registry/ui/use-reading";
 import {
   type DemoMeta,
   defineTexts,
@@ -657,6 +657,7 @@ function ArticlePage() {
     { id: "stars", label: t.h4 },
   ];
   const share = useReadingShare(parts);
+  const bar = useReadingBar(parts);
   const left = Math.ceil((1 - share) * 5);
   return (
     <div style={{ height: 760 }}>
@@ -680,8 +681,10 @@ function ArticlePage() {
           >
             {t.name}
           </strong>
-          <TextMorph
-            text={left === 0 ? t.finished : t.left(left)}
+          <StableWidthText
+            current={left === 0 ? t.finished : t.left(left)}
+            variants={[t.left(5), t.finished]}
+            align="end"
             style={{
               color: "var(--color-text-2)",
               fontSize: "var(--text-note)",
@@ -695,6 +698,7 @@ function ArticlePage() {
             label={t.read}
             tone="accent"
             value={share * 100}
+            fillRef={bar}
             style={{ flex: "1 0 100%" }}
           />
         </header>

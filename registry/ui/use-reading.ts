@@ -1,9 +1,17 @@
 "use client";
 
 import { cancelFrame, frame } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import {
+  type RefCallback,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { still } from "./glide";
 import {
   headingAt,
+  inHundredths,
   readAt,
   type ReadingView,
   shareRead,
@@ -40,17 +48,18 @@ interface Page {
 
 function follow(
   parts: readonly ReadingPart[],
-  read: (page: Page) => void,
+  // What it hands back writes, after all have read.
+  read: (page: Page, isResized: boolean) => (() => void) | void,
 ): (() => void) | undefined {
   const headings = parts.flatMap(({ id }) => document.getElementById(id) ?? []);
   const [first] = headings;
   if (first === undefined) return undefined;
   const scroller = scrollerOf(first);
   const isPage = scroller === document.scrollingElement;
-  const look = () => {
+  const look = (isResized: boolean) => {
     const { scrollTop, scrollHeight, clientHeight } = scroller;
     const top = isPage ? 0 : scroller.getBoundingClientRect().top;
-    read({
+    const page = {
       headings,
       view: {
         scrolled: scrollTop,
@@ -58,22 +67,33 @@ function follow(
         height: clientHeight,
       },
       origin: top - scrollTop,
-    });
+    };
+    return read(page, isResized);
   };
-  const onScroll = () => frame.read(look);
+  let write: (() => void) | void;
+  const paint = () => write?.();
+  const onFrame = () => {
+    write = look(false);
+    if (write) frame.render(paint);
+  };
+  const onScroll = () => frame.read(onFrame);
   const target = isPage ? document : scroller;
   target.addEventListener("scroll", onScroll, { passive: true });
   const size = watchSize(() => {
-    look();
-    return undefined;
+    const answer = look(true);
+    return () => {
+      answer?.();
+      return undefined;
+    };
   });
   size.observe(scroller);
   for (const child of scroller.children) size.observe(child);
-  look();
+  look(false)?.();
   return () => {
     target.removeEventListener("scroll", onScroll);
     size.disconnect();
-    cancelFrame(look);
+    cancelFrame(onFrame);
+    cancelFrame(paint);
   };
 }
 
@@ -151,8 +171,15 @@ export function useReadingPlace(
   return current;
 }
 
+function readingOf({ headings, view, origin }: Page) {
+  const article = headings[0]?.closest("article");
+  if (!article) return shareRead(view, 0, view.most + view.height);
+  const { top, bottom } = article.getBoundingClientRect();
+  return shareRead(view, top - origin, bottom - origin);
+}
+
 // How much has been read, from 0 to 1 in steps of a hundredth: of the `article` the parts stand in, or of all that
-// scrolls.
+// scrolls. It is for words and figures; a bar takes `useReadingBar` too.
 export function useReadingShare(parts: readonly ReadingPart[]): number {
   const [share, setShare] = useState(0);
   const latest = useRef(parts);
@@ -162,18 +189,77 @@ export function useReadingShare(parts: readonly ReadingPart[]): number {
   });
   useEffect(
     () =>
-      follow(latest.current, ({ headings, view, origin }) => {
-        const article = headings[0]
-          ?.closest("article")
-          ?.getBoundingClientRect();
-        const start = article === undefined ? 0 : article.top - origin;
-        const end =
-          article === undefined
-            ? view.most + view.height
-            : article.bottom - origin;
-        setShare(Math.round(shareRead(view, start, end) * 100) / 100);
-      }),
+      follow(latest.current, (page) => setShare(inHundredths(readingOf(page)))),
     [key],
   );
   return share;
+}
+
+// The browser moves the fill with the scrolling itself, from the beginning of the text at the top to its end in view.
+function tieToScroll(fill: HTMLElement, first: Element) {
+  const article = first.closest("article");
+  const timeline =
+    article && "ViewTimeline" in window
+      ? new ViewTimeline({ subject: article, axis: "block", inset: "0px" })
+      : !article && "ScrollTimeline" in window
+        ? new ScrollTimeline({ source: scrollerOf(first), axis: "block" })
+        : undefined;
+  if (timeline === undefined) return undefined;
+  return fill.animate(
+    { translate: ["-100% 0", "0% 0"] },
+    {
+      timeline,
+      fill: "both",
+      ...(article && {
+        rangeStart: "exit-crossing 0%",
+        rangeEnd: "entry-crossing 100%",
+      }),
+    },
+  );
+}
+
+// For the `fillRef` of a `Progress`: its fill keeps to the distance scrolled, without a movement of its own.
+export function useReadingBar(
+  parts: readonly ReadingPart[],
+): RefCallback<HTMLElement> {
+  const ids = parts.map(({ id }) => id).join("\n");
+  return useCallback(
+    (fill: HTMLElement | null) => {
+      const named = ids.split("\n").map((id) => ({ id }));
+      const first = named
+        .map(({ id }) => document.getElementById(id))
+        .find((each) => each !== null);
+      if (fill === null || first === undefined) return undefined;
+      const article = first.closest("article");
+      let tied: Animation | undefined;
+      let last: number | undefined;
+      const stop = follow(named, (page, isResized) => {
+        const share = readingOf(page);
+        const leap = last === undefined ? 0 : last - share;
+        last = share;
+        // Safari turns the way round for a text that is shorter than its window.
+        const isLong =
+          article === null || article.offsetHeight > page.view.height;
+        return () => {
+          if (isLong) tied ??= tieToScroll(fill, first);
+          else {
+            tied?.cancel();
+            tied = undefined;
+          }
+          fill.style.translate = `${(share - 1) * 100}% 0`;
+          // A text that became longer or shorter leaves the reader where they are, so the bar goes over softly.
+          if (isResized && leap !== 0 && !still())
+            fill.animate(
+              { translate: [`${leap * 100}% 0`, "0% 0"] },
+              { duration: 240, easing: "ease-out", composite: "add" },
+            );
+        };
+      });
+      return () => {
+        stop?.();
+        tied?.cancel();
+      };
+    },
+    [ids],
+  );
 }

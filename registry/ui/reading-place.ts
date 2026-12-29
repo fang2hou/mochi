@@ -21,6 +21,10 @@ export function readAt({ scrolled, most, height }: ReadingView): number {
 export const headingAt = (tops: readonly number[], place: number): number =>
   tops.findLastIndex((top) => top <= place);
 
+// For words and figures: it is all read only when the end is there, give or take the pixel by which a browser rounds.
+export const inHundredths = (share: number): number =>
+  Math.floor(share * 100 + 0.05) / 100;
+
 // How much of a text has been read: none while its beginning stands at the top, all of it once its end is in view.
 export function shareRead(
   { scrolled, most, height }: ReadingView,

@@ -12,7 +12,8 @@ Files: `progress.tsx`, `progress.css`. Comes with: `bar`, `part`, `rest-unseen`.
 
 ## Components
 
-- `Progress`: `className?: string`, `label?: string`, `tone?: ProgressTone`; plus the props of Base UI `Progress.Root`
+- `Progress`: `className?: string`, `label?: string`, `tone?: ProgressTone`, `fillRef?: RefCallback<HTMLElement> | undefined`; plus the props of Base UI `Progress.Root`
+  - `fillRef`: Moves the fill itself, by `translate`, as `useReadingBar` does. The value is then only read out.
 - `ProgressLabel`: `className?: string`; plus the props of Base UI `Progress.Label`
 - `ProgressValue`: `className?: string`; plus the props of Base UI `Progress.Value`
 

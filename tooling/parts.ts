@@ -10,10 +10,12 @@ export const partNotes: Readonly<Record<string, PartNote>> = {
     not: "navigation between pages (`sidebar`), or views of one page (`tabs`).",
   },
   "use-reading": {
-    use: "The heading being read (`useReadingPlace`) and how much of the article has been read (`useReadingShare`), from the ids of its headings.",
-    sample: `const share = useReadingShare([{ id: "intro" }, { id: "setup" }]);
+    use: "The heading being read (`useReadingPlace`) and how much of the article has been read, as a number (`useReadingShare`) and as a bar that keeps to the scrolling (`useReadingBar`), from the ids of its headings.",
+    sample: `const parts = [{ id: "intro" }, { id: "setup" }];
+const share = useReadingShare(parts);
+const bar = useReadingBar(parts);
 
-<Progress label="Read so far" value={share * 100} />`,
+<Progress label="Read so far" value={share * 100} fillRef={bar} />`,
   },
   "reading-place": {
     use: "Works out from the scroll position which heading is being read and how much has been read.",

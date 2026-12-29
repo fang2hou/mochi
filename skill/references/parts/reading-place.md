@@ -8,4 +8,4 @@ bunx --bun shadcn@latest add fang2hou/mochi/reading-place
 
 Files: `reading-place.ts`.
 
-Also exports: `readAt({ scrolled, most, height }: ReadingView): number`, `headingAt`, `shareRead( { scrolled, most, height }: ReadingView, start: number, end: number, ): number`.
+Also exports: `readAt({ scrolled, most, height }: ReadingView): number`, `headingAt`, `inHundredths`, `shareRead( { scrolled, most, height }: ReadingView, start: number, end: number, ): number`.

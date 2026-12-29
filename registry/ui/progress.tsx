@@ -1,6 +1,7 @@
 "use client";
 
 import { Progress as BaseProgress } from "@base-ui/react/progress";
+import type { RefCallback } from "react";
 import { classes } from "./part";
 import "./rest-unseen";
 import "./bar.css";
@@ -15,6 +16,8 @@ export interface ProgressProps extends Omit<
   readonly className?: string;
   readonly label?: string;
   readonly tone?: ProgressTone;
+  // Moves the fill itself, by `translate`, as `useReadingBar` does. The value is then only read out.
+  readonly fillRef?: RefCallback<HTMLElement> | undefined;
 }
 
 export function Progress({
@@ -23,6 +26,7 @@ export function Progress({
   max = 100,
   label,
   tone = "success",
+  fillRef,
   className,
   children,
   ...rest
@@ -39,13 +43,17 @@ export function Progress({
       {children}
       <BaseProgress.Track className="ui-progress__track">
         <BaseProgress.Indicator
+          ref={fillRef}
+          data-guided={fillRef && ""}
           className="ui-progress__fill"
           style={
             value === null
               ? undefined
               : {
                   width: "100%",
-                  translate: `${(shareOf(value, min, max) - 1) * 100}% 0`,
+                  translate: fillRef
+                    ? "-100% 0"
+                    : `${(shareOf(value, min, max) - 1) * 100}% 0`,
                 }
           }
         />

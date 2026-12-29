@@ -6,6 +6,10 @@
     transition: translate 400ms var(--spring-snappy);
   }
 
+  .ui-progress__fill[data-guided] {
+    transition: none;
+  }
+
   .ui-progress__fill[data-indeterminate] {
     width: 40%;
     animation: ui-progress-travel 1.6s var(--ease-move) infinite;
