@@ -29,6 +29,20 @@
     display: none;
   }
 
+  /* The bar lies over the room at the end of the rows, so these are as far from both edges. A press beside the thumb
+     belongs to the row. */
+  .ui-time-column__scroll.ui-scroll-area > .ui-time-column__list {
+    margin-inline-end: 0;
+  }
+
+  .ui-time-column__scroll > .ui-scroll-area__track {
+    pointer-events: none;
+  }
+
+  .ui-time-column__scroll .ui-scroll-area__thumb {
+    pointer-events: auto;
+  }
+
   /* The list opens at the chosen time; a font that arrives later must not scroll it. */
   .ui-time-column__list {
     overflow-anchor: none;

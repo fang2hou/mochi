@@ -2,7 +2,7 @@
 
 @layer components {
   .ui-time-picker {
-    width: 132px;
+    width: max(132px, var(--anchor-width, 0px));
     height: min(280px, var(--available-height, 280px));
     overflow: hidden;
   }

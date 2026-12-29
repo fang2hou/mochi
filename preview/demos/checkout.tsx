@@ -613,11 +613,9 @@ function Payment({
         <CardTitle render={<h2 />}>{t.payment}</CardTitle>
       </CardHeader>
       {isDeclined && (
-        <div ref={notice} role="alert">
-          <Notice tone="danger" title={t.declinedTitle}>
-            {t.declinedText}
-          </Notice>
-        </div>
+        <Notice ref={notice} tone="danger" title={t.declinedTitle}>
+          {t.declinedText}
+        </Notice>
       )}
       <PaymentMethodList
         value={method}
