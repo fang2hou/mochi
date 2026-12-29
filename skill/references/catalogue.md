@@ -304,7 +304,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `use-follow-end`: Follows growing content at the end of a `scroll-area` until the user scrolls up.
 - `use-narrow`: Whether the window is narrower than a breakpoint.
 - `use-now`: Live current time for timers and counters.
-- `use-reading`: The heading being read (`useReadingPlace`) and how much of the article has been read (`useReadingShare`), from the ids of its headings.
+- `use-reading`: The heading being read (`useReadingPlace`) and how much of the article has been read, as a number (`useReadingShare`) and as a bar that keeps to the scrolling (`useReadingBar`), from the ids of its headings.
 - `use-steady-text`: Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.
 - `use-takeover`: Focus management for a mode that replaces the current view: claims focus, closes on Escape, and restores focus.
 - `use-wake-lock`: Keeps the screen awake while something has to be scanned.

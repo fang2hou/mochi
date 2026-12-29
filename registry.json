@@ -7665,9 +7665,10 @@
       "name": "use-reading",
       "type": "registry:ui",
       "title": "use-reading",
-      "description": "The heading being read (useReadingPlace) and how much of the article has been read (useReadingShare), from the ids of its headings.",
+      "description": "The heading being read (useReadingPlace) and how much of the article has been read, as a number (useReadingShare) and as a bar that keeps to the scrolling (useReadingBar), from the ids of its headings.",
       "dependencies": ["motion@^14.14.0"],
       "registryDependencies": [
+        "fang2hou/mochi/glide",
         "fang2hou/mochi/reading-place",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together"
