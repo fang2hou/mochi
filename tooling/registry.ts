@@ -3,6 +3,7 @@ import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { withTextsWritten } from "../preview/source-text";
 import { contractProblems, sceneProblems } from "./registry-contracts";
+import { formerFiles, formerUses } from "./former-names";
 import {
   buildItems,
   demoMetaOf,
@@ -46,6 +47,8 @@ for (const [file, source] of await sources("preview/demos", "*.tsx")) {
 }
 
 problems.push(
+  ...formerUses(files, formerFiles(files)),
+  ...formerUses(demoSources, formerFiles(files)),
   ...sceneProblems(await sources("preview/scenes", "*"), new Set(demos.keys())),
 );
 

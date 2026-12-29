@@ -110,15 +110,6 @@ export default {
       "variant comparison",
     ],
   },
-  "anchored-popover": {
-    use: "Open a popup at selected text or any spot",
-    words: [
-      "selection popup",
-      "virtual anchor",
-      "text toolbar",
-      "floating menu",
-    ],
-  },
   "api-reference": {
     use: "Browse endpoints, parameters, and responses",
     words: [
@@ -311,10 +302,6 @@ export default {
       "media container",
     ],
   },
-  caret: {
-    use: "Draw a blinking text cursor in your editor",
-    words: ["blinking cursor", "insertion bar", "text beam", "editor cursor"],
-  },
   carousel: {
     use: "Swipe through a row of equal snapped items",
     words: [
@@ -382,19 +369,6 @@ export default {
       "purchase flow",
       "billing step",
       "order completion",
-    ],
-  },
-  checkpoint: {
-    use: "Mark a spot in chat so users can rewind there",
-    words: [
-      "undo",
-      "revert",
-      "restore",
-      "roll back",
-      "save point",
-      "rewind state",
-      "rollback marker",
-      "chat snapshot",
     ],
   },
   chip: {
@@ -947,8 +921,21 @@ export default {
     ],
   },
   marker: {
-    use: "Mark a date or event break inside a chat flow",
-    words: ["thread divider", "unread line", "system event", "day break"],
+    use: "Mark a date, event, or rewind point in a chat",
+    words: [
+      "thread divider",
+      "unread line",
+      "system event",
+      "day break",
+      "undo",
+      "revert",
+      "restore",
+      "roll back",
+      "save point",
+      "rewind state",
+      "rollback marker",
+      "chat snapshot",
+    ],
   },
   "mcp-servers": {
     use: "Configure external AI tool servers and status",
@@ -1251,7 +1238,7 @@ export default {
     ],
   },
   popover: {
-    use: "Open filters or a few fields right at a button",
+    use: "Open a panel at a button, selected text, or spot",
     words: [
       "hint",
       "tip",
@@ -1262,6 +1249,10 @@ export default {
       "dropdown card",
       "filter popup",
       "callout box",
+      "selection popup",
+      "virtual anchor",
+      "text toolbar",
+      "floating menu",
     ],
   },
   "portal-host": {
@@ -1566,7 +1557,7 @@ export default {
     ],
   },
   select: {
-    use: "Choose from custom options with two lines",
+    use: "Pick from figure data or icon and two-line rows",
     words: [
       "dropdown",
       "select",
@@ -1585,6 +1576,9 @@ export default {
       "choice menu",
       "form dropdown",
       "option list",
+      "options menu",
+      "value picker",
+      "quick dropdown",
     ],
   },
   "selection-indicator": {
@@ -1655,25 +1649,8 @@ export default {
     use: "Let users log into their account",
     words: ["login form", "authentication", "user access", "account entry"],
   },
-  "simple-select": {
-    use: "Turn raw data with figures into a dropdown",
-    words: [
-      "dropdown",
-      "select",
-      "picker",
-      "pull-down",
-      "list",
-      "single choice",
-      "choose one",
-      "radio",
-      "option",
-      "options menu",
-      "value picker",
-      "quick dropdown",
-    ],
-  },
   skeleton: {
-    use: "Hold space for one loading word or picture",
+    use: "Hold space for loading text, tables, or pictures",
     words: [
       "loading",
       "wait",
@@ -1685,17 +1662,6 @@ export default {
       "inline loader",
       "word placeholder",
       "single dummy",
-    ],
-  },
-  "skeleton-shape": {
-    use: "Outline a whole loading paragraph or block",
-    words: [
-      "loading",
-      "wait",
-      "waiting",
-      "busy",
-      "pending",
-      "load",
       "content shimmer",
       "card placeholder",
       "layout loader",
@@ -1752,15 +1718,6 @@ export default {
       "activity spinner",
       "wait indicator",
       "loader",
-    ],
-  },
-  "stable-width-text": {
-    use: "Swap known labels without shifting neighbors",
-    words: [
-      "fixed width label",
-      "steady button text",
-      "zero shift text",
-      "label swap",
     ],
   },
   "stat-tile": {
@@ -1897,7 +1854,7 @@ export default {
     ],
   },
   "text-morph": {
-    use: "Morph numbers or short words smoothly in place",
+    use: "Morph numbers or words in place without shifting",
     words: [
       "animation",
       "fade",
@@ -1910,6 +1867,10 @@ export default {
       "rolling text",
       "number transition",
       "string swap",
+      "fixed width label",
+      "steady button text",
+      "zero shift text",
+      "label swap",
     ],
   },
   textarea: {
@@ -2002,12 +1963,12 @@ export default {
     ],
   },
   toggle: {
-    use: "Keep a single action pressed like a pin",
-    words: ["stateful button", "latch button", "pin action", "pressed state"],
-  },
-  "toggle-group": {
-    use: "Group stay-pressed buttons to pick options",
+    use: "Keep buttons pressed like pins, alone or grouped",
     words: [
+      "stateful button",
+      "latch button",
+      "pin action",
+      "pressed state",
       "multiple",
       "multi-select",
       "checkboxes",
@@ -2097,15 +2058,6 @@ export default {
       "translated strings",
       "language context",
       "locale setup",
-    ],
-  },
-  "use-scale-correction": {
-    use: "Keep rounded corners crisp while scaling boxes",
-    words: [
-      "radius compensation",
-      "scale distortion",
-      "corner math",
-      "motion hook",
     ],
   },
   "version-list": {

@@ -1,14 +1,14 @@
 # marker
 
-Inline non-message divider in a chat thread for states, events, dates, or section breaks.
+Inline non-message divider in a chat thread for states, events, dates, or section breaks. `Checkpoint` is a shorthand for a point in the thread to return to.
 
-Not for: agent steps (`agent-steps`), an actionable error (`error-banner`), or a layout divider (`separator`).
+Not for: agent steps (`agent-steps`), an actionable error (`notice`), or a layout divider (`separator`).
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz marker
 ```
 
-Files: `marker.tsx`, `marker.css`. Comes with: `icon`, `part`, `shimmer-text`, `state-sign`. npm: `lucide-react@^1.91.0`.
+Files: `marker.tsx`, `marker.css`. Comes with: `icon`, `marker-return`, `metadata`, `part`, `shimmer-text`, `state-sign`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -19,6 +19,9 @@ Files: `marker.tsx`, `marker.css`. Comes with: `icon`, `part`, `shimmer-text`, `
   - `leading`: Instead of a sign or an icon, such as a `Spinner`.
   - `working`: Something goes on: light passes over the words, and a screen reader says them.
   - `action`: One small button, such as try again.
+- `Checkpoint`: `name: string`, `at?: ReactNode`, `onReturn?: () => void`, `returnLabel?: string`; plus the props of `<div>`
+  - `name`: What was done up to here, in a few words.
+  - `onReturn`: Takes the conversation back to this point. Do it at once and offer the undo in a `toast`.
 
 ## Types
 

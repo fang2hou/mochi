@@ -10,12 +10,11 @@ import { ContentTransition } from "../registry/ui/content-transition";
 import { DateLabel } from "../registry/ui/date-label";
 import { ElapsedTime } from "../registry/ui/elapsed-time";
 import { EmptyState } from "../registry/ui/empty-state";
-import { ErrorBanner } from "../registry/ui/error-banner";
+import { Notice } from "../registry/ui/notice";
 import { ErrorBoundary } from "../registry/ui/error-boundary";
 import { Marker } from "../registry/ui/marker";
 import { InlineMeta } from "../registry/ui/metadata";
 import { Meter } from "../registry/ui/meter";
-import { Notice } from "../registry/ui/notice";
 import { Page, PageBody } from "../registry/ui/page";
 import { PageContents } from "../registry/ui/page-contents";
 import { PageHeader, PageTitle } from "../registry/ui/page-header";
@@ -174,11 +173,6 @@ export const display = {
         <p>Write the first one.</p>
       </div>
     ),
-    act: "none",
-  },
-  "error-banner": {
-    mochi: ({ turn }) => <ErrorBanner>The usage is missing {turn}</ErrorBanner>,
-    bare: ({ turn }) => <p role="alert">The usage is missing {turn}</p>,
     act: "none",
   },
   "error-boundary": {

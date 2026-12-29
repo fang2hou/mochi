@@ -34,7 +34,7 @@ import {
   DrawerTitle,
 } from "../../registry/ui/drawer";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
@@ -51,7 +51,7 @@ import { OrderSummary } from "../../registry/ui/order-summary";
 import { Page } from "../../registry/ui/page";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { formatDate } from "../../registry/ui/time-format";
 import { Timeline, TimelineItem } from "../../registry/ui/timeline";
 import { ToastProvider, useToast } from "../../registry/ui/toast";
@@ -584,7 +584,7 @@ function NewOrder({ open, onOpenChange, onAdd }: NewOrderProps) {
             >
               <Field>
                 <FieldLabel>{t.article}</FieldLabel>
-                <SimpleSelect
+                <Select
                   label={t.article}
                   options={[
                     { value: "bowl", label: t.bowl },
@@ -950,7 +950,7 @@ function BeforeTheOrders() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.failedTitle}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

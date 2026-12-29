@@ -10,7 +10,7 @@ export default {
     stoppedNote: "종료 시각을 until로 전달하면 해당 시점에 타이머가 멈춥니다.",
     minutes: "분 단위 경과",
     minutesNote:
-      "분 단위로만 보여 줄 때는 15초마다 갱신되는 ElapsedMinutes를 사용합니다.",
+      'unit="minutes"로 설정하면 정수 분만 표시하고 1분마다 갱신됩니다.',
     languages: "다국어 표기",
     scene: "녹음 타이머",
     sceneNote: "",

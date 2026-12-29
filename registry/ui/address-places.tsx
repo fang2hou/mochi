@@ -31,7 +31,6 @@ import {
 import { AddressPath } from "./address-path";
 import { useAddressContext } from "./address-root";
 import { asTyped, counted } from "./address-texts";
-import { AnchoredPopover } from "./anchored-popover";
 import { useAnnouncement } from "./announcement";
 import { besideOf, type Direction } from "./beside";
 import { Field, FieldLabel, FieldMessage } from "./field";
@@ -39,6 +38,7 @@ import { FieldBox, fieldIconSize } from "./field-box";
 import { Icon } from "./icon";
 import { isComposing } from "./is-composing";
 import { textIn } from "./locale";
+import { Popover, PopoverContent } from "./popover";
 import { usePresence } from "./presence";
 import { pressClass } from "./press";
 import { ShimmerText } from "./shimmer-text";
@@ -503,36 +503,42 @@ export function AddressPlaces({
         </span>
       </FieldBox>
       <FieldMessage error={error ?? trouble}>{description}</FieldMessage>
-      <AnchoredPopover
+      <Popover
         open={open}
-        anchor={box}
-        onClose={state.leave}
-        role="presentation"
-        returnFocus={false}
-        lockSide
-        staysOnAxis
-        className="ui-address-panel"
+        onOpenChange={(next) => {
+          if (!next) state.leave();
+        }}
       >
-        <AddressPanel
-          id={listId}
-          label={text.names}
-          language={language}
-          stage={
-            choices === undefined
-              ? `${base.length} ${base.map(({ name }) => name).join(" ")}`
-              : "choices"
-          }
-          groups={groups}
-          active={marked}
-          chosen={path[base.length]?.name}
-          isLoading={
-            choices === undefined && places === undefined && !state.hasFailed
-          }
-          notice={notice}
-          onActive={setActive}
-          onChoose={choose}
-        />
-      </AnchoredPopover>
+        <PopoverContent
+          anchor={box}
+          align="start"
+          role="presentation"
+          finalFocus={false}
+          lockSide
+          collisionAvoidance={{ fallbackAxisSide: "none" }}
+          className="ui-address-panel"
+        >
+          <AddressPanel
+            id={listId}
+            label={text.names}
+            language={language}
+            stage={
+              choices === undefined
+                ? `${base.length} ${base.map(({ name }) => name).join(" ")}`
+                : "choices"
+            }
+            groups={groups}
+            active={marked}
+            chosen={path[base.length]?.name}
+            isLoading={
+              choices === undefined && places === undefined && !state.hasFailed
+            }
+            notice={notice}
+            onActive={setActive}
+            onChoose={choose}
+          />
+        </PopoverContent>
+      </Popover>
       {region}
     </Field>
   );

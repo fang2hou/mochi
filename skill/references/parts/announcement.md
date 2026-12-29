@@ -2,7 +2,7 @@
 
 Polite screen reader live-region announcement for state changes without visible text.
 
-Not for: errors (`error-banner`) or toasts (`toast`), which already announce.
+Not for: errors (`notice`) or toasts (`toast`), which already announce.
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz announcement

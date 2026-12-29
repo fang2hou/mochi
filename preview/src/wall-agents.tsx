@@ -35,7 +35,7 @@ import {
 import { AgentSteps } from "../../registry/ui/agent-steps";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SourceList, InlineCitation } from "../../registry/ui/citation";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { Textarea } from "../../registry/ui/textarea";
 import { formatClock } from "../../registry/ui/time-format";
 import { useLanguage, useTexts } from "./language";
@@ -362,9 +362,9 @@ export function ApprovalPiece() {
       <div className="pv-piece__head">
         <h2>{t.approval}</h2>
         <Badge size="row" tone={approvalTones[state]}>
-          <StableWidthText
+          <TextMorph
             align="center"
-            current={t.approvalState[state]}
+            text={t.approvalState[state]}
             variants={Object.values(t.approvalState)}
           />
         </Badge>

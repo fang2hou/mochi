@@ -6,7 +6,7 @@ Isolates a UI section so runtime errors leave the rest of the page working.
 bunx mochi@https://mochi.fang2hou.com/setup.tgz error-boundary
 ```
 
-Files: `error-boundary.tsx`. Comes with: `button`, `card`, `error-banner`, `error-reports`, `page`, `toast`, `ui-text`.
+Files: `error-boundary.tsx`. Comes with: `button`, `card`, `error-reports`, `notice`, `page`, `toast`, `ui-text`.
 
 ## Components
 

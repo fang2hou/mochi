@@ -32,7 +32,7 @@ const countingTabs = 4;
 const timingTabs = 2;
 
 // Nothing of these stands in the page by itself.
-const withoutCase = new Set(["lazy-module", "use-scale-correction"]);
+const withoutCase = new Set(["lazy-module"]);
 
 const restingRoutes = ["", "chat", "tokens"];
 const patienceMs = 10_000;

@@ -1,5 +1,12 @@
 import { Bed } from "lucide-react";
-import { type ComponentType, StrictMode } from "react";
+import {
+  type ComponentType,
+  type ReactNode,
+  StrictMode,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { Availability } from "../registry/ui/availability";
 import { Calendar } from "../registry/ui/calendar";
@@ -28,6 +35,7 @@ import {
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../registry/ui/menu";
 import { PageContents } from "../registry/ui/page-contents";
 import { Pagination } from "../registry/ui/pagination";
+import { Popover, PopoverContent } from "../registry/ui/popover";
 import { ScrollArea } from "../registry/ui/scroll-area";
 import { SearchField } from "../registry/ui/search-field";
 import { SecretField } from "../registry/ui/secret-field";
@@ -147,6 +155,45 @@ const moments = (zone: { readonly timeZone?: string }) => () => (
   </UiTextProvider>
 );
 
+// A panel without a trigger: the app opens it and says what it hangs on.
+function Hanging({ stays = false }: { readonly stays?: boolean }) {
+  const anchor = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button ref={anchor} onClick={() => setOpen(true)}>
+        Open
+      </button>
+      <button style={{ marginLeft: 400 }}>Outside</button>
+      <Popover
+        open={open}
+        disablePointerDismissal={stays}
+        onOpenChange={(next) => {
+          tell("closed");
+          setOpen(next);
+        }}
+      >
+        <PopoverContent anchor={anchor} aria-label="Panel">
+          <button onClick={() => setOpen(false)}>Done</button>
+        </PopoverContent>
+      </Popover>
+    </>
+  );
+}
+
+function InAnotherWindow({ children }: { readonly children: ReactNode }) {
+  const [body, setBody] = useState<HTMLElement>();
+  return (
+    <>
+      <iframe
+        title="Window"
+        ref={(frame) => setBody(frame?.contentDocument?.body)}
+      />
+      {body !== undefined && createPortal(children, body)}
+    </>
+  );
+}
+
 const hours = Array.from({ length: 40 }, (_, index) => `Hour ${index}`);
 
 export const cases = {
@@ -165,6 +212,18 @@ export const cases = {
         ))}
       </SelectContent>
     </Select>
+  ),
+  hanging: () => <Hanging />,
+  "hanging-and-stays": () => <Hanging stays />,
+  "hanging-in-a-dialog": () => (
+    <dialog ref={(dialog) => dialog?.showModal()}>
+      <Hanging />
+    </dialog>
+  ),
+  "hanging-in-a-window": () => (
+    <InAnotherWindow>
+      <Hanging />
+    </InAnotherWindow>
   ),
   ...heldParts,
   words: () => (

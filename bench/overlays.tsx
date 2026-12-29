@@ -9,7 +9,7 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
   Accordion,
   AccordionItem,
@@ -17,7 +17,6 @@ import {
   AccordionTrigger,
 } from "../registry/ui/accordion";
 import { ConfirmDialog } from "../registry/ui/alert-dialog";
-import { AnchoredPopover } from "../registry/ui/anchored-popover";
 import { Button } from "../registry/ui/button";
 import {
   Collapsible,
@@ -82,26 +81,6 @@ function Confirm({ turn }: Turn) {
         onCancel={close}
         onConfirm={close}
       />
-    </>
-  );
-}
-
-function Anchored({ turn }: Turn) {
-  const [open, setOpen] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  return (
-    <>
-      <Button tone="secondary" ref={trigger} onClick={() => setOpen(!open)}>
-        Remove {turn}
-      </Button>
-      <AnchoredPopover
-        open={open}
-        anchor={trigger}
-        onClose={() => setOpen(false)}
-        label="Remove"
-      >
-        <button type="button">Remove it</button>
-      </AnchoredPopover>
     </>
   );
 }
@@ -206,7 +185,6 @@ export const overlays = {
       </BaseAlertDialog.Root>
     ),
   },
-  "anchored-popover": { mochi: Anchored, bare: BarePopover },
   collapsible: {
     mochi: ({ turn }) => (
       <Collapsible>

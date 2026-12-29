@@ -103,8 +103,26 @@ import { Icon } from "./icon";
     not: "numeric strings like ZIP codes (`input`), or approximate values (`slider`).",
   },
   select: {
-    use: "One or more of 5 to 20 known options, composed as JSX.",
+    use: "Selects one or more of 5 to 20 known options: pass an array to `options` (with optional tags and aligned columns of figures), or compose JSX children for groups, multiple values, and custom rows.",
     not: "2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).",
+    sample: `<Select
+  label="Timeframe"
+  defaultValue="week"
+  options={[
+    { value: "week", label: "Weekly" },
+    { value: "month", label: "Monthly" },
+  ]}
+/>
+
+<Select items={{ week: "Weekly", month: "Monthly" }} defaultValue="week">
+  <SelectTrigger aria-label="Timeframe">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="week">Weekly</SelectItem>
+    <SelectItem value="month">Monthly</SelectItem>
+  </SelectContent>
+</Select>`,
   },
   "code-input": {
     use: 'One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Password managers stay away; `source="authenticator"` lets them fill the code, and `pasteButton` puts a button of ours in the place of their sign.',
@@ -116,10 +134,6 @@ import { Icon } from "./icon";
   invalid={isWrong}
   feedback={feedback}
 />`,
-  },
-  "simple-select": {
-    use: "Data-driven `select` from an options array, with aligned columns of metrics.",
-    not: "options needing custom layout (`select`).",
   },
   combobox: {
     use: "Filtering many options by typing; multi-select renders chips. With `create` it also takes what is typed and in no list, such as the email address of a guest: the function returns the new value, or undefined where the text cannot be one. With `multiple`, a comma ends an entry and several can be pasted at once.",
@@ -218,19 +232,15 @@ import { Icon } from "./icon";
   },
   "segmented-control": {
     use: "One of 2 to 4 visible short options, like a view, mode, or period.",
-    not: "full content panels (`tabs`), or multi-select (`toggle-group`).",
+    not: "full content panels (`tabs`), or multi-select (`toggle`).",
   },
   tabs: {
     use: "Switches between related content panels. Panels never drive container width; in a shrink-to-fit parent, the tab list or explicit `width` sets it.",
     not: "choosing a value (`segmented-control`), or navigating between pages (links).",
   },
   toggle: {
-    use: "One button that stays pressed: a filter, a pin.",
-    not: "a setting in a form (`switch`).",
-  },
-  "toggle-group": {
-    use: "Grouped toggles with single or multiple selection.",
-    not: "choosing one option from a small set (`segmented-control`).",
+    use: "Button that stays pressed, like a filter or a pin. Use `ToggleGroup` to combine several with single or multiple selection.",
+    not: "a setting in a form (`switch`), or choosing exactly one of a few options (`segmented-control`).",
   },
   dialog: {
     use: "Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen. Pressing outside does not close it, preventing accidental loss of typed input unless `disablePointerDismissal={false}` is set. Escape and the close button always close it unless `locked`.",
@@ -241,12 +251,8 @@ import { Icon } from "./icon";
     not: "notifications (`toast`), or undoable actions (run first, offer undo in `toast`).",
   },
   popover: {
-    use: "Anchored popup for filters, details, or two to three fields.",
+    use: "Anchored popup for filters, details, or two to three fields. Without a trigger, control `open` and pass `anchor` (an element or text selection) to `PopoverContent`.",
     not: "commands (`menu`), or hover hints (`tooltip`).",
-  },
-  "anchored-popover": {
-    use: "Programmatic popover anchored to an element or text selection.",
-    not: "a popup with its own trigger (`popover`).",
   },
   tooltip: {
     use: "Control label or shortcut shown on hover and focus.",
@@ -320,8 +326,8 @@ const id = toast.add({
     not: "status (`badge`) or filter buttons (`toggle`).",
   },
   "text-morph": {
-    use: "Animates in-place changes to short text, numbers, titles, or commands: shared characters stay in place, changed ones crossfade, and trailing content moves smoothly.",
-    not: "fixed-set labels needing constant width (`stable-width-text`), larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).",
+    use: "Animates in-place changes to short text, numbers, titles, or commands: shared characters stay put, changed ones crossfade, and trailing content moves smoothly. Pass `variants` to keep the width of the longest option so neighboring elements do not shift.",
+    not: "larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).",
   },
   crossfade: {
     use: "Shared crossfade curve for in-place transitions where outgoing and incoming opacities always sum to 1.",
@@ -356,10 +362,6 @@ const id = toast.add({
   "segment-layout": {
     use: "Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.",
   },
-  "stable-width-text": {
-    use: "Morphs between a known set of strings at the widest label’s width, using `text-morph` character transitions.",
-    not: "dynamic text or numbers (`text-morph`).",
-  },
   avatar: {
     use: "A person’s photo, short name, or initials; group with `AvatarGroup`.",
   },
@@ -372,12 +374,9 @@ const id = toast.add({
     not: "progress (`progress`).",
   },
   skeleton: {
-    use: "Loading placeholder bar sized to a single word, image, or button.",
-    not: "text blocks, lists, tables, cards, or charts (`skeleton-shape`), or button actions (`feedback`).",
-  },
-  "skeleton-shape": {
-    use: "Height-matched loading placeholders for text blocks, lists, tables, cards, or charts inside a `SkeletonGroup` (announced once to screen readers), animated via `ContentTransition`.",
-    not: "a single value (`skeleton`), pending button actions (`feedback`), or unshaped loading (`spinner`).",
+    use: "Loading placeholders. `SkeletonShape` matches the height of text blocks, lists, tables, cards, or charts inside a `SkeletonGroup` (announced once to screen readers), animated with `ContentTransition`. `Skeleton` is a bare bar for a single word, an image, or a custom layout.",
+    not: "pending button actions (`feedback`), or unshaped loading (`spinner`).",
+    with: ["skeleton-shape"],
   },
   kbd: { use: "Displays a key or shortcut inline or at row end." },
   separator: {
@@ -408,13 +407,6 @@ const id = toast.add({
   "shimmer-text": {
     use: "Short active-status text with a soft white shimmer sweep while work runs; customize color via `--shimmer-color`.",
     not: "static callouts (`badge`, `notice`), or long-form body text.",
-  },
-  "error-banner": {
-    use: "Section-level error message and next step: a strong `Notice` in the danger tone.",
-    not: "informational callouts (`notice`), or field errors (`field`).",
-    sample: `<ErrorBanner action={<Button size="compact">Try again</Button>}>
-  Failed to load usage
-</ErrorBanner>`,
   },
   surface: {
     use: "Background container with themed corners for custom layouts.",
@@ -658,8 +650,8 @@ const id = toast.add({
     use: "Top bar of a screen: current location, title, and actions.",
   },
   notice: {
-    use: "Persistent inline callout for a page or section. `emphasis` is `quiet` as a rule and `strong` for the one message that must not be missed.",
-    not: "alerts (`toast`), or recoverable errors (`error-banner`).",
+    use: "Persistent inline callout for a page or section. Use `quiet` `emphasis` by default, reserving `strong` for a single message that must not be missed. `ErrorBanner` is a shorthand for a failure and its next step.",
+    not: "alerts (`toast`), or field errors (`field`).",
   },
   "stat-tile": {
     use: "A labeled metric; one in a group can be marked primary. `change` takes a `StatChange` against an earlier figure; `null` keeps its line while it loads.",
@@ -667,14 +659,16 @@ const id = toast.add({
   },
   "empty-state": {
     use: "Placeholder for an empty list or view, with a first action.",
-    not: "loading (`skeleton`) or errors (`error-banner`).",
+    not: "loading (`skeleton`) or errors (`notice`).",
   },
   "action-bar": { use: "Actions on a selection, floating over the content." },
   "error-boundary": {
     use: "Isolates a UI section so runtime errors leave the rest of the page working.",
   },
   "date-label": { use: "A date in words with its weekday." },
-  "elapsed-time": { use: "Live timer from a start time." },
+  "elapsed-time": {
+    use: 'Live timer counting up from a start time, formatted as a clock with seconds or as whole minutes with `unit="minutes"`.',
+  },
   calendar: {
     use: 'Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onValueChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses; with `unit="nights"` a stay may end on the day the next guest arrives. `dayNote` puts a price or a word under a day.',
     not: "a date in a form (`date-picker`).",
@@ -693,13 +687,12 @@ const id = toast.add({
   },
   "content-transition": {
     use: "Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration.",
-    not: "tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), fixed-set labels (`stable-width-text`), or streaming text.",
+    not: "tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), or streaming text.",
   },
   presence: {
     use: "Enter and exit animations for custom elements.",
     not: "overlays; each animates itself.",
   },
-  caret: { use: "Visual text cursor for a custom editor." },
   "lazy-module": {
     use: "Loads a heavy component on hover or idle without a flash.",
   },
@@ -713,9 +706,6 @@ const id = toast.add({
   },
   "glow-bounds": {
     use: "Measures how far `success-glow` can extend on each side of a control, and makes the mask with which it runs out.",
-  },
-  "use-scale-correction": {
-    use: "Preserves corner radius while Motion scales a box. Apply to a text-free surface and layer text above so characters aren’t stretched. Keep the box at least twice its radius high.",
   },
   "selection-indicator": {
     use: "Sliding background for the selected item in a custom control. Place it first in the track. Give items `color: var(--ground-ink, var(--color-text-2))` and a radius, set hover or other text colors via `--track-ink`, set `isolation: isolate` on the track, and style `[data-selected]` bold—the component delays it until the background arrives.",
@@ -744,9 +734,6 @@ const id = toast.add({
     use: "Label, description, and card wrapper for a checkbox, radio, or switch.",
   },
   glide: { use: "Springs for motion along a single axis." },
-  "elapsed-minutes": {
-    use: "Live whole minutes elapsed since a given time.",
-  },
   "time-format": {
     use: "Locale-aware clock times, durations, and dates.",
   },
@@ -831,7 +818,7 @@ const id = toast.add({
   },
   "model-picker": {
     use: "Subtle side-by-side menus for model selection and reasoning effort in a `composer` toolbar.",
-    not: "a form dropdown (`simple-select`).",
+    not: "a form dropdown (`select`).",
   },
   "context-meter": {
     use: "Compact ring showing context window usage in a `composer` row, with a breakdown on hover or press.",
@@ -896,10 +883,6 @@ const id = toast.add({
   ]}
 />`,
   },
-  "parcel-track": {
-    use: "The former name of `step-track`, for code written with it.",
-    not: "new code (`step-track`).",
-  },
   price: {
     use: "What something costs: `before` for a former price, `from` for the least of several, `per` for a unit or a period. Screen readers hear which amount is which.",
     not: "the sum of an order (`order-summary`), or a figure of a report (`stat-tile`).",
@@ -942,15 +925,11 @@ const id = toast.add({
   },
   "version-list": {
     use: "The versions of a text, to look at and restore.",
-    not: "points of a conversation (`checkpoint`), or versions of a sent message (`message-editor`).",
+    not: "points of a conversation (`marker`), or versions of a sent message (`message-editor`).",
   },
   availability: {
     use: "Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone.",
     not: "a single date (`calendar`), or a start and end time for one person (`time-range-picker`).",
-  },
-  checkpoint: {
-    use: "Restore point between two turns in a conversation.",
-    not: "date dividers (`date-label`).",
   },
   approval: {
     use: "Inline permission prompt before an agent acts; the chosen decision replaces the buttons. Includes an input for alternative instructions unless `hideReply` is set.",
@@ -977,12 +956,12 @@ const id = toast.add({
     not: "a few turns in an already scrolling page (`Conversation` from `message`) or a record list (`list`).",
   },
   marker: {
-    use: "Inline non-message divider in a chat thread for states, events, dates, or section breaks.",
-    not: "agent steps (`agent-steps`), an actionable error (`error-banner`), or a layout divider (`separator`).",
+    use: "Inline non-message divider in a chat thread for states, events, dates, or section breaks. `Checkpoint` is a shorthand for a point in the thread to return to.",
+    not: "agent steps (`agent-steps`), an actionable error (`notice`), or a layout divider (`separator`).",
   },
   suggestion: {
     use: "One-press prompt chips at the start of a chat or after a reply.",
-    not: "filters (`toggle-group`), commands (`menu`), or pending approvals (`approval`).",
+    not: "filters (`toggle`), commands (`menu`), or pending approvals (`approval`).",
   },
   "chat-scroll": {
     use: "Manages `chat-thread` scroll: auto-follow, release, and anchor.",
@@ -1039,7 +1018,7 @@ const id = toast.add({
   },
   announcement: {
     use: "Polite screen reader live-region announcement for state changes without visible text.",
-    not: "errors (`error-banner`) or toasts (`toast`), which already announce.",
+    not: "errors (`notice`) or toasts (`toast`), which already announce.",
   },
   "file-name": {
     use: "File type, formatted size, and middle-truncated filename preserving the extension.",

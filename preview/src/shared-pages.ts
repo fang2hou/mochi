@@ -1,6 +1,14 @@
-// Parts that are another one with its props set and stand on the page of that one, at this example.
+// Parts without a page of their own and those of earlier versions: an address with the name leads to this example, and a
+// search for it finds the page.
 export const sharedPages: Readonly<Record<string, string>> = {
+  "anchored-popover": "popover/confirm",
+  checkpoint: "marker/return-point",
   "code-versions": "code-block/languages",
+  "elapsed-minutes": "elapsed-time/minutes",
   "error-banner": "notice/failed",
   "parcel-track": "step-track/on-its-way",
+  "simple-select": "select/basic",
+  "skeleton-shape": "skeleton/basic",
+  "stable-width-text": "text-morph/stable-width",
+  "toggle-group": "toggle/group",
 };

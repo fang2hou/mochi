@@ -9,6 +9,7 @@ import {
 import { basics } from "../registry/setup/mochi.mjs";
 import { groupNames, groups } from "../preview/src/groups";
 import { setupCommand } from "./brand";
+import { formerFiles, formerTable } from "./former-names";
 import { defaultManager } from "./package-managers";
 import { partNotes } from "./parts";
 import type { RegistryItem } from "./registry-items";
@@ -16,11 +17,13 @@ import { themePage } from "./theme-page";
 
 const references = "skill/references";
 const entry = "skill/SKILL.md";
+const changePage = `${references}/change.md`;
 
-const withBasics = (page: string) =>
-  page.replace(
-    /(<!-- BEGIN:basics.*-->)[\s\S]*(<!-- END:basics -->)/,
-    (_, begin, end) => `${begin}\n\n${basics}\n\n${end}`,
+// A page written by hand but for what stands between its two marks.
+const withPart = (path: string, name: string, text: string) =>
+  readFileSync(join(import.meta.dir, "..", path), "utf8").replace(
+    new RegExp(`(<!-- BEGIN:${name}.*-->)[\\s\\S]*(<!-- END:${name} -->)`),
+    (_, begin, end) => `${begin}\n\n${text}\n\n${end}`,
   );
 
 export function skillPages(input: {
@@ -38,9 +41,10 @@ export function skillPages(input: {
   });
   return {
     pages: new Map([
+      [entry, withPart(entry, "basics", basics)],
       [
-        entry,
-        withBasics(readFileSync(join(import.meta.dir, "..", entry), "utf8")),
+        changePage,
+        withPart(changePage, "former", formerTable(formerFiles(input.files))),
       ],
       [
         `${references}/catalogue.md`,

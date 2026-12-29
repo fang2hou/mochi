@@ -1,4 +1,5 @@
 import { brand } from "./brand";
+import { formerFiles } from "./former-names";
 import { partNotes } from "./parts";
 import { type PlexFont, plexFonts, plexWeights } from "./plex-fonts";
 import { importsOf, resolveSibling } from "./registry-contracts";
@@ -177,7 +178,10 @@ export function demoMetaOf(source: string): DemoMeta | undefined {
 
 // Tools for agents search the name and the description, so each part says there what it is for.
 function purposeOf(name: string) {
-  const use = partNotes[name]?.use;
+  const use = (
+    partNotes[name] ??
+    Object.values(partNotes).find((note) => note.with?.includes(name))
+  )?.use;
   return use === undefined ? {} : { description: use.replaceAll("`", "") };
 }
 
@@ -197,6 +201,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
     )
       ownerOfSheet.set(name, itemNameOf(name));
 
+  const former = formerFiles(input.files);
   const components = codeFiles.map((file): RegistryItem => {
     const name = itemNameOf(file);
     const imports = importsOf(input.files.get(file) ?? "");
@@ -220,7 +225,11 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
       name,
       type: "registry:ui",
       title: demo?.title.en ?? name,
-      ...purposeOf(name),
+      ...(former.has(name)
+        ? {
+            description: `A former name. ${former.get(name)?.[0]?.instead.replaceAll("`", "")}`,
+          }
+        : purposeOf(name)),
       ...(demo === undefined ? {} : { categories: [demo.group] }),
       dependencies: [...packages]
         .filter((each) => !providedByTheProject.has(each))
@@ -321,7 +330,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
     title: "Everything",
     description: "Every component, hook, and helper with the theme.",
     registryDependencies: parts
-      .filter((item) => !optional.has(item.name))
+      .filter(({ name }) => !optional.has(name) && !former.has(name))
       .map((item) => address(item.name)),
   };
   return [all, setup, ...parts];

@@ -17,13 +17,12 @@ import {
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { CopyButton } from "../../registry/ui/copy-button";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner, Notice } from "../../registry/ui/notice";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import { Shortcut } from "../../registry/ui/kbd";
 import { MessageRating, type Rating } from "../../registry/ui/message";
 import { InlineMeta } from "../../registry/ui/metadata";
-import { Notice } from "../../registry/ui/notice";
 import { Page } from "../../registry/ui/page";
 import { PageContents } from "../../registry/ui/page-contents";
 import { Prose, ProseTable } from "../../registry/ui/prose";
@@ -39,7 +38,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "../../registry/ui/sidebar";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Surface } from "../../registry/ui/surface";
 import { Textarea } from "../../registry/ui/textarea";
@@ -614,7 +613,7 @@ function Guide() {
                 {t.search}
               </Button>
             )}
-            <SimpleSelect
+            <Select
               label={t.version}
               value={version}
               onValueChange={setVersion}
@@ -829,7 +828,7 @@ function BeforeTheText() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.failedTitle}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

@@ -4,7 +4,7 @@ import { Button } from "../../registry/ui/button";
 import { Icon, StopGlyph } from "../../registry/ui/icon";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
 import { Spinner } from "../../registry/ui/spinner";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { Surface } from "../../registry/ui/surface";
 import {
   type DemoMeta,
@@ -292,8 +292,8 @@ function Ending() {
         }
         onClick={() => setWorking(!working)}
       >
-        <StableWidthText
-          current={working ? t.stop : t.start}
+        <TextMorph
+          text={working ? t.stop : t.start}
           variants={[t.stop, t.start]}
           align="center"
         />

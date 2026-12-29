@@ -10,7 +10,7 @@ export default {
     stoppedNote: "Passez until pour figer le compteur à un horodatage de fin.",
     minutes: "Minutes écoulées",
     minutesNote:
-      "Utilisez ElapsedMinutes pour afficher le temps en minutes ; la valeur s’actualise toutes les 15 secondes.",
+      'Avec unit="minutes", affiche des minutes entières et se met à jour chaque minute.',
     languages: "Autres langues",
     scene: "Chronomètre d’enregistrement",
     sceneNote: "",

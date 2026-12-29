@@ -37,7 +37,7 @@ import {
   DrawerTitle,
 } from "../../registry/ui/drawer";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner, Notice } from "../../registry/ui/notice";
 import { FeedbackButton } from "../../registry/ui/feedback";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
 import { type ChangedFile, FileChanges } from "../../registry/ui/file-changes";
@@ -51,7 +51,6 @@ import {
   ListText,
 } from "../../registry/ui/list";
 import { DescriptionList } from "../../registry/ui/metadata";
-import { Notice } from "../../registry/ui/notice";
 import { Page, PageBody, PageColumn } from "../../registry/ui/page";
 import {
   PageHeader,
@@ -824,7 +823,7 @@ function SkillStates() {
           {state === "broken" ? (
             <ErrorBanner
               title={t.broken}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

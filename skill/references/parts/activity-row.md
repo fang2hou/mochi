@@ -6,7 +6,7 @@ Shared row primitive for agent activity (icon, label, time, and expandable detai
 bunx mochi@https://mochi.fang2hou.com/setup.tgz activity-row
 ```
 
-Files: `activity-row.tsx`, `activity-row.css`. Comes with: `announcement`, `collapsible`, `content-transition`, `feedback`, `icon`, `letter-transition`, `part`, `press`, `run-state`, `spinner`, `stable-width-text`, `text-morph`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.
+Files: `activity-row.tsx`, `activity-row.css`. Comes with: `announcement`, `collapsible`, `content-transition`, `feedback`, `icon`, `letter-transition`, `part`, `press`, `run-state`, `spinner`, `text-morph`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

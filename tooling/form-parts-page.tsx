@@ -45,7 +45,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../registry/ui/select";
-import { SimpleSelect } from "../registry/ui/simple-select";
 import { Slider } from "../registry/ui/slider";
 import { Switch } from "../registry/ui/switch";
 import { Textarea } from "../registry/ui/textarea";
@@ -235,13 +234,11 @@ const cases: readonly Case[] = [
     ),
   },
   {
-    part: "simple-select",
+    part: "select-options",
     first: "apple",
     sends: ["apple", "cherry"],
     steps: [["press", "[role=combobox]"], cherry],
-    draw: (props) => (
-      <SimpleSelect label="Label" options={options} {...props} />
-    ),
+    draw: (props) => <Select label="Label" options={options} {...props} />,
   },
   {
     part: "combobox",

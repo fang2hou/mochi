@@ -31,8 +31,6 @@ export interface StepTrackProps extends Omit<ComponentProps<"ol">, "children"> {
   readonly doneText?: string;
   readonly failedText?: string;
   readonly cancelledText?: string;
-  // Further names for its pieces, for a sheet that knows them by others.
-  readonly pieces?: Readonly<Record<"mark" | "title" | "note", string>>;
 }
 
 // A fixed way and where one is on it: a quiet line with a stop for each step, filled as far as it has come.
@@ -46,7 +44,6 @@ export function StepTrack({
   doneText,
   failedText,
   cancelledText,
-  pieces,
   className,
   ...rest
 }: StepTrackProps) {
@@ -84,7 +81,7 @@ export function StepTrack({
         const spoken = step.failed ? text.failed : text.done;
         const words = (
           <>
-            <span className={classes("ui-step-track__title", pieces?.title)}>
+            <span className="ui-step-track__title">
               {step.label}
               {(state === "done" || step.failed) && (
                 <span className="ui-spoken"> {spoken}</span>
@@ -94,12 +91,7 @@ export function StepTrack({
               <Badge>{text.cancelled}</Badge>
             ) : (
               step.note !== undefined && (
-                <span
-                  className={classes(
-                    "ui-step-track__note ui-tabular",
-                    pieces?.note,
-                  )}
-                >
+                <span className="ui-step-track__note ui-tabular">
                   {step.note}
                 </span>
               )
@@ -117,10 +109,7 @@ export function StepTrack({
             data-passed={index < furthest || undefined}
             aria-current={isPressed ? undefined : here}
           >
-            <span
-              className={classes("ui-step-track__mark", pieces?.mark)}
-              aria-hidden
-            >
+            <span className="ui-step-track__mark" aria-hidden>
               {step.failed && <StateSign tone="danger" />}
             </span>
             {isPressed ? (

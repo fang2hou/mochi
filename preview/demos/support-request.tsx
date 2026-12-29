@@ -20,7 +20,7 @@ import { Badge } from "../../registry/ui/badge";
 import { Button, IconButton } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { ContentTransition } from "../../registry/ui/content-transition";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { FeedbackButton } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import {
@@ -38,7 +38,7 @@ import {
 } from "../../registry/ui/page-header";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Surface } from "../../registry/ui/surface";
 import { Textarea } from "../../registry/ui/textarea";
@@ -598,7 +598,7 @@ function Request() {
         <PageHeader>
           <PageTitle title={t.subject} />
           <PageHeaderActions style={isPhone ? { flex: "1 1 100%" } : undefined}>
-            <SimpleSelect
+            <Select
               label={t.status}
               value={status}
               options={[
@@ -624,7 +624,7 @@ function Request() {
                 isPhone ? { flex: "1 1 auto", width: "auto" } : { width: 208 }
               }
             />
-            <SimpleSelect
+            <Select
               label={t.assignee}
               value={owner}
               options={[
@@ -733,7 +733,7 @@ function RequestStates() {
                 <ErrorBanner
                   title={t.notSent}
                   style={{ marginTop: "var(--space-5)" }}
-                  action={
+                  actions={
                     <FeedbackButton
                       tone="danger"
                       size="compact"

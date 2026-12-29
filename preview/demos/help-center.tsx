@@ -33,7 +33,7 @@ import {
   DialogTitle,
 } from "../../registry/ui/dialog";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { FeedbackButton } from "../../registry/ui/feedback";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
 import { Icon } from "../../registry/ui/icon";
@@ -52,7 +52,7 @@ import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SearchField } from "../../registry/ui/search-field";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { Separator } from "../../registry/ui/separator";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Textarea } from "../../registry/ui/textarea";
 import {
@@ -693,7 +693,7 @@ function ContactDialog({ open, onOpenChange, subject }: ContactDialogProps) {
               <div style={column}>
                 <Field>
                   <FieldLabel>{t.about}</FieldLabel>
-                  <SimpleSelect
+                  <Select
                     label={t.about}
                     placeholder={t.choose}
                     value={about}
@@ -1043,7 +1043,7 @@ function SearchStates() {
     state === "failed" ? (
       <ErrorBanner
         title={t.failed}
-        action={
+        actions={
           <Button
             tone="danger"
             size="compact"

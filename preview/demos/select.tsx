@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { type CSSProperties, useState } from "react";
 import {
   BookOpen,
   Calendar,
@@ -8,7 +8,6 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Badge } from "../../registry/ui/badge";
-import type { FieldSize } from "../../registry/ui/field-box";
 import { Icon } from "../../registry/ui/icon";
 import {
   Select,
@@ -91,6 +90,38 @@ export const texts = defineTexts({
     document: "文書",
     event: "予定",
     note: "ノート",
+    noOptions: "選択肢なし",
+    place: "場所",
+    choosePlace: "場所を選択",
+    noPlace: "利用できる場所がありません",
+    north: "北館 3階 会議室",
+    south: "南館 1階 応接室",
+    online: "オンライン",
+    light: "ライト",
+    standard: "スタンダード",
+    enterprise: "エンタープライズ",
+    p3: "3名",
+    p20: "20名",
+    p100: "100名",
+    unlimited: "無制限",
+    perMonth: "1か月あたり",
+    price: "料金",
+    storage: "容量",
+    people: "人数",
+    nextBill: "次回の請求",
+    prices: {
+      light: "¥980",
+      standard: "¥2,400",
+      team: "¥7,800",
+      enterprise: "¥24,000",
+    },
+    compare: "プランの比較",
+    compareNote:
+      "各選択肢の料金や人数が列で揃って並ぶため、開いたまま数値を比較できます。",
+    teamPlan: "チーム",
+    contract: "契約プラン",
+    basicNote:
+      "単純な一覧は options に配列で渡し、グループ化・複数選択・カスタム行では SelectItem を並べます。",
   },
   zh: {
     basic: "基本用法",
@@ -142,6 +173,37 @@ export const texts = defineTexts({
     document: "文档",
     event: "日程",
     note: "笔记",
+    noOptions: "无可用选项",
+    place: "地点",
+    choosePlace: "选择地点",
+    noPlace: "暂无可用地点",
+    north: "北区 3 楼会议室",
+    south: "南区 1 楼接待室",
+    online: "线上",
+    light: "轻量版",
+    standard: "标准版",
+    enterprise: "企业版",
+    p3: "3 人",
+    p20: "20 人",
+    p100: "100 人",
+    unlimited: "不限",
+    perMonth: "每月",
+    price: "价格",
+    storage: "容量",
+    people: "人数",
+    nextBill: "下次账单",
+    prices: {
+      light: "¥980",
+      standard: "¥2,400",
+      team: "¥7,800",
+      enterprise: "¥24,000",
+    },
+    compare: "套餐对比",
+    compareNote: "选项内的多列数据会自动对齐，方便对比。",
+    teamPlan: "团队版",
+    contract: "套餐",
+    basicNote:
+      "简单列表可向 options 传数组；分组、多选或自定义行请写 SelectItem。",
   },
   en: {
     basic: "Basic",
@@ -199,67 +261,155 @@ export const texts = defineTexts({
     document: "Documents",
     event: "Events",
     note: "Notes",
+    noOptions: "Empty state",
+    place: "Location",
+    choosePlace: "Select location",
+    noPlace: "No locations available",
+    north: "North wing, floor 3",
+    south: "South wing, floor 1",
+    online: "Online",
+    light: "Starter",
+    standard: "Standard",
+    enterprise: "Enterprise",
+    p3: "3",
+    p20: "20",
+    p100: "100",
+    unlimited: "Unlimited",
+    perMonth: "Per month",
+    price: "Price",
+    storage: "Storage",
+    people: "Seats",
+    nextBill: "Next bill",
+    prices: {
+      light: "¥980",
+      standard: "¥2,400",
+      team: "¥7,800",
+      enterprise: "¥24,000",
+    },
+    compare: "Plan comparison",
+    compareNote:
+      "Pass column values in the options array to line up metrics like seats, storage, and price.",
+    teamPlan: "Team",
+    contract: "Plan",
+    basicNote:
+      "Pass a plain list to options. For groups, multi-select, or custom rows, render SelectItem children instead.",
   },
 });
 
 function Basic() {
   const t = useTexts(texts);
+  const rooms = [
+    { value: "north", label: t.north },
+    { value: "south", label: t.south },
+    { value: "online", label: t.online },
+  ];
+  const [room, setRoom] = useState("north");
   return (
-    <Select
-      items={{ week: t.views.week, month: t.views.month }}
-      defaultValue="month"
-    >
-      <SelectTrigger aria-label={t.period} style={{ width: 180 }}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="week">{t.views.week}</SelectItem>
-        <SelectItem value="month">{t.views.month}</SelectItem>
-      </SelectContent>
-    </Select>
+    <div style={{ display: "grid", width: 220 }}>
+      <Select
+        label={t.place}
+        value={room}
+        onValueChange={setRoom}
+        options={rooms}
+      />
+    </div>
   );
 }
 
 function Placeholder() {
   const t = useTexts(texts);
+  const rooms = [
+    { value: "north", label: t.north },
+    { value: "south", label: t.south },
+    { value: "online", label: t.online },
+  ];
+  const [room, setRoom] = useState<string>();
   return (
-    <Select items={{ week: t.views.week, month: t.views.month }}>
-      <SelectTrigger aria-label={t.period} style={{ width: 180 }}>
-        <SelectValue placeholder={t.choosePeriod} />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="week">{t.views.week}</SelectItem>
-        <SelectItem value="month">{t.views.month}</SelectItem>
-      </SelectContent>
-    </Select>
+    <div style={{ display: "grid", width: 220 }}>
+      <Select
+        label={t.place}
+        placeholder={t.choosePlace}
+        value={room}
+        onValueChange={setRoom}
+        options={rooms}
+      />
+    </div>
   );
 }
 
-function PeriodSelect({ size }: { readonly size: FieldSize }) {
+function NoOptions() {
   const t = useTexts(texts);
   return (
-    <Select
-      items={{ week: t.views.week, month: t.views.month }}
-      defaultValue="month"
-    >
-      <SelectTrigger size={size} aria-label={t.period} style={{ width: 132 }}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="week">{t.views.week}</SelectItem>
-        <SelectItem value="month">{t.views.month}</SelectItem>
-      </SelectContent>
-    </Select>
+    <div style={{ display: "grid", width: 240 }}>
+      <Select
+        label={t.place}
+        placeholder={t.noPlace}
+        value={undefined}
+        options={[]}
+        onValueChange={() => undefined}
+      />
+    </div>
+  );
+}
+
+function Disabled() {
+  const t = useTexts(texts);
+  const rooms = [
+    { value: "north", label: t.north },
+    { value: "south", label: t.south },
+    { value: "online", label: t.online },
+  ];
+  return (
+    <div style={{ display: "grid", width: 220 }}>
+      <Select
+        label={t.place}
+        disabled
+        value="north"
+        onValueChange={() => undefined}
+        options={rooms}
+      />
+    </div>
   );
 }
 
 function Sizes() {
+  const t = useTexts(texts);
+  const rooms = [
+    { value: "north", label: t.north },
+    { value: "south", label: t.south },
+    { value: "online", label: t.online },
+  ];
+  const [room, setRoom] = useState("north");
   return (
-    <Variants by="size">
-      <PeriodSelect size="large" />
-      <PeriodSelect size="regular" />
-      <PeriodSelect size="small" />
-      <PeriodSelect size="compact" />
+    <Variants by="size" wide>
+      <Select
+        size="large"
+        label={t.place}
+        value={room}
+        options={rooms}
+        onValueChange={setRoom}
+      />
+      <Select
+        size="regular"
+        label={t.place}
+        value={room}
+        options={rooms}
+        onValueChange={setRoom}
+      />
+      <Select
+        size="small"
+        label={t.place}
+        value={room}
+        options={rooms}
+        onValueChange={setRoom}
+      />
+      <Select
+        size="compact"
+        label={t.place}
+        value={room}
+        options={rooms}
+        onValueChange={setRoom}
+      />
     </Variants>
   );
 }
@@ -274,25 +424,6 @@ function Invalid() {
         style={{ width: 180 }}
       >
         <SelectValue placeholder={t.choosePeriod} />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="week">{t.views.week}</SelectItem>
-        <SelectItem value="month">{t.views.month}</SelectItem>
-      </SelectContent>
-    </Select>
-  );
-}
-
-function Disabled() {
-  const t = useTexts(texts);
-  return (
-    <Select
-      items={{ week: t.views.week, month: t.views.month }}
-      defaultValue="week"
-      disabled
-    >
-      <SelectTrigger aria-label={t.period} style={{ width: 180 }}>
-        <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectItem value="week">{t.views.week}</SelectItem>
@@ -438,6 +569,60 @@ function ManyOptions() {
   );
 }
 
+function Plans() {
+  const t = useTexts(texts);
+  const plans = [
+    { value: "light", label: t.light, cells: [t.prices.light, "10 GB", t.p3] },
+    {
+      value: "standard",
+      label: t.standard,
+      tag: t.usual,
+      cells: [t.prices.standard, "100 GB", t.p20],
+    },
+    {
+      value: "team",
+      label: t.teamPlan,
+      cells: [t.prices.team, "500 GB", t.p100],
+    },
+    {
+      value: "enterprise",
+      label: t.enterprise,
+      cells: [t.prices.enterprise, "2 TB", t.unlimited],
+    },
+  ];
+  const [plan, setPlan] = useState("standard");
+  const chosen = plans.find(({ value }) => value === plan);
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--space-8)",
+      }}
+    >
+      <div style={{ display: "grid" }}>
+        <strong>{t.contract}</strong>
+        <span
+          style={{ color: "var(--color-text-2)", fontSize: "var(--text-note)" }}
+        >
+          {t.nextBill} {chosen?.cells[0]}
+        </span>
+      </div>
+      <div style={{ display: "grid", width: 220 }}>
+        <Select
+          label={t.contract}
+          align="end"
+          value={plan}
+          options={plans}
+          columns={{ unit: t.perMonth, names: [t.price, t.storage, t.people] }}
+          onValueChange={setPlan}
+        />
+      </div>
+    </div>
+  );
+}
+
 function Multiple() {
   const t = useTexts(texts);
   const kinds = { document: t.document, event: t.event, note: t.note };
@@ -474,8 +659,9 @@ export default function SelectDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
-      <Example title={t.basic} of={Basic} />
+      <Example title={t.basic} note={t.basicNote} of={Basic} />
       <Example title={t.placeholder} of={Placeholder} />
+      <Example title={t.noOptions} of={NoOptions} />
       <Example title={t.sizes} of={Sizes} />
       <Example title={t.invalid} of={Invalid} />
       <Example title={t.disabled} of={Disabled} />
@@ -485,6 +671,7 @@ export default function SelectDemo() {
       <Example title={t.groups} of={Groups} />
       <Example title={t.many} of={ManyOptions} />
       <Example title={t.scene} note={t.sceneNote} of={Multiple} />
+      <Example title={t.compare} note={t.compareNote} of={Plans} />
     </Examples>
   );
 }

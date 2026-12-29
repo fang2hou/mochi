@@ -3,7 +3,7 @@
 import { Component, type ReactNode } from "react";
 import { Button } from "./button";
 import { Card } from "./card";
-import { ErrorBanner } from "./error-banner";
+import { ErrorBanner } from "./notice";
 import { reportError } from "./error-reports";
 import { CenteredPage } from "./page";
 import { Toast, ToastStack } from "./toast";
@@ -101,7 +101,7 @@ function ErrorFallback({
     );
   const notice = (
     <ErrorBanner
-      action={
+      actions={
         <Button tone="ghost" size="compact" onClick={onRetry}>
           {text.retry}
         </Button>

@@ -5,7 +5,7 @@ import { Avatar, AvatarGroup } from "../../registry/ui/avatar";
 import { DateLabel } from "../../registry/ui/date-label";
 import { Icon } from "../../registry/ui/icon";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { CopyCommand } from "./copy-command";
 import { usePackageManager } from "./package-manager";
 import { useTexts } from "./language";
@@ -35,9 +35,9 @@ export function EventPiece() {
       </div>
       <h2 className="pv-event__title">{t.event}</h2>
       <div className="pv-event__people">
-        <StableWidthText
+        <TextMorph
           className="ui-tabular"
-          current={t.going(others + (going ? 1 : 0))}
+          text={t.going(others + (going ? 1 : 0))}
           variants={[t.going(others), t.going(others + 1)]}
         />
         <AvatarGroup>

@@ -7,6 +7,7 @@ Read before you write or change a file in `registry/ui`. Names, imports, the fir
 - `<name>.tsx` or `.ts` with its styles in `<name>.css` beside it, imported by itself. Imports stay inside the folder, without extension, so the files work wherever a project puts them.
 - `"use client"` stands in a file that uses hooks, context, Motion or Base UI, or calls a function of such a file, and in no other. One that takes only types or `useId` goes without, unless it hands a function to an element.
 - A component knows no app, route or domain word.
+- A part that goes into another keeps its file, thin, with every export marked `/** @deprecated Use … */` and mapped to the new one where a few lines do. By that mark `mise run registry` takes it for a former name: no page, no catalogue, a row in the table of `skill/references/change.md`, and no use of it in here. Its address goes into `sharedPages` of the preview.
 - `parts-base.css` and `tailwind.css` are written by `mise run registry`. The first says to the parts what `base.css` says to the page, by `partsBase` in `tooling/tailwind.ts`; a change in the base layer asks for one there. A part that names no font size of its own stands in `sizedByThePage`, or it takes the size of a foreign page.
 
 ## Styles

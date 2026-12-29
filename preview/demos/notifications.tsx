@@ -13,7 +13,7 @@ import { Button, IconButton } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner, Notice } from "../../registry/ui/notice";
 import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Icon } from "../../registry/ui/icon";
 import {
@@ -24,7 +24,6 @@ import {
   ListText,
 } from "../../registry/ui/list";
 import { DescriptionList } from "../../registry/ui/metadata";
-import { Notice } from "../../registry/ui/notice";
 import { Page, PageBody, PageColumn } from "../../registry/ui/page";
 import {
   PageHeader,
@@ -906,7 +905,7 @@ function BeforeTheList() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.failed}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

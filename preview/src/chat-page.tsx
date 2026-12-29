@@ -28,7 +28,7 @@ import {
   type ChatThreadActions,
   ChatThreadItem,
 } from "../../registry/ui/chat-thread";
-import { Checkpoint } from "../../registry/ui/checkpoint";
+import { Checkpoint, Marker } from "../../registry/ui/marker";
 import { Composer } from "../../registry/ui/composer";
 import { ContextMeter } from "../../registry/ui/context-meter";
 import { DateLabel } from "../../registry/ui/date-label";
@@ -36,7 +36,6 @@ import { Dictation, DictationButton } from "../../registry/ui/dictation";
 import { TextMorph } from "../../registry/ui/text-morph";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { Icon } from "../../registry/ui/icon";
-import { Marker } from "../../registry/ui/marker";
 import {
   Menu,
   MenuContent,

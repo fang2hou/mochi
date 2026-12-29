@@ -20,7 +20,7 @@ import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Field, FieldLabel } from "../../registry/ui/field";
 import { Input } from "../../registry/ui/input";
 import { PostalCodeField } from "../../registry/ui/postal-code-field";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import {
   Advice,
   DemoDo,
@@ -470,21 +470,21 @@ export default function AddressFieldDemo() {
           <div
             style={{ display: "grid", gap: "var(--space-4)", width: "100%" }}
           >
-            <SimpleSelect
+            <Select
               label={t.prefecture}
               placeholder={t.prefecture}
               value={undefined}
               options={[{ value: "tokyo", label: "東京都" }]}
               onValueChange={nothing}
             />
-            <SimpleSelect
+            <Select
               label={t.city}
               placeholder={t.city}
               value={undefined}
               options={[{ value: "shibuya", label: "渋谷区" }]}
               onValueChange={nothing}
             />
-            <SimpleSelect
+            <Select
               label={t.town}
               placeholder={t.town}
               value={undefined}

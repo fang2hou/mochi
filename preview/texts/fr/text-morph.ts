@@ -23,5 +23,20 @@ export default {
     line: "Commande",
     lineNote: "",
     tool: "Outil",
+    room: "Texte à largeur fixe",
+    align: "Alignement",
+    body: "Paragraphe",
+    heading: "Titre",
+    numbered: "Liste numérotée",
+    quote: "Citation",
+    change: "Changer",
+    pause: "Pause",
+    resume: "Reprendre l’enregistrement",
+    end: "Terminer",
+    recording: "Commandes d’enregistrement",
+    recordingNote:
+      "Passer de « Pause » à « Reprendre l’enregistrement » ne décale jamais le bouton voisin.",
+    roomNote:
+      "Passez les libellés à variants pour figer la largeur sur le plus long sans rien décaler. Cliquez pour changer.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/text-morph")>;

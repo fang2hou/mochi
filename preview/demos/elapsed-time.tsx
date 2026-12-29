@@ -4,8 +4,7 @@ import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { ElapsedTime } from "../../registry/ui/elapsed-time";
 import { Icon, PauseGlyph } from "../../registry/ui/icon";
-import { ElapsedMinutes } from "../../registry/ui/elapsed-minutes";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { UiTextProvider } from "../../registry/ui/ui-text";
 import {
   type DemoMeta,
@@ -28,8 +27,9 @@ export const texts = defineTexts({
     hours: "1時間以上",
     stopped: "終了時刻の指定",
     stoppedNote: "until を渡すと、その時刻で止まります。",
-    minutes: "分単位の表示（ElapsedMinutes）",
-    minutesNote: "15秒ごとに表示を更新します。",
+    minutes: "分単位の表示",
+    minutesNote:
+      'unit="minutes" を指定すると分単位の整数で表示され、1分ごとに更新されます。',
     languages: "多言語表示",
     scene: "録音タイマー",
     sceneNote: "",
@@ -45,7 +45,7 @@ export const texts = defineTexts({
     stopped: "已停止",
     stoppedNote: "传入 until 后，计时会定格在结束时刻。",
     minutes: "按分钟显示",
-    minutesNote: "每 15 秒更新一次。",
+    minutesNote: '设置 unit="minutes" 后仅显示整分钟数，并随每分钟推进更新。',
     languages: "其他语言",
     scene: "录音时长",
     sceneNote: "",
@@ -63,7 +63,7 @@ export const texts = defineTexts({
     stoppedNote: "Pass until to stop the timer at an end timestamp.",
     minutes: "Elapsed minutes",
     minutesNote:
-      "Use ElapsedMinutes to show elapsed minutes; it updates every 15 seconds.",
+      'Pass unit="minutes" to display whole minutes and update once per minute.',
     languages: "Other languages",
     scene: "Recording timer",
     sceneNote: "",
@@ -92,7 +92,7 @@ function Stopped() {
 
 function Minutes() {
   const [since] = useState(() => Date.now() - 7 * 60_000);
-  return <ElapsedMinutes since={since} />;
+  return <ElapsedTime since={since} unit="minutes" />;
 }
 
 function OtherLanguages() {
@@ -101,22 +101,22 @@ function OtherLanguages() {
     <Variants by="language">
       <UiTextProvider language="ja">
         <span lang="ja">
-          <ElapsedMinutes since={since} />
+          <ElapsedTime since={since} unit="minutes" />
         </span>
       </UiTextProvider>
       <UiTextProvider language="zh">
         <span lang="zh">
-          <ElapsedMinutes since={since} />
+          <ElapsedTime since={since} unit="minutes" />
         </span>
       </UiTextProvider>
       <UiTextProvider language="ko">
         <span lang="ko">
-          <ElapsedMinutes since={since} />
+          <ElapsedTime since={since} unit="minutes" />
         </span>
       </UiTextProvider>
       <UiTextProvider language="en">
         <span lang="en">
-          <ElapsedMinutes since={since} />
+          <ElapsedTime since={since} unit="minutes" />
         </span>
       </UiTextProvider>
     </Variants>
@@ -141,8 +141,8 @@ function Recording() {
       style={{ display: "flex", alignItems: "center", gap: "var(--space-5)" }}
     >
       <Badge tone={paused ? "neutral" : "danger"} size="row">
-        <StableWidthText
-          current={paused ? t.paused : t.recording}
+        <TextMorph
+          text={paused ? t.paused : t.recording}
           variants={[t.paused, t.recording]}
         />{" "}
         <ElapsedTime since={since} until={pausedAt} />
@@ -153,8 +153,8 @@ function Recording() {
         leading={paused ? <Icon icon={Play} /> : <PauseGlyph size={16} />}
         onClick={toggle}
       >
-        <StableWidthText
-          current={paused ? t.resume : t.pause}
+        <TextMorph
+          text={paused ? t.resume : t.pause}
           variants={[t.resume, t.pause]}
           align="center"
         />

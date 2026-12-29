@@ -20,7 +20,7 @@ import { Icon } from "../../registry/ui/icon";
 import { DisableOverlays } from "../../registry/ui/portal-host";
 import { PageContents } from "../../registry/ui/page-contents";
 import { ScrollArea } from "../../registry/ui/scroll-area";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { setupCommand } from "../../tooling/brand";
 import { packageCommand } from "../../tooling/package-managers";
 import { painted } from "./code-block";
@@ -143,8 +143,8 @@ function ExampleCode({ code, fileName }: CodeProps) {
             aria-controls={id}
             onClick={toggle}
           >
-            <StableWidthText
-              current={open ? t.foldCode : t.wholeCode(rows)}
+            <TextMorph
+              text={open ? t.foldCode : t.wholeCode(rows)}
               variants={[t.foldCode, t.wholeCode(rows)]}
               align="center"
             />

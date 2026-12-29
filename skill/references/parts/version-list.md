@@ -2,7 +2,7 @@
 
 The versions of a text, to look at and restore.
 
-Not for: points of a conversation (`checkpoint`), or versions of a sent message (`message-editor`).
+Not for: points of a conversation (`marker`), or versions of a sent message (`message-editor`).
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz version-list

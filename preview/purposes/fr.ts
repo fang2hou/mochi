@@ -109,15 +109,6 @@ export default {
       "arbitrage",
     ],
   },
-  "anchored-popover": {
-    use: "Ouvrir un encart sur un mot choisi ou tout point",
-    words: [
-      "menu sur sélection",
-      "bulle sur coordonnées",
-      "barre de texte",
-      "ancre libre",
-    ],
-  },
   "api-reference": {
     use: "Consulter les routes, paramètres et réponses",
     words: [
@@ -319,15 +310,6 @@ export default {
       "bloc média",
     ],
   },
-  caret: {
-    use: "Tracer un curseur clignotant dans votre éditeur",
-    words: [
-      "barre d’insertion",
-      "pointeur d’écriture",
-      "repère de frappe",
-      "trait clignotant",
-    ],
-  },
   carousel: {
     use: "Faire défiler au doigt une rangée d’éléments",
     words: [
@@ -395,19 +377,6 @@ export default {
       "validation du panier",
       "règlement final",
       "étape de caisse",
-    ],
-  },
-  checkpoint: {
-    use: "Poser un repère pour revenir plus tôt dans le fil",
-    words: [
-      "annuler",
-      "rétablir",
-      "revenir",
-      "défaire",
-      "restauration",
-      "retour arrière",
-      "sauvegarde d’état",
-      "jalon",
     ],
   },
   chip: {
@@ -989,12 +958,20 @@ export default {
     ],
   },
   marker: {
-    use: "Insérer une coupure de date ou d’état dans le fil",
+    use: "Insérer date, état ou point de retour dans le fil",
     words: [
       "coupure temporelle",
       "événement système",
       "ligne de reprise",
       "séparation de fil",
+      "annuler",
+      "rétablir",
+      "revenir",
+      "défaire",
+      "restauration",
+      "retour arrière",
+      "sauvegarde d’état",
+      "jalon",
     ],
   },
   "mcp-servers": {
@@ -1296,7 +1273,7 @@ export default {
     ],
   },
   popover: {
-    use: "Ouvrir quelques réglages près du contrôle pressé",
+    use: "Ouvrir un panneau au bouton, texte choisi ou point",
     words: [
       "astuce",
       "infobulle",
@@ -1306,6 +1283,10 @@ export default {
       "panneau de filtre",
       "encadré contextuel",
       "fenêtre ancrée",
+      "menu sur sélection",
+      "bulle sur coordonnées",
+      "barre de texte",
+      "ancre libre",
     ],
   },
   "portal-host": {
@@ -1606,7 +1587,7 @@ export default {
     ],
   },
   select: {
-    use: "Choisir parmi vos options à icône ou deux lignes",
+    use: "Choisir parmi des listes chiffrées ou à deux lignes",
     words: [
       "liste déroulante",
       "sélecteur",
@@ -1622,6 +1603,10 @@ export default {
       "sélection dans une liste",
       "choix de formulaire",
       "sélecteur composé",
+      "menu de sélection",
+      "choix rapide",
+      "colonnes alignées",
+      "sélecteur de valeur",
     ],
   },
   "selection-indicator": {
@@ -1689,24 +1674,8 @@ export default {
       "ouverture de session",
     ],
   },
-  "simple-select": {
-    use: "Transformer des données chiffrées en choix prêts",
-    words: [
-      "liste déroulante",
-      "sélecteur",
-      "menu déroulant",
-      "choix unique",
-      "choisir un",
-      "bouton radio",
-      "option",
-      "menu de sélection",
-      "choix rapide",
-      "colonnes alignées",
-      "sélecteur de valeur",
-    ],
-  },
   skeleton: {
-    use: "Réserver la barre grise d’un mot ou d’une image",
+    use: "Réserver un paragraphe, tableau ou image en attente",
     words: [
       "chargement",
       "attente",
@@ -1718,17 +1687,6 @@ export default {
       "espace réservé court",
       "barre fantôme",
       "chargement local",
-    ],
-  },
-  "skeleton-shape": {
-    use: "Dessiner la silhouette grise d’un bloc attendu",
-    words: [
-      "chargement",
-      "attente",
-      "patienter",
-      "charger",
-      "sablier",
-      "en cours",
       "gabarit de chargement",
       "silhouette d’article",
       "attente structurée",
@@ -1784,15 +1742,6 @@ export default {
       "indicateur d’attente",
       "activité en cours",
       "boucle animée",
-    ],
-  },
-  "stable-width-text": {
-    use: "Changer de mot connu sans décaler les voisins",
-    words: [
-      "largeur constante",
-      "libellé sans saut",
-      "texte calibré",
-      "changement sans décalage",
     ],
   },
   "stat-tile": {
@@ -1932,7 +1881,7 @@ export default {
     ],
   },
   "text-morph": {
-    use: "Transformer sur place des chiffres ou des mots",
+    use: "Changer chiffres ou mots sur place sans décalage",
     words: [
       "animation",
       "fondu",
@@ -1943,6 +1892,10 @@ export default {
       "compteur animé",
       "changement de lettres",
       "titre vivant",
+      "largeur constante",
+      "libellé sans saut",
+      "texte calibré",
+      "changement sans décalage",
     ],
   },
   textarea: {
@@ -2028,17 +1981,12 @@ export default {
     ],
   },
   toggle: {
-    use: "Maintenir une action enfoncée comme une épingle",
+    use: "Maintenir enfoncé comme une épingle, seul ou groupé",
     words: [
       "état maintenu",
       "épinglage rapide",
       "filtre enclenché",
       "touche persistante",
-    ],
-  },
-  "toggle-group": {
-    use: "Assembler plusieurs actions restant enfoncées",
-    words: [
       "choix multiple",
       "plusieurs",
       "cases à cocher",
@@ -2127,15 +2075,6 @@ export default {
       "traduction intégrée",
       "adaptation linguistique",
       "format régional",
-    ],
-  },
-  "use-scale-correction": {
-    use: "Garder des coins nets pendant un zoom animé",
-    words: [
-      "maintien des arrondis",
-      "compensation de zoom",
-      "géométrie d’angle",
-      "mise à l’échelle",
     ],
   },
   "version-list": {

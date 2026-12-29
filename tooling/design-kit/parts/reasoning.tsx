@@ -17,7 +17,7 @@ export default describePart({
     </Reasoning>
   ),
   layers: {
-    ".ui-reasoning .ui-stable-width-text": { width: "fixed" },
+    ".ui-reasoning .ui-text-morph-room": { width: "fixed" },
     "[class*='ui-collapsible']": { inPlace: true },
     ".ui-activity-row__row, .ui-activity-row__text": { width: "hug" },
     ".ui-reasoning": { width: "fixed" },

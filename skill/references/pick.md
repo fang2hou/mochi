@@ -4,69 +4,69 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 
 ## By need
 
-| Somebody has to…                       | Take                                                              | Not                                 |
-| -------------------------------------- | ----------------------------------------------------------------- | ----------------------------------- |
-| choose one of 2 to 4 words             | `segmented-control`, with `shorten` where room is short           | `select`, `tabs`                    |
-| choose one of 2 to 5 sentences         | `radio-group` with `FormControlLabel`                             | `segmented-control`                 |
-| choose one of 5 to 20                  | `select`, or `simple-select` from an array                        | `<select>`, `menu`                  |
-| find one of many                       | `combobox`                                                        | `select`                            |
-| choose one time of the day             | `time-picker`; a start and an end: `time-range-picker`            | `select`, two `time-picker`s        |
-| fill in several values, then send      | `form` with a `field` for each                                    | a `div` with a state for each value |
-| type a code from a message             | `code-input`                                                      | an `input` for each digit           |
-| turn a setting on, at once             | `switch` in a `FormControlLabel` with `controlAtEnd`              | `checkbox`                          |
-| agree, or pick several, then send      | `checkbox` in a `FormControlLabel`                                | `switch`                            |
-| keep a filter pressed                  | `toggle`, `toggle-group`                                          | `chip`, `badge`                     |
-| run a command out of several           | `menu`, and `context-menu` for the same                           | `select`                            |
-| reach any action or page by typing     | `command`                                                         | `menu` with a search field          |
-| finish something short before going on | `dialog`                                                          | `popover`                           |
-| confirm what cannot be undone          | `ConfirmDialog` from `alert-dialog`                               | `window.confirm`, `dialog`          |
-| see or set a detail beside its trigger | `popover`                                                         | `dialog`, `tooltip`                 |
-| know the name of an icon button        | nothing: `IconButton` shows its `label`                           | `title`, `tooltip` around it        |
-| know that the button worked            | `FeedbackButton` from `feedback`                                  | `toast`                             |
-| know what happened elsewhere, or undo  | `toast`                                                           | `alert-dialog`                      |
-| know a lasting state of the page       | `notice`                                                          | `toast`                             |
-| know what failed here, and go on       | `error-banner`; in a field, `FieldMessage error`                  | `toast`                             |
-| wait while something is loading        | `skeleton-shape` in a `content-transition`; one value: `skeleton` | an empty area, a lone spinner       |
-| see other content in the same place    | `content-transition`, or `tabs`                                   | a bare condition, which flashes     |
-| know that something is being worked on | `spinner` with words, or `shimmer-text` alone                     | both at once in every row           |
-| see the state of a thing               | `badge`                                                           | colored text, a colored dot         |
-| see its properties                     | `metadata` in a line, `chip`, or a column                         | words joined by `·`                 |
-| open one of several records            | `list`                                                            | `table` with a link in each row     |
-| sort, search or choose many records    | `data-table`                                                      | `table` with buttons in its heads   |
-| compare records by columns             | `table`                                                           | `list`                              |
-| know where a page lies, and go up      | `breadcrumb`                                                      | a back button alone                 |
-| go through a long list page by page    | `pagination`                                                      | `segmented-control`                 |
-| see how figures change or compare      | `chart`; in a tile or a row its `Sparkline`                       | a `table` alone, a picture          |
-| look through a few items side by side  | `carousel`                                                        | a row that moves by itself          |
-| find the way through a website         | `navigation-menu`                                                 | `menubar`, `menu`                   |
-| reach every command of an editor       | `menubar`                                                         | `navigation-menu`                   |
-| read an article or a long answer       | `prose`                                                           | a rule for each `p` and `ul`        |
-| see where one is in a long page        | `page-contents`                                                   | a `sidebar`, a `tabs` row           |
-| go through pages with pages below      | `sidebar` with `SidebarBranch`                                    | an `accordion` of links             |
-| see what happened, entry by entry      | `timeline`                                                        | a `table`, one `message` each       |
-| read code in the language one uses     | `code-versions`                                                   | `tabs` around `code-block`s         |
-| talk with an agent over many turns     | `chat-thread` with `message` in it                                | `scroll-area` with code to scroll   |
-| start without knowing what to ask      | `suggestion`                                                      | an example as a placeholder         |
-| know a date or a state in the talk     | `marker`                                                          | a `message`, a `badge`              |
-| write to an agent                      | `composer`                                                        | `textarea` with a button            |
-| speak instead of typing                | `dictation` in a `composer`                                       | a dialog with a record button       |
-| talk with an agent                     | `voice-conversation` in the place of the `chat-thread`            | a glowing ball, a `dialog`          |
-| hear an answer                         | `read-aloud` in the `MessageActions`                              | a player with a time line           |
-| write on while it answers              | `message-queue` above the `composer` with `onQueue`               | a locked field                      |
-| ask the same thing in other words      | `EditableContent` from `message-editor`                           | a second message                    |
-| read what an agent says                | `message`                                                         | `card` for each turn                |
-| see what an agent does                 | `agent-steps`                                                     | `progress`, a spinner alone         |
-| follow what an agent thinks            | `reasoning`                                                       | gray text in the answer             |
-| check one tool, command or helper      | `tool-call`, `terminal`, `sub-agent`                              | `accordion`, a raw log              |
-| see what an agent intends to do        | `plan`                                                            | check boxes one cannot tick         |
-| allow what an agent wants to do        | `approval`                                                        | `alert-dialog`                      |
-| answer what an agent asks              | `questionnaire`                                                   | several questions in a `message`    |
-| answer an agent in words of their own  | `questionnaire` and `approval` as they are                        | an option その他 that opens a field |
-| choose who answers, and how            | `model-picker`                                                    | two `select` in the `composer`      |
-| see how much room is left              | `context-meter`                                                   | a number of tokens alone            |
-| check what an agent changed            | `file-changes`                                                    | `table` of paths                    |
-| go back in a conversation              | `checkpoint`                                                      | `alert-dialog` before it            |
-| check where a statement comes from     | `citation`                                                        | a bare link at the end              |
+| Somebody has to…                       | Take                                                        | Not                                 |
+| -------------------------------------- | ----------------------------------------------------------- | ----------------------------------- |
+| choose one of 2 to 4 words             | `segmented-control`, with `shorten` where room is short     | `select`, `tabs`                    |
+| choose one of 2 to 5 sentences         | `radio-group` with `FormControlLabel`                       | `segmented-control`                 |
+| choose one of 5 to 20                  | `select`, from an array with `options`                      | `<select>`, `menu`                  |
+| find one of many                       | `combobox`                                                  | `select`                            |
+| choose one time of the day             | `time-picker`; a start and an end: `time-range-picker`      | `select`, two `time-picker`s        |
+| fill in several values, then send      | `form` with a `field` for each                              | a `div` with a state for each value |
+| type a code from a message             | `code-input`                                                | an `input` for each digit           |
+| turn a setting on, at once             | `switch` in a `FormControlLabel` with `controlAtEnd`        | `checkbox`                          |
+| agree, or pick several, then send      | `checkbox` in a `FormControlLabel`                          | `switch`                            |
+| keep a filter pressed                  | `toggle`, several: `ToggleGroup`                            | `chip`, `badge`                     |
+| run a command out of several           | `menu`, and `context-menu` for the same                     | `select`                            |
+| reach any action or page by typing     | `command`                                                   | `menu` with a search field          |
+| finish something short before going on | `dialog`                                                    | `popover`                           |
+| confirm what cannot be undone          | `ConfirmDialog` from `alert-dialog`                         | `window.confirm`, `dialog`          |
+| see or set a detail beside its trigger | `popover`                                                   | `dialog`, `tooltip`                 |
+| know the name of an icon button        | nothing: `IconButton` shows its `label`                     | `title`, `tooltip` around it        |
+| know that the button worked            | `FeedbackButton` from `feedback`                            | `toast`                             |
+| know what happened elsewhere, or undo  | `toast`                                                     | `alert-dialog`                      |
+| know a lasting state of the page       | `notice`                                                    | `toast`                             |
+| know what failed here, and go on       | `ErrorBanner` of `notice`; in a field, `FieldMessage error` | `toast`                             |
+| wait while something is loading        | `skeleton` in a `content-transition`                        | an empty area, a lone spinner       |
+| see other content in the same place    | `content-transition`, or `tabs`                             | a bare condition, which flashes     |
+| know that something is being worked on | `spinner` with words, or `shimmer-text` alone               | both at once in every row           |
+| see the state of a thing               | `badge`                                                     | colored text, a colored dot         |
+| see its properties                     | `metadata` in a line, `chip`, or a column                   | words joined by `·`                 |
+| open one of several records            | `list`                                                      | `table` with a link in each row     |
+| sort, search or choose many records    | `data-table`                                                | `table` with buttons in its heads   |
+| compare records by columns             | `table`                                                     | `list`                              |
+| know where a page lies, and go up      | `breadcrumb`                                                | a back button alone                 |
+| go through a long list page by page    | `pagination`                                                | `segmented-control`                 |
+| see how figures change or compare      | `chart`; in a tile or a row its `Sparkline`                 | a `table` alone, a picture          |
+| look through a few items side by side  | `carousel`                                                  | a row that moves by itself          |
+| find the way through a website         | `navigation-menu`                                           | `menubar`, `menu`                   |
+| reach every command of an editor       | `menubar`                                                   | `navigation-menu`                   |
+| read an article or a long answer       | `prose`                                                     | a rule for each `p` and `ul`        |
+| see where one is in a long page        | `page-contents`                                             | a `sidebar`, a `tabs` row           |
+| go through pages with pages below      | `sidebar` with `SidebarBranch`                              | an `accordion` of links             |
+| see what happened, entry by entry      | `timeline`                                                  | a `table`, one `message` each       |
+| read code in the language one uses     | `code-versions`                                             | `tabs` around `code-block`s         |
+| talk with an agent over many turns     | `chat-thread` with `message` in it                          | `scroll-area` with code to scroll   |
+| start without knowing what to ask      | `suggestion`                                                | an example as a placeholder         |
+| know a date or a state in the talk     | `marker`                                                    | a `message`, a `badge`              |
+| write to an agent                      | `composer`                                                  | `textarea` with a button            |
+| speak instead of typing                | `dictation` in a `composer`                                 | a dialog with a record button       |
+| talk with an agent                     | `voice-conversation` in the place of the `chat-thread`      | a glowing ball, a `dialog`          |
+| hear an answer                         | `read-aloud` in the `MessageActions`                        | a player with a time line           |
+| write on while it answers              | `message-queue` above the `composer` with `onQueue`         | a locked field                      |
+| ask the same thing in other words      | `EditableContent` from `message-editor`                     | a second message                    |
+| read what an agent says                | `message`                                                   | `card` for each turn                |
+| see what an agent does                 | `agent-steps`                                               | `progress`, a spinner alone         |
+| follow what an agent thinks            | `reasoning`                                                 | gray text in the answer             |
+| check one tool, command or helper      | `tool-call`, `terminal`, `sub-agent`                        | `accordion`, a raw log              |
+| see what an agent intends to do        | `plan`                                                      | check boxes one cannot tick         |
+| allow what an agent wants to do        | `approval`                                                  | `alert-dialog`                      |
+| answer what an agent asks              | `questionnaire`                                             | several questions in a `message`    |
+| answer an agent in words of their own  | `questionnaire` and `approval` as they are                  | an option その他 that opens a field |
+| choose who answers, and how            | `model-picker`                                              | two `select` in the `composer`      |
+| see how much room is left              | `context-meter`                                             | a number of tokens alone            |
+| check what an agent changed            | `file-changes`                                              | `table` of paths                    |
+| go back in a conversation              | `Checkpoint` of `marker`                                    | `alert-dialog` before it            |
+| check where a statement comes from     | `citation`                                                  | a bare link at the end              |
 
 ## Shopping and paying
 
@@ -117,7 +117,7 @@ Parts that write a moment take `timeZone`. Without it the zone of the reader hol
 | choose by what counts most                      | `ranked-choice`                         | `alternatives`, `comparison`     |
 | see two to four things by what differs          | `comparison`                            | `table`                          |
 | accept a change in a text                       | `proposed-change`                       | `file-changes`, `approval`       |
-| go back to an earlier text                      | `version-list`                          | `checkpoint`, `timeline`         |
+| go back to an earlier text                      | `version-list`                          | `marker`, `timeline`             |
 | hear what was said, and find the moment         | `recording`                             | `audio-visualizer`, `read-aloud` |
 
 ## Forms beyond a line of text
@@ -134,12 +134,12 @@ Parts that write a moment take `timeZone`. Without it the zone of the reader hol
 
 ## Motion in a part of your own
 
-| Something has to…                          | Take                                               | Not                           |
-| ------------------------------------------ | -------------------------------------------------- | ----------------------------- |
-| come and go                                | `presence`                                         | `{open && …}`                 |
-| become other content                       | `content-transition`                               | two parts one after the other |
-| become another word or number              | `text-morph`; from a known set `stable-width-text` | `content-transition`          |
-| mark what is chosen in a row, or in a list | `selection-indicator`, `list-highlight`            | a ground on each item         |
+| Something has to…                          | Take                                           | Not                           |
+| ------------------------------------------ | ---------------------------------------------- | ----------------------------- |
+| come and go                                | `presence`                                     | `{open && …}`                 |
+| become other content                       | `content-transition`                           | two parts one after the other |
+| become another word or number              | `text-morph`; from a known set with `variants` | `content-transition`          |
+| mark what is chosen in a row, or in a list | `selection-indicator`, `list-highlight`        | a ground on each item         |
 
 ## Frames of pages
 

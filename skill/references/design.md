@@ -154,9 +154,9 @@ A box that opens grows downwards from an upper edge that stands still. Its headi
 - Wrong: `<motion.section layout>` around a heading, or `layout="position"` on the heading to mend it.
 - Wrong: `transform: scale()` on a box to make it larger, which stretches its corners; a box lower than twice its radius, which flattens them; a rounded box inside a plain panel that opens, which cuts them off square (`CollapsiblePanel framed` is a box that grows itself).
 
-**16. Nothing around a change moves.** A label that changes keeps the width of its longest form (`StableWidthText`), figures that count have `ui-tabular`, work and success show inside the button (`FeedbackButton`), and content on its way has a `Skeleton` of its final size. What is pressed keeps its place and its size whatever the press shows: tabs, a collapsible and an accordion never take their width from what they open, so in a parent that shrinks to its content they get a `width`, and a button stands above what it changes, not below.
+**16. Nothing around a change moves.** A label that changes keeps the width of its longest form (`TextMorph` with `variants`), figures that count have `ui-tabular`, work and success show inside the button (`FeedbackButton`), and content on its way has a `Skeleton` of its final size. What is pressed keeps its place and its size whatever the press shows: tabs, a collapsible and an accordion never take their width from what they open, so in a parent that shrinks to its content they get a `width`, and a button stands above what it changes, not below.
 
-- Right: `<StableWidthText current={label} variants={["録音", "録音を停止"]} />`
+- Right: `<TextMorph text={label} variants={["録音", "録音を停止"]} />`
 - Wrong: `{saving ? "保存しています…" : "保存"}` in a plain `Button`.
 
 **17. A light answers a confirming press, once.** When the user's own press has ended in a drawn check, the edge of the control glows once. `FeedbackButton`, `Checkbox` and a toast of success do it; a control of your own calls `successGlow` in the handler of the press. The light lies on the layer of the control, so a panel over the control covers it too. It never plays on first render, for a value set from outside, for an error, or to draw the eye.

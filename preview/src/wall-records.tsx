@@ -14,9 +14,8 @@ import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { Slider } from "../../registry/ui/slider";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { Switch } from "../../registry/ui/switch";
 import {
   Table,
@@ -130,9 +129,9 @@ export function ClaimsPiece() {
           {sorted.map(({ id, title, person, amount, state }) => {
             const badge = (
               <Badge tone={toneOf[state]}>
-                <StableWidthText
+                <TextMorph
                   align="center"
-                  current={t.status[state]}
+                  text={t.status[state]}
                   variants={Object.values(t.status)}
                 />
               </Badge>
@@ -370,7 +369,7 @@ export function MembersPiece() {
                 <strong>{name}</strong>
                 {team}
               </span>
-              <SimpleSelect<Role>
+              <Select<Role>
                 label={t.roleOf(name)}
                 size="small"
                 value={roles[name] ?? role}

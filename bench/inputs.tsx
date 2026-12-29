@@ -9,12 +9,10 @@ import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
-import { useEffect, useRef } from "react";
 import type { AddressSource } from "../registry/ui/address";
 import { AddressField } from "../registry/ui/address-field";
 import { japan } from "../registry/ui/address-japan";
 import { Calendar } from "../registry/ui/calendar";
-import { attachTextareaCaret } from "../registry/ui/caret";
 import { Checkbox } from "../registry/ui/checkbox";
 import {
   Combobox,
@@ -43,7 +41,6 @@ import {
   SelectValue,
 } from "../registry/ui/select";
 import { SelectionIndicator } from "../registry/ui/selection-indicator";
-import { SimpleSelect } from "../registry/ui/simple-select";
 import { Slider } from "../registry/ui/slider";
 import { Switch } from "../registry/ui/switch";
 import { Textarea } from "../registry/ui/textarea";
@@ -119,20 +116,6 @@ function BareSegments({ turn }: Turn) {
   );
 }
 
-function PaintedCaret({ turn }: Turn) {
-  const field = useRef<HTMLTextAreaElement>(null);
-  useEffect(
-    () =>
-      field.current === null ? undefined : attachTextareaCaret(field.current),
-    [],
-  );
-  return (
-    <div style={{ position: "relative" }}>
-      <textarea ref={field} aria-label={`Memo ${turn}`} />
-    </div>
-  );
-}
-
 const monthDays = Array.from({ length: 35 }, (_, day) => (day % 31) + 1);
 const halfHour = 1_800_000;
 const morning = new Date(2026, 11, 17, 10).getTime();
@@ -187,11 +170,6 @@ export const inputs = {
         </tbody>
       </table>
     ),
-  },
-  caret: {
-    mochi: PaintedCaret,
-    bare: ({ turn }) => <textarea aria-label={`Memo ${turn}`} />,
-    act: "type",
   },
   checkbox: {
     mochi: ({ turn }) => <Checkbox label="Choose" disabled={isOdd(turn)} />,
@@ -472,17 +450,6 @@ export const inputs = {
       </BaseRadioGroup>
     ),
     bare: BareSegments,
-  },
-  "simple-select": {
-    mochi: ({ turn }) => (
-      <SimpleSelect
-        label="Period"
-        options={options}
-        value={periodAt(turn)}
-        onValueChange={nothing}
-      />
-    ),
-    bare: BareSelect,
   },
   slider: {
     mochi: ({ turn }) => (

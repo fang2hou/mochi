@@ -69,7 +69,7 @@ class Letters extends Component<LettersProps> {
   }
 }
 
-export interface TextMorphProps extends Omit<PartProps<"span">, "children"> {
+interface TextMorphOwnProps extends Omit<PartProps<"span">, "children"> {
   readonly text: string;
   // One ref for all the places a text may move between, such as a row that turns into a button: its letters go on there.
   readonly sharedRef?: RefObject<SeenText | null>;
@@ -77,17 +77,57 @@ export interface TextMorphProps extends Omit<PartProps<"span">, "children"> {
   readonly inPlace?: boolean;
 }
 
+interface FreeText {
+  readonly variants?: undefined;
+  readonly align?: undefined;
+}
+
+interface TextWithRoom {
+  // All the texts that may stand here. The widest of them sets the width, so nothing beside it moves.
+  readonly variants: readonly string[];
+  // Where a shorter text stands in that room.
+  readonly align?: "start" | "center" | "end";
+}
+
+export type TextMorphProps = TextMorphOwnProps & (FreeText | TextWithRoom);
+
 // A short text, a figure or a command that changes. The letters both have stay as they are; one that goes and the one
 // that comes pass each other, so there is ink in the place at every moment.
 export function TextMorph({
   text,
   sharedRef,
   inPlace,
+  variants,
+  align = "start",
   ...rest
 }: TextMorphProps) {
+  const letters = (
+    <Letters
+      text={text}
+      sharedRef={sharedRef}
+      inPlace={inPlace ?? variants !== undefined}
+    />
+  );
+  const isFree = variants === undefined;
   const props = {
     ...rest,
-    children: <Letters text={text} sharedRef={sharedRef} inPlace={inPlace} />,
+    "data-align": isFree ? undefined : align,
+    children: isFree ? (
+      letters
+    ) : (
+      <>
+        <span className="ui-text-morph">{letters}</span>
+        {[...new Set(variants)].map((each) => (
+          <span key={each} className="ui-text-morph-room__text" aria-hidden>
+            {each}
+          </span>
+        ))}
+      </>
+    ),
   };
-  return usePart("span", "ui-text-morph", props);
+  return usePart(
+    "span",
+    isFree ? "ui-text-morph" : "ui-text-morph-room",
+    props,
+  );
 }

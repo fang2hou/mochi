@@ -19,7 +19,7 @@ import { LineChart, Sparkline } from "../../registry/ui/chart";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { DatePicker } from "../../registry/ui/date-picker";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import {
@@ -671,7 +671,7 @@ function BeforeTheFigures() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.failedTitle}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

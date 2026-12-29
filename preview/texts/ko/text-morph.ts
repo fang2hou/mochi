@@ -23,5 +23,20 @@ export default {
     line: "명령어",
     lineNote: "",
     tool: "도구",
+    room: "너비 고정 텍스트",
+    align: "정렬",
+    body: "본문",
+    heading: "제목",
+    numbered: "번호 매기기 목록",
+    quote: "인용구",
+    change: "변경",
+    pause: "일시정지",
+    resume: "녹음 재개",
+    end: "회의 종료",
+    recording: "녹음 컨트롤",
+    recordingNote:
+      "일시정지와 녹음 재개 사이를 오가도 옆에 있는 회의 종료 버튼이 밀리지 않습니다.",
+    roomNote:
+      "variants에 후보를 주면 최장 폭을 유지해 옆이 안 밀립니다. 클릭 시 바뀝니다.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/text-morph")>;

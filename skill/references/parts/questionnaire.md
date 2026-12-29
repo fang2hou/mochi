@@ -8,7 +8,7 @@ Not for: confirming an action (`approval`) or a regular form (`field`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz questionnaire
 ```
 
-Files: `questionnaire.tsx`, `questionnaire.css`. Comes with: `button`, `checkbox`, `composer-keys`, `content-transition`, `feedback`, `form-control-label`, `icon`, `is-composing`, `part`, `questionnaire-state`, `radio-group`, `stable-width-text`, `text-morph`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `questionnaire.tsx`, `questionnaire.css`. Comes with: `button`, `checkbox`, `composer-keys`, `content-transition`, `feedback`, `form-control-label`, `icon`, `is-composing`, `part`, `questionnaire-state`, `radio-group`, `text-morph`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

@@ -143,7 +143,7 @@
   }
 
   /* Beside a box that holds words, the time needs one too: see `ui-beside-words`. */
-  .ui-stable-width-text ~ .ui-activity-row__time {
+  .ui-text-morph-room ~ .ui-activity-row__time {
     display: inline-block;
   }
 

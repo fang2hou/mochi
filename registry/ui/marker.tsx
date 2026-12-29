@@ -1,6 +1,8 @@
-import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { Bookmark, type LucideIcon } from "lucide-react";
+import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "./icon";
+import { MarkerReturn } from "./marker-return";
+import { InlineMeta } from "./metadata";
 import { classes, type PartProps, usePart } from "./part";
 import { ShimmerText } from "./shimmer-text";
 import { StateSign, type StateTone } from "./state-sign";
@@ -60,5 +62,43 @@ export function Marker({
     "div",
     classes("ui-marker", line && "ui-marker--line ui-chrome"),
     props,
+  );
+}
+
+export interface CheckpointProps extends Omit<
+  ComponentProps<"div">,
+  "children" | "role"
+> {
+  // What was done up to here, in a few words.
+  readonly name: string;
+  readonly at?: ReactNode;
+  // Takes the conversation back to this point. Do it at once and offer the undo in a `toast`.
+  readonly onReturn?: () => void;
+  readonly returnLabel?: string;
+}
+
+// The short form for a point between two turns one can return to.
+export function Checkpoint({
+  name,
+  at,
+  onReturn,
+  returnLabel,
+  ...rest
+}: CheckpointProps) {
+  return (
+    <Marker
+      line
+      icon={Bookmark}
+      role="group"
+      aria-label={name}
+      {...rest}
+      action={
+        onReturn !== undefined && (
+          <MarkerReturn name={name} label={returnLabel} onReturn={onReturn} />
+        )
+      }
+    >
+      <InlineMeta items={at === undefined ? [name] : [name, at]} />
+    </Marker>
   );
 }

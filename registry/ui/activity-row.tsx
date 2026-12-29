@@ -23,7 +23,6 @@ import { classes } from "./part";
 import { pressClass } from "./press";
 import type { RunState, AgentStepState } from "./run-state";
 import { Spinner } from "./spinner";
-import { StableWidthText } from "./stable-width-text";
 import { formatSeconds } from "./time-format";
 import { useUiLocale, useUiText } from "./ui-text";
 import { useNow } from "./use-now";
@@ -217,9 +216,9 @@ export function ActivityRow({
         </>
       )}
       {variants.length > 0 ? (
-        <StableWidthText
+        <TextMorph
           className="ui-tabular"
-          current={text}
+          text={text}
           variants={variants}
           sharedRef={carried}
         />

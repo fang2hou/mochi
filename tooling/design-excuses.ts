@@ -15,9 +15,9 @@ export const excusedHere: readonly Excuse[] = [
     because: "Drawings, not letters.",
   },
   {
-    in: /^preview\/scenes\/(?:caret|context-menu|error-boundary)\.css$/,
+    in: /^preview\/scenes\/(?:context-menu|error-boundary)\.css$/,
     rule: "radius",
-    because: "A caret and a small picture, below the size of a squircle.",
+    because: "A small picture, below the size of a squircle.",
   },
   {
     in: /^preview\/scenes\/(?:action-bar|checkbox|marker|portal-host|radio-group)\.(?:css|tsx)$/,

@@ -11,8 +11,8 @@ import {
 } from "../../registry/ui/field";
 import { Input } from "../../registry/ui/input";
 import { NumberField } from "../../registry/ui/number-field";
-import { SimpleSelect } from "../../registry/ui/simple-select";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
+import { Select } from "../../registry/ui/select";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { Textarea } from "../../registry/ui/textarea";
 import {
   type DemoMeta,
@@ -196,8 +196,8 @@ function ErrorInPlace() {
         </FieldMessage>
       </Field>
       <Button tone="ghost" size="small" onClick={() => setWrong(!wrong)}>
-        <StableWidthText
-          current={wrong ? t.clear : t.raise}
+        <TextMorph
+          text={wrong ? t.clear : t.raise}
           variants={[t.clear, t.raise]}
           align="center"
         />
@@ -282,7 +282,7 @@ function Invitation() {
         >
           <Field>
             <FieldLabel>{t.role}</FieldLabel>
-            <SimpleSelect
+            <Select
               label={t.role}
               value={role}
               options={[

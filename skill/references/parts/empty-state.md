@@ -2,7 +2,7 @@
 
 Placeholder for an empty list or view, with a first action.
 
-Not for: loading (`skeleton`) or errors (`error-banner`).
+Not for: loading (`skeleton`) or errors (`notice`).
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz empty-state
