@@ -2,6 +2,7 @@
 
 import { type ComponentProps, Fragment, type ReactNode } from "react";
 import { classes } from "./part";
+import { wholeNumbers } from "./whole-numbers";
 import "./metadata.css";
 
 // The space written between two facts keeps them two words for a screen reader and in copied text.
@@ -109,7 +110,7 @@ export function DescriptionList({
               </>
             )}
           </dt>
-          <dd>{value}</dd>
+          <dd>{wholeNumbers(value)}</dd>
         </div>
       ))}
     </dl>

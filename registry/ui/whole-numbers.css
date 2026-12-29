@@ -1,0 +1,7 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-whole-number {
+    white-space: nowrap;
+  }
+}

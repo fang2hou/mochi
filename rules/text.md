@@ -19,6 +19,7 @@ Read before you change a font, a size, how text breaks or what can be marked.
 
 - Running text fills its lines: no sheet says `text-wrap: pretty`, for Safari shortens every line for it. A short title takes `text-wrap-style: var(--title-wrap)`, as `h1` to `h3` do: balanced where lines break between words, in Japanese only where the browser knows the phrases, but in the narrow place of a card always, so that no letter stands alone in the last line.
 - In the preview a short text whose line breaks matter goes through `JointedText`, which breaks between clauses first, then between words. Running text in a scene goes through `PhrasedText`, which fills its lines and breaks between phrases, for Safari does not know them.
+- A part that shows an address draws it through `wholeNumbers`, so that 1-2-3 and a postal code stay on one line.
 - A field, and what stands in its place, breaks at the end of the line and nowhere before. A field that grows is as high as its text and as its placeholder, at every width and in every browser (`ui-textarea__measure`); a placeholder is one line on a phone of 320 px.
 - Running text from plain elements has one sheet, `prose.css`, for an article as for an answer in a chat (`size="compact"`): `message` brings no rule of its own for a paragraph or a list. Line height and measure follow the script, and what is stressed gets dots in Chinese, Japanese and Korean, which have no italics.
 - No letter is ever transparent or painted through a gradient.

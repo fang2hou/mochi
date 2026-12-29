@@ -325,7 +325,8 @@
         "fang2hou/mochi/voice-avatar",
         "fang2hou/mochi/voice-conversation",
         "fang2hou/mochi/voice-look",
-        "fang2hou/mochi/voice-motion"
+        "fang2hou/mochi/voice-motion",
+        "fang2hou/mochi/whole-numbers"
       ]
     },
     {
@@ -734,7 +735,8 @@
         "fang2hou/mochi/state-sign",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-address"
+        "fang2hou/mochi/use-address",
+        "fang2hou/mochi/whole-numbers"
       ],
       "files": [
         {
@@ -3138,7 +3140,8 @@
       "registryDependencies": [
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/whole-numbers"
       ],
       "files": [
         {
@@ -3871,7 +3874,11 @@
       "description": "Single-line facts or counts distinguished by spacing and weight (InlineMeta, InlineCounts), or two-column key-value pairs (DescriptionList).",
       "categories": ["data"],
       "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/whole-numbers"
+      ],
       "files": [
         {
           "path": "registry/ui/metadata.tsx",
@@ -5211,7 +5218,8 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-form-value"
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/whole-numbers"
       ],
       "files": [
         {
@@ -8066,6 +8074,26 @@
           "path": "registry/ui/voice-motion.ts",
           "type": "registry:ui",
           "target": "@ui/voice-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "whole-numbers",
+      "type": "registry:ui",
+      "title": "whole-numbers",
+      "description": "Keeps block numbers and postal codes such as 1-2-3 on one line in an address: {wholeNumbers(address)}.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/whole-numbers.tsx",
+          "type": "registry:ui",
+          "target": "@ui/whole-numbers.tsx"
+        },
+        {
+          "path": "registry/ui/whole-numbers.css",
+          "type": "registry:ui",
+          "target": "@ui/whole-numbers.css"
         }
       ]
     }

@@ -198,15 +198,17 @@ export function gradientOf(
     shadeOf(image) !== undefined
   )
     return undefined;
-  const { across, begins, length, stops } = way;
-  const pointAt = (far: number) =>
-    [
-      (begins[0] + across[0] * far) / width,
-      (begins[1] + across[1] * far) / height,
-    ] as const;
+  const { across, length, stops } = way;
+  // A design tool draws the bands square to the way in a box of one by one, and stretches them with it.
+  const x = (across[0] * width) / length;
+  const y = (across[1] * height) / length;
+  const pointAt = (side: 1 | -1) => {
+    const half = side / (2 * (x * x + y * y));
+    return [0.5 + x * half, 0.5 + y * half] as const;
+  };
   return {
-    from: pointAt(0),
-    to: pointAt(length),
+    from: pointAt(-1),
+    to: pointAt(1),
     stops: withoutClear(
       stops.map(({ color, at }) => ({
         color,

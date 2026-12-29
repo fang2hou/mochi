@@ -459,8 +459,11 @@
   }
 }
 
+/* Each browser takes another monospace font, and only the height of the small letters is alike in all of them. */
 .pv-code {
   display: inline-block;
+  align-content: center;
+  height: var(--leading-note);
   padding: 0 var(--space-3);
   border-radius: var(--radius-button-tiny);
   corner-shape: squircle;
@@ -468,6 +471,7 @@
   color: var(--color-text-2);
   font-size: var(--text-tiny);
   line-height: var(--leading-note);
+  text-box: trim-both ex alphabetic;
   white-space: nowrap;
 }
 

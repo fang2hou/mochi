@@ -11,6 +11,7 @@ import { classes } from "./part";
 import { pressClass } from "./press";
 import { useUiText } from "./ui-text";
 import { useFormValue } from "./use-form-value";
+import { wholeNumbers } from "./whole-numbers";
 import "./radio-group.css";
 
 export interface RadioGroupProps<Value> extends Omit<
@@ -128,8 +129,12 @@ export function RadioTile({
     differences !== undefined || reason !== undefined || recommended !== false;
   const isLone = second === undefined && !isTold;
   const isWide = typeof children === "string" && children.length > shortName;
-  const needsLine =
-    isTold || (typeof second === "string" && second.length > shortNote);
+  const isLong = (words: ReactNode) =>
+    typeof words === "string" && words.length > shortNote;
+  const whole = wholeNumbers(children);
+  const isAddress = whole !== children && isLong(children);
+  const needsLine = isTold || isAddress || isLong(second);
+  const name = needsLine ? whole : children;
   const told = [
     second !== undefined && `${id}-note`,
     differences !== undefined && !isGone && `${id}-differences`,
@@ -159,7 +164,7 @@ export function RadioTile({
       )}
       <span className="ui-radio-tile__lines ui-ink-box">
         <span id={id} className="ui-radio-tile__name ui-tabular">
-          {children}
+          {name}
           {gone === true && (
             <span className="ui-beside-words">
               <span className="ui-spoken"> {text.gone}</span>
@@ -169,7 +174,7 @@ export function RadioTile({
         {second !== undefined && (
           <span id={`${id}-note`} className="ui-radio-tile__note ui-tabular">
             {" "}
-            {second}
+            {wholeNumbers(second)}
           </span>
         )}
         {differences !== undefined && !isGone && (
