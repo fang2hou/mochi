@@ -3,7 +3,7 @@
 The full and the short form of a name in `tabs` and `segmented-control`.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/segment-name
+bunx mochi@https://mochi.fang2hou.com/setup.tgz segment-name
 ```
 
 Files: `segment-name.tsx`. Comes with: `icon`, `segment-forms`, `segmented`. npm: `lucide-react@^1.91.0`.

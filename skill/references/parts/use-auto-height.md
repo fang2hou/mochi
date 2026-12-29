@@ -3,7 +3,7 @@
 Sizes a text input’s height to fit its content.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/use-auto-height
+bunx mochi@https://mochi.fang2hou.com/setup.tgz use-auto-height
 ```
 
 Files: `use-auto-height.ts`.

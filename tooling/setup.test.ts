@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { looseElements, withLayeredReset } from "../registry/setup/loose-rules";
 import {
   agentNote,
   agentPointer,
@@ -6,6 +7,7 @@ import {
   withImport,
   withNewNames,
   withNote,
+  withScriptImports,
 } from "../registry/setup/mochi.mjs";
 
 test("the import goes below the others and is written once", () => {
@@ -63,4 +65,41 @@ test("a rule for the page counts only outside the layers", () => {
   expect(
     setsPage("@layer base { a { top: 0; } body { background: red; } }"),
   ).toBe(false);
+});
+
+test("the sheets come above those of the project, once, in the hand of the file", () => {
+  const entry =
+    "import { StrictMode } from 'react'\nimport {\n  App,\n} from './App'\nimport './index.css'\n\nstart()\n";
+  const once = withScriptImports(entry, ["./ui/parts-base.css"]);
+  expect(once).toBe(
+    entry.replace(
+      "import './index.css'",
+      "import './ui/parts-base.css'\nimport './index.css'",
+    ),
+  );
+  const more = ["./ui/parts-base.css", "./ui/theme-matcha.css"];
+  expect(withScriptImports(once, more)).toContain(
+    "parts-base.css'\nimport './ui/theme-matcha.css'\nimport './index.css'",
+  );
+  expect(withScriptImports(once, more.slice(0, 1))).toBe(once);
+  expect(withScriptImports('"use client";\n\nstart();\n', ["./a.css"])).toBe(
+    '"use client";\n\nimport "./a.css";\nstart();\n',
+  );
+});
+
+test("a reset for all elements goes into a layer, and rules for elements are named", () => {
+  const css =
+    "a {\n  color: inherit;\n}\n\n/* all */\n*,\n*::before {\n  margin: 0;\n}\n\n.a * { margin: 1px; }\n@layer base { h2 { margin: 0; } }\n";
+  const once = withLayeredReset(css);
+  expect(once).toBe(
+    css.replace(
+      "*,\n*::before {\n  margin: 0;\n}",
+      "@layer base {\n  *,\n  *::before {\n    margin: 0;\n  }\n}",
+    ),
+  );
+  expect(withLayeredReset(once)).toBe(once);
+  expect(withLayeredReset("* { box-sizing: border-box; }")).not.toContain(
+    "@layer",
+  );
+  expect(looseElements(`${css}h1, .b h2 { margin: 0; }`)).toEqual(["a", "h1"]);
 });

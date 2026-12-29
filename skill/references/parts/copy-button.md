@@ -3,7 +3,7 @@
 Button that copies text to the clipboard and shows a checkmark, icon-only or with a label.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/copy-button
+bunx mochi@https://mochi.fang2hou.com/setup.tgz copy-button
 ```
 
 Files: `copy-button.tsx`, `copy-button.css`. Comes with: `feedback`, `icon`, `part`, `tooltip`, `ui-text`. npm: `lucide-react@^1.91.0`.

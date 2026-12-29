@@ -5,7 +5,7 @@ One list of ways to pay whose selected row opens in place with what it needs. `k
 Not for: plain options (`radio-group`), or processing a payment.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/payment-method
+bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-method
 ```
 
 Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `icon`, `part`, `payment-icons`, `payment-mark`, `payment-order`, `press`, `radio-group`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

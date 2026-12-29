@@ -5,7 +5,7 @@ Command palette: search across an app’s actions, pages, and records, inline or
 Not for: picking a form value (`combobox`), or a few actions on one thing (`menu`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/command
+bunx mochi@https://mochi.fang2hou.com/setup.tgz command
 ```
 
 Files: `command.tsx`, `command.css`. Comes with: `button`, `content-transition`, `dialog`, `icon`, `is-composing`, `kbd`, `option-list`, `part`, `remembered`, `skeleton`, `skeleton-shape`, `text-match`, `ui-text`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

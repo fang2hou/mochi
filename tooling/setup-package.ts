@@ -1,37 +1,26 @@
 import { mkdir, rm } from "node:fs/promises";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { namesOf, sourceOf } from "../registry/setup/known-names";
 import { brand } from "./brand";
 
-const script = join(import.meta.dir, "../registry/setup/mochi.mjs");
+const setup = join(import.meta.dir, "../registry/setup");
 const parts = join(import.meta.dir, "../registry/ui");
 
-// A package runner keeps what it has fetched once, npx for good. So the package only starts the script of today.
-const starter = (address: string) => `#!/usr/bin/env node
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-
-const answer = await fetch("${address}").catch(() => undefined);
-if (!answer?.ok) {
-  console.error("${address} cannot be reached.");
-  process.exit(1);
-}
-const folder = mkdtempSync(join(tmpdir(), "${brand.name}-"));
-try {
-  const file = join(folder, "mochi.mjs");
-  writeFileSync(file, await answer.text());
-  const { status } = spawnSync(
-    process.execPath,
-    [file, ...process.argv.slice(2)],
-    { stdio: "inherit" },
+function namesToday(files: readonly string[]): readonly string[] {
+  const { classes, ofMochi } = namesOf(
+    files
+      .filter((file) => file.endsWith(".css"))
+      .map((file) =>
+        sourceOf(
+          file,
+          readFileSync(join(parts, file), "utf8"),
+          file.replace(/\.css$/, ""),
+        ),
+      ),
   );
-  process.exitCode = status ?? 1;
-} finally {
-  rmSync(folder, { recursive: true, force: true });
+  return [...ofMochi, ...classes].sort();
 }
-`;
 
 /** Puts the setup beside the pages: `setup.tgz` for the package runners, and the script it starts. */
 export async function writeSetup(folder: string, site: string = brand.site) {
@@ -42,12 +31,17 @@ export async function writeSetup(folder: string, site: string = brand.site) {
     license: "MIT",
     bin: "./start.mjs",
   };
+  const starter = await Bun.file(join(setup, "start.mjs")).text();
   await mkdir(folder, { recursive: true });
   await rm(join(folder, "setup.tgz"), { force: true });
+  const files = readdirSync(parts);
   const { outputs } = await Bun.build({
-    entrypoints: [script],
+    entrypoints: [join(setup, "mochi.mjs")],
     target: "node",
-    define: { partFiles: JSON.stringify(readdirSync(parts)) },
+    define: {
+      partFiles: JSON.stringify(files),
+      namesToday: JSON.stringify(namesToday(files)),
+    },
   });
   if (outputs[0] === undefined) throw new Error("The setup was not built");
   await Bun.write(join(folder, "setup.mjs"), outputs[0]);
@@ -56,7 +50,7 @@ export async function writeSetup(folder: string, site: string = brand.site) {
     new Bun.Archive(
       {
         "package/package.json": `${JSON.stringify(manifest, null, 2)}\n`,
-        "package/start.mjs": starter(new URL("setup.mjs", site).href),
+        "package/start.mjs": starter.replaceAll(brand.site, site),
       },
       { compress: "gzip" },
     ),

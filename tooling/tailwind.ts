@@ -134,6 +134,17 @@ export const sizedByThePage = [
 
 // What `base.css` does for a page, held to the parts: the page has its own reset, font, size and scrolling.
 const partsBase = `@layer base {
+  :where(${ui}, ${ui} *),
+  :where(${ui}, ${ui} *)::before,
+  :where(${ui}, ${ui} *)::after {
+    box-sizing: border-box;
+  }
+
+  :where(${ui}, ${ui} *):where(button) {
+    font: inherit;
+    color: inherit;
+  }
+
   /* The theme colors the text of \`:root\`, \`.dark\` and \`.light\`; here that is left to the page. */
   :where(:root, .dark, .light) {
     color: inherit;
@@ -285,14 +296,21 @@ export function helpersOf(base: string): string {
   return `${base.slice(layerOrder.length, from).trim()}\n\n${base.slice(to).trim()}`;
 }
 
-export const tailwindSheet = (tokens: string, base: string) => `${layerOrder}
+/** For a page that keeps its own looks, with Tailwind or without. */
+export const partsBaseSheet = (base: string) => `${layerOrder}
 @import "./tokens.css";
 
-/* Connects the parts and the tokens with Tailwind v4: \`bg-surface\`, \`text-note\`, \`rounded-card\`. It leaves the page alone; \`base.css\` beside it takes over the page too. Written by \`mise run registry\`; do not edit. */
+/* All the parts need of a page: the tokens and the shared rules, held to the parts. The page keeps its own reset, font, size and scrolling; \`base.css\` in place of this sheet takes over the page too. Written by \`mise run registry\`; do not edit. */
 
 ${helpersOf(base)}
 
 ${partsBase}
+`;
+
+export const tailwindSheet = (tokens: string) => `${layerOrder}
+@import "./parts-base.css";
+
+/* Connects the parts and the tokens with Tailwind v4: \`bg-surface\`, \`text-note\`, \`rounded-card\`. It leaves the page alone; \`base.css\` beside it takes over the page too. Written by \`mise run registry\`; do not edit. */
 
 /* \`reference\` writes no variable of the same name over the token, \`inline\` leaves the token to the element, so a theme or a side holds for a part of the page, and \`default\` lets the names of the project go first. */
 @theme default reference inline {

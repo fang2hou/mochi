@@ -70,33 +70,26 @@ A plain rule needs no `!important`. Do not aim at the inner classes of a part (`
 
 ## Take a later version
 
-The commands use `bunx`; take the form of the project's own package manager, as `take.md` lists them.
-
 ```sh
-bun <this skill>/scripts/review.ts --copies src/ui               # which files, and whose changes
-bunx --bun shadcn@latest add fang2hou/mochi/button --diff        # what differs; writes nothing
+bunx mochi@https://mochi.fang2hou.com/setup.tgz update --dry-run   # what would happen, file by file; writes nothing
+bunx mochi@https://mochi.fang2hou.com/setup.tgz update
 ```
 
-The first tells three cases apart. Commit before any of them.
+The command is written with `bunx`; [take](take.md#set-up-or-add-parts) has the form of the other package managers. It compares each file with all that it has been in mochi, so it also knows copies from before there was a record of them:
 
-**"behind, unchanged here"**: take it, then put back the files that were "changed here", because `--overwrite` replaces everything the part brings:
+| The file                                                | What becomes of it                                                                |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Unchanged here, also if only a formatter went over it   | Replaced by the later version                                                     |
+| Changed here                                            | The later version is merged in and the change stays                               |
+| Changed here in a place that mochi has changed too      | Both stand in the file between `<<<<<<<` and `>>>>>>>`; it is listed, exit code 1 |
+| New and needed by a part that is here                   | Added                                                                             |
+| No longer needed by any part nor named by the project   | Removed if it is unchanged                                                        |
+| No longer in mochi, but named by the project or changed | Stays and is listed; it belongs to the project from now on                        |
 
-```sh
-bunx --bun shadcn@latest add fang2hou/mochi/button --overwrite --yes
-git checkout -- src/ui/icon.css      # each file that was changed here
-```
+It installs the npm packages that are missing or too old, and lists the [changes](changes.md) that ask for something in the project's own code. What it has merged can be had back from the history of the project; where a file was not committed, the one from before lies in `node_modules/.cache/mochi`.
 
-**"changed here, up to date"**: nothing to take.
+1. Commit first, so the update stands alone in the history.
+2. Resolve what is marked: the project's change is wanted, and so is the new version around it. A part whose change is now in mochi itself takes the new file whole.
+3. Go through the changes it lists, run the type check and `bunx mochi@https://mochi.fang2hou.com/setup.tgz check`, and look at the parts in the browser.
 
-**"changed here and behind: merge it, began as `<commit>`"**: a merge of three, with the version the copy began as:
-
-```sh
-file=button.css; began=<commit>
-raw() { curl -fsSL "https://raw.githubusercontent.com/fang2hou/mochi/$1/registry/ui/$file"; }
-raw $began > /tmp/base; raw main > /tmp/theirs
-git merge-file src/ui/$file /tmp/base /tmp/theirs                # marks what it cannot decide
-```
-
-Resolve what is marked: the project's change is wanted, and so is the new version around it. A part whose change is now in mochi itself takes the new file whole.
-
-Then add the npm packages and files the new version needs (`yes n | bunx --bun shadcn@latest add … --yes`), run the type check, run `review.ts --copies` again, and look at the part in the browser. Update the `.tsx` and the `.css` of a part together.
+`mochi.json` beside the parts holds the commit they came from and their names. Commit it, and do not edit it.

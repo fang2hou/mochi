@@ -5,7 +5,7 @@ Two or three ways to do the same thing, each told by how it differs from the cho
 Not for: settings of a form (`radio-group`), or a long list to search (`combobox`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/alternatives
+bunx mochi@https://mochi.fang2hou.com/setup.tgz alternatives
 ```
 
 Files: `alternatives.tsx`, `alternatives.css`. Comes with: `agent-icons`, `badge`, `feedback`, `icon`, `part`, `press`, `text-morph`, `ui-text`. npm: `@base-ui/react@^1.10.0`.

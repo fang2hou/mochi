@@ -134,9 +134,8 @@ export function inGroups<Method>(
   methods: readonly Method[],
   kindOf: (method: Method) => PaymentMethodKind | undefined,
 ): readonly (readonly [PaymentMethodGroup, readonly Method[]])[] {
-  const byGroup = Map.groupBy(methods, (method) => groupOf(kindOf(method)));
   return groupsInOrder.flatMap((group) => {
-    const own = byGroup.get(group);
-    return own === undefined ? [] : [[group, own] as const];
+    const own = methods.filter((method) => groupOf(kindOf(method)) === group);
+    return own.length === 0 ? [] : [[group, own] as const];
   });
 }

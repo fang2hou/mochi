@@ -3,7 +3,7 @@
 Round amounts of money to choose from, used by `transit-card` and for gift cards.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/amount-choice
+bunx mochi@https://mochi.fang2hou.com/setup.tgz amount-choice
 ```
 
 Files: `amount-choice.tsx`, `amount-choice.css`. Comes with: `money-format`, `part`, `radio-group`, `ui-text`.

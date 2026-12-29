@@ -3,7 +3,7 @@
 Visual text cursor for a custom editor.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/caret
+bunx mochi@https://mochi.fang2hou.com/setup.tgz caret
 ```
 
 Files: `caret.ts`, `caret.css`. Comes with: `rest-unseen`.

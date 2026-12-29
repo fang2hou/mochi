@@ -5,7 +5,7 @@ Marks of Shop Pay, Venmo, Cash App Pay, Klarna, and Affirm in the brands’ own 
 Not for: decoration, or a way to pay you don’t offer.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/payment-marks-us
+bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-marks-us
 ```
 
 Files: `payment-marks-us.tsx`. Comes with: `payment-mark`.

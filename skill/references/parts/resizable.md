@@ -5,7 +5,7 @@ Horizontal or vertical split panels resized by dragging or with the keyboard, su
 Not for: app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/resizable
+bunx mochi@https://mochi.fang2hou.com/setup.tgz resizable
 ```
 
 Files: `resizable.tsx`, `resizable.css`. Comes with: `panel-group`, `panel-line`, `panel-sizes`, `part`, `ui-text`.

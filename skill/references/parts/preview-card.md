@@ -5,7 +5,7 @@ Hover preview for links, with automatically spaced slots for a type icon, title 
 Not for: interactive or exclusive content (`popover`), or a type `badge` redundant with the type icon.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/preview-card
+bunx mochi@https://mochi.fang2hou.com/setup.tgz preview-card
 ```
 
 Files: `preview-card.tsx`, `preview-card.css`. Comes with: `floating-placement`, `metadata`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.

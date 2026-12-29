@@ -3,7 +3,7 @@
 What every brand’s mark is drawn with: its two forms, and its colors or shades of the text color. Needed only to add a brand of your own.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/payment-mark
+bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-mark
 ```
 
 Files: `payment-mark.tsx`, `payment-mark.css`. Comes with: `part`.

@@ -3,7 +3,7 @@
 The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several and draws one out; with an `action` they stand in a pocket, without one the last lies there whole.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/till-card
+bunx mochi@https://mochi.fang2hou.com/setup.tgz till-card
 ```
 
 Files: `till-card.tsx`, `till-card.css`. Comes with: `card-face`, `feedback`, `icon`, `member-number`, `part`, `press`, `scan-code`, `ui-text`, `use-wake-lock`. npm: `lucide-react@^1.91.0`.

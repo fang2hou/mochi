@@ -1,8 +1,4 @@
-import {
-  type PackageManager,
-  runners,
-  shadcnRunners,
-} from "./package-managers";
+import { type PackageManager, runners } from "./package-managers";
 
 export const brand = {
   name: "mochi",
@@ -35,15 +31,6 @@ export const mark: readonly Piece[] = [
     path: "M29.62 10.72C29.83 11.25 30.61 12.8 30.9 13.9C31.2 15 31.3 16.17 31.38 17.31C31.46 18.45 31.49 19.62 31.38 20.75C31.27 21.89 31.24 23.15 30.74 24.12C30.24 25.08 29.31 25.96 28.38 26.54C27.44 27.12 26.22 27.35 25.11 27.58C23.99 27.81 22.82 27.86 21.68 27.93C20.53 28 19.38 27.99 18.23 28C17.09 28.01 15.94 28.01 14.79 28C13.64 27.99 12.49 28.01 11.34 27.96C10.2 27.92 9.04 27.9 7.91 27.73C6.77 27.57 5.58 27.42 4.56 26.96C3.54 26.51 2.43 25.86 1.78 25C1.14 24.13 0.88 22.89 0.69 21.78C0.49 20.66 0.61 18.91 0.6 18.33C1.1 18.52 2.58 19.18 3.61 19.47C4.64 19.76 5.72 19.93 6.79 20.07C7.86 20.22 8.95 20.28 10.03 20.34C11.1 20.39 12.19 20.39 13.27 20.4C14.35 20.41 15.43 20.41 16.51 20.37C17.59 20.34 18.68 20.3 19.75 20.19C20.82 20.08 21.91 19.95 22.96 19.72C24.01 19.48 25.1 19.23 26.05 18.76C27.01 18.3 28.08 17.74 28.7 16.93C29.32 16.13 29.64 14.99 29.79 13.95C29.94 12.91 29.65 11.25 29.62 10.72Z",
   },
 ];
-
-export const installCommand = (
-  manager: PackageManager,
-  ...items: readonly string[]
-) =>
-  [
-    `${shadcnRunners[manager]} shadcn@latest add`,
-    ...items.map((item) => `${brand.repository}/${item}`),
-  ].join(" ");
 
 export const skillCommand = (manager: PackageManager) =>
   `${runners[manager]} skills add ${brand.repository}`;

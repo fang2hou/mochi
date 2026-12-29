@@ -5,7 +5,7 @@ People asked to a meeting: whether each can, the local time there, and later the
 Not for: picking people (`combobox`), or a general list of records (`list`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/attendee-list
+bunx mochi@https://mochi.fang2hou.com/setup.tgz attendee-list
 ```
 
 Files: `attendee-list.tsx`, `attendee-list.css`. Comes with: `avatar`, `badge`, `feedback`, `icon`, `part`, `text-morph`, `ui-text`. npm: `lucide-react@^1.91.0`.

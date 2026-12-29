@@ -6,7 +6,7 @@ Work through all of it in this order, on the files of the diff or of the page. J
 
    ```sh
    bun <this skill>/scripts/review.ts src/pages/settings.tsx src/pages/settings.css
-   bun <this skill>/scripts/review.ts --copies src/ui      # copies that lag behind
+   bunx mochi@https://mochi.fang2hou.com/setup.tgz update --dry-run      # copies that lag behind
    ```
 
 2. **Read the source** with the list below.

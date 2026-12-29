@@ -5,7 +5,7 @@ Records compared column by column.
 Not for: rows that open something (`list`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/table
+bunx mochi@https://mochi.fang2hou.com/setup.tgz table
 ```
 
 Files: `table.tsx`, `table.css`. Comes with: `part`.

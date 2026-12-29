@@ -50,7 +50,7 @@ export default {
     byDay: "淺色模式顏色",
     byNight: "深色模式顏色",
     use: "在專案中使用",
-    usePreset: "安裝主題後，在 tokens.css 之後匯入。",
+    usePreset: "安裝主題並自動完成匯入。",
     useNothing: "已內建於 tokens.css，不需另外匯入主題檔案。",
     useOwn: "另存為 theme.css，並在 tokens.css 之後匯入。",
     states: "狀態與操作回饋",

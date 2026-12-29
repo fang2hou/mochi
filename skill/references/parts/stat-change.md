@@ -5,7 +5,7 @@ How a figure has changed, for `change` of `StatTile`. `value` is a share such as
 Not for: the lines of a changed file (`file-changes`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/stat-change
+bunx mochi@https://mochi.fang2hou.com/setup.tgz stat-change
 ```
 
 Files: `stat-change.tsx`, `stat-change.css`. Comes with: `state-sign`, `text-morph`, `ui-text`.

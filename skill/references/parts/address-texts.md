@@ -3,7 +3,7 @@
 The words the parts of `address-field` share, in every language.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/address-texts
+bunx mochi@https://mochi.fang2hou.com/setup.tgz address-texts
 ```
 
 Files: `address-texts.ts`. Comes with: `locale`.

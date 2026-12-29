@@ -3,7 +3,7 @@
 Tracks question completion, form payload, formatted answer summary, and next-question navigation.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/questionnaire-state
+bunx mochi@https://mochi.fang2hou.com/setup.tgz questionnaire-state
 ```
 
 Files: `questionnaire-state.ts`. Comes with: `locale`.

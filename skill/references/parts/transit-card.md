@@ -5,7 +5,7 @@ Rechargeable travel card with a balance that counts and the current trip as a li
 Not for: a bank card (`payment-card`), or a copy of a real transit card, whose design is protected.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/transit-card
+bunx mochi@https://mochi.fang2hou.com/setup.tgz transit-card
 ```
 
 Files: `transit-card.tsx`, `transit-card.css`. Comes with: `amount-choice`, `card-face`, `counted-amount`, `icon`, `list`, `money-format`, `part`, `small-mochi`, `text-morph`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.

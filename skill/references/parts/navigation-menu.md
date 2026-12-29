@@ -5,7 +5,7 @@ The head of a website: links and names that open panels of links. All panels are
 Not for: the navigation of an app (`sidebar`), commands (`menu`, `menubar`), or sibling views (`tabs`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/navigation-menu
+bunx mochi@https://mochi.fang2hou.com/setup.tgz navigation-menu
 ```
 
 Files: `navigation-menu.tsx`, `navigation-menu.css`. Comes with: `button`, `collapsible`, `drawer`, `floating-placement`, `icon`, `part`, `portal-host`, `presence`, `press`, `together`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

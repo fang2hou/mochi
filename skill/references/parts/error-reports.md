@@ -3,7 +3,7 @@
 Dispatches errors caught by `error-boundary`.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/error-reports
+bunx mochi@https://mochi.fang2hou.com/setup.tgz error-reports
 ```
 
 Files: `error-reports.ts`.

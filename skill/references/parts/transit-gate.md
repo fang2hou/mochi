@@ -3,7 +3,7 @@
 The moment of touching a ticket gate: a card held to the reader, its answer, and the way opening. Your app sets `state`.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/transit-gate
+bunx mochi@https://mochi.fang2hou.com/setup.tgz transit-gate
 ```
 
 Files: `transit-gate.tsx`, `transit-gate.css`. Comes with: `part`, `small-mochi`, `text-morph`.

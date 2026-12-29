@@ -5,7 +5,7 @@ Placeholder for an empty list or view, with a first action.
 Not for: loading (`skeleton`) or errors (`error-banner`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/empty-state
+bunx mochi@https://mochi.fang2hou.com/setup.tgz empty-state
 ```
 
 Files: `empty-state.tsx`, `empty-state.css`. Comes with: `icon`, `part`. npm: `lucide-react@^1.91.0`.

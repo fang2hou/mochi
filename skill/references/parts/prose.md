@@ -5,7 +5,7 @@ Running text from plain HTML elements, as a Markdown renderer writes them: headi
 Not for: interface text, or a message in a chat (`message` includes it).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/prose
+bunx mochi@https://mochi.fang2hou.com/setup.tgz prose
 ```
 
 Files: `prose.tsx`, `prose.css`. Comes with: `glide`, `part`, `scroll-area`, `ui-text`.

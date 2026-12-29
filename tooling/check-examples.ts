@@ -1,9 +1,10 @@
-import { mkdir, mkdtemp, readdir, rm, symlink } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { examplesOfPage } from "../preview/example-code";
 
-// Compiles the code of every example as a new project would: the parts in `ui` beside it, and nothing of the preview.
+// Compiles all parts and the code of every example as a new project would: the parts in `ui` beside it, and nothing of the
+// preview.
 const root = join(import.meta.dir, "..");
 const demoFolder = join(root, "preview/demos");
 
@@ -34,7 +35,10 @@ try {
   await symlink(join(root, "node_modules"), join(project, "node_modules"));
   await Bun.write(
     join(project, "tsconfig.json"),
-    JSON.stringify({ compilerOptions, include: ["src/**/*.tsx"] }),
+    JSON.stringify({
+      compilerOptions,
+      include: ["src/**/*.tsx", "src/ui/*.ts"],
+    }),
   );
   const pages = (await readdir(demoFolder)).filter((file) =>
     file.endsWith(".tsx"),
@@ -59,9 +63,24 @@ try {
       return paths;
     }),
   );
+  // Copied, for what lies behind a link is not in the project.
+  const parts = (await readdir(join(root, "registry/ui")))
+    .filter((file) => /(?<!\.test)\.tsx?$/.test(file))
+    .map((file) => join("src/ui", file));
+  await cp(join(root, "registry/ui"), join(project, "src/ui"), {
+    recursive: true,
+  });
   const paths = written.flat();
   const check = Bun.spawn(
-    ["bun", "check", "--no-follow-imports", "--no-pretty", "--all", ...paths],
+    [
+      "bun",
+      "check",
+      "--no-follow-imports",
+      "--no-pretty",
+      "--all",
+      ...parts,
+      ...paths,
+    ],
     { cwd: project, stdout: "inherit", stderr: "inherit" },
   );
   failed = (await check.exited) !== 0;

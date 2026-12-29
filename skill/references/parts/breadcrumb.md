@@ -5,7 +5,7 @@ The path from the top level to the current page. Write every level: what does no
 Not for: steps of a process (`agent-steps`), or switching between sibling views (`tabs`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/breadcrumb
+bunx mochi@https://mochi.fang2hou.com/setup.tgz breadcrumb
 ```
 
 Files: `breadcrumb.tsx`, `breadcrumb.css`. Comes with: `button`, `crumb-fold`, `icon`, `menu`, `part`, `press`, `together`, `tooltip`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.

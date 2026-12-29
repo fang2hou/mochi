@@ -5,7 +5,7 @@ Status in a word or two, with a point in the color of its tone; `leading={null}`
 Not for: attributes, tags, or people (`chip`), or actions (`button`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/badge
+bunx mochi@https://mochi.fang2hou.com/setup.tgz badge
 ```
 
 Files: `badge.tsx`, `badge.css`. Comes with: `part`, `state-sign`.

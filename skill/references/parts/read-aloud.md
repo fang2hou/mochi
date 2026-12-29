@@ -5,7 +5,7 @@ Last control in `MessageActions` to read a reply aloud, pause, resume, and stop;
 Not for: live voice chat (`voice-conversation`) or a general audio player.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/read-aloud
+bunx mochi@https://mochi.fang2hou.com/setup.tgz read-aloud
 ```
 
 Files: `read-aloud.tsx`, `read-aloud.css`. Comes with: `announcement`, `button`, `icon`, `part`, `presence`, `rest-unseen`, `ui-text`. npm: `lucide-react@^1.91.0`.

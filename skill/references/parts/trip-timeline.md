@@ -5,7 +5,7 @@ A trip of one or a few days as one strand, true to time, with the spare minutes 
 Not for: steps of an agent (`agent-steps`), or a calendar (`calendar`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/trip-timeline
+bunx mochi@https://mochi.fang2hou.com/setup.tgz trip-timeline
 ```
 
 Files: `trip-timeline.tsx`, `trip-timeline.css`. Comes with: `collapsible`, `icon`, `locale`, `part`, `presence`, `press`, `text-morph`, `time-format`, `trip-gaps`, `ui-text`. npm: `lucide-react@^1.91.0`.

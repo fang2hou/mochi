@@ -159,14 +159,15 @@ export const openingTexts = defineTexts({
     ground:
       "指先に吸い付く操作感となめらかな動き。新時代のエージェントアプリをつくる UI キット。",
     start: "クイックスタート",
-    folder: "components.json を作成する",
-    folderNote:
-      "プロジェクトのルートに作成し、コンポーネントの追加先ディレクトリを指定します。",
     add: "コンポーネントを追加する",
-    addNote: "すべてまとめて入れることも、必要なものだけ選ぶこともできます。",
-    theme: "ベース CSS を読み込む",
-    themeNote:
-      "エントリーファイルの先頭で一度だけ import します。各コンポーネントの CSS は自動で読み込まれます。",
+    addNote:
+      "すべてでも必要なものだけでも。Tailwind CSS の有無を問わず、ソース・パッケージ・スタイルが一度に揃います。",
+    page: "ページ全体に適用する",
+    pageNote:
+      "新規アプリ向けです。フォント、文字サイズ、背景、スクロールまでページ全体を整えます。",
+    update: "コンポーネントを更新する",
+    updateNote:
+      "まず変更内容を確認してから反映できます。手元の変更は保ったままマージされます。",
     dark: "ダークモードを設定する",
     darkNote:
       "OS の設定に合わせてライトとダークが切り替わります。要素に dark または light クラスを付けると、その内側だけ外観を固定できます。",
@@ -175,12 +176,13 @@ export const openingTexts = defineTexts({
     line: "手感软糯的 React 组件。",
     ground: "交互跟手，过渡细腻，为新时代 Agent 应用提供的 UI 套件。",
     start: "快速上手",
-    folder: "创建 components.json",
-    folderNote: "放在项目根目录，指定 shadcn CLI 安装组件源码的路径。",
     add: "添加组件",
-    addNote: "可以一次安装全部组件，也可以按需安装。",
-    theme: "引入基础样式",
-    themeNote: "在入口文件顶部引入一次，各组件的样式会随组件自动加载。",
+    addNote:
+      "可一次安装全部或按需选择。无论是否使用 Tailwind CSS，源码、依赖包和样式都会一步配好。",
+    page: "接管整页样式",
+    pageNote: "适合新项目，一并设置整页的字体、字号、背景和滚动方式。",
+    update: "更新组件",
+    updateNote: "先预览变更，再执行更新。你在本地做的修改会保留并自动合并。",
     dark: "适配深色模式",
     darkNote:
       "默认跟随系统外观。给任意元素加上 dark 或 light 类名，即可把对应区域固定为深色或浅色。",
@@ -190,14 +192,15 @@ export const openingTexts = defineTexts({
     ground:
       "Responsive feel, fluid motion—a UI kit built for modern agent apps.",
     start: "Get started",
-    folder: "Configure component paths",
-    folderNote:
-      "Create components.json in your project root to tell the CLI where components go.",
     add: "Add components",
-    addNote: "Install everything, or just the components you need.",
-    theme: "Import tokens and base styles",
-    themeNote:
-      "Add these once at the top of your entry file. Each component imports its own CSS.",
+    addNote:
+      "Install everything or just what you need, with or without Tailwind CSS. Source, packages, and styles come in one go.",
+    page: "Style the whole page",
+    pageNote:
+      "For a new app: sets the font, text size, background, and scrolling of the whole page.",
+    update: "Update components",
+    updateNote:
+      "See what would change first, then apply it. Your own changes are kept and merged in.",
     dark: "Enable dark mode",
     darkNote:
       "Pages match the system theme by default. Add the dark or light class to any element to force that mode inside it.",

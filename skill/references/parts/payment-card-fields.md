@@ -5,7 +5,7 @@ Fields for card number, expiry, security code, and name (`PaymentCardFields`), o
 Not for: a production checkout: card data belongs in the hosted fields of your payment provider.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/payment-card-fields
+bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-card-fields
 ```
 
 Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `digits-input`, `field`, `field-box`, `input`, `part`, `payment-card`, `payment-number`, `ui-text`.

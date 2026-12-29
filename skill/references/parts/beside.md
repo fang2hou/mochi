@@ -3,7 +3,7 @@
 Finds the next item for arrow-key navigation across items that wrap over multiple rows.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/beside
+bunx mochi@https://mochi.fang2hou.com/setup.tgz beside
 ```
 
 Files: `beside.ts`.

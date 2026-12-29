@@ -5,7 +5,7 @@ Command executed by an agent with streaming output (`Terminal`); use `TerminalOu
 Not for: a copyable command snippet (`code-block`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/terminal
+bunx mochi@https://mochi.fang2hou.com/setup.tgz terminal
 ```
 
 Files: `terminal.tsx`, `terminal.css`. Comes with: `activity-row`, `code-block`, `part`, `rest-unseen`, `run-state`, `scroll-area`, `ui-text`, `use-follow-end`. npm: `lucide-react@^1.91.0`.

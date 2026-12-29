@@ -5,7 +5,7 @@ Delegated subagent showing its assigned task, steps, and final report.
 Not for: the agent’s own steps (`agent-steps`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/sub-agent
+bunx mochi@https://mochi.fang2hou.com/setup.tgz sub-agent
 ```
 
 Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `activity-row`, `agent-icons`, `agent-steps`, `part`, `run-state`, `ui-text`.

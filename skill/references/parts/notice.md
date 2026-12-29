@@ -5,7 +5,7 @@ Persistent inline callout for a page or section. `emphasis` is `quiet` as a rule
 Not for: alerts (`toast`), or recoverable errors (`error-banner`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/notice
+bunx mochi@https://mochi.fang2hou.com/setup.tgz notice
 ```
 
 Files: `notice.tsx`, `notice.css`. Comes with: `notice-close`, `part`, `state-sign`.

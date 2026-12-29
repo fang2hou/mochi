@@ -5,7 +5,7 @@ Renders any Lucide icon at five sizes with matched stroke widths. Use `lucide-re
 Not for: icons on tinted tiles (except the type icon in `preview-card`), or agent, reasoning, and voice icons (`agent-icons`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/icon
+bunx mochi@https://mochi.fang2hou.com/setup.tgz icon
 ```
 
 Files: `icon.tsx`, `icon.css`. Comes with: `icon-tint`. npm: `lucide-react@^1.91.0`.

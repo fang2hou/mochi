@@ -3,7 +3,7 @@
 Works out how much of a text that comes in lumps is to be shown, for `use-steady-text`.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/steady-text
+bunx mochi@https://mochi.fang2hou.com/setup.tgz steady-text
 ```
 
 Files: `steady-text.ts`.

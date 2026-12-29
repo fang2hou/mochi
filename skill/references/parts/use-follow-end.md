@@ -3,7 +3,7 @@
 Follows growing content at the end of a `scroll-area` until the user scrolls up.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/use-follow-end
+bunx mochi@https://mochi.fang2hou.com/setup.tgz use-follow-end
 ```
 
 Files: `use-follow-end.ts`.

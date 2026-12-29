@@ -5,7 +5,7 @@ Marks of Visa, Mastercard, JCB, UnionPay, American Express, Diners Club, Discove
 Not for: decoration, or a way to pay you don’t offer.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/payment-marks
+bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-marks
 ```
 
 Files: `payment-marks.tsx`. Comes with: `payment-mark`, `payment-number`.

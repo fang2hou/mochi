@@ -3,7 +3,7 @@
 Sorts payment methods by what is common in the region of a locale, and parts them into groups.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/payment-order
+bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-order
 ```
 
 Files: `payment-order.ts`.

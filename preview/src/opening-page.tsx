@@ -1,6 +1,5 @@
 import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
-import { componentsJson, themeImports } from "../../tooling/agent-setup";
-import { installCommand } from "../../tooling/brand";
+import { setupCommand } from "../../tooling/brand";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { type Step, watchSize } from "../../registry/ui/together";
 import { AgentSetup } from "./agent-setup";
@@ -26,32 +25,27 @@ const sides = `:root {
 function Start() {
   const t = useTexts(openingTexts);
   const manager = usePackageManager();
-  const commands = ["all", "dialog"]
-    .map((part) => installCommand(manager, part))
-    .join("\n");
+  const steps = [
+    [t.add, t.addNote, [["all"], ["button", "dialog"]]],
+    [t.page, t.pageNote, [["all", "--page"]]],
+    [t.update, t.updateNote, [["update", "--dry-run"], ["update"]]],
+  ] as const;
   return (
     <ol className="pv-start">
-      <li>
-        <div>
-          <h3>{t.folder}</h3>
-          <p>{t.folderNote}</p>
-        </div>
-        <CodeBlock code={componentsJson} />
-      </li>
-      <li>
-        <div>
-          <h3>{t.add}</h3>
-          <p>{t.addNote}</p>
-        </div>
-        <CopyCommandWithChoice command={commands} block />
-      </li>
-      <li>
-        <div>
-          <h3>{t.theme}</h3>
-          <p>{t.themeNote}</p>
-        </div>
-        <CodeBlock code={themeImports} />
-      </li>
+      {steps.map(([title, note, commands]) => (
+        <li key={title}>
+          <div>
+            <h3>{title}</h3>
+            <p>{note}</p>
+          </div>
+          <CopyCommandWithChoice
+            command={commands
+              .map((each) => setupCommand(manager, ...each))
+              .join("\n")}
+            block
+          />
+        </li>
+      ))}
       <li>
         <div>
           <h3>{t.dark}</h3>

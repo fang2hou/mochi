@@ -5,7 +5,7 @@ Loading placeholder bar sized to a single word, image, or button.
 Not for: text blocks, lists, tables, cards, or charts (`skeleton-shape`), or button actions (`feedback`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/skeleton
+bunx mochi@https://mochi.fang2hou.com/setup.tgz skeleton
 ```
 
 Files: `skeleton.tsx`, `skeleton.css`. Comes with: `part`, `rest-unseen`.

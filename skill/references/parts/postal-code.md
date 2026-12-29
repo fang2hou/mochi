@@ -3,7 +3,7 @@
 The digits, the hyphen, and the caret of `postal-code-field` after a keystroke.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/postal-code
+bunx mochi@https://mochi.fang2hou.com/setup.tgz postal-code
 ```
 
 Files: `postal-code.ts`. Comes with: `address`.

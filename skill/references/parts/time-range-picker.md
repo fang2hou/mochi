@@ -3,7 +3,7 @@
 Start and end time picker within a single day.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/time-range-picker
+bunx mochi@https://mochi.fang2hou.com/setup.tgz time-range-picker
 ```
 
 Files: `time-range-picker.tsx`, `time-range-picker.css`. Comes with: `locale`, `part`, `scroll-area`, `time-format`, `time-slots`, `ui-text`.

@@ -78,6 +78,11 @@ const sheetItems: Readonly<
     description:
       "Maps the variables of stock shadcn components (--background, --primary, --radius, …) to the tokens.",
   },
+  "parts-base.css": {
+    title: "Base for the parts alone",
+    description:
+      "Tokens and shared rules for a page that keeps its own looks: import it in place of tokens.css and base.css.",
+  },
   "tailwind.css": {
     title: "Tailwind",
     description:
@@ -137,6 +142,10 @@ function plexDocs(font: PlexFont, versions: RegistryInput["versions"]) {
 const isCode = (name: string) =>
   /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name);
 const itemNameOf = (file: string) => file.replace(/\.(tsx?|css)$/, "");
+const sheetsIn = (sheet: string) =>
+  [...sheet.matchAll(/@import\s+"\.\/([\w-]+\.css)"/g)].map(
+    ([, name = ""]) => name,
+  );
 const address = (item: string) => `${repository}/${item}`;
 const uiFile = (name: string): RegistryFile => ({
   path: `registry/ui/${name}`,
@@ -248,7 +257,16 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
           ? { registryDependencies: [address(itemNameOf(latinSheet))] }
           : isFontSheet(sheet)
             ? {}
-            : { registryDependencies: [address("theme")] }),
+            : {
+                registryDependencies: [
+                  "theme",
+                  ...sheetsIn(input.files.get(sheet) ?? "")
+                    .filter((each) => ownerOfSheet.has(each))
+                    .map(itemNameOf),
+                ]
+                  .sort()
+                  .map(address),
+              }),
         ...(made !== undefined
           ? { docs: madeDocs(made) }
           : plex !== undefined
@@ -276,21 +294,21 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
     files: themeSheets.filter((sheet) => names.has(sheet)).map(uiFile),
   };
 
-  // All its files name their place, so the CLI takes it without a components.json.
+  // Its file names its place, so the CLI takes it without a components.json.
   const setup: RegistryItem = {
     name: "setup",
     type: "registry:item",
-    title: "Setup for Tailwind",
+    title: "Setup",
     description:
-      "A script that adds parts to a project with Tailwind v4, connects them with its sheet and leaves a note for its agents. It removes itself when it is done.",
+      "A script that adds parts to a project, with Tailwind or without, connects their styles and brings them up to date later. It removes itself when it is done.",
     files: [
       {
-        path: "registry/setup/mochi.mjs",
+        path: "registry/setup/start.mjs",
         type: "registry:file",
         target: "~/mochi.mjs",
       },
     ],
-    docs: "Now run it with Bun or Node; it adds the parts you name, connects them with Tailwind and removes itself:\nbun mochi.mjs button card\nnode mochi.mjs button card",
+    docs: "Now run it with Bun or Node; it adds the parts you name, connects their styles and removes itself:\nbun mochi.mjs button card\nnode mochi.mjs button card",
   };
 
   const optional = new Set(Object.keys(sheetItems).map(itemNameOf));

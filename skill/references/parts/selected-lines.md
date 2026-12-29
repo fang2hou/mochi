@@ -3,7 +3,7 @@
 The lines a selection covers, and which of their corners are round; used by `selection-drawing`.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/selected-lines
+bunx mochi@https://mochi.fang2hou.com/setup.tgz selected-lines
 ```
 
 Files: `selected-lines.ts`.

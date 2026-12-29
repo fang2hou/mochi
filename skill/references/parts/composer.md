@@ -5,7 +5,7 @@ Prompt input for an agent: auto-grows, accepts tools and pasted or dropped files
 Not for: a comment box or form field (`textarea`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/composer
+bunx mochi@https://mochi.fang2hou.com/setup.tgz composer
 ```
 
 Files: `composer.tsx`, `composer.css`. Comes with: `agent-icons`, `button`, `composer-keys`, `icon`, `part`, `presence`, `textarea`, `transcript`, `ui-text`, `use-file-drop`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.

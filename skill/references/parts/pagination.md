@@ -5,7 +5,7 @@ Pages of a long list, with previous and next. The row keeps its width while pagi
 Not for: a few views (`tabs`), or a table that brings its own (`data-table`).
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/pagination
+bunx mochi@https://mochi.fang2hou.com/setup.tgz pagination
 ```
 
 Files: `pagination.tsx`, `pagination.css`. Comes with: `button`, `icon`, `page-slots`, `part`, `press`, `segmented`, `selection-indicator`, `text-morph`, `together`, `toggle-icon`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.

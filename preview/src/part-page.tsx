@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import { type ComponentType, useRef, useState } from "react";
-import { installCommand } from "../../tooling/brand";
+import { setupCommand } from "../../tooling/brand";
 import { Button } from "../../registry/ui/button";
 import { TextMorph } from "../../registry/ui/text-morph";
 import { ContentTransition } from "../../registry/ui/content-transition";
@@ -61,7 +61,7 @@ function Install({ demo }: { readonly demo: Demo }) {
       </Tooltip>
       <PopoverContent padded align="end" className="pv-install">
         <PopoverTitle>{t.install}</PopoverTitle>
-        <CopyCommandWithChoice command={installCommand(manager, demo.name)} />
+        <CopyCommandWithChoice command={setupCommand(manager, demo.name)} />
         <dl className="pv-install__facts">
           <dt>{t.files}</dt>
           <dd>

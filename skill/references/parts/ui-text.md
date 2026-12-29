@@ -5,7 +5,7 @@ Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fal
 Not for: your app’s own text.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/ui-text
+bunx mochi@https://mochi.fang2hou.com/setup.tgz ui-text
 ```
 
 Files: `ui-text.tsx`. Comes with: `locale`.

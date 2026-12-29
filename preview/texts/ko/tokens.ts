@@ -54,7 +54,7 @@ export default {
     byNight: "다크 모드 색상",
     use: "프로젝트에 적용하기",
     usePreset:
-      "명령어로 테마 CSS 파일을 추가한 뒤 tokens.css 다음에 불러오세요.",
+      "명령어로 테마를 설치하고 스타일 불러오기까지 자동으로 연결합니다.",
     useNothing:
       "tokens.css에 기본 포함되어 있어 별도 테마 파일이 필요 없습니다.",
     useOwn: "theme.css로 저장한 뒤 tokens.css 다음에 불러오세요.",

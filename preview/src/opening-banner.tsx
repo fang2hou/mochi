@@ -1,5 +1,5 @@
 import { type MouseEvent, useLayoutEffect, useRef } from "react";
-import { installCommand } from "../../tooling/brand";
+import { setupCommand } from "../../tooling/brand";
 import {
   mochi as mochiCurve,
   mochiHeight,
@@ -84,7 +84,7 @@ export function OpeningBanner() {
           <p>
             <JointedText text={t.ground} />
           </p>
-          <CopyCommandWithChoice command={installCommand(manager, "all")} />
+          <CopyCommandWithChoice command={setupCommand(manager, "all")} />
         </div>
       </div>
     </header>

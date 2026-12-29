@@ -3,7 +3,7 @@
 Displays a key or shortcut inline or at row end.
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/kbd
+bunx mochi@https://mochi.fang2hou.com/setup.tgz kbd
 ```
 
 Files: `kbd.tsx`, `kbd.css`. Comes with: `part`.

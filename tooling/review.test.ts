@@ -1,5 +1,4 @@
 import { expect, test } from "bun:test";
-import { standing } from "../skill/scripts/review";
 import { review } from "../skill/scripts/source-rules";
 
 const rules = (name: string, source: string) =>
@@ -79,13 +78,4 @@ test("leaves alone what only looks like it", () => {
     <p title="レオナルド・ダ・ヴィンチ">{done} / {total}</p>;
     <kbd>/</kbd>;`;
   expect(rules("a.tsx", code)).toEqual([]);
-});
-
-test("tells an old copy from a changed one", () => {
-  const versions = ["a\nb\nc\nd", "a\nb\nc", "a\nb"];
-  expect(standing("a\nb\nc", versions)).toEqual({ behind: 1, changed: false });
-  expect(standing("a\nb\nc\nd\nmine", versions)).toEqual({
-    behind: 0,
-    changed: true,
-  });
 });
