@@ -138,6 +138,16 @@ test("what stays in an example stands below the bar of the page", () =>
     "nav",
   ));
 
+test("a fade does not stay behind where the bar of the page has gone", () =>
+  both(
+    overTheBar,
+    (style) =>
+      `<div style="position: relative"><div style="height: 200px; overflow-y: auto"><div style="height: 600px"><nav style="position: sticky; top: 0; height: 40px"></nav></div><p style="height: 400px"></p></div><div class="ui-scroll-area__fade--top" style="position: absolute; top: 0; box-sizing: border-box; height: 72px; ${style}"></div></div>`,
+    "padding-top: 40px",
+    "",
+    "nav",
+  ));
+
 test("a value is one word, and a phrase with a figure is not", async () => {
   await tab.run(() => {
     document.body.innerHTML = ["6時10分", "6時10分の連絡船"]
