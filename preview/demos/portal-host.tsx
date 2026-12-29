@@ -46,7 +46,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "ポータル描画先", zh: "Portal 容器", en: "Portal host" },
-  group: "overlays",
+  group: "setup",
 };
 
 export const texts = defineTexts({

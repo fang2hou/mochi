@@ -6,7 +6,7 @@ import { type Step, watchSize } from "../../registry/ui/together";
 import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { CopyCommandWithChoice } from "./copy-command";
-import { demos, groupNames, groups, type Demo } from "./demos";
+import { type Demo, demosIn, groupNames, zoneNames, zones } from "./demos";
 import { useLanguage, useTexts } from "./language";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
@@ -97,6 +97,7 @@ export function OpeningPage() {
   const t = useTexts(openingTexts);
   const language = useLanguage();
   const names = useTexts(groupNames);
+  const zoneTitles = useTexts(zoneNames);
   const page = useRef<HTMLDivElement>(null);
   useRoom(page, widths);
   const place = useRef<Step>(undefined);
@@ -118,10 +119,15 @@ export function OpeningPage() {
           <h2 className="ui-chrome">{t.start}</h2>
           <Start />
         </section>
-        {groups.map((group) => (
-          <section key={group} className="pv-opening__section">
-            <h2 className="ui-chrome">{names[group]}</h2>
-            <Tiles demos={demos.filter((demo) => demo.group === group)} />
+        {zones.map((zone) => (
+          <section key={zone.name} className="pv-opening__section">
+            <h2 className="ui-chrome">{zoneTitles[zone.name]}</h2>
+            {zone.groups.map((group) => (
+              <section key={group} className="pv-opening__group">
+                <h3 className="ui-chrome">{names[group]}</h3>
+                <Tiles demos={demosIn(group)} />
+              </section>
+            ))}
           </section>
         ))}
       </div>

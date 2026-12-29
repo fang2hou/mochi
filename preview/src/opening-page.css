@@ -51,6 +51,21 @@
   line-height: var(--leading-title);
 }
 
+.pv-opening__group {
+  display: flow-root;
+}
+
+.pv-opening__group + .pv-opening__group {
+  margin-top: var(--space-16);
+}
+
+.pv-opening__group > h3 {
+  margin: 0 0 var(--space-6);
+  color: var(--color-text-strong);
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+}
+
 .pv-start {
   display: flex;
   flex-direction: column;

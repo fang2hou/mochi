@@ -10,7 +10,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "比較表", zh: "参数对比", en: "Comparison" },
-  group: "evidence",
+  group: "data",
 };
 
 export const texts = defineTexts({

@@ -15,7 +15,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "空の状態", zh: "空状态", en: "Empty state" },
-  group: "feedback",
+  group: "status",
 };
 
 export const texts = defineTexts({

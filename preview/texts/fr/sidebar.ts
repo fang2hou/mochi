@@ -2,6 +2,13 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    described: "Lignes avec description",
+    wrapped: "Noms longs avec fin renvoyée dessous",
+    wrappedNote:
+      "Avec la prop trailingWraps, l’élément en fin de ligne passe sous le libellé faute de place au lieu de disparaître.",
+    membersFor: "Inviter des personnes et définir leurs rôles",
+    archiveFor: "Notes que personne n’a ouvertes depuis un an",
+    settingsFor: "Nom, langue et notifications",
     basic: "Exemple de base",
     basicNote: "Passez current pour marquer l’entrée active.",
     grouped: "Groupes",

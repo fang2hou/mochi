@@ -44,7 +44,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "料金プラン", zh: "方案", en: "Plans" },
   group: "screens",
-  topic: "pricing",
+  topic: "shop",
 };
 
 export const texts = defineTexts({

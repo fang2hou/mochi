@@ -73,7 +73,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "MCP サーバー", zh: "MCP 服务器", en: "MCP servers" },
   group: "screens",
-  topic: "agents",
+  topic: "connecting",
 };
 
 export const texts = defineTexts({

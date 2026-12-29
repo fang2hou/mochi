@@ -12,7 +12,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "ファイルドロップ", zh: "文件拖放", en: "File drop" },
-  group: "forms",
+  group: "fields",
 };
 
 export const texts = defineTexts({

@@ -13,7 +13,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "文章", zh: "正文排版", en: "Prose" },
-  group: "content",
+  group: "text",
 };
 
 export const texts = defineTexts({

@@ -49,7 +49,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "経費精算", zh: "费用报销", en: "Expense report" },
   group: "screens",
-  topic: "forms",
+  topic: "app",
 };
 
 export const texts = defineTexts({

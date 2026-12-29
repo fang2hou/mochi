@@ -17,8 +17,12 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "フィードバック", zh: "操作反馈", en: "Action feedback" },
-  group: "feedback",
+  title: {
+    ja: "フィードバックボタン",
+    zh: "状态反馈按钮",
+    en: "Feedback button",
+  },
+  group: "actions",
 };
 
 export const texts = defineTexts({

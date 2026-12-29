@@ -23,7 +23,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "タイムライン", zh: "时间线", en: "Timeline" },
-  group: "content",
+  group: "data",
 };
 
 export const texts = defineTexts({

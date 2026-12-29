@@ -11,7 +11,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "テキストエリア", zh: "多行输入框", en: "Textarea" },
-  group: "forms",
+  group: "fields",
 };
 
 export const texts = defineTexts({

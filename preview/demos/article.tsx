@@ -37,7 +37,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "記事", zh: "文章", en: "Article" },
   group: "screens",
-  topic: "magazine",
+  topic: "reading",
 };
 
 export const texts = defineTexts({

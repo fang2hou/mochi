@@ -20,7 +20,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "マーカー", zh: "对话标记", en: "Marker" },
+  title: { ja: "チャットマーカー", zh: "对话分隔条", en: "Chat marker" },
   group: "conversation",
 };
 

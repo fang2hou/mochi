@@ -40,6 +40,13 @@ export const meta: DemoMeta = {
 
 export const texts = defineTexts({
   ja: {
+    described: "説明文付きの項目",
+    wrapped: "行末の要素を折り返す長い名前",
+    wrappedNote:
+      "trailingWraps prop を指定すると、横に余白がないとき行末の要素は消えずに名前の下へ折り返されます。",
+    membersFor: "メンバーを招待して権限を設定",
+    archiveFor: "1年以上開かれていないメモ",
+    settingsFor: "表示名と言語と通知の管理",
     basic: "基本",
     basicNote: "current を指定した項目が選択状態になります。",
     grouped: "グループ分け",
@@ -86,6 +93,13 @@ export const texts = defineTexts({
     changelog: "更新履歴",
   },
   zh: {
+    described: "带说明的双行列表",
+    wrapped: "长名称与换行尾部",
+    wrappedNote:
+      "开启 trailingWraps 属性后，空间不足时行尾内容会移到名称下方，不会被裁切隐藏。",
+    membersFor: "邀请成员并分配角色权限",
+    archiveFor: "一年以上未打开的旧笔记",
+    settingsFor: "名称、语言与通知偏好",
     basic: "基本用法",
     basicNote: "给当前项加上 current 属性，选中背景会自动滑动到位。",
     grouped: "分组",
@@ -131,6 +145,13 @@ export const texts = defineTexts({
     changelog: "更新日志",
   },
   en: {
+    described: "Rows with descriptions",
+    wrapped: "Wrapping trailing items on long names",
+    wrappedNote:
+      "With trailingWraps, trailing content moves below the label when space runs out instead of disappearing.",
+    membersFor: "Invite people and set their roles",
+    archiveFor: "Notes nobody has opened for a year",
+    settingsFor: "Name, language, and notifications",
     basic: "Basic",
     basicNote: "Pass current to mark the active item.",
     grouped: "Groups",
@@ -251,6 +272,71 @@ function WithCounts() {
             </SidebarItem>
             <SidebarItem icon={Star} trailing={128}>
               {t.starred}
+            </SidebarItem>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+function WithDescriptions() {
+  const t = useTexts(texts);
+  const [place, setPlace] = useState("members");
+  return (
+    <SidebarProvider breakpoint={0}>
+      <Sidebar label={t.navigation}>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarItem
+              icon={UsersRound}
+              description={t.membersFor}
+              current={place === "members"}
+              onClick={() => setPlace("members")}
+            >
+              {t.members}
+            </SidebarItem>
+            <SidebarItem
+              icon={Archive}
+              description={t.archiveFor}
+              current={place === "archive"}
+              onClick={() => setPlace("archive")}
+            >
+              {t.archive}
+            </SidebarItem>
+            <SidebarItem
+              icon={Settings}
+              description={t.settingsFor}
+              current={place === "settings"}
+              onClick={() => setPlace("settings")}
+            >
+              {t.settings}
+            </SidebarItem>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+function LongNames() {
+  const t = useTexts(texts);
+  return (
+    <SidebarProvider breakpoint={0}>
+      <Sidebar label={t.navigation} style={{ width: 208 }}>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarItem trailing={<code>minutes</code>} trailingWraps current>
+              {t.minutes}
+            </SidebarItem>
+            <SidebarItem
+              trailing={<code>release-changelog</code>}
+              trailingWraps
+            >
+              {t.changelog}
+            </SidebarItem>
+            <SidebarItem trailing={<code>fonts</code>} trailingWraps>
+              {t.fonts}
             </SidebarItem>
           </SidebarGroup>
         </SidebarContent>
@@ -519,6 +605,13 @@ export default function SidebarDemo() {
       <Example title={t.basic} note={t.basicNote} ground="desk" of={Basic} />
       <Example title={t.grouped} ground="desk" of={Groups} />
       <Example title={t.counted} ground="desk" of={WithCounts} />
+      <Example title={t.described} ground="desk" of={WithDescriptions} />
+      <Example
+        title={t.wrapped}
+        note={t.wrappedNote}
+        ground="desk"
+        of={LongNames}
+      />
       <Example
         title={t.nested}
         note={t.nestedNote}

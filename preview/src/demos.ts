@@ -6,16 +6,19 @@ import {
   type ItemEntry,
 } from "virtual:preview-index";
 import type { LazyModule } from "../../registry/ui/lazy-module";
-import type { DemoGroup, ScreenTopic } from "./groups";
+import { type PartGroup, type ScreenTopic, sideGroupOf } from "./groups";
+import { findPages } from "./find-pages";
 import { type SiteLanguage, type Texts, textsIn } from "./language";
 import { pageCode } from "./page-code";
+import type { Purposes } from "./purposes";
+import { sharedPages } from "./shared-pages";
 
 export { componentCount } from "virtual:preview-index";
-export { groupNames, groups, type DemoGroup } from "./groups";
+export { groupNames, zoneNames, zones } from "./groups";
 
 interface PartMeta {
   readonly title: Texts<string>;
-  readonly group: Exclude<DemoGroup, "screens">;
+  readonly group: PartGroup;
 }
 
 interface ScreenMeta {
@@ -60,20 +63,46 @@ export const demos: readonly Demo[] = entries.map((entry) => {
   };
 });
 
-const plain = (text: string) => text.toLowerCase().replaceAll(/[\s-]/g, "");
+export const isScreen = (demo: Demo) => demo.group === "screens";
 
-// By the name in any of the languages or in the code; names that begin with the word come first.
+const byGroup = Map.groupBy(demos, sideGroupOf);
+
+export const demosIn = (group: string): readonly Demo[] =>
+  byGroup.get(group) ?? [];
+
+// Parts without a page of their own, by the page they stand on.
+const guestsOf: Readonly<Record<string, readonly string[] | undefined>> =
+  Object.groupBy(
+    Object.keys(sharedPages),
+    (part) => sharedPages[part]?.split("/")[0] ?? "",
+  );
+
+// By a name, by another word for the thing or by what it is for, in the language of the page and in English.
 export function findDemos(
   word: string,
   language: SiteLanguage,
+  purposes: readonly (Purposes | undefined)[],
 ): readonly Demo[] {
-  const needle = plain(word);
-  if (needle === "") return demos;
-  const names = ({ name, title }: Demo) =>
-    [name, title.ja, title.zh, title.en, textsIn(title, language)].map(plain);
-  const rank = (demo: Demo) =>
-    names(demo).some((name) => name.startsWith(needle)) ? 0 : 1;
-  return demos
-    .filter((demo) => names(demo).some((name) => name.includes(needle)))
-    .sort((a, b) => rank(a) - rank(b));
+  const found = findPages(
+    demos.map(({ name, title }) => {
+      const known = purposes.flatMap((each) => each?.[name] ?? []);
+      return {
+        name,
+        names: [
+          name,
+          title.ja,
+          title.zh,
+          title.en,
+          textsIn(title, language),
+          ...(guestsOf[name] ?? []),
+        ],
+        words: known.flatMap(({ words }) => words),
+        uses: known.map(({ use }) => use),
+      };
+    }),
+    word,
+  );
+  return found.flatMap(
+    (name) => demos.find((demo) => demo.name === name) ?? [],
+  );
 }

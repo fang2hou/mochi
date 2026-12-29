@@ -11,7 +11,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "チェックボックス", zh: "复选框", en: "Checkbox" },
-  group: "forms",
+  group: "choices",
 };
 
 export const texts = defineTexts({

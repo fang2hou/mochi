@@ -9,7 +9,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "キー表記", zh: "按键", en: "Kbd" },
-  group: "content",
+  group: "text",
 };
 
 export const texts = defineTexts({

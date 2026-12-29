@@ -67,7 +67,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "ランディングページ", zh: "落地页", en: "Landing page" },
   group: "screens",
-  topic: "pricing",
+  topic: "shop",
 };
 
 export const texts = defineTexts({

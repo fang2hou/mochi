@@ -1,6 +1,6 @@
 # sidebar
 
-Grouped, searchable app or site navigation beside the main content; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. `resizable` lets users drag the edge to resize, `storageKey` persists both states, and narrow viewports switch to a drawer automatically. `SidebarInset` holds the main page, laying out long content once instead of on every frame while expanding or collapsing.
+Grouped, searchable app or site navigation beside the main content; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. `resizable` lets users drag the edge to resize, `storageKey` persists both states, and narrow viewports switch to a drawer automatically. `description` puts a second line below the name of a row, and with `trailingWraps` what stands at its end goes below a long name instead of leaving. `SidebarInset` holds the main page, laying out long content once instead of on every frame while expanding or collapsing.
 
 Not for: views on one page (`tabs`), records (`list`), or commands (`menu`).
 
@@ -34,12 +34,16 @@ Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `collapsible`, `drawe
 - `SidebarContent`: plus the props of `<div>`
 - `SidebarGroup`: `heading?: ReactNode`; plus the props of `<section>`
 - `SidebarEmpty`: plus the props of `<p>`
-- `SidebarItem`: `current?: boolean`, `icon?: LucideIcon`, `trailing?: ReactNode`; plus the props of `<a>` and `render`
+- `SidebarItem`: `current?: boolean`, `icon?: LucideIcon`, `trailing?: ReactNode`, `trailingWraps?: boolean`, `description?: ReactNode`; plus the props of `<a>` and `render`
   - `trailing`: A short text or a count at the end of the row, there whole or not at all: the name comes first. A badge or a spinner says a state and stays; there the name gives way.
-- `SidebarBranch`: `label: ReactNode`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `children: ReactNode`, `current?: boolean`, `icon?: LucideIcon`, `trailing?: ReactNode`; plus the props of `<a>` and `render`
+  - `trailingWraps`: What stands at the end goes below the name where both have no room side by side, and never leaves.
+  - `description`: What the row is for, below its name.
+- `SidebarBranch`: `label: ReactNode`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `children: ReactNode`, `current?: boolean`, `icon?: LucideIcon`, `trailing?: ReactNode`, `trailingWraps?: boolean`, `description?: ReactNode`; plus the props of `<a>` and `render`
   - `open`: Without them it is open where the current page is, and opens when that page comes to be in it.
   - `children`: The rows below it: items, and branches again.
   - `trailing`: A short text or a count at the end of the row, there whole or not at all: the name comes first. A badge or a spinner says a state and stays; there the name gives way.
+  - `trailingWraps`: What stands at the end goes below the name where both have no room side by side, and never leaves.
+  - `description`: What the row is for, below its name.
 
 Also exports: `useSidebar(): SidebarState`.
 

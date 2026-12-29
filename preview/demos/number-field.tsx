@@ -12,7 +12,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "数値フィールド", zh: "数字输入框", en: "Number field" },
-  group: "forms",
+  group: "fields",
 };
 
 export const texts = defineTexts({

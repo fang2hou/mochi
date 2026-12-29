@@ -19,7 +19,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "トースト", zh: "Toast", en: "Toast" },
-  group: "feedback",
+  group: "status",
 };
 
 export const texts = defineTexts({

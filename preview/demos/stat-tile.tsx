@@ -13,7 +13,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "数値タイル", zh: "数据卡片", en: "Stat tile" },
-  group: "content",
+  group: "data",
 };
 
 export const texts = defineTexts({

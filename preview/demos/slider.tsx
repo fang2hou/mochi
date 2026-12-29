@@ -10,7 +10,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "スライダー", zh: "滑块", en: "Slider" },
-  group: "forms",
+  group: "choices",
 };
 
 export const texts = defineTexts({

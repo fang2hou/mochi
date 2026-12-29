@@ -60,7 +60,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "稼働状況ページ", zh: "服务状态页", en: "Status page" },
   group: "screens",
-  topic: "status",
+  topic: "support",
 };
 
 export const texts = defineTexts({

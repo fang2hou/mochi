@@ -75,7 +75,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "スキル", zh: "技能", en: "Skills" },
   group: "screens",
-  topic: "agents",
+  topic: "connecting",
 };
 
 export const texts = defineTexts({

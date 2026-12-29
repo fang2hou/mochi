@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { repositoryAddress } from "./agent-prompt";
-import { type Demo, demos, groups } from "./demos";
+import { type Demo, demos } from "./demos";
 import { GitHubMark } from "./github-mark";
 import { JointedText } from "./jointed-text";
 import { textsIn, useLanguage, useTexts } from "./language";
@@ -14,14 +14,8 @@ import { useRoute } from "./route";
 import { frameTexts } from "./texts";
 import "./end-card.css";
 
-const inOrder = groups.flatMap((group) =>
-  demos.filter((demo) => demo.group === group),
-);
-
 const nextAfter = (demo: Demo | undefined) =>
-  inOrder[
-    (demo === undefined ? 0 : inOrder.indexOf(demo) + 1) % inOrder.length
-  ];
+  demos[(demo === undefined ? 0 : demos.indexOf(demo) + 1) % demos.length];
 
 interface WayProps extends Pick<
   ComponentProps<"a">,

@@ -47,7 +47,7 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `skeleton` / `skeleton-shape`          | スケルトン / 定型スケルトン                       | スケルトンシェイプ、骨組み、読み込み中の形                         |
 | `kbd`                                  | キー表記                                          | キーボードの鍵                                                     |
 | `separator`                            | セパレーター                                      | 区切り棒                                                           |
-| `feedback`                             | フィードバック                                    | 操作の応答                                                         |
+| `feedback`                             | フィードバックボタン                              | 操作の応答                                                         |
 | `metadata`                             | メタデータ                                        | 並ぶ情報                                                           |
 | `scroll-area`                          | スクロールエリア                                  | スクロール領域                                                     |
 | `button-pair`                          | ボタンペア                                        | ボタンのペア                                                       |
@@ -79,7 +79,7 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `file-changes`                         | ファイル変更                                      | 変更したファイル                                                   |
 | `checkpoint`                           | チェックポイント                                  | 戻れる地点                                                         |
 | `code-block`                           | コードブロック                                    | コード（コンポーネント名として）                                   |
-| `suggestion` / `marker`                | プロンプト候補 / マーカー                         | 質問の候補、会話の区切り                                           |
+| `suggestion` / `marker`                | プロンプト候補 / チャットマーカー                 | 質問の候補、会話の区切り                                           |
 | `dictation` / `read-aloud`             | 音声入力 / 読み上げ                               | 口述入力                                                           |
 | `voice-conversation`                   | 音声会話                                          | 音声での会話                                                       |
 | `audio-visualizer` / `voice-avatar`    | オーディオビジュアライザー / 音声アバター         | 声の大きさ、声の顔                                                 |

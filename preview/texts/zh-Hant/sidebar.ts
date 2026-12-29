@@ -2,6 +2,13 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    described: "附帶說明的雙行列表",
+    wrapped: "長名稱與換行尾端內容",
+    wrappedNote:
+      "啟用 trailingWraps prop 後，空間不足時列尾內容會移至名稱下方，不會被截斷隱藏。",
+    membersFor: "邀請成員並設定角色權限",
+    archiveFor: "一年以上未開啟的舊筆記",
+    settingsFor: "名稱、語言與通知偏好",
     basic: "基本用法",
     basicNote: "傳入 current 標示目前所在的項目。",
     grouped: "分組導覽",

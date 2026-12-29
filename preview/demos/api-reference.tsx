@@ -33,7 +33,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "APIリファレンス", zh: "API参考", en: "API reference" },
   group: "screens",
-  topic: "docs",
+  topic: "reading",
 };
 
 export const texts = defineTexts({

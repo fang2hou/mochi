@@ -106,7 +106,7 @@ The words of the site and of the texts built into the components, for front-end 
 | `skeleton-shape`       | 骨架版型           |                                |
 | `kbd`                  | 按鍵標示           |                                |
 | `separator`            | 分隔線             |                                |
-| `feedback`             | 操作回饋           |                                |
+| `feedback`             | 狀態回饋按鈕       |                                |
 | `error-banner`         | 錯誤橫幅           |                                |
 | `timeline`             | 時間軸             |                                |
 | `page-contents`        | 頁面目錄           |                                |
@@ -163,7 +163,7 @@ The words of the site and of the texts built into the components, for front-end 
 | `checkpoint`           | 檢查點             |                                |
 | `code-block`           | 程式碼區塊         |                                |
 | `suggestion`           | 建議提示詞         |                                |
-| `marker`               | 分隔標記           |                                |
+| `marker`               | 對話分隔線         |                                |
 | `dictation`            | 語音輸入           |                                |
 | `voice-conversation`   | 語音對話           |                                |
 | `audio-visualizer`     | 音訊波形           |                                |
