@@ -98,7 +98,7 @@ The words of the site and of the texts built into the components, for French fro
 | `skeleton-shape`       | Formes skeleton                                |                                                      |
 | `kbd`                  | Touche clavier                                 |                                                      |
 | `separator`            | Séparateur                                     |                                                      |
-| `feedback`             | Retour d’action                                |                                                      |
+| `feedback`             | Bouton à retour                                |                                                      |
 | `error-banner`         | Bannière d’erreur                              |                                                      |
 | `timeline`             | Chronologie                                    |                                                      |
 | `page-contents`        | Sommaire                                       |                                                      |
@@ -155,7 +155,7 @@ The words of the site and of the texts built into the components, for French fro
 | `checkpoint`           | Point de reprise                               |                                                      |
 | `code-block`           | Bloc de code                                   |                                                      |
 | `suggestion`           | Suggestion                                     |                                                      |
-| `marker`               | Marqueur                                       |                                                      |
+| `marker`               | Marqueur de fil                                |                                                      |
 | `dictation`            | Dictée                                         |                                                      |
 | `voice-conversation`   | Discussion vocale                              |                                                      |
 | `audio-visualizer`     | Visualiseur audio                              |                                                      |

@@ -745,14 +745,15 @@ const steps: Readonly<Record<string, (at: number, last: number) => number>> = {
   End: (_, last) => last,
 };
 
-// Tab goes through the items as through any links; the arrow keys are the shorter way.
+// Tab goes through the items as through any links; the arrow keys are the shorter way. A control of your own between them,
+// such as a heading that folds, takes part with `data-sidebar-item`.
 function moveFocus(event: KeyboardEvent<HTMLElement>) {
   const step = steps[event.key];
   if (step === undefined || event.defaultPrevented) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const items = [
     ...event.currentTarget.querySelectorAll<HTMLElement>(
-      ".ui-sidebar__item:not(:disabled)",
+      ":is(.ui-sidebar__item, [data-sidebar-item]):not(:disabled)",
     ),
   ];
   const at = items.findIndex((item) => item === event.target);
@@ -828,15 +829,23 @@ export interface SidebarItemProps extends PartProps<"a"> {
   // A short text or a count at the end of the row, there whole or not at all: the name comes first. A badge or a spinner
   // says a state and stays; there the name gives way.
   readonly trailing?: ReactNode;
+  // What stands at the end goes below the name where both have no room side by side, and never leaves.
+  readonly trailingWraps?: boolean;
+  // What the row is for, below its name.
+  readonly description?: ReactNode;
 }
 
 const rowClass = `ui-sidebar__item ui-holder ui-highlight-row ui-neighbour ${pressClass}`;
+const rowClassOf = (grows: boolean, className?: string) =>
+  classes(grows ? `${rowClass} ui-sidebar__item--grows` : rowClass, className);
 
 // A link with `href`, a button without; `render` draws it as the link of a router.
 export function SidebarItem({
   current = false,
   icon,
   trailing,
+  trailingWraps = false,
+  description,
   href,
   render,
   children,
@@ -851,7 +860,7 @@ export function SidebarItem({
     if (current && item) revealRow(item, !arrived.current);
     arrived.current = true;
   }, [current]);
-  return usePart("a", rowClass, {
+  return usePart("a", rowClassOf(trailingWraps || description !== undefined), {
     href,
     "aria-current": current ? "page" : undefined,
     ...rest,
@@ -865,7 +874,7 @@ export function SidebarItem({
     children: (
       <>
         {icon !== undefined && <Icon icon={icon} />}
-        <SidebarWords ref={label} trailing={trailing}>
+        <SidebarWords ref={label} trailing={trailing} description={description}>
           {children}
         </SidebarWords>
       </>
@@ -876,10 +885,12 @@ export function SidebarItem({
 function SidebarWords({
   ref,
   trailing,
+  description,
   children,
 }: {
   readonly ref?: Ref<HTMLSpanElement>;
   readonly trailing: ReactNode;
+  readonly description: ReactNode;
   readonly children: ReactNode;
 }) {
   return (
@@ -893,6 +904,9 @@ function SidebarWords({
       </span>
       {trailing !== undefined && (
         <span className="ui-sidebar__trailing ui-tabular">{trailing}</span>
+      )}
+      {description !== undefined && (
+        <span className="ui-sidebar__description">{description}</span>
       )}
     </span>
   );
@@ -932,6 +946,8 @@ export function SidebarBranch({
   current = false,
   icon,
   trailing,
+  trailingWraps = false,
+  description,
   children,
   ...rest
 }: SidebarBranchProps) {
@@ -985,6 +1001,8 @@ export function SidebarBranch({
               current={current}
               icon={icon}
               trailing={trailing}
+              trailingWraps={trailingWraps}
+              description={description}
               data-selected={chosen}
             >
               {label}
@@ -1007,11 +1025,16 @@ export function SidebarBranch({
           <CollapsibleTrigger
             {...(rest as ComponentProps<"button">)}
             data-selected={chosen}
-            className={classes(rowClass, rest.className)}
+            className={rowClassOf(
+              trailingWraps || description !== undefined,
+              rest.className,
+            )}
             render={<button type="button" />}
           >
             {icon !== undefined && <Icon icon={icon} />}
-            <SidebarWords trailing={trailing}>{label}</SidebarWords>
+            <SidebarWords trailing={trailing} description={description}>
+              {label}
+            </SidebarWords>
             {chevron}
           </CollapsibleTrigger>
         )}

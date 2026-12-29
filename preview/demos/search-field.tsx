@@ -11,7 +11,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "検索フィールド", zh: "搜索框", en: "Search field" },
-  group: "forms",
+  group: "fields",
 };
 
 export const texts = defineTexts({

@@ -9,7 +9,7 @@ import {
   type RegistryItem,
 } from "../tooling/registry-items";
 import { partsReader } from "./part-props";
-import { groups, screenTopics } from "./src/groups";
+import { sideGroupOf, sideGroups } from "./src/groups";
 import { headTexts } from "./src/head-texts";
 import { sharedPages } from "./src/shared-pages";
 
@@ -19,8 +19,7 @@ const resolved = (id: string) => `\0${id}`;
 const root = join(import.meta.dirname, "..");
 const uiFolder = join(root, "registry/ui");
 export const demoFolder = join(root, "preview/demos");
-const groupOrder: readonly string[] = groups;
-const topicOrder: readonly string[] = screenTopics;
+const groupOrder: readonly string[] = sideGroups;
 
 const read = (folder: string, pattern: RegExp) =>
   new Map(
@@ -78,10 +77,8 @@ function index() {
       .map(([name, meta]) => ({ name, ...meta }))
       .sort(
         (a, b) =>
-          groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group) ||
-          topicOrder.indexOf(a.topic ?? "") -
-            topicOrder.indexOf(b.topic ?? "") ||
-          a.name.localeCompare(b.name),
+          groupOrder.indexOf(sideGroupOf(a)) -
+            groupOrder.indexOf(sideGroupOf(b)) || a.name.localeCompare(b.name),
       ),
     items,
     componentCount: componentCount(demos),

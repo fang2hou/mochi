@@ -16,7 +16,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "シークレット入力", zh: "密钥输入框", en: "Secret field" },
-  group: "forms",
+  group: "fields",
 };
 
 export const texts = defineTexts({

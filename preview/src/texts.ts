@@ -2,12 +2,11 @@ import { defineTexts } from "./language";
 
 export const frameTexts = defineTexts({
   ja: {
-    navigation: "コンポーネント",
     overview: "はじめに",
     tokens: "トークン",
     chat: "エージェントチャット",
     example: "デモ",
-    search: "名前で検索",
+    search: "名前や用途で検索",
     nothingFound: (word: string) =>
       `「${word}」に一致するコンポーネントはありません`,
     language: "表示言語",
@@ -54,12 +53,11 @@ export const frameTexts = defineTexts({
     closing: "もっと多くの人に mochi を届ける",
   },
   zh: {
-    navigation: "组件",
     overview: "概览",
     tokens: "设计 Token",
     chat: "Agent 对话",
     example: "示例",
-    search: "搜索组件",
+    search: "按名称或用途搜索",
     nothingFound: (word: string) => `没有与“${word}”匹配的组件`,
     language: "显示语言",
     side: "外观",
@@ -104,12 +102,11 @@ export const frameTexts = defineTexts({
     closing: "让更多人看到 mochi",
   },
   en: {
-    navigation: "Components",
     overview: "Home",
     tokens: "Tokens",
     chat: "Agent chat",
     example: "Demo",
-    search: "Search components",
+    search: "Search by name or use",
     nothingFound: (word: string) => `No matches for “${word}”`,
     language: "Language",
     side: "Appearance",

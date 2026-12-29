@@ -51,7 +51,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "ログイン", zh: "登录", en: "Sign-in" },
   group: "screens",
-  topic: "account",
+  topic: "app",
 };
 
 export const texts = defineTexts({

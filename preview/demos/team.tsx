@@ -72,7 +72,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "チーム", zh: "团队", en: "Team" },
   group: "screens",
-  topic: "account",
+  topic: "app",
 };
 
 export const texts = defineTexts({

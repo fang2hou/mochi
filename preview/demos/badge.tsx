@@ -12,7 +12,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "バッジ", zh: "徽标", en: "Badge" },
-  group: "feedback",
+  group: "status",
 };
 
 export const texts = defineTexts({

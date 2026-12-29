@@ -425,6 +425,46 @@
     flex-wrap: nowrap;
   }
 
+  .ui-sidebar__item--grows {
+    height: auto;
+    min-height: var(--sidebar-row);
+  }
+
+  .ui-sidebar__item--grows > .ui-sidebar__words {
+    height: auto;
+    padding-block: calc((var(--sidebar-row) - var(--leading-body)) / 2);
+    overflow: visible;
+    line-height: var(--leading-body);
+    white-space: normal;
+  }
+
+  /* It fills the line, so what stands at the end is at the end beside it and at the start below it. */
+  .ui-sidebar__item--grows .ui-sidebar__label {
+    flex: 1 1 auto;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-sidebar__item--grows .ui-sidebar__trailing {
+    max-width: 100%;
+    margin-inline-start: 0;
+    line-height: var(--leading-tiny);
+  }
+
+  .ui-sidebar__description {
+    flex: 1 0 100%;
+    color: color-mix(
+      in srgb,
+      var(--highlight-current-ink, var(--color-on-accent-tint))
+        var(--highlight-cover),
+      var(--color-text-muted)
+    );
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
   .ui-sidebar__branch-row {
     position: relative;
   }
@@ -491,6 +531,11 @@
     .ui-sidebar {
       --sidebar-row: 44px;
       --sidebar-radius: var(--surface-radius-control);
+    }
+
+    /* The larger letters above it need as much room as there is below it. */
+    .ui-sidebar__item--grows .ui-sidebar__trailing {
+      line-height: var(--leading-label);
     }
   }
 

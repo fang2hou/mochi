@@ -6,7 +6,7 @@ import {
   SlidersHorizontal,
   Sun,
 } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AgentIcon } from "../../registry/ui/agent-icons";
 import { Badge } from "../../registry/ui/badge";
 import { IconButton } from "../../registry/ui/button";
@@ -32,14 +32,19 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "../../registry/ui/sidebar";
+import { Tooltip, TooltipProvider } from "../../registry/ui/tooltip";
 import {
   componentCount,
   demos,
+  demosIn,
   findDemos,
   groupNames,
-  groups,
+  isScreen,
+  zoneNames,
+  zones,
   type Demo,
 } from "./demos";
+import { sideGroupOf } from "./groups";
 import { headTexts } from "./head-texts";
 import { textsIn, useLanguage, useTexts } from "./language";
 import { LanguageSwitch } from "./language-switch";
@@ -51,7 +56,10 @@ import { FrameSkeleton, PageSkeleton } from "./page-skeletons";
 import { chatCode, codeFor, pageName, pageOf, propsCode } from "./pages";
 import { PartPage } from "./part-page";
 import { useRoute, useShownRoute } from "./route";
+import { useOpenGroups } from "./open-groups";
+import { usePurposes } from "./purposes";
 import { SideGroup } from "./side-group";
+import { groupSigns } from "./group-signs";
 import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
@@ -63,33 +71,67 @@ function Navigation() {
   const t = useTexts(frameTexts);
   const language = useLanguage();
   const names = useTexts(groupNames);
+  const zoneTitles = useTexts(zoneNames);
+  const { own, english } = usePurposes();
   const [word, setWord] = useState("");
-  const shown = findDemos(word, language);
   const searching = word.trim() !== "";
+  const found = searching ? findDemos(word, language, [own, english]) : [];
+  const parts = {
+    name: "parts",
+    rows: found.filter((demo) => !isScreen(demo)),
+  } as const;
+  const screens = { name: "screens", rows: found.filter(isScreen) } as const;
+  const [best] = found;
+  const results = (
+    best !== undefined && isScreen(best) ? [screens, parts] : [parts, screens]
+  ).filter(({ rows }) => rows.length > 0);
   const { setOpen } = useSidebar();
+  const { open, toggle } = useOpenGroups(current && sideGroupOf(current));
+  const list = useRef<HTMLDivElement>(null);
 
-  const linkTo = (demo: Demo, className?: string) => (
+  const linkTo = (demo: Demo) => (
     <SidebarItem
       key={demo.name}
-      className={className}
+      className={searching ? undefined : "pv-side-group__row"}
       href={`#/${demo.name}`}
       current={demo === current}
       trailing={<code>{demo.name}</code>}
+      trailingWraps
+      description={searching ? own?.[demo.name]?.use : undefined}
       {...loadsAhead(demo.code)}
     >
       {textsIn(demo.title, language)}
     </SidebarItem>
   );
 
+  const rowOf = (demo: Demo) => ({
+    name: demo.name,
+    link: (
+      <Tooltip
+        key={demo.name}
+        label={own?.[demo.name]?.use}
+        side="right"
+        disabled={own === undefined}
+      >
+        {linkTo(demo)}
+      </Tooltip>
+    ),
+  });
+
   return (
-    <Sidebar className="pv-nav" label={t.navigation}>
+    <Sidebar className="pv-nav">
       <SidebarSearch
         focusKey="/"
         label={t.search}
         value={word}
-        onValueChange={setWord}
+        onValueChange={(next) => {
+          setWord(next);
+          list.current
+            ?.closest(".ui-scroll-area__viewport")
+            ?.scrollTo({ top: 0 });
+        }}
         onKeyDown={(event) => {
-          const [first] = shown;
+          const first = results[0]?.rows[0];
           if (
             event.key !== "Enter" ||
             event.nativeEvent.isComposing ||
@@ -100,16 +142,19 @@ function Navigation() {
           setOpen(false);
         }}
       />
-      <SidebarContent className="pv-side-list">
+      <SidebarContent ref={list} className="pv-side-list">
         {searching ? (
-          <SidebarGroup>
-            {shown.map((demo) => linkTo(demo))}
-            {shown.length === 0 ? (
-              <SidebarEmpty>{t.nothingFound(word.trim())}</SidebarEmpty>
-            ) : null}
-          </SidebarGroup>
+          results.length === 0 ? (
+            <SidebarEmpty>{t.nothingFound(word.trim())}</SidebarEmpty>
+          ) : (
+            results.map(({ name, rows }) => (
+              <SidebarGroup key={name} heading={zoneTitles[name]}>
+                {rows.map(linkTo)}
+              </SidebarGroup>
+            ))
+          )
         ) : (
-          <>
+          <TooltipProvider>
             <SidebarGroup>
               <SidebarItem
                 href="#/"
@@ -139,21 +184,22 @@ function Navigation() {
                 {t.chat}
               </SidebarItem>
             </SidebarGroup>
-            {groups.map((group) => (
-              <SideGroup
-                key={group}
-                group={group}
-                heading={names[group]}
-                current={current?.name}
-                rows={demos
-                  .filter((demo) => demo.group === group)
-                  .map((demo) => ({
-                    name: demo.name,
-                    link: linkTo(demo, "pv-side-group__row"),
-                  }))}
-              />
+            {zones.map((zone) => (
+              <SidebarGroup key={zone.name} heading={zoneTitles[zone.name]}>
+                {zone.groups.map((group) => (
+                  <SideGroup
+                    key={group}
+                    heading={names[group]}
+                    icon={groupSigns[group]}
+                    current={current?.name}
+                    open={open.includes(group)}
+                    onToggle={() => toggle(group)}
+                    rows={demosIn(group).map(rowOf)}
+                  />
+                ))}
+              </SidebarGroup>
             ))}
-          </>
+          </TooltipProvider>
         )}
       </SidebarContent>
     </Sidebar>
@@ -299,7 +345,12 @@ export function App() {
       ?.setAttribute("content", description(componentCount));
   }, [language]);
   return (
-    <SidebarProvider collapsible resizable storageKey="preview-sidebar">
+    <SidebarProvider
+      collapsible
+      resizable
+      defaultWidth={288}
+      storageKey="preview-sidebar"
+    >
       <div className="pv-frame">
         <Head navigation={<SidebarTrigger />} />
         <ContentTransition

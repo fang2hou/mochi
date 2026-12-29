@@ -98,7 +98,7 @@ The words of the site and of the texts built into the components, for Korean fro
 | `skeleton-shape`       | 스켈레톤 블록                      |                                                 |
 | `kbd`                  | 단축키 표시                        |                                                 |
 | `separator`            | 구분선                             |                                                 |
-| `feedback`             | 실행 피드백                        |                                                 |
+| `feedback`             | 상태 피드백 버튼                   |                                                 |
 | `error-banner`         | 오류 배너                          |                                                 |
 | `timeline`             | 타임라인                           |                                                 |
 | `page-contents`        | 페이지 목차                        |                                                 |
@@ -155,7 +155,7 @@ The words of the site and of the texts built into the components, for Korean fro
 | `checkpoint`           | 체크포인트                         |                                                 |
 | `code-block`           | 코드 블록                          |                                                 |
 | `suggestion`           | 추천 프롬프트                      |                                                 |
-| `marker`               | 대화 구분선                        |                                                 |
+| `marker`               | 대화 상태 구분선                   |                                                 |
 | `dictation`            | 음성 입력                          |                                                 |
 | `voice-conversation`   | 음성 대화                          |                                                 |
 | `audio-visualizer`     | 음성 파형                          |                                                 |

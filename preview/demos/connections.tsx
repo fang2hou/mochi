@@ -77,7 +77,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "接続サービス", zh: "服务连接", en: "Connections" },
   group: "screens",
-  topic: "agents",
+  topic: "connecting",
 };
 
 export const texts = defineTexts({

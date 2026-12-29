@@ -16,7 +16,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "プログレスバー", zh: "进度条", en: "Progress" },
-  group: "feedback",
+  group: "status",
 };
 
 export const texts = defineTexts({

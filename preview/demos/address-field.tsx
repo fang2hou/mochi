@@ -35,7 +35,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "住所フィールド", zh: "地址输入框", en: "Address field" },
-  group: "forms",
+  group: "fields",
 };
 
 export const texts = defineTexts({

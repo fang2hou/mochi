@@ -28,7 +28,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "チャート", zh: "图表", en: "Chart" },
-  group: "content",
+  group: "data",
 };
 
 export const texts = defineTexts({

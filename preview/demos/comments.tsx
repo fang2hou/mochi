@@ -24,7 +24,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "コメント", zh: "评论", en: "Comments" },
   group: "screens",
-  topic: "magazine",
+  topic: "reading",
 };
 
 export const texts = defineTexts({

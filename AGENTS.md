@@ -29,7 +29,7 @@ Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biom
 ## Layout
 
 - `registry/ui/`: one flat folder with every component, hook and helper, and `tokens.css`, `base.css`, `fonts.css`, `fonts-ja.css`, `fonts-zh.css`, `fonts-zh-hant.css`, `fonts-ko.css`, `shadcn-bridge.css`.
-- `preview/texts/`: the texts of the further languages.
+- `preview/texts/`: the texts of the further languages; `preview/purposes/`: what each page is for and the words that find it, one file for each language.
 - `preview/`: the Vite app. `preview/demos/<name>.tsx` is one demo per component; `preview/scenes/<name>.tsx` is what its tile on the opening page shows; `preview/src` is the frame, `preview/example-code.ts` makes the code of the examples.
 - `tooling/`: the registry generator and its contract check.
 - `design/mochi.figcraft`: the design kit, written by `mise run design-kit` from the tokens and the running parts, and never by hand. The generator is `tooling/design-kit/`, one description for each part in `parts/`, and its `README.md` says how to add one. Neither goes to a project or onto the site.
@@ -203,15 +203,17 @@ The registry check enforces the ones it can; the others hold all the same.
 
 **Demos and registry**
 
-- `preview/demos/<name>.tsx` exports `meta = { title, group }` and a default component. The title is given in `ja`, `zh` and `en`; the group is one of `preview/src/groups.ts`, by what somebody wants to do with the part and not by how it looks, seventeen parts at most. Inside a group the order is that of the code name, the same in every language. Texts go through `export const texts = defineTexts({…})` and `useTexts`.
+- `preview/demos/<name>.tsx` exports `meta = { title, group }` and a default component. The title is given in `ja`, `zh` and `en`; the group is one of `preview/src/groups.ts`, by what somebody wants to do with the part and not by how it looks, twelve parts at most and three at least. The groups stand in `zones`: the components, those for AI, the example screens, and what only developers of parts of their own need. The sidebar, the opening page and the catalogue have this one order; inside a group it is that of the code name, the same in every language. A new group gets its sign in `group-signs.ts`. Texts go through `export const texts = defineTexts({…})` and `useTexts`.
+- Every page has its purpose in `preview/purposes/<language>.ts`, in all languages: `use`, a few plain words on what one uses it for, which the sidebar shows over a row and in what a search finds, and `words`, what somebody types who does not know our name, such as "dropdown" for `select` and `menu`. English words are searched in every language and stand in `en.ts` alone. The files load after the page.
+- In the sidebar all groups are closed at first, so the whole list is seen at once; the one of the open page opens, and what somebody opens or folds is remembered (`open-groups.ts`). The English name stands at the end of a row, or below a long name, and is never cut.
 - The default component returns `<Examples>` with one `<Example title={t.disabled} of={Disabled} />` for each thing a reader would look for: a plain title of a few words, a `note` of one sentence only where the example does not say it itself. `button.tsx` is the model. Pages with `DemoSection` and `DemoRow` are still to be brought over; new ones do not use them.
 - The order: the most ordinary use, variants, states, sizes, scenes, and last `<Advice>` with `DemoDo` and `DemoDont` in turn: every two share a frame, and its halves share their rows, so stages and texts are level whatever they hold. Between them the examples show every size, tone and state.
-- A page of the group `screens` (`Examples`) shows whole screens and has no part of its own: `preview/demos/<name>.tsx` with `group: "screens"` and a `topic`, one of `screenTopics` in `preview/src/groups.ts`. The topics stand there in the order of the site, inside a topic the code name orders, and the group has no limit. `connections.tsx` is the model.
+- A page of the group `screens` (`Examples`) shows whole screens and has no part of its own: `preview/demos/<name>.tsx` with `group: "screens"` and a `topic`, one of `screenTopics` in `preview/src/groups.ts`. A topic is a group of its own in the sidebar, inside it the code name orders. `connections.tsx` is the model.
   - One page is one task, such as connecting a service, and has two to four examples: the screen with everything working (`flush`, a fixed height, `Page` or `CenteredPage` around it), and one in which its states are chosen by hand: loading, empty, failed.
   - Every screen works. One can press what looks as if one could, and what an app would ask a server for stands in one function with a short wait. One solid main button for a screen.
   - Reuse first, then a variant of a part, and a new part only when neither does it; a new one gets its own page, purpose, case in `bench/` and description in the design kit. What several screens need goes into the part and not into a page.
   - Each example is copied by itself, and the install command for the parts it needs stands at its foot; nobody writes a second one. So a page shares only small components of its own file, and imports nothing but parts, icons and `useTexts`.
-  - Its files: the demo, `preview/scenes/<name>.tsx` with its sheet for the tile, `preview/texts/<language>/<name>.ts` and `scenes/<name>.ts` for each further language, and its name under `titles` in `preview/texts/<language>/frame.ts`. Look at it at 1280 and 390 px.
+  - Its files: the demo, its purpose in `preview/purposes/`, `preview/scenes/<name>.tsx` with its sheet for the tile, `preview/texts/<language>/<name>.ts` and `scenes/<name>.ts` for each further language, and its name under `titles` in `preview/texts/<language>/frame.ts`. Look at it at 1280 and 390 px.
 - An example is a function of its own in the demo file, and the build makes the code below it from exactly this function: imports from `./ui/…`, the texts written out in the language of the page, `export` before it, and any constant, type or function of the file it uses. So write it as one would in a project: state inside, values written out, no array and `.map` to save typing, no helper shared only for brevity, no `pv-` class, nothing from `../src` but `useTexts` and `Variants`. What it needs of layout is a short `style` with the tokens.
 - In a tile of the opening page (`ExamplesAlone`) no popup is drawn, whatever an example opens by itself (`DisableOverlays`), and `check:site` looks for one outside the tiles.
 - The name of the function is the address of the example and the name of its file: `WithIcon` is `#/button/with-icon` and `src/with-icon.tsx`. Links lead there, so a name stays.
@@ -245,7 +247,7 @@ The registry check enforces the ones it can; the others hold all the same.
 ## Adding a component
 
 1. Write `registry/ui/<name>.tsx` and `<name>.css` under the contracts above. Import what you need from the neighbours by name.
-2. Write `preview/demos/<name>.tsx`; it appears in the preview by itself.
+2. Write `preview/demos/<name>.tsx` and its purpose in `preview/purposes/`; it appears in the preview by itself.
 3. Look at it in the preview, light and dark: at rest, hover, pressed, focus, open, disabled, and the motion in both directions.
 4. Write its purpose, and what it is not for, in `tooling/parts.ts`; a part with a demo needs it.
 5. Write its case in `bench/`, then `mise run perf <name> --accept`.

@@ -7,6 +7,8 @@ declare module "virtual:preview-index" {
       readonly en: string;
     };
     readonly group: string;
+    // What an example screen is about.
+    readonly topic?: string;
     // Its samples are examples in frames, each with its code.
     readonly inFrames: boolean;
   }

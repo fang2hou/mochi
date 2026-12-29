@@ -7,7 +7,7 @@ import {
   type CataloguePart,
 } from "./catalogue";
 import { basics } from "../registry/setup/mochi.mjs";
-import { groupNames } from "../preview/src/groups";
+import { groupNames, groups } from "../preview/src/groups";
 import { installCommand } from "./brand";
 import { defaultManager } from "./package-managers";
 import { partNotes } from "./parts";
@@ -44,7 +44,12 @@ export function skillPages(input: {
       ],
       [
         `${references}/catalogue.md`,
-        cataloguePage(parts, { ...groupNames.en, helper: "Helpers" }),
+        cataloguePage(parts, {
+          ...Object.fromEntries(
+            groups.map((group) => [group, groupNames.en[group]]),
+          ),
+          helper: "Helpers",
+        }),
       ],
       [`${references}/themes.md`, themePage()],
       ...parts.map((part: CataloguePart): [string, string] => [

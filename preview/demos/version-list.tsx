@@ -17,8 +17,8 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "変更履歴", zh: "版本列表", en: "Version list" },
-  group: "agents",
+  title: { ja: "バージョン一覧", zh: "文本历史版本", en: "Text versions" },
+  group: "evidence",
 };
 
 export const texts = defineTexts({

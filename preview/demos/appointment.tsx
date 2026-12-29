@@ -31,7 +31,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "日時予約", zh: "预约", en: "Appointment" },
   group: "screens",
-  topic: "booking",
+  topic: "shop",
 };
 
 export const texts = defineTexts({

@@ -17,7 +17,7 @@ import {
 
 export const meta: DemoMeta = {
   title: { ja: "内蔵テキスト", zh: "组件文案", en: "Localization" },
-  group: "motion",
+  group: "setup",
 };
 
 export const texts = defineTexts({

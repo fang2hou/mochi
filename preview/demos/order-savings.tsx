@@ -41,9 +41,9 @@ import {
 
 export const meta: DemoMeta = {
   title: {
-    ja: "会計時のポイントとギフトカード",
-    zh: "积分与礼品卡抵扣",
-    en: "Checkout savings",
+    ja: "ポイントと割引",
+    zh: "订单抵扣",
+    en: "Points and discounts",
   },
   group: "shopping",
 };

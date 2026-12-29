@@ -33,7 +33,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "宿泊予約", zh: "度假住宿", en: "Vacation stay" },
   group: "screens",
-  topic: "booking",
+  topic: "shop",
 };
 
 export const texts = defineTexts({

@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, type LucideIcon } from "lucide-react";
 import {
   type ReactNode,
   useId,
@@ -10,12 +10,9 @@ import { still } from "../../registry/ui/glide";
 import { Icon } from "../../registry/ui/icon";
 import { tokenMs } from "../../registry/ui/presence";
 import { pressClass } from "../../registry/ui/press";
-import { recall, remember, useRemembered } from "../../registry/ui/remembered";
+import { revealRow } from "../../registry/ui/reveal-row";
 import { SidebarGroup } from "../../registry/ui/sidebar";
-import { foldedIn, toggled } from "./folded-groups";
 import "./side-group.css";
-
-const storageKey = "preview-folded-groups";
 
 interface Place {
   readonly height: number;
@@ -33,18 +30,31 @@ export interface SideRow {
 }
 
 interface SideGroupProps {
-  readonly group: string;
   readonly heading: string;
+  readonly icon: LucideIcon;
   readonly rows: readonly SideRow[];
   // The name of the open page.
   readonly current: string | undefined;
+  readonly open: boolean;
+  readonly onToggle: () => void;
 }
 
 // A group of the list that folds at its heading. The row of the open page stays in view under a folded one.
-export function SideGroup({ group, heading, rows, current }: SideGroupProps) {
-  const [text] = useRemembered(storageKey);
-  const folded = foldedIn(text).includes(group);
+export function SideGroup({
+  heading,
+  icon,
+  rows,
+  current,
+  open,
+  onToggle,
+}: SideGroupProps) {
+  const folded = !open;
   const [moving, setMoving] = useState(false);
+  const [shownAs, setShownAs] = useState(folded);
+  if (shownAs !== folded) {
+    setShownAs(folded);
+    setMoving(!still());
+  }
   const id = useId();
   const section = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -52,6 +62,7 @@ export function SideGroup({ group, heading, rows, current }: SideGroupProps) {
   const from = useRef<Place>(undefined);
   const motions = useRef<readonly Animation[]>([]);
   const keptHeight = useRef(0);
+  const wasFolded = useRef(folded);
 
   const press = () => {
     if (panel.current === null || list.current === null) return;
@@ -59,19 +70,17 @@ export function SideGroup({ group, heading, rows, current }: SideGroupProps) {
       height: panel.current.offsetHeight,
       marginTop: Number.parseFloat(getComputedStyle(list.current).marginTop),
     };
-    setMoving(!still());
-    remember(
-      storageKey,
-      JSON.stringify(toggled(foldedIn(recall(storageKey)), group)),
-    );
+    onToggle();
   };
 
   useLayoutEffect(() => {
-    const start = from.current;
+    const isPressed = from.current !== undefined;
+    const start = from.current ?? { height: 0, marginTop: 0 };
     const box = panel.current;
     const column = list.current;
     from.current = undefined;
-    if (start === undefined || box === null || column === null) return;
+    if (wasFolded.current === folded || box === null || column === null) return;
+    wasFolded.current = folded;
     const view = box.closest(".ui-scroll-area__viewport");
     const head = section.current?.firstElementChild;
     // What has passed under the heading goes at once, so the heading stays under the pointer.
@@ -111,7 +120,10 @@ export function SideGroup({ group, heading, rows, current }: SideGroupProps) {
         timing,
       );
       motions.current = [height, margin];
-      height.addEventListener("finish", () => setMoving(false));
+      height.addEventListener("finish", () => {
+        setMoving(false);
+        if (row !== null && !isPressed) revealRow(row, false);
+      });
     }
     if (passed > 0 && view !== null) view.scrollTop -= passed;
   }, [folded, moving]);
@@ -136,20 +148,28 @@ export function SideGroup({ group, heading, rows, current }: SideGroupProps) {
     folded && !moving ? rows.filter(({ name }) => name === current) : rows;
   return (
     <SidebarGroup ref={section} aria-labelledby={id} className="pv-side-group">
-      <h2 className="pv-side-group__head">
+      <h3 className="pv-side-group__head">
         <button
           type="button"
           className={`pv-side-group__button ${pressClass}`}
           aria-expanded={!folded}
+          data-sidebar-item=""
           onClick={press}
+          onKeyDown={(event) => {
+            const wanted = folded ? "ArrowRight" : "ArrowLeft";
+            if (event.key !== wanted) return;
+            event.preventDefault();
+            press();
+          }}
         >
+          <Icon icon={icon} className="pv-side-group__mark" />
           <span id={id} className="pv-side-group__label ui-shortened">
             {heading}
           </span>
           <span className="pv-side-group__count ui-tabular">{rows.length}</span>
           <Icon icon={ChevronDown} className="pv-side-group__sign" />
         </button>
-      </h2>
+      </h3>
       <div
         ref={panel}
         className="pv-side-group__panel"

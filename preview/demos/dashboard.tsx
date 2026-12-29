@@ -47,9 +47,9 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "概要", zh: "概览", en: "Overview" },
+  title: { ja: "ダッシュボード", zh: "业务看板", en: "Dashboard" },
   group: "screens",
-  topic: "dashboard",
+  topic: "app",
 };
 
 export const texts = defineTexts({

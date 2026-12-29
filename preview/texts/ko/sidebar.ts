@@ -2,6 +2,13 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    described: "설명이 딸린 두 줄 항목",
+    wrapped: "긴 이름과 줄바꿈되는 끝 요소",
+    wrappedNote:
+      "trailingWraps prop을 켜면 옆에 자리가 없을 때 끝 요소가 잘리지 않고 이름 아래로 내려갑니다.",
+    membersFor: "팀원을 초대하고 역할을 지정합니다",
+    archiveFor: "1년 넘게 열지 않은 보관 노트",
+    settingsFor: "이름, 언어 및 알림 환경설정",
     basic: "기본",
     basicNote: "현재 보고 있는 항목에는 current를 전달합니다.",
     grouped: "그룹 구분",
