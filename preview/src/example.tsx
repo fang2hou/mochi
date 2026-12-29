@@ -11,6 +11,7 @@ import {
   use,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -20,6 +21,7 @@ import { Icon } from "../../registry/ui/icon";
 import { DisableOverlays } from "../../registry/ui/portal-host";
 import { PageContents } from "../../registry/ui/page-contents";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import { fadeShown } from "../../registry/ui/scroll-fade";
 import { TextMorph } from "../../registry/ui/text-morph";
 import { setupCommand } from "../../tooling/brand";
 import { packageCommand } from "../../tooling/package-managers";
@@ -33,6 +35,9 @@ import { usePackageManager } from "./package-manager";
 import { useRoute } from "./route";
 import { frameTexts } from "./texts";
 import "./example.css";
+
+// As high as the fade below the names of the examples.
+const contentsEdge = 32;
 
 const Alone = createContext(false);
 
@@ -392,6 +397,25 @@ function ExamplesPage({ showsMarks = false, children }: ExamplesProps) {
     goTo(asked, arrived.current);
     arrived.current = true;
   }, [asked]);
+
+  // The fade below the line that stays shows as much as lies hidden behind it.
+  useLayoutEffect(() => {
+    const line = page.current?.querySelector<HTMLElement>(
+      ".pv-examples__contents",
+    );
+    const view = page.current?.closest(".ui-scroll-area__viewport");
+    if (!line || !view) return undefined;
+    let written = "";
+    const look = () => {
+      const shown = `${fadeShown(view.scrollTop, contentsEdge)}`;
+      if (shown === written) return;
+      written = shown;
+      line.style.setProperty("--contents-edge", shown);
+    };
+    look();
+    view.addEventListener("scroll", look, { passive: true });
+    return () => view.removeEventListener("scroll", look);
+  }, []);
 
   return (
     <div

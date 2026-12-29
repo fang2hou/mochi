@@ -387,13 +387,36 @@
     isolation: isolate;
   }
 
-  /* One line that stays under the head of the page. */
+  /* One line that stays under the head of the page for as long as there are examples. It lies over the fade of the page
+     and has one of its own, which leaves with it: what comes after them goes under the edge of the page. */
   .pv-examples__contents {
     grid-area: auto;
     padding-block: var(--space-3);
     background: var(--color-surface);
-    /* It sticks below the padding of the viewport, where the page would show above it. */
-    box-shadow: 0 calc(var(--scroll-reach-block) * -1) var(--color-surface);
+  }
+
+  .ui-page-contents.pv-examples__contents::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% - 1px);
+    height: calc(var(--space-16) + 1px);
+    /* The curve of the fades of `ScrollArea`. */
+    background: linear-gradient(
+      to bottom,
+      var(--color-surface) 0%,
+      color-mix(in srgb, var(--color-surface) 91%, transparent) 12%,
+      color-mix(in srgb, var(--color-surface) 82%, transparent) 25%,
+      color-mix(in srgb, var(--color-surface) 67%, transparent) 38%,
+      color-mix(in srgb, var(--color-surface) 46%, transparent) 50%,
+      color-mix(in srgb, var(--color-surface) 25%, transparent) 62%,
+      color-mix(in srgb, var(--color-surface) 10%, transparent) 75%,
+      color-mix(in srgb, var(--color-surface) 1%, transparent) 88%,
+      color-mix(in srgb, var(--color-surface) 0%, transparent) 100%
+    );
+    opacity: var(--contents-edge, 0);
+    transition: opacity var(--duration-press) var(--ease-arrive);
+    pointer-events: none;
   }
 
   .pv-ends {
@@ -401,19 +424,24 @@
     --below-contents: calc(var(--contents-height) + var(--space-16));
   }
 
-  /* The one fade of the page begins below that line. */
-  .pv-ends:has(
-      > .ui-scroll-area__viewport
-        > .pv-page
-        > .pv-examples
-        > .pv-examples__contents
-    )
-    > .ui-scroll-area__fade--top {
-    box-sizing: border-box;
-    height: var(--below-contents);
-    padding-block-start: var(--contents-height);
-    background-origin: content-box;
-    background-clip: content-box;
+  /* Leaving, it is gone before the edge would cut it. */
+  @supports (animation-timeline: view()) {
+    .pv-examples {
+      view-timeline: --examples block;
+    }
+
+    .ui-page-contents.pv-examples__contents > * {
+      animation: pv-contents-go linear both;
+      animation-timeline: --examples;
+      animation-range: exit-crossing calc(100% - var(--contents-height))
+        exit-crossing calc(100% - var(--contents-height) / 3);
+    }
+  }
+}
+
+@keyframes pv-contents-go {
+  to {
+    opacity: 0;
   }
 }
 
