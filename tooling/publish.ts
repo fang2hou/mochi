@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { brand } from "./brand";
-import { type EarlierFiles, filesToKeep } from "./earlier-files";
+import { type EarlierFiles, filesToKeep, siteLimit } from "./earlier-files";
 import { cleanTree, hasPassed } from "./passed-trees";
 import { writeSetup } from "./setup-package";
 
@@ -49,15 +49,20 @@ await writeSetup(site);
 
 await git("fetch", "--quiet", "origin", branch);
 const published = (await git("rev-parse", "FETCH_HEAD").text()).trim();
-const blobs = new Map(
-  (await git("ls-tree", "-r", published, "assets/").text())
-    .trim()
-    .split("\n")
-    .map((line) => {
-      const [entry = "", file = ""] = line.split("\t");
-      return [file, entry.split(" ")[2] ?? ""] as const;
-    }),
-);
+const filesOf = async (tree: string, ...paths: readonly string[]) =>
+  new Map(
+    (await git("ls-tree", "-r", "-l", tree, ...paths).text())
+      .trim()
+      .split("\n")
+      .map((line) => {
+        const [entry = "", file = ""] = line.split("\t");
+        const [, , blob = "", bytes] = entry.split(/ +/);
+        return [file, { blob, bytes: Number(bytes) }] as const;
+      }),
+  );
+const bytesOf = (files: Awaited<ReturnType<typeof filesOf>>) =>
+  files.values().reduce((sum, { bytes }) => sum + bytes, 0);
+const earlierAssets = await filesOf(published, "assets/");
 const recorded = await git("show", `${published}:${record}`).nothrow().quiet();
 const earlier = (
   recorded.exitCode === 0 ? recorded.json() : {}
@@ -71,15 +76,19 @@ try {
       .cwd(site)
       .env({ ...process.env, GIT_INDEX_FILE: join(scratch, "index") });
   await ofSite("add", "--all", "--force", ".", ":(exclude,glob)**/.DS_Store");
-  const built = (await ofSite("ls-files", "--", "assets").text()).trim();
+  const built = await filesOf((await ofSite("write-tree").text()).trim());
   const kept = filesToKeep(
-    [...blobs.keys()],
-    new Set(built.split("\n")),
+    new Map([...earlierAssets].map(([file, { bytes }]) => [file, bytes])),
+    new Set(built.keys()),
     earlier,
     new Date(),
+    {
+      files: siteLimit.files - built.size,
+      bytes: siteLimit.bytes - bytesOf(built),
+    },
   );
   const added = [
-    ...Object.keys(kept).map((file) => [blobs.get(file), file]),
+    ...Object.keys(kept).map((file) => [earlierAssets.get(file)?.blob, file]),
     [await blobOf(JSON.stringify(kept, null, 2)), record],
     [await blobOf(`${new URL(brand.site).hostname}\n`), domainFile],
   ].map(([blob, file]) => `100644 ${blob}\t${file}\n`);
@@ -90,11 +99,9 @@ try {
   const source = (await git("rev-parse", "--short", head).text()).trim();
   const message = `chore: publish the preview of ${source}`;
   const commit = (await git("commit-tree", tree, "-m", message).text()).trim();
-  const count = (await git("ls-tree", "-r", "--name-only", commit).text())
-    .trim()
-    .split("\n").length;
+  const all = await filesOf(commit);
   console.log(
-    `${commit}  ${message}, ${count} files, ${Object.keys(kept).length} of them from earlier builds`,
+    `${commit}  ${message}, ${all.size} files of ${Math.round(bytesOf(all) / 1e6)} MB, ${Object.keys(kept).length} of them from earlier builds`,
   );
   if (dryRun) console.log(`Dry run: ${branch} was not pushed.`);
   // The hook would check once more what has just been checked.
