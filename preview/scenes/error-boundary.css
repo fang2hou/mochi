@@ -101,7 +101,7 @@
   background: var(--color-accent-fill);
 }
 
-.pv-scene--pane[data-beat="2"] {
+.pv-scene--error-boundary[data-beat="2"] {
   .ui-notice {
     opacity: 0;
   }
