@@ -121,7 +121,7 @@ The words of the site and of the texts built into the components, for Korean fro
 | `elapsed-time`        | 경과 시간                          |                                                 |
 | `calendar`            | 달력                               |                                                 |
 | `date-picker`         | 날짜 선택                          |                                                 |
-| `time-range-picker`   | 시간대 선택                        |                                                 |
+| `time-picker`         | 시간대 선택                        |                                                 |
 | `presence`            | 등장과 퇴장                        |                                                 |
 | `content-transition`  | 콘텐츠 전환                        |                                                 |
 | `lazy-module`         | 지연 로딩                          |                                                 |

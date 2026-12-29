@@ -57,7 +57,7 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `empty-state`                          | 空の状態                                          | エンプティステート                                                 |
 | `resizable`                            | リサイズパネル                                    | 可変枠                                                             |
 | `resizable-frame`                      | リサイズフレーム、ハンドル                        | 可変枠、つまみ                                                     |
-| `date-picker` / `time-range-picker`    | 日付ピッカー / 時間帯ピッカー                     | 日付の選択、時間帯の選択                                           |
+| `date-picker` / `time-picker`          | 日付ピッカー / 時間帯ピッカー                     | 日付の選択、時間帯の選択                                           |
 | `presence`                             | 表示アニメーション                                | プレゼンス（在席状況と読まれる）、表示と退場                       |
 | `content-transition`                   | コンテンツ切り替え                                | コンテンツトランジション、内容の入れ替え                           |
 | `text-morph`                           | テキストモーフィング                              | テキスト遷移、変わる文字                                           |

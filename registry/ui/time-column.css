@@ -18,15 +18,23 @@
     font-size: var(--text-label);
     line-height: var(--leading-label);
     font-weight: 700;
+    transition: color var(--fade-out);
+  }
+
+  .ui-time-column__name[data-asked="true"] {
+    color: var(--color-text);
+    transition: color var(--fade-in);
+  }
+
+  .ui-time-column__name[data-asked="false"] {
+    color: var(--color-text-3);
   }
 
   .ui-time-column__scroll {
     --scroll-track-inset: 0px;
+    --scroll-fade-top: 28px;
+    --scroll-fade-bottom: 28px;
     flex: 1;
-  }
-
-  .ui-time-column__scroll > .ui-scroll-area__fade {
-    display: none;
   }
 
   /* The bar lies over the room at the end of the rows, so these are as far from both edges. A press beside the thumb
@@ -41,6 +49,32 @@
 
   .ui-time-column__scroll .ui-scroll-area__thumb {
     pointer-events: auto;
+  }
+
+  /* The bar lies on the grounds of the rows, so it is there only while one scrolls or is on it. */
+  @media (hover: hover) {
+    .ui-time-column__scroll:is(
+        :not([data-scrolling], [data-dragging]),
+        :has(> [data-placed])
+      )
+      > .ui-scroll-area__track:not(:hover)
+      > .ui-scroll-area__thumb {
+      opacity: 0;
+    }
+  }
+
+  @media (hover: none) {
+    .ui-time-column__scroll:has(> [data-placed])
+      > .ui-scroll-area__track
+      > .ui-scroll-area__thumb {
+      opacity: 0;
+    }
+
+    .ui-time-column__scroll:not([data-scrolling], [data-dragging])
+      > .ui-scroll-area__track
+      > .ui-scroll-area__thumb {
+      pointer-events: none;
+    }
   }
 
   /* The list opens at the chosen time; a font that arrives later must not scroll it. */
@@ -60,7 +94,6 @@
     display: flex;
     flex: none;
     align-items: baseline;
-    justify-content: space-between;
     gap: var(--space-4);
     height: 32px;
     padding: 0 var(--space-5);
@@ -105,6 +138,10 @@
     font-size: var(--text-label);
     line-height: var(--leading-label);
     font-weight: 400;
+  }
+
+  .ui-time-column__detail:last-child {
+    margin-inline-start: auto;
   }
 
   .ui-time-column__slot[aria-selected="true"] > .ui-time-column__detail {

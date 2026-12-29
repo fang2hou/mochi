@@ -2,7 +2,25 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    range: "시간 범위",
+    meeting: "회의",
+    booking: "회의실 예약",
+    to: "~",
+    withCalendar: "Calendar와 함께 사용",
+    dayTime: "날짜 및 시간",
+    done: "완료",
     basic: "기본",
+    openNote:
+      "inline을 사용하면 입력 필드 없이 시간 목록이 페이지에 바로 표시됩니다.",
+    open: "인라인 표시",
+    rangeLimitsNote:
+      "예약된 시간을 가로질러 선택할 수는 없지만, 예약이 시작되는 시각에 종료할 수는 있습니다.",
+    rangeLimits: "범위 제한과 예약된 시간",
+    nightShift: "야간 근무 시간",
+    nightNote: "종료 시간이 시작 시간보다 늦지 않으면 다음 날로 처리됩니다.",
+    night: "자정을 넘기는 시간",
+    rangeNote:
+      "시작 시간을 변경하면 소요 시간을 유지한 채 종료 시간도 함께 이동합니다.",
     start: "시작 시간",
     empty: "비어 있는 상태",
     kept: "지우기 버튼 숨김",
@@ -32,7 +50,7 @@ export default {
     adviceDont1:
       "1분 단위로 제공하면 목록이 너무 길어져 한눈에 훑어보기 어렵습니다.",
     adviceDo2:
-      "시작과 종료 시간을 함께 다룰 때는 소요 시간을 유지해 주는 TimeRangePicker를 사용합니다.",
+      '시작 시간과 종료 시간을 함께 선택할 때는 소요 시간을 유지하는 mode="range"를 사용합니다.',
     adviceDont2:
       "하나의 일정에 두 개의 시간 선택 입력란을 나란히 두지 않습니다.",
     end: "종료 시간",

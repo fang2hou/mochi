@@ -1,10 +1,29 @@
-import { useState } from "react";
+import { CalendarClock } from "lucide-react";
+import { type CSSProperties, useRef, useState } from "react";
 import { Button } from "../../registry/ui/button";
+import { Calendar } from "../../registry/ui/calendar";
+import { parseIso } from "../../registry/ui/calendar-days";
 import { DatePicker } from "../../registry/ui/date-picker";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerTrigger,
+} from "../../registry/ui/drawer";
+import { fieldTriggerClass } from "../../registry/ui/field-box";
+import { Icon } from "../../registry/ui/icon";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+} from "../../registry/ui/popover";
+import { useNarrow } from "../../registry/ui/use-narrow";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
 import { Form, FormActions, FormRow, FormSubmit } from "../../registry/ui/form";
-import { TimePicker } from "../../registry/ui/time-picker";
-import { TimeRangePicker } from "../../registry/ui/time-range-picker";
+import { formatDate } from "../../registry/ui/time-format";
+import { type ClockRange, TimePicker } from "../../registry/ui/time-picker";
+import { useUiLocale } from "../../registry/ui/ui-text";
 import {
   Advice,
   DemoDo,
@@ -25,6 +44,17 @@ export const meta: DemoMeta = {
 export const texts = defineTexts({
   ja: {
     basic: "基本",
+    openNote:
+      "inline を指定すると、入力欄を使わずに時刻の一覧をページ内に直接表示します。",
+    open: "インライン表示",
+    rangeLimitsNote:
+      "予約済みの時刻をまたぐことはできませんが、その開始時刻を終了時刻に選ぶことはできます。",
+    rangeLimits: "範囲の制限と予約済み時刻",
+    nightShift: "夜勤の勤務時間",
+    nightNote: "開始時刻以前の終了時刻は、翌日として扱われます。",
+    night: "日をまたぐ時間帯",
+    rangeNote:
+      "開始時刻を変更すると、所要時間を保ったまま終了時刻も移動します。",
     start: "開始時刻",
     empty: "未選択",
     kept: "クリアボタンなし",
@@ -53,12 +83,28 @@ export const texts = defineTexts({
     adviceDo1: "15分や30分など、予定を立てやすい間隔にします。",
     adviceDont1: "1分刻みにすると一覧が長くなり、探しにくくなります。",
     adviceDo2:
-      "開始と終了を扱う場合は、所要時間を保てるTimeRangePickerを使います。",
+      '開始時刻と終了時刻の入力には、所要時間を保つ mode="range" を使用します。',
     adviceDont2: "1つの予定に対して時刻ピッカーを2つ並べて使わないでください。",
     end: "終了時刻",
+    range: "時間帯",
+    meeting: "打ち合わせ",
+    booking: "会議室の予約",
+    to: "〜",
+    withCalendar: "Calendar との併用",
+    dayTime: "日時",
+    done: "完了",
   },
   zh: {
     basic: "基本用法",
+    openNote:
+      "设置 inline 后，时间列表会直接显示在页面中，无需通过输入框展开。",
+    open: "内联显示",
+    rangeLimitsNote: "时间范围不能跨越已占用的时间，但可以在其开始处结束。",
+    rangeLimits: "范围限制与已占用时间",
+    nightShift: "夜班工作时间",
+    nightNote: "不晚于开始时间的结束时间会算作次日。",
+    night: "跨夜时段",
+    rangeNote: "修改开始时间时，结束时间会随之移动，保持时长不变。",
     start: "开始时间",
     empty: "未选择",
     kept: "隐藏清除按钮",
@@ -84,12 +130,30 @@ export const texts = defineTexts({
     advice: "使用建议",
     adviceDo1: "使用符合日常规划习惯的步长，例如 15 或 30 分钟。",
     adviceDont1: "不要提供逐分钟的选项，列表过长会难以浏览。",
-    adviceDo2: "需要开始和结束时间时，请使用 TimeRangePicker 以保持时长联动。",
+    adviceDo2: '需要选择开始和结束时间时，使用可保持时长的 mode="range"。',
     adviceDont2: "不要为同一个预约并排放置两个时间选择器。",
     end: "结束时间",
+    range: "时间范围",
+    meeting: "会议",
+    booking: "会议室预订",
+    to: "–",
+    withCalendar: "搭配 Calendar 使用",
+    dayTime: "日期与时间",
+    done: "完成",
   },
   en: {
     basic: "Basic",
+    openNote:
+      "With inline, the time list stays open on the page without a trigger field.",
+    open: "Inline display",
+    rangeLimitsNote:
+      "A range cannot span across an unavailable time, though it can end right where one begins.",
+    rangeLimits: "Limits and unavailable times",
+    nightShift: "Night shift hours",
+    nightNote: "An end time at or before the start time falls on the next day.",
+    night: "Overnight range",
+    rangeNote:
+      "Changing the start time shifts the end time so the duration stays the same.",
     start: "Start time",
     empty: "Empty",
     kept: "Without clear button",
@@ -118,9 +182,16 @@ export const texts = defineTexts({
     adviceDo1: "Use steps people plan in, such as 15 or 30 minutes.",
     adviceDont1: "Don’t offer every minute; the list gets too long to scan.",
     adviceDo2:
-      "For a start and an end, use TimeRangePicker; it keeps the duration.",
+      'Use mode="range" for a start and end time so the duration is preserved.',
     adviceDont2: "Don’t put two time pickers side by side for one appointment.",
     end: "End time",
+    range: "Time range",
+    meeting: "Meeting",
+    booking: "Meeting room booking",
+    to: "–",
+    withCalendar: "With Calendar",
+    dayTime: "Date and time",
+    done: "Done",
   },
 });
 
@@ -222,9 +293,180 @@ function DateAndTime() {
       </Field>
       <Field>
         <FieldLabel>{t.time}</FieldLabel>
-        <TimePicker label={t.time} defaultValue="14:00" />
+        <TimePicker
+          mode="range"
+          label={t.time}
+          defaultValue={{ start: "14:00", end: "15:00" }}
+        />
       </Field>
     </FormRow>
+  );
+}
+
+function Range() {
+  const t = useTexts(texts);
+  const [range, setRange] = useState<ClockRange>({
+    start: "10:00",
+    end: "11:30",
+  });
+  return (
+    <TimePicker
+      mode="range"
+      label={t.meeting}
+      value={range}
+      onValueChange={setRange}
+      style={{ width: 220 }}
+    />
+  );
+}
+
+function PastMidnight() {
+  const t = useTexts(texts);
+  return (
+    <TimePicker
+      mode="range"
+      label={t.nightShift}
+      defaultValue={{ start: "22:00", end: "06:00" }}
+      style={{ width: 220 }}
+    />
+  );
+}
+
+function OpenTimes() {
+  const t = useTexts(texts);
+  const [range, setRange] = useState<ClockRange>({
+    start: "10:00",
+    end: "11:30",
+  });
+  return (
+    <TimePicker
+      inline
+      mode="range"
+      label={t.meeting}
+      value={range}
+      onValueChange={setRange}
+    />
+  );
+}
+
+function RangeWithLimits() {
+  const t = useTexts(texts);
+  return (
+    <TimePicker
+      mode="range"
+      label={t.booking}
+      min="09:00"
+      max="18:00"
+      step={30}
+      unavailable={(time) => time >= "12:00" && time < "13:00"}
+      defaultValue={{ start: "10:00", end: "11:00" }}
+      style={{ width: 220 }}
+    />
+  );
+}
+
+function WithCalendar() {
+  const t = useTexts(texts);
+  const locale = useUiLocale();
+  const [day, setDay] = useState("2026-12-17");
+  const [range, setRange] = useState<ClockRange>({
+    start: "10:00",
+    end: "11:30",
+  });
+  const place = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const isPhone = useNarrow(600);
+  const date = parseIso(day);
+  const written = date
+    ? formatDate(new Date(date.year, date.month, date.day).getTime(), locale)
+    : "";
+  const field = {
+    "aria-label": t.dayTime,
+    className: fieldTriggerClass("regular"),
+    style: { width: 260 },
+    children: (
+      <>
+        <span className="ui-tabular">
+          {written} {range.start}
+          {t.to}
+          {range.end}
+        </span>
+        <Icon icon={CalendarClock} />
+      </>
+    ),
+  };
+  const days = (
+    <Calendar
+      value={day}
+      onValueChange={setDay}
+      clearable={false}
+      style={{ width: isPhone ? "100%" : 252, padding: 0 }}
+    />
+  );
+  const times = (
+    <TimePicker
+      inline
+      mode="range"
+      label={t.time}
+      value={range}
+      onValueChange={setRange}
+      style={{
+        flex: "1 1 0",
+        minHeight: 0,
+        width: isPhone ? "100%" : undefined,
+      }}
+    />
+  );
+  if (isPhone)
+    return (
+      <Drawer side="bottom" open={open} onOpenChange={setOpen}>
+        <DrawerTrigger {...field} />
+        <DrawerContent aria-label={t.dayTime} style={{ height: "100%" }}>
+          {days}
+          {times}
+          <DrawerClose render={<Button tone="primary" />}>{t.done}</DrawerClose>
+        </DrawerContent>
+      </Drawer>
+    );
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger {...field} />
+      <PopoverContent
+        align="start"
+        aria-label={t.dayTime}
+        initialFocus={place}
+        className="ui-encloses"
+        style={
+          {
+            "--enclosed-height": "28px",
+            "--enclosed-inset": "var(--space-6)",
+            padding: "var(--enclosed-inset)",
+            borderRadius: "var(--enclosing-radius)",
+          } as CSSProperties
+        }
+      >
+        <div
+          ref={place}
+          tabIndex={-1}
+          style={{ display: "flex", gap: "var(--space-8)", outline: "none" }}
+        >
+          {days}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-end",
+              gap: "var(--space-4)",
+            }}
+          >
+            {times}
+            <PopoverClose render={<Button tone="primary" size="compact" />}>
+              {t.done}
+            </PopoverClose>
+          </div>
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -242,36 +484,72 @@ function Disabled() {
 
 function Languages() {
   const t = useTexts(texts);
+  const night = { start: "22:00", end: "06:00" };
   return (
     <Variants by="locale" wide>
-      <TimePicker locale="en" label={t.start} />
-      <TimePicker locale="ja" label={t.start} />
-      <TimePicker locale="zh" label={t.start} />
-      <TimePicker locale="ko" label={t.start} />
-      <TimePicker locale="fr" label={t.start} />
+      <TimePicker
+        mode="range"
+        locale="en"
+        label={t.meeting}
+        defaultValue={night}
+      />
+      <TimePicker
+        mode="range"
+        locale="ja"
+        label={t.meeting}
+        defaultValue={night}
+      />
+      <TimePicker
+        mode="range"
+        locale="zh"
+        label={t.meeting}
+        defaultValue={night}
+      />
+      <TimePicker
+        mode="range"
+        locale="zh-Hant"
+        label={t.meeting}
+        defaultValue={night}
+      />
+      <TimePicker
+        mode="range"
+        locale="ko"
+        label={t.meeting}
+        defaultValue={night}
+      />
+      <TimePicker
+        mode="range"
+        locale="fr"
+        label={t.meeting}
+        defaultValue={night}
+      />
     </Variants>
   );
 }
 
-const nothing = () => undefined;
 const narrow = { width: 180 } as const;
-const meeting = {
-  start: new Date(2026, 11, 17, 10, 0).getTime(),
-  end: new Date(2026, 11, 17, 11, 30).getTime(),
-};
 
 export default function TimePickerDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
       <Example title={t.basic} of={Basic} />
+      <Example title={t.range} note={t.rangeNote} of={Range} />
       <Example title={t.empty} of={Empty} />
       <Example title={t.kept} note={t.keptNote} of={WithoutClear} />
       <Example title={t.limits} note={t.limitsNote} of={HoursAndSteps} />
       <Example title={t.taken} note={t.takenNote} of={Unavailable} />
+      <Example
+        title={t.rangeLimits}
+        note={t.rangeLimitsNote}
+        of={RangeWithLimits}
+      />
+      <Example title={t.night} note={t.nightNote} of={PastMidnight} />
+      <Example title={t.open} note={t.openNote} of={OpenTimes} />
       <Example title={t.disabled} of={Disabled} />
       <Example title={t.langs} of={Languages} />
       <Example title={t.dayAndTime} of={DateAndTime} />
+      <Example title={t.withCalendar} of={WithCalendar} />
       <Example title={t.inField} note={t.inFieldNote} of={InForm} />
       <Advice title={t.advice}>
         <DemoDo note={t.adviceDo1}>
@@ -286,10 +564,11 @@ export default function TimePickerDemo() {
           />
         </DemoDont>
         <DemoDo note={t.adviceDo2}>
-          <TimeRangePicker
-            value={meeting}
-            onValueChange={nothing}
-            style={{ height: 180 }}
+          <TimePicker
+            mode="range"
+            label={t.meeting}
+            defaultValue={{ start: "10:00", end: "11:30" }}
+            style={{ width: 220 }}
           />
         </DemoDo>
         <DemoDont note={t.adviceDont2}>

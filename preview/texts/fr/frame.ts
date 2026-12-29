@@ -138,7 +138,6 @@ export default {
     calendar: "Calendrier",
     "date-picker": "Sélecteur de date",
     "time-picker": "Sélecteur d’heure",
-    "time-range-picker": "Plage horaire",
     presence: "Présence",
     "content-transition": "Fondu de contenu",
     "lazy-module": "Chargement différé",

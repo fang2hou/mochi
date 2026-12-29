@@ -123,7 +123,7 @@ export const excusedInParts: readonly Excuse[] = [
     "The box around the field is its frame, so its text and its foot take their distances from there.",
   ),
   inside(
-    /\/(?:code-block|data-table|time-column|time-range-picker)\.css$/,
+    /\/(?:code-block|data-table|time-column)\.css$/,
     "ui-scroll-area__",
     "A row of code, a head that stays and a wheel of times need no bar or no fade there.",
   ),

@@ -59,7 +59,7 @@
 | `Resizable`                                   | 分割面板                                    | 可调面板、伸缩板                                                               |
 | `resizable-frame`                             | 可调尺寸框、手柄                            | 拉角                                                                           |
 | `Calendar` / `DatePicker`                     | 日历 / 日期选择器                           | 月历、日期选择                                                                 |
-| `TimeRangePicker` / `ElapsedTime`             | 时间段选择器 / 已用时间                     | 时间段选择、计时器（真正的计时器除外）                                         |
+| `TimePicker` / `ElapsedTime`                  | 时间段选择器 / 已用时间                     | 时间段选择、计时器（真正的计时器除外）                                         |
 | `Presence` / `ContentTransition`              | 出入场过渡 / 内容过渡                       | 显隐过渡、出场与退场、内容调换                                                 |
 | `useScaleCorrection`                          | 缩放补偿                                    | 缩放校正、保形圆角、稳定的圆角                                                 |
 | `Caret`                                       | 输入光标                                    | 文字光标                                                                       |

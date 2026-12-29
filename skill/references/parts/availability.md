@@ -2,7 +2,7 @@
 
 Free and busy times of several people across a week, with what is open to everyone standing out. Press, draw, or drag a time in steps of 15 minutes; optional second time zone.
 
-Not for: a single date (`calendar`), or a start and end time for one person (`time-range-picker`).
+Not for: a single date (`calendar`), or a start and end time for one person (`time-picker`).
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz availability

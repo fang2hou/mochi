@@ -1912,7 +1912,7 @@ export default {
     ],
   },
   "time-picker": {
-    use: "Sélectionner une heure dans un formulaire",
+    use: "Choisir une heure ou une plage horaire dans un formulaire",
     words: [
       "heure",
       "horaire",
@@ -1922,14 +1922,6 @@ export default {
       "alarme",
       "rappel",
       "choix de l’heure",
-      "créneau",
-    ],
-  },
-  "time-range-picker": {
-    use: "Choisir une heure de début et de fin sur un jour",
-    words: [
-      "heure",
-      "horaire",
       "créneau",
       "début et fin",
       "créneau horaire",

@@ -7,7 +7,7 @@ import { describePart, yesOrNo } from "../description";
 export default describePart({
   component: "Input",
   code: "<Input size={size} placeholder={placeholder} />",
-  root: ".ui-field-box:not(.ui-textarea, .ui-composer__box)",
+  root: ".ui-field-box:not(.ui-textarea, .ui-composer__box, .ui-time-field)",
   variants: {
     size: [
       "regular",

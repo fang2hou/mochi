@@ -121,7 +121,7 @@ The words of the site and of the texts built into the components, for French fro
 | `elapsed-time`        | Temps écoulé                                   |                                                      |
 | `calendar`            | Calendrier                                     |                                                      |
 | `date-picker`         | Sélecteur de date                              |                                                      |
-| `time-range-picker`   | Plage horaire                                  |                                                      |
+| `time-picker`         | Plage horaire                                  |                                                      |
 | `presence`            | Présence                                       |                                                      |
 | `content-transition`  | Fondu de contenu                               |                                                      |
 | `lazy-module`         | Chargement différé                             |                                                      |

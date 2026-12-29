@@ -49,7 +49,6 @@ import { Slider } from "../registry/ui/slider";
 import { Switch } from "../registry/ui/switch";
 import { Textarea } from "../registry/ui/textarea";
 import { TimePicker } from "../registry/ui/time-picker";
-import { TimeRangePicker } from "../registry/ui/time-range-picker";
 import "../registry/ui/tokens.css";
 import "../registry/ui/base.css";
 
@@ -80,7 +79,6 @@ interface Case extends FormCase {
 const fruit = ["apple", "banana", "cherry"] as const;
 const options = fruit.map((value) => ({ value, label: value }));
 const cherry = ["press", "role=option[name=cherry]"] as const;
-const at = (hour: number) => new Date(2026, 11, 7, hour).getTime();
 
 const cases: readonly Case[] = [
   {
@@ -420,14 +418,23 @@ const cases: readonly Case[] = [
     draw: (props) => <TimePicker label="Label" {...props} />,
   },
   {
-    part: "time-range-picker",
-    first: { start: at(9), end: at(10) },
-    sends: [
-      "2026-12-07T09:00/2026-12-07T10:00",
-      "2026-12-07T09:00/2026-12-07T11:00",
+    part: "time-picker-range",
+    first: { start: "09:00", end: "10:00" },
+    sends: ["09:00/10:00", "09:00/11:00"],
+    steps: [
+      ["press", ".ui-time-field [aria-label='End time']"],
+      ["press", ".ui-time-sheet__end [data-index='7']"],
     ],
-    steps: [["press", ".ui-time-column--end [data-index='7']"]],
-    draw: (props) => <TimeRangePicker style={{ height: 240 }} {...props} />,
+    draw: (props) => <TimePicker label="Label" mode="range" {...props} />,
+  },
+  {
+    part: "time-picker-inline",
+    first: { start: "09:00", end: "10:00" },
+    sends: ["09:00/10:00", "09:00/11:00"],
+    steps: [["press", ".ui-time-sheet__end [data-index='7']"]],
+    draw: (props) => (
+      <TimePicker label="Label" mode="range" inline clearable {...props} />
+    ),
   },
   {
     part: "address-field",

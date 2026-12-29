@@ -1888,7 +1888,7 @@ export default {
     ],
   },
   "time-picker": {
-    use: "Pick one time of the day inside a form",
+    use: "Choose a time of day or a time range in a form",
     words: [
       "time",
       "hour",
@@ -1899,16 +1899,9 @@ export default {
       "reminder time",
       "time select",
       "schedule time",
-    ],
-  },
-  "time-range-picker": {
-    use: "Pick a start and end time on the same day",
-    words: [
-      "time",
       "hours",
       "start end",
       "slot",
-      "clock",
       "hours selector",
       "time slot",
       "daily schedule",

@@ -2,7 +2,7 @@
 
 A date in a form, or a first and a last day in one field with `mode="range"`. Takes `unavailable` and `dayNote` like `calendar`.
 
-Not for: a time of the day (`time-picker`), or a start and an end on one day (`time-range-picker`).
+Not for: times of the day (`time-picker`).
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz date-picker

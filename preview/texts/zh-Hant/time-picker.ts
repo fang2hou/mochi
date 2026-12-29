@@ -2,7 +2,23 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    range: "時間範圍",
+    meeting: "會議",
+    booking: "會議室預約",
+    to: "–",
+    withCalendar: "搭配 Calendar 使用",
+    dayTime: "日期與時間",
+    done: "完成",
     basic: "基本用法",
+    openNote:
+      "設定 inline 後，時間清單會直接顯示在頁面中，無需透過輸入框展開。",
+    open: "內嵌顯示",
+    rangeLimitsNote: "時間範圍不能跨越已佔用的時間，但可以在該時段開始處結束。",
+    rangeLimits: "範圍限制與已佔用時間",
+    nightShift: "夜班工作時間",
+    nightNote: "不晚於開始時間的結束時間會視為隔天。",
+    night: "跨夜時段",
+    rangeNote: "變更開始時間時，結束時間會連動調整，保持時長不變。",
     start: "開始時間",
     empty: "未選取狀態",
     kept: "隱藏清除按鈕",
@@ -28,7 +44,7 @@ export default {
     advice: "使用建議",
     adviceDo1: "使用符合日常規劃習慣的間隔，例如 15 或 30 分鐘。",
     adviceDont1: "不要提供逐分鐘的選項，清單過長會難以瀏覽。",
-    adviceDo2: "需要開始與結束時間時，請使用 TimeRangePicker 以維持時長連動。",
+    adviceDo2: '需要選擇開始與結束時間時，使用可保持時長的 mode="range"。',
     adviceDont2: "不要為同一個預約並排放置兩個時間選擇器。",
     end: "結束時間",
   },
