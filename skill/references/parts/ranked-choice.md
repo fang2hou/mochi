@@ -8,7 +8,7 @@ Not for: options told only by how they differ (`alternatives`), or a long list o
 bunx mochi@https://mochi.fang2hou.com/setup.tgz ranked-choice
 ```
 
-Files: `ranked-choice.tsx`, `ranked-choice.css`. Comes with: `agent-icons`, `badge`, `feedback`, `glide`, `icon`, `part`, `presence`, `press`, `ranking`, `skeleton`, `toggle`, `toggle-group`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.
+Files: `ranked-choice.tsx`, `ranked-choice.css`. Comes with: `agent-icons`, `badge`, `feedback`, `glide`, `icon`, `part`, `presence`, `press`, `ranking`, `skeleton`, `toggle`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 

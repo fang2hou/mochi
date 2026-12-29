@@ -22,7 +22,7 @@ import { Progress } from "../../registry/ui/progress";
 import { Prose } from "../../registry/ui/prose";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { Surface } from "../../registry/ui/surface";
 import { useNarrow } from "../../registry/ui/use-narrow";
 import { useReadingBar, useReadingShare } from "../../registry/ui/use-reading";
@@ -681,8 +681,8 @@ function ArticlePage() {
           >
             {t.name}
           </strong>
-          <StableWidthText
-            current={left === 0 ? t.finished : t.left(left)}
+          <TextMorph
+            text={left === 0 ? t.finished : t.left(left)}
             variants={[t.left(5), t.finished]}
             align="end"
             style={{

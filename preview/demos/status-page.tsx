@@ -21,7 +21,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../../registry/ui/dialog";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner, Notice } from "../../registry/ui/notice";
 import { FeedbackButton } from "../../registry/ui/feedback";
 import {
   Field,
@@ -34,7 +34,6 @@ import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
-import { Notice } from "../../registry/ui/notice";
 import { Page, PageBody, PageColumn } from "../../registry/ui/page";
 import {
   PageHeader,
@@ -43,7 +42,7 @@ import {
 } from "../../registry/ui/page-header";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { StateStrip, type StripDay } from "../../registry/ui/state-strip";
 import type { StateTone } from "../../registry/ui/state-sign";
@@ -635,7 +634,7 @@ function AllStates() {
   return (
     <div style={{ ...column, alignItems: "center", width: "100%" }}>
       {isPhone ? (
-        <SimpleSelect {...choice} />
+        <Select {...choice} />
       ) : (
         <SegmentedControl {...choice} widths="own" />
       )}
@@ -652,7 +651,7 @@ function AllStates() {
         {state === "unknown" ? (
           <ErrorBanner
             title={t.unknown}
-            action={
+            actions={
               <Button
                 tone="danger"
                 size="compact"

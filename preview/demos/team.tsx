@@ -38,7 +38,7 @@ import {
   DialogTitle,
 } from "../../registry/ui/dialog";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
 import { Icon } from "../../registry/ui/icon";
@@ -58,7 +58,7 @@ import {
 } from "../../registry/ui/page-header";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { ToastProvider, useToast } from "../../registry/ui/toast";
 import {
@@ -543,7 +543,7 @@ function InviteDialog({
           </Field>
           <Field>
             <FieldLabel>{t.role}</FieldLabel>
-            <SimpleSelect
+            <Select
               label={t.role}
               value={role}
               options={roles}
@@ -602,7 +602,7 @@ function RemoveDialog({
         <AlertDialogBody>
           <Field>
             <FieldLabel>{t.handOver}</FieldLabel>
-            <SimpleSelect
+            <Select
               label={t.handOver}
               value={heir}
               options={[
@@ -827,7 +827,7 @@ function TeamStates() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.notLoaded}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

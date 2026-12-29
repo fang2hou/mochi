@@ -14,16 +14,13 @@ const reasons: readonly {
   {
     why: "Only a movement or a behaviour. See it on the site",
     pages: [
-      ["caret"],
       ["content-transition"],
       ["list-highlight"],
       ["presence"],
       ["scroll-area"],
       ["selection-indicator"],
       ["shimmer-text"],
-      ["stable-width-text"],
       ["text-morph"],
-      ["use-scale-correction"],
     ],
   },
   {
@@ -33,11 +30,8 @@ const reasons: readonly {
   {
     why: "Looks like a part that is here",
     pages: [
-      ["anchored-popover", "Popover"],
       ["context-menu", "Menu"],
       ["error-boundary", "ErrorBanner"],
-      ["simple-select", "Select"],
-      ["skeleton-shape", "Skeleton"],
     ],
   },
   { why: "On the page Icons", pages: [["agent-icons"], ["icon"]] },

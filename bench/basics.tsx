@@ -2,7 +2,6 @@ import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import { Button as BaseButton } from "@base-ui/react/button";
 import { Separator as BaseSeparator } from "@base-ui/react/separator";
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
-import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { Toolbar as BaseToolbar } from "@base-ui/react/toolbar";
 import { ArrowLeft, ArrowRight, Redo2, Search, Undo2 } from "lucide-react";
 import { ActionBar, ActionBarText } from "../registry/ui/action-bar";
@@ -20,11 +19,9 @@ import { List, ListItem, ListRow, ListText } from "../registry/ui/list";
 import { ListHighlight } from "../registry/ui/list-highlight";
 import { pressClass } from "../registry/ui/press";
 import { Separator } from "../registry/ui/separator";
-import { StableWidthText } from "../registry/ui/stable-width-text";
-import { Surface } from "../registry/ui/surface";
 import { TextMorph } from "../registry/ui/text-morph";
+import { Surface } from "../registry/ui/surface";
 import { Toggle } from "../registry/ui/toggle";
-import { ToggleGroup } from "../registry/ui/toggle-group";
 import {
   Toolbar,
   ToolbarButton,
@@ -205,13 +202,6 @@ export const basics = {
     ),
     act: "none",
   },
-  "stable-width-text": {
-    mochi: ({ turn }) => (
-      <StableWidthText current={names[turn % 3] ?? ""} variants={names} />
-    ),
-    bare: ({ turn }) => <span>{names[turn % 3]}</span>,
-    act: "none",
-  },
   surface: {
     mochi: ({ turn }) => <Surface outlined>Party {turn}</Surface>,
     bare: ({ turn }) => <div>Party {turn}</div>,
@@ -225,26 +215,6 @@ export const basics = {
   toggle: {
     mochi: ({ turn }) => <Toggle disabled={isOdd(turn)}>Unread</Toggle>,
     bare: ({ turn }) => <BaseToggle disabled={isOdd(turn)}>Unread</BaseToggle>,
-  },
-  "toggle-group": {
-    mochi: ({ turn }) => (
-      <ToggleGroup label="Kind" value={[names[turn % 3] ?? ""]}>
-        {names.map((name) => (
-          <Toggle key={name} value={name}>
-            {name}
-          </Toggle>
-        ))}
-      </ToggleGroup>
-    ),
-    bare: ({ turn }) => (
-      <BaseToggleGroup aria-label="Kind" value={[names[turn % 3] ?? ""]}>
-        {names.map((name) => (
-          <BaseToggle key={name} value={name}>
-            {name}
-          </BaseToggle>
-        ))}
-      </BaseToggleGroup>
-    ),
   },
   toolbar: {
     mochi: ({ turn }) => (

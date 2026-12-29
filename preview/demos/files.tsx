@@ -55,7 +55,7 @@ import {
   DialogTitle,
 } from "../../registry/ui/dialog";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { Field, FieldLabel } from "../../registry/ui/field";
 import { FileDrop } from "../../registry/ui/file-drop";
 import { formatFileSize } from "../../registry/ui/file-name";
@@ -89,7 +89,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "../../registry/ui/sidebar";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Surface } from "../../registry/ui/surface";
 import { Switch } from "../../registry/ui/switch";
@@ -781,7 +781,7 @@ function ShareDialog({ entries, open, onOpenChange }: ShareDialogProps) {
               gap: "var(--group-gap)",
             }}
           >
-            <SimpleSelect
+            <Select
               label={t.right}
               value={right}
               options={rights}
@@ -817,7 +817,7 @@ function ShareDialog({ entries, open, onOpenChange }: ShareDialogProps) {
                 >
                   {guest.label}
                 </span>
-                <SimpleSelect
+                <Select
                   label={t.right}
                   size="small"
                   align="end"
@@ -1464,7 +1464,7 @@ function BeforeTheFiles() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.failed}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

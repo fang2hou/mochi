@@ -1,0 +1,7 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-anchored-popover {
+    display: block;
+  }
+}

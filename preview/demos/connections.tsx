@@ -43,7 +43,7 @@ import {
   DrawerTitle,
 } from "../../registry/ui/drawer";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner, Notice } from "../../registry/ui/notice";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import {
@@ -54,7 +54,6 @@ import {
   ListText,
 } from "../../registry/ui/list";
 import { DescriptionList } from "../../registry/ui/metadata";
-import { Notice } from "../../registry/ui/notice";
 import { Page, PageBody, PageColumn } from "../../registry/ui/page";
 import {
   PageHeader,
@@ -1072,7 +1071,7 @@ function BeforeTheList() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.notLoaded}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

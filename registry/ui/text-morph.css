@@ -24,4 +24,28 @@
   .ui-text-morph > .ui-content::highlight(ui-text-morph) {
     color: transparent;
   }
+
+  .ui-text-morph-room {
+    display: inline-grid;
+    text-align: start;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ui-text-morph-room[data-align="center"] {
+    text-align: center;
+  }
+
+  .ui-text-morph-room[data-align="end"] {
+    text-align: end;
+  }
+
+  /* The text fills the room whatever it says, so nothing its letters are counted from moves. */
+  .ui-text-morph-room > * {
+    grid-area: 1 / 1;
+  }
+
+  .ui-text-morph-room__text {
+    visibility: hidden;
+  }
 }

@@ -1,11 +1,11 @@
 import { Bold, Italic, Underline } from "lucide-react";
 import { Icon } from "../../../registry/ui/icon";
-import { Toggle } from "../../../registry/ui/toggle";
-import { ToggleGroup } from "../../../registry/ui/toggle-group";
+import { Toggle, ToggleGroup } from "../../../registry/ui/toggle";
 import { describePart, yesOrNo } from "../description";
 
 export default describePart({
   component: "ToggleGroup",
+  page: "toggle",
   code: '<ToggleGroup label="{label}"{joined ? " joined" : ""}>…</ToggleGroup>',
   root: ".ui-toggle-group",
   variants: { joined: yesOrNo },

@@ -1,19 +1,12 @@
 "use client";
 
 import { RotateCw } from "lucide-react";
-import {
-  type ComponentProps,
-  type ReactNode,
-  useEffect,
-  useMemo,
-  useRef,
-} from "react";
-import { encode } from "uqr";
+import { type ComponentProps, type ReactNode, useEffect, useRef } from "react";
 import { useAnnouncement } from "./announcement";
 import { Button } from "./button";
 import { Icon } from "./icon";
 import { classes } from "./part";
-import { softCode } from "./soft-code";
+import { ScanCode } from "./scan-code";
 import { formatElapsed } from "./time-format";
 import { useNow } from "./use-now";
 import { useUiLocale, useUiText } from "./ui-text";
@@ -100,10 +93,6 @@ export function PaymentCode({
   const now = useNow(1000);
   const left = Math.max(0, until - now);
   const isOver = left <= 0;
-  const { size, path } = useMemo(() => {
-    const { data } = encode(value, { ecc: "M", border: 0 });
-    return { size: data.length, path: softCode(data) };
-  }, [value]);
   const { region, announce } = useAnnouncement();
   const wasOver = useRef(isOver);
   useEffect(() => {
@@ -117,15 +106,12 @@ export function PaymentCode({
       data-over={isOver || undefined}
     >
       <div className="ui-payment-code__plate ui-lined">
-        <svg
-          role="img"
-          aria-label={words.code}
+        <ScanCode
+          format="qr"
+          value={value}
+          label={words.code}
           className="ui-payment-code__drawing"
-          viewBox={`0 0 ${size} ${size}`}
-          fillRule="evenodd"
-        >
-          <path d={path} />
-        </svg>
+        />
         <span className="ui-payment-code__renew" inert={!isOver}>
           {onRenew !== undefined && (
             <Button

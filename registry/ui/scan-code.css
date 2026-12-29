@@ -19,7 +19,7 @@
   }
 
   .ui-scan-code[data-format="qr"] {
-    width: 196px;
+    width: var(--code-size, 196px);
     aspect-ratio: 1;
   }
 }

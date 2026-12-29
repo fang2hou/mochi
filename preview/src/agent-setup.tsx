@@ -32,7 +32,6 @@ import {
 import { Icon } from "../../registry/ui/icon";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
 import { claudeColor, ClaudeMark, codexColor, CodexMark } from "./agent-marks";
 import { agentPrompt } from "./agent-prompt";
 import { agentSetupTexts } from "./agent-setup-texts";
@@ -135,10 +134,7 @@ function Way({ title, text, label, command, note, request }: WayProps) {
       </CardHeader>
       <div className="pv-way__step">
         <h4 className="ui-chrome">
-          <StableWidthText
-            current={label}
-            variants={[t.command, t.configuration]}
-          />
+          <TextMorph text={label} variants={[t.command, t.configuration]} />
         </h4>
         <CopyCommand command={command} />
         <TextMorph render={<p />} text={note} />

@@ -3,13 +3,14 @@ import { useEffect, useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { DateLabel } from "../../registry/ui/date-label";
 import { Icon } from "../../registry/ui/icon";
-import { Marker } from "../../registry/ui/marker";
+import { Checkpoint, Marker } from "../../registry/ui/marker";
 import {
   Conversation,
   Message,
   MessageContent,
 } from "../../registry/ui/message";
 import { Spinner } from "../../registry/ui/spinner";
+import { ToastProvider, useToast } from "../../registry/ui/toast";
 import {
   Example,
   Examples,
@@ -53,6 +54,19 @@ export const texts = defineTexts({
     limit: "本日の回答は残り3回です",
     lost: "カレンダーとの接続が切れました",
     summed: "これまでの会話を要約しました",
+    checkpoint: "チェックポイント",
+    name: "表を部署別に直す前",
+    returned: "「表を部署別に直す前」に戻りました",
+    undo: "元に戻す",
+    ask1: "10月から12月までの売上を表にまとめてもらえますか？",
+    answer1:
+      "月ごとの売上を1つの表にまとめました。12月がいちばん多く、10月より14%増えています。",
+    ask2: "部署別に分けた表に直してもらえますか？",
+    answer2:
+      "部署別の表に直しました。伸びているのは営業一部で、増えた分の半分以上を占めています。",
+    goBack: "前の時点に戻す",
+    goBackNote:
+      "確認ダイアログを出さずにすぐ戻し、あとから元に戻せるようにします。",
   },
   zh: {
     basic: "基本用法",
@@ -80,6 +94,16 @@ export const texts = defineTexts({
     limit: "今天还剩 3 次回复",
     lost: "日历连接已断开",
     summed: "已总结以上对话",
+    checkpoint: "检查点",
+    name: "表格改成按部门统计之前",
+    returned: "已回到“表格改成按部门统计之前”",
+    undo: "撤销",
+    ask1: "把 10 月到 12 月的销售额列成表格。",
+    answer1: "每个月的销售额都放进了一张表里。12 月最高，比 10 月增加了 14%。",
+    ask2: "能改成按部门统计的表吗？",
+    answer2: "已按部门拆分。增长主要来自销售一部，贡献了一半以上的增量。",
+    goBack: "回退到检查点",
+    goBackNote: "点击后立即回退，不弹确认框，可在弹出的 Toast 里撤销。",
   },
   en: {
     basic: "Basic",
@@ -110,6 +134,19 @@ export const texts = defineTexts({
     limit: "3 replies left today",
     lost: "Calendar connection lost",
     summed: "Summarized conversation so far",
+    checkpoint: "Checkpoint",
+    name: "Before the table was split by department",
+    returned: "Restored to before the table was split by department",
+    undo: "Undo",
+    ask1: "Put October to December sales into a table.",
+    answer1:
+      "Here are the monthly sales in one table. December was the best month, up 14% from October.",
+    ask2: "Now break that out by department.",
+    answer2:
+      "Here’s the breakdown by department. Sales team 1 drove more than half of the growth.",
+    goBack: "Restoring a checkpoint",
+    goBackNote:
+      "Clicking Restore rolls back immediately without a confirmation dialog and offers an Undo button.",
   },
 });
 
@@ -230,6 +267,69 @@ function InAConversation() {
   );
 }
 
+function ReturnPoint() {
+  const t = useTexts(texts);
+  return (
+    <Checkpoint
+      name={t.name}
+      at="14:32"
+      onReturn={() => console.log("14:32")}
+    />
+  );
+}
+
+function GoingBack() {
+  return (
+    <ToastProvider>
+      <Turns />
+    </ToastProvider>
+  );
+}
+
+function Turns() {
+  const t = useTexts(texts);
+  const toast = useToast();
+  const [returned, setReturned] = useState(false);
+  const goBack = () => {
+    setReturned(true);
+    const id = toast.add({
+      description: t.returned,
+      actionProps: {
+        children: t.undo,
+        onClick: () => {
+          toast.close(id);
+          setReturned(false);
+        },
+      },
+    });
+  };
+  return (
+    <Conversation style={{ width: 640 }}>
+      <Message from="user">
+        <MessageContent>{t.ask1}</MessageContent>
+      </Message>
+      <Message from="agent">
+        <MessageContent>{t.answer1}</MessageContent>
+      </Message>
+      <Checkpoint
+        name={t.name}
+        at="14:32"
+        onReturn={returned ? undefined : goBack}
+      />
+      {!returned && (
+        <>
+          <Message from="user">
+            <MessageContent>{t.ask2}</MessageContent>
+          </Message>
+          <Message from="agent">
+            <MessageContent>{t.answer2}</MessageContent>
+          </Message>
+        </>
+      )}
+    </Conversation>
+  );
+}
+
 export default function MarkerDemo() {
   const t = useTexts(texts);
   return (
@@ -240,7 +340,9 @@ export default function MarkerDemo() {
       <Example title={t.busy} note={t.busyNote} of={Working} />
       <Example title={t.action} of={WithAction} />
       <Example title={t.lines} of={Lines} />
+      <Example title={t.checkpoint} of={ReturnPoint} />
       <Example title={t.scene} of={InAConversation} />
+      <Example title={t.goBack} note={t.goBackNote} of={GoingBack} />
     </Examples>
   );
 }

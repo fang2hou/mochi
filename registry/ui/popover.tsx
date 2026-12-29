@@ -3,14 +3,21 @@
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import {
   type ComponentProps,
+  createContext,
+  type RefObject,
+  use,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { viewportMargin } from "./floating-placement";
 import "./popover.css";
 import {
+  elementOf,
+  foreignBody,
+  placeOf,
   type PortalContainer,
   TriggerHost,
   usePopupSide,
@@ -19,18 +26,79 @@ import {
 } from "./portal-host";
 import { popMotion } from "./presence";
 import { classes } from "./part";
+import { useJoinedRef } from "./use-joined-ref";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
   readonly className?: string;
 };
 
-export type PopoverProps = Readonly<ComponentProps<typeof BasePopover.Root>>;
+type PositionerProps = ComponentProps<typeof BasePopover.Positioner>;
+type Anchor = PositionerProps["anchor"];
 
-export function Popover(props: PopoverProps) {
+interface Hold {
+  anchor?: Anchor;
+  trigger?: Element | null;
+  pressedOutside: boolean;
+}
+
+const HoldContext = createContext<RefObject<Hold>>({
+  current: { pressedOutside: false },
+});
+
+const isAlone = ({ anchor, trigger }: Hold) => anchor !== undefined && !trigger;
+
+function anchorElement({ anchor }: Hold): HTMLElement | undefined {
+  const place = placeOf(anchor);
+  return place !== null && "nodeType" in place
+    ? (place as HTMLElement)
+    : undefined;
+}
+
+export interface PopoverProps extends Readonly<
+  ComponentProps<typeof BasePopover.Root>
+> {
+  // A press outside does not close it, so what was typed is not lost.
+  readonly disablePointerDismissal?: boolean;
+}
+
+// Without a trigger the app says when it is open and gives `PopoverContent` what it hangs on as `anchor`: an element, or
+// a virtual one for a place in a text. The focus then stays where it is as it opens, leaving does not close it, and it
+// goes to the anchor as it closes.
+export function Popover({
+  disablePointerDismissal = false,
+  onOpenChange,
+  ...rest
+}: PopoverProps) {
+  const hold = useRef<Hold>({ pressedOutside: false });
+  const { open } = rest;
+  useEffect(() => {
+    if (open === true) hold.current.pressedOutside = false;
+  }, [open]);
   return (
-    <TriggerHost>
-      <BasePopover.Root {...props} />
-    </TriggerHost>
+    <HoldContext value={hold}>
+      <TriggerHost>
+        <BasePopover.Root
+          {...rest}
+          onOpenChange={(next, details) => {
+            const { reason, event } = details;
+            const isOutside = !next && reason === "outside-press";
+            const alone = isAlone(hold.current);
+            const isOnAnchor =
+              alone &&
+              anchorElement(hold.current)?.contains(event.target as Node);
+            if (
+              (isOutside && (disablePointerDismissal || isOnAnchor)) ||
+              (!next && alone && reason === "focus-out")
+            ) {
+              details.cancel();
+              return;
+            }
+            hold.current.pressedOutside = isOutside;
+            onOpenChange?.(next, details);
+          }}
+        />
+      </TriggerHost>
+    </HoldContext>
   );
 }
 
@@ -39,10 +107,21 @@ export type PopoverTriggerProps = Readonly<
 >;
 
 export function PopoverTrigger({ ref, ...rest }: PopoverTriggerProps) {
-  return <BasePopover.Trigger ref={useTriggerRef(ref)} {...rest} />;
+  const hold = use(HoldContext);
+  const keep = useCallback(
+    (element: Element | null) => {
+      hold.current.trigger = element;
+    },
+    [hold],
+  );
+  return (
+    <BasePopover.Trigger
+      ref={useJoinedRef(keep, useTriggerRef(ref))}
+      {...rest}
+    />
+  );
 }
 
-type PositionerProps = ComponentProps<typeof BasePopover.Positioner>;
 type Side = NonNullable<PositionerProps["side"]>;
 
 const sides: readonly string[] = [
@@ -139,6 +218,10 @@ export type PopoverContentProps = Styled<
     readonly padded?: boolean;
   };
 
+// Inside a native modal dialog everything outside it is inert, so the popup joins the dialog of its anchor.
+const hostOf = (anchor: Element | undefined): PortalContainer | undefined =>
+  anchor?.closest<HTMLElement>("dialog[open]") ?? foreignBody(anchor);
+
 export function PopoverContent({
   className,
   container,
@@ -155,11 +238,17 @@ export function PopoverContent({
   sticky,
   lockSide,
   positionerClassName,
+  initialFocus,
+  finalFocus,
   ...rest
 }: PopoverContentProps) {
+  const hold = use(HoldContext);
+  useLayoutEffect(() => {
+    hold.current.anchor = anchor;
+  });
   return (
     <BasePopover.Portal
-      container={usePortalContainer(container)}
+      container={usePortalContainer(container ?? hostOf(elementOf(anchor)))}
       keepMounted={keepMounted}
     >
       <Positioner
@@ -182,6 +271,19 @@ export function PopoverContent({
             popMotion,
             className,
           )}
+          initialFocus={
+            initialFocus ??
+            (anchor === undefined ? undefined : () => !isAlone(hold.current))
+          }
+          finalFocus={
+            finalFocus ??
+            (anchor === undefined
+              ? undefined
+              : () =>
+                  !isAlone(hold.current) ||
+                  (!hold.current.pressedOutside &&
+                    (anchorElement(hold.current) ?? true)))
+          }
           {...rest}
         />
       </Positioner>

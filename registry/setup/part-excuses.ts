@@ -184,6 +184,12 @@ export const excusedInParts: readonly Excuse[] = [
     because: "A mark for the script alone, which finds the body of a link.",
   },
   {
+    in: /\/(?:stable-width-text|anchored-popover)\.tsx$/,
+    rule: "class",
+    names: ["ui-stable-width-text ", "ui-anchored-popover "],
+    because: "The former root, for the sheets of a project.",
+  },
+  {
     in: "parcel-track.tsx",
     rule: "class",
     because:

@@ -1476,7 +1476,7 @@ export function createReader({ sets, icons }: Known, own: SetDescription) {
     const use = isRoot || note.inPlace === true ? undefined : partIn(element);
     // A label that keeps its width has room for its other words, which an instance does not know.
     const steady =
-      width === "hug" && element.querySelector(".ui-stable-width-text") !== null
+      width === "hug" && element.querySelector(".ui-text-morph-room") !== null
         ? Math.round(box[2] * 2) / 2
         : undefined;
     if (use !== undefined)

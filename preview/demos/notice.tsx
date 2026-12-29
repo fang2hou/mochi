@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
-import { ErrorBanner } from "../../registry/ui/error-banner";
-import { Notice } from "../../registry/ui/notice";
+import { ErrorBanner, Notice } from "../../registry/ui/notice";
 import {
   type DemoMeta,
   defineTexts,
@@ -342,7 +341,7 @@ function ExportFailed() {
     <ErrorBanner
       title={t.failed}
       style={{ width: 440 }}
-      action={
+      actions={
         <Button tone="ghost" size="compact">
           {t.retry}
         </Button>

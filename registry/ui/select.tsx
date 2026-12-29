@@ -1,10 +1,17 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { ChevronDown } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import { ChevronDown, type LucideIcon } from "lucide-react";
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+  useRef,
+} from "react";
+import { Badge } from "./badge";
 import { fieldTriggerClass, type FieldSize } from "./field-box";
-import { Icon } from "./icon";
+import { Icon, type IconColor } from "./icon";
 import {
   type OptionAlign,
   optionClass,
@@ -25,24 +32,172 @@ import {
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
-import { useFormValue } from "./use-form-value";
+import { useFormChoice, useFormValue } from "./use-form-value";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
 
-export type SelectProps<
-  Value,
-  Multiple extends boolean | undefined = false,
-> = BaseSelect.Root.Props<Value, Multiple>;
+export interface SelectOption<Value extends string = string> {
+  readonly value: Value;
+  readonly label: string;
+  readonly icon?: LucideIcon;
+  // The colour of a maker or a product, which its icon has while the option is chosen.
+  readonly iconColor?: IconColor;
+  readonly tag?: string;
+  readonly description?: string;
+  readonly disabled?: boolean;
+  // One figure for each of `columns`.
+  readonly cells?: readonly string[];
+}
 
-export function Select<Value, Multiple extends boolean | undefined = false>({
+export interface SelectFromOptionsProps<Value extends string> {
+  // A plain list. Groups, several values and rows of your own are written as children instead. The `items` of Base UI
+  // only name the values of such children.
+  readonly options: readonly SelectOption<Value>[];
+  readonly label: string;
+  readonly value?: Value | undefined;
+  readonly defaultValue?: Value;
+  // Also told when the option already chosen is chosen again.
+  readonly onValueChange?: (value: Value) => void;
+  // The name in a form.
+  readonly name?: string;
+  readonly required?: boolean;
+  readonly placeholder?: string;
+  // With these the menu is a table: what the figures are per, then the name of each figure.
+  readonly columns?: OptionColumnsProps;
+  readonly size?: FieldSize;
+  readonly side?: OptionSide;
+  readonly align?: OptionAlign;
+  readonly sideOffset?: number;
+  readonly disabled?: boolean;
+  readonly className?: string;
+  readonly style?: CSSProperties;
+  readonly menuClassName?: string;
+  readonly children?: undefined;
+}
+
+type RootProps<
+  Value,
+  Multiple extends boolean | undefined,
+> = BaseSelect.Root.Props<Value, Multiple> & {
+  readonly options?: undefined;
+  readonly label?: undefined;
+};
+
+export type SelectProps<Value, Multiple extends boolean | undefined = false> =
+  SelectFromOptionsProps<Value & string> | RootProps<Value, Multiple>;
+
+export function Select<Value extends string>(
+  props: SelectFromOptionsProps<Value>,
+): ReactElement;
+export function Select<Value, Multiple extends boolean | undefined = false>(
+  props: RootProps<Value, Multiple>,
+): ReactElement;
+export function Select(props: SelectProps<string, boolean | undefined>) {
+  return props.options === undefined ? (
+    <SelectRoot {...props} />
+  ) : (
+    <SelectFromOptions {...props} />
+  );
+}
+
+function SelectFromOptions<Value extends string>({
+  label,
+  value,
+  defaultValue,
+  options,
+  onValueChange,
+  name,
+  required,
+  placeholder,
+  columns,
+  size,
+  side,
+  align,
+  sideOffset,
+  disabled = false,
+  className,
+  style,
+  menuClassName,
+}: SelectFromOptionsProps<Value>) {
+  const reported = useRef(false);
+  const { chosen, group } = useFormChoice<Value, HTMLInputElement>({
+    value,
+    defaultValue,
+    onValueChange,
+  });
+  const current = options.find((option) => option.value === chosen);
+  return (
+    <SelectRoot<Value>
+      inputRef={group.ref}
+      value={current?.value ?? null}
+      name={name}
+      required={required}
+      disabled={disabled}
+      onValueChange={(next) => {
+        if (next === null) return;
+        reported.current = true;
+        group.onValueChange(next);
+      }}
+      onOpenChange={(open, { reason }) => {
+        if (
+          !open &&
+          reason === "item-press" &&
+          !reported.current &&
+          current !== undefined
+        )
+          onValueChange?.(current.value);
+        reported.current = false;
+      }}
+    >
+      <SelectTrigger
+        aria-label={label}
+        size={size}
+        className={className}
+        style={style}
+        disabled={disabled || options.length === 0}
+      >
+        <SelectValue>{current?.label ?? placeholder}</SelectValue>
+      </SelectTrigger>
+      <SelectContent
+        aria-label={label}
+        columns={columns}
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        className={menuClassName}
+      >
+        {options.map((option) => (
+          <SelectItem
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+            icon={option.icon}
+            iconColor={option.iconColor}
+            description={option.description}
+            cells={option.cells}
+            tag={
+              option.tag === undefined ? undefined : (
+                <Badge tone="neutral">{option.tag}</Badge>
+              )
+            }
+          >
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </SelectRoot>
+  );
+}
+
+function SelectRoot<Value, Multiple extends boolean | undefined = false>({
   modal = false,
   value,
   defaultValue,
   onValueChange,
   inputRef,
   ...rest
-}: SelectProps<Value, Multiple>) {
-  type Own = SelectProps<Value, Multiple>;
+}: RootProps<Value, Multiple>) {
+  type Own = BaseSelect.Root.Props<Value, Multiple>;
   const [chosen, change, hold] = useFormValue(
     {
       value,

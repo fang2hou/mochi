@@ -20,7 +20,7 @@ Read before you lay out a row, a list, a card, a badge or a notice. `check:site`
 - Neighbours of one group without a shared ground, such as chips, badges, names and plain buttons, stand `--group-gap` apart, two groups at least twice as far.
 - Every clickable thing looks like a button. Buttons hug icon and label with equal side padding; buttons of one level are equally wide.
 - What is pressed stays where it is and keeps its size, whatever the press shows elsewhere. A panel, a detail or an error never decides the width of the part around it (`contain: inline-size`), what comes beside a button stands out of the flow, and a row that scrolls leaves an item alone that can be read.
-- No layout shift: a label that changes keeps its width (`StableWidthText`), and work and success show inside the button (`FeedbackButton`).
+- No layout shift: a label that changes keeps its width (`TextMorph` with `variants`), and work and success show inside the button (`FeedbackButton`).
 
 ## Lists
 

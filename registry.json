@@ -34,7 +34,6 @@
         "fang2hou/mochi/alert-dialog",
         "fang2hou/mochi/alternatives",
         "fang2hou/mochi/amount-choice",
-        "fang2hou/mochi/anchored-popover",
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/approval",
         "fang2hou/mochi/attachment",
@@ -58,7 +57,6 @@
         "fang2hou/mochi/card",
         "fang2hou/mochi/card-face",
         "fang2hou/mochi/card-pattern",
-        "fang2hou/mochi/caret",
         "fang2hou/mochi/carousel",
         "fang2hou/mochi/carousel-stops",
         "fang2hou/mochi/chart",
@@ -70,7 +68,6 @@
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/chat-thread",
         "fang2hou/mochi/checkbox",
-        "fang2hou/mochi/checkpoint",
         "fang2hou/mochi/chip",
         "fang2hou/mochi/chip-remove",
         "fang2hou/mochi/citation",
@@ -106,11 +103,9 @@
         "fang2hou/mochi/document-view",
         "fang2hou/mochi/drawer",
         "fang2hou/mochi/drawer-pull",
-        "fang2hou/mochi/elapsed-minutes",
         "fang2hou/mochi/elapsed-time",
         "fang2hou/mochi/empty-state",
         "fang2hou/mochi/end-prices",
-        "fang2hou/mochi/error-banner",
         "fang2hou/mochi/error-boundary",
         "fang2hou/mochi/error-reports",
         "fang2hou/mochi/feedback",
@@ -148,6 +143,7 @@
         "fang2hou/mochi/locale",
         "fang2hou/mochi/marked-text",
         "fang2hou/mochi/marker",
+        "fang2hou/mochi/marker-return",
         "fang2hou/mochi/member-card",
         "fang2hou/mochi/member-link",
         "fang2hou/mochi/member-number",
@@ -179,7 +175,6 @@
         "fang2hou/mochi/panel-group",
         "fang2hou/mochi/panel-line",
         "fang2hou/mochi/panel-sizes",
-        "fang2hou/mochi/parcel-track",
         "fang2hou/mochi/part",
         "fang2hou/mochi/payment-card",
         "fang2hou/mochi/payment-card-fields",
@@ -257,7 +252,6 @@
         "fang2hou/mochi/sidebar",
         "fang2hou/mochi/sidebar-inset",
         "fang2hou/mochi/sidebar-peek",
-        "fang2hou/mochi/simple-select",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/skeleton-shape",
         "fang2hou/mochi/slider",
@@ -270,7 +264,6 @@
         "fang2hou/mochi/source-conflict",
         "fang2hou/mochi/spinner",
         "fang2hou/mochi/spinner-film",
-        "fang2hou/mochi/stable-width-text",
         "fang2hou/mochi/stat-change",
         "fang2hou/mochi/stat-tile",
         "fang2hou/mochi/state-sign",
@@ -304,7 +297,6 @@
         "fang2hou/mochi/toast",
         "fang2hou/mochi/together",
         "fang2hou/mochi/toggle",
-        "fang2hou/mochi/toggle-group",
         "fang2hou/mochi/toggle-icon",
         "fang2hou/mochi/tool-call",
         "fang2hou/mochi/toolbar",
@@ -328,7 +320,6 @@
         "fang2hou/mochi/use-narrow",
         "fang2hou/mochi/use-now",
         "fang2hou/mochi/use-reading",
-        "fang2hou/mochi/use-scale-correction",
         "fang2hou/mochi/use-steady-text",
         "fang2hou/mochi/use-takeover",
         "fang2hou/mochi/use-time-zone",
@@ -418,7 +409,6 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/run-state",
         "fang2hou/mochi/spinner",
-        "fang2hou/mochi/stable-width-text",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
@@ -700,7 +690,6 @@
         "fang2hou/mochi/address-path",
         "fang2hou/mochi/address-root",
         "fang2hou/mochi/address-texts",
-        "fang2hou/mochi/anchored-popover",
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/beside",
         "fang2hou/mochi/field",
@@ -708,6 +697,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/is-composing",
         "fang2hou/mochi/locale",
+        "fang2hou/mochi/popover",
         "fang2hou/mochi/presence",
         "fang2hou/mochi/press",
         "fang2hou/mochi/shimmer-text",
@@ -975,9 +965,8 @@
     {
       "name": "anchored-popover",
       "type": "registry:ui",
-      "title": "Anchored popover",
-      "description": "Programmatic popover anchored to an element or text selection.",
-      "categories": ["overlays"],
+      "title": "anchored-popover",
+      "description": "A former name. Use Popover of popover, with anchor on its PopoverContent.",
       "dependencies": ["@floating-ui/dom@^1.8.1"],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -990,6 +979,11 @@
           "path": "registry/ui/anchored-popover.tsx",
           "type": "registry:ui",
           "target": "@ui/anchored-popover.tsx"
+        },
+        {
+          "path": "registry/ui/anchored-popover.css",
+          "type": "registry:ui",
+          "target": "@ui/anchored-popover.css"
         }
       ]
     },
@@ -1537,30 +1531,6 @@
       ]
     },
     {
-      "name": "caret",
-      "type": "registry:ui",
-      "title": "Caret",
-      "description": "Visual text cursor for a custom editor.",
-      "categories": ["motion"],
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/rest-unseen",
-        "fang2hou/mochi/theme"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/caret.ts",
-          "type": "registry:ui",
-          "target": "@ui/caret.ts"
-        },
-        {
-          "path": "registry/ui/caret.css",
-          "type": "registry:ui",
-          "target": "@ui/caret.css"
-        }
-      ]
-    },
-    {
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
@@ -1798,28 +1768,15 @@
     {
       "name": "checkpoint",
       "type": "registry:ui",
-      "title": "Checkpoint",
-      "description": "Restore point between two turns in a conversation.",
-      "categories": ["agents"],
-      "dependencies": ["lucide-react@^1.91.0"],
-      "registryDependencies": [
-        "fang2hou/mochi/button",
-        "fang2hou/mochi/marker",
-        "fang2hou/mochi/metadata",
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text"
-      ],
+      "title": "checkpoint",
+      "description": "A former name. Checkpoint stands in marker.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/marker", "fang2hou/mochi/theme"],
       "files": [
         {
           "path": "registry/ui/checkpoint.tsx",
           "type": "registry:ui",
           "target": "@ui/checkpoint.tsx"
-        },
-        {
-          "path": "registry/ui/checkpoint.css",
-          "type": "registry:ui",
-          "target": "@ui/checkpoint.css"
         }
       ]
     },
@@ -2703,14 +2660,11 @@
       "name": "elapsed-minutes",
       "type": "registry:ui",
       "title": "elapsed-minutes",
-      "description": "Live whole minutes elapsed since a given time.",
+      "description": "A former name. Use ElapsedTime of elapsed-time, with unit=\"minutes\".",
       "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/time-format",
-        "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-now"
+        "fang2hou/mochi/elapsed-time",
+        "fang2hou/mochi/theme"
       ],
       "files": [
         {
@@ -2724,7 +2678,7 @@
       "name": "elapsed-time",
       "type": "registry:ui",
       "title": "Elapsed time",
-      "description": "Live timer from a start time.",
+      "description": "Live timer counting up from a start time, formatted as a clock with seconds or as whole minutes with unit=\"minutes\".",
       "categories": ["time"],
       "dependencies": [],
       "registryDependencies": [
@@ -2785,7 +2739,7 @@
       "name": "error-banner",
       "type": "registry:ui",
       "title": "error-banner",
-      "description": "Section-level error message and next step: a strong Notice in the danger tone.",
+      "description": "A former name. ErrorBanner stands in notice.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/notice", "fang2hou/mochi/theme"],
       "files": [
@@ -2806,8 +2760,8 @@
       "registryDependencies": [
         "fang2hou/mochi/button",
         "fang2hou/mochi/card",
-        "fang2hou/mochi/error-banner",
         "fang2hou/mochi/error-reports",
+        "fang2hou/mochi/notice",
         "fang2hou/mochi/page",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/toast",
@@ -3649,11 +3603,13 @@
       "name": "marker",
       "type": "registry:ui",
       "title": "Chat marker",
-      "description": "Inline non-message divider in a chat thread for states, events, dates, or section breaks.",
+      "description": "Inline non-message divider in a chat thread for states, events, dates, or section breaks. Checkpoint is a shorthand for a point in the thread to return to.",
       "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/marker-return",
+        "fang2hou/mochi/metadata",
         "fang2hou/mochi/part",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/state-sign",
@@ -3669,6 +3625,24 @@
           "path": "registry/ui/marker.css",
           "type": "registry:ui",
           "target": "@ui/marker.css"
+        }
+      ]
+    },
+    {
+      "name": "marker-return",
+      "type": "registry:ui",
+      "title": "marker-return",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/marker-return.tsx",
+          "type": "registry:ui",
+          "target": "@ui/marker-return.tsx"
         }
       ]
     },
@@ -3967,7 +3941,7 @@
         "fang2hou/mochi/menu",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
-        "fang2hou/mochi/stable-width-text",
+        "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -4051,7 +4025,7 @@
       "name": "notice",
       "type": "registry:ui",
       "title": "Notice",
-      "description": "Persistent inline callout for a page or section. emphasis is quiet as a rule and strong for the one message that must not be missed.",
+      "description": "Persistent inline callout for a page or section. Use quiet emphasis by default, reserving strong for a single message that must not be missed. ErrorBanner is a shorthand for a failure and its next step.",
       "categories": ["status"],
       "dependencies": [],
       "registryDependencies": [
@@ -4466,25 +4440,6 @@
       ]
     },
     {
-      "name": "parcel-track",
-      "type": "registry:ui",
-      "title": "parcel-track",
-      "description": "The former name of step-track, for code written with it.",
-      "dependencies": [],
-      "registryDependencies": [
-        "fang2hou/mochi/part",
-        "fang2hou/mochi/step-track",
-        "fang2hou/mochi/theme"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/parcel-track.tsx",
-          "type": "registry:ui",
-          "target": "@ui/parcel-track.tsx"
-        }
-      ]
-    },
-    {
       "name": "part",
       "type": "registry:ui",
       "title": "part",
@@ -4578,13 +4533,13 @@
       "type": "registry:ui",
       "title": "payment-code",
       "description": "QR code for paying by phone, with the time left and a button for a new one once it has expired.",
-      "dependencies": ["lucide-react@^1.91.0", "uqr@^0.1.3"],
+      "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/button",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/soft-code",
+        "fang2hou/mochi/scan-code",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/ui-text",
@@ -4890,7 +4845,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "Anchored popup for filters, details, or two to three fields.",
+      "description": "Anchored popup for filters, details, or two to three fields. Without a trigger, control open and pass anchor (an element or text selection) to PopoverContent.",
       "categories": ["overlays"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -4898,7 +4853,8 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
         "fang2hou/mochi/presence",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -5226,7 +5182,6 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/questionnaire-state",
         "fang2hou/mochi/radio-group",
-        "fang2hou/mochi/stable-width-text",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
@@ -5308,7 +5263,6 @@
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/toggle",
-        "fang2hou/mochi/toggle-group",
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-form-value"
       ],
@@ -6044,10 +5998,11 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "One or more of 5 to 20 known options, composed as JSX.",
+      "description": "Selects one or more of 5 to 20 known options: pass an array to options (with optional tags and aligned columns of figures), or compose JSX children for groups, multiple values, and custom rows.",
       "categories": ["choices"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/badge",
         "fang2hou/mochi/field-box",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/option-list",
@@ -6284,19 +6239,10 @@
     {
       "name": "simple-select",
       "type": "registry:ui",
-      "title": "Simple select",
-      "description": "Data-driven select from an options array, with aligned columns of metrics.",
-      "categories": ["choices"],
-      "dependencies": ["lucide-react@^1.91.0"],
-      "registryDependencies": [
-        "fang2hou/mochi/badge",
-        "fang2hou/mochi/field-box",
-        "fang2hou/mochi/icon",
-        "fang2hou/mochi/option-list",
-        "fang2hou/mochi/select",
-        "fang2hou/mochi/theme",
-        "fang2hou/mochi/use-form-value"
-      ],
+      "title": "simple-select",
+      "description": "A former name. Use Select of select, with options.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/select", "fang2hou/mochi/theme"],
       "files": [
         {
           "path": "registry/ui/simple-select.tsx",
@@ -6309,7 +6255,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Loading placeholder bar sized to a single word, image, or button.",
+      "description": "Loading placeholders. SkeletonShape matches the height of text blocks, lists, tables, cards, or charts inside a SkeletonGroup (announced once to screen readers), animated with ContentTransition. Skeleton is a bare bar for a single word, an image, or a custom layout.",
       "categories": ["status"],
       "dependencies": [],
       "registryDependencies": [
@@ -6333,9 +6279,8 @@
     {
       "name": "skeleton-shape",
       "type": "registry:ui",
-      "title": "Skeleton shapes",
-      "description": "Height-matched loading placeholders for text blocks, lists, tables, cards, or charts inside a SkeletonGroup (announced once to screen readers), animated via ContentTransition.",
-      "categories": ["status"],
+      "title": "skeleton-shape",
+      "description": "Loading placeholders. SkeletonShape matches the height of text blocks, lists, tables, cards, or charts inside a SkeletonGroup (announced once to screen readers), animated with ContentTransition. Skeleton is a bare bar for a single word, an image, or a custom layout.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/announcement",
@@ -6568,9 +6513,8 @@
     {
       "name": "stable-width-text",
       "type": "registry:ui",
-      "title": "Stable-width text",
-      "description": "Morphs between a known set of strings at the widest label’s width, using text-morph character transitions.",
-      "categories": ["motion"],
+      "title": "stable-width-text",
+      "description": "A former name. Use TextMorph of text-morph, with variants.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/part",
@@ -6582,11 +6526,6 @@
           "path": "registry/ui/stable-width-text.tsx",
           "type": "registry:ui",
           "target": "@ui/stable-width-text.tsx"
-        },
-        {
-          "path": "registry/ui/stable-width-text.css",
-          "type": "registry:ui",
-          "target": "@ui/stable-width-text.css"
         }
       ]
     },
@@ -7017,7 +6956,7 @@
       "name": "text-morph",
       "type": "registry:ui",
       "title": "Text morph",
-      "description": "Animates in-place changes to short text, numbers, titles, or commands: shared characters stay in place, changed ones crossfade, and trailing content moves smoothly.",
+      "description": "Animates in-place changes to short text, numbers, titles, or commands: shared characters stay put, changed ones crossfade, and trailing content moves smoothly. Pass variants to keep the width of the longest option so neighboring elements do not shift.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
@@ -7434,7 +7373,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "One button that stays pressed: a filter, a pin.",
+      "description": "Button that stays pressed, like a filter or a pin. Use ToggleGroup to combine several with single or multiple selection.",
       "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -7460,21 +7399,15 @@
     {
       "name": "toggle-group",
       "type": "registry:ui",
-      "title": "Toggle group",
-      "description": "Grouped toggles with single or multiple selection.",
-      "categories": ["actions"],
-      "dependencies": ["@base-ui/react@^1.10.0"],
-      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "title": "toggle-group",
+      "description": "A former name. ToggleGroup stands in toggle.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme", "fang2hou/mochi/toggle"],
       "files": [
         {
           "path": "registry/ui/toggle-group.tsx",
           "type": "registry:ui",
           "target": "@ui/toggle-group.tsx"
-        },
-        {
-          "path": "registry/ui/toggle-group.css",
-          "type": "registry:ui",
-          "target": "@ui/toggle-group.css"
         }
       ]
     },
@@ -7953,22 +7886,6 @@
           "path": "registry/ui/use-reading.ts",
           "type": "registry:ui",
           "target": "@ui/use-reading.ts"
-        }
-      ]
-    },
-    {
-      "name": "use-scale-correction",
-      "type": "registry:ui",
-      "title": "Scale correction",
-      "description": "Preserves corner radius while Motion scales a box. Apply to a text-free surface and layer text above so characters aren’t stretched. Keep the box at least twice its radius high.",
-      "categories": ["motion"],
-      "dependencies": [],
-      "registryDependencies": ["fang2hou/mochi/theme"],
-      "files": [
-        {
-          "path": "registry/ui/use-scale-correction.ts",
-          "type": "registry:ui",
-          "target": "@ui/use-scale-correction.ts"
         }
       ]
     },

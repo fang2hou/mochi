@@ -3,10 +3,13 @@
 import { type ComponentProps, useEffect, useState } from "react";
 import { classes } from "./part";
 import { whilePageSeen } from "./seen";
-import { formatElapsed } from "./time-format";
+import { formatElapsed, formatMinutes } from "./time-format";
 import { useUiLocale } from "./ui-text";
 
-const secondMs = 1000;
+const written = {
+  seconds: { every: 1000, format: formatElapsed },
+  minutes: { every: 60_000, format: formatMinutes },
+};
 
 export interface ElapsedTimeProps extends Omit<
   ComponentProps<"span">,
@@ -15,6 +18,8 @@ export interface ElapsedTimeProps extends Omit<
   readonly since: number;
   // The moment the time stands still, such as a pause; without it the label ticks.
   readonly until?: number;
+  // A clock with seconds, or whole minutes as words, such as 12 min.
+  readonly unit?: "seconds" | "minutes";
   // For a part in another language than the page; without it the language of the page holds.
   readonly locale?: string;
 }
@@ -22,14 +27,16 @@ export interface ElapsedTimeProps extends Omit<
 export function ElapsedTime({
   since,
   until,
+  unit = "seconds",
   locale: givenLocale,
   className,
   ...rest
 }: ElapsedTimeProps) {
   const locale = useUiLocale(givenLocale);
+  const { every, format } = written[unit];
   const [now, setNow] = useState(Date.now);
 
-  // Each tick is aimed at the next full second, so no second is skipped or shown twice.
+  // Each tick is aimed at the next full second or minute, so none is skipped or shown twice.
   useEffect(() => {
     if (until !== undefined) return undefined;
     return whilePageSeen(() => {
@@ -37,14 +44,13 @@ export function ElapsedTime({
       const tick = () => {
         const current = Date.now();
         setNow(current);
-        const intoSecond =
-          (((current - since) % secondMs) + secondMs) % secondMs;
-        timer = window.setTimeout(tick, secondMs - intoSecond);
+        const past = (((current - since) % every) + every) % every;
+        timer = window.setTimeout(tick, every - past);
       };
       tick();
       return () => window.clearTimeout(timer);
     });
-  }, [since, until]);
+  }, [since, until, every]);
 
   return (
     <span
@@ -53,7 +59,7 @@ export function ElapsedTime({
       {...rest}
       className={classes("ui-tabular", className)}
     >
-      {formatElapsed((until ?? now) - since, locale)}
+      {format((until ?? now) - since, locale)}
     </span>
   );
 }

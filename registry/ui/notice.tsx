@@ -84,3 +84,34 @@ export function Notice({
   };
   return usePart("div", classes("ui-notice", !flush && "ui-lined"), props);
 }
+
+export interface ErrorBannerProps extends Omit<
+  NoticeProps,
+  "tone" | "emphasis"
+> {
+  // What failed, in one short sentence, or what to do about it below a `title`.
+  readonly children?: ReactNode;
+  /** @deprecated It is `actions`, as in `Notice`. */
+  readonly action?: ReactNode;
+}
+
+// The short form for a failure, so that all of them look alike.
+export function ErrorBanner({
+  title,
+  children,
+  action,
+  actions = action,
+  ...rest
+}: ErrorBannerProps) {
+  return (
+    <Notice
+      {...rest}
+      tone="danger"
+      emphasis="strong"
+      title={title ?? children}
+      actions={actions}
+    >
+      {title === undefined ? undefined : children}
+    </Notice>
+  );
+}

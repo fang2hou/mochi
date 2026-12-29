@@ -2,6 +2,15 @@
 
 What a project has to change in its own code when it takes a later version, the latest first. `update` of the setup shows the lines that concern the parts a project has ([change](change.md#take-a-later-version)).
 
+- 2026-12-30 `simple-select`: `SimpleSelect` is `Select` with `options`; no other prop changes.
+- 2026-12-30 `stable-width-text`: `StableWidthText` is `TextMorph` with `variants`, and `current` is `text`.
+- 2026-12-30 `anchored-popover`: `AnchoredPopover` is `Popover` whose `PopoverContent` has an `anchor`: `onClose` is `onOpenChange`, `placement` is `side` and `align`, `gap` is `sideOffset`, `label` is `aria-label`, `focusOnOpen` is `initialFocus`, `returnFocus={false}` is `finalFocus={false}`, and `staysOnAxis` is `collisionAvoidance={{ fallbackAxisSide: "none" }}`.
+- 2026-12-30 `toggle-group`: `ToggleGroup` is imported from `toggle`.
+- 2026-12-30 `error-banner`: `ErrorBanner` is imported from `notice`, and its `action` is `actions`.
+- 2026-12-30 `elapsed-minutes`: `ElapsedMinutes` is `ElapsedTime` with `unit="minutes"`.
+- 2026-12-30 `checkpoint`: `Checkpoint` is imported from `marker` and looks like every other `Marker`.
+- 2026-12-30 `parcel-track`, `step-track`: `ParcelTrack` is gone, and so is `pieces` of `StepTrack`; write `StepTrack`.
+- 2026-12-30 `caret`, `use-scale-correction`: They are gone from mochi; a copy that a project uses stays its own.
 - 2026-12-29 `ui-text`: A page rendered on a server is in English until the browser has it, unless `UiTextProvider` with the language of the page stands around the app. (#218)
 - 2026-12-27 `tokens`: The names for sizes of text, for easing and for the main ink are new, such as `--text-note` for `--text-sm`. `rename` of the setup changes them in the whole project. (#160)
 - 2026-12-27 `tokens`: The `--color-info` tokens are gone; information is ink, `--color-text` and `--color-border`. (#164)

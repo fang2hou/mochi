@@ -101,13 +101,19 @@ export function useTriggerRef<Target extends Element>(
 interface Placed {
   readonly contextElement?: Element | undefined;
 }
-type Anchor = Element | Placed | RefObject<Element | Placed | null> | null;
+type Place = Element | Placed | null;
+type Anchor = Place | RefObject<Place>;
 
-function elementOf(
+// An element, or a place such as one in a text, however the app gives it.
+export function placeOf(anchor: Anchor | (() => Anchor) | undefined): Place {
+  const found = typeof anchor === "function" ? anchor() : anchor;
+  return (found && "current" in found ? found.current : found) ?? null;
+}
+
+export function elementOf(
   anchor: Anchor | (() => Anchor) | undefined,
 ): Element | undefined {
-  const found = typeof anchor === "function" ? anchor() : anchor;
-  const place = found && "current" in found ? found.current : found;
+  const place = placeOf(anchor);
   if (!place) return undefined;
   return "nodeType" in place ? place : place.contextElement;
 }

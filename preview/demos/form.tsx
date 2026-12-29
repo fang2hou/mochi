@@ -15,7 +15,7 @@ import { Input } from "../../registry/ui/input";
 import { Notice } from "../../registry/ui/notice";
 import { NumberField } from "../../registry/ui/number-field";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { Switch } from "../../registry/ui/switch";
 import { Textarea } from "../../registry/ui/textarea";
 import { TimePicker } from "../../registry/ui/time-picker";
@@ -377,7 +377,7 @@ function Reset() {
     <Form onFormSubmit={() => answer(900)} style={{ width: 320 }}>
       <Field name="language">
         <FieldLabel>{t.language}</FieldLabel>
-        <SimpleSelect
+        <Select
           label={t.language}
           defaultValue="en"
           options={[
@@ -472,7 +472,7 @@ function VisitorRegistration() {
         </Field>
         <Field name="host" validate={(host) => (host ? null : t.hostNeeded)}>
           <FieldLabel>{t.host}</FieldLabel>
-          <SimpleSelect
+          <Select
             label={t.host}
             placeholder={t.hostHint}
             options={[

@@ -43,7 +43,6 @@ import {
   withWords,
 } from "./questionnaire-state";
 import { Radio, RadioGroup } from "./radio-group";
-import { StableWidthText } from "./stable-width-text";
 import { Textarea } from "./textarea";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./questionnaire.css";
@@ -605,9 +604,9 @@ export function Questionnaire({
                 focusableWhenDisabled
                 onClick={question === undefined ? () => submit(answers) : next}
               >
-                <StableWidthText
+                <TextMorph
                   align="center"
-                  current={onward}
+                  text={onward}
                   variants={
                     alone
                       ? [text.submit]

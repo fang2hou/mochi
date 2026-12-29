@@ -15,7 +15,6 @@ import { Availability } from "../registry/ui/availability";
 import { BookingCard } from "../registry/ui/booking-card";
 import { AudioVisualizer } from "../registry/ui/audio-visualizer";
 import { ChatThread, ChatThreadItem } from "../registry/ui/chat-thread";
-import { Checkpoint } from "../registry/ui/checkpoint";
 import { InlineCitation } from "../registry/ui/citation";
 import { Composer } from "../registry/ui/composer";
 import { ContextMeter } from "../registry/ui/context-meter";
@@ -239,19 +238,6 @@ export const agents = {
         <div>
           <p>On the {turn + 1}st.</p>
         </div>
-      </div>
-    ),
-    act: "none",
-  },
-  checkpoint: {
-    mochi: ({ turn }) => (
-      <Checkpoint name={`Draft ${turn}`} at="14:32" onReturn={nothing} />
-    ),
-    bare: ({ turn }) => (
-      <div>
-        <span>Draft {turn}</span>
-        <span>14:32</span>
-        <button type="button">Return</button>
       </div>
     ),
     act: "none",

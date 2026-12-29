@@ -1,6 +1,6 @@
 import { Button } from "../../registry/ui/button";
 import { Card } from "../../registry/ui/card";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./error-boundary.css";
@@ -30,7 +30,7 @@ export default function ErrorBoundaryScene() {
             <i />
           </div>
           <ErrorBanner
-            action={
+            actions={
               <Button
                 tone="ghost"
                 size="compact"

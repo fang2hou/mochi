@@ -1,11 +1,11 @@
 import { Button } from "../../../registry/ui/button";
-import { ErrorBanner } from "../../../registry/ui/error-banner";
+import { ErrorBanner } from "../../../registry/ui/notice";
 import { describePart, yesOrNo } from "../description";
 
 export default describePart({
   component: "ErrorBanner",
   page: "notice",
-  code: '<ErrorBanner title="{title}" action={<Button>…</Button>}>{children}</ErrorBanner>',
+  code: '<ErrorBanner title="{title}" actions={<Button>…</Button>}>{children}</ErrorBanner>',
   root: ".ui-notice.kit-error-banner",
   variants: { description: yesOrNo },
   width: 480,
@@ -18,7 +18,7 @@ export default describePart({
     <ErrorBanner
       className="kit-error-banner"
       title="The report could not be saved"
-      action={
+      actions={
         <Button tone="secondary" size="compact">
           Try again
         </Button>
@@ -37,7 +37,7 @@ export default describePart({
     ".ui-notice__actions": {
       name: "actions",
       shown: "actions",
-      slot: "action",
+      slot: "actions",
     },
     ".ui-notice__actions > .ui-button": { width: "hug" },
     // On the deep ground a button is a plate of its own.

@@ -32,7 +32,7 @@ import { OrderSummary } from "../../registry/ui/order-summary";
 import { Page } from "../../registry/ui/page";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { StepTrack } from "../../registry/ui/step-track";
 import { TextMorph } from "../../registry/ui/text-morph";
 import { formatDateRange } from "../../registry/ui/time-format";
@@ -440,7 +440,7 @@ function Trip({ report, problems, onChange }: StepProps) {
       <Field invalid={project !== undefined}>
         <FieldLabel>{t.project}</FieldLabel>
         <div id="project">
-          <SimpleSelect<Project>
+          <Select<Project>
             label={t.project}
             placeholder={t.projectHint}
             options={[
@@ -495,7 +495,7 @@ function Costs({ report, problems, onChange }: StepProps) {
                 gap: "var(--space-4)",
               }}
             >
-              <SimpleSelect<Kind>
+              <Select<Kind>
                 label={t.kind}
                 options={(Object.keys(kinds) as Kind[]).map((value) => ({
                   value,

@@ -12,8 +12,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `feedback`: Async action button showing an inline spinner, animated checkmark, and single border pulse (`FeedbackButton`, `useFeedback`). Not for: background page loading (`skeleton`, `progress`).
 - `menu`: A menu of commands opened by a button. Not for: form selection (`select`), or one to two actions that fit inline (`button`).
 - `menubar`: All commands of a desktop-like app, such as an editor, in a row of menus. While one is open, the pointer and the arrow keys open its neighbor. The rows are those of `menu` under names like `MenubarItem`. Not for: a single menu (`menu`), a website’s navigation (`navigation-menu`), or frequent actions as icons (`toolbar`).
-- `toggle`: One button that stays pressed: a filter, a pin. Not for: a setting in a form (`switch`).
-- `toggle-group`: Grouped toggles with single or multiple selection. Not for: choosing one option from a small set (`segmented-control`).
+- `toggle`: Button that stays pressed, like a filter or a pin. Use `ToggleGroup` to combine several with single or multiple selection. Not for: a setting in a form (`switch`), or choosing exactly one of a few options (`segmented-control`).
 - `toolbar`: Row of controls for one target with arrow-key navigation. Not for: page-level actions (`page-header`).
 
 ## Choices and toggles
@@ -21,9 +20,8 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `checkbox`: Opt-in agreement or multi-select list items submitted with a form. Not for: settings that apply immediately (`switch`).
 - `combobox`: Filtering many options by typing; multi-select renders chips. With `create` it also takes what is typed and in no list, such as the email address of a guest: the function returns the new value, or undefined where the text cannot be one. With `multiple`, a comma ends an entry and several can be pasted at once. Not for: fewer than about 10 options (`select`).
 - `radio-group`: One of 2 to 5 options that need a sentence each. `RadioTile` is for short choices all in view, such as sizes, colors (`swatch`), and times: `note` adds a line, `gone` keeps a sold-out one in place. Not for: single-word options (`segmented-control`).
-- `segmented-control`: One of 2 to 4 visible short options, like a view, mode, or period. Not for: full content panels (`tabs`), or multi-select (`toggle-group`).
-- `select`: One or more of 5 to 20 known options, composed as JSX. Not for: 2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).
-- `simple-select`: Data-driven `select` from an options array, with aligned columns of metrics. Not for: options needing custom layout (`select`).
+- `segmented-control`: One of 2 to 4 visible short options, like a view, mode, or period. Not for: full content panels (`tabs`), or multi-select (`toggle`).
+- `select`: Selects one or more of 5 to 20 known options: pass an array to `options` (with optional tags and aligned columns of figures), or compose JSX children for groups, multiple values, and custom rows. Not for: 2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).
 - `slider`: A rough amount or a range on a scale. Not for: an exact number (`number-field`).
 - `switch`: An on-off setting that applies immediately. Not for: choices submitted with a form (`checkbox`).
 
@@ -54,23 +52,21 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Overlays
 
 - `alert-dialog`: Confirmation before an irreversible action; usually `ConfirmDialog`. Not for: notifications (`toast`), or undoable actions (run first, offer undo in `toast`).
-- `anchored-popover`: Programmatic popover anchored to an element or text selection. Not for: a popup with its own trigger (`popover`).
 - `dialog`: Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen. Pressing outside does not close it, preventing accidental loss of typed input unless `disablePointerDismissal={false}` is set. Escape and the close button always close it unless `locked`. Not for: confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).
 - `drawer`: Edge panel for details or lists while keeping page context; a bottom sheet on mobile. Not for: prompts (`alert-dialog`) or short tasks (`dialog`).
-- `popover`: Anchored popup for filters, details, or two to three fields. Not for: commands (`menu`), or hover hints (`tooltip`).
+- `popover`: Anchored popup for filters, details, or two to three fields. Without a trigger, control `open` and pass `anchor` (an element or text selection) to `PopoverContent`. Not for: commands (`menu`), or hover hints (`tooltip`).
 - `preview-card`: Hover preview for links, with automatically spaced slots for a type icon, title and muted subtitle, summary text, and `DescriptionList` metadata. Not for: interactive or exclusive content (`popover`), or a type `badge` redundant with the type icon.
 - `tooltip`: Control label or shortcut shown on hover and focus. Not for: essential text or interactive content (`popover`); `IconButton` already includes a tooltip.
 
 ## Status and alerts
 
 - `badge`: Status in a word or two, with a point in the color of its tone; `leading={null}` leaves it out for a number. Not for: attributes, tags, or people (`chip`), or actions (`button`).
-- `empty-state`: Placeholder for an empty list or view, with a first action. Not for: loading (`skeleton`) or errors (`error-banner`).
+- `empty-state`: Placeholder for an empty list or view, with a first action. Not for: loading (`skeleton`) or errors (`notice`).
 - `meter`: Share of a fixed limit, like storage or quota. Not for: progress (`progress`).
-- `notice`: Persistent inline callout for a page or section. `emphasis` is `quiet` as a rule and `strong` for the one message that must not be missed. Not for: alerts (`toast`), or recoverable errors (`error-banner`).
+- `notice`: Persistent inline callout for a page or section. Use `quiet` `emphasis` by default, reserving `strong` for a single message that must not be missed. `ErrorBanner` is a shorthand for a failure and its next step. Not for: alerts (`toast`), or field errors (`field`).
 - `progress`: Task completion progress. Not for: usage against a quota (`meter`), or indeterminate work (`spinner`).
 - `shimmer-text`: Short active-status text with a soft white shimmer sweep while work runs; customize color via `--shimmer-color`. Not for: static callouts (`badge`, `notice`), or long-form body text.
-- `skeleton`: Loading placeholder bar sized to a single word, image, or button. Not for: text blocks, lists, tables, cards, or charts (`skeleton-shape`), or button actions (`feedback`).
-- `skeleton-shape`: Height-matched loading placeholders for text blocks, lists, tables, cards, or charts inside a `SkeletonGroup` (announced once to screen readers), animated via `ContentTransition`. Not for: a single value (`skeleton`), pending button actions (`feedback`), or unshaped loading (`spinner`).
+- `skeleton`: Loading placeholders. `SkeletonShape` matches the height of text blocks, lists, tables, cards, or charts inside a `SkeletonGroup` (announced once to screen readers), animated with `ContentTransition`. `Skeleton` is a bare bar for a single word, an image, or a custom layout. Not for: pending button actions (`feedback`), or unshaped loading (`spinner`).
 - `spinner`: Indeterminate loading indicator matching current text color and icon sizes, for buttons, badges, fields, or empty states. Not for: known content layouts (`skeleton`), measurable progress (`progress`), or button actions (`feedback` includes one).
 - `toast`: Notification for background events or undoable actions. Not for: inline button confirmation (`feedback`), form validation errors (`field`), or persistent callouts (`notice`).
 
@@ -116,7 +112,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `calendar`: Inline month calendar with localized month and weekday names, week start, and days off via `<html lang>`, `UiTextProvider`, or `locale`. `mode="range"` takes `{ from, to }`, calls `onValueChange` once both days are chosen, and shows two months where there is room. `unavailable` marks days that are taken, which no range crosses; with `unit="nights"` a stay may end on the day the next guest arrives. `dayNote` puts a price or a word under a day. Not for: a date in a form (`date-picker`).
 - `date-label`: A date in words with its weekday.
 - `date-picker`: A date in a form, or a first and a last day in one field with `mode="range"`. Takes `unavailable` and `dayNote` like `calendar`. Not for: a time of the day (`time-picker`), or a start and an end on one day (`time-range-picker`).
-- `elapsed-time`: Live timer from a start time.
+- `elapsed-time`: Live timer counting up from a start time, formatted as a clock with seconds or as whole minutes with `unit="minutes"`.
 - `time-picker`: One time of the day in a form, written "09:30". `min`, `max` and `step` set the list, and `unavailable` marks times that are taken. Not for: a start with an end (`time-range-picker`), or a free time in several calendars (`availability`).
 - `time-range-picker`: Start and end time picker within a single day. Not for: one single time (`time-picker`).
 - `trip-timeline`: A trip of one or a few days as one strand, true to time, with the spare minutes between stops. Pinched where time is short; a stop opens to be changed in place and moves when its time changes. Not for: steps of an agent (`agent-steps`), or a calendar (`calendar`).
@@ -143,19 +139,18 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `citation`: Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`). Not for: a regular link preview (`preview-card`).
 - `composer`: Prompt input for an agent: auto-grows, accepts tools and pasted or dropped files, submits on Enter, and switches Send to Stop while running. `onQueue` enables `message-queue` while busy, `voice` and `row` slot in `dictation`, and `onTalk` starts a `voice-conversation` when empty. Not for: a comment box or form field (`textarea`).
 - `context-meter`: Compact ring showing context window usage in a `composer` row, with a breakdown on hover or press. Not for: other usage or quota bars (`meter`).
-- `marker`: Inline non-message divider in a chat thread for states, events, dates, or section breaks. Not for: agent steps (`agent-steps`), an actionable error (`error-banner`), or a layout divider (`separator`).
+- `marker`: Inline non-message divider in a chat thread for states, events, dates, or section breaks. `Checkpoint` is a shorthand for a point in the thread to return to. Not for: agent steps (`agent-steps`), an actionable error (`notice`), or a layout divider (`separator`).
 - `message`: One turn in an AI chat: user messages in a bubble at the trailing edge, full-width plain-text agent replies with attachments above and actions below, and a `streaming` state while generating. Not for: multi-person group chat (`list`), a Markdown renderer, or a model client; pass rendered output as children.
 - `message-editor`: In-place editing for user messages (`EditableContent` replacing `MessageContent`) with version switching (`MessageVersions`). `MessageEditor` is the standalone input. Not for: a title or a name (`inline-edit`).
 - `message-queue`: Messages queued while the agent replies, above a `composer` with `onQueue`: edit, remove, or send now. Not for: the steps of a task (`plan`).
-- `model-picker`: Subtle side-by-side menus for model selection and reasoning effort in a `composer` toolbar. Not for: a form dropdown (`simple-select`).
-- `suggestion`: One-press prompt chips at the start of a chat or after a reply. Not for: filters (`toggle-group`), commands (`menu`), or pending approvals (`approval`).
+- `model-picker`: Subtle side-by-side menus for model selection and reasoning effort in a `composer` toolbar. Not for: a form dropdown (`select`).
+- `suggestion`: One-press prompt chips at the start of a chat or after a reply. Not for: filters (`toggle`), commands (`menu`), or pending approvals (`approval`).
 
 ## Agent actions
 
 - `agent-icons`: Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubAgentIcon`), reasoning (`ThinkingIcon`), and voice conversations (`VoiceIcon`) in custom UI—built-in components include them already. Use `AgentFilledIcon` for an agent without a logo alongside brand logos. Rendered via `Icon`. Not for: a tool call (`Wrench`), dictation (`Mic`), or star, brain, or robot icons.
 - `agent-steps`: Step-by-step log of agent actions; collapses to one line when done. Not for: a user stepper or measurable completion (`progress`).
 - `approval`: Inline permission prompt before an agent acts; the chosen decision replaces the buttons. Includes an input for alternative instructions unless `hideReply` is set. Not for: confirming a user-triggered action (`alert-dialog`).
-- `checkpoint`: Restore point between two turns in a conversation. Not for: date dividers (`date-label`).
 - `file-changes`: Files changed by an agent, grouped by folder with lines added and removed. Not for: a folder’s file list (`list`) or message attachments (`attachment`).
 - `plan`: Live checklist of an agent’s planned tasks and progress while working, or a general task list. Not for: past actions logged in the chat (`agent-steps`).
 - `questionnaire`: Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`). Not for: confirming an action (`approval`) or a regular form (`field`).
@@ -175,7 +170,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `review-strip`: Progress and previous/next steps through the few values that need a look in a long form. `useReview` holds what is checked for the `agent-field`s below. Not for: progress of a running task (`progress`), or steps of the agent (`agent-steps`).
 - `source-conflict`: Two sources that contradict each other, side by side in their own words, for the user to decide. Not for: choosing between ways to do something (`alternatives`), or questions before the work (`questionnaire`).
 - `traced-text`: A text an agent wrote whose sentences lead back to their sources: a press lays the very words of the source on a sheet right below the sentence, and no line of the text moves. What is assumed or missing stands out before. A thread in the margin shows every place a change touches. Sheet and thread need 14 px of padding around the text. In place of the box below the paragraph, `StatementSource` is now the sheet and takes several statements in `of` and several `SourceQuote`; `CarriedWords` marks the words that carry each other; several facts in `place` are a list. A bar that rests over the text stands in the `scroll-margin-block` of the statements, and the sheet keeps clear of it. Not for: small source numbers in an answer (`citation`), or single values (`agent-field`).
-- `version-list`: The versions of a text, to look at and restore. Not for: points of a conversation (`checkpoint`), or versions of a sent message (`message-editor`).
+- `version-list`: The versions of a text, to look at and restore. Not for: points of a conversation (`marker`), or versions of a sent message (`message-editor`).
 
 ## Voice and speech
 
@@ -188,14 +183,11 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Motion
 
-- `caret`: Visual text cursor for a custom editor.
-- `content-transition`: Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration. Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), fixed-set labels (`stable-width-text`), or streaming text.
+- `content-transition`: Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration. Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), or streaming text.
 - `list-highlight`: Hover and subtle active-row backgrounds for a custom vertical list. Place first in a positioned column with 4 px horizontal padding. Row text changes color as the background overlaps it and turns bold on arrival; `--highlight-row-ink` colors other rows, and `ui-bold-room` with `data-text` prevents layout shift. Not for: `sidebar` (built in), or segments and tabs (`selection-indicator`).
 - `presence`: Enter and exit animations for custom elements. Not for: overlays; each animates itself.
 - `selection-indicator`: Sliding background for the selected item in a custom control. Place it first in the track. Give items `color: var(--ground-ink, var(--color-text-2))` and a radius, set hover or other text colors via `--track-ink`, set `isolation: isolate` on the track, and style `[data-selected]` bold—the component delays it until the background arrives. Not for: `tabs` and `segmented-control` (built in).
-- `stable-width-text`: Morphs between a known set of strings at the widest label’s width, using `text-morph` character transitions. Not for: dynamic text or numbers (`text-morph`).
-- `text-morph`: Animates in-place changes to short text, numbers, titles, or commands: shared characters stay in place, changed ones crossfade, and trailing content moves smoothly. Not for: fixed-set labels needing constant width (`stable-width-text`), larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).
-- `use-scale-correction`: Preserves corner radius while Motion scales a box. Apply to a text-free surface and layer text above so characters aren’t stretched. Keep the box at least twice its radius high.
+- `text-morph`: Animates in-place changes to short text, numbers, titles, or commands: shared characters stay put, changed ones crossfade, and trailing content moves smoothly. Pass `variants` to keep the width of the longest option so neighboring elements do not shift. Not for: larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).
 
 ## App setup
 
@@ -223,7 +215,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `address-root`: Provides the state and actions of `Address` to its compound parts.
 - `address-texts`: The words the parts of `address-field` share, in every language.
 - `amount-choice`: Round amounts of money to choose from, used by `transit-card` and for gift cards.
-- `announcement`: Polite screen reader live-region announcement for state changes without visible text. Not for: errors (`error-banner`) or toasts (`toast`), which already announce.
+- `announcement`: Polite screen reader live-region announcement for state changes without visible text. Not for: errors (`notice`) or toasts (`toast`), which already announce.
 - `bar-code`: Encodes text as Code 128 and returns the bars as one SVG path.
 - `beside`: Finds the next item for arrow-key navigation across items that wrap over multiple rows.
 - `card-face`: The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back. Not for: a content card (`card`).
@@ -240,8 +232,6 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `crossfade`: Shared crossfade curve for in-place transitions where outgoing and incoming opacities always sum to 1.
 - `digits-input`: A field for a grouped number that keeps the caret in place while typing.
 - `drawer-pull`: Turns a pull further than open into the stretch of a `drawer`, with growing resistance up to a limit.
-- `elapsed-minutes`: Live whole minutes elapsed since a given time.
-- `error-banner`: Section-level error message and next step: a strong `Notice` in the danger tone. Not for: informational callouts (`notice`), or field errors (`field`).
 - `error-reports`: Dispatches errors caught by `error-boundary`.
 - `file-name`: File type, formatted size, and middle-truncated filename preserving the extension.
 - `file-tree`: Builds a folder and file tree from paths, summing their changed lines.
@@ -257,7 +247,6 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `money-format`: Formats an amount in its currency and locale, optionally signed or without cents.
 - `order-code`: The row of a promo or gift code in `order-savings`: the field of `redeem-code` until a code holds, then the code with what it takes off and a button to take it back.
 - `order-sums`: Works out what each saving takes off an order and how many points it can use.
-- `parcel-track`: The former name of `step-track`, for code written with it. Not for: new code (`step-track`).
 - `payment-card-fields`: Fields for card number, expiry, security code, and name (`PaymentCardFields`), or together with the card (`PaymentCardForm`). Groups digits by network; stores and sends nothing. Not for: a production checkout: card data belongs in the hosted fields of your payment provider.
 - `payment-code`: QR code for paying by phone, with the time left and a button for a new one once it has expired.
 - `payment-icons`: Icons for what has no brand: convenience store, bank transfer, cash on delivery, phone bill, gift card, member card, redeem code, wallet, contactless, and pay later. Draw them with `icon`.

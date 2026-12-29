@@ -92,4 +92,22 @@ It installs the npm packages that are missing or too old, and lists the [changes
 2. Resolve what is marked: the project's change is wanted, and so is the new version around it. A part whose change is now in mochi itself takes the new file whole.
 3. Go through the changes it lists, run the type check and `bunx mochi@https://mochi.fang2hou.com/setup.tgz check`, and look at the parts in the browser.
 
+### Former names
+
+A part that has gone into another one keeps its old name for a while: the file is still there, does the same and says as `@deprecated` what to write now. New code takes the new name, and what is not used any more goes away with the next update.
+
+<!-- BEGIN:former, written by `mise run registry` -->
+
+| Former name       | Its file            | Now                                                                |
+| ----------------- | ------------------- | ------------------------------------------------------------------ |
+| `AnchoredPopover` | `anchored-popover`  | Use `Popover` of `popover`, with `anchor` on its `PopoverContent`. |
+| `Checkpoint`      | `checkpoint`        | `Checkpoint` stands in `marker`.                                   |
+| `ElapsedMinutes`  | `elapsed-minutes`   | Use `ElapsedTime` of `elapsed-time`, with `unit="minutes"`.        |
+| `ErrorBanner`     | `error-banner`      | `ErrorBanner` stands in `notice`.                                  |
+| `SimpleSelect`    | `simple-select`     | Use `Select` of `select`, with `options`.                          |
+| `StableWidthText` | `stable-width-text` | Use `TextMorph` of `text-morph`, with `variants`.                  |
+| `ToggleGroup`     | `toggle-group`      | `ToggleGroup` stands in `toggle`.                                  |
+
+<!-- END:former -->
+
 `mochi.json` beside the parts holds the commit they came from and their names. Commit it, and do not edit it.

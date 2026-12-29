@@ -63,7 +63,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "../../registry/ui/sidebar";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import { Switch } from "../../registry/ui/switch";
 import { Textarea } from "../../registry/ui/textarea";
 import {
@@ -1112,8 +1112,8 @@ function Widening() {
         )}
         <DialogFooter>
           <Button tone="ghost" onClick={() => setPreview(!preview)}>
-            <StableWidthText
-              current={preview ? t.hidePreview : t.showPreview}
+            <TextMorph
+              text={preview ? t.hidePreview : t.showPreview}
               variants={[t.showPreview, t.hidePreview]}
             />
           </Button>

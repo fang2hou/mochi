@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Plugin } from "vite";
 import { brand, mark, markSize } from "../tooling/brand";
+import { formerFiles } from "../tooling/former-names";
 import {
   buildItems,
   demoMetaOf,
@@ -87,11 +88,13 @@ function index() {
 
 function parts() {
   const files = read(uiFolder, /\.tsx?$/);
+  const former = formerFiles(files);
   const partsOf = partsReader(files);
   const onPage = (name: string) => [
     name,
     ...Object.keys(sharedPages).filter(
-      (other) => sharedPages[other]?.split("/")[0] === name,
+      (other) =>
+        !former.has(other) && sharedPages[other]?.split("/")[0] === name,
     ),
   ];
   return Object.fromEntries(

@@ -787,3 +787,64 @@ test.concurrent(
       await expectTold(page, ["ran Archive", "ran Reply"]);
     }),
 );
+
+test.concurrent("a popover without a trigger stays by what it hangs on", () =>
+  on("hanging", async (page, told) => {
+    const button = (name: string) => page.getByRole("button", { name });
+    const panel = page.getByRole("dialog", { name: "Panel" });
+    await button("Open").click();
+    await panel.waitFor();
+    await expectFocus(page, "button Open");
+
+    await button("Outside").focus();
+    await button("Open").click();
+    expect(await told()).toEqual([]);
+    expect(await panel.isVisible()).toBe(true);
+
+    await page.keyboard.press("Escape");
+    await panel.waitFor({ state: "detached" });
+    await expectFocus(page, "button Open");
+
+    await button("Open").click();
+    await panel.waitFor();
+    await button("Outside").click();
+    await panel.waitFor({ state: "detached" });
+    await expectFocus(page, "button Outside");
+
+    // A press outside once does not keep the focus away the next time.
+    await button("Open").click();
+    await button("Done").click();
+    await panel.waitFor({ state: "detached" });
+    await expectFocus(page, "button Open");
+    await expectTold(page, ["closed", "closed"]);
+  }),
+);
+
+test.concurrent("it stays open where a press outside may not close it", () =>
+  on("hanging-and-stays", async (page, told) => {
+    await page.getByRole("button", { name: "Open" }).click();
+    const panel = page.getByRole("dialog", { name: "Panel" });
+    await panel.waitFor();
+    await page.getByRole("button", { name: "Outside" }).click();
+    expect(await told()).toEqual([]);
+    expect(await panel.isVisible()).toBe(true);
+    await page.keyboard.press("Escape");
+    await panel.waitFor({ state: "detached" });
+  }),
+);
+
+test.concurrent(
+  "it opens in the dialog or the window of its anchor",
+  async () => {
+    await on("hanging-in-a-dialog", async (page) => {
+      await page.getByRole("button", { name: "Open" }).click();
+      await page.locator("dialog [aria-label=Panel]").waitFor();
+      await page.getByRole("button", { name: "Done" }).click();
+    });
+    await on("hanging-in-a-window", async (page) => {
+      const window = page.frameLocator("iframe");
+      await window.getByRole("button", { name: "Open" }).click();
+      await window.getByRole("dialog", { name: "Panel" }).waitFor();
+    });
+  },
+);

@@ -39,19 +39,18 @@ import {
 } from "../../registry/ui/card";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner, Notice } from "../../registry/ui/notice";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
 import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import { InlineMeta } from "../../registry/ui/metadata";
-import { Notice } from "../../registry/ui/notice";
 import { Page, PageBody, PageColumn } from "../../registry/ui/page";
 import { PageHeader, PageTitle } from "../../registry/ui/page-header";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Switch } from "../../registry/ui/switch";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "../../registry/ui/tabs";
@@ -411,7 +410,7 @@ function ProfileFields({
       >
         <Field>
           <FieldLabel>{t.language}</FieldLabel>
-          <SimpleSelect
+          <Select
             label={t.language}
             value={value.language}
             options={[
@@ -427,7 +426,7 @@ function ProfileFields({
         </Field>
         <Field>
           <FieldLabel>{t.timeZone}</FieldLabel>
-          <SimpleSelect
+          <Select
             label={t.timeZone}
             value={value.zone}
             options={[

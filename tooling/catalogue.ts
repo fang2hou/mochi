@@ -1,9 +1,12 @@
+import { formerFiles } from "./former-names";
 import { importsOf } from "./registry-contracts";
 import type { RegistryItem } from "./registry-items";
 
 export interface PartNote {
   readonly use: string;
   readonly not?: string;
+  // Parts that stand on the page of this one and are chosen with it.
+  readonly with?: readonly string[];
   // For a hook, whose use does not show in an element of the demo.
   readonly sample?: string;
 }
@@ -219,6 +222,15 @@ function eitherOf(shapes: readonly Shape[]): readonly Prop[] {
 function shapeOfType(type: string, place: Place, seen: number): Shape {
   const props: Prop[] = [];
   const rest: string[] = [];
+  const forms = topLevelParts(type, "|");
+  if (forms.length > 1) {
+    const shapes = forms.map((each) => shapeOfType(each, place, seen + 1));
+    const others = shapes.flatMap((shape) => shape.rest ?? []);
+    return {
+      props: eitherOf(shapes),
+      ...(others.length > 0 && { rest: others.join(" & ") }),
+    };
+  }
   for (const whole of topLevelParts(type, "&")) {
     const omit = /^Omit<\s*(\w+Props),([^>]*)>$/.exec(whole);
     const piece = omit?.[1] ?? whole;
@@ -345,7 +357,10 @@ export function exportsOf(
       continue;
     }
     const open = source.indexOf("(", match.index);
-    const parameters = source.slice(open + 1, matching(source, open));
+    const close = matching(source, open);
+    // One of several signatures; the function itself comes after them.
+    if (/^(?::[^;{]*)?;/.test(source.slice(close + 1))) continue;
+    const parameters = source.slice(open + 1, close);
     const first = topLevelParts(parameters, ",")[0] ?? "";
     const colon = first.startsWith("{")
       ? matching(first, 0) + 1
@@ -491,7 +506,7 @@ export interface CatalogueInput {
   readonly files: ReadonlyMap<string, string>;
   readonly demos: ReadonlyMap<string, string>;
   readonly notes: Readonly<Record<string, PartNote>>;
-  readonly command: (item: string) => string;
+  readonly command: (...items: readonly string[]) => string;
 }
 
 export function buildCatalogue(input: CatalogueInput): {
@@ -499,9 +514,11 @@ export function buildCatalogue(input: CatalogueInput): {
   readonly problems: readonly string[];
 } {
   const problems: string[] = [];
+  const former = formerFiles(input.files);
+  const items = input.items.filter(({ name }) => !former.has(name));
   const owner = new Map<string, string>();
   const shapes = new Map<string, ReturnType<typeof exportsOf>>();
-  for (const item of input.items) {
+  for (const item of items) {
     const code = item.files
       ?.map((file) => file.path.replace(/^.*\//, ""))
       .find((file) => /\.tsx?$/.test(file));
@@ -512,11 +529,22 @@ export function buildCatalogue(input: CatalogueInput): {
       owner.set(component.name, item.name);
   }
 
-  const parts = input.items.flatMap((item): readonly CataloguePart[] => {
-    const shape = shapes.get(item.name);
+  const parts = items.flatMap((item): readonly CataloguePart[] => {
+    const own = shapes.get(item.name);
     const note = input.notes[item.name];
     const demo = input.demos.get(item.name);
-    if (shape === undefined) return [];
+    if (own === undefined) return [];
+    const guests = note?.with ?? [];
+    const members = [...guests, item.name];
+    const all = members.flatMap((name) => shapes.get(name) ?? []);
+    const shape = {
+      components: all.flatMap(({ components }) => components),
+      others: all.flatMap(({ others }) => others),
+      types: Object.assign({}, ...all.map(({ types }) => types)) as Readonly<
+        Record<string, string>
+      >,
+    };
+    const together = items.filter(({ name }) => members.includes(name));
     if (note === undefined) {
       if (demo !== undefined)
         problems.push(
@@ -581,12 +609,20 @@ export function buildCatalogue(input: CatalogueInput): {
         group: item.categories?.[0] ?? "helper",
         use: note.use,
         ...(note.not === undefined ? {} : { not: note.not }),
-        command: input.command(item.name),
-        files: (item.files ?? []).map((file) => file.path.replace(/^.*\//, "")),
-        packages: item.dependencies ?? [],
-        needs: (item.registryDependencies ?? [])
-          .map((each) => each.replace(/^.*\//, ""))
-          .filter((each) => each !== "theme"),
+        command: input.command(item.name, ...guests),
+        files: together
+          .flatMap(({ files = [] }) => files)
+          .map((file) => file.path.replace(/^.*\//, "")),
+        packages: [
+          ...new Set(together.flatMap(({ dependencies = [] }) => dependencies)),
+        ],
+        needs: [
+          ...new Set(
+            together
+              .flatMap(({ registryDependencies = [] }) => registryDependencies)
+              .map((each) => each.replace(/^.*\//, "")),
+          ),
+        ].filter((each) => each !== "theme" && !members.includes(each)),
         ...shape,
         ...(shown === undefined ? {} : { sample: shown }),
       },

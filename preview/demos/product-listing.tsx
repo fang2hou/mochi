@@ -33,7 +33,7 @@ import {
   DrawerTitle,
 } from "../../registry/ui/drawer";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import {
   Field,
@@ -56,7 +56,7 @@ import { Radio, RadioGroup, RadioTile } from "../../registry/ui/radio-group";
 import { Rating } from "../../registry/ui/rating";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Slider } from "../../registry/ui/slider";
 import { Switch } from "../../registry/ui/switch";
@@ -993,7 +993,7 @@ function ListingScreen() {
               >
                 {t.filters}
               </Button>
-              <SimpleSelect
+              <Select
                 label={t.sort}
                 value={sort}
                 options={[
@@ -1377,7 +1377,7 @@ function ListingStates() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.notLoaded}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

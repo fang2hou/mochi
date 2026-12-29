@@ -2,7 +2,7 @@
 
 One-press prompt chips at the start of a chat or after a reply.
 
-Not for: filters (`toggle-group`), commands (`menu`), or pending approvals (`approval`).
+Not for: filters (`toggle`), commands (`menu`), or pending approvals (`approval`).
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz suggestion

@@ -7,7 +7,7 @@ import {
   useLazyModule,
 } from "../../registry/ui/lazy-module";
 import { Skeleton } from "../../registry/ui/skeleton";
-import { StableWidthText } from "../../registry/ui/stable-width-text";
+import { TextMorph } from "../../registry/ui/text-morph";
 import {
   type DemoMeta,
   defineTexts,
@@ -94,8 +94,8 @@ function WhenNeeded() {
           setOpen(!open);
         }}
       >
-        <StableWidthText
-          current={open ? t.close : t.edit}
+        <TextMorph
+          text={open ? t.close : t.edit}
           variants={[t.close, t.edit]}
           align="center"
         />

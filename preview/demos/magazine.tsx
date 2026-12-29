@@ -14,7 +14,7 @@ import {
   DialogTitle,
 } from "../../registry/ui/dialog";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
 import { Icon } from "../../registry/ui/icon";
@@ -25,8 +25,7 @@ import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { Skeleton } from "../../registry/ui/skeleton";
 import { SkeletonGroup } from "../../registry/ui/skeleton-shape";
-import { Toggle } from "../../registry/ui/toggle";
-import { ToggleGroup } from "../../registry/ui/toggle-group";
+import { Toggle, ToggleGroup } from "../../registry/ui/toggle";
 import { useNarrow } from "../../registry/ui/use-narrow";
 import {
   type DemoMeta,
@@ -1017,7 +1016,7 @@ function BeforeTheStories() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.failedTitle}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

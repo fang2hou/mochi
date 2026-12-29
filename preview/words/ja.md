@@ -32,19 +32,19 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `field`                                | フォームフィールド                                | フォーム項目                                                       |
 | `inline-edit`                          | インライン編集                                    | その場で編集                                                       |
 | `search-field` / `number-field`        | 検索フィールド / 数値フィールド                   | 検索欄、数値入力                                                   |
-| `select` / `simple-select`             | セレクト / シンプルセレクト                       | 選択枠、表形式のセレクト                                           |
+| `select`                               | セレクト                                          | 選択枠、表形式のセレクト                                           |
 | `combobox`                             | コンボボックス                                    | 組み合わせ入力                                                     |
 | `radio-group`                          | ラジオグループ                                    | ラジオボタン（グループ全体のコンポーネント名として）               |
 | `segmented-control`                    | セグメントコントロール                            | セグメント切り替え、切り替え                                       |
-| `toggle` / `toggle-group`              | トグルボタン / トグルグループ                     | 切り替えボタン                                                     |
+| `toggle` / `ToggleGroup`               | トグルボタン / トグルグループ                     | 切り替えボタン                                                     |
 | `dialog` / `alert-dialog`              | ダイアログ / アラートダイアログ                   | 確認ダイアログ（コンポーネント名として）                           |
 | `popover` / `tooltip`                  | ポップオーバー / ツールチップ                     | 吹き出し、ヒント                                                   |
 | `toast` / `drawer`                     | トースト / ドロワー                               | 通知ポップアップ、引き出し                                         |
 | `portal-host`                          | ポータル描画先                                    | ポータルホスト、別ウィンドウ                                       |
-| `stable-width-text`                    | 幅を保つテキスト                                  | 固定幅テキスト（等幅フォントと読まれる）                           |
+| `TextMorph` with `variants`            | 幅を保つテキスト                                  | 固定幅テキスト（等幅フォントと読まれる）                           |
 | `progress` / `meter`                   | プログレスバー / メーター                         | 進捗バー                                                           |
 | `spinner`                              | スピナー                                          | 回る印、回転マーク                                                 |
-| `skeleton` / `skeleton-shape`          | スケルトン / 定型スケルトン                       | スケルトンシェイプ、骨組み、読み込み中の形                         |
+| `skeleton`                             | スケルトン                                        | スケルトンシェイプ、骨組み、読み込み中の形                         |
 | `kbd`                                  | キー表記                                          | キーボードの鍵                                                     |
 | `separator`                            | セパレーター                                      | 区切り棒                                                           |
 | `feedback`                             | フィードバックボタン                              | 操作の応答                                                         |
@@ -59,8 +59,6 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `resizable-frame`                      | リサイズフレーム、ハンドル                        | 可変枠、つまみ                                                     |
 | `date-picker` / `time-range-picker`    | 日付ピッカー / 時間帯ピッカー                     | 日付の選択、時間帯の選択                                           |
 | `presence`                             | 表示アニメーション                                | プレゼンス（在席状況と読まれる）、表示と退場                       |
-| `use-scale-correction`                 | スケール補正                                      | 角丸の維持、変わらない角丸                                         |
-| `caret`                                | キャレット                                        | 文字カーソル                                                       |
 | `content-transition`                   | コンテンツ切り替え                                | コンテンツトランジション、内容の入れ替え                           |
 | `text-morph`                           | テキストモーフィング                              | テキスト遷移、変わる文字                                           |
 | `lazy-module`                          | 遅延読み込み                                      | あとから読み込むコード                                             |
@@ -77,7 +75,7 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | `plan` / `approval`                    | 実行計画 / 実行許可                               | 進め方、実行承認（社内の承認手続きと読まれる）                     |
 | `questionnaire`                        | 質問フォーム                                      | 確認の質問                                                         |
 | `file-changes`                         | ファイル変更                                      | 変更したファイル                                                   |
-| `checkpoint`                           | チェックポイント                                  | 戻れる地点                                                         |
+| `Checkpoint`                           | チェックポイント                                  | 戻れる地点                                                         |
 | `code-block`                           | コードブロック                                    | コード（コンポーネント名として）                                   |
 | `suggestion` / `marker`                | プロンプト候補 / チャットマーカー                 | 質問の候補、会話の区切り                                           |
 | `dictation` / `read-aloud`             | 音声入力 / 読み上げ                               | 口述入力                                                           |
@@ -88,8 +86,8 @@ mochi のドキュメント・デモ・内蔵 UI テキスト（`ja`）を執筆
 | states: disabled / read-only / loading | 無効 / 読み取り専用 / 読み込み中                  | 使用不可、閲覧のみ（prop 状態名として）                            |
 | interaction: hover / focus             | ホバー / フォーカス                               | ポインターを重ねる、焦点を当てる                                   |
 | action: expand / collapse / dismiss    | 展開・折りたたむ / 閉じる                         | 開き広げる、たたむ、消す                                           |
-| `error-banner` / `error-boundary`      | エラーバナー / エラーバウンダリ                   | エラーバー、ペイン                                                 |
+| `ErrorBanner` / `error-boundary`       | エラーバナー / エラーバウンダリ                   | エラーバー、ペイン                                                 |
 | `timeline` / `page-contents`           | タイムライン / ページ目次                         |                                                                    |
-| `action-bar` / `anchored-popover`      | アクションバー / アンカーポップオーバー           | フローティングバー、フローティングパネル                           |
+| `action-bar`                           | アクションバー                                    | フローティングバー                                                 |
 | `date-label` / `citation`              | 日付ラベル / 出典                                 | 引用元                                                             |
 | open point of a meeting                | タスク                                            | 宿題                                                               |

@@ -156,6 +156,29 @@ export function partsReader(files: ReadonlyMap<string, string>) {
       return membersOf(file, nodesOf(node["members"]));
     if (node.type === "TSIntersectionType")
       return merge(nodesOf(node["types"]).map((each) => shapeOf(file, each)));
+    // One of several forms: a prop that only some of them take can be left out.
+    if (node.type === "TSUnionType") {
+      const shapes = nodesOf(node["types"]).map((each) => shapeOf(file, each));
+      const whole = merge(
+        shapes.map(({ props, also }) => ({
+          props: new Map(
+            [...props].filter(([, { type }]) => type !== "undefined"),
+          ),
+          also,
+        })),
+      );
+      const isInAll = (name: string) =>
+        shapes.every(({ props }) => props.get(name)?.required === true);
+      return {
+        ...whole,
+        props: new Map(
+          [...whole.props].map(([name, prop]) => [
+            name,
+            { ...prop, required: isInAll(name) },
+          ]),
+        ),
+      };
+    }
     if (node.type === "TSParenthesizedType")
       return shapeOf(file, nodeOf(node["typeAnnotation"]));
     if (node.type !== "TSTypeReference" && node.type !== "TSInterfaceHeritage")

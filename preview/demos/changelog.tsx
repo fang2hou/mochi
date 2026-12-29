@@ -7,7 +7,7 @@ import { CodeVersions } from "../../registry/ui/code-versions";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { DateLabel } from "../../registry/ui/date-label";
 import { EmptyState } from "../../registry/ui/empty-state";
-import { ErrorBanner } from "../../registry/ui/error-banner";
+import { ErrorBanner } from "../../registry/ui/notice";
 import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Icon } from "../../registry/ui/icon";
 import { InlineMeta } from "../../registry/ui/metadata";
@@ -19,8 +19,7 @@ import { Separator } from "../../registry/ui/separator";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Surface } from "../../registry/ui/surface";
 import { Timeline, TimelineItem } from "../../registry/ui/timeline";
-import { Toggle } from "../../registry/ui/toggle";
-import { ToggleGroup } from "../../registry/ui/toggle-group";
+import { Toggle, ToggleGroup } from "../../registry/ui/toggle";
 import { useNarrow } from "../../registry/ui/use-narrow";
 import {
   type DemoMeta,
@@ -494,7 +493,7 @@ function BeforeTheEntries() {
           {state === "failed" ? (
             <ErrorBanner
               title={t.failedTitle}
-              action={
+              actions={
                 <Button
                   tone="danger"
                   size="compact"

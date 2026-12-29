@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
-import { Toggle } from "../../registry/ui/toggle";
-import { ToggleGroup } from "../../registry/ui/toggle-group";
+import { Toggle, ToggleGroup } from "../../registry/ui/toggle";
 import {
   UiTextProvider,
   useUiLanguage,

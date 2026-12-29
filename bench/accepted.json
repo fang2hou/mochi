@@ -170,25 +170,6 @@
     "js": 3.7,
     "css": 2.1
   },
-  "anchored-popover": {
-    "nodes": 2,
-    "listeners": 0,
-    "observers": 0,
-    "mountRenders": 11,
-    "mountCommits": 1,
-    "mountForced": 0,
-    "updateRenders": 11,
-    "updateCommits": 1,
-    "updateStyled": 0,
-    "updateForced": 0,
-    "actRenders": 98,
-    "actForced": 14,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 3.1,
-    "css": 0.7
-  },
   "approval": {
     "nodes": 28,
     "listeners": 2,
@@ -455,25 +436,6 @@
     "js": 1,
     "css": 0.2
   },
-  "caret": {
-    "nodes": 5,
-    "listeners": 12,
-    "observers": 1,
-    "mountRenders": 1,
-    "mountCommits": 1,
-    "mountForced": 1,
-    "updateRenders": 1,
-    "updateCommits": 1,
-    "updateStyled": 0,
-    "updateForced": 0,
-    "actRenders": 0,
-    "actForced": 31,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 1.6,
-    "css": 0.3
-  },
   "carousel": {
     "nodes": 17,
     "listeners": 1,
@@ -549,25 +511,6 @@
     "restWork": 0,
     "js": 4.2,
     "css": 0.9
-  },
-  "checkpoint": {
-    "nodes": 13,
-    "listeners": 0,
-    "observers": 1,
-    "mountRenders": 9,
-    "mountCommits": 1,
-    "mountForced": 0,
-    "updateRenders": 9,
-    "updateCommits": 1,
-    "updateStyled": 0,
-    "updateForced": 0,
-    "actRenders": 0,
-    "actForced": 0,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 4.6,
-    "css": 3.1
   },
   "chip": {
     "nodes": 3,
@@ -1025,25 +968,6 @@
     "js": 1.1,
     "css": 1
   },
-  "error-banner": {
-    "nodes": 8,
-    "listeners": 0,
-    "observers": 0,
-    "mountRenders": 7,
-    "mountCommits": 1,
-    "mountForced": 0,
-    "updateRenders": 7,
-    "updateCommits": 1,
-    "updateStyled": 0,
-    "updateForced": 0,
-    "actRenders": 0,
-    "actForced": 0,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 4.1,
-    "css": 2.9
-  },
   "error-boundary": {
     "nodes": 2,
     "listeners": 0,
@@ -1326,8 +1250,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 2.4,
-    "css": 1.7
+    "js": 4.8,
+    "css": 3.5
   },
   "member-card": {
     "nodes": 35,
@@ -2281,22 +2205,22 @@
   },
   "select": {
     "nodes": 7,
-    "listeners": 1,
+    "listeners": 2,
     "observers": 0,
-    "mountRenders": 16,
+    "mountRenders": 17,
     "mountCommits": 3,
     "mountForced": 0,
-    "updateRenders": 17,
+    "updateRenders": 18,
     "updateCommits": 2,
-    "updateStyled": 1,
+    "updateStyled": 0,
     "updateForced": 0,
     "actRenders": 137,
     "actForced": 16,
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 5.8,
-    "css": 3.8
+    "js": 7.1,
+    "css": 4
   },
   "selection-indicator": {
     "nodes": 9,
@@ -2373,25 +2297,6 @@
     "restWork": 0,
     "js": 21.9,
     "css": 8.8
-  },
-  "simple-select": {
-    "nodes": 7,
-    "listeners": 1,
-    "observers": 0,
-    "mountRenders": 17,
-    "mountCommits": 3,
-    "mountForced": 0,
-    "updateRenders": 18,
-    "updateCommits": 2,
-    "updateStyled": 1,
-    "updateForced": 0,
-    "actRenders": 137,
-    "actForced": 16,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 6.2,
-    "css": 4
   },
   "skeleton": {
     "nodes": 3,
@@ -2486,25 +2391,6 @@
     "endless": 2,
     "restWork": 0,
     "js": 1.4,
-    "css": 0.6
-  },
-  "stable-width-text": {
-    "nodes": 8,
-    "listeners": 0,
-    "observers": 0,
-    "mountRenders": 4,
-    "mountCommits": 1,
-    "mountForced": 0,
-    "updateRenders": 4,
-    "updateCommits": 1,
-    "updateStyled": 33,
-    "updateForced": 1,
-    "actRenders": 0,
-    "actForced": 0,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 4.6,
     "css": 0.6
   },
   "stat-tile": {
@@ -2829,25 +2715,6 @@
     "restWork": 0,
     "js": 1.6,
     "css": 0.8
-  },
-  "toggle-group": {
-    "nodes": 8,
-    "listeners": 0,
-    "observers": 1,
-    "mountRenders": 17,
-    "mountCommits": 2,
-    "mountForced": 1,
-    "updateRenders": 14,
-    "updateCommits": 1,
-    "updateStyled": 20,
-    "updateForced": 0,
-    "actRenders": 0,
-    "actForced": 1,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 0.2,
-    "css": 0.4
   },
   "tool-call": {
     "nodes": 21,

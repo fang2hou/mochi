@@ -2,7 +2,7 @@
 
 Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration.
 
-Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), fixed-set labels (`stable-width-text`), or streaming text.
+Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), or streaming text.
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz content-transition

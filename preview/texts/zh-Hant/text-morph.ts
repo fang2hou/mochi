@@ -21,5 +21,20 @@ export default {
     line: "CLI 指令",
     lineNote: "",
     tool: "工具",
+    room: "固定寬度文字",
+    align: "對齊方式",
+    body: "內文",
+    heading: "標題",
+    numbered: "編號清單",
+    quote: "引言",
+    change: "切換",
+    pause: "暫停",
+    resume: "繼續錄音",
+    end: "結束會議",
+    recording: "錄音控制列",
+    recordingNote:
+      "在「暫停」與「繼續錄音」之間切換時，旁邊的「結束會議」按鈕不會跟著位移。",
+    roomNote:
+      "將所有字串傳入 variants 即可維持最長項寬度，不擠動相鄰元素。點擊可切換文字。",
   },
 } satisfies FurtherTexts<typeof import("../../demos/text-morph")>;

@@ -15,7 +15,7 @@ import {
 } from "../../registry/ui/menu";
 import { Radio, RadioGroup } from "../../registry/ui/radio-group";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { SimpleSelect } from "../../registry/ui/simple-select";
+import { Select } from "../../registry/ui/select";
 import { Switch } from "../../registry/ui/switch";
 import { Textarea } from "../../registry/ui/textarea";
 import { useTexts } from "./language";
@@ -85,7 +85,7 @@ export function BasicsPiece() {
         onValueChange={setMessage}
       />
       <div className="pv-basics__pair">
-        <SimpleSelect
+        <Select
           label={t.team}
           value={team}
           options={t.teams.map((name) => ({ value: name, label: name }))}
