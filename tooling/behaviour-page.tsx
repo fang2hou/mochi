@@ -36,6 +36,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "../registry/ui/menu";
 import { PageContents } from "../registry/ui/page-contents";
 import { Pagination } from "../registry/ui/pagination";
 import { Popover, PopoverContent } from "../registry/ui/popover";
+import { RadioGroup, RadioTile } from "../registry/ui/radio-group";
 import { ScrollArea } from "../registry/ui/scroll-area";
 import { SearchField } from "../registry/ui/search-field";
 import { SecretField } from "../registry/ui/secret-field";
@@ -244,6 +245,22 @@ export const cases = {
     <InAnotherWindow>
       <Hanging />
     </InAnotherWindow>
+  ),
+  proposals: () => (
+    <RadioGroup aria-label="Train" defaultValue="early">
+      <RadioTile
+        value="early"
+        note="Arrives 11:59"
+        differences={["30 min earlier"]}
+        reason="Leaves room"
+        recommended="Best"
+      >
+        09:33
+      </RadioTile>
+      <RadioTile value="late" differences={["30 min later"]}>
+        10:03
+      </RadioTile>
+    </RadioGroup>
   ),
   ...heldParts,
   words: () => (

@@ -8,13 +8,13 @@ import {
   TrainFront,
 } from "lucide-react";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
-import { AmountChoice } from "./amount-choice";
 import { CardFace, type CardFaceProps, type CardLook } from "./card-face";
 import { Icon } from "./icon";
 import { List, ListItem, ListRow } from "./list";
 import { CountedAmount } from "./counted-amount";
 import { formatMoney } from "./money-format";
 import { classes } from "./part";
+import { RadioGroup, RadioTile } from "./radio-group";
 import { SmallMochi } from "./small-mochi";
 import { TextMorph } from "./text-morph";
 import { formatDate } from "./time-format";
@@ -289,16 +289,18 @@ export function TransitTopUp({
   );
   return (
     <div {...rest} className={classes("ui-transit-top-up", className)}>
-      <AmountChoice
-        label={words.sums}
-        sums={sums}
+      <RadioGroup
+        aria-label={words.sums}
         value={value}
         onValueChange={onValueChange}
-        most={most - balance}
         disabled={disabled}
-        currency={currency}
-        locale={locale}
-      />
+      >
+        {sums.map((sum) => (
+          <RadioTile key={sum} value={sum} disabled={sum > most - balance}>
+            {formatMoney(sum, { currency, locale, short: true })}
+          </RadioTile>
+        ))}
+      </RadioGroup>
       <p className="ui-transit-top-up__after">
         <span>{words.after}</span>
         <strong>

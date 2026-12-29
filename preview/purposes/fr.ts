@@ -96,19 +96,6 @@ export default {
       "action critique",
     ],
   },
-  alternatives: {
-    use: "Comparer deux ou trois pistes de l’IA et choisir",
-    words: [
-      "comparer",
-      "comparaison",
-      "côte à côte",
-      "écarts",
-      "variantes proposées",
-      "choix d’options IA",
-      "pistes de solution",
-      "arbitrage",
-    ],
-  },
   "api-reference": {
     use: "Consulter les routes, paramètres et réponses",
     words: [
@@ -1425,7 +1412,7 @@ export default {
     ],
   },
   "radio-group": {
-    use: "Choisir une option quand chacune demande une phrase",
+    use: "Choisir entre lignes détaillées, tuiles ou pistes",
     words: [
       "choix unique",
       "choisir un",
@@ -1435,6 +1422,14 @@ export default {
       "vignettes de taille",
       "nuancier de choix",
       "sélection unique",
+      "comparer",
+      "comparaison",
+      "côte à côte",
+      "écarts",
+      "variantes proposées",
+      "choix d’options IA",
+      "pistes de solution",
+      "arbitrage",
     ],
   },
   "ranked-choice": {

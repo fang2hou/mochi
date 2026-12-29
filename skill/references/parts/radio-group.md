@@ -1,6 +1,6 @@
 # radio-group
 
-One of 2 to 5 options that need a sentence each. `RadioTile` is for short choices all in view, such as sizes, colors (`swatch`), and times: `note` adds a line, `gone` keeps a sold-out one in place.
+Single selection from 2 to 5 visible options. Use `Radio` when each option needs a sentence, and `RadioTile` for compact choices—sizes, colors (`swatch`), times, amounts—or for two to three proposals: `note` adds a secondary line, `differences` shows how an option differs from the current selection, `reason` gives an agent's rationale, `recommended` marks a suggested option, and `gone` keeps a sold-out option in place.
 
 Not for: single-word options (`segmented-control`).
 
@@ -8,16 +8,19 @@ Not for: single-word options (`segmented-control`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz radio-group
 ```
 
-Files: `radio-group.tsx`, `radio-group.css`. Comes with: `icon`, `part`, `press`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `radio-group.tsx`, `radio-group.css`. Comes with: `agent-icons`, `badge`, `icon`, `part`, `press`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 
 - `RadioGroup`: `className?: string`; plus the props of Base UI `RadioGroup`
 - `Radio`: `label?: string`, `className?: string`; plus the props of Base UI `Radio.Root`
   - `label`: Its name where no visible text stands beside it in a `FormControlLabel`.
-- `RadioTile`: `children: ReactNode`, `swatch?: string`, `note?: ReactNode`, `gone?: boolean | string`, `goneText?: string`, `className?: string`; plus the props of Base UI `Radio.Root`
+- `RadioTile`: `children: ReactNode`, `swatch?: string`, `note?: ReactNode`, `differences?: readonly ReactNode[]`, `reason?: ReactNode`, `recommended?: boolean | string`, `gone?: boolean | string`, `goneText?: string`, `className?: string`; plus the props of Base UI `Radio.Root`
   - `children`: Its name, in a word or two: a size, a colour, a time.
   - `swatch`: What it looks like, as a CSS background: a colour, a gradient or a picture. The name beside it says it in words.
+  - `differences`: How it differs from the chosen one, such as "+30 min" and "+$12". Work it out anew with every choice; from three tiles on they change in view, so each is a `TextMorph`.
+  - `reason`: What an agent says for it, in a few words.
+  - `recommended`: At most one in a group. A text says so in words of its own: "Best price".
   - `gone`: It cannot be had any more. A text says so in place of the note: "Back in May".
 
 ## Sample

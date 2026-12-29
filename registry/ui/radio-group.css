@@ -109,12 +109,22 @@
     gap: var(--space-4);
   }
 
+  .ui-radio-group:has(> .ui-radio-tile[data-wide]) {
+    --tile-width: 92px;
+  }
+
   .ui-radio-group:has(> .ui-radio-tile > .ui-radio-tile__swatch) {
     --tile-width: 112px;
   }
 
   .ui-radio-group:has(> .ui-radio-tile:not([data-lone])) {
     --tile-width: 124px;
+  }
+
+  .ui-radio-group:has(> .ui-radio-tile[data-line]) {
+    --tile-width: 184px;
+    --tile-text: var(--text-note);
+    --tile-leading: var(--leading-note);
   }
 
   .ui-radio-tile {
@@ -161,16 +171,75 @@
     flex: 1;
   }
 
+  /* A sum in a narrow tile goes into the room at its sides before it breaks. */
+  .ui-radio-tile[data-lone] > .ui-radio-tile__lines:first-child {
+    margin-inline: calc(var(--space-2) * -1);
+  }
+
+  /* Beside a tile with more lines the shorter one begins at the same height. */
+  .ui-radio-tile:not([data-lone]) > .ui-radio-tile__lines:first-child {
+    align-self: start;
+  }
+
   .ui-radio-tile__name {
     font-weight: 700;
     overflow-wrap: anywhere;
   }
 
+  .ui-radio-tile__lines > :not(.ui-radio-tile__name) {
+    font-size: var(--tile-text, var(--text-label));
+    line-height: var(--tile-leading, var(--leading-label));
+    overflow-wrap: anywhere;
+  }
+
   .ui-radio-tile__note {
     color: var(--color-text-3);
-    font-size: var(--text-label);
-    line-height: var(--leading-label);
-    overflow-wrap: anywhere;
+  }
+
+  /* Both words are there, so nothing shifts as the choice goes from one tile to the next. */
+  .ui-radio-tile__differences {
+    display: grid;
+    font-weight: 500;
+  }
+
+  .ui-radio-tile__differences > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--fade-out),
+      visibility var(--fade-out);
+  }
+
+  .ui-radio-tile__apart {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+  }
+
+  .ui-radio-tile[data-checked] .ui-radio-tile__apart,
+  .ui-radio-tile:not([data-checked]) .ui-radio-tile__chosen {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .ui-radio-tile__reason {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block-start: var(--space-2);
+  }
+
+  .ui-radio-tile__reason > .ui-icon {
+    flex: none;
+    color: var(--color-ai);
+  }
+
+  .ui-radio-tile[data-checked] .ui-radio-tile__reason > .ui-icon {
+    color: inherit;
+  }
+
+  .ui-radio-tile__badge {
+    display: flex;
+    padding-block-start: var(--space-3);
   }
 
   /* The line is a share of the ink over it, so a white one is seen on white and a black one on black. */
@@ -216,7 +285,8 @@
     cursor: default;
   }
 
-  .ui-radio-tile[data-disabled]:not([data-gone]) {
+  /* What is settled stays easy to read. */
+  .ui-radio-tile[data-disabled]:not([data-gone], [data-checked]) {
     opacity: 0.55;
   }
 

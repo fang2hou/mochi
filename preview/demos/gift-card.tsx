@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { AmountChoice } from "../../registry/ui/amount-choice";
 import { Button } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
 import { Field, FieldLabel } from "../../registry/ui/field";
@@ -9,6 +8,9 @@ import {
   GiftCardLookChoice,
 } from "../../registry/ui/gift-card";
 import { Input } from "../../registry/ui/input";
+import { formatMoney } from "../../registry/ui/money-format";
+import { RadioGroup, RadioTile } from "../../registry/ui/radio-group";
+import { useUiLocale } from "../../registry/ui/ui-text";
 import {
   Advice,
   DemoDo,
@@ -169,6 +171,7 @@ function PartlyUsed() {
 
 function Give() {
   const t = useTexts(texts);
+  const locale = useUiLocale();
   const [amount, setAmount] = useState(t.amount);
   const [look, setLook] = useState<GiftCardLook>("mochi");
   const [message, setMessage] = useState(t.message);
@@ -192,13 +195,17 @@ function Give() {
         onValueChange={setLook}
         color="var(--color-success)"
       />
-      <AmountChoice
-        label={t.amountLabel}
-        sums={t.sums}
+      <RadioGroup
+        aria-label={t.amountLabel}
         value={amount}
         onValueChange={setAmount}
-        currency={t.currency}
-      />
+      >
+        {t.sums.map((sum) => (
+          <RadioTile key={sum} value={sum}>
+            {formatMoney(sum, { currency: t.currency, locale, short: true })}
+          </RadioTile>
+        ))}
+      </RadioGroup>
       <Field>
         <FieldLabel>{t.messageLabel}</FieldLabel>
         <Input

@@ -6,7 +6,6 @@ import { classes } from "./part";
 import { RadioGroup, RadioTile } from "./radio-group";
 import { useUiLocale } from "./ui-text";
 import { useFormChoice } from "./use-form-value";
-import "./amount-choice.css";
 
 export interface AmountChoiceProps {
   readonly sums: readonly number[];
@@ -26,7 +25,7 @@ export interface AmountChoiceProps {
   readonly style?: CSSProperties;
 }
 
-// Round sums of money to choose one from.
+/** @deprecated Use `RadioGroup` of `radio-group`, with a `RadioTile` for each sum and `formatMoney`. */
 export function AmountChoice({
   sums,
   value,
@@ -55,12 +54,7 @@ export function AmountChoice({
       required={required}
     >
       {sums.map((sum) => (
-        <RadioTile
-          key={sum}
-          value={sum}
-          disabled={disabled || sum > most}
-          className="ui-amount-choice__sum"
-        >
+        <RadioTile key={sum} value={sum} disabled={sum > most}>
           {formatMoney(sum, { currency, locale, short: true })}
         </RadioTile>
       ))}

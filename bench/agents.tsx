@@ -7,7 +7,6 @@ import { Hotel, TrainFront } from "lucide-react";
 import type { ReactNode } from "react";
 import { AgentField } from "../registry/ui/agent-field";
 import { AgentSteps } from "../registry/ui/agent-steps";
-import { Alternatives } from "../registry/ui/alternatives";
 import { Approval } from "../registry/ui/approval";
 import { Attachment } from "../registry/ui/attachment";
 import { AttendeeList } from "../registry/ui/attendee-list";
@@ -800,30 +799,6 @@ export const agents = {
           </li>
         ))}
       </ol>
-    ),
-    act: "none",
-  },
-  alternatives: {
-    mochi: ({ turn }) => (
-      <Alternatives
-        label="Train"
-        value={turn % 2 === 0 ? "a" : "b"}
-        onValueChange={nothing}
-        items={[
-          { value: "a", label: "09:33", differences: ["30 min earlier"] },
-          { value: "b", label: "10:03", differences: ["30 min later"] },
-        ]}
-      />
-    ),
-    bare: ({ turn }) => (
-      <BaseRadioGroup aria-label="Train" value={turn % 2 === 0 ? "a" : "b"}>
-        <BaseRadio.Root value="a">
-          09:33 <span>30 min earlier</span>
-        </BaseRadio.Root>
-        <BaseRadio.Root value="b">
-          10:03 <span>30 min later</span>
-        </BaseRadio.Root>
-      </BaseRadioGroup>
     ),
     act: "none",
   },

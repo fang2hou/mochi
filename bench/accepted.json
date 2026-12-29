@@ -132,44 +132,6 @@
     "js": 5.1,
     "css": 4.6
   },
-  "alternatives": {
-    "nodes": 20,
-    "listeners": 2,
-    "observers": 2,
-    "mountRenders": 14,
-    "mountCommits": 2,
-    "mountForced": 2,
-    "updateRenders": 18,
-    "updateCommits": 2,
-    "updateStyled": 53,
-    "updateForced": 2,
-    "actRenders": 0,
-    "actForced": 0,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 9.3,
-    "css": 4.3
-  },
-  "amount-choice": {
-    "nodes": 10,
-    "listeners": 2,
-    "observers": 4,
-    "mountRenders": 18,
-    "mountCommits": 2,
-    "mountForced": 2,
-    "updateRenders": 18,
-    "updateCommits": 2,
-    "updateStyled": 28,
-    "updateForced": 1,
-    "actRenders": 0,
-    "actForced": 2,
-    "layers": 2,
-    "endless": 0,
-    "restWork": 0,
-    "js": 3.7,
-    "css": 2.1
-  },
   "approval": {
     "nodes": 28,
     "listeners": 2,
@@ -1920,7 +1882,7 @@
   },
   "radio-group": {
     "nodes": 20,
-    "listeners": 3,
+    "listeners": 4,
     "observers": 1,
     "mountRenders": 23,
     "mountCommits": 2,
@@ -1934,8 +1896,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 3.3,
-    "css": 2.1
+    "js": 4.6,
+    "css": 2.5
   },
   "ranked-choice": {
     "nodes": 34,
@@ -2789,8 +2751,8 @@
     "layers": 3,
     "endless": 0,
     "restWork": 0,
-    "js": 17.5,
-    "css": 6.1
+    "js": 18.7,
+    "css": 6.6
   },
   "transit-gate": {
     "nodes": 20,

@@ -22,7 +22,7 @@ export default describePart(
   {
     component: "RadioTile",
     code: "<RadioTile value={value} note={note}>{children}</RadioTile>",
-    root: ".ui-radio-tile",
+    root: ".ui-radio-tile:not([data-line])",
     sheet: "[data-cell] .ui-radio-tile:not([data-lone]) { height: 56px; }",
     variants: {
       kind: ["name", "note", "swatch"],
@@ -58,6 +58,45 @@ export default describePart(
       ".ui-radio-tile__name": { text: "children" },
       ".ui-radio-tile__note": { text: "note" },
       ".ui-radio-tile__swatch": { name: "swatch" },
+      ".ui-radio-tile__check": { name: "check", unseen: true },
+    },
+  },
+  {
+    component: "RadioTileProposal",
+    code: "<RadioTile value={value} note={note} differences={differences} reason={reason} recommended>{children}</RadioTile>",
+    root: ".ui-radio-tile[data-line]",
+    variants: {
+      checked: yesOrNo,
+      state: ["rest", "hover", "pressed", "focus"],
+    },
+    about:
+      "A tile that says how it differs from the chosen one, and why to take it.",
+    width: 340,
+    recognise: (element) => ({
+      checked: String(element.matches("[data-checked]")),
+    }),
+    render: ({ checked }) => (
+      <RadioGroup value={checked === "true" ? "a" : ""}>
+        <RadioTile
+          value="a"
+          note="Arrives 10:52"
+          differences={["+48 min"]}
+          reason="Leaves room before the meeting"
+          recommended
+        >
+          08:14 train
+        </RadioTile>
+      </RadioGroup>
+    ),
+    layers: {
+      ".ui-radio-tile": { width: "fixed" },
+      ".ui-radio-tile__name": { text: "children" },
+      ".ui-radio-tile__note": { text: "note", shown: "show note" },
+      ".ui-radio-tile__differences": { shown: "differences" },
+      ".ui-radio-tile__apart > span": { text: "difference" },
+      ".ui-radio-tile__reason > span > span": { text: "reason" },
+      ".ui-radio-tile__reason": { shown: "show reason" },
+      ".ui-radio-tile__badge": { shown: "recommended" },
       ".ui-radio-tile__check": { name: "check", unseen: true },
     },
   },

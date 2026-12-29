@@ -1,7 +1,7 @@
 import { Handshake, Hotel, Plane, TrainFront, TramFront } from "lucide-react";
 import { useState } from "react";
-import { Alternatives } from "../../registry/ui/alternatives";
 import { Button } from "../../registry/ui/button";
+import { RadioGroup, RadioTile } from "../../registry/ui/radio-group";
 import { TripTimeline } from "../../registry/ui/trip-timeline";
 import {
   Example,
@@ -253,23 +253,18 @@ function ChooseInPlace() {
               note: isLate ? t.lateNote : t.outNote,
               price: t.price,
               children: (
-                <Alternatives
-                  label={t.trains}
+                <RadioGroup
+                  aria-label={t.trains}
                   value={train}
                   onValueChange={setTrain}
-                  items={[
-                    {
-                      value: "early",
-                      label: "09:30",
-                      differences: [t.earlier, t.same],
-                    },
-                    {
-                      value: "late",
-                      label: "10:00",
-                      differences: [t.later, t.same],
-                    },
-                  ]}
-                />
+                >
+                  <RadioTile value="early" differences={[t.earlier, t.same]}>
+                    09:30
+                  </RadioTile>
+                  <RadioTile value="late" differences={[t.later, t.same]}>
+                    10:00
+                  </RadioTile>
+                </RadioGroup>
               ),
             },
             {

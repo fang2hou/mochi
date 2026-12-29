@@ -1,6 +1,6 @@
 # gift-card
 
-Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `amount-choice` the sums.
+Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `radio-group` the sums.
 
 Not for: a promo code (`redeem-code`).
 

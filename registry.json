@@ -32,8 +32,6 @@
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/agent-steps",
         "fang2hou/mochi/alert-dialog",
-        "fang2hou/mochi/alternatives",
-        "fang2hou/mochi/amount-choice",
         "fang2hou/mochi/announcement",
         "fang2hou/mochi/approval",
         "fang2hou/mochi/attachment",
@@ -905,20 +903,14 @@
     {
       "name": "alternatives",
       "type": "registry:ui",
-      "title": "Alternatives",
-      "description": "Two or three ways to do the same thing, each told by how it differs from the chosen one, with the reason an agent gives for it. A press takes it at once.",
-      "categories": ["evidence"],
-      "dependencies": ["@base-ui/react@^1.10.0"],
+      "title": "alternatives",
+      "description": "A former name. Use RadioGroup of radio-group, with a RadioTile for each item.",
+      "dependencies": [],
       "registryDependencies": [
-        "fang2hou/mochi/agent-icons",
-        "fang2hou/mochi/badge",
-        "fang2hou/mochi/feedback",
-        "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/press",
+        "fang2hou/mochi/radio-group",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-form-value"
       ],
       "files": [
@@ -926,11 +918,6 @@
           "path": "registry/ui/alternatives.tsx",
           "type": "registry:ui",
           "target": "@ui/alternatives.tsx"
-        },
-        {
-          "path": "registry/ui/alternatives.css",
-          "type": "registry:ui",
-          "target": "@ui/alternatives.css"
         }
       ]
     },
@@ -938,7 +925,7 @@
       "name": "amount-choice",
       "type": "registry:ui",
       "title": "amount-choice",
-      "description": "Round amounts of money to choose from, used by transit-card and for gift cards.",
+      "description": "A former name. Use RadioGroup of radio-group, with a RadioTile for each sum and formatMoney.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/money-format",
@@ -953,11 +940,6 @@
           "path": "registry/ui/amount-choice.tsx",
           "type": "registry:ui",
           "target": "@ui/amount-choice.tsx"
-        },
-        {
-          "path": "registry/ui/amount-choice.css",
-          "type": "registry:ui",
-          "target": "@ui/amount-choice.css"
         }
       ]
     },
@@ -3242,7 +3224,7 @@
       "name": "gift-card",
       "type": "registry:ui",
       "title": "Gift card",
-      "description": "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. GiftCardLookChoice offers the designs, amount-choice the sums.",
+      "description": "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. GiftCardLookChoice offers the designs, radio-group the sums.",
       "categories": ["shopping"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -5218,10 +5200,12 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
-      "description": "One of 2 to 5 options that need a sentence each. RadioTile is for short choices all in view, such as sizes, colors (swatch), and times: note adds a line, gone keeps a sold-out one in place.",
+      "description": "Single selection from 2 to 5 visible options. Use Radio when each option needs a sentence, and RadioTile for compact choices—sizes, colors (swatch), times, amounts—or for two to three proposals: note adds a secondary line, differences shows how an option differs from the current selection, reason gives an agent's rationale, recommended marks a suggested option, and gone keeps a sold-out option in place.",
       "categories": ["choices"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/badge",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
@@ -7573,13 +7557,13 @@
       "categories": ["shopping"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
-        "fang2hou/mochi/amount-choice",
         "fang2hou/mochi/card-face",
         "fang2hou/mochi/counted-amount",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/list",
         "fang2hou/mochi/money-format",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/radio-group",
         "fang2hou/mochi/small-mochi",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",

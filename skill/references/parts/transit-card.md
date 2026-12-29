@@ -8,7 +8,7 @@ Not for: a bank card (`payment-card`), or a copy of a real transit card, whose d
 bunx mochi@https://mochi.fang2hou.com/setup.tgz transit-card
 ```
 
-Files: `transit-card.tsx`, `transit-card.css`. Comes with: `amount-choice`, `card-face`, `counted-amount`, `icon`, `list`, `money-format`, `part`, `small-mochi`, `text-morph`, `time-format`, `ui-text`, `use-time-zone`. npm: `lucide-react@^1.91.0`.
+Files: `transit-card.tsx`, `transit-card.css`. Comes with: `card-face`, `counted-amount`, `icon`, `list`, `money-format`, `part`, `radio-group`, `small-mochi`, `text-morph`, `time-format`, `ui-text`, `use-time-zone`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

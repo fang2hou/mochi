@@ -48,7 +48,7 @@ export interface TripStop {
   readonly opens?: "start" | "end";
   // In the gap before it when there is hardly any time left: what the agent says to that, and a way out.
   readonly warning?: ReactNode;
-  // Opens in the place of the stop, such as `Alternatives`.
+  // Opens in the place of the stop, such as `RadioTile`s.
   readonly children?: ReactNode;
 }
 

@@ -48,7 +48,6 @@ export default {
     "booking-card": "預訂卡片",
     "attendee-list": "與會者名單",
     availability: "空檔時段",
-    alternatives: "候選方案",
     "trip-timeline": "行程時間軸",
     "review-strip": "覆核進度列",
     "agent-field": "代理欄位",

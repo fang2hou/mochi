@@ -2,7 +2,7 @@
 
 Two sources that contradict each other, side by side in their own words, for the user to decide.
 
-Not for: choosing between ways to do something (`alternatives`), or questions before the work (`questionnaire`).
+Not for: choosing between ways to do something (`radio-group`), or questions before the work (`questionnaire`).
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz source-conflict

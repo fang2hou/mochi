@@ -43,7 +43,7 @@
 }
 
 /* The room of the proposals until the last calendar is there: their own boxes, still without words. */
-.pv-meeting__coming .ui-alternatives__item > * {
+.pv-meeting__coming .ui-radio-tile > * {
   visibility: hidden;
 }
 
