@@ -61,7 +61,7 @@
 @container pv-scene (width >= 300px) {
   .pv-cover {
     display: grid;
-    grid-template: 1fr 1fr / minmax(0, 1fr) 56%;
+    grid-template: 1fr auto auto 1fr / 1fr 1fr;
   }
 
   .pv-cover > svg {
@@ -70,11 +70,14 @@
   }
 
   .pv-cover__name {
-    align-self: end;
+    grid-row: 2;
     padding: 0 16px 4px;
+    font-size: 20px;
   }
 
   .pv-cover__story {
+    grid-row: 3;
     padding: 0 16px;
+    white-space: normal;
   }
 }

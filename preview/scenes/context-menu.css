@@ -68,6 +68,22 @@
   translate: 60px 90px;
 }
 
+/* The longer name takes the room from the menu. */
+@container pv-scene (width >= 220px) {
+  .pv-scene--context-menu:lang(ko) > * {
+    --start: calc(50cqi - 124px);
+  }
+
+  .pv-scene--context-menu:lang(ko) .ui-menu {
+    inset-inline-start: calc(var(--start) + 108px);
+    width: 140px;
+  }
+
+  .pv-scene--context-menu:lang(ko) .pv-scene__pointer {
+    inset-inline-start: calc(var(--start) + 82px);
+  }
+}
+
 @container pv-scene (width < 220px) {
   .pv-desktop-file {
     inset-block-start: 18px;

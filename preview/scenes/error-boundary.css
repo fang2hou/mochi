@@ -26,6 +26,10 @@
   line-height: 36px;
 }
 
+.pv-panes strong:lang(ko) {
+  font-size: min(28px, 9cqi);
+}
+
 .pv-panes .ui-notice {
   position: absolute;
   inset: 0;
@@ -38,7 +42,7 @@
 
 .pv-panes .ui-notice__row {
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .pv-panes .ui-notice__head {
@@ -49,11 +53,18 @@
   flex: none;
 }
 
+/* No words follow the sign, so nothing hangs under them. */
+.pv-panes .ui-notice__title:has(> .ui-notice__sign) {
+  padding: 0;
+  text-indent: 0;
+}
+
+/* The empty edge of the drawing, 2 of 24, does not count for the middle. */
 .pv-panes .ui-notice__title > .ui-notice__sign {
   display: block;
   width: 28px;
   height: 28px;
-  margin: 0;
+  margin: calc(28px / -12);
 }
 
 .pv-panes .ui-button {
@@ -132,7 +143,7 @@
     padding-inline: 10px;
   }
 
-  .pv-panes strong {
+  .pv-panes .ui-card strong {
     font-size: 16px;
     line-height: 26px;
   }
