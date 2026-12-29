@@ -16,6 +16,8 @@ import "../../registry/ui/fonts-ko.css";
 import "./preview.css";
 import { App } from "./app";
 import { LanguageProvider, startingTexts } from "./language";
+import { lateSheets } from "./late-sheets";
+import { showLooks } from "./look-passage";
 
 const root = document.getElementById("root");
 if (root === null) throw new Error("The page has no #root");
@@ -28,5 +30,6 @@ const render = () =>
       </LanguageProvider>
     </StrictMode>,
   );
-if (startingTexts === undefined) render();
-else void startingTexts.then(render);
+const styled = lateSheets()?.then(() => showLooks());
+if (startingTexts === undefined && styled === undefined) render();
+else void Promise.all([startingTexts, styled]).then(render);

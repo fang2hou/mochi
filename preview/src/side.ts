@@ -68,9 +68,13 @@ export function setSide(side: Side) {
   passOverAfterPress();
 }
 
-systemIsDark.addEventListener("change", () => {
-  if (current === "system") passOver();
-});
+const followSystem = () => {
+  if (wantsDark() !== isDark()) passOver();
+};
+systemIsDark.addEventListener("change", followSystem);
+// The system may have changed while the page was asleep.
+document.addEventListener("visibilitychange", followSystem);
+addEventListener("pageshow", followSystem);
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);

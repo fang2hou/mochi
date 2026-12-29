@@ -36,6 +36,9 @@ export const useLookVersion = (): number => useShownLook(() => version);
 
 // Works out the colours of the whole page anew. What stands in one of `fading` keeps its own fade.
 export function showLooks(fading: readonly Element[] = []) {
+  // Without motion every element has a transition of next to nothing, and an ink would go down the page from parent to
+  // child, one after the other: Safari takes seconds for it.
+  root.toggleAttribute("data-turning", still());
   for (const look of looks) look.show();
   version += 1;
   // Every ink of the page would fade, each frame on a thread that is busy, and be pale until it is done.
@@ -46,6 +49,7 @@ export function showLooks(fading: readonly Element[] = []) {
     const target = effect instanceof KeyframeEffect ? effect.target : null;
     if (!fading.some((element) => element.contains(target))) animation.finish();
   }
+  root.removeAttribute("data-turning");
   flushSync(() => {
     for (const listener of listeners) listener();
   });
