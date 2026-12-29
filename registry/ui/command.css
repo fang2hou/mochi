@@ -89,10 +89,6 @@
     flex: 1;
   }
 
-  .ui-command__body > .ui-option-scroll > .ui-scroll-area__viewport {
-    margin-inline-end: 0;
-  }
-
   .ui-command__list {
     padding: var(--command-inset);
     outline: none;
