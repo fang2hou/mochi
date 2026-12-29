@@ -1164,6 +1164,9 @@ const id = toast.add({
   "digits-input": {
     use: "A field for a grouped number that keeps the caret in place while typing.",
   },
+  "whole-numbers": {
+    use: "Keeps block numbers and postal codes such as 1-2-3 on one line in an address: `{wholeNumbers(address)}`.",
+  },
   "member-number": {
     use: "Checks the length and check digit of a member number and groups its digits.",
   },

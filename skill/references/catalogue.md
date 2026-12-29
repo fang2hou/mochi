@@ -307,3 +307,4 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `use-wake-lock`: Keeps the screen awake while something has to be scanned.
 - `voice-look`: Eye and mouth geometry for `voice-avatar` across states, including blink and smile timing.
 - `voice-motion`: Voice-driven motion: the level as a number or a per-frame function, its rise and fall, and the spring of the avatar’s shape.
+- `whole-numbers`: Keeps block numbers and postal codes such as 1-2-3 on one line in an address: `{wholeNumbers(address)}`.

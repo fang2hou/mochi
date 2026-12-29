@@ -21,6 +21,7 @@ import { PostalCodeField } from "./postal-code-field";
 import { useUiLocale } from "./ui-text";
 import { DangerSign } from "./state-sign";
 import type { AddressNote } from "./use-address";
+import { wholeNumbers } from "./whole-numbers";
 import "./address-postal-code.css";
 
 const nameOf = (path: AddressPath) =>
@@ -41,7 +42,7 @@ const Line = ({ children, action, tone }: LineProps) => (
       {tone !== undefined && (
         <Icon icon={DangerSign} size={14} className="ui-field__sign" />
       )}
-      {children}
+      {wholeNumbers(children)}
     </span>
     {action}
   </span>
@@ -102,7 +103,7 @@ export function AddressPostalCode({
         </Line>
       );
     if (state.slow) return <Line>{text.slow}</Line>;
-    if (note === undefined) return description;
+    if (note === undefined) return wholeNumbers(description);
     if (note.kind === "choose")
       return (
         <Line

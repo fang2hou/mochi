@@ -8,7 +8,7 @@ Not for: status (`badge`), aligned multi-row columns (`list`, `table`), or headl
 bunx mochi@https://mochi.fang2hou.com/setup.tgz metadata
 ```
 
-Files: `metadata.tsx`, `metadata.css`. Comes with: `part`.
+Files: `metadata.tsx`, `metadata.css`. Comes with: `part`, `whole-numbers`.
 
 ## Components
 

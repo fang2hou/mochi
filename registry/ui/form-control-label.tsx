@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { classes } from "./part";
 import { pressClass, pressWholeClass } from "./press";
+import { wholeNumbers } from "./whole-numbers";
 import "./form-control-label.css";
 
 export interface FormControlLabelProps {
@@ -43,7 +44,7 @@ export function FormControlLabel({
         <span className="ui-form-control-label__label">{children}</span>
         {description !== undefined && (
           <span className="ui-form-control-label__description">
-            {description}
+            {wholeNumbers(description)}
           </span>
         )}
       </span>

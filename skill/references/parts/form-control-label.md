@@ -6,7 +6,7 @@ Label, description, and card wrapper for a checkbox, radio, or switch.
 bunx mochi@https://mochi.fang2hou.com/setup.tgz form-control-label
 ```
 
-Files: `form-control-label.tsx`, `form-control-label.css`. Comes with: `part`, `press`.
+Files: `form-control-label.tsx`, `form-control-label.css`. Comes with: `part`, `press`, `whole-numbers`.
 
 ## Components
 

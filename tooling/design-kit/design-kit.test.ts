@@ -19,6 +19,7 @@ import { Script } from "./kit/script";
 import { lengthNamed, lengthsOf, markedColor } from "./marks";
 import { looks } from "./open-stage";
 import { decisionsOf } from "./own";
+import { gradientOf } from "./stage/values";
 
 test("a path in another size keeps its flags and says where it begins", () => {
   expect(scaledPath("m6 9 6 6 6-6", 2)).toBe("M12 18l12 12l12 -12");
@@ -249,4 +250,26 @@ test("what is optional is there at first where it has a row, or where nothing el
     layer({ text: {}, shownProperty: "note" }),
   ];
   expect(shownAtFirst([layer(column, rows)])).toEqual(["note"]);
+});
+
+test("a gradient towards a corner has its middle in the two others, whatever the size", () => {
+  for (const [width, height] of [
+    [128, 44],
+    [44, 128],
+  ] as const) {
+    const drawn = gradientOf(
+      "linear-gradient(to top right, rgb(0, 0, 0), rgb(255, 0, 0))",
+      width,
+      height,
+    );
+    if (drawn === undefined) throw new Error("No gradient");
+    const [x, y] = drawn.from;
+    const [a, b] = [drawn.to[0] - x, drawn.to[1] - y];
+    const shareAt = (u: number, v: number) =>
+      ((u - x) * a + (v - y) * b) / (a * a + b * b);
+    expect(shareAt(0, 0)).toBeCloseTo(0.5);
+    expect(shareAt(1, 1)).toBeCloseTo(0.5);
+    expect(shareAt(0, 1)).toBeCloseTo(0);
+    expect(shareAt(1, 0)).toBeCloseTo(1);
+  }
 });
