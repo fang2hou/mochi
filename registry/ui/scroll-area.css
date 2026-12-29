@@ -203,6 +203,14 @@
     overscroll-behavior-x: contain;
   }
 
+  /* Inside its edge, for the box around it often clips. */
+  .ui-scroll-area__lane:focus-visible {
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: -2px;
+  }
+
   .ui-scroll-area__fade--left,
   .ui-scroll-area__fade--right {
     top: 0;

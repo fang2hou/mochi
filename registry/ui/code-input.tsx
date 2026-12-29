@@ -34,6 +34,7 @@ import { classes } from "./part";
 import { Spinner } from "./spinner";
 import { successGlow } from "./success-glow";
 import { type UiTexts, useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./rest-unseen";
 import "./code-input.css";
 
@@ -78,13 +79,7 @@ const texts: UiTexts<"label" | "working" | "done" | "paste"> = {
 
 export interface CodeInputProps extends Omit<
   ComponentProps<typeof BaseInput>,
-  | "value"
-  | "defaultValue"
-  | "onValueChange"
-  | "className"
-  | "style"
-  | "type"
-  | "ref"
+  "value" | "defaultValue" | "onValueChange" | "className" | "style" | "type"
 > {
   readonly length?: number;
   // How many characters stand together, such as `[3, 3]`.
@@ -178,6 +173,7 @@ export function CodeInput({
   onKeyDown,
   onFocus,
   onBlur,
+  ref,
   ...rest
 }: CodeInputProps) {
   const text = useUiText(texts, {
@@ -447,7 +443,7 @@ export function CodeInput({
         {...(isFromManager && fromManager)}
         {...((pasteButton || !isFromManager) && noLogin)}
         {...rest}
-        ref={field}
+        ref={useJoinedRef(field, ref)}
         type="text"
         data-mask={mask || undefined}
         className="ui-code-input__field"

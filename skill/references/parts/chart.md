@@ -8,7 +8,7 @@ Not for: one figure (`stat-tile`), one share of a limit (`meter`, `circular-prog
 bunx --bun shadcn@latest add fang2hou/mochi/chart
 ```
 
-Files: `chart.tsx`, `chart.css`. Comes with: `chart-reading`, `chart-shape`, `content-transition`, `glide`, `part`, `presence`, `skeleton-shape`, `text-morph`, `together`, `ui-text`.
+Files: `chart.tsx`, `chart.css`. Comes with: `chart-reading`, `chart-shape`, `content-transition`, `glide`, `part`, `presence`, `skeleton-shape`, `text-morph`, `together`, `ui-text`, `use-joined-ref`.
 
 ## Components
 

@@ -30,6 +30,7 @@ function passFocusOn(button: HTMLElement) {
 export function ChipRemove({
   label,
   onRemove,
+  onClick,
   className,
   ...rest
 }: ChipRemoveProps) {
@@ -48,13 +49,12 @@ export function ChipRemove({
     <button
       type="button"
       aria-label={text.remove}
-      onClick={
-        onRemove &&
-        (({ currentTarget }) => {
-          passFocusOn(currentTarget);
-          onRemove();
-        })
-      }
+      onClick={(event) => {
+        onClick?.(event);
+        if (onRemove === undefined || event.defaultPrevented) return;
+        passFocusOn(event.currentTarget);
+        onRemove();
+      }}
       {...rest}
       className={classes(
         `ui-chip-remove ui-hover-fade ${pressClass}`,

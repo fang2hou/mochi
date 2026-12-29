@@ -5,7 +5,6 @@ import {
   Children,
   type ComponentProps,
   createContext,
-  type KeyboardEvent,
   type PointerEvent as PressEvent,
   type ReactNode,
   type RefObject,
@@ -37,6 +36,7 @@ import {
 import { pathsOfChange, type ThreadStop } from "./thread-path";
 import { watchSize } from "./together";
 import { useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./traced-text.css";
 
 interface Tracing {
@@ -217,6 +217,7 @@ export function TracedText({
   change,
   className,
   children,
+  ref,
   ...rest
 }: TracedTextProps) {
   const base = useId();
@@ -330,7 +331,7 @@ export function TracedText({
   return (
     <div
       {...rest}
-      ref={root}
+      ref={useJoinedRef(root, ref)}
       className={classes("ui-traced-text", className)}
       data-open={isOpen || undefined}
     >
@@ -398,6 +399,9 @@ export function Statement({
   flag,
   className,
   children,
+  onMouseDown,
+  onClick,
+  onKeyDown,
   ...rest
 }: StatementProps) {
   const { base, open, toggle, step } = use(TracingContext);
@@ -435,11 +439,18 @@ export function Statement({
       data-thread={id}
       data-certainty={word === undefined ? undefined : certainty}
       data-flagged={word !== undefined || undefined}
-      onMouseDown={noteStart}
+      onMouseDown={(event) => {
+        onMouseDown?.(event);
+        noteStart(event);
+      }}
       onClick={(event) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
         if (!hasMarked(event, event.currentTarget)) toggle(id);
       }}
-      onKeyDown={(event: KeyboardEvent) => {
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        if (event.defaultPrevented) return;
         if (event.key === "Enter" || event.key === " ") toggle(id);
         else if (!isOpen) return;
         else if (event.key === "ArrowDown" || event.key === "ArrowRight")

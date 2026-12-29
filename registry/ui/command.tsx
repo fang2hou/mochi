@@ -34,6 +34,7 @@ import { Skeleton } from "./skeleton";
 import { SkeletonGroup } from "./skeleton-shape";
 import { matchesText } from "./text-match";
 import { type UiTexts, useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./command.css";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
@@ -240,6 +241,9 @@ export function CommandInput({
   placeholder,
   className,
   onKeyDown,
+  onInput,
+  onCompositionEnd,
+  ref,
   ...rest
 }: CommandInputProps) {
   const text = useUiText(texts, { back: backLabel });
@@ -293,16 +297,20 @@ export function CommandInput({
         spellCheck={false}
         enterKeyHint="go"
         {...rest}
-        ref={field}
+        ref={useJoinedRef(field, ref)}
         className={classes("ui-command__input", className)}
         onKeyDown={(event) => {
           onKeyDown?.(event);
           if (!event.defaultPrevented) press(event);
         }}
-        onInput={({ currentTarget, nativeEvent }) => {
-          if (nativeEvent.isComposing) compose(currentTarget.value);
+        onInput={(event) => {
+          onInput?.(event);
+          if (event.nativeEvent.isComposing) compose(event.currentTarget.value);
         }}
-        onCompositionEnd={() => compose(undefined)}
+        onCompositionEnd={(event) => {
+          onCompositionEnd?.(event);
+          compose(undefined);
+        }}
       />
     </div>
   );

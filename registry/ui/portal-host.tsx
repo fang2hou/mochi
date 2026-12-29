@@ -15,6 +15,7 @@ import {
   useState,
 } from "react";
 import { watchPresses } from "./press";
+import { useJoinedRef } from "./use-joined-ref";
 
 export type PortalContainer = HTMLElement | ShadowRoot;
 
@@ -94,16 +95,7 @@ export function TriggerHost({ children }: { readonly children: ReactNode }) {
 export function useTriggerRef<Target extends Element>(
   ref: Ref<Target> | undefined,
 ): RefCallback<Target> {
-  const { track } = use(HostContext);
-  return useCallback(
-    (element: Target | null) => {
-      track(element);
-      if (typeof ref === "function") return ref(element);
-      if (ref) ref.current = element;
-      return undefined;
-    },
-    [ref, track],
-  );
+  return useJoinedRef(use(HostContext).track, ref);
 }
 
 interface Placed {
@@ -162,16 +154,7 @@ export function usePopupFocus<Target extends HTMLElement>(
   ref: Ref<Target> | undefined,
 ): readonly [hold: RefCallback<Target>, popup: RefObject<Target | null>] {
   const popup = useRef<Target | null>(null);
-  const hold = useCallback(
-    (element: Target | null) => {
-      popup.current = element;
-      if (typeof ref === "function") return ref(element);
-      if (ref) ref.current = element;
-      return undefined;
-    },
-    [ref],
-  );
-  return [hold, popup];
+  return [useJoinedRef(popup, ref), popup];
 }
 
 // Undefined leaves the choice to Base UI: the portal of the overlay around it, or the body. With null it draws nothing.

@@ -8,4 +8,4 @@ bunx --bun shadcn@latest add fang2hou/mochi/file-name
 
 Files: `file-name.ts`. Comes with: `locale`.
 
-Also exports: `fileKindOf`, `cutFileName( name: string, ): readonly [start: string, end: string]`, `formatFileSize(bytes: number, locale = "ja"): string`.
+Also exports: `fileKindOf`, `cutFileName( name: string, ): readonly [start: string, end: string]`, `formatFileSize(bytes: number, locale = "en"): string`.

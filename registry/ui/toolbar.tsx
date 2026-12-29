@@ -5,7 +5,6 @@ import type { LucideIcon } from "lucide-react";
 import {
   type ComponentProps,
   type ReactNode,
-  useCallback,
   useLayoutEffect,
   useRef,
 } from "react";
@@ -13,6 +12,7 @@ import { IconButton } from "./button";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { pressClass } from "./press";
+import { useJoinedRef } from "./use-joined-ref";
 import "./toolbar.css";
 
 type Part<T extends React.ElementType> = Omit<
@@ -60,15 +60,6 @@ export function Toolbar({
   ...rest
 }: Part<typeof Primitive.Root>) {
   const toolbar = useRef<HTMLDivElement>(null);
-  const attach = useCallback(
-    (element: HTMLDivElement | null) => {
-      toolbar.current = element;
-      if (typeof ref === "function") return ref(element);
-      if (ref) ref.current = element;
-      return undefined;
-    },
-    [ref],
-  );
   useLayoutEffect(() => {
     if (toolbar.current !== null) layOut(toolbar.current);
   });
@@ -81,7 +72,7 @@ export function Toolbar({
   }, []);
   return (
     <Primitive.Root
-      ref={attach}
+      ref={useJoinedRef(toolbar, ref)}
       className={classes("ui-toolbar ui-holder ui-chrome", className)}
       {...rest}
     />

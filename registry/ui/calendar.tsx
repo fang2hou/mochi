@@ -11,6 +11,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { Button, IconButton } from "./button";
 import {
@@ -30,6 +31,7 @@ import {
   sameMonth,
   shiftMonth,
   today,
+  todayInUtc,
   type Weekday,
   weekStartOf,
 } from "./calendar-days";
@@ -44,6 +46,7 @@ import {
 } from "./time-format";
 import { watchSize } from "./together";
 import { useUiLocale, useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./calendar.css";
 
 export type { DayRange, RangeUnit } from "./calendar-days";
@@ -98,6 +101,18 @@ export type CalendarProps = CalendarOwnProps & (DayChoice | RangeChoice);
 interface Shown {
   readonly month: Month;
   readonly direction: "none" | "back" | "forward";
+}
+
+const stays = () => () => undefined;
+const nowhere = () => "";
+
+// A server may be a day ahead of the reader or behind: until the page is taken over, nobody knows which day it is there.
+function useToday(): { readonly now: Day; readonly isKnown: boolean } {
+  const known = useSyncExternalStore(stays, () => isoOf(today()), nowhere);
+  return {
+    now: parseIso(known === "" ? todayInUtc() : known) ?? today(),
+    isKnown: known !== "",
+  };
 }
 
 const texts = {
@@ -227,7 +242,7 @@ export function Calendar({
   const weekStart = givenWeekStart ?? weekStartOf(locale);
   const chosen = mode === "range" ? value : { from: value, to: value };
   const selected = parseIso(chosen.from);
-  const now = today();
+  const { now, isKnown } = useToday();
   const isRange = mode === "range";
   const ofNights = isRange && unit === "nights";
   const monthWidth = (dayNote === undefined ? 34 : 44) * 7 + dayGap * 6;
@@ -237,16 +252,19 @@ export function Calendar({
     isRange ? monthWidth * 2 + inset * 2 : undefined,
   );
 
-  const [shown, setShown] = useState<Shown>(() => ({
-    month: selected ?? within(now, min, max),
+  const [opensAt] = useState(selected);
+  const [turned, setTurned] = useState<Shown>();
+  const shown = turned ?? {
+    month: opensAt ?? within(now, min, max),
     direction: "none",
-  }));
+  };
   const [active, setActive] = useState<Day>();
   const [received, setReceived] = useState(chosen);
   // The first of two days, until the other one is chosen, and the day the pointer or the focus is on.
   const [begun, setBegun] = useState<string>();
   const [toward, setToward] = useState<string>();
   const stop = useRef<HTMLButtonElement>(null);
+  const holdStop = useJoinedRef(stop, dayRef);
   const takesFocus = useRef(false);
 
   // The second month is never one in which nothing can be chosen, as long as there is one before.
@@ -262,7 +280,7 @@ export function Calendar({
   const show = (month: Month) => {
     const distance = monthsBetween(first, month);
     if (distance === 0) return;
-    setShown({ month, direction: distance < 0 ? "back" : "forward" });
+    setTurned({ month, direction: distance < 0 ? "back" : "forward" });
   };
   const reveal = (day: Day) => {
     if (monthsBetween(first, day) < 0) show(day);
@@ -367,15 +385,7 @@ export function Calendar({
     return (
       <button
         key={day.day}
-        ref={
-          isStop
-            ? (element) => {
-                stop.current = element;
-                if (typeof dayRef === "function") dayRef(element);
-                else if (dayRef) dayRef.current = element;
-              }
-            : undefined
-        }
+        ref={isStop ? holdStop : undefined}
         type="button"
         className={`ui-calendar__day ui-hover-fade ui-tabular ui-neighbour ${pressClass}`}
         aria-label={[
@@ -398,7 +408,7 @@ export function Calendar({
           .filter(Boolean)
           .join(", ")}
         aria-pressed={isEnd || (isWithin && begun === undefined)}
-        aria-current={iso === isoOf(now) ? "date" : undefined}
+        aria-current={isKnown && iso === isoOf(now) ? "date" : undefined}
         aria-disabled={taken || undefined}
         disabled={!allowed(iso)}
         tabIndex={isStop ? 0 : -1}
@@ -493,12 +503,7 @@ export function Calendar({
     <div
       lang={givenLocale}
       {...rest}
-      ref={(element) => {
-        root.current = element;
-        if (typeof ref === "function") return ref(element);
-        if (ref) ref.current = element;
-        return undefined;
-      }}
+      ref={useJoinedRef(root, ref)}
       className={classes("ui-calendar ui-chrome", className)}
       data-mode={mode}
       data-noted={dayNote === undefined ? undefined : ""}

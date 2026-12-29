@@ -5,18 +5,21 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
   type Ref,
-  useCallback,
   useLayoutEffect,
   useRef,
 } from "react";
 import { classes } from "./part";
 import { fadeShown, hiddenEnds } from "./scroll-fade";
 import { type Step, together, watchSize } from "./together";
+import { useJoinedRef } from "./use-joined-ref";
 import "./scroll-area.css";
 
+const sideways = "data-scrolls-sideways";
 const minThumb = 32;
 const trackInset = 6;
 const idleHideMs = 800;
+const focusable =
+  'a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, summary, [tabindex]:not([tabindex^="-"]), [contenteditable="true"]';
 
 const toDevicePixel = (length: number) =>
   Math.round(length * devicePixelRatio) / devicePixelRatio;
@@ -53,15 +56,7 @@ export function ScrollArea({
   const fadeBottom = useRef<HTMLDivElement>(null);
   const fadeLeft = useRef<HTMLDivElement>(null);
   const fadeRight = useRef<HTMLDivElement>(null);
-  const setViewport = useCallback(
-    (element: HTMLDivElement | null) => {
-      viewport.current = element;
-      if (typeof viewportRef === "function") viewportRef(element);
-      else if (viewportRef !== undefined && viewportRef !== null)
-        viewportRef.current = element;
-    },
-    [viewportRef],
-  );
+  const setViewport = useJoinedRef(viewport, viewportRef);
 
   // Measured before the first paint and on every resize or mutation in the same frame, so a list shown again
   // after a tab switch already carries its fades. How much of a fade shows depends on the content behind it alone.
@@ -74,6 +69,7 @@ export function ScrollArea({
     let idle = 0;
     let laying = 0;
     let shown = false;
+    const across = lane.current;
     const written = new Map<HTMLElement, string>();
 
     // What was hidden stands there as it is; only what changes after its first frame moves.
@@ -119,13 +115,20 @@ export function ScrollArea({
       part.style.transform = `translate${axis.toUpperCase()}(${offset}px)`;
     };
 
+    // Chrome lets the arrow keys at what scrolls and holds nothing to focus, Safari does not.
+    const setStop = (stops: boolean) => {
+      if (across === null || across.hasAttribute(sideways) === stops) return;
+      across.toggleAttribute(sideways, stops);
+      if (stops) across.tabIndex = 0;
+      else across.removeAttribute("tabindex");
+    };
+
     // Everything is read before anything is written, so scrolling never has the page laid out twice in a frame.
-    const read: Step = () => {
+    const read = (isScroll = false): Step | undefined => {
       const { scrollTop, scrollHeight, clientHeight } = view;
       const [above, below] = hiddenEnds(scrollTop, scrollHeight - clientHeight);
       const topSize = fadeTop.current?.offsetHeight ?? 0;
       const bottomSize = fadeBottom.current?.offsetHeight ?? 0;
-      const across = lane.current;
       const barX = thumbX.current;
       const { scrollLeft, scrollWidth, clientWidth } = across ?? view;
       const overflowX = across === null ? 0 : scrollWidth - clientWidth;
@@ -138,6 +141,10 @@ export function ScrollArea({
       const rightSize = fadeRight.current?.offsetWidth ?? 0;
       const scrollable = above + below > 1;
       const scrollableX = left + right > 1;
+      // Scrolling adds nothing to what is in it.
+      const stops = isScroll
+        ? undefined
+        : scrollableX && across?.querySelector(focusable) === null;
       const tracks = () => ({
         y: bar.parentElement?.clientHeight ?? clientHeight - trackInset * 2,
         x: barX?.parentElement?.clientWidth ?? clientWidth - trackInset * 2,
@@ -163,6 +170,7 @@ export function ScrollArea({
       };
       return () => {
         appear(clientHeight > 0);
+        if (stops !== undefined) setStop(stops);
         if (wasSaid) return show(known);
         area.toggleAttribute("data-scrollable", scrollable);
         area.toggleAttribute("data-scrollable-x", scrollableX);
@@ -175,10 +183,14 @@ export function ScrollArea({
     };
     const measure = () => {
       frame = 0;
-      together([read]);
+      together([() => read()]);
     };
     const schedule = () => {
-      if (frame === 0) frame = requestAnimationFrame(measure);
+      if (frame === 0)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          together([() => read(true)]);
+        });
     };
     const onScroll = () => {
       schedule();
@@ -191,8 +203,7 @@ export function ScrollArea({
       );
     };
 
-    const resize = watchSize(read);
-    const across = lane.current;
+    const resize = watchSize(() => read());
     resize.observe(view);
     if (across !== null) resize.observe(across);
     const mutation = new MutationObserver((records) => {

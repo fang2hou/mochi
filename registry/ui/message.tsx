@@ -20,6 +20,7 @@ import { classes } from "./part";
 import { ToggleIcon } from "./toggle-icon";
 import { ThumbsDownFilledIcon, ThumbsUpFilledIcon } from "./thumb-icons";
 import { useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./rest-unseen";
 import "./prose.css";
 import "./message.css";
@@ -141,12 +142,7 @@ export function MessageContent({
   return (
     <div
       {...rest}
-      ref={(element) => {
-        content.current = element;
-        if (typeof ref === "function") return ref(element);
-        if (ref) ref.current = element;
-        return undefined;
-      }}
+      ref={useJoinedRef(content, ref)}
       className={classes("ui-message__content ui-prose ui-content", className)}
       data-size="compact"
     >

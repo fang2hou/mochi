@@ -6,7 +6,7 @@ A field for a grouped number that keeps the caret in place while typing.
 bunx --bun shadcn@latest add fang2hou/mochi/digits-input
 ```
 
-Files: `digits-input.tsx`. Comes with: `input`, `payment-number`.
+Files: `digits-input.tsx`. Comes with: `input`, `payment-number`, `use-joined-ref`.
 
 ## Components
 

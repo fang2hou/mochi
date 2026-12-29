@@ -46,7 +46,7 @@ import { Icon } from "./icon";
     not: "a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.",
   },
   "ui-text": {
-    use: "Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone.",
+    use: "Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone. Server rendering requires `UiTextProvider` because `<html lang>` cannot be read on the server; without it, server-rendered HTML falls back to English.",
     not: "your app’s own text.",
   },
   input: {
@@ -214,7 +214,7 @@ import { Icon } from "./icon";
     not: "choosing one option from a small set (`segmented-control`).",
   },
   dialog: {
-    use: "Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen.",
+    use: "Modal dialog that blocks the page until completed or closed, with five `size` presets up to near-fullscreen. Pressing outside does not close it, preventing accidental loss of typed input unless `disablePointerDismissal={false}` is set. Escape and the close button always close it unless `locked`.",
     not: "confirmations (`alert-dialog`), small panels anchored to a trigger (`popover`), side panels keeping page context (`drawer`), or routable views (a page).",
   },
   "alert-dialog": {

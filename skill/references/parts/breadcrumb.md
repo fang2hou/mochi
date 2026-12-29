@@ -8,7 +8,7 @@ Not for: steps of a process (`agent-steps`), or switching between sibling views 
 bunx --bun shadcn@latest add fang2hou/mochi/breadcrumb
 ```
 
-Files: `breadcrumb.tsx`, `breadcrumb.css`. Comes with: `button`, `crumb-fold`, `icon`, `menu`, `part`, `press`, `together`, `tooltip`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `breadcrumb.tsx`, `breadcrumb.css`. Comes with: `button`, `crumb-fold`, `icon`, `menu`, `part`, `press`, `together`, `tooltip`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

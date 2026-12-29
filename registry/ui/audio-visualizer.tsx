@@ -11,6 +11,7 @@ import {
   levelNow,
   type Loudness,
 } from "./voice-motion";
+import { useJoinedRef } from "./use-joined-ref";
 import "./audio-visualizer.css";
 
 export type { Loudness } from "./voice-motion";
@@ -42,6 +43,7 @@ export interface AudioVisualizerProps extends Omit<
 export function AudioVisualizer({
   level,
   className,
+  ref,
   ...rest
 }: AudioVisualizerProps) {
   const root = useRef<HTMLSpanElement>(null);
@@ -105,7 +107,7 @@ export function AudioVisualizer({
     <span
       aria-hidden
       {...rest}
-      ref={root}
+      ref={useJoinedRef(root, ref)}
       className={classes("ui-audio-visualizer", className)}
     >
       <svg

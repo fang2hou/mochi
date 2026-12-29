@@ -272,7 +272,10 @@
       );
     }
 
-    :where(.ui-press, .ui-touch):only-child {
+    /* What is only spoken beside it takes no room. */
+    :where(.ui-press, .ui-touch):first-child:where(
+        :nth-last-child(1 of :not(.ui-spoken))
+      ) {
       --touch-inline: min(
         var(--press-edge, 0px) * -1,
         max(var(--group-gap) * -1 - var(--press-edge, 0px), (100% - 44px) / 2)

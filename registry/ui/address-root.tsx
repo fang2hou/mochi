@@ -17,6 +17,7 @@ import {
   type AddressState,
   useAddress,
 } from "./use-address";
+import { useJoinedRef } from "./use-joined-ref";
 import "./address-root.css";
 
 export interface AddressContextValue {
@@ -71,6 +72,7 @@ export function Address({
   texts,
   className,
   children,
+  ref,
   ...rest
 }: AddressProps) {
   const text = useUiText(addressTexts, texts);
@@ -102,7 +104,7 @@ export function Address({
       <div
         role="group"
         {...rest}
-        ref={root}
+        ref={useJoinedRef(root, ref)}
         className={classes("ui-address", className)}
       >
         {children}

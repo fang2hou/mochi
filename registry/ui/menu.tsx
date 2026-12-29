@@ -8,7 +8,6 @@ import {
   type ReactNode,
   type Ref,
   use,
-  useState,
 } from "react";
 import { viewportMargin } from "./floating-placement";
 import { Icon } from "./icon";
@@ -28,8 +27,6 @@ type Styled<Props> = Readonly<Omit<Props, "className">> & {
   readonly className?: string;
 };
 
-const OpenedByPointer = createContext(false);
-
 // A menubar decides for all its menus whether they are modal.
 export const InMenubarContext = createContext(false);
 
@@ -37,31 +34,11 @@ export type MenuProps = Readonly<
   Omit<ComponentProps<typeof BaseMenu.Root>, "children">
 > & { readonly children?: ReactNode };
 
-export function Menu({
-  modal = false,
-  onOpenChange,
-  children,
-  ...rest
-}: MenuProps) {
-  // After a click the trigger gets no focus back, so a list row does not stay marked.
-  const [byPointer, setByPointer] = useState(false);
+export function Menu({ modal = false, children, ...rest }: MenuProps) {
   const isInMenubar = use(InMenubarContext);
   return (
-    <BaseMenu.Root
-      modal={isInMenubar ? undefined : modal}
-      onOpenChange={(open, details) => {
-        const { event, reason } = details;
-        setByPointer(
-          reason === "outside-press" ||
-            ("detail" in event && Number(event.detail) > 0),
-        );
-        onOpenChange?.(open, details);
-      }}
-      {...rest}
-    >
-      <TriggerHost>
-        <OpenedByPointer value={byPointer}>{children}</OpenedByPointer>
-      </TriggerHost>
+    <BaseMenu.Root modal={isInMenubar ? undefined : modal} {...rest}>
+      <TriggerHost>{children}</TriggerHost>
     </BaseMenu.Root>
   );
 }
@@ -100,18 +77,9 @@ export type MenuContentProps = Styled<ComponentProps<typeof BaseMenu.Popup>> &
 export function MenuContent({
   align = "end",
   sideOffset = 6,
-  finalFocus,
   ...rest
 }: MenuContentProps) {
-  const byPointer = use(OpenedByPointer);
-  return (
-    <MenuPanel
-      align={align}
-      sideOffset={sideOffset}
-      finalFocus={finalFocus ?? (byPointer ? false : undefined)}
-      {...rest}
-    />
-  );
+  return <MenuPanel align={align} sideOffset={sideOffset} {...rest} />;
 }
 
 function MenuPanel({

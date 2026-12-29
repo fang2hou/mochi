@@ -28,6 +28,7 @@ import { TextMorph } from "./text-morph";
 import { watchSize } from "./together";
 import { ToggleIcon } from "./toggle-icon";
 import { type UiTexts, useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./pagination.css";
 
 const texts: UiTexts<
@@ -150,6 +151,7 @@ export function Pagination({
   nextLabel,
   className,
   style,
+  ref,
   ...rest
 }: PaginationProps) {
   const text = useUiText(texts, {
@@ -180,7 +182,7 @@ export function Pagination({
   );
   return (
     <nav
-      ref={root}
+      ref={useJoinedRef(root, ref)}
       aria-label={text.label}
       className={classes(
         "ui-pagination ui-chrome",

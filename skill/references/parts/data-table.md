@@ -8,7 +8,7 @@ Not for: a short static table (`table`), or rows that open something (`list`).
 bunx --bun shadcn@latest add fang2hou/mochi/data-table
 ```
 
-Files: `data-table.tsx`, `data-table.css`. Comes with: `action-bar`, `button`, `checkbox`, `content-transition`, `data-rows`, `glide`, `icon`, `line-hand`, `menu`, `page-slots`, `pagination`, `panel-line`, `part`, `press`, `scroll-area`, `search-field`, `skeleton`, `skeleton-shape`, `table`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `data-table.tsx`, `data-table.css`. Comes with: `action-bar`, `button`, `checkbox`, `content-transition`, `data-rows`, `glide`, `icon`, `line-hand`, `menu`, `page-slots`, `pagination`, `panel-line`, `part`, `press`, `scroll-area`, `search-field`, `skeleton`, `skeleton-shape`, `table`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

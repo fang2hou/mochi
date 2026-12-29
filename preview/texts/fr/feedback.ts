@@ -6,6 +6,10 @@ export default {
     atRest: "Au repos",
     workingTitle: "En cours",
     doneTitle: "Terminé",
+    failedTitle: "Échec",
+    failedNote:
+      "Annonce l’échec aux lecteurs d’écran et permet de réessayer aussitôt.",
+    notSaved: "Impossible d’enregistrer",
     thinking: "Points d’attente",
     check: "Coche animée",
     states: "États",

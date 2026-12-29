@@ -44,7 +44,6 @@ export function Input({
       style={style}
     >
       <BaseInput
-        autoComplete="off"
         className={classes("ui-field-box__control", inputClassName)}
         onKeyDown={(event) => {
           onKeyDown?.(event);

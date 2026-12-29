@@ -22,6 +22,7 @@ import {
   TableRow,
 } from "./table";
 import { useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./skeleton-shape.css";
 
 export interface SkeletonGroupProps extends ComponentProps<"div"> {
@@ -34,6 +35,7 @@ export function SkeletonGroup({
   label,
   className,
   children,
+  ref,
   ...rest
 }: SkeletonGroupProps) {
   const text = useUiText(
@@ -64,7 +66,7 @@ export function SkeletonGroup({
     <>
       <div
         {...rest}
-        ref={group}
+        ref={useJoinedRef(group, ref)}
         aria-busy
         className={classes("ui-skeleton-group", className)}
       >

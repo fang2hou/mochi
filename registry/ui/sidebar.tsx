@@ -691,7 +691,6 @@ export function SidebarHeader({ className, ...rest }: ComponentProps<"div">) {
 }
 
 export interface SidebarSearchProps extends SearchFieldProps {
-  readonly ref?: Ref<HTMLDivElement>;
   // Another control in the place of the search field.
   readonly children?: ReactNode;
   // A key such as "/" that leads into the field from anywhere on the page, and brings a hidden sidebar in for it.
@@ -700,7 +699,6 @@ export interface SidebarSearchProps extends SearchFieldProps {
 
 // A search field above the list, larger in the drawer.
 export function SidebarSearch({
-  ref,
   className,
   children,
   focusKey,
@@ -718,15 +716,7 @@ export function SidebarSearch({
     },
   );
   return (
-    <div
-      ref={(element) => {
-        own.current = element;
-        if (typeof ref === "function") return ref(element);
-        if (ref) ref.current = element;
-        return undefined;
-      }}
-      className={classes("ui-sidebar__search", className)}
-    >
+    <div ref={own} className={classes("ui-sidebar__search", className)}>
       {children ?? (
         <SearchField size={narrow ? "large" : "regular"} {...rest} />
       )}

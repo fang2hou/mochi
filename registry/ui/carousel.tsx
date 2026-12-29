@@ -35,6 +35,7 @@ import { fadeShown } from "./scroll-fade";
 import { TextMorph } from "./text-morph";
 import { watchSize } from "./together";
 import { type UiTexts, useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./carousel.css";
 
 const texts: UiTexts<"label" | "item" | "previous" | "next"> = {
@@ -149,6 +150,7 @@ export function Carousel({
   peek = 32,
   className,
   children,
+  ref,
   ...rest
 }: CarouselProps) {
   const text = useUiText(texts, { label });
@@ -272,7 +274,7 @@ export function Carousel({
   );
   return (
     <section
-      ref={root}
+      ref={useJoinedRef(root, ref)}
       aria-roledescription="carousel"
       aria-label={text.label}
       className={classes("ui-carousel", className)}
@@ -292,6 +294,11 @@ export function CarouselContent({
   className,
   style,
   children,
+  ref,
+  onKeyDown,
+  onScroll,
+  onPointerDown,
+  onWheel,
   ...rest
 }: ComponentProps<"div">) {
   const {
@@ -336,7 +343,7 @@ export function CarouselContent({
   // The width has changed with the number in view, and the item in front would have gone with it.
   useLayoutEffect(onScrolled, [onScrolled, perView, shown]);
 
-  const onKeyDown = (event: KeyboardEvent) => {
+  const press = (event: KeyboardEvent) => {
     const { target, key } = event;
     if (event.altKey || event.metaKey || event.ctrlKey) return;
     if (target instanceof Element && target.matches(typedIn)) return;
@@ -360,7 +367,7 @@ export function CarouselContent({
       }
     >
       <div
-        ref={view}
+        ref={useJoinedRef(view, ref)}
         role="group"
         tabIndex={stops > 1 ? 0 : undefined}
         className={classes("ui-carousel__view", className)}
@@ -372,10 +379,22 @@ export function CarouselContent({
             ...style,
           } as CSSProperties
         }
-        onKeyDown={onKeyDown}
-        onScroll={onScrolled}
-        onPointerDown={onHand}
-        onWheel={onHand}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          if (!event.defaultPrevented) press(event);
+        }}
+        onScroll={(event) => {
+          onScroll?.(event);
+          onScrolled();
+        }}
+        onPointerDown={(event) => {
+          onPointerDown?.(event);
+          onHand();
+        }}
+        onWheel={(event) => {
+          onWheel?.(event);
+          onHand();
+        }}
         {...rest}
       >
         {items.map((item, at) => (
@@ -412,7 +431,11 @@ export type CarouselButtonProps = Omit<
 };
 
 // Goes back by as many items as are in view.
-export function CarouselPrevious({ label, ...rest }: CarouselButtonProps) {
+export function CarouselPrevious({
+  label,
+  onClick,
+  ...rest
+}: CarouselButtonProps) {
   const text = useUiText(texts, { previous: label });
   const { index, perView, goTo } = useCarousel();
   return (
@@ -421,7 +444,10 @@ export function CarouselPrevious({ label, ...rest }: CarouselButtonProps) {
       tone="ghost"
       disabled={index <= 0}
       focusableWhenDisabled
-      onClick={() => goTo(index - perView)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) goTo(index - perView);
+      }}
       {...rest}
     >
       <Icon icon={ChevronLeft} />
@@ -429,7 +455,7 @@ export function CarouselPrevious({ label, ...rest }: CarouselButtonProps) {
   );
 }
 
-export function CarouselNext({ label, ...rest }: CarouselButtonProps) {
+export function CarouselNext({ label, onClick, ...rest }: CarouselButtonProps) {
   const text = useUiText(texts, { next: label });
   const { index, stops, perView, goTo } = useCarousel();
   return (
@@ -438,7 +464,10 @@ export function CarouselNext({ label, ...rest }: CarouselButtonProps) {
       tone="ghost"
       disabled={index >= stops - 1}
       focusableWhenDisabled
-      onClick={() => goTo(index + perView)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) goTo(index + perView);
+      }}
       {...rest}
     >
       <Icon icon={ChevronRight} />

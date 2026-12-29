@@ -12,6 +12,7 @@ import {
 } from "react";
 import { type LayerStage, layerStage } from "./content-transition-layers";
 import { classes } from "./part";
+import { useJoinedRef } from "./use-joined-ref";
 import "./content-transition.css";
 
 export const layerClass = "ui-content-transition__layer";
@@ -46,6 +47,7 @@ export function ContentTransition({
   skeleton,
   animateHeight = true,
   className,
+  ref,
   ...rest
 }: ContentTransitionProps) {
   const target = `content ${String(value)}`;
@@ -102,7 +104,7 @@ export function ContentTransition({
   return (
     <div
       {...rest}
-      ref={root}
+      ref={useJoinedRef(root, ref)}
       className={classes("ui-content-transition", className)}
       data-exchanging={kept.length > 1 || undefined}
     >

@@ -9,6 +9,7 @@ import { Icon } from "./icon";
 import { MessageEditor } from "./message-editor";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./message-queue.css";
 
 export interface QueuedMessage {
@@ -77,6 +78,7 @@ export function MessageQueue({
   sendNowLabel,
   saveLabel,
   className,
+  ref,
   ...rest
 }: MessageQueueProps) {
   const text = useUiText(
@@ -183,7 +185,7 @@ export function MessageQueue({
       <ul
         aria-label={text.label}
         {...rest}
-        ref={list}
+        ref={useJoinedRef(list, ref)}
         className={classes("ui-message-queue", className)}
       >
         {rows.map(({ id, text: message, leaving }) => (

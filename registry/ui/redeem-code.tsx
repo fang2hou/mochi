@@ -253,6 +253,7 @@ export function RedeemCode({
                 size="large"
                 inputClassName="ui-redeem-code__field"
                 {...noLogin}
+                autoComplete="off"
                 autoCapitalize="characters"
                 autoCorrect="off"
                 spellCheck={false}

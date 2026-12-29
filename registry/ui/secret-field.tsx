@@ -10,6 +10,7 @@ import { Input, type InputProps } from "./input";
 import { noLogin } from "./no-login";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./secret-field.css";
 
 const texts = {
@@ -28,13 +29,7 @@ const texts = {
 
 export interface SecretFieldProps extends Omit<
   InputProps,
-  | "type"
-  | "trailing"
-  | "value"
-  | "defaultValue"
-  | "onValueChange"
-  | "readOnly"
-  | "ref"
+  "type" | "trailing" | "value" | "defaultValue" | "onValueChange" | "readOnly"
 > {
   readonly value?: string;
   readonly defaultValue?: string;
@@ -61,6 +56,7 @@ export function SecretField({
   disabled = false,
   className,
   inputClassName,
+  ref,
   ...rest
 }: SecretFieldProps) {
   const text = useUiText(texts, {
@@ -70,6 +66,7 @@ export function SecretField({
     keep: keepLabel,
   });
   const field = useRef<HTMLInputElement>(null);
+  const hold = useJoinedRef(field, ref);
   const [own, setOwn] = useState(defaultValue);
   const [isSeen, setSeen] = useState(false);
   const [replaced, setReplaced] = useState<string>();
@@ -90,13 +87,14 @@ export function SecretField({
   const icon = fieldIconSize[size];
   return (
     <Input
-      ref={field}
+      ref={hold}
       {...noLogin}
       size={size}
       disabled={disabled}
       className={className}
       inputClassName={classes("ui-secret-field__letters", inputClassName)}
       data-hidden={isSeen ? undefined : ""}
+      autoComplete="off"
       autoCapitalize="none"
       autoCorrect="off"
       spellCheck={false}

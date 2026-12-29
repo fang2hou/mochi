@@ -32,6 +32,7 @@ import { SkeletonGroup, SkeletonShape } from "./skeleton-shape";
 import { TextMorph } from "./text-morph";
 import { watchSize } from "./together";
 import { type UiTexts, useUiLocale, useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./chart.css";
 
 const texts: UiTexts<"chart" | "empty" | "total" | "share" | "trend"> = {
@@ -1124,6 +1125,7 @@ export function Sparkline({
   label,
   valueFormat,
   className,
+  ref,
   ...rest
 }: SparklineProps) {
   const locale = useUiLocale();
@@ -1159,7 +1161,7 @@ export function Sparkline({
     .replace("{low}", write(least));
   return (
     <span
-      ref={root}
+      ref={useJoinedRef(root, ref)}
       role="img"
       aria-label={[label, values.length === 0 ? text.empty : spoken]
         .filter(Boolean)

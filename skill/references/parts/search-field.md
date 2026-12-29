@@ -6,7 +6,7 @@ Search or filter input with a clear button.
 bunx --bun shadcn@latest add fang2hou/mochi/search-field
 ```
 
-Files: `search-field.tsx`, `search-field.css`. Comes with: `field-box`, `icon`, `input`, `is-composing`, `part`, `press`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `search-field.tsx`, `search-field.css`. Comes with: `field-box`, `icon`, `input`, `is-composing`, `part`, `press`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

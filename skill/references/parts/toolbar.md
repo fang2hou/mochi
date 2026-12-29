@@ -8,7 +8,7 @@ Not for: page-level actions (`page-header`).
 bunx --bun shadcn@latest add fang2hou/mochi/toolbar
 ```
 
-Files: `toolbar.tsx`, `toolbar.css`. Comes with: `button`, `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `toolbar.tsx`, `toolbar.css`. Comes with: `button`, `icon`, `part`, `press`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 

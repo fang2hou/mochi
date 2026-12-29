@@ -23,6 +23,7 @@ import { pressClass } from "./press";
 import { type Step, together, watchSize } from "./together";
 import { Tooltip } from "./tooltip";
 import { type UiTexts, useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import "./breadcrumb.css";
 
 const texts: UiTexts<"label" | "more"> = {
@@ -136,6 +137,7 @@ export function BreadcrumbList({
   moreLabel,
   className,
   children,
+  ref,
   ...rest
 }: BreadcrumbListProps) {
   const list = useRef<HTMLOListElement>(null);
@@ -157,7 +159,7 @@ export function BreadcrumbList({
   const pieces = placed(false);
   return (
     <ol
-      ref={list}
+      ref={useJoinedRef(list, ref)}
       className={classes("ui-breadcrumb__list", className)}
       {...rest}
     >
@@ -245,6 +247,7 @@ export type BreadcrumbPageProps = ComponentProps<"span">;
 export function BreadcrumbPage({
   className,
   children,
+  onPointerEnter,
   ...rest
 }: BreadcrumbPageProps) {
   const [isCut, setIsCut] = useState(false);
@@ -256,9 +259,11 @@ export function BreadcrumbPage({
           "ui-breadcrumb__name ui-breadcrumb__page ui-content",
           className,
         )}
-        onPointerEnter={({ currentTarget }) =>
-          setIsCut(currentTarget.scrollWidth > currentTarget.clientWidth)
-        }
+        onPointerEnter={(event) => {
+          const { scrollWidth, clientWidth } = event.currentTarget;
+          setIsCut(scrollWidth > clientWidth);
+          onPointerEnter?.(event);
+        }}
         {...rest}
       >
         {children}

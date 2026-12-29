@@ -28,17 +28,39 @@ const tillTexts = {
   ja: {
     copy: "番号をコピー",
     copied: "コピーしました",
+    failed: "コピーできませんでした",
     wallet: "カードウォレット",
   },
-  zh: { copy: "复制卡号", copied: "已复制", wallet: "卡包" },
-  "zh-Hant": { copy: "複製卡號", copied: "已複製", wallet: "卡夾" },
-  ko: { copy: "번호 복사", copied: "복사됨", wallet: "카드 지갑" },
+  zh: {
+    copy: "复制卡号",
+    copied: "已复制",
+    failed: "复制失败",
+    wallet: "卡包",
+  },
+  "zh-Hant": {
+    copy: "複製卡號",
+    copied: "已複製",
+    failed: "無法複製",
+    wallet: "卡夾",
+  },
+  ko: {
+    copy: "번호 복사",
+    copied: "복사됨",
+    failed: "복사 실패",
+    wallet: "카드 지갑",
+  },
   fr: {
     copy: "Copier le numéro",
     copied: "Copié",
+    failed: "Impossible de copier",
     wallet: "Portefeuille de cartes",
   },
-  en: { copy: "Copy number", copied: "Copied", wallet: "Card wallet" },
+  en: {
+    copy: "Copy number",
+    copied: "Copied",
+    failed: "Couldn’t copy",
+    wallet: "Card wallet",
+  },
 };
 
 interface Wallet {
@@ -101,6 +123,7 @@ function CodeNumber({
       aria-label={`${written} ${words.copy}`}
       feedback={state}
       doneLabel={words.copied}
+      failedLabel={words.failed}
       trailing={<Icon icon={Copy} size={14} />}
       onClick={() =>
         void run(async () => navigator.clipboard.writeText(number))

@@ -21,16 +21,20 @@
     pointer-events: none;
   }
 
-  .ui-feedback-button[data-feedback="done"]
+  .ui-feedback-button:is([data-feedback="done"], [data-feedback="failed"])
     .ui-feedback-button__face[data-face="content"],
   .ui-feedback-button:not([data-feedback="done"])
-    .ui-feedback-button__face[data-face="done"] {
+    .ui-feedback-button__face[data-face="done"],
+  .ui-feedback-button:not([data-feedback="failed"])
+    .ui-feedback-button__face[data-face="failed"] {
     opacity: 0;
     scale: 0.92;
   }
 
   .ui-feedback-button[data-feedback="done"]
-    .ui-feedback-button__face[data-face="done"] {
+    .ui-feedback-button__face[data-face="done"],
+  .ui-feedback-button[data-feedback="failed"]
+    .ui-feedback-button__face[data-face="failed"] {
     transition:
       opacity var(--fade-in),
       scale var(--fade-in);
@@ -55,7 +59,10 @@
     scale: 0.8;
   }
 
-  .ui-button.ui-feedback-button:not([data-feedback="idle"]) {
+  .ui-button.ui-feedback-button:is(
+      [data-feedback="working"],
+      [data-feedback="done"]
+    ) {
     cursor: default;
   }
 
@@ -68,6 +75,16 @@
       color var(--duration-press) var(--ease);
     background: var(--color-success);
     color: var(--color-on-solid);
+  }
+
+  /* As a soft button of danger, so the sign has the ground its colour is made for. */
+  .ui-button.ui-feedback-button[data-feedback="failed"] {
+    --press-ink: var(--color-quiet-press);
+    --button-hover: 9%;
+    --button-pressed: 21%;
+    --press-line: var(--color-danger-line);
+    background: var(--color-control);
+    color: var(--color-danger);
   }
 
   .ui-drawn-check path {

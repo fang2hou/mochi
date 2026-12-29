@@ -31,6 +31,9 @@ export const texts = defineTexts({
     atRest: "待機中",
     workingTitle: "処理中",
     doneTitle: "完了",
+    failedTitle: "失敗",
+    failedNote: "スクリーンリーダーに通知され、すぐに押し直せます。",
+    notSaved: "保存できませんでした",
     thinking: "処理中のドット",
     check: "完了のチェックマーク",
     states: "状態",
@@ -59,6 +62,9 @@ export const texts = defineTexts({
     atRest: "默认",
     workingTitle: "处理中",
     doneTitle: "已完成",
+    failedTitle: "失败",
+    failedNote: "向屏幕阅读器播报失败状态，且可立即再次点击。",
+    notSaved: "保存失败",
     thinking: "等待圆点",
     check: "完成对勾",
     states: "状态",
@@ -86,6 +92,10 @@ export const texts = defineTexts({
     atRest: "Idle",
     workingTitle: "Working",
     doneTitle: "Done",
+    failedTitle: "Failed",
+    failedNote:
+      "Announces the failure to screen readers and can be pressed again right away.",
+    notSaved: "Couldn’t save",
     thinking: "Loading dots",
     check: "Animated checkmark",
     states: "States",
@@ -245,6 +255,26 @@ function Done() {
   );
 }
 
+function Failed() {
+  const t = useTexts(texts);
+  const { state, run } = useFeedback();
+  const save = async () => {
+    await new Promise<void>((done) => setTimeout(done, 1400));
+    throw new Error("No connection");
+  };
+  return (
+    <FeedbackButton
+      tone="primary"
+      feedback={state}
+      failedLabel={t.notSaved}
+      leading={<Icon icon={Save} />}
+      onClick={() => void run(save)}
+    >
+      {t.saveChanges}
+    </FeedbackButton>
+  );
+}
+
 function ThinkingDots() {
   const t = useTexts(texts);
   return (
@@ -347,6 +377,7 @@ export default function FeedbackDemo() {
       <Example title={t.atRest} of={AtRest} />
       <Example title={t.workingTitle} note={t.statesNote} of={Working} />
       <Example title={t.doneTitle} of={Done} />
+      <Example title={t.failedTitle} note={t.failedNote} of={Failed} />
       <Example title={t.thinking} of={ThinkingDots} />
       <Example title={t.check} of={Check} />
       <Example title={t.scene} note={t.sceneNote} of={ToTheEnd} />

@@ -10,8 +10,8 @@ test("a language tag maps to one of the five languages", () => {
   expect(languageOf("EN_us")).toBe("en");
 });
 
-test("a page without a language is Japanese, any other language reads English", () => {
-  expect(languageOf("")).toBe("ja");
+test("a page without a language reads English, as any other language does", () => {
+  expect(languageOf("")).toBe("en");
   expect(languageOf("de")).toBe("en");
   expect(languageOf("not a tag")).toBe("en");
   expect(localeOf("pt_BR")).toBe("pt-BR");

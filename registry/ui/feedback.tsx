@@ -7,22 +7,26 @@ import {
   useRef,
   useState,
 } from "react";
+import { useAnnouncement } from "./announcement";
 import { Button, type ButtonProps } from "./button";
 import { successGlow } from "./success-glow";
 import { classes } from "./part";
 import { ShimmerText } from "./shimmer-text";
 import { Spinner } from "./spinner";
+import { StateSign } from "./state-sign";
 import { useUiText } from "./ui-text";
 import "./rest-unseen";
 import "./feedback.css";
 
-export type Feedback = "idle" | "working" | "done";
+export type Feedback = "idle" | "working" | "done" | "failed";
 
 const doneHoldMs = 1600;
+// Longer than the check: nobody waits for it.
+const failedHoldMs = 3000;
 const checkDrawnMs = 340;
 
 export interface FeedbackOptions {
-  // Is given what the task has thrown, for the page to say so. Without it the error goes to the console.
+  // Is given what the task has thrown, for the page to say why. Without it the error goes to the console.
   readonly onError?: (error: unknown) => void;
 }
 
@@ -39,18 +43,23 @@ export function useFeedback({
   useEffect(() => {
     told.current = onError;
   }, [onError]);
+  // A task that throws has failed; one that answers `false` has ended without a word, for the page says it itself.
   const run = useCallback(async (task: () => Promise<boolean | void>) => {
     window.clearTimeout(timer.current);
     setState("working");
-    let succeeded = false;
+    let end: Feedback;
     try {
-      succeeded = (await task()) !== false;
+      end = (await task()) === false ? "idle" : "done";
     } catch (error) {
+      end = "failed";
       told.current(error);
     }
-    setState(succeeded ? "done" : "idle");
-    if (succeeded)
-      timer.current = window.setTimeout(() => setState("idle"), doneHoldMs);
+    setState(end);
+    if (end !== "idle")
+      timer.current = window.setTimeout(
+        () => setState("idle"),
+        end === "done" ? doneHoldMs : failedHoldMs,
+      );
   }, []);
   return { state, run };
 }
@@ -99,16 +108,27 @@ export function DrawnCheck({ size = 20, className, ...rest }: GlyphProps) {
   );
 }
 
+// By itself, so the button is not drawn anew for its words.
+function Said({ text }: { readonly text: string | undefined }) {
+  const { region, announce } = useAnnouncement();
+  useEffect(() => {
+    if (text !== undefined) announce(text);
+  }, [text, announce]);
+  return region;
+}
+
 export type FeedbackButtonProps = ButtonProps & {
   readonly feedback: Feedback;
   readonly workingLabel?: string;
   readonly doneLabel?: string;
+  readonly failedLabel?: string;
 };
 
 export function FeedbackButton({
   feedback,
   workingLabel,
   doneLabel,
+  failedLabel,
   leading,
   trailing,
   children,
@@ -116,15 +136,27 @@ export function FeedbackButton({
   onClick,
   ...rest
 }: FeedbackButtonProps) {
-  const text = useUiText({
-    ja: { working: "処理中", done: "完了しました" },
-    zh: { working: "处理中", done: "已完成" },
-    "zh-Hant": { working: "處理中", done: "已完成" },
-    ko: { working: "처리 중", done: "완료" },
-    fr: { working: "En cours", done: "Terminé" },
-    en: { working: "Working", done: "Done" },
-  });
-  const busy = feedback !== "idle";
+  const text = useUiText(
+    {
+      ja: {
+        working: "処理中",
+        done: "完了しました",
+        failed: "失敗しました",
+      },
+      zh: { working: "处理中", done: "已完成", failed: "操作失败" },
+      "zh-Hant": { working: "處理中", done: "已完成", failed: "操作失敗" },
+      ko: { working: "처리 중", done: "완료", failed: "실패" },
+      fr: { working: "En cours", done: "Terminé", failed: "Échec" },
+      en: { working: "Working", done: "Done", failed: "Failed" },
+    },
+    { working: workingLabel, done: doneLabel, failed: failedLabel },
+  );
+  const busy = feedback === "working" || feedback === "done";
+  const said = feedback === "idle" ? undefined : text[feedback];
+  // Beside the button only once there is something to say, and not for a state it came with.
+  const [first] = useState(feedback);
+  const [isHeard, setIsHeard] = useState(false);
+  if (!isHeard && feedback !== first) setIsHeard(true);
   const pressed = useRef<HTMLElement>(null);
   useEffect(() => {
     if (feedback === "working") return;
@@ -135,19 +167,13 @@ export function FeedbackButton({
       });
     pressed.current = null;
   }, [feedback]);
-  return (
+  const button = (
     <Button
       {...rest}
       className={classes("ui-feedback-button", className)}
       data-feedback={feedback}
       aria-busy={feedback === "working" || undefined}
-      aria-label={
-        feedback === "working"
-          ? (workingLabel ?? text.working)
-          : feedback === "done"
-            ? (doneLabel ?? text.done)
-            : rest["aria-label"]
-      }
+      aria-label={said ?? rest["aria-label"]}
       onClick={(event) => {
         if (busy) {
           event.preventDefault();
@@ -160,7 +186,7 @@ export function FeedbackButton({
       <span
         className="ui-feedback-button__face"
         data-face="content"
-        aria-hidden={busy || undefined}
+        aria-hidden={said !== undefined || undefined}
       >
         {leading !== undefined && (
           <span className="ui-feedback-button__lead">
@@ -176,6 +202,15 @@ export function FeedbackButton({
       <span className="ui-feedback-button__face" data-face="done" aria-hidden>
         {feedback === "done" && <DrawnCheck />}
       </span>
+      <span className="ui-feedback-button__face" data-face="failed" aria-hidden>
+        {feedback === "failed" && <StateSign tone="danger" size={20} />}
+      </span>
     </Button>
+  );
+  return (
+    <>
+      {button}
+      {isHeard && <Said text={said} />}
+    </>
   );
 }
