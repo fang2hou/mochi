@@ -16,8 +16,8 @@ const codeTexts = {
   ja: {
     code: "支払い用QRコード",
     left: "残り",
-    over: "コードの有効期限が切れました",
-    renew: "コードを再発行",
+    over: "コードの期限が切れました",
+    renew: "新しいコードを取得",
   },
   zh: {
     code: "付款二维码",
@@ -28,12 +28,12 @@ const codeTexts = {
   "zh-Hant": {
     code: "付款 QR Code",
     left: "剩餘時間",
-    over: "此條碼已過期",
-    renew: "重新產生條碼",
+    over: "付款碼已過期",
+    renew: "取得新付款碼",
   },
   ko: {
     code: "결제용 QR 코드",
-    left: "유효 시간",
+    left: "남은 시간",
     over: "만료된 코드입니다",
     renew: "코드 다시 받기",
   },

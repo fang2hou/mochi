@@ -1,5 +1,5 @@
 import { AgentIcon } from "../../registry/ui/agent-icons";
-import { SubAgent } from "../../registry/ui/sub-agent";
+import { Subagent } from "../../registry/ui/sub-agent";
 import { defineTexts, useTexts } from "../src/language";
 import { Scene, useBeats } from "../src/scene";
 import "./sub-agent.css";
@@ -10,7 +10,7 @@ export const texts = defineTexts({
   en: ["Book hotel", "Get tickets"],
 });
 
-export default function SubAgentScene() {
+export default function SubagentScene() {
   const jobs = useTexts(texts);
   const beat = useBeats(420, 1100);
   return (
@@ -25,7 +25,7 @@ export default function SubAgentScene() {
         </svg>
         <div>
           {jobs.map((job) => (
-            <SubAgent key={job} name={job} text="" state="done" />
+            <Subagent key={job} name={job} text="" state="done" />
           ))}
         </div>
       </div>

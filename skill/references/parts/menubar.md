@@ -20,7 +20,7 @@ Files: `menubar.tsx`, `menubar.css`. Comes with: `menu`, `part`, `press`. npm: `
 - `MenubarCheckboxItem`: `className?: string`; plus the props of Base UI `Menu.CheckboxItem`
 - `MenubarGroup`: `className?: string`; plus the props of Base UI `Menu.Group`
 - `MenubarItem`: `className?: string`, `tone?: MenuItemTone`; plus the props of Base UI `Menu.Item`
-- `MenubarLabel`: `className?: string`; plus the props of Base UI `Menu.GroupLabel`
+- `MenubarGroupLabel`: `className?: string`; plus the props of Base UI `Menu.GroupLabel`
 - `MenubarLinkItem`: `className?: string`; plus the props of Base UI `Menu.LinkItem`
 - `MenubarRadioGroup`: `className?: string`, `ref?: Ref<HTMLDivElement>`; plus the props of Base UI `Menu.RadioGroup`
 - `MenubarRadioItem`: `className?: string`; plus the props of Base UI `Menu.RadioItem`

@@ -15,7 +15,7 @@ import {
   ContextMenuContent,
   ContextMenuGroup,
   ContextMenuItem,
-  ContextMenuLabel,
+  ContextMenuGroupLabel,
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
   ContextMenuSeparator,
@@ -36,7 +36,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "コンテキストメニュー", zh: "右键菜单", en: "Context menu" },
+  title: { ja: "コンテキストメニュー", zh: "上下文菜单", en: "Context menu" },
   group: "actions",
 };
 
@@ -173,7 +173,7 @@ function RadioItems() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuGroup>
-          <ContextMenuLabel>{t.sort}</ContextMenuLabel>
+          <ContextMenuGroupLabel>{t.sort}</ContextMenuGroupLabel>
           <ContextMenuRadioGroup value={order} onValueChange={setOrder}>
             <ContextMenuRadioItem value="name">{t.byName}</ContextMenuRadioItem>
             <ContextMenuRadioItem value="date">{t.byDate}</ContextMenuRadioItem>

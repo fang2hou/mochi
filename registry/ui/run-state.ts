@@ -12,7 +12,7 @@ export function runStateOf(states: readonly AgentStepState[]): RunState {
 }
 
 const finished: ByLanguage<(steps: number) => string> = {
-  ja: (steps) => `${steps}${steps < 10 ? "つ" : ""}の手順を完了`,
+  ja: (steps) => `手順を${steps}件完了`,
   zh: (steps) => `已完成 ${steps} 个步骤`,
   "zh-Hant": (steps) => `已完成 ${steps} 個步驟`,
   ko: (steps) => `${steps}단계 완료`,
@@ -35,7 +35,7 @@ const doneOf: ByLanguage<(done: number, steps: number) => string> = {
   zh: (done, steps) => `已完成 ${done} 步，共 ${steps} 步`,
   "zh-Hant": (done, steps) => `已完成 ${done} 步，共 ${steps} 步`,
   ko: (done, steps) => `${steps}단계 중 ${done}단계 완료`,
-  fr: (done, steps) => `${done} sur ${steps} terminée${done > 1 ? "s" : ""}`,
+  fr: (done, steps) => `Étapes terminées : ${done} sur ${steps}`,
   en: (done, steps) => `${done} of ${steps} done`,
 };
 

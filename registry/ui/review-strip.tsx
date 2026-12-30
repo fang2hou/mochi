@@ -136,8 +136,8 @@ export function ReviewStrip({
         next: "下一项",
       },
       "zh-Hant": {
-        label: "覆核進度",
-        done: "全部確認完畢",
+        label: "確認進度",
+        done: "已全部確認",
         previous: "上一項",
         next: "下一項",
       },
@@ -148,7 +148,7 @@ export function ReviewStrip({
         next: "다음 항목",
       },
       fr: {
-        label: "Avancement de la relecture",
+        label: "Progression des vérifications",
         done: "Tout est vérifié",
         previous: "Élément précédent",
         next: "Élément suivant",

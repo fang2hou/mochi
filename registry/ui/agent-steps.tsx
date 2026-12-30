@@ -83,8 +83,8 @@ export function AgentSteps({
   const { failed } = useUiText(
     {
       ja: { failed: "途中で停止しました" },
-      zh: { failed: "中途停止" },
-      "zh-Hant": { failed: "未完成即停止" },
+      zh: { failed: "任务未完成" },
+      "zh-Hant": { failed: "執行未完成" },
       ko: { failed: "실행이 중단되었습니다" },
       fr: { failed: "Interrompu avant la fin" },
       en: { failed: "Stopped before finishing" },

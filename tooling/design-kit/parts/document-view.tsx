@@ -1,6 +1,6 @@
 import {
   DocumentPage,
-  DocumentPlace,
+  DocumentRegion,
   DocumentView,
 } from "../../../registry/ui/document-view";
 import { describePart, yesOrNo } from "../description";
@@ -29,7 +29,7 @@ export default describePart({
         <p>Invoice for March</p>
         <p>Room hire, two days</p>
         <p>
-          Total <DocumentPlace id="total">$640.00</DocumentPlace>
+          Total <DocumentRegion id="total">$640.00</DocumentRegion>
         </p>
       </DocumentPage>
     </DocumentView>

@@ -203,7 +203,7 @@ export const texts = defineTexts({
     connect: "连接",
     add: "添加服务器",
     added: (name: string) => `已添加“${name}”`,
-    addedText: "从下一条消息起，智能体即可使用该服务器。",
+    addedText: "从下一条消息起，Agent 即可使用该服务器。",
     addAnother: "继续添加",
     always: "允许",
     ask: "询问",
@@ -254,7 +254,7 @@ export const texts = defineTexts({
     signInAgainText: "登录已于12月21日过期。工具权限设置已保留。",
     signInButton: "登录",
     away: "服务器无响应",
-    awayText: "自9:40起未收到响应。在此期间，智能体将暂不使用该服务器。",
+    awayText: "自9:40起未收到响应。在此期间，Agent 将暂不使用该服务器。",
     tryAgain: "重试",
     noTools: "此服务器未提供任何工具",
     noToolsText:

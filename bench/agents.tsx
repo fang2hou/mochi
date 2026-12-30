@@ -20,7 +20,7 @@ import { ContextMeter } from "../registry/ui/context-meter";
 import { Dictation } from "../registry/ui/dictation";
 import {
   DocumentPage,
-  DocumentPlace,
+  DocumentRegion,
   DocumentView,
 } from "../registry/ui/document-view";
 import { FindingList } from "../registry/ui/finding-list";
@@ -43,7 +43,7 @@ import { Reasoning } from "../registry/ui/reasoning";
 import { Recording } from "../registry/ui/recording";
 import { type ReviewItem, ReviewStrip } from "../registry/ui/review-strip";
 import { SourceConflict } from "../registry/ui/source-conflict";
-import { SubAgent } from "../registry/ui/sub-agent";
+import { Subagent } from "../registry/ui/sub-agent";
 import { Suggestion, SuggestionList } from "../registry/ui/suggestion";
 import { Terminal } from "../registry/ui/terminal";
 import {
@@ -463,7 +463,7 @@ export const agents = {
   },
   "sub-agent": {
     mochi: ({ turn }) => (
-      <SubAgent
+      <Subagent
         name="Venue"
         text={`Looked at ${turn} rooms`}
         state="done"
@@ -625,8 +625,8 @@ export const agents = {
       <div style={{ width: 320, height: 240 }}>
         <DocumentView label="Receipt" place={turn % 2 === 0 ? "date" : "total"}>
           <DocumentPage>
-            <DocumentPlace id="date">4 March</DocumentPlace>
-            <DocumentPlace id="total">$43.60</DocumentPlace>
+            <DocumentRegion id="date">4 March</DocumentRegion>
+            <DocumentRegion id="total">$43.60</DocumentRegion>
           </DocumentPage>
         </DocumentView>
       </div>

@@ -22,7 +22,7 @@ import {
   MenuContent,
   MenuGroup,
   MenuItem,
-  MenuLabel,
+  MenuGroupLabel,
   MenuLinkItem,
   MenuRadioGroup,
   MenuRadioItem,
@@ -378,14 +378,14 @@ function ViewOptions() {
       <MenuTrigger render={<Button tone="secondary" />}>{t.view}</MenuTrigger>
       <MenuContent align="start">
         <MenuRadioGroup value={density} onValueChange={setDensity}>
-          <MenuLabel>{t.rowHeight}</MenuLabel>
+          <MenuGroupLabel>{t.rowHeight}</MenuGroupLabel>
           <MenuRadioItem value="compact">{t.compact}</MenuRadioItem>
           <MenuRadioItem value="regular">{t.regular}</MenuRadioItem>
           <MenuRadioItem value="relaxed">{t.relaxed}</MenuRadioItem>
         </MenuRadioGroup>
         <MenuSeparator />
         <MenuGroup>
-          <MenuLabel>{t.columns}</MenuLabel>
+          <MenuGroupLabel>{t.columns}</MenuGroupLabel>
           <MenuCheckboxItem checked={showOwner} onCheckedChange={setShowOwner}>
             {t.owner}
           </MenuCheckboxItem>

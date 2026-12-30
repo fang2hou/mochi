@@ -240,12 +240,12 @@ export function MessageRating({
 }: MessageRatingProps) {
   const text = useUiText(
     {
-      ja: { good: "良い回答", bad: "良くない回答" },
-      zh: { good: "回答得好", bad: "回答得不好" },
-      "zh-Hant": { good: "回覆有幫助", bad: "回覆需改進" },
-      ko: { good: "좋은 답변", bad: "아쉬운 답변" },
-      fr: { good: "Bonne réponse", bad: "Mauvaise réponse" },
-      en: { good: "Good response", bad: "Bad response" },
+      ja: { good: "役に立った", bad: "役に立たなかった" },
+      zh: { good: "回答有帮助", bad: "回答没帮助" },
+      "zh-Hant": { good: "回覆有幫助", bad: "回覆沒幫助" },
+      ko: { good: "도움이 됐어요", bad: "도움이 안 됐어요" },
+      fr: { good: "Réponse utile", bad: "Réponse peu utile" },
+      en: { good: "Helpful response", bad: "Unhelpful response" },
     },
     { good: goodLabel, bad: badLabel },
   );

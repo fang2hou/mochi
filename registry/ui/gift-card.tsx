@@ -20,7 +20,7 @@ const giftTexts = {
     name: "ギフトカード",
     balance: "残高",
     amount: "金額",
-    of: "額面{amount}",
+    of: "もとの金額 {amount}",
     from: "{name}より",
     look: "デザイン",
     plain: "無地",
@@ -32,7 +32,7 @@ const giftTexts = {
     name: "礼品卡",
     balance: "余额",
     amount: "面额",
-    of: "面额 {amount}",
+    of: "原金额 {amount}",
     from: "来自{name}",
     look: "卡面",
     plain: "纯色",
@@ -44,7 +44,7 @@ const giftTexts = {
     name: "禮物卡",
     balance: "餘額",
     amount: "面額",
-    of: "面額 {amount}",
+    of: "原始金額 {amount}",
     from: "來自{name}",
     look: "款式",
     plain: "素面",
@@ -236,7 +236,7 @@ export function GiftCard({
   );
 }
 
-export interface GiftCardLookChoiceProps {
+export interface GiftCardDesignPickerProps {
   readonly value: GiftCardLook;
   readonly onValueChange: (value: GiftCardLook) => void;
   readonly looks?: readonly GiftCardLook[];
@@ -249,7 +249,7 @@ export interface GiftCardLookChoiceProps {
 }
 
 // The looks as small cards, to choose one for a gift.
-export function GiftCardLookChoice({
+export function GiftCardDesignPicker({
   value,
   onValueChange,
   looks = ["plain", "mochi", "ribbon", "dots"],
@@ -258,7 +258,7 @@ export function GiftCardLookChoice({
   names,
   className,
   style,
-}: GiftCardLookChoiceProps) {
+}: GiftCardDesignPickerProps) {
   const words = useUiText(giftTexts, { look: label, ...names });
   return (
     <RadioGroup<GiftCardLook>

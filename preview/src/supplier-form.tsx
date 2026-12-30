@@ -7,7 +7,7 @@ import {
   CollapsibleTrigger,
 } from "../../registry/ui/collapsible";
 import { ContentTransition } from "../../registry/ui/content-transition";
-import { DocumentPlace, DocumentView } from "../../registry/ui/document-view";
+import { DocumentRegion, DocumentView } from "../../registry/ui/document-view";
 import {
   DrawnCheck,
   FeedbackButton,
@@ -56,7 +56,7 @@ function SupplierPage({ paper, fields }: SupplierPageProps) {
           {again !== undefined && (
             <p className="pv-paper__again">
               <span>{fields.get(again[0])?.label}</span>{" "}
-              <DocumentPlace id={again[0]}>{again[1]}</DocumentPlace>
+              <DocumentRegion id={again[0]}>{again[1]}</DocumentRegion>
             </p>
           )}
           <p>{paper.foot}</p>
@@ -69,9 +69,9 @@ function SupplierPage({ paper, fields }: SupplierPageProps) {
           <div key={id}>
             <dt>{label}</dt>
             <dd>
-              <DocumentPlace id={id}>
+              <DocumentRegion id={id}>
                 {printed ?? fields.get(id)?.value}
-              </DocumentPlace>
+              </DocumentRegion>
             </dd>
           </div>
         ))}

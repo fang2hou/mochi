@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Attachment } from "../../registry/ui/attachment";
 import {
   DocumentPage,
-  DocumentPlace,
+  DocumentRegion,
   DocumentView,
 } from "../../registry/ui/document-view";
 import { FindingList } from "../../registry/ui/finding-list";
@@ -102,10 +102,10 @@ function FromDocument() {
         <DocumentPage>
           <strong>{t.leaseTitle}</strong>
           <p>
-            <DocumentPlace id="rent">{t.rentWords}</DocumentPlace>
+            <DocumentRegion id="rent">{t.rentWords}</DocumentRegion>
           </p>
           <p>
-            <DocumentPlace id="notice">{t.noticeWords}</DocumentPlace>
+            <DocumentRegion id="notice">{t.noticeWords}</DocumentRegion>
           </p>
         </DocumentPage>
       </DocumentView>

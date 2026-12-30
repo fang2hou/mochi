@@ -22,7 +22,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "コンボボックス", zh: "搜索选择器", en: "Combobox" },
+  title: { ja: "コンボボックス", zh: "可搜索选择框", en: "Combobox" },
   group: "choices",
 };
 

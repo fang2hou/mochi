@@ -26,10 +26,10 @@ import "./till-card.css";
 
 const tillTexts = {
   ja: {
-    copy: "番号をコピー",
+    copy: "カード番号をコピー",
     copied: "コピーしました",
     failed: "コピーできませんでした",
-    wallet: "カードウォレット",
+    wallet: "カード一覧",
   },
   zh: {
     copy: "复制卡号",
@@ -44,22 +44,22 @@ const tillTexts = {
     wallet: "卡夾",
   },
   ko: {
-    copy: "번호 복사",
+    copy: "카드 번호 복사",
     copied: "복사됨",
     failed: "복사 실패",
     wallet: "카드 지갑",
   },
   fr: {
-    copy: "Copier le numéro",
+    copy: "Copier le numéro de carte",
     copied: "Copié",
     failed: "Impossible de copier",
     wallet: "Portefeuille de cartes",
   },
   en: {
-    copy: "Copy number",
+    copy: "Copy card number",
     copied: "Copied",
     failed: "Couldn’t copy",
-    wallet: "Card wallet",
+    wallet: "Cards",
   },
 };
 

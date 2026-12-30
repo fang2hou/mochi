@@ -7,7 +7,7 @@ export default {
       "Cet aperçu avance sur une horloge, sans son. Avec un fichier audio, passez () => audio.currentTime * 1000 à position.",
     hearing: "Transcription en direct",
     hearingNote:
-      "heardMs indique jusqu’où l’écoute est arrivée ; le texte et les repères s’affichent jusqu’à cet instant.",
+      "heardMs indique jusqu’où la transcription est disponible. Le texte et les repères ne s’affichent que jusqu’à ce point.",
     gap: "Passage inaudible",
     wave: "Onde seule, sans texte",
     label: "Appel avec la fleuriste",

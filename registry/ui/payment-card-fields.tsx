@@ -68,7 +68,7 @@ const fieldTexts = {
   },
   ko: {
     number: "카드 번호",
-    name: "카드 소유자 이름",
+    name: "카드에 적힌 이름",
     expiry: "유효기간",
     code: "보안 코드",
     expiryHint: "MM/YY",
@@ -83,7 +83,7 @@ const fieldTexts = {
   en: {
     number: "Card number",
     name: "Name on card",
-    expiry: "Expiry date",
+    expiry: "Expiration date",
     code: "Security code",
     expiryHint: "MM/YY",
   },

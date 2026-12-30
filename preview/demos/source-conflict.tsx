@@ -48,7 +48,7 @@ export const texts = defineTexts({
   },
   zh: {
     basic: "两处来源说法不一",
-    basicNote: "智能体不会替人取舍。点击即可选定，之后也能随时更改。",
+    basicNote: "Agent 不会替人取舍。点击即可选定，之后也能随时更改。",
     action: "试听原声片段",
     locked: "已锁定结果",
     question: "一共来多少人？",

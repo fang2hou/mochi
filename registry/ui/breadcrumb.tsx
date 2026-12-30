@@ -28,8 +28,8 @@ import "./breadcrumb.css";
 
 const texts: UiTexts<"label" | "more"> = {
   ja: { label: "パンくずリスト", more: "省略された階層を表示" },
-  zh: { label: "面包屑导航", more: "显示隐藏的层级" },
-  "zh-Hant": { label: "麵包屑導覽", more: "顯示隱藏的層級" },
+  zh: { label: "面包屑导航", more: "显示其余层级" },
+  "zh-Hant": { label: "麵包屑導覽", more: "顯示其餘層級" },
   ko: { label: "현재 위치", more: "숨겨진 경로 보기" },
   fr: { label: "Fil d’Ariane", more: "Afficher les niveaux masqués" },
   en: { label: "Breadcrumb", more: "Show hidden levels" },

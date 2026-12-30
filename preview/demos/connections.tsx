@@ -246,7 +246,7 @@ export const texts = defineTexts({
       "“周一简报”和“会议室预订”将停止运行，服务中的数据不会被删除。",
     addAccount: "添加其他账号",
     none: "暂未连接任何服务",
-    noneText: "连接服务后，智能体即可协助查阅信息或准备日常工作。",
+    noneText: "连接服务后，Agent 即可协助查阅信息或准备日常工作。",
     comma: "、",
     stage: "登录结果",
     stageWaiting: "等待中",

@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "メーター", zh: "用量条", en: "Meter" },
+  title: { ja: "メーター", zh: "计量条", en: "Meter" },
   group: "status",
 };
 
@@ -31,7 +31,7 @@ export const texts = defineTexts({
     basic: "基本用法",
     withLabel: "带标签与数值",
     tones: "色调",
-    tonesNote: "用来展示空间或额度的已用占比；任务执行进度改用进度条。",
+    tonesNote: "显示用量占总额度的比例。要显示任务完成进度，请用进度条。",
     usage: "用量",
     scene: "存储空间",
     sceneNote: "每一类最多可用 50 GB。",

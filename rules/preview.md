@@ -21,7 +21,7 @@ Read before you change a demo, an example, an example screen, a scene, a chat sc
 ## Example screens
 
 - A page of the group `screens` shows whole screens and has no part of its own: `group: "screens"` and a `topic`, one of `screenTopics`. `connections.tsx` is the model.
-- One page is one task, such as connecting a service, and has two to four examples: the screen with everything working (`flush`, a fixed height, `Page` or `CenteredPage` around it), and one in which its states are chosen by hand: loading, empty, failed.
+- One page is one task, such as connecting a service, and has two to four examples: the screen with everything working (`flush`, a fixed height, `Page` or `CenteredPage` around it), and one in which its states are chosen by hand: loading, empty, failed. A screen in which one goes through a whole task may stand alone and then has the whole width. The files that `document-making` hands out are written by `mise run documents`, so run it when their texts change.
 - Every screen works. One can press what looks as if one could, and what an app would ask a server for stands in one function with a short wait. One solid main button for a screen.
 - Reuse first, then a variant of a part, and a new part only when neither does it. What several screens need goes into the part and not into a page. A page shares only small components of its own file, and imports nothing but parts, icons and `useTexts`, for each example is copied by itself.
 - Its files: the demo, its purpose, `preview/scenes/<name>.tsx` with its sheet, `preview/texts/<language>/<name>.ts` and `scenes/<name>.ts` for each further language, and its name under `titles` in `preview/texts/<language>/frame.ts`. Look at it at 1280 and 390 px.

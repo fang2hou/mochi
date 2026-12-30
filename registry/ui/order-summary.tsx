@@ -47,8 +47,8 @@ export function OrderSummary({
   const text = useUiText(
     {
       ja: { total: "合計", now: "現在", before: "変更前" },
-      zh: { total: "合计", now: "当前", before: "变更前" },
-      "zh-Hant": { total: "合計", now: "目前", before: "變更前" },
+      zh: { total: "合计", now: "当前", before: "原合计" },
+      "zh-Hant": { total: "合計", now: "目前", before: "原合計" },
       ko: { total: "합계", now: "현재", before: "변경 전" },
       fr: { total: "Total", now: "Actuel", before: "Avant" },
       en: { total: "Total", now: "Now", before: "Before" },

@@ -48,7 +48,7 @@ const transitTexts = {
     topUp: "加值",
     after: "加值後餘額",
     sums: "加值金額",
-    trips: "近期紀錄",
+    trips: "近期搭乘紀錄",
   },
   ko: {
     name: "교통카드",
@@ -69,9 +69,9 @@ const transitTexts = {
     trips: "Derniers trajets",
   },
   en: {
-    name: "Travel card",
+    name: "Transit card",
     balance: "Balance",
-    riding: "On the way",
+    riding: "Trip in progress",
     topUp: "Top-up",
     after: "Balance after top-up",
     sums: "Top-up amount",

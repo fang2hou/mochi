@@ -8,7 +8,7 @@ import {
   useRef,
 } from "react";
 import type { AddressCountry, AddressSource } from "./address";
-import { AddressFilled } from "./address-filled";
+import { AddressAutofill } from "./address-filled";
 import { type AddressTexts, addressTexts } from "./address-texts";
 import { classes } from "./part";
 import { useUiText } from "./ui-text";
@@ -130,7 +130,7 @@ export function Address({
               value={written}
             />
           ))}
-        <AddressFilled
+        <AddressAutofill
           autoComplete={disabled ? "off" : autoComplete}
           withLine={!state.isFar && state.address.street === ""}
           onFill={(names, line) => void state.fill(names, line)}

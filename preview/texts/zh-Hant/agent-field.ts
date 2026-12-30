@@ -3,7 +3,8 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     readings: "挑選判讀結果",
-    readingsNote: "無法確定單一數值時可傳入 readings，點選即可套用並收合欄位。",
+    readingsNote:
+      "無法確定欄位值時，將候選值傳給 readings。選取候選值後，欄位會套用該值並收合。",
     long: "分組比對長編號",
     longNote: "長編號會分段顯示，並標示出有差異的數字。",
     tax: "統一編號",
@@ -15,9 +16,10 @@ export default {
     footer: "證明頁尾",
     table: "證明表格",
     changed: "資料變更提示",
-    changedNote: "透過 before 與 source 呈現原有紀錄及新數值的出處。",
+    changedNote: "用 before 顯示修改前的內容，用 source 標示新內容的來源。",
     certain: "已確定的欄位",
-    certainNote: "未傳入 asks 時欄位會保持精簡，點擊後仍可手動修改。",
+    certainNote:
+      "未傳入 asks 時不顯示待確認提示；有提供 onCheck 時，仍可展開欄位並手動修改。",
     empty: "找不到資料",
     choice: "固定選項",
     choiceNote: "設定 onlyReadings 可隱藏自行輸入的文字框。",

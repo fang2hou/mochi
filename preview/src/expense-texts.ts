@@ -313,7 +313,7 @@ export const expenseTexts = defineTexts<ExpenseTexts>({
   },
   zh: {
     title: "差旅报销",
-    note: "拍下 6 张票据即可生成报销单，只需确认智能体拿不准的几处。",
+    note: "拍下 6 张票据即可生成报销单，只需确认Agent 拿不准的几处。",
     ask: "这是杭州出差的票据，帮我整理一下报销单吧",
     currency: "CNY",
     sign: "¥",

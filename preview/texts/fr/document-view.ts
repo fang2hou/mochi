@@ -4,7 +4,7 @@ export default {
   texts: {
     basic: "Surligner une valeur",
     basicNote:
-      "Passez l’identifiant d’un DocumentPlace dans place pour le surligner au marqueur.",
+      "Passez l’identifiant d’un DocumentRegion dans place pour le surligner au marqueur.",
     close: "Cadrer de près",
     closeNote:
       'Avec zoom="close", la page se déplace vers chaque zone ciblée et l’agrandit.',

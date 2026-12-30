@@ -8,11 +8,11 @@ Not for: points of a conversation (`marker`), or versions of a sent message (`me
 bunx mochi@https://mochi.fang2hou.com/setup.tgz version-list
 ```
 
-Files: `version-list.tsx`, `version-list.css`. Comes with: `agent-icons`, `badge`, `button`, `icon`, `part`, `time-format`, `ui-text`, `use-time-zone`. npm: `lucide-react@^1.91.0`.
+Files: `version-list.tsx`, `version-list.css`. Comes with: `agent-icons`, `button`, `icon`, `part`, `scroll-area`, `time-format`, `ui-text`, `use-time-zone`.
 
 ## Components
 
-- `VersionList`: `versions: readonly TextVersion[]`, `shown?: string`, `onShow: (id: string) => void`, `onReturn?: (id: string) => void`, `timeZone?: string`, `label?: string`, `currentText?: string`, `returnLabel?: string`; plus the props of `<ol>`
+- `VersionList`: `versions: readonly TextVersion[]`, `shown?: string`, `onShow: (id: string) => void`, `onReturn?: (id: string) => void`, `timeZone?: string`, `label?: string`, `currentText?: string`, `returnLabel?: string`; plus the props of `<div>`
   - `versions`: The newest first; the first is the one in use.
   - `shown`: The one that is looked at.
   - `onReturn`: Brings an earlier one back. Add it as a new version, so that nothing gets lost.
@@ -20,7 +20,7 @@ Files: `version-list.tsx`, `version-list.css`. Comes with: `agent-icons`, `badge
 
 ## Types
 
-- `TextVersion`: `{ id: string; name: string; at: number; byAgent?: boolean }`
+- `TextVersion`: `{ id: string; name: string; at: number; byAgent?: boolean; extent?: string }`
 
 ## Sample
 

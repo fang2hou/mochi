@@ -136,7 +136,7 @@ export const texts = defineTexts({
     differencesNote:
       "以当前选中项为基准计算 differences，每次切换都会重新换算差值。",
     reasons: "附带推荐理由",
-    reasonsNote: "reason 会带上智能体标识，最多只将其中一项设为推荐。",
+    reasonsNote: "reason 会带上Agent 标识，最多只将其中一项设为推荐。",
     train: "前往长沙的列车",
     arrives: "11:59 到达",
     arrivesLater: "12:29 到达",

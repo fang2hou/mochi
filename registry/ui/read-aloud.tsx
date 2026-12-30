@@ -51,7 +51,7 @@ export function ReadAloud({
         stop: "読み上げを停止",
         playing: "読み上げています",
         paused: "一時停止しました",
-        stopped: "読み上げを終了しました",
+        stopped: "読み上げを停止しました",
       },
       zh: {
         read: "朗读",
@@ -60,7 +60,7 @@ export function ReadAloud({
         stop: "停止朗读",
         playing: "正在朗读",
         paused: "已暂停朗读",
-        stopped: "朗读结束",
+        stopped: "已停止朗读",
       },
       "zh-Hant": {
         read: "朗讀",
@@ -69,7 +69,7 @@ export function ReadAloud({
         stop: "停止朗讀",
         playing: "正在朗讀",
         paused: "已暫停朗讀",
-        stopped: "朗讀結束",
+        stopped: "已停止朗讀",
       },
       ko: {
         read: "소리 내어 읽기",
@@ -78,7 +78,7 @@ export function ReadAloud({
         stop: "읽기 중지",
         playing: "읽고 있습니다",
         paused: "일시 정지했습니다",
-        stopped: "읽기를 마쳤습니다",
+        stopped: "읽기를 중지했습니다",
       },
       fr: {
         read: "Lire à voix haute",

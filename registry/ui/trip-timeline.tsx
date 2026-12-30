@@ -78,20 +78,20 @@ const gapWords: ByLanguage<
   Readonly<Record<TripGap["state"], (time: string) => string>>
 > = {
   ja: {
-    tight: (time) => `余裕は${time}のみ`,
+    tight: (time) => `あと${time}しかありません`,
     short: (time) => `${time}の余裕`,
     free: (time) => `${time}の空き`,
     missed: (time) => `${time}遅れ`,
   },
   zh: {
     tight: (time) => `仅剩 ${time}`,
-    short: (time) => `富余 ${time}`,
+    short: (time) => `还有 ${time}`,
     free: (time) => `空闲 ${time}`,
     missed: (time) => `晚了 ${time}`,
   },
   "zh-Hant": {
     tight: (time) => `只剩 ${time}`,
-    short: (time) => `有 ${time} 緩衝`,
+    short: (time) => `還有 ${time}`,
     free: (time) => `空檔 ${time}`,
     missed: (time) => `晚了 ${time}`,
   },
@@ -99,13 +99,13 @@ const gapWords: ByLanguage<
     tight: (time) => `여유 ${time}뿐`,
     short: (time) => `여유 ${time}`,
     free: (time) => `빈 시간 ${time}`,
-    missed: (time) => `${time} 늦음`,
+    missed: (time) => `${time} 부족`,
   },
   fr: {
     tight: (time) => `Seulement ${time} de marge`,
     short: (time) => `${time} de marge`,
     free: (time) => `${time} de libre`,
-    missed: (time) => `${time} trop tard`,
+    missed: (time) => `Il manque ${time}`,
   },
   en: {
     tight: (time) => `Only ${time} to spare`,

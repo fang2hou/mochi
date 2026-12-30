@@ -20,7 +20,7 @@ Files: `menu.tsx`, `menu.css`. Comes with: `floating-placement`, `icon`, `part`,
 - `MenuItem`: `className?: string`, `tone?: MenuItemTone`; plus the props of Base UI `Menu.Item`
 - `MenuLinkItem`: `className?: string`; plus the props of Base UI `Menu.LinkItem`
 - `MenuGroup`: `className?: string`; plus the props of Base UI `Menu.Group`
-- `MenuLabel`: `className?: string`; plus the props of Base UI `Menu.GroupLabel`
+- `MenuGroupLabel`: `className?: string`; plus the props of Base UI `Menu.GroupLabel`
 - `MenuSeparator`: `className?: string`; plus the props of Base UI `Menu.Separator`
 - `MenuRadioGroup`: `className?: string`, `ref?: Ref<HTMLDivElement>`; plus the props of Base UI `Menu.RadioGroup`
 - `MenuRadioItem`: `className?: string`; plus the props of Base UI `Menu.RadioItem`

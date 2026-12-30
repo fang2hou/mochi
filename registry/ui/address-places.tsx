@@ -26,7 +26,7 @@ import {
   type AddressChoices,
   AddressPanel,
   nameBox,
-  PanelFailure,
+  AddressPanelError,
 } from "./address-panel";
 import { AddressPath } from "./address-path";
 import { useAddressContext } from "./address-root";
@@ -323,9 +323,9 @@ export function AddressPlaces({
         : text.failedCode;
   const isFilled = path.length > 0 || street !== "" || query !== "";
   const notice = state.hasFailed ? (
-    <PanelFailure action={text.retry} onRetry={state.retry}>
+    <AddressPanelError action={text.retry} onRetry={state.retry}>
       {text.failed}
-    </PanelFailure>
+    </AddressPanelError>
   ) : isEmpty ? (
     <div className="ui-address-panel__notice">
       {state.isSearching ? (

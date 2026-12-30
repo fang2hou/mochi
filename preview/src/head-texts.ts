@@ -14,7 +14,7 @@ export const headTexts = defineTexts<HeadTexts>({
   zh: {
     title: "mochi - 软软糯糯的 UI 组件库",
     description: (components) =>
-      `基于 Base UI 与纯 CSS 的 React 19 组件库，共 ${components} 个常用与 Agent 组件。可通过 shadcn CLI 将源码引入项目，自由修改。`,
+      `基于 Base UI 与纯 CSS 的 React 19 组件库，共 ${components} 个组件，涵盖表单、对话与 Agent 操作。可通过 shadcn CLI 将源码引入项目，自由修改。`,
   },
   en: {
     title: "mochi - Soft, squishy UI components",

@@ -6,7 +6,7 @@ import { Icon } from "./icon";
 import {
   Menu,
   MenuContent,
-  MenuLabel,
+  MenuGroupLabel,
   MenuRadioGroup,
   MenuRadioItem,
   MenuTrigger,
@@ -73,7 +73,7 @@ function Half<Value extends string>({
           value={value}
           onValueChange={(next: Value) => onChange?.(next)}
         >
-          <MenuLabel>{label}</MenuLabel>
+          <MenuGroupLabel>{label}</MenuGroupLabel>
           {options.map((option) => (
             <MenuRadioItem
               key={option.value}
@@ -114,8 +114,8 @@ export function ModelPicker<
 }: ModelPickerProps<Model, Effort>) {
   const text = useUiText(
     {
-      ja: { model: "モデル", effort: "思考時間" },
-      zh: { model: "模型", effort: "思考时间" },
+      ja: { model: "モデル", effort: "考える深さ" },
+      zh: { model: "模型", effort: "思考程度" },
       "zh-Hant": { model: "模型", effort: "推理強度" },
       ko: { model: "모델", effort: "추론 강도" },
       fr: { model: "Modèle", effort: "Effort de raisonnement" },

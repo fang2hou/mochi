@@ -78,8 +78,18 @@ const cardTexts = {
     code: "보안 코드",
     expired: "만료됨",
   },
-  fr: { card: "Carte", expiry: "Expire", code: "Code", expired: "Expirée" },
-  en: { card: "Card", expiry: "Expires", code: "Code", expired: "Expired" },
+  fr: {
+    card: "Carte",
+    expiry: "Expiration",
+    code: "Code de sécurité",
+    expired: "Expirée",
+  },
+  en: {
+    card: "Card",
+    expiry: "Expires",
+    code: "Security code",
+    expired: "Expired",
+  },
 };
 
 interface DigitProps {

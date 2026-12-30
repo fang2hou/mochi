@@ -640,6 +640,16 @@ export default {
       "transcribe",
     ],
   },
+  "document-making": {
+    use: "Create, revise and download a document with an agent",
+    words: [
+      "slide generator",
+      "proposal builder",
+      "deck maker",
+      "writing assistant",
+      "docx export",
+    ],
+  },
   "document-view": {
     use: "Highlight and zoom into read spots on a scan",
     words: [

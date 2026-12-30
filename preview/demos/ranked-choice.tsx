@@ -11,7 +11,11 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "ランキング選択", zh: "偏好排序", en: "Ranked choice" },
+  title: {
+    ja: "条件で並べ替える候補",
+    zh: "按偏好排序的选项",
+    en: "Ranked options",
+  },
   group: "evidence",
 };
 

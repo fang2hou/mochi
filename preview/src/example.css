@@ -5,6 +5,11 @@
   gap: var(--space-16);
 }
 
+/* A single example has no names beside it and takes their room. */
+.pv-examples:not(:has(> .pv-examples__contents)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .pv-examples__list {
   display: flex;
   grid-area: 1 / 1;

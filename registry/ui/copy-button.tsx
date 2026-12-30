@@ -62,7 +62,7 @@ export function CopyButton({
       },
       fr: {
         label: "Copier",
-        copying: "Copie",
+        copying: "Copie en cours",
         copied: "Copié",
         failed: "Impossible de copier",
       },

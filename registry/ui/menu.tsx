@@ -173,10 +173,12 @@ export function MenuGroup({ className, ...rest }: MenuGroupProps) {
   );
 }
 
-export type MenuLabelProps = Styled<ComponentProps<typeof BaseMenu.GroupLabel>>;
+export type MenuGroupLabelProps = Styled<
+  ComponentProps<typeof BaseMenu.GroupLabel>
+>;
 
 // Belongs inside a MenuGroup or a MenuRadioGroup, which it names.
-export function MenuLabel({ className, ...rest }: MenuLabelProps) {
+export function MenuGroupLabel({ className, ...rest }: MenuGroupLabelProps) {
   return (
     <BaseMenu.GroupLabel
       className={classes("ui-menu__label", className)}
@@ -347,7 +349,7 @@ export function MenuRadioOptions<Value extends string>({
         value={value}
         onValueChange={(next) => onValueChange?.(next)}
       >
-        <MenuLabel>{label}</MenuLabel>
+        <MenuGroupLabel>{label}</MenuGroupLabel>
         {options.map((option) => (
           <MenuRadioItem key={option.value} value={option.value} closeOnClick>
             {option.label}

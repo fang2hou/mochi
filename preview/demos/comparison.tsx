@@ -9,7 +9,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "比較表", zh: "参数对比", en: "Comparison" },
+  title: { ja: "比較表", zh: "对比表", en: "Comparison table" },
   group: "data",
 };
 
@@ -73,9 +73,10 @@ export const texts = defineTexts({
   },
   zh: {
     differences: "只看差异项",
-    differencesNote: "所有商品数值相同的行会自动收起，合并到同一栏下。",
+    differencesNote: "各候选项的值相同时，该行会归入可展开的相同项列表。",
     current: "标出当前选择与占优项",
-    currentNote: "best 用来标出该行表现最好的一项；纯属个人喜好的维度不要设。",
+    currentNote:
+      "用 best 标出该行表现最好的一项。结果取决于个人偏好时，不要设置此项。",
     unknown: "缺失参数",
     unknownNote: "values 中未传入的字段会显示为未提供。",
     label: "桌面台灯",

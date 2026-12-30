@@ -1,6 +1,6 @@
 # context-menu
 
-Commands opened on right-click.
+Opens a menu of actions for the target on right-click or touch-and-hold.
 
 Not for: the only way to run a command; add a `menu` too.
 
@@ -18,7 +18,7 @@ Files: `context-menu.tsx`. Comes with: `floating-placement`, `menu`, `part`, `po
 - `ContextMenuCheckboxItem`: `className?: string`; plus the props of Base UI `Menu.CheckboxItem`
 - `ContextMenuGroup`: `className?: string`; plus the props of Base UI `Menu.Group`
 - `ContextMenuItem`: `className?: string`, `tone?: MenuItemTone`; plus the props of Base UI `Menu.Item`
-- `ContextMenuLabel`: `className?: string`; plus the props of Base UI `Menu.GroupLabel`
+- `ContextMenuGroupLabel`: `className?: string`; plus the props of Base UI `Menu.GroupLabel`
 - `ContextMenuLinkItem`: `className?: string`; plus the props of Base UI `Menu.LinkItem`
 - `ContextMenuRadioGroup`: `className?: string`, `ref?: Ref<HTMLDivElement>`; plus the props of Base UI `Menu.RadioGroup`
 - `ContextMenuRadioItem`: `className?: string`; plus the props of Base UI `Menu.RadioItem`
@@ -41,7 +41,7 @@ import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuGroup,
-  ContextMenuLabel,
+  ContextMenuGroupLabel,
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
   ContextMenuTrigger,
@@ -53,7 +53,7 @@ import {
   </ContextMenuTrigger>
   <ContextMenuContent>
     <ContextMenuGroup>
-      <ContextMenuLabel>Sort by</ContextMenuLabel>
+      <ContextMenuGroupLabel>Sort by</ContextMenuGroupLabel>
       <ContextMenuRadioGroup value={order} onValueChange={setOrder}>
         <ContextMenuRadioItem value="name">Name</ContextMenuRadioItem>
         <ContextMenuRadioItem value="date">Date</ContextMenuRadioItem>

@@ -15,7 +15,7 @@ export default {
     short: "低",
     shortNote: "立即回覆",
     medium: "中",
-    mediumNote: "依問題難度調整思考時間",
+    mediumNote: "依問題難度調整推理強度",
     long: "高",
     longNote: "針對難題反覆檢查推論結果",
   },

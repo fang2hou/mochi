@@ -53,7 +53,7 @@ const texts: UiTexts<
   zh: {
     label: "命令面板",
     placeholder: "搜索命令",
-    empty: "无匹配结果",
+    empty: "找不到符合条件的结果",
     back: "返回",
     results: "搜索结果",
     loading: "正在搜索",

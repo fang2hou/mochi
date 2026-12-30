@@ -33,7 +33,7 @@ export interface StepTrackProps extends Omit<ComponentProps<"ol">, "children"> {
   readonly cancelledText?: string;
 }
 
-// A fixed way and where one is on it: a quiet line with a stop for each step, filled as far as it has come.
+// Shows the steps in a fixed sequence and marks how far the user has progressed.
 export function StepTrack({
   label,
   steps,

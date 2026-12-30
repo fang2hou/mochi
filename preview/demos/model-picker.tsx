@@ -16,7 +16,7 @@ export const meta: DemoMeta = {
 export const texts = defineTexts({
   ja: {
     basic: "モデルのみ",
-    effort: "モデルと思考時間",
+    effort: "モデルと考える深さ",
     effortNote: "選択を変えても幅が変わらないため、隣のボタンがずれません。",
     disabled: "無効",
     standard: "標準",
@@ -34,7 +34,7 @@ export const texts = defineTexts({
   },
   zh: {
     basic: "只选模型",
-    effort: "模型与思考时间",
+    effort: "模型与推理强度",
     effortNote: "切换选项时按钮宽度固定不变，旁边的图标不会跟着跳动。",
     disabled: "禁用",
     standard: "标准",

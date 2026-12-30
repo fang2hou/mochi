@@ -97,7 +97,7 @@ export function Attachment({
   const text = useUiText(
     {
       ja: {
-        remove: "添付を削除",
+        remove: "添付ファイルを外す",
         retry: "再アップロード",
         uploading: "アップロード中",
         failed: "アップロード失敗",
@@ -115,7 +115,7 @@ export function Attachment({
         failed: "上傳失敗",
       },
       ko: {
-        remove: "첨부 파일 제거",
+        remove: "첨부 해제",
         retry: "다시 업로드",
         uploading: "업로드 중",
         failed: "업로드 실패",

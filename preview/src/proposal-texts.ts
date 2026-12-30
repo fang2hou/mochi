@@ -715,7 +715,7 @@ export const proposalTexts = defineTexts<ProposalTexts>({
     file: "文件",
     pointsLeft: "尚未确认",
     pointsNote: "未确认的内容会在文件中标为“待商定”。",
-    allSettled: "智能体假定的内容已全部确认。",
+    allSettled: "Agent 假定的内容已全部确认。",
     send: (name) => `把方案发给${name}`,
     sendNote: "立即以 PDF 邮件发出。",
     sent: "方案已发送",

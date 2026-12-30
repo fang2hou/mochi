@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AgentField } from "../../registry/ui/agent-field";
 import { Button } from "../../registry/ui/button";
 import { ContentTransition } from "../../registry/ui/content-transition";
-import { DocumentPlace, DocumentView } from "../../registry/ui/document-view";
+import { DocumentRegion, DocumentView } from "../../registry/ui/document-view";
 import {
   DrawnCheck,
   FeedbackButton,
@@ -96,7 +96,7 @@ function ReceiptPaper({ receipt, money }: ReceiptPaperProps) {
       head={
         <>
           <strong>
-            <DocumentPlace id="shop">{receipt.shop}</DocumentPlace>
+            <DocumentRegion id="shop">{receipt.shop}</DocumentRegion>
           </strong>
           <br />
           {receipt.place}
@@ -104,15 +104,15 @@ function ReceiptPaper({ receipt, money }: ReceiptPaperProps) {
       }
     >
       <p className="pv-paper__when">
-        <DocumentPlace id="date">{printed}</DocumentPlace>
-        <DocumentPlace id="claim">{time}</DocumentPlace>
+        <DocumentRegion id="date">{printed}</DocumentRegion>
+        <DocumentRegion id="claim">{time}</DocumentRegion>
       </p>
       <dl className="pv-paper__rows">
         {lines.map(([name, price], index) => (
           <div key={name}>
             <dt>
               {index === 0 ? (
-                <DocumentPlace id="category">{name}</DocumentPlace>
+                <DocumentRegion id="category">{name}</DocumentRegion>
               ) : (
                 name
               )}
@@ -123,16 +123,18 @@ function ReceiptPaper({ receipt, money }: ReceiptPaperProps) {
         <div data-total>
           <dt>{t.total}</dt>
           <dd>
-            <DocumentPlace id="amount">
+            <DocumentRegion id="amount">
               {money.write(printedTotal)}
-            </DocumentPlace>
+            </DocumentRegion>
           </dd>
         </div>
         {paid !== undefined && (
           <div>
             <dt>{paid[0]}</dt>
             <dd>
-              <DocumentPlace id="amount">{money.write(paid[1])}</DocumentPlace>
+              <DocumentRegion id="amount">
+                {money.write(paid[1])}
+              </DocumentRegion>
             </dd>
           </div>
         )}

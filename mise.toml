@@ -26,6 +26,11 @@ run = [
   "bun fmt preview/public/addresses",
 ]
 
+[tasks.documents]
+description = "Write the files that the example of document making hands out, in every language"
+depends = ["fonts"]
+run = "bun tooling/documents.ts"
+
 [tasks.dev]
 description = "Run the preview: PORT=5199 mise run dev"
 depends = ["fonts"]
