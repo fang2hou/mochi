@@ -15,9 +15,9 @@ export default describePart({
   variants: { form: ["list", "line"] },
   width: 220,
   restsAfter: 600,
-  // The room for the soft ground reaches out of the list, which the file has no margin for.
+  // The room for the soft ground reaches out of the list and the line out of the text, which the file has no margin for.
   sheet:
-    "[data-cell] h3 { position: absolute; opacity: 0; } [data-cell] .ui-page-contents .ui-page-contents__scroll, [data-cell] .ui-page-contents .ui-page-contents__view { margin-inline: 0 !important; }",
+    "[data-cell] h3 { position: absolute; opacity: 0; } [data-cell] .ui-page-contents .ui-page-contents__scroll, [data-cell] .ui-page-contents .ui-page-contents__view { margin-inline: 0 !important; } [data-cell] .ui-page-contents__line { margin-inline: 0 !important; } [data-cell] .ui-page-contents--line { padding-block: 0 !important; } [data-cell] .ui-page-contents--line::before { content: none !important; }",
   about:
     "The headings of a long page with the one being read marked. In a narrow window it is one line that opens the list.",
   render: ({ form }) => (
