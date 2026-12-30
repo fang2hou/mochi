@@ -204,28 +204,81 @@
     );
   }
 
+  /* The dot stands clear of the words and of the edge: the ground is wider for it, and the words stay on their line. */
+  .ui-list:has(> .ui-list__item > .ui-list__row[data-unread])
+    > .ui-list__item
+    > .ui-list__row {
+    --row-reach: var(--space-1);
+
+    width: calc(100% + var(--row-reach) * 2);
+    margin-inline: calc(var(--row-reach) * -1);
+    padding-inline: calc(var(--space-6) + var(--row-reach));
+  }
+
   /* In the room before the content, so no row moves when it has been read. */
-  .ui-list__row[data-unread] > .ui-list__cells::before {
-    content: "";
+  .ui-list__unread {
     position: absolute;
     inset-block-start: calc(50% - 3px);
-    inset-inline-start: calc(var(--space-6) / 2 - 3px);
+    inset-inline-start: 3px;
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--color-accent-ink);
+    background: var(--color-accent-mark);
+    pointer-events: none;
     transition:
       opacity var(--fade-out),
-      scale var(--fade-out);
+      scale var(--fade-out),
+      display var(--fade-out) allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+    }
   }
 
-  .ui-list__row[data-unread="false"] > .ui-list__cells::before {
+  .ui-list__row[data-unread="false"] > .ui-list__unread {
+    display: none;
     opacity: 0;
     scale: 0.4;
   }
 
-  .ui-list__row[data-selected] > .ui-list__cells::before {
-    background: currentColor;
+  /* It ends where the words begin. */
+  .ui-list__unread::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      var(--color-accent-mark) 45%,
+      transparent
+    );
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-list__unread::after {
+      animation: ui-list-unread-glow 2800ms linear infinite;
+    }
+  }
+
+  @keyframes ui-list-unread-glow {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+      animation-timing-function: linear;
+    }
+
+    12% {
+      opacity: 0.6;
+      transform: scale(0.55);
+      animation-timing-function: var(--ease-arrive);
+    }
+
+    60%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
   }
 
   :is(.ui-list, .ui-list-header)[data-columns] .ui-list__cells {

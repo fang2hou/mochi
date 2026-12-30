@@ -637,7 +637,7 @@ function useOrderColumns(
       id: "customer",
       header: t.customer,
       primary: true,
-      size: 192,
+      size: 176,
       cell: (order) => (
         <Button
           tone="plain"
@@ -664,7 +664,7 @@ function useOrderColumns(
       header: t.state,
       accessorFn: ({ state }) => states[state],
       cell: ({ state }) => <Badge tone={tones[state]}>{states[state]}</Badge>,
-      size: 116,
+      size: 132,
     },
     {
       id: "day",

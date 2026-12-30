@@ -416,13 +416,13 @@ function useInvoiceColumns(): readonly DataTableColumn<Invoice>[] {
   });
   const day = new Intl.DateTimeFormat(t.locale, { dateStyle: "medium" });
   return [
-    { id: "customer", header: t.customer, primary: true, size: 160 },
+    { id: "customer", header: t.customer, primary: true, size: 152 },
     {
       id: "state",
       header: t.state,
       accessorFn: ({ state }) => states[state],
       cell: ({ state }) => <Badge tone={tones[state]}>{states[state]}</Badge>,
-      size: 104,
+      size: 128,
     },
     {
       id: "due",
@@ -430,7 +430,7 @@ function useInvoiceColumns(): readonly DataTableColumn<Invoice>[] {
       cell: ({ due }) => day.format(new Date(`${due}T00:00`)),
       size: 120,
     },
-    { id: "owner", header: t.owner, size: 120 },
+    { id: "owner", header: t.owner, size: 112 },
     {
       id: "amount",
       header: t.amount,

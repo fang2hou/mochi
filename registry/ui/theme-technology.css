@@ -31,6 +31,7 @@
     --color-accent-ink: light-dark(#1a56c4, #5c97ff);
     --color-accent-tint: light-dark(#d5ebf9, #263843);
     --color-accent-line: light-dark(#b2d8f0, #47687c);
+    --color-accent-mark: light-dark(#5183a1, #98ceef);
     --color-accent-fill: light-dark(#acdcf9, #98ceef);
     --color-danger: light-dark(#9e1618, #fe7569);
     --color-danger-tint: light-dark(#ffe6e2, #43201c);

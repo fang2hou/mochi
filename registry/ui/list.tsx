@@ -19,6 +19,7 @@ import { Icon } from "./icon";
 import { classes, type PartProps, usePart } from "./part";
 import { pressClass } from "./press";
 import { useUiText } from "./ui-text";
+import "./rest-unseen";
 import "./list.css";
 
 export interface ListLayout {
@@ -199,9 +200,26 @@ const unreadText = {
   en: { unread: "Unread" },
 };
 
-const Unread = () => (
-  <span className="ui-spoken">{useUiText(unreadText).unread}</span>
-);
+function Unread({ isRead }: { readonly isRead: boolean }) {
+  const dot = useRef<HTMLSpanElement>(null);
+  const { unread } = useUiText(unreadText);
+  // Whenever a dot has come, its glow keeps the time of the page, so all of them glow in one beat.
+  useLayoutEffect(() => {
+    if (isRead) return;
+    for (const glow of dot.current?.getAnimations?.({ subtree: true }) ?? [])
+      if (
+        glow instanceof CSSAnimation &&
+        glow.animationName === "ui-list-unread-glow"
+      )
+        glow.startTime = 0;
+  }, [isRead]);
+  return (
+    <>
+      {!isRead && <span className="ui-spoken">{unread}</span>}
+      <span ref={dot} className="ui-list__unread" aria-hidden />
+    </>
+  );
+}
 
 // The row itself: a button, or with `render` a link, or a plain `<div />` whose controls lie in it.
 export function ListRow({
@@ -230,7 +248,7 @@ export function ListRow({
     render,
     children: (
       <>
-        {unread && <Unread />}
+        {unread !== undefined && <Unread isRead={!unread} />}
         <span className="ui-list__cells">{children}</span>
         {arrow && (
           <span className="ui-list__arrow">
