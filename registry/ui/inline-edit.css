@@ -51,8 +51,9 @@
     white-space: pre;
   }
 
+  /* A field scrolled to its end has no padding there, and the ground reaches 2px over the last letter. */
   .ui-inline-edit--single > .ui-inline-edit__marks {
-    margin-inline: -4px;
+    margin-inline: -6px;
     overflow: hidden;
   }
 
