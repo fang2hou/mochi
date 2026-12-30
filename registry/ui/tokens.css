@@ -36,6 +36,8 @@
     --color-accent-ink: light-dark(#3e2c18, #efe2c4);
     --color-accent-tint: light-dark(#f6e6c0, #463115);
     --color-accent-line: light-dark(#eccf8d, #805b25);
+    /* A small mark in the highlight, seen on every ground of a row. */
+    --color-accent-mark: light-dark(#a86f0c, #ecbf5f);
     --color-accent-fill: light-dark(#f3d07d, #ecbf5f);
     --color-danger: light-dark(#9e1618, #fe7569);
     --color-danger-tint: light-dark(#ffe6e2, #43201c);
@@ -65,7 +67,7 @@
     --color-row-hover: light-dark(#f2efe7, #f8e7d111);
     --color-tag: light-dark(#edeae2, #f8e7d11f);
     --color-tag-hover: light-dark(#ddd9cf, #f8e7d130);
-    /* `--color-tag` as a film, which the ground of a row shines through on hover and on gold. */
+    /* `--color-tag` as a film, for a badge or the ground of a sign: that of a row shines through on hover and on gold. */
     --color-sign-ground: light-dark(#69500d1f, #f8e7d11f);
     --color-control-hover: light-dark(#e0dcd3, #f8e7d124);
     --color-choice-hover: light-dark(#69500d17, #ded8ce12);

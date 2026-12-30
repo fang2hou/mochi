@@ -8,7 +8,7 @@ Not for: metrics to compare (`table`), or rows in a card that are not pressed th
 npx @fang2hou/mochi@latest add list
 ```
 
-Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highlight`, `part`, `press`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highlight`, `part`, `press`, `rest-unseen`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

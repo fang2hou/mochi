@@ -7,8 +7,11 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    width: calc(100% + var(--trigger-room) * 2);
-    margin-inline: calc(var(--trigger-room) * -1);
+    width: calc(
+      100% + var(--trigger-room) + var(--trigger-reach-end, var(--trigger-room))
+    );
+    margin-inline: calc(var(--trigger-room) * -1)
+      calc(var(--trigger-reach-end, var(--trigger-room)) * -1);
     min-height: 36px;
     padding: var(--space-3) var(--trigger-room);
     border: 0;
@@ -85,6 +88,11 @@
       opacity var(--duration-screen) var(--ease);
   }
 
+  /* The ground of what folds in a panel reaches out of it too. */
+  .ui-collapsible__panel:has(.ui-collapsible__trigger) {
+    overflow: visible clip;
+  }
+
   .ui-collapsible__panel:is([data-starting-style], [data-ending-style]) {
     height: 0;
     opacity: 0;
@@ -103,8 +111,6 @@
     );
     --panel-gap: var(--space-4);
     --panel-half: calc(var(--duration-screen) / 2);
-    /* The panel has the ground a badge has elsewhere. */
-    --badge-ground: var(--color-fill);
     margin-block: var(--panel-gap) 0;
     overflow: clip;
     border-radius: var(--panel-corner);

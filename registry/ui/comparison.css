@@ -2,6 +2,8 @@
 
 @layer components {
   .ui-comparison {
+    /* The ground of the folded rows ends with the table, clear of a bar beside it. */
+    --trigger-reach-end: 0px;
     display: grid;
     gap: var(--space-4);
     min-width: 0;

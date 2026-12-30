@@ -184,6 +184,7 @@ export const edges: readonly Pair[] = [
   ),
   ["knob", "switch"],
   ["accent-ink", "accent-tint"],
+  ...across(["accent-mark"], [...grounds, "row-hover", "fill", "accent-tint"]),
   ...across(signs, [...grounds, "sunken", "fill-quiet"]),
   ...across(
     ["series-1", "series-2", "series-3", "series-4", "series-5"],
@@ -829,6 +830,7 @@ const inOrder = [
   "check-border",
   "accent-ink",
   "accent-pressed",
+  "accent-mark",
   "knob",
   "switch",
   ...roles,

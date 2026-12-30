@@ -34,6 +34,38 @@
     margin-inline-end: max(0px, calc(var(--scroll-track-inset, 2px) + 14px));
   }
 
+  /* What has a ground wider than its words keeps all of it, and the words stay on their line. */
+  .ui-scroll-area.ui-scroll-area:not(.ui-dialog__scroll):has(
+      .ui-scroll-area__viewport[data-plain]
+        :is(
+          .ui-collapsible__trigger,
+          .ui-accordion[data-variant="lines"],
+          .ui-source-list__row,
+          .ui-trip-timeline__line,
+          .ui-list__row[data-unread]
+        )
+    ) {
+    --scroll-reach-inline: var(--space-6);
+
+    > :is(
+      .ui-scroll-area__viewport,
+      .ui-scroll-area__header,
+      .ui-scroll-area__lane
+    ) {
+      margin-inline: calc(var(--scroll-reach-inline) * -1)
+        calc(
+          max(0px, var(--scroll-track-inset, 2px) + 14px) -
+            var(--scroll-reach-inline)
+        );
+    }
+
+    > .ui-scroll-area__viewport,
+    > .ui-scroll-area__header,
+    > .ui-scroll-area__lane > * {
+      padding-inline: var(--scroll-reach-inline);
+    }
+  }
+
   /* The fades and the track take the second row as their frame, so they begin where the header ends. */
   .ui-scroll-area--grid {
     display: grid;
@@ -220,7 +252,7 @@
 
   .ui-scroll-area__fade--left {
     right: auto;
-    left: 0;
+    left: calc(var(--scroll-reach-inline) * -1);
     background: linear-gradient(
       to right,
       color-mix(in srgb, var(--scroll-fade-color) 92%, transparent) 0%,

@@ -11,7 +11,7 @@
     padding: 0 var(--space-3);
     border-radius: var(--radius-button-tiny);
     corner-shape: squircle;
-    background: var(--badge-ground, var(--color-fill-quiet));
+    background: var(--color-sign-ground);
     color: var(--color-text);
     font-size: var(--text-tiny);
     line-height: 16px;
