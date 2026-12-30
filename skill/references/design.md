@@ -206,6 +206,10 @@ A tap never zooms the page, and two fingers always can. `base.css` gives every f
 - Right: `<meta name="viewport" content="width=device-width, initial-scale=1" />`
 - Wrong: `user-scalable=no` or `maximum-scale=1`, which take the zoom from those who need it.
 
+**Running text fills its lines.** In Chinese and Japanese the base lets a line of a message, a description or a note break between any two letters, and so it ends at the edge. Titles, labels and buttons alone break between phrases: a title of your own that is no `h1` to `h3` takes `word-break: var(--title-break); text-wrap-style: var(--title-wrap)`. Behind a sign every further line begins under the first letter, never under the sign.
+
+- Wrong: `word-break: auto-phrase` or `text-wrap: pretty` on a paragraph.
+
 **Two texts keep their relation on every screen.** All `--text-…` tokens, from the smallest note to the largest figure, grow under a finger by the same ratio, 16 to 14, and `--leading-…`, the line of each size, grows with them. So take both tokens and never a size of your own: it would stay behind and part from the text beside it.
 
 - Right: `font-size: var(--text-note); line-height: var(--leading-note);`

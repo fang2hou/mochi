@@ -56,7 +56,6 @@
 /* No words follow the sign, so nothing hangs under them. */
 .pv-panes .ui-notice__title:has(> .ui-notice__sign) {
   padding: 0;
-  text-indent: 0;
 }
 
 /* The empty edge of the drawing, 2 of 24, does not count for the middle. */

@@ -85,7 +85,10 @@
     font-size: var(--text-label);
     line-height: var(--leading-label);
     text-align: center;
-    text-wrap-style: var(--title-wrap);
+  }
+
+  .pv-talk__note:not(:lang(ja), :lang(zh)) {
+    text-wrap-style: balance;
   }
 
   .ui-menu.pv-talk-questions {

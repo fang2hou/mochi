@@ -1,6 +1,5 @@
 import { Button } from "../../registry/ui/button";
 import { defineTexts, useTexts } from "../src/language";
-import { PhrasedText } from "../src/phrased-text";
 import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/dialog.css";
 import "./dialog.css";
@@ -43,9 +42,7 @@ export default function DialogScene() {
       <div className="ui-dialog ui-dialog--small" data-open={open}>
         <div className="ui-dialog__header">
           <strong className="ui-dialog__title">{t.title}</strong>
-          <span className="ui-dialog__description">
-            <PhrasedText text={t.text} />
-          </span>
+          <span className="ui-dialog__description">{t.text}</span>
         </div>
         <div className="ui-dialog__footer">
           <Button tone="ghost">{t.cancel}</Button>

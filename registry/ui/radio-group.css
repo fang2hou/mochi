@@ -250,6 +250,7 @@
   .ui-radio-tile__name {
     font-weight: 700;
     overflow-wrap: anywhere;
+    word-break: var(--title-break);
   }
 
   .ui-radio-tile__lines > :not(.ui-radio-tile__name) {

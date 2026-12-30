@@ -1,6 +1,5 @@
 import { Prose } from "../../registry/ui/prose";
 import { defineTexts, useTexts } from "../src/language";
-import { PhrasedText } from "../src/phrased-text";
 import { Scene, useBeats } from "../src/scene";
 import "./prose.css";
 
@@ -31,11 +30,9 @@ export default function ProseScene() {
       <Prose className="pv-page-of-text">
         <h2>{t.title}</h2>
         <p>
-          <PhrasedText text={before} />
-          <mark>
-            <PhrasedText text={t.mark} />
-          </mark>
-          <PhrasedText text={after} />
+          {before}
+          <mark>{t.mark}</mark>
+          {after}
         </p>
       </Prose>
     </Scene>

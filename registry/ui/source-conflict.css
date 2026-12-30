@@ -15,6 +15,7 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     font-weight: 700;
+    word-break: var(--title-break);
   }
 
   .ui-source-conflict__sides {

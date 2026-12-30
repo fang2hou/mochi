@@ -31,8 +31,9 @@ export default describePart({
     emphasis: element.getAttribute("data-emphasis") ?? "quiet",
   }),
   sheet: `
-  /* The title hangs by an indent, which a layer has not; in one line both look alike. */
-  [data-cell] .ui-notice__title { padding-inline-start: 0 !important; text-indent: 0 !important; }`,
+  /* The words hang beside the sign, which a layer cannot; in one line both look alike. */
+  [data-cell] :is(.ui-notice__title, .ui-notice__body) { padding-inline-start: 0 !important; }
+  [data-cell] .ui-notice__sign { margin-inline-start: 0 !important; }`,
   render: ({ tone, emphasis }) => (
     <Notice
       tone={tone as NoticeTone}
