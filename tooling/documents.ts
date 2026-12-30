@@ -6,6 +6,7 @@ import {
   Document,
   HeadingLevel,
   ImageRun,
+  LevelFormat,
   type IRunOptions,
   Packer,
   Paragraph,
@@ -22,7 +23,7 @@ import { chromium } from "playwright-core";
 import PptxGenJS from "pptxgenjs";
 import { createServer } from "vite";
 import { languagesByKinship } from "../preview/src/languages";
-import type { Proposal, Sheet } from "./document-sheets";
+import type { Block, Box, Look, Proposal } from "./document-sheets";
 
 // Writes the files that the example `document-making` hands out, from its own texts.
 
@@ -31,17 +32,6 @@ const pageOfTheTool = join(
   import.meta.dir,
   "../preview/src/documents-page.tsx",
 );
-
-const ink = {
-  ground: "FFFDF8",
-  strong: "33271A",
-  text: "4B4034",
-  quiet: "786C5D",
-  line: "E6DECE",
-  bar: "CFC3AE",
-  gold: "EDBD55",
-  tint: "FAEDCB",
-} as const;
 
 // What Office has on every computer of that language.
 const fonts: Readonly<Record<string, string>> = {
@@ -52,150 +42,212 @@ const fonts: Readonly<Record<string, string>> = {
 };
 const fontOf = (language: string) => fonts[language] ?? "Arial";
 
-type Block = Sheet["blocks"][number];
+// Office writes a colour without its sign.
+const inkOf = ({ ink }: Look) =>
+  Object.fromEntries(
+    Object.entries(ink).map(([name, colour]) => [name, colour.slice(1)]),
+  ) as Look["ink"];
 
-const wide = 13.333;
-// One hundredth of the width of a slide, in inches and in points.
-const u = wide / 100;
-const points = (size: number) => Math.round(size * u * 72 * 2) / 2;
+const slideWidth = 13.333;
 
-async function slidesOf(sheets: readonly Sheet[], font: string) {
+async function slidesOf(
+  { sheets, look, boxes }: Proposal,
+  font: string,
+): Promise<Buffer> {
+  const ink = inkOf(look);
+  const { corners, sizes } = look;
+  const inches = (pixels: number) => (pixels / look.width) * slideWidth;
+  const points = (pixels: number) => inches(pixels) * 72;
   const deck = new PptxGenJS();
   deck.layout = "LAYOUT_WIDE";
   deck.title = sheets[0]?.title ?? "";
   deck.theme = { headFontFace: font, bodyFontFace: font };
-  const words = (size: number, color: string, bold = false) => ({
+
+  const at = ({ x, y, w, h }: Box) => ({
+    x: inches(x),
+    y: inches(y),
+    w: inches(w),
+    h: inches(h),
+  });
+  const words = (size: keyof Look["sizes"], color: string, bold = false) => ({
     fontFace: font,
-    fontSize: points(size),
+    fontSize: Math.round(points(sizes[size]) * 2) / 2,
     color,
     bold,
     margin: 0,
   });
-  const left = 6.5 * u;
-  const width = wide - 2 * left;
-
-  // Draws a block from a height on and gives the height below it.
-  const draw = (
+  // A corner has its size whatever the size of the shape; without one the shape would take that of PowerPoint.
+  const round = (radius: number) =>
+    radius > 0
+      ? { shape: "roundRect" as const, rectRadius: inches(radius) }
+      : { shape: "rect" as const };
+  const ground = (
     slide: PptxGenJS.Slide,
-    block: Block,
-    x: number,
-    y: number,
-    w: number,
-  ): number => {
+    box: Box,
+    radius: number,
+    look: Pick<PptxGenJS.ShapeProps, "fill" | "line">,
+  ) => {
+    const { shape, ...corner } = round(radius);
+    slide.addShape(shape, { ...at(box), ...corner, ...look });
+  };
+  const line = (slide: PptxGenJS.Slide, box: Omit<Box, "h">, color: string) =>
+    slide.addShape("line", {
+      ...at({ ...box, h: 0 }),
+      line: { color, width: 0.75 },
+    });
+  const columnsOf = (box: Box, count: number, gap: number) => {
+    const w = (box.w - gap * (count - 1)) / count;
+    return Array.from({ length: count }, (_, index) => ({
+      ...box,
+      x: box.x + index * (w + gap),
+      w,
+    }));
+  };
+  const card = (
+    slide: PptxGenJS.Slide,
+    box: Box,
+    text: PptxGenJS.TextProps[],
+  ) =>
+    slide.addText(text, {
+      ...at(box),
+      ...round(corners.inside),
+      fill: { color: ink.panel },
+      margin: points(16),
+      valign: "top",
+    });
+
+  const draw = (slide: PptxGenJS.Slide, block: Block, box: Box) => {
     switch (block.kind) {
-      case "text": {
-        const h = 9 * u;
+      case "text":
         slide.addText(block.text, {
-          x,
-          y,
-          w,
-          h,
-          ...words(2.3, ink.text),
+          ...at(box),
+          ...words("body", ink.text),
           valign: "top",
-          lineSpacingMultiple: 1.25,
+          lineSpacingMultiple: 1.2,
         });
-        return y + h;
-      }
-      case "figures": {
-        const step = w / block.items.length;
-        block.items.forEach(({ value, unit, label }, at) => {
-          slide.addText(
-            [
-              { text: value, options: words(6.6, ink.strong, true) },
-              { text: ` ${unit}`, options: words(2.2, ink.strong, true) },
-            ],
-            { x: x + at * step, y, w: step, h: 8 * u, margin: 0 },
-          );
-          slide.addText(label, {
-            x: x + at * step,
-            y: y + 8 * u,
-            w: step - 2 * u,
-            h: 6 * u,
-            ...words(2, ink.quiet),
-            valign: "top",
-          });
+        return;
+      case "figures":
+        columnsOf(box, block.items.length, 12).forEach((column, index) => {
+          const item = block.items[index];
+          if (item === undefined) return;
+          card(slide, column, [
+            { text: item.value, options: words("figure", ink.strong, true) },
+            {
+              text: ` ${item.unit}`,
+              options: { ...words("note", ink.strong, true), breakLine: true },
+            },
+            { text: item.label, options: words("label", ink.quiet) },
+          ]);
         });
-        return y + 14.5 * u;
-      }
-      case "list": {
+        return;
+      case "list":
         if (block.look === "points") {
-          slide.addText(
-            block.items.map(({ head }) => ({
+          ground(slide, box, corners.inside, { fill: { color: ink.panel } });
+          const height = (box.h - 12) / block.items.length;
+          block.items.forEach(({ head }, index) => {
+            const row = {
+              x: box.x + 16,
+              y: box.y + 6 + index * height,
+              w: box.w - 32,
+              h: height,
+            };
+            if (index > 0) line(slide, row, ink.line);
+            slide.addText(String(index + 1), {
+              ...at({ x: row.x, y: row.y + (height - 20) / 2, w: 20, h: 20 }),
+              ...round(corners.tag),
+              ...words("label", ink.strong, true),
+              fill: { color: ink.tint },
+              align: "center",
+              valign: "middle",
+            });
+            slide.addText(head, {
+              ...at({ ...row, x: row.x + 32, w: row.w - 32 }),
+              ...words("body", ink.text),
+              valign: "middle",
+            });
+          });
+          return;
+        }
+        columnsOf(box, block.items.length, 12).forEach((column, index) => {
+          const item = block.items[index];
+          if (item === undefined) return;
+          const { mark, head, body = "" } = item;
+          const above = mark === undefined ? 0 : 30;
+          if (mark !== undefined) {
+            slide.addShape("ellipse", {
+              ...at({ x: column.x, y: column.y + 4, w: 10, h: 10 }),
+              fill: { color: ink.gold },
+            });
+            slide.addText(mark, {
+              ...at({ ...column, x: column.x + 18, w: 40, h: 18 }),
+              ...words("label", ink.strong, true),
+              valign: "middle",
+              wrap: false,
+            });
+            if (index < block.items.length - 1)
+              line(
+                slide,
+                { x: column.x + 62, y: column.y + 9, w: column.w - 62 },
+                ink.bar,
+              );
+          }
+          card(slide, { ...column, y: column.y + above, h: column.h - above }, [
+            {
               text: head,
               options: {
-                bullet: { indent: 14 },
+                ...words("body", ink.strong, true),
                 breakLine: true,
-                paraSpaceAfter: 7,
+                paraSpaceAfter: points(4),
               },
-            })),
-            { x, y, w, h: 25 * u, ...words(2.3, ink.text), valign: "top" },
-          );
-          return y + 25 * u;
-        }
-        const gap = 3 * u;
-        const each = (w - gap * (block.items.length - 1)) / block.items.length;
-        block.items.forEach(({ mark, head, body }, at) => {
-          const from = x + at * (each + gap);
-          slide.addShape("rect", {
-            x: from,
-            y,
-            w: each,
-            h: 0.35 * u,
-            fill: { color: ink.gold },
-            line: { color: ink.gold, width: 0 },
-          });
-          slide.addText(
-            [
-              ...(mark === undefined
-                ? []
-                : [
-                    {
-                      text: mark,
-                      options: { ...words(2, ink.quiet), breakLine: true },
-                    },
-                  ]),
-              {
-                text: head,
-                options: { ...words(2.5, ink.strong, true), breakLine: true },
-              },
-              { text: body ?? "", options: words(2.1, ink.text) },
-            ],
-            {
-              x: from,
-              y: y + 1.8 * u,
-              w: each,
-              h: 20 * u,
-              margin: 0,
-              valign: "top",
-              paraSpaceAfter: 5,
             },
-          );
+            { text: body, options: words("note", ink.text) },
+          ]);
         });
-        return y + 22 * u;
-      }
-      case "table":
+        return;
+      case "table": {
+        // A table has square cells: its line and the ground of the last column are shapes behind it.
+        const count = block.rows[0]?.length ?? 1;
+        const inner = {
+          x: box.x + 4,
+          y: box.y + 4,
+          w: box.w - 8,
+          h: box.h - 8,
+        };
+        const w = inner.w / count;
+        ground(slide, box, corners.inside, {
+          line: { color: ink.line, width: 0.75 },
+        });
+        ground(
+          slide,
+          { ...inner, x: inner.x + w * (count - 1), w },
+          Math.max(corners.inside - 4, 0),
+          { fill: { color: ink.tint } },
+        );
+        const none = { type: "none" as const };
         slide.addTable(
-          block.rows.map((row, at) =>
+          block.rows.map((row, index) =>
             row.map((text, column) => ({
               text,
               options: {
                 ...words(
-                  2.1,
+                  "note",
                   ink.strong,
-                  at === 0 || column === 0 || column === row.length - 1,
+                  index === 0 || column === 0 || column === count - 1,
                 ),
-                margin: [0, 0.1, 0, 0.1] as [number, number, number, number],
+                margin: [0, inches(12), 0, inches(12)] as [
+                  number,
+                  number,
+                  number,
+                  number,
+                ],
                 valign: "middle" as const,
-                ...(column === row.length - 1 && { fill: { color: ink.tint } }),
                 border: [
-                  { type: "none" as const },
-                  { type: "none" as const },
-                  {
-                    type: "solid" as const,
-                    pt: 1,
-                    color: at === 0 ? ink.quiet : ink.line,
-                  },
-                  { type: "none" as const },
+                  none,
+                  none,
+                  index === block.rows.length - 1
+                    ? none
+                    : { type: "solid" as const, pt: 0.75, color: ink.line },
+                  none,
                 ] as [
                   PptxGenJS.BorderProps,
                   PptxGenJS.BorderProps,
@@ -205,16 +257,28 @@ async function slidesOf(sheets: readonly Sheet[], font: string) {
               },
             })),
           ),
-          { x, y, w, rowH: 5.6 * u },
+          {
+            x: inches(inner.x),
+            y: inches(inner.y),
+            w: inches(inner.w),
+            colW: block.rows[0]?.map(() => inches(w)) ?? [],
+            rowH: inches(inner.h / block.rows.length),
+          },
         );
-        return y + block.rows.length * 5.6 * u;
+        return;
+      }
       case "chart":
+        ground(slide, box, corners.inside, { fill: { color: ink.panel } });
         slide.addText(
           [
-            { text: block.name, options: words(2.1, ink.strong, true) },
-            { text: `  ${block.unit}`, options: words(1.8, ink.quiet) },
+            { text: block.name, options: words("note", ink.strong, true) },
+            { text: `  ${block.unit}`, options: words("label", ink.quiet) },
           ],
-          { x, y, w, h: 3.5 * u, margin: 0 },
+          {
+            ...at({ x: box.x + 16, y: box.y + 16, w: box.w - 32, h: 20 }),
+            margin: 0,
+            valign: "middle",
+          },
         );
         slide.addChart(
           deck.ChartType.bar,
@@ -226,114 +290,103 @@ async function slidesOf(sheets: readonly Sheet[], font: string) {
             },
           ],
           {
-            x: x - 0.1,
-            y: y + 3.5 * u,
-            w: w + 0.2,
-            h: 28 * u,
-            chartColors: block.values.map((_, at) =>
-              at === block.values.length - 1 ? ink.gold : ink.bar,
+            ...at({
+              x: box.x + 10,
+              y: box.y + 38,
+              w: box.w - 20,
+              h: box.h - 46,
+            }),
+            chartColors: block.values.map((_, index) =>
+              index === block.values.length - 1 ? ink.gold : ink.bar,
             ),
             barGapWidthPct: 60,
             valAxisHidden: true,
             valAxisMinVal: 0,
             valGridLine: { style: "none" },
+            catGridLine: { style: "none" },
+            catAxisLineColor: ink.bar,
             catAxisLabelColor: ink.quiet,
             catAxisLabelFontFace: font,
-            catAxisLabelFontSize: points(1.8),
+            catAxisLabelFontSize: points(sizes.label),
             showValue: true,
             dataLabelColor: ink.strong,
             dataLabelFontFace: font,
-            dataLabelFontSize: points(1.9),
+            dataLabelFontSize: points(sizes.label),
             dataLabelPosition: "outEnd",
             showLegend: false,
           },
         );
-        return y + 32 * u;
     }
   };
 
   for (const sheet of sheets) {
     const slide = deck.addSlide();
     slide.background = { color: ink.ground };
-    if (sheet.id === "cover") {
-      const [lead, ...facts] = sheet.blocks;
-      slide.addShape("rect", {
-        x: 0,
-        y: 0,
-        w: wide,
-        h: 5,
-        fill: { color: ink.strong },
-      });
-      slide.addText(sheet.title, {
-        x: left,
-        y: 1,
-        w: width,
-        h: 2.4,
-        ...words(5.2, ink.ground, true),
-        valign: "bottom",
-      });
-      if (lead?.kind === "text")
-        slide.addText(lead.text, {
-          x: left,
-          y: 3.6,
-          w: width,
-          h: 0.7,
-          ...words(2.3, ink.ground),
-          valign: "top",
-        });
-      facts.forEach((fact, at) => {
-        if (fact.kind !== "text") return;
-        slide.addText(fact.text, {
-          x: left + (at * width) / facts.length,
-          y: 5.8,
-          w: width / facts.length - 0.2,
-          h: 0.8,
-          ...words(2.3, ink.text),
+    const boxOf = (name: string): Box => {
+      const box = boxes[`${sheet.id} ${name}`];
+      if (box === undefined) throw new Error(`${sheet.id}: no ${name}`);
+      return box;
+    };
+    const isCover = sheet.id === "cover";
+    if (isCover) {
+      const lead = boxOf("lead");
+      ground(
+        slide,
+        { x: 8, y: 8, w: look.width - 16, h: lead.y + lead.h + 28 - 8 },
+        corners.inside,
+        { fill: { color: ink.deep } },
+      );
+    }
+    const title = boxOf("title");
+    slide.addText(sheet.title, {
+      ...at(title),
+      ...words(
+        isCover ? "cover" : "title",
+        isCover ? ink.ground : ink.strong,
+        true,
+      ),
+      valign: isCover ? "bottom" : "middle",
+    });
+    for (const block of sheet.blocks) {
+      const box = boxOf(block.id);
+      if (isCover && block.kind === "text")
+        slide.addText(block.text, {
+          ...at(box),
+          ...words("body", block.id === "lead" ? ink.ground : ink.text),
           valign: "middle",
         });
-      });
-      continue;
-    }
-    slide.addText(sheet.title, {
-      x: left,
-      y: 5 * u,
-      w: width,
-      h: 6 * u,
-      ...words(3.6, ink.strong, true),
-      valign: "middle",
-      fit: "shrink",
-    });
-    const top = 14.5 * u;
-    const [first, ...beside] = sheet.blocks;
-    if (first?.kind === "chart") {
-      draw(slide, first, left, top, width * 0.64);
-      let y = top + 5 * u;
-      for (const block of beside)
-        y = draw(slide, block, left + width * 0.7, y, width * 0.3);
-    } else {
-      let y = top;
-      for (const block of sheet.blocks)
-        y = draw(slide, block, left, y, width) + 2 * u;
+      else draw(slide, block, box);
     }
   }
   return (await deck.write({ outputType: "nodebuffer" })) as Buffer;
 }
 
 async function paperOf(
-  sheets: readonly Sheet[],
+  { sheets, look }: Proposal,
   font: string,
   chart: { readonly data: Buffer; readonly ratio: number },
 ) {
+  const ink = inkOf(look);
+  // Word counts in halves of a point, and the letters of a letter are smaller than those of a slide.
+  const halves = (size: keyof Look["sizes"]) =>
+    Math.round(look.sizes[size] * 1.5);
   const run = (text: string, options: IRunOptions = {}) =>
     new TextRun({ text, ...options });
   const none = { style: BorderStyle.NONE, size: 0, color: "auto" };
   const noBorders = { top: none, bottom: none, left: none, right: none };
+  const hairline = (color: string) => ({
+    style: BorderStyle.SINGLE,
+    size: 4,
+    color,
+  });
   const full = 9638;
+  // Cells on a quiet ground, with a line of the paper between them.
   const columns = (
     cells: readonly (readonly Paragraph[])[],
-    top: { readonly style: typeof BorderStyle.SINGLE } | undefined,
+    fill: string | undefined,
   ) => {
     const each = Math.floor(full / cells.length);
+    const gap = { style: BorderStyle.SINGLE, size: 48, color: ink.ground };
     return new Table({
       width: { size: full, type: WidthType.DXA },
       columnWidths: cells.map(() => each),
@@ -341,15 +394,22 @@ async function paperOf(
       borders: { ...noBorders, insideHorizontal: none, insideVertical: none },
       rows: [
         new TableRow({
+          cantSplit: true,
           children: cells.map(
-            (children) =>
+            (children, index) =>
               new TableCell({
                 width: { size: each, type: WidthType.DXA },
                 borders: {
                   ...noBorders,
-                  ...(top && { top: { ...top, size: 12, color: ink.gold } }),
+                  ...(fill !== undefined && {
+                    left: index === 0 ? none : gap,
+                    right: index === cells.length - 1 ? none : gap,
+                  }),
                 },
-                margins: { top: 100, bottom: 100, left: 0, right: 160 },
+                ...(fill !== undefined && {
+                  shading: { type: ShadingType.CLEAR, color: "auto", fill },
+                }),
+                margins: { top: 180, bottom: 180, left: 200, right: 160 },
                 children: [...children],
               }),
           ),
@@ -358,7 +418,9 @@ async function paperOf(
     });
   };
   const small = (text: string) =>
-    new Paragraph({ children: [run(text, { size: 18, color: ink.quiet })] });
+    new Paragraph({
+      children: [run(text, { size: halves("label"), color: ink.quiet })],
+    });
 
   const drawn = (block: Block): (Paragraph | Table)[] => {
     switch (block.kind) {
@@ -375,13 +437,17 @@ async function paperOf(
             block.items.map(({ value, unit, label }) => [
               new Paragraph({
                 children: [
-                  run(value, { size: 52, bold: true, color: ink.strong }),
+                  run(value, {
+                    size: halves("figure"),
+                    bold: true,
+                    color: ink.strong,
+                  }),
                   run(` ${unit}`, { bold: true, color: ink.strong }),
                 ],
               }),
               small(label),
             ]),
-            undefined,
+            ink.panel,
           ),
         ];
       case "list":
@@ -389,7 +455,7 @@ async function paperOf(
           ? block.items.map(
               ({ head }) =>
                 new Paragraph({
-                  bullet: { level: 0 },
+                  numbering: { reference: "points", level: 0 },
                   spacing: { after: 60 },
                   children: [run(head)],
                 }),
@@ -403,10 +469,10 @@ async function paperOf(
                     children: [run(head, { bold: true, color: ink.strong })],
                   }),
                   new Paragraph({
-                    children: [run(body ?? "", { size: 19 })],
+                    children: [run(body ?? "", { size: halves("note") })],
                   }),
                 ]),
-                { style: BorderStyle.SINGLE },
+                ink.panel,
               ),
             ];
       case "table": {
@@ -432,11 +498,8 @@ async function paperOf(
                         margins: { top: 90, bottom: 90, left: 100, right: 100 },
                         borders: {
                           ...noBorders,
-                          bottom: {
-                            style: BorderStyle.SINGLE,
-                            size: 6,
-                            color: at === 0 ? ink.quiet : ink.line,
-                          },
+                          bottom: hairline(ink.line),
+                          ...(at === 0 && { top: hairline(ink.line) }),
                         },
                         ...(column === row.length - 1 && {
                           shading: {
@@ -449,7 +512,7 @@ async function paperOf(
                           new Paragraph({
                             children: [
                               run(text, {
-                                size: 19,
+                                size: halves("note"),
                                 color: ink.strong,
                                 bold:
                                   at === 0 ||
@@ -518,7 +581,7 @@ async function paperOf(
                 shading: {
                   type: ShadingType.CLEAR,
                   color: "auto",
-                  fill: ink.strong,
+                  fill: ink.deep,
                 },
                 margins: { top: 1000, bottom: 480, left: 480, right: 480 },
                 children: [
@@ -555,17 +618,38 @@ async function paperOf(
     new Document({
       title: sheets[0]?.title ?? "",
       creator: "",
+      numbering: {
+        config: [
+          {
+            reference: "points",
+            levels: [
+              {
+                level: 0,
+                format: LevelFormat.DECIMAL,
+                text: "%1",
+                alignment: AlignmentType.LEFT,
+                style: {
+                  run: { bold: true, color: ink.strong },
+                  paragraph: { indent: { left: 400, hanging: 400 } },
+                },
+              },
+            ],
+          },
+        ],
+      },
       styles: {
         default: {
           document: {
-            run: { font, size: 21, color: ink.text },
+            run: { font, size: halves("body"), color: ink.text },
             paragraph: { spacing: { line: 320 } },
           },
           title: {
-            run: { font, size: 44, bold: true, color: ink.ground },
+            run: { font, size: halves("cover"), bold: true, color: ink.ground },
             paragraph: { spacing: { after: 160, line: 300 } },
           },
-          heading1: { run: { font, size: 30, bold: true, color: ink.strong } },
+          heading1: {
+            run: { font, size: halves("title"), bold: true, color: ink.strong },
+          },
         },
       },
       sections: [
@@ -603,28 +687,24 @@ try {
       page.setDefaultTimeout(40_000);
       await page.goto(`${address}?lang=${language}#/document-making`);
       await page.locator(".pv-example__stage textarea").waitFor();
-      const { file, sheets } = await page.evaluate(async (path) => {
+      const proposal = await page.evaluate(async (path) => {
         const page = (await import(path)) as {
           readonly show: () => Promise<Proposal>;
         };
         return page.show();
       }, `/@fs${pageOfTheTool}`);
-      const drawing = page.locator("#effect [data-field=name]").first();
-      await drawing.waitFor();
-      await page.evaluate(() => document.fonts.ready);
-      const chart = page
-        .locator("#effect div:has(> div > strong > [data-field=name])")
-        .last();
+      const { file } = proposal;
+      const chart = page.locator("[data-chart]");
       const box = await chart.boundingBox();
       if (box === null) throw new Error(`${language}: the chart is not there`);
       const font = fontOf(language);
       const [pdf, pptx, docx] = await Promise.all([
         page.pdf({ width: "1280px", height: "720px", printBackground: true }),
-        slidesOf(sheets, font),
+        slidesOf(proposal, font),
         chart
           .screenshot()
           .then((data) =>
-            paperOf(sheets, font, { data, ratio: box.width / box.height }),
+            paperOf(proposal, font, { data, ratio: box.width / box.height }),
           ),
       ]);
       await Promise.all(

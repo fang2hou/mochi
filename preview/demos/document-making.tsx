@@ -15,6 +15,7 @@ import {
   Undo2,
 } from "lucide-react";
 import {
+  type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
@@ -1475,25 +1476,55 @@ type Studio = ReturnType<typeof useStudio>;
 
 // The paper keeps its colours in the dark, as the file does.
 export const ink = {
-  ground: "#fffdf8",
-  strong: "#33271a",
-  text: "#4b4034",
-  quiet: "#786c5d",
-  line: "#e6dece",
-  bar: "#cfc3ae",
-  gold: "#edbd55",
-  tint: "#faedcb",
+  ground: "#ffffff",
+  panel: "#f7f5ef",
+  strong: "#2a241d",
+  text: "#413b33",
+  quiet: "#696259",
+  line: "#e3dfd6",
+  bar: "#d2cdc3",
+  gold: "#f3d07d",
+  tint: "#f6e6c0",
+  deep: "#3e2c18",
 } as const;
 
-// Every length on the paper is a share of its width, so it looks the same at any size.
-const u = (count: number) => `calc(${count} * 1cqw)`;
+// A page is laid out as if it were 640 px wide and grows as a whole, so its sizes are those of the tokens.
+export const pageWidth = 640;
+const u = (pixels: number) => `calc(${(pixels / pageWidth) * 100} * 1cqw)`;
 
-const letters = (size: number, bold = false) =>
+export const sizes = {
+  label: 12,
+  note: 13,
+  body: 14,
+  title: 20,
+  figure: 28,
+  cover: 32,
+} as const;
+
+const letters = (size: keyof typeof sizes, bold = false) =>
   ({
-    fontSize: u(size),
+    fontSize: u(sizes[size]),
     lineHeight: 1.5,
     fontWeight: bold ? 700 : 400,
   }) as const;
+
+// What each kind of file can show: PowerPoint has plain round corners, a table in Word has none.
+export const cornersOf = (kind: Kind) =>
+  ({
+    "--page-corner": kind === "pdf" ? "squircle" : "round",
+    "--page-extent": { pdf: "var(--squircle-extent)", pptx: 1, docx: 0 }[kind],
+    "--page-offset": kind === "pdf" ? "var(--squircle-offset)" : 1,
+  }) as CSSProperties;
+
+// The corner of a token in the size of the page: of what lies so far inside of it, or with less than 0 around it. What is
+// around a square is square.
+const radius = (token: string, inside = 0) =>
+  `calc(clamp(0px, var(${token}) * var(--page-extent) - ${inside}px * var(--page-offset), var(${token}) * 99) * tan(atan2(100cqw, ${pageWidth}px)))`;
+const corner = (token: string, inside = 0) =>
+  ({
+    borderRadius: radius(token, inside),
+    cornerShape: "var(--page-corner)",
+  }) as CSSProperties;
 
 interface Writing {
   readonly page: string;
@@ -1506,12 +1537,13 @@ interface Writing {
 
 interface ContentProps {
   readonly page: Sheet;
+  readonly kind: Kind;
   readonly writing?: Writing | undefined;
   // What lies over a block, such as the button to say something about it.
   readonly over?: (block: string) => ReactNode;
 }
 
-export function PageContent({ page, writing, over }: ContentProps) {
+export function PageContent({ page, kind, writing, over }: ContentProps) {
   const words = (block: string, field: string, text: string) =>
     writing?.page === page.id &&
     writing.block === block &&
@@ -1535,12 +1567,23 @@ export function PageContent({ page, writing, over }: ContentProps) {
     ) : (
       <span data-field={field}>{text}</span>
     );
-  const title = (size: number) => (
-    <div style={{ position: "relative" }}>
+  // The ring of a remark is parallel to the block it lies around.
+  const ringAround = (block: Block | undefined) =>
+    ({
+      position: "relative",
+      minWidth: 0,
+      "--ring-radius":
+        block === undefined || block.kind === "text"
+          ? radius("--radius-tag")
+          : radius("--radius-inside", -ringGap),
+    }) as CSSProperties;
+  const title = (size: "title" | "cover") => (
+    <div data-block="title" style={ringAround(undefined)}>
       <strong
         style={{
           ...letters(size, true),
           display: "grid",
+          color: size === "cover" ? undefined : ink.strong,
           lineHeight: 1.35,
           textWrap: "balance",
         }}
@@ -1551,9 +1594,10 @@ export function PageContent({ page, writing, over }: ContentProps) {
     </div>
   );
   const drawn = (block: Block) => (
-    <div key={block.id} style={{ position: "relative", minWidth: 0 }}>
+    <div key={block.id} data-block={block.id} style={ringAround(block)}>
       <BlockContent
         block={block}
+        kind={kind}
         words={(field, text) => words(block.id, field, text)}
       />
       {over?.(block.id)}
@@ -1562,18 +1606,27 @@ export function PageContent({ page, writing, over }: ContentProps) {
   if (page.id === "cover") {
     const [lead, ...facts] = page.blocks;
     return (
-      <div style={{ display: "grid", gridTemplateRows: "2fr 1fr", flex: 1 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateRows: "minmax(0, 1fr) auto",
+          flex: 1,
+          minHeight: u(360),
+          padding: u(8),
+        }}
+      >
         <div
           style={{
+            ...corner("--radius-inside"),
             display: "grid",
             alignContent: "end",
-            gap: u(1.6),
-            padding: `${u(5)} ${u(6.5)}`,
-            background: ink.strong,
+            gap: u(8),
+            padding: `${u(28)} ${u(24)}`,
+            background: ink.deep,
             color: ink.ground,
           }}
         >
-          {title(5.2)}
+          {title("cover")}
           {lead && drawn(lead)}
         </div>
         <div
@@ -1581,8 +1634,9 @@ export function PageContent({ page, writing, over }: ContentProps) {
             display: "grid",
             gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
             alignItems: "center",
-            gap: u(3),
-            padding: `${u(3)} ${u(6.5)}`,
+            gap: u(16),
+            minHeight: u(88),
+            padding: `${u(16)} ${u(24)}`,
           }}
         >
           {facts.map(drawn)}
@@ -1596,25 +1650,23 @@ export function PageContent({ page, writing, over }: ContentProps) {
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: u(3.6),
+        gap: u(16),
         flex: 1,
-        padding: `${u(5.5)} ${u(6.5)}`,
+        padding: `${u(28)} ${u(32)}`,
       }}
     >
-      {title(3.6)}
+      {title("title")}
       {chart?.kind === "chart" && beside.length > 0 ? (
         <div
           style={{
             display: "grid",
             gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)",
-            alignItems: "center",
-            gap: u(5),
+            alignItems: "start",
+            gap: u(16),
           }}
         >
           {drawn(chart)}
-          <div style={{ display: "grid", gap: u(2.4) }}>
-            {beside.map(drawn)}
-          </div>
+          <div style={{ display: "grid", gap: u(16) }}>{beside.map(drawn)}</div>
         </div>
       ) : (
         page.blocks.map(drawn)
@@ -1623,16 +1675,25 @@ export function PageContent({ page, writing, over }: ContentProps) {
   );
 }
 
+const ringGap = 7;
+
+const panelOnPage = {
+  ...corner("--radius-inside"),
+  padding: u(16),
+  background: ink.panel,
+} as const;
+
 interface BlockContentProps {
   readonly block: Block;
+  readonly kind: Kind;
   readonly words: (field: string, text: string) => ReactNode;
 }
 
-function BlockContent({ block, words }: BlockContentProps) {
+function BlockContent({ block, kind, words }: BlockContentProps) {
   switch (block.kind) {
     case "text":
       return (
-        <div style={{ ...letters(2.3), display: "grid" }}>
+        <div style={{ ...letters("body"), display: "grid" }}>
           {words("text", block.text)}
         </div>
       );
@@ -1642,28 +1703,28 @@ function BlockContent({ block, words }: BlockContentProps) {
           style={{
             display: "grid",
             gridTemplateColumns: `repeat(${block.items.length}, minmax(0, 1fr))`,
-            gap: u(3),
+            gap: u(12),
           }}
         >
           {block.items.map(({ value, unit, label }, index) => (
-            <div key={index}>
+            <div key={index} style={panelOnPage}>
               <div
                 style={{
                   display: "flex",
                   alignItems: "baseline",
-                  gap: u(1),
+                  gap: u(5),
                   color: ink.strong,
                   whiteSpace: "nowrap",
                 }}
               >
-                <strong style={{ ...letters(6.6, true), lineHeight: 1.2 }}>
+                <strong style={{ ...letters("figure", true), lineHeight: 1.3 }}>
                   {words(`items.${index}.value`, value)}
                 </strong>
-                <span style={letters(2.2, true)}>
+                <span style={letters("note", true)}>
                   {words(`items.${index}.unit`, unit)}
                 </span>
               </div>
-              <div style={{ ...letters(2), color: ink.quiet }}>
+              <div style={{ ...letters("label"), color: ink.quiet }}>
                 {words(`items.${index}.label`, label)}
               </div>
             </div>
@@ -1672,32 +1733,53 @@ function BlockContent({ block, words }: BlockContentProps) {
       );
     case "list":
       return block.look === "points" ? (
-        <ul style={{ display: "grid", gap: u(1), margin: 0, padding: 0 }}>
+        <ol
+          style={{
+            ...panelOnPage,
+            display: "grid",
+            margin: 0,
+            paddingBlock: u(6),
+            listStyle: "none",
+          }}
+        >
           {block.items.map(({ head }, index) => (
             <li
               key={index}
-              style={{ ...letters(2.3), display: "flex", gap: u(1.4) }}
+              style={{
+                ...letters("body"),
+                display: "flex",
+                alignItems: "center",
+                gap: u(12),
+                minHeight: u(32),
+                borderBlockStart:
+                  index === 0 ? undefined : `1px solid ${ink.line}`,
+              }}
             >
               <span
                 style={{
+                  ...letters("label", true),
+                  ...corner("--radius-tag"),
+                  display: "grid",
+                  placeItems: "center",
                   flex: "none",
-                  width: u(0.8),
-                  height: u(0.8),
-                  marginBlockStart: u(1.325),
-                  borderRadius: "var(--radius-full)",
-                  background: ink.gold,
+                  width: u(20),
+                  height: u(20),
+                  background: kind === "docx" ? undefined : ink.tint,
+                  color: ink.strong,
                 }}
-              />
+              >
+                {index + 1}
+              </span>
               {words(`items.${index}.head`, head)}
             </li>
           ))}
-        </ul>
+        </ol>
       ) : (
-        <ul
+        <ol
           style={{
             display: "grid",
             gridTemplateColumns: `repeat(${block.items.length}, minmax(0, 1fr))`,
-            gap: u(3),
+            gap: u(12),
             margin: 0,
             padding: 0,
             listStyle: "none",
@@ -1708,88 +1790,154 @@ function BlockContent({ block, words }: BlockContentProps) {
               key={index}
               style={{
                 display: "grid",
-                alignContent: "start",
-                gap: u(0.8),
-                paddingBlockStart: u(1.8),
-                borderBlockStart: `${u(0.35)} solid ${ink.gold}`,
+                gridTemplateRows: "auto minmax(0, 1fr)",
+                gap: u(12),
               }}
             >
               {mark !== undefined && (
-                <span style={{ ...letters(2), color: ink.quiet }}>
+                <span
+                  style={{
+                    ...letters("label", true),
+                    display: "flex",
+                    alignItems: "center",
+                    gap: u(8),
+                    color: ink.strong,
+                  }}
+                >
+                  {kind !== "docx" && (
+                    <span
+                      style={{
+                        flex: "none",
+                        width: u(10),
+                        height: u(10),
+                        borderRadius: "var(--radius-full)",
+                        background: ink.gold,
+                      }}
+                    />
+                  )}
                   {words(`items.${index}.mark`, mark)}
+                  {kind !== "docx" && index < block.items.length - 1 && (
+                    <span
+                      style={{
+                        flex: 1,
+                        borderBlockEnd: `1px solid ${ink.bar}`,
+                      }}
+                    />
+                  )}
                 </span>
               )}
-              <strong style={{ ...letters(2.5, true), color: ink.strong }}>
-                {words(`items.${index}.head`, head)}
-              </strong>
-              {body !== undefined && (
-                <span style={letters(2.1)}>
-                  {words(`items.${index}.body`, body)}
-                </span>
-              )}
+              <div
+                style={{
+                  ...panelOnPage,
+                  gridRow: mark === undefined ? "1 / -1" : undefined,
+                  display: "grid",
+                  alignContent: "start",
+                  gap: u(4),
+                }}
+              >
+                <strong style={{ ...letters("body", true), color: ink.strong }}>
+                  {words(`items.${index}.head`, head)}
+                </strong>
+                {body !== undefined && (
+                  <span style={letters("note")}>
+                    {words(`items.${index}.body`, body)}
+                  </span>
+                )}
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       );
     case "table":
       return (
-        <table
+        <div
           style={{
-            width: "100%",
-            borderCollapse: "collapse",
-            tableLayout: "fixed",
+            ...corner("--radius-inside"),
+            padding: u(4),
+            boxShadow: `inset 0 0 0 1px ${ink.line}`,
           }}
         >
-          <tbody>
-            {block.rows.map((row, at) => (
-              <tr
-                key={at}
-                style={{
-                  borderBlockEnd: `1px solid ${at === 0 ? ink.quiet : ink.line}`,
-                }}
-              >
-                {row.map((cell, column) => {
-                  const isLast = column === row.length - 1;
-                  return (
-                    <td
-                      key={column}
-                      style={{
-                        ...letters(2.1, at === 0 || column === 0 || isLast),
-                        padding: `${u(1.15)} ${u(1.2)}`,
-                        background: isLast ? ink.tint : undefined,
-                        color: ink.strong,
-                        verticalAlign: "middle",
-                      }}
-                    >
-                      {words(`rows.${at}.${column}`, cell)}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table
+            style={{
+              width: "100%",
+              borderCollapse: "separate",
+              borderSpacing: 0,
+              tableLayout: "fixed",
+            }}
+          >
+            <tbody>
+              {block.rows.map((row, at) => (
+                <tr key={at}>
+                  {row.map((cell, column) => {
+                    const isLast = column === row.length - 1;
+                    const isFoot = at === block.rows.length - 1;
+                    const round = radius("--radius-inside", 4);
+                    return (
+                      <td
+                        key={column}
+                        style={{
+                          ...letters(
+                            "note",
+                            at === 0 || column === 0 || isLast,
+                          ),
+                          cornerShape: "var(--page-corner)",
+                          height: u(36),
+                          padding: `${u(4)} ${u(12)}`,
+                          borderBlockEnd: isFoot
+                            ? undefined
+                            : `1px solid ${ink.line}`,
+                          borderStartStartRadius:
+                            isLast && at === 0 ? round : undefined,
+                          borderStartEndRadius:
+                            isLast && at === 0 ? round : undefined,
+                          borderEndStartRadius:
+                            isLast && isFoot ? round : undefined,
+                          borderEndEndRadius:
+                            isLast && isFoot ? round : undefined,
+                          background: isLast ? ink.tint : undefined,
+                          color: ink.strong,
+                          verticalAlign: "middle",
+                        }}
+                      >
+                        {words(`rows.${at}.${column}`, cell)}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     case "chart":
-      return <Chart block={block} words={words} />;
+      return <Chart block={block} kind={kind} words={words} />;
   }
 }
 
 function Chart({
   block,
+  kind,
   words,
 }: BlockContentProps & { readonly block: { readonly kind: "chart" } & Block }) {
   const { values, labels, look } = block;
   const most = Math.max(...values, 1);
   const last = values.length - 1;
-  const heightOf = (value: number) => (value / most) * 21;
+  const heightOf = (value: number) => (value / most) * 132;
+  const free = radius("--radius-tag");
   return (
-    <div>
-      <div style={{ display: "flex", alignItems: "baseline", gap: u(1.2) }}>
-        <strong style={{ ...letters(2.1, true), color: ink.strong }}>
+    <div
+      data-chart
+      style={{
+        // In Word it is a picture, which keeps every corner.
+        ...(kind === "docx" && cornersOf("pdf")),
+        ...panelOnPage,
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "baseline", gap: u(6) }}>
+        <strong style={{ ...letters("note", true), color: ink.strong }}>
           {words("name", block.name)}
         </strong>
-        <span style={{ ...letters(1.8), color: ink.quiet }}>
+        <span style={{ ...letters("label"), color: ink.quiet }}>
           {words("unit", block.unit)}
         </span>
       </div>
@@ -1799,13 +1947,13 @@ function Chart({
           display: "grid",
           gridTemplateColumns: `repeat(${values.length}, minmax(0, 1fr))`,
           alignItems: "end",
-          height: u(25),
-          borderBlockEnd: `1px solid ${ink.quiet}`,
+          height: u(160),
+          borderBlockEnd: `1px solid ${ink.bar}`,
         }}
       >
         {look === "line" && (
           <svg
-            viewBox={`0 0 ${values.length * 10} 21`}
+            viewBox={`0 0 ${values.length * 10} 132`}
             preserveAspectRatio="none"
             aria-hidden
             style={{
@@ -1813,17 +1961,18 @@ function Chart({
               insetInline: 0,
               insetBlockEnd: 0,
               width: "100%",
-              height: u(21),
+              height: u(132),
               overflow: "visible",
             }}
           >
             <polyline
               points={values
-                .map((value, at) => `${at * 10 + 5},${21 - heightOf(value)}`)
+                .map((value, at) => `${at * 10 + 5},${132 - heightOf(value)}`)
                 .join(" ")}
               fill="none"
-              stroke={ink.gold}
-              strokeWidth="3"
+              stroke={ink.deep}
+              strokeWidth="2"
+              strokeLinecap="round"
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
             />
@@ -1832,14 +1981,14 @@ function Chart({
         {values.map((value, at) => (
           <div
             key={at}
-            style={{ position: "relative", display: "grid", gap: u(0.3) }}
+            style={{ position: "relative", display: "grid", gap: u(2) }}
           >
             <span
               style={{
-                ...letters(1.9, at === last),
+                ...letters("label", at === last),
                 color: ink.strong,
                 textAlign: "center",
-                marginBlockEnd: look === "line" ? u(0.8) : 0,
+                marginBlockEnd: look === "line" ? u(5) : 0,
               }}
             >
               {words(`values.${at}`, String(value))}
@@ -1849,6 +1998,9 @@ function Chart({
                 width: "62%",
                 height: u(heightOf(value)),
                 margin: "0 auto",
+                // The bars of a chart one can edit in PowerPoint are square.
+                borderRadius: kind === "pptx" ? 0 : `${free} ${free} 0 0`,
+                cornerShape: "var(--page-corner)",
                 background:
                   look === "line"
                     ? undefined
@@ -1864,12 +2016,12 @@ function Chart({
         style={{
           display: "grid",
           gridTemplateColumns: `repeat(${values.length}, minmax(0, 1fr))`,
-          paddingBlockStart: u(0.6),
+          paddingBlockStart: u(4),
           textAlign: "center",
         }}
       >
         {labels.map((label, at) => (
-          <span key={at} style={{ ...letters(1.8), color: ink.quiet }}>
+          <span key={at} style={{ ...letters("label"), color: ink.quiet }}>
             {words(`labels.${at}`, label)}
           </span>
         ))}
@@ -1881,34 +2033,39 @@ function Chart({
 interface PaperProps {
   // One page of a slide show, or what stands on one page of a document.
   readonly children: ReactNode;
-  readonly isDocument: boolean;
+  readonly kind: Kind;
   readonly small?: boolean;
 }
 
-function Paper({ children, isDocument, small = false }: PaperProps) {
+function Paper({ children, kind, small = false }: PaperProps) {
+  const isDocument = kind === "docx";
+  const height = u(pageWidth * (isDocument ? 1.414 : 0.5625));
   return (
-    <div
-      className="ui-lined"
-      style={{
-        containerType: "inline-size",
-        width: "100%",
-        overflow: "hidden",
-        borderRadius: small ? 3 : 6,
-        background: ink.ground,
-        color: ink.text,
-        overflowWrap: "anywhere",
-      }}
-    >
+    <div style={{ containerType: "inline-size", width: "100%" }}>
       <div
+        className="ui-lined"
         style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: isDocument ? u(1) : undefined,
-          minHeight: isDocument ? u(141.4) : u(56.25),
-          maxHeight: small ? (isDocument ? u(141.4) : u(56.25)) : undefined,
+          ...cornersOf(isDocument ? "pdf" : kind),
+          borderRadius: `max(${radius("--radius-card")}, ${radius("--radius-inside", -8)})`,
+          cornerShape: "var(--page-corner)",
+          overflow: "hidden",
+          background: ink.ground,
+          color: ink.text,
+          overflowWrap: "anywhere",
         }}
       >
-        {children}
+        <div
+          style={{
+            ...cornersOf(kind),
+            display: "flex",
+            flexDirection: "column",
+            gap: isDocument ? u(6) : undefined,
+            minHeight: height,
+            maxHeight: small ? height : undefined,
+          }}
+        >
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -1948,11 +2105,12 @@ function Spot({ label, isLit, isWorking, onPress, onWrite }: SpotProps) {
         }
         style={{
           position: "absolute",
-          inset: "-1.4cqw",
+          inset: u(-ringGap),
           zIndex: 1,
           padding: 0,
           border: 0,
-          borderRadius: "var(--radius-button-compact)",
+          borderRadius: "var(--ring-radius)",
+          cornerShape: "var(--page-corner)",
           background: "none",
           boxShadow: isLit
             ? `inset 0 0 0 2px ${ink.gold}`
@@ -1964,8 +2122,8 @@ function Spot({ label, isLit, isWorking, onPress, onWrite }: SpotProps) {
         <span
           style={{
             position: "absolute",
-            insetBlockStart: "-1.4cqw",
-            insetInlineEnd: "-1.4cqw",
+            insetBlockStart: u(-ringGap),
+            insetInlineEnd: u(-ringGap),
             zIndex: 2,
             display: "grid",
             placeItems: "center",
@@ -2124,9 +2282,9 @@ function Desk({ studio, pages, lit, isLocked, wanted, onTell }: DeskProps) {
             }}
           >
             <div inert>
-              <Paper isDocument={isDocument} small>
+              <Paper kind={work.kind} small>
                 {sheet.map((page) => (
-                  <PageContent key={page.id} page={page} />
+                  <PageContent key={page.id} page={page} kind={work.kind} />
                 ))}
               </Paper>
             </div>
@@ -2206,7 +2364,7 @@ function Desk({ studio, pages, lit, isLocked, wanted, onTell }: DeskProps) {
                     </IconButton>
                   )}
                 </div>
-                <Paper isDocument={isDocument}>
+                <Paper kind={work.kind}>
                   {sheet.map((page) => (
                     <ContentTransition
                       key={page.id}
@@ -2218,15 +2376,20 @@ function Desk({ studio, pages, lit, isLocked, wanted, onTell }: DeskProps) {
                           style={{
                             display: "grid",
                             alignContent: "start",
-                            gap: u(3),
-                            minHeight: u(56.25),
-                            padding: `${u(5.5)} ${u(6.5)}`,
+                            gap: u(16),
+                            minHeight: u(360),
+                            padding: `${u(28)} ${u(32)}`,
                           }}
                         >
-                          <strong style={{ ...letters(3.6, true) }}>
+                          <strong
+                            style={{
+                              ...letters("title", true),
+                              color: ink.strong,
+                            }}
+                          >
                             {page.title}
                           </strong>
-                          <span style={letters(2.3)}>
+                          <span style={letters("body")}>
                             <ShimmerText>
                               {t.makingPage(pages.length + 1)}
                             </ShimmerText>
@@ -2240,11 +2403,12 @@ function Desk({ studio, pages, lit, isLocked, wanted, onTell }: DeskProps) {
                           style={{
                             display: "flex",
                             flexDirection: "column",
-                            minHeight: isDocument ? u(50) : u(56.25),
+                            minHeight: isDocument ? undefined : u(360),
                           }}
                         >
                           <PageContent
                             page={page}
+                            kind={work.kind}
                             writing={
                               writing && {
                                 ...writing,
