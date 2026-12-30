@@ -102,6 +102,15 @@
   padding-block: var(--space-2);
 }
 
+/* What follows a change keeps off its buttons as one section keeps off the next. */
+.pv-proposal
+  :is(
+    :is(.pv-proposal__part, .pv-proposal__line):not(:last-child) > *,
+    .pv-proposal__rows :not(:last-child)
+  ):has(> .ui-proposed-change) {
+  margin-block-end: var(--space-8);
+}
+
 .pv-proposal__skeleton {
   display: grid;
 }

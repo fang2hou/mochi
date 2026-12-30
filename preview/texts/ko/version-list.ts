@@ -10,6 +10,8 @@ export default {
     shorter: "분량 축소",
     edited: "인사말 다듬기",
     first: "초안",
+    shorterExtent: "3곳",
+    editedExtent: "1곳",
     restored: (name: string) => `복원됨: ${name}`,
   },
 } satisfies FurtherTexts<typeof import("../../demos/version-list")>;

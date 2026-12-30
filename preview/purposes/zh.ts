@@ -577,6 +577,10 @@ export default {
       "麦克风听写",
     ],
   },
+  "document-making": {
+    use: "说出需求，与智能体一起制作、修改并下载文档",
+    words: ["方案制作页", "幻灯片生成", "文档助手", "自动写方案"],
+  },
   "document-view": {
     use: "在扫描件上高亮并放大识别出的位置",
     words: [

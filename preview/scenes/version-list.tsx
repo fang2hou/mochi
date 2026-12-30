@@ -19,7 +19,6 @@ export default function VersionListScene() {
       <VersionList
         shown={["3", "2", "1"][beat]}
         onShow={() => undefined}
-        onReturn={() => undefined}
         versions={[
           { id: "3", name: t.shorter, at: at(42), byAgent: true },
           { id: "2", name: t.nicer, at: at(35) },

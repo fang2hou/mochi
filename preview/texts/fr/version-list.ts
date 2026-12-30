@@ -10,6 +10,8 @@ export default {
     shorter: "Version raccourcie",
     edited: "Formule d’appel revue",
     first: "Premier jet",
+    shorterExtent: "3 passages",
+    editedExtent: "1 passage",
     restored: (name: string) => `Restaurée : ${name}`,
   },
 } satisfies FurtherTexts<typeof import("../../demos/version-list")>;
