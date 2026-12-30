@@ -5,7 +5,7 @@ Inline permission prompt before an agent acts; the chosen decision replaces the 
 Not for: confirming a user-triggered action (`alert-dialog`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz approval
+npx @fang2hou/mochi@latest add approval
 ```
 
 Files: `approval.tsx`, `approval.css`. Comes with: `announcement`, `button`, `composer-keys`, `content-transition`, `feedback`, `icon`, `metadata`, `part`, `textarea`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.

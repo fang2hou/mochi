@@ -5,7 +5,7 @@ Stars from 1 to 5: an average to read, rounded to halves and exact beside `count
 Not for: a thumb up or down on an answer (`message`), or a rough amount (`slider`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz rating
+npx @fang2hou/mochi@latest add rating
 ```
 
 Files: `rating.tsx`, `rating.css`. Comes with: `locale`, `part`, `press`, `radio-group`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.

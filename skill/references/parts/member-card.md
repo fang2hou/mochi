@@ -5,7 +5,7 @@ Member card of a points program or a single shop: points and their value, level 
 Not for: a bank card (`payment-card`), or a copy of a real program’s card, whose design is protected.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz member-card
+npx @fang2hou/mochi@latest add member-card
 ```
 
 Files: `member-card.tsx`, `member-card.css`. Comes with: `counted-amount`, `icon`, `money-format`, `part`, `payment-icons`, `small-mochi`, `till-card`, `ui-text`.

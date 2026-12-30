@@ -3,7 +3,7 @@
 Builds a folder and file tree from paths, summing their changed lines.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz file-tree
+npx @fang2hou/mochi@latest add file-tree
 ```
 
 Files: `file-tree.ts`.

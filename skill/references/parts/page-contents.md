@@ -5,7 +5,7 @@ The table of contents of a long page, marking the heading being read. It stays i
 Not for: navigation between pages (`sidebar`), or views of one page (`tabs`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz page-contents
+npx @fang2hou/mochi@latest add page-contents
 ```
 
 Files: `page-contents.tsx`, `page-contents.css`. Comes with: `floating-placement`, `glide`, `icon`, `list-highlight`, `part`, `popover`, `press`, `reveal-row`, `scroll-area`, `text-morph`, `together`, `ui-text`, `use-joined-ref`, `use-narrow`, `use-reading`. npm: `lucide-react@^1.91.0`.

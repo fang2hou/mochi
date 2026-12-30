@@ -5,7 +5,7 @@ Two sources that contradict each other, side by side in their own words, for the
 Not for: choosing between ways to do something (`radio-group`), or questions before the work (`questionnaire`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz source-conflict
+npx @fang2hou/mochi@latest add source-conflict
 ```
 
 Files: `source-conflict.tsx`, `source-conflict.css`. Comes with: `button`, `feedback`, `icon`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.

@@ -3,7 +3,7 @@
 A field for a grouped number that keeps the caret in place while typing.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz digits-input
+npx @fang2hou/mochi@latest add digits-input
 ```
 
 Files: `digits-input.tsx`. Comes with: `input`, `payment-number`, `use-joined-ref`.

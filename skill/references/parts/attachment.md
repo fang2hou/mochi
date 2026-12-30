@@ -5,7 +5,7 @@ File attached to a message with name, size, thumbnail, upload progress, and erro
 Not for: files in a folder (`list`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz attachment
+npx @fang2hou/mochi@latest add attachment
 ```
 
 Files: `attachment.tsx`, `attachment.css`. Comes with: `button`, `file-name`, `icon`, `part`, `press`, `progress`, `ui-text`. npm: `lucide-react@^1.91.0`.

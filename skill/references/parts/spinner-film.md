@@ -3,7 +3,7 @@
 The frames of the kneaded `spinner` as one path, so a transform alone plays them.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz spinner-film
+npx @fang2hou/mochi@latest add spinner-film
 ```
 
 Files: `spinner-film.ts`.

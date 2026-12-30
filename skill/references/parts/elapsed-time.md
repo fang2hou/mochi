@@ -3,7 +3,7 @@
 Live timer counting up from a start time, formatted as a clock with seconds or as whole minutes with `unit="minutes"`.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz elapsed-time
+npx @fang2hou/mochi@latest add elapsed-time
 ```
 
 Files: `elapsed-time.tsx`. Comes with: `part`, `seen`, `time-format`, `ui-text`.

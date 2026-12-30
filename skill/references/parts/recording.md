@@ -5,7 +5,7 @@ Displays a recording’s waveform, transcript, and time markers. During transcri
 Not for: the voice of somebody speaking now (`audio-visualizer`), or reading an answer aloud (`read-aloud`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz recording
+npx @fang2hou/mochi@latest add recording
 ```
 
 Files: `recording.tsx`, `recording.css`. Comes with: `button`, `glide`, `icon`, `part`, `recording-moments`, `scroll-area`, `time-format`, `ui-text`, `voice-motion`. npm: `lucide-react@^1.91.0`.

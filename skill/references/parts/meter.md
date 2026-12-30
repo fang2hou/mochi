@@ -5,7 +5,7 @@ Share of a fixed limit, like storage or quota.
 Not for: progress (`progress`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz meter
+npx @fang2hou/mochi@latest add meter
 ```
 
 Files: `meter.tsx`, `meter.css`. Comes with: `bar`, `part`. npm: `@base-ui/react@^1.10.0`.

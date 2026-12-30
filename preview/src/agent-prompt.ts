@@ -43,7 +43,7 @@ React 19、TypeScript、CSS を import できるバンドラー（Vite や Next.
 ${block(createCommand(manager))}
 
 2. mochi を追加する
-プロジェクトのルートで次のコマンドを実行してください。コンポーネントと必要なファイル一式をコピーし、npm パッケージをインストールし、スタイルをつなぎ（Tailwind CSS v4を読み込む CSS があればそこへ、なければエントリーファイルへ）、AGENTS.md に目印付きのデザインルールを追記します。components.json はない場合だけ作成され、コマンド自身のファイルはプロジェクトに残りません。
+プロジェクトのルートで次のコマンドを実行してください。コンポーネントと必要なファイル一式をコピーし、npm パッケージをインストールし、スタイルをつなぎ（Tailwind CSS v4を読み込む CSS があればそこへ、なければエントリーファイルへ）、AGENTS.md に目印付きのデザインルールを追記します。components.json はない場合だけ作成され、取り込んだバージョンはコンポーネントと同じ場所の mochi.json に記録されます。
 ${block(setupCommand(manager, "button"))}
 - ページのフォント、文字サイズ、スクロールは既存のままで変わりません。新規アプリの場合は、ページ全体に mochi のスタイルを当てるか私に確認し、当てるなら --page を付けてください。
 - 私が AGENTS.md や CLAUDE.md を変更したくない場合は --no-agents を付けてください。
@@ -98,7 +98,7 @@ mochi 是基于 Base UI 和纯 CSS 的 React 19 组件库，直接把组件源�
 ${block(createCommand(manager))}
 
 2. 添加 mochi
-在项目根目录运行下面的命令。它会复制组件及所需的全部文件，安装 npm 依赖包，接入样式（如果有引入 Tailwind CSS v4 的样式文件就接在那里，否则接在入口文件），并在 AGENTS.md 中写入一段带标记的设计规则。只有在没有 components.json 时才会新建它，不会在项目里留下自身的任何文件。
+在项目根目录运行下面的命令。它会复制组件及所需的全部文件，安装 npm 依赖包，接入样式（如果有引入 Tailwind CSS v4 的样式文件就接在那里，否则接在入口文件），并在 AGENTS.md 中写入一段带标记的设计规则。只有在没有 components.json 时才会新建它，安装的版本记录在组件旁边的 mochi.json 里。
 ${block(setupCommand(manager, "button"))}
 - 页面原有的字体、字号和滚动方式默认保持不变。如果是新项目，先问我要不要让 mochi 接管整页样式；需要的话加上 --page。
 - 如果我不希望改动 AGENTS.md 或 CLAUDE.md，加上 --no-agents。
@@ -153,7 +153,7 @@ mochi requires React 19, TypeScript, and a bundler that supports CSS imports (li
 ${block(createCommand(manager))}
 
 2. Add mochi
-Run this in the project root. It copies the component with everything it needs, installs the npm packages, connects the styles (in the stylesheet that imports Tailwind CSS v4 if there is one, otherwise in the entry file), and adds a marked block of design rules to AGENTS.md. It creates components.json only if there is none, and leaves no file of its own behind.
+Run this in the project root. It copies the component with everything it needs, installs the npm packages, connects the styles (in the stylesheet that imports Tailwind CSS v4 if there is one, otherwise in the entry file), and adds a marked block of design rules to AGENTS.md. It creates components.json only if there is none, and records the version in mochi.json beside the components.
 ${block(setupCommand(manager, "button"))}
 - The page keeps its own font, text size, and scrolling. For a new app, ask me whether mochi should style the whole page; if so, add --page.
 - If I do not want AGENTS.md or CLAUDE.md changed, add --no-agents.

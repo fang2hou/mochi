@@ -1,5 +1,5 @@
 import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
-import { setupCommand } from "../../tooling/brand";
+import { mochiCommand } from "../../registry/setup/command";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { type Step, watchSize } from "../../registry/ui/together";
 import { AgentSetup } from "./agent-setup";
@@ -26,8 +26,15 @@ function Start() {
   const t = useTexts(openingTexts);
   const manager = usePackageManager();
   const steps = [
-    [t.add, t.addNote, [["all"], ["button", "dialog"]]],
-    [t.page, t.pageNote, [["all", "--page"]]],
+    [
+      t.add,
+      t.addNote,
+      [
+        ["add", "all"],
+        ["add", "button", "dialog"],
+      ],
+    ],
+    [t.page, t.pageNote, [["add", "all", "--page"]]],
     [t.update, t.updateNote, [["update", "--dry-run"], ["update"]]],
   ] as const;
   return (
@@ -40,7 +47,7 @@ function Start() {
           </div>
           <CopyCommandWithChoice
             command={commands
-              .map((each) => setupCommand(manager, ...each))
+              .map((each) => mochiCommand(manager, ...each))
               .join("\n")}
             block
           />

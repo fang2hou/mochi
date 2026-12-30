@@ -3,7 +3,7 @@
 Works out from the scroll position which heading is being read and how much has been read.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz reading-place
+npx @fang2hou/mochi@latest add reading-place
 ```
 
 Files: `reading-place.ts`.

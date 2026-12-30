@@ -5,7 +5,7 @@ Two to four things side by side in what tells them apart; what they have in comm
 Not for: rows of data to sort or select (`data-table`), or facts about one thing (`metadata`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz comparison
+npx @fang2hou/mochi@latest add comparison
 ```
 
 Files: `comparison.tsx`, `comparison.css`. Comes with: `collapsible`, `icon`, `locale`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.

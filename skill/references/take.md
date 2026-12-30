@@ -1,46 +1,55 @@
 # Take
 
-## Access
-
-The repository is public: no account, token or GitHub CLI is needed. git has to be installed, and both github.com and mochi.fang2hou.com within reach.
-
 ## Set up, or add parts
 
-One command in the root of the app, for the first part and for every later one. It needs React 19 and a bundler that takes CSS imports (Vite, Next.js), and works with Tailwind v4 or without:
+One command in the root of the app, for the first part and for every later one. It needs Node.js 22, React 19, TypeScript, and a bundler that supports CSS imports (such as Vite, Next.js or Bun). Tailwind v4 is optional:
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz button card
-pnpm dlx https://mochi.fang2hou.com/setup.tgz button card
-npx --allow-remote=root https://mochi.fang2hou.com/setup.tgz button card
+npx @fang2hou/mochi@latest add button dialog
+pnpm dlx @fang2hou/mochi@latest add button dialog
+bunx @fang2hou/mochi@latest add button dialog
 ```
 
-Take the form of the project's own package manager, which its lock file names; one the user asks for goes first. `all` in place of the names brings everything. It fetches from GitHub in a few seconds, and:
+Take the form of the project's own package manager, which its lock file names; one the user asks for goes first. No account, token or git is needed. `add all` brings everything, `init` only the styles and settings, `list` shows what there is. The parts lie in the package, and the command:
 
-- copies the parts with all they need into the folder of `components.json`, and writes that file if there is none. Beside stock shadcn parts, those of mochi go into a folder of their own, `components/mochi`;
+- copies the parts and prints their folder (such as `src/ui` or `src/components/mochi`), and writes `components.json` if there is none;
 - brings the parts that are there already up to date first, so that old and new ones fit, and keeps what was changed in them ([change](change.md#take-a-later-version));
 - installs the npm packages that are missing;
-- imports the styles, `parts-base.css` in the entry file or [`tailwind.css`](tailwind.md) in the sheet that imports Tailwind. A `theme-…` or `fonts…` among the parts gets its import too. Each part imports its own sheet;
-- puts a rule for `*` of the project into `@layer base`, for outside a layer it takes the padding out of every part;
+- imports the styles: `parts-base.css` in the file the app starts with, or [`tailwind.css`](tailwind.md) in the sheet that imports Tailwind, and the sheets of the themes and fonts that were named;
+- moves a rule for `*` in the sheets of the page into `@layer base`, and without Tailwind the rules for bare elements such as `h2` too, so that they hold for the page as before and not inside the parts. What it leaves alone, it says;
 - adds a marked block to `AGENTS.md`, and a pointer to it where a file is there that an agent reads in its place: `CLAUDE.md`, `GEMINI.md`, `AGENTS.override.md`, `.junie/AGENTS.md`, and the first of the older rule files (`.rules`, `.cursorrules`, `.windsurfrules`, `.clinerules`, `.github/copilot-instructions.md`, `AGENT.md`). None of them is created;
-- writes `mochi.json` beside the parts, with their commit and their names;
+- writes `mochi.json` beside the parts, with their version and their names;
 - says what it did, and what is left to do by hand.
 
-| Option                                               | What it does                                                   |
-| ---------------------------------------------------- | -------------------------------------------------------------- |
-| `--dry-run`                                          | Shows what would happen and writes nothing                     |
-| `--page`                                             | mochi has the whole page, see below                            |
-| `--no-agents`                                        | Leaves `AGENTS.md` and the like alone                          |
-| `--commit <commit>`                                  | Takes mochi as it was at a commit of `main`, with `update` too |
-| `--path <folder>`, `--css <sheet>`, `--entry <file>` | Say what it cannot find by itself                              |
+| Option                  | What it does                                                                                         |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| `--dry-run`             | Shows what would happen and writes nothing                                                           |
+| `-y`, `--yes`           | Asks nothing                                                                                         |
+| `-c`, `--cwd <folder>`  | The folder of the app, if it is not this one                                                         |
+| `-p`, `--path <folder>` | Where the parts go                                                                                   |
+| `--entry <file>`        | The file the app starts with, if it is not found or there are two, such as with both Next routers    |
+| `--css <sheet>`         | The sheet that takes the imports: one of several with Tailwind, or a global one instead of the entry |
+| `--page`                | mochi has the whole page, see below                                                                  |
+| `--no-agents`           | Leaves `AGENTS.md` and the like alone                                                                |
+| `--commit <commit>`     | Takes mochi as it was at a commit of `main`, with `update` too; needs git                            |
+
+It asks only in a terminal, and only where the project leaves it open; an agent gets an error that names the option instead. With the Pages Router of Next.js, which takes global sheets only through `pages/_app`, it gathers the sheets of the parts in `mochi-pages.css`, imports that there and keeps it up to date.
+
+## Render a component
+
+Import the component from the folder setup printed. For `src/ui/button.tsx`, use this in `src/App.tsx`:
+
+```tsx
+import { Button } from "./ui/button";
+
+export default function App() {
+  return <Button tone="primary">Save</Button>;
+}
+```
+
+Keep the export convention of your existing page and adjust the relative path if the folder differs. If the button looks like one of the browser, the app does not load the styles: run the command again with `--entry` and the file the browser starts with, such as `src/frontend.tsx` in Bun's template, not the server's `src/index.ts`.
 
 Then set the language: `<html lang="ja">`. The parts bring their own texts in Japanese, Chinese, Korean, French and English and follow it. Dates and calendars follow any tag, region included (`en-GB`, `de`, `zh-TW`); the words of the parts are English in every other language. Under server rendering, wrapping the app in `<UiTextProvider language="ja">` with the same tag as `<html lang>` is required because the server cannot read `<html lang>` and otherwise renders English. Nor does it know the time zone of the reader: parts that write a moment, such as `timeline`, show it once the page has hydrated, or at once in the zone given as `timeZone`.
-
-Where a package runner may not take a package from an address, the shadcn CLI brings a file that starts the same command and removes itself once it is done (`--keep` lets it stay):
-
-```sh
-npx shadcn@latest add fang2hou/mochi/setup --yes
-node mochi.mjs button card   # or: bun mochi.mjs button card
-```
 
 ## The page
 
@@ -53,14 +62,14 @@ The page stays as it is: its font, size, colors and scrolling are those of the p
 A project that has it set up can use it as before. It adds files, connects nothing and takes much longer:
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/dialog fang2hou/mochi/field --yes
-bunx --bun shadcn@latest list fang2hou/mochi              # what there is
+npx shadcn@latest add fang2hou/mochi/button fang2hou/mochi/parts-base
+npx shadcn@latest list fang2hou/mochi              # what there is
 ```
 
-- Import `tokens.css` and `base.css` once in the entry file, or `parts-base.css` alone for a page that keeps its own looks.
-- It leaves shared files that are there as they are, so new parts may not fit them. Run `bunx mochi@https://mochi.fang2hou.com/setup.tgz update` afterwards.
+- The CLI installs to `aliases.ui` in `components.json`. Import `parts-base.css` from that folder in the browser entry, then use [the button example](#render-a-component). To apply page-wide styles instead, import `tokens.css` followed by `base.css`. With Tailwind v4, add `fang2hou/mochi/tailwind` and import `tailwind.css` in the Tailwind stylesheet instead of importing `parts-base.css` separately. With the Next.js Pages Router, use the command above, which gathers the sheets; the shadcn CLI does not.
+- It leaves shared files that are there as they are, so new parts may not fit them. Run `npx @fang2hou/mochi@latest update` afterwards.
 - **Give it time.** The files are read first and written only at the end. Run it in the background, and do not stop it or start a second one while nothing seems to happen.
-- **When a file of the project was changed**, it asks before it overwrites it, even with `--yes`, and an agent without a terminal is stuck with nothing written. Answer no to all: `yes n | bunx --bun shadcn@latest add … --yes`. Never add `--overwrite`; it replaces the project's changes in every file the part brings.
+- **When a file of the project was changed**, it asks before it overwrites it, even with `--yes`, and an agent without a terminal is stuck with nothing written. Answer no to all: `yes n | npx shadcn@latest add … --yes`. Never add `--overwrite`; it replaces the project's changes in every file the part brings.
 
 ## Marks of payment services
 

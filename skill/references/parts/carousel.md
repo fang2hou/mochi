@@ -5,7 +5,7 @@ A row of equal items one swipes through, on native scrolling with snap points. `
 Not for: content everyone has to see (stack it, or use `card`s in a grid), or sibling views (`tabs`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz carousel
+npx @fang2hou/mochi@latest add carousel
 ```
 
 Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `carousel-stops`, `glide`, `icon`, `part`, `press`, `scroll-fade`, `text-morph`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.

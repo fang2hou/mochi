@@ -5,7 +5,7 @@ Subtle edge glow on a custom control after its checkmark draws: call `successGlo
 Not for: `feedback`, `checkbox`, and `toast`, which include it; background value changes, initial render, errors, or decoration.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz success-glow
+npx @fang2hou/mochi@latest add success-glow
 ```
 
 Files: `success-glow.ts`, `success-glow.css`. Comes with: `glow-bounds`.

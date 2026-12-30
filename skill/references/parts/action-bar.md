@@ -3,7 +3,7 @@
 Actions on a selection, floating over the content.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz action-bar
+npx @fang2hou/mochi@latest add action-bar
 ```
 
 Files: `action-bar.tsx`, `action-bar.css`. Comes with: `part`.

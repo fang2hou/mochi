@@ -3,7 +3,7 @@
 Turns the color or gradient of a maker into the numbers by which `icon` keeps it visible on any ground.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz icon-tint
+npx @fang2hou/mochi@latest add icon-tint
 ```
 
 Files: `icon-tint.ts`.

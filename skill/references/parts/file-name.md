@@ -3,7 +3,7 @@
 File type, formatted size, and middle-truncated filename preserving the extension.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz file-name
+npx @fang2hou/mochi@latest add file-name
 ```
 
 Files: `file-name.ts`. Comes with: `locale`.

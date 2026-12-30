@@ -3,7 +3,7 @@
 Provides the state and actions of `Address` to its compound parts.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz address-root
+npx @fang2hou/mochi@latest add address-root
 ```
 
 Files: `address-root.tsx`, `address-root.css`. Comes with: `address`, `address-filled`, `address-texts`, `part`, `ui-text`, `use-address`, `use-form-value`, `use-joined-ref`.

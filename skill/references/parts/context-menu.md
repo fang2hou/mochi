@@ -5,7 +5,7 @@ Opens a menu of actions for the target on right-click or touch-and-hold.
 Not for: the only way to run a command; add a `menu` too.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz context-menu
+npx @fang2hou/mochi@latest add context-menu
 ```
 
 Files: `context-menu.tsx`. Comes with: `floating-placement`, `menu`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.

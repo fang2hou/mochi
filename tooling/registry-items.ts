@@ -87,7 +87,7 @@ const sheetItems: Readonly<
   "tailwind.css": {
     title: "Tailwind",
     description:
-      "Tokens and base styles for a project with Tailwind v4, whose utilities know the tokens: bg-surface, text-note, rounded-card. The item setup installs and connects it.",
+      "Tokens and base styles for a project with Tailwind v4, whose utilities know the tokens: bg-surface, text-note, rounded-card. The command of mochi connects it.",
   },
   ...Object.fromEntries(
     presetNames.map((name) => {

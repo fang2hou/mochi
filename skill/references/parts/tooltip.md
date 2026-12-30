@@ -5,7 +5,7 @@ Control label or shortcut shown on hover and focus.
 Not for: essential text or interactive content (`popover`); `IconButton` already includes a tooltip.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz tooltip
+npx @fang2hou/mochi@latest add tooltip
 ```
 
 Files: `tooltip.tsx`, `tooltip.css`. Comes with: `floating-placement`, `part`, `portal-host`. npm: `@base-ui/react@^1.10.0`.

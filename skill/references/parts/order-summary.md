@@ -5,7 +5,7 @@ What is bought and every part of its sum before one pays, also with the total fr
 Not for: a paid ticket or room (`booking-card`), or figures of a report (`stat-tile`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz order-summary
+npx @fang2hou/mochi@latest add order-summary
 ```
 
 Files: `order-summary.tsx`, `order-summary.css`. Comes with: `part`, `price`, `text-morph`, `ui-text`.

@@ -5,7 +5,7 @@ Loading placeholders. `SkeletonShape` matches the height of text blocks, lists, 
 Not for: pending button actions (`feedback`), or unshaped loading (`spinner`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz skeleton skeleton-shape
+npx @fang2hou/mochi@latest add skeleton skeleton-shape
 ```
 
 Files: `skeleton.tsx`, `skeleton.css`, `skeleton-shape.tsx`, `skeleton-shape.css`. Comes with: `part`, `rest-unseen`, `announcement`, `card`, `list`, `table`, `ui-text`, `use-joined-ref`.

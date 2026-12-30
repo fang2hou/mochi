@@ -2,11 +2,11 @@ import { runners } from "../registry/setup/command";
 
 export { runners };
 
-export const packageManagers = ["bun", "pnpm", "npm"] as const;
+export const packageManagers = ["npm", "pnpm", "bun"] as const;
 
 export type PackageManager = (typeof packageManagers)[number];
 
-export const defaultManager: PackageManager = "bun";
+export const defaultManager: PackageManager = "npm";
 
 // The documents of shadcn run it in Bun itself.
 export const shadcnRunners: Readonly<Record<PackageManager, string>> = {

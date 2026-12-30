@@ -5,7 +5,7 @@ Highlights regions of a receipt, form, or scan, such as the source of an `agent-
 Not for: a file viewer for PDFs, or sources of an answer (`citation`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz document-view
+npx @fang2hou/mochi@latest add document-view
 ```
 
 Files: `document-view.tsx`, `document-view.css`. Comes with: `button`, `document-camera`, `icon`, `part`, `scroll-fade`, `together`, `ui-text`. npm: `lucide-react@^1.91.0`.

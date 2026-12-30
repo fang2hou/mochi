@@ -3,7 +3,7 @@
 Draws a selection behind its text with round corners and follows it in every frame; used by `inline-edit` and `round-selection`.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz selection-drawing
+npx @fang2hou/mochi@latest add selection-drawing
 ```
 
 Files: `selection-drawing.ts`, `selection-drawing.css`. Comes with: `selected-lines`.

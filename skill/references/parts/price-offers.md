@@ -5,7 +5,7 @@ One thing at several shops with shipping, tax, coupons and points, the lowest to
 Not for: ways to pay (`payment-method`), or plans of a service (`radio-group`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz price-offers
+npx @fang2hou/mochi@latest add price-offers
 ```
 
 Files: `price-offers.tsx`, `price-offers.css`. Comes with: `badge`, `end-prices`, `feedback`, `part`, `press`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.

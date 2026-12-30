@@ -5,7 +5,7 @@ An on-off setting that applies immediately.
 Not for: choices submitted with a form (`checkbox`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz switch
+npx @fang2hou/mochi@latest add switch
 ```
 
 Files: `switch.tsx`, `switch.css`. Comes with: `part`, `press`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.

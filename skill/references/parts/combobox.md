@@ -5,7 +5,7 @@ Filtering many options by typing; multi-select renders chips. With `create` it a
 Not for: fewer than about 10 options (`select`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz combobox
+npx @fang2hou/mochi@latest add combobox
 ```
 
 Files: `combobox.tsx`, `combobox.css`. Comes with: `chip`, `chip-remove`, `field-box`, `icon`, `option-list`, `part`, `portal-host`, `press`, `typed-entries`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

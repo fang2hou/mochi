@@ -3,7 +3,7 @@
 Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz column-layout
+npx @fang2hou/mochi@latest add column-layout
 ```
 
 Files: `column-layout.ts`.

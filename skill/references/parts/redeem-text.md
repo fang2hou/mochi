@@ -3,7 +3,7 @@
 Reads a code however it was typed: spaces, hyphens, lowercase, full-width characters, and look-alikes.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz redeem-text
+npx @fang2hou/mochi@latest add redeem-text
 ```
 
 Files: `redeem-text.ts`.

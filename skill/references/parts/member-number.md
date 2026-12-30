@@ -3,7 +3,7 @@
 Checks the length and check digit of a member number and groups its digits.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz member-number
+npx @fang2hou/mochi@latest add member-number
 ```
 
 Files: `member-number.ts`.

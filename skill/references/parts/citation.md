@@ -5,7 +5,7 @@ Source attribution: numbered inline badge with hover card (`InlineCitation`) and
 Not for: a regular link preview (`preview-card`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz citation
+npx @fang2hou/mochi@latest add citation
 ```
 
 Files: `citation.tsx`, `citation.css`. Comes with: `part`, `press`, `preview-card`, `ui-text`.

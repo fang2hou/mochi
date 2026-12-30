@@ -3,7 +3,7 @@
 Calculates navigation placement in `page-header` based on measured item widths.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz header-layout
+npx @fang2hou/mochi@latest add header-layout
 ```
 
 Files: `header-layout.ts`.

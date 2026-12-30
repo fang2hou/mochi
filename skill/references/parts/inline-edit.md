@@ -5,7 +5,7 @@ Read-first text edited in place, such as a title or name.
 Not for: a form (`input` in a `field`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz inline-edit
+npx @fang2hou/mochi@latest add inline-edit
 ```
 
 Files: `inline-edit.tsx`, `inline-edit.css`. Comes with: `is-composing`, `part`, `selection-drawing`, `use-joined-ref`.

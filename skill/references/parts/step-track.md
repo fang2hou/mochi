@@ -5,7 +5,7 @@ Shows progress through three to five fixed steps, such as parcel tracking, check
 Not for: the steps of an agent (`agent-steps`), a share of work done (`progress`), or views in any order (`tabs`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz step-track
+npx @fang2hou/mochi@latest add step-track
 ```
 
 Files: `step-track.tsx`, `step-track.css`. Comes with: `badge`, `part`, `press`, `state-sign`, `ui-text`.

@@ -5,7 +5,7 @@ What something costs: `before` for a former price, `from` for the least of sever
 Not for: the sum of an order (`order-summary`), or a figure of a report (`stat-tile`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz price
+npx @fang2hou/mochi@latest add price
 ```
 
 Files: `price.tsx`, `price.css`. Comes with: `money-format`, `part`, `text-morph`, `ui-text`.

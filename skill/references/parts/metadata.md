@@ -5,7 +5,7 @@ Single-line facts or counts distinguished by spacing and weight (`InlineMeta`, `
 Not for: status (`badge`), aligned multi-row columns (`list`, `table`), or headline page metrics (`stat-tile`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz metadata
+npx @fang2hou/mochi@latest add metadata
 ```
 
 Files: `metadata.tsx`, `metadata.css`. Comes with: `part`, `whole-numbers`.

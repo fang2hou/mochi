@@ -5,7 +5,7 @@ Indeterminate loading indicator matching current text color and icon sizes, for 
 Not for: known content layouts (`skeleton`), measurable progress (`progress`), or button actions (`feedback` includes one).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz spinner
+npx @fang2hou/mochi@latest add spinner
 ```
 
 Files: `spinner.tsx`, `spinner.css`. Comes with: `icon`, `part`, `rest-unseen`, `spinner-film`.

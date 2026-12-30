@@ -5,7 +5,7 @@ Marks of Alipay, WeChat Pay, and e-CNY in the brands’ own shapes: the symbol o
 Not for: decoration, or a way to pay you don’t offer.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-marks-china
+npx @fang2hou/mochi@latest add payment-marks-china
 ```
 
 Files: `payment-marks-china.tsx`. Comes with: `payment-mark`.

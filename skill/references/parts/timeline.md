@@ -5,7 +5,7 @@ Dated entries one after another: a changelog, comments with replies, the history
 Not for: a chat with an agent (`message`), its steps (`agent-steps`), or a fixed sequence with an end (`step-track`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz timeline
+npx @fang2hou/mochi@latest add timeline
 ```
 
 Files: `timeline.tsx`, `timeline.css`. Comes with: `avatar`, `icon`, `part`, `state-sign`, `time-format`, `time-zone`, `ui-text`, `use-time-zone`. npm: `lucide-react@^1.91.0`.

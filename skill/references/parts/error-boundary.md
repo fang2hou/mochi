@@ -3,7 +3,7 @@
 Catches React rendering errors in a section and shows a fallback without replacing the rest of the page.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz error-boundary
+npx @fang2hou/mochi@latest add error-boundary
 ```
 
 Files: `error-boundary.tsx`. Comes with: `button`, `card`, `error-reports`, `notice`, `page`, `toast`, `ui-text`.

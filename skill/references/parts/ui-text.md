@@ -5,7 +5,7 @@ Set the locale for built-in text and date formatting with `UiTextProvider` or `<
 Not for: your app’s own text.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz ui-text
+npx @fang2hou/mochi@latest add ui-text
 ```
 
 Files: `ui-text.tsx`. Comes with: `locale`.

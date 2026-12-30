@@ -3,7 +3,7 @@
 Manages `chat-thread` scroll: auto-follow, release, and anchor.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz chat-scroll
+npx @fang2hou/mochi@latest add chat-scroll
 ```
 
 Files: `chat-scroll.ts`. Comes with: `chat-flow`, `chat-follow`, `glide`.

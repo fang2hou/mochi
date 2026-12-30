@@ -5,7 +5,7 @@ Single selection from 2 to 5 visible options. Use `Radio` when each option needs
 Not for: single-word options (`segmented-control`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz radio-group
+npx @fang2hou/mochi@latest add radio-group
 ```
 
 Files: `radio-group.tsx`, `radio-group.css`. Comes with: `agent-icons`, `badge`, `icon`, `part`, `press`, `ui-text`, `use-form-value`, `whole-numbers`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

@@ -5,7 +5,7 @@ Animates in-place changes to short text, numbers, titles, or commands: shared ch
 Not for: larger blocks (`content-transition`), streaming text, or live timers (`elapsed-time`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz text-morph
+npx @fang2hou/mochi@latest add text-morph
 ```
 
 Files: `text-morph.tsx`, `text-morph.css`. Comes with: `letter-transition`, `part`.

@@ -3,7 +3,7 @@
 Live current time for timers and counters.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz use-now
+npx @fang2hou/mochi@latest add use-now
 ```
 
 Files: `use-now.ts`. Comes with: `seen`.

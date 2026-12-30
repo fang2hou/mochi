@@ -3,7 +3,7 @@
 A person’s photo, short name, or initials; group with `AvatarGroup`.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz avatar
+npx @fang2hou/mochi@latest add avatar
 ```
 
 Files: `avatar.tsx`, `avatar.css`. Comes with: `avatar-initials`, `part`. npm: `@base-ui/react@^1.10.0`.

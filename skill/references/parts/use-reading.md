@@ -3,7 +3,7 @@
 The heading being read (`useReadingPlace`) and how much of the article has been read, as a number (`useReadingShare`) and as a bar that keeps to the scrolling (`useReadingBar`), from the ids of its headings.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz use-reading
+npx @fang2hou/mochi@latest add use-reading
 ```
 
 Files: `use-reading.ts`. Comes with: `glide`, `reading-place`, `together`. npm: `motion@^14.14.0`.

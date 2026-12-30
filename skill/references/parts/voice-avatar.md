@@ -5,7 +5,7 @@ Standalone mochi avatar from `voice-conversation` at any size, rendered flat in 
 Not for: a user avatar (`avatar`) or inline loading indicator (`spinner`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz voice-avatar
+npx @fang2hou/mochi@latest add voice-avatar
 ```
 
 Files: `voice-avatar.tsx`, `voice-avatar.css`. Comes with: `glide`, `part`, `rest-unseen`, `soft-shape`, `voice-look`, `voice-motion`.

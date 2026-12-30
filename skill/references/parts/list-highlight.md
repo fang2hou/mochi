@@ -5,7 +5,7 @@ Hover and subtle active-row backgrounds for a custom vertical list. Place first 
 Not for: `sidebar` (built in), or segments and tabs (`selection-indicator`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz list-highlight
+npx @fang2hou/mochi@latest add list-highlight
 ```
 
 Files: `list-highlight.tsx`, `list-highlight.css`. Comes with: `soft-ground`, `soft-plates`, `together`. npm: `motion@^14.14.0`.
