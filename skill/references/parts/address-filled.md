@@ -3,7 +3,7 @@
 Captures browser autofill values for address levels that do not have a dedicated text input of their own.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz address-filled
+npx @fang2hou/mochi@latest add address-filled
 ```
 
 Files: `address-filled.tsx`, `address-filled.css`.

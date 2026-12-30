@@ -5,7 +5,7 @@ Polite screen reader live-region announcement for state changes without visible 
 Not for: errors (`notice`) or toasts (`toast`), which already announce.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz announcement
+npx @fang2hou/mochi@latest add announcement
 ```
 
 Files: `announcement.tsx`.

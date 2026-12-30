@@ -5,7 +5,7 @@ Interactive rows that open an item, with status and actions. A badge is the `sta
 Not for: metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz list
+npx @fang2hou/mochi@latest add list
 ```
 
 Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highlight`, `part`, `press`, `ui-text`. npm: `lucide-react@^1.91.0`.

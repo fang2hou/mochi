@@ -5,7 +5,7 @@ Two equal-weight actions that fit narrow containers.
 Not for: actions in a dialog footer (`DialogFooter`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz button-pair
+npx @fang2hou/mochi@latest add button-pair
 ```
 
 Files: `button-pair.tsx`, `button-pair.css`. Comes with: `button`, `button-pair-layout`, `glide`, `icon`. npm: `lucide-react@^1.91.0`, `motion@^14.14.0`.

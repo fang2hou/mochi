@@ -5,7 +5,7 @@ One time of the day in a form, written "09:30", or with `mode="range"` a start a
 Not for: a free time in several calendars (`availability`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz time-picker
+npx @fang2hou/mochi@latest add time-picker
 ```
 
 Files: `time-picker.tsx`, `time-picker.css`. Comes with: `button`, `field-box`, `form-value`, `icon`, `is-composing`, `locale`, `part`, `picker-field`, `popover`, `time-column`, `time-format`, `time-slots`, `ui-text`, `use-form-value`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.

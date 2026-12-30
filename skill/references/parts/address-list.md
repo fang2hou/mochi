@@ -3,7 +3,7 @@
 Builds an `AddressSource` via `addressList(country, load)` from app-loaded places, providing search and postal code lookup.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz address-list
+npx @fang2hou/mochi@latest add address-list
 ```
 
 Files: `address-list.ts`. Comes with: `address`.

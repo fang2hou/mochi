@@ -5,7 +5,7 @@ Crossfades an outline icon to its filled state in place, for custom buttons with
 Not for: a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz toggle-icon
+npx @fang2hou/mochi@latest add toggle-icon
 ```
 
 Files: `toggle-icon.tsx`, `toggle-icon.css`.

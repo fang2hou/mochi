@@ -6883,7 +6883,7 @@
       "name": "tailwind",
       "type": "registry:ui",
       "title": "Tailwind",
-      "description": "Tokens and base styles for a project with Tailwind v4, whose utilities know the tokens: bg-surface, text-note, rounded-card. The item setup installs and connects it.",
+      "description": "Tokens and base styles for a project with Tailwind v4, whose utilities know the tokens: bg-surface, text-note, rounded-card. The command of mochi connects it.",
       "registryDependencies": [
         "fang2hou/mochi/parts-base",
         "fang2hou/mochi/theme"

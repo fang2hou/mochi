@@ -5,7 +5,7 @@ The versions of a text, to look at and restore.
 Not for: points of a conversation (`marker`), or versions of a sent message (`message-editor`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz version-list
+npx @fang2hou/mochi@latest add version-list
 ```
 
 Files: `version-list.tsx`, `version-list.css`. Comes with: `agent-icons`, `button`, `icon`, `part`, `scroll-area`, `time-format`, `ui-text`, `use-time-zone`.

@@ -5,7 +5,7 @@ Crossfades views in place and animates height changes. A `skeleton` appears only
 Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), or streaming text.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz content-transition
+npx @fang2hou/mochi@latest add content-transition
 ```
 
 Files: `content-transition.tsx`, `content-transition.css`. Comes with: `content-transition-layers`, `part`, `use-joined-ref`.

@@ -3,7 +3,7 @@
 Calculates context usage ratio, low-context thresholds, and locale-formatted counts.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz context-use
+npx @fang2hou/mochi@latest add context-use
 ```
 
 Files: `context-use.ts`. Comes with: `locale`.

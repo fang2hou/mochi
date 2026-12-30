@@ -5,7 +5,7 @@ One-time codes and PINs: one real field under drawn cells, so paste, SMS autofil
 Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz code-input
+npx @fang2hou/mochi@latest add code-input
 ```
 
 Files: `code-input.tsx`, `code-input.css`. Comes with: `button`, `code-text`, `feedback`, `glide`, `icon`, `is-composing`, `no-login`, `part`, `rest-unseen`, `spinner`, `success-glow`, `ui-text`, `use-form-value`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

@@ -80,7 +80,7 @@ mochi nécessite React 19, TypeScript et un bundler qui prend en charge les impo
 ${block(createCommand(manager))}
 
 2. Ajouter mochi
-Exécutez cette commande à la racine du projet. Elle copie le composant avec tout ce dont il a besoin, installe les paquets npm, relie les styles (dans la feuille de style qui importe Tailwind CSS v4 s’il y en a une, sinon dans le fichier d’entrée) et ajoute un bloc balisé de règles de design dans AGENTS.md. Elle crée components.json uniquement s’il n’existe pas encore et ne laisse aucun fichier à elle dans le projet.
+Exécutez cette commande à la racine du projet. Elle copie le composant avec tout ce dont il a besoin, installe les paquets npm, relie les styles (dans la feuille de style qui importe Tailwind CSS v4 s’il y en a une, sinon dans le fichier d’entrée) et ajoute un bloc balisé de règles de design dans AGENTS.md. Elle crée components.json uniquement s’il n’existe pas encore et note la version installée dans mochi.json, à côté des composants.
 ${block(setupCommand(manager, "button"))}
 - La page conserve sa police, sa taille de texte et son défilement. Pour une nouvelle application, demandez-moi si mochi doit styliser toute la page ; si oui, ajoutez --page.
 - Si je ne souhaite pas modifier AGENTS.md ou CLAUDE.md, ajoutez --no-agents.

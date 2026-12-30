@@ -7,7 +7,7 @@ For a project with Tailwind v4. The parts stay plain CSS; the utilities learn th
 Tailwind first, as its own documentation says, then the one command that adds parts ([take](take.md)):
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz button card
+npx @fang2hou/mochi@latest add button card
 ```
 
 It adds `@import "./ui/tailwind.css";` below the other imports of the sheet with `@import "tailwindcss"`. That brings `tokens.css` and `parts-base.css`, so the entry file imports neither them nor `base.css`. It prints what is left to do by hand, such as the names for `cn()`. `--css <sheet>` names the sheet where there are several.
@@ -15,7 +15,7 @@ It adds `@import "./ui/tailwind.css";` below the other imports of the sheet with
 ## Check
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz check          # --hints shows every hint
+npx @fang2hou/mochi@latest check          # --hints shows every hint
 ```
 
 Reads the sheets and components of the project, with or without Tailwind, in about a second and changes nothing. The exit code is 1 when there is an error, 2 when no parts are found.
@@ -30,7 +30,7 @@ Reads the sheets and components of the project, with or without Tailwind, in abo
 The names your own sheets define count as well. What is meant to be so is excused by a comment on the same line or the one above, with the reason: `/* mochi-ok: the color of a customer */`.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz check --page http://localhost:5173/ http://localhost:5173/orders
+npx @fang2hou/mochi@latest check --page http://localhost:5173/ http://localhost:5173/orders
 ```
 
 Opens the addresses, and nothing else, at 390, 768 and 1280 px in the Chrome, Edge or Chromium of the machine or in the one the project's Playwright has fetched, and measures what is drawn. It takes a second or two for each page, downloads nothing and sends nothing anywhere. It names:
@@ -135,8 +135,8 @@ Three are shared and stay, for they mean the same: `--color-border`, `--color-po
 A project that already has parts runs this once, before it adds or updates one, for new parts ask for the new names:
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz rename --dry-run   # shows each line
-bunx mochi@https://mochi.fang2hou.com/setup.tgz rename
+npx @fang2hou/mochi@latest rename --dry-run   # shows each line
+npx @fang2hou/mochi@latest rename
 ```
 
 It changes the installed parts, sheets and code in `src`, `app`, `components` and `lib`, or in the folders named after it, and leaves what stands in an `@theme`. The classes `text-sm`, `ease-out` and the like are not changed: they have Tailwind's values from now on. Where one stood for the size of mochi, write `text-note`.

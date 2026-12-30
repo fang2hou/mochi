@@ -77,7 +77,7 @@ mochi 需要 React 19、TypeScript，以及支援匯入 CSS 的打包工具（�
 ${block(createCommand(manager))}
 
 2. 加入 mochi
-請在專案根目錄執行下方指令。它會複製元件與所需的全部檔案、安裝 npm 套件、串接樣式（若有匯入 Tailwind CSS v4 的樣式表則接在該處，否則接在進入點檔案），並在 AGENTS.md 加入一段標記好的設計規範區塊。僅在沒有 components.json 時才會建立該檔案，且不會在專案中留下自身的檔案。
+請在專案根目錄執行下方指令。它會複製元件與所需的全部檔案、安裝 npm 套件、串接樣式（若有匯入 Tailwind CSS v4 的樣式表則接在該處，否則接在進入點檔案），並在 AGENTS.md 加入一段標記好的設計規範區塊。僅在沒有 components.json 時才會建立該檔案，並將安裝的版本記錄在元件旁的 mochi.json。
 ${block(setupCommand(manager, "button"))}
 - 頁面預設會保留原有的字型、字級與捲動方式。若是新建立的應用程式，請先詢問我是否要讓 mochi 套用整頁樣式；若需要請加上 --page。
 - 若我不希望修改 AGENTS.md 或 CLAUDE.md，請加上 --no-agents。

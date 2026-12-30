@@ -5,7 +5,7 @@ Inline non-message divider in a chat thread for states, events, dates, or sectio
 Not for: agent steps (`agent-steps`), an actionable error (`notice`), or a layout divider (`separator`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz marker
+npx @fang2hou/mochi@latest add marker
 ```
 
 Files: `marker.tsx`, `marker.css`. Comes with: `icon`, `marker-return`, `metadata`, `part`, `shimmer-text`, `state-sign`. npm: `lucide-react@^1.91.0`.

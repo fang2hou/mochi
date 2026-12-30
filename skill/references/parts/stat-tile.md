@@ -5,7 +5,7 @@ A labeled metric; one in a group can be marked primary. `change` takes a `StatCh
 Not for: numbers inside a sentence or row.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz stat-tile
+npx @fang2hou/mochi@latest add stat-tile
 ```
 
 Files: `stat-tile.tsx`, `stat-tile.css`. Comes with: `part`, `skeleton`, `surface`.

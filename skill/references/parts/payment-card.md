@@ -5,7 +5,7 @@ Draws a payment card in the library’s own style: mirrors a form as it is fille
 Not for: collecting card data (use your payment provider’s hosted fields, and pass their network and focused field to `network` and `focus`), or a rechargeable travel card (`transit-card`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-card
+npx @fang2hou/mochi@latest add payment-card
 ```
 
 Files: `payment-card.tsx`, `payment-card.css`. Comes with: `card-face`, `part`, `payment-mark`, `payment-marks`, `payment-number`, `text-morph`, `ui-text`.

@@ -3,7 +3,7 @@
 Voice-driven motion: the level as a number or a per-frame function, its rise and fall, and the spring of the avatar’s shape.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz voice-motion
+npx @fang2hou/mochi@latest add voice-motion
 ```
 
 Files: `voice-motion.ts`. Comes with: `seen`.

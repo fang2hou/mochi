@@ -5,7 +5,7 @@ A booked ticket or room with its way, number, and price; also held or cancelled.
 Not for: asking for permission to book (`approval`), or a preview on hover (`preview-card`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz booking-card
+npx @fang2hou/mochi@latest add booking-card
 ```
 
 Files: `booking-card.tsx`, `booking-card.css`. Comes with: `badge`, `copy-button`, `feedback`, `icon`, `part`, `ui-text`. npm: `lucide-react@^1.91.0`.

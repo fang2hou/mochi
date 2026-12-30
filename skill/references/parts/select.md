@@ -5,7 +5,7 @@ Selects one or more of 5 to 20 known options: pass an array to `options` (with o
 Not for: 2 to 4 short options (`segmented-control`), searchable lists (`combobox`), or commands (`menu`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz select
+npx @fang2hou/mochi@latest add select
 ```
 
 Files: `select.tsx`. Comes with: `badge`, `field-box`, `icon`, `option-list`, `part`, `portal-host`, `use-form-value`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

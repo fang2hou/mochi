@@ -16,9 +16,9 @@ test("every package manager has its form of a command", () => {
   expect(
     packageManagers.map((manager) => setupCommand(manager, "button")),
   ).toEqual([
-    "bunx mochi@https://mochi.fang2hou.com/setup.tgz button",
-    "pnpm dlx https://mochi.fang2hou.com/setup.tgz button",
-    "npx --allow-remote=root https://mochi.fang2hou.com/setup.tgz button",
+    "npx @fang2hou/mochi@latest add button",
+    "pnpm dlx @fang2hou/mochi@latest add button",
+    "bunx @fang2hou/mochi@latest add button",
   ]);
 });
 
@@ -33,9 +33,9 @@ test("the MCP server is started by the package manager", () => {
     return [command, args];
   });
   expect(servers).toEqual([
-    ["bunx", ["--bun", "shadcn@latest", "mcp"]],
-    ["pnpm", ["dlx", "shadcn@latest", "mcp"]],
     ["npx", ["shadcn@latest", "mcp"]],
+    ["pnpm", ["dlx", "shadcn@latest", "mcp"]],
+    ["bunx", ["--bun", "shadcn@latest", "mcp"]],
   ]);
 });
 
@@ -44,7 +44,7 @@ test("the README and the skill name the command of the setup", async () => {
     join(import.meta.dir, "../skill/references/take.md"),
   ).text();
   for (const manager of packageManagers) {
-    const command = setupCommand(manager, "button", "card");
+    const command = setupCommand(manager, "button", "dialog");
     expect(readme).toContain(command);
     expect(page).toContain(command);
   }

@@ -5,7 +5,7 @@ What an agent took from a document or a recording, a fact per line, each leading
 Not for: the numbered sources of an answer (`citation`), or values to be checked (`agent-field`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz finding-list
+npx @fang2hou/mochi@latest add finding-list
 ```
 
 Files: `finding-list.tsx`, `finding-list.css`. Comes with: `icon`, `part`. npm: `lucide-react@^1.91.0`.

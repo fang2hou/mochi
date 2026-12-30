@@ -3,7 +3,7 @@
 Formats an amount in its currency and locale, optionally signed or without cents.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz money-format
+npx @fang2hou/mochi@latest add money-format
 ```
 
 Files: `money-format.ts`.

@@ -3,7 +3,7 @@
 Top bar of a screen: current location, title, and actions.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz page-header
+npx @fang2hou/mochi@latest add page-header
 ```
 
 Files: `page-header.tsx`, `page-header.css`. Comes with: `button`, `header-layout`, `icon`, `inline-edit`, `marked-text`, `part`, `skeleton`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

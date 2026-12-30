@@ -5,7 +5,7 @@ Selecting a statement shows its source passage without shifting the text. Assume
 Not for: small source numbers in an answer (`citation`), or single values (`agent-field`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz traced-text
+npx @fang2hou/mochi@latest add traced-text
 ```
 
 Files: `traced-text.tsx`, `traced-text.css`. Comes with: `agent-icons`, `badge`, `button`, `icon`, `marked-text`, `part`, `presence`, `scroll-area`, `selected-lines`, `sheet-shape`, `thread-path`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.

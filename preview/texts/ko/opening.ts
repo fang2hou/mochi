@@ -80,7 +80,7 @@ mochi는 React 19, TypeScript, 그리고 CSS import를 지원하는 번들러(Vi
 ${block(createCommand(manager))}
 
 2. mochi 추가
-프로젝트 루트에서 아래 명령어를 실행하세요. 컴포넌트와 필요한 파일을 모두 복사하고, npm 패키지를 설치하며, 스타일을 연결하고(Tailwind CSS v4를 불러오는 스타일시트가 있으면 그곳에, 없으면 진입점 파일에), AGENTS.md에 구분 표시가 된 디자인 규칙 블록을 추가합니다. components.json은 없을 때만 새로 만들고, 자체 파일은 프로젝트에 남기지 않습니다.
+프로젝트 루트에서 아래 명령어를 실행하세요. 컴포넌트와 필요한 파일을 모두 복사하고, npm 패키지를 설치하며, 스타일을 연결하고(Tailwind CSS v4를 불러오는 스타일시트가 있으면 그곳에, 없으면 진입점 파일에), AGENTS.md에 구분 표시가 된 디자인 규칙 블록을 추가합니다. components.json은 없을 때만 새로 만들고, 설치한 버전은 컴포넌트 옆의 mochi.json에 기록합니다.
 ${block(setupCommand(manager, "button"))}
 - 기본적으로 페이지의 글꼴, 글자 크기, 스크롤 방식은 그대로 유지됩니다. 새 앱이라면 mochi 스타일을 페이지 전체에 적용할지 먼저 물어보고, 적용하기로 하면 --page를 붙이세요.
 - 제가 AGENTS.md나 CLAUDE.md를 수정하지 않기를 원하면 --no-agents를 붙이세요.

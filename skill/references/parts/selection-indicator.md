@@ -5,7 +5,7 @@ Sliding background for the selected item in a custom control. Place it first in 
 Not for: `tabs` and `segmented-control` (built in).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz selection-indicator
+npx @fang2hou/mochi@latest add selection-indicator
 ```
 
 Files: `selection-indicator.tsx`, `selection-indicator.css`. Comes with: `ground-arrival`, `plate-motion`, `press`, `segment-layout`, `segment-movement`, `segment-pointer`, `sliding-ground`, `together`.

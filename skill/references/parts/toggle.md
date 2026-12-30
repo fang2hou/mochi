@@ -5,7 +5,7 @@ Button that stays pressed, like a filter or a pin. Use `ToggleGroup` to combine 
 Not for: a setting in a form (`switch`), or choosing exactly one of a few options (`segmented-control`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz toggle
+npx @fang2hou/mochi@latest add toggle
 ```
 
 Files: `toggle.tsx`, `toggle.css`. Comes with: `control-count`, `part`, `press`, `toggle-icon`. npm: `@base-ui/react@^1.10.0`.

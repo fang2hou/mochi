@@ -71,11 +71,11 @@ A plain rule needs no `!important`. Do not aim at the inner classes of a part (`
 ## Take a later version
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz update --dry-run   # what would happen, file by file; writes nothing
-bunx mochi@https://mochi.fang2hou.com/setup.tgz update
+npx @fang2hou/mochi@latest update --dry-run   # what would happen, file by file; writes nothing
+npx @fang2hou/mochi@latest update
 ```
 
-The command is written with `bunx`; [take](take.md#set-up-or-add-parts) has the form of the other package managers. It compares each file with all that it has been in mochi, so it also knows copies from before there was a record of them:
+The command is written with `npx`; [take](take.md#set-up-or-add-parts) has the form of the other package managers. It compares each file with the version it came from, which `mochi.json` beside the parts names; a copy without a record is found in the history of the repository, which needs git:
 
 | The file                                                | What becomes of it                                                                |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------- |
@@ -90,7 +90,7 @@ It installs the npm packages that are missing or too old, and lists the [changes
 
 1. Commit first, so the update stands alone in the history.
 2. Resolve what is marked: the project's change is wanted, and so is the new version around it. A part whose change is now in mochi itself takes the new file whole.
-3. Go through the changes it lists, run the type check and `bunx mochi@https://mochi.fang2hou.com/setup.tgz check`, and look at the parts in the browser.
+3. Go through the changes it lists, run the type check and `npx @fang2hou/mochi@latest check`, and look at the parts in the browser.
 
 ### Former names
 

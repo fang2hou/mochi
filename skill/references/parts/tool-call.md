@@ -5,7 +5,7 @@ Single tool invocation from input to output or error (`ToolCall`); use `ToolCall
 Not for: multiple steps (`agent-steps`) or a command (`terminal`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz tool-call
+npx @fang2hou/mochi@latest add tool-call
 ```
 
 Files: `tool-call.tsx`, `tool-call.css`. Comes with: `activity-row`, `metadata`, `part`, `run-state`, `shimmer-text`, `ui-text`. npm: `lucide-react@^1.91.0`.

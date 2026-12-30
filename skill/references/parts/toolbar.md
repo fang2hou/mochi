@@ -5,7 +5,7 @@ Row of controls for one target with arrow-key navigation.
 Not for: page-level actions (`page-header`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz toolbar
+npx @fang2hou/mochi@latest add toolbar
 ```
 
 Files: `toolbar.tsx`, `toolbar.css`. Comes with: `button`, `icon`, `part`, `press`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

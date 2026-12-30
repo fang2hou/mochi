@@ -5,7 +5,7 @@ The shared body of `payment-card` and `transit-card`: proportions, a ground deri
 Not for: a content card (`card`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz card-face
+npx @fang2hou/mochi@latest add card-face
 ```
 
 Files: `card-face.tsx`, `card-face.css`. Comes with: `glide`, `part`.

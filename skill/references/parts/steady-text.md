@@ -3,7 +3,7 @@
 Calculates how much streamed text `use-steady-text` should display.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz steady-text
+npx @fang2hou/mochi@latest add steady-text
 ```
 
 Files: `steady-text.ts`.

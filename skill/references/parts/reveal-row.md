@@ -3,7 +3,7 @@
 Scrolls the list around a row until the row stands clear of the fades.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz reveal-row
+npx @fang2hou/mochi@latest add reveal-row
 ```
 
 Files: `reveal-row.ts`. Comes with: `glide`.

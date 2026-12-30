@@ -5,7 +5,7 @@ Stacked collapsible sections with headings. Multiple can expand by default, or o
 Not for: content most people need; show it.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz accordion
+npx @fang2hou/mochi@latest add accordion
 ```
 
 Files: `accordion.tsx`, `accordion.css`. Comes with: `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.

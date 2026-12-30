@@ -5,7 +5,7 @@ A page section with a title, content, and actions. `CardMedia` is a picture from
 Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz card
+npx @fang2hou/mochi@latest add card
 ```
 
 Files: `card.tsx`, `card.css`. Comes with: `part`, `press`, `surface`.

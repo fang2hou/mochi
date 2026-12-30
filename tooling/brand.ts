@@ -1,3 +1,4 @@
+import { mochiCommand } from "../registry/setup/command";
 import { type PackageManager, runners } from "./package-managers";
 
 export const brand = {
@@ -35,17 +36,8 @@ export const mark: readonly Piece[] = [
 export const skillCommand = (manager: PackageManager) =>
   `${runners[manager]} skills add ${brand.repository}`;
 
-const setupAddress = new URL("setup.tgz", brand.site).href;
-
-// Bun wants a name before the address; npm wants to be told that a package comes from elsewhere.
-const setupRunners: Readonly<Record<PackageManager, string>> = {
-  bun: `${runners.bun} ${brand.name}@${setupAddress}`,
-  pnpm: `${runners.pnpm} ${setupAddress}`,
-  npm: `${runners.npm} --allow-remote=root ${setupAddress}`,
-};
-
-/** Runs `registry/setup/mochi.mjs` as it is on the site (`setup-package.ts`). */
+/** Adds the named parts, as the package manager starts it. */
 export const setupCommand = (
   manager: PackageManager,
   ...parts: readonly string[]
-) => [setupRunners[manager], ...parts].join(" ");
+) => mochiCommand(manager, "add", ...parts);

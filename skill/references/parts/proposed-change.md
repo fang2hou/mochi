@@ -5,7 +5,7 @@ A change an agent proposes in running text, to accept or keep as is in its place
 Not for: changed files (`file-changes`), or permission for an action (`approval`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz proposed-change
+npx @fang2hou/mochi@latest add proposed-change
 ```
 
 Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, `badge`, `button`, `icon`, `part`, `press`, `text-difference`, `text-morph`, `ui-text`. npm: `lucide-react@^1.91.0`.

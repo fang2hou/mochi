@@ -3,7 +3,7 @@
 QR code for paying by phone, with the time left and a button for a new one once it has expired.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz payment-code
+npx @fang2hou/mochi@latest add payment-code
 ```
 
 Files: `payment-code.tsx`, `payment-code.css`. Comes with: `announcement`, `button`, `icon`, `part`, `scan-code`, `time-format`, `ui-text`, `use-now`. npm: `lucide-react@^1.91.0`.

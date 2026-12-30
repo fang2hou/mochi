@@ -3,7 +3,7 @@
 Gives what is selected in a text round corners, over several lines too (`useRoundSelection`), as `inline-edit` does in its field.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz round-selection
+npx @fang2hou/mochi@latest add round-selection
 ```
 
 Files: `round-selection.ts`, `round-selection.css`. Comes with: `selection-drawing`, `together`.

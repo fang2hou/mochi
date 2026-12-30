@@ -3,7 +3,7 @@
 Tracks a sliding background frame by frame: how much of an item’s text it overlaps and when it arrives to turn the selected item bold.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz ground-arrival
+npx @fang2hou/mochi@latest add ground-arrival
 ```
 
 Files: `ground-arrival.ts`.

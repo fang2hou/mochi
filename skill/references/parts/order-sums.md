@@ -3,7 +3,7 @@
 Works out what each saving takes off an order and how many points it can use.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz order-sums
+npx @fang2hou/mochi@latest add order-sums
 ```
 
 Files: `order-sums.ts`.

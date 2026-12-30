@@ -5,7 +5,7 @@ Actions triggered on press; `IconButton` when the icon alone is clear, with its 
 Not for: async actions (`feedback`), or on-off states (`toggle`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz button
+npx @fang2hou/mochi@latest add button
 ```
 
 Files: `button.tsx`, `button.css`. Comes with: `control-count`, `part`, `press`. npm: `@base-ui/react@^1.10.0`.

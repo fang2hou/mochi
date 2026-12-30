@@ -1,6 +1,7 @@
+import { mochiCommand } from "../registry/setup/command";
 import { basics, proof } from "../registry/setup/mochi.mjs";
 import { brand, setupCommand, skillCommand } from "./brand";
-import { packageManagers } from "./package-managers";
+import { defaultManager, packageManagers } from "./package-managers";
 
 const firstSentence = (text: string) =>
   /^.*?\.(?=\s|$)/.exec(text)?.[0] ?? text;
@@ -25,13 +26,13 @@ Base URL: ${brand.site}
 
 ### Install
 
-One command in the root of a React 19 app, with Tailwind v4 or without, adds the parts it names, connects their styles and leaves a note for agents in AGENTS.md. It may be run again to add more; \`update\` in place of the names brings all of them up to date and keeps what was changed.
+One command in the root of a React 19 app, with Tailwind v4 or without, adds the parts it names, connects their styles and leaves a note for agents in AGENTS.md. It may be run again to add more; \`${mochiCommand(defaultManager, "update")}\` brings all of them up to date and keeps what was changed.
 
 \`\`\`sh
 ${packageManagers.map((manager) => setupCommand(manager, "button", "card")).join("\n")}
 \`\`\`
 
-What it does in detail, its options and the way with the shadcn CLI stand in [take](take.md). An agent that knows skills gets all of this by \`${skillCommand("bun")}\`.
+What it does in detail, its options and the way with the shadcn CLI stand in [take](take.md). An agent that knows skills gets all of this by \`${skillCommand(defaultManager)}\`.
 
 ### Always
 
@@ -39,7 +40,7 @@ ${basics}
 
 ### Check
 
-${proof(setupCommand("bun", "check"))}
+${proof(mochiCommand(defaultManager, "check"))}
 
 ## Guides
 

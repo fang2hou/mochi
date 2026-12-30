@@ -5,7 +5,7 @@ In-place editing for user messages (`EditableContent` replacing `MessageContent`
 Not for: a title or a name (`inline-edit`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz message-editor
+npx @fang2hou/mochi@latest add message-editor
 ```
 
 Files: `message-editor.tsx`, `message-editor.css`. Comes with: `announcement`, `button`, `composer-keys`, `content-transition`, `icon`, `is-composing`, `message`, `part`, `textarea`, `ui-text`. npm: `lucide-react@^1.91.0`.

@@ -5,7 +5,7 @@ One bar per day for the state of a service, as on a status page. `data` lists `{
 Not for: figures over time (`chart`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz state-strip
+npx @fang2hou/mochi@latest add state-strip
 ```
 
 Files: `state-strip.tsx`, `state-strip.css`. Comes with: `calendar-days`, `chart-reading`, `chart-shape`, `part`, `state-sign`, `time-format`, `together`, `tooltip`, `ui-text`.

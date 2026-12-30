@@ -5,7 +5,7 @@ Subtle side-by-side menus for model selection and reasoning effort in a `compose
 Not for: a form dropdown (`select`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz model-picker
+npx @fang2hou/mochi@latest add model-picker
 ```
 
 Files: `model-picker.tsx`, `model-picker.css`. Comes with: `icon`, `menu`, `part`, `press`, `text-morph`, `ui-text`. npm: `lucide-react@^1.91.0`.

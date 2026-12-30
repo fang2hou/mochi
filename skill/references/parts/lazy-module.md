@@ -3,7 +3,7 @@
 Loads a heavy component on hover or idle without a flash.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz lazy-module
+npx @fang2hou/mochi@latest add lazy-module
 ```
 
 Files: `lazy-module.ts`. Comes with: `error-reports`.

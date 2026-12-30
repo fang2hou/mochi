@@ -3,7 +3,7 @@
 An amount or a count that counts to its new value.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz counted-amount
+npx @fang2hou/mochi@latest add counted-amount
 ```
 
 Files: `counted-amount.tsx`. Comes with: `money-format`, `part`, `ui-text`, `use-count-up`.

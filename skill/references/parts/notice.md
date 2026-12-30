@@ -5,7 +5,7 @@ Persistent inline callout for a page or section. Use `quiet` `emphasis` by defau
 Not for: alerts (`toast`), or field errors (`field`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz notice
+npx @fang2hou/mochi@latest add notice
 ```
 
 Files: `notice.tsx`, `notice.css`. Comes with: `notice-close`, `part`, `state-sign`, `strong-ground`.

@@ -5,7 +5,7 @@ A postal address as on an envelope: postal code, places and number on one line, 
 Not for: a single place name from a list (`combobox`), or a free-form address (`textarea`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz address-field
+npx @fang2hou/mochi@latest add address-field
 ```
 
 Files: `address-field.tsx`. Comes with: `address-building`, `address-places`, `address-postal-code`, `address-root`.

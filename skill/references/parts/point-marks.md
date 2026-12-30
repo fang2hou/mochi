@@ -5,7 +5,7 @@ Marks of the Japanese point programs Ponta, d POINT, Rakuten Point, and V Point 
 Not for: decoration, or a program you don’t take part in.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz point-marks
+npx @fang2hou/mochi@latest add point-marks
 ```
 
 Files: `point-marks.tsx`. Comes with: `payment-mark`.

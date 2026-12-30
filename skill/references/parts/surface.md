@@ -5,7 +5,7 @@ Background container with themed corners for custom layouts.
 Not for: ordinary content (`card`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz surface
+npx @fang2hou/mochi@latest add surface
 ```
 
 Files: `surface.tsx`, `surface.css`. Comes with: `part`.

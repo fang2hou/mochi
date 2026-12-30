@@ -3,7 +3,7 @@
 Outline of a sheet that is one body with the lines of a sentence, and where it ends without cutting a line; used by `traced-text`.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz sheet-shape
+npx @fang2hou/mochi@latest add sheet-shape
 ```
 
 Files: `sheet-shape.ts`.

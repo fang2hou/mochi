@@ -3,7 +3,7 @@
 Types for an address, `AddressSource`, and `AddressCountry`, plus `addressLines` and `formatAddress` for writing an address as on an envelope or on one line.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz address
+npx @fang2hou/mochi@latest add address
 ```
 
 Files: `address.ts`. Comes with: `locale`.

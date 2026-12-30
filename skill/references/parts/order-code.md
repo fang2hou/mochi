@@ -3,7 +3,7 @@
 Shows a `RedeemCode` field until a promo or gift code is applied. Then shows the code, the amount deducted, and a button to remove it.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz order-code
+npx @fang2hou/mochi@latest add order-code
 ```
 
 Files: `order-code.tsx`, `order-code.css`. Comes with: `icon`, `order-savings`, `part`, `payment-icons`, `redeem-code`, `text-morph`.

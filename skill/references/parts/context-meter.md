@@ -5,7 +5,7 @@ Compact ring showing context window usage in a `composer` row, with a breakdown 
 Not for: other usage or quota bars (`meter`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz context-meter
+npx @fang2hou/mochi@latest add context-meter
 ```
 
 Files: `context-meter.tsx`, `context-meter.css`. Comes with: `context-use`, `metadata`, `meter`, `part`, `press`, `preview-card`, `ui-text`.

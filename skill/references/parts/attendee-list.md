@@ -5,7 +5,7 @@ Lists meeting invitees with their availability, local time, and replies when ava
 Not for: picking people (`combobox`), or a general list of records (`list`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz attendee-list
+npx @fang2hou/mochi@latest add attendee-list
 ```
 
 Files: `attendee-list.tsx`, `attendee-list.css`. Comes with: `avatar`, `badge`, `feedback`, `icon`, `part`, `text-morph`, `ui-text`. npm: `lucide-react@^1.91.0`.

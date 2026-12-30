@@ -3,7 +3,7 @@
 Label, description, and card wrapper for a checkbox, radio, or switch.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz form-control-label
+npx @fang2hou/mochi@latest add form-control-label
 ```
 
 Files: `form-control-label.tsx`, `form-control-label.css`. Comes with: `part`, `press`, `whole-numbers`.

@@ -5,7 +5,7 @@ The fields of one form: `onFormSubmit` gets all values by name once every field 
 Not for: one control alone (`field`), settings that take effect at once (`switch`), or a text for an agent (`composer`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz form
+npx @fang2hou/mochi@latest add form
 ```
 
 Files: `form.tsx`, `form.css`. Comes with: `feedback`, `notice`, `part`, `ui-text`, `use-form-value`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`.

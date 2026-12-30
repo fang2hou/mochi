@@ -3,7 +3,7 @@
 Standalone postal code input with 〒, numeric keyboard, automatic hyphen, full-width digit normalization, and paste support, without looking anything up.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz postal-code-field
+npx @fang2hou/mochi@latest add postal-code-field
 ```
 
 Files: `postal-code-field.tsx`, `postal-code-field.css`. Comes with: `address`, `address-japan`, `field`, `field-box`, `glide`, `icon`, `part`, `postal-code`, `postal-icon`, `presence`, `ui-text`, `use-form-value`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`.

@@ -5,7 +5,7 @@ Ranks three options by the criteria users prioritize. Prioritized criteria expan
 Not for: options told only by how they differ (`radio-group`), or a long list of results (`list`, `data-table`).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz ranked-choice
+npx @fang2hou/mochi@latest add ranked-choice
 ```
 
 Files: `ranked-choice.tsx`, `ranked-choice.css`. Comes with: `agent-icons`, `badge`, `feedback`, `glide`, `icon`, `part`, `presence`, `press`, `ranking`, `skeleton`, `toggle`, `ui-text`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.

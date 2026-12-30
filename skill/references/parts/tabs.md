@@ -5,7 +5,7 @@ Switches between related content panels. Panels never drive container width; in 
 Not for: choosing a value (`segmented-control`), or navigating between pages (links).
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz tabs
+npx @fang2hou/mochi@latest add tabs
 ```
 
 Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transition-layers`, `icon`, `option-list`, `part`, `segment-forms`, `segment-layout`, `segment-name`, `segmented`, `selection-indicator`. npm: `@base-ui/react@^1.10.0`.

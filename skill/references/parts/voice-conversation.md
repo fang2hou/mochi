@@ -5,7 +5,7 @@ Live voice mode replacing the chat thread: a mochi that listens, thinks, and spe
 Not for: dictating one message (`dictation`) or a call with people.
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz voice-conversation
+npx @fang2hou/mochi@latest add voice-conversation
 ```
 
 Files: `voice-conversation.tsx`, `voice-conversation.css`. Comes with: `announcement`, `audio-visualizer`, `button`, `content-transition`, `glide`, `icon`, `part`, `presence`, `toggle`, `transcript`, `ui-text`, `use-joined-ref`, `use-takeover`, `voice-avatar`, `voice-motion`. npm: `lucide-react@^1.91.0`.
