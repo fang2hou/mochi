@@ -473,7 +473,7 @@ export const supplierTexts = defineTexts<SupplierTexts>({
   },
   zh: {
     title: "供应商登记表",
-    note: "智能体从 3 份材料中提取 36 项信息，只需核对拿不准的 5 项。",
+    note: "Agent 从 3 份材料中提取 36 项信息，只需核对拿不准的 5 项。",
     ask: "请根据这几份材料填一下青禾纸业的供应商登记表",
     sections: [
       {

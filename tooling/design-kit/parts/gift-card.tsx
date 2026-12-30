@@ -1,7 +1,7 @@
 import {
   GiftCard,
   type GiftCardLook,
-  GiftCardLookChoice,
+  GiftCardDesignPicker,
 } from "../../../registry/ui/gift-card";
 import { describePart, yesOrNo } from "../description";
 
@@ -74,8 +74,8 @@ export default describePart(
     },
   },
   {
-    component: "GiftCardLookChoice",
-    code: "<GiftCardLookChoice value={look} onValueChange={setLook} />",
+    component: "GiftCardDesignPicker",
+    code: "<GiftCardDesignPicker value={look} onValueChange={setLook} />",
     root: ".ui-gift-looks",
     variants: { value: looks },
     sheet: `
@@ -83,7 +83,7 @@ export default describePart(
     [data-cell] .ui-card-face__side { box-shadow: var(--shadow-floating) !important; }
     [data-cell] .ui-card-face[data-size="mini"] .ui-card-face__side { box-shadow: none !important; }`,
     render: ({ value }) => (
-      <GiftCardLookChoice
+      <GiftCardDesignPicker
         value={value as GiftCardLook}
         onValueChange={ignore}
       />

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import {
   DocumentPage,
-  DocumentPlace,
+  DocumentRegion,
   DocumentView,
 } from "../../registry/ui/document-view";
 import { DescriptionList } from "../../registry/ui/metadata";
@@ -23,7 +23,7 @@ export const texts = defineTexts({
   ja: {
     basic: "箇所のハイライト",
     basicNote:
-      "DocumentPlace の id を place に渡すと、その箇所にマーカーが引かれます。",
+      "DocumentRegion の id を place に渡すと、その箇所にマーカーが引かれます。",
     close: "該当箇所へのズーム",
     closeNote:
       'zoom="close" を指定すると、place が変わるたびにその位置へ移動して拡大します。',
@@ -54,7 +54,7 @@ export const texts = defineTexts({
   },
   zh: {
     basic: "高亮标记位置",
-    basicNote: "将 DocumentPlace 的 id 传给 place，对应位置就会画上荧光标记。",
+    basicNote: "将 DocumentRegion 的 id 传给 place，对应位置就会画上荧光标记。",
     close: "局部放大跟随",
     closeNote: '设为 zoom="close" 时，切换位置会自动平移并放大到对应区域。',
     slip: "收银小票",
@@ -84,7 +84,7 @@ export const texts = defineTexts({
   },
   en: {
     basic: "Highlight a field",
-    basicNote: "Pass a DocumentPlace id to place to highlight it on the page.",
+    basicNote: "Pass a DocumentRegion id to place to highlight it on the page.",
     close: "Zoom to active field",
     closeNote: 'Set zoom="close" to pan and zoom to each selected place.',
     slip: "Register receipt",
@@ -124,21 +124,21 @@ function Invoice() {
         items={[
           [
             t.number,
-            <DocumentPlace key="number" id="number">
+            <DocumentRegion key="number" id="number">
               {t.numberValue}
-            </DocumentPlace>,
+            </DocumentRegion>,
           ],
           [
             t.due,
-            <DocumentPlace key="due" id="due">
+            <DocumentRegion key="due" id="due">
               {t.dueValue}
-            </DocumentPlace>,
+            </DocumentRegion>,
           ],
           [
             t.amount,
-            <DocumentPlace key="amount" id="amount">
+            <DocumentRegion key="amount" id="amount">
               {t.amountValue}
-            </DocumentPlace>,
+            </DocumentRegion>,
           ],
         ]}
       />
@@ -200,9 +200,9 @@ function TillReceipt() {
             [t.coffee, t.coffeePrice],
             [
               t.total,
-              <DocumentPlace key="total" id="total">
+              <DocumentRegion key="total" id="total">
                 {t.totalValue}
-              </DocumentPlace>,
+              </DocumentRegion>,
             ],
           ]}
           style={{ marginTop: "var(--space-6)" }}
@@ -235,8 +235,8 @@ function OnPicture() {
               d="M20 20h340v200H20zM140 20v70M140 130v90M20 110h80M250 20v90h110M250 150v70"
             />
           </svg>
-          <DocumentPlace id="quiet" box={[6.5, 11, 29, 33]} />
-          <DocumentPlace id="kitchen" box={[67.5, 11, 26, 33]} />
+          <DocumentRegion id="quiet" box={[6.5, 11, 29, 33]} />
+          <DocumentRegion id="kitchen" box={[67.5, 11, 26, 33]} />
         </div>
       </DocumentView>
     </div>

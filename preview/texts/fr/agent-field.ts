@@ -4,7 +4,7 @@ export default {
   texts: {
     readings: "Choisir entre plusieurs lectures",
     readingsNote:
-      "Passez readings quand l’agent hésite. Un clic retient la valeur et referme le champ.",
+      "Si la valeur du champ est incertaine, passez les valeurs possibles à readings. Sélectionner une valeur l’applique et referme le champ.",
     long: "Comparer un long numéro",
     longNote:
       "Les longs numéros sont groupés par blocs et le chiffre qui diffère est mis en évidence.",
@@ -22,7 +22,7 @@ export default {
       "before et source indiquent l’ancienne valeur et le document d’où vient la nouvelle.",
     certain: "Valeur sûre",
     certainNote:
-      "Sans asks, le champ reste discret, mais s’ouvre au clic pour une correction manuelle.",
+      "Sans asks, le champ n’affiche aucune demande de vérification. Avec onCheck, vous pouvez l’ouvrir et corriger la valeur.",
     empty: "Valeur introuvable",
     choice: "Choix fermés",
     choiceNote: "onlyReadings retire le champ de saisie libre.",

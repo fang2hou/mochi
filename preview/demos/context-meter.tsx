@@ -8,7 +8,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "コンテキストメーター", zh: "上下文用量", en: "Context meter" },
+  title: { ja: "コンテキスト使用量", zh: "上下文用量", en: "Context meter" },
   group: "conversation",
 };
 
@@ -36,7 +36,7 @@ export const texts = defineTexts<MeterTexts>({
     instructions: "システムプロンプト",
     lowNote: "使い終わったファイルを外すと、会話を長く続けられます。",
     fullNote:
-      "次の返事から、古いやり取りは要約に置き換わります。大事な内容は新しい会話に移してください。",
+      "この例では、次の返信からアプリが以前のメッセージを要約します。原文を残したい場合は、必要な箇所を新しいチャットにコピーしてください。",
   },
   zh: {
     statesNote: "悬停或点击查看明细，满 80% 变橙色，满 95% 变红色。",
@@ -47,7 +47,8 @@ export const texts = defineTexts<MeterTexts>({
     files: "附件",
     instructions: "预设指令",
     lowNote: "移除不需要的附件，可腾出更多对话空间。",
-    fullNote: "下次回复起会自动压缩早期对话，重要信息建议开启新对话。",
+    fullNote:
+      "此示例假定应用从下一次回复起总结早期消息。需要保留原文时，请把相关内容复制到新对话。",
   },
   en: {
     statesNote:
@@ -60,7 +61,7 @@ export const texts = defineTexts<MeterTexts>({
     instructions: "System instructions",
     lowNote: "Remove unused files to keep the conversation going longer.",
     fullNote:
-      "Older messages will be summarized starting with the next reply. Start a new chat with key details if you need exact wording.",
+      "In this example, the app summarizes older messages starting with the next reply. If you need the exact wording, copy the original text into a new chat.",
   },
 });
 

@@ -157,7 +157,7 @@ export const openingTexts = defineTexts({
   ja: {
     line: "もっちり心地いい、React コンポーネント。",
     ground:
-      "指先に吸い付く操作感となめらかな動き。新時代のエージェントアプリをつくる UI キット。",
+      "押下にすぐ反応し、表示がなめらかに切り替わる UI キット。フォームから AI チャットまでのコンポーネントを揃えています。",
     start: "クイックスタート",
     add: "コンポーネントを追加する",
     addNote:
@@ -174,7 +174,8 @@ export const openingTexts = defineTexts({
   },
   zh: {
     line: "手感软糯的 React 组件。",
-    ground: "交互跟手，过渡细腻，为新时代 Agent 应用提供的 UI 套件。",
+    ground:
+      "操作即时响应，界面切换有过渡动效。组件涵盖表单、对话与 Agent 操作。",
     start: "快速上手",
     add: "添加组件",
     addNote:

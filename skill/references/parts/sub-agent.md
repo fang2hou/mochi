@@ -12,7 +12,7 @@ Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `activity-row`, `agent-icon
 
 ## Components
 
-- `SubAgent`: `name: string`, `text: string`, `state: RunState`, `steps?: readonly AgentStep[]`, `result?: ReactNode`, `resultLabel?: string`, `since?: number`, `durationMs?: number`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<div>`
+- `Subagent`: `name: string`, `text: string`, `state: RunState`, `steps?: readonly AgentStep[]`, `result?: ReactNode`, `resultLabel?: string`, `since?: number`, `durationMs?: number`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<div>`
   - `name`: What it is called by its task: 経費の確認担当.
   - `text`: What it was asked to do, in one sentence.
   - `result`: What it reported back.
@@ -26,9 +26,9 @@ Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `activity-row`, `agent-icon
 ## Sample
 
 ```tsx
-import { SubAgent } from "./sub-agent";
+import { Subagent } from "./sub-agent";
 
-<SubAgent
+<Subagent
   name="Venue"
   text="Find a room for 40 people close to the station"
   state="done"

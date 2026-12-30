@@ -40,7 +40,7 @@ export interface DocumentViewProps extends Omit<
 > {
   // Which document it is, for a screen reader.
   readonly label: string;
-  // A `DocumentPage`, a picture or anything else, with a `DocumentPlace` for everything that can light up.
+  // Document content, with a `DocumentRegion` for each region that can be highlighted.
   readonly children: ReactNode;
   // The id of the place that is lit. Where one value stands twice on the page, both are lit and both stay in view.
   readonly place?: string;
@@ -84,8 +84,8 @@ export function DocumentView({
       zh: { close: "放大", whole: "显示整页" },
       "zh-Hant": { close: "放大檢視", whole: "顯示整頁" },
       ko: { close: "확대", whole: "전체 보기" },
-      fr: { close: "Zoomer", whole: "Page entière" },
-      en: { close: "Zoom in", whole: "Full page" },
+      fr: { close: "Zoomer", whole: "Afficher la page entière" },
+      en: { close: "Zoom in", whole: "Show full page" },
     },
     { close: closeLabel, whole: wholeLabel },
   );
@@ -221,7 +221,10 @@ export function DocumentPage({
   );
 }
 
-export interface DocumentPlaceProps extends Omit<ComponentProps<"span">, "id"> {
+export interface DocumentRegionProps extends Omit<
+  ComponentProps<"span">,
+  "id"
+> {
   // What `place` of the view calls it. One value can have several places.
   readonly id: string;
   // On a picture: left, top, width and height in percent of it. The element that holds both is `position: relative`.
@@ -234,7 +237,7 @@ export interface DocumentPlaceProps extends Omit<ComponentProps<"span">, "id"> {
 }
 
 // A place on the page that lights up: around words, or laid over a picture.
-export function DocumentPlace({
+export function DocumentRegion({
   id,
   box,
   className,
@@ -243,7 +246,7 @@ export function DocumentPlace({
   onPointerMove,
   onPointerLeave,
   ...rest
-}: DocumentPlaceProps) {
+}: DocumentRegionProps) {
   const { place, point } = use(LightingContext);
   const [left, top, width, height] = box ?? [];
   const placed: CSSProperties | undefined = box && {

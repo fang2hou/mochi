@@ -3,7 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     differences: "只顯示差異項目",
-    differencesNote: "所有品項數值相同的列會自動收合到同一行。",
+    differencesNote: "各選項的值相同時，該列會收在可展開的相同項目清單中。",
     current: "標示所選與最佳值",
     currentNote: "best 用來標出該列最優的數值；若屬於個人偏好則不必填寫。",
     unknown: "缺少部分數值",

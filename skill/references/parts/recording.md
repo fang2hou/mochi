@@ -1,6 +1,6 @@
 # recording
 
-A recording with its wave, its words, and marks for the moments that count; also while it is still being turned into text, and with parts nobody could understand.
+Displays a recording’s waveform, transcript, and time markers. During transcription, `heardMs` limits the displayed text and markers. The app supplies the transcript, including any unintelligible spans.
 
 Not for: the voice of somebody speaking now (`audio-visualizer`), or reading an answer aloud (`read-aloud`).
 

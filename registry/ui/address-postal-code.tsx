@@ -14,7 +14,7 @@ import {
   MenuContent,
   MenuGroup,
   MenuItem,
-  MenuLabel,
+  MenuGroupLabel,
   MenuTrigger,
 } from "./menu";
 import { PostalCodeField } from "./postal-code-field";
@@ -190,7 +190,7 @@ function CodeMenu({ note, anchor }: CodeMenuProps) {
         finalFocus={false}
       >
         <MenuGroup>
-          <MenuLabel>{text.which}</MenuLabel>
+          <MenuGroupLabel>{text.which}</MenuGroupLabel>
           {note.choices.map(([code, part]) => (
             <MenuItem key={code} onClick={() => state.chooseCode(code)}>
               <span className="ui-tabular">

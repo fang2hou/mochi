@@ -79,7 +79,7 @@ export function sayPlace(
   line.setAttribute("aria-valuetext", `${Math.round(size)} px`);
 }
 
-export interface PanelLineProps extends Omit<
+export interface PanelResizeHandleProps extends Omit<
   ComponentProps<"div">,
   "children" | "role"
 > {
@@ -93,7 +93,7 @@ export interface PanelLineProps extends Omit<
 }
 
 // The line between two panels, by hand and by key. It knows nothing of the panels; `hand` does.
-export function PanelLine({
+export function PanelResizeHandle({
   hand,
   orientation = "horizontal",
   showLine = true,
@@ -105,7 +105,7 @@ export function PanelLine({
   onKeyDown,
   onDoubleClick,
   ...rest
-}: PanelLineProps) {
+}: PanelResizeHandleProps) {
   return (
     <div
       role="separator"

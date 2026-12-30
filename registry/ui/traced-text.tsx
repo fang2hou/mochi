@@ -93,7 +93,7 @@ export interface TracedTextProps extends ComponentProps<"div"> {
   readonly open?: string | null;
   readonly defaultOpen?: string;
   readonly onOpenChange?: (open: string | undefined) => void;
-  // The places a change runs through, by the ids of `Statement` and `ThreadPlace`: first the one it begins at. It rests
+  // IDs of `Statement` and `ChangeAnchor` elements affected by the change, with the starting ID first. It rests
   // while a source is open.
   readonly change?: readonly string[];
 }
@@ -360,13 +360,17 @@ export interface StatementProps extends Omit<ComponentProps<"span">, "id"> {
   readonly flag?: string;
 }
 
-export interface CarriedWordsProps extends ComponentProps<"mark"> {
+export interface EvidenceHighlightProps extends ComponentProps<"mark"> {
   // In a source that carries several statements: the one these words belong to.
   readonly of?: string;
 }
 
 // The words of a statement and those of its source that say the same: they light up together.
-export function CarriedWords({ of, className, ...rest }: CarriedWordsProps) {
+export function EvidenceHighlight({
+  of,
+  className,
+  ...rest
+}: EvidenceHighlightProps) {
   const { open } = use(TracingContext);
   return (
     <mark
@@ -392,7 +396,7 @@ function endOf(children: ReactNode): readonly [ReactNode, string] {
   ];
 }
 
-// Words one can ask for their source. What is certain stays quiet; what the agent has assumed stands out.
+// Statement text with an optional source. Uncertain or missing content is marked before a source is opened.
 export function Statement({
   id,
   certainty = "sourced",
@@ -407,18 +411,22 @@ export function Statement({
   const { base, open, toggle, step } = use(TracingContext);
   const text = useUiText(
     {
-      ja: { assumed: "仮置き", missing: "不足", source: "出典あり" },
-      zh: { assumed: "假定", missing: "缺失", source: "附有出处" },
-      "zh-Hant": { assumed: "推論", missing: "待補", source: "附有出處" },
-      ko: { assumed: "추정", missing: "누락", source: "출처 있음" },
+      ja: {
+        assumed: "仮の内容",
+        missing: "情報が足りません",
+        source: "出典あり",
+      },
+      zh: { assumed: "假定", missing: "信息不足", source: "有出处" },
+      "zh-Hant": { assumed: "假設", missing: "資訊不足", source: "附有出處" },
+      ko: { assumed: "추정", missing: "정보 부족", source: "출처 있음" },
       fr: {
         assumed: "Hypothèse",
-        missing: "Manquant",
+        missing: "Information manquante",
         source: "Source disponible",
       },
       en: {
         assumed: "Assumed",
-        missing: "Missing",
+        missing: "Missing information",
         source: "Source available",
       },
     },
@@ -489,13 +497,13 @@ export function Statement({
   );
 }
 
-export interface ThreadPlaceProps extends Omit<ComponentProps<"div">, "id"> {
+export interface ChangeAnchorProps extends Omit<ComponentProps<"div">, "id"> {
   readonly id: string;
 }
 
 // Anything else a change can reach, such as a row of a table. With the id of a statement in it, the whole row lies on the
 // sheet and not the words alone.
-export function ThreadPlace({ id, ...rest }: ThreadPlaceProps) {
+export function ChangeAnchor({ id, ...rest }: ChangeAnchorProps) {
   const { open } = use(TracingContext);
   return (
     <div {...rest} data-thread={id} data-raised={open === id || undefined} />
@@ -508,7 +516,7 @@ export interface SourceQuoteProps extends Omit<ComponentProps<"div">, "title"> {
   // Where in it: a page, a sheet, a minute. Several facts, such as who speaks and when, are a list.
   readonly place?: ReactNode;
   // The words around, and between them those the statement rests on. Several of them, or words for several statements, go
-  // into `children` as `CarriedWords`.
+  // into `children` as `EvidenceHighlight`.
   readonly before?: string;
   readonly words?: string;
   readonly after?: string;
@@ -539,7 +547,7 @@ export function SourceQuote({
           {children ?? (
             <>
               {before}
-              <CarriedWords>{words}</CarriedWords>
+              <EvidenceHighlight>{words}</EvidenceHighlight>
               {after}
             </>
           )}

@@ -13,7 +13,7 @@ const line = "address-line1";
 // The browser fills in one field after the other.
 const filledAfterMs = 60;
 
-export interface AddressFilledProps {
+export interface AddressAutofillProps {
   readonly autoComplete: string;
   // As long as the number has no field either.
   readonly withLine: boolean;
@@ -21,11 +21,11 @@ export interface AddressFilledProps {
 }
 
 // A browser fills in an address field by field. These take in the levels, which have no field of their own.
-export function AddressFilled({
+export function AddressAutofill({
   autoComplete,
   withLine,
   onFill,
-}: AddressFilledProps) {
+}: AddressAutofillProps) {
   // Kept as they come: a field may be gone before the last of them is filled in.
   const filled = useRef(new Map<string, string>());
   const timer = useRef(0);

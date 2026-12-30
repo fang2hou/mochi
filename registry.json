@@ -799,8 +799,8 @@
     {
       "name": "agent-field",
       "type": "registry:ui",
-      "title": "Agent field",
-      "description": "One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it.",
+      "title": "AI-extracted field",
+      "description": "Shows a value filled in by an agent, with its source, previous value, or candidate readings when supplied. Provide onCheck to let users open the field and accept or correct the value.",
       "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -838,7 +838,7 @@
       "name": "agent-icons",
       "type": "registry:ui",
       "title": "Agent icons",
-      "description": "Icons for an agent or AI-generated content (AgentIcon), subagents (SubAgentIcon), reasoning (ThinkingIcon), and voice conversations (VoiceIcon) in custom UI—built-in components include them already. Use AgentFilledIcon for an agent without a logo alongside brand logos. Rendered via Icon.",
+      "description": "Icons for an agent or AI-generated content (AgentIcon), subagents (SubagentIcon), reasoning (ThinkingIcon), and voice conversations (VoiceIcon) in custom UI—built-in components include them already. Use AgentFilledIcon for an agent without a logo alongside brand logos. Rendered via Icon.",
       "categories": ["agents"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": ["fang2hou/mochi/theme"],
@@ -853,7 +853,7 @@
     {
       "name": "agent-steps",
       "type": "registry:ui",
-      "title": "Agent steps",
+      "title": "Agent activity log",
       "description": "Step-by-step log of agent actions; collapses to one line when done.",
       "categories": ["agents"],
       "dependencies": [],
@@ -1053,7 +1053,7 @@
       "name": "attendee-list",
       "type": "registry:ui",
       "title": "Attendee list",
-      "description": "People asked to a meeting: whether each can, the local time there, and later the answers.",
+      "description": "Lists meeting invitees with their availability, local time, and replies when available.",
       "categories": ["time"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1871,7 +1871,7 @@
       "name": "code-input",
       "type": "registry:ui",
       "title": "Code input",
-      "description": "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in onValueComplete and pass feedback while checking and once it was right; with invalid, the next character starts a new code. mask hides a PIN, and groups splits longer codes. Password managers stay away; source=\"authenticator\" lets them fill the code, and pasteButton puts a button of ours in the place of their sign.",
+      "description": "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in onValueComplete and pass feedback while checking and once it was right; with invalid, the next character starts a new code. mask hides a PIN, and groups splits longer codes. The input discourages password manager autofill by default. Set source=\"authenticator\" to allow it, or pasteButton to show a paste button instead.",
       "categories": ["fields"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2063,7 +2063,7 @@
     {
       "name": "comparison",
       "type": "registry:ui",
-      "title": "Comparison",
+      "title": "Comparison table",
       "description": "Two to four things side by side in what tells them apart; what they have in common is folded away, and a value nobody gave says so. Values can be nodes, true and false are a check and a dash, group puts rows under a heading, and stickyHead keeps the names in view.",
       "categories": ["data"],
       "dependencies": ["lucide-react@^1.91.0"],
@@ -2144,7 +2144,7 @@
       "name": "content-transition",
       "type": "registry:ui",
       "title": "Content transition",
-      "description": "Swaps content in place: crossfades views, animates height, and shows skeleton with smart delay and minimum duration.",
+      "description": "Crossfades views in place and animates height changes. A skeleton appears only after a delay and stays visible for a minimum duration.",
       "categories": ["motion"],
       "dependencies": [],
       "registryDependencies": [
@@ -2189,7 +2189,7 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context menu",
-      "description": "Commands opened on right-click.",
+      "description": "Opens a menu of actions for the target on right-click or touch-and-hold.",
       "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -2568,7 +2568,7 @@
       "name": "document-view",
       "type": "registry:ui",
       "title": "Document view",
-      "description": "A receipt, form, or scan with places that light up and move closer, such as the source of an agent-field.",
+      "description": "Highlights regions of a receipt, form, or scan, such as the source of an agent-field value. Set zoom=\"close\" to pan and zoom to a highlighted region.",
       "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2737,7 +2737,7 @@
       "name": "error-boundary",
       "type": "registry:ui",
       "title": "Error boundary",
-      "description": "Isolates a UI section so runtime errors leave the rest of the page working.",
+      "description": "Catches React rendering errors in a section and shows a fallback without replacing the rest of the page.",
       "categories": ["setup"],
       "dependencies": [],
       "registryDependencies": [
@@ -3227,7 +3227,7 @@
       "name": "gift-card",
       "type": "registry:ui",
       "title": "Gift card",
-      "description": "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. GiftCardLookChoice offers the designs, radio-group the sums.",
+      "description": "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. GiftCardDesignPicker offers the designs, radio-group the sums.",
       "categories": ["shopping"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -4126,7 +4126,7 @@
       "name": "order-code",
       "type": "registry:ui",
       "title": "order-code",
-      "description": "The row of a promo or gift code in order-savings: the field of redeem-code until a code holds, then the code with what it takes off and a button to take it back.",
+      "description": "Shows a RedeemCode field until a promo or gift code is applied. Then shows the code, the amount deducted, and a button to remove it.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/icon",
@@ -4153,8 +4153,8 @@
     {
       "name": "order-savings",
       "type": "registry:ui",
-      "title": "Points and discounts",
-      "description": "Points, gift cards, and codes taken off an order one after another, each with what it takes off and what is left to pay; PointsAmount uses a part of the points. Stands between the order summary and payment-method.",
+      "title": "Checkout savings",
+      "description": "Shows how promo codes, points, and gift cards reduce the amount due, with the deduction and remaining amount on each row. Use PointsAmount to choose how many points to apply, up to the amount usable on this order. Place it after the order summary and before payment-method.",
       "categories": ["shopping"],
       "dependencies": [],
       "registryDependencies": [
@@ -5237,8 +5237,8 @@
     {
       "name": "ranked-choice",
       "type": "registry:ui",
-      "title": "Ranked choice",
-      "description": "Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback.",
+      "title": "Ranked options",
+      "description": "Ranks three options by the criteria users prioritize. Prioritized criteria expand in each option’s score display, and the options reorder. Each option can show a reason and a drawback.",
       "categories": ["evidence"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -5390,8 +5390,8 @@
     {
       "name": "recording",
       "type": "registry:ui",
-      "title": "Recording",
-      "description": "A recording with its wave, its words, and marks for the moments that count; also while it is still being turned into text, and with parts nobody could understand.",
+      "title": "Recording and transcript",
+      "description": "Displays a recording’s waveform, transcript, and time markers. During transcription, heardMs limits the displayed text and markers. The app supplies the transcript, including any unintelligible spans.",
       "categories": ["voice"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -5502,7 +5502,7 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable panels",
-      "description": "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: ResizablePanelGroup, ResizablePanel (sized in pixels or percentages), and ResizableHandle. collapsible collapses a panel to zero, or to an icon rail with collapsedSize, where a List shows only icons, count as a dot, and ListLabel as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a Tooltip when onCollapsedChange reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. ResizablePanelHeader renders the panel title and collapse button, and storageKey persists sizes.",
+      "description": "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: ResizablePanelGroup, ResizablePanel (sized in pixels or percentages), and ResizableHandle. The group binds ResizableHandle to its adjacent panels; PanelResizeHandle is the lower-level control for layouts that manage their own sizes. collapsible collapses a panel to zero, or to an icon rail with collapsedSize, where a List shows only icons, count as a dot, and ListLabel as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a Tooltip when onCollapsedChange reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. ResizablePanelHeader renders the panel title and collapse button, and storageKey persists sizes.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -5795,7 +5795,7 @@
       "name": "secret-field",
       "type": "registry:ui",
       "title": "Secret field",
-      "description": "An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as saved; it is shown by them alone until it is replaced. Password managers stay away.",
+      "description": "An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as saved; it is shown by them alone until it is replaced. The input signals to password managers that this is not a login field.",
       "categories": ["fields"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -6630,7 +6630,7 @@
       "name": "steady-text",
       "type": "registry:ui",
       "title": "steady-text",
-      "description": "Works out how much of a text that comes in lumps is to be shown, for use-steady-text.",
+      "description": "Calculates how much streamed text use-steady-text should display.",
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/theme"],
       "files": [
@@ -6645,7 +6645,7 @@
       "name": "step-track",
       "type": "registry:ui",
       "title": "Step track",
-      "description": "Three to five fixed steps and the one reached: a parcel, a checkout, a long form. With onCurrentChange, steps up to reached can be pressed; a step can be failed, the whole cancelled.",
+      "description": "Shows progress through three to five fixed steps, such as parcel tracking, checkout, or a form. With onCurrentChange, users can select steps up to reached. Use failed for an unsuccessful step or cancelled for a canceled sequence.",
       "categories": ["navigation"],
       "dependencies": [],
       "registryDependencies": [
@@ -7503,8 +7503,8 @@
     {
       "name": "traced-text",
       "type": "registry:ui",
-      "title": "Traced text",
-      "description": "A text an agent wrote whose sentences lead back to their sources: a press lays the very words of the source on a sheet right below the sentence, and no line of the text moves. What is assumed or missing stands out before. A thread in the margin shows every place a change touches. Sheet and thread need 14 px of padding around the text. In place of the box below the paragraph, StatementSource is now the sheet and takes several statements in of and several SourceQuote; CarriedWords marks the words that carry each other; several facts in place are a list. A bar that rests over the text stands in the scroll-margin-block of the statements, and the sheet keeps clear of it.",
+      "title": "Text with sources",
+      "description": "Selecting a statement shows its source passage without shifting the text. Assumed or missing information is marked before selection. A line in the margin connects regions a change affects. Keep 14 px of padding around the text. StatementSource supports multiple statement IDs in of and multiple SourceQuote children. Use EvidenceHighlight to mark corresponding words in the statement and its source, and a list for multiple facts in place. Set the statements’ scroll-margin-block to account for any fixed bar over the text.",
       "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -7560,7 +7560,7 @@
     {
       "name": "transit-card",
       "type": "registry:ui",
-      "title": "Travel card",
+      "title": "Transit card",
       "description": "Rechargeable travel card with a balance that counts and the current trip as a line on the card; TransitTrips lists recent trips and TransitTopUp offers amounts. Neutral by default; name, color, and mark are props. These are examples, not a real payment service. The marks belong to their owners; replace them with the official marks and follow each brand’s guidelines before going live.",
       "categories": ["shopping"],
       "dependencies": ["lucide-react@^1.91.0"],
@@ -7686,7 +7686,7 @@
       "name": "ui-text",
       "type": "registry:ui",
       "title": "Localization",
-      "description": "Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via UiTextProvider or <html lang> alone. Server rendering requires UiTextProvider because <html lang> cannot be read on the server; without it, server-rendered HTML falls back to English.",
+      "description": "Set the locale for built-in text and date formatting with UiTextProvider or <html lang>. Built-in text is available in Japanese, Simplified Chinese, Traditional Chinese, Korean, French, and English. Unsupported languages use English. If Traditional Chinese text is not supplied, Chinese locales use Simplified Chinese. Server rendering requires UiTextProvider because <html lang> cannot be read on the server; without it, server-rendered HTML falls back to English.",
       "categories": ["setup"],
       "dependencies": [],
       "registryDependencies": ["fang2hou/mochi/locale", "fang2hou/mochi/theme"],
@@ -7879,7 +7879,7 @@
       "name": "use-steady-text",
       "type": "registry:ui",
       "title": "use-steady-text",
-      "description": "Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.",
+      "description": "Displays a streamed reply at a steady rate even when the model sends it in chunks, with at most 300 ms of delay.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/glide",

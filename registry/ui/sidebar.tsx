@@ -39,7 +39,7 @@ import { Icon } from "./icon";
 import { Shortcut } from "./kbd";
 import { type LineHand, lineHand } from "./line-hand";
 import { plainText } from "./option-list";
-import { PanelLine, sayPlace } from "./panel-line";
+import { PanelResizeHandle, sayPlace } from "./panel-line";
 import { type LineLimits, mostGiven } from "./panel-sizes";
 import { classes, type PartProps, usePart } from "./part";
 import { usePortalContainer } from "./portal-host";
@@ -621,7 +621,7 @@ function SidebarBeside({ label, className, ...rest }: SidebarProps) {
           {...rest}
         />
         {resizable && (
-          <PanelLine
+          <PanelResizeHandle
             ref={line}
             hand={hand}
             showLine={false}

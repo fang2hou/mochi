@@ -1,5 +1,9 @@
 # English terminology (`en`)
 
+**Developer documentation.** Name the relevant component, action, condition, and result. Keep brand metaphors on the homepage and in design rationale, not in API descriptions or code examples. Use the live component catalog and group list rather than copying titles here.
+
+**Product UI.** Use the words people recognize in the task: “Apply” for a code on this order, “Redeem” for adding value to an account. Label an action “Try again” and a result “Saved” when the action actually saved something. Accessible names name the target even when a visual label can rely on context.
+
 Write plain, direct American English in sentence case and active voice, following Base UI, Radix, shadcn/ui, React, and MDN. Contractions are fine. Keep numbers, units, and code identifiers intact, and never join adjacent metadata items with `·`, `/`, or `|`.
 
 | Concept                             | Word to use                                                                                   | Avoid                                                                                           |
@@ -9,7 +13,6 @@ Write plain, direct American English in sentence case and active voice, followin
 | Sample locale                       | US/international dates and units (`Dec 28`, `3:00 PM`, `$110`, `Chicago`)                     | UK-specific forms (`28 December`, `half past four`, `£110`, `Leeds`, `dearer`)                  |
 | Library building block              | `component` (or `hook` / `helper` when specific)                                              | `part`                                                                                          |
 | Compound child                      | `subcomponent` (`DialogHeader`, `TabsPanel`)                                                  | `piece`, `part of a part`                                                                       |
-| Component groups                    | as in `groups.ts`: `Actions and commands`, `Text and form inputs`, `Agent actions`            | `The basics`, ` Popups`, `Agents`                                                               |
 | `ui-text`                           | `Localization`                                                                                | `Component text`, `Words of the parts`                                                          |
 | `inline-edit`                       | `Inline edit`                                                                                 | `Editing in its own place`                                                                      |
 | `checkbox`                          | `Checkbox` (one word everywhere)                                                              | `Check box`                                                                                     |
@@ -43,12 +46,12 @@ Write plain, direct American English in sentence case and active voice, followin
 | Corner geometry                     | `squircle`                                                                                    | `round corner of one curve`                                                                     |
 | Nested radii                        | `concentric corners` / `nested corners`                                                       | `inner and outer corners`, `the rim in the corner`                                              |
 | Focus indicator                     | `focus ring`                                                                                  | `line of focus`                                                                                 |
-| Floating layer                      | `overlay` / `popup`                                                                           | `what covers the page`                                                                          |
+| Floating layer                      | `overlay` or `popup`, as appropriate                                                          | `backdrop` unless referring to the layer behind it                                              |
 | DOM teleportation                   | `portal`                                                                                      | `drawn in another place`                                                                        |
 | PiP window                          | `Document Picture-in-Picture`                                                                 | `a small window in front of all others`                                                         |
 | Pointer / key activation            | `click` (general UI) or `press` (active/touch/key state)                                      | `sets off`, `gives way`                                                                         |
 | Closing overlays                    | `Close` (dialogs, drawers, popovers); `Dismiss` (toasts, notices)                             | `Leave`, `Give up`, `Push away`                                                                 |
-| Unfocusing an input                 | `blur` / `click outside`                                                                      | `leaving the field`                                                                             |
+| Losing focus                        | `blur` (event or loss of focus)                                                               | `click outside`, which describes a pointer action                                               |
 | Hiding expandable UI                | `collapse` / `expand`                                                                         | `fold` / `unfold` (`Fold the code` -> `Collapse code`)                                          |
 | Collapsed sidebar strip             | `icon rail`                                                                                   | `marks alone`, `folded strip`                                                                   |
 | Drag handle                         | `resize handle` / `drag`                                                                      | `line drawn by hand`                                                                            |
@@ -68,7 +71,7 @@ Write plain, direct American English in sentence case and active voice, followin
 | `ErrorBanner` / `error-boundary`    | `Error banner` / `Error boundary`                                                             | `Error bar`, `Pane`                                                                             |
 | `timeline` / `page-contents`        | `Timeline` / `Page contents`                                                                  | `Feed`, `Table of contents`                                                                     |
 | `action-bar`                        | `Action bar`                                                                                  | `Floating bar`                                                                                  |
-| `agent-steps` / `terminal`          | `Agent steps` / `Terminal`                                                                    | `Run steps`, `Terminal run`                                                                     |
+| `agent-steps` / `terminal`          | `Agent activity log` / `Terminal`                                                             | `Run steps`, `Terminal run`                                                                     |
 | AI subagent                         | `Subagent` / `subagent` (`sub-agent` in file and item names only)                             | `Sub-agent`, `helper`                                                                           |
 | `audio-visualizer` / `voice-avatar` | `Audio visualizer` / `Voice avatar`                                                           | `Voice level`, `Voice face`                                                                     |
 | `date-label` / `citation`           | `Date label` / `Citation`                                                                     | `Day label`, `Source`                                                                           |

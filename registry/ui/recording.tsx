@@ -106,8 +106,8 @@ export function Recording({
       zh: {
         play: "播放",
         pause: "暂停",
-        position: "播放进度",
-        transcript: "文字记录",
+        position: "播放位置",
+        transcript: "逐字稿",
         lost: "未听清",
       },
       "zh-Hant": {
@@ -115,7 +115,7 @@ export function Recording({
         pause: "暫停",
         position: "播放進度",
         transcript: "逐字稿",
-        lost: "無法辨識",
+        lost: "這段聽不清楚",
       },
       ko: {
         play: "재생",
@@ -125,16 +125,16 @@ export function Recording({
         lost: "알아들을 수 없음",
       },
       fr: {
-        play: "Lecture",
+        play: "Lire",
         pause: "Pause",
-        position: "Position",
+        position: "Position de lecture",
         transcript: "Transcription",
         lost: "Passage inaudible",
       },
       en: {
         play: "Play",
         pause: "Pause",
-        position: "Position",
+        position: "Playback position",
         transcript: "Transcript",
         lost: "Inaudible",
       },

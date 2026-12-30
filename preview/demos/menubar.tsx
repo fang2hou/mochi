@@ -4,7 +4,7 @@ import {
   MenubarCheckboxItem,
   MenubarContent,
   MenubarItem,
-  MenubarLabel,
+  MenubarGroupLabel,
   MenubarMenu,
   MenubarRadioGroup,
   MenubarRadioItem,
@@ -206,7 +206,7 @@ function Choices() {
         <MenubarTrigger>{t.zoom}</MenubarTrigger>
         <MenubarContent>
           <MenubarRadioGroup value={zoom} onValueChange={setZoom}>
-            <MenubarLabel>{t.pageSize}</MenubarLabel>
+            <MenubarGroupLabel>{t.pageSize}</MenubarGroupLabel>
             <MenubarRadioItem value="75">75%</MenubarRadioItem>
             <MenubarRadioItem value="100">100%</MenubarRadioItem>
             <MenubarRadioItem value="150">150%</MenubarRadioItem>

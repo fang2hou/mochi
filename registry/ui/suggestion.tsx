@@ -46,9 +46,9 @@ export function SuggestionList({
   const text = useUiText(
     {
       ja: { label: "質問の候補" },
-      zh: { label: "推荐提问" },
-      "zh-Hant": { label: "建議提示詞" },
-      ko: { label: "추천 프롬프트" },
+      zh: { label: "试试这些" },
+      "zh-Hant": { label: "試試這些" },
+      ko: { label: "이런 요청을 해 보세요" },
       fr: { label: "Suggestions" },
       en: { label: "Suggestions" },
     },

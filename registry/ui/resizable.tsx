@@ -14,8 +14,8 @@ import {
   useState,
 } from "react";
 import {
-  PanelLine,
-  type PanelLineProps,
+  PanelResizeHandle,
+  type PanelResizeHandleProps,
   type PanelsOrientation,
 } from "./panel-line";
 import { type PanelOptions, PanelGroup } from "./panel-group";
@@ -204,7 +204,7 @@ export function ResizablePanelHeader({
 }
 
 export interface ResizableHandleProps extends Omit<
-  PanelLineProps,
+  PanelResizeHandleProps,
   "hand" | "orientation"
 > {
   // Its name for a screen reader.
@@ -226,7 +226,7 @@ export function ResizableHandle({
     [group],
   );
   return (
-    <PanelLine
+    <PanelResizeHandle
       ref={(element) => {
         line.current = element;
         return assign(ref, element);

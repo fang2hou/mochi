@@ -281,13 +281,17 @@ export function AddressPanel({
   );
 }
 
-interface PanelFailureProps {
+interface AddressPanelErrorProps {
   readonly children: ReactNode;
   readonly action: string;
   readonly onRetry: () => void;
 }
 
-export function PanelFailure({ children, action, onRetry }: PanelFailureProps) {
+export function AddressPanelError({
+  children,
+  action,
+  onRetry,
+}: AddressPanelErrorProps) {
   return (
     <div className="ui-address-panel__notice" role="alert">
       <span>{children}</span>

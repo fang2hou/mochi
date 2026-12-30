@@ -8,7 +8,7 @@ import {
   MenuGroup,
   MenuItem,
   type MenuItemTone,
-  MenuLabel,
+  MenuGroupLabel,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
@@ -143,15 +143,15 @@ export default describePart(
     },
   },
   {
-    component: "MenuLabel",
-    code: "<MenuLabel>{children}</MenuLabel>",
+    component: "MenuGroupLabel",
+    code: "<MenuGroupLabel>{children}</MenuGroupLabel>",
     root: ".ui-menu__label",
     variants: {},
     render: (_, cell) =>
       around(
         cell,
         <MenuGroup>
-          <MenuLabel>Sort by</MenuLabel>
+          <MenuGroupLabel>Sort by</MenuGroupLabel>
         </MenuGroup>,
       ),
     layers: { ".ui-menu__label": { width: "fixed", text: "children" } },

@@ -2,7 +2,7 @@ import { Bot, Sparkles } from "lucide-react";
 import {
   AgentFilledIcon,
   AgentIcon,
-  SubAgentIcon,
+  SubagentIcon,
   ThinkingIcon,
   VoiceIcon,
 } from "../../registry/ui/agent-icons";
@@ -100,7 +100,7 @@ function Basic() {
         <span>{t.agent}</span>
       </div>
       <div style={row}>
-        <Icon icon={SubAgentIcon} size={20} />
+        <Icon icon={SubagentIcon} size={20} />
         <span>{t.subAgent}</span>
       </div>
       <div style={row}>
@@ -145,7 +145,7 @@ function WaysToAsk() {
       <Button tone="ai" leading={<Icon icon={AgentIcon} />}>
         {t.write}
       </Button>
-      <Button tone="ghost" leading={<Icon icon={SubAgentIcon} />}>
+      <Button tone="ghost" leading={<Icon icon={SubagentIcon} />}>
         {t.split}
       </Button>
       <Button tone="ghost" leading={<Icon icon={ThinkingIcon} />}>

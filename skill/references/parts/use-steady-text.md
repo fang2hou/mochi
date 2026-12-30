@@ -1,6 +1,6 @@
 # use-steady-text
 
-Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.
+Displays a streamed reply at a steady rate even when the model sends it in chunks, with at most 300 ms of delay.
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz use-steady-text

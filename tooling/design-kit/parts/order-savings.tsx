@@ -27,7 +27,7 @@ export default describePart(
         worth={1}
         step={100}
         unit="points"
-        allLabel="Use all"
+        allLabel="Use max points"
       />
     ),
     layers: {

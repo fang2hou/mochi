@@ -12,6 +12,6 @@ export default {
     instructions: "Instructions système",
     lowNote: "Retirez les fichiers inutilisés pour prolonger l’échange.",
     fullNote:
-      "Les anciens messages seront résumés dès la prochaine réponse. Ouvrez une nouvelle conversation avec les éléments clés si la formulation exacte compte.",
+      "Dans cet exemple, l’application résume les anciens messages à partir de la prochaine réponse. Pour garder le texte original, copiez les passages nécessaires dans une nouvelle conversation.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/context-meter")>;

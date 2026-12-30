@@ -5,7 +5,7 @@ import { Field, FieldLabel } from "../../registry/ui/field";
 import {
   GiftCard,
   type GiftCardLook,
-  GiftCardLookChoice,
+  GiftCardDesignPicker,
 } from "../../registry/ui/gift-card";
 import { Input } from "../../registry/ui/input";
 import { formatMoney } from "../../registry/ui/money-format";
@@ -190,7 +190,7 @@ function Give() {
         from={t.giver}
         message={message}
       />
-      <GiftCardLookChoice
+      <GiftCardDesignPicker
         value={look}
         onValueChange={setLook}
         color="var(--color-success)"

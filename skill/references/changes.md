@@ -12,7 +12,7 @@ What a project has to change in its own code when it takes a later version, the 
 - 2026-12-30 `error-banner`: `ErrorBanner` is imported from `notice`, and its `action` is `actions`.
 - 2026-12-30 `elapsed-minutes`: `ElapsedMinutes` is `ElapsedTime` with `unit="minutes"`.
 - 2026-12-30 `checkpoint`: `Checkpoint` is imported from `marker` and looks like every other `Marker`.
-- 2026-12-30 `parcel-track`, `step-track`: `ParcelTrack` is gone, and so is `pieces` of `StepTrack`; write `StepTrack`.
+- 2026-12-30 `parcel-track`, `step-track`: `ParcelTracking` is gone, and so is `pieces` of `StepTrack`; write `StepTrack`.
 - 2026-12-30 `caret`, `use-scale-correction`: They are gone from mochi; a copy that a project uses stays its own.
 - 2026-12-29 `ui-text`: A page rendered on a server is in English until the browser has it, unless `UiTextProvider` with the language of the page stands around the app. (#218)
 - 2026-12-27 `tokens`: The names for sizes of text, for easing and for the main ink are new, such as `--text-note` for `--text-sm`. `rename` of the setup changes them in the whole project. (#160)

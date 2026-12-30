@@ -64,7 +64,7 @@ export function BookingCard({
         cancelled: "キャンセル済み",
       },
       zh: {
-        number: "订单号",
+        number: "预订编号",
         booked: "已预订",
         held: "已预留",
         cancelled: "已取消",
@@ -78,7 +78,7 @@ export function BookingCard({
       ko: {
         number: "예약 번호",
         booked: "예약 완료",
-        held: "임시 확보",
+        held: "임시 보류",
         cancelled: "취소됨",
       },
       fr: {
@@ -88,7 +88,7 @@ export function BookingCard({
         cancelled: "Annulé",
       },
       en: {
-        number: "Confirmation",
+        number: "Booking reference",
         booked: "Booked",
         held: "On hold",
         cancelled: "Canceled",

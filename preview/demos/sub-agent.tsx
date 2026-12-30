@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button } from "../../registry/ui/button";
-import { SubAgent } from "../../registry/ui/sub-agent";
+import { Subagent } from "../../registry/ui/sub-agent";
 import {
   type DemoMeta,
   defineTexts,
@@ -120,7 +120,7 @@ export const texts = defineTexts({
 function Basic() {
   const t = useTexts(texts);
   return (
-    <SubAgent
+    <Subagent
       name={t.venue}
       text={t.venueText}
       state="done"
@@ -138,7 +138,7 @@ function Basic() {
 function HeldOpen() {
   const t = useTexts(texts);
   return (
-    <SubAgent
+    <Subagent
       defaultOpen
       name={t.venue}
       text={t.venueText}
@@ -154,7 +154,7 @@ function Running() {
   const t = useTexts(texts);
   const [since] = useState(() => Date.now() - 4000);
   return (
-    <SubAgent
+    <Subagent
       name={t.venue}
       text={t.venueText}
       state="running"
@@ -171,7 +171,7 @@ function Running() {
 function Failed() {
   const t = useTexts(texts);
   return (
-    <SubAgent
+    <Subagent
       name={t.material}
       text={t.materialText}
       state="failed"
@@ -214,7 +214,7 @@ function Team() {
       >
         {t.again}
       </Button>
-      <SubAgent
+      <Subagent
         key={`venue-${since}`}
         style={{ justifySelf: "stretch" }}
         name={t.venue}
@@ -236,7 +236,7 @@ function Team() {
         ]}
         result={step < 2 ? undefined : t.venueResult}
       />
-      <SubAgent
+      <Subagent
         key={`lunch-${since}`}
         style={{ justifySelf: "stretch" }}
         name={t.lunch}
@@ -267,7 +267,7 @@ function Team() {
   );
 }
 
-export default function SubAgentDemo() {
+export default function SubagentDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
