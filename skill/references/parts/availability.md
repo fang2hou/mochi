@@ -8,7 +8,7 @@ Not for: a single date (`calendar`), or a start and end time for one person (`ti
 npx @fang2hou/mochi@latest add availability
 ```
 
-Files: `availability.tsx`, `availability.css`. Comes with: `availability-times`, `glide`, `icon`, `locale`, `part`, `pointer-drag`, `scroll-area`, `time-format`, `time-slots`, `time-zone`, `ui-text`, `use-time-zone`. npm: `lucide-react@^1.91.0`.
+Files: `availability.tsx`, `availability.css`. Comes with: `availability-times`, `glide`, `icon`, `locale`, `part`, `pointer-drag`, `scroll-area`, `time-format`, `time-slots`, `time-zone`, `tooltip`, `ui-text`, `use-time-zone`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

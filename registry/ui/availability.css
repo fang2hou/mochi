@@ -164,24 +164,32 @@
     }
   }
 
-  .ui-availability__who {
+  .ui-availability__day > .ui-availability__busy[data-named] {
+    container-type: size;
     display: flex;
     align-items: center;
-    gap: var(--space-1);
-    min-width: 0;
-    padding: 1px var(--space-3);
+    justify-content: center;
+    padding-inline: var(--space-3);
     color: var(--color-text-3);
     font-size: var(--text-tiny);
+    line-height: var(--leading-tiny);
+    text-align: center;
+    pointer-events: auto;
   }
 
-  .ui-availability__who > span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .ui-availability__hint {
+    position: absolute;
+    inset: 0;
   }
 
-  .ui-availability__who > .ui-icon {
-    flex: none;
+  .ui-availability__who {
+    display: flex;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .ui-availability__who:has(> .ui-icon) {
+    text-align: start;
   }
 
   /* The sheets around an opening round its corners. One too short for the meeting is closed. */
@@ -260,6 +268,7 @@
 
   .ui-availability__chosen {
     z-index: 1;
+    container-type: size;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -304,21 +313,56 @@
     color: var(--color-warning);
   }
 
-  .ui-availability__time,
-  .ui-availability__without {
+  .ui-availability__time {
+    flex: none;
     overflow: hidden;
-    padding-inline: var(--space-2);
+    padding-inline: var(--space-1);
     text-overflow: ellipsis;
   }
 
-  .ui-availability__without {
+  /* As many whole lines as the block holds at this moment, also while it grows. The empty edge of the first and the
+     last line may lie over the edge of the block. */
+  .ui-availability__words {
+    --fits: max(
+      0px,
+      round(down, 100cqh + 2px - var(--words-below, 0px), var(--leading-tiny))
+    );
+
+    display: -webkit-box;
+    min-width: 0;
+    max-height: var(--fits);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: max(1, tan(atan2(var(--fits), var(--leading-tiny))));
+  }
+
+  .ui-availability__chosen > .ui-availability__words {
+    --words-below: var(--leading-label);
+
+    flex: none;
+    padding-inline: var(--space-1);
     font-size: var(--text-tiny);
     line-height: var(--leading-tiny);
     font-weight: 500;
+    white-space: normal;
   }
 
-  .ui-availability__chosen[data-low] > .ui-availability__without {
-    display: none;
+  /* An only line is cut at its end, for a clamp cuts after a word and then stands beside the middle. */
+  @container (height < 30px) {
+    .ui-availability__who > .ui-availability__words {
+      display: block;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  @container (height < 48px) {
+    .ui-availability__chosen > .ui-availability__words {
+      display: block;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
 
   .ui-availability__legend {

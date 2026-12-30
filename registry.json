@@ -1133,6 +1133,7 @@
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/time-slots",
         "fang2hou/mochi/time-zone",
+        "fang2hou/mochi/tooltip",
         "fang2hou/mochi/ui-text",
         "fang2hou/mochi/use-time-zone"
       ],

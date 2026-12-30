@@ -6,6 +6,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent,
+  type ReactElement,
   useEffect,
   useMemo,
   useRef,
@@ -36,6 +37,12 @@ import {
 } from "./time-format";
 import { slotMinutes, type TimeRange } from "./time-slots";
 import { epochOf, momentOf, type TimeZone } from "./time-zone";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipRoot,
+  TooltipTrigger,
+} from "./tooltip";
 import { useUiLocale, useUiText } from "./ui-text";
 import { useTimeZone } from "./use-time-zone";
 import "./availability.css";
@@ -79,7 +86,7 @@ const missingWords: ByLanguage<(names: string) => string> = {
   zh: (names) => `${names}没空`,
   "zh-Hant": (names) => `${names}沒空`,
   ko: (names) => `참여하기 어려움: ${names}`,
-  fr: (names) => `Indisponibles : ${names}`,
+  fr: (names) => `Indisponibles\u00a0: ${names}`,
   en: (names) => `Unavailable: ${names}`,
 };
 
@@ -335,14 +342,12 @@ export function Availability({
       ids.map((id) => names.get(id) ?? ""),
       locale,
     );
+  const without =
+    missing.length === 0 ? "" : textIn(missingWords, locale)(whose(missing));
   const said =
     value === undefined || day === undefined
       ? ""
-      : `${formatDate(value.start, locale, { weekday: true, timeZone })} ${formatClock(value.start, locale, timeZone)}–${formatClock(value.end, locale, timeZone)}, ${
-          missing.length === 0
-            ? text.free
-            : textIn(missingWords, locale)(whose(missing))
-        }`;
+      : `${formatDate(value.start, locale, { weekday: true, timeZone })} ${formatClock(value.start, locale, timeZone)}–${formatClock(value.end, locale, timeZone)}, ${without || text.free}`;
   return (
     <div
       role="group"
@@ -421,57 +426,54 @@ export function Availability({
               />
             )}
             {(isWritable || day !== undefined) && (
-              <div
-                className="ui-availability__chosen"
-                role={isWritable ? "slider" : undefined}
-                aria-label={isWritable ? text.chosen : undefined}
-                aria-orientation={isWritable ? "vertical" : undefined}
-                aria-valuemin={isWritable ? from * 60 : undefined}
-                aria-valuemax={isWritable ? to * 60 : undefined}
-                aria-valuenow={
-                  isWritable
-                    ? from * 60 +
-                      (value === undefined || day === undefined
-                        ? 0
-                        : (value.start - day.start) / minuteMs)
-                    : undefined
-                }
-                aria-valuetext={isWritable ? said : undefined}
-                tabIndex={isWritable ? 0 : undefined}
-                data-empty={day === undefined || undefined}
-                data-missing={missing.length > 0 || undefined}
-                data-held={holds || undefined}
-                data-low={
-                  (value !== undefined &&
-                    value.end - value.start < 45 * minuteMs) ||
-                  undefined
-                }
-                style={
-                  day === undefined || value === undefined
-                    ? undefined
-                    : ({
-                        "--column": column,
-                        ...placeOf(value, day),
-                      } as CSSProperties)
-                }
-                onPointerDown={isWritable ? move : undefined}
-                onClick={(event) => event.stopPropagation()}
-                onKeyDown={isWritable ? step : undefined}
-              >
-                {value !== undefined && day !== undefined && (
-                  <>
-                    <span className="ui-availability__time ui-tabular">
-                      {formatClock(value.start, locale, timeZone)}–
-                      {formatClock(value.end, locale, timeZone)}
-                    </span>
-                    {missing.length > 0 && (
-                      <span className="ui-availability__without">
-                        {textIn(missingWords, locale)(whose(missing))}
+              <WholeWords words={without}>
+                <div
+                  className="ui-availability__chosen"
+                  role={isWritable ? "slider" : undefined}
+                  aria-label={isWritable ? text.chosen : undefined}
+                  aria-orientation={isWritable ? "vertical" : undefined}
+                  aria-valuemin={isWritable ? from * 60 : undefined}
+                  aria-valuemax={isWritable ? to * 60 : undefined}
+                  aria-valuenow={
+                    isWritable
+                      ? from * 60 +
+                        (value === undefined || day === undefined
+                          ? 0
+                          : (value.start - day.start) / minuteMs)
+                      : undefined
+                  }
+                  aria-valuetext={isWritable ? said : undefined}
+                  tabIndex={isWritable ? 0 : undefined}
+                  data-empty={day === undefined || undefined}
+                  data-missing={missing.length > 0 || undefined}
+                  data-held={holds || undefined}
+                  style={
+                    day === undefined || value === undefined
+                      ? undefined
+                      : ({
+                          "--column": column,
+                          ...placeOf(value, day),
+                        } as CSSProperties)
+                  }
+                  onPointerDown={isWritable ? move : undefined}
+                  onClick={(event) => event.stopPropagation()}
+                  onKeyDown={isWritable ? step : undefined}
+                >
+                  {value !== undefined && day !== undefined && (
+                    <>
+                      <span className="ui-availability__time ui-tabular">
+                        {formatClock(value.start, locale, timeZone)}–
+                        {formatClock(value.end, locale, timeZone)}
                       </span>
-                    )}
-                  </>
-                )}
-              </div>
+                      {without !== "" && (
+                        <span className="ui-availability__words">
+                          {without}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </div>
+              </WholeWords>
             )}
           </div>
         </ScrollArea>
@@ -511,6 +513,73 @@ export function Availability({
         <span data-kind="several">{text.several}</span>
       </div>
     </div>
+  );
+}
+
+const isCut = (block: Element | null) => {
+  const words = block?.querySelector(".ui-availability__words");
+  return (
+    !!words &&
+    (words.scrollHeight > words.clientHeight + 1 ||
+      words.scrollWidth > words.clientWidth)
+  );
+};
+
+// Says in a tooltip what a block is too low to show whole.
+function WholeWords({
+  words,
+  children,
+}: {
+  readonly words: string;
+  readonly children: ReactElement<Record<string, unknown>>;
+}) {
+  const block = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <TooltipRoot
+      open={open}
+      onOpenChange={(next) => setOpen(next && isCut(block.current))}
+    >
+      <TooltipTrigger
+        ref={block}
+        render={children}
+        onKeyUp={({ key }) => {
+          if (key !== "Escape") setOpen(isCut(block.current));
+        }}
+      />
+      <TooltipContent>{words}</TooltipContent>
+    </TooltipRoot>
+  );
+}
+
+// Many of them stand in a week, so the tooltip comes only to a name the pointer finds cut.
+function NamedBusy({
+  name,
+  away,
+  style,
+}: {
+  readonly name: string;
+  readonly away: boolean;
+  readonly style: CSSProperties;
+}) {
+  const [needsHint, setNeedsHint] = useState(false);
+  return (
+    <span
+      className="ui-availability__busy"
+      data-named
+      style={style}
+      onPointerEnter={(event) => setNeedsHint(isCut(event.currentTarget))}
+    >
+      <span className="ui-availability__who">
+        {away && <Icon icon={Moon} size={12} className="ui-line-sign" />}
+        <span className="ui-availability__words">{name}</span>
+      </span>
+      {needsHint && (
+        <Tooltip label={name}>
+          <span className="ui-availability__hint" />
+        </Tooltip>
+      )}
+    </span>
   );
 }
 
@@ -582,22 +651,29 @@ function DayColumn({
               style={placeOf(stretch, span)}
             />
           );
+        const key = `${start} ${missing.length}`;
+        const name = only === undefined ? undefined : names.get(only);
+        if (
+          missing.length > 1 ||
+          only === undefined ||
+          name === undefined ||
+          length < namedFromMinutes
+        )
+          return (
+            <span
+              key={key}
+              className="ui-availability__busy"
+              data-several={missing.length > 1 || undefined}
+              style={placeOf(stretch, span)}
+            />
+          );
         return (
-          <span
-            key={`${start} ${missing.length}`}
-            className="ui-availability__busy"
-            data-several={missing.length > 1 || undefined}
+          <NamedBusy
+            key={key}
+            name={name}
+            away={isAway(only, stretch)}
             style={placeOf(stretch, span)}
-          >
-            {missing.length === 1 &&
-              only !== undefined &&
-              length >= namedFromMinutes && (
-                <span className="ui-availability__who">
-                  {isAway(only, stretch) && <Icon icon={Moon} size={12} />}
-                  <span>{names.get(only)}</span>
-                </span>
-              )}
-          </span>
+          />
         );
       })}
       {!loading &&

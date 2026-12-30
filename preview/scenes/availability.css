@@ -30,7 +30,7 @@
     --hour: 32px;
   }
 
-  .pv-scene--availability .ui-availability__who {
-    padding-inline: 4px 0;
+  .pv-scene--availability .ui-availability__busy[data-named] {
+    padding-inline: 2px;
   }
 }

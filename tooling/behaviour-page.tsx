@@ -223,6 +223,20 @@ export const cases = {
   ),
   moments: moments({}),
   "moments-in-tokyo": moments({ timeZone: "Asia/Tokyo" }),
+  "low-block": () => (
+    <Availability
+      timeZone="UTC"
+      days={[newYear]}
+      people={["Grace", "Daniel"].map((name) => ({
+        id: name,
+        name,
+        busy: [{ start: newYear, end: newYear + 24 * hour }],
+      }))}
+      value={{ start: newYear + 9.5 * hour, end: newYear + 10 * hour }}
+      onValueChange={() => undefined}
+      style={{ width: 200 }}
+    />
+  ),
   "long-list": () => (
     <Select defaultOpen defaultValue="Hour 20">
       <SelectTrigger aria-label="Hour">
