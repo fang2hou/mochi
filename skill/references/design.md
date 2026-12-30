@@ -45,7 +45,7 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 
 A text or an icon alone in a box, a tile or a plate stands in its middle in both directions, measured by its ink and not by its line box. A row is laid out from the top left, clearly, or it is truly centered, and never almost: sign, words and control share one middle line, that of the ground one sees, at rest, hovered, chosen, closed and open. A folded second line leaves no gap and takes no share of a `min-height`. Top left is only for several lines; a tile that would be alone in its row fills that row. Where such a tile is chosen, its ground and its line say so, without a tick.
 
-A single value, tick, badge or button at the end of a row stands in the middle of the whole height of the lines beside it, also when they wrap, and not on the first of them. In a card with a picture and many lines the price belongs to the name and stays on its line.
+Where a single value, tick, badge or button stands at the end of a row depends on the text beside it. Beside running text, sentences that wrap, it stands on the first line and the text below takes the whole width, as `meta` of `ListText` and `trailing` of `TimelineItem` do. Beside two or three short lines, a name and a fact or two, it stands in the middle of their whole height. All rows of one list have one form. In a card with a picture and many lines the price belongs to the name and stays on its line.
 
 ## Icons and gaps
 
