@@ -8,7 +8,7 @@ Not for: alerts (`toast`), or field errors (`field`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz notice
 ```
 
-Files: `notice.tsx`, `notice.css`. Comes with: `notice-close`, `part`, `state-sign`.
+Files: `notice.tsx`, `notice.css`. Comes with: `notice-close`, `part`, `state-sign`, `strong-ground`.
 
 ## Components
 
@@ -29,7 +29,8 @@ Files: `notice.tsx`, `notice.css`. Comes with: `notice-close`, `part`, `state-si
 
 - `NoticeTone`: `StateTone`
 - `StateTone`: `"neutral" | "info" | "success" | "warning" | "danger" | "ai"`
-- `NoticeEmphasis`: `"quiet" | "strong"`
+- `NoticeEmphasis`: `Emphasis`
+- `Emphasis`: `"quiet" | "strong"`
 
 ## Sample
 

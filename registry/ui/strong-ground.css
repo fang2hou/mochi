@@ -1,0 +1,79 @@
+@layer theme, base, components, utilities;
+
+/* Registered, so that it is worked out on the side of the page and handed down to what is on the dark side. */
+@property --strong-ground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@layer components {
+  /* As deep as the message matters: the paper of a band, ink, and red. */
+  .ui-strong-ground {
+    --strong-ground: var(--color-sunken);
+  }
+
+  .ui-strong-ground[data-tone="warning"] {
+    --strong-ground: var(--color-warning-deep);
+  }
+
+  .ui-strong-ground[data-tone="danger"] {
+    --strong-ground: var(--color-danger-deep);
+  }
+
+  /* What lies on the ground itself, without a sheet of its own. */
+  .ui-strong-ground__inside {
+    --color-text-muted: var(--color-text-3);
+    --color-fill: var(--color-surface);
+    display: contents;
+  }
+
+  /* No hue can be read on a deep one, so letters and solid buttons are light, and a field is let into the ground. */
+  .ui-strong-ground__inside.dark {
+    --strong-hollow: color-mix(
+      in srgb,
+      var(--color-desk) 35%,
+      var(--strong-ground)
+    );
+    --strong-press: color-mix(
+      in srgb,
+      var(--strong-ground) 30%,
+      var(--color-text-strong)
+    );
+    --strong-warning-sign: var(--color-warning-sign);
+    --color-surface: var(--strong-hollow);
+    --color-subtle: var(--strong-hollow);
+    --color-sunken: var(--strong-hollow);
+    --color-field: var(--strong-hollow);
+    --color-danger-deep: var(--strong-hollow);
+    --color-warning-deep: var(--strong-hollow);
+    --color-fill: color-mix(in srgb, var(--color-text-strong) 14%, transparent);
+    --color-control: var(--color-fill);
+    --color-border: color-mix(
+      in srgb,
+      var(--color-text-strong) 28%,
+      transparent
+    );
+    --color-border-strong: var(--color-border-hold);
+    --color-border-hover: var(--color-border-hold);
+    --color-danger-line: var(--color-border-hold);
+    --color-warning-line: var(--color-border-hold);
+    --color-text: var(--color-text-strong);
+    --color-text-3: var(--color-text-2);
+    --color-text-muted: var(--color-text-2);
+    --color-accent-ink: var(--color-text-strong);
+    --color-accent-pressed: var(--strong-press);
+    --color-danger: var(--color-text-strong);
+    --color-danger-sign: var(--color-text-strong);
+    --color-danger-solid: var(--color-text-strong);
+    --color-danger-pressed: var(--strong-ground);
+    --color-on-danger-solid: var(--color-on-solid);
+    --color-warning: var(--color-text-strong);
+    --color-success: var(--color-text-strong);
+    --color-ai: var(--color-text-strong);
+  }
+
+  .ui-strong-ground__inside.dark .ui-button--warning {
+    --press-ink: var(--strong-ground);
+  }
+}

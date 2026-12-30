@@ -8,15 +8,18 @@ Not for: notifications (`toast`), or undoable actions (run first, offer undo in 
 bunx mochi@https://mochi.fang2hou.com/setup.tgz alert-dialog
 ```
 
-Files: `alert-dialog.tsx`. Comes with: `button`, `dialog`, `icon`, `part`, `portal-host`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `alert-dialog.tsx`, `alert-dialog.css`. Comes with: `button`, `dialog`, `icon`, `part`, `portal-host`, `strong-ground`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
 
 ## Components
 
 - `AlertDialog`: `locked?: boolean`; plus the props of Base UI `AlertDialog.Root`
   - `locked`: Neither Escape nor a close button closes it; only `open` does.
 - `AlertDialogTrigger`: plus the props of Base UI `AlertDialog.Trigger`
-- `AlertDialogContent`: `className?: string`, `container?: PortalContainer`, `backdropClassName?: string`; plus the props of Base UI `AlertDialog.Popup`
-- `ConfirmDialog`: `open: boolean`, `title: ReactNode`, `body?: ReactNode`, `confirmLabel: ReactNode`, `onConfirm: () => void`, `onCancel: () => void`, `icon?: LucideIcon`, `tone?: Extract<ButtonTone, "primary" | "danger" | "warning">`, `cancelLabel?: string`, `closeLabel?: string`, `locked?: boolean`, `className?: string`, `style?: CSSProperties`, `container?: PortalContainer`
+- `AlertDialogContent`: `emphasis?: Emphasis`, `tone?: "neutral" | "warning" | "danger"`, `className?: string`, `container?: PortalContainer`, `backdropClassName?: string`; plus the props of Base UI `AlertDialog.Popup`
+  - `emphasis`: `strong` is for a question whose answer has heavy consequences and cannot be taken back, such as deleting a workspace with all its data. An ordinary delete stays `quiet`, or the deep ground would say nothing.
+  - `tone`: What the ground says when it is `strong`.
+- `ConfirmDialog`: `open: boolean`, `title: ReactNode`, `body?: ReactNode`, `confirmLabel: ReactNode`, `onConfirm: () => void`, `onCancel: () => void`, `icon?: LucideIcon`, `tone?: Extract<ButtonTone, "primary" | "danger" | "warning">`, `emphasis?: Emphasis`, `cancelLabel?: string`, `closeLabel?: string`, `locked?: boolean`, `className?: string`, `style?: CSSProperties`, `container?: PortalContainer`
+  - `emphasis`: `strong` only where the consequence is heavy and cannot be taken back; an ordinary delete stays `quiet`.
   - `locked`: While the confirmed work runs: nothing closes the dialog and its buttons rest.
 - `AlertDialogBody`: `className?: string`, `flush?: boolean`, `columns?: string`; plus the props of `<div>`
   - `flush`: Reaches the edges of the dialog, for a table, a picture or columns, which bring their own scroll areas.
@@ -31,6 +34,7 @@ Files: `alert-dialog.tsx`. Comes with: `button`, `dialog`, `icon`, `part`, `port
 
 ## Types
 
+- `Emphasis`: `"quiet" | "strong"`
 - `PortalContainer`: `HTMLElement | ShadowRoot`
 - `ButtonTone`: `"primary" | "secondary" | "ghost" | "quiet" | "plain" | "danger" | "danger-soft" | "danger-tint" | "warning" | "warning-soft" | "surface" | "ai"`
 
