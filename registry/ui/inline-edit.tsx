@@ -79,13 +79,13 @@ export function InlineEdit({
     if (key === painted.current) return;
     painted.current = key;
     const words = text.firstChild;
-    if (!shown || words === null) {
+    if (!shown || !(words instanceof Text)) {
       drawSelection(layer, undefined);
       return;
     }
     const range = text.ownerDocument.createRange();
     // The mirror may be a step behind the field.
-    const length = words.textContent?.length ?? 0;
+    const { length } = words;
     range.setStart(words, Math.min(start, length));
     range.setEnd(words, Math.min(end, length));
     drawSelection(layer, range);
@@ -110,7 +110,7 @@ export function InlineEdit({
     const element = field.current;
     const text = mirror.current;
     if (element === null || text === null) return undefined;
-    const stop = followSelection(element, paint);
+    const stop = followSelection(element, paint, repaint);
     const resize = new ResizeObserver(repaint);
     resize.observe(text);
     const events = ["selectionchange", "select", "focus", "blur"] as const;
@@ -156,7 +156,9 @@ export function InlineEdit({
         className="ui-inline-edit__mirror ui-typed ui-chrome"
         aria-hidden
       >
-        {`${value || (placeholder ?? "")}\u200b`}
+        {value || placeholder}
+        {/* Keeps the line of an empty text. A space of no width would take half of the last letter in Chrome. */}
+        <br />
       </span>
       <textarea
         ref={hold}

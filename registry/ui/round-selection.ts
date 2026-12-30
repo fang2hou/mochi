@@ -87,12 +87,15 @@ export function useRoundSelection(
       shown = next;
       draw();
     };
-    const size = watchSize(() => () => {
+    const measure = () => {
       if (shown !== undefined) draw();
+    };
+    const size = watchSize(() => () => {
+      measure();
       return undefined;
     });
     size.observe(element);
-    const stop = followSelection(element.ownerDocument, paint);
+    const stop = followSelection(element.ownerDocument, paint, measure);
     repaint.current = paint;
     paint();
     return () => {

@@ -47,18 +47,9 @@
     --line-color: var(--color-danger-line);
   }
 
-  /* As deep as the message matters: the paper of a band, ink, and red. */
   .ui-notice[data-emphasis="strong"] {
-    --notice-ground: var(--color-sunken);
+    --notice-ground: var(--strong-ground);
     --line-color: transparent;
-  }
-
-  .ui-notice[data-emphasis="strong"][data-tone="warning"] {
-    --notice-ground: var(--color-warning-deep);
-  }
-
-  .ui-notice[data-emphasis="strong"][data-tone="danger"] {
-    --notice-ground: var(--color-danger-deep);
   }
 
   .ui-notice[data-flush] {

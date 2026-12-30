@@ -377,9 +377,27 @@
     position: relative;
   }
 
+  .ui-list__text[data-meta] .ui-list__line {
+    display: flex;
+    align-items: baseline;
+    column-gap: var(--space-6);
+  }
+
+  .ui-list__text[data-meta] .ui-list__title {
+    flex: 1;
+  }
+
   .ui-list__title {
     display: block;
     max-width: 100%;
+  }
+
+  .ui-list__meta {
+    flex: none;
+    color: var(--color-text-2);
+    font-size: var(--text-label);
+    font-weight: 400;
+    white-space: nowrap;
   }
 
   .ui-list__count {
@@ -579,6 +597,7 @@
         .ui-list__title,
         .ui-list__description,
         .ui-list__count,
+        .ui-list__meta,
         .ui-list__cell,
         .ui-list__arrow,
         .ui-list__actions,
@@ -604,6 +623,7 @@
         .ui-list__title,
         .ui-list__description,
         .ui-list__count,
+        .ui-list__meta,
         .ui-list__cell,
         .ui-list__arrow,
         .ui-list__actions,

@@ -200,6 +200,9 @@ const hours = Array.from({ length: 40 }, (_, index) => `Hour ${index}`);
 
 const chose = ({ start, end }: ClockRange) => tell(`chose ${start} to ${end}`);
 
+const writtenInPlace =
+  "Launch の導入時期と開発チームの役割分担を先方に確認する。既存システムとの連携もあわせて聞いておく";
+
 export const cases = {
   "time-range": () => (
     <TimePicker
@@ -261,6 +264,27 @@ export const cases = {
         10:03
       </RadioTile>
     </RadioGroup>
+  ),
+  "way-out": () => (
+    <>
+      {[2, 3].map((count) =>
+        [true, false].map((other) => (
+          <RadioGroup
+            key={`${count} ${other}`}
+            aria-label={`${count} and ${other ? "another" : "one more"}`}
+          >
+            {["Home", "Office", "Studio"].slice(0, count).map((name) => (
+              <RadioTile key={name} value={name} note="218 Maple St, Brooklyn">
+                {name}
+              </RadioTile>
+            ))}
+            <RadioTile value="last" other={other}>
+              Last
+            </RadioTile>
+          </RadioGroup>
+        )),
+      )}
+    </>
   ),
   ...heldParts,
   words: () => (
@@ -370,6 +394,27 @@ export const cases = {
       </Carousel>
       <ChipRemove onRemove={() => tell("removed")} onClick={() => tell("x")} />
     </>
+  ),
+  editedInPlace: () => (
+    <div
+      lang="ja"
+      style={{
+        display: "grid",
+        width: 420,
+        fontSize: 18,
+        lineHeight: "28px",
+        overflowWrap: "anywhere",
+      }}
+    >
+      <span
+        id="resting"
+        className="ui-typed"
+        style={{ whiteSpace: "pre-wrap" }}
+      >
+        {writtenInPlace}
+      </span>
+      <InlineEdit label="Point" initial={writtenInPlace} selectAll />
+    </div>
   ),
 } satisfies Readonly<Record<string, ComponentType>>;
 

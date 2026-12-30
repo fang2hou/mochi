@@ -162,7 +162,11 @@ function Readings({ readings, onTake }: ReadingsProps) {
             {known.length > 0 && (
               <span className="ui-agent-field__note" data-fits={fits}>
                 {fits !== undefined && (
-                  <Icon icon={fits ? Check : X} size={14} />
+                  <Icon
+                    icon={fits ? Check : X}
+                    size={14}
+                    className="ui-line-sign"
+                  />
                 )}
                 <InlineMeta uniform items={known} />
               </span>
@@ -405,7 +409,7 @@ export function AgentField({
             >
               {asksNow && (
                 <p className="ui-agent-field__asks">
-                  <Icon icon={AgentIcon} size={14} />
+                  <Icon icon={AgentIcon} size={14} className="ui-line-sign" />
                   <span className="ui-ink-box">
                     <span>{asks}</span>
                   </span>

@@ -19,7 +19,7 @@ Files: `timeline.tsx`, `timeline.css`. Comes with: `avatar`, `icon`, `part`, `st
   - `by`: Who said or did it. Their avatar is the mark, unless there is another one.
   - `title`: What happened: a sentence that goes on after `by`, or alone the title of the text below it.
   - `at`: When. A number is written as day and time; anything else, such as a `DateLabel`, stands there as it is.
-  - `trailing`: At the end of the line, such as a badge.
+  - `trailing`: At the end of the line of the title, such as a badge.
   - `tone`: The filled sign of a state, such as `success` for what is solved.
   - `leading`: Instead of a sign or an icon, such as an `Avatar` with a picture.
   - `actions`: Compact buttons below the text.

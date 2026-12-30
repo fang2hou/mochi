@@ -78,6 +78,7 @@ const plain = {
   background: "none",
   font: "inherit",
   textAlign: "start",
+  whiteSpace: "pre-wrap",
   overflowWrap: "anywhere",
   cursor: "text",
 } as const;
@@ -100,7 +101,6 @@ function Title() {
         <InlineEdit
           label={t.name}
           initial={text}
-          singleLine
           selectAll
           onSave={(next) => {
             setEditing(false);
@@ -111,7 +111,7 @@ function Title() {
       ) : (
         <button
           type="button"
-          className="ui-touch"
+          className="ui-touch ui-typed"
           style={plain}
           onClick={() => setEditing(true)}
         >
@@ -147,7 +147,7 @@ function Wrapping() {
       ) : (
         <button
           type="button"
-          className="ui-touch"
+          className="ui-touch ui-typed"
           style={plain}
           onClick={() => setEditing(true)}
         >

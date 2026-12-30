@@ -256,6 +256,9 @@ export interface ListTextProps extends Omit<ComponentProps<"span">, "title"> {
   readonly description?: ReactNode;
   // How many wait there. It goes before the title would be cut, and is a dot at the mark where the panel is a rail.
   readonly count?: ReactNode;
+  // A short text at the end of the line of the title, such as a time. The description below it takes the whole width, so
+  // it is for running text.
+  readonly meta?: ReactNode;
   // A badge. It goes below the words where both have no room side by side.
   readonly status?: ReactNode;
 }
@@ -266,6 +269,7 @@ export function ListText({
   title,
   description,
   count,
+  meta,
   status,
   className,
   ...rest
@@ -285,6 +289,9 @@ export function ListText({
         {count !== undefined && (
           <span className="ui-list__count ui-tabular">{count}</span>
         )}
+        {meta !== undefined && (
+          <span className="ui-list__meta ui-tabular">{meta}</span>
+        )}
       </span>
       {description !== undefined && (
         <span className="ui-list__description">{description}</span>
@@ -299,6 +306,7 @@ export function ListText({
         className,
       )}
       data-counted={count === undefined ? undefined : ""}
+      data-meta={meta === undefined ? undefined : ""}
       data-status={hasStatus ? "" : undefined}
       {...rest}
     >

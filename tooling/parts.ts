@@ -219,7 +219,7 @@ import { Icon } from "./icon";
     not: "settings that apply immediately (`switch`).",
   },
   "radio-group": {
-    use: "Single selection from 2 to 5 visible options. Use `Radio` when each option needs a sentence, and `RadioTile` for compact choices—sizes, colors (`swatch`), times, amounts—or for two to three proposals: `note` adds a secondary line, `differences` shows how an option differs from the current selection, `reason` gives an agent's rationale, `recommended` marks a suggested option, and `gone` keeps a sold-out option in place.",
+    use: "Single selection from 2 to 5 visible options. Use `Radio` when each option needs a sentence, and `RadioTile` for compact choices—sizes, colors (`swatch`), times, amounts—or for two to three proposals: `note` adds a secondary line, `differences` shows how an option differs from the current selection, `reason` gives an agent's rationale, `recommended` marks a suggested option, `gone` keeps a sold-out option in place, and `other` marks the last tile as the way out of the list, such as another address.",
     not: "single-word options (`segmented-control`).",
   },
   switch: {
@@ -460,7 +460,7 @@ const id = toast.add({
 />`,
   },
   list: {
-    use: "Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. `unread` on a `ListRow` puts a dot before it, which is announced too and fades once it is false.",
+    use: "Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. A short text such as a time is its `meta`: it stands at the end of the line of the title, and running text below takes the whole width. `unread` on a `ListRow` puts a dot before it, which is announced too and fades once it is false.",
     not: "metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).",
   },
   "resizable-frame": {

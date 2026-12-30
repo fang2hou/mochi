@@ -268,6 +268,7 @@
         "fang2hou/mochi/state-strip",
         "fang2hou/mochi/steady-text",
         "fang2hou/mochi/step-track",
+        "fang2hou/mochi/strong-ground",
         "fang2hou/mochi/sub-agent",
         "fang2hou/mochi/success-glow",
         "fang2hou/mochi/suggestion",
@@ -891,6 +892,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/strong-ground",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -899,6 +901,11 @@
           "path": "registry/ui/alert-dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/alert-dialog.tsx"
+        },
+        {
+          "path": "registry/ui/alert-dialog.css",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.css"
         }
       ]
     },
@@ -3504,7 +3511,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them. unread on a ListRow puts a dot before it, which is announced too and fades once it is false.",
+      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them. A short text such as a time is its meta: it stands at the end of the line of the title, and running text below takes the whole width. unread on a ListRow puts a dot before it, which is announced too and fades once it is false.",
       "categories": ["data"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -4020,6 +4027,7 @@
         "fang2hou/mochi/notice-close",
         "fang2hou/mochi/part",
         "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/strong-ground",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -5207,7 +5215,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
-      "description": "Single selection from 2 to 5 visible options. Use Radio when each option needs a sentence, and RadioTile for compact choices—sizes, colors (swatch), times, amounts—or for two to three proposals: note adds a secondary line, differences shows how an option differs from the current selection, reason gives an agent's rationale, recommended marks a suggested option, and gone keeps a sold-out option in place.",
+      "description": "Single selection from 2 to 5 visible options. Use Radio when each option needs a sentence, and RadioTile for compact choices—sizes, colors (swatch), times, amounts—or for two to three proposals: note adds a secondary line, differences shows how an option differs from the current selection, reason gives an agent's rationale, recommended marks a suggested option, gone keeps a sold-out option in place, and other marks the last tile as the way out of the list, such as another address.",
       "categories": ["choices"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -6666,6 +6674,25 @@
           "path": "registry/ui/step-track.css",
           "type": "registry:ui",
           "target": "@ui/step-track.css"
+        }
+      ]
+    },
+    {
+      "name": "strong-ground",
+      "type": "registry:ui",
+      "title": "strong-ground",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/strong-ground.ts",
+          "type": "registry:ui",
+          "target": "@ui/strong-ground.ts"
+        },
+        {
+          "path": "registry/ui/strong-ground.css",
+          "type": "registry:ui",
+          "target": "@ui/strong-ground.css"
         }
       ]
     },

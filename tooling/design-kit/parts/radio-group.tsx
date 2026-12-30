@@ -22,7 +22,7 @@ export default describePart(
   {
     component: "RadioTile",
     code: "<RadioTile value={value} note={note}>{children}</RadioTile>",
-    root: ".ui-radio-tile:not([data-line])",
+    root: ".ui-radio-tile:not([data-line], [data-other])",
     sheet: "[data-cell] .ui-radio-tile:not([data-lone]) { height: 56px; }",
     variants: {
       kind: ["name", "note", "swatch"],
@@ -59,6 +59,29 @@ export default describePart(
       ".ui-radio-tile__note": { text: "note" },
       ".ui-radio-tile__swatch": { name: "swatch" },
       ".ui-radio-tile__check": { name: "check", unseen: true },
+    },
+  },
+  {
+    component: "RadioTileOther",
+    code: "<RadioTile value={value} other>{children}</RadioTile>",
+    root: ".ui-radio-tile[data-other]",
+    variants: { checked: yesOrNo, state: [...pressStates] },
+    about:
+      "The way out of the list, and its last tile: as wide as the group where it is alone in its row, and as a column beside others.",
+    width: 340,
+    recognise: (element) => ({
+      checked: String(element.matches("[data-checked]")),
+    }),
+    render: ({ checked, state }) => (
+      <RadioGroup value={checked === "true" ? "a" : ""}>
+        <RadioTile value="a" disabled={state === "disabled"} other>
+          New address
+        </RadioTile>
+      </RadioGroup>
+    ),
+    layers: {
+      ".ui-radio-tile": { width: "fixed" },
+      ".ui-radio-tile__name": { text: "children" },
     },
   },
   {

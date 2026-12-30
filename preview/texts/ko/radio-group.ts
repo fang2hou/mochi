@@ -63,6 +63,8 @@ export default {
     best: "모두 비어 있고 오전 9시 이전 일정 없음",
     straight: "모두 비어 있음, 지훈 님은 앞 회의 직후 참석",
     sendTo: "배송지",
+    sendToNote:
+      "목록에 없는 항목을 고르는 타일에는 other를 지정하세요. 한 줄에 혼자 남으면 전체 너비를 차지합니다.",
     home: "집",
     homeAddress: "서울특별시 마포구 성미산로 42, 302호",
     friend: "지은",

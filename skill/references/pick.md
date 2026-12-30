@@ -73,6 +73,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | Somebody has to…                          | Take                                                          | Not                                 |
 | ----------------------------------------- | ------------------------------------------------------------- | ----------------------------------- |
 | choose a size, a color or a time slot     | `RadioTile` from `radio-group`; sold out: `gone`              | `select`, a tile that disappears    |
+| choose an address, or enter another       | `RadioTile` from `radio-group`, the last one with `other`     | a link below the tiles              |
 | choose a round sum                        | `RadioTile` from `radio-group`, with `formatMoney`            | `slider`, `number-field`            |
 | know what one thing costs                 | `price`, with `before`, `from` or `per`                       | a crossed-out number in a text      |
 | find where the same thing is cheapest     | `price-offers`                                                | `table`, `radio-group`              |
@@ -185,6 +186,7 @@ Parts that write a moment take `timeZone`. Without it the zone of the reader hol
 - **A page instead** when people come back to it, share or reload its address, need the browser's way back, or stay for longer than one task.
 - **A drawer instead** when the page beside it still matters: the detail of a row, a filter over its list. `size="large"` gives it room for a form or a table.
 - `AlertDialog` and `ConfirmDialog` are always small.
+- `emphasis="strong"` of both gives them the deep ground of a strong `Notice`. Take it only where the consequence is heavy and cannot be taken back: a workspace deleted with all its data, a transfer that is final, everybody's access taken away. An ordinary delete stays `quiet`; if every question were strong, it would say nothing.
 
 ## What not to use
 

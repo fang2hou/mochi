@@ -1,6 +1,6 @@
 # radio-group
 
-Single selection from 2 to 5 visible options. Use `Radio` when each option needs a sentence, and `RadioTile` for compact choices—sizes, colors (`swatch`), times, amounts—or for two to three proposals: `note` adds a secondary line, `differences` shows how an option differs from the current selection, `reason` gives an agent's rationale, `recommended` marks a suggested option, and `gone` keeps a sold-out option in place.
+Single selection from 2 to 5 visible options. Use `Radio` when each option needs a sentence, and `RadioTile` for compact choices—sizes, colors (`swatch`), times, amounts—or for two to three proposals: `note` adds a secondary line, `differences` shows how an option differs from the current selection, `reason` gives an agent's rationale, `recommended` marks a suggested option, `gone` keeps a sold-out option in place, and `other` marks the last tile as the way out of the list, such as another address.
 
 Not for: single-word options (`segmented-control`).
 
@@ -15,13 +15,14 @@ Files: `radio-group.tsx`, `radio-group.css`. Comes with: `agent-icons`, `badge`,
 - `RadioGroup`: `className?: string`; plus the props of Base UI `RadioGroup`
 - `Radio`: `label?: string`, `className?: string`; plus the props of Base UI `Radio.Root`
   - `label`: Its name where no visible text stands beside it in a `FormControlLabel`.
-- `RadioTile`: `children: ReactNode`, `swatch?: string`, `note?: ReactNode`, `differences?: readonly ReactNode[]`, `reason?: ReactNode`, `recommended?: boolean | string`, `gone?: boolean | string`, `goneText?: string`, `className?: string`; plus the props of Base UI `Radio.Root`
+- `RadioTile`: `children: ReactNode`, `swatch?: string`, `note?: ReactNode`, `differences?: readonly ReactNode[]`, `reason?: ReactNode`, `recommended?: boolean | string`, `gone?: boolean | string`, `goneText?: string`, `other?: boolean`, `className?: string`; plus the props of Base UI `Radio.Root`
   - `children`: Its name, in a word or two: a size, a colour, a time.
   - `swatch`: What it looks like, as a CSS background: a colour, a gradient or a picture. The name beside it says it in words.
   - `differences`: How it differs from the chosen one, such as "+30 min" and "+$12". Work it out anew with every choice; from three tiles on they change in view, so each is a `TextMorph`.
   - `reason`: What an agent says for it, in a few words.
   - `recommended`: At most one in a group. A text says so in words of its own: "Best price".
   - `gone`: It cannot be had any more. A text says so in place of the note: "Back in May".
+  - `other`: The way out of the list, such as "Another address", and the last tile. Alone in its row it is as wide as the group.
 
 ## Sample
 

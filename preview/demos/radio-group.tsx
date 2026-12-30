@@ -79,6 +79,8 @@ export const texts = defineTexts({
     best: "全員空いており、9:00前の参加もありません",
     straight: "全員空いていますが、鈴木さんは直前まで別の予定があります",
     sendTo: "お届け先",
+    sendToNote:
+      "一覧にないものを選ぶタイルにはotherを付けます。行に1つだけ残ると、幅いっぱいに広がります。",
     home: "自宅",
     homeAddress: "〒150-0001 東京都渋谷区神宮前1-2-3",
     friend: "美咲",
@@ -148,6 +150,7 @@ export const texts = defineTexts({
     best: "全员有空，且无人早于 9:00",
     straight: "全员有空，周雯刚结束上一场会",
     sendTo: "收货地址",
+    sendToNote: "列表之外的选项用other标记，独占一行时会自动撑满整行。",
     home: "家里",
     homeAddress: "上海市徐汇区桂林路128弄6号502室",
     friend: "林悦",
@@ -219,6 +222,8 @@ export const texts = defineTexts({
     best: "Everyone is free, nobody starts before 9:00",
     straight: "Everyone is free, Grace comes straight from another meeting",
     sendTo: "Ship to",
+    sendToNote:
+      "Mark the way out of the list with other. Alone in its row, it takes the full width.",
     home: "Home",
     homeAddress: "218 Maple St, Apt 4B, Brooklyn, NY 11215",
     friend: "Emma",
@@ -470,7 +475,9 @@ function Addresses() {
       <RadioTile value="friend" note={t.friendAddress}>
         {t.friend}
       </RadioTile>
-      <RadioTile value="other">{t.otherAddress}</RadioTile>
+      <RadioTile value="other" other>
+        {t.otherAddress}
+      </RadioTile>
     </RadioGroup>
   );
 }
@@ -527,7 +534,7 @@ export default function RadioGroupDemo() {
       <Example title={t.colours} note={t.coloursNote} of={Colors} />
       <Example title={t.times} of={Times} />
       <Example title={t.amount} of={Amounts} />
-      <Example title={t.sendTo} of={Addresses} />
+      <Example title={t.sendTo} note={t.sendToNote} of={Addresses} />
       <Example
         title={t.differences}
         note={t.differencesNote}

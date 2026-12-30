@@ -203,7 +203,7 @@ export function RankedChoice({
       </div>
       {because !== undefined && (
         <p className="ui-ranked-choice__because" aria-live="polite">
-          <Icon icon={AgentIcon} size={16} />
+          <Icon icon={AgentIcon} className="ui-line-sign" />
           <span>{because}</span>
         </p>
       )}

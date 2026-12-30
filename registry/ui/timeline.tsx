@@ -82,7 +82,7 @@ export interface TimelineItemProps extends Omit<ComponentProps<"li">, "title"> {
   readonly title?: ReactNode;
   // When. A number is written as day and time; anything else, such as a `DateLabel`, stands there as it is.
   readonly at?: ReactNode;
-  // At the end of the line, such as a badge.
+  // At the end of the line of the title, such as a badge.
   readonly trailing?: ReactNode;
   // The filled sign of a state, such as `success` for what is solved.
   readonly tone?: StateTone;

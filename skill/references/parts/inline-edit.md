@@ -22,7 +22,6 @@ import { InlineEdit } from "./inline-edit";
 <InlineEdit
   label="Meeting title"
   initial={text}
-  singleLine
   selectAll
   onSave={(next) => {
     setEditing(false);

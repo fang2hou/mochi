@@ -16,13 +16,7 @@ import { EmptyState } from "../../registry/ui/empty-state";
 import { ErrorBanner, Notice } from "../../registry/ui/notice";
 import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Icon } from "../../registry/ui/icon";
-import {
-  List,
-  ListCell,
-  ListItem,
-  ListRow,
-  ListText,
-} from "../../registry/ui/list";
+import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
 import { DescriptionList } from "../../registry/ui/metadata";
 import { Page, PageBody, PageColumn } from "../../registry/ui/page";
 import {
@@ -486,16 +480,11 @@ function NewsList({ news, unread, opened, onOpen }: NewsListProps) {
             ) : (
               <Avatar name={by} size="regular" aria-hidden />
             )}
-            <ListText title={by ?? matter} description={line} />
-            <ListCell
-              style={{
-                flex: "none",
-                fontSize: "var(--text-label)",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {day ?? formatClock(at, locale)}
-            </ListCell>
+            <ListText
+              title={by ?? matter}
+              description={line}
+              meta={day ?? formatClock(at, locale)}
+            />
           </ListRow>
         </ListItem>
       ))}

@@ -61,7 +61,6 @@
   }
 
   .ui-proposed-change__reason > .ui-icon {
-    flex: none;
     color: var(--color-ai);
   }
 

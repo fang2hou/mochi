@@ -45,7 +45,7 @@ Text of different sizes in one line stands on one baseline: a figure and its uni
 
 A text or an icon alone in a box, a tile or a plate stands in its middle in both directions, measured by its ink and not by its line box. A row is laid out from the top left, clearly, or it is truly centered, and never almost: sign, words and control share one middle line, that of the ground one sees, at rest, hovered, chosen, closed and open. A folded second line leaves no gap and takes no share of a `min-height`. Top left is only for several lines; a tile that would be alone in its row fills that row. Where such a tile is chosen, its ground and its line say so, without a tick.
 
-A single value, tick, badge or button at the end of a row stands in the middle of the whole height of the lines beside it, also when they wrap, and not on the first of them. In a card with a picture and many lines the price belongs to the name and stays on its line.
+Where a single value, tick, badge or button stands at the end of a row depends on the text beside it. Beside running text, sentences that wrap, it stands on the first line and the text below takes the whole width, as `meta` of `ListText` and `trailing` of `TimelineItem` do. Beside two or three short lines, a name and a fact or two, it stands in the middle of their whole height. All rows of one list have one form. In a card with a picture and many lines the price belongs to the name and stays on its line.
 
 ## Icons and gaps
 
@@ -100,12 +100,12 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 - Right: `<Badge tone="success">完了</Badge>`
 - Wrong: a word in link color that opens a dialog; a `Badge` with `onClick`.
 
-**A mark stands at the middle of the letters beside it**, not of their line boxes, with one line as with three. `PreviewCardHeader`, `ListText`, `Attachment` and the options do it. Lines of your own beside an avatar or an icon take the class `ui-ink-box`, with one element per line, in a row with `align-items: center`. That holds for a paragraph too: the sign of a `Marker` and a button beside the text stand in the middle of all its lines, and a button that no longer fits goes below the text. A `Notice`, a toast, an `ErrorBanner` and the error under a field differ: there the sign belongs to the line of the title, or to the first line without a title, and the text begins under it. A tick or a bullet before a text belongs to its first line and stays there. In a `FormControlLabel` a `Switch` stands in the middle of label and description together, however many lines they have, while a `Checkbox` or a `Radio` stays on the line of the label.
+**A mark stands at the middle of the letters beside it**, not of their line boxes, with one line as with three. `PreviewCardHeader`, `ListText`, `Attachment` and the options do it. Lines of your own beside an avatar or an icon take the class `ui-ink-box`, with one element per line, in a row with `align-items: center`. A button beside a paragraph stands in the middle of all its lines too, and one that no longer fits goes below the text. A `Notice`, a toast, an `ErrorBanner` and the error under a field differ: there the sign belongs to the line of the title, or to the first line without a title, and the text begins under it. A small icon before running text that can wrap, such as the sign of a `Marker` or of an agent before its reason, takes the class `ui-line-sign`: it stands on the first line, and the others begin under its first letter. A tick or a bullet before a text belongs to its first line and stays there. In a `FormControlLabel` a `Switch` stands in the middle of label and description together, however many lines they have, while a `Checkbox` or a `Radio` stays on the line of the label.
 
 - Right: `<Avatar name={name} /><span className="ui-ink-box"><strong>{name}</strong><span className="my-note">{team}</span></span>`
 - Right: `<Notice title={…} actions={…}>` with a text of four lines, its sign before the title and its button beside the space between the second and the third.
 - Wrong: `margin-top: -2px` on the mark, which fits one face and one number of lines.
-- Wrong: `align-items: flex-start` around an icon and a paragraph, which leaves the icon at the top.
+- Wrong: `align-items: flex-start` around an icon and a paragraph, which leaves the icon above the letters of the first line.
 
 ## Motion
 
