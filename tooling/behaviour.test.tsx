@@ -1150,3 +1150,13 @@ for (const engine of ["chrome", "webkit"] as const)
         { engine },
       ),
   );
+
+test("a block too low for its sentence says it in a tooltip", () =>
+  on("low-block", async (page) => {
+    const words = page.locator(".ui-availability__words");
+    expect(await words.evaluate((each) => each.clientHeight)).toBe(0);
+    await page.keyboard.press("Tab");
+    const hint = page.locator(".ui-tooltip");
+    await hint.waitFor();
+    expect(await hint.textContent()).toBe("Unavailable: Grace, Daniel");
+  }));
