@@ -39,7 +39,7 @@ ${basics}
 
 ### Check
 
-${proof}
+${proof(setupCommand("bun", "check"))}
 
 ## Guides
 

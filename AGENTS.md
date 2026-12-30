@@ -17,7 +17,7 @@ This page holds for all work. The rest stands in `rules/`, one file per subject.
 | [agents](rules/agents.md)       | change a part for conversations, sources or voice, or one that draws time to scale                  |
 | [preview](rules/preview.md)     | change a demo, an example screen, a tile of the opening page, a chat scene or the frame of the site |
 | [languages](rules/languages.md) | write a text anybody sees, or add a language                                                        |
-| [tooling](rules/tooling.md)     | touch the registry, the setup, the skill, a check, fonts, the brand, the design kit or publishing   |
+| [tooling](rules/tooling.md)     | touch the registry, the setup, the skill, a check, fonts, the brand, the design kit, CI, a release  |
 
 ## Commands
 
@@ -36,13 +36,14 @@ This page holds for all work. The rest stands in `rules/`, one file per subject.
 | `mise run review <folder>`   | Look for breaches of the design in source                                                                                                         |
 | `mise run fonts`             | Write the font sheets of IBM Plex and copy their files into the preview; `fonts:make` makes the other fonts anew                                  |
 | `mise run design-kit`        | Build `design/mochi.figcraft`; with the name of a part a draft of it alone, which `mise run design-kit:check <part>` compares with the real one   |
+| `mise run package:npm`       | Put the npm package into `dist/npm`; `mise run package:try` adds parts from it to a new Vite app and builds that                                  |
 | `mise run publish`           | Check `main`, unless its tree has passed, then put it on the site; `--dry-run` does all but the push                                              |
 
-Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. No GitHub workflow, no tags, no releases. A tool's defaults stand; an override needs a one-sentence reason in the pull request.
+Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. GitHub checks every pull request and `main` with `ci.yml`; the browsers are left to the hook of a push. Versions, tags and releases come from `release.yml` alone, started by hand, never from a command or by hand ([tooling](rules/tooling.md#the-package)). A tool's defaults stand; an override needs a one-sentence reason in the pull request.
 
 ## Layout
 
-- `registry/ui/`: one flat folder with every component, hook and helper, the tokens, the base and the fonts. `registry/setup/`: the command that adds parts to a project.
+- `registry/ui/`: one flat folder with every component, hook and helper, the tokens, the base and the fonts. `registry/setup/`: the command that adds parts to a project, published to npm as `@fang2hou/mochi`.
 - `preview/`: the Vite app. `demos/` has one page per component, `scenes/` what its tile on the opening page shows, `purposes/` what each page is for, `texts/` the further languages, `src/` the frame.
 - `tooling/`: generators and checks. `bench/`: a case of cost for each part. `skill/`: the library as an Agent Skill. `design/`: the kit for designers. `brand/`: the letters of the name.
 - Written by a command, never by hand, and not merged but written again: `registry.json`, `skill/references/catalogue.md`, `themes.md` and `parts/`, `parts-base.css`, `tailwind.css`, `theme-<name>.css`, the font sheets, `design/mochi.figcraft`, and the branch `gh-pages`.

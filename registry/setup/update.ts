@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { Refusal } from "./library";
 
 const lead = /^(?:\s*(?:(["'])use client\1;?|\/\/[^\n]*|\/\*[\s\S]*?\*\/))*\s*/;
 
@@ -107,7 +108,9 @@ export function merged(
       { encoding: "utf8", maxBuffer: 1 << 28 },
     );
     if (status === null || status > 127)
-      throw new Error("git could not merge a file");
+      throw new Refusal(
+        "Files you changed have changed in mochi too, and merging them needs git: https://git-scm.com. Nothing was written.",
+      );
     return {
       text: (isBare ? headOf(theirs) : "") + stdout,
       conflicts: status,
@@ -286,6 +289,9 @@ const isOlder = (one: readonly number[], other: readonly number[]) => {
   const at = one.findIndex((each, index) => each !== other[index]);
   return at !== -1 && (one[at] ?? 0) < (other[at] ?? 0);
 };
+
+export const isEarlier = (version: string, other: string) =>
+  isOlder(numbersOf(version) ?? [], numbersOf(other) ?? []);
 
 /** The npm packages to install, such as `motion@^14.0.0`: those the project lacks or has in an earlier version. */
 export function packagesToAdd(

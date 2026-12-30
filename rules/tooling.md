@@ -1,6 +1,6 @@
 # Tooling, setup, skill and publishing
 
-Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font, the design kit or the site that is published. A file that a command writes says so in [AGENTS.md](../AGENTS.md) and is never edited or merged by hand.
+Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font, the design kit, `.github/workflows/`, the package or the site that is published. A file that a command writes says so in [AGENTS.md](../AGENTS.md) and is never edited or merged by hand.
 
 ## The registry
 
@@ -8,11 +8,23 @@ Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font,
 
 ## The setup
 
-- `registry/setup/mochi.mjs` is the one command that adds parts to a project, connects them and keeps them up to date. It needs git, has no dependency and runs in Node and Bun alike. `library.ts` reads the repository, `update.ts` decides for each file whether it is added, replaced, merged, removed or left, and `install.ts` does it and writes `mochi.json` with the commit. Try a branch with `--from <folder of the repository>`.
-- `mise run publish` puts it on the site as `setup.mjs`, beside `setup.tgz`, a package of `start.mjs` alone, which fetches and starts it (`tooling/setup-package.ts`): the runners keep a package they once fetched, so nothing that changes stands in it. The item `setup` brings `start.mjs` through the shadcn CLI.
+- `registry/setup/mochi.mjs` is the one command that adds parts to a project, connects them and keeps them up to date. It has no dependency and runs in Node and Bun alike. `update.ts` decides for each file whether it is added, replaced, merged, removed or left, and `install.ts` does it and writes `mochi.json` with the version and the commit. Where the styles go in is found by `project.ts`, which asks only where the project leaves it open, and only in a terminal; everywhere else it says which option decides.
+- An error is one line that says what is wrong and what to do (`Refusal`), never a stack; `DEBUG=1` shows it.
+- The parts it brings lie beside it in the package (`packaged.ts`), and the version a project has comes from npm to compare. git is asked only where the package does not know a copy: one from before the package, one of the shadcn CLI, `--commit`, or `--from <folder of the repository>` to try a branch (`library.ts`). Merging what both sides have changed is git's as well.
+- How the package is called and started stands in `command.ts` alone.
+- The Pages Router of Next.js takes global sheets only through its `_app`: `pages-styles.ts` gathers them in `mochi-pages.css`.
+- `mise run publish` keeps `setup.mjs` and `setup.tgz` on the site for those who started with them; nothing names them any more.
 - Its `check` (`check.ts`, with `name-rules.ts`, `inside-rules.ts` and `skill/scripts/source-rules.ts`) reads a project as `mise run check:design` reads this repository; `writeSetup` puts all of it into the one script. What the parts do among themselves for a reason stands in `part-excuses.ts`, which goes along, and what the preview does in `tooling/design-excuses.ts`. A rule must be right in a project that has a few parts only and an older version of them: a fault mended here stays excused there.
 - `check --page <address>` (`look.ts`, `browser.ts`) measures a page in the Chrome that is there, with the functions `check:site` uses. Each rule is one function in `tooling/` that runs in the page and needs nothing around it, has a wrong and a right picture in `tooling/page-rules.test.ts`, and says only what is certain, for a false alarm has somebody mend what is right. `data-mochi-ok="why"` on an element excuses it and what is in it.
 - The commands per agent live in `tooling/agent-setup.ts`, the form each package manager gives a command in `tooling/package-managers.ts`. On the site every command is written for the one manager that was chosen (`usePackageManager`). A command stands there only after it was run, and an agent only when its own documentation agrees.
+
+## The package
+
+- `tooling/setup-package.ts` puts it together: the command in one file, the sources of the parts in the places they have here, the catalogue, the page of changes and `npm-readme.md`. The version in `npm-package.json` is for trying it; a release brings its own.
+- Before a change of the setup is pushed, `mise run package:try`; for one that touches a framework, the same by hand in a new project of that framework, from the packed file.
+- A release is `release.yml` with a version, from `main`: the checks, the package, npm through trusted publishing, so that there is no token anywhere, and then the tag and the notes. Only the job that publishes may ask for the identity, and only the last one may write. It refuses a version that exists or is below the latest. Nobody runs `npm publish`.
+- npm compares `repository.url` with the repository, the name of the workflow file and the environment `npm`: change one of them here, and the trust on npm has to be set anew.
+- Actions are pinned by their commit, with the version behind it. What a workflow runs is a task of mise, so that it can be tried here.
 
 ## The skill
 

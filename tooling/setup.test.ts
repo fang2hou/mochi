@@ -1,5 +1,9 @@
 import { expect, test } from "bun:test";
-import { looseElements, withLayeredReset } from "../registry/setup/loose-rules";
+import {
+  looseElements,
+  withLayeredElements,
+  withLayeredReset,
+} from "../registry/setup/loose-rules";
 import {
   agentNote,
   agentPointer,
@@ -102,4 +106,18 @@ test("a reset for all elements goes into a layer, and rules for elements are nam
     "@layer",
   );
   expect(looseElements(`${css}h1, .b h2 { margin: 0; }`)).toEqual(["a", "h1"]);
+});
+
+test("rules for bare elements go into a layer alone, not one that names a class or is important", () => {
+  const css =
+    "h1,\nh2 {\n  color: red;\n}\ncode, .b { top: 0; }\np { margin: 0 !important; }\n@layer base { a { top: 0; } }\n";
+  const once = withLayeredElements(css);
+  expect(once).toBe(
+    css.replace(
+      "h1,\nh2 {\n  color: red;\n}",
+      "@layer base {\n  h1,\n  h2 {\n    color: red;\n  }\n}",
+    ),
+  );
+  expect(withLayeredElements(once)).toBe(once);
+  expect(looseElements(once)).toEqual(["code", "p"]);
 });

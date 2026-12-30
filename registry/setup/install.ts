@@ -9,25 +9,34 @@ import {
   writeFileSync,
 } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { type Library, openLibrary, Refusal } from "./library";
+import { mochiCommand } from "./command";
+import { nearest } from "./known-names";
+import { type Library, openLibrary, Refusal, repository } from "./library";
+import { editionFromNpm, libraryOf, ownEdition } from "./packaged";
 import {
   beginningOf,
   type Change,
   changesSince,
   isCopyOf,
+  isEarlier,
   isUndecided,
   packagesToAdd,
   type Place,
   planOf,
   type Step,
 } from "./update";
+import { gatherPageStyles, inlineStyles, pagesSheet } from "./pages-styles";
 
 const recordName = "mochi.json";
 const changesPage = "skill/references/changes.md";
 
 export interface Record {
+  /** The version of the package, where the parts came from one. */
+  readonly version?: string;
   readonly commit: string;
   readonly files: readonly string[];
+  /** The sheets of the parts stand together in one, as the Pages Router of Next.js wants it. */
+  readonly pagesStyles?: true;
 }
 
 interface Item {
@@ -45,13 +54,13 @@ export function recordIn(folder: string): Record | undefined {
   const path = join(folder, recordName);
   if (!existsSync(path)) return undefined;
   try {
-    const { commit, files } = JSON.parse(readFileSync(path, "utf8")) as Record;
-    return typeof commit === "string" && Array.isArray(files)
-      ? { commit, files }
-      : undefined;
+    const record = JSON.parse(readFileSync(path, "utf8")) as Record;
+    if (typeof record.commit === "string" && Array.isArray(record.files))
+      return record;
   } catch {
-    throw new Refusal(`${path} cannot be read. Mend it, or remove it.`);
+    // Said below.
   }
+  throw new Refusal(`${path} cannot be read. Mend it, or remove it.`);
 }
 
 const read = (path: string) =>
@@ -69,6 +78,7 @@ function write(path: string, text: string) {
 
 interface Copy {
   readonly place: Place;
+  readonly stored: string;
   /** The first commit in which it was different, for a copy that lags behind. */
   readonly left?: string | undefined;
 }
@@ -81,8 +91,16 @@ function copiesIn(
 ): ReadonlyMap<string, Copy> {
   const names = new Set([...library.history.keys(), ...(record?.files ?? [])]);
   const present = [...names].flatMap((name) => {
-    const mine = read(join(folder, name));
-    return mine === undefined ? [] : [{ name, mine }];
+    const stored = read(join(folder, name));
+    return stored === undefined
+      ? []
+      : [
+          {
+            name,
+            stored,
+            mine: /\.tsx?$/.test(name) ? inlineStyles(stored) : stored,
+          },
+        ];
   });
   const undecided = present.filter(({ mine }) => isUndecided(mine));
   if (undecided.length > 0)
@@ -104,10 +122,10 @@ function copiesIn(
     ]),
   );
   return new Map(
-    present.map(({ name, mine }): [string, Copy] => {
+    present.map(({ name, mine, stored }): [string, Copy] => {
       const next = theirs.get(name);
       if (mine === next)
-        return [name, { place: { mine, base: next, theirs: next } }];
+        return [name, { stored, place: { mine, base: next, theirs: next } }];
       const past = pastOf(name);
       const texts = [...library.read(past.map(({ id }) => id)).values()];
       const same = past.findIndex(({ id }) =>
@@ -125,6 +143,7 @@ function copiesIn(
       return [
         name,
         {
+          stored,
           place: { mine, base, theirs: next },
           left:
             near === undefined || near === 0
@@ -134,6 +153,24 @@ function copiesIn(
       ];
     }),
   );
+}
+
+export interface Listed extends Item {
+  readonly title?: string;
+  readonly description?: string;
+  readonly categories?: readonly string[];
+}
+
+/** All that can be added, with what each is for. */
+export function partsToAdd(from?: string): readonly Listed[] {
+  const own = from === undefined ? ownEdition() : undefined;
+  const library =
+    own === undefined ? openLibrary(from ?? repository) : libraryOf(own);
+  try {
+    return [...itemsAt(library).values()];
+  } finally {
+    library.close();
+  }
 }
 
 function itemsAt(library: Library): ReadonlyMap<string, Item> {
@@ -155,11 +192,15 @@ function itemsAsked(
     if (item === undefined) {
       // A commit from before that sheet has the whole page or nothing.
       if (name === "parts-base") continue;
-      const near = [...items.keys()].filter(
-        (each) => each.includes(name ?? "") || (name ?? "").includes(each),
-      );
+      const close = nearest(name, items.keys());
+      const near =
+        close !== undefined
+          ? [close]
+          : [...items.keys()].filter(
+              (each) => each.includes(name) || name.includes(each),
+            );
       throw new Refusal(
-        `mochi has no part ${name}.${near.length === 0 ? "" : ` Did you mean ${near.slice(0, 5).join(", ")}?`}`,
+        `mochi has no part ${name}.${near.length === 0 ? ` ${mochiCommand("npm", "list")} shows all.` : ` Did you mean ${near.slice(0, 5).join(", ")}?`}`,
       );
     }
     asked.set(name, item);
@@ -170,16 +211,32 @@ function itemsAsked(
   return [...asked.values()];
 }
 
-/** The version of a package that is installed, or the one the project asks for. */
+const manifestIn = (folder: string) => {
+  const path = join(folder, "package.json");
+  return existsSync(path)
+    ? (JSON.parse(readFileSync(path, "utf8")) as {
+        readonly version?: string;
+        readonly dependencies?: { readonly [name: string]: string };
+        readonly devDependencies?: { readonly [name: string]: string };
+      })
+    : undefined;
+};
+
+/**
+ * The version of a package the project names, itself or in the repository around it, as it is installed. One that lies
+ * there only because another package needs it goes with that one, so it does not count.
+ */
 function versionIn(manifest: { readonly [name: string]: string }) {
   return (name: string) => {
+    let wanted = manifest[name];
+    let installed: string | undefined;
     for (let folder = process.cwd(); ; folder = dirname(folder)) {
-      const path = join(folder, "node_modules", name, "package.json");
-      if (existsSync(path))
-        return (JSON.parse(readFileSync(path, "utf8")) as { version?: string })
-          .version;
-      if (dirname(folder) === folder) return manifest[name];
+      installed ??= manifestIn(join(folder, "node_modules", name))?.version;
+      const { dependencies, devDependencies } = manifestIn(folder) ?? {};
+      wanted ??= dependencies?.[name] ?? devDependencies?.[name];
+      if (dirname(folder) === folder || existsSync(join(folder, ".git"))) break;
     }
+    return wanted === undefined ? undefined : (installed ?? wanted);
   };
 }
 
@@ -210,16 +267,19 @@ export interface Wish {
   /** Where the parts are, and where they go when files of others have their names there. */
   readonly folder: string;
   readonly otherFolder?: string | undefined;
-  readonly from: string;
+  /** A repository to read in place of what the package brings, and a commit of it. */
+  readonly from?: string | undefined;
   readonly commit?: string | undefined;
   /** Every source of the project, with its path. */
   readonly project: readonly (readonly [string, string])[];
   readonly packages: { readonly [name: string]: string };
   readonly isTrial: boolean;
+  readonly nextPages?: boolean;
 }
 
 export interface Outcome {
   readonly folder: string;
+  readonly version: string | undefined;
   readonly commit: string;
   readonly date: string;
   readonly since: string | undefined;
@@ -228,15 +288,74 @@ export interface Outcome {
   readonly changes: readonly Change[];
   readonly packages: readonly string[];
   readonly docs: readonly string[];
+  readonly pagesStyles: boolean;
+  readonly pagesStylesChanged: boolean;
 }
+
+export const nameOf = ({
+  version,
+  commit,
+}: Pick<Library, "version" | "commit">) =>
+  `mochi ${version ?? commit.slice(0, 9)}`;
 
 function earliest(library: Library, commits: readonly string[]) {
   const dates = commits.map((each) => ({ each, date: library.dateOf(each) }));
   return dates.sort((a, b) => a.date.localeCompare(b.date))[0]?.each;
 }
 
-export function bring(wish: Wish): Outcome {
-  const library = openLibrary(wish.from, wish.commit);
+/** Whether a copy came by another way, such as the shadcn CLI, and in a version the package does not know. */
+function hasStrangers(
+  folder: string,
+  library: Library,
+  record: Record | undefined,
+): boolean {
+  if (record === undefined && !existsSync(join(folder, "tokens.css")))
+    return false;
+  const recorded = new Set(
+    record !== undefined && library.has(record.commit) ? record.files : [],
+  );
+  const theirs = library.filesAt(library.commit);
+  return [...theirs].some(([name, id]) => {
+    const mine = recorded.has(name) ? undefined : read(join(folder, name));
+    if (mine === undefined) return false;
+    const text = library.read([id]).get(id) ?? "";
+    return (
+      !isCopyOf(inlineStyles(mine), text) &&
+      beginningOf(mine, [text]) !== undefined
+    );
+  });
+}
+
+async function libraryFor({ from, commit, folder }: Wish): Promise<Library> {
+  const own = ownEdition();
+  const fromGit = (wanted?: string) => {
+    console.log("Fetching mochi from GitHub…");
+    return openLibrary(from ?? repository, wanted);
+  };
+  if (own === undefined || from !== undefined || commit !== undefined)
+    return fromGit(commit);
+  const record = recordIn(folder);
+  if (record?.version !== undefined && isEarlier(own.version, record.version))
+    throw new Refusal(
+      `The parts here are of mochi ${record.version}, and this is ${own.version}. Run ${mochiCommand("npm", "update")}`,
+    );
+  const isSame = record?.version === own.version;
+  if (record?.version !== undefined && !isSame)
+    console.log(`Fetching mochi ${record.version} from npm to compare…`);
+  const library = libraryOf(
+    own,
+    record?.version === undefined || isSame
+      ? undefined
+      : await editionFromNpm(record.version),
+  );
+  const isKnown = record === undefined || library.has(record.commit);
+  return isKnown && !hasStrangers(folder, library, record)
+    ? library
+    : { ...fromGit(own.commit), version: own.version };
+}
+
+export async function bring(wish: Wish): Promise<Outcome> {
+  const library = await libraryFor(wish);
   try {
     const ids = library.filesAt(library.commit);
     const texts = library.read(ids.values());
@@ -262,11 +381,12 @@ export function bring(wish: Wish): Outcome {
         places,
         asked: askedFiles,
         project: wish.project.flatMap(([path, text]) =>
-          dirname(path) === join(folder) && copies.has(basename(path))
+          dirname(path) === join(folder) &&
+          (copies.has(basename(path)) || basename(path) === pagesSheet)
             ? []
             : [text],
         ),
-        name: `mochi ${library.commit.slice(0, 9)}`,
+        name: nameOf(library),
       });
       return { folder, record, copies, steps };
     };
@@ -318,6 +438,26 @@ export function bring(wish: Wish): Outcome {
       versionIn(wish.packages),
     );
 
+    const pagesStyles = wish.nextPages === true || record?.pagesStyles === true;
+    const pagesPath = join(folder, pagesSheet);
+    let pages: string | undefined;
+    if (pagesStyles) {
+      const previousPages = read(pagesPath);
+      const gathered = gatherPageStyles(
+        folder,
+        steps,
+        (name) => copies.get(name)?.stored,
+        previousPages,
+      );
+      steps = gathered.steps;
+      if (gathered.sheet !== previousPages) pages = gathered.sheet;
+    }
+    const written: Record = {
+      ...(library.version === undefined ? {} : { version: library.version }),
+      commit: library.commit,
+      files: stays.sort(),
+      ...(pagesStyles ? { pagesStyles } : {}),
+    };
     let originals: string | undefined;
     if (!wish.isTrial) {
       originals = keepOriginals(
@@ -334,13 +474,12 @@ export function bring(wish: Wish): Outcome {
         for (const { path, target } of files)
           if (target.startsWith("~/") && !existsSync(target.slice(2)))
             write(target.slice(2), library.textAt(library.commit, path) ?? "");
-      write(
-        join(folder, recordName),
-        `${JSON.stringify({ commit: library.commit, files: stays.sort() }, null, 2)}\n`,
-      );
+      if (pages !== undefined) write(pagesPath, pages);
+      write(join(folder, recordName), `${JSON.stringify(written, null, 2)}\n`);
     }
     return {
       folder,
+      version: library.version,
       commit: library.commit,
       date: library.date,
       since:
@@ -352,6 +491,8 @@ export function bring(wish: Wish): Outcome {
       changes,
       packages,
       docs: asked.flatMap(({ docs }) => docs ?? []),
+      pagesStyles,
+      pagesStylesChanged: pages !== undefined,
     };
   } finally {
     library.close();

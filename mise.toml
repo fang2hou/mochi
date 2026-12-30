@@ -50,6 +50,14 @@ run = "bun --bun vite preview --config preview/vite.config.ts"
 description = "Check main, unless its tree has passed, and put its preview on the site: mise run publish --dry-run does all but the push"
 run = "bun tooling/publish.ts"
 
+[tasks."package:npm"]
+description = "Put the npm package into dist/npm: mise run package:npm [version]; publishes nothing"
+run = "bun tooling/setup-package.ts"
+
+[tasks."package:try"]
+description = "Pack the npm package, add parts from the packed file to a new Vite app and build it"
+run = "bun tooling/try-package.ts"
+
 [tasks.registry]
 description = "Write registry.json and the catalogue of the skill from the files"
 run = "bun tooling/registry.ts"
