@@ -1,0 +1,7 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-dialog.ui-strong-ground {
+    --surface-color: var(--strong-ground);
+  }
+}

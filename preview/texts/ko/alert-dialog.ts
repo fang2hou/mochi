@@ -30,5 +30,21 @@ export default {
     discardText: "지금까지 작성한 메모는 저장되지 않고 사라집니다.",
     backToEdit: "계속 작성",
     discardIt: "버리기",
+    strongDanger: "되돌릴 수 없는 중대한 작업",
+    strongNote:
+      '영향이 크고 되돌릴 수 없을 때만 emphasis="strong"을 사용하세요.',
+    strongWarning: "중대한 경고",
+    erase: "워크스페이스 삭제",
+    eraseTitle: "워크스페이스를 삭제할까요?",
+    eraseText:
+      "구성원 42명 모두 접근할 수 없게 되고 모든 데이터가 영구 삭제됩니다.",
+    typeName: "확인을 위해 ‘북극성 디자인’ 입력",
+    workspace: "북극성 디자인",
+    cancel: "취소",
+    eraseIt: "영구 삭제",
+    transfer: "전액 송금",
+    transferTitle: "₩48,000,000을 송금할까요?",
+    transferText: "즉시 입금되며 송금 후에는 취소할 수 없습니다.",
+    transferIt: "송금",
   },
 } satisfies FurtherTexts<typeof import("../../demos/alert-dialog")>;

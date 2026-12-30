@@ -191,7 +191,7 @@ const written = (page: Page) =>
       chart: text(".ui-chart__tick"),
       trips: text(".ui-transit-trips__date"),
       label: text(".ui-date-label"),
-      version: text(".ui-version-list__facts"),
+      version: text(".ui-version-list__facts .ui-local-time"),
       trip: text(".ui-trip-timeline__time > :first-child"),
       week: text(".ui-availability__head"),
       chosen: text(".ui-availability__time"),
@@ -386,38 +386,98 @@ test.concurrent(
       "contents",
       async (page) => {
         await page.locator("a[aria-current]").waitFor();
-        const rowsAt = (width: number) =>
-          page.evaluate(async (width) => {
-            document.querySelector("nav")!.style.width = `${width}px`;
-            // With reduced motion a width still takes a moment.
-            await new Promise((done) => setTimeout(done, 100));
-            const rows = document.querySelectorAll<HTMLElement>("nav a");
-            return [...rows].map((row) => {
-              const { fontWeight, lineHeight } = getComputedStyle(row);
-              const words = row.querySelector("span")!.offsetHeight;
-              return {
-                fontWeight,
-                size: [row.offsetWidth, row.offsetHeight],
-                lines: Math.round(words / Number.parseFloat(lineHeight)),
-              };
-            });
-          }, width);
         for (const [width, isWrapped] of [
           [300, false],
           [60, true],
         ] as const) {
-          const [chosen, plain] = await rowsAt(width);
-          expect([chosen?.fontWeight, plain?.fontWeight]).toEqual([
-            "700",
-            "400",
-          ]);
-          expect(chosen?.size).toEqual(plain!.size);
-          expect(chosen!.lines > 1).toBe(isWrapped);
+          await page.evaluate((width) => {
+            document.querySelector("nav")!.style.width = `${width}px`;
+          }, width);
+          // A width takes a moment, on a busy machine a longer one.
+          await page.waitForFunction((isWrapped) => {
+            const rows = [...document.querySelectorAll<HTMLElement>("nav a")];
+            const [chosen, plain] = rows.map((row) => {
+              const { fontWeight, lineHeight } = getComputedStyle(row);
+              const words = row.querySelector("span")!.offsetHeight;
+              return {
+                fontWeight,
+                size: `${row.offsetWidth} ${row.offsetHeight}`,
+                lines: Math.round(words / Number.parseFloat(lineHeight)),
+              };
+            });
+            return (
+              chosen?.fontWeight === "700" &&
+              plain?.fontWeight === "400" &&
+              chosen.size === plain.size &&
+              chosen.lines > 1 === isWrapped
+            );
+          }, isWrapped);
         }
       },
       { engine: "webkit" },
     ),
 );
+
+for (const engine of ["chrome", "webkit"] as const)
+  test.concurrent(
+    `the contents in one line keep to the text and off its headings in ${engine}`,
+    () =>
+      on(
+        "contentsLine",
+        async (page) => {
+          const line = page.locator(".ui-page-contents__line");
+          const look = (gutter: number, heading: string) =>
+            page.evaluate(
+              async ([gutter, heading]) => {
+                const find = (name: string) =>
+                  document.querySelector<HTMLElement>(name)!;
+                find("#gutter").style.paddingInline = `${gutter}px`;
+                await new Promise((done) => setTimeout(done, 100));
+                const box = (name: string) =>
+                  find(name).getBoundingClientRect();
+                const scroller = find("#scroller");
+                return {
+                  reach: Math.round(box(heading).left - box("nav button").left),
+                  indent:
+                    Math.round(
+                      box(".ui-page-contents__name").left - box(heading).left,
+                    ) + 0,
+                  room: Math.round(box(heading).top - box("nav button").bottom),
+                  sideways: scroller.scrollWidth - scroller.clientWidth,
+                };
+              },
+              [gutter, heading] as const,
+            );
+          // Safari may tell the new width of what scrolls some frames later.
+          const settles = async (
+            gutter: number,
+            heading: string,
+            reach: number,
+          ) => {
+            const wanted = { reach, indent: 0, room: 24, sideways: 0 };
+            let found = await look(gutter, heading);
+            for (let more = 30; more > 0; more--) {
+              if (Bun.deepEquals(found, wanted)) break;
+              found = await look(gutter, heading);
+            }
+            expect(found).toEqual(wanted);
+          };
+          await settles(20, "#first", 12);
+          await line.click();
+          await page.getByRole("link", { name: "After" }).click();
+          await page.waitForFunction(
+            () => document.querySelector("#scroller")!.scrollTop > 0,
+          );
+          for (const [gutter, reach] of [
+            [20, 12],
+            [5, 5],
+            [0, 0],
+          ] as const)
+            await settles(gutter, "#second", reach);
+        },
+        { engine },
+      ),
+  );
 
 test.concurrent("a ref is cleaned up as its owner wants it", () =>
   on("refs", async (page, told) => {
@@ -1016,3 +1076,77 @@ test.concurrent(
       expect(await says(late)).toBe("Selected");
     }),
 );
+
+for (const engine of ["chrome", "webkit"] as const)
+  test.concurrent(
+    `a text edited in place keeps its lines, and its selection ends with the last letter in ${engine}`,
+    () =>
+      on(
+        "editedInPlace",
+        async (page) => {
+          const look = () =>
+            page.evaluate(() => {
+              const resting = document.getElementById("resting")!;
+              const field = document.querySelector("textarea")!;
+              const box = resting.getBoundingClientRect();
+              const written = field.getBoundingClientRect();
+              const range = document.createRange();
+              range.setStart(resting.firstChild!, field.selectionStart);
+              range.setEnd(resting.firstChild!, field.selectionEnd);
+              const edges = (rects: Iterable<DOMRect>, room: number) =>
+                [...rects].map(({ left, right }) => [
+                  Math.round(left - box.left - room),
+                  Math.round(right - box.left + room),
+                ]);
+              return {
+                heights: [box.height, written.height, field.scrollHeight],
+                letters: edges(range.getClientRects(), 2),
+                ground: edges(
+                  [
+                    ...document.querySelectorAll(".ui-selection-drawing__line"),
+                  ].map((line) => line.getBoundingClientRect()),
+                  0,
+                ),
+              };
+            });
+          await page.waitForSelector(".ui-selection-drawing__line");
+          // The letters change under what is selected, and this font shares the last one with a space of no width.
+          for (const [family, file, letters] of [
+            ["Outfit", "outfit/Outfit-Regular", "U+20-7E"],
+            ["M PLUS 1p", "m-plus-1p/MPLUS1p-Regular-119", "U+3040-9FFF"],
+          ] as const) {
+            const font = await Bun.file(
+              join(import.meta.dir, `../preview/public/fonts/${file}.woff2`),
+            ).bytes();
+            await page.addStyleTag({
+              content: `@font-face { font-family: "${family}"; src: url(data:font/woff2;base64,${font.toBase64()}); unicode-range: ${letters}; }`,
+            });
+            await page.evaluate(
+              (family) => document.fonts.load(`18px "${family}"`, "aく"),
+              family,
+            );
+          }
+          await page.evaluate(
+            () =>
+              new Promise((done) =>
+                requestAnimationFrame(() => requestAnimationFrame(done)),
+              ),
+          );
+          const whole = await look();
+          expect(whole.letters.length).toBeGreaterThan(1);
+          expect(whole.ground).toEqual(whole.letters);
+          expect(new Set(whole.heights).size).toBe(1);
+          await page.evaluate(() =>
+            document.querySelector("textarea")!.setSelectionRange(3, 9),
+          );
+          await page.waitForFunction(
+            () =>
+              document.querySelectorAll(".ui-selection-drawing__line")
+                .length === 1,
+          );
+          const part = await look();
+          expect(part.ground).toEqual(part.letters);
+        },
+        { engine },
+      ),
+  );

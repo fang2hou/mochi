@@ -648,6 +648,15 @@ export default {
       "parler pour écrire",
     ],
   },
+  "document-making": {
+    use: "Créer, corriger et télécharger un document avec un agent",
+    words: [
+      "générateur de présentation",
+      "rédaction de proposition",
+      "assistant de rédaction",
+      "diapositives",
+    ],
+  },
   "document-view": {
     use: "Grossir les zones lues sur une pièce numérisée",
     words: [

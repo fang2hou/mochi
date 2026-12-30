@@ -1,6 +1,15 @@
 import { Radio, RadioGroup, RadioTile } from "../../../registry/ui/radio-group";
 import { describePart, pressStates, yesOrNo } from "../description";
 
+// The same pixels in what a layer can hold: no row that wraps, no margin that reaches under the tick.
+const inCorner = `
+  [data-cell] .ui-radio-tile .ui-radio-tile__lines { display: grid; grid-template-columns: auto 1fr; align-items: start; margin-inline-end: 0; }
+  [data-cell] .ui-radio-tile__lines > .ui-radio-tile__name { justify-self: start; max-width: none; }
+  [data-cell] .ui-radio-tile__lines > .ui-radio-tile__badge { max-width: none; margin-inline-end: 0; padding-block-start: 1px; }
+  [data-cell] .ui-radio-tile__lines > :not(.ui-radio-tile__name, .ui-radio-tile__badge) { grid-column: 1 / -1; }
+  [data-cell] .ui-radio-tile > .ui-radio-tile__check { margin-block-start: 0 !important; padding-top: calc((1lh - 16px) / 2); }
+`;
+
 export default describePart(
   {
     component: "Radio",
@@ -88,6 +97,7 @@ export default describePart(
     component: "RadioTileProposal",
     code: "<RadioTile value={value} note={note} differences={differences} reason={reason} recommended>{children}</RadioTile>",
     root: ".ui-radio-tile[data-line]",
+    sheet: inCorner,
     variants: {
       checked: yesOrNo,
       state: ["rest", "hover", "pressed", "focus"],

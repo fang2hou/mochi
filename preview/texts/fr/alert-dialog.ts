@@ -32,5 +32,21 @@ export default {
     discardText: "La note commencée n’a pas été enregistrée.",
     backToEdit: "Continuer la saisie",
     discardIt: "Abandonner",
+    strongDanger: "Conséquences graves et définitives",
+    strongNote:
+      'Réservez emphasis="strong" aux conséquences graves et irréversibles.',
+    strongWarning: "Avertissement grave",
+    erase: "Supprimer l’espace",
+    eraseTitle: "Supprimer cet espace de travail ?",
+    eraseText:
+      "Les 42 membres perdront leur accès et toutes les données seront définitivement effacées.",
+    typeName: "Saisissez « Studio Boréal » pour confirmer",
+    workspace: "Studio Boréal",
+    cancel: "Annuler",
+    eraseIt: "Supprimer",
+    transfer: "Tout virer",
+    transferTitle: "Virer 48 000 € ?",
+    transferText: "Le virement est immédiat et ne peut pas être annulé.",
+    transferIt: "Virer",
   },
 } satisfies FurtherTexts<typeof import("../../demos/alert-dialog")>;

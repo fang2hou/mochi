@@ -592,6 +592,10 @@ export default {
       "麥克風聽寫",
     ],
   },
+  "document-making": {
+    use: "說出需求，與 Agent 一起製作、修改並下載文件",
+    words: ["提案製作頁", "簡報產生器", "文件助理", "自動撰寫提案"],
+  },
   "document-view": {
     use: "在掃描檔上突顯並放大辨識出的位置",
     words: [

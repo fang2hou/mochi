@@ -9,6 +9,7 @@ export default {
     "expense-report": "경비 정산",
     "holiday-stay": "휴가 숙소",
     appointment: "예약",
+    "document-making": "문서 만들기",
     files: "파일",
     "support-request": "고객 문의",
     "help-center": "도움말 센터",

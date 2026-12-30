@@ -180,16 +180,19 @@ export function ProposedChange({
       <div className="ui-proposed-change__foot">
         {(own || reason !== undefined) && (
           <span className="ui-proposed-change__reason">
-            {own ? (
-              <Badge tone="warning">{ownText ?? text.own}</Badge>
-            ) : (
+            {!own && (
               <Icon icon={AgentIcon} size={14} className="ui-line-sign" />
             )}
-            {reason !== undefined && (
-              <span className="ui-ink-box">
-                <span>{reason}</span>
+            <span className="ui-ink-box">
+              <span>
+                {own && (
+                  <span className="ui-proposed-change__own">
+                    <Badge tone="warning">{ownText ?? text.own}</Badge>
+                  </span>
+                )}
+                {reason !== undefined && <span>{reason}</span>}
               </span>
-            )}
+            </span>
           </span>
         )}
         <span className="ui-proposed-change__actions">

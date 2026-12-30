@@ -268,6 +268,7 @@
         "fang2hou/mochi/state-strip",
         "fang2hou/mochi/steady-text",
         "fang2hou/mochi/step-track",
+        "fang2hou/mochi/strong-ground",
         "fang2hou/mochi/sub-agent",
         "fang2hou/mochi/success-glow",
         "fang2hou/mochi/suggestion",
@@ -891,6 +892,7 @@
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
         "fang2hou/mochi/portal-host",
+        "fang2hou/mochi/strong-ground",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -899,6 +901,11 @@
           "path": "registry/ui/alert-dialog.tsx",
           "type": "registry:ui",
           "target": "@ui/alert-dialog.tsx"
+        },
+        {
+          "path": "registry/ui/alert-dialog.css",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.css"
         }
       ]
     },
@@ -4020,6 +4027,7 @@
         "fang2hou/mochi/notice-close",
         "fang2hou/mochi/part",
         "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/strong-ground",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -4260,6 +4268,7 @@
       "categories": ["navigation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/floating-placement",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/list-highlight",
@@ -4270,7 +4279,9 @@
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref",
         "fang2hou/mochi/use-narrow",
         "fang2hou/mochi/use-reading"
       ],
@@ -6670,6 +6681,25 @@
       ]
     },
     {
+      "name": "strong-ground",
+      "type": "registry:ui",
+      "title": "strong-ground",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/part", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/strong-ground.ts",
+          "type": "registry:ui",
+          "target": "@ui/strong-ground.ts"
+        },
+        {
+          "path": "registry/ui/strong-ground.css",
+          "type": "registry:ui",
+          "target": "@ui/strong-ground.css"
+        }
+      ]
+    },
+    {
       "name": "sub-agent",
       "type": "registry:ui",
       "title": "Subagent",
@@ -7952,13 +7982,13 @@
       "title": "Text versions",
       "description": "The versions of a text, to look at and restore.",
       "categories": ["evidence"],
-      "dependencies": ["lucide-react@^1.91.0"],
+      "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/agent-icons",
-        "fang2hou/mochi/badge",
         "fang2hou/mochi/button",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/time-format",
         "fang2hou/mochi/ui-text",
