@@ -40,8 +40,12 @@
     flex: none;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    column-gap: var(--space-6);
+    gap: var(--space-1) var(--space-6);
     min-height: 32px;
+  }
+
+  .ui-card--small > .ui-card__header {
+    row-gap: 0;
   }
 
   .ui-card__header > :not(.ui-card__actions) {

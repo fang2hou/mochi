@@ -8,6 +8,7 @@ Read before you change what scrolls, what stays in view, or what is drawn wider 
 - The fades exist from the first frame. One with nothing behind it has no layer: a box that clips would get one from it, and Safari would then lose the words of a field in that box as soon as something moves elsewhere.
 - A fade follows the distance, never a switch: as much of it shows as there is content hidden behind it, along `fadeShown` in `scroll-fade.ts`, nothing at the end and all of it after 1.2 times its own height, 40 px at least, so a first row scrolled by 8 px stays clear. A short transition only rounds off a leap, and what appears anew has none. `data-more-above` and the like say that there is more and paint nothing. A row of segments has the same curve on a timeline of its scrolling; in a `Carousel` it follows how far the edge cuts an item (`cutsOf`), for one that rests at the edge is whole.
 - A viewport that reaches out of its area says so by `--scroll-reach-block` and `--scroll-reach-inline`, from which the fades take their place too.
+- A round box that a `ScrollArea` fills clips it (`overflow: clip`), so neither a fade nor a word stands outside its corners; `Surface` and `Card` do so for one directly in them.
 - What stays in view by `position: sticky` stands at `var(--sticky-top, 0px)`: a page with a bar of its own sets it around its content to where the bar and the fade under it end, and every box that scrolls sets it back to `0px`.
 
 ## Panels

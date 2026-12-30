@@ -9,6 +9,11 @@
     background: var(--surface-color);
   }
 
+  /* The fades and the words that scroll end where the round corners do. */
+  .ui-surface-area:has(> .ui-scroll-area) {
+    overflow: clip;
+  }
+
   /* What stands in it is inside a block. */
   .ui-surface-area > * {
     --block-radius: var(--surface-radius-inside);
