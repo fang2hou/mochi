@@ -8,4 +8,4 @@ bunx mochi@https://mochi.fang2hou.com/setup.tgz selection-drawing
 
 Files: `selection-drawing.ts`, `selection-drawing.css`. Comes with: `selected-lines`.
 
-Also exports: `drawSelection( layer: HTMLElement, range: Range | undefined, ): void`, `followSelection( pressed: HTMLElement | Document, paint: () => void, ): () => void`.
+Also exports: `drawSelection( layer: HTMLElement, range: Range | undefined, ): void`, `followSelection( pressed: HTMLElement | Document, paint: () => void, measure: () => void, ): () => void`.
