@@ -186,6 +186,7 @@ Parts that write a moment take `timeZone`. Without it the zone of the reader hol
 - **A page instead** when people come back to it, share or reload its address, need the browser's way back, or stay for longer than one task.
 - **A drawer instead** when the page beside it still matters: the detail of a row, a filter over its list. `size="large"` gives it room for a form or a table.
 - `AlertDialog` and `ConfirmDialog` are always small.
+- `emphasis="strong"` of both gives them the deep ground of a strong `Notice`. Take it only where the consequence is heavy and cannot be taken back: a workspace deleted with all its data, a transfer that is final, everybody's access taken away. An ordinary delete stays `quiet`; if every question were strong, it would say nothing.
 
 ## What not to use
 

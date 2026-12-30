@@ -71,10 +71,9 @@ for (const { name, onPage, onGold, inGold } of looks) {
         const ground = colour(onPage, plate, side);
         const on = (token: string) =>
           contrast(colour(onPage, token, "dark"), ground);
-        for (const ink of ["text-strong", "text"])
+        for (const ink of ["text-strong", "text", "text-2"])
           expect(on(ink)).toBeGreaterThanOrEqual(leastForLetters);
-        for (const edge of ["accent-ink", "text-2"])
-          expect(on(edge)).toBeGreaterThanOrEqual(leastForEdges);
+        expect(on("accent-ink")).toBeGreaterThanOrEqual(leastForEdges);
       }
     expect(
       Math.min(

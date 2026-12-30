@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 import { NoticeClose } from "./notice-close";
 import { classes, type PartProps, usePart } from "./part";
 import { StateSign, type StateTone } from "./state-sign";
+import { type Emphasis, isDeepGround, strongGround } from "./strong-ground";
 import "./notice.css";
 
 export type NoticeTone = StateTone;
-export type NoticeEmphasis = "quiet" | "strong";
+export type NoticeEmphasis = Emphasis;
 
 export interface NoticeProps extends Omit<PartProps<"div">, "title"> {
   readonly tone?: NoticeTone;
@@ -35,21 +36,25 @@ export function Notice({
   ...rest
 }: NoticeProps) {
   const hasBoth = title !== undefined && children !== undefined;
-  const hasSheet = hasBoth && emphasis === "strong";
-  const isDeep =
-    emphasis === "strong" && (tone === "warning" || tone === "danger");
+  const isStrong = emphasis === "strong";
+  const hasSheet = hasBoth && isStrong;
   const buttons = actions !== undefined && (
     <div className="ui-notice__actions">{actions}</div>
   );
   const props = {
-    role: tone === "warning" || tone === "danger" ? "alert" : "status",
+    role: isDeepGround(tone) ? "alert" : "status",
     "data-tone": tone,
     "data-emphasis": emphasis,
     "data-flush": flush ? "" : undefined,
     ...rest,
     children: (
       <>
-        <div className={classes("ui-notice__head", isDeep && "dark")}>
+        <div
+          className={classes(
+            "ui-notice__head",
+            isStrong && isDeepGround(tone) && "dark",
+          )}
+        >
           <div className="ui-notice__row">
             <div className="ui-notice__text">
               {title !== undefined && (
@@ -82,7 +87,11 @@ export function Notice({
       </>
     ),
   };
-  return usePart("div", classes("ui-notice", !flush && "ui-lined"), props);
+  return usePart(
+    "div",
+    classes("ui-notice", !flush && "ui-lined", isStrong && strongGround),
+    props,
+  );
 }
 
 export interface ErrorBannerProps extends Omit<

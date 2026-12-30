@@ -1,7 +1,8 @@
-import { LogOut, Trash2 } from "lucide-react";
+import { LogOut, Trash2, TriangleAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   AlertDialog,
+  AlertDialogBody,
   AlertDialogClose,
   AlertDialogContent,
   AlertDialogDescription,
@@ -13,7 +14,9 @@ import {
   ConfirmDialog,
 } from "../../registry/ui/alert-dialog";
 import { Button } from "../../registry/ui/button";
+import { Field, FieldLabel } from "../../registry/ui/field";
 import { Icon } from "../../registry/ui/icon";
+import { Input } from "../../registry/ui/input";
 import {
   type DemoMeta,
   defineTexts,
@@ -56,6 +59,22 @@ export const texts = defineTexts({
     discardText: "書きかけのメモは保存されていません。",
     backToEdit: "編集に戻る",
     discardIt: "破棄する",
+    strongDanger: "重大で取り消せない操作",
+    strongNote:
+      'emphasis="strong" は、影響が大きく元に戻せない場合にだけ使います。',
+    strongWarning: "重大な注意",
+    erase: "ワークスペースを削除",
+    eraseTitle: "ワークスペースを削除しますか？",
+    eraseText:
+      "42人のメンバー全員がアクセスできなくなり、すべてのデータが完全に消えます。",
+    typeName: "確認のため「北星デザイン」と入力",
+    workspace: "北星デザイン",
+    cancel: "キャンセル",
+    eraseIt: "完全に削除",
+    transfer: "全額を送金",
+    transferTitle: "¥4,800,000 を送金しますか？",
+    transferText: "すぐに着金し、あとから取り消すことはできません。",
+    transferIt: "送金する",
   },
   zh: {
     danger: "危险操作",
@@ -83,6 +102,20 @@ export const texts = defineTexts({
     discardText: "刚才写的备忘还没保存。",
     backToEdit: "继续编辑",
     discardIt: "放弃",
+    strongDanger: "后果严重且不可撤销",
+    strongNote: '仅当后果严重且无法撤销时，才使用 emphasis="strong"。',
+    strongWarning: "重要警示",
+    erase: "删除工作区",
+    eraseTitle: "要删除工作区吗？",
+    eraseText: "42 名成员将全部失去访问权限，所有数据会被永久删除。",
+    typeName: "输入“北星设计”以确认",
+    workspace: "北星设计",
+    cancel: "取消",
+    eraseIt: "永久删除",
+    transfer: "全额转账",
+    transferTitle: "要转账 ¥480,000 吗？",
+    transferText: "款项将立即到账，转出后无法撤回。",
+    transferIt: "确认转账",
   },
   en: {
     danger: "Destructive action",
@@ -113,6 +146,22 @@ export const texts = defineTexts({
     discardText: "The note you started hasn’t been saved.",
     backToEdit: "Keep editing",
     discardIt: "Discard",
+    strongDanger: "Severe and permanent",
+    strongNote:
+      'Use emphasis="strong" only when the consequences are severe and can’t be undone.',
+    strongWarning: "Severe warning",
+    erase: "Delete workspace",
+    eraseTitle: "Delete this workspace?",
+    eraseText:
+      "All 42 members lose access, and all data is permanently deleted.",
+    typeName: "Type “Northstar Design” to confirm",
+    workspace: "Northstar Design",
+    cancel: "Cancel",
+    eraseIt: "Delete forever",
+    transfer: "Transfer everything",
+    transferTitle: "Transfer $48,000?",
+    transferText: "The money arrives right away and can’t be recalled.",
+    transferIt: "Transfer",
   },
 });
 
@@ -212,6 +261,80 @@ function Locked() {
   );
 }
 
+function StrongDanger() {
+  const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  return (
+    <AlertDialog
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) setTyped("");
+      }}
+    >
+      <AlertDialogTrigger render={<Button tone="danger-soft" />}>
+        {t.erase}
+      </AlertDialogTrigger>
+      <AlertDialogContent emphasis="strong" tone="danger">
+        <AlertDialogHeader>
+          <AlertDialogIcon tone="danger">
+            <Icon icon={Trash2} size={20} />
+          </AlertDialogIcon>
+          <AlertDialogTitle>{t.eraseTitle}</AlertDialogTitle>
+          <AlertDialogDescription>{t.eraseText}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogBody>
+          <Field>
+            <FieldLabel>{t.typeName}</FieldLabel>
+            <Input
+              autoComplete="off"
+              spellCheck={false}
+              value={typed}
+              onValueChange={setTyped}
+            />
+          </Field>
+        </AlertDialogBody>
+        <AlertDialogFooter>
+          <AlertDialogClose render={<Button tone="ghost" />}>
+            {t.cancel}
+          </AlertDialogClose>
+          <Button
+            tone="danger"
+            disabled={typed.trim() !== t.workspace}
+            onClick={() => setOpen(false)}
+          >
+            {t.eraseIt}
+          </Button>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+function StrongWarning() {
+  const t = useTexts(texts);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button tone="warning-soft" onClick={() => setOpen(true)}>
+        {t.transfer}
+      </Button>
+      <ConfirmDialog
+        open={open}
+        emphasis="strong"
+        tone="warning"
+        icon={TriangleAlert}
+        title={t.transferTitle}
+        body={t.transferText}
+        confirmLabel={t.transferIt}
+        onCancel={() => setOpen(false)}
+        onConfirm={() => setOpen(false)}
+      />
+    </>
+  );
+}
+
 function FromParts() {
   const t = useTexts(texts);
   return (
@@ -247,6 +370,8 @@ export default function AlertDialogDemo() {
       <Example title={t.confirm} note={t.confirmNote} of={Basic} />
       <Example title={t.danger} of={Danger} />
       <Example title={t.warning} of={Warning} />
+      <Example title={t.strongDanger} note={t.strongNote} of={StrongDanger} />
+      <Example title={t.strongWarning} of={StrongWarning} />
       <Example title={t.locked} note={t.lockedNote} of={Locked} />
       <Example title={t.parts} note={t.partsNote} of={FromParts} />
     </Examples>
