@@ -22,7 +22,7 @@
   .ui-empty-state__text {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: var(--space-2);
     max-width: 32em;
     overflow-wrap: anywhere;
   }
