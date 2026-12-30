@@ -146,28 +146,30 @@ function OnOneLine() {
   const t = useTexts(texts);
   return (
     <ScrollArea style={{ width: 360, height: 320 }}>
-      <PageContents
-        breakpoint={100_000}
-        items={[
-          { id: "line-before", label: t.before },
-          { id: "line-booking", label: t.booking },
-          { id: "line-hotels", label: t.hotels },
-          { id: "line-receipts", label: t.receipts },
-          { id: "line-allowance", label: t.allowance },
-        ]}
-      />
-      <Prose size="compact">
-        <h3 id="line-before">{t.before}</h3>
-        <p>{t.beforeText}</p>
-        <h3 id="line-booking">{t.booking}</h3>
-        <p>{t.bookingText}</p>
-        <h3 id="line-hotels">{t.hotels}</h3>
-        <p>{t.hotelsText}</p>
-        <h3 id="line-receipts">{t.receipts}</h3>
-        <p>{t.receiptsText}</p>
-        <h3 id="line-allowance">{t.allowance}</h3>
-        <p>{t.allowanceText}</p>
-      </Prose>
+      <article style={{ paddingInline: "var(--space-6)" }}>
+        <PageContents
+          breakpoint={100_000}
+          items={[
+            { id: "line-before", label: t.before },
+            { id: "line-booking", label: t.booking },
+            { id: "line-hotels", label: t.hotels },
+            { id: "line-receipts", label: t.receipts },
+            { id: "line-allowance", label: t.allowance },
+          ]}
+        />
+        <Prose size="compact">
+          <h3 id="line-before">{t.before}</h3>
+          <p>{t.beforeText}</p>
+          <h3 id="line-booking">{t.booking}</h3>
+          <p>{t.bookingText}</p>
+          <h3 id="line-hotels">{t.hotels}</h3>
+          <p>{t.hotelsText}</p>
+          <h3 id="line-receipts">{t.receipts}</h3>
+          <p>{t.receiptsText}</p>
+          <h3 id="line-allowance">{t.allowance}</h3>
+          <p>{t.allowanceText}</p>
+        </Prose>
+      </article>
     </ScrollArea>
   );
 }

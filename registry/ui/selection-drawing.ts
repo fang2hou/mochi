@@ -78,10 +78,11 @@ export function drawSelection(
 }
 
 // Asks for a new drawing in the frame in which the selection changes. A pointer move changes it in the frame it arrives
-// in, and its event only after that frame.
+// in, and its event only after that frame. What is selected has to be measured anew when its letters may have changed.
 export function followSelection(
   pressed: HTMLElement | Document,
   paint: () => void,
+  measure: () => void,
 ): () => void {
   const page = pressed instanceof Document ? pressed : pressed.ownerDocument;
   const view = page.defaultView ?? window;
@@ -106,6 +107,8 @@ export function followSelection(
   const listening = new AbortController();
   const { signal } = listening;
   page.addEventListener("selectionchange", paint, { signal });
+  page.fonts.addEventListener("loadingdone", measure, { signal });
+  view.addEventListener("resize", measure, { signal });
   page.addEventListener("pointerup", release, { capture: true, signal });
   page.addEventListener("pointercancel", release, { capture: true, signal });
   pressed.addEventListener("pointerdown", press, { capture: true, signal });

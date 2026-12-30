@@ -8,7 +8,7 @@ Not for: navigation between pages (`sidebar`), or views of one page (`tabs`).
 bunx mochi@https://mochi.fang2hou.com/setup.tgz page-contents
 ```
 
-Files: `page-contents.tsx`, `page-contents.css`. Comes with: `glide`, `icon`, `list-highlight`, `part`, `popover`, `press`, `reveal-row`, `scroll-area`, `text-morph`, `ui-text`, `use-narrow`, `use-reading`. npm: `lucide-react@^1.91.0`.
+Files: `page-contents.tsx`, `page-contents.css`. Comes with: `floating-placement`, `glide`, `icon`, `list-highlight`, `part`, `popover`, `press`, `reveal-row`, `scroll-area`, `text-morph`, `together`, `ui-text`, `use-joined-ref`, `use-narrow`, `use-reading`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

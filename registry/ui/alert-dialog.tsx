@@ -27,7 +27,13 @@ import {
   usePortalContainer,
   useTriggerRef,
 } from "./portal-host";
+import {
+  type Emphasis,
+  insideStrongGround,
+  strongGround,
+} from "./strong-ground";
 import { type UiTexts, useUiText } from "./ui-text";
+import "./alert-dialog.css";
 
 export {
   DialogBody as AlertDialogBody,
@@ -90,6 +96,11 @@ export function AlertDialogTrigger({ ref, ...rest }: AlertDialogTriggerProps) {
 export type AlertDialogContentProps = Readonly<
   Omit<ComponentProps<typeof BaseAlertDialog.Popup>, "className">
 > & {
+  // `strong` is for a question whose answer has heavy consequences and cannot be taken back, such as deleting a
+  // workspace with all its data. An ordinary delete stays `quiet`, or the deep ground would say nothing.
+  readonly emphasis?: Emphasis;
+  // What the ground says when it is `strong`.
+  readonly tone?: "neutral" | "warning" | "danger";
   readonly className?: string;
   readonly container?: PortalContainer;
   readonly backdropClassName?: string;
@@ -97,12 +108,16 @@ export type AlertDialogContentProps = Readonly<
 
 export function AlertDialogContent({
   ref,
+  emphasis = "quiet",
+  tone = "neutral",
   className,
   container,
   backdropClassName,
   initialFocus,
+  children,
   ...rest
 }: AlertDialogContentProps) {
+  const isStrong = emphasis === "strong";
   const [hold, popup] = usePopupFocus(ref);
   return (
     <BaseAlertDialog.Portal container={usePortalContainer(container)}>
@@ -113,9 +128,20 @@ export function AlertDialogContent({
       <BaseAlertDialog.Popup
         ref={useEasedHeight(hold)}
         initialFocus={initialFocus ?? popup}
-        className={classes("ui-dialog ui-dialog--small", className)}
+        className={classes(
+          "ui-dialog ui-dialog--small",
+          isStrong && strongGround,
+          className,
+        )}
+        data-tone={isStrong ? tone : undefined}
         {...rest}
-      />
+      >
+        {isStrong ? (
+          <div className={insideStrongGround(tone)}>{children}</div>
+        ) : (
+          children
+        )}
+      </BaseAlertDialog.Popup>
     </BaseAlertDialog.Portal>
   );
 }
@@ -129,6 +155,8 @@ export interface ConfirmDialogProps {
   readonly onCancel: () => void;
   readonly icon?: LucideIcon;
   readonly tone?: Extract<ButtonTone, "primary" | "danger" | "warning">;
+  // `strong` only where the consequence is heavy and cannot be taken back; an ordinary delete stays `quiet`.
+  readonly emphasis?: Emphasis;
   readonly cancelLabel?: string;
   readonly closeLabel?: string;
   // While the confirmed work runs: nothing closes the dialog and its buttons rest.
@@ -153,6 +181,7 @@ export function ConfirmDialog({
   onCancel,
   icon,
   tone = "primary",
+  emphasis,
   cancelLabel,
   closeLabel,
   locked = false,
@@ -171,6 +200,8 @@ export function ConfirmDialog({
       }}
     >
       <AlertDialogContent
+        emphasis={emphasis}
+        tone={tone === "primary" ? "neutral" : tone}
         className={className}
         style={style}
         container={container}

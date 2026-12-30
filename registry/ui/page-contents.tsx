@@ -5,6 +5,7 @@ import {
   type ComponentProps,
   type CSSProperties,
   type MouseEvent,
+  type RefObject,
   useLayoutEffect,
   useRef,
   useState,
@@ -12,13 +13,16 @@ import {
 import { still } from "./glide";
 import { Icon } from "./icon";
 import { ListHighlight } from "./list-highlight";
+import { viewportMargin } from "./floating-placement";
 import { classes } from "./part";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { pressClass } from "./press";
 import { revealRow } from "./reveal-row";
 import { ScrollArea } from "./scroll-area";
 import { TextMorph } from "./text-morph";
+import { watchSize } from "./together";
 import { useUiText } from "./ui-text";
+import { useJoinedRef } from "./use-joined-ref";
 import { useNarrow } from "./use-narrow";
 import {
   hrefOf,
@@ -47,12 +51,124 @@ export interface PageContentsProps extends Omit<
   readonly breakpoint?: number;
 }
 
+// How far the line reaches out of the text at each side, so that its words stand on the edge of the text.
+const fullReach = 12;
+
+interface Reach {
+  readonly start: number;
+  readonly end: number;
+}
+
+const reachStyle = ({ start, end }: Reach) =>
+  ({
+    "--contents-reach-start": `${start}px`,
+    "--contents-reach-end": `${end}px`,
+  }) as CSSProperties;
+
+function clippersOf(element: Element): readonly Element[] {
+  const found: Element[] = [];
+  for (let each = element.parentElement; each; each = each.parentElement)
+    if (getComputedStyle(each).overflowX !== "visible") found.push(each);
+  return found;
+}
+
+// The bar of a `ScrollArea` lies over the edge of what it scrolls, and is to be seen and held.
+const trackOf = (clipper: Element) =>
+  clipper.parentElement?.querySelector(
+    ":scope > .ui-scroll-area__track:not(.ui-scroll-area__track--x)",
+  ) ?? [];
+
+function reachOf(element: Element, clippers: readonly Element[]): Reach {
+  const box = element.getBoundingClientRect();
+  let left = box.left;
+  let right = document.documentElement.clientWidth - box.right;
+  for (const each of clippers) {
+    const start = each.getBoundingClientRect().left + each.clientLeft;
+    left = Math.min(left, box.left - start);
+    right = Math.min(right, start + each.clientWidth - box.right);
+  }
+  for (const track of clippers.flatMap(trackOf)) {
+    const { left: start, width } = track.getBoundingClientRect();
+    if (width > 0) right = Math.min(right, start - box.right);
+  }
+  const within = (room: number) =>
+    Math.max(0, Math.min(fullReach, Math.floor(room)));
+  return getComputedStyle(element).direction === "rtl"
+    ? { start: within(right), end: within(left) }
+    : { start: within(left), end: within(right) };
+}
+
+// Gives the line the room there is beside the text, and has a heading one jumps to stop below it, as far as the first one
+// stands from it at the start.
+function useLine(
+  nav: RefObject<HTMLElement | null>,
+  isLine: boolean,
+  items: readonly PageContentsItem[],
+): Reach {
+  const [reach, setReach] = useState<Reach>({
+    start: fullReach,
+    end: fullReach,
+  });
+  const ids = items.map(({ id }) => id).join("\n");
+  useLayoutEffect(() => {
+    const line = nav.current;
+    if (!isLine || line === null) return undefined;
+    const headings = ids
+      .split("\n")
+      .flatMap((id) => document.getElementById(id) ?? []);
+    const [first] = headings;
+    const clippers = clippersOf(line);
+    const scroller = scrollerOf(line) as HTMLElement;
+    const isApart = first !== undefined && scrollerOf(first) !== scroller;
+    line.toggleAttribute("data-apart", isApart);
+    const before = scroller.style.scrollPaddingBlockStart;
+    const look = () => {
+      const next = reachOf(line, clippers);
+      const below =
+        (Number.parseFloat(getComputedStyle(line).top) || 0) +
+        line.offsetHeight;
+      const own = Math.min(
+        ...headings.map(
+          (each) =>
+            Number.parseFloat(getComputedStyle(each).scrollMarginBlockStart) ||
+            0,
+        ),
+      );
+      return () => {
+        setReach((last) =>
+          last.start === next.start && last.end === next.end ? last : next,
+        );
+        if (first !== undefined && !isApart && below > own)
+          scroller.style.scrollPaddingBlockStart = `${below - own}px`;
+        return undefined;
+      };
+    };
+    look()();
+    const size = watchSize(look);
+    for (const each of new Set([
+      line,
+      document.documentElement,
+      ...clippers,
+      ...clippers.flatMap(trackOf),
+    ]))
+      size.observe(each);
+    return () => {
+      size.disconnect();
+      line.removeAttribute("data-apart");
+      scroller.style.scrollPaddingBlockStart = before;
+    };
+  }, [nav, isLine, ids]);
+  return reach;
+}
+
 // The headings of a page, with the one being read marked. It stays in view while the page scrolls.
 export function PageContents({
   items,
   label,
   breakpoint = 1200,
   className,
+  style,
+  ref,
   ...rest
 }: PageContentsProps) {
   const text = useUiText(
@@ -68,15 +184,23 @@ export function PageContents({
   );
   const current = useReadingPlace(items);
   const isLine = useNarrow(breakpoint);
+  const nav = useRef<HTMLElement>(null);
+  const reach = useLine(nav, isLine, items);
   const list = { items, current };
   return (
     <nav
       aria-label={text.label}
       {...rest}
-      className={classes("ui-page-contents ui-chrome", className)}
+      ref={useJoinedRef(nav, ref)}
+      className={classes(
+        "ui-page-contents ui-chrome",
+        isLine && "ui-page-contents--line",
+        className,
+      )}
+      style={isLine ? { ...reachStyle(reach), ...style } : style}
     >
       {isLine ? (
-        <ContentsLine {...list} label={text.label} />
+        <ContentsLine {...list} label={text.label} reach={reach} />
       ) : (
         <>
           <span className="ui-page-contents__label ui-label" aria-hidden>
@@ -103,7 +227,8 @@ function ContentsLine({
   items,
   current,
   label,
-}: ContentsProps & { readonly label: string }) {
+  reach,
+}: ContentsProps & { readonly label: string; readonly reach: Reach }) {
   const [open, setOpen] = useState(false);
   const hasGone = useRef(false);
   const shown = items.find(({ id }) => id === current)?.label;
@@ -131,6 +256,14 @@ function ContentsLine({
         align="start"
         aria-label={label}
         className="ui-page-contents__popup"
+        // As wide as the line, which may stand nearer to the edge of the window than a popup does.
+        collisionPadding={{
+          top: viewportMargin,
+          bottom: viewportMargin,
+          left: 0,
+          right: 0,
+        }}
+        style={reachStyle(reach)}
         // The place that was asked for has the focus, and not the line.
         finalFocus={() => !hasGone.current}
       >

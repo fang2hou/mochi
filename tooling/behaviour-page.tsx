@@ -200,6 +200,9 @@ const hours = Array.from({ length: 40 }, (_, index) => `Hour ${index}`);
 
 const chose = ({ start, end }: ClockRange) => tell(`chose ${start} to ${end}`);
 
+const writtenInPlace =
+  "Launch の導入時期と開発チームの役割分担を先方に確認する。既存システムとの連携もあわせて聞いておく";
+
 export const cases = {
   "time-range": () => (
     <TimePicker
@@ -364,6 +367,25 @@ export const cases = {
       </h2>
     </div>
   ),
+  contentsLine: () => (
+    <div id="scroller" style={{ width: 320, height: 300, overflow: "auto" }}>
+      <div id="gutter" style={{ paddingInline: 20 }}>
+        <PageContents
+          breakpoint={100_000}
+          items={[
+            { id: "first", label: "Before" },
+            { id: "second", label: "After" },
+          ]}
+        />
+        <h2 id="first" style={{ margin: 0 }}>
+          Before
+        </h2>
+        <h2 id="second" style={{ margin: "900px 0" }}>
+          After
+        </h2>
+      </div>
+    </div>
+  ),
   refs: () => (
     <>
       <ScrollArea viewportRef={follows.area}>Words</ScrollArea>
@@ -391,6 +413,27 @@ export const cases = {
       </Carousel>
       <ChipRemove onRemove={() => tell("removed")} onClick={() => tell("x")} />
     </>
+  ),
+  editedInPlace: () => (
+    <div
+      lang="ja"
+      style={{
+        display: "grid",
+        width: 420,
+        fontSize: 18,
+        lineHeight: "28px",
+        overflowWrap: "anywhere",
+      }}
+    >
+      <span
+        id="resting"
+        className="ui-typed"
+        style={{ whiteSpace: "pre-wrap" }}
+      >
+        {writtenInPlace}
+      </span>
+      <InlineEdit label="Point" initial={writtenInPlace} selectAll />
+    </div>
   ),
 } satisfies Readonly<Record<string, ComponentType>>;
 
