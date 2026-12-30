@@ -39,7 +39,7 @@ This page holds for all work. The rest stands in `rules/`, one file per subject.
 | `mise run package:npm`       | Put the npm package into `dist/npm`; `mise run package:try` adds parts from it to a new Vite app and builds that                                  |
 | `mise run publish`           | Check `main`, unless its tree has passed, then put it on the site; `--dry-run` does all but the push                                              |
 
-Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. GitHub checks every pull request and `main` with `ci.yml`; the browsers are left to the hook of a push. Versions, tags and releases come from `release.yml` alone, started by hand, never from a command or by hand ([tooling](rules/tooling.md#the-package)). A tool's defaults stand; an override needs a one-sentence reason in the pull request.
+Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biome. GitHub checks every pull request and `main` with `ci.yml`; the browsers are left to the hook of a push. Versions, tags and releases come from `release.yml` alone, which a pushed tag starts, and nobody pushes a tag unasked or publishes by hand ([tooling](rules/tooling.md#the-package)). A tool's defaults stand; an override needs a one-sentence reason in the pull request.
 
 ## Layout
 

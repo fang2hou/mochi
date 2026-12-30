@@ -290,9 +290,6 @@ const isOlder = (one: readonly number[], other: readonly number[]) => {
   return at !== -1 && (one[at] ?? 0) < (other[at] ?? 0);
 };
 
-export const isEarlier = (version: string, other: string) =>
-  isOlder(numbersOf(version) ?? [], numbersOf(other) ?? []);
-
 /** The npm packages to install, such as `motion@^14.0.0`: those the project lacks or has in an earlier version. */
 export function packagesToAdd(
   needed: Iterable<string>,

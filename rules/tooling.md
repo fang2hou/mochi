@@ -22,7 +22,15 @@ Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font,
 
 - `tooling/setup-package.ts` puts it together: the command in one file, the sources of the parts in the places they have here, the catalogue, the page of changes and `npm-readme.md`. The version in `npm-package.json` is for trying it; a release brings its own.
 - Before a change of the setup is pushed, `mise run package:try`; for one that touches a framework, the same by hand in a new project of that framework, from the packed file.
-- A release is `release.yml` with a version, from `main`: the checks, the package, npm through trusted publishing, so that there is no token anywhere, and then the tag and the notes. Only the job that publishes may ask for the identity, and only the last one may write. It refuses a version that exists or is below the latest. Nobody runs `npm publish`.
+- A release is a tag on a commit of `main`, and nothing else starts one; the version comes from the tag, so no file is edited for it:
+
+  ```sh
+  git tag v0.0.2 origin/main
+  git push origin v0.0.2
+  ```
+
+- A tag such as `v0.0.2-alpha.1` publishes a test version, which npm keeps under its first word (`alpha`, `beta`, `rc`) and never under `latest`. One tries it with `npx @fang2hou/mochi@alpha add button`, or `@0.0.2-alpha.1` for exactly that one, and the commands it prints name its word too. A test version comes before the stable version of its number: after 0.0.1 comes 0.0.2-alpha.1, then 0.0.2. Write the number behind a dot: `alpha.10` sorts after `alpha.9`, `alpha-10` does not.
+- `release.yml` refuses a tag that is no version, a commit that is not on `main`, a version npm has from another commit, and a stable one below the latest (`tooling/release.ts`; `mise run release plan <tag>` says beforehand what a tag here would do). It takes the checks of `main` where they have passed, publishes through trusted publishing, so that there is no token anywhere, waits until npm shows the version, writes the notes since the last stable version and tries what was published. One that stopped halfway is run again as it is. Only the job that publishes may ask for the identity, and only the one of the notes may write. Nobody runs `npm publish`.
 - npm compares `repository.url` with the repository, the name of the workflow file and the environment `npm`: change one of them here, and the trust on npm has to be set anew.
 - Actions are pinned by their commit, with the version behind it. What a workflow runs is a task of mise, so that it can be tried here.
 

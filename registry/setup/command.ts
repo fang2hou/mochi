@@ -8,7 +8,21 @@ export const runners = {
   yarn: "yarn dlx",
 } as const;
 
+export const commandUnder = (
+  distTag: string,
+  manager: keyof typeof runners,
+  ...given: readonly string[]
+) => [runners[manager], `${packageName}@${distTag}`, ...given].join(" ");
+
+// Written in when the package is built: a test version names itself, for the latest one may know less than it does.
+declare const packageTag: string | undefined;
+
 export const mochiCommand = (
   manager: keyof typeof runners,
   ...given: readonly string[]
-) => [runners[manager], `${packageName}@latest`, ...given].join(" ");
+) =>
+  commandUnder(
+    typeof packageTag === "undefined" ? "latest" : packageTag,
+    manager,
+    ...given,
+  );

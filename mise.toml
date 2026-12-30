@@ -55,8 +55,12 @@ description = "Put the npm package into dist/npm: mise run package:npm [version]
 run = "bun tooling/setup-package.ts"
 
 [tasks."package:try"]
-description = "Pack the npm package, add parts from the packed file to a new Vite app and build it"
+description = "Pack the npm package, add parts from the packed file to a new Vite app and build it; mise run package:try <version> takes one from npm"
 run = "bun tooling/try-package.ts"
+
+[tasks.release]
+description = "The steps of release.yml: mise run release plan <tag> says what a tag on this commit would do; publish is for the workflow alone"
+run = "bun tooling/release.ts"
 
 [tasks.registry]
 description = "Write registry.json and the catalogue of the skill from the files"
