@@ -191,7 +191,7 @@ const written = (page: Page) =>
       chart: text(".ui-chart__tick"),
       trips: text(".ui-transit-trips__date"),
       label: text(".ui-date-label"),
-      version: text(".ui-version-list__facts"),
+      version: text(".ui-version-list__facts .ui-local-time"),
       trip: text(".ui-trip-timeline__time > :first-child"),
       week: text(".ui-availability__head"),
       chosen: text(".ui-availability__time"),

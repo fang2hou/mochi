@@ -31,6 +31,8 @@ export const texts = defineTexts({
     shorter: "文章を短縮",
     edited: "冒頭の挨拶を修正",
     first: "初稿",
+    shorterExtent: "3か所",
+    editedExtent: "1か所",
     restored: (name: string) => `${name}から復元`,
   },
   zh: {
@@ -41,6 +43,8 @@ export const texts = defineTexts({
     shorter: "精简篇幅",
     edited: "修改了开头问候语",
     first: "初稿",
+    shorterExtent: "3 处",
+    editedExtent: "1 处",
     restored: (name: string) => `已恢复：${name}`,
   },
   en: {
@@ -52,6 +56,8 @@ export const texts = defineTexts({
     shorter: "Shortened",
     edited: "Updated greeting",
     first: "First draft",
+    shorterExtent: "3 places",
+    editedExtent: "1 place",
     restored: (name: string) => `Restored: ${name}`,
   },
 });
@@ -64,11 +70,13 @@ function Restoring() {
       name: t.shorter,
       at: new Date(2027, 0, 14, 10, 42).getTime(),
       byAgent: true,
+      extent: t.shorterExtent,
     },
     {
       id: "2",
       name: t.edited,
       at: new Date(2027, 0, 14, 10, 35).getTime(),
+      extent: t.editedExtent,
     },
     {
       id: "1",

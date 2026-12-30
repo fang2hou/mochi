@@ -2,6 +2,7 @@
 
 What a project has to change in its own code when it takes a later version, the latest first. `update` of the setup shows the lines that concern the parts a project has ([change](change.md#take-a-later-version)).
 
+- 2026-12-30 `version-list`: The root of `VersionList` is a `div` around the `ol`, so a `ref` and a selector for `ol` change. What brings a version back is one button below the list, disabled while the current one is looked at, and the sign of the agent shows only where versions of both are mixed. New is `extent` of a version.
 - 2026-12-30 `time-range-picker`: `TimeRangePicker` is `TimePicker` with `mode="range"` and `inline`. Its value is two times of the day, `{ start: "10:00", end: "11:30" }`, and no moments; an end that is not after the start is on the next day, and the app adds day and zone. The former name goes on with moments, but its form sends `10:00/11:30`, and `unselected` opens in the morning.
 - 2026-12-30 `alternatives`: `Alternatives` is a `RadioGroup` with a `RadioTile` for each item: `label` of the group is `aria-label`, `label` of an item is the content of the tile, and `recommendedText` is a text in `recommended`. `chosenText` is gone. A tile with `gone` shows it in place of the note.
 - 2026-12-30 `amount-choice`: `AmountChoice` is a `RadioGroup` with a `RadioTile` for each sum, written with `formatMoney`; a sum over `most` is `disabled`.

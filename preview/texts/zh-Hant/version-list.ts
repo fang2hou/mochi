@@ -9,6 +9,8 @@ export default {
     shorter: "精簡篇幅",
     edited: "修改開場問候",
     first: "初稿",
+    shorterExtent: "3 處",
+    editedExtent: "1 處",
     restored: (name: string) => `已還原：${name}`,
   },
 } satisfies FurtherTexts<typeof import("../../demos/version-list")>;
