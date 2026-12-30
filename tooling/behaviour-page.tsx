@@ -364,6 +364,25 @@ export const cases = {
       </h2>
     </div>
   ),
+  contentsLine: () => (
+    <div id="scroller" style={{ width: 320, height: 300, overflow: "auto" }}>
+      <div id="gutter" style={{ paddingInline: 20 }}>
+        <PageContents
+          breakpoint={100_000}
+          items={[
+            { id: "first", label: "Before" },
+            { id: "second", label: "After" },
+          ]}
+        />
+        <h2 id="first" style={{ margin: 0 }}>
+          Before
+        </h2>
+        <h2 id="second" style={{ margin: "900px 0" }}>
+          After
+        </h2>
+      </div>
+    </div>
+  ),
   refs: () => (
     <>
       <ScrollArea viewportRef={follows.area}>Words</ScrollArea>

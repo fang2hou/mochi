@@ -390,15 +390,17 @@
   /* One line that stays under the head of the page for as long as there are examples. It lies over the fade of the page
      and has one of its own, which leaves with it: what comes after them goes under the edge of the page. */
   .pv-examples__contents {
+    --contents-room: 0px;
+
     grid-area: auto;
     padding-block: var(--space-3);
-    background: var(--color-surface);
   }
 
   .ui-page-contents.pv-examples__contents::after {
     content: "";
     position: absolute;
-    inset-inline: 0;
+    inset-inline: calc(var(--contents-reach-start) * -1)
+      calc(var(--contents-reach-end) * -1);
     top: calc(100% - 1px);
     height: calc(var(--space-16) + 1px);
     /* The curve of the fades of `ScrollArea`. */

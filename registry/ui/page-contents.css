@@ -16,6 +16,38 @@
     max-height: calc(100dvh - var(--contents-start));
   }
 
+  /* The text goes under it: its own ground reaches as far as the line, and runs out in the room above the first heading. */
+  .ui-page-contents--line {
+    --contents-room: var(--space-12);
+
+    max-height: none;
+    padding-block: var(--space-3) var(--contents-room);
+    pointer-events: none;
+  }
+
+  .ui-page-contents--line::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline: calc(var(--contents-reach-start) * -1)
+      calc(var(--contents-reach-end) * -1);
+    background: linear-gradient(
+      to top,
+      transparent,
+      var(--surface-color, var(--color-surface)) var(--contents-room)
+    );
+  }
+
+  /* What scrolls lies below it and not under it. */
+  .ui-page-contents--line[data-apart] {
+    padding-block: 0;
+  }
+
+  .ui-page-contents--line[data-apart]::before {
+    content: none;
+  }
+
   .ui-page-contents__label {
     padding-inline: var(--space-5);
   }
@@ -51,9 +83,10 @@
     min-height: var(--contents-row);
     padding-block: var(--space-2);
     padding-inline: calc(
-        var(--space-5) + var(--contents-level) * var(--space-6)
+        var(--contents-inset, var(--space-5)) + var(--contents-level) *
+          var(--space-6)
       )
-      var(--space-5);
+      var(--contents-inset-end, var(--space-5));
     border-radius: var(--radius-button-compact);
     corner-shape: squircle;
     font-size: var(--text-note);
@@ -100,10 +133,12 @@
   .ui-page-contents__line {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
-    width: 100%;
+    gap: var(--space-2);
     height: 40px;
-    padding: 0 var(--space-6);
+    margin-inline: calc(var(--contents-reach-start) * -1)
+      calc(var(--contents-reach-end) * -1);
+    padding: 0;
+    padding-inline: var(--contents-reach-start) var(--contents-reach-end);
     border: 0;
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
@@ -115,11 +150,13 @@
     line-height: var(--leading-note);
     text-align: start;
     cursor: pointer;
+    pointer-events: auto;
   }
 
+  /* Inside its edge, for it often stands at the edge of what scrolls. */
   .ui-page-contents__line:focus-visible {
     outline: 2px solid var(--color-accent-ink);
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 
   @media (hover: hover) {
@@ -140,8 +177,15 @@
     white-space: nowrap;
   }
 
+  /* Its sign ends with the text and not its box, which has this much air beside it. */
   .ui-page-contents__chevron {
+    --chevron-air: 3.4px;
+
     flex: none;
+    margin-inline-end: max(
+      calc(var(--chevron-air) * -1),
+      calc(var(--contents-reach-end) * -1)
+    );
     color: var(--color-text-3);
     transition: rotate var(--duration-screen) var(--ease-move);
   }
@@ -152,6 +196,15 @@
 
   .ui-page-contents__popup {
     --highlight-hover: var(--color-row-hover);
+    --popup-inset: calc(var(--space-2) + 1px);
+    --contents-inset: max(
+      var(--space-2),
+      calc(var(--contents-reach-start) - var(--popup-inset))
+    );
+    --contents-inset-end: max(
+      var(--space-2),
+      calc(var(--contents-reach-end) - var(--popup-inset))
+    );
 
     width: var(--anchor-width);
     max-height: min(var(--available-height), 420px);
