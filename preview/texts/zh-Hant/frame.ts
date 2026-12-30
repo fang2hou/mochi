@@ -9,6 +9,7 @@ export default {
     "expense-report": "費用報帳",
     "holiday-stay": "度假住宿",
     appointment: "預約",
+    "document-making": "文件製作",
     files: "檔案",
     "support-request": "客服案件",
     "help-center": "說明中心",

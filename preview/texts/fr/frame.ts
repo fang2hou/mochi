@@ -9,6 +9,7 @@ export default {
     "expense-report": "Note de frais",
     "holiday-stay": "Séjour de vacances",
     appointment: "Rendez-vous",
+    "document-making": "Création de documents",
     files: "Fichiers",
     "support-request": "Demande d’assistance",
     "help-center": "Centre d’aide",
