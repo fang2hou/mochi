@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { basename, dirname, join } from "node:path";
-import { mochiCommand } from "./command";
+import { commandUnder, mochiCommand } from "./command";
 import { nearest } from "./known-names";
 import { type Library, openLibrary, Refusal, repository } from "./library";
 import { editionFromNpm, libraryOf, ownEdition } from "./packaged";
@@ -18,7 +18,6 @@ import {
   type Change,
   changesSince,
   isCopyOf,
-  isEarlier,
   isUndecided,
   packagesToAdd,
   type Place,
@@ -26,6 +25,7 @@ import {
   type Step,
 } from "./update";
 import { gatherPageStyles, inlineStyles, pagesSheet } from "./pages-styles";
+import { distTagOf, isEarlier } from "./versions";
 
 const recordName = "mochi.json";
 const changesPage = "skill/references/changes.md";
@@ -337,7 +337,7 @@ async function libraryFor({ from, commit, folder }: Wish): Promise<Library> {
   const record = recordIn(folder);
   if (record?.version !== undefined && isEarlier(own.version, record.version))
     throw new Refusal(
-      `The parts here are of mochi ${record.version}, and this is ${own.version}. Run ${mochiCommand("npm", "update")}`,
+      `The parts here are of mochi ${record.version}, and this is ${own.version}. Run ${commandUnder(distTagOf(record.version), "npm", "update")}`,
     );
   const isSame = record?.version === own.version;
   if (record?.version !== undefined && !isSame)

@@ -286,7 +286,7 @@ mise run review preview   # audit a directory for design contract violations
 mise run publish          # check main unless its tree has passed, build it and deploy to gh-pages (--dry-run skips git push)
 ```
 
-The command is the npm package [`@fang2hou/mochi`](registry/setup), which carries the sources of the components. `mise run package:try` packs it and tries it in a new app; a maintainer releases it with the Release workflow ([tooling](rules/tooling.md#the-package)).
+The command is the npm package [`@fang2hou/mochi`](registry/setup), which carries the sources of the components. `mise run package:try` packs it and tries it in a new app; a maintainer releases it by pushing a tag ([tooling](rules/tooling.md#the-package)).
 
 ## License
 

@@ -3,6 +3,7 @@ import { copyFile, mkdir, rm } from "node:fs/promises";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { namesOf, sourceOf } from "../registry/setup/known-names";
+import { distTagOf } from "../registry/setup/versions";
 import { brand } from "./brand";
 import type { RegistryItem } from "./registry-items";
 
@@ -25,7 +26,7 @@ function namesToday(files: readonly string[]): readonly string[] {
   return [...ofMochi, ...classes].sort();
 }
 
-async function setupBundle() {
+async function setupBundle(distTag = "latest") {
   const files = readdirSync(parts);
   const { outputs } = await Bun.build({
     entrypoints: [join(setup, "mochi.mjs")],
@@ -33,6 +34,7 @@ async function setupBundle() {
     format: "esm",
     define: {
       partFiles: JSON.stringify(files),
+      packageTag: JSON.stringify(distTag),
       namesToday: JSON.stringify(namesToday(files)),
     },
   });
@@ -80,6 +82,7 @@ export async function writePackage(folder: string, version?: string) {
   const manifest = (await Bun.file(join(setup, "npm-package.json")).json()) as {
     readonly version: string;
   };
+  const ownVersion = version ?? manifest.version;
   const [commit = "", date = ""] = (
     await $`git log -1 --format=%H,%cs`.cwd(root).text()
   )
@@ -88,10 +91,14 @@ export async function writePackage(folder: string, version?: string) {
   await rm(folder, { recursive: true, force: true });
   await mkdir(folder, { recursive: true });
   await Promise.all([
-    Bun.write(join(folder, "mochi.mjs"), await setupBundle(), { mode: 0o755 }),
+    Bun.write(
+      join(folder, "mochi.mjs"),
+      await setupBundle(distTagOf(ownVersion)),
+      { mode: 0o755 },
+    ),
     Bun.write(
       join(folder, "package.json"),
-      `${JSON.stringify({ ...manifest, version: version ?? manifest.version, source: { commit, date } }, null, 2)}\n`,
+      `${JSON.stringify({ ...manifest, version: ownVersion, source: { commit, date } }, null, 2)}\n`,
     ),
     Bun.write(
       join(folder, "registry.json"),
