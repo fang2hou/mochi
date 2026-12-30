@@ -386,33 +386,32 @@ test.concurrent(
       "contents",
       async (page) => {
         await page.locator("a[aria-current]").waitFor();
-        const rowsAt = (width: number) =>
-          page.evaluate(async (width) => {
-            document.querySelector("nav")!.style.width = `${width}px`;
-            // With reduced motion a width still takes a moment.
-            await new Promise((done) => setTimeout(done, 100));
-            const rows = document.querySelectorAll<HTMLElement>("nav a");
-            return [...rows].map((row) => {
-              const { fontWeight, lineHeight } = getComputedStyle(row);
-              const words = row.querySelector("span")!.offsetHeight;
-              return {
-                fontWeight,
-                size: [row.offsetWidth, row.offsetHeight],
-                lines: Math.round(words / Number.parseFloat(lineHeight)),
-              };
-            });
-          }, width);
         for (const [width, isWrapped] of [
           [300, false],
           [60, true],
         ] as const) {
-          const [chosen, plain] = await rowsAt(width);
-          expect([chosen?.fontWeight, plain?.fontWeight]).toEqual([
-            "700",
-            "400",
-          ]);
-          expect(chosen?.size).toEqual(plain!.size);
-          expect(chosen!.lines > 1).toBe(isWrapped);
+          await page.evaluate((width) => {
+            document.querySelector("nav")!.style.width = `${width}px`;
+          }, width);
+          // A width takes a moment, on a busy machine a longer one.
+          await page.waitForFunction((isWrapped) => {
+            const rows = [...document.querySelectorAll<HTMLElement>("nav a")];
+            const [chosen, plain] = rows.map((row) => {
+              const { fontWeight, lineHeight } = getComputedStyle(row);
+              const words = row.querySelector("span")!.offsetHeight;
+              return {
+                fontWeight,
+                size: `${row.offsetWidth} ${row.offsetHeight}`,
+                lines: Math.round(words / Number.parseFloat(lineHeight)),
+              };
+            });
+            return (
+              chosen?.fontWeight === "700" &&
+              plain?.fontWeight === "400" &&
+              chosen.size === plain.size &&
+              chosen.lines > 1 === isWrapped
+            );
+          }, isWrapped);
         }
       },
       { engine: "webkit" },
