@@ -449,13 +449,21 @@ for (const engine of ["chrome", "webkit"] as const)
               },
               [gutter, heading] as const,
             );
-          const start = await look(20, "#first");
-          expect(start).toEqual({
-            reach: 12,
-            indent: 0,
-            sideways: 0,
-            room: 24,
-          });
+          // Safari may tell the new width of what scrolls some frames later.
+          const settles = async (
+            gutter: number,
+            heading: string,
+            reach: number,
+          ) => {
+            const wanted = { reach, indent: 0, room: 24, sideways: 0 };
+            let found = await look(gutter, heading);
+            for (let more = 30; more > 0; more--) {
+              if (Bun.deepEquals(found, wanted)) break;
+              found = await look(gutter, heading);
+            }
+            expect(found).toEqual(wanted);
+          };
+          await settles(20, "#first", 12);
           await line.click();
           await page.getByRole("link", { name: "After" }).click();
           await page.waitForFunction(
@@ -465,10 +473,8 @@ for (const engine of ["chrome", "webkit"] as const)
             [20, 12],
             [5, 5],
             [0, 0],
-          ] as const) {
-            const found = await look(gutter, "#second");
-            expect(found).toEqual({ reach, indent: 0, sideways: 0, room: 24 });
-          }
+          ] as const)
+            await settles(gutter, "#second", reach);
         },
         { engine },
       ),
