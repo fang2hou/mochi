@@ -45,6 +45,10 @@ run = "bun --bun vite preview --config preview/vite.config.ts"
 description = "Check main, unless its tree has passed, and put its preview on the site: mise run publish --dry-run does all but the push"
 run = "bun tooling/publish.ts"
 
+[tasks."package:npm"]
+description = "Stage the mochi CLI npm package locally in dist/npm"
+run = "bun tooling/setup-package.ts"
+
 [tasks.registry]
 description = "Write registry.json and the catalogue of the skill from the files"
 run = "bun tooling/registry.ts"

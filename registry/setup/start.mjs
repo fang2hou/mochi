@@ -28,6 +28,7 @@ try {
 }
 const own = realpathSync(process.argv[1]);
 if (
+  process.exitCode === 0 &&
   dirname(own) === realpathSync(".") &&
   given[0] !== "check" &&
   !given.some((each) => each === "--keep" || each === "--dry-run")

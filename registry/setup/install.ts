@@ -21,6 +21,8 @@ import {
   planOf,
   type Step,
 } from "./update";
+import { gatherPageStyles, inlineStyles, pagesSheet } from "./pages-styles";
+import { projectPath } from "./project";
 
 const recordName = "mochi.json";
 const changesPage = "skill/references/changes.md";
@@ -28,6 +30,7 @@ const changesPage = "skill/references/changes.md";
 export interface Record {
   readonly commit: string;
   readonly files: readonly string[];
+  readonly pagesStyles?: true;
 }
 
 interface Item {
@@ -42,13 +45,25 @@ interface Item {
 }
 
 export function recordIn(folder: string): Record | undefined {
-  const path = join(folder, recordName);
+  const path = projectPath(join(folder, recordName));
   if (!existsSync(path)) return undefined;
   try {
-    const { commit, files } = JSON.parse(readFileSync(path, "utf8")) as Record;
-    return typeof commit === "string" && Array.isArray(files)
-      ? { commit, files }
-      : undefined;
+    const { commit, files, pagesStyles } = JSON.parse(
+      readFileSync(path, "utf8"),
+    ) as Record;
+    if (
+      typeof commit !== "string" ||
+      !Array.isArray(files) ||
+      files.some(
+        (name) =>
+          typeof name !== "string" ||
+          !/^[\w.-]+$/.test(name) ||
+          name === "." ||
+          name === "..",
+      )
+    )
+      throw new Error("Invalid mochi record");
+    return { commit, files, ...(pagesStyles === true ? { pagesStyles } : {}) };
   } catch {
     throw new Refusal(`${path} cannot be read. Mend it, or remove it.`);
   }
@@ -69,6 +84,7 @@ function write(path: string, text: string) {
 
 interface Copy {
   readonly place: Place;
+  readonly stored: string;
   /** The first commit in which it was different, for a copy that lags behind. */
   readonly left?: string | undefined;
 }
@@ -81,8 +97,18 @@ function copiesIn(
 ): ReadonlyMap<string, Copy> {
   const names = new Set([...library.history.keys(), ...(record?.files ?? [])]);
   const present = [...names].flatMap((name) => {
-    const mine = read(join(folder, name));
-    return mine === undefined ? [] : [{ name, mine }];
+    const path = join(folder, name);
+    if (!existsSync(path)) return [];
+    const stored = read(projectPath(path));
+    return stored === undefined
+      ? []
+      : [
+          {
+            name,
+            stored,
+            mine: /\.tsx?$/.test(name) ? inlineStyles(stored) : stored,
+          },
+        ];
   });
   const undecided = present.filter(({ mine }) => isUndecided(mine));
   if (undecided.length > 0)
@@ -104,10 +130,10 @@ function copiesIn(
     ]),
   );
   return new Map(
-    present.map(({ name, mine }): [string, Copy] => {
+    present.map(({ name, mine, stored }): [string, Copy] => {
       const next = theirs.get(name);
       if (mine === next)
-        return [name, { place: { mine, base: next, theirs: next } }];
+        return [name, { stored, place: { mine, base: next, theirs: next } }];
       const past = pastOf(name);
       const texts = [...library.read(past.map(({ id }) => id)).values()];
       const same = past.findIndex(({ id }) =>
@@ -125,6 +151,7 @@ function copiesIn(
       return [
         name,
         {
+          stored,
           place: { mine, base, theirs: next },
           left:
             near === undefined || near === 0
@@ -216,6 +243,7 @@ export interface Wish {
   readonly project: readonly (readonly [string, string])[];
   readonly packages: { readonly [name: string]: string };
   readonly isTrial: boolean;
+  readonly nextPages?: boolean;
 }
 
 export interface Outcome {
@@ -228,6 +256,8 @@ export interface Outcome {
   readonly changes: readonly Change[];
   readonly packages: readonly string[];
   readonly docs: readonly string[];
+  readonly pagesStyles: boolean;
+  readonly pagesStylesChanged: boolean;
 }
 
 function earliest(library: Library, commits: readonly string[]) {
@@ -262,7 +292,8 @@ export function bring(wish: Wish): Outcome {
         places,
         asked: askedFiles,
         project: wish.project.flatMap(([path, text]) =>
-          dirname(path) === join(folder) && copies.has(basename(path))
+          dirname(path) === join(folder) &&
+          (copies.has(basename(path)) || basename(path) === pagesSheet)
             ? []
             : [text],
         ),
@@ -318,6 +349,38 @@ export function bring(wish: Wish): Outcome {
       versionIn(wish.packages),
     );
 
+    const pagesStyles = wish.nextPages === true || record?.pagesStyles === true;
+    let pages: { path: string; text: string } | undefined;
+    if (pagesStyles) {
+      const pagesPath = projectPath(join(folder, pagesSheet));
+      const previousPages = read(pagesPath);
+      const gathered = gatherPageStyles(
+        folder,
+        steps,
+        (name) => copies.get(name)?.stored,
+        previousPages,
+      );
+      steps = gathered.steps;
+      if (gathered.sheet !== previousPages)
+        pages = { path: pagesPath, text: gathered.sheet };
+    }
+    const changedPaths = new Map(
+      [...steps].flatMap(([name, step]) =>
+        step.kind === "keep"
+          ? []
+          : [[name, projectPath(join(folder, name))] as const],
+      ),
+    );
+    const assets = new Map(
+      asked.flatMap(({ files = [] }) =>
+        files.flatMap(({ path, target }) => {
+          if (!target.startsWith("~/")) return [];
+          const file = projectPath(target.slice(2));
+          return existsSync(file) ? [] : [[file, path] as const];
+        }),
+      ),
+    );
+
     let originals: string | undefined;
     if (!wish.isTrial) {
       originals = keepOriginals(
@@ -325,18 +388,17 @@ export function bring(wish: Wish): Outcome {
           kind === "merge" ? [join(folder, name)] : [],
         ),
       );
-      for (const [name, step] of steps) {
-        const path = join(folder, name);
+      for (const [name, path] of changedPaths) {
+        const step = steps.get(name)!;
         if (step.kind === "remove") rmSync(path);
         else if ("text" in step) write(path, step.text);
       }
-      for (const { files = [] } of asked)
-        for (const { path, target } of files)
-          if (target.startsWith("~/") && !existsSync(target.slice(2)))
-            write(target.slice(2), library.textAt(library.commit, path) ?? "");
+      for (const [target, path] of assets)
+        write(target, library.textAt(library.commit, path) ?? "");
+      if (pages !== undefined) write(pages.path, pages.text);
       write(
         join(folder, recordName),
-        `${JSON.stringify({ commit: library.commit, files: stays.sort() }, null, 2)}\n`,
+        `${JSON.stringify({ commit: library.commit, files: stays.sort(), ...(pagesStyles ? { pagesStyles: true } : {}) }, null, 2)}\n`,
       );
     }
     return {
@@ -352,6 +414,8 @@ export function bring(wish: Wish): Outcome {
       changes,
       packages,
       docs: asked.flatMap(({ docs }) => docs ?? []),
+      pagesStyles,
+      pagesStylesChanged: pages !== undefined,
     };
   } finally {
     library.close();
