@@ -304,7 +304,16 @@
 
   .ui-radio-tile__badge {
     display: flex;
+    order: 1;
     padding-block-start: var(--space-3);
+  }
+
+  .ui-radio-tile__lines > .ui-radio-tile__badge ~ :last-child {
+    margin-block-end: 0;
+  }
+
+  .ui-radio-tile__lines > .ui-radio-tile__badge {
+    margin-block-end: calc((1cap - 1lh) / 2 + var(--ink-under) * 1em);
   }
 
   /* The line is a share of the ink over it, so a white one is seen on white and a black one on black. */
@@ -327,6 +336,70 @@
   .ui-radio-tile[data-checked] > .ui-radio-tile__check {
     opacity: 1;
     scale: 1;
+  }
+
+  /* A reason is running text: in its group the tick and the badge stand on the line of the name, and what is below has
+     the whole width. */
+  .ui-radio-group:has(.ui-radio-tile__reason) {
+    .ui-radio-tile__lines {
+      --tick-room: 0px;
+
+      flex-flow: row wrap;
+      place-content: flex-start;
+      align-items: center;
+      column-gap: var(--space-3);
+      padding-block: 0;
+    }
+
+    .ui-radio-tile:not([data-lone]) > .ui-radio-tile__lines:first-child {
+      align-self: auto;
+    }
+
+    .ui-radio-tile__lines > * {
+      margin-block: 0;
+    }
+
+    .ui-radio-tile__lines:has(+ .ui-radio-tile__check) {
+      --tick-room: calc(16px + var(--space-4));
+
+      margin-inline-end: calc(var(--tick-room) * -1);
+    }
+
+    .ui-radio-tile__name {
+      max-width: calc(100% - var(--tick-room));
+    }
+
+    .ui-radio-tile__badge {
+      order: 0;
+      min-width: 0;
+      max-width: calc(100% - var(--tick-room));
+      margin-inline-end: var(--tick-room);
+      padding-block-start: 0;
+    }
+
+    /* As wide as all of this it stands in a line of its own, below the tick, and has the room there too. */
+    .ui-radio-tile__recommended {
+      max-width: calc(100% + var(--tick-room));
+    }
+
+    .ui-radio-tile__lines > :not(.ui-radio-tile__name, .ui-radio-tile__badge) {
+      flex: 0 0 100%;
+    }
+
+    .ui-radio-tile:has(
+      > .ui-radio-tile__lines
+        > :not(.ui-radio-tile__name, .ui-radio-tile__badge)
+    ) {
+      align-items: flex-start;
+
+      > .ui-radio-tile__check {
+        margin-block-start: calc((1lh - 16px) / 2);
+      }
+
+      > .ui-radio-tile__swatch {
+        margin-block-start: calc((1lh - 20px) / 2);
+      }
+    }
   }
 
   @media (hover: hover) {
