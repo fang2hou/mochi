@@ -142,7 +142,6 @@
   }
 
   .ui-approval__result > .ui-icon {
-    flex: none;
     color: var(--color-text-3);
   }
 

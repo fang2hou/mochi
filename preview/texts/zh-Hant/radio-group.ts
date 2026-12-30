@@ -62,6 +62,7 @@ export default {
     best: "全員有空，且沒人早於 9:00 開會",
     straight: "全員有空，冠宇剛結束上一場會",
     sendTo: "收件地址",
+    sendToNote: "清單以外的選項用other標記，獨占一行時會自動填滿整行。",
     home: "住家",
     homeAddress: "台北市大安區仁愛路四段112巷8號5樓",
     friend: "筱涵",

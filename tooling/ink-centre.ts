@@ -1,4 +1,4 @@
-// Runs in the page: names the lines whose letters do not share the middle of the mark beside them.
+// Runs in the page: names the lines whose letters do not share the middle of the mark beside them, or a sign that is off their first line.
 export function offCentre(sample: string): string[] {
   const allowed = 0.75;
   const pen = document.createElement("canvas").getContext("2d");
@@ -29,14 +29,17 @@ export function offCentre(sample: string): string[] {
 
   return [...document.querySelectorAll(".ui-ink-box")].flatMap((lines) => {
     if (lines.closest("[data-mochi-ok]") !== null) return [];
-    const mark = lines.previousElementSibling?.getBoundingClientRect();
+    const sign = lines.previousElementSibling;
+    const mark = sign?.getBoundingClientRect();
     const texts = shownTexts(lines);
     const first = texts[0];
-    const last = texts.at(-1);
+    const onFirst = sign?.matches(".ui-line-sign") === true;
+    const last = onFirst ? first : texts.at(-1);
     const top = first?.boxes[0]?.top;
-    const bottom = last?.boxes.at(-1)?.bottom;
+    const bottom = last?.boxes.at(onFirst ? 0 : -1)?.bottom;
     // A last line without words, such as a bar, says nothing about letters.
-    if (last && !lines.lastElementChild?.contains(last.parent)) return [];
+    if (!onFirst && last && !lines.lastElementChild?.contains(last.parent))
+      return [];
     if (!mark?.height || !first || !last || !top || !bottom) return [];
     // Lines wholly below what comes before them have no mark beside them.
     if (top >= mark.bottom) return [];
@@ -49,7 +52,7 @@ export function offCentre(sample: string): string[] {
     const off = (inkTop + inkBottom - mark.top - mark.bottom) / 2;
     return Math.abs(off) > allowed
       ? [
-          `${lines.textContent}: ${off.toFixed(2)} px off the middle of its mark`,
+          `${lines.textContent}: ${off.toFixed(2)} px off the middle of its ${onFirst ? "sign" : "mark"}`,
         ]
       : [];
   });

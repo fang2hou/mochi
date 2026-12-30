@@ -725,6 +725,48 @@ test.concurrent(
 
 for (const engine of ["chrome", "webkit"] as const)
   test.concurrent(
+    `the way out of a list takes the whole row where it is alone in it, in ${engine}`,
+    () =>
+      on(
+        "way-out",
+        async (page) => {
+          const lastIs = (label: string) =>
+            page
+              .getByRole("radiogroup", { name: label })
+              .evaluate((group: HTMLElement) => {
+                const widthOf = (tile: Element | null | undefined) =>
+                  Math.round(tile?.getBoundingClientRect().width ?? 0);
+                const last = widthOf(
+                  [...group.querySelectorAll("[role=radio]")].at(-1),
+                );
+                if (last === Math.round(group.clientWidth)) return "row";
+                return last === widthOf(group.querySelector("[role=radio]"))
+                  ? "column"
+                  : last;
+              });
+          await page.addStyleTag({ content: "body { margin: 0; }" });
+          const seen: Record<string, unknown> = {};
+          for (const width of [340, 400, 600]) {
+            await page.setViewportSize({ width, height: 700 });
+            seen[width] = [
+              await lastIs("2 and another"),
+              await lastIs("3 and another"),
+              await lastIs("2 and one more"),
+              await lastIs("3 and one more"),
+            ];
+          }
+          expect(seen).toEqual({
+            340: ["row", "row", "row", "row"],
+            400: ["row", "column", "column", "column"],
+            600: ["column", "row", "column", "column"],
+          });
+        },
+        { engine },
+      ),
+  );
+
+for (const engine of ["chrome", "webkit"] as const)
+  test.concurrent(
     `a composer sends by Enter and not while one composes in ${engine}`,
     () =>
       on(

@@ -935,7 +935,7 @@ function Sheet({
             />
             {reason !== undefined && (
               <div className="ui-statement-source__reason">
-                <Icon icon={AgentIcon} />
+                <Icon icon={AgentIcon} className="ui-line-sign" />
                 <span>{reason}</span>
                 {stepsAt === "" && steps}
               </div>

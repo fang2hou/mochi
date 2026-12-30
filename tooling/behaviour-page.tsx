@@ -262,6 +262,27 @@ export const cases = {
       </RadioTile>
     </RadioGroup>
   ),
+  "way-out": () => (
+    <>
+      {[2, 3].map((count) =>
+        [true, false].map((other) => (
+          <RadioGroup
+            key={`${count} ${other}`}
+            aria-label={`${count} and ${other ? "another" : "one more"}`}
+          >
+            {["Home", "Office", "Studio"].slice(0, count).map((name) => (
+              <RadioTile key={name} value={name} note="218 Maple St, Brooklyn">
+                {name}
+              </RadioTile>
+            ))}
+            <RadioTile value="last" other={other}>
+              Last
+            </RadioTile>
+          </RadioGroup>
+        )),
+      )}
+    </>
+  ),
   ...heldParts,
   words: () => (
     <>

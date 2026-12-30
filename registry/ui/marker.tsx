@@ -47,7 +47,9 @@ export function Marker({
     children: (
       <>
         <span className="ui-marker__body">
-          {mark !== false && <span className="ui-marker__leading">{mark}</span>}
+          {mark !== false && (
+            <span className="ui-marker__leading ui-line-sign">{mark}</span>
+          )}
           <span className="ui-marker__text ui-ink-box">
             <span>
               {working ? <ShimmerText>{children}</ShimmerText> : children}

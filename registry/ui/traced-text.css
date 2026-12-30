@@ -336,8 +336,6 @@
   }
 
   .ui-statement-source__reason > .ui-icon {
-    flex: none;
-    margin-top: calc((1lh - 16px) / 2);
     color: var(--color-ai);
   }
 

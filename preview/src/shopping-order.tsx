@@ -170,6 +170,7 @@ export function PlaceChoice({
             <RadioTile
               key={id}
               value={id}
+              other={id === "other"}
               note={id === "other" ? undefined : t.places[id].address}
             >
               {t.places[id].name}
