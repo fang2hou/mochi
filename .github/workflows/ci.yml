@@ -26,9 +26,9 @@ jobs:
             run: "mise run check:types ::: check:lint ::: check:format ::: check:design ::: check:registry ::: check:themes ::: check:texts"
           - name: examples
             run: mise run check:examples
-          # The three left out drive browsers, which the hook of a push does.
+          # Those left out drive a browser, which the hook of a push does.
           - name: unit tests
-            run: bun test --path-ignore-patterns '**/{behaviour,form-parts,reading-bar}.test.tsx'
+            run: bun test --path-ignore-patterns '**/{behaviour,block-edges,centered-page,form-parts,page-rules,reading-bar}.test.{ts,tsx}'
           - name: build
             run: mise run build
           - name: package in a new app
