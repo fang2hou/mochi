@@ -163,14 +163,14 @@
   }
 
   .ui-prose :where(li:has(> input[type="checkbox"])) {
-    margin-inline-start: -1.6em;
     list-style: none;
   }
 
   .ui-prose li > :where(input[type="checkbox"]) {
     width: 1em;
     height: 1em;
-    margin: 0 0.6em 0 0;
+    margin-block: 0;
+    margin-inline: -1.6em 0.6em;
     accent-color: var(--color-accent-ink);
     vertical-align: -0.12em;
   }

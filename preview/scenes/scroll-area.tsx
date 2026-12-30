@@ -1,5 +1,4 @@
 import { defineTexts, useTexts } from "../src/language";
-import { PhrasedText } from "../src/phrased-text";
 import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/scroll-area.css";
 import "./scroll-area.css";
@@ -16,9 +15,7 @@ export default function ScrollAreaScene() {
   return (
     <Scene name="scroll-area" beat={beat}>
       <div className="ui-scroll-area pv-notes" data-scrollable data-scrolling>
-        <p>
-          <PhrasedText text={t} />
-        </p>
+        <p>{t}</p>
         <div className="ui-scroll-area__fade ui-scroll-area__fade--top" />
         <div className="ui-scroll-area__fade ui-scroll-area__fade--bottom" />
         <div className="ui-scroll-area__track">

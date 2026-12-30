@@ -155,7 +155,7 @@ export function MeetingTime({
       key={proposal.start}
       value={String(proposal.start)}
       note={formatDate(proposal.start, locale, { weekday: true })}
-      reason={<JointedText text={reasonOf(proposal)} />}
+      reason={reasonOf(proposal)}
       recommended={index === 0 && !isUpdate}
     >
       {`${formatClock(proposal.start, locale)}–${formatClock(proposal.end, locale)}`}

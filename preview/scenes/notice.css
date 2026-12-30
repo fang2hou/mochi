@@ -7,10 +7,7 @@
 .pv-power .ui-notice__title {
   font-size: 18px;
   line-height: 28px;
-}
-
-.pv-power .ui-notice__title > .ui-notice__sign {
-  width: 24px;
+  --notice-sign: 24px;
 }
 
 .pv-power .ui-notice__sheet {
@@ -45,10 +42,7 @@
   .pv-power .ui-notice__title {
     font-size: 14px;
     line-height: 20px;
-  }
-
-  .pv-power .ui-notice__title > .ui-notice__sign {
-    width: 18px;
+    --notice-sign: 18px;
   }
 
   .pv-power .ui-notice__sheet {

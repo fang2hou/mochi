@@ -1,5 +1,4 @@
 import { defineTexts, useTexts } from "../src/language";
-import { PhrasedText } from "../src/phrased-text";
 import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/resizable-frame.css";
 import "./resizable-frame.css";
@@ -17,9 +16,7 @@ export default function ResizableFrameScene() {
     <Scene name="resizable-frame" beat={beat} ground="desk">
       <div className="ui-resizable-frame pv-pulled" data-axis="width">
         <div className="ui-resizable-frame__box ui-lined">
-          <p className="pv-pulled__line">
-            <PhrasedText text={t.line} />
-          </p>
+          <p className="pv-pulled__line">{t.line}</p>
         </div>
         <div
           className="ui-resizable-frame__handle"

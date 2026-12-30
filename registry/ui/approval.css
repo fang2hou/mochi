@@ -37,6 +37,7 @@
     line-height: var(--leading-heading);
     font-weight: 700;
     text-wrap-style: var(--title-wrap);
+    word-break: var(--title-break);
   }
 
   /* An empty field goes with the decision, and the card closes over its room. */

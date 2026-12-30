@@ -50,13 +50,18 @@
     font-size: var(--text-subtitle);
     line-height: var(--leading-title);
     text-align: center;
-    text-wrap-style: var(--title-wrap);
+  }
+
+  .ui-voice-conversation__words:not([data-from="user"]):not(
+      :lang(ja),
+      :lang(zh)
+    ) {
+    text-wrap-style: balance;
   }
 
   .ui-voice-conversation__words[data-from="user"] {
     color: var(--color-text-2);
     text-align: start;
-    text-wrap-style: auto;
   }
 
   .ui-voice-conversation__controls {

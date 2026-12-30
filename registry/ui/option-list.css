@@ -160,6 +160,7 @@
   .ui-option__label {
     min-width: 0;
     overflow-wrap: anywhere;
+    word-break: var(--title-break);
   }
 
   .ui-option__description {

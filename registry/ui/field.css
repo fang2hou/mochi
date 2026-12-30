@@ -24,6 +24,7 @@
     font-size: var(--text-label);
     line-height: var(--leading-label);
     font-weight: 700;
+    word-break: var(--title-break);
   }
 
   .ui-field__label {
@@ -67,22 +68,24 @@
   }
 
   .ui-field__error {
+    --field-hang: calc(14px + var(--space-3));
+    padding-inline-start: var(--field-hang);
     color: var(--color-danger);
   }
 
-  /* The first letter of the message, as in a notice. */
+  /* Before the first letter of the message, as in a notice. */
   .ui-field__sign {
     display: inline;
     color: var(--color-danger-sign);
     width: 14px;
     height: 1lh;
-    margin-inline-end: var(--space-3);
+    margin-inline: calc(var(--field-hang) * -1) var(--space-3);
     vertical-align: top;
   }
 
   .ui-field__error > ul {
     display: inline-block;
-    max-width: calc(100% - 14px - var(--space-3));
+    max-width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;

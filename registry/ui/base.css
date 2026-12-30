@@ -46,10 +46,13 @@
   [lang] {
     font-family: var(--font-body-latin);
     line-break: strict;
-    word-break: auto-phrase;
+    /* Running text breaks between any two letters of Chinese and Japanese and so fills its lines. */
+    word-break: normal;
     text-autospace: no-autospace;
     /* Short titles share out their lines, running text fills them. No `pretty`: Safari shortens every line for it. */
     --title-wrap: balance;
+    /* Titles, labels and buttons break between phrases, where the browser knows them. */
+    --title-break: auto-phrase;
     /* How far its letters go over the capitals and under the baseline, in em; see `ui-ink-box`. */
     --ink-over: 0;
     --ink-under: 0;
@@ -94,6 +97,7 @@
   [lang]:lang(ko) {
     font-family: var(--font-body-ko);
     word-break: keep-all;
+    --title-break: keep-all;
     --ink-over: 0.11;
     --ink-under: 0.08;
   }
@@ -119,6 +123,7 @@
   h2,
   h3 {
     text-wrap-style: var(--title-wrap);
+    word-break: var(--title-break);
   }
 
   /* What is written fills the line up to its end, and no line changes behind the caret, whatever stands around it. */

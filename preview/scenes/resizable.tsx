@@ -1,5 +1,4 @@
 import { defineTexts, useTexts } from "../src/language";
-import { PhrasedText } from "../src/phrased-text";
 import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/panel-line.css";
 import "../../registry/ui/resizable.css";
@@ -38,9 +37,7 @@ export default function ResizableScene() {
         >
           <div className="ui-panel-line__grip" />
         </div>
-        <p className="pv-split__note">
-          <PhrasedText text={t.note} />
-        </p>
+        <p className="pv-split__note">{t.note}</p>
       </div>
     </Scene>
   );

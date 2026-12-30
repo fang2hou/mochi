@@ -1,5 +1,4 @@
 import { defineTexts, useTexts } from "../src/language";
-import { PhrasedText } from "../src/phrased-text";
 import { Scene, useBeats } from "../src/scene";
 import "../../registry/ui/preview-card.css";
 import "../../registry/ui/citation.css";
@@ -32,7 +31,7 @@ export default function CitationScene() {
   return (
     <Scene name="citation" beat={beat}>
       <p className="pv-stated">
-        <PhrasedText text={t.said} />
+        {t.said}
         <span
           className="ui-inline-citation ui-tabular"
           data-popup-open={beat === 1 ? undefined : ""}
@@ -45,9 +44,7 @@ export default function CitationScene() {
           <strong className="ui-preview-card__title">{t.title}</strong>
           <span className="ui-preview-card__detail">{t.place}</span>
         </div>
-        <span className="ui-preview-card__text">
-          <PhrasedText text={t.quote} />
-        </span>
+        <span className="ui-preview-card__text">{t.quote}</span>
       </div>
     </Scene>
   );

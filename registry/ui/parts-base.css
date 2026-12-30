@@ -428,6 +428,7 @@
   body,
   [lang] {
     --title-wrap: balance;
+    --title-break: auto-phrase;
     --ink-over: 0;
     --ink-under: 0;
   }
@@ -458,6 +459,7 @@
 
   body:lang(ko),
   [lang]:lang(ko) {
+    --title-break: keep-all;
     --ink-over: 0.11;
     --ink-under: 0.08;
   }
@@ -476,7 +478,7 @@
       *
   ) {
     line-break: strict;
-    word-break: auto-phrase;
+    word-break: normal;
     text-autospace: no-autospace;
     overflow-wrap: break-word;
   }
@@ -568,6 +570,7 @@
   :where([class^="ui-"], [class*=" ui-"]):is(h1, h2, h3),
   :where([class^="ui-"], [class*=" ui-"]) :is(h1, h2, h3) {
     text-wrap-style: var(--title-wrap);
+    word-break: var(--title-break);
   }
 
   :where([class^="ui-"], [class*=" ui-"]):is(

@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  /* The sign is the first letter of the title, or of the message without one, and everything else begins under it. */
+  /* The sign is the first letter of the title, or of the message without one, and the text below a title begins under it. */
   .ui-notice {
     --notice-ground: var(--color-surface);
     --notice-frame: 4px;
@@ -109,25 +109,28 @@
     color: var(--color-text-2);
   }
 
+  /* The words hang beside the sign, so every further line begins under the first letter. */
+  .ui-notice__title,
+  .ui-notice__body {
+    --notice-sign: 16px;
+    --notice-hang: calc(var(--notice-sign) + var(--space-4));
+  }
+
+  .ui-notice__title {
+    --notice-sign: 18px;
+  }
+
+  :is(.ui-notice__title, .ui-notice__body):has(> .ui-notice__sign) {
+    padding-inline-start: var(--notice-hang);
+  }
+
   /* As high as the line and drawn in its middle, so it moves no letter. */
   .ui-notice__sign {
     display: inline;
-    width: 16px;
-    height: 1lh;
-    margin-inline-end: var(--space-4);
-    vertical-align: top;
-  }
-
-  /* A second line of the title hangs under its first word. */
-  .ui-notice__title:has(> .ui-notice__sign) {
-    --notice-sign: 18px;
-    padding-inline-start: calc(var(--notice-sign) + var(--space-4));
-    text-indent: calc((var(--notice-sign) + var(--space-4)) * -1);
-  }
-
-  .ui-notice__title > .ui-notice__sign {
     width: var(--notice-sign);
-    text-indent: 0;
+    height: 1lh;
+    margin-inline: calc(var(--notice-hang) * -1) var(--space-4);
+    vertical-align: top;
   }
 
   .ui-notice__head.dark .ui-state--danger {

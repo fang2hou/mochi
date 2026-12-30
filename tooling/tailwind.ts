@@ -153,6 +153,7 @@ const partsBase = `@layer base {
   body,
   [lang] {
     --title-wrap: balance;
+    --title-break: auto-phrase;
     --ink-over: 0;
     --ink-under: 0;
   }
@@ -183,6 +184,7 @@ const partsBase = `@layer base {
 
   body:lang(ko),
   [lang]:lang(ko) {
+    --title-break: keep-all;
     --ink-over: 0.11;
     --ink-under: 0.08;
   }
@@ -195,7 +197,7 @@ const partsBase = `@layer base {
 
   ${outermost} {
     line-break: strict;
-    word-break: auto-phrase;
+    word-break: normal;
     text-autospace: no-autospace;
     overflow-wrap: break-word;
   }
@@ -224,6 +226,7 @@ const partsBase = `@layer base {
   ${ui}:is(h1, h2, h3),
   ${ui} :is(h1, h2, h3) {
     text-wrap-style: var(--title-wrap);
+    word-break: var(--title-break);
   }
 
   ${ui}:is(input, textarea, [contenteditable]:not([contenteditable="false"])),
