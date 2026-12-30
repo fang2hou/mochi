@@ -37,19 +37,23 @@ function rulesOf(css: string): readonly Rule[] {
 
 const everything = /^\*?(?:::?(?:before|after))?$/;
 
-/** The reset for all elements goes into a layer: outside of one it takes the padding out of every part. */
-export function withLayeredReset(css: string): string {
+function layered(css: string, isMeant: (rule: Rule) => boolean): string {
   return rulesOf(css)
-    .filter(
-      ({ selectors, body }) =>
-        selectors.every((each) => everything.test(each)) &&
-        /[\w-]+\s*:/.test(body.replace(/box-sizing\s*:[^;]*/g, "")),
-    )
+    .filter(isMeant)
     .reduceRight((text, { from, to }) => {
       const rule = text.slice(from, to).replace(/^(?=.)/gm, "  ");
       return `${text.slice(0, from)}@layer base {\n${rule}\n}${text.slice(to)}`;
     }, css);
 }
+
+/** The reset for all elements goes into a layer: outside of one it takes the padding out of every part. */
+export const withLayeredReset = (css: string): string =>
+  layered(
+    css,
+    ({ selectors, body }) =>
+      selectors.every((each) => everything.test(each)) &&
+      /[\w-]+\s*:/.test(body.replace(/box-sizing\s*:[^;]*/g, "")),
+  );
 
 const inParts =
   /^(?:h[1-6]|p|a|ul|ol|li|dl|dt|dd|button|input|textarea|select|label|fieldset|legend|table|th|td|tr|img|svg|code|pre|kbd|small|strong)(?::[\w-]+)*$/;
@@ -62,3 +66,15 @@ export const looseElements = (css: string): readonly string[] => [
     ),
   ),
 ];
+
+/**
+ * The same for the rules that draw such elements and nothing else. Only for a project whose own rules stand in no layer:
+ * there the page stays as it is. In a layer !important turns the order round, so a rule with it stays.
+ */
+export const withLayeredElements = (css: string): string =>
+  layered(
+    css,
+    ({ selectors, body }) =>
+      selectors.every((each) => inParts.test(each)) &&
+      !body.includes("!important"),
+  );

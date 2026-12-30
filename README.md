@@ -11,7 +11,6 @@ Keyboard navigation, focus management, and screen reader roles and labels come b
 A [star on GitHub](https://github.com/fang2hou/mochi) helps more people see mochi.
 
 - The live preview includes interactive examples, copyable code, prop tables, and design tokens for every component in English, Japanese, Simplified and Traditional Chinese, Korean, and French.
-- [Install and render your first component](#installation).
 - Set up with a coding agent in one step using [the setup prompt, agent skill, and MCP configuration](#set-up-with-your-agent).
 - Contributing and architecture guidelines: [AGENTS.md](AGENTS.md).
 
@@ -22,8 +21,7 @@ Copy this prompt and paste it into your coding agent. It installs mochi in your 
 <details>
 <summary>Setup prompt</summary>
 
-````text
-Set up mochi in this project, along with its agent skill and MCP server.
+````textSet up mochi in this project, along with its agent skill and MCP server.
 
 mochi is a React 19 component library built on Base UI and plain CSS. Component source files are copied directly into the project.
 Repository: https://github.com/fang2hou/mochi
@@ -43,15 +41,13 @@ bunx create-vite@latest . --template react-ts --no-interactive
 ```
 
 2. Add mochi
-Run this in the project root. It copies the component with everything it needs, installs the npm packages, connects the styles (in the stylesheet that imports Tailwind CSS v4 if there is one, otherwise in the browser entry), and adds a marked block of design rules to AGENTS.md. It creates components.json only if there is none and records the installed revision in mochi.json beside the components.
+Run this in the project root. It copies the component with everything it needs, installs the npm packages, connects the styles (in the stylesheet that imports Tailwind CSS v4 if there is one, otherwise in the entry file), and adds a marked block of design rules to AGENTS.md. It creates components.json only if there is none, and leaves no file of its own behind.
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz button
 ```
 - The page keeps its own font, text size, and scrolling. For a new app, ask me whether mochi should style the whole page; if so, add --page.
 - If I do not want AGENTS.md or CLAUDE.md changed, add --no-agents.
-- For unattended runs, pass --non-interactive. If setup cannot identify the framework or files to change, show me the options before choosing a framework, supplying explicit paths, or using --copy-only.
 - Show me the notes the command prints at the end, and ask before acting on them. Do not import tokens.css or base.css yourself.
-- Use the component folder printed by setup to import Button into a page. Follow the installation example in the repository README and check that the button is styled in the browser, not just that the build passes.
 - Use the same command to add more components later. If mochi is already in the project, installed components are updated first, so run it with --dry-run first and show me the result.
 - Set the lang attribute on <html> to match the app's UI language.
 
@@ -135,90 +131,23 @@ OpenCode uses its own config format; see [its documentation](https://opencode.ai
 
 ## Installation
 
-### 1. Add a component
-
-From the root of your React 19 and TypeScript app, run the command for your package manager. You need Git and a bundler that supports CSS imports; Tailwind CSS is optional.
+One command in the root of your React 19 app, with or without Tailwind CSS:
 
 ```sh
-bunx mochi@https://mochi.fang2hou.com/setup.tgz button
-pnpm dlx https://mochi.fang2hou.com/setup.tgz button
-npx --allow-remote=root https://mochi.fang2hou.com/setup.tgz button
+bunx mochi@https://mochi.fang2hou.com/setup.tgz button card
+pnpm dlx https://mochi.fang2hou.com/setup.tgz button card
+npx --allow-remote=root https://mochi.fang2hou.com/setup.tgz button card
 ```
 
-Setup copies the named components and their dependencies into your app, installs missing npm packages, and prints the component folder and files it changed. It creates `components.json` if there is none and adds a marked block to `AGENTS.md`. Run it again with other component names, or use `all` for the full collection.
+It copies the components you name with everything they need (or `all` of them), installs the npm packages, and imports the styles: in the stylesheet that imports Tailwind CSS v4 if there is one, otherwise in your entry file. It creates `components.json` if there is none, adds a short marked block of design rules to `AGENTS.md`, and lists what it did. It needs [git](https://git-scm.com) and no account. Run it again whenever you want more components.
 
-**Once `@fang2hou/mochi` is released**, run `npx @fang2hou/mochi@latest button`, `bunx @fang2hou/mochi@latest button`, or `pnpm dlx @fang2hou/mochi@latest button`. With npm, you can also run `npm install -D @fang2hou/mochi` and use `npm exec -- mochi button`. The npm package bundles the CLI for Node.js 22 or later. Installation still uses Git to fetch component sources from GitHub. Until the first release, use the hosted setup above or the [direct shadcn registry](#using-the-shadcn-cli). The flags below require a CLI build that includes this setup flow.
-
-### Choose a framework and entry
-
-In an interactive terminal, setup suggests a framework and asks where to connect the styles before changing project files. You can accept the suggestion, choose a different framework, select an existing entry or global stylesheet, copy without wiring, or cancel. Next.js does not use an HTML entry.
-
-| Framework    | What setup looks for                                                                   |
-| ------------ | -------------------------------------------------------------------------------------- |
-| `vite`       | A local module script in root `index.html`                                             |
-| `bun`        | A local module script in `src/index.html` or root `index.html`, not Bun's server entry |
-| `next-app`   | `app/layout` or `src/app/layout` with a JS/TS extension                                |
-| `next-pages` | `pages/_app` or `src/pages/_app` with a JS/TS extension                                |
-| `custom`     | An explicit entry or stylesheet; pass `--force` in scripts                             |
-
-In CI, without a terminal, or with `--non-interactive` or `--dry-run`, mochi never prompts. When framework detection is ambiguous, such as a Next.js app using both routers, choose one with `--framework`. When it cannot identify the framework, choose `--copy-only` or pass `--force` and an explicit path. Setup reports unresolved entries and competing Tailwind stylesheets instead of picking one arbitrarily.
-
-| Option               | Effect                                                                                                                                                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--framework <name>` | Skip framework selection and use the given convention                                                                                                                                                        |
-| `--entry <file>`     | Use an existing JS/TS entry instead of detecting it                                                                                                                                                          |
-| `--html <file>`      | Resolve the module entry from an existing HTML file; use instead of `--entry`, never with Next.js                                                                                                            |
-| `--css <file>`       | Insert CSS imports into an existing global `.css` file; it need not use Tailwind                                                                                                                             |
-| `--force`            | Skip detection for a custom project; in noninteractive mode, supply `--entry`, `--html`, or `--css`. React, path, and file ownership checks still apply.                                                     |
-| `--copy-only`        | Copy component files and record their revision. Do not wire app styles, create `components.json`, edit agent files, or install npm dependencies. Setup prints the manual imports and any dependency command. |
-| `--non-interactive`  | Never prompt                                                                                                                                                                                                 |
-| `--dry-run`          | Preview changes without writing project files or installing packages                                                                                                                                         |
-| `--page`             | Let mochi style the whole page: font, text size, background, and scrolling                                                                                                                                   |
-| `--no-agents`        | Leave `AGENTS.md`, `CLAUDE.md`, and similar files alone                                                                                                                                                      |
-| `--path <folder>`    | Set the component output directory inside the app                                                                                                                                                            |
-| `--commit <commit>`  | Install source files from a particular Git revision; works with `update` too                                                                                                                                 |
-
-For example, after the npm release:
-
-```sh
-npx @fang2hou/mochi@latest button --non-interactive --framework vite
-npx @fang2hou/mochi@latest button --non-interactive --framework next-app
-npx @fang2hou/mochi@latest button --non-interactive --framework next-pages
-npx @fang2hou/mochi@latest button --non-interactive --force --css src/index.css
-npx @fang2hou/mochi@latest button --copy-only
-```
-
-Use existing paths inside the app, not symbolic links. For deterministic wiring, pass `--css` to name the exact stylesheet, or `--force --entry` to name the exact script without guessing a stylesheet. Keep `--framework next-pages` with `--force` if you need both explicit paths and Pages Router CSS handling.
-
-### 2. Check where setup loaded the styles
-
-- **Without Tailwind:** Setup connects `parts-base.css` to the application entry or the global stylesheet you select. This stylesheet includes the tokens and shared rules.
-- **With Tailwind v4:** Setup connects `tailwind.css` when the selected stylesheet imports `tailwindcss`. Make sure your app loads that stylesheet; setup does not add that link. The mochi sheet already includes the tokens and shared rules, so don't add a separate `parts-base.css` import.
-- **With Next.js Pages Router:** Global CSS has to load through the custom App, not from individual source components. Setup moves the installed components' stylesheet imports into a managed `mochi-pages.css`, connects it through `_app` or your selected global stylesheet, and maintains it on update. If you use both routers, run setup for each root with the same component folder. Create a custom App yourself if the Pages Router has no `_app` yet.
-
-If setup can't identify the browser entry, pass `--entry <file>`. If an earlier install put the import in a server-only file such as Bun's `src/index.ts`, move it to the browser entry or to a global stylesheet that the app loads. For example, in `src/frontend.tsx` with components in `src/ui`:
-
-```tsx
-import "./ui/parts-base.css";
-```
-
-For Next.js, load global styles through the root layout (`app/layout.tsx`) or the custom App (`pages/_app.tsx`). With `--page` and no Tailwind, setup imports `tokens.css` and `base.css` instead of `parts-base.css`.
-
-### 3. Import and render the button
-
-Put this in `src/App.tsx` if setup installed the component as `src/ui/button.tsx`:
-
-```tsx
-import { Button } from "./ui/button";
-
-export default function App() {
-  return <Button tone="primary">Save</Button>;
-}
-```
-
-If your entry uses `import { App }`, keep `App` as a named export instead. In Next.js, put the import and JSX in your route page (for example, `app/page.tsx`). Adjust the import relative to the file you're editing, or use a configured source alias such as `@/ui/button` if `@/` points to `src/`. The import points to the copied file, not to an npm package named `mochi`.
-
-Start your app and open the page. **Save** should have a filled background, padding, and rounded corners. If it looks like a browser-default button, check that the browser loads one of the shared stylesheets from step 2. For more examples, see the [Button preview](https://mochi.fang2hou.com/#/button).
+| Option                                               | Effect                                                                         |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `--dry-run`                                          | Show what would happen without writing anything                                |
+| `--page`                                             | Let mochi style the whole page: font, text size, background, and scrolling     |
+| `--no-agents`                                        | Leave `AGENTS.md`, `CLAUDE.md`, and similar files alone                        |
+| `--commit <commit>`                                  | Install mochi as it was at that commit of `main`; works with `update` too      |
+| `--path <folder>`, `--css <sheet>`, `--entry <file>` | Name the component folder, the Tailwind stylesheet, or the entry file yourself |
 
 - **Your page stays yours.** By default your page keeps its own font, text size, and scrolling. `--page` suits a new app: `base.css` sets `html` and `body` to `100%` height so panes scroll inside `ScrollArea`. Set height on your app root as well: `#root { height: 100%; }`.
 - **Fonts.** Add `fonts` for Outfit, which covers Latin characters and digits in every language (50 KB across three weights). The font files are binary, so the command prints how to download them into `public/fonts`.
@@ -240,18 +169,14 @@ The command keeps your `components.json` and puts mochi in a folder of its own b
 
 ### Using the shadcn CLI
 
-If your project already has a `components.json`, you can add mochi through the shadcn CLI. It uses `aliases.ui` for the destination. Review collisions before installing alongside stock shadcn components, which may use the same filenames.
+If your project has a `components.json`, the shadcn CLI works too:
 
 ```sh
-bunx --bun shadcn@latest add fang2hou/mochi/button fang2hou/mochi/parts-base
-bunx --bun shadcn@latest list fang2hou/mochi
+bunx --bun shadcn@latest add fang2hou/mochi/dialog     # one component and its dependencies
+bunx --bun shadcn@latest list fang2hou/mochi           # list available items
 ```
 
-Unlike mochi setup, this does not connect shared CSS. In the browser entry, import `parts-base.css` from the same folder as `button.tsx` (step 2), then use the button as in step 3. If you'd rather apply mochi's page-wide styles, import `tokens.css` followed by `base.css` instead. For Tailwind v4 token utilities, add `fang2hou/mochi/tailwind` and import its `tailwind.css` in the Tailwind stylesheet instead of importing `parts-base.css` separately.
-
-For the Next.js Pages Router, prefer mochi setup with `--framework next-pages`. Direct shadcn copies retain their local global CSS imports, which must be moved out of the component modules before using them in Pages routes. To adapt existing copies in place, pass their folder as `--path`.
-
-The CLI can leave older shared files in place if you decline to overwrite them. Use mochi's `update` command to reconcile copies without discarding local changes. Appending `#<commit>` pins the requested registry item, not its dependencies; use setup's `--commit` to pin all the files together.
+It copies files only: import `tokens.css` and `base.css` once in your entry file yourself. Append `#<commit>` to an item to pin a revision. It never updates shared files you already have, so run `update` (below) afterwards.
 
 ## Updating components
 
@@ -302,17 +227,6 @@ mise run themes           # regenerate theme CSS files from tokens.css and tooli
 mise run review preview   # audit a directory for design contract violations
 mise run publish          # check main unless its tree has passed, build it and deploy to gh-pages (--dry-run skips git push)
 ```
-
-### Prepare and publish the CLI to npm
-
-The npm package is separate from the private development package and the site's `setup.tgz` launcher. Its manifest is [`registry/setup/npm-package.json`](registry/setup/npm-package.json). To stage and inspect the bundle locally:
-
-```sh
-mise run package:npm
-npm pack --dry-run --ignore-scripts ./dist/npm
-```
-
-Before the first release, have a maintainer verify that they control the `@fang2hou` scope, confirm that `@fang2hou/mochi@0.1.0` is available, and approve the packaged contents and compatibility checks. A public `npm view` lookup cannot prove scope ownership or distinguish an unpublished name from a private package. When authorized, sign in to the public npm registry with the scope-owning account, complete its two-factor authentication requirements, and publish with `npm publish ./dist/npm --access public`. Confirm the released version with `npm view @fang2hou/mochi@0.1.0`. No project task publishes to npm automatically.
 
 ## License
 

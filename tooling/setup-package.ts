@@ -1,8 +1,10 @@
-import { chmod, copyFile, mkdir, rm } from "node:fs/promises";
+import { $ } from "bun";
+import { copyFile, mkdir, rm } from "node:fs/promises";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { namesOf, sourceOf } from "../registry/setup/known-names";
 import { brand } from "./brand";
+import type { RegistryItem } from "./registry-items";
 
 const setup = join(import.meta.dir, "../registry/setup");
 const parts = join(import.meta.dir, "../registry/ui");
@@ -63,17 +65,47 @@ export async function writeSetup(folder: string, site: string = brand.site) {
   );
 }
 
-if (import.meta.main) {
-  const folder = join(root, "dist/npm");
-  const binary = join(folder, "mochi.mjs");
-  const bundle = await setupBundle();
+const changesPage = "skill/references/changes.md";
+
+/** Puts the npm package into a folder: the setup, and the parts in the places they have in the repository. */
+export async function writePackage(folder: string, version?: string) {
+  const { items } = (await Bun.file(join(root, "registry.json")).json()) as {
+    readonly items: readonly RegistryItem[];
+  };
+  // Its script would fetch the setup that is running already.
+  const offered = items.filter(({ name }) => name !== "setup");
+  const paths = new Set(
+    offered.flatMap(({ files = [] }) => files.map(({ path }) => path)),
+  );
+  const manifest = (await Bun.file(join(setup, "npm-package.json")).json()) as {
+    readonly version: string;
+  };
+  const [commit = "", date = ""] = (
+    await $`git log -1 --format=%H,%cs`.cwd(root).text()
+  )
+    .trim()
+    .split(",");
+  await rm(folder, { recursive: true, force: true });
   await mkdir(folder, { recursive: true });
-  await Bun.write(binary, bundle);
-  await chmod(binary, 0o755);
   await Promise.all([
-    copyFile(join(setup, "npm-package.json"), join(folder, "package.json")),
-    copyFile(join(root, "README.md"), join(folder, "README.md")),
-    copyFile(join(root, "LICENSE"), join(folder, "LICENSE")),
+    Bun.write(join(folder, "mochi.mjs"), await setupBundle(), { mode: 0o755 }),
+    Bun.write(
+      join(folder, "package.json"),
+      `${JSON.stringify({ ...manifest, version: version ?? manifest.version, source: { commit, date } }, null, 2)}\n`,
+    ),
+    Bun.write(
+      join(folder, "registry.json"),
+      JSON.stringify({ items: offered }),
+    ),
+    copyFile(join(setup, "npm-readme.md"), join(folder, "README.md")),
+    ...["LICENSE", changesPage, ...paths].map((path) =>
+      Bun.write(join(folder, path), Bun.file(join(root, path))),
+    ),
   ]);
-  console.log("Staged the npm package in dist/npm. Nothing was published.");
+}
+
+if (import.meta.main) {
+  const [version] = process.argv.slice(2);
+  await writePackage(join(root, "dist/npm"), version);
+  console.log("The package is in dist/npm. Nothing was published.");
 }

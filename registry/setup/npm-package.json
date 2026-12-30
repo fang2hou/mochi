@@ -1,25 +1,32 @@
 {
   "name": "@fang2hou/mochi",
-  "version": "0.1.0",
-  "description": "Install and update mochi React components in your project.",
-  "type": "module",
-  "license": "MIT",
+  "version": "0.0.1",
+  "description": "Copies mochi, soft React 19 components on Base UI and plain CSS, into your project, and keeps them up to date.",
+  "keywords": [
+    "react",
+    "components",
+    "design-system",
+    "base-ui",
+    "tailwindcss",
+    "nextjs",
+    "vite",
+    "cli"
+  ],
   "homepage": "https://mochi.fang2hou.com/",
+  "bugs": "https://github.com/fang2hou/mochi/issues",
+  "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fang2hou/mochi.git",
-    "directory": "registry/setup"
+    "url": "git+https://github.com/fang2hou/mochi.git"
   },
-  "bugs": "https://github.com/fang2hou/mochi/issues",
   "bin": {
     "mochi": "mochi.mjs"
   },
-  "files": ["mochi.mjs"],
+  "type": "module",
   "engines": {
     "node": ">=22"
   },
   "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "access": "public"
   }
 }

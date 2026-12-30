@@ -4,7 +4,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const parts = "registry/ui";
+export const repository = "https://github.com/fang2hou/mochi.git";
+export const partsFolder = "registry/ui";
 
 /** Said to the user as it is, without a stack. */
 export class Refusal extends Error {}
@@ -16,6 +17,8 @@ export interface PastFile {
 }
 
 export interface Library {
+  /** The version of the package; nothing for a commit. */
+  readonly version?: string;
   readonly commit: string;
   readonly date: string;
   /** The names of the parts at a commit, each with the id of its text. */
@@ -77,8 +80,8 @@ export function openLibrary(from: string, wanted?: string): Library {
     close();
     throw new Refusal(
       (error as { code?: string }).code === "ENOENT"
-        ? "git is needed to fetch mochi: https://git-scm.com"
-        : `mochi cannot be fetched from ${from}.\n${reasonOf(error)}`,
+        ? "This needs git, which is not here: https://git-scm.com"
+        : `mochi cannot be fetched from ${from}: ${reasonOf(error)}`,
     );
   }
   const has = (commit: string) =>
@@ -100,11 +103,11 @@ export function openLibrary(from: string, wanted?: string): Library {
   let brought = "";
   for (const line of git(
     ...["log", "--raw", "--no-abbrev", "--no-renames", "--diff-filter=AM"],
-    ...["--format=@%H", "HEAD", commit, "--", parts],
+    ...["--format=@%H", "HEAD", commit, "--", partsFolder],
   ).split("\n")) {
     if (line.startsWith("@")) brought = line.slice(1);
     const [about = "", path = ""] = line.split("\t");
-    const name = path.slice(parts.length + 1);
+    const name = path.slice(partsFolder.length + 1);
     const id = about.split(" ")[3];
     if (id === undefined || name === "" || name.includes("/")) continue;
     history.set(name, [...(history.get(name) ?? []), { id, commit: brought }]);
@@ -140,7 +143,7 @@ export function openLibrary(from: string, wanted?: string): Library {
     subjectsTo: (of) => git("log", "--format=%s", of),
     filesAt: (of) =>
       new Map(
-        (attempt("ls-tree", `${of}:${parts}`) ?? "")
+        (attempt("ls-tree", `${of}:${partsFolder}`) ?? "")
           .split("\n")
           .flatMap((line) => {
             const [about = "", name = ""] = line.split("\t");

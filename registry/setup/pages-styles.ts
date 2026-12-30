@@ -1,7 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Refusal } from "./library";
-import { projectPath } from "./project";
 import type { Step } from "./update";
 
 export const pagesSheet = "mochi-pages.css";
@@ -47,8 +46,7 @@ export function gatherPageStyles(
       if (
         css === pagesSheet ||
         dependency?.kind === "remove" ||
-        (dependency === undefined &&
-          !existsSync(projectPath(join(folder, css))))
+        (dependency === undefined && !existsSync(join(folder, css)))
       )
         throw new Refusal(
           `${name} imports ${css}, which cannot be included in ${pagesSheet}.`,

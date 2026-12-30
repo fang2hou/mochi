@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: types, lint, design and registry
+            run: "mise run check:types ::: check:lint ::: check:format ::: check:design ::: check:registry ::: check:themes ::: check:texts"
+          - name: examples
+            run: mise run check:examples
+          # The three left out drive browsers, which the hook of a push does.
+          - name: unit tests
+            run: bun test --path-ignore-patterns '**/{behaviour,form-parts,reading-bar}.test.tsx'
+          - name: build
+            run: mise run build
+          - name: package in a new app
+            run: mise run package:try
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ hashFiles('bun.lock') }}
+      - run: bun install --frozen-lockfile
+      - run: ${{ matrix.run }}

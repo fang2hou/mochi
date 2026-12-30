@@ -46,8 +46,12 @@ description = "Check main, unless its tree has passed, and put its preview on th
 run = "bun tooling/publish.ts"
 
 [tasks."package:npm"]
-description = "Stage the mochi CLI npm package locally in dist/npm"
+description = "Put the npm package into dist/npm: mise run package:npm [version]; publishes nothing"
 run = "bun tooling/setup-package.ts"
+
+[tasks."package:try"]
+description = "Pack the npm package, add parts from the packed file to a new Vite app and build it"
+run = "bun tooling/try-package.ts"
 
 [tasks.registry]
 description = "Write registry.json and the catalogue of the skill from the files"
