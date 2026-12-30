@@ -25,7 +25,7 @@ Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font,
 - A release is a tag on a commit of `main`, and nothing else starts one; the version comes from the tag, so no file is edited for it:
 
   ```sh
-  git tag v0.0.2 origin/main
+  git tag -m "mochi 0.0.2" v0.0.2 origin/main
   git push origin v0.0.2
   ```
 
