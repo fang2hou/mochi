@@ -82,6 +82,8 @@ export interface RadioTileProps extends Omit<
   // It cannot be had any more. A text says so in place of the note: "Back in May".
   readonly gone?: boolean | string;
   readonly goneText?: string;
+  // The way out of the list, such as "Another address", and the last tile. Alone in its row it is as wide as the group.
+  readonly other?: boolean;
   readonly className?: string;
 }
 
@@ -99,6 +101,7 @@ export function RadioTile({
   recommended = false,
   gone = false,
   goneText,
+  other = false,
   disabled,
   className,
   "aria-describedby": describedBy,
@@ -153,6 +156,7 @@ export function RadioTile({
       data-lone={isLone ? "" : undefined}
       data-wide={isWide ? "" : undefined}
       data-line={needsLine ? "" : undefined}
+      data-other={other ? "" : undefined}
       {...rest}
     >
       {swatch !== undefined && (
@@ -192,7 +196,7 @@ export function RadioTile({
         )}
         {reason !== undefined && (
           <span id={`${id}-reason`} className="ui-radio-tile__reason">
-            <Icon icon={AgentIcon} size={14} />
+            <Icon icon={AgentIcon} size={14} className="ui-line-sign" />
             <span className="ui-ink-box">
               <span>{reason}</span>
             </span>

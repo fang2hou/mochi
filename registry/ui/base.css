@@ -298,6 +298,18 @@
     margin-block-end: calc((1cap - 1lh) / 2 + var(--ink-under) * 1em);
   }
 
+  /* A small sign before running text stands on its first line, and the lines below begin under the first letter. */
+  .ui-line-sign {
+    flex: none;
+    align-self: flex-start;
+    height: 1lh;
+  }
+
+  /* The box rounds its height to an even one, and its letters go along. */
+  .ui-line-sign:has(+ .ui-ink-box) {
+    height: round(1lh, 2px);
+  }
+
   .ui-surface {
     corner-shape: squircle;
   }

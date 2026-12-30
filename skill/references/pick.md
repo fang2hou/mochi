@@ -73,6 +73,7 @@ Start from what the person has to do, not from a part. [The catalogue](catalogue
 | Somebody has to…                          | Take                                                          | Not                                 |
 | ----------------------------------------- | ------------------------------------------------------------- | ----------------------------------- |
 | choose a size, a color or a time slot     | `RadioTile` from `radio-group`; sold out: `gone`              | `select`, a tile that disappears    |
+| choose an address, or enter another       | `RadioTile` from `radio-group`, the last one with `other`     | a link below the tiles              |
 | choose a round sum                        | `RadioTile` from `radio-group`, with `formatMoney`            | `slider`, `number-field`            |
 | know what one thing costs                 | `price`, with `before`, `from` or `per`                       | a crossed-out number in a text      |
 | find where the same thing is cheapest     | `price-offers`                                                | `table`, `radio-group`              |

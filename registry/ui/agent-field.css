@@ -148,7 +148,6 @@
   }
 
   .ui-agent-field__asks > .ui-icon {
-    flex: none;
     color: var(--color-ai);
   }
 
@@ -225,7 +224,6 @@
   }
 
   .ui-agent-field__note > .ui-icon {
-    margin-top: calc((1lh - 16px) / 2);
     color: var(--color-text-3);
   }
 

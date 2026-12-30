@@ -183,7 +183,7 @@ export function ProposedChange({
             {own ? (
               <Badge tone="warning">{ownText ?? text.own}</Badge>
             ) : (
-              <Icon icon={AgentIcon} size={14} />
+              <Icon icon={AgentIcon} size={14} className="ui-line-sign" />
             )}
             {reason !== undefined && (
               <span className="ui-ink-box">

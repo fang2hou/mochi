@@ -63,6 +63,8 @@ export default {
     best: "Tout le monde est libre, personne avant 9:00",
     straight: "Tout le monde est libre, Sarah enchaîne après une réunion",
     sendTo: "Adresse",
+    sendToNote:
+      "other signale le choix hors liste. Seul sur sa ligne, il en occupe toute la largeur.",
     home: "Domicile",
     homeAddress: "14 rue des Martyrs, 75009 Paris",
     friend: "Clara",

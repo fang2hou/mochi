@@ -21,7 +21,6 @@
 
   .ui-marker__leading {
     display: flex;
-    flex: none;
     align-items: center;
   }
 

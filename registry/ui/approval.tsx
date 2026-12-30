@@ -317,11 +317,14 @@ export function Approval({
             data-keyed={keyed || undefined}
           >
             {decided === "refused" ? (
-              <Icon icon={Ban} />
+              <Icon icon={Ban} className="ui-line-sign" />
             ) : (
               <DrawnCheck
                 size={16}
-                className={classes(first !== undefined && "ui-approval__still")}
+                className={classes(
+                  "ui-line-sign",
+                  first !== undefined && "ui-approval__still",
+                )}
               />
             )}
             <InlineMeta items={[outcome, ...decidedBy]} />

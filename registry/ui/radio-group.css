@@ -127,6 +127,12 @@
     --tile-leading: var(--leading-note);
   }
 
+  .ui-radio-group:has(> .ui-radio-tile[data-other]) {
+    container-type: inline-size;
+    /* It takes the width of its place; where the place asks for a width, it says this one. */
+    contain-intrinsic-inline-size: var(--tile-width);
+  }
+
   .ui-radio-tile {
     --press-ink: var(--color-text);
     --press-also: background-color 180ms var(--ease);
@@ -146,6 +152,66 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     cursor: pointer;
+  }
+
+  /* Alone in the last row it takes all of it: the tiles before it fill whole rows when a row of them goes into their
+     number without a rest. */
+  .ui-radio-tile[data-other]:not(:has(~ .ui-radio-tile)) {
+    --tile-step: calc(var(--tile-width) + var(--space-4));
+    --tile-row: max(
+      var(--tile-step),
+      round(down, 100cqi + var(--space-4) + 0.01px, var(--tile-step))
+    );
+    --tile-rest: mod(
+      var(--tiles-before, 1) * var(--tile-step),
+      var(--tile-row)
+    );
+
+    width: max(100%, 100cqi - var(--tile-rest) * 9999);
+  }
+
+  .ui-radio-tile:nth-child(3 of .ui-radio-tile) {
+    --tiles-before: 2;
+  }
+
+  .ui-radio-tile:nth-child(4 of .ui-radio-tile) {
+    --tiles-before: 3;
+  }
+
+  .ui-radio-tile:nth-child(5 of .ui-radio-tile) {
+    --tiles-before: 4;
+  }
+
+  .ui-radio-tile:nth-child(6 of .ui-radio-tile) {
+    --tiles-before: 5;
+  }
+
+  .ui-radio-tile:nth-child(7 of .ui-radio-tile) {
+    --tiles-before: 6;
+  }
+
+  .ui-radio-tile:nth-child(8 of .ui-radio-tile) {
+    --tiles-before: 7;
+  }
+
+  .ui-radio-tile:nth-child(9 of .ui-radio-tile) {
+    --tiles-before: 8;
+  }
+
+  .ui-radio-tile:nth-child(10 of .ui-radio-tile) {
+    --tiles-before: 9;
+  }
+
+  .ui-radio-tile:nth-child(11 of .ui-radio-tile) {
+    --tiles-before: 10;
+  }
+
+  .ui-radio-tile:nth-child(12 of .ui-radio-tile) {
+    --tiles-before: 11;
+  }
+
+  .ui-radio-tile:nth-child(13 of .ui-radio-tile) {
+    --tiles-before: 12;
   }
 
   .ui-radio-tile:focus-visible {
@@ -229,7 +295,6 @@
   }
 
   .ui-radio-tile__reason > .ui-icon {
-    flex: none;
     color: var(--color-ai);
   }
 
