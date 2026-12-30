@@ -25,7 +25,9 @@ export default describePart(
     ),
     layers: {
       ".ui-proposed-change": { width: "fixed" },
-      ".ui-proposed-change__reason > .ui-ink-box > span": { text: "reason" },
+      ".ui-proposed-change__reason > .ui-ink-box > span > span:last-child": {
+        text: "reason",
+      },
     },
   },
   {
