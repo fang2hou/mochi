@@ -1,6 +1,6 @@
 # ui-text
 
-Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone. Server rendering requires `UiTextProvider` because `<html lang>` cannot be read on the server; without it, server-rendered HTML falls back to English.
+Set the locale for built-in text and date formatting with `UiTextProvider` or `<html lang>`. Built-in text is available in Japanese, Simplified Chinese, Traditional Chinese, Korean, French, and English. Unsupported languages use English. If Traditional Chinese text is not supplied, Chinese locales use Simplified Chinese. Server rendering requires `UiTextProvider` because `<html lang>` cannot be read on the server; without it, server-rendered HTML falls back to English.
 
 Not for: your app’s own text.
 

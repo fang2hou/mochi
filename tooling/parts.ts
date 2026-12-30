@@ -31,7 +31,7 @@ const bar = useReadingBar(parts);
     not: "icons on tinted tiles (except the type icon in `preview-card`), or agent, reasoning, and voice icons (`agent-icons`).",
   },
   "agent-icons": {
-    use: "Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubAgentIcon`), reasoning (`ThinkingIcon`), and voice conversations (`VoiceIcon`) in custom UI—built-in components include them already. Use `AgentFilledIcon` for an agent without a logo alongside brand logos. Rendered via `Icon`.",
+    use: "Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubagentIcon`), reasoning (`ThinkingIcon`), and voice conversations (`VoiceIcon`) in custom UI—built-in components include them already. Use `AgentFilledIcon` for an agent without a logo alongside brand logos. Rendered via `Icon`.",
     not: "a tool call (`Wrench`), dictation (`Mic`), or star, brain, or robot icons.",
     sample: `import { AgentIcon } from "./agent-icons";
 import { Button } from "./button";
@@ -46,7 +46,7 @@ import { Icon } from "./icon";
     not: "a `toggle` (use `pressedIcon`), or distinct action icons like play and pause.",
   },
   "ui-text": {
-    use: "Localizes built-in UI strings (Japanese, Chinese, Korean, French, or English fallback) and sets the date locale via `UiTextProvider` or `<html lang>` alone. Server rendering requires `UiTextProvider` because `<html lang>` cannot be read on the server; without it, server-rendered HTML falls back to English.",
+    use: "Set the locale for built-in text and date formatting with `UiTextProvider` or `<html lang>`. Built-in text is available in Japanese, Simplified Chinese, Traditional Chinese, Korean, French, and English. Unsupported languages use English. If Traditional Chinese text is not supplied, Chinese locales use Simplified Chinese. Server rendering requires `UiTextProvider` because `<html lang>` cannot be read on the server; without it, server-rendered HTML falls back to English.",
     not: "your app’s own text.",
   },
   input: {
@@ -94,7 +94,7 @@ import { Icon } from "./icon";
     use: "Search or filter input with a clear button.",
   },
   "secret-field": {
-    use: "An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as `saved`; it is shown by them alone until it is replaced. Password managers stay away.",
+    use: "An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as `saved`; it is shown by them alone until it is replaced. The input signals to password managers that this is not a login field.",
     not: "the password of a login (`input` with its type), or one-time codes and PINs (`code-input`).",
     sample: `<SecretField saved="4f2a" value={key} onValueChange={setKey} />`,
   },
@@ -125,7 +125,7 @@ import { Icon } from "./icon";
 </Select>`,
   },
   "code-input": {
-    use: 'One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. Password managers stay away; `source="authenticator"` lets them fill the code, and `pasteButton` puts a button of ours in the place of their sign.',
+    use: 'One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. The input discourages password manager autofill by default. Set `source="authenticator"` to allow it, or `pasteButton` to show a paste button instead.',
     not: "numbers that mean an amount (`number-field`), or passwords (`input`).",
     sample: `<CodeInput
   value={code}
@@ -263,7 +263,7 @@ import { Icon } from "./icon";
     not: "form selection (`select`), or one to two actions that fit inline (`button`).",
   },
   "context-menu": {
-    use: "Commands opened on right-click.",
+    use: "Opens a menu of actions for the target on right-click or touch-and-hold.",
     not: "the only way to run a command; add a `menu` too.",
   },
   "preview-card": {
@@ -587,7 +587,7 @@ const id = toast.add({
 </Prose>`,
   },
   resizable: {
-    use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",
+    use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. The group binds `ResizableHandle` to its adjacent panels; `PanelResizeHandle` is the lower-level control for layouts that manage their own sizes. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",
     not: "app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).",
     sample: `<ResizablePanelGroup storageKey="letters" style={{ height: 440 }}>
   <ResizablePanel defaultSize={280} minSize={200} maxSize={420} collapsible>
@@ -663,7 +663,7 @@ const id = toast.add({
   },
   "action-bar": { use: "Actions on a selection, floating over the content." },
   "error-boundary": {
-    use: "Isolates a UI section so runtime errors leave the rest of the page working.",
+    use: "Catches React rendering errors in a section and shows a fallback without replacing the rest of the page.",
   },
   "date-label": { use: "A date in words with its weekday." },
   "elapsed-time": {
@@ -689,7 +689,7 @@ const id = toast.add({
 />`,
   },
   "content-transition": {
-    use: "Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration.",
+    use: "Crossfades views in place and animates height changes. A `skeleton` appears only after a delay and stays visible for a minimum duration.",
     not: "tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), or streaming text.",
   },
   presence: {
@@ -832,7 +832,7 @@ const id = toast.add({
     not: "a folder’s file list (`list`) or message attachments (`attachment`).",
   },
   "agent-field": {
-    use: "One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it.",
+    use: "Shows a value filled in by an agent, with its source, previous value, or candidate readings when supplied. Provide `onCheck` to let users open the field and accept or correct the value.",
     not: "a field the user fills in alone (`input` in a `field`), or open questions before the work (`questionnaire`).",
   },
   "review-strip": {
@@ -840,7 +840,7 @@ const id = toast.add({
     not: "progress of a running task (`progress`), or steps of the agent (`agent-steps`).",
   },
   "document-view": {
-    use: "A receipt, form, or scan with places that light up and move closer, such as the source of an `agent-field`.",
+    use: 'Highlights regions of a receipt, form, or scan, such as the source of an `agent-field` value. Set `zoom="close"` to pan and zoom to a highlighted region.',
     not: "a file viewer for PDFs, or sources of an answer (`citation`).",
   },
   "trip-timeline": {
@@ -848,11 +848,11 @@ const id = toast.add({
     not: "steps of an agent (`agent-steps`), or a calendar (`calendar`).",
   },
   "attendee-list": {
-    use: "People asked to a meeting: whether each can, the local time there, and later the answers.",
+    use: "Lists meeting invitees with their availability, local time, and replies when available.",
     not: "picking people (`combobox`), or a general list of records (`list`).",
   },
   "ranked-choice": {
-    use: "Three options in the order of what counts to somebody. What they say counts more swells in every option, and the options change places; each with a reason and a drawback.",
+    use: "Ranks three options by the criteria users prioritize. Prioritized criteria expand in each option’s score display, and the options reorder. Each option can show a reason and a drawback.",
     not: "options told only by how they differ (`radio-group`), or a long list of results (`list`, `data-table`).",
   },
   comparison: {
@@ -868,7 +868,7 @@ const id = toast.add({
     not: "a paid ticket or room (`booking-card`), or figures of a report (`stat-tile`).",
   },
   "step-track": {
-    use: "Three to five fixed steps and the one reached: a parcel, a checkout, a long form. With `onCurrentChange`, steps up to `reached` can be pressed; a step can be `failed`, the whole `cancelled`.",
+    use: "Shows progress through three to five fixed steps, such as parcel tracking, checkout, or a form. With `onCurrentChange`, users can select steps up to `reached`. Use `failed` for an unsuccessful step or `cancelled` for a canceled sequence.",
     not: "the steps of an agent (`agent-steps`), a share of work done (`progress`), or views in any order (`tabs`).",
     sample: `<StepTrack
   label="Checkout"
@@ -899,7 +899,7 @@ const id = toast.add({
     not: "asking for permission to book (`approval`), or a preview on hover (`preview-card`).",
   },
   recording: {
-    use: "A recording with its wave, its words, and marks for the moments that count; also while it is still being turned into text, and with parts nobody could understand.",
+    use: "Displays a recording’s waveform, transcript, and time markers. During transcription, `heardMs` limits the displayed text and markers. The app supplies the transcript, including any unintelligible spans.",
     not: "the voice of somebody speaking now (`audio-visualizer`), or reading an answer aloud (`read-aloud`).",
   },
   "finding-list": {
@@ -911,7 +911,7 @@ const id = toast.add({
     not: "choosing between ways to do something (`radio-group`), or questions before the work (`questionnaire`).",
   },
   "traced-text": {
-    use: "A text an agent wrote whose sentences lead back to their sources: a press lays the very words of the source on a sheet right below the sentence, and no line of the text moves. What is assumed or missing stands out before. A thread in the margin shows every place a change touches. Sheet and thread need 14 px of padding around the text. In place of the box below the paragraph, `StatementSource` is now the sheet and takes several statements in `of` and several `SourceQuote`; `CarriedWords` marks the words that carry each other; several facts in `place` are a list. A bar that rests over the text stands in the `scroll-margin-block` of the statements, and the sheet keeps clear of it.",
+    use: "Selecting a statement shows its source passage without shifting the text. Assumed or missing information is marked before selection. A line in the margin connects regions a change affects. Keep 14 px of padding around the text. `StatementSource` supports multiple statement IDs in `of` and multiple `SourceQuote` children. Use `EvidenceHighlight` to mark corresponding words in the statement and its source, and a list for multiple facts in `place`. Set the statements’ `scroll-margin-block` to account for any fixed bar over the text.",
     not: "small source numbers in an answer (`citation`), or single values (`agent-field`).",
   },
   "proposed-change": {
@@ -1032,10 +1032,10 @@ const id = toast.add({
     use: "Shared row primitive for agent activity (icon, label, time, and expandable details) used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.",
   },
   "steady-text": {
-    use: "Works out how much of a text that comes in lumps is to be shown, for `use-steady-text`.",
+    use: "Calculates how much streamed text `use-steady-text` should display.",
   },
   "use-steady-text": {
-    use: "Shows the text of an answer evenly although a model sends it in lumps, at most 300 ms late.",
+    use: "Displays a streamed reply at a steady rate even when the model sends it in chunks, with at most 300 ms of delay.",
   },
   "use-follow-end": {
     use: "Follows growing content at the end of a `scroll-area` until the user scrolls up.",
@@ -1134,7 +1134,7 @@ const id = toast.add({
     not: "a payment card number (`payment-card-fields`).",
   },
   "gift-card": {
-    use: "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `radio-group` the sums.",
+    use: "Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardDesignPicker` offers the designs, `radio-group` the sums.",
     not: "a promo code (`redeem-code`).",
   },
   "redeem-code": {
@@ -1142,11 +1142,11 @@ const id = toast.add({
     not: "a one-time code (`code-input`).",
   },
   "order-savings": {
-    use: "Points, gift cards, and codes taken off an order one after another, each with what it takes off and what is left to pay; `PointsAmount` uses a part of the points. Stands between the order summary and `payment-method`.",
+    use: "Shows how promo codes, points, and gift cards reduce the amount due, with the deduction and remaining amount on each row. Use `PointsAmount` to choose how many points to apply, up to the amount usable on this order. Place it after the order summary and before `payment-method`.",
     not: "calculating prices on a server; `takeOff` in `order-sums` is for display.",
   },
   "order-code": {
-    use: "The row of a promo or gift code in `order-savings`: the field of `redeem-code` until a code holds, then the code with what it takes off and a button to take it back.",
+    use: "Shows a `RedeemCode` field until a promo or gift code is applied. Then shows the code, the amount deducted, and a button to remove it.",
   },
   "till-card": {
     use: "The shared behavior of `member-card` and `gift-card`: a slip with the code comes out from under the card, and the screen stays awake. `CardWallet` holds several and draws one out; with an `action` they stand in a pocket, without one the last lies there whole.",

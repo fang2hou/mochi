@@ -1,6 +1,6 @@
 # secret-field
 
-An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as `saved`; it is shown by them alone until it is replaced. Password managers stay away.
+An API key or token: hidden while it is typed, with a button to look at it. Pass the last characters of a kept one as `saved`; it is shown by them alone until it is replaced. The input signals to password managers that this is not a login field.
 
 Not for: the password of a login (`input` with its type), or one-time codes and PINs (`code-input`).
 

@@ -1,6 +1,6 @@
 # gift-card
 
-Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardLookChoice` offers the designs, `radio-group` the sums.
+Gift card with its message, balance, and expiry, whose code comes out at the till; the balance counts down when a part is used. `GiftCardDesignPicker` offers the designs, `radio-group` the sums.
 
 Not for: a promo code (`redeem-code`).
 
@@ -23,7 +23,7 @@ Files: `gift-card.tsx`, `gift-card.css`. Comes with: `card-face`, `counted-amoun
   - `selected`: A line around the card that has been chosen.
   - `code`: What the code says where that is not the number itself.
   - `groups`: How the digits below it stand together.
-- `GiftCardLookChoice`: `value: GiftCardLook`, `onValueChange: (value: GiftCardLook) => void`, `looks?: readonly GiftCardLook[]`, `color?: string`, `label?: string`, `names?: Readonly<Partial<Record<GiftCardLook, string>>>`, `className?: string`, `style?: CSSProperties`
+- `GiftCardDesignPicker`: `value: GiftCardLook`, `onValueChange: (value: GiftCardLook) => void`, `looks?: readonly GiftCardLook[]`, `color?: string`, `label?: string`, `names?: Readonly<Partial<Record<GiftCardLook, string>>>`, `className?: string`, `style?: CSSProperties`
   - `names`: Names of your own for the looks.
 
 ## Types

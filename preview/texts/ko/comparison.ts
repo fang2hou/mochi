@@ -3,7 +3,8 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     differences: "다른 점만 보기",
-    differencesNote: "모든 항목의 값이 같은 행은 한 줄로 묶여 접힙니다.",
+    differencesNote:
+      "모든 옵션의 값이 같은 행은 따로 모아두며, 펼쳐서 확인할 수 있습니다.",
     current: "선택 항목 강조",
     currentNote:
       "best는 해당 행에서 가장 앞서는 값을 표시합니다. 취향에 따라 갈리는 항목에는 비워 두세요.",

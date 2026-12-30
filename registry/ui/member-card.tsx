@@ -22,14 +22,14 @@ const memberTexts = {
   zh: {
     points: "积分",
     balance: "余额",
-    worth: "可抵 {amount}",
+    worth: "价值 {amount}",
     next: "距{name}还差 {left}",
     stamps: "已集 {got} 个章，共 {of} 个",
   },
   "zh-Hant": {
     points: "點數",
     balance: "餘額",
-    worth: "可折抵 {amount}",
+    worth: "價值 {amount}",
     next: "還差 {left}升為{name}",
     stamps: "已蓋 {got} 個章，共 {of} 個",
   },

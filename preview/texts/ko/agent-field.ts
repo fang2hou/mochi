@@ -4,7 +4,7 @@ export default {
   texts: {
     readings: "후보 값 고르기",
     readingsNote:
-      "에이전트가 하나로 정하지 못할 때 readings로 후보를 넘깁니다. 하나를 누르면 바로 반영되고 닫힙니다.",
+      "값을 하나로 확정할 수 없으면 후보를 readings에 전달합니다. 후보를 선택하면 해당 값이 적용되고 필드가 닫힙니다.",
     long: "긴 번호 끊어 비교하기",
     longNote: "긴 번호는 읽기 쉽게 끊어 표시하고, 서로 다른 숫자를 강조합니다.",
     tax: "사업자등록번호",
@@ -20,7 +20,7 @@ export default {
     changedNote: "before에는 기존 값을, source에는 새 값의 출처를 넘깁니다.",
     certain: "확실한 값",
     certainNote:
-      "asks가 없으면 일반 줄로 표시되며, 눌러서 직접 고칠 수도 있습니다.",
+      "asks가 없으면 확인 요청을 표시하지 않습니다. onCheck를 제공하면 필드를 열어 값을 수정할 수 있습니다.",
     empty: "찾지 못한 값",
     choice: "정해진 선택지만 표시",
     choiceNote: "onlyReadings를 켜면 직접 입력하는 칸을 숨깁니다.",
@@ -35,7 +35,8 @@ export default {
     street: "도로명 주소",
     streetValue: "산업로 215",
     streetBefore: "창업로 88",
-    streetAsks: "6월에 이전했습니다. 기존 정보에는 이전 주소로 남아 있습니다.",
+    streetAsks:
+      "6월에 이전했습니다. 기존 정보에는 아직 이전 주소가 남아 있습니다.",
     streetSource: "법인등록증명서",
     changedFlag: "변경됨",
     city: "시군구",

@@ -41,10 +41,10 @@ export function Reasoning({
 }: ReasoningProps) {
   const text = useUiText(
     {
-      ja: { thinking: "思考しています", done: "思考しました" },
-      zh: { thinking: "正在思考", done: "已完成思考" },
+      ja: { thinking: "思考しています", done: "思考の内容" },
+      zh: { thinking: "正在思考", done: "思考过程" },
       "zh-Hant": { thinking: "正在思考", done: "推理過程" },
-      ko: { thinking: "생각하는 중", done: "생각 완료" },
+      ko: { thinking: "생각하는 중", done: "생각한 내용" },
       fr: { thinking: "Réflexion", done: "Raisonnement" },
       en: { thinking: "Thinking", done: "Thought process" },
     },

@@ -49,9 +49,9 @@ const texts: UiTexts<FrameAxis | "hint"> = {
     hint: "드래그하여 크기 조절",
   },
   fr: {
-    width: "Redimensionner la largeur",
-    height: "Redimensionner la hauteur",
-    both: "Redimensionner la largeur et la hauteur",
+    width: "Ajuster la largeur",
+    height: "Ajuster la hauteur",
+    both: "Ajuster la largeur et la hauteur",
     hint: "Faire glisser pour redimensionner",
   },
   en: {

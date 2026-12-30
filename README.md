@@ -155,7 +155,7 @@ It copies the components you name with everything they need (or `all` of them), 
 - **Language attributes.** Set `lang` on `<html>` and on any inline span in another language (`<span lang="zh">李晓明</span>`) so font selection, line breaking, and spacing adapt automatically.
 - **Built-in localization.** Component UI strings ship in Japanese, Simplified and Traditional Chinese, Korean, French, and English. Components read `<html lang>` by default, or `UiTextProvider` from `ui-text`, and every string can be overridden via props. `UiTextProvider` is required for server rendering because `<html lang>` is not available on the server; without it, the server sends English and switches to the page language only in the browser.
 - **Next.js.** Files that need the browser start with `"use client";`. All others, such as `Card`, `Badge`, `Notice`, `Table`, and `Icon`, also render in Server Components.
-- **Icons.** Components use outline icons from `lucide-react` by default. `Icon` also supports `lucide-extended-react` (`bun add lucide-extended-react`): filled icons for active toggle states (`pressedIcon` on `Toggle`) and duotone icons at `20px` and above for quiet display areas like `EmptyState`. AI-specific icons (`AgentIcon`, `SubAgentIcon`, `ThinkingIcon`, `VoiceIcon`) ship in the `agent-icons` item.
+- **Icons.** Components use outline icons from `lucide-react` by default. `Icon` also supports `lucide-extended-react` (`bun add lucide-extended-react`): filled icons for active toggle states (`pressedIcon` on `Toggle`) and duotone icons at `20px` and above for quiet display areas like `EmptyState`. AI-specific icons (`AgentIcon`, `SubagentIcon`, `ThinkingIcon`, `VoiceIcon`) ship in the `agent-icons` item.
 
 ### Using with Tailwind v4
 

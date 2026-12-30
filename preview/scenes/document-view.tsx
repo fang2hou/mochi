@@ -1,6 +1,6 @@
 import {
   DocumentPage,
-  DocumentPlace,
+  DocumentRegion,
   DocumentView,
 } from "../../registry/ui/document-view";
 import { defineTexts, useTexts } from "../src/language";
@@ -59,13 +59,13 @@ export default function DocumentViewScene() {
             <div>
               <dt>{t.coffee}</dt>
               <dd>
-                <DocumentPlace id="coffee">{t.coffeePrice}</DocumentPlace>
+                <DocumentRegion id="coffee">{t.coffeePrice}</DocumentRegion>
               </dd>
             </div>
             <div>
               <dt>{t.total}</dt>
               <dd>
-                <DocumentPlace id="total">{t.totalValue}</DocumentPlace>
+                <DocumentRegion id="total">{t.totalValue}</DocumentRegion>
               </dd>
             </div>
           </dl>

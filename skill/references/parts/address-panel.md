@@ -14,7 +14,7 @@ Files: `address-panel.tsx`, `address-panel.css`. Comes with: `address`, `button`
   - `stage`: Names the level; another one fades over in the same room.
   - `chosen`: The piece of the path that belongs to this level.
   - `notice`: Stands in place of the names.
-- `PanelFailure`: `children: ReactNode`, `action: string`, `onRetry: () => void`
+- `AddressPanelError`: `children: ReactNode`, `action: string`, `onRetry: () => void`
 
 Also exports: `nameBox`.
 

@@ -1,6 +1,6 @@
 # step-track
 
-Three to five fixed steps and the one reached: a parcel, a checkout, a long form. With `onCurrentChange`, steps up to `reached` can be pressed; a step can be `failed`, the whole `cancelled`.
+Shows progress through three to five fixed steps, such as parcel tracking, checkout, or a form. With `onCurrentChange`, users can select steps up to `reached`. Use `failed` for an unsuccessful step or `cancelled` for a canceled sequence.
 
 Not for: the steps of an agent (`agent-steps`), a share of work done (`progress`), or views in any order (`tabs`).
 

@@ -1,6 +1,6 @@
 # document-view
 
-A receipt, form, or scan with places that light up and move closer, such as the source of an `agent-field`.
+Highlights regions of a receipt, form, or scan, such as the source of an `agent-field` value. Set `zoom="close"` to pan and zoom to a highlighted region.
 
 Not for: a file viewer for PDFs, or sources of an answer (`citation`).
 
@@ -14,7 +14,7 @@ Files: `document-view.tsx`, `document-view.css`. Comes with: `button`, `document
 
 - `DocumentView`: `label: string`, `children: ReactNode`, `place?: string`, `onPlacePoint?: (place: string | undefined) => void`, `zoom?: DocumentZoom`, `defaultZoom?: DocumentZoom`, `onZoomChange?: (zoom: DocumentZoom) => void`, `magnification?: number`, `keepsLine?: boolean`, `hideZoom?: boolean`, `closeLabel?: string`, `wholeLabel?: string`; plus the props of `<figure>`
   - `label`: Which document it is, for a screen reader.
-  - `children`: A `DocumentPage`, a picture or anything else, with a `DocumentPlace` for everything that can light up.
+  - `children`: Document content, with a `DocumentRegion` for each region that can be highlighted.
   - `place`: The id of the place that is lit. Where one value stands twice on the page, both are lit and both stay in view.
   - `onPlacePoint`: The pointer rests on a place, or has left it.
   - `zoom`: Up close it goes to the lit place; without one the page is whole.
@@ -23,7 +23,7 @@ Files: `document-view.tsx`, `document-view.css`. Comes with: `button`, `document
   - `hideZoom`: Leaves out the button that changes between the two.
 - `DocumentPage`: `shape?: "sheet" | "slip"`; plus the props of `<div>`
   - `shape`: A sheet, or the narrow strip that comes out of a till.
-- `DocumentPlace`: `id: string`, `box?: readonly [ left: number, top: number, width: number, height: number, ]`; plus the props of `<span>`
+- `DocumentRegion`: `id: string`, `box?: readonly [ left: number, top: number, width: number, height: number, ]`; plus the props of `<span>`
   - `id`: What `place` of the view calls it. One value can have several places.
   - `box`: On a picture: left, top, width and height in percent of it. The element that holds both is `position: relative`.
 

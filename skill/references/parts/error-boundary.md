@@ -1,6 +1,6 @@
 # error-boundary
 
-Isolates a UI section so runtime errors leave the rest of the page working.
+Catches React rendering errors in a section and shows a fallback without replacing the rest of the page.
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz error-boundary

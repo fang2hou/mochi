@@ -9,7 +9,11 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "AI入力欄", zh: "智能体字段", en: "Agent field" },
+  title: {
+    ja: "AI抽出フィールド",
+    zh: "AI 提取字段",
+    en: "AI-extracted field",
+  },
   group: "evidence",
 };
 
@@ -19,7 +23,7 @@ export const texts = defineTexts({
     readingsNote:
       "判断がつかない項目には readings で候補を渡します。クリックひとつで値が確定し、編集が閉じます。",
     long: "長い番号の比較",
-    longNote: "長い番号は桁ごとに区切って表示し、異なる数字を強調します。",
+    longNote: "長い番号は数桁ずつ区切り、候補間で異なる数字を強調します。",
     tax: "登録番号",
     taxValue: "T8180001062418",
     taxOther: "T3180001062418",
@@ -67,7 +71,8 @@ export const texts = defineTexts({
   },
   zh: {
     readings: "从候选值中选择",
-    readingsNote: "智能体拿不准时传入 readings，点击任一候选项即可采纳并收起。",
+    readingsNote:
+      "无法确定字段值时，将候选值传给 readings。选中一项后，字段采用该值并收起。",
     long: "分组比对长编号",
     longNote: "长编号会分段显示，并标出存在差异的数字。",
     tax: "纳税人识别号",
@@ -79,9 +84,10 @@ export const texts = defineTexts({
     footer: "营业执照页脚",
     table: "营业执照表格",
     changed: "对比变更内容",
-    changedNote: "通过 before 和 source 展示原有记录以及新值的出处。",
+    changedNote: "用 before 显示修改前的内容，用 source 标注新内容的来源。",
     certain: "已确定的值",
-    certainNote: "不传 asks 时字段保持静态展示，点击后仍可手动修改。",
+    certainNote:
+      "未传入 asks 时，不显示待核对提示。提供 onCheck 后，可展开字段并手动修改。",
     empty: "未提取到内容",
     choice: "固定候选项",
     choiceNote: "开启 onlyReadings 后不显示自由输入框。",

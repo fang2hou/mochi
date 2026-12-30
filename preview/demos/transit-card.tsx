@@ -20,7 +20,7 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "交通系ICカード", zh: "交通卡", en: "Travel card" },
+  title: { ja: "交通系ICカード", zh: "交通卡", en: "Transit card" },
   group: "shopping",
 };
 

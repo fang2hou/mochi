@@ -41,9 +41,9 @@ import {
 
 export const meta: DemoMeta = {
   title: {
-    ja: "ポイントと割引",
-    zh: "订单抵扣",
-    en: "Points and discounts",
+    ja: "ポイント・クーポン利用",
+    zh: "结算优惠与抵扣",
+    en: "Checkout savings",
   },
   group: "shopping",
 };
@@ -90,7 +90,7 @@ export const texts = defineTexts({
     adviceDo: "每一行都写明抵扣金额以及抵扣后还需支付多少。",
     adviceDont: "总价变了，却看不出每一项抵了多少。",
     payment: "付款",
-    codeName: "兑换码",
+    codeName: "优惠码",
     pointsName: "民丰超市积分",
     pointsNote: "可用 2,300 分",
     giftName: "礼品卡",

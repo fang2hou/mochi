@@ -10,7 +10,7 @@ import { Toast, ToastStack } from "./toast";
 import { type UiTexts, useUiText } from "./ui-text";
 
 const texts: UiTexts<"broken" | "retry"> = {
-  ja: { broken: "{name}を表示できませんでした", retry: "再試行" },
+  ja: { broken: "{name}を表示できませんでした", retry: "もう一度試す" },
   zh: { broken: "无法显示{name}", retry: "重试" },
   "zh-Hant": { broken: "無法顯示{name}", retry: "重試" },
   ko: { broken: "{name} 표시 중 문제가 발생했습니다", retry: "다시 시도" },

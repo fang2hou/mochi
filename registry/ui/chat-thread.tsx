@@ -85,12 +85,12 @@ export function ChatThread({
     {
       ja: {
         thread: "会話",
-        latest: "最新へ",
+        latest: "最新のメッセージへ",
         earlier: "以前のメッセージを表示",
       },
       zh: {
         thread: "对话内容",
-        latest: "回到最新",
+        latest: "回到最新消息",
         earlier: "显示更早的消息",
       },
       "zh-Hant": {
@@ -105,12 +105,12 @@ export function ChatThread({
       },
       fr: {
         thread: "Conversation",
-        latest: "En bas",
+        latest: "Dernier message",
         earlier: "Messages précédents",
       },
       en: {
         thread: "Conversation",
-        latest: "Latest",
+        latest: "Latest message",
         earlier: "Load earlier messages",
       },
     },

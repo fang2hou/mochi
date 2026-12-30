@@ -1,6 +1,6 @@
 # content-transition
 
-Swaps content in place: crossfades views, animates height, and shows `skeleton` with smart delay and minimum duration.
+Crossfades views in place and animates height changes. A `skeleton` appears only after a delay and stays visible for a minimum duration.
 
 Not for: tab panels (`tabs` includes it), single words, numbers, or commands (`text-morph`), or streaming text.
 

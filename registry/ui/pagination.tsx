@@ -35,7 +35,7 @@ const texts: UiTexts<
   "label" | "previous" | "next" | "page" | "back" | "forward" | "position"
 > = {
   ja: {
-    label: "ページネーション",
+    label: "ページ切り替え",
     previous: "前のページ",
     next: "次のページ",
     page: "{page}ページ",
@@ -48,8 +48,8 @@ const texts: UiTexts<
     previous: "上一页",
     next: "下一页",
     page: "第 {page} 页",
-    back: "向前 {count} 页",
-    forward: "向后 {count} 页",
+    back: "往前翻 {count} 页",
+    forward: "往后翻 {count} 页",
     position: "第 {page} 页，共 {count} 页",
   },
   "zh-Hant": {
@@ -62,7 +62,7 @@ const texts: UiTexts<
     position: "第 {page} 頁，共 {count} 頁",
   },
   ko: {
-    label: "페이지네이션",
+    label: "페이지 이동",
     previous: "이전 페이지",
     next: "다음 페이지",
     page: "{page}페이지",

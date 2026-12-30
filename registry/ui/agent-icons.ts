@@ -31,7 +31,7 @@ export const AgentFilledIcon = /* @__PURE__ */ createLucideIcon(
   ],
 );
 
-export const SubAgentIcon = /* @__PURE__ */ createLucideIcon("sub-agent", [
+export const SubagentIcon = /* @__PURE__ */ createLucideIcon("sub-agent", [
   [
     "path",
     {

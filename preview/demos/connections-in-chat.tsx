@@ -25,7 +25,7 @@ import {
   MenuContent,
   MenuGroup,
   MenuItem,
-  MenuLabel,
+  MenuGroupLabel,
   MenuSeparator,
   MenuTrigger,
 } from "../../registry/ui/menu";
@@ -370,7 +370,7 @@ function ForThisConversation() {
             </MenuTrigger>
             <MenuContent align="start" side="top" label={t.choose}>
               <MenuGroup>
-                <MenuLabel>{t.services}</MenuLabel>
+                <MenuGroupLabel>{t.services}</MenuGroupLabel>
                 <MenuCheckboxItem
                   checked={calendar}
                   onCheckedChange={setCalendar}
@@ -389,7 +389,7 @@ function ForThisConversation() {
               </MenuGroup>
               <MenuSeparator />
               <MenuGroup>
-                <MenuLabel>{t.skills}</MenuLabel>
+                <MenuGroupLabel>{t.skills}</MenuGroupLabel>
                 <MenuCheckboxItem checked={report} onCheckedChange={setReport}>
                   <Icon icon={FileChartColumn} />
                   {t.report}

@@ -75,12 +75,12 @@ export interface AvailabilityProps extends Omit<
 }
 
 const missingWords: ByLanguage<(names: string) => string> = {
-  ja: (names) => `${names}は不可`,
+  ja: (names) => `${names}は都合がつきません`,
   zh: (names) => `${names}没空`,
   "zh-Hant": (names) => `${names}沒空`,
-  ko: (names) => `${names} 불가`,
-  fr: (names) => `Sans ${names}`,
-  en: (names) => `${names} can’t`,
+  ko: (names) => `참여하기 어려움: ${names}`,
+  fr: (names) => `Indisponibles : ${names}`,
+  en: (names) => `Unavailable: ${names}`,
 };
 
 const minuteMs = 60_000;

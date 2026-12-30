@@ -1,6 +1,6 @@
 # attendee-list
 
-People asked to a meeting: whether each can, the local time there, and later the answers.
+Lists meeting invitees with their availability, local time, and replies when available.
 
 Not for: picking people (`combobox`), or a general list of records (`list`).
 

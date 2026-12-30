@@ -1,6 +1,6 @@
 # order-code
 
-The row of a promo or gift code in `order-savings`: the field of `redeem-code` until a code holds, then the code with what it takes off and a button to take it back.
+Shows a `RedeemCode` field until a promo or gift code is applied. Then shows the code, the amount deducted, and a button to remove it.
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz order-code

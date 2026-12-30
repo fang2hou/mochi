@@ -54,12 +54,12 @@ export function SourceConflict({
 }: SourceConflictProps) {
   const text = useUiText(
     {
-      ja: { chosen: "採用中", change: "変更" },
-      zh: { chosen: "已采用", change: "更改" },
-      "zh-Hant": { chosen: "已採用", change: "變更" },
-      ko: { chosen: "적용 중", change: "변경" },
-      fr: { chosen: "Retenu", change: "Modifier" },
-      en: { chosen: "In use", change: "Change" },
+      ja: { chosen: "採用済み", change: "選び直す" },
+      zh: { chosen: "已采用", change: "重新选择" },
+      "zh-Hant": { chosen: "已採用", change: "重新選擇" },
+      ko: { chosen: "선택됨", change: "변경" },
+      fr: { chosen: "Source retenue", change: "Changer de source" },
+      en: { chosen: "Selected", change: "Choose again" },
     },
     { chosen: chosenText, change: changeLabel },
   );

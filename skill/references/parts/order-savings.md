@@ -1,6 +1,6 @@
 # order-savings
 
-Points, gift cards, and codes taken off an order one after another, each with what it takes off and what is left to pay; `PointsAmount` uses a part of the points. Stands between the order summary and `payment-method`.
+Shows how promo codes, points, and gift cards reduce the amount due, with the deduction and remaining amount on each row. Use `PointsAmount` to choose how many points to apply, up to the amount usable on this order. Place it after the order summary and before `payment-method`.
 
 Not for: calculating prices on a server; `takeOff` in `order-sums` is for display.
 

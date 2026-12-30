@@ -10,7 +10,7 @@ import {
   Statement,
   StatementSource,
   type StatementSourceProps,
-  ThreadPlace,
+  ChangeAnchor,
   TracedText,
 } from "../../registry/ui/traced-text";
 import { useUiLocale } from "../../registry/ui/ui-text";
@@ -204,7 +204,7 @@ export function ProposalPaper({
     after: string,
     children?: ReactNode,
   ) => (
-    <ThreadPlace key={place} id={place}>
+    <ChangeAnchor key={place} id={place}>
       <ProposedChange
         aria-label={t.places[place]}
         before={before}
@@ -216,7 +216,7 @@ export function ProposalPaper({
       >
         {children}
       </ProposedChange>
-    </ThreadPlace>
+    </ChangeAnchor>
   );
 
   const statement = (id: StatementId) => {
@@ -336,7 +336,7 @@ export function ProposalPaper({
       {isOpen("dates") ? (
         changeAt("dates", "", "", phases.map(dayRow))
       ) : (
-        <ThreadPlace id="dates">{phases.map(dayRow)}</ThreadPlace>
+        <ChangeAnchor id="dates">{phases.map(dayRow)}</ChangeAnchor>
       )}
     </div>
   );
@@ -362,12 +362,12 @@ export function ProposalPaper({
       );
     return (
       <div key={item}>
-        <ThreadPlace id={`price-${item}`}>
+        <ChangeAnchor id={`price-${item}`}>
           {row(
             <Statement id={`price-${item}`}>{t.items[item]}</Statement>,
             price,
           )}
-        </ThreadPlace>
+        </ChangeAnchor>
         <StatementSource
           of={`price-${item}`}
           icon={sourceIcons.prices}
@@ -382,7 +382,7 @@ export function ProposalPaper({
   const rows = (
     <div key="rows" className="pv-proposal__rows">
       {items.map(priceRow)}
-      <ThreadPlace
+      <ChangeAnchor
         id="sum"
         className="pv-proposal__row pv-proposal__total"
         data-fresh={fresh("sum")}
@@ -392,7 +392,7 @@ export function ProposalPaper({
           className="ui-tabular"
           text={money.write(sumOf(items, t.prices))}
         />
-      </ThreadPlace>
+      </ChangeAnchor>
     </div>
   );
 
@@ -441,7 +441,7 @@ export function ProposalPaper({
         const heading = `section-${section}`;
         return (
           <section key={section} className="pv-proposal__section">
-            <ThreadPlace id={heading} className="pv-proposal__heading">
+            <ChangeAnchor id={heading} className="pv-proposal__heading">
               <h4>{t.sections[section]}</h4>
               {!locked && isWritten && wishes.length > 0 && (
                 <IconButton
@@ -456,7 +456,7 @@ export function ProposalPaper({
                   <Icon icon={MessageSquareText} />
                 </IconButton>
               )}
-            </ThreadPlace>
+            </ChangeAnchor>
             <StatementSource of={heading}>
               <Adjust
                 t={t}

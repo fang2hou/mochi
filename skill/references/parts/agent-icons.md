@@ -1,6 +1,6 @@
 # agent-icons
 
-Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubAgentIcon`), reasoning (`ThinkingIcon`), and voice conversations (`VoiceIcon`) in custom UI—built-in components include them already. Use `AgentFilledIcon` for an agent without a logo alongside brand logos. Rendered via `Icon`.
+Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubagentIcon`), reasoning (`ThinkingIcon`), and voice conversations (`VoiceIcon`) in custom UI—built-in components include them already. Use `AgentFilledIcon` for an agent without a logo alongside brand logos. Rendered via `Icon`.
 
 Not for: a tool call (`Wrench`), dictation (`Mic`), or star, brain, or robot icons.
 
@@ -14,7 +14,7 @@ Files: `agent-icons.ts`. npm: `lucide-react@^1.91.0`.
 
 - `AgentIcon`
 - `AgentFilledIcon`
-- `SubAgentIcon`
+- `SubagentIcon`
 - `ThinkingIcon`
 - `VoiceIcon`
 

@@ -13,6 +13,6 @@ export default {
     lowNote:
       "더 이상 쓰지 않는 첨부 파일을 지우면 대화를 더 길게 이어 갈 수 있어요.",
     fullNote:
-      "다음 답변부터 이전 대화가 요약돼요. 정확한 문구를 유지해야 한다면 핵심 내용만 담아 새 대화를 시작해 주세요.",
+      "이 예시에서는 다음 답변부터 앱이 이전 메시지를 요약합니다. 원문이 필요하면 필요한 부분을 새 대화에 복사하세요.",
   },
 } satisfies FurtherTexts<typeof import("../../demos/context-meter")>;

@@ -59,17 +59,17 @@ export function VersionList({
   const text = useUiText(
     {
       ja: { label: "履歴", current: "現在", return: "この版に戻す" },
-      zh: { label: "历史版本", current: "当前", return: "恢复此版本" },
+      zh: { label: "历史版本", current: "当前", return: "恢复这一版" },
       "zh-Hant": {
         label: "版本紀錄",
         current: "目前版本",
-        return: "還原此版本",
+        return: "還原這一版",
       },
-      ko: { label: "버전 기록", current: "현재", return: "이 버전으로 복원" },
+      ko: { label: "버전 기록", current: "현재", return: "복원" },
       fr: {
         label: "Versions",
         current: "Actuelle",
-        return: "Restaurer cette version",
+        return: "Restaurer",
       },
       en: {
         label: "Versions",

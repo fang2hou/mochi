@@ -202,7 +202,7 @@ export const texts = defineTexts({
     brokenText: "SKILL.md 开头几行缺少说明。请补充说明后重新读取。",
     readAgain: "重新读取",
     none: "暂无技能",
-    noneText: "技能用于告诉智能体如何按你的方式完成特定任务。",
+    noneText: "技能用于告诉Agent 如何按你的方式完成特定任务。",
     hasUpdate: "有更新",
   },
   en: {

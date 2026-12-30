@@ -7,7 +7,8 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   openingTexts: {
     line: "手感柔軟有彈性的 React 元件",
-    ground: "操作反應即時，轉場細膩，是為新世代 Agent 應用打造的 UI 套件。",
+    ground:
+      "操作即時回應，介面切換有轉場動畫。元件涵蓋表單、對話與 Agent 操作。",
     start: "開始使用",
     add: "安裝元件",
     addNote:

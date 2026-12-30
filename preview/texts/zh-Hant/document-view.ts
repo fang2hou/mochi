@@ -4,7 +4,7 @@ export default {
   texts: {
     basic: "標示欄位位置",
     basicNote:
-      "將 DocumentPlace 的 id 傳入 place，即可在對應位置畫上螢光標記。",
+      "將 DocumentRegion 的 id 傳入 place，即可在對應位置畫上螢光標記。",
     close: "局部放大",
     closeNote: '設定 zoom="close" 時，切換標記會自動移至該處並放大顯示。',
     slip: "感熱紙收據",

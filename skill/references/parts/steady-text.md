@@ -1,6 +1,6 @@
 # steady-text
 
-Works out how much of a text that comes in lumps is to be shown, for `use-steady-text`.
+Calculates how much streamed text `use-steady-text` should display.
 
 ```sh
 bunx mochi@https://mochi.fang2hou.com/setup.tgz steady-text

@@ -12,7 +12,7 @@ export default {
     adviceDo: "每一列都標明折抵金額，以及折抵後還需付多少。",
     adviceDont: "總金額變了，卻看不出是哪一項折抵的。",
     payment: "付款",
-    codeName: "兌換碼",
+    codeName: "優惠代碼",
     pointsName: "惠家點數",
     pointsNote: "餘額 320 點",
     giftName: "禮物卡",

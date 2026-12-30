@@ -1,6 +1,6 @@
 # agent-field
 
-One value an agent filled in, with its source, the earlier value, and likely readings. A quiet line when certain; it opens to accept or correct it.
+Shows a value filled in by an agent, with its source, previous value, or candidate readings when supplied. Provide `onCheck` to let users open the field and accept or correct the value.
 
 Not for: a field the user fills in alone (`input` in a `field`), or open questions before the work (`questionnaire`).
 

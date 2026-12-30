@@ -49,7 +49,7 @@ export const texts = defineTexts({
     withFiles: "添付ファイル付き",
     filesNote: "ボタンのほか、貼り付けやドラッグ＆ドロップでも添付できます。",
     model: "モデルの選択",
-    modelNote: "モデルと思考時間を選べ、コンテキストの使用量も確認できます。",
+    modelNote: "モデルと考える深さを選び、コンテキストの使用量を確認できます。",
     conversation: "これまでの会話",
     documents: "添付ファイル",
     working: "作業中",

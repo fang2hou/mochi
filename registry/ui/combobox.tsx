@@ -58,13 +58,13 @@ const texts = {
     add: "添加",
     clear: "清除选择",
     open: "展开选项",
-    empty: "没有匹配项",
+    empty: "找不到符合条件的选项",
   },
   "zh-Hant": {
     add: "新增",
     clear: "清除選擇",
     open: "展開選項",
-    empty: "沒有符合的項目",
+    empty: "找不到符合條件的選項",
   },
   ko: {
     add: "추가",

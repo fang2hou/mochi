@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps, ReactNode } from "react";
-import { SubAgentIcon } from "./agent-icons";
+import { SubagentIcon } from "./agent-icons";
 import { classes } from "./part";
 import {
   ActivityRow,
@@ -14,7 +14,7 @@ import { type AgentStep, AgentStepList } from "./agent-steps";
 import { useUiText } from "./ui-text";
 import "./sub-agent.css";
 
-export interface SubAgentProps
+export interface SubagentProps
   extends Omit<ComponentProps<"div">, "children">, ActivityOpenProps {
   // What it is called by its task: 経費の確認担当.
   readonly name: string;
@@ -29,7 +29,7 @@ export interface SubAgentProps
   readonly durationMs?: number;
 }
 
-export function SubAgent({
+export function Subagent({
   name,
   text,
   state,
@@ -43,15 +43,15 @@ export function SubAgent({
   onOpenChange,
   className,
   ...rest
-}: SubAgentProps) {
+}: SubagentProps) {
   const words = useUiText(
     {
-      ja: { result: "報告" },
-      zh: { result: "汇报" },
+      ja: { result: "結果" },
+      zh: { result: "结果" },
       "zh-Hant": { result: "結果" },
       ko: { result: "결과" },
-      fr: { result: "Rapport" },
-      en: { result: "Report" },
+      fr: { result: "Résultat" },
+      en: { result: "Result" },
     },
     { result: resultLabel },
   );
@@ -66,7 +66,7 @@ export function SubAgent({
     <div {...rest} className={classes("ui-sub-agent", className)}>
       <ActivityRow
         state={state}
-        icon={SubAgentIcon}
+        icon={SubagentIcon}
         lead={name}
         text={text}
         since={since}

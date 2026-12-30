@@ -10,7 +10,11 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "録音プレーヤー", zh: "录音", en: "Recording" },
+  title: {
+    ja: "録音再生と文字起こし",
+    zh: "录音回放与逐字稿",
+    en: "Recording and transcript",
+  },
   group: "voice",
 };
 
@@ -38,7 +42,8 @@ export const texts = defineTexts({
     playingNote:
       "示例没有附带音频，用计时器模拟进度。接入真实音频时，把 position 设为 () => audio.currentTime * 1000。",
     hearing: "边听边转写",
-    hearingNote: "heardMs 表示已识别到的毫秒位置，文字和标记只显示到这里。",
+    hearingNote:
+      "heardMs 指定已完成转写的时间点（毫秒）。逐字稿和时间标记只显示到该位置。",
     gap: "含有听不清的片段",
     wave: "仅显示波形",
     label: "与花店的通话",

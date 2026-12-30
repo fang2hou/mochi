@@ -156,7 +156,7 @@ export const texts = defineTexts({
     mending: "修正しています",
     stopped: "停止しました",
     goOn: "続きを作る",
-    again: "もう一度",
+    again: "もう一度試す",
     tell: "全体への要望",
     tellHint: "全体について伝える",
     placePage: (page: number) => `${page}ページ目`,

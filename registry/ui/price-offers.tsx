@@ -65,10 +65,10 @@ export function PriceOffers({
 }: PriceOffersProps) {
   const text = useUiText(
     {
-      ja: { item: "商品", cheapest: "実質最安" },
-      zh: { item: "商品", cheapest: "到手最低" },
-      "zh-Hant": { item: "商品", cheapest: "實付最低" },
-      ko: { item: "상품", cheapest: "최종 최저가" },
+      ja: { item: "商品", cheapest: "合計最安" },
+      zh: { item: "商品", cheapest: "总价最低" },
+      "zh-Hant": { item: "商品", cheapest: "總價最低" },
+      ko: { item: "상품", cheapest: "총액 최저" },
       fr: { item: "Article", cheapest: "Le moins cher au final" },
       en: { item: "Item", cheapest: "Lowest total" },
     },

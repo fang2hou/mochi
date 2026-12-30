@@ -12,6 +12,6 @@ export default {
     instructions: "系統指示",
     lowNote: "移除不再用到的附件，可延長對話可用空間。",
     fullNote:
-      "下一則回覆起會自動摘要較早的訊息。若需要保留完整原句，建議帶上重點另開新對話。",
+      "此範例假設應用程式從下一則回覆起摘要較早的訊息。如果需要保留原文，請將相關內容複製到新對話。",
   },
 } satisfies FurtherTexts<typeof import("../../demos/context-meter")>;

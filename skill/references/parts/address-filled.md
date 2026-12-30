@@ -10,7 +10,7 @@ Files: `address-filled.tsx`, `address-filled.css`.
 
 ## Components
 
-- `AddressFilled`: `autoComplete: string`, `withLine: boolean`, `onFill: (names: string, line: string) => void`
+- `AddressAutofill`: `autoComplete: string`, `withLine: boolean`, `onFill: (names: string, line: string) => void`
   - `withLine`: As long as the number has no field either.
 
 Also exports: `tokenOf`.

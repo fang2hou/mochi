@@ -11,11 +11,11 @@ import {
 import { Icon } from "../../registry/ui/icon";
 import { Prose } from "../../registry/ui/prose";
 import {
-  CarriedWords,
+  EvidenceHighlight,
   SourceQuote,
   Statement,
   StatementSource,
-  ThreadPlace,
+  ChangeAnchor,
   TracedText,
 } from "../../registry/ui/traced-text";
 import {
@@ -27,7 +27,11 @@ import {
 } from "../src/demo";
 
 export const meta: DemoMeta = {
-  title: { ja: "根拠付きテキスト", zh: "溯源文本", en: "Traced text" },
+  title: {
+    ja: "根拠付きテキスト",
+    zh: "带出处的文本",
+    en: "Text with sources",
+  },
   group: "evidence",
 };
 
@@ -166,7 +170,7 @@ export const texts = defineTexts({
   en: {
     sources: "Sources in place",
     sourcesNote:
-      "Press a sentence to open the exact words it rests on right below it.",
+      "Select a sentence to see the exact source passage directly below it.",
     assumed: "Assumptions",
     assumedNote:
       "Sentences without a source are flagged along with why they were included.",
@@ -271,25 +275,25 @@ function Several() {
       <p style={{ margin: 0 }}>
         <Statement id="build">
           {t.buildBefore}
-          <CarriedWords style={{ whiteSpace: "nowrap" }}>
+          <EvidenceHighlight style={{ whiteSpace: "nowrap" }}>
             {t.buildStart}
-          </CarriedWords>
+          </EvidenceHighlight>
           {t.buildBetween}
-          <CarriedWords style={{ whiteSpace: "nowrap" }}>
+          <EvidenceHighlight style={{ whiteSpace: "nowrap" }}>
             {t.buildDelivery}
-          </CarriedWords>
+          </EvidenceHighlight>
           {t.buildAfter}
         </Statement>{" "}
         <Statement id="terrace">
           {t.terraceBefore}
-          <CarriedWords style={{ whiteSpace: "nowrap" }}>
+          <EvidenceHighlight style={{ whiteSpace: "nowrap" }}>
             {t.terraceWords}
-          </CarriedWords>
+          </EvidenceHighlight>
           {t.terraceAfter}
         </Statement>{" "}
         <Statement id="awning">
           {t.awningBefore}
-          <CarriedWords>{t.awningWords}</CarriedWords>
+          <EvidenceHighlight>{t.awningWords}</EvidenceHighlight>
           {t.awningAfter}
         </Statement>
       </p>
@@ -314,9 +318,9 @@ function Several() {
       <StatementSource of={["terrace", "awning"]}>
         <SourceQuote icon={FileText} title={t.plan} place={t.page}>
           {t.plannedBefore}
-          <CarriedWords of="terrace">{t.plannedSeats}</CarriedWords>
+          <EvidenceHighlight of="terrace">{t.plannedSeats}</EvidenceHighlight>
           {t.plannedBetween}
-          <CarriedWords of="awning">{t.plannedAwning}</CarriedWords>
+          <EvidenceHighlight of="awning">{t.plannedAwning}</EvidenceHighlight>
           {t.plannedAfter}
         </SourceQuote>
       </StatementSource>
@@ -423,9 +427,9 @@ function Change() {
       </Button>
       <TracedText change={shown ? ["start", "kitchen", "open"] : undefined}>
         <div style={{ display: "grid", gap: "var(--space-6)" }}>
-          <ThreadPlace id="start">{t.start}</ThreadPlace>
-          <ThreadPlace id="kitchen">{t.kitchen}</ThreadPlace>
-          <ThreadPlace id="open">{t.open}</ThreadPlace>
+          <ChangeAnchor id="start">{t.start}</ChangeAnchor>
+          <ChangeAnchor id="kitchen">{t.kitchen}</ChangeAnchor>
+          <ChangeAnchor id="open">{t.open}</ChangeAnchor>
         </div>
       </TracedText>
     </div>

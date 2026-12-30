@@ -4,7 +4,7 @@ export default {
   texts: {
     basic: "값 위치 강조하기",
     basicNote:
-      "place에 DocumentPlace의 id를 넘기면 해당 위치를 형광펜처럼 표시합니다.",
+      "place에 DocumentRegion의 id를 넘기면 해당 위치가 강조 표시됩니다.",
     close: "확대해서 보기",
     closeNote: 'zoom="close"를 지정하면 선택한 위치로 화면을 옮겨 확대합니다.',
     slip: "영수증 용지",

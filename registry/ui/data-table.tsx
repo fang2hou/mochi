@@ -29,7 +29,7 @@ import { type LineHand, lineHand } from "./line-hand";
 import { Menu, MenuCheckboxItem, MenuContent, MenuTrigger } from "./menu";
 import { clampPage } from "./page-slots";
 import { Pagination } from "./pagination";
-import { PanelLine, sayPlace } from "./panel-line";
+import { PanelResizeHandle, sayPlace } from "./panel-line";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import { ScrollArea } from "./scroll-area";
@@ -85,7 +85,7 @@ const texts: UiTexts<
     selectRow: "选择 {name}",
     selected: "已选 {count} 项",
     clear: "清除选择",
-    empty: "无匹配行",
+    empty: "找不到符合条件的数据",
     range: "第 {from} 至 {to} 行，共 {total} 行",
     sort: "排序方式",
     unsorted: "原始顺序",
@@ -98,7 +98,7 @@ const texts: UiTexts<
     selectRow: "選取 {name}",
     selected: "已選取 {count} 項",
     clear: "清除選取",
-    empty: "沒有符合的列",
+    empty: "找不到符合條件的資料",
     range: "第 {from} 至 {to} 列，共 {total} 列",
     sort: "排序依據",
     unsorted: "原始順序",
@@ -111,7 +111,7 @@ const texts: UiTexts<
     selectRow: "{name} 선택",
     selected: "{count}개 선택됨",
     clear: "선택 해제",
-    empty: "일치하는 행 없음",
+    empty: "표시할 항목이 없습니다",
     range: "전체 {total}개 중 {from}–{to}",
     sort: "정렬 기준",
     unsorted: "원래 순서",
@@ -925,7 +925,7 @@ function WidthLine(props: WidthLineProps) {
       }));
   });
   return (
-    <PanelLine
+    <PanelResizeHandle
       ref={line}
       aria-label={label}
       aria-valuemin={least}

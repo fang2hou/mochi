@@ -1,11 +1,11 @@
-import { SubAgent } from "../../../registry/ui/sub-agent";
+import { Subagent } from "../../../registry/ui/sub-agent";
 import type { RunState } from "../../../registry/ui/run-state";
 import { describePart, yesOrNo } from "../description";
 import { stepLines } from "./agent-steps";
 
 export default describePart({
-  component: "SubAgent",
-  code: '<SubAgent name="{name}" text="{text}" state="{run}" />',
+  component: "Subagent",
+  code: '<Subagent name="{name}" text="{text}" state="{run}" />',
   root: ".ui-sub-agent",
   variants: { run: ["done", "running", "failed"], open: yesOrNo },
   width: 400,
@@ -16,7 +16,7 @@ export default describePart({
     [data-cell] .ui-sub-agent__result { padding-inline-start: 8px; }
     ${stepLines}`,
   render: ({ run, open }) => (
-    <SubAgent
+    <Subagent
       name="Researcher"
       text="Checked the suppliers"
       state={run as RunState}

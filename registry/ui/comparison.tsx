@@ -99,12 +99,12 @@ export function Comparison({
   const locale = useUiLocale();
   const text = useUiText(
     {
-      ja: { unknown: "記載なし", yes: "あり", no: "なし" },
-      zh: { unknown: "未标明", yes: "支持", no: "不支持" },
-      "zh-Hant": { unknown: "未標示", yes: "支援", no: "不支援" },
+      ja: { unknown: "情報なし", yes: "あり", no: "なし" },
+      zh: { unknown: "暂无信息", yes: "支持", no: "不支持" },
+      "zh-Hant": { unknown: "沒有資料", yes: "支援", no: "不支援" },
       ko: { unknown: "정보 없음", yes: "지원", no: "미지원" },
       fr: { unknown: "Non précisé", yes: "Oui", no: "Non" },
-      en: { unknown: "Not given", yes: "Yes", no: "No" },
+      en: { unknown: "No information", yes: "Yes", no: "No" },
     },
     { unknown: unknownText, yes: yesText, no: noText },
   );
