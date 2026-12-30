@@ -419,6 +419,67 @@ test.concurrent(
     ),
 );
 
+for (const engine of ["chrome", "webkit"] as const)
+  test.concurrent(
+    `the contents in one line keep to the text and off its headings in ${engine}`,
+    () =>
+      on(
+        "contentsLine",
+        async (page) => {
+          const line = page.locator(".ui-page-contents__line");
+          const look = (gutter: number, heading: string) =>
+            page.evaluate(
+              async ([gutter, heading]) => {
+                const find = (name: string) =>
+                  document.querySelector<HTMLElement>(name)!;
+                find("#gutter").style.paddingInline = `${gutter}px`;
+                await new Promise((done) => setTimeout(done, 100));
+                const box = (name: string) =>
+                  find(name).getBoundingClientRect();
+                const scroller = find("#scroller");
+                return {
+                  reach: Math.round(box(heading).left - box("nav button").left),
+                  indent:
+                    Math.round(
+                      box(".ui-page-contents__name").left - box(heading).left,
+                    ) + 0,
+                  room: Math.round(box(heading).top - box("nav button").bottom),
+                  sideways: scroller.scrollWidth - scroller.clientWidth,
+                };
+              },
+              [gutter, heading] as const,
+            );
+          // Safari may tell the new width of what scrolls some frames later.
+          const settles = async (
+            gutter: number,
+            heading: string,
+            reach: number,
+          ) => {
+            const wanted = { reach, indent: 0, room: 24, sideways: 0 };
+            let found = await look(gutter, heading);
+            for (let more = 30; more > 0; more--) {
+              if (Bun.deepEquals(found, wanted)) break;
+              found = await look(gutter, heading);
+            }
+            expect(found).toEqual(wanted);
+          };
+          await settles(20, "#first", 12);
+          await line.click();
+          await page.getByRole("link", { name: "After" }).click();
+          await page.waitForFunction(
+            () => document.querySelector("#scroller")!.scrollTop > 0,
+          );
+          for (const [gutter, reach] of [
+            [20, 12],
+            [5, 5],
+            [0, 0],
+          ] as const)
+            await settles(gutter, "#second", reach);
+        },
+        { engine },
+      ),
+  );
+
 test.concurrent("a ref is cleaned up as its owner wants it", () =>
   on("refs", async (page, told) => {
     await page.getByRole("dialog").waitFor();

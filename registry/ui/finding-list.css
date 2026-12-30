@@ -102,14 +102,13 @@
     grid-column: -2;
     justify-self: end;
     align-items: baseline;
-    align-self: center;
     height: var(--leading-body);
     color: var(--color-text-3);
     line-height: var(--leading-body);
     white-space: nowrap;
   }
 
-  /* An empty letter of the size of the text: in the middle of the row, and beside one line on its baseline. */
+  /* An empty letter of the size of the text, so the first line of both is one, with one baseline. */
   .ui-finding-list__place::before {
     content: "\200b";
     font-size: var(--text-body);

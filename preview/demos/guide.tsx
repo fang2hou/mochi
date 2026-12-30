@@ -580,6 +580,21 @@ function Guide() {
     onClick: () => go(id),
     children: pages.find((each) => each.id === id)?.title,
   });
+  const contents = hasSections && (
+    <PageContents
+      breakpoint={1400}
+      items={sections}
+      style={
+        isNarrow
+          ? undefined
+          : {
+              flex: "none",
+              width: 176,
+              margin: "var(--space-12) var(--space-6) 0 0",
+            }
+      }
+    />
+  );
   return (
     <SidebarProvider>
       <div style={{ height: 720 }}>
@@ -661,91 +676,86 @@ function Guide() {
                 margin: "0 var(--space-4) var(--space-4)",
               }}
             >
-              {hasSections && (
-                <PageContents
-                  breakpoint={1400}
-                  items={sections}
-                  style={
-                    isNarrow
-                      ? {
-                          alignSelf: "stretch",
-                          margin: "var(--space-8) var(--space-8) 0",
-                        }
-                      : {
-                          flex: "none",
-                          width: 176,
-                          margin: "var(--space-12) var(--space-6) 0 0",
-                        }
-                  }
-                />
-              )}
-              <ScrollArea key={page.id} style={{ flex: 1 }}>
-                <article
-                  ref={article}
+              {!isNarrow && contents}
+              <ScrollArea
+                key={page.id}
+                style={{ flex: 1 }}
+                viewportProps={
+                  isPhone ? { style: { marginInlineEnd: 0 } } : undefined
+                }
+              >
+                <div
                   style={{
-                    ...column,
-                    gap: "var(--space-12)",
                     maxWidth: 640,
                     padding: isPhone
-                      ? "var(--space-8) 0 var(--space-8) var(--space-8)"
-                      : "var(--space-12) var(--space-16)",
+                      ? "var(--space-5) var(--space-8) var(--space-8)"
+                      : `${isNarrow ? "var(--space-5)" : "var(--space-12)"} var(--space-16) var(--space-12)`,
                   }}
                 >
-                  {version === "3" && (
-                    <Notice
-                      title={t.oldTitle}
-                      actions={
-                        <Button
-                          tone="secondary"
-                          size="compact"
-                          onClick={() => setVersion("4")}
-                        >
-                          {t.toLatest}
-                        </Button>
-                      }
-                    >
-                      {t.oldText}
-                    </Notice>
-                  )}
-                  <Prose>
-                    <h1>{page.title}</h1>
-                    <p>{page.lead}</p>
-                    <div style={row}>
-                      <InlineMeta
-                        uniform
-                        items={[t.updated, t.minutes]}
-                        style={{
-                          marginInlineEnd: "auto",
-                          color: "var(--color-text-2)",
-                          fontSize: "var(--text-note)",
-                        }}
-                      />
-                      <CopyButton
-                        labelled
-                        tone="quiet"
-                        label={t.copyPage}
-                        text={() => article.current?.innerText ?? ""}
-                      />
-                    </div>
-                    {hasSections && <ReceiveWebhooks version={version} />}
-                  </Prose>
-                  <Separator />
-                  <Helpful key={page.id} />
-                  <ButtonPair
-                    first={{
-                      label: before.title,
-                      icon: ArrowLeft,
-                      tone: "secondary",
-                      onClick: () => go(before.id),
+                  {isNarrow && contents}
+                  <article
+                    ref={article}
+                    style={{
+                      ...column,
+                      gap: "var(--space-12)",
                     }}
-                    second={{
-                      label: after.title,
-                      icon: ArrowRight,
-                      tone: "primary",
-                      onClick: () => go(after.id),
-                    }}
-                  />
-                </article>
+                  >
+                    {version === "3" && (
+                      <Notice
+                        title={t.oldTitle}
+                        actions={
+                          <Button
+                            tone="secondary"
+                            size="compact"
+                            onClick={() => setVersion("4")}
+                          >
+                            {t.toLatest}
+                          </Button>
+                        }
+                      >
+                        {t.oldText}
+                      </Notice>
+                    )}
+                    <Prose>
+                      <h1>{page.title}</h1>
+                      <p>{page.lead}</p>
+                      <div style={row}>
+                        <InlineMeta
+                          uniform
+                          items={[t.updated, t.minutes]}
+                          style={{
+                            marginInlineEnd: "auto",
+                            color: "var(--color-text-2)",
+                            fontSize: "var(--text-note)",
+                          }}
+                        />
+                        <CopyButton
+                          labelled
+                          tone="quiet"
+                          label={t.copyPage}
+                          text={() => article.current?.innerText ?? ""}
+                        />
+                      </div>
+                      {hasSections && <ReceiveWebhooks version={version} />}
+                    </Prose>
+                    <Separator />
+                    <Helpful key={page.id} />
+                    <ButtonPair
+                      first={{
+                        label: before.title,
+                        icon: ArrowLeft,
+                        tone: "secondary",
+                        onClick: () => go(before.id),
+                      }}
+                      second={{
+                        label: after.title,
+                        icon: ArrowRight,
+                        tone: "primary",
+                        onClick: () => go(after.id),
+                      }}
+                    />
+                  </article>
+                </div>
               </ScrollArea>
             </Surface>
           </div>

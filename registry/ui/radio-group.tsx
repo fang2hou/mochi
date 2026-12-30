@@ -175,6 +175,13 @@ export function RadioTile({
             </span>
           )}
         </span>
+        {recommended !== false && (
+          <span id={`${id}-recommended`} className="ui-radio-tile__badge">
+            <Badge className="ui-radio-tile__recommended">
+              {text.recommended}
+            </Badge>
+          </span>
+        )}
         {second !== undefined && (
           <span id={`${id}-note`} className="ui-radio-tile__note ui-tabular">
             {" "}
@@ -200,11 +207,6 @@ export function RadioTile({
             <span className="ui-ink-box">
               <span>{reason}</span>
             </span>
-          </span>
-        )}
-        {recommended !== false && (
-          <span id={`${id}-recommended`} className="ui-radio-tile__badge">
-            <Badge>{text.recommended}</Badge>
           </span>
         )}
       </span>

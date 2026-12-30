@@ -659,6 +659,21 @@ function ArticlePage() {
   const share = useReadingShare(parts);
   const bar = useReadingBar(parts);
   const left = Math.ceil((1 - share) * 5);
+  const contents = (
+    <PageContents
+      breakpoint={1400}
+      items={parts}
+      style={
+        isNarrow
+          ? undefined
+          : {
+              flex: "none",
+              width: 184,
+              margin: "var(--space-12) var(--space-6) 0 0",
+            }
+      }
+    />
+  );
   return (
     <div style={{ height: 760 }}>
       <Page>
@@ -714,72 +729,68 @@ function ArticlePage() {
             margin: "0 var(--space-4) var(--space-4)",
           }}
         >
-          <PageContents
-            breakpoint={1400}
-            items={parts}
-            style={
-              isNarrow
-                ? {
-                    alignSelf: "stretch",
-                    margin: "var(--space-8) var(--space-8) 0",
-                  }
-                : {
-                    flex: "none",
-                    width: 184,
-                    margin: "var(--space-12) var(--space-6) 0 0",
-                  }
+          {!isNarrow && contents}
+          <ScrollArea
+            style={{ flex: 1 }}
+            viewportProps={
+              isPhone ? { style: { marginInlineEnd: 0 } } : undefined
             }
-          />
-          <ScrollArea style={{ flex: 1 }}>
+          >
             <div
               style={{
-                ...column,
-                gap: "var(--space-16)",
                 maxWidth: 576,
                 margin: "0 auto",
                 padding: isPhone
-                  ? "var(--space-8) 0 var(--space-8) var(--space-8)"
-                  : "var(--space-12)",
+                  ? "var(--space-5) var(--space-8) var(--space-8)"
+                  : `${isNarrow ? "var(--space-5)" : "var(--space-12)"} var(--space-12) var(--space-12)`,
               }}
             >
-              <article>
-                <ArticleText />
-              </article>
-              <Button
-                tone="secondary"
-                leading={<Icon icon={MessageSquare} />}
-                nativeButton={false}
-                render={<a href="#/comments" />}
-                style={{ alignSelf: "start" }}
+              {isNarrow && contents}
+              <div
+                style={{
+                  ...column,
+                  gap: "var(--space-16)",
+                }}
               >
-                {t.comments(6)}
-              </Button>
-              <Letter />
-              <section style={{ ...column, minWidth: 0 }}>
-                <h2
-                  style={{
-                    margin: 0,
-                    fontSize: "var(--text-title)",
-                    lineHeight: "var(--leading-title)",
-                  }}
+                <article>
+                  <ArticleText />
+                </article>
+                <Button
+                  tone="secondary"
+                  leading={<Icon icon={MessageSquare} />}
+                  nativeButton={false}
+                  render={<a href="#/comments" />}
+                  style={{ alignSelf: "start" }}
                 >
-                  {t.next}
-                </h2>
-                <Carousel label={t.next} itemWidth={200}>
-                  <CarouselContent>
-                    <NextStory title={t.ferry} length={9}>
-                      {ferry}
-                    </NextStory>
-                    <NextStory title={t.library} length={8}>
-                      {library}
-                    </NextStory>
-                    <NextStory title={t.bridge} length={5}>
-                      {bridge}
-                    </NextStory>
-                  </CarouselContent>
-                  <CarouselControls />
-                </Carousel>
-              </section>
+                  {t.comments(6)}
+                </Button>
+                <Letter />
+                <section style={{ ...column, minWidth: 0 }}>
+                  <h2
+                    style={{
+                      margin: 0,
+                      fontSize: "var(--text-title)",
+                      lineHeight: "var(--leading-title)",
+                    }}
+                  >
+                    {t.next}
+                  </h2>
+                  <Carousel label={t.next} itemWidth={200}>
+                    <CarouselContent>
+                      <NextStory title={t.ferry} length={9}>
+                        {ferry}
+                      </NextStory>
+                      <NextStory title={t.library} length={8}>
+                        {library}
+                      </NextStory>
+                      <NextStory title={t.bridge} length={5}>
+                        {bridge}
+                      </NextStory>
+                    </CarouselContent>
+                    <CarouselControls />
+                  </Carousel>
+                </section>
+              </div>
             </div>
           </ScrollArea>
         </Surface>

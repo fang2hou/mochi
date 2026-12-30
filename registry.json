@@ -4268,6 +4268,7 @@
       "categories": ["navigation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/floating-placement",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/icon",
         "fang2hou/mochi/list-highlight",
@@ -4278,7 +4279,9 @@
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref",
         "fang2hou/mochi/use-narrow",
         "fang2hou/mochi/use-reading"
       ],
