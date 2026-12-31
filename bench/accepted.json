@@ -266,12 +266,12 @@
     "css": 0.5
   },
   "booking-card": {
-    "nodes": 36,
+    "nodes": 38,
     "listeners": 3,
     "observers": 3,
     "mountRenders": 21,
     "mountCommits": 1,
-    "mountForced": 1,
+    "mountForced": 0,
     "updateRenders": 21,
     "updateCommits": 1,
     "updateStyled": 0,
@@ -281,8 +281,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 8.7,
-    "css": 4.2
+    "js": 10.5,
+    "css": 4.8
   },
   "breadcrumb": {
     "nodes": 23,

@@ -115,6 +115,20 @@
     grid-row: 1 / span 2;
   }
 
+  /* Several buttons go below a title that would have to wrap for them. */
+  .ui-card__header:has(> .ui-card__actions > :nth-child(2)):not(
+      :has(> .ui-card__description)
+    ) {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: var(--space-4);
+  }
+
+  .ui-card__header:has(> .ui-card__actions > :nth-child(2))
+    > .ui-card__actions {
+    margin-inline-start: auto;
+  }
+
   .ui-card__footer {
     display: grid;
     flex: none;

@@ -101,7 +101,7 @@ export function BookingCard({
       cancelled: cancelledText,
     },
   );
-  const hasStub = number !== undefined || facts.length > 0;
+  const hasFacts = number !== undefined || facts.length > 0;
   return (
     <article
       aria-label={title}
@@ -112,22 +112,24 @@ export function BookingCard({
       <div className="ui-booking-card__main">
         <div className="ui-booking-card__head">
           <Icon icon={icon} sign={note !== undefined} size={20} />
-          <div className="ui-booking-card__lines ui-ink-box">
-            <strong className="ui-booking-card__title">{title}</strong>
-            {note !== undefined && (
-              <span className="ui-booking-card__note">{note}</span>
+          <div className="ui-booking-card__words">
+            <div className="ui-booking-card__lines ui-ink-box">
+              <strong className="ui-booking-card__title">{title}</strong>
+              {note !== undefined && (
+                <span className="ui-booking-card__note">{note}</span>
+              )}
+            </div>
+            {state === "booked" ? (
+              <span className="ui-booking-card__booked">
+                <DrawnCheck size={16} />
+                {text.booked}
+              </span>
+            ) : (
+              <Badge size="row" tone={state === "held" ? "warning" : "neutral"}>
+                {text[state]}
+              </Badge>
             )}
           </div>
-          {state === "booked" ? (
-            <span className="ui-booking-card__booked">
-              <DrawnCheck size={16} />
-              {text.booked}
-            </span>
-          ) : (
-            <Badge size="row" tone={state === "held" ? "warning" : "neutral"}>
-              {text[state]}
-            </Badge>
-          )}
         </div>
         {from !== undefined && to !== undefined && (
           <div className="ui-booking-card__way">
@@ -147,25 +149,27 @@ export function BookingCard({
           </div>
         )}
       </div>
-      {hasStub && (
+      {(hasFacts || price !== undefined) && (
         <div className="ui-booking-card__stub">
-          <dl className="ui-booking-card__facts">
-            {number !== undefined && (
-              <div>
-                <dt>{text.number}</dt>
-                <dd className="ui-booking-card__number ui-tabular">
-                  {number}
-                  {state !== "cancelled" && <CopyButton text={number} />}
-                </dd>
-              </div>
-            )}
-            {facts.map(([name, value]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          {hasFacts && (
+            <dl className="ui-booking-card__facts">
+              {number !== undefined && (
+                <div>
+                  <dt>{text.number}</dt>
+                  <dd className="ui-booking-card__number ui-tabular">
+                    {number}
+                    {state !== "cancelled" && <CopyButton text={number} />}
+                  </dd>
+                </div>
+              )}
+              {facts.map(([name, value]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {price !== undefined && (
             <span className="ui-booking-card__price ui-tabular">{price}</span>
           )}
