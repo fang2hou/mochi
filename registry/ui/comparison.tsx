@@ -196,8 +196,8 @@ export function Comparison({
         ))}
       </table>
       {alike.length > 0 && (
-        <Collapsible>
-          <CollapsibleTrigger>
+        <Collapsible className="ui-comparison__folded">
+          <CollapsibleTrigger className="ui-comparison__fold">
             {(alikeText ?? textIn(alikeTexts, locale))(alike.length)}
           </CollapsibleTrigger>
           <CollapsiblePanel>

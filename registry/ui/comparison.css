@@ -207,8 +207,23 @@
     margin: 0;
   }
 
-  /* On a phone the name of a row stands over its values, which share the whole width. */
+  /* On a phone the name of a row stands over its values, which share the whole width. All begin on the left line of
+     their column, and the first one lets the grounds of a name and of the folded rows reach out to the edge. */
   @container ui-comparison (width < 480px) {
+    .ui-comparison__table,
+    .ui-comparison__folded {
+      --line-room: var(--space-5);
+    }
+
+    .ui-comparison__folded {
+      padding-inline-start: var(--line-room);
+    }
+
+    /* The arrow stands 1 px in from the edge of its box, which it gives up here. */
+    .ui-comparison__folded > .ui-comparison__fold {
+      padding-inline-start: calc(var(--line-room) - 1px);
+    }
+
     .ui-comparison__table,
     .ui-comparison__table > * {
       display: block;
@@ -223,10 +238,32 @@
       grid-row: 1;
       grid-column: 1 / -1;
       width: auto;
-      padding: var(--space-3) var(--space-4) 0;
+      padding: var(--space-3) var(--line-room) 0;
       border: 0;
       font-size: var(--text-label);
       line-height: var(--leading-label);
+    }
+
+    .ui-comparison__table tr > :not(:first-child) {
+      padding-inline: var(--line-room) var(--space-4);
+      text-align: start;
+    }
+
+    .ui-comparison__table td > * {
+      margin-inline: 0 auto;
+    }
+
+    /* The tick and the dash begin on the line by their ink, not by the empty edge of their box. */
+    .ui-comparison__table .ui-comparison__sign {
+      margin-inline-start: -2px;
+    }
+
+    .ui-comparison__table .ui-comparison__sign[data-no] {
+      margin-inline-start: -2.5px;
+    }
+
+    .ui-comparison__picture {
+      margin-inline: 0;
     }
 
     .ui-comparison__table tbody > tr > :not(:first-child) {
@@ -250,7 +287,7 @@
     }
 
     .ui-comparison__table[data-many] :is(td, th):not(:first-child) {
-      padding-inline: var(--space-2);
+      padding-inline-end: var(--space-2);
     }
 
     /* Here the name has a plate of its own. */
