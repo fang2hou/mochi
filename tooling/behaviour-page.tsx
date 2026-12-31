@@ -22,6 +22,12 @@ import { CodeBlock } from "../registry/ui/code-block";
 import { DataTable } from "../registry/ui/data-table";
 import { DateLabel } from "../registry/ui/date-label";
 import { Dialog, DialogContent, DialogTitle } from "../registry/ui/dialog";
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerTitle,
+} from "../registry/ui/drawer";
 import { FeedbackButton, useFeedback } from "../registry/ui/feedback";
 import { InlineEdit } from "../registry/ui/inline-edit";
 import { Input } from "../registry/ui/input";
@@ -448,6 +454,20 @@ export const cases = {
       </span>
       <InlineEdit label="Point" initial={writtenInPlace} selectAll />
     </div>
+  ),
+  "side drawer": () => (
+    <main>
+      <Drawer side="left" defaultOpen>
+        <DrawerContent>
+          <DrawerTitle>Pages</DrawerTitle>
+          <DrawerBody>
+            {Array.from({ length: 80 }, (_, row) => (
+              <p key={row}>Row {row + 1}</p>
+            ))}
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+    </main>
   ),
 } satisfies Readonly<Record<string, ComponentType>>;
 

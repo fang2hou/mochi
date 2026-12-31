@@ -11,7 +11,7 @@ import {
 } from "react";
 import { IconButton } from "./button";
 import "./drawer.css";
-import { followPull, type PullSide } from "./drawer-pull";
+import { followPull, leaveToList, type PullSide } from "./drawer-pull";
 import { Icon } from "./icon";
 import {
   type PortalContainer,
@@ -107,11 +107,16 @@ export function DrawerContent({
     (content: HTMLElement | null) => {
       const drawer = content?.closest<HTMLElement>(".ui-drawer");
       if (!drawer) return undefined;
-      return followPull(drawer, side, [
+      const letPull = followPull(drawer, side, [
         ...drawer.querySelectorAll<HTMLElement>(".ui-drawer__far > span"),
       ]);
+      const letList = sheet ? undefined : leaveToList(drawer);
+      return () => {
+        letPull();
+        letList?.();
+      };
     },
-    [side],
+    [side, sheet],
   );
   return (
     <BaseDrawer.Portal container={usePortalContainer(container)}>

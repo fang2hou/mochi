@@ -1160,3 +1160,51 @@ test("a block too low for its sentence says it in a tooltip", () =>
     await hint.waitFor();
     expect(await hint.textContent()).toBe("Unavailable: Grace, Daniel");
   }));
+
+test("a list in a drawer scrolls under a slanted flick, and a swipe aside still closes it", () =>
+  on(
+    "side drawer",
+    async (page) => {
+      const client = await page.context().newCDPSession(page);
+      const drag = async (
+        from: number,
+        ways: readonly (readonly [number, number])[],
+      ) => {
+        const send = (
+          type: "touchStart" | "touchMove" | "touchEnd",
+          touchPoints: { x: number; y: number }[],
+        ) => client.send("Input.dispatchTouchEvent", { type, touchPoints });
+        await send("touchStart", [{ x: from, y: 500 }]);
+        for (const [x, y] of ways)
+          await send("touchMove", [{ x: from + x, y: 500 + y }]);
+        await send("touchEnd", []);
+      };
+      const list = page.locator(".ui-drawer__body");
+      await list.waitFor();
+      await drag(200, [
+        [-13, -13],
+        [-15, -60],
+        [-17, -120],
+        [-19, -180],
+      ]);
+      await page.waitForFunction(
+        () => document.querySelector(".ui-drawer__body")!.scrollTop > 80,
+      );
+      // A touch on a list that still moves only stops it.
+      await page.waitForSelector(".ui-drawer__scroll:not([data-scrolling])");
+      await drag(360, [
+        [-20, -4],
+        [-120, -8],
+        [-220, -12],
+        [-320, -16],
+      ]);
+      await list.waitFor({ state: "detached" });
+    },
+    {
+      options: {
+        viewport: { width: 390, height: 780 },
+        hasTouch: true,
+        isMobile: true,
+      },
+    },
+  ));
