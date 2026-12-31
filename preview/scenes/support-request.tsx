@@ -47,10 +47,14 @@ export default function SupportRequestScene() {
           </Badge>
         </span>
         <Timeline>
-          <TimelineItem className="pv-request__entry" by={t.customer}>
+          <TimelineItem
+            className="pv-request__entry"
+            by={t.customer}
+            face="yuzu"
+          >
             {t.ask}
           </TimelineItem>
-          <TimelineItem className="pv-request__entry" by={t.me}>
+          <TimelineItem className="pv-request__entry" by={t.me} face="mugwort">
             {t.answer}
           </TimelineItem>
         </Timeline>

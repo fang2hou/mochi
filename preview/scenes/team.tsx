@@ -38,13 +38,13 @@ export default function TeamScene() {
     <Scene name="team" beat={beat}>
       <div className="pv-joined">
         <AvatarGroup>
-          <Avatar size="large" name={t.a} />
-          <Avatar size="large" name={t.b} />
-          <Avatar size="large" name={t.c} />
+          <Avatar size="large" name={t.a} face="strawberry" />
+          <Avatar size="large" name={t.b} face="matcha" />
+          <Avatar size="large" name={t.c} face="yuzu" />
           <Avatar
             size="large"
-            tone="accent"
             name={t.d}
+            face="sesame"
             className="pv-joined__new"
           />
         </AvatarGroup>

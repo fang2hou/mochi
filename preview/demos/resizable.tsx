@@ -487,10 +487,10 @@ function Remembered() {
 function ListAndLetter() {
   const t = useTexts(texts);
   const letters = [
-    { from: t.from1, subject: t.subject },
-    { from: t.from2, subject: t.subject2 },
-    { from: t.from3, subject: t.subject3 },
-    { from: t.from4, subject: t.subject4 },
+    { face: "yuzu", from: t.from1, subject: t.subject },
+    { face: "red-bean", from: t.from2, subject: t.subject2 },
+    { face: "matcha", from: t.from3, subject: t.subject3 },
+    { face: "sesame", from: t.from4, subject: t.subject4 },
   ];
   const [open, setOpen] = useState(t.subject);
   return (
@@ -498,13 +498,13 @@ function ListAndLetter() {
       <ResizablePanel defaultSize={280} minSize={200} maxSize={420}>
         <ScrollArea style={{ height: "100%" }}>
           <List style={{ padding: "var(--space-6) 0 0 var(--space-6)" }}>
-            {letters.map(({ from, subject }) => (
+            {letters.map(({ face, from, subject }) => (
               <ListItem key={subject}>
                 <ListRow
                   selected={subject === open}
                   onClick={() => setOpen(subject)}
                 >
-                  <Avatar name={from} />
+                  <Avatar name={from} face={face} aria-hidden />
                   <ListText title={from} description={subject} />
                 </ListRow>
               </ListItem>

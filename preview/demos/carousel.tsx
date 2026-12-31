@@ -282,7 +282,7 @@ function OneAtATime() {
                 gap: "var(--space-5)",
               }}
             >
-              <Avatar name={t.people[0]} />
+              <Avatar name={t.people[0]} face="sakura" />
               {t.teams[0]}
             </div>
           </Surface>
@@ -306,7 +306,7 @@ function OneAtATime() {
                 gap: "var(--space-5)",
               }}
             >
-              <Avatar name={t.people[1]} />
+              <Avatar name={t.people[1]} face="matcha" />
               {t.teams[1]}
             </div>
           </Surface>
@@ -330,7 +330,7 @@ function OneAtATime() {
                 gap: "var(--space-5)",
               }}
             >
-              <Avatar name={t.people[2]} />
+              <Avatar name={t.people[2]} face="mandarin" />
               {t.teams[2]}
             </div>
           </Surface>

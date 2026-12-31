@@ -278,12 +278,10 @@ function Invitation() {
         <Badge tone="info">{t.joined}</Badge>
       </div>
       <AvatarGroup>
-        <Avatar name={t.people[0]} size="small" />
-        <Avatar name={t.people[1]} size="small" />
-        <Avatar name={t.people[2]} size="small" />
-        <Avatar name={t.you} size="small" tone="accent">
-          {t.you}
-        </Avatar>
+        <Avatar name={t.people[0]} face="strawberry" size="small" />
+        <Avatar name={t.people[1]} face="matcha" size="small" />
+        <Avatar name={t.people[2]} face="kinako" size="small" />
+        <Avatar name={t.you} face="yuzu" size="small" />
       </AvatarGroup>
       <SegmentedControl
         shorten="auto"

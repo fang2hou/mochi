@@ -1,7 +1,7 @@
 import { Heart, MessagesSquare, Reply, RotateCw, Trash2 } from "lucide-react";
 import { HeartFilled } from "lucide-extended-react";
 import { type ReactNode, useRef, useState } from "react";
-import { Avatar } from "../../registry/ui/avatar";
+import type { AvatarFace } from "../../registry/ui/avatar";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { ContentTransition } from "../../registry/ui/content-transition";
@@ -161,7 +161,7 @@ export const texts = defineTexts({
 interface Remark {
   readonly id: string;
   readonly by: string;
-  readonly face: ReactNode;
+  readonly face: AvatarFace;
   readonly at: number;
   readonly text: string;
   readonly likes: number;
@@ -174,86 +174,6 @@ const column = {
   flexDirection: "column",
   gap: "var(--space-12)",
 } as const;
-
-interface FaceProps {
-  readonly ground: string;
-  readonly skin: string;
-  readonly hair: string;
-  readonly shirt: string;
-  // The hair behind the head, and what of it falls over the forehead.
-  readonly behind?: string;
-  readonly over: string;
-}
-
-function Face({ ground, skin, hair, shirt, behind, over }: FaceProps) {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      aria-hidden
-      style={{ width: "100%", height: "100%" }}
-    >
-      <path fill={ground} d="M0 0h32v32H0Z" />
-      {behind !== undefined && <path fill={hair} d={behind} />}
-      <path fill={shirt} d="M4 32c0-6 5-9 12-9s12 3 12 9Z" />
-      <path fill={skin} d="M13 18h6v5a3 3 0 0 1-6 0Z" />
-      <circle cx="16" cy="14.5" r="6.5" fill={skin} />
-      <path fill={hair} d={over} />
-    </svg>
-  );
-}
-
-const nora = (
-  <Face
-    ground="#d9e4dc"
-    skin="#efc9a4"
-    hair="#7a4a2b"
-    shirt="#3d7a83"
-    behind="M8 15c0-6 3-9.5 8-9.5s8 3.5 8 9.5v9H8Z"
-    over="M9 14.5C8.5 9 12 6.5 16 6.5s7.5 2.5 7 8c-1.5-1-2.5-2.5-3-4-2 1.5-6 2-8 1.5-.5 1-1.5 2-3 2.5Z"
-  />
-);
-
-const leo = (
-  <Face
-    ground="#e6dfc9"
-    skin="#d9a57c"
-    hair="#3a2a22"
-    shirt="#7b9a58"
-    over="M8.5 14a3.5 3.5 0 0 1 .5-5.5A4 4 0 0 1 14 5.5a4 4 0 0 1 5 .2 4 4 0 0 1 4.2 3.3A3.5 3.5 0 0 1 23.5 14c-1-1.5-1.5-2.5-3.5-3-2.5.8-5.5.8-8 0-2 .5-2.5 1.5-3.5 3Z"
-  />
-);
-
-const priya = (
-  <Face
-    ground="#d8e2ea"
-    skin="#b77c55"
-    hair="#241d1c"
-    shirt="#c9583d"
-    behind="M8 15c0-6 3-9.5 8-9.5s8 3.5 8 9.5v9H8Z"
-    over="M9 14.5C8.5 9 12 6.5 16 6.5s7.5 2.5 7 8c-1.5-1-2.5-2.5-3-4-2 1.5-6 2-8 1.5-.5 1-1.5 2-3 2.5Z"
-  />
-);
-
-const marcus = (
-  <Face
-    ground="#dfe5d3"
-    skin="#efc9a4"
-    hair="#a7a39b"
-    shirt="#35506b"
-    over="M9.2 13C9 8.5 12 6.5 16 6.5s7 2 6.8 6.5c-1.5-2.5-3-3.5-6.8-3.5S10.7 10.5 9.2 13Z"
-  />
-);
-
-const dana = (
-  <Face
-    ground="#ecd9cd"
-    skin="#f0cfae"
-    hair="#b5653b"
-    shirt="#4a5b69"
-    behind="M16 1.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z"
-    over="M9 14.5C8.5 9 12 6.5 16 6.5s7.5 2.5 7 8c-1.5-1-2.5-2.5-3-4-2 1.5-6 2-8 1.5-.5 1-1.5 2-3 2.5Z"
-  />
-);
 
 interface WriteFieldProps {
   readonly label: string;
@@ -362,11 +282,7 @@ function RemarkItem({ remark, isAnswer = false, onAnswer }: RemarkItemProps) {
   return (
     <TimelineItem
       by={remark.by}
-      leading={
-        <Avatar size={isAnswer ? "tiny" : "small"} aria-hidden>
-          {remark.face}
-        </Avatar>
-      }
+      face={remark.face}
       at={remark.at}
       trailing={
         remark.role === "author" && <Badge leading={null}>{t.author}</Badge>
@@ -487,7 +403,7 @@ function Talk() {
     {
       id: "stars",
       by: t.by3,
-      face: leo,
+      face: "matcha",
       at: new Date(2026, 11, 15, 21, 48).getTime(),
       text: t.text3,
       likes: 41,
@@ -495,7 +411,7 @@ function Talk() {
     {
       id: "noise",
       by: t.by2,
-      face: priya,
+      face: "mandarin",
       at: new Date(2026, 11, 14, 12, 6).getTime(),
       text: t.text2,
       likes: 9,
@@ -503,7 +419,7 @@ function Talk() {
         {
           id: "drivers",
           by: t.nora,
-          face: nora,
+          face: "sakura",
           at: new Date(2026, 11, 14, 13, 30).getTime(),
           text: t.answer3,
           likes: 6,
@@ -514,7 +430,7 @@ function Talk() {
     {
       id: "voices",
       by: t.by1,
-      face: marcus,
+      face: "sesame",
       at: new Date(2026, 11, 13, 8, 15).getTime(),
       text: t.text1,
       likes: 67,
@@ -522,7 +438,7 @@ function Talk() {
         {
           id: "quote",
           by: t.nora,
-          face: nora,
+          face: "sakura",
           at: new Date(2026, 11, 13, 9, 2).getTime(),
           text: t.answer1,
           likes: 12,
@@ -531,7 +447,7 @@ function Talk() {
         {
           id: "gladly",
           by: t.by1,
-          face: marcus,
+          face: "sesame",
           at: new Date(2026, 11, 13, 9, 40).getTime(),
           text: t.answer2,
           likes: 8,
@@ -542,7 +458,7 @@ function Talk() {
   const mine = (text: string): Remark => ({
     id: `mine-${nextId.current++}`,
     by: t.me,
-    face: dana,
+    face: "strawberry",
     at: Date.now(),
     text,
     likes: 0,
@@ -658,11 +574,7 @@ function SpecialCases() {
               {state === "failed" && (
                 <TimelineItem
                   by={t.me}
-                  leading={
-                    <Avatar size="small" aria-hidden>
-                      {dana}
-                    </Avatar>
-                  }
+                  face="strawberry"
                   at={new Date(2026, 11, 16, 7, 52).getTime()}
                   trailing={
                     !isPosted && <Badge tone="danger">{t.failedBadge}</Badge>
@@ -687,11 +599,7 @@ function SpecialCases() {
               )}
               <TimelineItem
                 by={t.by3}
-                leading={
-                  <Avatar size="small" aria-hidden>
-                    {leo}
-                  </Avatar>
-                }
+                face="matcha"
                 at={new Date(2026, 11, 15, 21, 48).getTime()}
               >
                 {t.text3}

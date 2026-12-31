@@ -102,7 +102,7 @@ Gold has two strengths in the dark. Small things shine and have dark letters: `-
 
 **A mark stands at the middle of the letters beside it**, not of their line boxes, with one line as with three. `PreviewCardHeader`, `ListText`, `Attachment` and the options do it. Lines of your own beside an avatar or an icon take the class `ui-ink-box`, with one element per line, in a row with `align-items: center`. A button beside a paragraph stands in the middle of all its lines too, and one that no longer fits goes below the text. A `Notice`, a toast, an `ErrorBanner` and the error under a field differ: there the sign belongs to the line of the title, or to the first line without a title, and the text begins under it. A small icon before running text that can wrap, such as the sign of a `Marker` or of an agent before its reason, takes the class `ui-line-sign`: it stands on the first line, and the others begin under its first letter. A tick or a bullet before a text belongs to its first line and stays there. In a `FormControlLabel` a `Switch` stands in the middle of label and description together, however many lines they have, while a `Checkbox` or a `Radio` stays on the line of the label.
 
-- Right: `<Avatar name={name} /><span className="ui-ink-box"><strong>{name}</strong><span className="my-note">{team}</span></span>`
+- Right: `<Avatar name={name} aria-hidden /><span className="ui-ink-box"><strong>{name}</strong><span className="my-note">{team}</span></span>`
 - Right: `<Notice title={…} actions={…}>` with a text of four lines, its sign before the title and its button beside the space between the second and the third.
 - Wrong: `margin-top: -2px` on the mark, which fits one face and one number of lines.
 - Wrong: `align-items: flex-start` around an icon and a paragraph, which leaves the icon above the letters of the first line.
@@ -220,12 +220,14 @@ A sentence that is centred is the one exception: with `text-wrap-style: var(--ce
 
 ## People
 
-**23. A person is never one character of a longer name.** `Avatar` works it out from the full name, which stays its accessible name.
+**23. A person has a picture or one of the drawn avatars, never one character of a name.** Without a picture, or when it fails to load, `Avatar` shows a mochi. `identity`, such as an id, chooses it, or else the name, so the same person has the same one everywhere; `face` names one, and `AvatarFacesProvider` adds drawings or replaces them.
 
-- Chinese, Japanese, Korean: a tag with the family name (佐藤 美咲 → 佐藤), or the whole name when the family name is one character or no space marks it (林 晓雯 → 林晓雯).
-- Latin: the initials in a square (Emma Clark → EC).
-- Right: `<AvatarGroup><Avatar name="佐藤 美咲" /><Avatar name="鈴木 健" /></AvatarGroup>`
-- Wrong: `<Avatar>佐</Avatar>`; a name tag right beside the same name in full.
+- The name is written beside it as text, and there the avatar takes `aria-hidden`, so that a person is announced once. `Timeline` and `AttendeeList` do both. Standing alone or in an `AvatarGroup` it keeps its `name` as accessible name.
+- `variant="name"` writes the short name instead (佐藤 美咲 → 佐藤, Emma Clark → EC). It is only for where no name stands near and one has to read it.
+- In an example, people side by side have different drawings; name them by `face` where the key gives the same.
+- A team, a company or an agent is no person and keeps its own sign.
+- Right: `<Avatar name={name} identity={id} src={picture} aria-hidden /><strong>{name}</strong>`
+- Wrong: `<Avatar>佐</Avatar>`; `variant="name"` right beside the same name.
 
 ## Agents
 

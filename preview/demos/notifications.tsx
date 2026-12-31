@@ -7,7 +7,7 @@ import {
   Undo2,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Avatar } from "../../registry/ui/avatar";
+import { Avatar, type AvatarFace } from "../../registry/ui/avatar";
 import { Badge } from "../../registry/ui/badge";
 import { Button, IconButton } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
@@ -357,6 +357,7 @@ interface News {
   readonly id: string;
   // Nobody where the app itself has something to say.
   readonly by?: string;
+  readonly face?: AvatarFace;
   readonly matter: string;
   readonly line: string;
   readonly verb?: string;
@@ -375,6 +376,7 @@ function useNews(): readonly News[] {
     {
       id: "budget",
       by: t.maya,
+      face: "strawberry",
       matter: t.budget,
       line: t.budgetLine,
       verb: t.budgetVerb,
@@ -384,6 +386,7 @@ function useNews(): readonly News[] {
     {
       id: "leave",
       by: t.theo,
+      face: "mugwort",
       matter: t.leave,
       line: t.leaveLine,
       verb: t.leaveVerb,
@@ -401,6 +404,7 @@ function useNews(): readonly News[] {
     {
       id: "move",
       by: t.priya,
+      face: "mandarin",
       matter: t.move,
       line: t.moveLine,
       verb: t.moveVerb,
@@ -411,6 +415,7 @@ function useNews(): readonly News[] {
     {
       id: "review",
       by: t.samuel,
+      face: "sesame",
       matter: t.review,
       line: t.reviewLine,
       verb: t.reviewVerb,
@@ -429,6 +434,7 @@ function useNews(): readonly News[] {
     {
       id: "plan",
       by: t.nora,
+      face: "sakura",
       matter: t.plan,
       line: t.planLine,
       verb: t.planVerb,
@@ -468,7 +474,7 @@ function NewsList({ news, unread, opened, onOpen }: NewsListProps) {
   const locale = useUiLocale();
   return (
     <List>
-      {news.map(({ id, by, matter, line, day, at }) => (
+      {news.map(({ id, by, face, matter, line, day, at }) => (
         <ListItem key={id}>
           <ListRow
             unread={unread.includes(id)}
@@ -478,7 +484,7 @@ function NewsList({ news, unread, opened, onOpen }: NewsListProps) {
             {by === undefined ? (
               <Icon icon={ReceiptText} sign />
             ) : (
-              <Avatar name={by} size="regular" aria-hidden />
+              <Avatar name={by} face={face} aria-hidden />
             )}
             <ListText
               title={by ?? matter}
@@ -494,7 +500,7 @@ function NewsList({ news, unread, opened, onOpen }: NewsListProps) {
 
 function Matter({ news }: { readonly news: News }) {
   const t = useTexts(texts);
-  const { by, matter, verb, text, at, facts, answers } = news;
+  const { by, face, matter, verb, text, at, facts, answers } = news;
   const [outcome, setOutcome] = useState<string>();
   const [draft, setDraft] = useState("");
   const [replies, setReplies] = useState<readonly string[]>([]);
@@ -511,14 +517,14 @@ function Matter({ news }: { readonly news: News }) {
       </CardHeader>
       <Timeline line={false}>
         <TimelineItem
-          {...(by === undefined ? { icon: ReceiptText } : { by })}
+          {...(by === undefined ? { icon: ReceiptText } : { by, face })}
           title={verb}
           at={at}
         >
           {text}
         </TimelineItem>
         {replies.map((reply, index) => (
-          <TimelineItem key={index} by={t.me} at={t.justNow}>
+          <TimelineItem key={index} by={t.me} face="plain" at={t.justNow}>
             {reply}
           </TimelineItem>
         ))}

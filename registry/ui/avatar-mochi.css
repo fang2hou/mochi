@@ -1,0 +1,139 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-avatar-mochi {
+    --ink: #4b3a30;
+    --cheek: #e8837a66;
+    --light: #fff6e6;
+    --green: #7f9a55;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--ground);
+  }
+  .ui-avatar-mochi__body {
+    fill: var(--body);
+  }
+  .ui-avatar-mochi__shade {
+    fill: var(--shade);
+  }
+  .ui-avatar-mochi__back {
+    fill: var(--shade);
+  }
+  .ui-avatar-mochi__detail {
+    fill: var(--detail);
+  }
+  .ui-avatar-mochi__light {
+    fill: var(--light);
+  }
+  .ui-avatar-mochi__green {
+    fill: var(--green);
+  }
+  .ui-avatar-mochi__cheeks {
+    fill: var(--cheek);
+  }
+  .ui-avatar-mochi__face {
+    fill: var(--ink);
+  }
+  .ui-avatar-mochi__look > path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ui-avatar-mochi__look > .ui-avatar-mochi__open {
+    fill: var(--ink);
+    stroke-width: 1.4;
+  }
+
+  .ui-avatar-mochi--plain {
+    --ground: light-dark(#dccfb9, #857862);
+    --body: light-dark(#fffcf5, #f3ebdc);
+    --shade: light-dark(#ece2d0, #d5c8b2);
+    --detail: #434a39;
+  }
+  .ui-avatar-mochi--sakura {
+    --ground: light-dark(#dfe6cf, #56604a);
+    --body: light-dark(#fad0d3, #eebfc3);
+    --shade: light-dark(#eeb0b7, #d69ba2);
+    --detail: #d9707f;
+  }
+  .ui-avatar-mochi--matcha {
+    --ground: light-dark(#f1efd9, #4c4f35);
+    --body: light-dark(#bccd86, #adbd78);
+    --shade: light-dark(#a0b46a, #8fa15c);
+    --detail: #7f9550;
+  }
+  .ui-avatar-mochi--kinako {
+    --ground: light-dark(#f3e3cf, #5e4a36);
+    --body: light-dark(#e6c594, #d9b784);
+    --shade: light-dark(#d0a871, #bd9661);
+    --detail: #b07f48;
+  }
+  .ui-avatar-mochi--sesame {
+    --ground: light-dark(#e4ded3, #8b8375);
+    --body: light-dark(#756d66, #5d5650);
+    --shade: light-dark(#5a534d, #46403b);
+    --detail: #e9dfcc;
+    --ink: #fdf3e2;
+    --cheek: #e8a08e55;
+  }
+  .ui-avatar-mochi--strawberry {
+    --ground: light-dark(#f3b9b0, #8a4f4a);
+    --body: light-dark(#fff4f0, #f6e2dc);
+    --shade: light-dark(#fbdcd6, #dfbfb8);
+    --detail: #d9524f;
+  }
+  .ui-avatar-mochi--yuzu {
+    --ground: light-dark(#d5e0cd, #4d5c4c);
+    --body: light-dark(#f7ea9f, #ebdc8c);
+    --shade: light-dark(#e3cf72, #cbb75f);
+    --detail: #6f9152;
+  }
+  .ui-avatar-mochi--chocolate {
+    --ground: light-dark(#ecd3c0, #9a7b66);
+    --body: light-dark(#a57a5e, #8d654c);
+    --shade: light-dark(#875f47, #6f4c39);
+    --detail: #63412f;
+    --ink: #fff0de;
+    --cheek: #f0a08a66;
+  }
+  .ui-avatar-mochi--chestnut {
+    --ground: light-dark(#d3d5b3, #63654a);
+    --body: light-dark(#f3dfc0, #e4cfae);
+    --shade: light-dark(#dfc298, #c7aa80);
+    --detail: #96592f;
+    --light: #c48a57;
+  }
+  .ui-avatar-mochi--mugwort {
+    --ground: light-dark(#ece2d2, #544d40);
+    --body: light-dark(#90a678, #829869);
+    --shade: light-dark(#748b5d, #687d52);
+    --detail: #6d3f3a;
+    --ink: #33372a;
+  }
+  .ui-avatar-mochi--mandarin {
+    --ground: light-dark(#fde5cf, #6d4a30);
+    --body: light-dark(#f8b471, #eba462);
+    --shade: light-dark(#e6954b, #cc813c);
+    --detail: #6f9152;
+  }
+  .ui-avatar-mochi--red-bean {
+    --ground: light-dark(#dcaba0, #744b45);
+    --body: light-dark(#fbeade, #efdbcd);
+    --shade: light-dark(#ecd0c0, #d3b5a5);
+    --detail: #7b3e3b;
+  }
+
+  /* As small as beside an answer only the body and the face are left, and both are larger. */
+  .ui-avatar--tiny .ui-avatar-mochi__whole {
+    transform: translate(-7px, -7px) scale(1.14);
+  }
+  .ui-avatar--tiny .ui-avatar-mochi__cheeks {
+    display: none;
+  }
+  .ui-avatar--tiny .ui-avatar-mochi__look {
+    transform: scale(1.3);
+  }
+}

@@ -2,7 +2,7 @@
 
 import { Check, Clock, Moon, X } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import { Avatar } from "./avatar";
+import { Avatar, type AvatarFace } from "./avatar";
 import { Badge } from "./badge";
 import { DrawnCheck } from "./feedback";
 import { Icon } from "./icon";
@@ -18,6 +18,8 @@ export interface Attendee {
   readonly id: string;
   readonly name: string;
   readonly src?: string;
+  // Without a picture `id` chooses a drawing, unless one is named here.
+  readonly face?: AvatarFace;
   // Where the person is, where that is another place than here.
   readonly place?: string;
   // What the clock says there: "Wed 08:00".
@@ -149,9 +151,16 @@ export function AttendeeList({
   };
   return (
     <ul {...rest} className={classes("ui-attendee-list", className)}>
-      {people.map(({ id, name, src, place, time, state, note }) => (
+      {people.map(({ id, name, src, face, place, time, state, note }) => (
         <li key={id} className="ui-attendee-list__person" data-state={state}>
-          <Avatar name={name} src={src} size="compact" aria-hidden />
+          <Avatar
+            name={name}
+            identity={id}
+            face={face}
+            src={src}
+            size="compact"
+            aria-hidden
+          />
           <span className="ui-attendee-list__lines ui-ink-box">
             <span className="ui-attendee-list__name">{name}</span>
             {(note !== undefined ||

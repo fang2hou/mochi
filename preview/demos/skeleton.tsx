@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Avatar } from "../../registry/ui/avatar";
+import { Avatar, type AvatarFace } from "../../registry/ui/avatar";
 import { Badge, type BadgeProps } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import {
@@ -223,14 +223,16 @@ function Text() {
 function Person({
   name,
   team,
+  face,
 }: {
   readonly name: string;
   readonly team: string;
+  readonly face: AvatarFace;
 }) {
   return (
     <ListItem>
       <ListRow render={<div />}>
-        <Avatar name={name} />
+        <Avatar name={name} face={face} aria-hidden />
         <ListText title={name} description={team} />
       </ListRow>
     </ListItem>
@@ -243,9 +245,9 @@ function Rows() {
     <div style={pair}>
       <SkeletonShape shape="row" />
       <List>
-        <Person name={t.people[0][0]} team={t.people[0][1]} />
-        <Person name={t.people[1][0]} team={t.people[1][1]} />
-        <Person name={t.people[2][0]} team={t.people[2][1]} />
+        <Person name={t.people[0][0]} team={t.people[0][1]} face="strawberry" />
+        <Person name={t.people[1][0]} team={t.people[1][1]} face="matcha" />
+        <Person name={t.people[2][0]} team={t.people[2][1]} face="chestnut" />
       </List>
     </div>
   );
@@ -562,9 +564,17 @@ function OneView() {
             <CardDescription style={paragraph}>{t.cardText}</CardDescription>
           </Card>
           <List>
-            <Person name={t.people[0][0]} team={t.people[0][1]} />
-            <Person name={t.people[1][0]} team={t.people[1][1]} />
-            <Person name={t.people[2][0]} team={t.people[2][1]} />
+            <Person
+              name={t.people[0][0]}
+              team={t.people[0][1]}
+              face="strawberry"
+            />
+            <Person name={t.people[1][0]} team={t.people[1][1]} face="matcha" />
+            <Person
+              name={t.people[2][0]}
+              team={t.people[2][1]}
+              face="chestnut"
+            />
           </List>
         </div>
       </ContentTransition>

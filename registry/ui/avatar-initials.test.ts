@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { needsTag, shortNameOf } from "./avatar-initials";
+import { chosenBy, needsTag, shortNameOf } from "./avatar-initials";
 
 test("takes the family name of an East Asian name, and the whole name when that is one character", () => {
   expect(shortNameOf("佐藤 美咲")).toBe("佐藤");
@@ -28,4 +28,14 @@ test("gives a tag to names and to words, not to initials", () => {
   expect(needsTag("EC")).toBe(false);
   expect(needsTag("+3")).toBe(false);
   expect(needsTag("")).toBe(false);
+});
+
+test("gives a person the same drawing every time, and makes use of all", () => {
+  const names = ["plain", "sakura", "matcha", "kinako"];
+  expect(chosenBy("u-1", names)).toBe(chosenBy(" u-1 ", names));
+  const all = Array.from({ length: 200 }, (_, at) =>
+    chosenBy(`u-${at}`, names),
+  );
+  expect(new Set(all).size).toBe(names.length);
+  expect(chosenBy("u-1", [])).toBeUndefined();
 });
