@@ -5,8 +5,8 @@
 }
 
 .pv-ringing__news.ui-list {
-  width: 252px;
-  padding: 6px;
+  width: 272px;
+  padding: 6px 16px;
   border-radius: calc(var(--radius-button) + 6px * var(--squircle-offset));
   corner-shape: squircle;
   background: var(--color-popover);
