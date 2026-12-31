@@ -12,7 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Avatar } from "./avatar";
+import { Avatar, type AvatarFace } from "./avatar";
 import { Icon } from "./icon";
 import { classes } from "./part";
 import { StateSign, type StateTone } from "./state-sign";
@@ -78,6 +78,10 @@ function Entries({
 export interface TimelineItemProps extends Omit<ComponentProps<"li">, "title"> {
   // Who said or did it. Their avatar is the mark, unless there is another one.
   readonly by?: string;
+  // What stays the same about them, such as an id, and chooses their drawing; without it `by` does.
+  readonly byId?: string;
+  // One drawing by its name instead.
+  readonly face?: AvatarFace;
   // What happened: a sentence that goes on after `by`, or alone the title of the text below it.
   readonly title?: ReactNode;
   // When. A number is written as day and time; anything else, such as a `DateLabel`, stands there as it is.
@@ -98,6 +102,8 @@ export interface TimelineItemProps extends Omit<ComponentProps<"li">, "title"> {
 
 export function TimelineItem({
   by,
+  byId,
+  face,
   title,
   at,
   trailing,
@@ -132,9 +138,18 @@ export function TimelineItem({
       <StateSign tone={tone} />
     ) : (
       by !== undefined && (
-        <Avatar name={by} size={isAnswer ? "tiny" : "small"} aria-hidden />
+        <Avatar
+          name={by}
+          identity={byId}
+          face={face}
+          size={isAnswer ? "tiny" : "small"}
+        />
       )
     ));
+  // Their name stands beside it.
+  const isPerson =
+    by !== undefined &&
+    (leading !== undefined || (icon === undefined && tone === undefined));
   const isTitle = by === undefined && children !== undefined;
   return (
     <li
@@ -143,7 +158,7 @@ export function TimelineItem({
       data-arrives={arrives || undefined}
     >
       <div className="ui-timeline__mark">
-        <span className="ui-timeline__sign">
+        <span className="ui-timeline__sign" aria-hidden={isPerson || undefined}>
           {mark === false ? <span className="ui-timeline__point" /> : mark}
         </span>
       </div>

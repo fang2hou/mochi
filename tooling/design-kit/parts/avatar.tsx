@@ -65,7 +65,7 @@ export default describePart({
     if (content === "picture")
       return <Avatar name="Owen Clarke" src={portrait} {...look} />;
     return (
-      <Avatar name="Maya Reed" {...look}>
+      <Avatar name="Maya Reed" variant="name" {...look}>
         {content === "short name" ? "Reed" : undefined}
       </Avatar>
     );

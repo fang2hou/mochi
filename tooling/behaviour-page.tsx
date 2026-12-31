@@ -50,6 +50,7 @@ import {
 } from "../registry/ui/select";
 import { type ClockRange, TimePicker } from "../registry/ui/time-picker";
 import { TimeRangePicker } from "../registry/ui/time-range-picker";
+import { Avatar } from "../registry/ui/avatar";
 import { Timeline, TimelineItem } from "../registry/ui/timeline";
 import { TransitTrips } from "../registry/ui/transit-card";
 import { TripTimeline } from "../registry/ui/trip-timeline";
@@ -204,6 +205,16 @@ const writtenInPlace =
   "Launch の導入時期と開発チームの役割分担を先方に確認する。既存システムとの連携もあわせて聞いておく";
 
 export const cases = {
+  "broken-picture": () => (
+    <>
+      <Avatar name="Emma Clark" identity="u-1" />
+      <Avatar
+        name="Emma Hughes"
+        identity="u-1"
+        src="data:image/png;base64,AAAA"
+      />
+    </>
+  ),
   "time-range": () => (
     <TimePicker
       mode="range"

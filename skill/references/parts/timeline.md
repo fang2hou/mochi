@@ -15,8 +15,10 @@ Files: `timeline.tsx`, `timeline.css`. Comes with: `avatar`, `icon`, `part`, `st
 - `Timeline`: `line?: boolean`, `timeZone?: string`; plus the props of `<ol>`
   - `line`: Joins the marks: one thing after another, such as releases or the history of a record. Off for a talk, where each entry stands for itself.
   - `timeZone`: Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
-- `TimelineItem`: `by?: string`, `title?: ReactNode`, `at?: ReactNode`, `trailing?: ReactNode`, `tone?: StateTone`, `icon?: LucideIcon`, `leading?: ReactNode`, `actions?: ReactNode`, `replies?: ReactNode`, `repliesLabel?: string`; plus the props of `<li>`
+- `TimelineItem`: `by?: string`, `byId?: string`, `face?: AvatarFace`, `title?: ReactNode`, `at?: ReactNode`, `trailing?: ReactNode`, `tone?: StateTone`, `icon?: LucideIcon`, `leading?: ReactNode`, `actions?: ReactNode`, `replies?: ReactNode`, `repliesLabel?: string`; plus the props of `<li>`
   - `by`: Who said or did it. Their avatar is the mark, unless there is another one.
+  - `byId`: What stays the same about them, such as an id, and chooses their drawing; without it `by` does.
+  - `face`: One drawing by its name instead.
   - `title`: What happened: a sentence that goes on after `by`, or alone the title of the text below it.
   - `at`: When. A number is written as day and time; anything else, such as a `DateLabel`, stands there as it is.
   - `trailing`: At the end of the line of the title, such as a badge.
@@ -27,6 +29,7 @@ Files: `timeline.tsx`, `timeline.css`. Comes with: `avatar`, `icon`, `part`, `st
 
 ## Types
 
+- `AvatarFace`: `MochiFace | (string & {})`
 - `StateTone`: `"neutral" | "info" | "success" | "warning" | "danger" | "ai"`
 
 ## Sample

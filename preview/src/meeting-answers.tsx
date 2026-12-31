@@ -5,6 +5,7 @@ import {
 } from "../../registry/ui/attendee-list";
 import type { WorkProps } from "./chat-works";
 import { useTexts } from "./language";
+import { meetingFaces } from "./meeting-faces";
 import { meetingTexts } from "./meeting-texts";
 import type { PersonId } from "./meeting-times";
 import "./time-work.css";
@@ -49,6 +50,7 @@ export function MeetingAnswers({
         return {
           id,
           name: t.people[id].name,
+          face: meetingFaces[id],
           place: t.people[id].place,
           state,
           note: state === "declined" ? t.declined : undefined,

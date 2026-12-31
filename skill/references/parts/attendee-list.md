@@ -17,7 +17,8 @@ Files: `attendee-list.tsx`, `attendee-list.css`. Comes with: `avatar`, `badge`, 
 
 ## Types
 
-- `Attendee`: `{ id: string; name: string; src?: string; place?: string; time?: string; state?: AttendeeState; note?: ReactNode }`
+- `Attendee`: `{ id: string; name: string; src?: string; face?: AvatarFace; place?: string; time?: string; state?: AttendeeState; note?: ReactNode }`
+- `AvatarFace`: `MochiFace | (string & {})`
 - `AttendeeState`: `"free" | "busy" | "off" | "night" | "waiting" | "accepted" | "declined"`
 
 ## Sample
@@ -40,6 +41,7 @@ import { AttendeeList } from "./attendee-list";
     {
       id: "mateo",
       name: "Mateo Reyes",
+      face: "yuzu",
       state: count > 2 ? "accepted" : "waiting",
     },
   ]}

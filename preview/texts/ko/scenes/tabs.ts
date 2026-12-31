@@ -10,6 +10,5 @@ export default {
       ["10:15", "시안 공유"],
       ["11:00", "질의응답"],
     ],
-    names: ["서연", "지훈", "수빈"],
   },
 } satisfies FurtherTexts<typeof import("../../../scenes/tabs")>;

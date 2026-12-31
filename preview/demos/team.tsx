@@ -15,7 +15,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "../../registry/ui/alert-dialog";
-import { Avatar } from "../../registry/ui/avatar";
+import { Avatar, type AvatarFace } from "../../registry/ui/avatar";
 import { Badge } from "../../registry/ui/badge";
 import { Button } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
@@ -266,6 +266,7 @@ type Role = "owner" | "admin" | "member" | "guest";
 interface Person {
   readonly mail: string;
   readonly name: string;
+  readonly face?: AvatarFace;
   readonly role: Role;
 }
 
@@ -343,7 +344,12 @@ function MemberRow({ person, onRole, onRemove }: MemberRowProps) {
   const label = t.roleOf(person.name);
   return (
     <li style={row}>
-      <Avatar name={person.name} />
+      <Avatar
+        name={person.name}
+        identity={person.mail}
+        face={person.face}
+        aria-hidden
+      />
       <div style={besideSign}>
         <span className="ui-ink-box" style={{ flex: "1 1 auto" }}>
           <strong style={{ display: "block", overflowWrap: "anywhere" }}>
@@ -632,11 +638,11 @@ function RemoveDialog({
 function usePeople(): readonly Person[] {
   const t = useTexts(texts);
   return [
-    { mail: t.m1, name: t.p1, role: "owner" },
-    { mail: t.m2, name: t.p2, role: "admin" },
-    { mail: t.m3, name: t.p3, role: "member" },
-    { mail: t.m4, name: t.p4, role: "member" },
-    { mail: t.m5, name: t.p5, role: "guest" },
+    { mail: t.m1, name: t.p1, face: "yuzu", role: "owner" },
+    { mail: t.m2, name: t.p2, face: "sakura", role: "admin" },
+    { mail: t.m3, name: t.p3, face: "matcha", role: "member" },
+    { mail: t.m4, name: t.p4, face: "chocolate", role: "member" },
+    { mail: t.m5, name: t.p5, face: "strawberry", role: "guest" },
   ];
 }
 

@@ -32,6 +32,11 @@ const inside = (
 /** What the parts do among themselves. A new line here needs a reason why no prop and no token will do. */
 export const excusedInParts: readonly Excuse[] = [
   {
+    in: "avatar-mochi.css",
+    rule: "color",
+    because: "Drawings, which keep their colours in every theme.",
+  },
+  {
     in: /\/(?:combobox|metadata|postal-code-field|address-postal-code)\.tsx$/,
     rule: "class",
     names: [

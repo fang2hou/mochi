@@ -1160,3 +1160,14 @@ test("a block too low for its sentence says it in a tooltip", () =>
     await hint.waitFor();
     expect(await hint.textContent()).toBe("Unavailable: Grace, Daniel");
   }));
+
+test("a person has one drawing, on a server too and when the picture fails", () =>
+  on("broken-picture", async (page) => {
+    const drawn = page.locator(".ui-avatar-mochi");
+    await drawn.nth(1).waitFor();
+    const [one, other] = await drawn.evaluateAll((all) =>
+      all.map((each) => each.getAttribute("class")),
+    );
+    expect(other).toBe(one);
+    expect(fromServer("broken-picture")).toContain(one!);
+  }));

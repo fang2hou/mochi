@@ -608,6 +608,7 @@ function Reviews() {
       <Timeline line={false} style={{ marginTop: "var(--space-8)" }}>
         <TimelineItem
           by={t.r1by}
+          face="chestnut"
           at={new Date(2026, 11, 19, 18, 42).getTime()}
           trailing={<Rating size="small" value={5} />}
         >
@@ -615,6 +616,7 @@ function Reviews() {
         </TimelineItem>
         <TimelineItem
           by={t.r2by}
+          face="sakura"
           at={new Date(2026, 11, 11, 9, 15).getTime()}
           trailing={<Rating size="small" value={4} />}
           replies={
@@ -633,6 +635,7 @@ function Reviews() {
           <>
             <TimelineItem
               by={t.r3by}
+              face="matcha"
               at={new Date(2026, 10, 30, 12, 20).getTime()}
               trailing={<Rating size="small" value={4} />}
             >
@@ -640,6 +643,7 @@ function Reviews() {
             </TimelineItem>
             <TimelineItem
               by={t.r4by}
+              face="sesame"
               at={new Date(2026, 10, 24, 20, 8).getTime()}
               trailing={<Rating size="small" value={5} />}
             >

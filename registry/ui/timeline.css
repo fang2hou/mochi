@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  /* The marks share a column as wide as the widest of them, for a name in ideographs has a wider avatar. */
+  /* The marks share a column as wide as the widest of them. */
   .ui-timeline {
     --timeline-apart: var(--space-12);
 

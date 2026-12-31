@@ -15,7 +15,7 @@ import {
   AccordionTrigger,
 } from "../../registry/ui/accordion";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
-import { Avatar } from "../../registry/ui/avatar";
+import { Avatar, type AvatarFace } from "../../registry/ui/avatar";
 import { Badge } from "../../registry/ui/badge";
 import { Button, IconButton } from "../../registry/ui/button";
 import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
@@ -279,6 +279,7 @@ interface Entry {
   readonly id: string;
   readonly kind: "said" | "note" | "status" | "owner";
   readonly by: string;
+  readonly face: AvatarFace;
   // Without it, it has just been written.
   readonly at?: number;
   readonly text: string;
@@ -293,7 +294,7 @@ const column = {
 
 function EntryItem({ entry }: { readonly entry: Entry }) {
   const t = useTexts(texts);
-  const { kind, by, at = t.justNow, text, files = [] } = entry;
+  const { kind, by, face, at = t.justNow, text, files = [] } = entry;
   if (kind === "status" || kind === "owner")
     return (
       <TimelineItem
@@ -311,13 +312,14 @@ function EntryItem({ entry }: { readonly entry: Entry }) {
     </AttachmentList>
   );
   return kind === "said" ? (
-    <TimelineItem by={by} at={at}>
+    <TimelineItem by={by} face={face} at={at}>
       {text}
       {attached}
     </TimelineItem>
   ) : (
     <TimelineItem
       by={by}
+      face={face}
       at={at}
       trailing={
         <Badge leading={<Icon icon={Lock} size={12} />}>{t.teamOnly}</Badge>
@@ -502,7 +504,7 @@ function About() {
             gap: "var(--space-5)",
           }}
         >
-          <Avatar name={t.elena} size="small" aria-hidden />
+          <Avatar name={t.elena} face="yuzu" size="small" aria-hidden />
           <strong>{t.elena}</strong>
         </div>
         <DescriptionList
@@ -546,6 +548,7 @@ function Request() {
       id: "ask",
       kind: "said",
       by: t.elena,
+      face: "yuzu",
       at: new Date(2026, 11, 17, 8, 52).getTime(),
       text: t.ask,
       files: [t.askFile],
@@ -554,6 +557,7 @@ function Request() {
       id: "took",
       kind: "owner",
       by: t.ben,
+      face: "mugwort",
       at: new Date(2026, 11, 17, 9, 4).getTime(),
       text: t.took,
     },
@@ -561,6 +565,7 @@ function Request() {
       id: "note",
       kind: "note",
       by: t.ben,
+      face: "mugwort",
       at: new Date(2026, 11, 17, 9, 6).getTime(),
       text: t.note,
     },
@@ -568,19 +573,21 @@ function Request() {
       id: "note2",
       kind: "note",
       by: t.mia,
+      face: "strawberry",
       at: new Date(2026, 11, 17, 9, 31).getTime(),
       text: t.note2,
       files: [t.noteFile],
     },
   ]);
 
-  const add = (...added: readonly Omit<Entry, "id" | "by" | "at">[]) =>
+  const add = (...added: readonly Omit<Entry, "id" | "by" | "face" | "at">[]) =>
     setEntries((now) => [
       ...now,
       ...added.map((entry) => ({
         ...entry,
         id: `new-${nextId.current++}`,
         by: t.ben,
+        face: "mugwort" as const,
       })),
     ]);
   const statuses = {
@@ -717,12 +724,14 @@ function RequestStates() {
           <Timeline>
             <TimelineItem
               by={t.elena}
+              face="yuzu"
               at={new Date(2026, 11, 17, 8, 52).getTime()}
             >
               {t.ask}
             </TimelineItem>
             <TimelineItem
               by={t.ben}
+              face="mugwort"
               at={new Date(2026, 11, 17, 9, 40).getTime()}
               trailing={
                 state === "sent" && <Badge tone="success">{t.sentNow}</Badge>
@@ -752,6 +761,7 @@ function RequestStates() {
               <>
                 <TimelineItem
                   by={t.elena}
+                  face="yuzu"
                   at={new Date(2026, 11, 17, 10, 12).getTime()}
                 >
                   {t.thanks}
@@ -759,6 +769,7 @@ function RequestStates() {
                 <TimelineItem
                   tone="success"
                   by={t.elena}
+                  face="yuzu"
                   title={t.solvedBy}
                   at={new Date(2026, 11, 17, 10, 13).getTime()}
                   actions={

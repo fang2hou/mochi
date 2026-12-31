@@ -28,6 +28,7 @@ import { useUiLocale } from "../../registry/ui/ui-text";
 import type { WorkProps } from "./chat-works";
 import { JointedText } from "./jointed-text";
 import { useTexts } from "./language";
+import { meetingFaces } from "./meeting-faces";
 import { meetingTexts, type MeetingTexts } from "./meeting-texts";
 import {
   type Changes,
@@ -182,6 +183,7 @@ export function MeetingTime({
       return {
         id,
         name: t.people[id].name,
+        face: meetingFaces[id],
         place: t.people[id].place,
         time:
           there === undefined

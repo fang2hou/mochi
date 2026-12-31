@@ -203,17 +203,24 @@ function Comments() {
       <Timeline line={false}>
         <TimelineItem
           by={t.anna}
+          face="strawberry"
           at={new Date(2026, 11, 17, 10, 24).getTime()}
           replies={
             <>
               <TimelineItem
                 by={t.ben}
+                face="mugwort"
                 at={new Date(2026, 11, 17, 11, 5).getTime()}
               >
                 {t.reply1}
               </TimelineItem>
               {answers.map((answer) => (
-                <TimelineItem key={answer.at} by={t.me} at={answer.at}>
+                <TimelineItem
+                  key={answer.at}
+                  by={t.me}
+                  face="plain"
+                  at={answer.at}
+                >
                   {answer.text}
                 </TimelineItem>
               ))}
@@ -224,6 +231,7 @@ function Comments() {
         </TimelineItem>
         <TimelineItem
           by={t.clara}
+          face="yuzu"
           at={new Date(2026, 11, 17, 14, 40).getTime()}
         >
           {t.comment2}
@@ -294,6 +302,7 @@ function Ticket() {
     <Timeline style={{ width: 520 }}>
       <TimelineItem
         by={t.anna}
+        face="strawberry"
         at={new Date(2026, 11, 17, 8, 52).getTime()}
         actions={
           <Button tone="secondary" size="compact">
@@ -310,6 +319,7 @@ function Ticket() {
       />
       <TimelineItem
         by={t.ben}
+        face="mugwort"
         at={new Date(2026, 11, 17, 9, 10).getTime()}
         trailing={<Badge>{t.internal}</Badge>}
       >
@@ -321,7 +331,11 @@ function Ticket() {
           {t.note}
         </Surface>
       </TimelineItem>
-      <TimelineItem by={t.ben} at={new Date(2026, 11, 17, 9, 24).getTime()}>
+      <TimelineItem
+        by={t.ben}
+        face="mugwort"
+        at={new Date(2026, 11, 17, 9, 24).getTime()}
+      >
         {t.answer}
       </TimelineItem>
     </Timeline>

@@ -182,7 +182,7 @@ export default {
     ],
   },
   avatar: {
-    use: "Represent people with photos or initials",
+    use: "Represent people with photos or drawn avatars",
     words: [
       "avatar",
       "photo",

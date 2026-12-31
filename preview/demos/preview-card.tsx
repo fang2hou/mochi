@@ -195,7 +195,9 @@ function Basic() {
         {t.personLink}
       </PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHeader mark={<Avatar name={t.person} />}>
+        <PreviewCardHeader
+          mark={<Avatar name={t.person} face="sakura" aria-hidden />}
+        >
           <PreviewCardTitle>{t.person}</PreviewCardTitle>
           <PreviewCardMeta items={[t.planningDept, t.manager]} />
         </PreviewCardHeader>
@@ -249,7 +251,7 @@ function InAText() {
       {t.p1}
       <Linked
         to={t.personLink}
-        mark={<Avatar name={t.person} />}
+        mark={<Avatar name={t.person} face="sakura" aria-hidden />}
         title={t.person}
         detail={[t.planningDept, t.manager]}
         text={t.personNote}
@@ -331,7 +333,9 @@ function Beside() {
         {t.personLink}
       </PreviewCardTrigger>
       <PreviewCardContent side="right">
-        <PreviewCardHeader mark={<Avatar name={t.person} />}>
+        <PreviewCardHeader
+          mark={<Avatar name={t.person} face="sakura" aria-hidden />}
+        >
           <PreviewCardTitle>{t.person}</PreviewCardTitle>
           <PreviewCardMeta items={[t.planningDept, t.manager]} />
         </PreviewCardHeader>
@@ -410,7 +414,9 @@ function NameOnly() {
         {t.colleague}
       </PreviewCardTrigger>
       <PreviewCardContent>
-        <PreviewCardHeader mark={<Avatar name={t.colleague} />}>
+        <PreviewCardHeader
+          mark={<Avatar name={t.colleague} face="mugwort" aria-hidden />}
+        >
           <PreviewCardTitle>{t.colleague}</PreviewCardTitle>
           <PreviewCardMeta items={[t.support]} />
         </PreviewCardHeader>
