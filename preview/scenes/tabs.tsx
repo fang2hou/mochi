@@ -14,7 +14,6 @@ export const texts = defineTexts({
       ["10:15", "新商品"],
       ["11:00", "質問"],
     ],
-    names: ["佐藤", "高橋", "中村"],
   },
   zh: {
     label: "会议",
@@ -25,7 +24,6 @@ export const texts = defineTexts({
       ["10:15", "看新样品"],
       ["11:00", "提问"],
     ],
-    names: ["晓雯", "陈宇", "思远"],
   },
   en: {
     label: "Meeting",
@@ -36,9 +34,10 @@ export const texts = defineTexts({
       ["10:15", "Samples"],
       ["11:00", "Q & A"],
     ],
-    names: ["EF", "OC", "SW"],
   },
 });
+
+const faces = ["strawberry", "matcha", "yuzu"] as const;
 
 export default function TabsScene() {
   const t = useTexts(texts);
@@ -63,10 +62,8 @@ export default function TabsScene() {
           </TabsPanel>
           <TabsPanel value="people">
             <div className="pv-folder__people">
-              {t.names.map((name) => (
-                <Avatar key={name} size="large">
-                  {name}
-                </Avatar>
+              {faces.map((face) => (
+                <Avatar key={face} size="large" face={face} />
               ))}
             </div>
           </TabsPanel>

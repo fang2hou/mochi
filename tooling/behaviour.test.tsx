@@ -1208,3 +1208,14 @@ test("a list in a drawer scrolls under a slanted flick, and a swipe aside still 
       },
     },
   ));
+
+test("a person has one drawing, on a server too and when the picture fails", () =>
+  on("broken-picture", async (page) => {
+    const drawn = page.locator(".ui-avatar-mochi");
+    await drawn.nth(1).waitFor();
+    const [one, other] = await drawn.evaluateAll((all) =>
+      all.map((each) => each.getAttribute("class")),
+    );
+    expect(other).toBe(one);
+    expect(fromServer("broken-picture")).toContain(one!);
+  }));

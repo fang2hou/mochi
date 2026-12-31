@@ -780,9 +780,9 @@ function Person({ subject }: { readonly subject?: SubjectId | undefined }) {
           }}
         >
           <AvatarGroup>
-            <Avatar name={t.sam} size="small" />
-            <Avatar name={t.ida} size="small" />
-            <Avatar name={t.leo} size="small" />
+            <Avatar name={t.sam} face="matcha" size="small" />
+            <Avatar name={t.ida} face="sakura" size="small" />
+            <Avatar name={t.leo} face="chestnut" size="small" />
           </AvatarGroup>
           <div>
             <strong style={{ display: "block" }}>{t.person}</strong>

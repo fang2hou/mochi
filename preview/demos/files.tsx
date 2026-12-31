@@ -805,13 +805,18 @@ function ShareDialog({ entries, open, onOpenChange }: ShareDialogProps) {
           <section style={{ ...column, gap: "var(--space-4)" }}>
             <strong>{t.withAccess}</strong>
             <div style={row}>
-              <Avatar name={t.me} size="small" aria-hidden />
+              <Avatar name={t.me} face="plain" size="small" aria-hidden />
               <span style={{ flex: 1 }}>{t.me}</span>
               <span style={{ color: "var(--color-text-2)" }}>{t.owner}</span>
             </div>
             {guests.map((guest) => (
               <div key={guest.value} style={row}>
-                <Avatar name={guest.label} size="small" aria-hidden />
+                <Avatar
+                  name={guest.label}
+                  identity={guest.value}
+                  size="small"
+                  aria-hidden
+                />
                 <span
                   style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}
                 >

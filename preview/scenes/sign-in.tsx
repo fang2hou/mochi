@@ -30,7 +30,7 @@ export default function SignInScene() {
   return (
     <Scene name="sign-in" beat={beat} ground="desk">
       <div className="pv-welcome">
-        <Avatar size="large" name={t.name} />
+        <Avatar size="large" name={t.name} face="strawberry" />
         <strong className="pv-welcome__words">{t.welcome}</strong>
         <FeedbackButton
           tone="primary"

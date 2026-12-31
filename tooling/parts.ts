@@ -363,7 +363,7 @@ const id = toast.add({
     use: "Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.",
   },
   avatar: {
-    use: "A person’s photo, short name, or initials; group with `AvatarGroup`.",
+    use: "A person’s photo or a drawn default avatar that stays the same for them; group with `AvatarGroup`.",
   },
   progress: {
     use: "Task completion progress.",
@@ -762,6 +762,10 @@ const id = toast.add({
   "voice-conversation": {
     use: "Live voice mode replacing the chat thread: a mochi that listens, thinks, and speaks, with subtitles, mute, interrupt, and end controls. Spoken turns stay in the thread as regular messages.",
     not: "dictating one message (`dictation`) or a call with people.",
+  },
+  "avatar-mochi": {
+    use: "The drawn default avatars of `avatar`, by name.",
+    not: "the face of an agent (`voice-avatar`).",
   },
   "voice-avatar": {
     use: "Standalone mochi avatar from `voice-conversation` at any size, rendered flat in two colors: white while listening or thinking, and glossy theme accent while speaking (honey in ink and gold).",

@@ -10,6 +10,5 @@ export default {
       ["10:15", "試用展示"],
       ["11:00", "問答"],
     ],
-    names: ["陳", "許", "黃"],
   },
 } satisfies FurtherTexts<typeof import("../../../scenes/tabs")>;

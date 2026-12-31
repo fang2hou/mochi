@@ -41,18 +41,21 @@ export function EventPiece() {
           variants={[t.going(others), t.going(others + 1)]}
         />
         <AvatarGroup>
-          {t.people.slice(1, 4).map(({ name }) => (
-            <Avatar key={name} name={name} size="small" />
+          {t.people.slice(1, 4).map(({ name }, index) => (
+            <Avatar
+              key={name}
+              name={name}
+              face={(["matcha", "sakura", "chestnut"] as const)[index]}
+              size="small"
+            />
           ))}
           <Avatar
             className="pv-event__you"
             name={t.you}
             size="small"
-            tone="accent"
+            face="strawberry"
             aria-hidden={!going}
-          >
-            {t.you}
-          </Avatar>
+          />
         </AvatarGroup>
       </div>
       <SegmentedControl

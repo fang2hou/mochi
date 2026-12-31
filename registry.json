@@ -41,6 +41,7 @@
         "fang2hou/mochi/availability-times",
         "fang2hou/mochi/avatar",
         "fang2hou/mochi/avatar-initials",
+        "fang2hou/mochi/avatar-mochi",
         "fang2hou/mochi/badge",
         "fang2hou/mochi/bar",
         "fang2hou/mochi/bar-code",
@@ -1171,11 +1172,12 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "A person’s photo, short name, or initials; group with AvatarGroup.",
+      "description": "A person’s photo or a drawn default avatar that stays the same for them; group with AvatarGroup.",
       "categories": ["text"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/avatar-initials",
+        "fang2hou/mochi/avatar-mochi",
         "fang2hou/mochi/part",
         "fang2hou/mochi/theme"
       ],
@@ -1203,6 +1205,29 @@
           "path": "registry/ui/avatar-initials.ts",
           "type": "registry:ui",
           "target": "@ui/avatar-initials.ts"
+        }
+      ]
+    },
+    {
+      "name": "avatar-mochi",
+      "type": "registry:ui",
+      "title": "avatar-mochi",
+      "description": "The drawn default avatars of avatar, by name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/soft-shape",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/avatar-mochi.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar-mochi.tsx"
+        },
+        {
+          "path": "registry/ui/avatar-mochi.css",
+          "type": "registry:ui",
+          "target": "@ui/avatar-mochi.css"
         }
       ]
     },

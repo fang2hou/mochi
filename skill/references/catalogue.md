@@ -83,7 +83,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 
 ## Text and marks
 
-- `avatar`: A person’s photo, short name, or initials; group with `AvatarGroup`.
+- `avatar`: A person’s photo or a drawn default avatar that stays the same for them; group with `AvatarGroup`.
 - `chip`: An attribute, topic, or tag alongside others. `onRemove` adds a button that takes it off, such as an active filter. Not for: status (`badge`) or filter buttons (`toggle`).
 - `code-block`: Code snippet with filename and copy button (`CodeBlock`), or a one-line command (`CodeCommand`). Not for: keyboard shortcuts (`kbd`) or editable code.
 - `icon`: Renders any Lucide icon at five sizes with matched stroke widths. Use `lucide-react` outlines by default; use `lucide-extended-react` filled icons for active states (`pressedIcon` on `toggle`) and duotone icons for large, subtle spots like an `empty-state` (20 px and up, best in light mode). Not for: icons on tinted tiles (except the type icon in `preview-card`), or agent, reasoning, and voice icons (`agent-icons`).
@@ -213,6 +213,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `address-root`: Provides the state and actions of `Address` to its compound parts.
 - `address-texts`: The words the parts of `address-field` share, in every language.
 - `announcement`: Polite screen reader live-region announcement for state changes without visible text. Not for: errors (`notice`) or toasts (`toast`), which already announce.
+- `avatar-mochi`: The drawn default avatars of `avatar`, by name. Not for: the face of an agent (`voice-avatar`).
 - `bar-code`: Encodes text as Code 128 and returns the bars as one SVG path.
 - `beside`: Finds the next item for arrow-key navigation across items that wrap over multiple rows.
 - `card-face`: The shared body of `payment-card` and `transit-card`: proportions, a ground derived from one color, slight tilt, and the turn to its back. Not for: a content card (`card`).

@@ -111,6 +111,7 @@ function BeforeSending() {
         {
           id: "mateo",
           name: t.mateo,
+          face: "yuzu",
           place: t.london,
           time: t.londonTime,
           state: "night",
@@ -145,6 +146,7 @@ function Answers() {
           {
             id: "mateo",
             name: t.mateo,
+            face: "yuzu",
             state: count > 2 ? "accepted" : "waiting",
           },
         ]}

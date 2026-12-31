@@ -6,19 +6,16 @@ import "./skeleton.css";
 
 export const texts = defineTexts({
   ja: {
-    mark: "森",
     name: "森 葵",
     first: "金曜の会議は",
     second: "15時からです。",
   },
   zh: {
-    mark: "林",
     name: "林晓雯",
     first: "周五的会",
     second: "改到下午三点了。",
   },
   en: {
-    mark: "EF",
     name: "Emma Field",
     first: "Friday’s meeting",
     second: "is now at 3.",
@@ -40,9 +37,7 @@ export default function SkeletonScene() {
           </div>
         </div>
         <div className="pv-arriving__message">
-          <Avatar size="large" tone="accent">
-            {t.mark}
-          </Avatar>
+          <Avatar size="large" face="matcha" />
           <div>
             <strong>{t.name}</strong>
             <p>

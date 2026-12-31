@@ -10,6 +10,5 @@ export default {
       ["10:15", "Essais"],
       ["11:00", "Questions"],
     ],
-    names: ["CM", "TL", "JG"],
   },
 } satisfies FurtherTexts<typeof import("../../../scenes/tabs")>;

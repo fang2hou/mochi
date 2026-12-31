@@ -910,12 +910,12 @@ function WithNavigation() {
 function FromEdgeToEdge() {
   const t = useTexts(texts);
   const people = [
-    [t.person1, t.sales],
-    [t.person2, t.sales],
-    [t.person3, t.systems],
-    [t.person4, t.systems],
-    [t.person5, t.office],
-    [t.person6, t.office],
+    [t.person1, t.sales, "sakura"],
+    [t.person2, t.sales, "mugwort"],
+    [t.person3, t.systems, "yuzu"],
+    [t.person4, t.systems, "chocolate"],
+    [t.person5, t.office, "plain"],
+    [t.person6, t.office, "strawberry"],
   ] as const;
   const [chosen, setChosen] = useState<string>();
   return (
@@ -936,13 +936,13 @@ function FromEdgeToEdge() {
         <DialogBody flush>
           <ScrollArea style={{ maxHeight: 272 }}>
             <List style={{ padding: "var(--space-4) 0 var(--space-4) 12px" }}>
-              {people.map(([name, team]) => (
+              {people.map(([name, team, face]) => (
                 <ListItem key={name}>
                   <ListRow
                     selected={name === chosen}
                     onClick={() => setChosen(name)}
                   >
-                    <Avatar name={name} />
+                    <Avatar name={name} face={face} aria-hidden />
                     <ListText title={name} description={team} />
                   </ListRow>
                 </ListItem>

@@ -111,6 +111,11 @@
     line-height: 1;
   }
 
+  .ui-avatar__face {
+    width: 100%;
+    height: 100%;
+  }
+
   .ui-avatar--tag {
     width: auto;
     min-width: max(var(--avatar-size), var(--avatar-room));

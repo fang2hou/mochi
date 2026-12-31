@@ -351,7 +351,12 @@ function ProfileFields({
           gap: "var(--space-4) var(--space-6)",
         }}
       >
-        <Avatar size="large" name={value.name} src={value.picture} />
+        <Avatar
+          size="large"
+          name={value.name}
+          face="matcha"
+          src={value.picture}
+        />
         <Button
           tone="secondary"
           size="small"
