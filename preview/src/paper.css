@@ -31,6 +31,10 @@
   text-align: center;
 }
 
+.pv-paper[data-shape="slip"] :is(.pv-paper__head, .pv-paper__foot) {
+  text-wrap-style: var(--centered-wrap);
+}
+
 .pv-paper[data-shape="slip"] .pv-paper__heading {
   margin-block: 10px !important;
   font-size: var(--text-body);

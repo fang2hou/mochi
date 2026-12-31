@@ -153,6 +153,7 @@ const partsBase = `@layer base {
   body,
   [lang] {
     --title-wrap: balance;
+    --centered-wrap: balance;
     --title-break: auto-phrase;
     --ink-over: 0;
     --ink-under: 0;

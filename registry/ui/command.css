@@ -138,6 +138,7 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     text-align: center;
+    text-wrap-style: var(--centered-wrap);
   }
 
   .ui-command__rows:has(.ui-command__item) .ui-command__empty {
