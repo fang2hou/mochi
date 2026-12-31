@@ -38,6 +38,10 @@
     text-align: center;
   }
 
+  .ui-comparison__table td:not(:first-child) {
+    text-wrap-style: var(--centered-wrap);
+  }
+
   /* A value may be a part with a width of its own, such as a radio. */
   .ui-comparison__table td > * {
     margin-inline: auto;
@@ -247,6 +251,7 @@
     .ui-comparison__table tr > :not(:first-child) {
       padding-inline: var(--line-room) var(--space-4);
       text-align: start;
+      text-wrap-style: auto;
     }
 
     .ui-comparison__table td > * {

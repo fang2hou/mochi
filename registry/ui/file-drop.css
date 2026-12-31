@@ -65,6 +65,10 @@
     column-gap: var(--space-3);
   }
 
+  :is(.ui-file-drop__or, .ui-file-drop__limits) {
+    text-wrap-style: var(--centered-wrap);
+  }
+
   .ui-file-drop__let-go {
     opacity: 0;
   }

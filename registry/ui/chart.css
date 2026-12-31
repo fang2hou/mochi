@@ -91,6 +91,7 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     text-align: center;
+    text-wrap-style: var(--centered-wrap);
   }
 
   .ui-chart__empty > div {
@@ -455,6 +456,10 @@
     color: var(--color-text-2);
     text-align: center;
     pointer-events: none;
+  }
+
+  .ui-pie__middle:not(:has(> strong)) {
+    text-wrap-style: var(--centered-wrap);
   }
 
   .ui-pie__middle > strong {

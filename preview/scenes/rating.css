@@ -9,7 +9,7 @@
   font-size: 17px;
   line-height: 26px;
   text-align: center;
-  text-wrap-style: balance;
+  text-wrap-style: var(--centered-wrap);
 }
 
 .pv-scene--rating .ui-rating {

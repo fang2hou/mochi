@@ -592,7 +592,7 @@ function Fact({ figure, children }: FactProps) {
         style={{
           order: 1,
           maxWidth: 200,
-          textWrap: "balance",
+          textWrap: "var(--centered-wrap)",
           color: "var(--color-text-2)",
           fontSize: "var(--text-note)",
           lineHeight: "var(--leading-note)",
@@ -848,6 +848,7 @@ function LandingPage() {
                   maxWidth: 440,
                   fontSize: "var(--text-lead)",
                   lineHeight: "var(--leading-title)",
+                  textWrap: "var(--centered-wrap)",
                 }}
               >
                 {t.lead}
@@ -970,7 +971,9 @@ function LandingPage() {
                     currency={t.currency}
                     per={t.perPerson}
                   />
-                  <p style={quiet}>{t.trial}</p>
+                  <p style={{ ...quiet, textWrap: "var(--centered-wrap)" }}>
+                    {t.trial}
+                  </p>
                 </div>
                 <Button tone="surface" onClick={start}>
                   {t.start}

@@ -238,6 +238,7 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     text-align: center;
+    text-wrap-style: var(--centered-wrap);
   }
 
   .ui-data-table[data-form="cards"] .ui-data-table__scroll {

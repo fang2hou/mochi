@@ -540,6 +540,7 @@ function Choice({ booked, onBook, onKeep }: ChoiceProps) {
                 fontSize: "var(--text-note)",
                 lineHeight: "var(--leading-note)",
                 textAlign: "center",
+                textWrap: "var(--centered-wrap)",
               }}
             >
               {t.freeUntil}

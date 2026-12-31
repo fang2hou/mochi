@@ -157,6 +157,7 @@
     font-size: var(--text-label);
     line-height: var(--leading-label);
     text-align: center;
+    text-wrap-style: var(--centered-wrap);
   }
 
   /* Of each card the head is seen. Without a pocket the last one lies there whole. */

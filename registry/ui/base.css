@@ -51,6 +51,8 @@
     text-autospace: no-autospace;
     /* Short titles share out their lines, running text fills them. No `pretty`: Safari shortens every line for it. */
     --title-wrap: balance;
+    /* A sentence in the middle has lines of similar length, so that no letter stands alone below it. */
+    --centered-wrap: balance;
     /* Titles, labels and buttons break between phrases, where the browser knows them. */
     --title-break: auto-phrase;
     /* How far its letters go over the capitals and under the baseline, in em; see `ui-ink-box`. */

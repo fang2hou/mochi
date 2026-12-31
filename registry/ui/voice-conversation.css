@@ -52,11 +52,8 @@
     text-align: center;
   }
 
-  .ui-voice-conversation__words:not([data-from="user"]):not(
-      :lang(ja),
-      :lang(zh)
-    ) {
-    text-wrap-style: balance;
+  .ui-voice-conversation__words:not([data-from="user"]) {
+    text-wrap-style: var(--centered-wrap);
   }
 
   .ui-voice-conversation__words[data-from="user"] {
