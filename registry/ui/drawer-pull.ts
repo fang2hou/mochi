@@ -89,3 +89,73 @@ export function followPull(
   watcher.observe(popup, { attributeFilter: ["style"] });
   return () => watcher.disconnect();
 }
+
+const touchSlop = 6;
+
+// Whose a touch over a list in a drawer at the side is, once that is clear. A thumb begins a flick in an arc, so the
+// drawer takes only what goes at least twice as far to the side as along the list.
+export function touchOwner(
+  aside: number,
+  along: number,
+): "drawer" | "list" | undefined {
+  const [side, way] = [Math.abs(aside), Math.abs(along)];
+  if (side >= touchSlop && side >= 2 * way) return "drawer";
+  if (way >= touchSlop && way > side + 2) return "list";
+  return undefined;
+}
+
+const ownTouch = "input[type=range], [data-base-ui-swipe-ignore]";
+
+function scrollsIn(popup: HTMLElement, target: Element): boolean {
+  for (
+    let part: Element | null = target;
+    part !== null && part !== popup;
+    part = part.parentElement
+  )
+    if (
+      part.scrollHeight > part.clientHeight &&
+      /auto|scroll/.test(getComputedStyle(part).overflowY)
+    )
+      return true;
+  return false;
+}
+
+// Base UI takes a touch for a swipe from about 45 degrees on, and then the list stands still until the finger is lifted. What
+// is not clear yet is kept from it, and the browser begins to scroll.
+export function leaveToList(popup: HTMLElement): () => void {
+  const view = popup.ownerDocument.defaultView;
+  const listening = new AbortController();
+  const options = { signal: listening.signal, capture: true, passive: true };
+  let start: Touch | undefined;
+  popup.addEventListener(
+    "touchstart",
+    ({ target, touches }) => {
+      const isOverList =
+        touches.length === 1 &&
+        target instanceof Element &&
+        target.closest(ownTouch) === null &&
+        scrollsIn(popup, target);
+      start = isOverList ? touches[0] : undefined;
+    },
+    options,
+  );
+  // On the window, to hear of it before Base UI does on the document.
+  view?.addEventListener(
+    "touchmove",
+    (event) => {
+      const [touch] = event.touches;
+      if (start === undefined || touch === undefined) return;
+      const aside = touch.clientX - start.clientX;
+      const along = touch.clientY - start.clientY;
+      if (
+        !event.cancelable ||
+        event.touches.length > 1 ||
+        touchOwner(aside, along) !== undefined
+      )
+        start = undefined;
+      else if (Math.abs(aside) >= touchSlop) event.stopPropagation();
+    },
+    options,
+  );
+  return () => listening.abort();
+}
