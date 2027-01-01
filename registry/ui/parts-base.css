@@ -394,6 +394,21 @@
       will-change: scale;
     }
   }
+
+  /* `:active` can come with the first touch, also of a flick, and Safari on a phone may stop a list while a row in it gives
+     way or springs back. There `press.ts` alone says what is pressed. */
+  @media (hover: none) {
+    .ui-press.ui-press:active:not([data-held]) {
+      --press-shade: 0% !important;
+      scale: var(--press-rest) !important;
+      will-change: auto !important;
+
+      &::before {
+        scale: none !important;
+        will-change: auto !important;
+      }
+    }
+  }
 }
 
 @layer base {

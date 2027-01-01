@@ -584,6 +584,10 @@
     padding-bottom: 0;
   }
 
+  .ui-sidebar-drawer .ui-sidebar__content {
+    overscroll-behavior: contain;
+  }
+
   .ui-sidebar-drawer .ui-sidebar__footer {
     padding-bottom: var(--space-8);
   }

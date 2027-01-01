@@ -158,7 +158,7 @@ function lineProblem(rule: Rule, code: readonly string[]): string | undefined {
 
 // The layers that cover the page. The page behind them stands still.
 const covers =
-  /\.ui-(?:dialog|drawer__body|menu|option-scroll|popover|preview-card)(?![\w-])/;
+  /\.ui-(?:dialog|drawer__body|menu|option-scroll|popover|preview-card|sidebar-drawer)(?![\w-])/;
 
 function holdsScroll({ selector, body }: Rule): boolean {
   if (selector.startsWith("@") || covers.test(selector)) return false;

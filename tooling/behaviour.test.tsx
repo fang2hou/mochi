@@ -1209,6 +1209,70 @@ test("a list in a drawer scrolls under a slanted flick, and a swipe aside still 
     },
   ));
 
+test("a row gives way under a resting finger, and under a flick nothing of it moves", () =>
+  on(
+    "pressed rows",
+    async (page) => {
+      const client = await page.context().newCDPSession(page);
+      const send = (
+        type: "touchStart" | "touchMove" | "touchEnd",
+        ...touchPoints: { x: number; y: number }[]
+      ) => client.send("Input.dispatchTouchEvent", { type, touchPoints });
+      await page.waitForSelector(".ui-scroll-area__viewport");
+      const moving = () =>
+        page.evaluate(
+          () =>
+            document
+              .getAnimations()
+              .filter(
+                ({ effect }) =>
+                  effect instanceof KeyframeEffect &&
+                  effect.target?.matches(".ui-press"),
+              ).length,
+        );
+      const flick = async () => {
+        for (const y of [470, 420, 350, 260])
+          await send("touchMove", { x: 40, y });
+        await send("touchEnd");
+      };
+
+      // Safari on a phone can have `:active` from the first touch, Chrome only once the finger rests.
+      await client.send("DOM.enable");
+      await client.send("CSS.enable");
+      const { root } = await client.send("DOM.getDocument");
+      const { nodeId } = await client.send("DOM.querySelector", {
+        nodeId: root.nodeId,
+        selector: ".ui-press",
+      });
+      const force = (...forcedPseudoClasses: string[]) =>
+        client.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses });
+      await force("active");
+      expect(await moving()).toBe(0);
+      await force();
+
+      await send("touchStart", { x: 40, y: 500 });
+      await flick();
+      await page.waitForFunction(
+        () =>
+          document.querySelector(".ui-scroll-area__viewport")!.scrollTop > 80,
+      );
+      await page.waitForSelector(".ui-scroll-area:not([data-scrolling])");
+
+      await send("touchStart", { x: 40, y: 500 });
+      await page.waitForSelector(".ui-press[data-held]");
+      await flick();
+      expect(await moving()).toBe(0);
+    },
+    {
+      options: {
+        viewport: { width: 390, height: 780 },
+        hasTouch: true,
+        isMobile: true,
+        reducedMotion: "no-preference",
+      },
+    },
+  ));
+
 test("a person has one drawing, on a server too and when the picture fails", () =>
   on("broken-picture", async (page) => {
     const drawn = page.locator(".ui-avatar-mochi");
