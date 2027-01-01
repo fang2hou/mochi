@@ -31,6 +31,7 @@
 
   .ui-accordion[data-variant="surfaces"] > .ui-accordion__item {
     --item-corner: var(--block-radius, var(--surface-radius-card));
+    --section-air: var(--block-inset, var(--space-10));
     /* The item has a part of it itself. */
     --item-inset: calc(var(--block-inset, var(--space-10)) - var(--space-2));
     border-radius: var(--item-corner);
@@ -67,10 +68,16 @@
 
   .ui-accordion[data-variant="lines"]
     > .ui-accordion__item
+    + .ui-accordion__item {
+    margin-top: 1px;
+  }
+
+  .ui-accordion[data-variant="lines"]
+    > .ui-accordion__item
     + .ui-accordion__item::before {
     content: "";
     position: absolute;
-    top: 0;
+    top: -1px;
     inset-inline: var(--lines-reach);
     border-top: 1px solid var(--color-border);
   }

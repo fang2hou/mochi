@@ -32,10 +32,20 @@
     flex-shrink: 0;
   }
 
+  .ui-popover > .ui-separator:not([data-labelled]) {
+    margin-block: calc(var(--space-2) - var(--menu-gap));
+  }
+
   .ui-popover--padded {
+    --section-air: var(--space-8);
+
     gap: var(--space-6);
     width: 320px;
     padding: var(--space-8);
+  }
+
+  .ui-popover--padded > .ui-separator:not([data-labelled]) {
+    margin-block: calc(var(--section-air) - var(--space-6));
   }
 
   .ui-popover__title {

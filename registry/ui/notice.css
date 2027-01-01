@@ -7,6 +7,7 @@
     --notice-frame: 4px;
     --notice-radius: var(--block-radius, var(--surface-radius-card));
     --notice-inset: var(--block-inset, var(--space-10));
+    --section-air: var(--notice-inset);
     /* The sheet is low, so its corner stays small, and the ground around it runs parallel. */
     --notice-sheet-radius: min(
       var(--surface-radius-control),

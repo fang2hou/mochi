@@ -1,4 +1,6 @@
 .pv-scene--order-summary .ui-order-summary {
+  --section-air: var(--space-6);
+
   width: 200px;
   zoom: 1.25;
 }

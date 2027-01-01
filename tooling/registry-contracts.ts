@@ -338,6 +338,15 @@ export function sceneProblems(
   });
 }
 
+// What holds blocks and has no padding of its own.
+const padsNothing = new Set(["field.css", "surface.css", "toast.css"]);
+
+// A line between sections has the padding of its box on both sides, and only the box knows that.
+const hidesPadding = (name: string, sheet: string) =>
+  /--block-inset:/.test(sheet) &&
+  !/--section-air:/.test(sheet) &&
+  !padsNothing.has(name);
+
 export function contractProblems(
   files: ReadonlyMap<string, string>,
 ): readonly string[] {
@@ -351,6 +360,10 @@ export function contractProblems(
       problems.push(`${name}: file names are lower-case with hyphens`);
     if (name.endsWith(".css") && !source.startsWith(layerOrder))
       problems.push(`${name}: the first line must be "${layerOrder}"`);
+    if (name.endsWith(".css") && hidesPadding(name, source))
+      problems.push(
+        `${name}: a box that holds blocks must say its padding as --section-air`,
+      );
     if (name.endsWith(".css"))
       for (const selector of hoversOverChosen(rulesOf(source)))
         problems.push(

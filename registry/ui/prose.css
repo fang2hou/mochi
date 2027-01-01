@@ -332,7 +332,7 @@
   }
 
   .ui-prose :where(section[data-footnotes]) {
-    padding-block-start: var(--prose-gap);
+    padding-block-start: calc(var(--prose-gap) * 2);
     border-block-start: 1px solid var(--color-border);
     color: var(--color-text-2);
     font-size: var(--text-note);

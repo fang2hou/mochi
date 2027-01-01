@@ -1,11 +1,12 @@
 .pv-work {
   --surface-color: light-dark(var(--color-surface), var(--color-subtle));
+  --section-air: var(--space-8);
 
   display: grid;
   gap: var(--space-4);
   container: pv-work / inline-size;
   min-width: 0;
-  padding: var(--space-4) var(--space-8) var(--space-8);
+  padding: var(--space-4) var(--section-air) var(--section-air);
   border-radius: var(--surface-radius-section);
   corner-shape: squircle;
   background: var(--surface-color);
@@ -131,7 +132,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding: var(--space-6) var(--space-6) 0;
+  padding: var(--section-air) var(--space-6) 0;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-strong);
   font-size: var(--text-title);

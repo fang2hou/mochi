@@ -56,6 +56,7 @@
   .ui-order-saving > * {
     --block-radius: var(--surface-radius-inside);
     --block-inset: var(--space-8);
+    --section-air: var(--space-6);
   }
 
   .ui-order-saving__head {

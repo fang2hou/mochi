@@ -352,6 +352,7 @@
   /* On the other side of the line in the second half, so it never leaves the plot. */
   .ui-chart__tip {
     --surface-color: var(--color-popover);
+    --section-air: var(--space-4);
 
     position: absolute;
     inset-block-start: 0;
@@ -360,7 +361,7 @@
     gap: var(--space-1);
     width: max-content;
     min-width: 132px;
-    padding: var(--space-4) var(--space-6);
+    padding: var(--section-air) var(--space-6);
     border: 1px solid var(--color-border);
     border-radius: var(--surface-radius-control);
     corner-shape: squircle;
@@ -398,8 +399,8 @@
   }
 
   .ui-chart__tip-row[data-total] {
-    margin-block-start: var(--space-1);
-    padding-block-start: var(--space-2);
+    margin-block-start: calc(var(--section-air) - var(--space-1));
+    padding-block-start: var(--section-air);
     border-block-start: 1px solid var(--color-border);
   }
 

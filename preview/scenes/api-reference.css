@@ -19,8 +19,8 @@
 }
 
 .pv-endpoint__answer {
-  margin-top: 10px;
-  padding-top: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
   border-top: 1px solid var(--color-border);
 }
 
@@ -52,6 +52,11 @@
   .pv-endpoint.ui-surface-area {
     width: calc(100% - 24px);
     padding: 8px 12px;
+  }
+
+  .pv-endpoint__answer {
+    margin-top: 8px;
+    padding-top: 8px;
   }
 
   .pv-endpoint code {

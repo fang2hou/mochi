@@ -1,4 +1,6 @@
 .pv-scene--booking-card .ui-booking-card {
+  --block-inset: var(--space-6);
+
   align-self: start;
   width: 290px;
   margin-top: 18px;
