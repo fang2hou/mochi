@@ -420,7 +420,7 @@ test.concurrent(
 
 for (const engine of ["chrome", "webkit"] as const)
   test.concurrent(
-    `the contents in one line keep to the text and off its headings in ${engine}`,
+    `the contents in one line keep to the column and off its headings in ${engine}`,
     () =>
       on(
         "contentsLine",
@@ -437,7 +437,11 @@ for (const engine of ["chrome", "webkit"] as const)
                   find(name).getBoundingClientRect();
                 const scroller = find("#scroller");
                 return {
-                  reach: Math.round(box(heading).left - box("nav button").left),
+                  beside: [
+                    Math.round(box("nav button").left - box(heading).left) + 0,
+                    Math.round(box("nav button").right - box(heading).right) +
+                      0,
+                  ],
                   indent:
                     Math.round(
                       box(".ui-page-contents__name").left - box(heading).left,
@@ -449,12 +453,13 @@ for (const engine of ["chrome", "webkit"] as const)
               [gutter, heading] as const,
             );
           // Safari may tell the new width of what scrolls some frames later.
-          const settles = async (
-            gutter: number,
-            heading: string,
-            reach: number,
-          ) => {
-            const wanted = { reach, indent: 0, room: 24, sideways: 0 };
+          const settles = async (gutter: number, heading: string) => {
+            const wanted = {
+              beside: [0, 0],
+              indent: 12,
+              room: 24,
+              sideways: 0,
+            };
             let found = await look(gutter, heading);
             for (let more = 30; more > 0; more--) {
               if (Bun.deepEquals(found, wanted)) break;
@@ -462,18 +467,13 @@ for (const engine of ["chrome", "webkit"] as const)
             }
             expect(found).toEqual(wanted);
           };
-          await settles(20, "#first", 12);
+          await settles(20, "#first");
           await line.click();
           await page.getByRole("link", { name: "After" }).click();
           await page.waitForFunction(
             () => document.querySelector("#scroller")!.scrollTop > 0,
           );
-          for (const [gutter, reach] of [
-            [20, 12],
-            [5, 5],
-            [0, 0],
-          ] as const)
-            await settles(gutter, "#second", reach);
+          for (const gutter of [20, 0]) await settles(gutter, "#second");
         },
         { engine },
       ),

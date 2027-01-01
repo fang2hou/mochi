@@ -16,7 +16,8 @@
     max-height: calc(100dvh - var(--contents-start));
   }
 
-  /* The text goes under it: its own ground reaches as far as the line, and runs out in the room above the first heading. */
+  /* The text goes under it: its own ground runs out in the room above the first heading. A shadow at the edge of the text
+     is covered too, by the border image, for that adds nothing to what scrolls. */
   .ui-page-contents--line {
     --contents-room: var(--space-12);
 
@@ -29,14 +30,13 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset-block: 0;
-    inset-inline: calc(var(--contents-reach-start) * -1)
-      calc(var(--contents-reach-end) * -1);
-    background: linear-gradient(
-      to top,
-      transparent,
-      var(--surface-color, var(--color-surface)) var(--contents-room)
-    );
+    inset: 0;
+    border-image: linear-gradient(
+        to top,
+        transparent,
+        var(--surface-color, var(--color-surface)) var(--contents-room)
+      )
+      0 fill / 0 / 0 var(--space-4);
   }
 
   /* What scrolls lies below it and not under it. */
@@ -86,7 +86,7 @@
         var(--contents-inset, var(--space-5)) + var(--contents-level) *
           var(--space-6)
       )
-      var(--contents-inset-end, var(--space-5));
+      var(--contents-inset, var(--space-5));
     border-radius: var(--radius-button-compact);
     corner-shape: squircle;
     font-size: var(--text-note);
@@ -134,19 +134,16 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    height: 40px;
-    margin-inline: calc(var(--contents-reach-start) * -1)
-      calc(var(--contents-reach-end) * -1);
-    padding: 0;
-    padding-inline: var(--contents-reach-start) var(--contents-reach-end);
+    height: 36px;
+    padding: 0 var(--space-6);
     border: 0;
-    border-radius: var(--surface-radius-control);
+    border-radius: var(--radius-button);
     corner-shape: squircle;
-    background: var(--color-sunken);
-    color: var(--color-text-strong);
+    background: var(--color-fill-quiet);
+    color: var(--color-text-2);
     font: inherit;
     font-size: var(--text-note);
-    font-weight: 700;
+    font-weight: 500;
     line-height: var(--leading-note);
     text-align: start;
     cursor: pointer;
@@ -177,15 +174,12 @@
     white-space: nowrap;
   }
 
-  /* Its sign ends with the text and not its box, which has this much air beside it. */
+  /* Its sign is as far from the edge as the words, and not its box, which has this much air beside it. */
   .ui-page-contents__chevron {
     --chevron-air: 3.4px;
 
     flex: none;
-    margin-inline-end: max(
-      calc(var(--chevron-air) * -1),
-      calc(var(--contents-reach-end) * -1)
-    );
+    margin-inline-end: calc(var(--chevron-air) * -1);
     color: var(--color-text-3);
     transition: rotate var(--duration-screen) var(--ease-move);
   }
@@ -196,15 +190,7 @@
 
   .ui-page-contents__popup {
     --highlight-hover: var(--color-row-hover);
-    --popup-inset: calc(var(--space-2) + 1px);
-    --contents-inset: max(
-      var(--space-2),
-      calc(var(--contents-reach-start) - var(--popup-inset))
-    );
-    --contents-inset-end: max(
-      var(--space-2),
-      calc(var(--contents-reach-end) - var(--popup-inset))
-    );
+    --contents-inset: calc(var(--space-6) - var(--space-2) - 1px);
 
     width: var(--anchor-width);
     max-height: min(var(--available-height), 420px);
@@ -217,10 +203,6 @@
 
     .ui-page-contents__popup {
       --contents-row: 44px;
-    }
-
-    .ui-page-contents__line {
-      height: 44px;
     }
   }
 }
