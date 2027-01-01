@@ -8,7 +8,7 @@ Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 npx @fang2hou/mochi@latest add card
 ```
 
-Files: `card.tsx`, `card.css`. Comes with: `part`, `press`, `surface`.
+Files: `card.tsx`, `card.css`. Comes with: `card-actions`, `part`, `press`, `surface`.
 
 ## Components
 
@@ -18,11 +18,11 @@ Files: `card.tsx`, `card.css`. Comes with: `part`, `press`, `surface`.
 - `CardTitle`: `trailing?: ReactNode`; plus the props of `<div>` and `render`
   - `trailing`: Beside the title, such as a badge or a count; it stays whole while the title truncates.
 - `CardDescription`: plus the props of `<div>` and `render`
-- `CardActions`: plus the props of `<div>` and `render`
 - `CardFooter`: plus the props of `<footer>`
 - `CardLink`: plus the props of `<a>` and `render`
 - `CardMedia`: `ratio?: number`; plus the props of `<div>`
   - `ratio`: Width to height. The room is there before the picture is.
+- `CardActions`: plus the props of `<div>` and `render`
 
 ## Sample
 

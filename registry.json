@@ -54,6 +54,7 @@
         "fang2hou/mochi/calendar",
         "fang2hou/mochi/calendar-days",
         "fang2hou/mochi/card",
+        "fang2hou/mochi/card-actions",
         "fang2hou/mochi/card-face",
         "fang2hou/mochi/card-pattern",
         "fang2hou/mochi/carousel",
@@ -1484,6 +1485,7 @@
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/card-actions",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/surface",
@@ -1499,6 +1501,24 @@
           "path": "registry/ui/card.css",
           "type": "registry:ui",
           "target": "@ui/card.css"
+        }
+      ]
+    },
+    {
+      "name": "card-actions",
+      "type": "registry:ui",
+      "title": "card-actions",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-joined-ref"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card-actions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card-actions.tsx"
         }
       ]
     },

@@ -4,6 +4,8 @@ import { pressBodyClass, pressCoverClass } from "./press";
 import { Surface, type SurfaceProps } from "./surface";
 import "./card.css";
 
+export { CardActions } from "./card-actions";
+
 export interface CardProps extends Omit<SurfaceProps, "radius"> {
   // `small` for many of them beside each other; its title may take two lines.
   readonly size?: "regular" | "large" | "small";
@@ -50,10 +52,6 @@ export function CardTitle({ trailing, ...rest }: CardTitleProps) {
 
 export function CardDescription(props: PartProps<"div">) {
   return usePart("p", "ui-card__description", props);
-}
-
-export function CardActions(props: PartProps<"div">) {
-  return usePart("div", "ui-card__actions", props);
 }
 
 export function CardFooter({ className, ...rest }: ComponentProps<"footer">) {

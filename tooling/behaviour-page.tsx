@@ -10,6 +10,7 @@ import { createPortal } from "react-dom";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { Availability } from "../registry/ui/availability";
 import { Button } from "../registry/ui/button";
+import { Card, CardActions, CardHeader, CardTitle } from "../registry/ui/card";
 import { Calendar } from "../registry/ui/calendar";
 import {
   Carousel,
@@ -480,6 +481,18 @@ export const cases = {
         </DrawerContent>
       </Drawer>
     </main>
+  ),
+  "card actions": () => (
+    <Card style={{ width: "100%" }}>
+      <CardHeader>
+        <CardTitle>A question for the customer</CardTitle>
+        <CardActions>
+          <Button tone="secondary">Skip</Button>
+          <Button tone="primary">Confirmed</Button>
+        </CardActions>
+      </CardHeader>
+      <a href="#terms">Terms</a>
+    </Card>
   ),
   "pressed rows": () => (
     <ScrollArea style={{ height: 600 }}>
