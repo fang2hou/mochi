@@ -816,7 +816,11 @@ function ServiceDrawer({
               />
             ))}
           </ul>
-          <Separator />
+          <Separator
+            style={{
+              marginBlock: "calc(var(--section-air) - var(--space-8))",
+            }}
+          />
           <Access service={last} />
         </DrawerBody>
         <DrawerFooter>

@@ -39,6 +39,16 @@ test("each broken contract is named", () => {
   expect(contractProblems(files)).toHaveLength(5);
 });
 
+test("a box that holds blocks and keeps its padding to itself is named", () => {
+  const sheet = (rules: string) =>
+    contractProblems(new Map([["a.css", `${layerOrder}\n${rules}`]]));
+  const inside = ".ui-a > * { --block-inset: var(--space-8); }";
+  expect(sheet(inside)).toHaveLength(1);
+  expect(sheet(`${inside} .ui-a { --section-air: var(--space-10); }`)).toEqual(
+    [],
+  );
+});
+
 test("a hover that a finger would leave behind and a control without its touch class are named", () => {
   const code = 'import "./a.css";\nconst a = `ui-a ${pressClass}`;';
   const sheet = (rules: string) =>

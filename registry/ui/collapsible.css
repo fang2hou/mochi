@@ -104,6 +104,7 @@
   .ui-collapsible__panel[data-framed] {
     --panel-corner: var(--block-radius, var(--surface-radius-card));
     --panel-inset: var(--block-inset, var(--space-10));
+    --section-air: var(--panel-inset);
     /* One lower than its two corners is there at its full height at once. */
     --panel-start: min(
       round(up, var(--panel-corner) * 2, 1px),

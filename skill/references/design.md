@@ -38,6 +38,11 @@ Blocks on the same ground, beside or below each other, have the same corner and 
 - Right: `color: var(--color-text-2);`; `background: var(--color-accent-ink); color: var(--color-on-solid);`
 - Wrong: `color: #666;`, `text-gray-500`; `color: var(--color-surface);`
 
+A line between two sections of a box, such as its body and its total, has the padding of that box on both sides: `--section-air`. `Card`, `Dialog`, `Drawer`, a padded `Popover` and the like set it, and a `Separator` directly in a `Card` or a `Popover` takes it by itself. A box of your own sets `--section-air` to its padding. A line between equal rows of a list or a table keeps the tight rhythm of the rows, with as much room above as below.
+
+- Right: `margin-top: var(--section-air); padding-top: var(--section-air); border-top: 1px solid var(--color-border)` on the total of a card, less the gap of its column.
+- Wrong: a card with 20 px at its edge and 8 px at the line in it.
+
 Text of different sizes in one line stands on one baseline: a figure and its unit, a label and its count, a title and its note. Only what is not text, such as an icon, a badge, an avatar or a button, is centered beside it.
 
 - Right: `align-items: baseline` on the row, `align-self: center` on its icon.

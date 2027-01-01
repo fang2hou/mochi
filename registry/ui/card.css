@@ -4,11 +4,13 @@
   .ui-card {
     --card-padding: var(--block-inset, var(--space-10));
     --card-corner: var(--block-radius, var(--surface-radius-card));
+    --card-gap: var(--space-6);
+    --section-air: var(--card-padding);
 
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    gap: var(--card-gap);
     min-width: 0;
     /* A lower card would have to flatten its corners. */
     min-height: round(up, var(--card-corner) * 2, 1px);
@@ -24,15 +26,17 @@
   .ui-card--large {
     --card-corner: var(--block-radius, var(--surface-radius-dialog));
     --card-padding: var(--block-inset, var(--space-12));
-
-    gap: var(--space-8);
+    --card-gap: var(--space-8);
   }
 
   .ui-card--small {
     --card-corner: var(--block-radius, var(--surface-radius-section));
     --card-padding: var(--block-inset, var(--space-7));
+    --card-gap: var(--space-3);
+  }
 
-    gap: var(--space-3);
+  .ui-card > .ui-separator:not([data-labelled]) {
+    margin-block: calc(var(--section-air) - var(--card-gap));
   }
 
   .ui-card__header {
@@ -48,8 +52,16 @@
     row-gap: 0;
   }
 
+  /* Without buttons the title alone says how far it is to the line. */
+  .ui-card__header:has(+ .ui-separator):not(:has(> .ui-card__actions)) {
+    min-height: 0;
+  }
+
   .ui-card:not(.ui-card--small)
-    > .ui-card__header:has(> .ui-card__description):not(:last-child) {
+    > .ui-card__header:has(> .ui-card__description):not(
+      :last-child,
+      :has(+ .ui-separator)
+    ) {
     margin-bottom: var(--space-1);
   }
 
@@ -144,6 +156,10 @@
     gap: var(--space-4);
     margin-top: auto;
     padding-top: var(--space-2);
+  }
+
+  .ui-card > .ui-separator + .ui-card__footer {
+    padding-top: 0;
   }
 
   /* The scrollbar takes its place in the padding of the card, beside the content. */

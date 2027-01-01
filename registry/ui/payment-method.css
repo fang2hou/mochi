@@ -43,6 +43,7 @@
   .ui-payment-method > * {
     --block-radius: var(--surface-radius-inside);
     --block-inset: var(--space-8);
+    --section-air: var(--space-8);
   }
 
   .ui-payment-method__head {

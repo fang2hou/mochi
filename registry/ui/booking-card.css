@@ -4,6 +4,7 @@
   .ui-booking-card {
     --booking-ground: var(--color-fill-quiet);
     --booking-notch: 8px;
+    --section-air: var(--block-inset, var(--space-10));
 
     min-width: 0;
     font-size: var(--text-note);
@@ -12,7 +13,7 @@
 
   .ui-booking-card__main,
   .ui-booking-card__stub {
-    padding: var(--space-6) var(--block-inset, var(--space-10));
+    padding: var(--section-air);
     border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     background: var(--booking-ground);

@@ -4,7 +4,8 @@
   .ui-questionnaire {
     width: 100%;
     max-width: 560px;
-    padding: var(--block-inset, var(--space-10));
+    --section-air: var(--block-inset, var(--space-10));
+    padding: var(--section-air);
     border-radius: var(--block-radius, var(--surface-radius-card));
     corner-shape: squircle;
     --surface-color: var(--color-surface);

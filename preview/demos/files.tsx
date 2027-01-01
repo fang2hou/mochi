@@ -842,7 +842,11 @@ function ShareDialog({ entries, open, onOpenChange }: ShareDialogProps) {
               </div>
             ))}
           </section>
-          <Separator />
+          <Separator
+            style={{
+              marginBlock: "calc(var(--section-air) - var(--space-8))",
+            }}
+          />
           <div style={row}>
             <Icon icon={Link2} size={20} />
             <span className="ui-ink-box" style={{ flex: 1 }}>
