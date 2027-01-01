@@ -366,7 +366,7 @@
     "observers": 0,
     "mountRenders": 5,
     "mountCommits": 1,
-    "mountForced": 0,
+    "mountForced": 1,
     "updateRenders": 5,
     "updateCommits": 1,
     "updateStyled": 0,
@@ -376,8 +376,8 @@
     "layers": 2,
     "endless": 0,
     "restWork": 0,
-    "js": 2.1,
-    "css": 1.5
+    "js": 2.8,
+    "css": 1.7
   },
   "card-pattern": {
     "nodes": 6,

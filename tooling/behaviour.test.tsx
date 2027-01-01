@@ -1283,3 +1283,23 @@ test("a person has one drawing, on a server too and when the picture fails", () 
     expect(other).toBe(one);
     expect(fromServer("broken-picture")).toContain(one!);
   }));
+
+test("the buttons of a card go below its text in the document too, and keep the focus", () =>
+  on("card actions", async (page) => {
+    const order = (wanted: string) =>
+      page.waitForFunction(
+        (wanted) =>
+          [...document.querySelectorAll("a, button")]
+            .map((each) => each.textContent)
+            .join() === wanted,
+        wanted,
+      );
+    await order("Skip,Confirmed,Terms");
+    await page.getByRole("button", { name: "Confirmed" }).focus();
+    await page.setViewportSize({ width: 320, height: 700 });
+    await order("Terms,Skip,Confirmed");
+    expect(await focused(page)).toBe("Confirmed");
+    await page.setViewportSize({ width: 900, height: 700 });
+    await order("Skip,Confirmed,Terms");
+    expect(await focused(page)).toBe("Confirmed");
+  }));

@@ -108,8 +108,8 @@ export const excusedInParts: readonly Excuse[] = [
     "One address in several files.",
   ),
   inside(
-    /\/(?:alert-dialog|context-menu|notice-close)\.tsx$/,
-    "ui-dialog__backdrop ui-menu__positioner ui-notice__close",
+    /\/(?:alert-dialog|card-actions|context-menu|notice-close)\.tsx$/,
+    "ui-card__ ui-dialog__backdrop ui-menu__positioner ui-notice__close",
     "The same part in a second form or file.",
   ),
   inside(
