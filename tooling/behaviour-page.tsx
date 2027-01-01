@@ -9,6 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { Availability } from "../registry/ui/availability";
+import { Button } from "../registry/ui/button";
 import { Calendar } from "../registry/ui/calendar";
 import {
   Carousel,
@@ -479,6 +480,15 @@ export const cases = {
         </DrawerContent>
       </Drawer>
     </main>
+  ),
+  "pressed rows": () => (
+    <ScrollArea style={{ height: 600 }}>
+      {Array.from({ length: 80 }, (_, row) => (
+        <Button key={row} tone="secondary" style={{ display: "flex" }}>
+          Row {row + 1}
+        </Button>
+      ))}
+    </ScrollArea>
   ),
 } satisfies Readonly<Record<string, ComponentType>>;
 

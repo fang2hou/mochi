@@ -70,6 +70,25 @@ const leastHeldMs = 60;
 const longestFrameMs = 34;
 const scrollPx = 8;
 
+// A sheet cannot read the size of an element, so it is measured when the press begins.
+function measure(controls: readonly HTMLElement[]) {
+  for (const control of controls) {
+    const { classList } = control;
+    if (!classList.contains(pressClass) && !classList.contains(pressBodyClass))
+      continue;
+    const scale = pressScale(control.offsetWidth, control.offsetHeight);
+    control.style.setProperty("--press-scale", scale.toFixed(4));
+    reportRestingBox(control);
+  }
+}
+
+// Puts the controls to rest at once instead of letting them spring back.
+function settle(controls: readonly HTMLElement[]) {
+  for (const control of controls)
+    for (const motion of control.getAnimations({ subtree: true }))
+      if (motion instanceof CSSTransition) motion.finish();
+}
+
 type Holdable = Pick<Element, "setAttribute" | "removeAttribute">;
 
 // The latest press of each control: the end of an earlier one must not let go of it.
@@ -146,7 +165,7 @@ function holdUnderKey(controls: readonly HTMLElement[], page: Document) {
 }
 
 // A finger may be about to scroll: the control gives way once it has rested for a moment, and a tap shorter than that
-// is still seen.
+// is still seen. Nothing of the press goes on while a list glides, for Safari on a phone may stop the list.
 function holdUnderFinger(
   controls: readonly HTMLElement[],
   page: Document,
@@ -155,36 +174,37 @@ function holdUnderFinger(
   const listening = new AbortController();
   const options = { signal: listening.signal, capture: true, passive: true };
   let held: ReturnType<typeof hold> | undefined;
+  let hasMoved = false;
   const give = () => {
+    measure(controls);
     held = hold(controls);
   };
   const waiting = setTimeout(give, beforeHoldMs);
-  const stop = () => {
+  const end = ({ pointerId, type }: PointerEvent) => {
+    if (pointerId !== down.pointerId) return;
     clearTimeout(waiting);
     listening.abort();
+    if (!hasMoved && type === "pointerup") {
+      if (held === undefined) give();
+      held?.releaseOnceSeen();
+    } else if (held !== undefined) {
+      held.release();
+      settle(controls);
+    }
   };
-  const lift = ({ pointerId }: PointerEvent) => {
-    if (pointerId !== down.pointerId) return;
-    stop();
-    if (held === undefined) give();
-    held?.releaseOnceSeen();
-  };
-  const cancel = ({ pointerId }: PointerEvent) => {
-    if (pointerId !== down.pointerId) return;
-    stop();
+  const move = ({ pointerId, clientX, clientY }: PointerEvent) => {
+    if (pointerId !== down.pointerId || hasMoved) return;
+    hasMoved =
+      Math.hypot(clientX - down.clientX, clientY - down.clientY) > scrollPx;
+    if (!hasMoved) return;
+    clearTimeout(waiting);
     held?.release();
   };
-  const move = (event: PointerEvent) => {
-    const { clientX, clientY } = event;
-    if (Math.hypot(clientX - down.clientX, clientY - down.clientY) > scrollPx)
-      cancel(event);
-  };
-  page.addEventListener("pointerup", lift, options);
-  page.addEventListener("pointercancel", cancel, options);
+  page.addEventListener("pointerup", end, options);
+  page.addEventListener("pointercancel", end, options);
   page.addEventListener("pointermove", move, options);
 }
 
-// A sheet cannot read the size of an element, so it is measured when the press begins.
 function begin(event: PointerEvent | KeyboardEvent) {
   if ("key" in event && event.key !== " ") return;
   const target = event.composedPath()[0] as Partial<Element> | undefined;
@@ -192,23 +212,19 @@ function begin(event: PointerEvent | KeyboardEvent) {
   const controls = pressedAt(target as Element);
   const [first] = controls;
   if (first === undefined) return;
-  for (const control of controls) {
-    const { classList } = control;
-    if (!classList.contains(pressClass) && !classList.contains(pressBodyClass))
-      continue;
-    const scale = pressScale(control.offsetWidth, control.offsetHeight);
-    control.style.setProperty("--press-scale", scale.toFixed(4));
-    reportRestingBox(control);
-  }
   const page = first.ownerDocument;
   if ("key" in event) {
+    measure(controls);
     if (!event.repeat && target.matches?.(toggles))
       holdUnderKey(controls, page);
     return;
   }
-  if (event.button !== 0) return;
-  if (event.pointerType === "mouse") holdUnderMouse(controls, page);
-  else holdUnderFinger(controls, page, event);
+  if (event.pointerType !== "mouse") {
+    if (event.button === 0) holdUnderFinger(controls, page, event);
+    return;
+  }
+  measure(controls);
+  if (event.button === 0) holdUnderMouse(controls, page);
 }
 
 const field =
