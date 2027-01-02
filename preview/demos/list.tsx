@@ -458,7 +458,7 @@ function Settings() {
 }
 
 const documentColumns = {
-  columns: "minmax(160px, 2fr) 104px minmax(96px, 1fr) 80px",
+  columns: "minmax(160px, 2fr) 104px minmax(96px, 1fr) 112px",
   actions: 2,
   arrow: true,
 };

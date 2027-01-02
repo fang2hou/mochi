@@ -79,6 +79,11 @@
     color: var(--color-text-2);
   }
 
+  /* The badge is read in full, and the other stops give way. */
+  .ui-step-track[data-cancelled] > li[data-state="current"] {
+    min-width: fit-content;
+  }
+
   .ui-step-track[data-cancelled] > li > .ui-step-track__mark {
     border-color: var(--color-border-strong);
     background: none;
