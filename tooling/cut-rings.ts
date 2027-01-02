@@ -59,6 +59,13 @@ export function cutRings(within: string): string[] {
       box[3] + reach,
     ] as const;
   };
+  // Of `48px` or `min(48px, 20%)`; `auto` is nothing.
+  const least = (length: string, whole: number) => {
+    const all = [...length.matchAll(/([\d.]+)(px|%)/g)].map(
+      ([, amount, unit]) => Number(amount) * (unit === "%" ? whole / 100 : 1),
+    );
+    return all.length === 0 ? 0 : Math.min(...all);
+  };
   const ringAround = (control: Element) => {
     const near = [control, ...control.querySelectorAll("*")];
     for (let at = control; near.length < 200 && at.parentElement;) {
@@ -152,8 +159,13 @@ export function cutRings(within: string): string[] {
           (axis === 0 ? style.overflowX : style.overflowY) !== "visible";
         if (isOpen[axis] !== true || !clips) continue;
         isOpen[axis] = false;
-        // One larger than what it is seen in is never there as a whole.
-        const room = (inside[axis + 2] ?? 0) - (inside[axis] ?? 0);
+        // One larger than what it is seen in, clear of the fades, is never there as a whole.
+        const kept =
+          axis === 0
+            ? 0
+            : least(style.scrollPaddingTop, at.clientHeight) +
+              least(style.scrollPaddingBottom, at.clientHeight);
+        const room = (inside[axis + 2] ?? 0) - (inside[axis] ?? 0) - kept;
         if ((own[axis + 2] ?? 0) - (own[axis] ?? 0) > room + 1) continue;
         for (const side of [axis, axis + 2])
           if ((gaps[side] ?? 0) < -0.5)
