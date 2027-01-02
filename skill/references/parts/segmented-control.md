@@ -12,12 +12,23 @@ Files: `segmented-control.tsx`. Comes with: `icon`, `segment-forms`, `segment-la
 
 ## Components
 
-- `SegmentedControl`: `label: string`, `options: readonly SegmentedOption<Value>[]`, `value?: Value | undefined`, `defaultValue?: Value`, `onValueChange?: (value: Value) => void`, `name?: string`, `required?: boolean`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `disabled?: boolean`, `wheelSideways?: boolean`, `className?: string`, `style?: CSSProperties`, `iconOnly?: boolean`, `shorten?: SegmentShortening`
-  - `name`: The name in a form.
-  - `fill`: Takes the whole width instead of what the labels need.
-  - `widths`: Each item as wide as its own name instead of the widest: for names of clearly unequal length.
-  - `wheelSideways`: An ordinary wheel, which only goes up and down, moves the row where it is wider than its room.
-  - `shorten`: Which options stand there in their short form until they are pointed at or have the focus: all of them once there is no room for the names, all but the chosen one, or all.
+- `SegmentedControl`
+  - `label: string`: What is chosen here, for a screen reader.
+  - `options: readonly SegmentedOption<Value>[]`: The options in their order, each with its `value`, its `label` and, if you like, an icon or a short form.
+  - `value?: Value | undefined`: The value, where the app keeps it. Change it in `onValueChange`.
+  - `defaultValue?: Value`: The value it begins with; from then on it keeps it itself.
+  - `onValueChange?: (value: Value) => void`: Called with the new value whenever it changes.
+  - `name?: string`: The name under which the form sends the value.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `size?: SegmentedSize`: `regular` in most places, `large` for a choice that leads a page, `compact` for bars and panels.
+  - `fill?: boolean`: Takes the whole width instead of what the labels need.
+  - `widths?: SegmentWidths`: `equal` makes all items as wide as the widest, `own` each as wide as its name, for names of clearly unequal length.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `wheelSideways?: boolean`: Lets an ordinary wheel, which only goes up and down, move it sideways too.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `iconOnly?: boolean`: Shows only the icons. The labels are still read out and stand in the tooltips.
+  - `shorten?: SegmentShortening`: Which names are shortened until they are pointed at: `auto` once there is no room, `others` all but the chosen one, or `all`.
 
 ## Types
 

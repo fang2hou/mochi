@@ -13,7 +13,7 @@ import "./card.css";
 export { CardActions } from "./card-actions";
 
 export interface CardProps extends Omit<SurfaceProps, "radius"> {
-  // `small` for many of them beside each other; its title takes two lines unless it says otherwise by `lines`.
+  /** `small` for many cards beside each other, `large` for one that leads the page. */
   readonly size?: "regular" | "large" | "small";
 }
 
@@ -37,7 +37,7 @@ export function Card({
 }
 
 export interface CardHeaderProps extends PartProps<"div"> {
-  // `center` for a title without buttons above something that stands in the middle.
+  /** Where title and description stand: `center` above something that stands in the middle, without `CardActions`. */
   readonly align?: "start" | "center";
 }
 
@@ -47,12 +47,15 @@ export function CardHeader({ align = "start", ...rest }: CardHeaderProps) {
 }
 
 export interface CardTextProps extends PartProps<"div"> {
-  // One line or several, which end in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
+  /**
+   * How many lines the text may take before it ends in an ellipsis, or `free`. A tooltip shows all of a text that is
+   * cut.
+   */
   readonly lines?: TextLines;
 }
 
 interface CardTitleProps extends CardTextProps {
-  // Beside the title, such as a badge or a count; it stays whole while the title truncates.
+  /** Beside the title, such as a badge or a count. It stays whole while the title is cut. */
   readonly trailing?: ReactNode;
 }
 
@@ -103,7 +106,7 @@ export function CardLink({ className, ...rest }: PartProps<"a">) {
 }
 
 export interface CardMediaProps extends ComponentProps<"div"> {
-  // Width to height. The room is there before the picture is.
+  /** The width divided by the height. The room is there before the picture is. */
   readonly ratio?: number;
 }
 

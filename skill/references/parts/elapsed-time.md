@@ -10,10 +10,11 @@ Files: `elapsed-time.tsx`. Comes with: `part`, `seen`, `time-format`, `ui-text`.
 
 ## Components
 
-- `ElapsedTime`: `since: number`, `until?: number`, `unit?: "seconds" | "minutes"`, `locale?: string`; plus the props of `<span>`
-  - `until`: The moment the time stands still, such as a pause; without it the label ticks.
-  - `unit`: A clock with seconds, or whole minutes as words, such as 12 min.
-  - `locale`: For a part in another language than the page; without it the language of the page holds.
+- `ElapsedTime`: plus the props of `<span>`
+  - `since: number`: The moment it counts from, in milliseconds since 1970.
+  - `until?: number`: The moment the time stands still, such as a pause. Without it the clock runs.
+  - `unit?: "seconds" | "minutes"`: `seconds` for a running clock, `minutes` for whole minutes in words, such as 12 min.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
 
 ## Sample
 

@@ -42,22 +42,30 @@ export interface ChatThreadProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  // One `ChatThreadItem` for each message or marker, as direct children.
+  /** One `ChatThreadItem` for each message or marker, each as a direct child. */
   readonly children?: ReactNode;
-  // Below the scrolling part and as wide as its column: suggestions, a `Composer`.
+  /** Below the part that scrolls and as wide as its column, such as suggestions and a `Composer`. */
   readonly footer?: ReactNode;
-  // Where a saved conversation opens.
+  /** Where a saved conversation opens: at the `last-turn`, at its `end` or at its `start`. */
   readonly openAt?: ChatThreadStart;
-  // Goes along with the text while the reader is at its end.
+  /** Keeps the newest text in view while the reader is at its end. */
   readonly autoScroll?: boolean;
-  // An answer is on its way; the button back to it says so.
+  /** Says that an answer is on its way, on the button that leads back to the end. */
   readonly streaming?: boolean;
-  // There are earlier messages: asked for shortly before the reader gets to the first one, and by a button.
+  /**
+   * Called to load earlier messages, shortly before the reader gets to the first one or by a button. Without it there
+   * are none.
+   */
   readonly onLoadEarlier?: () => void;
+  /** Shows that earlier messages are on their way. */
   readonly loadingEarlier?: boolean;
+  /** Takes the functions that move the thread from outside, such as `scrollToEnd` and `scrollToMessage`. */
   readonly actionsRef?: Ref<ChatThreadActions>;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the button that leads to the newest message. */
   readonly latestLabel?: string;
+  /** Your own words for the button that loads earlier messages. */
   readonly earlierLabel?: string;
 }
 
@@ -281,9 +289,9 @@ function Earlier({ view, column, loading, onLoad, children }: EarlierProps) {
 }
 
 export interface ChatThreadItemProps extends Omit<PartProps<"div">, "id"> {
-  // The name of the message, for `toMessage`; it stays the same while an answer is written.
+  /** The id of the message, for `scrollToMessage`. It stays the same while an answer is written. */
   readonly message: string;
-  // The reader's own question: once sent, it goes to the top and its answer grows below it.
+  /** Marks the reader's own question: once sent, it goes to the top and its answer grows below it. */
   readonly startsTurn?: boolean;
 }
 

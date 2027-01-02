@@ -1,6 +1,7 @@
 import "./control-count.css";
 
 export interface ControlCountProps {
+  /** The number that is shown. */
   readonly value: number;
 }
 

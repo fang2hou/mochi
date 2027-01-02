@@ -12,10 +12,17 @@ Files: `number-field.tsx`, `number-field.css`. Comes with: `field-box`, `icon`, 
 
 ## Components
 
-- `NumberField`: `label?: string`, `size?: FieldSize`, `leading?: ReactNode`, `unit?: ReactNode`, `steppers?: boolean`, `placeholder?: string`, `decreaseLabel?: string`, `increaseLabel?: string`, `ref?: Ref<HTMLInputElement>`, `className?: string`; plus the props of Base UI [`NumberField.Root`](https://base-ui.com/react/components/number-field#root)
-  - `label`: Its name where no `FieldLabel` gives one.
-  - `unit`: Written behind the number: 分, 円, %, or a small field for the unit.
-  - `ref`: The number itself; `className` and the rest go to the frame.
+- `NumberField`: plus the props of Base UI [`NumberField.Root`](https://base-ui.com/react/components/number-field#root)
+  - `label?: string`: The name of the field, where no `FieldLabel` gives one.
+  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
+  - `leading?: ReactNode`: Before the number, such as an icon or a currency sign.
+  - `unit?: ReactNode`: Behind the number, such as `%`, a currency or a small field for the unit.
+  - `steppers?: boolean`: Shows the two buttons that make the number smaller and larger by `step`.
+  - `placeholder?: string`: What stands there while the field is empty.
+  - `decreaseLabel?: string`: Your own words for the button that makes the number smaller.
+  - `increaseLabel?: string`: Your own words for the button that makes the number larger.
+  - `ref?: Ref<HTMLInputElement>`: Leads to the field with the number; `className` and the rest go to its frame.
+  - `className?: string`: Adds classes to its outermost element.
   - `value?: number | null`, from Base UI: The raw numeric value of the field.
   - `defaultValue?: number`, from Base UI: The uncontrolled value of the field when it's initially rendered.
   - `onValueChange?: (value: number | null, eventDetails: NumberField.Root.ChangeEventDetails) => void`, from Base UI: Callback fired when the number value changes.

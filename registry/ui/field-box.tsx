@@ -6,10 +6,11 @@ import "./field-box.css";
 export type FieldSize = "large" | "regular" | "small" | "compact";
 
 export interface FieldBoxProps extends ComponentProps<"span"> {
+  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
   readonly size?: FieldSize;
-  // An icon, or text such as a currency sign.
+  /** Before the text, such as an icon or a currency sign. */
   readonly leading?: ReactNode;
-  // A unit, a count or an icon button; buttons take their size from the field.
+  /** After the text, such as a unit, a count or an icon button, which takes its size from the field. */
   readonly trailing?: ReactNode;
 }
 

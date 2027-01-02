@@ -1929,7 +1929,7 @@
       "name": "code-input",
       "type": "registry:ui",
       "title": "Code input",
-      "description": "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in onValueComplete and pass feedback while checking and once it was right; with invalid, the next character starts a new code. mask hides a PIN, and groups splits longer codes. The input discourages password manager autofill by default. Set source=\"authenticator\" to allow it, or pasteButton to show a paste button instead.",
+      "description": "One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in onValueComplete and pass feedback while checking and once it was right; with invalid, the next character starts a new code. mask hides a PIN, and groups splits longer codes. The input discourages password manager autofill by default. Set source=\"authenticator\" to allow it, or pasteButton to show a paste button instead. Alone under a centred title it goes into a Field with align=\"center\", which centres the label and the message as well.",
       "categories": ["fields"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2869,7 +2869,7 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "A label, description, and error message for one control; Fieldset for a group.",
+      "description": "A label, description, and error message for one control; Fieldset for a group. align=\"center\" is for a field that stands alone, such as a one-time code; fields of a form stay at the start.",
       "categories": ["fields"],
       "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
@@ -4930,7 +4930,7 @@
       "title": "Portal host",
       "description": "Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window.",
       "categories": ["setup"],
-      "dependencies": [],
+      "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",

@@ -12,14 +12,29 @@ Files: `tool-call.tsx`, `tool-call.css`. Comes with: `activity-row`, `metadata`,
 
 ## Components
 
-- `ToolCallDetail`: `waitingLabel?: string`, `input?: readonly (readonly [name: string, value: ReactNode])[]`, `output?: ReactNode`, `error?: ReactNode`, `inputLabel?: string`, `outputLabel?: string`, `errorLabel?: string`
-  - `input`: What it was given: facts, or anything else such as a `CodeBlock`.
-  - `error`: Why it failed, in the place of the output.
-- `ToolCall`: `state: RunState`, `text: string`, `icon?: LucideIcon`, `since?: number`, `durationMs?: number`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `input?: readonly (readonly [name: string, value: ReactNode])[]`, `output?: ReactNode`, `error?: ReactNode`, `inputLabel?: string`, `outputLabel?: string`, `errorLabel?: string`; plus the props of `<div>`
-  - `text`: One sentence: what it looks up or changes.
-  - `open`: Open while it works and closed to one line once it is done, unless the user or this says otherwise.
-  - `input`: What it was given: facts, or anything else such as a `CodeBlock`.
-  - `error`: Why it failed, in the place of the output.
+- `ToolCallDetail`
+  - `waitingLabel?: string`: Your own words for the line while there is no output yet.
+  - `input?: readonly (readonly [name: string, value: ReactNode])[]`: What it was given: pairs of name and value, or anything else such as a `CodeBlock`.
+  - `output?: ReactNode`: What came out, as text or any part.
+  - `error?: ReactNode`: Why it failed, in place of the output.
+  - `inputLabel?: string`: Your own words for the heading over the input.
+  - `outputLabel?: string`: Your own words for the heading over the output.
+  - `errorLabel?: string`: Your own words for the heading over the error.
+- `ToolCall`: plus the props of `<div>`
+  - `state: RunState`: How far it is: `running`, `done` or `failed`.
+  - `text: string`: What it looks up or changes, in one sentence.
+  - `icon?: LucideIcon`: The icon of the tool.
+  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
+  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
+  - `open?: boolean`: Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done.
+  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
+  - `input?: readonly (readonly [name: string, value: ReactNode])[]`: What it was given: pairs of name and value, or anything else such as a `CodeBlock`.
+  - `output?: ReactNode`: What came out, as text or any part.
+  - `error?: ReactNode`: Why it failed, in place of the output.
+  - `inputLabel?: string`: Your own words for the heading over the input.
+  - `outputLabel?: string`: Your own words for the heading over the output.
+  - `errorLabel?: string`: Your own words for the heading over the error.
 
 ## Types
 

@@ -12,28 +12,55 @@ Files: `alert-dialog.tsx`, `alert-dialog.css`. Comes with: `button`, `dialog`, `
 
 ## Components
 
-- `AlertDialog`: `locked?: boolean`; plus the props of Base UI [`AlertDialog.Root`](https://base-ui.com/react/components/alert-dialog#root)
-  - `locked`: Neither Escape nor a close button closes it; only `open` does.
+- `AlertDialog`: plus the props of Base UI [`AlertDialog.Root`](https://base-ui.com/react/components/alert-dialog#root)
+  - `locked?: boolean`: Neither Escape nor a close button closes it, only `open` does. For a step that must be finished.
   - `open?: boolean`, from Base UI: Whether the dialog is currently open.
   - `defaultOpen?: boolean`, from Base UI: Whether the dialog is initially open.
   - `onOpenChange?: (open: boolean, eventDetails: AlertDialog.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the alert dialog is opened or closed.
 - `AlertDialogTrigger`: plus the props of Base UI [`AlertDialog.Trigger`](https://base-ui.com/react/components/alert-dialog#trigger)
-- `AlertDialogContent`: `emphasis?: Emphasis`, `tone?: "neutral" | "warning" | "danger"`, `className?: string`, `container?: PortalContainer`, `backdropClassName?: string`; plus the props of Base UI [`AlertDialog.Popup`](https://base-ui.com/react/components/alert-dialog#popup)
-  - `emphasis`: `strong` is for a question whose answer has heavy consequences and cannot be taken back, such as deleting a workspace with all its data. An ordinary delete stays `quiet`, or the deep ground would say nothing.
-  - `tone`: What the ground says when it is `strong`.
-- `ConfirmDialog`: `open: boolean`, `title: ReactNode`, `body?: ReactNode`, `confirmLabel: ReactNode`, `onConfirm: () => void`, `onCancel: () => void`, `icon?: LucideIcon`, `tone?: Extract<ButtonTone, "primary" | "danger" | "warning">`, `emphasis?: Emphasis`, `cancelLabel?: string`, `closeLabel?: string`, `locked?: boolean`, `className?: string`, `style?: CSSProperties`, `container?: PortalContainer`
-  - `emphasis`: `strong` only where the consequence is heavy and cannot be taken back; an ordinary delete stays `quiet`.
-  - `locked`: While the confirmed work runs: nothing closes the dialog and its buttons rest.
-- `AlertDialogBody`: `className?: string`, `flush?: boolean`, `columns?: string`; plus the props of `<div>`
-  - `flush`: Reaches the edges of the dialog, for a table, a picture or columns, which bring their own scroll areas.
-  - `columns`: Columns with a line between them, as `grid-template-columns`; one below the other where the dialog is narrow.
+- `AlertDialogContent`: plus the props of Base UI [`AlertDialog.Popup`](https://base-ui.com/react/components/alert-dialog#popup)
+  - `emphasis?: Emphasis`: `strong` gives it a deep ground, for a decision with heavy consequences that cannot be taken back. An ordinary delete stays `quiet`.
+  - `tone?: "neutral" | "warning" | "danger"`: The colour of the deep ground with `emphasis="strong"`: `warning` for a risk, `danger` for a loss.
+  - `className?: string`: Adds classes to its outermost element.
+  - `container?: PortalContainer`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+  - `backdropClassName?: string`: Adds classes to the layer that dims the page behind it.
+- `ConfirmDialog`
+  - `open: boolean`: Shows the dialog. Set it back to `false` in `onConfirm` and `onCancel`.
+  - `title: ReactNode`: The question, short and with the thing it is about.
+  - `body?: ReactNode`: What follows from a yes, below the title.
+  - `confirmLabel: ReactNode`: The text of the button that does it, best the verb itself, such as “Delete”.
+  - `onConfirm: () => void`: Called when the user confirms. Close the dialog by `open` once the work is done.
+  - `onCancel: () => void`: Called when the user cancels, closes the dialog or presses Escape.
+  - `icon?: LucideIcon`: An icon for what is asked, over the title.
+  - `tone?: Extract<ButtonTone, "primary" | "danger" | "warning">`: The colour of the confirming button: `danger` for what deletes, `warning` for what is risky, otherwise `primary`.
+  - `emphasis?: Emphasis`: `strong` only where the consequence is heavy and cannot be taken back. An ordinary delete stays `quiet`.
+  - `cancelLabel?: string`: Your own words for the button that cancels.
+  - `closeLabel?: string`: Your own words for the button that closes the dialog.
+  - `locked?: boolean`: Keeps the dialog open and its buttons at rest while the confirmed work runs.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `container?: PortalContainer`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+- `AlertDialogBody`: plus the props of `<div>`
+  - `className?: string`: Adds classes to its outermost element.
+  - `flush?: boolean`: Lets the content reach the edges of the dialog, for a table, a picture or columns with scroll areas of their own.
+  - `columns?: string`: Columns with a line between them, as `grid-template-columns`. In a narrow dialog they stand below each other.
 - `AlertDialogClose`: plus the props of Base UI [`Dialog.Close`](https://base-ui.com/react/components/dialog#close)
-- `AlertDialogCloseButton`: `className?: string`, `label?: string`, `children?: ReactNode`; plus the props of Base UI [`Dialog.Close`](https://base-ui.com/react/components/dialog#close)
-- `AlertDialogDescription`: `className?: string`; plus the props of Base UI [`Dialog.Description`](https://base-ui.com/react/components/dialog#description)
-- `AlertDialogFooter`: `className?: string`; plus the props of `<footer>`
-- `AlertDialogHeader`: `className?: string`; plus the props of `<header>`
-- `AlertDialogIcon`: `className?: string`, `tone?: "accent" | "ai" | "danger" | "warning"`; plus the props of `<span>`
-- `AlertDialogTitle`: `className?: string`, `size?: "regular" | "large"`; plus the props of Base UI [`Dialog.Title`](https://base-ui.com/react/components/dialog#title)
+- `AlertDialogCloseButton`: plus the props of Base UI [`Dialog.Close`](https://base-ui.com/react/components/dialog#close)
+  - `className?: string`: Adds classes to its outermost element.
+  - `label?: string`: Your own words for the button that closes it.
+  - `children?: ReactNode`: The icon of the button; without it a cross.
+- `AlertDialogDescription`: plus the props of Base UI [`Dialog.Description`](https://base-ui.com/react/components/dialog#description)
+  - `className?: string`: Adds classes to its outermost element.
+- `AlertDialogFooter`: plus the props of `<footer>`
+  - `className?: string`: Adds classes to its outermost element.
+- `AlertDialogHeader`: plus the props of `<header>`
+  - `className?: string`: Adds classes to its outermost element.
+- `AlertDialogIcon`: plus the props of `<span>`
+  - `className?: string`: Adds classes to its outermost element.
+  - `tone?: "accent" | "ai" | "danger" | "warning"`: The colour of the icon: `danger` for a loss, `warning` for a risk, `ai` for an agent, `accent` for the rest.
+- `AlertDialogTitle`: plus the props of Base UI [`Dialog.Title`](https://base-ui.com/react/components/dialog#title)
+  - `className?: string`: Adds classes to its outermost element.
+  - `size?: "regular" | "large"`: `large` is for a dialog that is a page of its own, such as a welcome.
 
 ## Types
 

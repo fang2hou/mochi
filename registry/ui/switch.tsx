@@ -11,9 +11,11 @@ export interface SwitchProps extends Omit<
   ComponentProps<typeof BaseSwitch.Root>,
   "className"
 > {
-  // Its name where no visible text stands beside it in a `FormControlLabel` or a `Field`.
+  /** Its name where no visible text stands beside it in a `FormControlLabel` or a `Field`. */
   readonly label?: string;
+  /** `small` for a row of a list or a menu. */
   readonly size?: "regular" | "small";
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 

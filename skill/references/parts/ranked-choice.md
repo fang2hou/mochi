@@ -12,13 +12,24 @@ Files: `ranked-choice.tsx`, `ranked-choice.css`. Comes with: `agent-icons`, `bad
 
 ## Components
 
-- `RankedChoice`: `label: string`, `items: readonly RankedOption[]`, `criteria: readonly Criterion[]`, `counting?: readonly string[]`, `defaultCounting?: readonly string[]`, `onCountingChange?: (counting: string[]) => void`, `value?: string | null`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `name?: string`, `required?: boolean`, `because?: ReactNode`, `pending?: number`, `disabled?: boolean`, `countingLabel?: string`, `firstText?: string`, `drawbackLabel?: string`; plus the props of `<div>`
-  - `items`: Three as a rule.
-  - `criteria`: Three to five, in the order in which their pieces lie in every strand.
-  - `counting`: Which of them count more.
-  - `name`: The name in a form.
-  - `because`: One sentence on why this one leads now.
-  - `pending`: So many more are still being looked for.
+- `RankedChoice`: plus the props of `<div>`
+  - `label: string`: What is chosen between, for a screen reader.
+  - `items: readonly RankedOption[]`: The things to choose from, three as a rule, each with how well it does in every criterion.
+  - `criteria: readonly Criterion[]`: The three to five criteria, in the order of their pieces in every strand.
+  - `counting?: readonly string[]`: The criteria that count more, by their id, where the app keeps them.
+  - `defaultCounting?: readonly string[]`: The criteria that count more at the beginning, by their id.
+  - `onCountingChange?: (counting: string[]) => void`: Called with all criteria that count more when one is pressed.
+  - `value?: string | null`: The thing that is chosen, or `null` for none. Without it the first one is at the beginning.
+  - `defaultValue?: string`: The thing that is chosen at the beginning, in place of the first one.
+  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
+  - `name?: string`: The name under which the form sends the value.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `because?: ReactNode`: Why this one leads now, in one sentence.
+  - `pending?: number`: How many more are still being looked for; a skeleton stands for each.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `countingLabel?: string`: Your own words for the heading over the criteria.
+  - `firstText?: string`: Your own words for the badge on the first one.
+  - `drawbackLabel?: string`: Your own words for the drawback of a thing, for a screen reader.
 
 ## Types
 

@@ -23,9 +23,12 @@ export type AvatarFace = MochiFace | (string & {});
 const FacesContext = createContext<AvatarFaces>(mochiFaces);
 
 export interface AvatarFacesProviderProps {
-  // The drawings to choose from, by name: `{ ...mochiFaces, fox: <Fox /> }` adds one, and a set without `mochiFaces`
-  // replaces them.
+  /**
+   * The drawings to choose from, by name: `{ ...mochiFaces, fox: <Fox /> }` adds one, and a set without `mochiFaces`
+   * replaces them.
+   */
   readonly faces: AvatarFaces;
+  /** Everything that is to use these drawings, such as the whole app. */
   readonly children: ReactNode;
 }
 
@@ -37,17 +40,21 @@ export function AvatarFacesProvider({
 }
 
 export interface AvatarProps extends Omit<BaseAvatar.Root.Props, "className"> {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** The name of the person, read out and written short where there is neither a picture nor a drawing. */
   readonly name?: string;
+  /** The address of the picture. Until it is loaded, and if it fails, the drawing stands there. */
   readonly src?: string;
-  // What stays the same about the person, such as an id: it chooses the drawing shown without a picture. Without it the
-  // name does.
+  /** What stays the same about the person, such as an id. It chooses the drawing; without it the name does. */
   readonly identity?: string;
-  // One drawing by its name instead.
+  /** The name of one drawing, instead of the one chosen by `identity`. */
   readonly face?: AvatarFace;
-  // `name` writes the short name in place of a drawing, for where no name stands near and it has to be read.
+  /** What stands there without a picture: `face` a drawing, `name` the short name, for where no name stands near. */
   readonly variant?: "face" | "name";
+  /** From 24 to 48 px: `tiny`, `compact`, `small`, `regular` and `large`. `large` is for a page about the person. */
   readonly size?: AvatarSize;
+  /** The colour of the ground behind the letters, for a person or thing in a state; `ai` is for an agent. */
   readonly tone?: AvatarTone;
 }
 
@@ -125,6 +132,7 @@ export function AvatarImage({
   className,
   ...rest
 }: Omit<BaseAvatar.Image.Props, "className"> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }) {
   return (
@@ -139,6 +147,7 @@ export function AvatarFallback({
   className,
   ...rest
 }: Omit<BaseAvatar.Fallback.Props, "className"> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }) {
   return (

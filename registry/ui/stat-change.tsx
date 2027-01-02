@@ -16,12 +16,13 @@ const texts = {
 };
 
 export interface StatChangeProps {
-  // 0.12 is written +12%, unless `format` says otherwise.
+  /** The change; 0.12 is written +12%, unless `format` says otherwise. */
   readonly value: number;
-  // Which way is good. Without it a change is neither good nor bad.
+  /** Which way is good, and so gets the colour of success. Without it a change is neither good nor bad. */
   readonly better?: "up" | "down";
+  /** How the change is written, as options of `Intl.NumberFormat`. */
   readonly format?: Intl.NumberFormatOptions;
-  // What it is compared with, in a few words.
+  /** What it is compared with, in a few words. */
   readonly note?: ReactNode;
 }
 

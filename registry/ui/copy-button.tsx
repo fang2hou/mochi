@@ -10,16 +10,23 @@ import { useUiText } from "./ui-text";
 import "./copy-button.css";
 
 export interface CopyButtonProps {
-  // What lands in the clipboard; a function is asked at the press.
+  /** What is copied. A function is asked at the press, for a text that is long or changes. */
   readonly text: string | (() => string);
+  /** `quiet` gives the button a ground of its own, `plain` shows it only under the pointer. */
   readonly tone?: "plain" | "quiet";
-  // Shows the word beside the icon.
+  /** Shows the word beside the icon. */
   readonly labelled?: boolean;
+  /** Your own words for the button that copies. */
   readonly label?: string;
+  /** Your own words for the state while it copies. */
   readonly copyingLabel?: string;
+  /** Your own words for the state once it is copied. */
   readonly copiedLabel?: string;
+  /** Your own words for the state when it could not be copied. */
   readonly failedLabel?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 

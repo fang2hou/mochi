@@ -38,26 +38,29 @@ export interface DocumentViewProps extends Omit<
   ComponentProps<"figure">,
   "children"
 > {
-  // Which document it is, for a screen reader.
+  /** Which document it is, for a screen reader. */
   readonly label: string;
-  // Document content, with a `DocumentRegion` for each region that can be highlighted.
+  /** The pages of the document, with a `DocumentRegion` around each place that can be lit. */
   readonly children: ReactNode;
-  // The id of the place that is lit. Where one value stands twice on the page, both are lit and both stay in view.
+  /** The id of the place that is lit. All regions with this id are lit and stay in view. */
   readonly place?: string;
-  // The pointer rests on a place, or has left it.
+  /** Called with the id of the place the pointer rests on, or `undefined` once it has left. */
   readonly onPlacePoint?: (place: string | undefined) => void;
-  // Up close it goes to the lit place; without one the page is whole.
+  /** `whole` shows the page, `close` goes to the lit place, where the app keeps it. */
   readonly zoom?: DocumentZoom;
+  /** How close it is at the beginning: `whole` or `close`. */
   readonly defaultZoom?: DocumentZoom;
+  /** Called when the button changes between the whole page and the close view. */
   readonly onZoomChange?: (zoom: DocumentZoom) => void;
-  // How many times its size the page has up close.
+  /** How many times its size the page has in the close view. */
   readonly magnification?: number;
-  // Up close the words before the place stay in view with it, and the page comes only as close as they allow: for a form,
-  // where the name of a value stands before it.
+  /** Keeps the words before the place in view too, for a form in which the name of a value stands before it. */
   readonly keepsLine?: boolean;
-  // Leaves out the button that changes between the two.
+  /** Leaves out the button that changes between the two views. */
   readonly hideZoom?: boolean;
+  /** Your own words for the button that goes close. */
   readonly closeLabel?: string;
+  /** Your own words for the button that shows the whole page. */
   readonly wholeLabel?: string;
 }
 
@@ -202,7 +205,7 @@ export function DocumentView({
 }
 
 export interface DocumentPageProps extends ComponentProps<"div"> {
-  // A sheet, or the narrow strip that comes out of a till.
+  /** `sheet` for a page of paper, `slip` for the narrow strip of a till. */
   readonly shape?: "sheet" | "slip";
 }
 
@@ -225,9 +228,9 @@ export interface DocumentRegionProps extends Omit<
   ComponentProps<"span">,
   "id"
 > {
-  // What `place` of the view calls it. One value can have several places.
+  /** The id by which `place` of the view finds it. Several regions may have the same. */
   readonly id: string;
-  // On a picture: left, top, width and height in percent of it. The element that holds both is `position: relative`.
+  /** Its left, top, width and height on a picture, in percent. The element that holds both is `position: relative`. */
   readonly box?: readonly [
     left: number,
     top: number,

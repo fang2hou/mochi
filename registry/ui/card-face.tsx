@@ -13,19 +13,21 @@ import { classes } from "./part";
 import "./card-face.css";
 
 export interface CardLook {
-  // The colour of whoever gives out the card, a token or their own. Only its hue and a part of its strength are taken, so
-  // what is written on the card can be read on either side.
+  /** The colour of whoever gives out the card. It is toned so that what is written on the card can always be read. */
   readonly color?: string;
-  // A line around the card that has been chosen.
+  /** Draws a line around the card that has been chosen. */
   readonly selected?: boolean;
-  // Leans a little towards the pointer. Off in a list.
+  /** Lets the card lean a little towards the pointer. Turn it off in a list. */
   readonly tilt?: boolean;
 }
 
 export interface CardFaceProps
   extends Omit<ComponentProps<"div">, "color">, CardLook {
+  /** `mini` is a small card for a row of a list, without the details; `regular` fills its box. */
   readonly size?: "regular" | "mini";
+  /** What is on the back. Without it the card has none and cannot turn. */
   readonly back?: ReactNode;
+  /** Turns the card over and shows its back. */
   readonly turned?: boolean;
 }
 

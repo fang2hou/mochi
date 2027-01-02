@@ -11,9 +11,9 @@ Files: `page.tsx`, `page.css`. Comes with: `part`, `scroll-area`.
 ## Components
 
 - `Page`: plus the props of `<div>`
-- `PageBody`: `columns?: string`, `minColumnWidth?: "narrow" | "regular" | "wide"`; plus the props of `<div>` and `render`
-  - `columns`: The panes side by side, as `grid-template-columns`.
-  - `minColumnWidth`: How much each pane needs to stand beside the others: 180, 240 or 320 px. With less they stand one under the other.
+- `PageBody`: plus the props of `<div>` and `render`
+  - `columns?: string`: The panes side by side, as `grid-template-columns`.
+  - `minColumnWidth?: "narrow" | "regular" | "wide"`: How much room a pane needs to stand beside the others: 180, 240 or 320 px. With less they stand below each other.
 - `PageColumn`: plus the props of `<div>`
 - `CenteredPage`: plus the props of `<main>`
 

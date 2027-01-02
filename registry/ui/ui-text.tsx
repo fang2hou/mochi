@@ -42,8 +42,9 @@ const serverTag = () => "";
 
 // Around an app that is rendered on a server, or its words change in the browser.
 interface UiTextProviderProps {
-  // Any language tag, such as "ja", "en-GB" or "zh-TW".
+  /** The language of the built-in texts and the dates, as a tag such as `ja`, `en-GB` or `zh-TW`. */
   readonly language: string;
+  /** The parts that are to speak this language, mostly the whole app. */
   readonly children: ReactNode;
 }
 

@@ -10,4 +10,8 @@ Files: `digits-input.tsx`. Comes with: `input`, `payment-number`, `use-form-valu
 
 ## Components
 
-- `DigitsInput`: `value: string`, `format: (digits: string) => string`, `read: (text: string) => string`, `onDigits: (digits: string) => void`; plus the props of Base UI [`Input`](https://base-ui.com/react/components/input#api-reference)
+- `DigitsInput`: plus the props of Base UI [`Input`](https://base-ui.com/react/components/input#api-reference)
+  - `value: string`: The digits alone, as the app keeps them.
+  - `format: (digits: string) => string`: Writes the digits as they are seen, such as in groups of four.
+  - `read: (text: string) => string`: Reads the digits out of what was typed or pasted.
+  - `onDigits: (digits: string) => void`: Called with the digits alone whenever they change.

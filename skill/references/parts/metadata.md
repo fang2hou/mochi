@@ -12,12 +12,14 @@ Files: `metadata.tsx`, `metadata.css`. Comes with: `part`, `whole-numbers`.
 
 ## Components
 
-- `InlineMeta`: `items: readonly ReactNode[]`, `uniform?: boolean`; plus the props of `<span>`
-  - `uniform`: None leads: all in one weight, as in the quiet line below a title.
-- `InlineCounts`: `items: readonly (readonly [label: ReactNode, value: ReactNode])[]`; plus the props of `<span>`
-- `DescriptionList`: `items: readonly (readonly [ name: string, value: ReactNode, note?: ReactNode, ])[]`, `layout?: "columns" | "stacked"`; plus the props of `<dl>`
-  - `items`: The note stands beside the name, such as the type of a parameter.
-  - `layout`: `stacked` for values that are a text or have fields of their own: each stands below its name, over the whole width.
+- `InlineMeta`: plus the props of `<span>`
+  - `items: readonly ReactNode[]`: The facts side by side. The first leads in bold unless they are `uniform`.
+  - `uniform?: boolean`: Gives all facts the same weight, for facts of equal rank.
+- `InlineCounts`: plus the props of `<span>`
+  - `items: readonly (readonly [label: ReactNode, value: ReactNode])[]`: The figures, each as a pair of label and value.
+- `DescriptionList`: plus the props of `<dl>`
+  - `items: readonly (readonly [ name: string, value: ReactNode, note?: ReactNode, ])[]`: The facts, each as a name, its value and, if you like, a note below.
+  - `layout?: "columns" | "stacked"`: `columns` puts the names in a column of their own, `stacked` puts each value below its name.
 
 ## Sample
 

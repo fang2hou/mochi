@@ -50,9 +50,7 @@ async function offMiddle(width: number, props: CodeInputProps) {
     const words = document.createRange();
     words.selectNodeContents(sign.nextSibling!);
     return {
-      boxes: Math.abs(
-        (boxes[0]!.left + boxes.at(-1)!.right) / 2 - middle,
-      ),
+      boxes: Math.abs((boxes[0]!.left + boxes.at(-1)!.right) / 2 - middle),
       error: Math.abs(
         (sign.getBoundingClientRect().left +
           words.getBoundingClientRect().right) /

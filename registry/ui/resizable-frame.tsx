@@ -143,16 +143,17 @@ function CornerGrip() {
 
 export interface ResizableFrameProps
   extends ComponentProps<"div">, FrameOptions {
-  // Which sides one can draw: the handle stands at the edge for one of them, in the corner for both.
+  /** Which sides one can draw: the handle stands at the edge for one of them, in the corner for `both`. */
   readonly axis?: FrameAxis;
-  // Without it the frame has no line of its own.
+  /** Draws a line around the frame. */
   readonly outlined?: boolean;
-  // Lets the first frame that comes into view say once in a visit that it can be drawn.
+  /** Lets the first frame that comes into view show once in a visit that it can be drawn. */
   readonly nudge?: boolean;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
-  // The name of the handle for a screen reader.
+  /** The name of the handle, for a screen reader. */
   readonly label?: string;
-  // Its tooltip.
+  /** The text in the tooltip of the handle. */
   readonly hint?: string;
 }
 

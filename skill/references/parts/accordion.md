@@ -12,18 +12,24 @@ Files: `accordion.tsx`, `accordion.css`. Comes with: `icon`, `part`, `press`. np
 
 ## Components
 
-- `Accordion`: `variant?: "surfaces" | "lines"`, `multiple?: boolean`, `className?: string`; plus the props of Base UI [`Accordion.Root`](https://base-ui.com/react/components/accordion#root)
-  - `variant`: Each item on a surface of its own, or rows with lines between them inside a card.
-  - `multiple`: Any number stays open. With `false` opening one closes the other, and what stands below that one moves.
+- `Accordion`: plus the props of Base UI [`Accordion.Root`](https://base-ui.com/react/components/accordion#root)
+  - `variant?: "surfaces" | "lines"`: `surfaces` puts each item on a surface of its own, `lines` draws rows with lines between them, for inside a card.
+  - `multiple?: boolean`: Lets several items be open at once. With `false` opening one closes the other, so what stands below moves.
+  - `className?: string`: Adds classes to its outermost element.
   - `value?: Value[]`, from Base UI: The controlled value of the item(s) that should be expanded.
   - `defaultValue?: Value[]`, from Base UI: The uncontrolled value of the item(s) that should be initially expanded.
   - `onValueChange?: (value: Value[], eventDetails: Accordion.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when an accordion item is expanded or collapsed.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
-- `AccordionItem`: `className?: string`; plus the props of Base UI [`Accordion.Item`](https://base-ui.com/react/components/accordion#item)
+- `AccordionItem`: plus the props of Base UI [`Accordion.Item`](https://base-ui.com/react/components/accordion#item)
+  - `className?: string`: Adds classes to its outermost element.
   - `value?: any`, from Base UI: A unique value that identifies this accordion item.
   - `onOpenChange?: (open: boolean, eventDetails: Accordion.Item.ChangeEventDetails) => void`, from Base UI: Event handler called when the panel is opened or closed.
-- `AccordionTrigger`: `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`; plus the props of Base UI [`Accordion.Trigger`](https://base-ui.com/react/components/accordion#trigger)
-- `AccordionPanel`: `className?: string`; plus the props of Base UI [`Accordion.Panel`](https://base-ui.com/react/components/accordion#panel)
+- `AccordionTrigger`: plus the props of Base UI [`Accordion.Trigger`](https://base-ui.com/react/components/accordion#trigger)
+  - `leading?: ReactNode`: Before the title, such as an icon.
+  - `trailing?: ReactNode`: At the end of the title, before the arrow, such as a count.
+  - `className?: string`: Adds classes to its outermost element.
+- `AccordionPanel`: plus the props of Base UI [`Accordion.Panel`](https://base-ui.com/react/components/accordion#panel)
+  - `className?: string`: Adds classes to its outermost element.
 
 ## Sample
 

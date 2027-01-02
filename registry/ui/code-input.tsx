@@ -82,34 +82,51 @@ export interface CodeInputProps extends Omit<
   ComponentProps<typeof BaseInput>,
   "value" | "defaultValue" | "onValueChange" | "className" | "style" | "type"
 > {
+  /** How many characters the code has. */
   readonly length?: number;
-  // How many characters stand together, such as `[3, 3]`.
+  /** How many characters stand together, such as `[3, 3]`. */
   readonly groups?: readonly number[];
+  /** The value, where the app keeps it. Change it in `onValueChange`. */
   readonly value?: string;
+  /** The value it begins with; from then on it keeps it itself. */
   readonly defaultValue?: string;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: string) => void;
-  // Called with the last character that was missing.
+  /** Called with the whole code once its last character is there. */
   readonly onValueComplete?: (value: string) => void;
+  /** Which characters are taken: digits (`numeric`), letters (`alpha`) or both. */
   readonly validationType?: CodeCharacters;
   // A code out of a message is in no password manager, so they stay away (`no-login`). One that an authenticator makes
   // may come from there: they are welcome, and behind the boxes is room for their sign.
+  /**
+   * Where the code comes from. Password managers stay away from one out of a `message` and may fill in one from an
+   * `authenticator`.
+   */
   readonly source?: "message" | "authenticator";
   // A button behind the boxes that pastes a copied code. It stands where a manager puts its sign, so none offers itself,
   // whatever the source.
+  /** Shows a button behind the boxes that pastes a copied code, whatever the `source`. */
   readonly pasteButton?: boolean;
-  // `center` puts the boxes in the middle of their place. In a `Field` with `align="center"` they stand there by themselves.
+  /** Where the boxes stand in their place. Without it they follow the `align` of the `Field` around them. */
   readonly align?: "start" | "center";
   // Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
+  /** Shows dots instead of the characters, for a code one keeps. */
   readonly mask?: boolean;
-  // The code was wrong: all of it is selected, so the next character begins a new one.
+  /** Says that the code was wrong and selects all of it, so the next character begins a new one. */
   readonly invalid?: boolean;
-  // Checking the code, and the code was right.
+  /** Shows that the code is being checked (`working`) and that it was right (`done`). */
   readonly feedback?: Feedback;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the state while the code is checked. */
   readonly workingLabel?: string;
+  /** Your own words for the state once the code was right. */
   readonly doneLabel?: string;
+  /** Your own words for the button that pastes the code. */
   readonly pasteLabel?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 

@@ -3,7 +3,7 @@ import "./rest-unseen";
 import "./shimmer-text.css";
 
 export interface ShimmerTextProps extends PartProps<"span"> {
-  // Once it is over, the light fades where it is and the words stand as they are.
+  /** Lets the light pass over the words. Once it is off, the light fades where it is. */
   readonly active?: boolean;
 }
 

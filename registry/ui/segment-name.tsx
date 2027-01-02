@@ -10,10 +10,18 @@ export const segmentIconSize = (size: SegmentedSize | undefined) =>
   size === "compact" ? 14 : 16;
 
 interface SegmentNameProps {
+  /** The full name, which a screen reader always reads. */
   readonly name: string;
+  /** The short form: a shorter text, or an icon, which also stays beside the full name. */
   readonly short?: SegmentShort | undefined;
+  /** The colour of a maker or a product, which the icon has while the item is chosen. */
   readonly iconColor?: IconColor | undefined;
+  /**
+   * Which names are shortened until they are pointed at: `auto` once there is no room, `others` all but the chosen one,
+   * or `all`.
+   */
   readonly shorten?: SegmentShortening | undefined;
+  /** The size of the segments around it, which the icon follows. */
   readonly size?: SegmentedSize | undefined;
 }
 

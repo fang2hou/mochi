@@ -13,10 +13,18 @@ export interface ProgressProps extends Omit<
   BaseProgress.Root.Props,
   "className"
 > {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** What is going on, for a screen reader, where no `ProgressLabel` says it. */
   readonly label?: string;
+  /**
+   * The colour of the bar: `success` and `accent` for what goes well, `warning` and `danger` for what does not, `ai`
+   * for an agent.
+   */
   readonly tone?: ProgressTone;
-  // Moves the fill itself, by `translate`, as `useReadingBar` does. The value is then only read out.
+  /**
+   * Gets the filled part, to move it yourself by `translate`, as `useReadingBar` does. `value` is then only read out.
+   */
   readonly fillRef?: RefCallback<HTMLElement> | undefined;
 }
 
@@ -70,6 +78,7 @@ export function ProgressLabel({
   className,
   ...rest
 }: Omit<BaseProgress.Label.Props, "className"> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }) {
   return (
@@ -84,6 +93,7 @@ export function ProgressValue({
   className,
   ...rest
 }: Omit<BaseProgress.Value.Props, "className"> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }) {
   return (

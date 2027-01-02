@@ -13,18 +13,21 @@ export interface FrameSize {
 export type FrameSide = keyof FrameSize;
 
 export interface FrameOptions {
-  // Where it begins and where a double click brings it back. A side without one is as large as the room or the content.
+  /**
+   * The size it begins with and a double click brings back. A side without one is as large as the room or the content.
+   */
   readonly defaultSize?: FrameSize;
+  /** The least size one can draw it to, in pixels. */
   readonly minSize?: FrameSize;
-  // Never past the room around it, whatever stands here.
+  /** The greatest size one can draw it to, in pixels. It never goes past the room around it. */
   readonly maxSize?: FrameSize;
-  // The size from outside.
+  /** The size in pixels, where the app keeps it. */
   readonly size?: FrameSize;
-  // With every step while the handle is drawn.
+  /** Called with the size at every step while the handle is drawn. */
   readonly onSizeChange?: (size: FrameSize) => void;
-  // Once, when the hand has let go or a key was pressed.
+  /** Called once with the size when the hand has let go or a key was pressed. */
   readonly onSizeCommitted?: (size: FrameSize) => void;
-  // Where the hand catches softly, besides the first size.
+  /** Widths and heights in pixels at which the handle catches softly, besides the first size. */
   readonly snaps?: FrameSnaps;
 }
 

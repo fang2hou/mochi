@@ -12,24 +12,37 @@ Files: `traced-text.tsx`, `traced-text.css`. Comes with: `agent-icons`, `badge`,
 
 ## Components
 
-- `TracedText`: `open?: string | null`, `defaultOpen?: string`, `onOpenChange?: (open: string | undefined) => void`, `change?: readonly string[]`; plus the props of `<div>`
-  - `open`: The statement whose source is shown.
-  - `change`: IDs of `Statement` and `ChangeAnchor` elements affected by the change, with the starting ID first. It rests while a source is open.
-- `EvidenceHighlight`: `of?: string`; plus the props of `<mark>`
-  - `of`: In a source that carries several statements: the one these words belong to.
-- `Statement`: `id: string`, `certainty?: StatementCertainty`, `flag?: string`; plus the props of `<span>`
-  - `flag`: In place of the word the certainty brings.
-- `ChangeAnchor`: `id: string`; plus the props of `<div>`
-- `SourceQuote`: `icon?: LucideIcon`, `title?: ReactNode`, `place?: ReactNode`, `before?: string`, `words?: string`, `after?: string`, `action?: ReactNode`; plus the props of `<div>`
-  - `place`: Where in it: a page, a sheet, a minute. Several facts, such as who speaks and when, are a list.
-  - `before`: The words around, and between them those the statement rests on. Several of them, or words for several statements, go into `children` as `EvidenceHighlight`.
-  - `action`: A button that opens the document there, or plays the moment.
-- `StatementSource`: `of: string | readonly string[]`, `reason?: ReactNode`, `icon?: LucideIcon`, `title?: ReactNode`, `place?: ReactNode`, `before?: string`, `words?: string`, `after?: string`, `action?: ReactNode`; plus the props of `<div>`
-  - `of`: The id of the statement, or of each one that rests on it. It stands anywhere in the text.
-  - `reason`: Without a source: why the agent has written it all the same.
-  - `place`: Where in it: a page, a sheet, a minute. Several facts, such as who speaks and when, are a list.
-  - `before`: The words around, and between them those the statement rests on. Several of them, or words for several statements, go into `children` as `EvidenceHighlight`.
-  - `action`: A button that opens the document there, or plays the moment.
+- `TracedText`: plus the props of `<div>`
+  - `open?: string | null`: The id of the statement whose source is shown, or `null` for none.
+  - `defaultOpen?: string`: The id of the statement whose source is shown at the beginning.
+  - `onOpenChange?: (open: string | undefined) => void`: Called with the id of the statement whose source opens, or `undefined` when it closes.
+  - `change?: readonly string[]`: The ids of everything a change reaches, the one it starts from first. A thread in the margin joins them.
+- `EvidenceHighlight`: plus the props of `<mark>`
+  - `of?: string`: The id of the statement these words belong to, in a source that carries several.
+- `Statement`: plus the props of `<span>`
+  - `id: string`: The id by which its `StatementSource` and a `change` find it.
+  - `certainty?: StatementCertainty`: `sourced` has a source, `assumed` is the agent's own guess, `missing` lacks what it needs.
+  - `flag?: string`: Your own word in place of the one `certainty` brings.
+- `ChangeAnchor`: plus the props of `<div>`
+  - `id: string`: The id by which a `change` finds it.
+- `SourceQuote`: plus the props of `<div>`
+  - `icon?: LucideIcon`: The icon for the kind of source, such as a mail or a sheet.
+  - `title?: ReactNode`: The name of the source.
+  - `place?: ReactNode`: Where in the source it stands: a page, a sheet, a minute. Several facts are a list.
+  - `before?: string`: The words of the source before those the statement rests on.
+  - `words?: string`: The words the statement rests on, which are lit.
+  - `after?: string`: The words of the source after them.
+  - `action?: ReactNode`: A button that opens the document there, or plays the moment.
+- `StatementSource`: plus the props of `<div>`
+  - `of: string | readonly string[]`: The id of the statement, or of each one that rests on this source.
+  - `reason?: ReactNode`: Without a source, why the agent has written it all the same.
+  - `icon?: LucideIcon`: The icon for the kind of source, such as a mail or a sheet.
+  - `title?: ReactNode`: The name of the source.
+  - `place?: ReactNode`: Where in the source it stands: a page, a sheet, a minute. Several facts are a list.
+  - `before?: string`: The words of the source before those the statement rests on.
+  - `words?: string`: The words the statement rests on, which are lit.
+  - `after?: string`: The words of the source after them.
+  - `action?: ReactNode`: A button that opens the document there, or plays the moment.
 
 ## Types
 

@@ -12,13 +12,22 @@ Files: `availability.tsx`, `availability.css`. Comes with: `availability-times`,
 
 ## Components
 
-- `Availability`: `days: readonly number[]`, `from?: number`, `to?: number`, `people: readonly AvailabilityPerson[]`, `minutes?: number`, `value?: TimeRange | undefined`, `onValueChange?: (range: TimeRange) => void`, `proposals?: readonly TimeRange[]`, `zone?: AvailabilityZone`, `timeZone?: string`, `wheelSideways?: boolean`, `label?: string`, `freeText?: string`, `oneText?: string`, `severalText?: string`; plus the props of `<div>`
-  - `days`: Midnight of each day shown. Where there is no room for all of them they scroll sideways.
-  - `minutes`: How long the meeting is. A press takes a time of this length.
-  - `proposals`: Shine out of the times that are free for everybody.
-  - `zone`: The clock of somebody elsewhere, at the other side of the days.
-  - `timeZone`: Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
-  - `wheelSideways`: An ordinary wheel, which only goes up and down, moves the days sideways. Off, for one reads past a calendar.
+- `Availability`: plus the props of `<div>`
+  - `days: readonly number[]`: Midnight of each day shown, in milliseconds. Where they have no room they scroll sideways.
+  - `from?: number`: The first hour shown, from 0 to 24.
+  - `to?: number`: The last hour shown, from 0 to 24.
+  - `people: readonly AvailabilityPerson[]`: The people whose calendars lie over the days, each with the times at which they are busy.
+  - `minutes?: number`: How long the meeting is, in minutes. A press takes a time of this length.
+  - `value?: TimeRange | undefined`: The time that is chosen, with its `start` and `end`.
+  - `onValueChange?: (range: TimeRange) => void`: Called with the new value whenever it changes.
+  - `proposals?: readonly TimeRange[]`: Times to suggest, which shine out of those that are free for everybody.
+  - `zone?: AvailabilityZone`: A second clock for somebody elsewhere, at the other side of the days.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
+  - `wheelSideways?: boolean`: Lets an ordinary wheel move it sideways. Off by itself, so that one can scroll past it.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `freeText?: string`: Your own words for a time at which everybody is free.
+  - `oneText?: string`: Your own words for a time at which one person is busy, with the name in it.
+  - `severalText?: string`: Your own words for a time at which several are busy, with their number in it.
 
 ## Types
 

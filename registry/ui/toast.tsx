@@ -155,8 +155,11 @@ const InsideProvider = createContext(false);
 export type ToastProviderProps = Readonly<
   ComponentProps<typeof BaseToast.Provider>
 > & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Your own words for the button that closes a toast. */
   readonly closeLabel?: string;
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer | null;
 };
 
@@ -180,7 +183,9 @@ export function ToastProvider({
 }
 
 export interface ToastStackProps {
+  /** The `Toast` elements that are shown. */
   readonly children: ReactNode;
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer | null;
 }
 
@@ -192,12 +197,17 @@ export function ToastStack({ children, container }: ToastStackProps) {
 }
 
 export interface ToastProps {
+  /** The text below the title, or the whole message without one. */
   readonly children: ReactNode;
+  /** The message in a few words. */
   readonly title?: ReactNode;
+  /** `success` for what went well, `danger` for what failed, `neutral` for the rest. */
   readonly tone?: ToastTone;
+  /** Lets a screen reader say it at once, for what cannot wait. */
   readonly urgent?: boolean;
+  /** One small button, such as undo. */
   readonly action?: ReactNode;
-  // Without it the toast has no close button and stays as long as it is rendered.
+  /** Called by the button that closes it. Without it there is none, and the toast stays as long as it is rendered. */
   readonly onClose?: () => void;
 }
 

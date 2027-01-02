@@ -36,7 +36,8 @@
         (var(--code-count) + var(--code-dashes) - 1) * var(--space-3)
     );
 
-    margin-inline: auto max(var(--code-sign-room, 0px), 50% - var(--code-width) / 2);
+    margin-inline: auto
+      max(var(--code-sign-room, 0px), 50% - var(--code-width) / 2);
   }
 
   .ui-code-input__cells {

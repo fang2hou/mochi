@@ -40,31 +40,44 @@ export interface RecordingProps extends Omit<
   ComponentProps<"section">,
   "children"
 > {
-  // Which recording it is.
+  /** Which recording it is. */
   readonly label: string;
-  // All times are milliseconds from the beginning.
+  /** How long the recording is, in milliseconds. */
   readonly durationMs: number;
-  // Where it plays. A function is asked once per frame while it plays and renders nothing:
-  // `() => audio.currentTime * 1000`.
+  /**
+   * Where it plays, in milliseconds. A function is asked in every frame and renders nothing: `() => audio.currentTime *
+   * 1000`.
+   */
   readonly position: number | (() => number);
+  /** Says that it is playing, so that the button pauses it. */
   readonly playing?: boolean;
+  /** Called with `true` to play and `false` to pause; the app moves the sound. */
   readonly onPlayingChange?: (playing: boolean) => void;
+  /** Called with the place to go to, in milliseconds from the beginning. */
   readonly onSeek?: (at: number) => void;
-  // How loud it is, from 0 to 1, in even steps; 60 to 120 of them.
+  /** How loud it is from 0 to 1, in even steps over the whole length, 60 to 120 of them. */
   readonly levels: readonly number[];
-  // How far it has been turned into text. All of it without a value.
+  /** How far it has been turned into text, in milliseconds. Without it all of it is. */
   readonly heardMs?: number;
-  // What was said. Nobody is named: who speaks is not known.
+  /** What was said, each passage with its time. Nobody is named, for who speaks is not known. */
   readonly words?: readonly SaidWords[];
-  // What could not be understood.
+  /** The passages that could not be understood, each with its beginning and end. */
   readonly gaps?: readonly RecordingSpan[];
+  /** The moments that count, each with its `id`, its time and its name. */
   readonly marks?: readonly RecordingMark[];
+  /** The id of the moment that is chosen. */
   readonly currentMark?: string;
+  /** Called with the id of the moment that was pressed. */
   readonly onMark?: (id: string) => void;
+  /** Your own words for the button that plays. */
   readonly playLabel?: string;
+  /** Your own words for the button that pauses. */
   readonly pauseLabel?: string;
+  /** Your own words for the slider for the place, for a screen reader. */
   readonly positionLabel?: string;
+  /** Your own words for the heading over what was said. */
   readonly transcriptLabel?: string;
+  /** Your own words for a passage that could not be understood. */
   readonly lostText?: ReactNode;
 }
 

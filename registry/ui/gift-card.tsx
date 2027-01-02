@@ -135,22 +135,31 @@ function Drawing({ look }: { readonly look: GiftCardLook }) {
 }
 
 export interface GiftCardProps extends Omit<TillCardProps, "children"> {
-  // What it was given with, and what of it is left; without `balance` all of it.
+  /** What the card was given with. */
   readonly amount: number;
+  /** What is left of `amount`. Without it all of it is left. */
   readonly balance?: number;
+  /** The currency as a code such as `JPY` or `EUR`. */
   readonly currency: string;
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
+  /** The drawing on the card: `plain`, `mochi`, `ribbon` or `dots`. */
   readonly look?: GiftCardLook;
+  /** The name on the card, such as that of the shop. */
   readonly name?: string;
+  /** The sign of whoever gives out the card. Without it an icon of a gift card stands there. */
   readonly mark?: ReactNode;
+  /** The name of whoever gives it. */
   readonly from?: string;
+  /** A few words from whoever gives it, on the card. */
   readonly message?: string;
-  // Until when it can be used, in words.
+  /** Until when it can be used, in words. */
   readonly until?: ReactNode;
+  /** Your own words for the name of what is left. */
   readonly balanceLabel?: string;
-  // With `{amount}` in it.
+  /** Your own words for what it was given with, with `{amount}` in the place of the sum. */
   readonly ofLabel?: string;
-  // With `{name}` in it.
+  /** Your own words for whom it is from, with `{name}` in the place of the name. */
   readonly fromLabel?: string;
 }
 
@@ -237,14 +246,21 @@ export function GiftCard({
 }
 
 export interface GiftCardDesignPickerProps {
+  /** The look that is chosen. */
   readonly value: GiftCardLook;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange: (value: GiftCardLook) => void;
+  /** The looks to choose from, in this order. */
   readonly looks?: readonly GiftCardLook[];
+  /** The colour the small cards are shown in. */
   readonly color?: string;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
-  // Names of your own for the looks.
+  /** Names of your own for the looks, by their key. */
   readonly names?: Readonly<Partial<Record<GiftCardLook, string>>>;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 

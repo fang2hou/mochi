@@ -12,8 +12,8 @@ Files: `selection-indicator.tsx`, `selection-indicator.css`. Comes with: `ground
 
 ## Components
 
-- `SelectionIndicator`: `group?: string`
-  - `group`: Tracks with the same name on different screens hand the background over to each other.
+- `SelectionIndicator`
+  - `group?: string`: A name that several tracks share, such as on different screens, so that the ground glides from one to the other.
 
 ## Sample
 

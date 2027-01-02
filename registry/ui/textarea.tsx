@@ -21,22 +21,29 @@ export interface TextareaProps extends Omit<
   ComponentProps<"textarea">,
   "rows" | "className" | "style" | "defaultValue" | "value" | "onSubmit"
 > {
+  /** The value, where the app keeps it. Change it in `onValueChange`. */
   readonly value?: string;
+  /** The value it begins with; from then on it keeps it itself. */
   readonly defaultValue?: string;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: string) => void;
-  // Grows with its text from `minRows` to `maxRows`, then scrolls.
+  /** The least height in lines. It grows with its text up to `maxRows`. */
   readonly minRows?: number;
+  /** The greatest height in lines; after that the text scrolls. */
   readonly maxRows?: number;
-  // Over the text, such as the files that go with it.
+  /** Over the text, such as the files that go with it. */
   readonly header?: ReactNode;
-  // Shown in the place of the text, line for line, while the field itself is `inert`.
+  /** Shown in place of the text, line for line, while nobody can write in the field. */
   readonly cover?: ReactNode;
-  // A row under the text for a count, a hint or buttons.
+  /** A row below the text for a count, a hint or buttons. */
   readonly footer?: ReactNode;
-  // Ctrl+Enter or ⌘+Enter, never while an input method is converting.
+  /** Called with the text on Ctrl+Enter or ⌘+Enter, never while an input method is converting. */
   readonly onSubmit?: (value: string) => void;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
+  /** Adds classes to the text in the field. */
   readonly inputClassName?: string;
 }
 

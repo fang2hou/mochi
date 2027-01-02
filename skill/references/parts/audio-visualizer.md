@@ -12,7 +12,8 @@ Files: `audio-visualizer.tsx`, `audio-visualizer.css`. Comes with: `glide`, `par
 
 ## Components
 
-- `AudioVisualizer`: `level: Loudness`; plus the props of `<span>`
+- `AudioVisualizer`: plus the props of `<span>`
+  - `level: Loudness`: How loud the voice is, from 0 to 1. A function is asked in every frame and renders nothing.
 
 ## Types
 

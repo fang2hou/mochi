@@ -12,23 +12,27 @@ Files: `resizable.tsx`, `resizable.css`. Comes with: `panel-group`, `panel-line`
 
 ## Components
 
-- `ResizablePanelGroup`: `orientation?: PanelsOrientation`, `storageKey?: string`; plus the props of `<div>`
-  - `orientation`: Side by side, or one above the other.
-  - `storageKey`: Remembers the sizes in this browser under this name.
-- `ResizablePanel`: `defaultSize?: PanelSize`, `minSize?: PanelSize`, `maxSize?: PanelSize`, `collapsible?: boolean`, `collapsedSize?: number`, `collapsed?: boolean`, `onCollapsedChange?: (collapsed: boolean) => void`, `size?: PanelSize`, `onSizeChange?: (size: number) => void`, `onSizeCommitted?: (size: number) => void`; plus the props of `<div>`
-  - `defaultSize`: In pixels, or as a share of the group such as "30%". Without one the panel takes what the others leave.
-  - `collapsible`: Drawn well below its least size it folds: to nothing, or to its `collapsedSize`.
-  - `collapsedSize`: In pixels, what is left of it once folded, such as a rail of icons. A `List` in it takes that form by itself; for your own CSS the box says `data-collapsed`, and `--panel-short` is how much less there is seen than laid out.
-  - `collapsed`: Folded or not, from outside. Opened again it has the size it had.
-  - `onCollapsedChange`: Once when it folds and once when it opens, also while the line is still held.
-  - `size`: The size from outside; one that is not above `collapsedSize` is a folded panel.
-  - `onSizeChange`: In pixels, with every step while the line is drawn; `collapsedSize` when the panel is folded.
-  - `onSizeCommitted`: The same once, when the hand has let go or a key was pressed.
-- `ResizablePanelHeader`: `action?: ReactNode`; plus the props of `<div>`
-  - `action`: What stands at the end, such as the button that folds the panel.
-- `ResizableHandle`: `label?: string`, `showLine?: boolean`, `disabled?: boolean`, `onHeldChange?: (held: boolean) => void`; plus the props of `<div>`
-  - `label`: Its name for a screen reader.
-  - `showLine`: Off where the grounds of the panels part them already.
+- `ResizablePanelGroup`: plus the props of `<div>`
+  - `orientation?: PanelsOrientation`: How the panels lie: `horizontal` side by side, `vertical` one above the other.
+  - `storageKey?: string`: Remembers the sizes in this browser under this name.
+- `ResizablePanel`: plus the props of `<div>`
+  - `defaultSize?: PanelSize`: The size it begins with, in pixels or as a share such as `30%`. Without one it takes what the others leave.
+  - `minSize?: PanelSize`: The least size, in pixels or as a share of the group.
+  - `maxSize?: PanelSize`: The greatest size, in pixels or as a share of the group.
+  - `collapsible?: boolean`: Lets the panel fold once it is drawn well below its least size: to nothing, or to its `collapsedSize`.
+  - `collapsedSize?: number`: What is left of the panel once it is folded, in pixels, such as a rail of icons. The box then says `data-collapsed` for your CSS.
+  - `collapsed?: boolean`: Folds and opens the panel from outside. Opened again it has the size it had.
+  - `onCollapsedChange?: (collapsed: boolean) => void`: Called once when it folds and once when it opens, also while the line is still held.
+  - `size?: PanelSize`: The size in pixels or as a share, where the app keeps it. At `collapsedSize` or below the panel is folded.
+  - `onSizeChange?: (size: number) => void`: Called with the size in pixels at every step while the line is drawn.
+  - `onSizeCommitted?: (size: number) => void`: Called once with the size in pixels when the hand has let go or a key was pressed.
+- `ResizablePanelHeader`: plus the props of `<div>`
+  - `action?: ReactNode`: What stands at the end, such as the button that folds the panel.
+- `ResizableHandle`: plus the props of `<div>`
+  - `label?: string`: The name of the line, for a screen reader.
+  - `showLine?: boolean`: Draws the line. Turn it off where the grounds of the panels part them already.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `onHeldChange?: (held: boolean) => void`: Called with `true` when the line is taken and with `false` when it is let go.
 
 ## Types
 

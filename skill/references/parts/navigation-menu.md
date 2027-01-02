@@ -12,19 +12,31 @@ Files: `navigation-menu.tsx`, `navigation-menu.css`. Comes with: `button`, `coll
 
 ## Components
 
-- `NavigationMenu`: `label?: string`, `openLabel?: string`, `drawerTitle?: string`, `align?: NavigationMenu.Positioner.Props["align"]`, `style?: CSSProperties`, `className?: string`; plus the props of Base UI [`NavigationMenu.Root`](https://base-ui.com/react/components/navigation-menu#root)
-  - `label`: The spoken name of the navigation.
-  - `openLabel`: The button and the title of the drawer that takes the place of the row.
+- `NavigationMenu`: plus the props of Base UI [`NavigationMenu.Root`](https://base-ui.com/react/components/navigation-menu#root)
+  - `label?: string`: The name of the navigation, for a screen reader.
+  - `openLabel?: string`: Your own words for the button that opens the drawer where the row has no room.
+  - `drawerTitle?: string`: Your own words for the title of that drawer.
+  - `align?: "start" | "center" | "end"`: Which edge of the trigger the panel lines up with.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `className?: string`: Adds classes to its outermost element.
   - `value?: Value | null`, from Base UI: The controlled value of the navigation menu item that should be currently open.
   - `defaultValue?: Value | null`, from Base UI: The uncontrolled value of the item that should be initially selected.
   - `onValueChange?: (value: Value | null, eventDetails: NavigationMenu.Root.ChangeEventDetails) => void`, from Base UI: Callback fired when the value changes.
-- `NavigationMenuList`: `className?: string`; plus the props of `<ul>`
-- `NavigationMenuItem`: `value?: string`, `className?: string`; plus the props of `<li>`
-- `NavigationMenuTrigger`: `className?: string`; plus the props of `<button>`
-- `NavigationMenuContent`: `columns?: number`, `className?: string`; plus the props of `<div>`
-  - `columns`: How many links stand side by side. In the drawer it is always one.
-- `NavigationMenuLink`: `active?: boolean`, `closeOnClick?: boolean`, `icon?: LucideIcon`, `description?: ReactNode`; plus the props of `<a>` and `render`
-  - `active`: The page one is on.
+- `NavigationMenuList`: plus the props of `<ul>`
+  - `className?: string`: Adds classes to its outermost element.
+- `NavigationMenuItem`: plus the props of `<li>`
+  - `value?: string`: Names the item, so that the app can open it by the `value` of the menu.
+  - `className?: string`: Adds classes to its outermost element.
+- `NavigationMenuTrigger`: plus the props of `<button>`
+  - `className?: string`: Adds classes to its outermost element.
+- `NavigationMenuContent`: plus the props of `<div>`
+  - `columns?: number`: How many links stand side by side in the panel. In the drawer it is always one.
+  - `className?: string`: Adds classes to its outermost element.
+- `NavigationMenuLink`: plus the props of `<a>` and `render`
+  - `active?: boolean`: Marks the link to the page one is on.
+  - `closeOnClick?: boolean`: Closes the panel or the drawer once the link is pressed.
+  - `icon?: LucideIcon`: The icon before the name of the link.
+  - `description?: ReactNode`: What one finds there, as a second line in the panel.
 
 ## Sample
 

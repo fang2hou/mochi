@@ -35,6 +35,7 @@ export interface AgentStepListProps extends Omit<
   ComponentProps<"ol">,
   "children"
 > {
+  /** The steps in their order, each with its `id`, its state and what it does. */
   readonly steps: readonly AgentStep[];
 }
 
@@ -57,12 +58,17 @@ export function AgentStepList({
 
 export interface AgentStepsProps
   extends Omit<ComponentProps<"div">, "children">, ActivityOpenProps {
+  /** The steps in their order, each with its `id`, its state and what it does. */
   readonly steps: readonly AgentStep[];
-  // When the work began; the clock runs from here until `durationMs` is known.
+  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
   readonly since?: number;
+  /** How long it took, in milliseconds; the clock stops once it is there. */
   readonly durationMs?: number;
+  /** The line over the steps while it works, in place of the built-in count of steps. */
   readonly runningLabel?: string;
+  /** The line over the steps once all are done, in place of the built-in count of steps. */
   readonly doneLabel?: string;
+  /** The line over the steps when one has failed. */
   readonly failedLabel?: string;
 }
 

@@ -27,6 +27,7 @@ import { classes } from "./part";
 import { useJoinedRef } from "./use-joined-ref";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 };
 
@@ -108,7 +109,7 @@ export function useEasedHeight<Target extends HTMLElement>(
 
 // A press outside leaves it open, or a slip would lose what was typed; `disablePointerDismissal={false}` has it close.
 export type DialogProps = Readonly<ComponentProps<typeof BaseDialog.Root>> & {
-  // Neither Escape nor a close button closes it; only `open` does.
+  /** Neither Escape nor a close button closes it, only `open` does. For a step that must be finished. */
   readonly locked?: boolean;
 };
 
@@ -149,13 +150,18 @@ export type DialogSize = "small" | "regular" | "large" | "wide" | "full";
 export type DialogContentProps = Styled<
   ComponentProps<typeof BaseDialog.Popup>
 > & {
-  // `small` for a short question, `large` for a form in groups, `wide` for two columns, `full` for work that needs the
-  // window. On a phone the last three take the whole screen.
+  /**
+   * `small` for a short question, `large` for a long form, `wide` for two columns, `full` for work that needs the
+   * window.
+   */
   readonly size?: DialogSize;
-  // Keeps one height whatever it holds, for tabs, steps or a preview that changes. `full` always does.
+  /** Keeps one height whatever it holds, for tabs, steps or a preview that changes. `full` always does. */
   readonly fixedHeight?: boolean;
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer;
+  /** Keeps the content in the page while it is closed, so that what was typed stays. */
   readonly keepMounted?: boolean;
+  /** Adds classes to the layer that dims the page behind it. */
   readonly backdropClassName?: string;
 };
 
@@ -201,6 +207,7 @@ export function DialogHeader({ className, ...rest }: DialogHeaderProps) {
 }
 
 export type DialogIconProps = Styled<ComponentProps<"span">> & {
+  /** The colour of the icon: `danger` for a loss, `warning` for a risk, `ai` for an agent, `accent` for the rest. */
   readonly tone?: "accent" | "ai" | "danger" | "warning";
 };
 
@@ -224,6 +231,7 @@ export function DialogIcon({
 export type DialogTitleProps = Styled<
   ComponentProps<typeof BaseDialog.Title>
 > & {
+  /** `large` is for a dialog that is a page of its own, such as a welcome. */
   readonly size?: "regular" | "large";
 };
 
@@ -261,9 +269,11 @@ export function DialogDescription({
 }
 
 export type DialogBodyProps = Styled<ComponentProps<"div">> & {
-  // Reaches the edges of the dialog, for a table, a picture or columns, which bring their own scroll areas.
+  /**
+   * Lets the content reach the edges of the dialog, for a table, a picture or columns with scroll areas of their own.
+   */
   readonly flush?: boolean;
-  // Columns with a line between them, as `grid-template-columns`; one below the other where the dialog is narrow.
+  /** Columns with a line between them, as `grid-template-columns`. In a narrow dialog they stand below each other. */
   readonly columns?: string;
 };
 
@@ -322,7 +332,9 @@ export function DialogClose(props: DialogCloseProps) {
 export type DialogCloseButtonProps = Styled<
   Omit<ComponentProps<typeof BaseDialog.Close>, "render">
 > & {
+  /** Your own words for the button that closes it. */
   readonly label?: string;
+  /** The icon of the button; without it a cross. */
   readonly children?: ReactNode;
 };
 

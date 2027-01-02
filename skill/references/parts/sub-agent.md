@@ -12,11 +12,18 @@ Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `activity-row`, `agent-icon
 
 ## Components
 
-- `Subagent`: `name: string`, `text: string`, `state: RunState`, `steps?: readonly AgentStep[]`, `result?: ReactNode`, `resultLabel?: string`, `since?: number`, `durationMs?: number`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<div>`
-  - `name`: What it is called by its task: 経費の確認担当.
-  - `text`: What it was asked to do, in one sentence.
-  - `result`: What it reported back.
-  - `open`: Open while it works and closed to one line once it is done, unless the user or this says otherwise.
+- `Subagent`: plus the props of `<div>`
+  - `name: string`: The name of the agent by its task, such as “Expense check”.
+  - `text: string`: What it was asked to do, in one sentence.
+  - `state: RunState`: How far it is: `running`, `done` or `failed`.
+  - `steps?: readonly AgentStep[]`: What it does, step by step, shown when the line is opened.
+  - `result?: ReactNode`: What it reported back, shown when the line is opened.
+  - `resultLabel?: string`: Your own words for the heading over the result.
+  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
+  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
+  - `open?: boolean`: Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done.
+  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
 
 ## Types
 

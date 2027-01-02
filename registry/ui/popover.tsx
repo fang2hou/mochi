@@ -23,12 +23,14 @@ import {
   usePopupSide,
   usePortalContainer,
   useTriggerRef,
+  type PopupPlacement,
 } from "./portal-host";
 import { popMotion } from "./presence";
 import { classes } from "./part";
 import { useJoinedRef } from "./use-joined-ref";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 };
 
@@ -57,7 +59,7 @@ function anchorElement({ anchor }: Hold): HTMLElement | undefined {
 export interface PopoverProps extends Readonly<
   ComponentProps<typeof BasePopover.Root>
 > {
-  // A press outside does not close it, so what was typed is not lost.
+  /** Keeps it open when something outside is pressed, so that what was typed is not lost. */
   readonly disablePointerDismissal?: boolean;
 }
 
@@ -136,22 +138,10 @@ const sides: readonly string[] = [
 const isSide = (value: string | undefined): value is Side =>
   value !== undefined && sides.includes(value);
 
-type Placing = Readonly<
-  Pick<
-    PositionerProps,
-    | "anchor"
-    | "side"
-    | "align"
-    | "sideOffset"
-    | "alignOffset"
-    | "collisionAvoidance"
-    | "collisionBoundary"
-    | "collisionPadding"
-    | "sticky"
-  >
-> & {
-  // For a panel whose height changes while it is open: it stays on the side it opened on.
+type Placing = PopupPlacement & {
+  /** Keeps it on the side it opened on, for a panel whose height changes while it is open. */
   readonly lockSide?: boolean;
+  /** Adds classes to the element that places it on the page. */
   readonly positionerClassName?: string;
 };
 
@@ -212,9 +202,11 @@ export type PopoverContentProps = Styled<
   ComponentProps<typeof BasePopover.Popup>
 > &
   Placing & {
+    /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
     readonly container?: PortalContainer;
+    /** Keeps the content in the page while it is closed, so that what was typed stays. */
     readonly keepMounted?: boolean;
-    // Room for text and fields; without it the popup hugs rows 4 px in, like a menu.
+    /** Gives it room for text and fields. Without it rows reach almost to the edge, as in a menu. */
     readonly padded?: boolean;
   };
 

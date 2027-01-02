@@ -33,14 +33,21 @@ export interface AttendeeListProps extends Omit<
   ComponentProps<"ul">,
   "children"
 > {
+  /** Everybody who is asked, each with a name and, where known, their place, their time and their answer. */
   readonly people: readonly Attendee[];
+  /** Your own words for somebody who has time. */
   readonly freeText?: string;
+  /** Your own words for somebody who has something else then. */
   readonly busyText?: string;
-  // Awake, but outside the working hours.
+  /** Your own words for a time outside the working hours. */
   readonly offText?: string;
+  /** Your own words for a time at which it is night there. */
   readonly nightText?: string;
+  /** Your own words for somebody who has not answered. */
   readonly waitingText?: string;
+  /** Your own words for somebody who has accepted. */
   readonly acceptedText?: string;
+  /** Your own words for somebody who has declined. */
   readonly declinedText?: string;
 }
 

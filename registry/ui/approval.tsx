@@ -28,32 +28,39 @@ import "./approval.css";
 export type Decision = "allowed" | "always" | "refused";
 
 export interface ApprovalProps extends Omit<ComponentProps<"section">, "role"> {
-  // What the agent wants to do, in one sentence.
+  /** What the agent wants to do, in one sentence. */
   readonly request: string;
-  // What one has to know to decide: to whom, how many, when.
+  /** What one has to know to decide, as pairs of name and value: to whom, how many, when. */
   readonly facts?: readonly (readonly [name: string, value: ReactNode])[];
-  // Below the facts, such as a command (`CodeCommand`) or the text of a mail.
+  /** Below the facts, such as a command (`CodeCommand`) or the text of a mail. */
   readonly children?: ReactNode;
-  // Without it the part remembers the answer itself.
+  /** The answer, where the app keeps it. Without it the part remembers the answer itself. */
   readonly decision?: Decision;
-  // `words` is what the user wrote in the field, with a refusal or with a yes. Give it to the agent with the answer.
+  /** Called with the answer and with the `words` the user wrote beside it. Give both to the agent. */
   readonly onDecide?: (decision: Decision, words?: string) => void;
-  // What was said with it, where `decision` comes from outside.
+  /** What the user said with the answer, where `decision` comes from outside. */
   readonly reply?: string;
-  // Leaves out the field for the user's own words, where only a yes or a no makes sense, such as a consent.
+  /** Leaves out the field for the user's own words, for a plain yes or no such as a consent. */
   readonly hideReply?: boolean;
-  // Offers to stop asking about this kind of thing.
+  /** Adds a button that allows this kind of thing from now on, without asking again. */
   readonly allowAlways?: boolean;
-  // Beside the decision: who took it, and when.
+  /** Who took the decision and when, shown beside it. */
   readonly decidedBy?: readonly ReactNode[];
+  /** Your own words for the button that allows it once. */
   readonly allowLabel?: string;
+  /** Your own words for the button that always allows it. */
   readonly alwaysLabel?: string;
+  /** Your own words for the button that refuses it. */
   readonly refuseLabel?: string;
-  // The name of the field, and another hint in it, such as an example.
+  /** The name of the field in which the user says what to do instead. */
   readonly insteadLabel?: string;
+  /** The hint in the empty field, such as an example. Without it `insteadLabel` stands there. */
   readonly insteadPlaceholder?: string;
+  /** Your own words for the line once it is allowed. */
   readonly allowedText?: string;
+  /** Your own words for the line once it is always allowed. */
   readonly alwaysText?: string;
+  /** Your own words for the line once it is refused. */
   readonly refusedText?: string;
 }
 

@@ -14,9 +14,11 @@ const line = "address-line1";
 const filledAfterMs = 60;
 
 export interface AddressAutofillProps {
+  /** What goes before the tokens for the browser, such as `shipping`; with `off` the fields are left out. */
   readonly autoComplete: string;
-  // As long as the number has no field either.
+  /** Lets the browser fill in the line with the number too, as long as that has no field of its own. */
   readonly withLine: boolean;
+  /** Called with the names of the places and the line with the number that the browser has filled in. */
   readonly onFill: (names: string, line: string) => void;
 }
 

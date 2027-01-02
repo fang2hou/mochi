@@ -8,21 +8,25 @@ import { useUiLocale, useUiText } from "./ui-text";
 import "./price.css";
 
 export interface PriceProps extends Omit<ComponentProps<"span">, "children"> {
-  // In the currency, or as a text that is already written.
+  /** The price as a number in the `currency`, or as a text that is already written. */
   readonly amount: number | string;
-  // A code such as `JPY` or `EUR`.
+  /** The currency as a code such as `JPY` or `EUR`. */
   readonly currency?: string;
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
-  // What it was. It stands struck beside the new one, and not at all where the two are the same.
+  /** The former price, which stands struck beside the new one. Nothing is shown where the two are the same. */
   readonly before?: number | string | undefined;
-  // It is the least of several.
+  /** Says that it is the lowest of several prices. */
   readonly from?: boolean;
-  // What one gets for it, as one says it after the amount: "per month", "per 100 g".
+  /** What one gets for it, after the amount: “per month”, “per 100 g”. */
   readonly per?: string;
+  /** `large` for the price of a page, `regular` for a card, `small` for a row. */
   readonly size?: "small" | "regular" | "large";
+  /** Your own words for the price of now, for a screen reader. */
   readonly nowLabel?: string | undefined;
+  /** Your own words for the former price, for a screen reader. */
   readonly beforeLabel?: string | undefined;
-  // With `{amount}` in the place of the amount.
+  /** Your own words for a lowest price, with `{amount}` in the place of the amount. */
   readonly fromText?: string;
 }
 

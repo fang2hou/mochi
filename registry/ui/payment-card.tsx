@@ -22,29 +22,35 @@ export type PaymentCardPart = "number" | "name" | "expiry" | "code";
 
 export interface PaymentCardProps
   extends Omit<CardFaceProps, "back" | "turned" | "children">, CardLook {
-  // As far as it is known. A `•` stands for a digit nobody is shown.
+  /** The number as far as it is known. A `•` stands for a digit nobody is shown. */
   readonly number?: string;
-  // The last four digits of a saved card, in place of `number`.
+  /** The last four digits of a saved card, in place of `number`. */
   readonly last4?: string;
+  /** The name of the holder, as it is printed on the card. */
   readonly name?: string;
-  // Month and year as four digits.
+  /** The month and the year as four digits, such as `0828`. */
   readonly expiry?: string;
-  // Only how many digits it has is shown.
+  /** The security code. Only how many digits it has is shown. */
   readonly code?: string;
-  // Without it the network is read from the number.
+  /** The network of the card, such as `visa`. Without it it is read from the number. */
   readonly network?: PaymentNetwork;
-  // Your own in place of those that come along, all of them or some.
+  /** Marks of your own in place of those that come along, all of them or some. */
   readonly marks?: NetworkMarks;
-  // By itself the marks stand in one quiet colour until the number names one of them.
+  /** `color` or `mono` for the marks. With `auto` they are quiet until the number names one of them. */
   readonly markTone?: PaymentMarkTone;
-  // Those you take. They stand in a row until the number says which it is; `[]` for none.
+  /** The networks you take. They stand in a row until the number says which it is; `[]` shows none. */
   readonly accepted?: readonly PaymentNetwork[];
-  // Where the form is being filled in. The card turns over for a code on its back.
+  /** The field that is being filled in, which is lit. The card turns over for a code on its back. */
   readonly focus?: PaymentCardPart;
+  /** Says on the card that it can no longer be used. */
   readonly expired?: boolean;
+  /** Your own words for the name of the expiry date. */
   readonly expiryLabel?: string;
+  /** Your own words for the name of the security code. */
   readonly codeLabel?: string;
+  /** Your own words for the card, for a screen reader. */
   readonly cardLabel?: string;
+  /** Your own words for a card that has expired. */
   readonly expiredLabel?: string;
 }
 

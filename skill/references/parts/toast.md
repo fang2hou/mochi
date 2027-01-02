@@ -12,10 +12,20 @@ Files: `toast.tsx`, `toast.css`. Comes with: `button`, `icon`, `notice`, `part`,
 
 ## Components
 
-- `ToastProvider`: `className?: string`, `closeLabel?: string`, `container?: PortalContainer | null`; plus the props of Base UI [`Toast.Provider`](https://base-ui.com/react/components/toast#provider)
-- `ToastStack`: `children: ReactNode`, `container?: PortalContainer | null`
-- `Toast`: `children: ReactNode`, `title?: ReactNode`, `tone?: ToastTone`, `urgent?: boolean`, `action?: ReactNode`, `onClose?: () => void`
-  - `onClose`: Without it the toast has no close button and stays as long as it is rendered.
+- `ToastProvider`: plus the props of Base UI [`Toast.Provider`](https://base-ui.com/react/components/toast#provider)
+  - `className?: string`: Adds classes to its outermost element.
+  - `closeLabel?: string`: Your own words for the button that closes a toast.
+  - `container?: PortalContainer | null`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+- `ToastStack`
+  - `children: ReactNode`: The `Toast` elements that are shown.
+  - `container?: PortalContainer | null`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+- `Toast`
+  - `children: ReactNode`: The text below the title, or the whole message without one.
+  - `title?: ReactNode`: The message in a few words.
+  - `tone?: ToastTone`: `success` for what went well, `danger` for what failed, `neutral` for the rest.
+  - `urgent?: boolean`: Lets a screen reader say it at once, for what cannot wait.
+  - `action?: ReactNode`: One small button, such as undo.
+  - `onClose?: () => void`: Called by the button that closes it. Without it there is none, and the toast stays as long as it is rendered.
 
 Also exports: `useToast`, `createToaster`.
 

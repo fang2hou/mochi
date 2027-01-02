@@ -12,14 +12,15 @@ export interface SliderProps<Value extends SliderValue> extends Omit<
   BaseSlider.Root.Props<Value>,
   "className" | "children"
 > {
-  // Stands over the slider; without it give an `aria-label` or put the slider in a `Field`.
+  /** The name over the slider. Without it give an `aria-label` or put the slider in a `Field`. */
   readonly label?: ReactNode;
-  // Shows the value at the end of the label's line: as `format` writes it, or as this function does.
+  /** Shows the value at the end of the line with the label, as `format` writes it or as this function does. */
   readonly showValue?:
     | boolean
     | ((formatted: readonly string[], values: readonly number[]) => ReactNode);
-  // The names of the thumbs of a range, in order.
+  /** The names of the thumbs of a range, in their order, for a screen reader. */
   readonly thumbLabels?: readonly string[];
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 

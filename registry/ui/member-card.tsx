@@ -57,25 +57,29 @@ const memberTexts = {
 };
 
 export interface MemberCardProps extends Omit<TillCardProps, "children"> {
+  /** The name of the programme or the shop. */
   readonly name: string;
-  // The sign of the programme, or an `Icon` of what the shop sells. Small in the head, it grows as the card comes out: an
-  // icon large and pale behind the figures, the mark of a brand whole and in its colours beside them.
+  /** The sign of the programme, or an `Icon` of what the shop sells. */
   readonly mark?: ReactNode;
-  // The whole mark of a programme whose sign is its name. It stands in the place of both, and the name is read out.
+  /** The whole mark of a programme whose sign is its name. It stands in place of `name` and `mark`. */
   readonly wordmark?: ReactNode;
-  // On the face under what is written: a `CardPattern`, an element, or the address of a picture, which is toned down. The
-  // mark stays small beside it.
+  /** The ground of the card: a `CardPattern`, an element, or the address of a picture, which is toned down. */
   readonly background?: ReactNode;
+  /** The level of the member, such as “Gold”. */
   readonly level?: ReactNode;
-  // Points, or whatever is counted, such as visits that are left; say so by `pointsLabel` and `unit`.
+  /** The points on the card, or whatever is counted, such as visits; then name it with `pointsLabel` and `unit`. */
   readonly points?: number;
+  /** What is counted, after the figure, such as “points”. */
   readonly unit?: string;
-  // Money that lies on the card, in the place of points.
+  /** The money on the card, in place of `points`. */
   readonly balance?: number;
-  // What the points are worth in a shop, in the money of `currency`.
+  /** What the points are worth in a shop, in the money of `currency`. */
   readonly worth?: number;
+  /** The currency as a code such as `JPY` or `EUR`. */
   readonly currency?: string;
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
+  /** The next level: its `name`, what is `left` in words, and the `share` reached from 0 to 1. */
   readonly next?: {
     readonly name: string;
     // What is still missing, in words with its unit.
@@ -83,16 +87,19 @@ export interface MemberCardProps extends Omit<TillCardProps, "children"> {
     // From 0 to 1.
     readonly share: number;
   };
+  /** The stamps collected (`got`) out of those needed (`of`). */
   readonly stamps?: { readonly got: number; readonly of: number };
-  // The line at the foot, such as a reward or when points expire.
+  /** The line at the foot, such as a reward or when points expire. */
   readonly note?: ReactNode;
+  /** Your own words for the name of the points. */
   readonly pointsLabel?: string;
+  /** Your own words for the name of the money on the card. */
   readonly balanceLabel?: string;
-  // With `{amount}` in it.
+  /** Your own words for what the points are worth, with `{amount}` in the place of the sum. */
   readonly worthLabel?: string;
-  // With `{left}` and `{name}` in it.
+  /** Your own words for the way to the next level, with `{left}` and `{name}` in it. */
   readonly nextLabel?: string;
-  // With `{got}` and `{of}` in it.
+  /** Your own words for the stamps for a screen reader, with `{got}` and `{of}` in it. */
   readonly stampsLabel?: string;
 }
 

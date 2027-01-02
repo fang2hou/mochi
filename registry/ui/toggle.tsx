@@ -16,14 +16,19 @@ export interface ToggleProps<Value extends string> extends Omit<
   BaseToggle.Props<Value>,
   "className"
 > {
-  // A square button with an icon needs its name here.
+  /** What it turns on, for a screen reader, where it shows only an icon. It then is a square. */
   readonly label?: string;
+  /** `outline` has a line around it, `quiet` a ground, and `plain` neither until it is pointed at or on. */
   readonly tone?: ToggleTone;
+  /** `regular` in most places, `small` and `compact` for bars, `tiny` inside another control. */
   readonly size?: ToggleSize;
+  /** Before the text, such as an icon. */
   readonly leading?: ReactNode;
-  // The filled form of the icon in `leading`, or of the only one, for as long as it is on.
+  /** The filled form of the icon, shown while it is on. */
   readonly pressedIcon?: ReactNode;
+  /** How many there are of it, beside the icon or the name, such as likes. */
   readonly count?: number;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 
@@ -79,9 +84,11 @@ export interface ToggleGroupProps<Value extends string> extends Omit<
   BaseToggleGroup.Props<Value>,
   "className"
 > {
+  /** What the toggles are for, for a screen reader. */
   readonly label: string;
-  // On one shared ground, as in the toolbar of an editor; otherwise the toggles stand apart and wrap.
+  /** Puts the toggles on one shared ground, as in the toolbar of an editor. Otherwise they stand apart and wrap. */
   readonly joined?: boolean;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 

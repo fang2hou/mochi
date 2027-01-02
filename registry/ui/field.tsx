@@ -17,12 +17,15 @@ import { useFormReset } from "./use-form-value";
 import { useJoinedRef } from "./use-joined-ref";
 import "./field.css";
 
-type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
+type Styled<Props> = Omit<Props, "className"> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 export interface FieldProps extends Styled<
   ComponentProps<typeof BaseField.Root>
 > {
-  // `center` for a field that stands alone under a centred title, such as the code of a sign-in.
+  /** Where the label, a code and the message stand: `center` for a field alone under a centred title, such as a one-time code. */
   readonly align?: "start" | "center";
 }
 
@@ -81,7 +84,7 @@ export function Field({
 export interface FieldLabelProps extends Styled<
   ComponentProps<typeof BaseField.Label>
 > {
-  // Stands after the label: 任意, a badge, a count.
+  /** Stands after the label, such as “optional”, a badge or a count. */
   readonly note?: ReactNode;
 }
 
@@ -150,11 +153,13 @@ export function FieldError({ className, ...rest }: FieldErrorProps) {
 }
 
 export interface FieldMessageProps {
-  // What to know before typing. The error takes its place.
+  /** What to know before typing. The error takes its place. */
   readonly children?: ReactNode;
-  // An error found outside the field; without it the field's own validation speaks.
+  /** An error found outside the field, such as by a server. Without it the field's own validation speaks. */
   readonly error?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 

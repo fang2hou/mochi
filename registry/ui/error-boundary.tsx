@@ -22,22 +22,24 @@ export type ErrorBoundaryFrame =
   "bar" | "card" | "dialog" | "screen" | ((notice: ReactNode) => ReactNode);
 
 interface ErrorFallbackProps {
-  // Names it to the user: 「…を表示できませんでした」.
+  /** What the part is called, for the sentence that it cannot be shown. */
   readonly name: string;
-  // What stands around the notice: nothing where the content lies in a card, or the frame it would itself have drawn.
-  // A dialog leaves a toast, and opening it again tries again. A function draws a frame only the app has.
+  /** What stands around the notice: a `bar`, a `card` or a whole `screen`; a `dialog` leaves a toast. A function draws your own. */
   readonly frame: ErrorBoundaryFrame;
-  // Replaces the whole sentence.
+  /** Your own sentence in place of the built-in one. */
   readonly message?: string | undefined;
+  /** Your own words for the button that tries again. */
   readonly retryLabel?: string | undefined;
 }
 
 export interface ErrorBoundaryProps extends ErrorFallbackProps {
-  // Names the boundary in the log.
+  /** Names the part in the log of errors. */
   readonly id: string;
-  // A function, so that what is worked out for this content alone breaks it alone.
+  /** A function that draws the content, so that an error in it stays in here. */
   readonly children: () => ReactNode;
+  /** Called after an error in the content has been caught. */
   readonly onError?: () => void;
+  /** Called when the user tries again, such as to load the data anew. */
   readonly onRetry?: () => void;
 }
 

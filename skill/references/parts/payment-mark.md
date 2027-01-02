@@ -10,9 +10,10 @@ Files: `payment-mark.tsx`, `payment-mark.css`. Comes with: `part`.
 
 ## Components
 
-- `PaymentMark`: `form?: "compact" | "full"`, `tone?: PaymentMarkTone`, `of: Drawings`; plus the props of `<svg>`
-  - `form`: The sign alone in a square, or with its lettering as the brand sets it. Some brands have only one of them.
-  - `tone`: In the colours of the brand or in the one of the text. By itself it follows the row or card it is in.
+- `PaymentMark`: plus the props of `<svg>`
+  - `form?: "compact" | "full"`: `compact` is the sign alone in a square, `full` has the lettering of the brand. Some brands have only one of them.
+  - `tone?: PaymentMarkTone`: `color` for the colours of the brand, `mono` for the one of the text. `auto` follows the row or card it is in.
+  - `of: Drawings`: The drawings of the brand, by `form`.
 
 ## Types
 

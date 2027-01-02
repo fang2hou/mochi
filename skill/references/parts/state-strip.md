@@ -12,9 +12,11 @@ Files: `state-strip.tsx`, `state-strip.css`. Comes with: `calendar-days`, `chart
 
 ## Components
 
-- `StateStrip`: `data: readonly StripDay[]`, `config: StripConfig`, `label: string`, `noneLabel?: string`; plus the props of `<figure>`
-  - `data`: The oldest day first. Where there is no room for all of them the latest ones stay.
-  - `label`: What the days are of, for a screen reader.
+- `StateStrip`: plus the props of `<figure>`
+  - `data: readonly StripDay[]`: The days with their state, the oldest first. Where there is no room for all, the latest ones stay.
+  - `config: StripConfig`: The states by their key in `data`, each with its name and its tone.
+  - `label: string`: What the days are of, for a screen reader.
+  - `noneLabel?: string`: Your own words for a day without a state.
 
 ## Types
 

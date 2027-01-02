@@ -83,12 +83,15 @@ export interface PanelResizeHandleProps extends Omit<
   ComponentProps<"div">,
   "children" | "role"
 > {
+  /** Gives what moves the panels at the moment the line is taken, or `undefined` when nothing can move. */
   readonly hand: () => LineHand | undefined;
-  // How the panels lie: side by side, or one above the other.
+  /** How the panels lie: `horizontal` side by side, `vertical` one above the other. */
   readonly orientation?: PanelsOrientation;
-  // Off where the grounds of the panels part them already.
+  /** Draws the line. Turn it off where the grounds of the panels part them already. */
   readonly showLine?: boolean;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Called with `true` when the line is taken and with `false` when it is let go. */
   readonly onHeldChange?: (held: boolean) => void;
 }
 

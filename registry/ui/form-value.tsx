@@ -21,16 +21,21 @@ export interface FormControlProps {
 }
 
 export interface FormValueProps {
-  // As the form sends it; an empty text is no value.
+  /** What the form sends. An empty text counts as no value. */
   readonly value: string;
+  /** The name under which the form sends the value. */
   readonly name?: string | undefined;
+  /** The id of the hidden field, by which a label of your own finds it. */
   readonly id?: string | undefined;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean | undefined;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean | undefined;
-  // For several controls behind one label: a press on it calls `focus`, for it has none of them to press itself.
+  /** For several controls behind one label: a press on the label then calls `focus`. */
   readonly isGroup?: boolean;
-  // Puts the focus where one chooses, when the label or a form that found the value wrong asks for it.
+  /** Puts the focus where one chooses, when the label is pressed or the form has found the value wrong. */
   readonly focus: () => void;
+  /** Draws the control and gets the props that tie it to the `Field` around it. */
   readonly children: (props: FormControlProps) => ReactNode;
 }
 
