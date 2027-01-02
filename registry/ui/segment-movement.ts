@@ -197,6 +197,7 @@ export interface RowPlaces {
   readonly height: number;
   readonly places: readonly FittedSegment[];
   readonly way: RowWay | undefined;
+  readonly appears: boolean;
 }
 
 export type RowReason =
@@ -226,8 +227,8 @@ export class SegmentMovement {
   readonly #row: HTMLElement;
   readonly #pointer: SegmentPointer;
   readonly #settled: () => void;
-  // The page came from a server: the first places are taken from what is seen, and not at once.
-  #isHydrated: boolean;
+  // What appears, for the first time or after it was hidden, stands finished: no way leads to its first places.
+  #isSeen = false;
   #items: readonly Item[] = [];
   #chosen: HTMLElement | null = null;
   #clock: Clock | undefined;
@@ -240,22 +241,20 @@ export class SegmentMovement {
   #height = 0;
   #room = 0;
 
-  constructor(
-    row: HTMLElement,
-    pointer: SegmentPointer,
-    isHydrated: boolean,
-    settled: () => void,
-  ) {
+  constructor(row: HTMLElement, pointer: SegmentPointer, settled: () => void) {
     this.#row = row;
     this.#pointer = pointer;
-    this.#isHydrated = isHydrated;
     this.#settled = settled;
   }
 
   fit(request: RowRequest, next: (places: RowPlaces) => void): Step {
     return () => {
       const track = this.#row.parentElement;
-      if (track === null || this.#row.clientWidth === 0) return undefined;
+      if (track === null) return undefined;
+      if (this.#row.clientWidth === 0) {
+        this.#isSeen = false;
+        return undefined;
+      }
       if (request.items.length === 0) return undefined;
       if (request.reason === "renamed" || !this.#knows(request.items))
         return this.#measure(track, request, next);
@@ -271,7 +270,7 @@ export class SegmentMovement {
           return undefined;
         };
       }
-      if (request.reason === "resized") {
+      if (request.reason === "resized" && this.#isSeen) {
         if (this.#clock && !this.#isStretched) return undefined;
         if (Math.abs(widthOf(this.#row) - this.#room) < 0.01) return undefined;
       }
@@ -308,7 +307,6 @@ export class SegmentMovement {
     request: RowRequest,
     next: (places: RowPlaces) => void,
   ): Step {
-    const seen = this.#isHydrated ? request.items.map(widthOf) : [];
     return () => {
       this.#end();
       track.toggleAttribute("data-fitted", true);
@@ -327,25 +325,10 @@ export class SegmentMovement {
         return () => {
           this.#row.removeAttribute("data-measuring");
           write(track, { "--segments-least": `${this.#leastLength()}px` });
-          if (this.#isHydrated) this.#beginAt(request, seen);
           return this.#share(track, request, next);
         };
       };
     };
-  }
-
-  // What the sheet alone has shown until now.
-  #beginAt({ items, chosen }: RowRequest, seen: readonly number[]) {
-    const names = this.#items.map(({ forms }) => forms);
-    const open = wishedOpen(names, {
-      ...this.#ask(items, chosen),
-      pointed: -1,
-    });
-    this.#items = this.#items.map((item, index) => {
-      const isOpen = open[index] ?? true;
-      const shape = shapeOf(item, isOpen, seen[index] ?? 0, 0);
-      return { ...item, isOpen, from: shape, to: shape };
-    });
   }
 
   #leastLength(): number {
@@ -473,7 +456,9 @@ export class SegmentMovement {
               if (!goesOn) this.#drawLetters(clock, weights);
               this.#drawWidths(track, clock);
             }
-            next(this.#places());
+            const places = this.#places();
+            this.#isSeen = true;
+            next(places);
             return undefined;
           };
         };
@@ -527,11 +512,8 @@ export class SegmentMovement {
         Math.abs(width - (seen[index]?.width ?? 0)),
       ),
     );
-    const isArriving = this.#isHydrated;
-    this.#isHydrated = false;
     if (still() || !("animate" in this.#row)) return undefined;
-    if (isArriving) return change > 0.5 || turns ? this.#begin(1) : undefined;
-    if (!glides || reason === "renamed") return undefined;
+    if (!this.#isSeen || !glides || reason === "renamed") return undefined;
     const isSameWay =
       !turns &&
       widths.every(
@@ -652,6 +634,7 @@ export class SegmentMovement {
       items: items.map(({ element }) => element),
       height: this.#height,
       places: this.#segments(items.map(({ to }) => to)),
+      appears: !this.#isSeen,
       way: clock && {
         ms: Math.max(0, clock.ms - passed),
         at: (ms) => {
