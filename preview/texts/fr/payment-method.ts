@@ -28,8 +28,7 @@ export default {
       "Les coordonnées bancaires vous seront envoyées après la commande. Effectuez le virement sous 3 jours.",
     phone: "Numéro de téléphone",
     phoneSample: "06 39 98 01 23",
-    phoneNote:
-      "Vous recevrez par SMS un code de paiement à présenter en caisse.",
+    phoneNote: "Code à présenter en caisse, par SMS",
     bankTime: "Comptez 1 à 2 jours ouvrés",
     cashTime: "À régler sous 3 jours",
     ownName: "Kinako Pay",

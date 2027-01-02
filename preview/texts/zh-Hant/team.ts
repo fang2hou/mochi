@@ -30,7 +30,7 @@ export default {
     inviteTitle: "邀請成員",
     addresses: "電子郵件地址",
     addressesHint: "多個地址請以逗號分隔",
-    notAddress: (text: string) => `「${text}」不是有效的電子郵件地址。`,
+    notAddress: "電子郵件格式不正確",
     alreadyHere: (name: string) => `${name}已在團隊中。`,
     cancel: "取消",
     invited: (count: number) => `已傳送 ${count} 封邀請`,

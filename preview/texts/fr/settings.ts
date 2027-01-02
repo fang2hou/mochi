@@ -14,7 +14,7 @@ export default {
     name: "Nom",
     nameValue: "Camille Moreau",
     mail: "Adresse e-mail",
-    mailWrong: "Saisissez une adresse comme camille@example.com",
+    mailWrong: "Cette adresse e-mail est incorrecte",
     language: "Langue",
     timeZone: "Fuseau horaire",
     zoneNear: "Paris",
@@ -70,7 +70,7 @@ export default {
     stateLoading: "Chargement",
     stateTaken: "Utilisé",
     stateOffline: "Échec",
-    taken: "Un autre compte utilise déjà cette adresse.",
+    taken: "Un autre compte utilise cette adresse",
     notSaved: "Modifications non enregistrées",
     notSavedText:
       "Vérifiez votre connexion. Tout ce que vous avez saisi est conservé.",

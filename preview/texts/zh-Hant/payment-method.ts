@@ -26,7 +26,7 @@ export default {
     bankNote: "下單後將提供轉帳帳號，請於 3 天內完成匯款。",
     phone: "手機號碼",
     phoneSample: "0912-345-678",
-    phoneNote: "繳費代碼將以簡訊傳送，請至超商機台或櫃檯繳費。",
+    phoneNote: "超商繳費代碼將以簡訊傳送",
     bankTime: "約 1 至 2 個營業日入帳",
     cashTime: "請於 3 天內繳費",
     ownName: "青禾支付",

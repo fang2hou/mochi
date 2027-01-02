@@ -14,7 +14,7 @@ export default {
     name: "이름",
     nameValue: "김서연",
     mail: "이메일 주소",
-    mailWrong: "seoyeon@example.com 형식으로 입력해 주세요",
+    mailWrong: "이메일 주소가 올바르지 않습니다",
     language: "언어",
     timeZone: "시간대",
     zoneNear: "서울",

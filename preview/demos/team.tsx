@@ -105,9 +105,8 @@ export const texts = defineTexts({
     inviteTitle: "メンバーを招待",
     addresses: "メールアドレス",
     addressesHint: "カンマ区切りで複数入力できます",
-    notAddress: (text: string) => `「${text}」はメールアドレスではありません。`,
-    alreadyHere: (name: string) =>
-      `${name}さんはすでにチームに参加しています。`,
+    notAddress: "メールアドレスの形式が違います",
+    alreadyHere: (name: string) => `${name}さんは参加済みです。`,
     cancel: "キャンセル",
     invited: (count: number) => `${count}件の招待を送信しました`,
     places: (left: number, total: number) => `${total}席中、残り${left}席`,
@@ -166,7 +165,7 @@ export const texts = defineTexts({
     inviteTitle: "邀请成员",
     addresses: "邮箱地址",
     addressesHint: "多个地址请用逗号分隔",
-    notAddress: (text: string) => `“${text}”不是有效的邮箱地址。`,
+    notAddress: "邮箱格式不正确",
     alreadyHere: (name: string) => `${name}已在团队中。`,
     cancel: "取消",
     invited: (count: number) => `已发送 ${count} 封邀请`,
@@ -227,13 +226,13 @@ export const texts = defineTexts({
     inviteTitle: "Invite people",
     addresses: "Email addresses",
     addressesHint: "Separate several with commas",
-    notAddress: (text: string) => `“${text}” isn’t an email address.`,
+    notAddress: "Enter a valid email address",
     alreadyHere: (name: string) => `${name} is already on the team.`,
     cancel: "Cancel",
     invited: (count: number) =>
       count === 1 ? `Invitation sent` : `${count} invitations sent`,
     places: (left: number, total: number) => `${left} of ${total} seats left`,
-    placesFull: "That’s more people than you have seats for.",
+    placesFull: "Not enough seats left",
     removeTitle: (name: string) => `Remove ${name}?`,
     handOver: "Tasks go to",
     nobody: "Leave unassigned",
@@ -481,7 +480,7 @@ function InviteDialog({
     known !== undefined
       ? t.alreadyHere(known.name)
       : isTried && rest !== "" && !isAddress(rest)
-        ? t.notAddress(rest)
+        ? t.notAddress
         : undefined;
   const send = () => {
     setTried(true);

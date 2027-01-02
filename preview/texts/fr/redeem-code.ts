@@ -15,7 +15,7 @@ export default {
     adviceDont:
       "« Invalide » n’aide pas, et vider le champ oblige à tout retaper.",
     gain: "Remise 5 €",
-    tooSmall: "Valable dès 50 €. Ajoutez encore 2 € pour l’utiliser.",
+    tooSmall: "Ajoutez 2 € pour utiliser ce code.",
     vague: "Code invalide.",
     code: "HIVER5",
   },

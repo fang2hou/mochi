@@ -127,7 +127,7 @@ export default {
     whatHint: "Qu’attendiez-vous et que s’est-il affiché ?",
     replyTo: "Où vous répondre ?",
     mail: "claire@example.com",
-    mailWrong: "Saisissez une adresse e-mail de la forme nom@example.com.",
+    mailWrong: "Cette adresse e-mail est incorrecte",
     send: "Envoyer",
     cancelForm: "Annuler",
     sentTitle: "Nous avons bien reçu votre message",

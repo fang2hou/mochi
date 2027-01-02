@@ -42,7 +42,7 @@ export default {
     followTitle: "透過電子郵件接收狀態更新",
     mail: "電子郵件",
     mailValue: "zhixia.lin@example.com",
-    mailWrong: "請輸入如name@example.com格式的電子郵件地址。",
+    mailWrong: "電子郵件格式不正確",
     which: "要接收通知的項目",
     subscribe: "訂閱",
     stop: "取消訂閱",

@@ -45,7 +45,7 @@ export default {
     bankNote: "確認入帳後出貨",
     numberError: "請檢查卡號",
     nameError: "請輸入持卡人姓名",
-    expiryError: "請檢查有效期限",
+    expiryError: "日期無效",
     codeError: "請輸入安全碼",
     declinedTitle: "信用卡付款未通過",
     declinedText: "此次並未扣款。請改用其他卡片，或選擇銀行轉帳。",
