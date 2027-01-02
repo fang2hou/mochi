@@ -30,6 +30,7 @@ This page holds for all work. The rest stands in `rules/`, one file per subject.
 | `mise run themes`            | Write `theme-<name>.css` from `tokens.css` and their decisions                                                                                    |
 | `mise run perf`              | What the changed parts cost beside bare Base UI or HTML; `mise run perf <part>` for one                                                           |
 | `mise run check:site <page>` | Build the preview and look at a page in Chrome in every language; without a name at all of them, with `--webkit` in Safari's engine               |
+| `mise run rings`             | Give every control of the demos the focus at 1280 and 390 px and name rings that are cut or lie on an edge; `mise run rings <page>` for some      |
 | `mise run check:examples`    | Compile all parts and the code of every example as in a new project                                                                               |
 | `mise run check:texts`       | Name the texts a further language lacks                                                                                                           |
 | `mise run links`             | Ask the docs of Base UI whether every section we link to is there; by hand, after a new version of Base UI                                        |

@@ -402,6 +402,10 @@ function PlanCard({
         style={{ marginTop: "var(--space-4)", alignContent: "start" }}
         amount={own}
         before={period === "year" ? amount : undefined}
+        variants={[
+          { amount },
+          { amount: perMonth(amount, "year"), before: amount },
+        ]}
         currency={t.currency}
         per={limit === 1 ? t.perMonth : t.perPerson}
       />

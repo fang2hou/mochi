@@ -10,6 +10,7 @@ import { bareSigns } from "./bare-signs";
 import { brokenValues } from "./broken-values";
 import { clippedTexts } from "./clipped-texts";
 import { crossingWords } from "./crossing-words";
+import { cutRings } from "./cut-rings";
 import { offCentre } from "./ink-centre";
 import { markedNames } from "./marked-names";
 import { overTheBar } from "./over-the-bar";
@@ -167,6 +168,26 @@ test("a fade does not stay behind where the bar of the page has gone", () =>
     "padding-top: 40px",
     "",
     "nav",
+  ));
+
+test("what scrolls leaves the focus ring of its first control whole", () =>
+  both(
+    cutRings,
+    (style) =>
+      `<div style="height: 200px; overflow-y: auto; ${style}"><button style="display: block; margin: 0 20px; outline: 2px solid red; outline-offset: 2px">Names</button></div>`,
+    "",
+    "padding-top: 8px",
+    "button",
+  ));
+
+test("the focus ring of a row stays clear of the edge of its card", () =>
+  both(
+    cutRings,
+    (style) =>
+      `<div style="margin: 20px; padding: 8px 20px; background: #eee"><button style="display: block; width: 200px; outline: 2px solid red; outline-offset: -2px; ${style}">Names</button></div>`,
+    "margin-left: -20px",
+    "margin-left: -12px",
+    "button",
   ));
 
 test("a value is one word, and a phrase with a figure is not", async () => {

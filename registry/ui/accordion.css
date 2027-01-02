@@ -7,20 +7,56 @@
     gap: var(--space-4);
   }
 
-  /* Its words stand on the edge of the text around it, and only the ground of a row reaches out, never up to the line of
-     a card. */
+  /* Its words stand on the edge of the text around it, and only the ground of a row reaches out, as far as 8 px before
+     the edge of the box. In a box with less padding the words stand further in. */
   .ui-accordion[data-variant="lines"] {
-    --lines-reach: min(
-      var(--space-6),
-      var(--card-padding, var(--space-10)) - var(--space-3)
+    --lines-reach: clamp(
+      0px,
+      var(--section-air) - var(--space-4),
+      var(--space-6)
     );
+    --lines-room: max(var(--lines-reach), var(--space-3));
+    --lines-corner: var(--radius-button);
     gap: 0;
     margin-inline: calc(var(--lines-reach) * -1);
   }
 
   .ui-accordion[data-variant="lines"]
     :is(.ui-accordion__trigger, .ui-accordion__content) {
-    padding-inline: var(--lines-reach);
+    padding-inline: var(--lines-room);
+  }
+
+  .ui-accordion[data-variant="lines"] .ui-accordion__trigger {
+    border-radius: var(--lines-corner);
+  }
+
+  .ui-card > .ui-accordion[data-variant="lines"] {
+    --lines-corner: max(
+      var(--radius-button-compact),
+      var(--card-corner) - (var(--section-air) - var(--lines-reach)) *
+        var(--squircle-offset)
+    );
+  }
+
+  /* At the edge of a card a ground is as far from it above and below as at its sides. */
+  .ui-card > .ui-accordion[data-variant="lines"]:only-child {
+    --lines-room: var(--space-6);
+  }
+
+  .ui-card > .ui-accordion[data-variant="lines"]:first-child {
+    margin-block-start: calc(var(--lines-reach) * -1);
+
+    > .ui-accordion__item:first-child {
+      padding-block-start: 0;
+    }
+  }
+
+  .ui-card > .ui-accordion[data-variant="lines"]:last-child {
+    margin-block-end: calc(var(--lines-reach) * -1);
+
+    > .ui-accordion__item:last-child {
+      padding-block-end: 0;
+    }
   }
 
   /* 52 px closed: a lower item would flatten its corners, and they would grow while it opens. */
@@ -78,8 +114,36 @@
     content: "";
     position: absolute;
     top: -1px;
-    inset-inline: var(--lines-reach);
+    inset-inline: var(--lines-room);
     border-top: 1px solid var(--color-border);
+    transition: opacity var(--fade-out);
+  }
+
+  /* The line gives way above and below a row that has a ground or the focus ring. */
+  .ui-accordion[data-variant="lines"]
+    > .ui-accordion__item:has(
+      > .ui-accordion__header
+        > .ui-accordion__trigger:is(:focus-visible, :active, [data-held]):not(
+          [data-disabled]
+        )
+    ) {
+    &::before,
+    &:not([data-open]) + .ui-accordion__item::before {
+      opacity: 0;
+    }
+  }
+
+  @media (hover: hover) {
+    .ui-accordion[data-variant="lines"]
+      > .ui-accordion__item:has(
+        > .ui-accordion__header
+          > .ui-accordion__trigger:hover:not([data-disabled])
+      ) {
+      &::before,
+      &:not([data-open]) + .ui-accordion__item::before {
+        opacity: 0;
+      }
+    }
   }
 
   .ui-accordion__header {

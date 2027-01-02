@@ -162,7 +162,14 @@ function Controlled() {
   const t = useTexts(texts);
   const [width, setWidth] = useState(390);
   return (
-    <div style={{ display: "grid", gap: "var(--space-8)", width: "100%" }}>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        gap: "var(--space-8)",
+        width: "100%",
+      }}
+    >
       <SegmentedControl
         label={t.device}
         options={[

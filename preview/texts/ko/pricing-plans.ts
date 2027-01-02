@@ -80,6 +80,6 @@ export default {
     addPeople: "인원 추가",
     removePeople: "인원 줄이기",
     currency: "KRW",
-    rate: 1000,
+    rate: 500,
   },
 } satisfies FurtherTexts<typeof import("../../demos/pricing-plans")>;
