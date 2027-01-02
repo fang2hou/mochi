@@ -21,10 +21,10 @@ Files: `transit-card.tsx`, `transit-card.css`. Comes with: `card-face`, `counted
   - `ridingLabel?: string`: Overrides the default text for the in-transit status.
   - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
   - `selected?: boolean`: Draws a selection border around the card.
-  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to `false` inside lists.
   - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
   - `selected?: boolean`: Draws a selection border around the card.
-  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to `false` inside lists.
   - `currency: string`: The ISO currency code, such as `JPY` or `EUR`.
   - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
 - `TransitTrips`

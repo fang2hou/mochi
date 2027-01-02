@@ -60,7 +60,7 @@ export interface CalendarOptions {
   /** The latest selectable date in ISO format, such as `2026-04-30`. */
   readonly max?: string;
   /**
-   * Returns true for booked or blocked dates, keeping them visible but unselectable except as the checkout date of a
+   * Returns `true` for booked or blocked dates, keeping them visible but unselectable except as the checkout date of a
    * stay counted in nights.
    */
   readonly unavailable?: (day: string) => boolean;

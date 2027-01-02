@@ -64,7 +64,7 @@ export interface ProseTableProps extends ComponentProps<"table"> {
   /** The accessible name describing what the table shows. */
   readonly label?: string;
   /**
-   * Maps vertical mouse wheel scrolling to horizontal movement. Defaults to false so vertical page scrolling passes
+   * Maps vertical mouse wheel scrolling to horizontal movement. Defaults to `false` so vertical page scrolling passes
    * smoothly over it.
    */
   readonly wheelSideways?: boolean;

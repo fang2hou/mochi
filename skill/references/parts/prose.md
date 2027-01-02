@@ -16,7 +16,7 @@ Files: `prose.tsx`, `prose.css`. Comes with: `glide`, `part`, `scroll-area`, `ui
   - `size?: ProseSize`: Use `regular` for articles, or `compact` for chat messages and in-app notes.
 - `ProseTable`: plus the props of `<table>`
   - `label?: string`: The accessible name describing what the table shows.
-  - `wheelSideways?: boolean`: Maps vertical mouse wheel scrolling to horizontal movement. Defaults to false so vertical page scrolling passes smoothly over it.
+  - `wheelSideways?: boolean`: Maps vertical mouse wheel scrolling to horizontal movement. Defaults to `false` so vertical page scrolling passes smoothly over it.
 
 ## Types
 

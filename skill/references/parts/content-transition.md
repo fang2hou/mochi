@@ -16,8 +16,8 @@ Files: `content-transition.tsx`, `content-transition.css`. Comes with: `content-
   - `value: string | number | boolean`: Key identifying the current view; changing it triggers a transition, while updates under the same key render immediately.
   - `children?: ReactNode`: Content rendered for the active `value`.
   - `loading?: boolean`: Indicates incoming content is loading, briefly holding previous content before fading to the skeleton.
-  - `skeleton?: ReactNode`: Placeholder layout matching the content shape, displayed while `loading` is true.
-  - `animateHeight?: boolean`: Animates container height smoothly to match incoming content. Set to false when an outer container manages height.
+  - `skeleton?: ReactNode`: Placeholder layout matching the content shape, displayed while `loading` is `true`.
+  - `animateHeight?: boolean`: Animates container height smoothly to match incoming content. Set to `false` when an outer container manages height.
 
 Also exports: `layerClass`.
 

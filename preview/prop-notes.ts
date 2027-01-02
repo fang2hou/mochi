@@ -5,14 +5,14 @@ import type { PartEntry, PropEntry } from "./src/part-entry";
 
 // What a prop of Base UI does, by its name.
 const commonNotes: Readonly<Record<CommonProp | "itemValue", string>> = {
-  open: "The controlled open state. Pair it with onOpenChange.",
+  open: "The controlled open state. Pair it with `onOpenChange`.",
   defaultOpen: "Opens the component initially, when uncontrolled.",
   onOpenChange: "Called when the component opens or closes.",
   modal: "Blocks interaction with the page behind it while open.",
-  checked: "The controlled checked state. Pair it with onCheckedChange.",
+  checked: "The controlled checked state. Pair it with `onCheckedChange`.",
   defaultChecked: "Checks the control initially, when uncontrolled.",
   onCheckedChange: "Called when the checked state changes.",
-  pressed: "The controlled pressed state. Pair it with onPressedChange.",
+  pressed: "The controlled pressed state. Pair it with `onPressedChange`.",
   defaultPressed: "Presses the button initially, when uncontrolled.",
   onPressedChange: "Called when the pressed state changes.",
   value: "The controlled value.",

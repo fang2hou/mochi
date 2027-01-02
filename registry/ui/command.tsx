@@ -148,7 +148,7 @@ export interface CommandProps extends Omit<
   readonly defaultValue?: string;
   /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /** Filters items client-side against the query. Set to false when filtering on the server. */
+  /** Filters items client-side against the query. Set to `false` when filtering on the server. */
   readonly shouldFilter?: boolean;
   /** Overrides the default accessible name. */
   readonly label?: string;
@@ -492,7 +492,7 @@ export interface CommandItemProps extends Omit<
   readonly onSelect?: () => void;
   /** Target `CommandPage` identifier opened when this item is selected. */
   readonly page?: string;
-  /** Closes the enclosing dialog upon selection. Defaults to true unless the item navigates to a `page`. */
+  /** Closes the enclosing dialog upon selection. Defaults to `true` unless the item navigates to a `page`. */
   readonly closeOnSelect?: boolean;
   /** Icon displayed before the item label. */
   readonly icon?: LucideIcon;

@@ -97,7 +97,7 @@ export interface IconButtonProps extends BaseButtonProps {
   readonly tone?: IconButtonTone;
   /** A numeric badge shown next to the icon, such as cart items or unread notifications. */
   readonly count?: number;
-  /** Displays `label` in a tooltip on hover. Set to false when the same label is already visible nearby. */
+  /** Displays `label` in a tooltip on hover. Set to `false` when the same label is already visible nearby. */
   readonly tooltip?: boolean;
   /** Horizontal alignment of the tooltip; use `end` near the right viewport edge. */
   readonly tooltipAlign?: "center" | "end";

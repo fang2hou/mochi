@@ -15,7 +15,7 @@ Files: `date-picker.tsx`. Comes with: `calendar`, `calendar-days`, `locale`, `pi
 - `DatePicker`: plus the props of `<button>`
   - `min?: string`: The earliest selectable date in ISO format, such as `2026-04-01`.
   - `max?: string`: The latest selectable date in ISO format, such as `2026-04-30`.
-  - `unavailable?: (day: string) => boolean`: Returns true for booked or blocked dates, keeping them visible but unselectable except as the checkout date of a stay counted in nights.
+  - `unavailable?: (day: string) => boolean`: Returns `true` for booked or blocked dates, keeping them visible but unselectable except as the checkout date of a stay counted in nights.
   - `dayNote?: (day: string) => string | undefined`: Returns a short annotation shown under a date cell, such as a nightly rate.
   - `clearable?: boolean`: Shows a button to clear the current selection.
   - `weekStart?: Weekday`: The first day of the week, starting at 0 for Sunday. Defaults to the locale convention.

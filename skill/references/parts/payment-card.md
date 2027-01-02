@@ -31,10 +31,10 @@ Files: `payment-card.tsx`, `payment-card.css`. Comes with: `card-face`, `part`, 
   - `size?: "regular" | "mini"`: The card scale: `mini` renders a compact thumbnail without details for list rows, while `regular` fills its container.
   - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
   - `selected?: boolean`: Draws a selection border around the card.
-  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to `false` inside lists.
   - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
   - `selected?: boolean`: Draws a selection border around the card.
-  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to `false` inside lists.
 
 ## Types
 

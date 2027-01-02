@@ -157,7 +157,7 @@ export function AlertDialogContent({
 }
 
 export interface ConfirmDialogProps {
-  /** Shows the dialog when true. Reset it to `false` inside `onConfirm` and `onCancel`. */
+  /** Shows the dialog when `true`. Reset it to `false` inside `onConfirm` and `onCancel`. */
   readonly open: boolean;
   /** A concise confirmation question naming the target item. */
   readonly title: ReactNode;

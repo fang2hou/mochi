@@ -25,7 +25,7 @@ Files: `data-table.tsx`, `data-table.css`. Comes with: `action-bar`, `button`, `
   - `loading?: boolean`: Shows skeleton rows while data is loading.
   - `maxHeight?: number`: Maximum table height in pixels, scrolling rows vertically beneath a sticky header.
   - `cardsBelow?: number`: Renders each row as a card below this container width, in pixels. Pass 0 to always keep a table.
-  - `wheelSideways?: boolean`: Maps vertical mouse wheel scrolling to horizontal movement. Defaults to false so vertical page scrolling passes smoothly over it.
+  - `wheelSideways?: boolean`: Maps vertical mouse wheel scrolling to horizontal movement. Defaults to `false` so vertical page scrolling passes smoothly over it.
   - `sort?: DataTableSort | null`: The controlled sort column and direction, or `null` to keep the order of `data`.
   - `defaultSort?: DataTableSort`: The initial sort column and direction, when uncontrolled.
   - `onSortChange?: (sort: DataTableSort | null) => void`: Called with the column and direction when the sort order changes, or `null` when cleared.

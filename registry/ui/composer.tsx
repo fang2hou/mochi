@@ -31,7 +31,7 @@ export interface ComposerProps extends Omit<
   readonly onSend: (value: string) => void;
   /** Indicates the agent is generating: switches the primary button to stop and disables Enter submission. */
   readonly working?: boolean;
-  /** Called when the stop button is pressed while `working` is true. */
+  /** Called when the stop button is pressed while `working` is `true`. */
   readonly onStop?: () => void;
   /**
    * Called with a follow-up message submitted while the agent works to queue it next. Omit it to disable sending while

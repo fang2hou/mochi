@@ -17,7 +17,7 @@ export interface CardLook {
   readonly color?: string;
   /** Draws a selection border around the card. */
   readonly selected?: boolean;
-  /** Tilts the card subtly toward the pointer on hover. Set to false inside lists. */
+  /** Tilts the card subtly toward the pointer on hover. Set to `false` inside lists. */
   readonly tilt?: boolean;
 }
 

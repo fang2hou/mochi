@@ -18,4 +18,4 @@ Files: `card-face.tsx`, `card-face.css`. Comes with: `glide`, `part`.
   - `turned?: boolean`: Flips the card to show its reverse side.
   - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
   - `selected?: boolean`: Draws a selection border around the card.
-  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to `false` inside lists.

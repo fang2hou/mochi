@@ -27,7 +27,7 @@ Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `ca
   - `size?: ButtonSize`: The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested inside another control.
   - `tone?: IconButtonTone`: Visual style: `plain` shows a background only on hover, `quiet` and `secondary` always show a background, and `primary` marks the main action.
   - `count?: number`: A numeric badge shown next to the icon, such as cart items or unread notifications.
-  - `tooltip?: boolean`: Displays `label` in a tooltip on hover. Set to false when the same label is already visible nearby.
+  - `tooltip?: boolean`: Displays `label` in a tooltip on hover. Set to `false` when the same label is already visible nearby.
   - `tooltipAlign?: "center" | "end"`: Horizontal alignment of the tooltip; use `end` near the right viewport edge.
   - `tooltipSide?: "bottom" | "top"`: Preferred side for the tooltip; use `top` when important content sits directly below the button.
   - `className?: string`: Adds CSS classes to the root element.
@@ -36,7 +36,7 @@ Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `ca
   - `size?: ButtonSize`: The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested inside another control.
   - `tone?: IconButtonTone`: Visual style: `plain` shows a background only on hover, `quiet` and `secondary` always show a background, and `primary` marks the main action.
   - `count?: number`: A numeric badge shown next to the icon, such as cart items or unread notifications.
-  - `tooltip?: boolean`: Displays `label` in a tooltip on hover. Set to false when the same label is already visible nearby.
+  - `tooltip?: boolean`: Displays `label` in a tooltip on hover. Set to `false` when the same label is already visible nearby.
   - `tooltipAlign?: "center" | "end"`: Horizontal alignment of the tooltip; use `end` near the right viewport edge.
   - `tooltipSide?: "bottom" | "top"`: Preferred side for the tooltip; use `top` when important content sits directly below the button.
   - `className?: string`: Adds CSS classes to the root element.

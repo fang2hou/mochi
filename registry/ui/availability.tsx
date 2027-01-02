@@ -81,7 +81,7 @@ export interface AvailabilityProps extends Omit<
   /** The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering. */
   readonly timeZone?: string;
   /**
-   * Maps vertical mouse wheel scrolling to horizontal movement. Defaults to false so vertical page scrolling passes
+   * Maps vertical mouse wheel scrolling to horizontal movement. Defaults to `false` so vertical page scrolling passes
    * smoothly over it.
    */
   readonly wheelSideways?: boolean;

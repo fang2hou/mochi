@@ -135,7 +135,7 @@ export interface RedeemCodeProps extends Omit<
   /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
   /**
-   * Shows the visible label. Set it to false when an adjacent heading already names it; screen readers still announce
+   * Shows the visible label. Set it to `false` when an adjacent heading already names it; screen readers still announce
    * it.
    */
   readonly showLabel?: boolean;

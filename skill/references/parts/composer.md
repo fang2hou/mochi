@@ -15,7 +15,7 @@ Files: `composer.tsx`, `composer.css`. Comes with: `agent-icons`, `button`, `com
 - `Composer`: plus the props of `<textarea>`
   - `onSend: (value: string) => void`: Called with the message text on Enter or send button press; clear controlled `value` in your handler.
   - `working?: boolean`: Indicates the agent is generating: switches the primary button to stop and disables Enter submission.
-  - `onStop?: () => void`: Called when the stop button is pressed while `working` is true.
+  - `onStop?: () => void`: Called when the stop button is pressed while `working` is `true`.
   - `onQueue?: (value: string) => void`: Called with a follow-up message submitted while the agent works to queue it next. Omit it to disable sending while busy.
   - `onTalk?: () => void`: Called to start live voice mode, shown on the action button whenever the input is empty.
   - `attachments?: ReactNode`: Content rendered above the text input, such as an `AttachmentList`.

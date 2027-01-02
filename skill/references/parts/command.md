@@ -16,7 +16,7 @@ Files: `command.tsx`, `command.css`. Comes with: `button`, `content-transition`,
   - `value?: string`: The controlled search query.
   - `defaultValue?: string`: The initial search query, when uncontrolled.
   - `onValueChange?: (value: string) => void`: Called with the next value whenever the selection changes.
-  - `shouldFilter?: boolean`: Filters items client-side against the query. Set to false when filtering on the server.
+  - `shouldFilter?: boolean`: Filters items client-side against the query. Set to `false` when filtering on the server.
   - `label?: string`: Overrides the default accessible name.
 - `CommandInput`: plus the props of Base UI [`Autocomplete.Input`](https://base-ui.com/react/components/autocomplete#input)
   - `backLabel?: string`: Overrides the default label of the button that returns to the previous page.
@@ -40,7 +40,7 @@ Files: `command.tsx`, `command.css`. Comes with: `button`, `content-transition`,
   - `keywords?: readonly string[]`: Additional search terms that match this item.
   - `onSelect?: () => void`: Called when the item is clicked or activated with Enter.
   - `page?: string`: Target `CommandPage` identifier opened when this item is selected.
-  - `closeOnSelect?: boolean`: Closes the enclosing dialog upon selection. Defaults to true unless the item navigates to a `page`.
+  - `closeOnSelect?: boolean`: Closes the enclosing dialog upon selection. Defaults to `true` unless the item navigates to a `page`.
   - `icon?: LucideIcon`: Icon displayed before the item label.
   - `description?: ReactNode`: Muted secondary text shown below the label.
   - `shortcut?: readonly string[]`: Keyboard shortcut keys displayed at the end of the row, formatted like `Shortcut`.

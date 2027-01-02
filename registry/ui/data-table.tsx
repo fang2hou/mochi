@@ -185,7 +185,7 @@ export interface DataTableProps<Row> extends Omit<
   /** Renders each row as a card below this container width, in pixels. Pass 0 to always keep a table. */
   readonly cardsBelow?: number;
   /**
-   * Maps vertical mouse wheel scrolling to horizontal movement. Defaults to false so vertical page scrolling passes
+   * Maps vertical mouse wheel scrolling to horizontal movement. Defaults to `false` so vertical page scrolling passes
    * smoothly over it.
    */
   readonly wheelSideways?: boolean;

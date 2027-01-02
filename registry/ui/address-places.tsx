@@ -153,7 +153,7 @@ export interface AddressPlacesProps {
   readonly description?: ReactNode;
   /** Validation error message for the address, shown below the row. */
   readonly error?: string;
-  /** Includes the street number input after the places. Set to false when only administrative places are needed. */
+  /** Includes the street number input after the places. Set to `false` when only administrative places are needed. */
   readonly number?: boolean;
   /** Example text shown when the street number input is empty. */
   readonly numberPlaceholder?: string;

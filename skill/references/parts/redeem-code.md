@@ -26,7 +26,7 @@ Files: `redeem-code.tsx`, `redeem-code.css`. Comes with: `button`, `content-tran
   - `blockedUntil?: number`: Timestamp until retries are unlocked in the `blocked` state, in milliseconds since the Unix epoch.
   - `placeholder?: string`: Example code shown as placeholder text when the field is empty.
   - `disabled?: boolean`: Disables interaction and renders it in a muted state.
-  - `showLabel?: boolean`: Shows the visible label. Set it to false when an adjacent heading already names it; screen readers still announce it.
+  - `showLabel?: boolean`: Shows the visible label. Set it to `false` when an adjacent heading already names it; screen readers still announce it.
   - `texts?: Readonly<Partial<Record<"label" | "apply" | "remove" | "used" | "expired" | "unfit" | "missing" | "blocked", string>>>`: Overrides the default text for any built-in strings, keyed by name.
 
 ## Types

@@ -37,10 +37,10 @@ export interface ContentTransitionProps extends Omit<
   readonly children?: ReactNode;
   /** Indicates incoming content is loading, briefly holding previous content before fading to the skeleton. */
   readonly loading?: boolean;
-  /** Placeholder layout matching the content shape, displayed while `loading` is true. */
+  /** Placeholder layout matching the content shape, displayed while `loading` is `true`. */
   readonly skeleton?: ReactNode;
   /**
-   * Animates container height smoothly to match incoming content. Set to false when an outer container manages height.
+   * Animates container height smoothly to match incoming content. Set to `false` when an outer container manages height.
    */
   readonly animateHeight?: boolean;
 }

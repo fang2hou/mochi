@@ -14,5 +14,5 @@ Files: `address-places.tsx`, `address-places.css`. Comes with: `address`, `addre
   - `label?: ReactNode`: The label above the row. Defaults to the built-in address label.
   - `description?: ReactNode`: Helper text shown before input. Replaced by any validation error.
   - `error?: string`: Validation error message for the address, shown below the row.
-  - `number?: boolean`: Includes the street number input after the places. Set to false when only administrative places are needed.
+  - `number?: boolean`: Includes the street number input after the places. Set to `false` when only administrative places are needed.
   - `numberPlaceholder?: string`: Example text shown when the street number input is empty.

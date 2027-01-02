@@ -25,7 +25,7 @@ Files: `alert-dialog.tsx`, `alert-dialog.css`. Comes with: `button`, `dialog`, `
   - `container?: PortalContainer`: The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`.
   - `backdropClassName?: string`: Adds CSS classes to the backdrop overlay behind the popup.
 - `ConfirmDialog`
-  - `open: boolean`: Shows the dialog when true. Reset it to `false` inside `onConfirm` and `onCancel`.
+  - `open: boolean`: Shows the dialog when `true`. Reset it to `false` inside `onConfirm` and `onCancel`.
   - `title: ReactNode`: A concise confirmation question naming the target item.
   - `body?: ReactNode`: Explanatory content below the title describing what happens on confirmation.
   - `confirmLabel: ReactNode`: The confirm button label, ideally a specific action verb such as “Delete”.

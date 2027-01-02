@@ -23,7 +23,7 @@ Files: `availability.tsx`, `availability.css`. Comes with: `availability-times`,
   - `proposals?: readonly TimeRange[]`: Suggested time ranges highlighted among the mutually available slots.
   - `zone?: AvailabilityZone`: A secondary time zone axis displayed along the opposite edge of the grid.
   - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering.
-  - `wheelSideways?: boolean`: Maps vertical mouse wheel scrolling to horizontal movement. Defaults to false so vertical page scrolling passes smoothly over it.
+  - `wheelSideways?: boolean`: Maps vertical mouse wheel scrolling to horizontal movement. Defaults to `false` so vertical page scrolling passes smoothly over it.
   - `label?: string`: Overrides the default accessible name.
   - `freeText?: string`: Overrides the default text for slots where everyone is available.
   - `oneText?: string`: Overrides the default text for slots where one person is busy, including their name.
