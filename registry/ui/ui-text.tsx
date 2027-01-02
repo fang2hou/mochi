@@ -42,9 +42,9 @@ const serverTag = () => "";
 
 // Around an app that is rendered on a server, or its words change in the browser.
 interface UiTextProviderProps {
-  /** The language of the built-in texts and the dates, as a tag such as `ja`, `en-GB` or `zh-TW`. */
+  /** BCP 47 locale tag for built-in UI strings and date formatting, such as `ja`, `en-GB`, or `zh-TW`. */
   readonly language: string;
-  /** The parts that are to speak this language, mostly the whole app. */
+  /** Subtree that uses this locale, typically the entire app. */
   readonly children: ReactNode;
 }
 

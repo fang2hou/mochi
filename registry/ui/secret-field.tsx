@@ -32,23 +32,21 @@ export interface SecretFieldProps extends Omit<
   InputProps,
   "type" | "trailing" | "value" | "defaultValue" | "onValueChange" | "readOnly"
 > {
-  /** The text in the field, where the app keeps it. */
+  /** The controlled input value. */
   readonly value?: string;
-  /** The value it begins with; from then on it keeps it itself. */
+  /** The initial input value, when uncontrolled. */
   readonly defaultValue?: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /**
-   * The last characters of the secret that is kept, never all of it. The field shows them until somebody replaces it.
-   */
+  /** The trailing characters of a stored secret (never the full value) shown until the user replaces it. */
   readonly saved?: string;
-  /** Your own words for the button that shows what is typed. */
+  /** Overrides the default label of the button that reveals the typed value. */
   readonly showLabel?: string;
-  /** Your own words for the button that hides it again. */
+  /** Overrides the default label of the button that masks the value again. */
   readonly hideLabel?: string;
-  /** Your own words for the button that replaces the kept secret. */
+  /** Overrides the default label of the button that replaces the saved secret. */
   readonly replaceLabel?: string;
-  /** Your own words for the button that keeps the old one after all. */
+  /** Overrides the default label of the button that cancels replacement and keeps the saved secret. */
   readonly keepLabel?: string;
 }
 

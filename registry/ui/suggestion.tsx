@@ -25,15 +25,13 @@ const SuggestionContext = createContext<SuggestionState>({
 });
 
 export interface SuggestionListProps extends ComponentProps<"ul"> {
-  /** Called with the words when a suggestion is pressed; the same function as `onSend` of the `Composer`. */
+  /** Called with the prompt string when a suggestion is clicked; matches `onSend` on `Composer`. */
   readonly onSend?: (prompt: string) => void;
-  /** Lets nothing be pressed, such as while the agent works. */
+  /** Disables all suggestions, such as while the agent is responding. */
   readonly disabled?: boolean;
-  /**
-   * `grid` has equal columns, for the start of a conversation; `wrap` puts them one after the other, below an answer.
-   */
+  /** Layout mode: `grid` arranges equal columns for starting a chat, while `wrap` flows items inline below a reply. */
   readonly layout?: "wrap" | "grid";
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
 }
 
@@ -81,11 +79,11 @@ export interface SuggestionProps extends Omit<
   ButtonProps,
   "tone" | "size" | "leading" | "trailing" | "children"
 > {
-  /** The icon before the words. */
+  /** Leading icon shown before the label. */
   readonly icon?: LucideIcon;
-  /** What is sent, where it is more than the button says. */
+  /** The full prompt sent on click when it differs from the button label. */
   readonly prompt?: string;
-  /** The words on the button, which are also sent unless there is a `prompt`. */
+  /** The button label, which is also sent as the prompt unless `prompt` is set. */
   readonly children: string;
 }
 

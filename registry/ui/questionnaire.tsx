@@ -53,27 +53,26 @@ export interface QuestionnaireProps extends Omit<
   ComponentProps<"section">,
   "children" | "onSubmit"
 > {
-  /** The questions in their order, each with its `id`, its text and its options. */
+  /** The ordered list of questions, each with an `id`, prompt text, and options. */
   readonly questions: readonly Question[];
   /**
-   * Called with the answers by the id of the question. One that was passed over is missing; `text` holds the user's own
-   * words.
+   * Called with the answers keyed by question ID. Skipped questions are omitted, and `text` holds a free-form response.
    */
   readonly onSubmit: (answers: Answers) => void;
-  /** The answers it begins with, by the id of the question. */
+  /** The initial answers keyed by question ID, when uncontrolled. */
   readonly defaultAnswers?: Answers;
   /**
-   * Ends the questions once the user has answered with a message instead. Pass that message on to the agent as the
-   * answer.
+   * Closes the questionnaire when the user replies with a chat message instead. Forward that message to the agent as
+   * the answer.
    */
   readonly closed?: boolean;
-  /** Your own words for the heading over all answers before they are sent. */
+  /** Overrides the default text for the heading above the answers summary before submission. */
   readonly summaryTitle?: string;
-  /** Your own words for the button that sends the answers. */
+  /** Overrides the default label of the submit button. */
   readonly submitLabel?: string;
-  /** Your own words for the line once the answers are sent. */
+  /** Overrides the default text for the status line after answers are sent. */
   readonly sentText?: string;
-  /** Your own words for the line once the questions are closed. */
+  /** Overrides the default text for the status line once the questionnaire is closed. */
   readonly closedText?: string;
 }
 

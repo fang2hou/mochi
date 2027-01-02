@@ -7,13 +7,16 @@ import "./badge.css";
 export type BadgeTone = StateTone;
 
 export interface BadgeProps extends PartProps<"span"> {
-  /** What it says: `success`, `warning`, `danger` and `info` for states, `ai` for an agent, `neutral` for the rest. */
+  /**
+   * The semantic color: `success`, `warning`, `danger`, or `info` for statuses, `ai` for agents, and `neutral`
+   * otherwise.
+   */
   readonly tone?: BadgeTone;
-  /** `row` is as high as a line of text, for a badge beside words; `regular` stands by itself. */
+  /** Sets the height: `row` matches inline text line-height, while `regular` stands alone. Use `row` beside text. */
   readonly size?: "regular" | "row";
   /**
-   * In place of the point in the colour of the tone, such as an icon, which takes the colour on. `null` draws none, for
-   * a number.
+   * Replaces the status dot with custom content such as an icon colored by the tone, or `null` to omit it for numeric
+   * badges.
    */
   readonly leading?: ReactNode;
 }

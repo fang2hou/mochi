@@ -13,11 +13,9 @@ export interface PaymentMarkProps extends Omit<
   ComponentProps<"svg">,
   "children" | "viewBox"
 > {
-  /**
-   * `compact` is the sign alone in a square, `full` has the lettering of the brand. Some brands have only one of them.
-   */
+  /** `compact` renders a square icon mark; `full` includes the brand wordmark where supported. */
   readonly form?: "compact" | "full";
-  /** `color` for the colours of the brand, `mono` for the one of the text. `auto` follows the row or card it is in. */
+  /** `color` uses brand colors, `mono` inherits text color, and `auto` adapts to the parent row or card. */
   readonly tone?: PaymentMarkTone;
 }
 
@@ -101,7 +99,7 @@ export function PaymentMark({
   className,
   ...rest
 }: PaymentMarkProps & {
-  /** The drawings of the brand, by `form`. */
+  /** Brand SVG artwork definitions keyed by `form`. */
   readonly of: Drawings;
 }) {
   const isNamed = rest["aria-label"] !== undefined;

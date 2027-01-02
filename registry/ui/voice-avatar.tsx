@@ -119,18 +119,18 @@ export interface VoiceAvatarProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** What the agent is doing: `connecting`, `listening`, `thinking` or `speaking`. */
+  /** The agent's current voice activity: `connecting`, `listening`, `thinking`, or `speaking`. */
   readonly state: VoiceState;
   /**
-   * How loud the voice is, from 0 to 1: the user's while it listens, its own while it speaks. A function is asked in
+   * Voice loudness from 0 to 1 (tracking the user while listening and itself while speaking) or a function sampled
    * every frame.
    */
   readonly level?: Loudness;
-  /** Closes its eyes, for it hears nothing, until it has something to say. */
+  /** Closes the avatar's eyes to show it is muted and not listening until it speaks again. */
   readonly muted?: boolean;
-  /** Holds it still, as a picture of itself, such as one among others to choose from. */
+  /** Freezes the animation as a static preview, such as inside a voice picker. */
   readonly paused?: boolean;
-  /** How wide it is, in pixels. Without it it takes the width from `--face-size`. */
+  /** Width in pixels. Defaults to `--face-size`. */
   readonly size?: number;
 }
 

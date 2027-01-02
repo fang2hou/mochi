@@ -14,20 +14,21 @@ export type FrameSide = keyof FrameSize;
 
 export interface FrameOptions {
   /**
-   * The size it begins with and a double click brings back. A side without one is as large as the room or the content.
+   * The initial size, which double-clicking the handle also restores. Any omitted dimension sizes to the container or
+   * content.
    */
   readonly defaultSize?: FrameSize;
-  /** The least size one can draw it to, in pixels. */
+  /** The minimum size when dragging, in pixels. */
   readonly minSize?: FrameSize;
-  /** The greatest size one can draw it to, in pixels. It never goes past the room around it. */
+  /** The maximum size when dragging, in pixels, clamped to the available space. */
   readonly maxSize?: FrameSize;
-  /** The size in pixels, where the app keeps it. */
+  /** The controlled size, in pixels. */
   readonly size?: FrameSize;
-  /** Called with the size at every step while the handle is drawn. */
+  /** Called continuously with the current size while dragging the handle. */
   readonly onSizeChange?: (size: FrameSize) => void;
-  /** Called once with the size when the hand has let go or a key was pressed. */
+  /** Called once with the final size when dragging ends or after a keyboard resize. */
   readonly onSizeCommitted?: (size: FrameSize) => void;
-  /** Widths and heights in pixels at which the handle catches softly, besides the first size. */
+  /** Pixel widths and heights where the handle gently snaps, in addition to the initial size. */
   readonly snaps?: FrameSnaps;
 }
 

@@ -24,23 +24,23 @@ type Positioned = Popover.Positioner.Props;
 
 // Where a popup stands beside what it hangs on, the same for menus and popovers.
 export interface PopupPlacement {
-  /** The side it opens on. Where it has no room there, it takes the other one. */
+  /** Preferred side of the trigger to open on, flipping automatically when space is insufficient. */
   readonly side?: Positioned["side"];
-  /** The edge of the trigger it lines up with, or its middle. */
+  /** Alignment along the trigger edge, or centered. */
   readonly align?: Positioned["align"];
-  /** The distance to the trigger, in pixels. */
+  /** Gap between the trigger and popup, in pixels. */
   readonly sideOffset?: Positioned["sideOffset"];
-  /** Moves it along the edge of the trigger, in pixels. */
+  /** Shifts the popup along the alignment axis, in pixels. */
   readonly alignOffset?: Positioned["alignOffset"];
-  /** What it hangs on instead of the trigger: an element, its ref or a place such as one in a text. */
+  /** Custom positioning target overriding the trigger, accepting an element, ref, virtual element, or getter. */
   readonly anchor?: Positioned["anchor"];
-  /** The room it keeps to the edge of the window, in pixels. */
+  /** Minimum clearance from the collision boundary edges, in pixels. */
   readonly collisionPadding?: Positioned["collisionPadding"];
-  /** The area it stays in, such as an element. Without it that is what cuts it off, mostly the window. */
+  /** Clipping container that constrains popup placement. Defaults to the scrolling or viewport clipping ancestor. */
   readonly collisionBoundary?: Positioned["collisionBoundary"];
-  /** What it does without room on its side: `flip` to the other side, `shift` along the edge, or `none`. */
+  /** Overflow strategy when space runs out: `flip` to the opposite side, `shift` along the edge, or `none`. */
   readonly collisionAvoidance?: Positioned["collisionAvoidance"];
-  /** Keeps it in view once the trigger has been scrolled away. */
+  /** Keeps the popup visible in the viewport even after its trigger scrolls out of view. */
   readonly sticky?: Positioned["sticky"];
 }
 
@@ -67,9 +67,9 @@ export function foreignBody(
 }
 
 interface PortalHostProps {
-  /** Where every overlay inside opens, such as the body of another window. With `null` none opens. */
+  /** DOM container where descendant overlays mount, such as a child window's body, or `null` to suppress overlays. */
   readonly container: PortalContainer | null | undefined;
-  /** The tree whose overlays open there. */
+  /** Subtree whose overlays portal into the specified container. */
   readonly children: ReactNode;
 }
 
@@ -93,7 +93,7 @@ const closedHost: Host = { container: null, track: ignore };
 export function DisableOverlays({
   children,
 }: {
-  /** The tree in which no overlay opens, such as a small picture of a page. */
+  /** Subtree inside which overlays are suppressed, such as a miniature page preview. */
   readonly children: ReactNode;
 }) {
   return <HostContext value={closedHost}>{children}</HostContext>;
@@ -108,7 +108,7 @@ export function useOverlaysDisabled(): { readonly open?: false } {
 export function TriggerHost({
   children,
 }: {
-  /** The overlay whose portal follows the document of its trigger. */
+  /** Overlay subtree whose portal mounts into the same `document` as its trigger. */
   readonly children: ReactNode;
 }) {
   const inherited = use(HostContext).container;

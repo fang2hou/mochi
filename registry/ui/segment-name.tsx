@@ -10,18 +10,18 @@ export const segmentIconSize = (size: SegmentedSize | undefined) =>
   size === "compact" ? 14 : 16;
 
 interface SegmentNameProps {
-  /** The full name, which a screen reader always reads. */
+  /** The full label, always announced by screen readers. */
   readonly name: string;
-  /** The short form: a shorter text, or an icon, which also stays beside the full name. */
+  /** A compact representation: shorter text, or an icon that also appears beside the full label. */
   readonly short?: SegmentShort | undefined;
-  /** The colour of a maker or a product, which the icon has while the item is chosen. */
+  /** A brand or product color applied to the icon while the item is selected. */
   readonly iconColor?: IconColor | undefined;
   /**
-   * Which names are shortened until they are pointed at: `auto` once there is no room, `others` all but the chosen one,
-   * or `all`.
+   * Controls which labels collapse to their short form until hovered: `auto` when space runs out, `others` for
+   * unselected items, or `all`.
    */
   readonly shorten?: SegmentShortening | undefined;
-  /** The size of the segments around it, which the icon follows. */
+  /** The size of the surrounding segments, used to scale the icon. */
   readonly size?: SegmentedSize | undefined;
 }
 

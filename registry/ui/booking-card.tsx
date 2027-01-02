@@ -19,31 +19,31 @@ export interface BookingCardProps extends Omit<
   ComponentProps<"article">,
   "children" | "title"
 > {
-  /** The icon for the kind of booking, such as a bed or a train. */
+  /** An icon representing the booking type, such as lodging or rail. */
   readonly icon: LucideIcon;
-  /** What is booked, such as the name of the hotel or the train. */
+  /** The primary booking subject, such as the hotel or train name. */
   readonly title: string;
-  /** A quiet line below the title, such as the room or the seat. */
+  /** Secondary details below the title, such as room type or seat assignment. */
   readonly note?: ReactNode;
-  /** The price, as a text that is already written. */
+  /** The pre-formatted price string. */
   readonly price?: string;
-  /** Where a journey begins, or the first day, with its time and place. Give it together with `to`. */
+  /** Origin or check-in details including time and location; pair with `to`. */
   readonly from?: BookingPlace;
-  /** Where a journey ends, or the last day, with its time and place. Give it together with `from`. */
+  /** Destination or check-out details including time and location; pair with `from`. */
   readonly to?: BookingPlace;
-  /** The number of the booking, below the seam, with a button that copies it. */
+  /** The confirmation number displayed below the divider with a copy button. */
   readonly number?: string;
-  /** What one shows at the door, below the seam, as pairs of name and value. */
+  /** Key-value details needed at check-in or boarding, shown below the divider. */
   readonly facts?: readonly (readonly [name: string, value: string])[];
-  /** Whether it is `booked`, `cancelled` or only `held`, which means set aside and not booked yet. */
+  /** The reservation status: `booked`, `cancelled`, or `held` for a temporary unconfirmed hold. */
   readonly state?: "booked" | "held" | "cancelled";
-  /** Your own words for the name of the booking number. */
+  /** Overrides the default text for the confirmation number label. */
   readonly numberLabel?: string;
-  /** Your own words for the state `booked`. */
+  /** Overrides the default text for the `booked` status. */
   readonly bookedText?: string;
-  /** Your own words for the state `held`. */
+  /** Overrides the default text for the `held` status. */
   readonly heldText?: string;
-  /** Your own words for the state `cancelled`. */
+  /** Overrides the default text for the `cancelled` status. */
   readonly cancelledText?: string;
 }
 

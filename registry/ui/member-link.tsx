@@ -110,29 +110,34 @@ export interface MemberLinkProps extends Omit<
   ComponentProps<"div">,
   "onChange" | "children"
 > {
-  /** The name of the programme. */
+  /** The loyalty program name. */
   readonly name: string;
-  /** The sign of the programme. Without it an icon of a member card stands there. */
+  /** The program logo or mark. Defaults to a generic member card icon. */
   readonly mark?: ReactNode;
-  /** The number that was typed, digits alone. */
+  /** The controlled raw digits of the entered member number. */
   readonly value: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange: (value: string) => void;
-  /** How many digits the number has, how they stand together and how the last one is worked out. */
+  /** Validation and formatting rule specifying digit length, grouping, and check-digit calculation. */
   readonly rule: MemberNumberRule;
-  /** What came of the check: `found`, already `taken`, `missing`, or `down` when nobody could be asked. */
+  /**
+   * Lookup status: `idle`, `checking`, `found`, already `taken`, `missing`, or `down` if the service is unreachable.
+   */
   readonly state: MemberLinkState;
-  /** Called with the number once it is complete, and when somebody asks again. */
+  /** Called with the complete member number automatically and on manual retry. */
   readonly onCheck: (number: string) => void;
-  /** Called to open the camera of your app. Without it there is no button to scan. */
+  /** Called to open the app's camera scanner. Omit it to hide the button. */
   readonly onScan?: () => void;
-  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
+  /**
+   * Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and
+   * tables.
+   */
   readonly size?: FieldSize;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** What was found, such as the `MemberCard` with the button that links it. It opens below the number. */
+  /** Matched account preview revealed below the input, such as a `MemberCard` and link button. */
   readonly children?: ReactNode;
-  /** Your own words for any of the built-in texts, by their key. */
+  /** Overrides the default text for any built-in strings, keyed by name. */
   readonly texts?: Readonly<Partial<Record<LinkText, string>>>;
 }
 

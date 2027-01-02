@@ -10,11 +10,9 @@ export function Page({ className, ...rest }: ComponentProps<"div">) {
 }
 
 export interface PageBodyProps extends PartProps<"div"> {
-  /** The panes side by side, as `grid-template-columns`. */
+  /** Side-by-side pane track sizes as `grid-template-columns`. */
   readonly columns?: string;
-  /**
-   * How much room a pane needs to stand beside the others: 180, 240 or 320 px. With less they stand below each other.
-   */
+  /** Minimum pane width before stacking vertically: 180 (`narrow`), 240 (`regular`), or 320 px (`wide`). */
   readonly minColumnWidth?: "narrow" | "regular" | "wide";
 }
 

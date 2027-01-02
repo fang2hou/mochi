@@ -83,27 +83,27 @@ const Choice = memo(function Choice({
 });
 
 export interface AddressPanelProps {
-  /** The id of the list, by which the field that controls it refers to it. */
+  /** The HTML id of the list element, referenced by the controlling input. */
   readonly id: string;
-  /** The name of the list; without it the place whose level is shown names it. */
+  /** The accessible label of the list. Defaults to the name of the current administrative level. */
   readonly label: string;
-  /** The language the names are written in, as a tag such as `ja`. */
+  /** The BCP 47 language tag for place names, such as `ja`. */
   readonly language: string;
-  /** Names the level; the list of another one fades over in the same room. */
+  /** Identifies the current administrative level so transitioning to another level cross-fades in place. */
   readonly stage: string;
-  /** The places to choose from, in groups where there are several kinds. */
+  /** Available place options, grouped when multiple categories apply. */
   readonly groups: readonly AddressChoices[];
-  /** The index of the choice the arrow keys have reached, counted over all groups. */
+  /** The flat zero-based index of the keyboard-highlighted option across all groups. */
   readonly active?: number;
-  /** The name that is already chosen on this level; it has the tick. */
+  /** The currently selected place name at this level, marked with a checkmark. */
   readonly chosen?: string;
-  /** Shows a skeleton in place of the names while they are on their way. */
+  /** Shows skeleton placeholders while place options are loading. */
   readonly isLoading: boolean;
-  /** Stands in place of the names, such as an error or that nothing was found. */
+  /** Replaces the option list with a status message, such as an error or empty state. */
   readonly notice?: ReactNode;
-  /** Called with the index of the choice that is pointed at, or `undefined` once the pointer has left. */
+  /** Called with the hovered option index, or `undefined` when the pointer leaves. */
   readonly onActive: (index: number | undefined) => void;
-  /** Called with the choice and the box of its name on the screen, from which the name can move on. */
+  /** Called with the selected option and its bounding rectangle on screen to animate the label transition. */
   readonly onChoose: (choice: AddressChoice, pressed: DOMRect) => void;
 }
 
@@ -290,11 +290,11 @@ export function AddressPanel({
 }
 
 interface AddressPanelErrorProps {
-  /** What went wrong, in a short sentence. */
+  /** A brief message describing what went wrong. */
   readonly children: ReactNode;
-  /** The text of the button that tries again. */
+  /** The label of the retry button. */
   readonly action: string;
-  /** Called when the button is pressed, to ask for the names again. */
+  /** Called when the retry button is pressed to reload the place options. */
   readonly onRetry: () => void;
 }
 

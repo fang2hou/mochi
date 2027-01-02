@@ -16,22 +16,22 @@ import { useUiText } from "./ui-text";
 import "./tool-call.css";
 
 interface ToolCallContent {
-  /** What it was given: pairs of name and value, or anything else such as a `CodeBlock`. */
+  /** Arguments passed to the tool, as name-value pairs or a custom node such as a `CodeBlock`. */
   readonly input?: readonly (readonly [name: string, value: ReactNode])[];
-  /** What came out, as text or any part. */
+  /** The returned result, rendered as text or custom elements. */
   readonly output?: ReactNode;
-  /** Why it failed, in place of the output. */
+  /** An error explanation displayed in place of the output. */
   readonly error?: ReactNode;
-  /** Your own words for the heading over the input. */
+  /** Overrides the default text for the input heading. */
   readonly inputLabel?: string;
-  /** Your own words for the heading over the output. */
+  /** Overrides the default text for the output heading. */
   readonly outputLabel?: string;
-  /** Your own words for the heading over the error. */
+  /** Overrides the default text for the error heading. */
   readonly errorLabel?: string;
 }
 
 export interface ToolCallDetailProps extends ToolCallContent {
-  /** Your own words for the line while there is no output yet. */
+  /** Overrides the default text for the placeholder line while awaiting output. */
   readonly waitingLabel?: string;
 }
 
@@ -115,15 +115,15 @@ export interface ToolCallProps
     Omit<ComponentProps<"div">, "children">,
     ActivityOpenProps,
     ToolCallContent {
-  /** How far it is: `running`, `done` or `failed`. */
+  /** The execution status: `running`, `done`, or `failed`. */
   readonly state: RunState;
-  /** What it looks up or changes, in one sentence. */
+  /** A one-sentence summary of what the tool reads or modifies. */
   readonly text: string;
-  /** The icon of the tool. */
+  /** The icon representing the tool. */
   readonly icon?: LucideIcon;
-  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
+  /** The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set. */
   readonly since?: number;
-  /** How long it took, in milliseconds; the clock stops once it is there. */
+  /** The elapsed duration in milliseconds, which stops the live timer once set. */
   readonly durationMs?: number;
 }
 

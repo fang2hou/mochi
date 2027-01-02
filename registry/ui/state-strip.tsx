@@ -46,13 +46,13 @@ export interface StateStripProps extends Omit<
   ComponentProps<"figure">,
   "children"
 > {
-  /** The days with their state, the oldest first. Where there is no room for all, the latest ones stay. */
+  /** Daily status entries ordered oldest to newest. Truncates from the oldest end when space is tight. */
   readonly data: readonly StripDay[];
-  /** The states by their key in `data`, each with its name and its tone. */
+  /** Display names and tones keyed by the status identifiers used in `data`. */
   readonly config: StripConfig;
-  /** What the days are of, for a screen reader. */
+  /** The accessible name describing what the daily strip tracks. */
   readonly label: string;
-  /** Your own words for a day without a state. */
+  /** Overrides the default text for a day with no recorded state. */
   readonly noneLabel?: string;
 }
 

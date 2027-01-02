@@ -109,34 +109,37 @@ export interface RedeemCodeProps extends Omit<
   ComponentProps<"div">,
   "onChange" | "children"
 > {
-  /** The code as it stands in the field. It stays there whatever comes of it. */
+  /** The controlled code string in the input, kept visible regardless of validation outcome. */
   readonly value: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange: (value: string) => void;
   /**
-   * What came of the code: `checking`, `done`, or why it does not hold, such as `used`, `expired`, `missing` or
-   * `blocked`.
+   * Redemption status: `idle`, `checking`, `done`, or a rejection reason (`used`, `expired`, `unfit`, `missing`,
+   * `blocked`).
    */
   readonly state: RedeemState;
-  /** Called with the code as it was meant: without gaps and in capitals. */
+  /** Called with the normalized code (trimmed of spaces and uppercased) when submitted. */
   readonly onRedeem: (code: string) => void;
-  /** Called when a code in use is taken back. Without it there is no button. */
+  /** Called when an applied code is removed. Omit it to hide the button. */
   readonly onRemove?: () => void;
-  /** Which characters a code may have and how they stand together, so that slips of the hand are put right. */
+  /** Allowed character set and grouping pattern used to auto-correct minor typing slips. */
   readonly rule?: RedeemCodeRule;
-  /** What one gets for the code, once it is `done`. */
+  /** The benefit unlocked by the code once its state is `done`. */
   readonly gain?: ReactNode;
-  /** Says more than the built-in sentence, such as from which sum the code holds. */
+  /** Supplemental detail added to the status message, such as a minimum order amount. */
   readonly message?: string;
-  /** Until when nobody can try again, in milliseconds since 1970, for the state `blocked`. */
+  /** Timestamp until retries are unlocked in the `blocked` state, in milliseconds since the Unix epoch. */
   readonly blockedUntil?: number;
-  /** An example of a code in the empty field. */
+  /** Example code shown as placeholder text when the field is empty. */
   readonly placeholder?: string;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Shows the label. Turn it off where a heading beside it says the same; it is still read out. */
+  /**
+   * Shows the visible label. Set it to false when an adjacent heading already names it; screen readers still announce
+   * it.
+   */
   readonly showLabel?: boolean;
-  /** Your own words for any of the built-in texts, by their key. */
+  /** Overrides the default text for any built-in strings, keyed by name. */
   readonly texts?: Readonly<Partial<Record<RedeemText, string>>>;
 }
 
@@ -165,7 +168,7 @@ export function RemoveCode({
   className,
   ...rest
 }: Omit<ComponentProps<typeof IconButton>, "label" | "children"> & {
-  /** Your own words for the button that takes the code back. */
+  /** Overrides the default label of the remove-code button. */
   readonly label?: string | undefined;
 }) {
   const words = useUiText(redeemTexts, { remove: label });

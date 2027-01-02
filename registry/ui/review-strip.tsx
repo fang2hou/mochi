@@ -96,21 +96,21 @@ export interface ReviewStripProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** Everything the agent filled in, in the order of the page. */
+  /** All fields populated by the agent, in page order. */
   readonly items: readonly ReviewItem[];
-  /** What has been checked so far, by the id of the value. */
+  /** The review status of each value, keyed by item ID. */
   readonly checks: Checks;
-  /** The id of the value one is at. */
+  /** The ID of the currently focused value. */
   readonly current?: string;
-  /** Called with the id of the value to go to. Without it the buttons to the sides are not there. */
+  /** Called with the ID of the target value when navigating. Omit it to hide the previous and next buttons. */
   readonly onCurrentChange?: (id: string) => void;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the line once everything is checked. */
+  /** Overrides the default text for the status line once all items are reviewed. */
   readonly doneText?: string;
-  /** Your own words for the button to the value before. */
+  /** Overrides the default label of the previous button. */
   readonly previousLabel?: string;
-  /** Your own words for the button to the next value. */
+  /** Overrides the default label of the next button. */
   readonly nextLabel?: string;
 }
 

@@ -13,21 +13,24 @@ import { classes } from "./part";
 import "./card-face.css";
 
 export interface CardLook {
-  /** The colour of whoever gives out the card. It is toned so that what is written on the card can always be read. */
+  /** The issuer brand color, automatically adjusted to preserve text contrast on the card. */
   readonly color?: string;
-  /** Draws a line around the card that has been chosen. */
+  /** Draws a selection border around the card. */
   readonly selected?: boolean;
-  /** Lets the card lean a little towards the pointer. Turn it off in a list. */
+  /** Tilts the card subtly toward the pointer on hover. Set to false inside lists. */
   readonly tilt?: boolean;
 }
 
 export interface CardFaceProps
   extends Omit<ComponentProps<"div">, "color">, CardLook {
-  /** `mini` is a small card for a row of a list, without the details; `regular` fills its box. */
+  /**
+   * The card scale: `mini` renders a compact thumbnail without details for list rows, while `regular` fills its
+   * container.
+   */
   readonly size?: "regular" | "mini";
-  /** What is on the back. Without it the card has none and cannot turn. */
+  /** Content rendered on the reverse side. By default, the card has no back and cannot flip. */
   readonly back?: ReactNode;
-  /** Turns the card over and shows its back. */
+  /** Flips the card to show its reverse side. */
   readonly turned?: boolean;
 }
 

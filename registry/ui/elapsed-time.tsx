@@ -15,13 +15,13 @@ export interface ElapsedTimeProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** The moment it counts from, in milliseconds since 1970. */
+  /** The start timestamp to count up from, in milliseconds since the Unix epoch. */
   readonly since: number;
-  /** The moment the time stands still, such as a pause. Without it the clock runs. */
+  /** The timestamp at which counting stops, such as when paused. By default, the timer keeps running. */
   readonly until?: number;
-  /** `seconds` for a running clock, `minutes` for whole minutes in words, such as 12 min. */
+  /** `seconds` for a live ticking clock, or `minutes` for whole minutes such as 12 min. */
   readonly unit?: "seconds" | "minutes";
-  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
+  /** The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale. */
   readonly locale?: string;
 }
 

@@ -99,25 +99,25 @@ export interface PaginationProps extends Omit<
   ComponentProps<"nav">,
   "children"
 > {
-  /** The page that is shown, counted from 1. */
+  /** The current 1-based page number. */
   readonly page: number;
-  /** How many pages there are. */
+  /** The total number of pages. */
   readonly pageCount: number;
-  /** Called with the number of the page that was pressed. */
+  /** Called with the 1-based page number when a page is selected. */
   readonly onPageChange?: (page: number) => void;
-  /** `full` shows the numbers, `short` only the current page of how many, and `auto` chooses by the room. */
+  /** `full` shows page numbers, `short` shows current-of-total text, and `auto` switches based on available width. */
   readonly form?: PaginationForm;
-  /** `compact` for the foot of a table or a panel, `regular` for that of a page. */
+  /** `compact` for table or panel footers; `regular` for full-page pagination. */
   readonly size?: "regular" | "compact";
-  /** How many numbers stand on either side of the current page. */
+  /** Number of sibling page buttons shown on each side of the current page. */
   readonly siblings?: number;
-  /** Draws a page as a link, such as `(page) => <a href={"?page=" + page} />`. */
+  /** Renders each page button as a link element, such as `(page) => <a href={"?page=" + page} />`. */
   readonly link?: (page: number) => ReactElement;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the button to the page before. */
+  /** Overrides the default label of the previous page button. */
   readonly previousLabel?: string;
-  /** Your own words for the button to the next page. */
+  /** Overrides the default label of the next page button. */
   readonly nextLabel?: string;
 }
 

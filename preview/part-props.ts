@@ -40,6 +40,10 @@ const passedOn = (name: string): PassedOn => {
   const address = from && baseUiAddress(from);
   return { name: from ?? name, ...(address && { address }) };
 };
+const longestMeaning = 130;
+const longestOutline = 240;
+const givenTo = (node: Node | undefined) =>
+  nodesOf(nodeOf(node?.["typeArguments"])?.["params"]);
 const alsoOne = (name: string) => new Map([[name, new Set<string>()]]);
 
 const wrappers = new Set(["Readonly", "Styled", "Part", "Partial", "Required"]);
@@ -49,7 +53,8 @@ const oneLine = (text: string) =>
     .replace(/\s+/g, " ")
     .replace(/^\| /, "")
     .replace(/([({<]) | ([)}>])(?!=)/g, "$1$2")
-    .replace(/,\)/g, ")")
+    .replace(/\[ | \]/g, (bracket) => bracket.trim())
+    .replace(/,(?=[)\]])/g, "")
     .trim();
 
 // Reads the props of every exported part from the declarations, without a type checker.
@@ -128,8 +133,62 @@ export function partsReader(files: ReadonlyMap<string, string>) {
     return text;
   };
 
-  // A name that stands for a few literal values, or for the prop of another part, says less than the values.
-  const typeText = (file: string, node: Node): string => {
+  const meantBy = (place: Place) => {
+    const meant = nodeOf(place.node["typeAnnotation"]);
+    const isReadonly = nameOf(meant?.["typeName"]) === "Readonly";
+    return isReadonly ? givenTo(meant)[0] : meant;
+  };
+  const isShape = (node: Node | undefined) =>
+    node === undefined ||
+    /^TS(TypeLiteral|IntersectionType|ArrayType|TypeOperator)$/.test(
+      node.type,
+    ) ||
+    /^(Partial|Record|Readonly|Omit|Pick)$/.test(nameOf(node["typeName"]));
+
+  // `keyof typeof texts` and `keyof (typeof texts)["en"]`, by the object itself.
+  const keysOf = (file: string, node: Node): string | undefined => {
+    const path: string[] = [];
+    walk(node, (each) => {
+      if (each.type === "TSTypeQuery")
+        path.unshift(...nameOf(each["exprName"]).split("."));
+      if (each.type === "Literal") path.push(String(each["value"]));
+    });
+    const inside = (value: Node | undefined): readonly Node[] =>
+      value === undefined || value.type === "ObjectExpression"
+        ? nodesOf(value?.["properties"])
+        : inside(nodeOf(value["expression"]));
+    const named = (among: readonly Node[], key: string, name: string) =>
+      among.find((each) => nameOf(each[key]) === name);
+    const [object = "", ...rest] = path;
+    const constants = (sourceOf(file)?.body ?? []).flatMap((each) =>
+      nodesOf(declarationOf(each)["declarations"]),
+    );
+    const keys = rest
+      .reduce(
+        (among, name) => inside(nodeOf(named(among, "key", name)?.["value"])),
+        inside(nodeOf(named(constants, "id", object)?.["init"])),
+      )
+      .map((each) => nameOf(each["key"]));
+    return keys.length === 0 || keys.includes("")
+      ? undefined
+      : keys.map((key) => `"${key}"`).join(" | ");
+  };
+
+  // `NonNullable`, `Extract` and `Exclude`, worked out on the values they choose from.
+  const chosen = (name: string, file: string, given: readonly Node[]) => {
+    const [from, by] = given.map((each) => typeText(file, each).split(" | "));
+    return from
+      ?.filter((each) =>
+        name === "NonNullable"
+          ? each !== "null" && each !== "undefined"
+          : by?.includes(each) === (name === "Extract"),
+      )
+      .join(" | ");
+  };
+
+  // A name that stands for a few values, or for the prop of another part, says less than what it stands for.
+  // One too long to stand inside another type keeps its name.
+  const typeText = (file: string, node: Node, most = Infinity): string => {
     if (node.type === "TSUnionType")
       return [
         ...new Set(nodesOf(node["types"]).map((each) => typeText(file, each))),
@@ -142,17 +201,81 @@ export function partsReader(files: ReadonlyMap<string, string>) {
       );
       return props.get(prop)?.type ?? theirs[0] ?? slice(file, node);
     }
-    const name =
-      node.type === "TSTypeReference" ? nameOf(node["typeName"]) : "";
-    const place = name === "" ? undefined : find(file, name);
-    const meant = nodeOf(place?.node["typeAnnotation"]);
-    const isLiteral = (each: Node) => each.type === "TSLiteralType";
-    return place !== undefined &&
-      ((meant?.type === "TSUnionType" &&
-        nodesOf(meant["types"]).every(isLiteral)) ||
-        meant?.type === "TSIndexedAccessType")
-      ? typeText(place.file, meant)
-      : slice(file, node);
+    if (node.type === "TSTypeOperator" && node["operator"] === "keyof")
+      return keysOf(file, node) ?? slice(file, node);
+    if (node.type === "TSTypeReference") {
+      const name = nameOf(node["typeName"]);
+      if (/^(NonNullable|Extract|Exclude)$/.test(name))
+        return chosen(name, file, givenTo(node)) ?? slice(file, node);
+      const place = find(file, name);
+      const meant = place && meantBy(place);
+      const isKeys = meant?.["operator"] === "keyof";
+      if (place && meant && (isKeys || !isShape(meant))) {
+        const text = typeText(place.file, meant);
+        if (text.length <= most && !text.startsWith("keyof ")) return text;
+      }
+    }
+    return withMeanings(file, node);
+  };
+
+  // The source of a type, with what the names in it stand for.
+  const withMeanings = (file: string, node: Node): string => {
+    const source = files.get(file)!;
+    let text = "";
+    let at = node.start;
+    walk(node, (each, parent) => {
+      if (
+        each === node ||
+        !/^TS(TypeReference|IndexedAccessType)$/.test(each.type)
+      )
+        return true;
+      const meant = typeText(file, each, longestMeaning);
+      const isOneOfMany =
+        /^TS(ArrayType|TypeOperator)$/.test(parent?.type ?? "") &&
+        meant.includes(" | ");
+      text +=
+        source.slice(at, each.start) + (isOneOfMany ? `(${meant})` : meant);
+      at = each.end;
+      return false;
+    });
+    return oneLine(text + source.slice(at, node.end)).replace(
+      "(string & {})",
+      "string",
+    );
+  };
+
+  const outlines = new Map<Node, string>();
+  const outlineOf = ({ file, node }: Place): string => {
+    const known = outlines.get(node);
+    if (known !== undefined) return known;
+    outlines.set(node, "");
+    const meant = meantBy({ file, node });
+    const { props } = meant === undefined ? shapeOf(file, node) : merge([]);
+    const members = [...props.values()].map(
+      ({ name, type, required }) => `${name}${required ? "" : "?"}: ${type}`,
+    );
+    const whole =
+      meant === undefined
+        ? `{${members.join("; ")}}`
+        : typeText(file, meant).replace(/\breadonly /g, "");
+    const text =
+      whole.length <= longestOutline || props.size === 0
+        ? whole
+        : `{${members.map((each) => each.replace(/:.*/s, "")).join(", ")}}`;
+    outlines.set(node, text);
+    return text;
+  };
+
+  // What is behind the names of our own that are left in a type.
+  const shapesIn = (file: string, type: Node, text: string) => {
+    const shapes: Record<string, string> = {};
+    walk(type, (each) => {
+      const name = nameOf(each["typeName"]);
+      const place = name === "" ? undefined : find(file, name);
+      if (place && new RegExp(`\\b${name}\\b`).test(text))
+        shapes[name] = outlineOf(place);
+    });
+    return Object.keys(shapes).length === 0 ? {} : { shapes };
   };
 
   const merge = (shapes: readonly Shape[]): Shape => ({
@@ -174,12 +297,14 @@ export function partsReader(files: ReadonlyMap<string, string>) {
           const type = nodeOf(
             nodeOf(each["typeAnnotation"])?.["typeAnnotation"],
           );
+          const text = type === undefined ? "" : typeText(file, type);
           return [
             name,
             {
               name,
-              type: type === undefined ? "" : typeText(file, type),
+              type: text,
               required: each["optional"] !== true,
+              ...(type && shapesIn(file, type, text)),
               ...noteAt(file, each),
             },
           ];
@@ -219,13 +344,18 @@ export function partsReader(files: ReadonlyMap<string, string>) {
     }
     if (node.type === "TSParenthesizedType")
       return shapeOf(file, nodeOf(node["typeAnnotation"]));
+    if (node.type === "TSInterfaceDeclaration")
+      return merge([
+        ...nodesOf(node["extends"]).map((each) => shapeOf(file, each)),
+        membersOf(file, nodesOf(nodeOf(node["body"])?.["body"])),
+      ]);
     if (node.type !== "TSTypeReference" && node.type !== "TSInterfaceHeritage")
       return merge([]);
     const name = nameOf(node["typeName"] ?? node["expression"]).replace(
       /^React\./,
       "",
     );
-    const given = nodesOf(nodeOf(node["typeArguments"])?.["params"]);
+    const given = givenTo(node);
     if (wrappers.has(name)) {
       const inner: Shape =
         given[0]?.type === "TSTypeQuery"
@@ -287,14 +417,12 @@ export function partsReader(files: ReadonlyMap<string, string>) {
         ),
       };
     if (place === undefined) return merge([]);
-    if (place.node.type === "TSTypeAliasDeclaration")
-      return shapeOf(place.file, nodeOf(place.node["typeAnnotation"]));
-    return merge([
-      ...nodesOf(place.node["extends"]).map((each) =>
-        shapeOf(place.file, each),
-      ),
-      membersOf(place.file, nodesOf(nodeOf(place.node["body"])?.["body"])),
-    ]);
+    return shapeOf(
+      place.file,
+      place.node.type === "TSTypeAliasDeclaration"
+        ? nodeOf(place.node["typeAnnotation"])
+        : place.node,
+    );
   };
 
   const inherited = ({ props, also }: Shape): readonly PropEntry[] =>

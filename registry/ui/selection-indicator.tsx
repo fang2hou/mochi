@@ -388,7 +388,7 @@ const neverChanges = () => () => undefined;
 
 export interface SelectionIndicatorProps {
   /**
-   * A name that several tracks share, such as on different screens, so that the ground glides from one to the other.
+   * A shared identifier across tracks, such as across views, allowing the active background to animate between them.
    */
   readonly group?: string;
 }

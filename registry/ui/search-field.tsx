@@ -32,15 +32,15 @@ export interface SearchFieldProps extends Omit<
   InputProps,
   "type" | "leading" | "trailing" | "value" | "defaultValue" | "onValueChange"
 > {
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the button that empties the field. */
+  /** Overrides the default label of the clear button. */
   readonly clearLabel?: string;
-  /** The value, where the app keeps it. Change it in `onValueChange`. */
+  /** The controlled input value. Update it in `onValueChange`. */
   readonly value?: string;
-  /** The value it begins with; from then on it keeps it itself. */
+  /** The initial input value, when uncontrolled. */
   readonly defaultValue?: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
 }
 

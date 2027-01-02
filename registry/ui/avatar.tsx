@@ -24,11 +24,11 @@ const FacesContext = createContext<AvatarFaces>(mochiFaces);
 
 export interface AvatarFacesProviderProps {
   /**
-   * The drawings to choose from, by name: `{ ...mochiFaces, fox: <Fox /> }` adds one, and a set without `mochiFaces`
-   * replaces them.
+   * Named avatar illustrations available to descendants: `{ ...mochiFaces, fox: <Fox /> }` extends the built-in set,
+   * while omitting `mochiFaces` replaces it.
    */
   readonly faces: AvatarFaces;
-  /** Everything that is to use these drawings, such as the whole app. */
+  /** Descendant elements that consume the provided illustrations, such as the root app. */
   readonly children: ReactNode;
 }
 
@@ -40,21 +40,32 @@ export function AvatarFacesProvider({
 }
 
 export interface AvatarProps extends Omit<BaseAvatar.Root.Props, "className"> {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** The name of the person, read out and written short where there is neither a picture nor a drawing. */
+  /**
+   * The person's full name, read by screen readers and abbreviated to initials when no image or illustration is shown.
+   */
   readonly name?: string;
-  /** The address of the picture. Until it is loaded, and if it fails, the drawing stands there. */
+  /** The image URL; falls back to the illustration while loading or on error. */
   readonly src?: string;
-  /** What stays the same about the person, such as an id. It chooses the drawing; without it the name does. */
+  /**
+   * A stable identifier, such as a user ID, used to deterministically pick an illustration. Defaults to hashing the
+   * name.
+   */
   readonly identity?: string;
-  /** The name of one drawing, instead of the one chosen by `identity`. */
+  /** Selects a specific illustration by name, overriding `identity`. */
   readonly face?: AvatarFace;
-  /** What stands there without a picture: `face` a drawing, `name` the short name, for where no name stands near. */
+  /**
+   * The fallback style when no image is available: `face` shows an illustration, and `name` shows initials. Use `name`
+   * when the person's name is not displayed nearby.
+   */
   readonly variant?: "face" | "name";
-  /** From 24 to 48 px: `tiny`, `compact`, `small`, `regular` and `large`. `large` is for a page about the person. */
+  /**
+   * The avatar dimensions from 24 to 48 px (`tiny`, `compact`, `small`, `regular`, or `large`). Use `large` on profile
+   * pages.
+   */
   readonly size?: AvatarSize;
-  /** The colour of the ground behind the letters, for a person or thing in a state; `ai` is for an agent. */
+  /** The background color behind initials to reflect status or role; use `ai` for agents. */
   readonly tone?: AvatarTone;
 }
 
@@ -132,7 +143,7 @@ export function AvatarImage({
   className,
   ...rest
 }: Omit<BaseAvatar.Image.Props, "className"> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }) {
   return (
@@ -147,7 +158,7 @@ export function AvatarFallback({
   className,
   ...rest
 }: Omit<BaseAvatar.Fallback.Props, "className"> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }) {
   return (

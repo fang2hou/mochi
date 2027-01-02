@@ -28,39 +28,39 @@ import "./approval.css";
 export type Decision = "allowed" | "always" | "refused";
 
 export interface ApprovalProps extends Omit<ComponentProps<"section">, "role"> {
-  /** What the agent wants to do, in one sentence. */
+  /** A single sentence describing the action the agent wants to take. */
   readonly request: string;
-  /** What one has to know to decide, as pairs of name and value: to whom, how many, when. */
+  /** Key-value pairs providing essential context for the decision, such as recipient, count, or time. */
   readonly facts?: readonly (readonly [name: string, value: ReactNode])[];
-  /** Below the facts, such as a command (`CodeCommand`) or the text of a mail. */
+  /** Additional detail below the facts, such as a `CodeCommand` or email draft. */
   readonly children?: ReactNode;
-  /** The answer, where the app keeps it. Without it the part remembers the answer itself. */
+  /** The controlled decision state. By default, the component manages the decision internally. */
   readonly decision?: Decision;
-  /** Called with the answer and with the `words` the user wrote beside it. Give both to the agent. */
+  /** Called with the user's decision and any accompanying `words` so both can be forwarded to the agent. */
   readonly onDecide?: (decision: Decision, words?: string) => void;
-  /** What the user said with the answer, where `decision` comes from outside. */
+  /** The user's accompanying note when `decision` is controlled. */
   readonly reply?: string;
-  /** Leaves out the field for the user's own words, for a plain yes or no such as a consent. */
+  /** Hides the free-text reply input. Use it for simple binary prompts such as consent requests. */
   readonly hideReply?: boolean;
-  /** Adds a button that allows this kind of thing from now on, without asking again. */
+  /** Adds an option to permanently allow similar actions without prompting again. */
   readonly allowAlways?: boolean;
-  /** Who took the decision and when, shown beside it. */
+  /** Attribution details showing who decided and when, displayed beside the outcome. */
   readonly decidedBy?: readonly ReactNode[];
-  /** Your own words for the button that allows it once. */
+  /** Overrides the default label of the allow-once button. */
   readonly allowLabel?: string;
-  /** Your own words for the button that always allows it. */
+  /** Overrides the default label of the always-allow button. */
   readonly alwaysLabel?: string;
-  /** Your own words for the button that refuses it. */
+  /** Overrides the default label of the refuse button. */
   readonly refuseLabel?: string;
-  /** The name of the field in which the user says what to do instead. */
+  /** The label for the text input where the user specifies alternative instructions. */
   readonly insteadLabel?: string;
-  /** The hint in the empty field, such as an example. Without it `insteadLabel` stands there. */
+  /** Placeholder text for the alternative instructions input. Defaults to `insteadLabel`. */
   readonly insteadPlaceholder?: string;
-  /** Your own words for the line once it is allowed. */
+  /** Overrides the default text for the status line after allowing once. */
   readonly allowedText?: string;
-  /** Your own words for the line once it is always allowed. */
+  /** Overrides the default text for the status line after always allowing. */
   readonly alwaysText?: string;
-  /** Your own words for the line once it is refused. */
+  /** Overrides the default text for the status line after refusing. */
   readonly refusedText?: string;
 }
 

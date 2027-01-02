@@ -45,7 +45,7 @@ import { useJoinedRef } from "./use-joined-ref";
 import "./command.css";
 
 type Styled<Props> = Omit<Props, "className"> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -142,15 +142,15 @@ export interface CommandProps extends Omit<
   ComponentProps<"div">,
   "defaultValue"
 > {
-  /** The text that is searched for, where the app keeps it. */
+  /** The controlled search query. */
   readonly value?: string;
-  /** The text that is searched for at the beginning. */
+  /** The initial search query, when uncontrolled. */
   readonly defaultValue?: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /** Filters the rows by what is typed. Turn it off where a server finds them. */
+  /** Filters items client-side against the query. Set to false when filtering on the server. */
   readonly shouldFilter?: boolean;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
 }
 
@@ -246,7 +246,7 @@ export function Command({
 export interface CommandInputProps extends Styled<
   ComponentProps<typeof Autocomplete.Input>
 > {
-  /** Your own words for the button that goes back to the page before. */
+  /** Overrides the default label of the button that returns to the previous page. */
   readonly backLabel?: string;
 }
 
@@ -337,11 +337,11 @@ export interface CommandListProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** The groups, items and pages, and a `CommandEmpty` for when nothing fits. */
+  /** Groups, items, nested pages, and a `CommandEmpty` fallback for zero matches. */
   readonly children: ReactNode;
-  /** Says that the rows are on their way. What takes a moment shows a skeleton in their place. */
+  /** Marks results as loading, displaying skeleton rows if fetching takes more than a moment. */
   readonly loading?: boolean;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
 }
 
@@ -418,9 +418,9 @@ export function CommandEmpty({
 }
 
 export interface CommandPageProps {
-  /** The name of the page, as an item has it in its `page`. */
+  /** Unique page identifier referenced by an item's `page` prop. */
   readonly name: string;
-  /** The rows that stand on this page. */
+  /** Items and groups rendered when this nested page is active. */
   readonly children: ReactNode;
 }
 
@@ -434,9 +434,9 @@ export function CommandPage({ name, children }: CommandPageProps) {
 export interface CommandGroupProps extends Styled<
   Omit<ComponentProps<typeof Autocomplete.Group>, "items">
 > {
-  /** The heading over its rows. */
+  /** Section heading displayed above the group's items. */
   readonly heading?: ReactNode;
-  /** Shows the group only before anything is typed, such as what was used last. */
+  /** Hides the group once a search query is entered. Use it for recent items. */
   readonly hideOnSearch?: boolean;
 }
 
@@ -484,21 +484,21 @@ export interface CommandItemProps extends Omit<
   Styled<ComponentProps<typeof Autocomplete.Item>>,
   "value" | "onSelect" | "onClick"
 > {
-  /** The text that is searched, where the content is more than a text. */
+  /** Searchable text value used when the item's children are non-text elements. */
   readonly value?: string;
-  /** Other words by which the row is found too. */
+  /** Additional search terms that match this item. */
   readonly keywords?: readonly string[];
-  /** Called when the row is pressed or chosen with Enter. */
+  /** Called when the item is clicked or activated with Enter. */
   readonly onSelect?: () => void;
-  /** The name of the `CommandPage` the row opens. */
+  /** Target `CommandPage` identifier opened when this item is selected. */
   readonly page?: string;
-  /** Closes the dialog behind it. By itself it does so unless the row opens a `page`. */
+  /** Closes the enclosing dialog upon selection. Defaults to true unless the item navigates to a `page`. */
   readonly closeOnSelect?: boolean;
-  /** The icon before the name. */
+  /** Icon displayed before the item label. */
   readonly icon?: LucideIcon;
-  /** A second, quieter line below the name. */
+  /** Muted secondary text shown below the label. */
   readonly description?: ReactNode;
-  /** The keys that do the same without the palette, as for `Shortcut`. */
+  /** Keyboard shortcut keys displayed at the end of the row, formatted like `Shortcut`. */
   readonly shortcut?: readonly string[];
 }
 
@@ -576,18 +576,18 @@ export interface CommandDialogProps extends Omit<
   DialogProps,
   "children" | "onOpenChange"
 > {
-  /** Called with the new state when the dialog opens or closes. */
+  /** Called with the next open state when the dialog opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
   /**
-   * The letter that opens and closes it with ⌘ on Apple devices and Ctrl elsewhere. Offer a button as well, for a phone
-   * has no such key.
+   * Key combined with ⌘ on Apple platforms or Ctrl elsewhere to toggle the dialog; pair with a visible trigger button
+   * for touch devices.
    */
   readonly hotkey?: string;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** The `Command` that stands in the dialog. */
+  /** The `Command` palette rendered inside the dialog. */
   readonly children: ReactNode;
 }
 

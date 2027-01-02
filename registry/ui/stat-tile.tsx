@@ -12,19 +12,19 @@ export interface StatTileProps extends Omit<
   SurfaceProps,
   "tone" | "radius" | "outlined" | "children"
 > {
-  /** What the figure is. */
+  /** The metric name. */
   readonly label: ReactNode;
-  /** The figure. `undefined` shows a skeleton while it loads. */
+  /** The metric figure, or `undefined` to show a loading skeleton. */
   readonly value: ReactNode;
-  /** After the figure and smaller, such as `%` or “hours”. */
+  /** A smaller unit shown after the figure, such as `%` or “hours”. */
   readonly unit?: ReactNode;
-  /** A quiet line below the figure. */
+  /** Secondary text shown below the figure. */
   readonly note?: ReactNode;
-  /** A `StatChange` below the figure. `null` keeps its line free while it loads. */
+  /** A `StatChange` element below the figure, or `null` to reserve its row height while loading. */
   readonly change?: ReactNode;
-  /** Stresses the figure the group is about, by a ground. */
+  /** Highlights the primary metric in a group with a subtle background. */
   readonly primary?: boolean;
-  /** Lets the value break its line, for words or two amounts. */
+  /** Allows the value to wrap across lines. Use it for text values or paired amounts. */
   readonly wrap?: boolean;
 }
 

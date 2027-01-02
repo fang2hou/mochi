@@ -9,19 +9,19 @@ export type NoticeTone = StateTone;
 export type NoticeEmphasis = Emphasis;
 
 export interface NoticeProps extends Omit<PartProps<"div">, "title"> {
-  /** What it says: `info`, `success`, `warning` or `danger`, `ai` for an agent, `neutral` for the rest. */
+  /** Semantic tone: `info`, `success`, `warning`, `danger`, `ai` for agent notices, or `neutral`. */
   readonly tone?: NoticeTone;
-  /** `strong` is for the one message on a page that must not be missed, such as a failure that stops the work. */
+  /** `strong` gives high-contrast emphasis for a single critical message on the page, such as a blocking error. */
   readonly emphasis?: NoticeEmphasis;
-  /** The message in a few words. Use it once the text below is longer than a line or two. */
+  /** Short summary heading. Use it when the body message exceeds one or two lines. */
   readonly title?: ReactNode;
-  /** Small buttons beside the text. They go below it where there is no room. */
+  /** Compact action buttons placed beside the message, wrapping below when space is tight. */
   readonly actions?: ReactNode;
-  /** Called by the button that closes it; the app takes the notice away. Without it there is no button. */
+  /** Called when the close button is clicked so the app can remove the notice. Omit it to hide the button. */
   readonly onClose?: () => void;
-  /** Your own words for the button that closes the notice. */
+  /** Overrides the default label of the close notice button. */
   readonly closeLabel?: string;
-  /** Lets it reach from edge to edge of its place, such as a bar over a page, without corners. */
+  /** Removes border radius so the banner spans edge-to-edge, such as across the top of a page. */
   readonly flush?: boolean;
 }
 
@@ -99,12 +99,9 @@ export interface ErrorBannerProps extends Omit<
   NoticeProps,
   "tone" | "emphasis"
 > {
-  /** What failed, in one short sentence, or what to do about it below a `title`. */
+  /** A brief sentence describing what failed, or recovery instructions beneath a `title`. */
   readonly children?: ReactNode;
-  /**
-   * The former name of `actions`, as `Notice` has it.
-   * @deprecated It is `actions`, as in `Notice`.
-   */
+  /** Deprecated alias for `actions`, matching `Notice`. */
   readonly action?: ReactNode;
 }
 

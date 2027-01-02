@@ -26,22 +26,24 @@ const toDevicePixel = (length: number) =>
   Math.round(length * devicePixelRatio) / devicePixelRatio;
 
 export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
-  /** Leads to the element that scrolls, such as to move it from outside. */
+  /** Ref to the scrolling viewport element, for example to scroll it programmatically. */
   readonly viewportRef?: Ref<HTMLDivElement>;
-  /** Adds classes to the element that scrolls. */
+  /** CSS classes added to the scrolling viewport element. */
   readonly viewportClassName?: string;
-  /** Further props for the element that scrolls, such as `onScroll`. */
+  /** Additional props passed to the scrolling viewport element, such as `onScroll`. */
   readonly viewportProps?: HTMLAttributes<HTMLDivElement>;
-  /** Stays above the content while that scrolls down, and goes along sideways, such as the head of a table. */
+  /**
+   * Sticky header that stays pinned vertically while scrolling horizontally with the content, such as a table header.
+   */
   readonly header?: ReactNode;
-  /** Lets the content scroll sideways too. */
+  /** Enables horizontal scrolling in addition to vertical scrolling. */
   readonly horizontal?: boolean;
   /**
-   * With `horizontal`, lets an ordinary wheel move it sideways. For a strip such as chips or cards, not for code or a
-   * table one reads past.
+   * Translates vertical mouse-wheel scrolling into horizontal movement when `horizontal` is enabled. Use it for chip or
+   * card strips, not code blocks or tables.
    */
   readonly wheelSideways?: boolean;
-  /** The content that scrolls. */
+  /** The scrollable content. */
   readonly children: ReactNode;
 }
 

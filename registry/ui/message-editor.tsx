@@ -22,21 +22,21 @@ import { useUiText } from "./ui-text";
 import "./message-editor.css";
 
 export interface MessageEditorProps {
-  /** The text it begins with. */
+  /** The initial message text. */
   readonly initial: string;
-  /** Called with the text on Enter or by the button, never with an empty one. */
+  /** Called with the non-empty text when submitted via Enter or the send button. */
   readonly onSend: (text: string) => void;
-  /** Called on Escape or by the button, to leave the message as it was. */
+  /** Called when editing is canceled via Escape or the cancel button, leaving the message unchanged. */
   readonly onCancel: () => void;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the button that sends. */
+  /** Overrides the default label of the send button. */
   readonly sendLabel?: string;
-  /** Your own words for the button that cancels. */
+  /** Overrides the default label of the cancel button. */
   readonly cancelLabel?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
 }
 
@@ -118,15 +118,17 @@ export interface EditableContentProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** The words of the message, shown and edited. */
+  /** The message text to display and edit. */
   readonly text: string;
-  /** Called with the changed message. What came after it is up to the app; `MessageVersions` leads back to it. */
+  /**
+   * Called with the edited message text; the app manages subsequent messages, and `MessageVersions` navigates branches.
+   */
   readonly onSend: (text: string) => void;
-  /** Your own words for the button that begins the edit. */
+  /** Overrides the default label of the edit button. */
   readonly editLabel?: string;
-  /** Your own words for the button that sends. */
+  /** Overrides the default label of the send button. */
   readonly sendLabel?: string;
-  /** Your own words for the button that cancels. */
+  /** Overrides the default label of the cancel button. */
   readonly cancelLabel?: string;
 }
 
@@ -199,17 +201,17 @@ export interface MessageVersionsProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** The version that is shown, counted from 1. */
+  /** The 1-based index of the currently displayed version. */
   readonly current: number;
-  /** How many versions there are. */
+  /** The total number of versions. */
   readonly count: number;
-  /** Called with the number of the version to show, counted from 1. */
+  /** Called with the 1-based version number to display. */
   readonly onCurrentChange: (current: number) => void;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the button to the version before. */
+  /** Overrides the default label of the previous version button. */
   readonly previousLabel?: string;
-  /** Your own words for the button to the version after. */
+  /** Overrides the default label of the next version button. */
   readonly nextLabel?: string;
 }
 

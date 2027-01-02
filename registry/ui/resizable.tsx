@@ -59,9 +59,9 @@ function assign<Target>(ref: Ref<Target> | undefined, element: Target | null) {
 }
 
 export interface ResizablePanelGroupProps extends ComponentProps<"div"> {
-  /** How the panels lie: `horizontal` side by side, `vertical` one above the other. */
+  /** Panel arrangement: `horizontal` places panels side by side, and `vertical` stacks them. */
   readonly orientation?: PanelsOrientation;
-  /** Remembers the sizes in this browser under this name. */
+  /** Persists panel sizes in browser storage under this key. */
   readonly storageKey?: string;
 }
 
@@ -179,7 +179,7 @@ export function ResizablePanel({
 }
 
 export interface ResizablePanelHeaderProps extends ComponentProps<"div"> {
-  /** What stands at the end, such as the button that folds the panel. */
+  /** Trailing content in the header, such as a collapse button. */
   readonly action?: ReactNode;
 }
 
@@ -207,7 +207,7 @@ export interface ResizableHandleProps extends Omit<
   PanelResizeHandleProps,
   "hand" | "orientation"
 > {
-  /** The name of the line, for a screen reader. */
+  /** The accessible name of the resize divider. */
   readonly label?: string;
 }
 

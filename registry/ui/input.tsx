@@ -17,22 +17,25 @@ export interface InputProps extends Omit<
   ComponentProps<typeof BaseInput>,
   "size" | "className" | "style"
 > {
-  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
+  /**
+   * Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and
+   * tables.
+   */
   readonly size?: FieldSize;
-  /** Before the text, such as an icon or a currency sign. */
+  /** Content placed before the input text, such as an icon or currency symbol. */
   readonly leading?: ReactNode;
-  /** After the text, such as a unit or an icon button. */
+  /** Content placed after the input text, such as a unit or icon button. */
   readonly trailing?: ReactNode;
-  /** Called with the text on Enter, but not when Enter only ends a conversion of the input method. */
+  /** Called with the current text on Enter, ignoring Enter presses that finish IME composition. */
   readonly onEnter?: (
     value: string,
     event: KeyboardEvent<HTMLInputElement>,
   ) => void;
-  /** Adds classes to the frame; `inputClassName` is for the text in it. */
+  /** CSS classes added to the outer field wrapper; use `inputClassName` for the inner input. */
   readonly className?: string;
-  /** Inline styles for the frame of the field. */
+  /** Inline styles applied to the outer field wrapper. */
   readonly style?: React.CSSProperties;
-  /** Adds classes to the text in the field. */
+  /** Adds CSS classes to the inner text input element. */
   readonly inputClassName?: string;
 }
 

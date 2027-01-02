@@ -25,7 +25,7 @@ import { useSidewaysWheel } from "./use-sideways-wheel";
 import "./tabs.css";
 
 type Styled<Props> = Omit<Props, "className"> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -46,11 +46,11 @@ export interface TabsProps<Value extends string> extends Styled<
     "value" | "defaultValue" | "onValueChange"
   >
 > {
-  /** The value, where the app keeps it. Change it in `onValueChange`. */
+  /** The controlled input value. Update it in `onValueChange`. */
   readonly value?: Value;
-  /** The value it begins with; from then on it keeps it itself. */
+  /** The initial input value, when uncontrolled. */
   readonly defaultValue?: Value;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: Value) => void;
 }
 
@@ -83,24 +83,27 @@ export function Tabs<Value extends string>({
 export interface TabsListProps extends Styled<
   ComponentProps<typeof BaseTabs.List>
 > {
-  /** What the tabs are about, for a screen reader. */
+  /** The accessible name describing the tab group. */
   readonly label: string;
-  /** `regular` in most places, `large` for a choice that leads a page, `compact` for bars and panels. */
+  /** Use `regular` in most layouts, `large` for top-level page navigation, or `compact` in toolbars and panels. */
   readonly size?: SegmentedSize;
-  /** Takes the whole width instead of what the names need. */
+  /** Expands the tab list to fill the available width rather than sizing to its labels. */
   readonly fill?: boolean;
   /**
-   * `equal` makes all items as wide as the widest, `own` each as wide as its name, for names of clearly unequal length.
+   * Column sizing mode: `equal` matches every item to the widest one, while `own` sizes each item to its label. Use
+   * `own` when label lengths vary widely.
    */
   readonly widths?: SegmentWidths;
   /**
-   * Which names are shortened until they are pointed at: `auto` once there is no room, `others` all but the chosen one,
-   * or `all`.
+   * Controls which labels collapse to their short form until hovered: `auto` when space runs out, `others` for
+   * unselected items, or `all`.
    */
   readonly shorten?: SegmentShortening;
-  /** A name that several lists share, such as on different screens, so that the ground glides from one to the other. */
+  /**
+   * A shared identifier across tab lists, such as across views, allowing the active background to animate between them.
+   */
   readonly thumbGroup?: string;
-  /** Lets an ordinary wheel, which only goes up and down, move it sideways too. */
+  /** Maps vertical mouse wheel movement to horizontal scrolling. */
   readonly wheelSideways?: boolean;
 }
 
@@ -147,11 +150,11 @@ interface TabWithName {
 }
 
 interface TabWithShortName {
-  /** The name of the tab. */
+  /** The tab label. */
   readonly children: string;
-  /** What `shorten` leaves of the name: a shorter text, or an icon, which also stays beside the full name. */
+  /** The compact form used by `shorten`: shorter text, or an icon that also appears beside the full label. */
   readonly short: SegmentShort;
-  /** The colour of a maker or a product, which the icon has while the tab is chosen. */
+  /** A brand or product color applied to the icon while the tab is selected. */
   readonly iconColor?: IconColor | undefined;
 }
 

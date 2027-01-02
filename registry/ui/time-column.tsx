@@ -26,35 +26,35 @@ export interface TimeSlotOption {
 }
 
 export interface TimeColumnProps {
-  /** Stands over the times. Without it only `label` names them. */
+  /** Visible heading above the time slots. Defaults to naming the column solely via `label` for screen readers. */
   readonly name?: string;
-  /** In place of the name, such as the field one types the time into. */
+  /** Custom header rendered instead of the text heading, such as a manual time input. */
   readonly heading?: ReactNode;
-  /** Says which of two columns a time is chosen in now, by strong ink on its name. */
+  /** Emphasizes the heading to indicate which of two columns is currently accepting a selection. */
   readonly isAsked?: boolean;
-  /** What the times are for, for a screen reader. */
+  /** The accessible name describing the time slots. */
   readonly label: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Marks the column as wrong, also for a screen reader. */
+  /** Marks the column as invalid visually and for screen readers. */
   readonly isInvalid?: boolean;
-  /** Tells a screen reader that a time has to be chosen. */
+  /** Marks time selection as required for screen readers. */
   readonly isRequired?: boolean;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Leads to the one time the Tab key reaches. */
+  /** A ref to the single time slot reachable via Tab. */
   readonly slotRef?: Ref<HTMLDivElement> | undefined;
-  /** The times to choose from, each with its `value`, its text and whether it is taken. */
+  /** Available time slots, each with a numeric `value`, formatted label, and availability flag. */
   readonly slots: readonly TimeSlotOption[];
-  /** The `value` of the time that is chosen. */
+  /** The `value` of the selected time slot. */
   readonly selected: number | undefined;
-  /** The `value` of the time that stands in view at the beginning. */
+  /** The `value` of the time slot scrolled into view initially. */
   readonly anchor: number;
-  /** Called with the `value` of the time that was pressed. */
+  /** Called with the `value` of the clicked time slot. */
   readonly onSelect: (value: number) => void;
-  /** Called when the focus comes into the column. */
+  /** Called when focus enters the column. */
   readonly onFocus?: FocusEventHandler;
-  /** Called when a digit is pressed on a time, to take it into the field for typing. */
+  /** Called when a digit key is pressed on a slot so focus can move to a typing input. */
   readonly onDigit?: () => void;
 }
 
