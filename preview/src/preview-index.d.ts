@@ -26,6 +26,6 @@ declare module "virtual:preview-index" {
 
 declare module "virtual:preview-parts" {
   export const parts: Readonly<
-    Record<string, readonly import("./part-entry").PartEntry[]>
+    Record<string, import("./part-entry").PartProps>
   >;
 }

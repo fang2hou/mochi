@@ -16,7 +16,7 @@ Files: `suggestion.tsx`, `suggestion.css`. Comes with: `button`, `icon`, `part`,
   - `onSend`: One press sends the words; the same function as `onSend` of the `Composer`.
   - `disabled`: While the agent works.
   - `layout`: Equal columns for the start of a conversation, or one after the other below an answer.
-- `Suggestion`: `icon?: LucideIcon`, `prompt?: string`, `children: string`, `className?: string`; plus the props of Base UI `Button`
+- `Suggestion`: `icon?: LucideIcon`, `prompt?: string`, `children: string`, `className?: string`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
   - `prompt`: What is sent when it is more than what the button says.
 
 ## Sample

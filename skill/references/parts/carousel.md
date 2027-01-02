@@ -20,9 +20,9 @@ Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `ca
   - `wheelSideways`: An ordinary wheel, which only goes up and down, moves it too, and it rests at an item.
 - `CarouselContent`: plus the props of `<div>`
 - `CarouselItem`: plus the props of `<div>`
-- `CarouselPrevious`: `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`; plus the props of Base UI `Button`
+- `CarouselPrevious`: `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
   - `count`: How many there are of it, beside the icon: what is in the basket, what is new.
-- `CarouselNext`: `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`; plus the props of Base UI `Button`
+- `CarouselNext`: `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
   - `count`: How many there are of it, beside the icon: what is in the basket, what is new.
 - `CarouselDots`: plus the props of `<div>`
 - `CarouselThumbs`: plus the props of `<div>`

@@ -14,7 +14,7 @@ Files: `feedback.tsx`, `feedback.css`. Comes with: `announcement`, `button`, `pa
 
 - `Thinking`: `label?: string`; plus the props of `<span>`
 - `DrawnCheck`: `size?: 16 | 20`; plus the props of `<svg>`
-- `FeedbackButton`: `tone: ButtonTone`, `size?: ButtonSize`, `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`, `feedback: Feedback`, `workingLabel?: string`, `doneLabel?: string`, `failedLabel?: string`; plus the props of Base UI `Button`
+- `FeedbackButton`: `tone: ButtonTone`, `size?: ButtonSize`, `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`, `feedback: Feedback`, `workingLabel?: string`, `doneLabel?: string`, `failedLabel?: string`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
 
 Also exports: `useFeedback({ onError = console.error, }: FeedbackOptions = {}): { readonly state: Feedback; readonly run: (task: () => Promise<boolean | void>) => Promise<void>; }`.
 

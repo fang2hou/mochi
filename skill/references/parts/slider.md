@@ -8,14 +8,21 @@ Not for: an exact number (`number-field`).
 npx @fang2hou/mochi@latest add slider
 ```
 
-Files: `slider.tsx`, `slider.css`. Comes with: `part`, `use-form-value`. npm: `@base-ui/react@^1.10.0`.
+Files: `slider.tsx`, `slider.css`. Comes with: `part`, `use-form-value`. npm: `@base-ui/react@^1.10.0`. Built on Base UI [Slider](https://base-ui.com/react/components/slider).
 
 ## Components
 
-- `Slider`: `label?: ReactNode`, `showValue?: boolean | ((formatted: readonly string[], values: readonly number[]) => ReactNode)`, `thumbLabels?: readonly string[]`, `className?: string`; plus the props of Base UI `Slider.Root`
+- `Slider`: `label?: ReactNode`, `showValue?: boolean | ((formatted: readonly string[], values: readonly number[]) => ReactNode)`, `thumbLabels?: readonly string[]`, `className?: string`; plus the props of Base UI [`Slider.Root`](https://base-ui.com/react/components/slider#root)
   - `label`: Stands over the slider; without it give an `aria-label` or put the slider in a `Field`.
   - `showValue`: Shows the value at the end of the label's line: as `format` writes it, or as this function does.
   - `thumbLabels`: The names of the thumbs of a range, in order.
+  - `value?: number | readonly number[]`, from Base UI: The value of the slider.
+  - `defaultValue?: number | readonly number[]`, from Base UI: The uncontrolled value of the slider when it's initially rendered.
+  - `onValueChange?: (value: number | readonly number[], eventDetails: Slider.Root.ChangeEventDetails) => void`, from Base UI: Callback function that is fired when the slider's value changed.
+  - `min?: number`, from Base UI: The minimum allowed value of the slider.
+  - `max?: number`, from Base UI: The maximum allowed value of the slider.
+  - `step?: number`, from Base UI: The granularity with which the slider can step through values.
+  - `disabled?: boolean`, from Base UI: Whether the slider should ignore user interaction.
 
 ## Sample
 

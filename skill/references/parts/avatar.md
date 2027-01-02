@@ -6,18 +6,18 @@ A person’s photo or a drawn default avatar that stays the same for them; group
 npx @fang2hou/mochi@latest add avatar
 ```
 
-Files: `avatar.tsx`, `avatar.css`. Comes with: `avatar-initials`, `avatar-mochi`, `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `avatar.tsx`, `avatar.css`. Comes with: `avatar-initials`, `avatar-mochi`, `part`. npm: `@base-ui/react@^1.10.0`. Built on Base UI [Avatar](https://base-ui.com/react/components/avatar).
 
 ## Components
 
 - `AvatarFacesProvider`: `faces: AvatarFaces`, `children: ReactNode`
   - `faces`: The drawings to choose from, by name: `{ ...mochiFaces, fox: <Fox /> }` adds one, and a set without `mochiFaces` replaces them.
-- `Avatar`: `className?: string`, `name?: string`, `src?: string`, `identity?: string`, `face?: AvatarFace`, `variant?: "face" | "name"`, `size?: AvatarSize`, `tone?: AvatarTone`; plus the props of Base UI `Avatar.Root`
+- `Avatar`: `className?: string`, `name?: string`, `src?: string`, `identity?: string`, `face?: AvatarFace`, `variant?: "face" | "name"`, `size?: AvatarSize`, `tone?: AvatarTone`; plus the props of Base UI [`Avatar.Root`](https://base-ui.com/react/components/avatar#root)
   - `identity`: What stays the same about the person, such as an id: it chooses the drawing shown without a picture. Without it the name does.
   - `face`: One drawing by its name instead.
   - `variant`: `name` writes the short name in place of a drawing, for where no name stands near and it has to be read.
-- `AvatarImage`: `className?: string`; plus the props of Base UI `Avatar.Image`
-- `AvatarFallback`: `className?: string`; plus the props of Base UI `Avatar.Fallback`
+- `AvatarImage`: `className?: string`; plus the props of Base UI [`Avatar.Image`](https://base-ui.com/react/components/avatar#image)
+- `AvatarFallback`: `className?: string`; plus the props of Base UI [`Avatar.Fallback`](https://base-ui.com/react/components/avatar#fallback)
 - `AvatarGroup`: plus the props of `<span>`
 
 ## Types

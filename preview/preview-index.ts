@@ -89,7 +89,7 @@ function index() {
 function parts() {
   const files = read(uiFolder, /\.tsx?$/);
   const former = formerFiles(files);
-  const partsOf = partsReader(files);
+  const { partsOf, basisOf } = partsReader(files);
   const onPage = (name: string) => [
     name,
     ...Object.keys(sharedPages).filter(
@@ -103,7 +103,10 @@ function parts() {
       .map((file) => file.replace(/\.tsx$/, ""))
       .map((name) => [
         name,
-        onPage(name).flatMap((each) => partsOf(`${each}.tsx`)),
+        {
+          basis: basisOf(`${name}.tsx`),
+          parts: onPage(name).flatMap((each) => partsOf(`${each}.tsx`)),
+        },
       ]),
   );
 }

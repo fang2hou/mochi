@@ -12,7 +12,7 @@ Files: `redeem-code.tsx`, `redeem-code.css`. Comes with: `button`, `content-tran
 
 ## Components
 
-- `RemoveCode`: `label?: string | undefined`; plus the props of Base UI `IconButton`
+- `RemoveCode`: `label?: string | undefined`; plus the props of `IconButton`
 - `RedeemCode`: `value: string`, `onValueChange: (value: string) => void`, `state: RedeemState`, `onRedeem: (code: string) => void`, `onRemove?: () => void`, `rule?: RedeemCodeRule`, `gain?: ReactNode`, `message?: string`, `blockedUntil?: number`, `placeholder?: string`, `disabled?: boolean`, `showLabel?: boolean`, `texts?: Readonly<Partial<Record<RedeemText, string>>>`; plus the props of `<div>`
   - `value`: As it stands in the field. It stays there whatever comes of it.
   - `onRedeem`: With the code as it was meant: without gaps, in capitals.

@@ -15,22 +15,24 @@ Files: `command.tsx`, `command.css`. Comes with: `button`, `content-transition`,
 - `Command`: `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `shouldFilter?: boolean`, `label?: string`; plus the props of `<div>`
   - `value`: What is searched for.
   - `shouldFilter`: Off where a server finds the rows.
-- `CommandInput`: `backLabel?: string`, `className?: string`; plus the props of Base UI `Autocomplete.Input`
+- `CommandInput`: `backLabel?: string`, `className?: string`; plus the props of Base UI [`Autocomplete.Input`](https://base-ui.com/react/components/autocomplete#input)
+  - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
 - `CommandList`: `children: ReactNode`, `loading?: boolean`, `label?: string`; plus the props of `<div>`
   - `loading`: The rows are on their way. What takes a moment shows a skeleton in their place.
 - `CommandEmpty`: plus the props of `<div>`
 - `CommandPage`: `name: string`, `children: ReactNode`
-- `CommandGroup`: `heading?: ReactNode`, `hideOnSearch?: boolean`, `className?: string`; plus the props of Base UI `Autocomplete.Group`
+- `CommandGroup`: `heading?: ReactNode`, `hideOnSearch?: boolean`, `className?: string`; plus the props of Base UI [`Autocomplete.Group`](https://base-ui.com/react/components/autocomplete#group)
   - `hideOnSearch`: Only there before anything is typed, such as what was used last, which its own group has as well.
 - `CommandSeparator`: plus the props of `<div>`
-- `CommandItem`: `value?: string`, `keywords?: readonly string[]`, `onSelect?: () => void`, `page?: string`, `closeOnSelect?: boolean`, `icon?: LucideIcon`, `description?: ReactNode`, `shortcut?: readonly string[]`; plus the props of Base UI `Autocomplete.Item`
+- `CommandItem`: `value?: string`, `keywords?: readonly string[]`, `onSelect?: () => void`, `page?: string`, `closeOnSelect?: boolean`, `icon?: LucideIcon`, `description?: ReactNode`, `shortcut?: readonly string[]`; plus the props of Base UI [`Autocomplete.Item`](https://base-ui.com/react/components/autocomplete#item)
   - `value`: What is searched, where the content is more than a text.
   - `keywords`: Other words one may look for.
   - `page`: Opens the `CommandPage` of this name.
   - `closeOnSelect`: A dialog closes behind it, unless it opens a page.
   - `shortcut`: Keys that do the same without the palette, as for `Shortcut`.
+  - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
 - `CommandShortcut`
-- `CommandDialog`: `onOpenChange?: (open: boolean) => void`, `hotkey?: string`, `label?: string`, `className?: string`, `children: ReactNode`, `locked?: boolean`; plus the props of Base UI `Dialog.Root`
+- `CommandDialog`: `onOpenChange?: (open: boolean) => void`, `hotkey?: string`, `label?: string`, `className?: string`, `children: ReactNode`, `locked?: boolean`; plus the props of Base UI [`Dialog.Root`](https://base-ui.com/react/components/dialog#root)
   - `hotkey`: Opens and closes it with ⌘ on Apple devices and Ctrl elsewhere. A phone has no such key, so a button opens it too.
   - `children`: A `Command`.
   - `locked`: Neither Escape nor a close button closes it; only `open` does.

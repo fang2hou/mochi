@@ -21,7 +21,7 @@ Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy
 - `MessageCopyButton`: `tone?: "plain" | "quiet"`, `labelled?: boolean`, `label?: string`, `copyingLabel?: string`, `copiedLabel?: string`, `failedLabel?: string`, `className?: string`, `style?: CSSProperties`, `text?: CopyButtonProps["text"]`
   - `labelled`: Shows the word beside the icon.
   - `text`: Without it the words of the message are copied as they stand.
-- `MessageRetryButton`: `label?: string`; plus the props of Base UI `IconButton`
+- `MessageRetryButton`: `label?: string`; plus the props of `IconButton`
 - `MessageRating`: `value: Rating | undefined`, `onValueChange: (value: Rating | undefined) => void`, `goodLabel?: string`, `badLabel?: string`
   - `onValueChange`: A second press takes the rating back.
 

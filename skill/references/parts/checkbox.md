@@ -12,10 +12,18 @@ Files: `checkbox.tsx`, `checkbox.css`. Comes with: `part`, `press`, `success-glo
 
 ## Components
 
-- `Checkbox`: `label?: string`, `className?: string`; plus the props of Base UI `Checkbox.Root`
+- `Checkbox`: `label?: string`, `className?: string`; plus the props of Base UI [`Checkbox.Root`](https://base-ui.com/react/components/checkbox#root)
   - `label`: Its name where no visible text stands beside it in a `FormControlLabel` or a `Field`.
-- `CheckboxGroup`: `required?: boolean`, `className?: string`; plus the props of Base UI `CheckboxGroup`
+  - `checked?: boolean`, from Base UI: Whether the checkbox is currently ticked.
+  - `defaultChecked?: boolean`, from Base UI: Whether the checkbox is initially ticked.
+  - `onCheckedChange?: (checked: boolean, eventDetails: Checkbox.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the checkbox is ticked or unticked.
+  - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
+- `CheckboxGroup`: `required?: boolean`, `className?: string`; plus the props of Base UI [`CheckboxGroup`](https://base-ui.com/react/components/checkbox-group#api-reference)
   - `required`: One of them at least has to be chosen.
+  - `value?: string[]`, from Base UI: Names of the checkboxes in the group that should be ticked.
+  - `defaultValue?: string[]`, from Base UI: Names of the checkboxes in the group that should be initially ticked.
+  - `onValueChange?: (value: string[], eventDetails: CheckboxGroup.ChangeEventDetails) => void`, from Base UI: Event handler called when a checkbox in the group is ticked or unticked.
+  - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
 
 ## Sample
 

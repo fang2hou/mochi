@@ -12,16 +12,17 @@ Files: `field.tsx`, `field.css`. Comes with: `icon`, `part`, `state-sign`, `use-
 
 ## Components
 
-- `Field`: `className?: string`; plus the props of Base UI `Field.Root`
-- `FieldLabel`: `note?: ReactNode`, `className?: string`; plus the props of Base UI `Field.Label`
+- `Field`: `className?: string`; plus the props of Base UI [`Field.Root`](https://base-ui.com/react/components/field#root)
+  - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
+- `FieldLabel`: `note?: ReactNode`, `className?: string`; plus the props of Base UI [`Field.Label`](https://base-ui.com/react/components/field#label)
   - `note`: Stands after the label: 任意, a badge, a count.
-- `FieldDescription`: `className?: string`; plus the props of Base UI `Field.Description`
-- `FieldError`: `className?: string`; plus the props of Base UI `Field.Error`
+- `FieldDescription`: `className?: string`; plus the props of Base UI [`Field.Description`](https://base-ui.com/react/components/field#description)
+- `FieldError`: `className?: string`; plus the props of Base UI [`Field.Error`](https://base-ui.com/react/components/field#error)
 - `FieldMessage`: `children?: ReactNode`, `error?: string`, `className?: string`, `style?: CSSProperties`
   - `children`: What to know before typing. The error takes its place.
   - `error`: An error found outside the field; without it the field's own validation speaks.
-- `Fieldset`: `className?: string`; plus the props of Base UI `Fieldset.Root`
-- `FieldsetLegend`: `className?: string`; plus the props of Base UI `Fieldset.Legend`
+- `Fieldset`: `className?: string`; plus the props of Base UI [`Fieldset.Root`](https://base-ui.com/react/components/fieldset#root)
+- `FieldsetLegend`: `className?: string`; plus the props of Base UI [`Fieldset.Legend`](https://base-ui.com/react/components/fieldset#legend)
 
 ## Sample
 

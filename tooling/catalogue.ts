@@ -1,3 +1,6 @@
+import type { PassedOn, PropEntry } from "../preview/src/part-entry";
+import { partsReader } from "../preview/part-props";
+import { baseUiAddress, baseUiProps } from "./base-ui";
 import { formerFiles } from "./former-names";
 import { importsOf } from "./registry-contracts";
 import type { RegistryItem } from "./registry-items";
@@ -20,8 +23,12 @@ export interface Prop {
 
 export interface PartExport {
   readonly name: string;
+  // The name it has in the file it comes from.
+  readonly source?: string;
   readonly props: readonly Prop[];
   readonly rest?: string;
+  // Those of Base UI one reaches for first.
+  readonly inherited?: readonly PropEntry[];
 }
 
 export interface CataloguePart {
@@ -38,6 +45,7 @@ export interface CataloguePart {
   readonly others: readonly string[];
   readonly types: Readonly<Record<string, string>>;
   readonly sample?: string;
+  readonly basis?: PassedOn;
 }
 
 function matching(source: string, open: number): number {
@@ -384,7 +392,11 @@ export function exportsOf(
     )) {
       const component = from.find((each) => each.name === name);
       if (component !== undefined)
-        components.push({ ...component, name: renamed ?? component.name });
+        components.push({
+          ...component,
+          name: renamed ?? component.name,
+          source: component.source ?? component.name,
+        });
     }
   }
   const types: Record<string, string> = {};
@@ -516,6 +528,16 @@ export function buildCatalogue(input: CatalogueInput): {
   const problems: string[] = [];
   const former = formerFiles(input.files);
   const items = input.items.filter(({ name }) => !former.has(name));
+  const { partsOf, basisOf } = partsReader(input.files);
+  const inherited = new Map(
+    [...input.files.keys()]
+      .filter((file) => file.endsWith(".tsx"))
+      .flatMap(partsOf)
+      .map(({ name, props }) => [
+        name,
+        props.filter(({ from }) => from !== undefined),
+      ]),
+  );
   const owner = new Map<string, string>();
   const shapes = new Map<string, ReturnType<typeof exportsOf>>();
   for (const item of items) {
@@ -602,6 +624,7 @@ export function buildCatalogue(input: CatalogueInput): {
             element,
           ].join("\n");
     const shown = note.sample ?? sample;
+    const basis = basisOf(`${item.name}.tsx`);
     return [
       {
         name: item.name,
@@ -624,6 +647,11 @@ export function buildCatalogue(input: CatalogueInput): {
           ),
         ].filter((each) => each !== "theme" && !members.includes(each)),
         ...shape,
+        components: shape.components.map((component) => ({
+          ...component,
+          inherited: inherited.get(component.source ?? component.name) ?? [],
+        })),
+        ...(basis !== undefined && { basis }),
         ...(shown === undefined ? {} : { sample: shown }),
       },
     ];
@@ -645,8 +673,13 @@ export function restInWords(rest: string): string {
       /typeof (\w+(?:\.\w+)*)/.exec(piece)?.[1] ??
       /\b(\w+(?:\.\w+)*)\.Props\b/.exec(piece)?.[1];
     if (/Pick</.test(piece)) return picked(piece).join(", ");
-    if (primitive !== undefined)
-      return `the props of Base UI \`${primitive.replace(/^Base/, "")}\``;
+    if (primitive !== undefined) {
+      const name = primitive.replace(/^Base/, "");
+      const address = baseUiAddress(name);
+      return address === undefined
+        ? `the props of \`${name}\``
+        : `the props of Base UI [\`${name}\`](${address})`;
+    }
     if (element === "HTMLDivElement") return "the props of `<div>`";
     if (element !== undefined && /^[a-z]/.test(element))
       return `the props of \`<${element}>\`${piece.includes("PartProps") ? " and `render`" : ""}`;
@@ -655,7 +688,7 @@ export function restInWords(rest: string): string {
   return words.filter((each) => each !== "").join(", ");
 }
 
-const propLine = (prop: Prop) =>
+const propLine = (prop: Prop | PropEntry) =>
   `\`${prop.name}${prop.required ? "" : "?"}: ${prop.type}\``;
 
 export function partPage(part: CataloguePart): string {
@@ -677,6 +710,10 @@ export function partPage(part: CataloguePart): string {
       part.packages.length === 0
         ? ""
         : ` npm: ${part.packages.map((each) => `\`${each}\``).join(", ")}.`
+    }${
+      part.basis === undefined
+        ? ""
+        : ` Built on Base UI [${part.basis.name}](${part.basis.address}).`
     }`,
   ];
   if (part.components.length > 0) {
@@ -692,6 +729,10 @@ export function partPage(part: CataloguePart): string {
         ...component.props.flatMap((prop) =>
           prop.note === undefined ? [] : [`  - \`${prop.name}\`: ${prop.note}`],
         ),
+        ...(component.inherited ?? []).map((prop) => {
+          const note = baseUiProps(prop.from ?? "").get(prop.name)?.note;
+          return `  - ${propLine(prop)}, from Base UI${note === undefined ? "" : `: ${note}`}`;
+        }),
       );
     }
   }

@@ -37,6 +37,7 @@ Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font,
 ## The skill
 
 - `skill/` is the library as an Agent Skill. `references/catalogue.md`, `references/themes.md` and `references/parts/` are written by `mise run registry`; the other pages and `scripts/review.ts` by hand. The build puts the references beside the page as plain Markdown (`/parts/button.md`), and `/llms.txt`, which leads to them (`preview/agent-pages.ts`, `tooling/llms.ts`).
+- Which part of Base UI a component passes on, its address in the docs and the few of its props that are shown come from our types and those of the installed package (`tooling/base-ui.ts`), for the props view and the skill alike. After a new version of Base UI, `mise run links`.
 - The basics that every agent is told stand once, as `basics` in `registry/setup/mochi.mjs`: the note of the setup, `skill/SKILL.md` and `llms.txt` take them from there. A file that an agent reads in place of `AGENTS.md` gets a pointer to the note, never a copy.
 
 ## The checks

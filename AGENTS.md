@@ -32,6 +32,7 @@ This page holds for all work. The rest stands in `rules/`, one file per subject.
 | `mise run check:site <page>` | Build the preview and look at a page in Chrome in every language; without a name at all of them, with `--webkit` in Safari's engine               |
 | `mise run check:examples`    | Compile all parts and the code of every example as in a new project                                                                               |
 | `mise run check:texts`       | Name the texts a further language lacks                                                                                                           |
+| `mise run links`             | Ask the docs of Base UI whether every section we link to is there; by hand, after a new version of Base UI                                        |
 | `mise run check`             | All checks but `perf`, side by side, about two minutes; the hook of a push runs it                                                                |
 | `mise run review <folder>`   | Look for breaches of the design in source                                                                                                         |
 | `mise run fonts`             | Write the font sheets of IBM Plex and copy their files into the preview; `fonts:make` makes the other fonts anew                                  |
