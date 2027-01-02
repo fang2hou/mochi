@@ -1,6 +1,4 @@
 import {
-  afterAll,
-  beforeAll,
   expect,
   expectTypeOf,
   setDefaultTimeout,
@@ -8,49 +6,21 @@ import {
   test,
 } from "bun:test";
 import { join } from "node:path";
-import {
-  type Browser,
-  type BrowserContextOptions,
-  chromium,
-  type Page,
-  webkit,
-} from "playwright-core";
+import type { BrowserContextOptions, Page } from "playwright-core";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import type { ComposerProps } from "../registry/ui/composer";
 import { type CaseName, cases, newYear } from "./behaviour-page";
+import { type Engine, enginesForTests } from "./browser-hooks";
 import { overlays } from "./held-page";
 
 // What the parts do when they are used, a second time as well as the first. A case is what stands on the page.
-let script = "";
-let sheet = "";
-const browsers: Partial<Record<Engine, Browser>> = {};
-type Engine = "chrome" | "webkit";
+const built = enginesForTests("behaviour-page.tsx", {
+  "process.env.NODE_ENV": '"development"',
+});
 
 // Beside the whole check a page may take seconds to open.
 setDefaultTimeout(30_000);
-
-beforeAll(async () => {
-  const [built, chrome, safari] = await Promise.all([
-    Bun.build({
-      entrypoints: [join(import.meta.dir, "behaviour-page.tsx")],
-      target: "browser",
-      define: { "process.env.NODE_ENV": '"development"' },
-    }),
-    chromium.launch({ channel: "chrome" }),
-    webkit.launch(),
-  ]);
-  for (const file of built.outputs) {
-    if (file.path.endsWith(".css")) sheet += await file.text();
-    else script += await file.text();
-  }
-  browsers.chrome = chrome;
-  browsers.webkit = safari;
-}, 30_000);
-afterAll(
-  () => Promise.all(Object.values(browsers).map((each) => each.close())),
-  30_000,
-);
 
 interface Shown {
   readonly engine?: Engine;
@@ -68,7 +38,7 @@ async function on(
   { engine = "chrome", served, now, options, isQuiet = false }: Shown = {},
 ) {
   const errors: string[] = [];
-  const page = await browsers[engine]!.newPage({
+  const page = await built.browsers[engine]!.newPage({
     viewport: { width: 900, height: 700 },
     reducedMotion: "reduce",
     ...options,
@@ -81,8 +51,8 @@ async function on(
     if (now !== undefined) await page.clock.setFixedTime(now);
     await page.goto("about:blank");
     await page.setContent("<html lang=en><div id=root></div></html>");
-    await page.addStyleTag({ content: sheet });
-    await page.addScriptTag({ content: script, type: "module" });
+    await page.addStyleTag({ content: built.sheet });
+    await page.addScriptTag({ content: built.script, type: "module" });
     await page.waitForFunction(() => "behaviour" in window);
     await page.evaluate(
       ([name, served]) => window.behaviour.show(name, served),
