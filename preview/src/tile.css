@@ -176,6 +176,7 @@
 
 .pv-tile__note {
   margin: 0;
+  text-wrap: balance;
   padding: 0 var(--space-3);
   color: var(--color-text-2);
   font-size: var(--text-note);
