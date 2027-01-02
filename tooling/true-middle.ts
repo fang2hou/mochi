@@ -186,7 +186,13 @@ export async function almostCentred(allowed: number): Promise<string[]> {
 
   const found = new Set<string>();
   for (const ground of document.querySelectorAll("body *")) {
-    if (ground.closest("svg, .ui-spoken, [data-mochi-ok]") !== null) continue;
+    // A panel folded to nothing shows none of it.
+    if (
+      ground.closest(
+        "svg, .ui-spoken, [data-mochi-ok], [data-collapsed][inert]",
+      ) !== null
+    )
+      continue;
     const room = ground.getBoundingClientRect();
     // An inline ground over several lines, and what lays out from its upper edge: a stage, and a stretch of time.
     if (

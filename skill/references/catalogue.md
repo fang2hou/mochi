@@ -151,7 +151,8 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `agent-icons`: Icons for an agent or AI-generated content (`AgentIcon`), subagents (`SubagentIcon`), reasoning (`ThinkingIcon`), and voice conversations (`VoiceIcon`) in custom UI—built-in components include them already. Use `AgentFilledIcon` for an agent without a logo alongside brand logos. Rendered via `Icon`. Not for: a tool call (`Wrench`), dictation (`Mic`), or star, brain, or robot icons.
 - `agent-steps`: Step-by-step log of agent actions; collapses to one line when done. Not for: a user stepper or measurable completion (`progress`).
 - `approval`: Inline permission prompt before an agent acts; the chosen decision replaces the buttons. Includes an input for alternative instructions unless `hideReply` is set. Not for: confirming a user-triggered action (`alert-dialog`).
-- `file-changes`: Files changed by an agent, grouped by folder with lines added and removed. Not for: a folder’s file list (`list`) or message attachments (`attachment`).
+- `code-changes`: What an agent changes in a file, line by line, in one column or side by side: unchanged lines fold, each change has its reason above it, and the one in hand (`current`) has the buttons to accept it, keep the code, edit it or ask for another version. A change may have several places (`edits`) and its `earlier` attempts. Put it into a `ScrollArea`, which scrolls up and down; it scrolls sideways itself. `highlight` takes the highlighter of the app. `editsBetween` makes the edits from two versions of a file, `codeWith` the file with the changes taken. Not for: code to read or copy (`code-block`), a list of changed files (`file-changes`), changes in running text (`proposed-change`), or writing code (an editor).
+- `file-changes`: Files changed by an agent, grouped by folder with lines added and removed. Not for: the changed lines themselves (`code-changes`), a folder’s file list (`list`) or message attachments (`attachment`).
 - `plan`: Live checklist of an agent’s planned tasks and progress while working, or a general task list. Not for: past actions logged in the chat (`agent-steps`).
 - `questionnaire`: Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`). Not for: confirming an action (`approval`) or a regular form (`field`).
 - `reasoning`: Agent reasoning block: expanded while streaming, one line when done. Not for: the reply itself (`message`) or agent steps (`agent-steps`).
@@ -226,6 +227,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `chat-flow`: Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.
+- `code-lines`: The lines of a file with its changes, folded, paired and counted, without any markup; used by `code-changes`.
 - `code-versions`: Code in several languages (`CodeVersions`) or a command for several package managers (`CommandVersions`), chosen at the top; the height stays the same, and blocks with one `storageKey` share the choice. Not for: different files (`tabs` around a `code-block` each).
 - `column-layout`: Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.
 - `composer-keys`: Checks if a key press submits a message: plain Enter only, never during IME composition.
@@ -238,6 +240,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `error-reports`: Dispatches errors caught by `error-boundary`.
 - `file-name`: File type, formatted size, and middle-truncated filename preserving the extension.
 - `file-tree`: Builds a folder and file tree from paths, summing their changed lines.
+- `foot-in-view`: Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by `code-changes`.
 - `form-control-label`: Label, description, and card wrapper for a checkbox, radio, or switch.
 - `glide`: Springs for motion along a single axis.
 - `glow-bounds`: Measures how far `success-glow` can extend on each side of a control, and makes the mask with which it runs out.
@@ -274,6 +277,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `round-selection`: Gives what is selected in a text round corners, over several lines too (`useRoundSelection`), as `inline-edit` does in its field.
 - `run-state`: Whether agent steps are running, done, or failed.
 - `scan-code`: Barcode (Code 128) or QR code for a scanner, dark on light in either color scheme. Not for: a payment code that expires (`payment-code`).
+- `scroller-of`: The box that scrolls around an element, or the page.
 - `seen`: Runs something only while an element (`whileSeen`) or the tab (`whilePageSeen`) can be seen.
 - `segment-forms`: Decides which names of a `tabs` or `segmented-control` row are shortened, and how wide each item is.
 - `segment-layout`: Positions labels in narrow `tabs` or `segmented-control` rows and keeps the active item in view.
@@ -291,7 +295,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `soft-plates`: Animates list highlight surfaces in the browser along the path computed by `soft-ground`.
 - `soft-shape`: Smooth closed SVG path `d` generators: the mochi silhouette, offset outlines around it, and ovals with independently animated halves.
 - `spinner-film`: The frames of the kneaded `spinner` as one path, so a transform alone plays them.
-- `stat-change`: How a figure has changed, for `change` of `StatTile`. `value` is a share such as 0.12, unless `format` says otherwise, and `better` says whether up or down is good; without it the change is neutral. Not for: the lines of a changed file (`file-changes`).
+- `stat-change`: How a figure has changed, for `change` of `StatTile`. `value` is a share such as 0.12, unless `format` says otherwise, and `better` says whether up or down is good; without it the change is neutral. Not for: the lines of a changed file (`code-changes`).
 - `state-strip`: One bar per day for the state of a service, as on a status page. `data` lists `{ day, state, note }` from the oldest day on, and `config` gives each state its label and tone. Trouble stands higher as well as in another color, and a narrow strip shows the latest days only. Not for: figures over time (`chart`).
 - `steady-text`: Calculates how much streamed text `use-steady-text` should display.
 - `success-glow`: Subtle edge glow on a custom control after its checkmark draws: call `successGlow(control, { after })` in the press handler. Configured with `--glow-color`, `--glow-spread`, and `--glow-duration`. Not for: `feedback`, `checkbox`, and `toast`, which include it; background value changes, initial render, errors, or decoration.
@@ -323,6 +327,7 @@ Each is one file with sample texts and data, added by its name like a part ([tak
 
 | Screen                | Topic                  | What for                                             | States                                                                    |
 | --------------------- | ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| `coding-with-agent`   | Working with AI        | Review and commit an agent’s code changes            | Going through the changes                                                 |
 | `document-making`     | Working with AI        | Create, revise and download a document with an agent | Reviewing a proposed change                                               |
 | `writing-with-agent`  | Working with AI        | Review an agent’s edits to a text one by one         | Going through the changes                                                 |
 | `connections`         | Connected tools        | Manage linked third-party apps and accounts          | How sign-in can end; Loading, empty, failed                               |

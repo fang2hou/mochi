@@ -253,7 +253,7 @@
       display: contents;
     }
 
-    .ui-change-card__row > :not(.ui-change-card__reason),
+    .ui-change-card__row > :not(.ui-change-card__reason, .ui-segmented),
     .ui-change-card .ui-change-card__buttons {
       grid-column: 1 / -1;
     }
@@ -282,6 +282,37 @@
       align-self: start;
       margin-block: -3px;
       margin-inline: var(--space-3) -6px;
+    }
+
+    /* A choice at the beginning shares its row with the tools. */
+    .ui-change-card__row > .ui-segmented {
+      justify-self: start;
+    }
+
+    .ui-change-card__row:has(> .ui-segmented) .ui-change-card__tools {
+      align-self: center;
+    }
+  }
+
+  /* The reason of a change in code stands above its lines, so the tools share the row of the buttons. */
+  @media (width < 600px) {
+    .ui-change-card[data-code] .ui-change-card__row {
+      display: flex;
+    }
+
+    .ui-change-card[data-code] .ui-segmented + .ui-change-card__together {
+      margin-inline-start: auto;
+    }
+
+    .ui-change-card[data-code] .ui-change-card__end {
+      display: flex;
+      flex: 1 0 100%;
+      order: 1;
+    }
+
+    .ui-change-card[data-code] .ui-change-card__end > .ui-change-card__tools {
+      align-self: center;
+      margin: 0 0 0 -6px;
     }
   }
 

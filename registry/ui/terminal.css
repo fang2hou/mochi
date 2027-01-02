@@ -72,6 +72,21 @@
     animation: ui-terminal-wait 1000ms step-end infinite;
   }
 
+  .ui-terminal-output[data-form="plain"] {
+    --terminal-inset: var(--space-8);
+
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .ui-terminal-output[data-form="plain"] > .ui-terminal-output__scroll {
+    flex: 1;
+    max-height: none;
+  }
+
   .ui-terminal-output__none {
     color: var(--color-text-3);
   }

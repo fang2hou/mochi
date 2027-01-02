@@ -105,7 +105,9 @@
   --surface-color: var(--color-desk);
 }
 
+/* What moves inside a whole screen does not pull the page along. */
 .pv-example__stage[data-flush] {
+  overflow-anchor: none;
   align-items: stretch;
   padding: 0;
 }

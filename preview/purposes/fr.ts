@@ -2134,4 +2134,25 @@ export default {
       "éditeur de texte",
     ],
   },
+  "code-changes": {
+    use: "Voir chaque changement de code avec sa raison",
+    words: [
+      "comparaison de code",
+      "vue côte à côte",
+      "revue de code",
+      "lignes modifiées",
+      "différences ligne à ligne",
+    ],
+  },
+  "coding-with-agent": {
+    use: "Relire le code modifié par un agent, puis valider",
+    words: [
+      "revue de code",
+      "agent de programmation",
+      "comparaison de code",
+      "lancer les tests",
+      "message de commit",
+      "environnement de développement",
+    ],
+  },
 } satisfies Purposes;

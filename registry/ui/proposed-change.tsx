@@ -58,7 +58,7 @@ export const useChangeText = () =>
         send: "頼む",
         cancel: "やめる",
         takeEdited: "編集した内容を反映",
-        elsewhere: "もう1か所も一緒に変わります",
+        elsewhere: "ほかに1か所",
         show: "表示",
         previous: "前の提案",
         next: "次の提案",
@@ -87,7 +87,7 @@ export const useChangeText = () =>
         send: "发送",
         cancel: "取消",
         takeEdited: "采纳编辑后的内容",
-        elsewhere: "另一处会一起修改",
+        elsewhere: "还有 1 处",
         show: "查看",
         previous: "上一条建议",
         next: "下一条建议",
@@ -116,7 +116,7 @@ export const useChangeText = () =>
         send: "傳送",
         cancel: "取消",
         takeEdited: "採用編輯後的內容",
-        elsewhere: "另一處會一併修改",
+        elsewhere: "還有 1 處",
         show: "查看",
         previous: "上一則建議",
         next: "下一則建議",
@@ -145,7 +145,7 @@ export const useChangeText = () =>
         send: "요청",
         cancel: "취소",
         takeEdited: "편집한 내용 반영",
-        elsewhere: "다른 한 곳도 함께 바뀝니다",
+        elsewhere: "1곳 더 있음",
         show: "보기",
         previous: "이전 제안",
         next: "다음 제안",
@@ -174,7 +174,7 @@ export const useChangeText = () =>
         send: "Demander",
         cancel: "Annuler",
         takeEdited: "Accepter ma version",
-        elsewhere: "Un autre passage change aussi",
+        elsewhere: "1 autre endroit",
         show: "Voir",
         previous: "Proposition précédente",
         next: "Proposition suivante",
@@ -203,7 +203,7 @@ export const useChangeText = () =>
         send: "Ask",
         cancel: "Cancel",
         takeEdited: "Accept my version",
-        elsewhere: "One other place changes with it",
+        elsewhere: "1 more place",
         show: "Show",
         previous: "Previous change",
         next: "Next change",
@@ -746,26 +746,20 @@ export interface ChangeSummaryProps extends Omit<
   ComponentProps<"div">,
   "title"
 > {
-  /** The user's request in their own words, or the number of changes. With `onCurrentChange`, the position of the active change replaces it. */
+  /** The user's request in their own words, or the number of changes. */
   readonly title: string;
   /** The remaining unresolved locations in text order, each with an `id` and a name. */
   readonly places: readonly ChangedPlace[];
   /** `card` has its own background and border. `bar` uses the background of the surrounding footer or card. */
   readonly form?: "card" | "bar";
-  /** The ID of the active change. */
-  readonly current?: string | undefined;
-  /** Called with the ID of the previous or next change. Omit it to hide the navigation buttons. */
-  readonly onCurrentChange?: (id: string) => void;
   /** The resulting summary, such as an updated total. */
   readonly outcome?: string;
-  /** Called with the ID of the clicked location to scroll it into view. A `bar` lists the locations only when this is set. */
+  /** Called with the ID of the clicked location to scroll it into view. */
   readonly onPlace?: (id: string) => void;
   /** Called when all changes are accepted. Omit it to hide the button when nothing remains to accept in bulk. */
   readonly onTakeAll?: (() => void) | undefined;
   /** Called when all changes are rejected. */
   readonly onLeaveAll: () => void;
-  /** Shows the `changeKeys` shortcuts in tooltips. */
-  readonly showsKeys?: boolean;
   /** Overrides the default label of the accept-all button. */
   readonly takeAllLabel?: string;
   /** Overrides the default label of the reject-all button. */
@@ -844,22 +838,16 @@ export function ChangeSummary({
   title,
   places,
   form = "card",
-  current,
-  onCurrentChange,
   outcome,
   onPlace,
   onTakeAll,
   onLeaveAll,
-  showsKeys = false,
   takeAllLabel,
   leaveAllLabel,
   className,
   ...rest
 }: ChangeSummaryProps) {
   const text = useChangeText();
-  const at = places.findIndex(({ id }) => id === current);
-  const showsSteps = onCurrentChange !== undefined;
-  const showsPlaces = form === "card" || onPlace !== undefined;
   return (
     <div
       role="group"
@@ -871,49 +859,34 @@ export function ChangeSummary({
         className,
       )}
       data-form={form}
-      data-steps={showsSteps || undefined}
     >
-      {showsSteps && (
-        <ChangeSteps {...{ places, current, onCurrentChange, showsKeys }} />
-      )}
       <div className="ui-change-summary__text">
-        <strong className="ui-change-summary__title ui-tabular">
-          {showsSteps ? (
-            <TextMorph
-              text={at === -1 ? title : `${at + 1} / ${places.length}`}
-            />
-          ) : (
-            title
+        <strong className="ui-change-summary__title">{title}</strong>
+        <ul className="ui-change-summary__places">
+          {places.map(({ id, label }) => (
+            <li key={id}>
+              <button
+                type="button"
+                className={`ui-change-summary__place ${pressClass}`}
+                onClick={() => onPlace?.(id)}
+              >
+                {label}
+              </button>
+            </li>
+          ))}
+          {outcome !== undefined && (
+            <li className="ui-change-summary__outcome ui-tabular">
+              <TextMorph text={outcome} />
+            </li>
           )}
-        </strong>
-        {(showsPlaces || outcome !== undefined) && (
-          <ul className="ui-change-summary__places">
-            {showsPlaces &&
-              places.map(({ id, label }) => (
-                <li key={id}>
-                  <button
-                    type="button"
-                    className={`ui-change-summary__place ${pressClass}`}
-                    onClick={() => onPlace?.(id)}
-                  >
-                    {label}
-                  </button>
-                </li>
-              ))}
-            {outcome !== undefined && (
-              <li className="ui-change-summary__outcome ui-tabular">
-                <TextMorph text={outcome} />
-              </li>
-            )}
-          </ul>
-        )}
+        </ul>
       </div>
       <div className="ui-change-summary__actions ui-button-row">
         <Button tone="quiet" onClick={onLeaveAll}>
           {leaveAllLabel ?? text.leaveAll}
         </Button>
         {onTakeAll !== undefined && (
-          <Button tone={at === -1 ? "primary" : "quiet"} onClick={onTakeAll}>
+          <Button tone="primary" onClick={onTakeAll}>
             {takeAllLabel ?? text.takeAll}
           </Button>
         )}

@@ -45,16 +45,13 @@ Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, 
   - `showsKeys: boolean`: Shows the `changeKeys` shortcuts in tooltips.
   - `size?: "small" | "compact"`: Button size, such as `small` or `compact`.
 - `ChangeSummary`: plus the props of `<div>`
-  - `title: string`: The user's request in their own words, or the number of changes. With `onCurrentChange`, the position of the active change replaces it.
+  - `title: string`: The user's request in their own words, or the number of changes.
   - `places: readonly ChangedPlace[]`: The remaining unresolved locations in text order, each with an `id` and a name.
   - `form?: "card" | "bar"`: `card` has its own background and border. `bar` uses the background of the surrounding footer or card.
-  - `current?: string | undefined`: The ID of the active change.
-  - `onCurrentChange?: (id: string) => void`: Called with the ID of the previous or next change. Omit it to hide the navigation buttons.
   - `outcome?: string`: The resulting summary, such as an updated total.
-  - `onPlace?: (id: string) => void`: Called with the ID of the clicked location to scroll it into view. A `bar` lists the locations only when this is set.
+  - `onPlace?: (id: string) => void`: Called with the ID of the clicked location to scroll it into view.
   - `onTakeAll?: (() => void) | undefined`: Called when all changes are accepted. Omit it to hide the button when nothing remains to accept in bulk.
   - `onLeaveAll: () => void`: Called when all changes are rejected.
-  - `showsKeys?: boolean`: Shows the `changeKeys` shortcuts in tooltips.
   - `takeAllLabel?: string`: Overrides the default label of the accept-all button.
   - `leaveAllLabel?: string`: Overrides the default label of the reject-all button.
 - `ChangeList`: plus the props of `<ul>`

@@ -1,0 +1,445 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-code-changes {
+    --code-ground: var(--surface-color, var(--color-surface));
+    --code-number: calc(max(2, var(--code-digits)) * 1ch);
+    --code-gutter: calc(var(--space-5) + var(--code-number) + 30px);
+    --code-gone: var(--color-danger-wash);
+    --code-gone-word: color-mix(
+      in oklab,
+      var(--color-danger-sign) 22%,
+      var(--color-danger-wash)
+    );
+    --code-new: var(--color-success-tint);
+    --code-new-word: color-mix(
+      in oklab,
+      var(--color-success-sign) 24%,
+      var(--color-success-tint)
+    );
+
+    min-width: 0;
+    background: var(--code-ground);
+    color: var(--color-text);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: var(--text-label);
+    line-height: var(--leading-note);
+    outline: none;
+  }
+
+  /* The box around it scrolls up and down, this one sideways alone, so the numbers can stay. */
+  .ui-code-changes__scroll {
+    --scroll-track-inset: -14px;
+    --scroll-track-inset-x: 2px;
+    --scroll-fade-side: 0px;
+
+    /* What stays in view of a change lies above the fades of the box around it too. */
+    isolation: auto;
+  }
+
+  .ui-code-changes .ui-code-changes__view {
+    overflow: visible;
+    min-width: calc(
+      var(--code-gutter) + var(--code-letters) * 1ch + var(--space-8)
+    );
+  }
+
+  .ui-code-changes[data-wrap] .ui-code-changes__view {
+    min-width: 0;
+  }
+
+  .ui-code-changes__chunk {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto
+      calc(var(--chunk-lines) * var(--leading-note));
+  }
+
+  .ui-code-changes__line {
+    --line-ground: var(--code-ground);
+
+    display: flex;
+    min-height: var(--leading-note);
+    background: var(--line-ground);
+  }
+
+  /* What goes on sideways fades into the ground of its own line. */
+  .ui-code-changes__line::after {
+    content: "";
+    position: sticky;
+    inset-inline-end: 0;
+    flex: none;
+    width: 40px;
+    margin-inline-start: -40px;
+    background: linear-gradient(to right, transparent, var(--line-ground));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--fade-out);
+  }
+
+  .ui-code-changes__scroll[data-more-right] .ui-code-changes__line::after {
+    opacity: 1;
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-code-changes__line[data-kind="gone"] {
+    --line-ground: var(--code-gone);
+    --line-word: var(--code-gone-word);
+    --line-ink: var(--color-danger);
+  }
+
+  .ui-code-changes__line[data-kind="new"] {
+    --line-ground: var(--code-new);
+    --line-word: var(--code-new-word);
+    --line-ink: var(--color-success);
+  }
+
+  .ui-code-changes__line[data-kind="none"] {
+    --line-ground: var(--color-subtle);
+  }
+
+  .ui-code-changes__line[data-lit]:not([data-kind="gone"]) {
+    --line-ground: var(--color-accent-tint);
+  }
+
+  /* The signs are drawn, so nobody copies them. */
+  .ui-code-changes__gutter {
+    position: sticky;
+    z-index: 1;
+    inset-inline-start: 0;
+    display: flex;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--code-gutter);
+    padding-inline-start: var(--space-5);
+    background: inherit;
+    color: var(--line-ink, var(--color-text-muted));
+  }
+
+  .ui-code-changes__gutter > [data-number] {
+    width: var(--code-number);
+    text-align: end;
+  }
+
+  .ui-code-changes__gutter > [data-number]::before {
+    content: attr(data-number);
+  }
+
+  .ui-code-changes__gutter > [data-sign] {
+    width: 30px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .ui-code-changes__gutter > [data-sign]::before {
+    content: attr(data-sign);
+  }
+
+  .ui-code-changes__line > code {
+    flex: 1;
+    min-width: 0;
+    padding-inline-end: var(--space-8);
+    font: inherit;
+    tab-size: 2;
+    white-space: pre;
+  }
+
+  .ui-code-changes[data-wrap] .ui-code-changes__line > code {
+    /* A line that goes on begins a little under its first letter. */
+    padding-inline-start: calc((var(--indent) + 2) * 1ch);
+    text-indent: -2ch;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Its room is the padding, or the line could break behind it. */
+  .ui-code-changes[data-wrap] .ui-code-changes__line [data-indent] {
+    display: none;
+  }
+
+  /* Its ground says enough: in the colours of code its letters would be too weak on it. */
+  .ui-code-changes__line mark {
+    border-radius: var(--radius-tag);
+    corner-shape: squircle;
+    background: var(--line-word);
+    color: inherit;
+  }
+
+  .ui-code-changes__line [data-kind="keyword"] {
+    color: var(--color-code-keyword);
+  }
+
+  .ui-code-changes__line [data-kind="string"] {
+    color: var(--color-code-string);
+  }
+
+  .ui-code-changes__line [data-kind="comment"] {
+    color: var(--color-code-comment);
+  }
+
+  .ui-code-changes__line [data-kind="constant"] {
+    color: var(--color-code-constant);
+  }
+
+  .ui-code-changes__line [data-kind="name"] {
+    color: var(--color-code-name);
+  }
+
+  .ui-code-changes__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ui-code-changes__pair > .ui-code-changes__line + .ui-code-changes__line {
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .ui-code-changes__fold {
+    position: sticky;
+    inset-inline-start: 0;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: var(--code-view, 100%);
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    background: none;
+    color: var(--color-text-3);
+    font: 500 var(--text-label) var(--font-body-latin);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .ui-code-changes__fold > .ui-icon {
+    flex: none;
+    margin-inline: calc(var(--code-gutter) - 22px) 8px;
+  }
+
+  @media (hover: hover) {
+    .ui-code-changes__fold:hover {
+      background: var(--color-row-hover);
+      color: var(--color-text);
+    }
+  }
+
+  .ui-code-changes__fold:focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: -2px;
+  }
+
+  .ui-code-changes__change {
+    position: relative;
+    padding-block: var(--space-4);
+  }
+
+  /* Ground and line of the change in hand stay with the view while its lines go sideways. Last in the change,
+     it lies over its buttons and under what floats over the code. */
+  .ui-code-changes__ground {
+    position: absolute;
+    z-index: 3;
+    inset-block: var(--space-2);
+    inset-inline: 0;
+    pointer-events: none;
+  }
+
+  .ui-code-changes__ground::before {
+    content: "";
+    position: sticky;
+    inset-inline-start: 0;
+    display: block;
+    box-sizing: border-box;
+    width: var(--code-view, 100%);
+    height: 100%;
+    border: 1.5px solid transparent;
+    border-radius: var(--surface-radius-inside);
+    corner-shape: squircle;
+    transition: border-color var(--fade-out);
+  }
+
+  .ui-code-changes__change[data-hand] > .ui-code-changes__ground::before {
+    border-color: var(--color-hit-current);
+  }
+
+  .ui-code-changes__head {
+    position: sticky;
+    z-index: 3;
+    inset-inline-start: 0;
+    display: grid;
+    grid-template-rows: 1fr;
+    box-sizing: border-box;
+    width: var(--code-view, 100%);
+    padding-block: var(--space-1) var(--space-3);
+    padding-inline: 0 var(--space-5);
+    color: var(--color-text-2);
+    font: 400 var(--text-note) / var(--leading-note) var(--font-body-latin);
+  }
+
+  .ui-code-changes__told {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .ui-code-changes__reason {
+    position: relative;
+    padding-inline-start: var(--code-gutter);
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-code-changes__reason[role="button"],
+  .ui-code-changes__change:not([data-hand="seat"]) > .ui-code-changes__lines {
+    cursor: pointer;
+  }
+
+  .ui-code-changes__reason:focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: -2px;
+  }
+
+  .ui-code-changes__mark {
+    position: absolute;
+    inset-inline-start: calc(var(--code-gutter) - 25px);
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-block-start: calc((1lh - 20px) / 2);
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    background: var(--color-ai-tint);
+    color: var(--color-ai);
+    transition:
+      background-color var(--fade-out),
+      color var(--fade-out);
+  }
+
+  .ui-code-changes__change[data-lit] .ui-code-changes__mark {
+    background: var(--color-ai-selected);
+  }
+
+  .ui-code-changes__change[data-hand] .ui-code-changes__mark {
+    background: var(--color-hit-current);
+    color: var(--color-on-hit);
+  }
+
+  /* On the first line; the lines below it take the whole width. */
+  .ui-code-changes__step {
+    float: inline-end;
+    margin-inline-start: var(--space-4);
+    margin-block: calc((var(--leading-note) - 24px) / 2);
+  }
+
+  /* However long a change is, its buttons are in view: what it lies over goes on below it. */
+  .ui-code-changes__foot {
+    --change-inset: var(--space-5);
+
+    position: sticky;
+    z-index: 3;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    width: var(--code-view, 100%);
+    margin-block-end: calc(var(--space-2) * -1);
+    padding-inline: var(--space-6);
+    background: var(--code-ground);
+    font-family: var(--font-body-latin);
+  }
+
+  .ui-code-changes__foot::before,
+  .ui-code-changes__foot::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    height: 24px;
+    background: linear-gradient(to top, var(--code-ground), transparent);
+    opacity: var(--foot-fade, 0);
+    pointer-events: none;
+  }
+
+  .ui-code-changes__foot::after {
+    inset-block: 100% auto;
+    background: linear-gradient(var(--code-ground), transparent);
+  }
+
+  .ui-code-changes__outcome {
+    display: flex;
+    gap: var(--space-3);
+    min-width: 0;
+    color: var(--color-danger);
+  }
+
+  .ui-code-changes__outcome > .ui-icon {
+    flex: none;
+    margin-block-start: calc((1lh - 14px) / 2);
+  }
+
+  /* What was decided goes before the code closes over it: the lines that do not stay, the reason and the grounds. */
+  .ui-code-changes__change,
+  .ui-code-changes__head,
+  .ui-code-changes__line {
+    transition:
+      background-color var(--fade-out),
+      grid-template-rows var(--duration-screen) var(--ease-move),
+      padding var(--duration-screen) var(--ease-move),
+      min-height var(--duration-screen) var(--ease-move),
+      line-height var(--duration-screen) var(--ease-move),
+      opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-code-changes__change[data-going] {
+    padding-block: 0;
+    pointer-events: none;
+  }
+
+  .ui-code-changes__change[data-going] > .ui-code-changes__head {
+    grid-template-rows: 0fr;
+    padding-block: 0;
+    opacity: 0;
+  }
+
+  .ui-code-changes__change[data-going] .ui-code-changes__told {
+    overflow: clip;
+  }
+
+  .ui-code-changes__change[data-going] .ui-code-changes__line {
+    --line-ground: var(--code-ground);
+    --line-word: transparent;
+    --line-ink: var(--color-text-muted);
+  }
+
+  .ui-code-changes__change[data-going] [data-sign] {
+    opacity: 0;
+  }
+
+  .ui-code-changes__change[data-going="taken"]
+    :is(
+      .ui-code-changes__lines > [data-kind="gone"],
+      .ui-code-changes__pair:has(> [data-kind="none"]:last-child) > *
+    ),
+  .ui-code-changes__change[data-going="left"]
+    :is(
+      .ui-code-changes__lines > [data-kind="new"],
+      .ui-code-changes__pair:has(> [data-kind="none"]:first-child) > *
+    ) {
+    min-height: 0;
+    overflow: clip;
+    line-height: 0;
+    opacity: 0;
+  }
+
+  @media (width < 600px) {
+    .ui-code-changes__outcome {
+      flex: 1 0 100%;
+      order: 1;
+    }
+  }
+
+  .ui-change-card__code textarea {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+}

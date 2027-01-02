@@ -19,17 +19,13 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { pressClass } from "./press";
 import { revealRow } from "./reveal-row";
 import { ScrollArea } from "./scroll-area";
+import { scrollerOf } from "./scroller-of";
 import { TextMorph } from "./text-morph";
 import { watchSize } from "./together";
 import { useUiText } from "./ui-text";
 import { useJoinedRef } from "./use-joined-ref";
 import { useNarrow } from "./use-narrow";
-import {
-  hrefOf,
-  type ReadingPart,
-  scrollerOf,
-  useReadingPlace,
-} from "./use-reading";
+import { hrefOf, type ReadingPart, useReadingPlace } from "./use-reading";
 import "./page-contents.css";
 
 export interface PageContentsItem extends ReadingPart {
@@ -64,7 +60,7 @@ function useLine(
       .split("\n")
       .flatMap((id) => document.getElementById(id) ?? []);
     const [first] = headings;
-    const scroller = scrollerOf(line) as HTMLElement;
+    const scroller = scrollerOf(line);
     if (first === undefined) return undefined;
     if (scrollerOf(first) !== scroller) {
       line.toggleAttribute("data-apart", true);
@@ -222,7 +218,7 @@ function ContentsLine({
 function glideTo(id: string) {
   const target = document.getElementById(id);
   if (target === null || still()) return;
-  const scroller = scrollerOf(target) as HTMLElement;
+  const scroller = scrollerOf(target);
   const page = scroller === document.scrollingElement ? document : scroller;
   scroller.style.scrollBehavior = "smooth";
   const end = () => {

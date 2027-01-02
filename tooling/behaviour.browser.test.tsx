@@ -1714,6 +1714,99 @@ test.concurrent(
 );
 
 test.concurrent.each(["chrome", "webkit"] as const)(
+  "the buttons of a long change stay in view, and the keys go on to the next one in %s",
+  (engine) =>
+    on(
+      "changes in code",
+      async (page) => {
+        const reason = (id: string) => page.locator(`[data-change="${id}"]`);
+        const card = page.getByRole("group", { name: "Proposed change" });
+        const buttons = card.getByRole("button");
+        await reason("long").focus();
+        await page.keyboard.press("Enter");
+        await card.waitFor();
+        for (const share of [0.2, 0.5, 0.8]) {
+          const off = await page.evaluate(async (share) => {
+            const view = document.querySelector<HTMLElement>(
+              ".ui-scroll-area__viewport",
+            )!;
+            view.scrollTop = (view.scrollHeight - view.clientHeight) * share;
+            await new Promise((done) => setTimeout(done, 100));
+            const foot = document.querySelector(".ui-code-changes__foot")!;
+            const change = foot.parentElement!.getBoundingClientRect();
+            return (
+              Math.min(change.bottom, view.getBoundingClientRect().bottom) -
+              foot.getBoundingClientRect().bottom
+            );
+          }, share);
+          expect(Math.abs(off)).toBeLessThan(6);
+        }
+
+        await card.getByRole("radio", { name: "1st" }).click();
+        expect(await card.textContent()).toContain("Its test failed.");
+        expect(await buttons.allTextContents()).toEqual(["Back to the 2nd"]);
+        await buttons.click();
+        await page.getByRole("button", { name: "Accept" }).click();
+        expect(await reason("short").getAttribute("aria-expanded")).toBe(
+          "true",
+        );
+        expect(
+          await reason("short").evaluate(
+            (each) => each === document.activeElement,
+          ),
+        ).toBe(true);
+      },
+      { engine },
+    ),
+);
+
+test.concurrent(
+  "the end of a conversation is the end of what is there once something has folded",
+  () =>
+    on("folds in chat", async (page) => {
+      const beginning = () =>
+        page.evaluate(() => {
+          const view = document.querySelector(".ui-chat-thread__view")!;
+          return view.scrollTop;
+        });
+      await page.getByRole("button", { name: "Fold" }).click();
+      await page.waitForTimeout(100);
+      expect(await beginning()).toBeGreaterThan(400);
+      await page.getByRole("button", { name: "End" }).click();
+      await page.waitForTimeout(100);
+      expect(await beginning()).toBeLessThan(60);
+    }),
+);
+
+test.concurrent(
+  "code is copied as it is now, and lines that come and go are named",
+  () =>
+    on("changes in code", async (page) => {
+      const change = page.locator(".ui-code-changes__change").last();
+      expect(
+        await change
+          .locator(".ui-code-changes__line .ui-spoken")
+          .allTextContents(),
+      ).toEqual(["Removed ", "Added "]);
+      const copied = await page.evaluate(() => {
+        const box = document.querySelector(".ui-code-changes")!;
+        getSelection()!.selectAllChildren(box);
+        const clipboardData = new DataTransfer();
+        box.dispatchEvent(
+          new ClipboardEvent("copy", {
+            clipboardData,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+        return clipboardData.getData("text/plain").split("\n");
+      });
+      expect(copied.slice(0, 2)).toEqual(["top", "line 3 and on"]);
+      expect(copied.slice(-2)).toEqual(["middle", "new end"]);
+    }),
+);
+
+test.concurrent.each(["chrome", "webkit"] as const)(
   "traced words are pressed without a mark and marked by a drag in %s",
   (engine) =>
     on(

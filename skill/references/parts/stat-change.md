@@ -2,7 +2,7 @@
 
 How a figure has changed, for `change` of `StatTile`. `value` is a share such as 0.12, unless `format` says otherwise, and `better` says whether up or down is good; without it the change is neutral.
 
-Not for: the lines of a changed file (`file-changes`).
+Not for: the lines of a changed file (`code-changes`).
 
 ```sh
 npx @fang2hou/mochi@latest add stat-change

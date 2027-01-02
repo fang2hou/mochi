@@ -67,11 +67,35 @@
     border-radius: var(--radius-bar);
     background: var(--color-border-hold);
     opacity: 0;
-    translate: -50% -50%;
+    translate: calc(-50% + var(--grip-across, 0px))
+      calc(-50% + var(--grip-down, 0px));
     pointer-events: none;
     transition:
       opacity var(--fade-out),
       scale var(--duration-release) var(--spring-release);
+  }
+
+  /* A panel that has gone leaves the line at an edge, where half of the grip and of its ring would be cut. */
+  .ui-panel-line[data-folded="before"] {
+    --grip-across: 8px;
+  }
+
+  .ui-panel-line[data-folded="after"],
+  .ui-panel-line[data-folded="before"]:dir(rtl) {
+    --grip-across: -8px;
+  }
+
+  .ui-panel-line[data-folded="after"]:dir(rtl) {
+    --grip-across: 8px;
+  }
+
+  .ui-panel-line[data-panels="vertical"][data-folded] {
+    --grip-across: 0px;
+    --grip-down: 8px;
+  }
+
+  .ui-panel-line[data-panels="vertical"][data-folded="after"] {
+    --grip-down: -8px;
   }
 
   .ui-panel-line[data-panels="vertical"] > .ui-panel-line__grip {

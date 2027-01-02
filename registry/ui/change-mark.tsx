@@ -227,26 +227,49 @@ export function ChangeMark({
   );
 }
 
-interface ChangeCardProps {
+export interface ChangeCardProps {
+  /** The ID of the change whose reason and buttons open here. */
   readonly id: string;
+  /** The ID of this place, as one change can have several. */
   readonly seat: string;
+  /** The passage proposed by the agent. Pass an empty string for a deleted passage. */
   readonly after: string;
+  /** Whether the change adds text (`new`), removes it (`gone`), or replaces it (`both`). */
   readonly kind: ChangeKind;
+  /** The agent's explanation or source for proposing the change. */
   readonly reason: ReactNode;
+  /** Shows the badge for text written by the user instead of the agent icon. */
   readonly own: boolean;
+  /** The text of that badge. */
   readonly ownText: string;
+  /** Lets the user edit the suggestion before accepting it. */
   readonly editable: boolean;
+  /** Called when the proposed change is accepted, with the user's version if they edited the suggestion. */
   readonly onTake: (edited?: string) => void;
+  /** Called when the proposed change is rejected. */
   readonly onLeave: () => void;
+  /** Called with the user's instructions when they ask for another version. */
   readonly onAskAgain: ((why: string) => void) | undefined;
+  /** The label of the accept button. */
   readonly take: string;
+  /** The label of the reject button. */
   readonly leave: string;
+  /** The built-in texts of the buttons and fields, from `useChangeText`. */
   readonly text: ReturnType<typeof useChangeText>;
+  /** Whether the card is on its way out. */
   readonly closing: boolean;
-  readonly inText: ChangesInText;
+  /** The part of the changes around the card that it needs: whether shortcuts are shown, and how another change is chosen. */
+  readonly inText: Pick<ChangesInText, "showsKeys" | "choose">;
+  /** Treats the words as lines of code, which keep their indent and use the font of code. */
+  readonly isCode?: boolean;
+  /** What stands at the beginning of the row, such as a choice between two versions. */
+  readonly children?: ReactNode;
+  /** Replaces the tools and buttons while there is nothing to decide, such as for an earlier version. */
+  readonly instead?: ReactNode;
 }
 
-function ChangeCard({
+// What one does with the change in hand, under its words or its lines.
+export function ChangeCard({
   id,
   seat,
   after,
@@ -263,6 +286,9 @@ function ChangeCard({
   text,
   closing,
   inText,
+  isCode = false,
+  children,
+  instead,
 }: ChangeCardProps) {
   const [mode, setMode] = useState<"read" | "edit" | "ask">("read");
   const [words, setWords] = useState(after);
@@ -271,7 +297,7 @@ function ChangeCard({
   const card = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const marks = card.current
-      ?.closest(".ui-proposed-changes")
+      ?.closest("[data-changes]")
       ?.querySelectorAll<HTMLElement>(`[data-change="${CSS.escape(id)}"]`);
     setOthers(
       [...(marks ?? [])].flatMap(({ dataset }) =>
@@ -289,10 +315,11 @@ function ChangeCard({
     setMode("read");
     setWords(after);
     card.current
-      ?.closest(".ui-proposed-changes")
+      ?.closest("[data-changes]")
       ?.querySelector<HTMLElement>(`[data-seat="${CSS.escape(seat)}"]`)
       ?.focus({ preventScroll: true });
   };
+  const written = isCode ? words : words.trim();
   const ask = () => {
     if (why.trim() !== "") onAskAgain?.(why.trim());
   };
@@ -313,7 +340,10 @@ function ChangeCard({
           label={text.edit}
           size="compact"
           tone="plain"
-          onClick={() => setMode("edit")}
+          onClick={() => {
+            setWords(after);
+            setMode("edit");
+          }}
         >
           <Icon icon={TextCursorInput} />
         </IconButton>
@@ -376,12 +406,23 @@ function ChangeCard({
   const shown = {
     read: (
       <div className="ui-change-card__row">
+        {children}
         {reasonLine}
-        {together}
-        <span className="ui-change-card__end">
-          {tools}
-          {buttons}
-        </span>
+        {instead === undefined ? (
+          <>
+            {together}
+            <span className="ui-change-card__end">
+              {tools}
+              {buttons}
+            </span>
+          </>
+        ) : (
+          <span className="ui-change-card__end">
+            <span className="ui-change-card__buttons ui-button-row">
+              {instead}
+            </span>
+          </span>
+        )}
       </div>
     ),
     edit: (
@@ -391,7 +432,11 @@ function ChangeCard({
           minRows={1}
           value={words}
           onValueChange={setWords}
-          onSubmit={(value) => onTake(value.trim())}
+          onSubmit={(value) => onTake(isCode ? value : value.trim())}
+          {...(isCode && {
+            className: "ui-change-card__code",
+            spellCheck: false,
+          })}
         />
         <div className="ui-change-card__foot">
           <span className="ui-change-card__buttons ui-button-row">
@@ -403,7 +448,7 @@ function ChangeCard({
               size="compact"
               leading={<Icon icon={Check} size={14} />}
               disabled={words.trim() === ""}
-              onClick={() => onTake(words.trim())}
+              onClick={() => onTake(written)}
             >
               {text.takeEdited}
             </Button>
@@ -444,6 +489,7 @@ function ChangeCard({
       role="group"
       aria-label={text.proposed}
       className="ui-change-card"
+      data-code={isCode || undefined}
       {...presenceProps(closing)}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || isComposing(event)) return;

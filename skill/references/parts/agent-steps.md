@@ -8,7 +8,7 @@ Not for: a user stepper or measurable completion (`progress`).
 npx @fang2hou/mochi@latest add agent-steps
 ```
 
-Files: `agent-steps.tsx`, `agent-steps.css`. Comes with: `activity-row`, `part`, `run-state`, `time-format`, `ui-text`.
+Files: `agent-steps.tsx`, `agent-steps.css`. Comes with: `activity-row`, `part`, `run-state`, `time-format`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -27,7 +27,7 @@ Files: `agent-steps.tsx`, `agent-steps.css`. Comes with: `activity-row`, `part`,
 
 ## Types
 
-- `AgentStep`: `{ id: string; state: AgentStepState; text: string; detail?: ReactNode; durationMs?: number }`
+- `AgentStep`: `{ id: string; state: AgentStepState; text: string; detail?: ReactNode; durationMs?: number; icon?: LucideIcon; onPlace?: () => void; lit?: boolean }`
 - `AgentStepState`: `"waiting" | "running" | "done" | "failed"`
 
 ## Sample
