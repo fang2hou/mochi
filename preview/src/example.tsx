@@ -214,7 +214,14 @@ function Section({ id, title, note, children }: SectionProps) {
     <section id={`${part}-${id}`} className="pv-example" data-example={id}>
       <header className="pv-example__head">
         <h2 className="pv-example__title ui-chrome">
-          <a href={`#/${part}/${id}`} className="ui-touch">
+          <a
+            href={`#/${part}/${id}`}
+            className="ui-touch"
+            // Back in the window, the browser would show a ring where nobody used a key.
+            onClick={(event) => {
+              if (event.detail > 0) event.currentTarget.blur();
+            }}
+          >
             {title}
             <Icon icon={Link} size={16} />
           </a>

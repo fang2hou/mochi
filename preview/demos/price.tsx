@@ -165,6 +165,10 @@ function Plan() {
         size="large"
         amount={isYearly ? t.seatYearly : t.seat}
         before={isYearly ? t.seat : undefined}
+        variants={[
+          { amount: t.seat },
+          { amount: t.seatYearly, before: t.seat },
+        ]}
         per={t.perMonth}
         currency={t.currency}
       />
