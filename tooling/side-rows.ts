@@ -5,7 +5,7 @@ export function unevenSideRows(): readonly string[] {
     ...document.querySelectorAll<HTMLElement>(
       ".ui-sidebar :is(.ui-sidebar__item, .pv-side-group__button)",
     ),
-  ];
+  ].filter((row) => row.closest(".pv-picture") === null);
   const [first] = rows;
   const sides = [
     ...document.querySelectorAll(".pv-side-switch .ui-segmented__item"),

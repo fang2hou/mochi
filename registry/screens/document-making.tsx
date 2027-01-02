@@ -271,7 +271,7 @@ const wordsOf = (block: Block): string => {
   }
 };
 
-export function useProposal(): readonly Sheet[] {
+function useProposal(): readonly Sheet[] {
   return [
     {
       id: "cover",
@@ -1055,7 +1055,7 @@ type DistributedOmit<Type, Key extends PropertyKey> = Type extends unknown
 
 type Studio = ReturnType<typeof useStudio>;
 
-export const ink = {
+const ink = {
   ground: "#ffffff",
   panel: "#f7f5ef",
   strong: "#2a241d",
@@ -1068,11 +1068,11 @@ export const ink = {
   deep: "#3e2c18",
 } as const;
 
-export const pageWidth = 640;
+const pageWidth = 640;
 
 const u = (pixels: number) => `calc(${(pixels / pageWidth) * 100} * 1cqw)`;
 
-export const sizes = {
+const sizes = {
   label: 12,
   note: 13,
   body: 14,
@@ -1088,7 +1088,7 @@ const letters = (size: keyof typeof sizes, bold = false) =>
     fontWeight: bold ? 700 : 400,
   }) as const;
 
-export const cornersOf = (kind: Kind) =>
+const cornersOf = (kind: Kind) =>
   ({
     "--page-corner": kind === "pdf" ? "squircle" : "round",
     "--page-extent": { pdf: "var(--squircle-extent)", pptx: 1, docx: 0 }[kind],
@@ -1121,7 +1121,7 @@ interface ContentProps {
   readonly over?: (block: string) => ReactNode;
 }
 
-export function PageContent({ page, kind, writing, over }: ContentProps) {
+function PageContent({ page, kind, writing, over }: ContentProps) {
   const words = (block: string, field: string, text: string) =>
     writing?.page === page.id &&
     writing.block === block &&
