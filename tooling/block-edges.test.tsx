@@ -13,6 +13,7 @@ import {
 import { Button } from "../registry/ui/button";
 import { Card } from "../registry/ui/card";
 import { CodeBlock } from "../registry/ui/code-block";
+import { List, ListItem, ListRow, ListText } from "../registry/ui/list";
 import { Notice } from "../registry/ui/notice";
 
 let browser: Browser;
@@ -29,6 +30,7 @@ const sheets = [
   "copy-button",
   "scroll-area",
   "code-block",
+  "list",
   "notice",
 ].map((name) =>
   readFileSync(join(import.meta.dir, `../registry/ui/${name}.css`), "utf8"),
@@ -101,3 +103,49 @@ test.each(Object.entries(blocks))(
     }
   },
 );
+
+test("The ground of an unread row keeps to the edges of its list", async () => {
+  const html = renderToStaticMarkup(
+    <List>
+      <ListItem>
+        <ListRow unread>
+          <ListText title="Maya Reed" description="Mentioned you" />
+        </ListRow>
+      </ListItem>
+      <ListItem>
+        <ListRow unread={false}>
+          <ListText title="Theo Lang" description="Asked for time off" />
+        </ListRow>
+      </ListItem>
+    </List>,
+  );
+  await tab.run(
+    (body) => {
+      document.body.innerHTML = body;
+    },
+    `<style>${sheets.join("\n")}</style><div style="width: 320px">${html}</div>`,
+  );
+  const { reach, room, starts } = await tab.run(() => {
+    const edges = (selector: string) =>
+      [...document.querySelectorAll(selector)].map((each) =>
+        each.getBoundingClientRect(),
+      );
+    const [list] = edges(".ui-list");
+    const [dot] = edges(".ui-list__unread");
+    const titles = edges(".ui-list__title").map(({ left }) => left);
+    return {
+      reach: edges(".ui-list__row").map(({ left, right }) => [
+        Math.round(left - list!.left),
+        Math.round(list!.right - right),
+      ]),
+      room: [dot!.left - list!.left, titles[0]! - dot!.right],
+      starts: new Set(titles).size,
+    };
+  });
+  expect(reach).toEqual([
+    [0, 0],
+    [0, 0],
+  ]);
+  expect(Math.min(...room)).toBeGreaterThanOrEqual(10);
+  expect(starts).toBe(1);
+});

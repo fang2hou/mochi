@@ -619,7 +619,7 @@ function ArticleList({ heading, articles, onOpen }: ArticleListProps) {
           {heading}
         </ListLabel>
       )}
-      <Card style={{ padding: "var(--space-6) var(--space-2)" }}>
+      <Card style={{ padding: "var(--space-2)" }}>
         <List divided arrow>
           {articles.map(({ id, subject, title }) => (
             <ListItem key={id}>

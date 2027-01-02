@@ -251,7 +251,7 @@ export function ListRow({
     children: (
       <>
         {unread !== undefined && <Unread isRead={!unread} />}
-        <span className="ui-list__cells">{children}</span>
+        <span className="ui-list__cells ui-picture-row">{children}</span>
         {arrow && (
           <span className="ui-list__arrow">
             <Icon icon={ChevronRight} />

@@ -91,6 +91,30 @@
     margin-block-end: calc((1cap - 1lh) / 2 + var(--ink-under) * 1em);
   }
 
+  /* A picture beside lines: as long as it is the higher one their letters stand in its middle, and once they are higher
+     it begins where the letters of the first line do. Both boxes then end at their ink, with the same room around it. */
+  .ui-picture-row {
+    --picture-room: var(--space-1);
+
+    > :is(
+      .ui-avatar:not(.ui-avatar--tiny, .ui-avatar--compact),
+      .ui-icon--sign
+    ) {
+      align-self: flex-start;
+      margin-block: var(--picture-room);
+    }
+
+    &:has(
+        > :is(
+          .ui-avatar:not(.ui-avatar--tiny, .ui-avatar--compact),
+          .ui-icon--sign
+        )
+      )
+      > .ui-ink-box {
+      padding-block: var(--picture-room);
+    }
+  }
+
   /* A small sign before running text stands on its first line, and the lines below begin under the first letter. */
   .ui-line-sign {
     flex: none;

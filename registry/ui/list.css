@@ -192,6 +192,8 @@
   }
 
   .ui-list__cells {
+    --picture-room: var(--space-2);
+
     display: flex;
     flex: 1;
     align-items: center;
@@ -204,28 +206,18 @@
     );
   }
 
-  /* The dot stands clear of the words and of the edge: the ground is wider for it, and the words stay on their line. */
+  /* The dot has a gutter inside the ground, in every row of the list, so the ground keeps to the edges of the list. */
   .ui-list:has(> .ui-list__item > .ui-list__row[data-unread])
     > .ui-list__item
     > .ui-list__row {
-    --row-reach: var(--space-5);
-
-    width: calc(100% + var(--row-reach) * 2);
-    margin-inline: calc(var(--row-reach) * -1);
-    padding-inline: calc(var(--space-6) + var(--row-reach));
-  }
-
-  /* A popover holds its rows close and clips them, so there the list keeps that room inside. */
-  .ui-popover:not(.ui-popover--padded)
-    > .ui-list:has(> .ui-list__item > .ui-list__row[data-unread]) {
-    margin-inline: var(--space-5);
+    padding-inline-start: calc(var(--space-6) + 6px + var(--space-5));
   }
 
   /* In the room before the content, so no row moves when it has been read. */
   .ui-list__unread {
     position: absolute;
     inset-block-start: calc(50% - 0.5lh);
-    inset-inline-start: 6px;
+    inset-inline-start: var(--space-6);
     margin-block-start: calc(0.5lh - 3px);
     width: 6px;
     height: 6px;
@@ -580,6 +572,10 @@
   .ui-list__title {
     color: var(--color-text-strong);
     font-weight: 700;
+  }
+
+  .ui-list__row[data-unread="false"] .ui-list__title {
+    font-weight: 400;
   }
 
   .ui-list__row[data-selected] .ui-list__title,

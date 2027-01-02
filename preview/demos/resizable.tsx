@@ -497,7 +497,11 @@ function ListAndLetter() {
     <ResizablePanelGroup style={{ height: 440 }}>
       <ResizablePanel defaultSize={280} minSize={200} maxSize={420}>
         <ScrollArea style={{ height: "100%" }}>
-          <List style={{ padding: "var(--space-6) 0 0 var(--space-6)" }}>
+          <List
+            style={{
+              padding: "var(--space-6) 0 var(--space-6) var(--space-6)",
+            }}
+          >
             {letters.map(({ face, from, subject }) => (
               <ListItem key={subject}>
                 <ListRow
