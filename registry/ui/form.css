@@ -45,9 +45,7 @@
   }
 
   .ui-form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    justify-content: flex-start;
     gap: var(--group-gap);
   }
 
@@ -57,6 +55,17 @@
 
   .ui-form-actions[data-align="end"] {
     justify-content: flex-end;
+  }
+
+  @media (width >= 600px) {
+    .ui-form-actions {
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .ui-form-actions[data-align="end"] {
+      margin-inline-start: auto;
+    }
   }
 
   /* Below the buttons, so what was pressed stays where it is. Without a failure it takes no room, not even the gap. */

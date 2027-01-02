@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { type PartProps, usePart } from "./part";
+import { classes, type PartProps, usePart } from "./part";
 import { useJoinedRef } from "./use-joined-ref";
 
 // Narrower than this the line below the title counts too, as the text of a notice does.
@@ -77,9 +77,13 @@ export function CardActions({ ref, ...rest }: PartProps<"div">) {
     return () => sizes.disconnect();
   }, [card, rest.children]);
 
-  const actions = usePart("div", "ui-card__actions", {
-    ...rest,
-    ref: useJoinedRef(own, ref),
-  } as PartProps<"div">);
+  const actions = usePart(
+    "div",
+    classes("ui-card__actions", card !== null && "ui-button-row"),
+    {
+      ...rest,
+      ref: useJoinedRef(own, ref),
+    } as PartProps<"div">,
+  );
   return card === null ? actions : createPortal(actions, card);
 }

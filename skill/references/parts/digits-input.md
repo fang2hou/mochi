@@ -6,7 +6,7 @@ A field for a grouped number that keeps the caret in place while typing.
 npx @fang2hou/mochi@latest add digits-input
 ```
 
-Files: `digits-input.tsx`. Comes with: `input`, `payment-number`, `use-joined-ref`.
+Files: `digits-input.tsx`. Comes with: `input`, `payment-number`, `use-form-value`, `use-joined-ref`.
 
 ## Components
 

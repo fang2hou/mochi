@@ -252,7 +252,7 @@ export function FormActions({
   return (
     <div
       {...rest}
-      className={classes("ui-form-actions", className)}
+      className={classes("ui-form-actions ui-button-row", className)}
       data-align={align}
     />
   );

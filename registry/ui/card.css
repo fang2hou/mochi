@@ -132,17 +132,11 @@
     grid-row: 1 / span 2;
   }
 
-  /* The last row, where the title has no room beside them: equally wide, but none narrower than its words. */
+  /* The last row, where the title has no room beside them. */
   .ui-card > .ui-card__actions:not([data-measuring]) {
     flex: none;
-    flex-wrap: wrap;
     margin-top: auto;
     padding-top: var(--space-2);
-  }
-
-  .ui-card > .ui-card__actions:not([data-measuring]) > .ui-button {
-    flex: 1 1 0;
-    min-width: fit-content;
   }
 
   .ui-card__header > [data-measuring],
@@ -153,14 +147,15 @@
   }
 
   .ui-card__footer {
-    display: grid;
     flex: none;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    justify-content: end;
-    gap: var(--space-4);
     margin-top: auto;
     padding-top: var(--space-2);
+  }
+
+  /* A text or a price beside a button. */
+  .ui-card__footer > :not(.ui-button, .ui-icon-button) {
+    flex: 1 1 0;
+    min-width: fit-content;
   }
 
   .ui-card > .ui-separator + .ui-card__footer {
