@@ -14,8 +14,10 @@
 }
 
 /* Below the bar of the site, which is not in the picture. */
-.pv-picture__page .pv-below {
-  padding-top: var(--space-6);
+@media (width >= 600px) {
+  .pv-picture__page .pv-below {
+    padding-top: var(--space-4);
+  }
 }
 
 .pv-picture__page[data-still],

@@ -60,6 +60,9 @@ export function stillPictureOf(element: Element): StillPicture {
     if (own instanceof HTMLCanvasElement && copy instanceof HTMLCanvasElement)
       copy.getContext("2d")?.drawImage(own, 0, 0);
   }
+  // It offers a way on, and a picture has none.
+  const latest = content.querySelector<HTMLElement>(".ui-chat-thread__latest");
+  if (latest !== null) latest.style.display = "none";
   return {
     content,
     scrolled: shown.flatMap((each, at) =>

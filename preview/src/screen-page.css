@@ -103,6 +103,7 @@
   color: var(--color-text);
   font-size: var(--text-heading);
   line-height: var(--leading-page);
+  text-wrap: balance;
 }
 
 .pv-screen__states {
@@ -167,6 +168,7 @@
 
 .pv-take__way p {
   margin: 0;
+  text-wrap: balance;
   color: var(--color-text-2);
   font-size: var(--text-label);
   line-height: var(--leading-note);
