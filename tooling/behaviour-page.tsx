@@ -72,6 +72,7 @@ import {
 import { type ClockRange, TimePicker } from "../registry/ui/time-picker";
 import { TimeRangePicker } from "../registry/ui/time-range-picker";
 import { Slider } from "../registry/ui/slider";
+import { SortableList } from "../registry/ui/sortable-list";
 import { Tabs, TabsList, TabsTab } from "../registry/ui/tabs";
 import { Avatar } from "../registry/ui/avatar";
 import { Timeline, TimelineItem } from "../registry/ui/timeline";
@@ -364,7 +365,27 @@ function BarOverText() {
   );
 }
 
+function Errands() {
+  const [errands, setErrands] = useState(["Post", "Bank", "Baker", "Florist"]);
+  return (
+    <SortableList
+      label="Errands"
+      items={errands}
+      itemKey={(name) => name}
+      itemName={(name) => name}
+      isFixed={(name) => name === "Bank"}
+      onItemsChange={(next) => {
+        tell(next.join(" "));
+        setErrands(next);
+      }}
+    >
+      {(name) => <span id={name}>{name}</span>}
+    </SortableList>
+  );
+}
+
 export const cases = {
+  "errands in order": Errands,
   "bar over text": () => <BarOverText />,
   "changes in text": () => <ChangesInText />,
   "cut title": () => (

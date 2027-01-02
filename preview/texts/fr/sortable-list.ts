@@ -1,0 +1,47 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    agenda: "Ordre du jour",
+    agendaNote:
+      "Faites glisser une poignée, ou sélectionnez-la et utilisez les flèches du clavier.",
+    fixedRow: "Ligne fixe",
+    fixedRowNote:
+      "Une ligne fixe reste en place pendant que les autres changent d’ordre.",
+    controls: "Commandes et lignes de hauteurs différentes",
+    scrolling: "Dans une liste qui défile",
+    scrollingNote:
+      "Près du bord, la liste continue de défiler pendant le déplacement.",
+    agendaName: "Ordre du jour",
+    budget: "Budget du prochain trimestre",
+    hiring: "Point sur les recrutements",
+    office: "Déménagement des bureaux",
+    questions: "Questions",
+    min5: "5 min",
+    min10: "10 min",
+    min15: "15 min",
+    min20: "20 min",
+    columnsName: "Colonnes à exporter",
+    name: "Nom",
+    team: "Service",
+    mail: "Adresse e-mail",
+    joined: "Date d’arrivée",
+    firstDayName: "Premier jour",
+    laptop: "Retirer l’ordinateur",
+    laptopNote: "Au comptoir du 3e étage",
+    tour: "Visite des bureaux",
+    lunch: "Déjeuner d’équipe",
+    lunchNote: "À midi dans le hall",
+    required: (step: string) => `Rendre obligatoire « ${step} »`,
+    remove: (step: string) => `Supprimer « ${step} »`,
+    visitName: "Visites du jour",
+    station: "Librairie de la gare",
+    bakery: "Boulangerie de la côte",
+    clinic: "Clinique du centre",
+    school: "École des Tilleuls",
+    library: "Bibliothèque municipale",
+    florist: "Fleuriste du coin",
+    museum: "Musée d’histoire locale",
+    cafe: "Café des quais",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/sortable-list")>;

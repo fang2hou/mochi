@@ -1380,5 +1380,13 @@
   "The number of changes, such as “8 suggestions”. The position of the active change replaces it.": "Le nombre de modifications, comme « 8 suggestions ». La position de la modification active le remplace.",
   "Called when all changes are accepted. Omit it to disable the button when nothing remains to accept in bulk.": "Appelé lorsque toutes les modifications sont acceptées. À omettre pour désactiver le bouton lorsqu’il ne reste rien à accepter en lot.",
   "Keeps the bar in place while the agent rewrites the last remaining change.": "Garde la barre en place pendant que l’agent réécrit la dernière modification restante.",
-  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "Phrase affichée un instant une fois toutes les modifications traitées, avant que la barre disparaisse."
+  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "Phrase affichée un instant une fois toutes les modifications traitées, avant que la barre disparaisse.",
+  "The accessible name of the list.": "Nom accessible de la liste.",
+  "The items in their present order.": "Éléments dans leur ordre actuel.",
+  "Returns the key of an item, which stays the same wherever it goes.": "Renvoie la clé d’un élément, qui reste la même où qu’il aille.",
+  "Returns the name of an item, by which its grip and its moves are announced.": "Renvoie le nom d’un élément, utilisé pour annoncer sa poignée et ses déplacements.",
+  "Returns whether an item keeps its place. It has a pin instead of a grip, and the others pass over it.": "Indique si un élément garde sa place. Il porte une épingle au lieu d’une poignée, et les autres passent par-dessus.",
+  "Called with all items in their new order once a row has been dropped at another place.": "Appelé avec tous les éléments dans leur nouvel ordre quand une ligne a été déposée ailleurs.",
+  "Renders what stands in a row. `index` is the place the row has at the moment, also while one is dragged.": "Affiche le contenu d’une ligne. `index` est sa place du moment, même pendant un déplacement.",
+  "Overrides the default texts for the grips and the announcements.": "Remplace les textes par défaut des poignées et des annonces."
 }

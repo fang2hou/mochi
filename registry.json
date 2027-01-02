@@ -107,6 +107,7 @@
         "fang2hou/mochi/document-view",
         "fang2hou/mochi/drawer",
         "fang2hou/mochi/drawer-pull",
+        "fang2hou/mochi/edge-scroll",
         "fang2hou/mochi/elapsed-time",
         "fang2hou/mochi/empty-state",
         "fang2hou/mochi/end-prices",
@@ -266,6 +267,8 @@
         "fang2hou/mochi/soft-ground",
         "fang2hou/mochi/soft-plates",
         "fang2hou/mochi/soft-shape",
+        "fang2hou/mochi/sort-order",
+        "fang2hou/mochi/sortable-list",
         "fang2hou/mochi/source-conflict",
         "fang2hou/mochi/spinner",
         "fang2hou/mochi/spinner-film",
@@ -2818,6 +2821,20 @@
           "path": "registry/ui/drawer-pull.ts",
           "type": "registry:ui",
           "target": "@ui/drawer-pull.ts"
+        }
+      ]
+    },
+    {
+      "name": "edge-scroll",
+      "type": "registry:ui",
+      "title": "edge-scroll",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/edge-scroll.ts",
+          "type": "registry:ui",
+          "target": "@ui/edge-scroll.ts"
         }
       ]
     },
@@ -6642,6 +6659,54 @@
       ]
     },
     {
+      "name": "sort-order",
+      "type": "registry:ui",
+      "title": "sort-order",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/sort-order.ts",
+          "type": "registry:ui",
+          "target": "@ui/sort-order.ts"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable list",
+      "description": "Rows one puts in order by a grip, with a mouse, a finger or the keyboard. Give it items, their itemKey and itemName, and take the new order from onItemsChange; the children render what stands in a row, with the place it has at the moment. A name takes flex: 1, and compact buttons and a small switch stand directly beside it. isFixed keeps a row in its place.",
+      "categories": ["data"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/announcement",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/edge-scroll",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/pointer-drag",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/sort-order",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sortable-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sortable-list.tsx"
+        },
+        {
+          "path": "registry/ui/sortable-list.css",
+          "type": "registry:ui",
+          "target": "@ui/sortable-list.css"
+        }
+      ]
+    },
+    {
       "name": "source-conflict",
       "type": "registry:ui",
       "title": "Source conflict",
@@ -8693,7 +8758,6 @@
         "fang2hou/mochi/message",
         "fang2hou/mochi/page",
         "fang2hou/mochi/page-header",
-        "fang2hou/mochi/pointer-drag",
         "fang2hou/mochi/popover",
         "fang2hou/mochi/proposed-change",
         "fang2hou/mochi/radio-group",
@@ -8702,6 +8766,7 @@
         "fang2hou/mochi/segmented-control",
         "fang2hou/mochi/shimmer-text",
         "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/sortable-list",
         "fang2hou/mochi/spinner",
         "fang2hou/mochi/step-track",
         "fang2hou/mochi/suggestion",

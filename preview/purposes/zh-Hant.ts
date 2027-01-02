@@ -1552,6 +1552,10 @@ export default {
       "刻度拉桿",
     ],
   },
+  "sortable-list": {
+    use: "拖曳或用鍵盤調整各項的先後順序",
+    words: ["拖曳排序", "調整順序", "拖曳把手", "優先順序"],
+  },
   "source-conflict": {
     use: "並排擺出兩份矛盾來源交由使用者裁定",
     words: [

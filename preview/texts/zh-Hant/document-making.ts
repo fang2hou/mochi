@@ -52,7 +52,6 @@ export default {
     planning: "正在構思大綱",
     outlineSaid: "這樣安排可以嗎？順序和標題都能調整。",
     outlineTitle: "大綱",
-    move: (title: string) => `移動「${title}」`,
     rename: (title: string) => `修改標題「${title}」`,
     remove: (title: string) => `刪除「${title}」`,
     heading: "標題",

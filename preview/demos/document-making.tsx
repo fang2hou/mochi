@@ -3,7 +3,6 @@ import {
   Download,
   FilePlus2,
   FileText,
-  GripVertical,
   History,
   MapPin,
   MessageSquarePlus,
@@ -16,8 +15,6 @@ import {
 } from "lucide-react";
 import {
   type CSSProperties,
-  type KeyboardEvent,
-  type PointerEvent,
   type ReactNode,
   useEffect,
   useRef,
@@ -39,7 +36,6 @@ import {
   PageHeaderNav,
   PageTitle,
 } from "../../registry/ui/page-header";
-import { followPointer } from "../../registry/ui/pointer-drag";
 import {
   Popover,
   PopoverContent,
@@ -61,6 +57,7 @@ import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
+import { SortableList } from "../../registry/ui/sortable-list";
 import { Spinner } from "../../registry/ui/spinner";
 import { StepTrack } from "../../registry/ui/step-track";
 import { Suggestion, SuggestionList } from "../../registry/ui/suggestion";
@@ -133,7 +130,6 @@ export const texts = defineTexts({
     planning: "構成を考えています",
     outlineSaid: "この流れでいかがでしょうか。順番も見出しも変えられます。",
     outlineTitle: "構成",
-    move: (title: string) => `「${title}」を移動`,
     rename: (title: string) => `「${title}」の見出しを変更`,
     remove: (title: string) => `「${title}」を削除`,
     heading: "見出し",
@@ -342,7 +338,6 @@ export const texts = defineTexts({
     planning: "正在构思大纲",
     outlineSaid: "这样安排可以吗？顺序和标题都能调整。",
     outlineTitle: "大纲",
-    move: (title: string) => `移动“${title}”`,
     rename: (title: string) => `修改标题“${title}”`,
     remove: (title: string) => `删除“${title}”`,
     heading: "标题",
@@ -539,7 +534,6 @@ export const texts = defineTexts({
     outlineSaid:
       "Does this flow work for you? You can change the order and the headings.",
     outlineTitle: "Outline",
-    move: (title: string) => `Move “${title}”`,
     rename: (title: string) => `Edit heading “${title}”`,
     remove: (title: string) => `Delete “${title}”`,
     heading: "Heading",
@@ -2813,157 +2807,30 @@ function Direction({ studio }: { readonly studio: Studio }) {
   );
 }
 
-const rowGap = 8;
-const settlingMs = 180;
-
-interface Drag {
-  readonly from: number;
-  readonly to: number;
-  readonly y: number;
-  readonly heights: readonly number[];
-  readonly isSettling: boolean;
-}
-
-// Where a row goes when it takes the place of another one, past the rows between them.
-const wayOf = (from: number, to: number, heights: readonly number[]) => {
-  const passed = heights.slice(
-    Math.min(from, to + 1),
-    Math.max(from + 1, to + 1),
-  );
-  const between = to > from ? passed.slice(1) : heights.slice(to, from);
-  const way = between.reduce((sum, height) => sum + height + rowGap, 0);
-  return to > from ? way : -way;
-};
-
-function placeOver(from: number, y: number, heights: readonly number[]) {
-  const middle = (at: number) =>
-    wayOf(from, at, heights) + (at > from ? -1 : 1) * ((heights[at] ?? 0) / 2);
-  let to = from;
-  while (to < heights.length - 1 && y > middle(to + 1)) to += 1;
-  while (to > 0 && y < middle(to - 1)) to -= 1;
-  return to;
-}
-
 function Outline({ studio }: { readonly studio: Studio }) {
   const t = useTexts(texts);
   const { work, setOutline } = studio;
   const items = work.outline;
-  const list = useRef<HTMLOListElement>(null);
-  const [drag, setDrag] = useState<Drag>();
   const [renamed, setRenamed] = useState<string>();
-
-  const heightsNow = () =>
-    [...(list.current?.children ?? [])].map(
-      (row) => (row as HTMLElement).offsetHeight,
-    );
-  const settle = (
-    from: number,
-    to: number,
-    heights: readonly number[],
-    grip: HTMLElement,
-  ) => {
-    setDrag({
-      from,
-      to,
-      heights,
-      y: wayOf(from, to, heights),
-      isSettling: true,
-    });
-    window.setTimeout(() => {
-      const next = [...items];
-      next.splice(to, 0, ...next.splice(from, 1));
-      setOutline(next);
-      setDrag(undefined);
-      requestAnimationFrame(() => grip.focus());
-    }, settlingMs);
-  };
-  const take = (from: number, event: PointerEvent<HTMLElement>) => {
-    if (drag !== undefined || event.button !== 0) return;
-    const heights = heightsNow();
-    const grip = event.currentTarget;
-    let to = from;
-    followPointer(event, {
-      cursor: "grabbing",
-      draw: (_, y) => {
-        to = placeOver(from, y, heights);
-        setDrag({ from, to, y, heights, isSettling: false });
-      },
-      drop: () => settle(from, to, heights, grip),
-    });
-  };
-  const moveByKey = (from: number, event: KeyboardEvent<HTMLElement>) => {
-    const by = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : 0;
-    if (by === 0) return;
-    event.preventDefault();
-    const to = from + by;
-    if (drag === undefined && to >= 0 && to < items.length)
-      settle(from, to, heightsNow(), event.currentTarget);
-  };
-  const shiftOf = (at: number) => {
-    if (drag === undefined) return 0;
-    const { from, to, y, heights } = drag;
-    const step = (heights[from] ?? 0) + rowGap;
-    if (at === from) return y;
-    if (at > from && at <= to) return -step;
-    return at < from && at >= to ? step : 0;
-  };
-  const numberOf = (at: number) =>
-    at === drag?.from ? drag.to + 1 : at + 1 + Math.sign(shiftOf(at));
 
   return (
     <ScrollArea style={{ height: "100%" }}>
       <div style={{ ...panel, gap: "var(--space-8)" }}>
         <h2 style={heading}>{t.outlineTitle}</h2>
-        <ol
-          ref={list}
-          style={{
-            display: "grid",
-            gap: rowGap,
-            margin: 0,
-            padding: 0,
-            listStyle: "none",
-          }}
+        <SortableList
+          label={t.outlineTitle}
+          items={items}
+          itemKey={({ id }) => id}
+          itemName={({ title }) => title}
+          onItemsChange={setOutline}
         >
-          {items.map((item, at) => (
-            <li
-              key={item.id}
-              className="ui-lined"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "var(--space-4)",
-                zIndex: at === drag?.from ? 1 : undefined,
-                minHeight: 60,
-                padding: "var(--space-4)",
-                borderRadius: "var(--surface-radius-control)",
-                cornerShape: "squircle",
-                background: "var(--color-surface)",
-                boxShadow:
-                  at === drag?.from ? "var(--shadow-floating)" : undefined,
-                translate: `0 ${shiftOf(at)}px`,
-                transition:
-                  drag === undefined || (at === drag.from && !drag.isSettling)
-                    ? "none"
-                    : `translate ${settlingMs}ms var(--ease-move)`,
-              }}
-            >
-              <IconButton
-                label={t.move(item.title)}
-                size="compact"
-                tone="plain"
-                tooltip={false}
-                disabled={items.length === 1}
-                onPointerDown={(event) => take(at, event)}
-                onKeyDown={(event) => moveByKey(at, event)}
-                style={{ cursor: "grab", touchAction: "none" }}
-              >
-                <Icon icon={GripVertical} />
-              </IconButton>
+          {(item, index) => (
+            <>
               <span
                 className="ui-tabular"
                 style={{ minWidth: "1.2em", color: "var(--color-text-3)" }}
               >
-                {numberOf(at)}
+                {index + 1}
               </span>
               <span className="ui-ink-box" style={{ flex: 1, minWidth: 0 }}>
                 {renamed === item.id ? (
@@ -2991,12 +2858,7 @@ function Outline({ studio }: { readonly studio: Studio }) {
                     }}
                   />
                 ) : (
-                  <strong
-                    style={{
-                      color: "var(--color-text-strong)",
-                      overflowWrap: "anywhere",
-                    }}
-                  >
+                  <strong style={{ color: "var(--color-text-strong)" }}>
                     {item.title}
                   </strong>
                 )}
@@ -3012,32 +2874,30 @@ function Outline({ studio }: { readonly studio: Studio }) {
                   </span>
                 )}
               </span>
-              <span style={{ display: "flex", gap: "var(--space-1)" }}>
-                <IconButton
-                  label={t.rename(item.title)}
-                  size="compact"
-                  tone="plain"
-                  tooltip={false}
-                  onClick={() => setRenamed(item.id)}
-                >
-                  <Icon icon={Pencil} />
-                </IconButton>
-                <IconButton
-                  label={t.remove(item.title)}
-                  size="compact"
-                  tone="plain"
-                  tooltip={false}
-                  disabled={items.length === 1}
-                  onClick={() =>
-                    setOutline(items.filter(({ id }) => id !== item.id))
-                  }
-                >
-                  <Icon icon={Trash2} />
-                </IconButton>
-              </span>
-            </li>
-          ))}
-        </ol>
+              <IconButton
+                label={t.rename(item.title)}
+                size="compact"
+                tone="plain"
+                tooltip={false}
+                onClick={() => setRenamed(item.id)}
+              >
+                <Icon icon={Pencil} />
+              </IconButton>
+              <IconButton
+                label={t.remove(item.title)}
+                size="compact"
+                tone="plain"
+                tooltip={false}
+                disabled={items.length === 1}
+                onClick={() =>
+                  setOutline(items.filter(({ id }) => id !== item.id))
+                }
+              >
+                <Icon icon={Trash2} />
+              </IconButton>
+            </>
+          )}
+        </SortableList>
         <div style={atEnd}>
           <Button
             tone="secondary"

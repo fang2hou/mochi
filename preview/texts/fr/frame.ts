@@ -124,6 +124,7 @@ export default {
     "navigation-menu": "Menu de navigation",
     prose: "Texte courant",
     table: "Tableau",
+    "sortable-list": "Liste réordonnable",
     list: "Liste",
     page: "Page",
     "page-header": "En-tête de page",

@@ -1,0 +1,151 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-sortable-list {
+    position: relative;
+    min-width: 0;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .ui-sortable-list__rows {
+    display: grid;
+    gap: var(--group-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The grip fills the height of a row with one line, and the words are padded to have its middle. A compact button beside
+     them reaches out into that room. */
+  .ui-sortable-list__row {
+    --row-control: 28px;
+    --control-reach: calc((1lh - var(--row-control)) / 2);
+    --holder-height: 40px;
+    --holder-radius: var(--block-radius, var(--surface-radius-control));
+    --holder-inset: 6px;
+    --holder-corner: min(var(--holder-radius), var(--holder-height) / 2);
+    --inner-radius: calc(
+      var(--holder-corner) - var(--holder-inset) * var(--squircle-offset)
+    );
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--holder-inset) var(--space-6) var(--holder-inset)
+      var(--holder-inset);
+    border-radius: var(--holder-radius);
+    corner-shape: squircle;
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition:
+      background-color var(--fade-out),
+      box-shadow var(--fade-out);
+  }
+
+  .ui-sortable-list__row:has(
+    > .ui-sortable-list__content > .ui-icon-button:last-child
+  ) {
+    padding-inline-end: var(--holder-inset);
+  }
+
+  .ui-sortable-list__rows[data-sorting]
+    > .ui-sortable-list__row:not([data-lifted="hand"]) {
+    transition:
+      translate var(--duration-release) var(--spring-snappy),
+      background-color var(--fade-out),
+      box-shadow var(--fade-out);
+  }
+
+  .ui-sortable-list__row[data-lifted] {
+    --line-color: var(--color-border-hold);
+
+    z-index: var(--layer-raised);
+    background: var(--color-popover);
+    box-shadow: var(--shadow-floating);
+  }
+
+  .ui-sortable-list__content {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: var(--space-4);
+    min-width: 0;
+    padding-block: calc(var(--control-reach) * -1);
+    overflow-wrap: anywhere;
+  }
+
+  /* On the first line of running text, and in the middle beside a name with a fact below it, which has a box. */
+  .ui-sortable-list__content > :is(.ui-button, .ui-icon-button, .ui-switch) {
+    flex: none;
+    align-self: flex-start;
+    margin-block: var(--control-reach);
+    line-height: inherit;
+  }
+
+  .ui-sortable-list__content > .ui-switch--small {
+    margin-block: calc((1lh - 20px) / 2);
+  }
+
+  .ui-sortable-list__content:has(> .ui-ink-box)
+    > :is(.ui-button, .ui-icon-button, .ui-switch) {
+    align-self: center;
+  }
+
+  .ui-sortable-list__content > .ui-icon-button,
+  .ui-sortable-list__grip.ui-icon-button {
+    border-radius: var(--inner-radius);
+  }
+
+  .ui-sortable-list__content > .ui-icon-button + .ui-icon-button {
+    margin-inline-start: calc(var(--space-2) - var(--space-4));
+  }
+
+  /* The box of two lines rounds its height to an even one, and the grip goes along with its first line, on a whole
+     pixel. */
+  .ui-sortable-list__row:has(
+      > .ui-sortable-list__content > .ui-ink-box > :nth-child(2)
+    )
+    > :is(.ui-sortable-list__grip, .ui-sortable-list__pin) {
+    margin-block-start: round(down, (round(down, 1lh, 2px) - 1lh) / 2, 1px);
+  }
+
+  .ui-sortable-list__grip.ui-icon-button {
+    color: var(--color-text-3);
+    line-height: inherit;
+    touch-action: none;
+  }
+
+  /* It stays clear of the edge of the row and of the words. */
+  .ui-sortable-list__grip.ui-icon-button:focus-visible {
+    outline-offset: 0;
+  }
+
+  .ui-sortable-list__grip:not([data-disabled]) {
+    cursor: grab;
+  }
+
+  @media (hover: hover) {
+    .ui-sortable-list__row:hover
+      > .ui-sortable-list__grip:not([data-disabled]) {
+      color: var(--color-text);
+    }
+  }
+
+  .ui-sortable-list__row[data-lifted] > .ui-sortable-list__grip {
+    --press-shade: var(--button-pressed);
+
+    color: var(--color-text);
+  }
+
+  .ui-sortable-list__pin {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--row-control);
+    height: var(--row-control);
+    color: var(--color-text-muted);
+  }
+}

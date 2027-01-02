@@ -1502,6 +1502,10 @@ export default {
       "刻度拉条",
     ],
   },
+  "sortable-list": {
+    use: "拖动或用键盘调整各项的先后顺序",
+    words: ["拖拽排序", "调整顺序", "拖动把手", "优先级排列"],
+  },
   "source-conflict": {
     use: "并排摆出两份矛盾来源交由用户裁定",
     words: [

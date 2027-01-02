@@ -18,6 +18,7 @@ import { Kbd } from "../registry/ui/kbd";
 import { List, ListItem, ListRow, ListText } from "../registry/ui/list";
 import { ListHighlight } from "../registry/ui/list-highlight";
 import { pressClass } from "../registry/ui/press";
+import { SortableList } from "../registry/ui/sortable-list";
 import { Separator } from "../registry/ui/separator";
 import { TextMorph } from "../registry/ui/text-morph";
 import { Surface } from "../registry/ui/surface";
@@ -162,6 +163,30 @@ export const basics = {
         ))}
       </ul>
     ),
+  },
+  "sortable-list": {
+    mochi: ({ turn }) => (
+      <SortableList
+        label="Agenda"
+        items={names}
+        itemKey={(name) => name}
+        itemName={(name) => name}
+        onItemsChange={() => undefined}
+      >
+        {(name) => `${name}, planning ${turn}`}
+      </SortableList>
+    ),
+    bare: ({ turn }) => (
+      <ol>
+        {names.map((name) => (
+          <li key={name}>
+            <button type="button" aria-label={`Move ${name}`} />
+            {name}, planning {turn}
+          </li>
+        ))}
+      </ol>
+    ),
+    act: "hover",
   },
   "list-highlight": {
     mochi: ({ turn }) => (

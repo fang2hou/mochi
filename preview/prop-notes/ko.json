@@ -1380,5 +1380,13 @@
   "The number of changes, such as “8 suggestions”. The position of the active change replaces it.": "“제안 8개”처럼 변경 개수를 나타냅니다. 변경을 선택한 동안에는 그 순서가 대신 표시됩니다.",
   "Called when all changes are accepted. Omit it to disable the button when nothing remains to accept in bulk.": "모든 변경 사항을 수락했을 때 호출됩니다. 일괄 수락할 항목이 남아 있지 않을 때 버튼을 비활성화하려면 생략합니다.",
   "Keeps the bar in place while the agent rewrites the last remaining change.": "에이전트가 마지막 남은 변경을 다시 쓰는 동안 바를 계속 표시합니다.",
-  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "모든 변경을 처리한 뒤 바가 사라지기 전에 잠시 표시하는 문장입니다."
+  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "모든 변경을 처리한 뒤 바가 사라지기 전에 잠시 표시하는 문장입니다.",
+  "The accessible name of the list.": "목록의 접근성 이름.",
+  "The items in their present order.": "현재 순서대로 나열한 항목.",
+  "Returns the key of an item, which stays the same wherever it goes.": "항목의 키를 반환합니다. 어디로 옮겨도 바뀌지 않는 값이어야 합니다.",
+  "Returns the name of an item, by which its grip and its moves are announced.": "항목의 이름을 반환합니다. 손잡이와 이동 결과를 읽어 줄 때 쓰입니다.",
+  "Returns whether an item keeps its place. It has a pin instead of a grip, and the others pass over it.": "항목의 자리를 고정할지 반환합니다. 고정된 행에는 손잡이 대신 핀이 표시되고 다른 행은 그 자리를 건너뜁니다.",
+  "Called with all items in their new order once a row has been dropped at another place.": "행을 다른 자리에 놓으면 새 순서의 전체 항목과 함께 호출됩니다.",
+  "Renders what stands in a row. `index` is the place the row has at the moment, also while one is dragged.": "행의 내용을 그립니다. `index`는 그 순간의 위치이며 끄는 동안에도 갱신됩니다.",
+  "Overrides the default texts for the grips and the announcements.": "손잡이 이름과 음성 안내의 기본 텍스트를 바꿉니다."
 }
