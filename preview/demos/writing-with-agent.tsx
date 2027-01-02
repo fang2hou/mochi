@@ -1040,7 +1040,8 @@ function Writing() {
             <Message from="agent">
               <MessageContent>
                 {taken === 0 ? t.unchanged : t.done(taken, left)}
-                {untouched > 0 && t.gap + t.apart(untouched)}
+                {untouched > 0 && t.gap}
+                {untouched > 0 && t.apart(untouched)}
               </MessageContent>
               {taken > 0 && (
                 <div>
