@@ -49,13 +49,16 @@ const Line = ({ children, action, tone }: LineProps) => (
 );
 
 export interface AddressPostalCodeProps {
-  /** The label over the field; without it the built-in one for the postal code. */
+  /** The label above the field. Defaults to the built-in postal code label. */
   readonly label?: ReactNode;
-  /** Stands after the label, such as a badge. */
+  /** Content shown after the label, such as a badge. */
   readonly note?: ReactNode;
-  /** What to know before typing. What the code has found, or an error, takes its place. */
+  /** Helper text shown before input. Replaced by the resolved place name or a validation error. */
   readonly description?: ReactNode;
-  /** What is wrong with the code, shown below the field. Without it an unknown code is reported by itself. */
+  /**
+   * Validation error message shown below the field. By default, unrecognized postal codes report an error
+   * automatically.
+   */
   readonly error?: string;
 }
 

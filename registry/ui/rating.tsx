@@ -14,27 +14,27 @@ export interface RatingProps extends Omit<
   ComponentProps<"div">,
   "children" | "defaultValue"
 > {
-  /** The stars from 1 to 5, with fractions for an average, or `null` while nobody has given any. */
+  /** The star rating from 1 to 5, supporting decimals for averages, or `null` when unrated. */
   readonly value?: number | null;
-  /** The stars it begins with. */
+  /** The initial star rating, when uncontrolled. */
   readonly defaultValue?: number;
-  /** How many people have given stars. With it the average stands beside them in figures. */
+  /** The number of ratings submitted. When provided, displays the numeric average beside the stars. */
   readonly count?: number;
-  /** Called with the stars that were given. With it, or with a `name`, the stars can be pressed. */
+  /** Called with the selected star rating. Makes the stars interactive when provided, or when `name` is set. */
   readonly onValueChange?: (value: number) => void;
-  /** `small` for a row, `regular` for reading, `large` for giving stars. */
+  /** Use `small` in a compact row, `regular` for display, or `large` for user input. */
   readonly size?: "small" | "regular" | "large";
-  /** What is rated, for a screen reader. */
+  /** The accessible name of the item being rated. */
   readonly label?: string;
-  /** The name under which the form sends the value. */
+  /** The field name submitted with form data. */
   readonly name?: string;
-  /** Has to be filled in before the form can be sent. */
+  /** Requires a value before the form can be submitted. */
   readonly required?: boolean;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Writes the stars for a screen reader, such as “4.5 out of 5”. */
+  /** Formats the star rating for screen readers, such as “4.5 out of 5”. */
   readonly starsText?: (value: string) => string;
-  /** Writes how many people have given stars, such as “128 reviews”. */
+  /** Formats the rating count, such as “128 reviews”. */
   readonly countText?: (count: string) => string;
 }
 

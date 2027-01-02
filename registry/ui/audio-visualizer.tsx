@@ -36,7 +36,7 @@ export interface AudioVisualizerProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** How loud the voice is, from 0 to 1. A function is asked in every frame and renders nothing. */
+  /** Voice volume from 0 to 1, or a getter polled on each animation frame without triggering React renders. */
   readonly level: Loudness;
 }
 

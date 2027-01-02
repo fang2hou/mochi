@@ -13,24 +13,24 @@ Files: `form.tsx`, `form.css`. Comes with: `feedback`, `notice`, `part`, `ui-tex
 ## Components
 
 - `Form`: plus the props of Base UI [`Form`](https://base-ui.com/react/components/form#api-reference)
-  - `onFormSubmit?: ( values: Values, details: Form.SubmitEventDetails, ) => FormReply | Promise<FormReply>`: Called with all values once every field is right, and may return a promise. Return errors to show them, or `false` when nothing was sent.
-  - `errors?: FormErrors`: Errors the app has found elsewhere, by the names of the fields.
-  - `onFailure?: (error: unknown) => void`: Called with what `onFormSubmit` has thrown. The form then shows `failedText`.
-  - `failedText?: ReactNode`: Your own words for the message when sending has failed.
-  - `className?: string`: Adds classes to its outermost element.
+  - `onFormSubmit?: ( values: Values, details: Form.SubmitEventDetails, ) => FormReply | Promise<FormReply>`: Called with all values once validation passes; may be async. Return field errors to display them, or `false` if nothing was sent.
+  - `errors?: FormErrors`: External validation errors keyed by field name.
+  - `onFailure?: (error: unknown) => void`: Called with any error thrown by `onFormSubmit`, after which the form displays `failedText`.
+  - `failedText?: ReactNode`: Overrides the default text for the submission failure message.
+  - `className?: string`: Adds CSS classes to the root element.
 - `FormRow`: plus the props of `<div>`
-  - `least?: number`: The least width of a field, in pixels, before they stand below each other.
+  - `least?: number`: The minimum field width, in pixels, before fields wrap onto separate lines.
 - `FormActions`: plus the props of `<div>`
-  - `align?: "start" | "center" | "end"`: Where in the form the buttons stand.
+  - `align?: "start" | "center" | "end"`: Aligns the action buttons to the start, center, or end of the form.
 - `FormSubmit`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
-  - `tone?: "primary" | "secondary" | "ghost" | "quiet" | "plain" | "danger" | "danger-soft" | "danger-tint" | "warning" | "warning-soft" | "surface" | "ai"`: `primary` for the one button that sends; another tone where it stands beside something more important.
-  - `size?: ButtonSize`: `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control.
-  - `leading?: ReactNode`: Before the text, mostly an `Icon`.
-  - `trailing?: ReactNode`: After the text, such as an arrow or a count.
-  - `className?: string`: Adds classes to its outermost element.
-  - `workingLabel?: string`: Your own words for the state while it works.
-  - `doneLabel?: string`: Your own words for the state once it is done.
-  - `failedLabel?: string`: Your own words for the state when it has failed.
+  - `tone?: "primary" | "secondary" | "ghost" | "quiet" | "plain" | "danger" | "danger-soft" | "danger-tint" | "warning" | "warning-soft" | "surface" | "ai"`: `primary` for the main submit button, or a quieter tone when paired with a more prominent action.
+  - `size?: ButtonSize`: The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested inside another control.
+  - `leading?: ReactNode`: Content placed before the label, typically an `Icon`.
+  - `trailing?: ReactNode`: Content placed after the label, such as an arrow or count.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `workingLabel?: string`: Overrides the default text for the working state.
+  - `doneLabel?: string`: Overrides the default text for the completed state.
+  - `failedLabel?: string`: Overrides the default text for the failed state.
 
 Also exports: `useFormState`, `errorsOf( issues: readonly { readonly message: string; readonly path?: readonly (PropertyKey | { readonly key: PropertyKey })[] | undefined; }[], ): FormErrors`.
 

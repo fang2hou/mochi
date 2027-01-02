@@ -59,7 +59,10 @@ const texts: UiTexts<"cancel"> = {
 export type AlertDialogProps = Readonly<
   ComponentProps<typeof BaseAlertDialog.Root>
 > & {
-  /** Neither Escape nor a close button closes it, only `open` does. For a step that must be finished. */
+  /**
+   * Prevents closing with Escape or the close button, so only `open` can close it. Use it for steps that must be
+   * completed.
+   */
   readonly locked?: boolean;
 };
 
@@ -97,17 +100,19 @@ export type AlertDialogContentProps = Readonly<
   Omit<ComponentProps<typeof BaseAlertDialog.Popup>, "className">
 > & {
   /**
-   * `strong` gives it a deep ground, for a decision with heavy consequences that cannot be taken back. An ordinary
-   * delete stays `quiet`.
+   * Sets the visual weight: `strong` applies a dark background, while ordinary deletions stay `quiet`. Use `strong` for
+   * irreversible decisions with serious consequences.
    */
   readonly emphasis?: Emphasis;
-  /** The colour of the deep ground with `emphasis="strong"`: `warning` for a risk, `danger` for a loss. */
+  /**
+   * Sets the background color when `emphasis="strong"`: `warning` for risky actions, or `danger` for destructive ones.
+   */
   readonly tone?: "neutral" | "warning" | "danger";
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer;
-  /** Adds classes to the layer that dims the page behind it. */
+  /** Adds CSS classes to the backdrop overlay behind the popup. */
   readonly backdropClassName?: string;
 };
 
@@ -152,37 +157,35 @@ export function AlertDialogContent({
 }
 
 export interface ConfirmDialogProps {
-  /** Shows the dialog. Set it back to `false` in `onConfirm` and `onCancel`. */
+  /** Shows the dialog when `true`. Reset it to `false` inside `onConfirm` and `onCancel`. */
   readonly open: boolean;
-  /** The question, short and with the thing it is about. */
+  /** A concise confirmation question naming the target item. */
   readonly title: ReactNode;
-  /** What follows from a yes, below the title. */
+  /** Explanatory content below the title describing what happens on confirmation. */
   readonly body?: ReactNode;
-  /** The text of the button that does it, best the verb itself, such as “Delete”. */
+  /** The confirm button label, ideally a specific action verb such as “Delete”. */
   readonly confirmLabel: ReactNode;
-  /** Called when the user confirms. Close the dialog by `open` once the work is done. */
+  /** Called when the user confirms. Close the dialog via `open` once the action finishes. */
   readonly onConfirm: () => void;
-  /** Called when the user cancels, closes the dialog or presses Escape. */
+  /** Called when the user cancels, clicks the close button, or presses Escape. */
   readonly onCancel: () => void;
-  /** An icon for what is asked, over the title. */
+  /** An icon representing the action, displayed above the title. */
   readonly icon?: LucideIcon;
-  /**
-   * The colour of the confirming button: `danger` for what deletes, `warning` for what is risky, otherwise `primary`.
-   */
+  /** The confirm button color: `danger` for deletions, `warning` for risky actions, or `primary` otherwise. */
   readonly tone?: Extract<ButtonTone, "primary" | "danger" | "warning">;
-  /** `strong` only where the consequence is heavy and cannot be taken back. An ordinary delete stays `quiet`. */
+  /** Sets the visual weight: `quiet` for standard deletions, or `strong` only for severe, irreversible consequences. */
   readonly emphasis?: Emphasis;
-  /** Your own words for the button that cancels. */
+  /** Overrides the default label of the cancel button. */
   readonly cancelLabel?: string;
-  /** Your own words for the button that closes the dialog. */
+  /** Overrides the default label of the close button. */
   readonly closeLabel?: string;
-  /** Keeps the dialog open and its buttons at rest while the confirmed work runs. */
+  /** Prevents closing and disables buttons while the confirmed action is in progress. */
   readonly locked?: boolean;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer;
 }
 

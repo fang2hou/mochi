@@ -13,17 +13,17 @@ Files: `table.tsx`, `table.css`. Comes with: `part`.
 ## Components
 
 - `Table`: plus the props of `<table>`
-  - `fixed?: boolean`: Keeps the widths of the columns whatever the cells hold, so that data that arrives moves nothing.
+  - `fixed?: boolean`: Fixes column widths regardless of cell content so incoming data never shifts the layout.
 - `TableCaption`: plus the props of `<caption>`
 - `TableHeader`: plus the props of `<thead>`
 - `TableBody`: plus the props of `<tbody>`
 - `TableFooter`: plus the props of `<tfoot>`
 - `TableRow`: plus the props of `<tr>`
-  - `highlighted?: boolean`: Gives the row a ground, such as for the one that is chosen or new.
+  - `highlighted?: boolean`: Highlights the row with a background color, such as for selected or newly added items.
 - `TableHead`: plus the props of `<th>`
-  - `numeric?: boolean`: Lines figures up at the end, digit under digit.
+  - `numeric?: boolean`: Right-aligns numbers with tabular figures so digits line up vertically.
 - `TableCell`: plus the props of `<td>`
-  - `numeric?: boolean`: Lines figures up at the end, digit under digit.
+  - `numeric?: boolean`: Right-aligns numbers with tabular figures so digits line up vertically.
 
 ## Sample
 

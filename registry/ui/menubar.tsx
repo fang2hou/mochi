@@ -35,7 +35,7 @@ export {
 export type MenubarProps = Readonly<
   Omit<ComponentProps<typeof BaseMenubar>, "className">
 > & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -61,7 +61,7 @@ export function MenubarMenu(props: MenubarMenuProps) {
 }
 
 export type MenubarTriggerProps = Omit<MenuTriggerProps, "className"> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 

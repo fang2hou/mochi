@@ -25,7 +25,7 @@ import { classes } from "./part";
 import { pressClass } from "./press";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -35,7 +35,7 @@ export const InMenubarContext = createContext(false);
 export type MenuProps = Readonly<
   Omit<ComponentProps<typeof BaseMenu.Root>, "children">
 > & {
-  /** The trigger and the content of the menu. */
+  /** The menu trigger and popup content. */
   readonly children?: ReactNode;
 };
 
@@ -58,11 +58,11 @@ export function MenuTrigger({ ref, ...rest }: MenuTriggerProps) {
 
 export type MenuContentProps = Styled<ComponentProps<typeof BaseMenu.Popup>> &
   PopupPlacement & {
-    /** The name of the menu for a screen reader, where the trigger shows only an icon. */
+    /** Accessible name for the menu when its trigger has no visible text. Read by screen readers. */
     readonly label?: string;
-    /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+    /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
     readonly container?: PortalContainer;
-    /** Adds classes to the element that places it on the page. */
+    /** Adds CSS classes to the outer positioning wrapper element. */
     readonly positionerClassName?: string;
   };
 
@@ -133,7 +133,7 @@ const itemClass = (tone: MenuItemTone, className: string | undefined) =>
   );
 
 export type MenuItemProps = Styled<ComponentProps<typeof BaseMenu.Item>> & {
-  /** `danger` colours what deletes or cannot be undone. */
+  /** Visual intent; use `danger` for deletions or irreversible actions. */
   readonly tone?: MenuItemTone;
 };
 
@@ -196,7 +196,7 @@ export function MenuSeparator({ className, ...rest }: MenuSeparatorProps) {
 export type MenuRadioGroupProps<Value = unknown> = Styled<
   BaseMenu.RadioGroup.Props<Value>
 > & {
-  /** Leads to its element in the page. */
+  /** Ref forwarded to the group's underlying DOM element. */
   readonly ref?: Ref<HTMLDivElement>;
 };
 
@@ -318,23 +318,20 @@ export function MenuShortcut({ className, ...rest }: MenuShortcutProps) {
 }
 
 export interface MenuRadioOptionsProps<Value extends string> {
-  /** The heading over the options, which also names them for a screen reader. */
+  /** Section heading above the radio group, also used as its accessible name. */
   readonly label: string;
-  /** The value of the option that is chosen. */
+  /** The value of the selected radio option. */
   readonly value: Value;
-  /** The options in their order, each with its `value` and its `label`. */
+  /** Ordered radio options, each with a `value` and `label`. */
   readonly options: readonly {
     readonly value: Value;
     readonly label: string;
   }[];
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: Value) => void;
-  /**
-   * The former name of `onValueChange`.
-   * @deprecated It is `onValueChange` now.
-   */
+  /** Deprecated alias for `onValueChange`. */
   readonly onChange?: (value: Value) => void;
-  /** Draws a line above the heading, to part it from what stands before. */
+  /** Renders a divider line above the heading to separate it from preceding items. */
   readonly separated?: boolean;
 }
 

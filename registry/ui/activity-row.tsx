@@ -34,11 +34,11 @@ const closeAfterMs = 900;
 const shortestMs = 500;
 
 export interface ActivityOpenProps {
-  /** Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done. */
+  /** The controlled open state. By default, stays open while running and collapses to a summary row when finished. */
   readonly open?: boolean;
-  /** Lets it start open; from then on it opens and closes by itself. */
+  /** Opens it initially when uncontrolled. */
   readonly defaultOpen?: boolean;
-  /** Called with the new state when it opens or closes. */
+  /** Called with the next open state when it opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
 }
 
@@ -82,9 +82,12 @@ export function useActivityAnnouncement(
 }
 
 interface RunIconProps {
-  /** Where the step is: `waiting`, `running`, `done` or `failed`. */
+  /** The current step status: `waiting`, `running`, `done`, or `failed`. */
   readonly state: AgentStepState;
-  /** In place of the check, for a line whose kind matters more than how it ended. */
+  /**
+   * Replaces the status checkmark with a custom icon. Use it for rows where the action type matters more than the
+   * outcome.
+   */
   readonly icon?: LucideIcon;
 }
 
@@ -136,23 +139,25 @@ function RunClock({ since }: { readonly since: number }) {
 
 export interface ActivityRowProps
   extends Omit<ComponentProps<"div">, "children">, RunIconProps {
-  /** What it does or did, in one sentence. */
+  /** A single sentence describing what the step is doing or did. */
   readonly text: string;
-  /** Who does it, before the sentence. */
+  /** The actor performing the action, shown before the text. */
   readonly lead?: string;
-  /** The other forms the sentence takes. The widest keeps the room, so that the time after it does not move. */
+  /**
+   * Alternate phrasings of the sentence. Reserves the width of the widest one so the trailing timestamp does not shift.
+   */
   readonly variants?: readonly string[];
-  /** Writes the sentence stronger, for a line that leads those below it. */
+  /** Renders the sentence with heavier weight. Use it for a heading row above related steps. */
   readonly strong?: boolean;
-  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
+  /** The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set. */
   readonly since?: number;
-  /** How long it took, in milliseconds; the clock stops once it is there. */
+  /** The elapsed duration in milliseconds, which stops the live timer once set. */
   readonly durationMs?: number;
-  /** What opens below the line, such as the input and the output. Without it the line is no button. */
+  /** Expandable content shown below the row, such as input and output. By default, the row is not interactive. */
   readonly detail?: ReactNode;
-  /** Opens and closes it from outside. Change it in `onOpenChange`. */
+  /** The controlled open state. Update it in `onOpenChange`. */
   readonly open?: boolean;
-  /** Called with the new state when it opens or closes. */
+  /** Called with the next open state when it opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
 }
 

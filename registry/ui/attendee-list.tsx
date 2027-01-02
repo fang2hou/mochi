@@ -33,21 +33,21 @@ export interface AttendeeListProps extends Omit<
   ComponentProps<"ul">,
   "children"
 > {
-  /** Everybody who is asked, each with a name and, where known, their place, their time and their answer. */
+  /** Invited attendees, each with a name and optional location, local time, and RSVP status. */
   readonly people: readonly Attendee[];
-  /** Your own words for somebody who has time. */
+  /** Overrides the default text for an available attendee. */
   readonly freeText?: string;
-  /** Your own words for somebody who has something else then. */
+  /** Overrides the default text for an attendee with a scheduling conflict. */
   readonly busyText?: string;
-  /** Your own words for a time outside the working hours. */
+  /** Overrides the default text for times outside working hours. */
   readonly offText?: string;
-  /** Your own words for a time at which it is night there. */
+  /** Overrides the default text for nighttime hours in the attendee's time zone. */
   readonly nightText?: string;
-  /** Your own words for somebody who has not answered. */
+  /** Overrides the default text for an attendee who has not responded. */
   readonly waitingText?: string;
-  /** Your own words for somebody who has accepted. */
+  /** Overrides the default text for an attendee who accepted. */
   readonly acceptedText?: string;
-  /** Your own words for somebody who has declined. */
+  /** Overrides the default text for an attendee who declined. */
   readonly declinedText?: string;
 }
 

@@ -22,35 +22,37 @@ export type PaymentCardPart = "number" | "name" | "expiry" | "code";
 
 export interface PaymentCardProps
   extends Omit<CardFaceProps, "back" | "turned" | "children">, CardLook {
-  /** The number as far as it is known. A `•` stands for a digit nobody is shown. */
+  /** Known card digits, using `•` to mask hidden digits. */
   readonly number?: string;
-  /** The last four digits of a saved card, in place of `number`. */
+  /** Last four digits of a saved card, used instead of `number`. */
   readonly last4?: string;
-  /** The name of the holder, as it is printed on the card. */
+  /** Cardholder name as printed on the card. */
   readonly name?: string;
-  /** The month and the year as four digits, such as `0828`. */
+  /** Four-digit expiration month and year, such as `0828`. */
   readonly expiry?: string;
-  /** The security code. Only how many digits it has is shown. */
+  /** Security code, rendered as masked dots matching its length. */
   readonly code?: string;
-  /** The network of the card, such as `visa`. Without it it is read from the number. */
+  /** Card network such as `visa`. Defaults to detecting the network from `number`. */
   readonly network?: PaymentNetwork;
-  /** Marks of your own in place of those that come along, all of them or some. */
+  /** Custom network logos overriding some or all built-in marks. */
   readonly marks?: NetworkMarks;
-  /** `color` or `mono` for the marks. With `auto` they are quiet until the number names one of them. */
+  /** `color` or `mono` network logos; `auto` keeps marks muted until the card number identifies one. */
   readonly markTone?: PaymentMarkTone;
-  /** The networks you take. They stand in a row until the number says which it is; `[]` shows none. */
+  /** Accepted card networks shown in a row until a network is detected, or `[]` to show none. */
   readonly accepted?: readonly PaymentNetwork[];
-  /** The field that is being filled in, which is lit. The card turns over for a code on its back. */
+  /**
+   * Highlights the active field on the card. The card flips over when `code` is focused and the code is on its back.
+   */
   readonly focus?: PaymentCardPart;
-  /** Says on the card that it can no longer be used. */
+  /** Marks the card visually as expired. */
   readonly expired?: boolean;
-  /** Your own words for the name of the expiry date. */
+  /** Overrides the default text for the expiration date caption. */
   readonly expiryLabel?: string;
-  /** Your own words for the name of the security code. */
+  /** Overrides the default text for the security code caption. */
   readonly codeLabel?: string;
-  /** Your own words for the card, for a screen reader. */
+  /** Overrides the default text for the accessible description of the card. */
   readonly cardLabel?: string;
-  /** Your own words for a card that has expired. */
+  /** Overrides the default text for the expired badge. */
   readonly expiredLabel?: string;
 }
 

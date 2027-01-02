@@ -8,24 +8,24 @@ import { useUiText } from "./ui-text";
 import "./code-block.css";
 
 interface CodeLabels {
-  /** What the code is, for a screen reader, where no file name says it. */
+  /** Accessible description of the snippet when no file name header is present. Read by screen readers. */
   readonly label?: string;
-  /** Your own words for the button that copies. */
+  /** Overrides the default label of the copy button. */
   readonly copyLabel?: string;
 }
 
 export interface CodeBlockProps
   extends Omit<ComponentProps<"figure">, "children">, CodeLabels {
-  /** The code that is shown and copied. */
+  /** Raw source string displayed and copied to the clipboard. */
   readonly code: string;
-  /** The name of the file, over the code. */
+  /** File name displayed in the header bar above the code. */
   readonly fileName?: string;
   /**
-   * The same code coloured by a highlighter of yours. `data-kind` on its spans (`keyword`, `string`, `comment`,
-   * `constant`, `name`) gives them our colours.
+   * Pre-highlighted code elements; add `data-kind` (`keyword`, `string`, `comment`, `constant`, `name`) to spans to
+   * apply theme syntax colors.
    */
   readonly children?: ReactNode;
-  /** The greatest height in lines. Longer code scrolls inside. */
+  /** Maximum visible line count before scrolling vertically. */
   readonly maxRows?: number;
 }
 
@@ -77,7 +77,7 @@ export function CodeBlock({
 
 export interface CodeCommandProps
   extends Omit<ComponentProps<"div">, "children">, CodeLabels {
-  /** The command that is shown and copied. Line breaks in it are shown as spaces. */
+  /** Shell command displayed and copied; embedded newlines render as spaces. */
   readonly command: string;
 }
 
@@ -117,7 +117,7 @@ export const inOneLine = (command: string) =>
   command.trim().replaceAll(/\s*\\?\n\s*/g, " ");
 
 interface Lines {
-  /** The code or command that is shown, as text or as coloured spans. */
+  /** Plain text or syntax-highlighted spans rendered inside the block. */
   readonly children: ReactNode;
 }
 

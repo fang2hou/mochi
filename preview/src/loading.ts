@@ -6,10 +6,12 @@ export const nothingToLoad: LazyModule<null> = {
 };
 
 // The pointer or the finger touches it, or the keyboard gets to it, a moment before it is pressed.
-export const loadsAhead = (code: LazyModule<unknown>) => ({
-  onPointerEnter: () => void code.preload(),
-  onFocus: () => void code.preload(),
-});
+export const loadsAhead = (...codes: readonly LazyModule<unknown>[]) => {
+  const preload = () => {
+    for (const code of codes) void code.preload();
+  };
+  return { onPointerEnter: preload, onFocus: preload };
+};
 
 const settledMs = 2000;
 

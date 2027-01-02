@@ -13,8 +13,8 @@ Files: `spinner.tsx`, `spinner.css`. Comes with: `icon`, `part`, `rest-unseen`, 
 ## Components
 
 - `Spinner`: plus the props of `<span>`
-  - `size?: IconSize`: The size in pixels.
-  - `label?: string`: What is being waited for, for a screen reader. Only where no words beside it say so.
+  - `size?: IconSize`: The size, in pixels.
+  - `label?: string`: The accessible name describing what is loading. Use it only when no adjacent visible text explains it.
 
 ## Types
 

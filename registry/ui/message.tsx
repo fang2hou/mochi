@@ -60,13 +60,13 @@ export function Conversation({ className, ...rest }: ComponentProps<"div">) {
 }
 
 export interface MessageProps extends ComponentProps<"article"> {
-  /** Who wrote it: `user` stands at the right on a ground, `agent` on the page itself. */
+  /** The message author: `user` aligns right on a filled bubble, and `agent` sits directly on the page. */
   readonly from: MessageFrom;
-  /** Says that the answer is on its way. A screen reader hears it once it is whole. */
+  /** Indicates that the response is still streaming; screen readers announce it once complete. */
   readonly streaming?: boolean;
-  /** Who speaks, for a screen reader, in place of the built-in name. */
+  /** Overrides the default speaker name announced by screen readers. */
   readonly speaker?: string;
-  /** Your own words for the state while the answer is written, for a screen reader. */
+  /** Overrides the default text for the streaming status announced by screen readers. */
   readonly streamingLabel?: string;
 }
 
@@ -174,7 +174,7 @@ export function MessageActions({ className, ...rest }: ComponentProps<"div">) {
 }
 
 export type MessageCopyButtonProps = Omit<CopyButtonProps, "text"> & {
-  /** What is copied. Without it the words of the message are copied as they stand. */
+  /** Custom string or getter to copy. Defaults to copying the rendered message text. */
   readonly text?: CopyButtonProps["text"];
 };
 
@@ -196,7 +196,7 @@ export type MessageRetryButtonProps = Omit<
   ComponentProps<typeof IconButton>,
   "label" | "children"
 > & {
-  /** Your own words for the button that asks for another answer. */
+  /** Overrides the default label of the regenerate button. */
   readonly label?: string;
 };
 
@@ -225,13 +225,13 @@ export function MessageRetryButton({
 export type Rating = "good" | "bad";
 
 export interface MessageRatingProps {
-  /** The rating that was given: `good`, `bad`, or `undefined` for none. */
+  /** The current rating: `good`, `bad`, or `undefined` when unrated. */
   readonly value: Rating | undefined;
-  /** Called with the rating, or with `undefined` when a second press takes it back. */
+  /** Called with the selected rating, or `undefined` when clicking the active rating clears it. */
   readonly onValueChange: (value: Rating | undefined) => void;
-  /** Your own words for the button for a good answer. */
+  /** Overrides the default label of the good-answer button. */
   readonly goodLabel?: string;
-  /** Your own words for the button for a bad answer. */
+  /** Overrides the default label of the bad-answer button. */
   readonly badLabel?: string;
 }
 

@@ -24,26 +24,23 @@ export interface MessageQueueProps extends Omit<
   ComponentProps<"ul">,
   "children"
 > {
-  /**
-   * The messages in the order they will be sent. Keep the part in the page while there are none, so that it opens and
-   * closes smoothly.
-   */
+  /** Queued messages in send order; keep the component mounted when empty so entry and exit animate smoothly. */
   readonly messages: readonly QueuedMessage[];
-  /** Called with the id and the new text when a waiting message was changed. */
+  /** Called with the message ID and updated text when a queued message is edited. */
   readonly onEdit: (id: string, text: string) => void;
-  /** Called with the id when a waiting message is removed. */
+  /** Called with the message ID when a queued message is removed. */
   readonly onRemove: (id: string) => void;
-  /** Called with the id when a message is to be sent without waiting for the answer. */
+  /** Called with the message ID to send it immediately without waiting for the current reply. */
   readonly onSendNow: (id: string) => void;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the button that edits a message. */
+  /** Overrides the default label of the edit message button. */
   readonly editLabel?: string;
-  /** Your own words for the button that removes a message. */
+  /** Overrides the default label of the remove message button. */
   readonly removeLabel?: string;
-  /** Your own words for the button that sends at once. */
+  /** Overrides the default label of the send-now button. */
   readonly sendNowLabel?: string;
-  /** Your own words for the button that saves the change. */
+  /** Overrides the default label of the save button. */
   readonly saveLabel?: string;
 }
 

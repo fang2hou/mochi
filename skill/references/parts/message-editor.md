@@ -13,27 +13,27 @@ Files: `message-editor.tsx`, `message-editor.css`. Comes with: `announcement`, `
 ## Components
 
 - `MessageEditor`
-  - `initial: string`: The text it begins with.
-  - `onSend: (text: string) => void`: Called with the text on Enter or by the button, never with an empty one.
-  - `onCancel: () => void`: Called on Escape or by the button, to leave the message as it was.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `sendLabel?: string`: Your own words for the button that sends.
-  - `cancelLabel?: string`: Your own words for the button that cancels.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `initial: string`: The initial message text.
+  - `onSend: (text: string) => void`: Called with the non-empty text when submitted via Enter or the send button.
+  - `onCancel: () => void`: Called when editing is canceled via Escape or the cancel button, leaving the message unchanged.
+  - `label?: string`: Overrides the default accessible name.
+  - `sendLabel?: string`: Overrides the default label of the send button.
+  - `cancelLabel?: string`: Overrides the default label of the cancel button.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
 - `EditableContent`: plus the props of `<div>`
-  - `text: string`: The words of the message, shown and edited.
-  - `onSend: (text: string) => void`: Called with the changed message. What came after it is up to the app; `MessageVersions` leads back to it.
-  - `editLabel?: string`: Your own words for the button that begins the edit.
-  - `sendLabel?: string`: Your own words for the button that sends.
-  - `cancelLabel?: string`: Your own words for the button that cancels.
+  - `text: string`: The message text to display and edit.
+  - `onSend: (text: string) => void`: Called with the edited message text; the app manages subsequent messages, and `MessageVersions` navigates branches.
+  - `editLabel?: string`: Overrides the default label of the edit button.
+  - `sendLabel?: string`: Overrides the default label of the send button.
+  - `cancelLabel?: string`: Overrides the default label of the cancel button.
 - `MessageVersions`: plus the props of `<div>`
-  - `current: number`: The version that is shown, counted from 1.
-  - `count: number`: How many versions there are.
-  - `onCurrentChange: (current: number) => void`: Called with the number of the version to show, counted from 1.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `previousLabel?: string`: Your own words for the button to the version before.
-  - `nextLabel?: string`: Your own words for the button to the version after.
+  - `current: number`: The 1-based index of the currently displayed version.
+  - `count: number`: The total number of versions.
+  - `onCurrentChange: (current: number) => void`: Called with the 1-based version number to display.
+  - `label?: string`: Overrides the default accessible name.
+  - `previousLabel?: string`: Overrides the default label of the previous version button.
+  - `nextLabel?: string`: Overrides the default label of the next version button.
 
 ## Sample
 

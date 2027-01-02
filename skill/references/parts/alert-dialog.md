@@ -13,54 +13,54 @@ Files: `alert-dialog.tsx`, `alert-dialog.css`. Comes with: `button`, `dialog`, `
 ## Components
 
 - `AlertDialog`: plus the props of Base UI [`AlertDialog.Root`](https://base-ui.com/react/components/alert-dialog#root)
-  - `locked?: boolean`: Neither Escape nor a close button closes it, only `open` does. For a step that must be finished.
+  - `locked?: boolean`: Prevents closing with Escape or the close button, so only `open` can close it. Use it for steps that must be completed.
   - `open?: boolean`, from Base UI: Whether the dialog is currently open.
   - `defaultOpen?: boolean`, from Base UI: Whether the dialog is initially open.
   - `onOpenChange?: (open: boolean, eventDetails: AlertDialog.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the alert dialog is opened or closed.
 - `AlertDialogTrigger`: plus the props of Base UI [`AlertDialog.Trigger`](https://base-ui.com/react/components/alert-dialog#trigger)
 - `AlertDialogContent`: plus the props of Base UI [`AlertDialog.Popup`](https://base-ui.com/react/components/alert-dialog#popup)
-  - `emphasis?: Emphasis`: `strong` gives it a deep ground, for a decision with heavy consequences that cannot be taken back. An ordinary delete stays `quiet`.
-  - `tone?: "neutral" | "warning" | "danger"`: The colour of the deep ground with `emphasis="strong"`: `warning` for a risk, `danger` for a loss.
-  - `className?: string`: Adds classes to its outermost element.
-  - `container?: PortalContainer`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
-  - `backdropClassName?: string`: Adds classes to the layer that dims the page behind it.
+  - `emphasis?: Emphasis`: Sets the visual weight: `strong` applies a dark background, while ordinary deletions stay `quiet`. Use `strong` for irreversible decisions with serious consequences.
+  - `tone?: "neutral" | "warning" | "danger"`: Sets the background color when `emphasis="strong"`: `warning` for risky actions, or `danger` for destructive ones.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `container?: PortalContainer`: The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`.
+  - `backdropClassName?: string`: Adds CSS classes to the backdrop overlay behind the popup.
 - `ConfirmDialog`
-  - `open: boolean`: Shows the dialog. Set it back to `false` in `onConfirm` and `onCancel`.
-  - `title: ReactNode`: The question, short and with the thing it is about.
-  - `body?: ReactNode`: What follows from a yes, below the title.
-  - `confirmLabel: ReactNode`: The text of the button that does it, best the verb itself, such as “Delete”.
-  - `onConfirm: () => void`: Called when the user confirms. Close the dialog by `open` once the work is done.
-  - `onCancel: () => void`: Called when the user cancels, closes the dialog or presses Escape.
-  - `icon?: LucideIcon`: An icon for what is asked, over the title.
-  - `tone?: Extract<ButtonTone, "primary" | "danger" | "warning">`: The colour of the confirming button: `danger` for what deletes, `warning` for what is risky, otherwise `primary`.
-  - `emphasis?: Emphasis`: `strong` only where the consequence is heavy and cannot be taken back. An ordinary delete stays `quiet`.
-  - `cancelLabel?: string`: Your own words for the button that cancels.
-  - `closeLabel?: string`: Your own words for the button that closes the dialog.
-  - `locked?: boolean`: Keeps the dialog open and its buttons at rest while the confirmed work runs.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
-  - `container?: PortalContainer`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+  - `open: boolean`: Shows the dialog when `true`. Reset it to `false` inside `onConfirm` and `onCancel`.
+  - `title: ReactNode`: A concise confirmation question naming the target item.
+  - `body?: ReactNode`: Explanatory content below the title describing what happens on confirmation.
+  - `confirmLabel: ReactNode`: The confirm button label, ideally a specific action verb such as “Delete”.
+  - `onConfirm: () => void`: Called when the user confirms. Close the dialog via `open` once the action finishes.
+  - `onCancel: () => void`: Called when the user cancels, clicks the close button, or presses Escape.
+  - `icon?: LucideIcon`: An icon representing the action, displayed above the title.
+  - `tone?: Extract<ButtonTone, "primary" | "danger" | "warning">`: The confirm button color: `danger` for deletions, `warning` for risky actions, or `primary` otherwise.
+  - `emphasis?: Emphasis`: Sets the visual weight: `quiet` for standard deletions, or `strong` only for severe, irreversible consequences.
+  - `cancelLabel?: string`: Overrides the default label of the cancel button.
+  - `closeLabel?: string`: Overrides the default label of the close button.
+  - `locked?: boolean`: Prevents closing and disables buttons while the confirmed action is in progress.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
+  - `container?: PortalContainer`: The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`.
 - `AlertDialogBody`: plus the props of `<div>`
-  - `className?: string`: Adds classes to its outermost element.
-  - `flush?: boolean`: Lets the content reach the edges of the dialog, for a table, a picture or columns with scroll areas of their own.
-  - `columns?: string`: Columns with a line between them, as `grid-template-columns`. In a narrow dialog they stand below each other.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `flush?: boolean`: Removes the padding so content reaches the dialog edges. Use it for tables, full-bleed images, or independently scrolling columns.
+  - `columns?: string`: Defines divided columns using a `grid-template-columns` value, stacking vertically on narrow viewports.
 - `AlertDialogClose`: plus the props of Base UI [`Dialog.Close`](https://base-ui.com/react/components/dialog#close)
 - `AlertDialogCloseButton`: plus the props of Base UI [`Dialog.Close`](https://base-ui.com/react/components/dialog#close)
-  - `className?: string`: Adds classes to its outermost element.
-  - `label?: string`: Your own words for the button that closes it.
-  - `children?: ReactNode`: The icon of the button; without it a cross.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `label?: string`: Overrides the default label of the close button.
+  - `children?: ReactNode`: Custom icon inside the button. Defaults to an X icon.
 - `AlertDialogDescription`: plus the props of Base UI [`Dialog.Description`](https://base-ui.com/react/components/dialog#description)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `AlertDialogFooter`: plus the props of `<footer>`
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `AlertDialogHeader`: plus the props of `<header>`
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `AlertDialogIcon`: plus the props of `<span>`
-  - `className?: string`: Adds classes to its outermost element.
-  - `tone?: "accent" | "ai" | "danger" | "warning"`: The colour of the icon: `danger` for a loss, `warning` for a risk, `ai` for an agent, `accent` for the rest.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `tone?: "accent" | "ai" | "danger" | "warning"`: The icon color: `danger` for destructive actions, `warning` for risks, `ai` for agent actions, or `accent` otherwise.
 - `AlertDialogTitle`: plus the props of Base UI [`Dialog.Title`](https://base-ui.com/react/components/dialog#title)
-  - `className?: string`: Adds classes to its outermost element.
-  - `size?: "regular" | "large"`: `large` is for a dialog that is a page of its own, such as a welcome.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `size?: "regular" | "large"`: The title size. Use `large` for standalone full-topic dialogs such as welcome screens.
 
 ## Types
 

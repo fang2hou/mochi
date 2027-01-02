@@ -71,11 +71,11 @@ const signs: Readonly<Record<StateTone, LucideIcon>> = {
 };
 
 export interface StateSignProps {
-  /** Which sign: `info`, `success`, `warning`, `danger`, `ai` for an agent or `neutral`. */
+  /** The status indicator style: `info`, `success`, `warning`, `danger`, `ai` for an agent, or `neutral`. */
   readonly tone: StateTone;
-  /** The size in pixels. */
+  /** The size, in pixels. */
   readonly size?: IconSize;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 

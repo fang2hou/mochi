@@ -11,8 +11,8 @@ Files: `counted-amount.tsx`. Comes with: `money-format`, `part`, `ui-text`, `use
 ## Components
 
 - `CountedAmount`
-  - `currency?: string`: A code such as `JPY` or `EUR`. Without it the figure is a plain count, such as points.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
-  - `value: number`: The amount. When it changes, the figure counts to it.
-  - `short?: boolean`: Leaves out the cents of a round sum, as in `formatMoney`.
-  - `className?: string`: Adds classes to its outermost element.
+  - `currency?: string`: ISO 4217 currency code such as `JPY` or `EUR`. Defaults to formatting as a plain number, such as points.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
+  - `value: number`: Numeric amount; updates animate smoothly from the previous value.
+  - `short?: boolean`: Omits trailing zero decimals on whole currency amounts, matching `formatMoney`.
+  - `className?: string`: Adds CSS classes to the root element.

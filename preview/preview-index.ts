@@ -10,12 +10,14 @@ import {
   type RegistryItem,
 } from "../tooling/registry-items";
 import { partsReader } from "./part-props";
+import { inWordsOf, propNotesIn } from "./prop-notes";
 import { sideGroupOf, sideGroups } from "./src/groups";
 import { headTexts } from "./src/head-texts";
+import { completeLanguages } from "./src/languages";
 import { sharedPages } from "./src/shared-pages";
 
 const indexId = "virtual:preview-index";
-const partsId = "virtual:preview-parts";
+const partsIds = "virtual:preview-parts/";
 const resolved = (id: string) => `\0${id}`;
 const root = join(import.meta.dirname, "..");
 const uiFolder = join(root, "registry/ui");
@@ -86,7 +88,8 @@ function index() {
   };
 }
 
-function parts() {
+function parts(language: string) {
+  const notes = propNotesIn(language);
   const files = read(uiFolder, /\.tsx?$/);
   const former = formerFiles(files);
   const { partsOf, basisOf } = partsReader(files);
@@ -105,7 +108,10 @@ function parts() {
         name,
         {
           basis: basisOf(`${name}.tsx`),
-          parts: onPage(name).flatMap((each) => partsOf(`${each}.tsx`)),
+          parts: inWordsOf(
+            onPage(name).flatMap((each) => partsOf(`${each}.tsx`)),
+            notes,
+          ),
         },
       ]),
   );
@@ -164,12 +170,16 @@ export function previewIndex(): Plugin {
   return {
     name: "preview-index",
     resolveId: (source) =>
-      source === indexId || source === partsId ? resolved(source) : undefined,
+      source === indexId || source.startsWith(partsIds)
+        ? resolved(source)
+        : undefined,
     load: (loaded) =>
       loaded === resolved(indexId)
         ? moduleOf(index())
-        : loaded === resolved(partsId)
-          ? moduleOf({ parts: parts() })
+        : loaded.startsWith(resolved(partsIds))
+          ? moduleOf({
+              parts: parts(loaded.slice(resolved(partsIds).length)),
+            })
           : undefined,
     transformIndexHtml: () => [
       { tag: "title", children: headTexts.en.title },
@@ -199,7 +209,10 @@ export function previewIndex(): Plugin {
     configureServer(server) {
       const refresh = (path: string) => {
         if (!path.startsWith(uiFolder) && !path.startsWith(demoFolder)) return;
-        for (const id of [indexId, partsId]) {
+        for (const id of [
+          indexId,
+          ...completeLanguages.map((each) => partsIds + each),
+        ]) {
           const module = server.moduleGraph.getModuleById(resolved(id));
           if (module !== undefined) server.moduleGraph.invalidateModule(module);
         }

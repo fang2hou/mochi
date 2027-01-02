@@ -10,13 +10,13 @@ export interface DigitsInputProps extends Omit<
   ComponentProps<typeof Input>,
   "value" | "onChange"
 > {
-  /** The digits alone, as the app keeps them. */
+  /** The controlled raw digits. */
   readonly value: string;
-  /** Writes the digits as they are seen, such as in groups of four. */
+  /** Formats the raw digits for display, such as grouping by four. */
   readonly format: (digits: string) => string;
-  /** Reads the digits out of what was typed or pasted. */
+  /** Extracts the raw digits from typed or pasted text. */
   readonly read: (text: string) => string;
-  /** Called with the digits alone whenever they change. */
+  /** Called with the raw digits whenever they change. */
   readonly onDigits: (digits: string) => void;
 }
 

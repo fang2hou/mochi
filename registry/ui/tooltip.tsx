@@ -47,7 +47,7 @@ export function TooltipRoot(props: TooltipRootProps) {
 export type TooltipTriggerProps = Readonly<
   Omit<ComponentProps<typeof BaseTooltip.Trigger>, "className">
 > & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -69,19 +69,19 @@ export type TooltipAlign = NonNullable<PositionerProps["align"]>;
 export type TooltipContentProps = Readonly<
   Omit<ComponentProps<typeof BaseTooltip.Popup>, "className">
 > & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** The side it opens on. Where it has no room there, it takes the other one. */
+  /** Preferred side of the trigger to open on, flipping automatically when space is insufficient. */
   readonly side?: TooltipSide;
-  /** The edge of the trigger it lines up with, or its middle. */
+  /** Alignment along the trigger edge, or centered. */
   readonly align?: TooltipAlign;
-  /** The distance to the trigger, in pixels. */
+  /** Gap between the trigger and popup, in pixels. */
   readonly sideOffset?: PositionerProps["sideOffset"];
-  /** Moves it along the edge of the trigger, in pixels. */
+  /** Shifts the popup along the alignment axis, in pixels. */
   readonly alignOffset?: PositionerProps["alignOffset"];
-  /** What it hangs on instead of the trigger: an element, its ref or a place such as one in a text. */
+  /** Custom positioning target overriding the trigger, accepting an element, ref, virtual element, or getter. */
   readonly anchor?: PositionerProps["anchor"];
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer | null;
 };
 
@@ -128,31 +128,31 @@ export function TooltipShortcut({
 }
 
 export interface TooltipProps {
-  /** The text in the tooltip. */
+  /** The tooltip content. */
   readonly label: ReactNode;
-  /** The element the tooltip describes. It becomes the trigger and keeps its own props. */
+  /** The target element described by the tooltip, which acts as the trigger while preserving its props. */
   readonly children: ReactElement<Record<string, unknown>>;
-  /** The keys that do the same, after the text. */
+  /** Keyboard shortcut displayed beside the label. */
   readonly shortcut?: ReactNode;
-  /** The side it opens on. Where it has no room there, it takes the other one. */
+  /** Preferred side of the trigger to open on, flipping automatically when space is insufficient. */
   readonly side?: TooltipSide;
-  /** The edge of the trigger it lines up with, or its middle. */
+  /** Alignment along the trigger edge, or centered. */
   readonly align?: TooltipAlign;
-  /** How long the pointer rests before it shows, in milliseconds. */
+  /** Hover delay before the tooltip opens, in milliseconds. */
   readonly delay?: number;
-  /** Shows no tooltip, such as while the same words are in view. */
+  /** Suppresses the tooltip, such as when identical text is already visible. */
   readonly disabled?: boolean;
-  /** Opens and closes it from outside. Change it in `onOpenChange`. */
+  /** The controlled open state. Update it in `onOpenChange`. */
   readonly open?: boolean;
-  /** Lets it start open; from then on it opens and closes by itself. */
+  /** Opens it initially when uncontrolled. */
   readonly defaultOpen?: boolean;
-  /** Called with the new state when it opens or closes. */
+  /** Called with the next open state when it opens or closes. */
   readonly onOpenChange?: TooltipRootProps["onOpenChange"];
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer | null;
 }
 

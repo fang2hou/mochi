@@ -13,10 +13,10 @@ Files: `finding-list.tsx`, `finding-list.css`. Comes with: `icon`, `part`. npm: 
 ## Components
 
 - `FindingList`: plus the props of `<ul>`
-  - `label: string`: What the findings are, for a screen reader.
-  - `findings: readonly Finding[]`: What was found, each with its `id`, its text and its place in the source.
-  - `current?: string`: The id of the finding whose place is shown.
-  - `onSelect?: (id: string) => void`: Called with the id of the finding that was pressed, to show its place. Without it they are no buttons.
+  - `label: string`: The accessible name describing the list of findings.
+  - `findings: readonly Finding[]`: The findings to display, each with its `id`, text, and source location.
+  - `current?: string`: The ID of the finding whose source location is currently shown.
+  - `onSelect?: (id: string) => void`: Called with the clicked finding's ID to reveal its location. Omit it to render items as non-interactive rows.
 
 ## Types
 

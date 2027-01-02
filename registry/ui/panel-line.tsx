@@ -83,15 +83,15 @@ export interface PanelResizeHandleProps extends Omit<
   ComponentProps<"div">,
   "children" | "role"
 > {
-  /** Gives what moves the panels at the moment the line is taken, or `undefined` when nothing can move. */
+  /** Returns the drag handler that resizes adjacent panels on pointer capture, or `undefined` when locked. */
   readonly hand: () => LineHand | undefined;
-  /** How the panels lie: `horizontal` side by side, `vertical` one above the other. */
+  /** Panel arrangement: `horizontal` places panels side by side, and `vertical` stacks them. */
   readonly orientation?: PanelsOrientation;
-  /** Draws the line. Turn it off where the grounds of the panels part them already. */
+  /** Renders a visible divider line; disable it when distinct panel backgrounds already separate them. */
   readonly showLine?: boolean;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Called with `true` when the line is taken and with `false` when it is let go. */
+  /** Called with `true` when dragging starts and `false` when released. */
   readonly onHeldChange?: (held: boolean) => void;
 }
 

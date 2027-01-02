@@ -10,7 +10,7 @@ import "./prose.css";
 export type ProseSize = "regular" | "compact";
 
 export interface ProseProps extends ComponentProps<"div"> {
-  /** `regular` for an article, `compact` for a message in a chat or a note inside an app. */
+  /** Use `regular` for articles, or `compact` for chat messages and in-app notes. */
   readonly size?: ProseSize;
 }
 
@@ -61,9 +61,12 @@ export function Prose({
 }
 
 export interface ProseTableProps extends ComponentProps<"table"> {
-  /** What the table shows, for a screen reader. */
+  /** The accessible name describing what the table shows. */
   readonly label?: string;
-  /** Lets an ordinary wheel move it sideways. Off by itself, so that one can scroll past it. */
+  /**
+   * Maps vertical mouse wheel scrolling to horizontal movement. Defaults to `false` so vertical page scrolling passes
+   * smoothly over it.
+   */
   readonly wheelSideways?: boolean;
 }
 

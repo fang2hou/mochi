@@ -13,15 +13,15 @@ export interface DateLabelProps extends Omit<
   ComponentProps<"time">,
   "children" | "dateTime"
 > {
-  /** The moment to write, in milliseconds since 1970. */
+  /** The timestamp to format, in milliseconds since the Unix epoch. */
   readonly at: number;
-  /** `small` stands in a row or a line of text, `regular` by itself. */
+  /** `small` fits inline in a row or line of text; `regular` is for standalone display. */
   readonly size?: "regular" | "small";
-  /** Writes the year as well. */
+  /** Includes the year in the formatted date. */
   readonly year?: boolean;
-  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
+  /** The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering. */
   readonly timeZone?: string;
-  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
+  /** The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale. */
   readonly locale?: string;
 }
 
@@ -57,11 +57,11 @@ export interface WeekdayBadgeProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** The day of the week, from 0 for Sunday, as in `Date.getDay()`. */
+  /** The day of the week from 0 for Sunday, matching `Date.getDay()`. */
   readonly weekday: number;
-  /** `small` stands in a row or a line of text, `regular` by itself. */
+  /** `small` fits inline in a row or line of text; `regular` is for standalone display. */
   readonly size?: "regular" | "small";
-  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
+  /** The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale. */
   readonly locale?: string;
 }
 

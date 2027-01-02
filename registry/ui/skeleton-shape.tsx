@@ -26,7 +26,7 @@ import { useJoinedRef } from "./use-joined-ref";
 import "./skeleton-shape.css";
 
 export interface SkeletonGroupProps extends ComponentProps<"div"> {
-  /** What a screen reader says once when the skeleton comes. */
+  /** The status message announced once by screen readers when the skeleton appears. */
   readonly label?: string;
 }
 
@@ -81,13 +81,13 @@ export interface SkeletonShapeProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** The part it stands for: lines of `text`, a `row` of a list, a `table`, a `card` or a `chart`. */
+  /** The UI pattern to approximate: lines of `text`, a list `row`, a `table`, a `card`, or a `chart`. */
   readonly shape: "text" | "row" | "table" | "card" | "chart";
-  /** How many there are: lines of a text or a card, rows of a list or a table, bars of a chart. */
+  /** The number of repeated elements: lines in text or a card, rows in a list or table, or bars in a chart. */
   readonly count?: number;
-  /** The widths of the columns of a table; `auto` shares what is left. */
+  /** Column widths for a table skeleton; `auto` distributes remaining space. */
   readonly columns?: readonly string[];
-  /** The height of a chart, in pixels. */
+  /** The chart skeleton height, in pixels. */
   readonly height?: number;
 }
 

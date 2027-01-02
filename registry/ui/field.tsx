@@ -18,14 +18,17 @@ import { useJoinedRef } from "./use-joined-ref";
 import "./field.css";
 
 type Styled<Props> = Omit<Props, "className"> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
 export interface FieldProps extends Styled<
   ComponentProps<typeof BaseField.Root>
 > {
-  /** Where the label, a code and the message stand: `center` for a field alone under a centred title, such as a one-time code. */
+  /**
+   * Aligns the label, a code input, and the message. Use `center` for a single field below a centered title, such as a
+   * one-time code.
+   */
   readonly align?: "start" | "center";
 }
 
@@ -84,7 +87,7 @@ export function Field({
 export interface FieldLabelProps extends Styled<
   ComponentProps<typeof BaseField.Label>
 > {
-  /** Stands after the label, such as “optional”, a badge or a count. */
+  /** Secondary content placed after the label, such as “optional”, a badge, or a count. */
   readonly note?: ReactNode;
 }
 
@@ -153,13 +156,13 @@ export function FieldError({ className, ...rest }: FieldErrorProps) {
 }
 
 export interface FieldMessageProps {
-  /** What to know before typing. The error takes its place. */
+  /** Helper text shown before typing, replaced by any validation error. */
   readonly children?: ReactNode;
-  /** An error found outside the field, such as by a server. Without it the field's own validation speaks. */
+  /** An external error message, such as from a server. Defaults to the field's built-in validation message. */
   readonly error?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
 }
 

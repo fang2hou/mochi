@@ -80,9 +80,9 @@ const transitTexts = {
 };
 
 export interface TransitMoney {
-  /** The currency as a code such as `JPY` or `EUR`. */
+  /** The ISO currency code, such as `JPY` or `EUR`. */
   readonly currency: string;
-  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
+  /** The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale. */
   readonly locale?: string;
 }
 
@@ -97,17 +97,17 @@ export interface TransitCardProps
     Omit<CardFaceProps, "back" | "turned" | "children" | "size">,
     CardLook,
     TransitMoney {
-  /** How much money is on the card. */
+  /** The current stored-value balance on the card. */
   readonly balance: number;
-  /** The trip on the line of the card, from where one got on to where one got off. */
+  /** An active or recent ride on the card's line, from boarding station to exit station. */
   readonly trip?: TransitTrip;
-  /** The name of the card. */
+  /** The display name of the transit card. */
   readonly name?: string;
-  /** The sign of whoever gives out the card. */
+  /** The logo or emblem of the card issuer. */
   readonly mark?: ReactNode;
-  /** Your own words for the name of what is on the card. */
+  /** Overrides the default text for the balance label. */
   readonly balanceLabel?: string;
-  /** Your own words for the state while one is on the way. */
+  /** Overrides the default text for the in-transit status. */
   readonly ridingLabel?: string;
 }
 
@@ -188,17 +188,17 @@ const kindIcons: Readonly<Record<TransitEntry["kind"], LucideIcon>> = {
 };
 
 export interface TransitTripsProps extends TransitMoney {
-  /** The trips and top-ups, the latest first, each with its time and its amount. */
+  /** Rides and top-ups ordered newest first, each with its timestamp and amount. */
   readonly entries: readonly TransitEntry[];
-  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
+  /** The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering. */
   readonly timeZone?: string;
-  /** The heading over the trips, in place of the built-in one. */
+  /** Overrides the default heading above the trip history. */
   readonly label?: string;
-  /** Your own words for a sum that was put on the card. */
+  /** Overrides the default text for a top-up entry. */
   readonly topUpLabel?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
 }
 
@@ -264,21 +264,21 @@ export function TransitTrips({
 
 export interface TransitTopUpProps
   extends Omit<ComponentProps<"div">, "onChange">, TransitMoney {
-  /** The sums to choose from. */
+  /** Preset top-up amounts to choose from. */
   readonly sums: readonly number[];
-  /** The sum that is chosen. */
+  /** The selected top-up amount. */
   readonly value: number;
-  /** Called with the sum when another one is chosen. */
+  /** Called with the newly selected top-up amount. */
   readonly onValueChange: (value: number) => void;
-  /** How much money is on the card before. */
+  /** The card balance prior to topping up. */
   readonly balance: number;
-  /** The most the card holds. A sum that would go beyond it cannot be chosen. */
+  /** The maximum allowed balance on the card; amounts exceeding this limit are disabled. */
   readonly most?: number;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Your own words for the sums to choose from. */
+  /** Overrides the default text for the top-up amount options. */
   readonly sumsLabel?: string;
-  /** Your own words for what the card will hold. */
+  /** Overrides the default text for the resulting balance after top-up. */
   readonly afterLabel?: string;
 }
 

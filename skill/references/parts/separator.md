@@ -13,7 +13,7 @@ Files: `separator.tsx`, `separator.css`. Comes with: `part`. npm: `@base-ui/reac
 ## Components
 
 - `Separator`: plus the props of Base UI [`Separator`](https://base-ui.com/react/components/separator#api-reference)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 
 ## Sample
 

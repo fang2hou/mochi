@@ -46,7 +46,7 @@ import { useFormValue } from "./use-form-value";
 import "./combobox.css";
 
 type Styled<Props> = Omit<Props, "className"> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -95,8 +95,8 @@ export type ComboboxProps<
   Item = Value,
 > = BaseCombobox.Root.Props<Value, Multiple, Item> & {
   /**
-   * Makes a choice of a text that stands in no list, or returns `undefined` where it cannot be one. With `multiple` a
-   * comma ends an entry.
+   * Converts custom typed input not in the list into a value, or returns `undefined` to reject it; commas commit
+   * entries in `multiple` mode.
    */
   readonly create?: (typed: string) => Value | undefined;
 };
@@ -297,19 +297,22 @@ export interface ComboboxInputProps extends Omit<
   ComponentProps<typeof BaseCombobox.Input>,
   "size" | "className" | "style"
 > {
-  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
+  /**
+   * Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and
+   * tables.
+   */
   readonly size?: FieldSize;
-  /** Before the text, such as an icon. */
+  /** Content placed before the input text, such as an icon. */
   readonly leading?: ReactNode;
-  /** Shows a button that empties the field once something is chosen. */
+  /** Shows a button to clear the current selection. */
   readonly clearable?: boolean;
-  /** Your own words for the button that empties the field. */
+  /** Overrides the default label of the clear button. */
   readonly clearLabel?: string;
-  /** Your own words for the button that opens the list. */
+  /** Overrides the default label of the button that opens the popup. */
   readonly openLabel?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: React.CSSProperties;
 }
 
@@ -368,11 +371,11 @@ export interface ComboboxChipsProps<Value> extends Omit<
   ComponentProps<typeof BaseCombobox.Input>,
   "size" | "className" | "style" | "children"
 > {
-  /** Gets the chosen values and draws one `ComboboxChip` for each. */
+  /** Render function receiving the selected values and returning a `ComboboxChip` for each. */
   readonly children: (values: readonly Value[]) => ReactNode;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: React.CSSProperties;
 }
 
@@ -424,7 +427,7 @@ export function ComboboxChips<Value>({
 export interface ComboboxChipProps extends Styled<
   ComponentProps<typeof BaseCombobox.Chip>
 > {
-  /** Your own words for the button that removes the chip. */
+  /** Overrides the default label of the remove chip button. */
   readonly removeLabel?: string;
 }
 
@@ -449,9 +452,12 @@ export function ComboboxChip({
 export interface ComboboxTriggerProps extends Styled<
   ComponentProps<typeof BaseCombobox.Trigger>
 > {
-  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
+  /**
+   * Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and
+   * tables.
+   */
   readonly size?: FieldSize;
-  /** Before the text, such as an icon. */
+  /** Content placed before the input text, such as an icon. */
   readonly leading?: ReactNode;
 }
 
@@ -480,21 +486,21 @@ export function ComboboxTrigger({
 export interface ComboboxContentProps extends Styled<
   Omit<ComponentProps<typeof BaseCombobox.Popup>, "children">
 > {
-  /** The options, or a function that draws the `ComboboxItem` of each one. */
+  /** Option elements, or a render function returning a `ComboboxItem` for each item. */
   readonly children: ComponentProps<typeof BaseCombobox.List>["children"];
-  /** The side it opens on. Where it has no room there, it takes the other one. */
+  /** Preferred side of the trigger to open on, flipping automatically when space is insufficient. */
   readonly side?: OptionSide;
-  /** The edge of the trigger it lines up with, or its middle. */
+  /** Alignment along the trigger edge, or centered. */
   readonly align?: OptionAlign;
-  /** The distance to the trigger, in pixels. */
+  /** Gap between the trigger and popup, in pixels. */
   readonly sideOffset?: number;
-  /** Puts a search field over the options, with this text as its placeholder. */
+  /** Renders a filter input at the top of the popup using this string as its placeholder. */
   readonly search?: string;
-  /** What is said when nothing matches. With an empty text no list opens then, for choices that are only typed. */
+  /** Content displayed when no options match; pass an empty string to suppress the popup for free-solo input. */
   readonly empty?: ReactNode;
-  /** Stays below the options while they scroll, such as a button that creates what was not found. */
+  /** Sticky footer below the scrolling options, such as a button to create a new entry. */
   readonly footer?: ReactNode;
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer;
 }
 

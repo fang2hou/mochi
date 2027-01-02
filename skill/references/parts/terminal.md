@@ -13,24 +13,24 @@ Files: `terminal.tsx`, `terminal.css`. Comes with: `activity-row`, `code-block`,
 ## Components
 
 - `TerminalOutput`
-  - `command: string`: The command that was run, which can be copied.
-  - `output?: string`: What it prints, as plain text. What is added at the end is kept in view.
-  - `state?: RunState`: How far it is: `running`, `done` or `failed`.
-  - `exitCode?: number`: The number the command ended with. Any but 0 is shown.
-  - `maxRows?: number`: The greatest height in lines. Longer output scrolls inside.
+  - `command: string`: The executed shell command, with built-in copy support.
+  - `output?: string`: Plain-text command output, automatically scrolled to follow appended lines.
+  - `state?: RunState`: The execution status: `running`, `done`, or `failed`.
+  - `exitCode?: number`: The process exit code; non-zero values are displayed.
+  - `maxRows?: number`: The maximum visible height, in lines, before the output scrolls internally.
 - `Terminal`: plus the props of `<div>`
-  - `state: RunState`: How far it is: `running`, `done` or `failed`.
-  - `text?: string`: What the command is for, in one sentence.
-  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
-  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
-  - `open?: boolean`: Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done.
-  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
-  - `command: string`: The command that was run, which can be copied.
-  - `output?: string`: What it prints, as plain text. What is added at the end is kept in view.
-  - `state?: RunState`: How far it is: `running`, `done` or `failed`.
-  - `exitCode?: number`: The number the command ended with. Any but 0 is shown.
-  - `maxRows?: number`: The greatest height in lines. Longer output scrolls inside.
+  - `state: RunState`: The execution status: `running`, `done`, or `failed`.
+  - `text?: string`: A one-sentence description of what the command does.
+  - `since?: number`: The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set.
+  - `durationMs?: number`: The elapsed duration in milliseconds, which stops the live timer once set.
+  - `open?: boolean`: The controlled open state. By default, stays open while running and collapses to a summary row when finished.
+  - `defaultOpen?: boolean`: Opens it initially when uncontrolled.
+  - `onOpenChange?: (open: boolean) => void`: Called with the next open state when it opens or closes.
+  - `command: string`: The executed shell command, with built-in copy support.
+  - `output?: string`: Plain-text command output, automatically scrolled to follow appended lines.
+  - `state?: RunState`: The execution status: `running`, `done`, or `failed`.
+  - `exitCode?: number`: The process exit code; non-zero values are displayed.
+  - `maxRows?: number`: The maximum visible height, in lines, before the output scrolls internally.
 
 ## Types
 

@@ -518,15 +518,42 @@ export function buildCatalogue(input: CatalogueInput): {
       .flatMap(partsOf)
       .map(({ name, props }) => [name, props]),
   );
-  // What it says of a prop stands in the source, and so does what a type such as `Positioned["side"]` means.
-  const explained = (component: string, prop: Prop): Prop => {
+  // What it says of a prop stands in the source, and so does what a type such as `Positioned["side"]` means, be it under a
+  // name of its own.
+  const pointsElsewhere = (type: string) =>
+    type.includes('["') && !type.includes("{");
+  const explained = (
+    component: string,
+    prop: Prop,
+    types: Readonly<Record<string, string>>,
+  ): Prop => {
     const known = read.get(component)?.find(({ name }) => name === prop.name);
+    const isNamed = Object.entries(types).some(
+      ([name, type]) =>
+        pointsElsewhere(type) && new RegExp(`\\b${name}\\b`).test(prop.type),
+    );
     return {
       ...prop,
       ...(known?.note !== undefined && { note: known.note }),
-      type: prop.type.includes('["') ? (known?.type ?? prop.type) : prop.type,
+      type:
+        prop.type.includes('["') || isNamed
+          ? (known?.type ?? prop.type)
+          : prop.type,
     };
   };
+  const readable = (
+    types: Readonly<Record<string, string>>,
+    components: readonly { readonly name: string }[],
+  ) =>
+    Object.fromEntries(
+      Object.entries(types).flatMap(([name, type]) => {
+        if (!pointsElsewhere(type)) return [[name, type]];
+        const meant = components
+          .flatMap((each) => read.get(each.name) ?? [])
+          .find(({ shapes }) => shapes?.[name] !== undefined)?.shapes?.[name];
+        return meant === undefined ? [] : [[name, meant]];
+      }),
+    );
   const owner = new Map<string, string>();
   const shapes = new Map<string, ReturnType<typeof exportsOf>>();
   for (const item of items) {
@@ -636,9 +663,12 @@ export function buildCatalogue(input: CatalogueInput): {
           ),
         ].filter((each) => each !== "theme" && !members.includes(each)),
         ...shape,
+        types: readable(shape.types, shape.components),
         components: shape.components.map((component) => ({
           ...component,
-          props: component.props.map((prop) => explained(component.name, prop)),
+          props: component.props.map((prop) =>
+            explained(component.name, prop, shape.types),
+          ),
           inherited:
             read
               .get(component.name)

@@ -19,15 +19,15 @@ export interface PickerFieldOwnProps extends Omit<
   ComponentProps<"button">,
   "children" | "defaultValue" | "onChange" | "value"
 > {
-  /** The name of the field, where no `FieldLabel` gives one, and of what it opens. */
+  /** The accessible name of the field and its popup when no `FieldLabel` is present. */
   readonly label: string;
-  /** What stands in the field while nothing is chosen. */
+  /** Text shown in the field when nothing is selected. */
   readonly placeholder?: string;
-  /** The name under which the form sends the value. */
+  /** The field name submitted with form data. */
   readonly name?: string;
-  /** Has to be filled in before the form can be sent. */
+  /** Requires a value before the form can be submitted. */
   readonly required?: boolean;
-  /** Marks the value as wrong, also for a screen reader. */
+  /** Marks the control as invalid visually and for screen readers. */
   readonly invalid?: boolean;
 }
 
@@ -35,19 +35,19 @@ export interface PickerFieldProps extends Omit<
   PickerFieldOwnProps,
   "placeholder"
 > {
-  /** The icon at the end of the field, such as a calendar. */
+  /** Trailing icon inside the field, such as a calendar. */
   readonly icon: LucideIcon;
-  /** What was chosen, as it is written in the field. */
+  /** Human-readable selection displayed inside the trigger field. */
   readonly written: string;
-  /** What was chosen, as the form sends it. */
+  /** Serialized value submitted in form data. */
   readonly sent: string;
-  /** The name of what opens, for a screen reader. */
+  /** The accessible name of the popup. */
   readonly popupLabel: string;
-  /** Adds classes to the popup. */
+  /** CSS classes added to the popup element. */
   readonly popupClassName?: string;
-  /** What gets the focus as the popup opens. */
+  /** Ref to the element that receives focus when the popup opens. */
   readonly initialFocus: RefObject<HTMLElement | null>;
-  /** Draws what is in the popup and gets a function that closes it. */
+  /** Render function for the popup content, receiving a `close` callback. */
   readonly children: (close: () => void) => ReactNode;
 }
 

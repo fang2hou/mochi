@@ -13,9 +13,9 @@ Files: `switch.tsx`, `switch.css`. Comes with: `part`, `press`, `use-form-value`
 ## Components
 
 - `Switch`: plus the props of Base UI [`Switch.Root`](https://base-ui.com/react/components/switch#root)
-  - `label?: string`: Its name where no visible text stands beside it in a `FormControlLabel` or a `Field`.
-  - `size?: "regular" | "small"`: `small` for a row of a list or a menu.
-  - `className?: string`: Adds classes to its outermost element.
+  - `label?: string`: Accessible label used when not wrapped in a `FormControlLabel` or `Field` with visible text.
+  - `size?: "regular" | "small"`: Use `small` inside list or menu rows.
+  - `className?: string`: Adds CSS classes to the root element.
   - `checked?: boolean`, from Base UI: Whether the switch is currently active.
   - `defaultChecked?: boolean`, from Base UI: Whether the switch is initially active.
   - `onCheckedChange?: (checked: boolean, eventDetails: Switch.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the switch is activated or deactivated.

@@ -13,26 +13,26 @@ Files: `agent-field.tsx`, `agent-field.css`. Comes with: `agent-icons`, `badge`,
 ## Components
 
 - `AgentField`: plus the props of `<div>`
-  - `label: string`: What the value is, such as “Invoice number”.
-  - `value: string`: What the agent filled in, or an empty text where it found nothing.
-  - `correction?: string`: What the user put in place of the value.
-  - `asks?: string`: Why it needs a look, in one or two sentences. Without it the agent is certain and the field stays calm.
-  - `flag?: string`: Your own word on the badge of a field that asks, such as “Changed”.
-  - `source?: ReactNode`: Where the value comes from: the document and the place in it.
-  - `before?: string`: What stood there before the agent changed it.
-  - `readings?: readonly Reading[]`: The likely values where the agent could not decide, the likeliest first. One press takes one of them.
-  - `onlyReadings?: boolean`: Leaves out the field to write in, where only one of the `readings` can be right.
-  - `checked?: boolean`: Somebody has checked the value: the field is calm and shows a tick.
-  - `onCheck?: (correction: string | undefined) => void`: Called when the value is accepted, with the `correction` if it was changed. Without it the field cannot be opened.
-  - `onReopen?: () => void`: Called when the check is taken back, together with the correction.
-  - `open?: boolean`: Opens and closes the field from outside. Without `onCheck` it stays closed.
-  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
-  - `takesFocus?: boolean`: Moves the focus to its first button as it opens, for when the field before it has just been checked.
-  - `onPoint?: (pointed: boolean) => void`: Called with `true` while the pointer or the focus is on the field, to light up its `place` in a `DocumentView`.
-  - `acceptLabel?: string`: Your own words for the button that accepts the value as it is.
-  - `saveLabel?: string`: Your own words for the button that saves the correction.
-  - `reopenLabel?: string`: Your own words for the button that takes the check back.
+  - `label: string`: The field label, such as “Invoice number”.
+  - `value: string`: The value extracted by the agent, or an empty string if none was found.
+  - `correction?: string`: The user-provided replacement value.
+  - `asks?: string`: A one- or two-sentence prompt explaining why review is needed. By default, the agent is confident and the field stays unflagged.
+  - `flag?: string`: Overrides the default text for the review badge, such as “Changed”.
+  - `source?: ReactNode`: The source reference showing the document and location where the value was found.
+  - `before?: string`: The previous value before the agent modified it.
+  - `readings?: readonly Reading[]`: Candidate values ranked from most to least likely when the agent is uncertain; pressing one selects it.
+  - `onlyReadings?: boolean`: Hides the free-text input when only one of the `readings` can be valid.
+  - `checked?: boolean`: Marks the value as reviewed, clearing the prompt state and showing a checkmark.
+  - `onCheck?: (correction: string | undefined) => void`: Called when the user confirms the value, passing `correction` if edited. Omit it to keep the field non-interactive.
+  - `onReopen?: () => void`: Called when the user undoes their review, clearing the confirmation and any correction.
+  - `open?: boolean`: The controlled open state. Stays closed if `onCheck` is omitted.
+  - `defaultOpen?: boolean`: Opens it initially when uncontrolled.
+  - `onOpenChange?: (open: boolean) => void`: Called with the next open state when it opens or closes.
+  - `takesFocus?: boolean`: Moves focus to the first action button on open. Use it when the previous field has just been reviewed.
+  - `onPoint?: (pointed: boolean) => void`: Called with `true` while hovered or focused so its corresponding `place` can be highlighted in `DocumentView`.
+  - `acceptLabel?: string`: Overrides the default label of the button that accepts the value as is.
+  - `saveLabel?: string`: Overrides the default label of the save correction button.
+  - `reopenLabel?: string`: Overrides the default label of the button that undoes the review.
 
 ## Types
 

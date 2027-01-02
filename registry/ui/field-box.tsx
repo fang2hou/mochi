@@ -6,11 +6,14 @@ import "./field-box.css";
 export type FieldSize = "large" | "regular" | "small" | "compact";
 
 export interface FieldBoxProps extends ComponentProps<"span"> {
-  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
+  /**
+   * Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and
+   * tables.
+   */
   readonly size?: FieldSize;
-  /** Before the text, such as an icon or a currency sign. */
+  /** Content placed before the input text, such as an icon or currency symbol. */
   readonly leading?: ReactNode;
-  /** After the text, such as a unit, a count or an icon button, which takes its size from the field. */
+  /** Content placed after the input text, such as a unit, character count, or field-sized icon button. */
   readonly trailing?: ReactNode;
 }
 

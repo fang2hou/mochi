@@ -58,3 +58,27 @@ test("a prop brings its words, and a type that points elsewhere what it stands f
     },
   ]);
 });
+
+test("a name stands for its few values, and one of an object keeps its name beside what is in it", () => {
+  const { partsOf } = partsReader(
+    new Map([
+      [
+        "chart-days.ts",
+        'const marks = { dot: 1, line: 2 };\nexport type Lines = number | "free";\nexport type Mark = keyof typeof marks;\nexport type Turn = Exclude<"up" | "down", "up">;\nexport type Config = Readonly<Record<string, { readonly label: string }>>;\nexport interface Day { readonly id: string; readonly turn?: Turn }',
+      ],
+      [
+        "chart.tsx",
+        'import type { Config, Day, Lines, Mark, Turn } from "./chart-days";\nexport function Chart(props: { readonly lines: Lines; readonly marks: readonly Mark[]; readonly onTurn: (turn: Turn) => void; readonly config: Config; readonly days: readonly Day[] }) {}',
+      ],
+    ]),
+  );
+  expect(
+    partsOf("chart.tsx")[0]?.props.map(({ type, shapes }) => [type, shapes]),
+  ).toEqual([
+    ['number | "free"', undefined],
+    ['readonly ("dot" | "line")[]', undefined],
+    ['(turn: "down") => void', undefined],
+    ["Config", { Config: "Record<string, {label: string}>" }],
+    ["readonly Day[]", { Day: '{id: string; turn?: "down"}' }],
+  ]);
+});

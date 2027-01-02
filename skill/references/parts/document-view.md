@@ -13,23 +13,23 @@ Files: `document-view.tsx`, `document-view.css`. Comes with: `button`, `document
 ## Components
 
 - `DocumentView`: plus the props of `<figure>`
-  - `label: string`: Which document it is, for a screen reader.
-  - `children: ReactNode`: The pages of the document, with a `DocumentRegion` around each place that can be lit.
-  - `place?: string`: The id of the place that is lit. All regions with this id are lit and stay in view.
-  - `onPlacePoint?: (place: string | undefined) => void`: Called with the id of the place the pointer rests on, or `undefined` once it has left.
-  - `zoom?: DocumentZoom`: `whole` shows the page, `close` goes to the lit place, where the app keeps it.
-  - `defaultZoom?: DocumentZoom`: How close it is at the beginning: `whole` or `close`.
-  - `onZoomChange?: (zoom: DocumentZoom) => void`: Called when the button changes between the whole page and the close view.
-  - `magnification?: number`: How many times its size the page has in the close view.
-  - `keepsLine?: boolean`: Keeps the words before the place in view too, for a form in which the name of a value stands before it.
-  - `hideZoom?: boolean`: Leaves out the button that changes between the two views.
-  - `closeLabel?: string`: Your own words for the button that goes close.
-  - `wholeLabel?: string`: Your own words for the button that shows the whole page.
+  - `label: string`: The accessible name identifying the document.
+  - `children: ReactNode`: The document pages, with a `DocumentRegion` wrapping each highlightable area.
+  - `place?: string`: The ID of the highlighted place. Highlights all matching regions and scrolls them into view.
+  - `onPlacePoint?: (place: string | undefined) => void`: Called with the ID of the hovered region, or `undefined` when the pointer leaves.
+  - `zoom?: DocumentZoom`: The controlled zoom mode: `whole` shows the full page, and `close` zooms into the highlighted place.
+  - `defaultZoom?: DocumentZoom`: The initial zoom mode (`whole` or `close`), when uncontrolled.
+  - `onZoomChange?: (zoom: DocumentZoom) => void`: Called when the zoom button toggles between the full-page and zoomed-in views.
+  - `magnification?: number`: The scale multiplier applied to the page in the zoomed-in view.
+  - `keepsLine?: boolean`: Keeps the text preceding the highlighted region in view. Use it for forms where labels precede values.
+  - `hideZoom?: boolean`: Hides the button that toggles between zoom modes.
+  - `closeLabel?: string`: Overrides the default label of the zoom-in button.
+  - `wholeLabel?: string`: Overrides the default label of the full-page button.
 - `DocumentPage`: plus the props of `<div>`
-  - `shape?: "sheet" | "slip"`: `sheet` for a page of paper, `slip` for the narrow strip of a till.
+  - `shape?: "sheet" | "slip"`: `sheet` for a standard page of paper, or `slip` for a narrow receipt strip.
 - `DocumentRegion`: plus the props of `<span>`
-  - `id: string`: The id by which `place` of the view finds it. Several regions may have the same.
-  - `box?: readonly [ left: number, top: number, width: number, height: number, ]`: Its left, top, width and height on a picture, in percent. The element that holds both is `position: relative`.
+  - `id: string`: The ID matched against the view's `place` prop. Multiple regions can share the same ID.
+  - `box?: readonly [ left: number, top: number, width: number, height: number, ]`: The region's left, top, width, and height over an image, as percentages of a `position: relative` container.
 
 ## Types
 

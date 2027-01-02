@@ -10,23 +10,23 @@ import { useUiText } from "./ui-text";
 import "./copy-button.css";
 
 export interface CopyButtonProps {
-  /** What is copied. A function is asked at the press, for a text that is long or changes. */
+  /** String to copy, or a function invoked on press for large or dynamic text. */
   readonly text: string | (() => string);
-  /** `quiet` gives the button a ground of its own, `plain` shows it only under the pointer. */
+  /** Background style: `quiet` always shows a subtle background, while `plain` shows one only on hover. */
   readonly tone?: "plain" | "quiet";
-  /** Shows the word beside the icon. */
+  /** Displays a visible text label next to the copy icon. */
   readonly labelled?: boolean;
-  /** Your own words for the button that copies. */
+  /** Overrides the default label of the copy button. */
   readonly label?: string;
-  /** Your own words for the state while it copies. */
+  /** Overrides the default text for the copying state. */
   readonly copyingLabel?: string;
-  /** Your own words for the state once it is copied. */
+  /** Overrides the default text for the copied confirmation state. */
   readonly copiedLabel?: string;
-  /** Your own words for the state when it could not be copied. */
+  /** Overrides the default text for the copy failure state. */
   readonly failedLabel?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
 }
 

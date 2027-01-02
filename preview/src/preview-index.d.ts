@@ -24,7 +24,7 @@ declare module "virtual:preview-index" {
   export const componentCount: number;
 }
 
-declare module "virtual:preview-parts" {
+declare module "virtual:preview-parts/*" {
   export const parts: Readonly<
     Record<string, import("./part-entry").PartProps>
   >;

@@ -13,11 +13,11 @@ Files: `text-morph.tsx`, `text-morph.css`. Comes with: `letter-transition`, `par
 ## Components
 
 - `TextMorph`: plus the props of `<span>` and `render`
-  - `text: string`: The text that is shown. When it changes, the letters both have stay and the others pass each other.
-  - `sharedRef?: RefObject<SeenText | null>`: One ref for all places a text may move between, such as a row that turns into a button: its letters go on there.
-  - `inPlace?: boolean`: Lets the letters go only up and down, for a text in a room that keeps its width.
-  - `variants?: readonly string[]`: All texts that may stand here. The widest sets the width, so that nothing beside it moves.
-  - `align?: "start" | "center" | "end"`: Where a shorter text stands in the room that `variants` keep.
+  - `text: string`: The displayed string; on change, shared characters stay in place while differing ones crossfade.
+  - `sharedRef?: RefObject<SeenText | null>`: A shared ref across mounted locations (such as a row morphing into a button) so characters animate between them.
+  - `inPlace?: boolean`: Animates characters vertically only. Use it inside fixed-width containers.
+  - `variants?: readonly string[]`: All candidate strings that may appear here, reserving the widest width so surrounding content never shifts.
+  - `align?: "start" | "center" | "end"`: Horizontal alignment of shorter strings within the width reserved by `variants`.
 
 ## Types
 

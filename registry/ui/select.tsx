@@ -35,7 +35,7 @@ import {
 import { useFormChoice, useFormValue } from "./use-form-value";
 
 type Styled<Props> = Omit<Props, "className"> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -53,39 +53,42 @@ export interface SelectOption<Value extends string = string> {
 }
 
 export interface SelectFromOptionsProps<Value extends string> {
-  /** The options of a plain list. Write groups, several values and rows of your own as children instead. */
+  /** Options for a flat list. Render groups, multi-column values, or custom rows as children instead. */
   readonly options: readonly SelectOption<Value>[];
-  /** The name of the field, for a screen reader, where no label stands beside it. */
+  /** The accessible name of the select when no visible label is rendered. */
   readonly label: string;
-  /** The value, where the app keeps it. Change it in `onValueChange`. */
+  /** The controlled input value. Update it in `onValueChange`. */
   readonly value?: Value | undefined;
-  /** The value it begins with; from then on it keeps it itself. */
+  /** The initial input value, when uncontrolled. */
   readonly defaultValue?: Value;
-  /** Called with the value that was chosen, also when it is the one chosen already. */
+  /** Called with the selected value, including when reselecting the current value. */
   readonly onValueChange?: (value: Value) => void;
-  /** The name under which the form sends the value. */
+  /** The field name submitted with form data. */
   readonly name?: string;
-  /** Has to be filled in before the form can be sent. */
+  /** Requires a value before the form can be submitted. */
   readonly required?: boolean;
-  /** What stands in the field while nothing is chosen. */
+  /** Text shown in the field when nothing is selected. */
   readonly placeholder?: string;
-  /** Makes the menu a table: what the figures are per, then the name of each figure. */
+  /** Formats the popup menu as a table, specifying the unit description followed by column headers. */
   readonly columns?: OptionColumnsProps;
-  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
+  /**
+   * Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and
+   * tables.
+   */
   readonly size?: FieldSize;
-  /** The side it opens on. Where it has no room there, it takes the other one. */
+  /** Preferred side of the trigger to open on, flipping automatically when space is insufficient. */
   readonly side?: OptionSide;
-  /** The edge of the trigger it lines up with, or its middle. */
+  /** Alignment along the trigger edge, or centered. */
   readonly align?: OptionAlign;
-  /** The distance to the trigger, in pixels. */
+  /** Gap between the trigger and popup, in pixels. */
   readonly sideOffset?: number;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
-  /** Adds classes to the menu. */
+  /** CSS classes added to the popup menu. */
   readonly menuClassName?: string;
   readonly children?: undefined;
 }
@@ -243,9 +246,12 @@ function SelectRoot<Value, Multiple extends boolean | undefined = false>({
 export interface SelectTriggerProps extends Styled<
   ComponentProps<typeof BaseSelect.Trigger>
 > {
-  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
+  /**
+   * Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and
+   * tables.
+   */
   readonly size?: FieldSize;
-  /** Before the text, such as an icon. */
+  /** Content placed before the input text, such as an icon. */
   readonly leading?: ReactNode;
 }
 
@@ -286,15 +292,15 @@ export function SelectValue({ className, ...rest }: SelectValueProps) {
 export interface SelectContentProps extends Styled<
   ComponentProps<typeof BaseSelect.Popup>
 > {
-  /** The side it opens on. Where it has no room there, it takes the other one. */
+  /** Preferred side of the trigger to open on, flipping automatically when space is insufficient. */
   readonly side?: OptionSide;
-  /** The edge of the trigger it lines up with, or its middle. */
+  /** Alignment along the trigger edge, or centered. */
   readonly align?: OptionAlign;
-  /** The distance to the trigger, in pixels. */
+  /** Gap between the trigger and popup, in pixels. */
   readonly sideOffset?: number;
-  /** Makes the menu a table, in which each item brings one of its `cells` for every name. */
+  /** Formats the popup menu as a table where each item renders one of its `cells` per column. */
   readonly columns?: OptionColumnsProps;
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer;
 }
 

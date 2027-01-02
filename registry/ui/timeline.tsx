@@ -36,11 +36,11 @@ const TimelineContext = createContext<Place>({
 
 export interface TimelineProps extends ComponentProps<"ol"> {
   /**
-   * Joins the marks by a line, for what follows one another, such as releases. Without it each entry stands for itself,
-   * as in a talk.
+   * Connects timeline markers with a vertical line for sequential events like releases. By default, entries appear
+   * standalone, as in a discussion.
    */
   readonly line?: boolean;
-  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
+  /** The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering. */
   readonly timeZone?: string;
 }
 
@@ -78,29 +78,29 @@ function Entries({
 }
 
 export interface TimelineItemProps extends Omit<ComponentProps<"li">, "title"> {
-  /** Who said or did it. Their avatar is the mark, unless there is another one. */
+  /** The actor's name, whose generated avatar serves as the marker unless overridden. */
   readonly by?: string;
-  /** What stays the same about them, such as an id. It chooses their drawing; without it `by` does. */
+  /** A stable identifier used to pick a consistent avatar illustration; defaults to `by`. */
   readonly byId?: string;
-  /** The name of one drawing for them, instead of the one chosen by `byId`. */
+  /** A specific avatar illustration name, overriding the one derived from `byId`. */
   readonly face?: AvatarFace;
-  /** What happened: a sentence that goes on after `by`, or the title of the text below it. */
+  /** The event summary: either a phrase continuing after `by`, or a heading above the body content. */
   readonly title?: ReactNode;
-  /** When it was. A number is written as day and time; anything else stands there as it is. */
+  /** The event timestamp; numeric values format as date and time, while other nodes render as provided. */
   readonly at?: ReactNode;
-  /** At the end of the line of the title, such as a badge. */
+  /** Content at the end of the title row, such as a badge. */
   readonly trailing?: ReactNode;
-  /** The filled sign of a state as the mark, such as `success` for what is solved. */
+  /** Renders a filled status icon as the marker, such as `success` for a resolved item. */
   readonly tone?: StateTone;
-  /** An icon as the mark, for what is no state. */
+  /** An icon used as the marker for non-status events. */
   readonly icon?: LucideIcon;
-  /** In place of a sign or an icon, such as an `Avatar` with a picture. */
+  /** Custom leading marker replacing the status sign or icon, such as an image `Avatar`. */
   readonly leading?: ReactNode;
-  /** Small buttons below the text. */
+  /** Compact action buttons rendered below the body. */
   readonly actions?: ReactNode;
-  /** Further entries that answer this one. */
+  /** Nested timeline entries replying to this item. */
   readonly replies?: ReactNode;
-  /** Your own words for the line over the replies. */
+  /** Overrides the default text for the replies heading. */
   readonly repliesLabel?: string;
 }
 

@@ -26,6 +26,7 @@ import { loadsAhead, nothingToLoad } from "./loading";
 import { usePackageManager } from "./package-manager";
 import { PageEnd } from "./page-end";
 import { ViewSkeleton } from "./page-skeletons";
+import { partLists } from "./part-lists";
 import { pageOf, type PartView, propsCode } from "./pages";
 import { frameTexts } from "./texts";
 
@@ -140,7 +141,7 @@ function PartHead({ demo, view }: PartHeadProps) {
               onValueChange={(next) => {
                 location.hash = `#/${demo.name}${next === "props" ? "/props" : ""}`;
               }}
-              {...loadsAhead(propsCode)}
+              {...loadsAhead(propsCode, partLists[language])}
             />
           </div>
         )}
@@ -178,6 +179,8 @@ export function PartPage({
   leaves,
 }: PartPageProps) {
   const Props = useLazyModule(view === "props" ? propsCode : nothingToLoad);
+  const words = partLists[useLanguage()];
+  const list = useLazyModule(view === "props" ? words : nothingToLoad);
   const page = pageOf(asked);
   const next = page.kind === "part" ? page : { demo, view };
   return (
@@ -190,7 +193,7 @@ export function PartPage({
         loading={
           leaves ||
           Samples === undefined ||
-          (view === "props" && Props === undefined)
+          (view === "props" && (Props === undefined || list === undefined))
         }
         skeleton={
           <ScrollArea className="pv-fill">
@@ -205,7 +208,7 @@ export function PartPage({
             <DemoBoundary name={demo.name}>
               {view === "samples"
                 ? Samples && <SamplesIn Samples={Samples} />
-                : Props && <Props name={demo.name} />}
+                : Props && list && <Props page={list[demo.name]} />}
             </DemoBoundary>
           </article>
           <PageEnd after={demo} />

@@ -27,23 +27,26 @@ import { useUiLocale, useUiText } from "./ui-text";
 import "./context-meter.css";
 
 export interface ContextMeterProps {
-  /** How much is taken, in tokens. */
+  /** Consumed context size, in tokens. */
   readonly used: number;
-  /** How much there is room for, in tokens. */
+  /** Maximum context capacity, in tokens. */
   readonly limit: number;
-  /** What takes the room, as pairs of name and amount: the conversation, files, instructions. */
+  /**
+   * Token breakdown by category as `[name, amount]` pairs, such as conversation history, files, and system
+   * instructions.
+   */
   readonly parts?: readonly (readonly [name: string, amount: number])[];
-  /** Below the parts, such as what to do when little is left. */
+  /** Helper content below the breakdown, such as guidance when nearing the token limit. */
   readonly note?: ReactNode;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** The side the card with the parts opens on. */
+  /** Preferred side of the ring where the breakdown popup opens. */
   readonly side?: PreviewCardContentProps["side"];
-  /** Which edge of the ring the card lines up with. */
+  /** Alignment of the popup relative to the ring. */
   readonly align?: PreviewCardContentProps["align"];
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
 }
 

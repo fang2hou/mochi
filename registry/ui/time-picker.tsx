@@ -54,21 +54,21 @@ const timesName: ByLanguage<(label: string) => string> = {
 };
 
 interface TimePickerOwnProps extends PickerFieldOwnProps {
-  /** The minutes from one time to the next. */
+  /** The interval between consecutive time slots, in minutes. */
   readonly step?: number;
-  /** The first time that can be chosen, as `09:00`. */
+  /** The earliest selectable time, formatted as `09:00`. */
   readonly min?: string;
-  /** The last time that can be chosen, as `18:00`. */
+  /** The latest selectable time, formatted as `18:00`. */
   readonly max?: string;
-  /** Says which times are taken. They stay in view and cannot be chosen; only a range may end at one. */
+  /** Marks matching times as booked; they remain visible and unselectable, except as the end of a range. */
   readonly unavailable?: (time: string) => boolean;
-  /** Shows the times open in the page, such as beside a calendar, instead of behind a field. */
+  /** Renders the time list directly on the page, such as beside a calendar, rather than inside a popup. */
   readonly inline?: boolean;
-  /** Shows the button that empties the choice. */
+  /** Shows a button to clear the current selection. */
   readonly clearable?: boolean;
-  /** Your own words for the button that empties the choice. */
+  /** Overrides the default label of the clear button. */
   readonly clearLabel?: string;
-  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
+  /** The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale. */
   readonly locale?: string;
 }
 
@@ -81,19 +81,22 @@ interface TimeChoice {
 }
 
 interface ClockRangeChoice {
-  /** `range` asks for a start and an end, sent as `10:00/11:30`. An end before the start is on the next day. */
+  /**
+   * Pass `range` to select start and end times formatted as `10:00/11:30`; an end earlier than the start wraps to the
+   * next day.
+   */
   readonly mode: "range";
-  /** The start and the end, where the app keeps them. */
+  /** The controlled start and end times. */
   readonly value?: ClockRange | undefined;
-  /** The start and the end it begins with. */
+  /** The initial start and end times, when uncontrolled. */
   readonly defaultValue?: ClockRange;
-  /** Called at every choice with both times, or with two empty ones when the range is cleared. */
+  /** Called on each selection with both times, or with two empty strings when cleared. */
   readonly onValueChange?: (value: ClockRange) => void;
-  /** Your own words for the start. */
+  /** Overrides the default text for the start time. */
   readonly startLabel?: string;
-  /** Your own words for the end. */
+  /** Overrides the default text for the end time. */
   readonly endLabel?: string;
-  /** Your own words for an end that is on the next day. */
+  /** Overrides the default text indicating an end time on the next day. */
   readonly nextDayLabel?: string;
 }
 

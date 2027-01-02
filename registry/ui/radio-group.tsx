@@ -18,7 +18,7 @@ export interface RadioGroupProps<Value> extends Omit<
   BaseRadioGroup.Props<Value>,
   "className"
 > {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 
@@ -49,9 +49,9 @@ export interface RadioProps extends Omit<
   ComponentProps<typeof BaseRadio.Root>,
   "className"
 > {
-  /** Its name where no visible text stands beside it in a `FormControlLabel`. */
+  /** The accessible name when no visible label is provided via `FormControlLabel`. */
   readonly label?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 
@@ -69,30 +69,34 @@ export interface RadioTileProps extends Omit<
   ComponentProps<typeof BaseRadio.Root>,
   "className"
 > {
-  /** The name of the choice in a word or two: a size, a colour, a time. */
+  /** The short option name, in a word or two, such as a size, color, or time. */
   readonly children: ReactNode;
-  /** What it looks like, as a CSS background: a colour, a gradient or a picture. */
+  /** A visual preview as a CSS background value: a color, gradient, or image. */
   readonly swatch?: string;
-  /** A quiet line below the name, such as the price. */
+  /** Secondary text shown below the name, such as a price. */
   readonly note?: ReactNode;
   /**
-   * How it differs from the chosen one, such as “+30 min”, worked out anew with every choice. Use a `TextMorph` for
-   * each.
+   * Differences compared to the selected option, such as “+30 min”, recalculated on each selection. Wrap each item in a
+   * `TextMorph`.
    */
   readonly differences?: readonly ReactNode[];
-  /** Why an agent suggests it, in a few words. */
+  /** A brief explanation of why an agent recommends this option. */
   readonly reason?: ReactNode;
-  /** Marks the one you recommend, at most one in a group. A text replaces the built-in word, such as “Best price”. */
+  /**
+   * Marks the recommended option, for at most one item per group. Pass a string to replace the default badge text, such
+   * as “Best price”.
+   */
   readonly recommended?: boolean | string;
-  /** Says that it cannot be had any more. A text stands in place of the note, such as “Back in May”. */
+  /** Marks the option as unavailable. Pass a string to replace the note, such as “Back in May”. */
   readonly gone?: boolean | string;
-  /** Your own words for a choice that cannot be had any more. */
+  /** Overrides the default text for an unavailable option. */
   readonly goneText?: string;
   /**
-   * For the last tile, the way out of the list, such as “Another address”. Alone in its row it is as wide as the group.
+   * Marks the final tile as a fallback choice, such as “Another address”. Spans the full group width when alone on its
+   * row.
    */
   readonly other?: boolean;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 

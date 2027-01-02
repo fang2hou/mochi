@@ -14,13 +14,13 @@ Files: `stat-tile.tsx`, `stat-tile.css`. Comes with: `part`, `skeleton`, `surfac
 
 - `StatGroup`: plus the props of `<dl>`
 - `StatTile`: plus the props of `<div>` and `render`
-  - `label: ReactNode`: What the figure is.
-  - `value: ReactNode`: The figure. `undefined` shows a skeleton while it loads.
-  - `unit?: ReactNode`: After the figure and smaller, such as `%` or “hours”.
-  - `note?: ReactNode`: A quiet line below the figure.
-  - `change?: ReactNode`: A `StatChange` below the figure. `null` keeps its line free while it loads.
-  - `primary?: boolean`: Stresses the figure the group is about, by a ground.
-  - `wrap?: boolean`: Lets the value break its line, for words or two amounts.
+  - `label: ReactNode`: The metric name.
+  - `value: ReactNode`: The metric figure, or `undefined` to show a loading skeleton.
+  - `unit?: ReactNode`: A smaller unit shown after the figure, such as `%` or “hours”.
+  - `note?: ReactNode`: Secondary text shown below the figure.
+  - `change?: ReactNode`: A `StatChange` element below the figure, or `null` to reserve its row height while loading.
+  - `primary?: boolean`: Highlights the primary metric in a group with a subtle background.
+  - `wrap?: boolean`: Allows the value to wrap across lines. Use it for text values or paired amounts.
 
 ## Sample
 

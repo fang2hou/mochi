@@ -13,16 +13,16 @@ Files: `code-block.tsx`, `code-block.css`. Comes with: `copy-button`, `part`, `s
 ## Components
 
 - `CodeBlock`: plus the props of `<figure>`
-  - `code: string`: The code that is shown and copied.
-  - `fileName?: string`: The name of the file, over the code.
-  - `children?: ReactNode`: The same code coloured by a highlighter of yours. `data-kind` on its spans (`keyword`, `string`, `comment`, `constant`, `name`) gives them our colours.
-  - `maxRows?: number`: The greatest height in lines. Longer code scrolls inside.
-  - `label?: string`: What the code is, for a screen reader, where no file name says it.
-  - `copyLabel?: string`: Your own words for the button that copies.
+  - `code: string`: Raw source string displayed and copied to the clipboard.
+  - `fileName?: string`: File name displayed in the header bar above the code.
+  - `children?: ReactNode`: Pre-highlighted code elements; add `data-kind` (`keyword`, `string`, `comment`, `constant`, `name`) to spans to apply theme syntax colors.
+  - `maxRows?: number`: Maximum visible line count before scrolling vertically.
+  - `label?: string`: Accessible description of the snippet when no file name header is present. Read by screen readers.
+  - `copyLabel?: string`: Overrides the default label of the copy button.
 - `CodeCommand`: plus the props of `<div>`
-  - `command: string`: The command that is shown and copied. Line breaks in it are shown as spaces.
-  - `label?: string`: What the code is, for a screen reader, where no file name says it.
-  - `copyLabel?: string`: Your own words for the button that copies.
+  - `command: string`: Shell command displayed and copied; embedded newlines render as spaces.
+  - `label?: string`: Accessible description of the snippet when no file name header is present. Read by screen readers.
+  - `copyLabel?: string`: Overrides the default label of the copy button.
 - `CodeLines`
 - `CommandLine`
 

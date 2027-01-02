@@ -15,17 +15,17 @@ export type ChipTone =
 
 export interface ChipProps extends PartProps<"span"> {
   /**
-   * The colour: `danger`, `warning` and `success` for states, `accent` for what is chosen, `ai` for an agent, `quiet`
-   * for less.
+   * Color theme: `danger`, `warning`, or `success` for statuses, `accent` for active selections, `ai` for agents, and
+   * `quiet` for subtle tags.
    */
   readonly tone?: ChipTone;
-  /** Before the text, such as an icon or an `Avatar`. */
+  /** Content before the label, such as an icon or `Avatar`. */
   readonly leading?: ReactNode;
-  /** After the text, such as a count. */
+  /** Content after the label, such as a count. */
   readonly trailing?: ReactNode;
-  /** Called by a button at its end that takes it off, such as a filter. Without it there is no button. */
+  /** Called when the trailing remove button is pressed, such as clearing a filter. Omit it to hide the button. */
   readonly onRemove?: () => void;
-  /** Your own words for the button that takes it off. */
+  /** Overrides the default label of the remove button. */
   readonly removeLabel?: string;
 }
 

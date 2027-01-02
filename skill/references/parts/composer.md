@@ -13,32 +13,32 @@ Files: `composer.tsx`, `composer.css`. Comes with: `agent-icons`, `button`, `com
 ## Components
 
 - `Composer`: plus the props of `<textarea>`
-  - `onSend: (value: string) => void`: Called with the text on Enter or by the button. With `value` the app empties the field itself.
-  - `working?: boolean`: Says that the agent is working: the button stops it, and Enter waits.
-  - `onStop?: () => void`: Called by the button that stops the agent while it is `working`.
-  - `onQueue?: (value: string) => void`: Called with what is written while the agent works, to be sent after its answer. Without it nothing can be sent meanwhile.
-  - `onTalk?: () => void`: Called to begin a spoken conversation. The button offers it as long as there is nothing to send.
-  - `attachments?: ReactNode`: Over the text, such as an `AttachmentList`.
-  - `onFiles?: (files: readonly File[]) => void`: Called with files that are pasted into the text or dropped on the box. Without it the browser does what it always does.
-  - `tools?: ReactNode`: At the start of the row below the text, such as a button to attach a file or a menu.
-  - `voice?: ReactNode`: Beside the send button, such as a `DictationButton`.
-  - `row?: ReactNode`: Takes the place of the whole row for a while, such as `Dictation`. The text is then shown and cannot be written.
-  - `uncertain?: string`: Words that are still being recognised, quieter and after the text. Only with `row`.
-  - `sendable?: boolean`: Says whether there is something to send, where the text alone does not tell, such as a file or one still on its way.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `sendLabel?: string`: Your own words for the button that sends.
-  - `stopLabel?: string`: Your own words for the button that stops the agent.
-  - `queueLabel?: string`: Your own words for the button that puts the text into the queue.
-  - `talkLabel?: string`: Your own words for the button that begins to talk.
-  - `dropLabel?: string`: Your own words for the hint while a file is held over the box.
-  - `value?: string`: The value, where the app keeps it. Change it in `onValueChange`.
-  - `defaultValue?: string`: The value it begins with; from then on it keeps it itself.
-  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
-  - `minRows?: number`: The least height in lines. It grows with its text up to `maxRows`.
-  - `maxRows?: number`: The greatest height in lines; after that the text scrolls.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
-  - `inputClassName?: string`: Adds classes to the text in the field.
+  - `onSend: (value: string) => void`: Called with the message text on Enter or send button press; clear controlled `value` in your handler.
+  - `working?: boolean`: Indicates the agent is generating: switches the primary button to stop and disables Enter submission.
+  - `onStop?: () => void`: Called when the stop button is pressed while `working` is `true`.
+  - `onQueue?: (value: string) => void`: Called with a follow-up message submitted while the agent works to queue it next. Omit it to disable sending while busy.
+  - `onTalk?: () => void`: Called to start live voice mode, shown on the action button whenever the input is empty.
+  - `attachments?: ReactNode`: Content rendered above the text input, such as an `AttachmentList`.
+  - `onFiles?: (files: readonly File[]) => void`: Called with files pasted or dropped onto the composer. By default, standard browser paste and drop behavior applies.
+  - `tools?: ReactNode`: Controls placed at the start of the bottom toolbar, such as an attachment button or model menu.
+  - `voice?: ReactNode`: Voice control placed beside the send button, such as a `DictationButton`.
+  - `row?: ReactNode`: Temporarily replaces the bottom toolbar row (for example with `Dictation`), making the text read-only.
+  - `uncertain?: string`: In-progress speech recognition transcript rendered in a muted style after committed text; active only when `row` is set.
+  - `sendable?: boolean`: Overrides whether submission is enabled when text alone cannot tell, such as with attachments or pending uploads.
+  - `label?: string`: Overrides the default accessible name.
+  - `sendLabel?: string`: Overrides the default label of the send button.
+  - `stopLabel?: string`: Overrides the default label of the stop button.
+  - `queueLabel?: string`: Overrides the default label of the queue message button.
+  - `talkLabel?: string`: Overrides the default label of the voice conversation button.
+  - `dropLabel?: string`: Overrides the default text for the dropzone overlay while dragging files over the composer.
+  - `value?: string`: The controlled input value. Update it in `onValueChange`.
+  - `defaultValue?: string`: The initial input value, when uncontrolled.
+  - `onValueChange?: (value: string) => void`: Called with the next value whenever the selection changes.
+  - `minRows?: number`: Minimum height in text lines, auto-expanding with input up to `maxRows`.
+  - `maxRows?: number`: Maximum height in text lines before the input scrolls internally.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
+  - `inputClassName?: string`: Adds CSS classes to the inner text input element.
 
 ## Sample
 

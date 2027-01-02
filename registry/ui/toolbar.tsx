@@ -19,7 +19,7 @@ type Part<T extends React.ElementType> = Omit<
   ComponentProps<T>,
   "className"
 > & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -110,11 +110,11 @@ interface ToolbarIconButtonProps extends Omit<
   Part<typeof Primitive.Button>,
   "children" | "render"
 > {
-  /** The icon of the tool. */
+  /** The icon representing the tool. */
   readonly icon: LucideIcon;
-  /** What the tool does. A screen reader says it, and the tooltip shows it. */
+  /** Describes what the tool does, announced by screen readers and shown in the tooltip. */
   readonly label: string;
-  /** Says whether the tool is on. Leave it out for one that only acts. */
+  /** Indicates whether the toggleable tool is active. Omit it for stateless action buttons. */
   readonly pressed?: boolean;
 }
 
@@ -144,9 +144,9 @@ export function ToolbarIconButton({
 }
 
 interface ToolbarButtonProps extends Part<typeof Primitive.Button> {
-  /** Before the text, such as an icon. */
+  /** Content placed before the input text, such as an icon. */
   readonly leading?: ReactNode;
-  /** After the text, such as an arrow. */
+  /** Trailing element after the label, such as a disclosure arrow. */
   readonly trailing?: ReactNode;
 }
 

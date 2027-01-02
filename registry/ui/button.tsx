@@ -28,17 +28,20 @@ type BaseButtonProps = Readonly<
 
 export interface ButtonProps extends BaseButtonProps {
   /**
-   * `primary` for the one main action, `secondary` beside it, `ghost`, `quiet` and `plain` for less, `danger` for what
-   * deletes.
+   * Visual prominence: `primary` for the main call to action, `secondary` alongside it, `ghost`, `quiet`, or `plain`
+   * for lower emphasis, and `danger` for destructive actions.
    */
   readonly tone: ButtonTone;
-  /** `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control. */
+  /**
+   * The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested
+   * inside another control.
+   */
   readonly size?: ButtonSize;
-  /** Before the text, mostly an `Icon`. */
+  /** Content placed before the label, typically an `Icon`. */
   readonly leading?: ReactNode;
-  /** After the text, such as an arrow or a count. */
+  /** Content placed after the label, such as an arrow or count. */
   readonly trailing?: ReactNode;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 
@@ -80,26 +83,29 @@ export type IconButtonTone =
   "primary" | "quiet" | "plain" | "ghost" | "secondary" | "danger" | "success";
 
 export interface IconButtonProps extends BaseButtonProps {
-  /** What the button does. A screen reader says it, and the tooltip shows it. */
+  /** Describes the button action; announced by screen readers and shown in the tooltip. */
   readonly label: string;
-  /** `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control. */
+  /**
+   * The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested
+   * inside another control.
+   */
   readonly size?: ButtonSize;
   /**
-   * `plain` shows its ground only under the pointer, `quiet` and `secondary` always; `primary` is for the one main
-   * action.
+   * Visual style: `plain` shows a background only on hover, `quiet` and `secondary` always show a background, and
+   * `primary` marks the main action.
    */
   readonly tone?: IconButtonTone;
-  /** How many there are of it, written beside the icon: what is in the basket, what is new. */
+  /** A numeric badge shown next to the icon, such as cart items or unread notifications. */
   readonly count?: number;
-  /** Shows `label` in a tooltip. Turn it off where the same words stand beside the button. */
+  /** Displays `label` in a tooltip on hover. Set to `false` when the same label is already visible nearby. */
   readonly tooltip?: boolean;
-  /** Where the tooltip lines up; `end` for a button at the right edge of the window. */
+  /** Horizontal alignment of the tooltip; use `end` near the right viewport edge. */
   readonly tooltipAlign?: "center" | "end";
-  /** The side the tooltip shows on; `top` for a button with something important below it. */
+  /** Preferred side for the tooltip; use `top` when important content sits directly below the button. */
   readonly tooltipSide?: "bottom" | "top";
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** The icon, or anything else that stands for what the button does. */
+  /** The icon or symbol representing the button action. */
   readonly children: ReactNode;
 }
 

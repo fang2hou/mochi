@@ -26,13 +26,13 @@ import "./list.css";
 
 export interface ListLayout {
   /**
-   * The columns all rows share, as `grid-template-columns`. The first that stretches is the title; the last ones go
-   * below it first.
+   * Shared column track definition as `grid-template-columns`. The first flexible track holds the title, and trailing
+   * columns wrap underneath first.
    */
   readonly columns?: string;
-  /** How many icon buttons a row can show at its end. Their room is kept free in every row. */
+  /** Number of trailing icon button slots reserved on every row to keep alignment consistent. */
   readonly actions?: number;
-  /** Ends every row in an arrow, for rows that open something. */
+  /** Appends a trailing chevron to every row. Use it for rows that navigate or open details. */
   readonly arrow?: boolean;
 }
 
@@ -92,11 +92,11 @@ const layoutAttributes = ({ columns, arrow }: ListLayout, count?: number) => ({
 });
 
 export interface ListProps extends ComponentProps<"ul">, ListLayout {
-  /** Draws lines between the rows, for long lists of records, instead of a small gap. */
+  /** Separates rows with hairline dividers instead of spacing. Use it for long lists of records. */
   readonly divided?: boolean;
-  /** `compact` for rows of one line in a panel, `regular` for rows with a title and a description. */
+  /** `compact` for single-line rows in side panels; `regular` for rows with a title and description. */
   readonly size?: "regular" | "compact";
-  /** Lets a ground slide to the chosen row, for the places of an app. Keep 4 px free at both sides. */
+  /** Animates a sliding selection background across rows for app navigation; leave 4 px of horizontal clearance. */
   readonly highlight?: boolean;
 }
 
@@ -165,7 +165,7 @@ export function ListHeader({
 }
 
 export interface ListItemProps extends ComponentProps<"li"> {
-  /** Closes the row that was removed. Take it out of the list after `listLeaveMs`. */
+  /** Triggers the collapse exit animation on a removed row; unmount it after `listLeaveMs`. */
   readonly leaving?: boolean;
 }
 
@@ -187,11 +187,11 @@ export function ListItem({
 }
 
 export interface ListRowProps extends PartProps<"button"> {
-  /** Marks the row that is open or chosen. */
+  /** Marks the row as currently open or selected. */
   readonly selected?: boolean;
-  /** Says that the content of the row is on its way. */
+  /** Indicates that the row's content is loading or in progress. */
   readonly busy?: boolean;
-  /** Puts a dot before a row nobody has read yet. It fades once this is `false`. */
+  /** Shows an unread indicator dot before the row that fades out when set to `false`. */
   readonly unread?: boolean;
 }
 
@@ -269,7 +269,7 @@ export function ListRowActions({
   always = false,
   ...rest
 }: PartProps<"div"> & {
-  /** Shows the buttons at all times, and not only while the row is pointed at or has the focus. */
+  /** Keeps row action buttons always visible instead of revealing them only on hover or focus. */
   readonly always?: boolean;
 }) {
   const attributes = { "data-always": always ? "" : undefined };
@@ -277,19 +277,18 @@ export function ListRowActions({
 }
 
 export interface ListTextProps extends Omit<ComponentProps<"span">, "title"> {
-  /** The name of the row. */
+  /** The primary label of the row. */
   readonly title: ReactNode;
-  /** A second, quieter line below the title. */
+  /** Secondary muted text shown below the title. */
   readonly description?: ReactNode;
-  /** How many wait there. In a narrow rail it becomes a dot. */
+  /** Pending count badge, collapsing into a dot inside a narrow rail. */
   readonly count?: ReactNode;
-  /** A short text at the end of the first line, such as a time. */
+  /** Short metadata at the end of the first line, such as a timestamp. */
   readonly meta?: ReactNode;
-  /** A badge at the end of the row. It goes below the words where there is no room beside them. */
+  /** Trailing status badge that wraps below the text when horizontal space runs out. */
   readonly status?: ReactNode;
   /**
-   * How many lines the title and the description may take before they end in an ellipsis, or `free`. A tooltip shows
-   * the whole text.
+   * Maximum lines for the title and description before truncating with an ellipsis and tooltip, or `free` for no limit.
    */
   readonly lines?: TextLines;
 }

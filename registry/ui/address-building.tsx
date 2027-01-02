@@ -9,13 +9,13 @@ import { textIn } from "./locale";
 import { useUiLocale } from "./ui-text";
 
 export interface AddressBuildingProps {
-  /** The label over the field; without it the built-in one for the building. */
+  /** The label above the field. Defaults to the built-in building label. */
   readonly label?: ReactNode;
-  /** Stands after the label, in place of the built-in “optional”. */
+  /** Content shown after the label, replacing the built-in “optional” note. */
   readonly note?: ReactNode;
-  /** An example in the empty field. */
+  /** Example text shown when the field is empty. */
   readonly placeholder?: string;
-  /** What is wrong with the building, shown below the field. */
+  /** Validation error message for the building, shown below the field. */
   readonly error?: string;
 }
 

@@ -26,21 +26,23 @@ const changing: ByLanguage<(name: string) => string> = {
 };
 
 export interface AddressPathProps {
-  /** The places known so far, from the largest to the smallest. */
+  /** The selected administrative places in order from largest to smallest. */
   readonly path: Path;
-  /** The language the names are written in, as a tag such as `ja`. */
+  /** The BCP 47 language tag for place names, such as `ja`. */
   readonly language: string;
-  /** How many places stand before the level that is open; those after it are given up by the next choice. */
+  /**
+   * The number of selected places preceding the active level; any deeper selections are replaced on the next choice.
+   */
   readonly current?: number;
-  /** The pieces that have just been added and where the last one was pressed, so that its name moves from there. */
+  /** Newly added path segments and the screen position of the last pressed option for entrance animation. */
   readonly arrival?: AddressArrival;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Lets the Tab key reach the last piece, for when nothing else of the names can be reached. */
+  /** Makes the last segment reachable via Tab when no further place options are focusable. */
   readonly isStop?: boolean;
-  /** Called with the index of the piece that was pressed, to go back to its level. */
+  /** Called with the index of a pressed segment to return to that administrative level. */
   readonly onPiece: (index: number) => void;
-  /** Called when the keyboard leaves the pieces, to put the caret back into the field. */
+  /** Called when keyboard navigation exits the segments so focus can return to the text input. */
   readonly onLeave: () => void;
 }
 

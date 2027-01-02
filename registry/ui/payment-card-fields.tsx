@@ -103,32 +103,34 @@ export interface PaymentCardFieldsProps extends Omit<
   ComponentProps<"div">,
   "defaultValue" | "onChange"
 > {
-  /** The details of the card, where the app keeps them. */
+  /** The controlled payment card field values. */
   readonly value?: PaymentCardDetails | undefined;
-  /** The details of the card it begins with. */
+  /** The initial payment card field values, when uncontrolled. */
   readonly defaultValue?: PaymentCardDetails;
-  /** Called with all details whenever one of them changes. */
+  /** Called with the complete card details object whenever any field changes. */
   readonly onValueChange?: (value: PaymentCardDetails) => void;
   /**
-   * Called with the field that has the focus, to show the same on a `PaymentCard` beside it, or `undefined` without
-   * one.
+   * Called with the currently focused field key to highlight it on a companion `PaymentCard`, or `undefined` on blur.
    */
   readonly onPartChange?: (part: PaymentCardPart | undefined) => void;
-  /** What is wrong, by the name of the field, shown below each. */
+  /** Validation error messages keyed by card field name and displayed beneath each input. */
   readonly errors?: Readonly<Partial<Record<PaymentCardPart, string>>>;
-  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
+  /**
+   * Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and
+   * tables.
+   */
   readonly size?: FieldSize;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Your own words for the field for the number. */
+  /** Overrides the default text for the card number field label. */
   readonly numberLabel?: string;
-  /** Your own words for the field for the name. */
+  /** Overrides the default text for the cardholder name field label. */
   readonly nameLabel?: string;
-  /** Your own words for the field for the expiry date. */
+  /** Overrides the default text for the expiration date field label. */
   readonly expiryLabel?: string;
-  /** Your own words for the field for the security code. */
+  /** Overrides the default text for the security code field label. */
   readonly codeLabel?: string;
-  /** The hint in the empty field for the expiry date, such as `MM/YY`. */
+  /** Placeholder format hint inside the empty expiration date field, such as `MM/YY`. */
   readonly expiryHint?: string;
 }
 
@@ -284,7 +286,7 @@ export function PaymentCardFields({
 }
 
 export interface PaymentCardFormProps extends PaymentCardFieldsProps {
-  /** How the card beside the fields looks, with the props of `PaymentCard`. */
+  /** Visual options forwarded to the companion `PaymentCard` preview. */
   readonly card?: Pick<
     PaymentCardProps,
     "accepted" | "color" | "marks" | "markTone" | "tilt"

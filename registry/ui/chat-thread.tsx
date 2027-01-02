@@ -42,30 +42,33 @@ export interface ChatThreadProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** One `ChatThreadItem` for each message or marker, each as a direct child. */
+  /** Direct `ChatThreadItem` children representing each message or divider in the conversation. */
   readonly children?: ReactNode;
-  /** Below the part that scrolls and as wide as its column, such as suggestions and a `Composer`. */
+  /**
+   * Pinned content below the scroll viewport matching the thread column width, such as prompt suggestions and a
+   * `Composer`.
+   */
   readonly footer?: ReactNode;
-  /** Where a saved conversation opens: at the `last-turn`, at its `end` or at its `start`. */
+  /** Initial scroll anchor when opening an existing thread: `last-turn`, `end`, or `start`. */
   readonly openAt?: ChatThreadStart;
-  /** Keeps the newest text in view while the reader is at its end. */
+  /** Follows incoming content automatically while scrolled to the bottom. */
   readonly autoScroll?: boolean;
-  /** Says that an answer is on its way, on the button that leads back to the end. */
+  /** Indicates active response generation on the scroll-to-bottom button. */
   readonly streaming?: boolean;
   /**
-   * Called to load earlier messages, shortly before the reader gets to the first one or by a button. Without it there
-   * are none.
+   * Called to fetch older messages when scrolling near the top or pressing the load button. Omit it when no earlier
+   * history exists.
    */
   readonly onLoadEarlier?: () => void;
-  /** Shows that earlier messages are on their way. */
+  /** Shows a loading indicator while older messages are being fetched. */
   readonly loadingEarlier?: boolean;
-  /** Takes the functions that move the thread from outside, such as `scrollToEnd` and `scrollToMessage`. */
+  /** Ref populated with imperative scroll helpers such as `scrollToEnd` and `scrollToMessage`. */
   readonly actionsRef?: Ref<ChatThreadActions>;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the button that leads to the newest message. */
+  /** Overrides the default label of the button that scrolls to the latest message. */
   readonly latestLabel?: string;
-  /** Your own words for the button that loads earlier messages. */
+  /** Overrides the default label of the load earlier messages button. */
   readonly earlierLabel?: string;
 }
 
@@ -289,9 +292,9 @@ function Earlier({ view, column, loading, onLoad, children }: EarlierProps) {
 }
 
 export interface ChatThreadItemProps extends Omit<PartProps<"div">, "id"> {
-  /** The id of the message, for `scrollToMessage`. It stays the same while an answer is written. */
+  /** Stable message identifier targeted by `scrollToMessage`, preserved across streaming updates. */
   readonly message: string;
-  /** Marks the reader's own question: once sent, it goes to the top and its answer grows below it. */
+  /** Marks a user prompt so sending scrolls it to the top while the response streams beneath it. */
   readonly startsTurn?: boolean;
 }
 

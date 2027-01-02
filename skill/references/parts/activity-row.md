@@ -11,20 +11,20 @@ Files: `activity-row.tsx`, `activity-row.css`. Comes with: `announcement`, `coll
 ## Components
 
 - `ActivityIcon`
-  - `state: AgentStepState`: Where the step is: `waiting`, `running`, `done` or `failed`.
-  - `icon?: LucideIcon`: In place of the check, for a line whose kind matters more than how it ended.
+  - `state: AgentStepState`: The current step status: `waiting`, `running`, `done`, or `failed`.
+  - `icon?: LucideIcon`: Replaces the status checkmark with a custom icon. Use it for rows where the action type matters more than the outcome.
 - `ActivityRow`: plus the props of `<div>`
-  - `text: string`: What it does or did, in one sentence.
-  - `lead?: string`: Who does it, before the sentence.
-  - `variants?: readonly string[]`: The other forms the sentence takes. The widest keeps the room, so that the time after it does not move.
-  - `strong?: boolean`: Writes the sentence stronger, for a line that leads those below it.
-  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
-  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
-  - `detail?: ReactNode`: What opens below the line, such as the input and the output. Without it the line is no button.
-  - `open?: boolean`: Opens and closes it from outside. Change it in `onOpenChange`.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
-  - `state: AgentStepState`: Where the step is: `waiting`, `running`, `done` or `failed`.
-  - `icon?: LucideIcon`: In place of the check, for a line whose kind matters more than how it ended.
+  - `text: string`: A single sentence describing what the step is doing or did.
+  - `lead?: string`: The actor performing the action, shown before the text.
+  - `variants?: readonly string[]`: Alternate phrasings of the sentence. Reserves the width of the widest one so the trailing timestamp does not shift.
+  - `strong?: boolean`: Renders the sentence with heavier weight. Use it for a heading row above related steps.
+  - `since?: number`: The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set.
+  - `durationMs?: number`: The elapsed duration in milliseconds, which stops the live timer once set.
+  - `detail?: ReactNode`: Expandable content shown below the row, such as input and output. By default, the row is not interactive.
+  - `open?: boolean`: The controlled open state. Update it in `onOpenChange`.
+  - `onOpenChange?: (open: boolean) => void`: Called with the next open state when it opens or closes.
+  - `state: AgentStepState`: The current step status: `waiting`, `running`, `done`, or `failed`.
+  - `icon?: LucideIcon`: Replaces the status checkmark with a custom icon. Use it for rows where the action type matters more than the outcome.
 
 Also exports: `useActivityOpen( state: RunState, { open, defaultOpen, onOpenChange }: ActivityOpenProps, whileRunning = true, ): readonly [open: boolean, setOpen: (open: boolean) => void]`, `useActivityAnnouncement( state: AgentStepState, said: string | undefined, ): ReactNode`.
 

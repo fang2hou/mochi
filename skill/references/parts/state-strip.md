@@ -13,10 +13,10 @@ Files: `state-strip.tsx`, `state-strip.css`. Comes with: `calendar-days`, `chart
 ## Components
 
 - `StateStrip`: plus the props of `<figure>`
-  - `data: readonly StripDay[]`: The days with their state, the oldest first. Where there is no room for all, the latest ones stay.
-  - `config: StripConfig`: The states by their key in `data`, each with its name and its tone.
-  - `label: string`: What the days are of, for a screen reader.
-  - `noneLabel?: string`: Your own words for a day without a state.
+  - `data: readonly StripDay[]`: Daily status entries ordered oldest to newest. Truncates from the oldest end when space is tight.
+  - `config: StripConfig`: Display names and tones keyed by the status identifiers used in `data`.
+  - `label: string`: The accessible name describing what the daily strip tracks.
+  - `noneLabel?: string`: Overrides the default text for a day with no recorded state.
 
 ## Types
 

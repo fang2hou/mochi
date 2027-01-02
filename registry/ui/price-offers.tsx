@@ -30,27 +30,27 @@ export interface PriceOffersProps extends Omit<
   ComponentProps<"div">,
   "children" | "onChange" | "defaultValue"
 > {
-  /** What is offered, for a screen reader. */
+  /** The accessible name describing what is offered. */
   readonly label: string;
-  /** The shops with their price and what is added or comes off. The cheapest in the end stands first. */
+  /** The stores with their base prices, fees, and discounts. Put the lowest final price first. */
   readonly offers: readonly PriceOffer[];
-  /** Writes an amount, also one that comes off, with its minus. */
+  /** Formats an amount, including discounts with their minus sign. */
   readonly format: (amount: number) => string;
-  /** The offer that is chosen, or `null` for none. Without it the cheapest is at the beginning. */
+  /** The selected offer, or `null` for none. Defaults to the cheapest offer initially. */
   readonly value?: string | null;
-  /** The offer that is chosen at the beginning, in place of the cheapest. */
+  /** The initial selected offer when uncontrolled, instead of the cheapest one. */
   readonly defaultValue?: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /** The name under which the form sends the value. */
+  /** The field name submitted with form data. */
   readonly name?: string;
-  /** Has to be filled in before the form can be sent. */
+  /** Requires a value before the form can be submitted. */
   readonly required?: boolean;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Your own words for the price of the thing itself. */
+  /** Overrides the default text for the base item price. */
   readonly itemLabel?: string;
-  /** Your own words for the badge on the cheapest one. */
+  /** Overrides the default text for the badge on the cheapest offer. */
   readonly cheapestText?: string;
 }
 

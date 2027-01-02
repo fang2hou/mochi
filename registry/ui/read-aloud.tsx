@@ -17,21 +17,21 @@ export interface ReadAloudProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** Where the voice is: `stopped`, `playing` or `paused`. */
+  /** The playback state of the voice: `stopped`, `playing`, or `paused`. */
   readonly state: Reading;
-  /** Called with the state that is asked for; the app starts, pauses or stops the voice. */
+  /** Called with the requested playback state so the app can start, pause, or stop audio. */
   readonly onStateChange: (state: Reading) => void;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Puts what is seen in the middle of its room, for one that stands alone. */
+  /** Centers the controls within their container. Use it when the component appears on its own. */
   readonly centered?: boolean;
-  /** Your own words for the button that reads aloud. */
+  /** Overrides the default label of the read-aloud button. */
   readonly readLabel?: string;
-  /** Your own words for the button that pauses. */
+  /** Overrides the default label of the pause button. */
   readonly pauseLabel?: string;
-  /** Your own words for the button that goes on. */
+  /** Overrides the default label of the resume button. */
   readonly resumeLabel?: string;
-  /** Your own words for the button that stops. */
+  /** Overrides the default label of the stop button. */
   readonly stopLabel?: string;
 }
 

@@ -13,14 +13,14 @@ Files: `version-list.tsx`, `version-list.css`. Comes with: `agent-icons`, `butto
 ## Components
 
 - `VersionList`: plus the props of `<div>`
-  - `versions: readonly TextVersion[]`: The versions, the newest first. The first is the one in use.
-  - `shown?: string`: The id of the version that is looked at.
-  - `onShow: (id: string) => void`: Called with the id of the version that was pressed, to show it.
-  - `onReturn?: (id: string) => void`: Called with the id when an earlier version is brought back. Add it as a new one, so that nothing gets lost.
-  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `currentText?: string`: Your own words for the version in use.
-  - `returnLabel?: string`: Your own words for the button that brings the version back.
+  - `versions: readonly TextVersion[]`: Saved versions ordered newest first, with the first item representing the active version.
+  - `shown?: string`: The ID of the version currently being previewed.
+  - `onShow: (id: string) => void`: Called with the ID of a clicked version to preview it.
+  - `onReturn?: (id: string) => void`: Called with the ID of an older version to restore. Append it as a new version so history is preserved.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering.
+  - `label?: string`: Overrides the default accessible name.
+  - `currentText?: string`: Overrides the default text for the active version badge.
+  - `returnLabel?: string`: Overrides the default label of the restore-version button.
 
 ## Types
 

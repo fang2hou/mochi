@@ -13,17 +13,17 @@ Files: `marker.tsx`, `marker.css`. Comes with: `icon`, `marker-return`, `metadat
 ## Components
 
 - `Marker`: plus the props of `<div>` and `render`
-  - `line?: boolean`: Puts the words between two lines, for a date or where something new begins.
-  - `tone?: StateTone`: Puts the filled sign of a state before the words, such as `success` for what is done.
-  - `icon?: LucideIcon`: An icon before the words for what is no state, such as a file.
-  - `leading?: ReactNode`: In place of a sign or an icon, such as a `Spinner`.
-  - `working?: boolean`: Says that something goes on: light passes over the words, and a screen reader says them.
-  - `action?: ReactNode`: One small button after the words, such as try again.
+  - `line?: boolean`: Centers the label between horizontal divider lines. Use it for dates or section breaks.
+  - `tone?: StateTone`: Shows a filled status indicator before the label, such as `success` for completed steps.
+  - `icon?: LucideIcon`: Leading icon for non-status markers, such as a file reference.
+  - `leading?: ReactNode`: Custom leading element replacing the status indicator or icon, such as a `Spinner`.
+  - `working?: boolean`: Animates a shimmer across the text and announces the active status to screen readers.
+  - `action?: ReactNode`: A compact trailing action button, such as a retry action.
 - `Checkpoint`: plus the props of `<div>`
-  - `name: string`: What was done up to here, in a few words.
-  - `at?: ReactNode`: When that was, such as a `DateLabel`.
-  - `onReturn?: () => void`: Called to take the conversation back to this point. Do it at once and offer the undo in a `toast`.
-  - `returnLabel?: string`: Your own words for the button that returns there.
+  - `name: string`: A brief summary of what was completed up to this checkpoint.
+  - `at?: ReactNode`: Timestamp display for the checkpoint, such as a `DateLabel`.
+  - `onReturn?: () => void`: Called to rewind the conversation to this checkpoint; apply it immediately and offer undo in a `toast`.
+  - `returnLabel?: string`: Overrides the default label of the return button.
 
 ## Types
 

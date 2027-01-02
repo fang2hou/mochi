@@ -284,27 +284,24 @@ export interface PaymentMethodProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** The value the list reports once this way to pay is chosen. */
+  /** Identifier reported by the list when this payment method is selected. */
   readonly value: string;
   /**
-   * A common way to pay, which gives the row its name, its icon and its place in the list. Without it `name` and `mark`
-   * say what it is.
+   * Built-in payment method preset supplying a default label, icon, and sort rank; omit to specify `name` and `mark`
+   * manually.
    */
   readonly kind?: PaymentMethodKind;
-  /** The name of the way to pay, in place of the built-in one of its `kind`. */
+  /** Custom display name overriding the preset label from `kind`. */
   readonly name?: ReactNode;
-  /** A quiet line below the name, such as the last digits of a card. */
+  /** Muted subtitle below the name, such as a saved card's last four digits. */
   readonly note?: ReactNode;
-  /**
-   * The mark of the brand, a `PaymentCard` in `mini`, or an image of your own. Without it the icon of the group stands
-   * there.
-   */
+  /** Brand mark, `mini` `PaymentCard`, or custom image. Defaults to the payment category icon. */
   readonly mark?: ReactNode;
-  /** At the end of the row, such as a badge. */
+  /** Trailing content at the end of the row, such as a badge. */
   readonly trailing?: ReactNode;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** What this way needs, such as the fields of a card. It opens in the row once the row is chosen. */
+  /** Additional inputs required by this method, such as card fields, expanded inline when selected. */
   readonly children?: ReactNode;
 }
 
@@ -386,33 +383,33 @@ export interface PaymentMethodListProps extends Omit<
   ComponentProps<"div">,
   "children" | "defaultValue"
 > {
-  /** The way to pay that is chosen, where the app keeps it. */
+  /** The controlled selected payment method value. */
   readonly value?: string | undefined;
-  /** The value it begins with; from then on it keeps it itself. */
+  /** The initial input value, when uncontrolled. */
   readonly defaultValue?: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /** The name under which the form sends the value. */
+  /** The field name submitted with form data. */
   readonly name?: string;
-  /** Has to be filled in before the form can be sent. */
+  /** Requires a value before the form can be submitted. */
   readonly required?: boolean;
-  /** How many stand in the list at once. The others wait under one more line. */
+  /** Number of methods shown initially before collapsing the rest behind an expand row. */
   readonly shown?: number;
-  /** Puts first what is usual in the country of the reader. Turn it off for an order of your own. */
+  /** Sorts methods common in the user's locale first; set to `false` to preserve child order. */
   readonly byLocale?: boolean;
-  /** The `value` of the one used last time. It stands first and says so. */
+  /** The `value` of the previously used method, pinned to the top with a badge. */
   readonly lastUsed?: string;
-  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
+  /** The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale. */
   readonly locale?: string;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the line that shows the others. */
+  /** Overrides the default text for the row that reveals hidden payment methods. */
   readonly moreLabel?: string;
-  /** `color` or `mono` for the marks. With `auto` they show their colours under the pointer and once chosen. */
+  /** `color` or `mono` brand marks; `auto` reveals brand colors on hover and when selected. */
   readonly markTone?: PaymentMarkTone;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** The `PaymentMethod` elements, each as a direct child. */
+  /** The `PaymentMethod` items passed as direct children. */
   readonly children: ReactNode;
 }
 

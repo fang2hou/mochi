@@ -46,49 +46,50 @@ export type SegmentedOption<Value extends string> = OptionBase<Value> &
   (OptionWithText | OptionWithIcon | OptionWithShortIcon);
 
 interface ControlBase<Value extends string> {
-  /** What is chosen here, for a screen reader. */
+  /** The accessible name describing the selection. */
   readonly label: string;
-  /** The options in their order, each with its `value`, its `label` and, if you like, an icon or a short form. */
+  /** The ordered options, each with a `value`, a `label`, and an optional icon or short label. */
   readonly options: readonly SegmentedOption<Value>[];
-  /** The value, where the app keeps it. Change it in `onValueChange`. */
+  /** The controlled input value. Update it in `onValueChange`. */
   readonly value?: Value | undefined;
-  /** The value it begins with; from then on it keeps it itself. */
+  /** The initial input value, when uncontrolled. */
   readonly defaultValue?: Value;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: Value) => void;
-  /** The name under which the form sends the value. */
+  /** The field name submitted with form data. */
   readonly name?: string;
-  /** Has to be filled in before the form can be sent. */
+  /** Requires a value before the form can be submitted. */
   readonly required?: boolean;
-  /** `regular` in most places, `large` for a choice that leads a page, `compact` for bars and panels. */
+  /** Use `regular` in most layouts, `large` for top-level page navigation, or `compact` in toolbars and panels. */
   readonly size?: SegmentedSize;
-  /** Takes the whole width instead of what the labels need. */
+  /** Expands the control to fill the available width rather than sizing to its labels. */
   readonly fill?: boolean;
   /**
-   * `equal` makes all items as wide as the widest, `own` each as wide as its name, for names of clearly unequal length.
+   * Column sizing mode: `equal` matches every item to the widest one, while `own` sizes each item to its label. Use
+   * `own` when label lengths vary widely.
    */
   readonly widths?: SegmentWidths;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Lets an ordinary wheel, which only goes up and down, move it sideways too. */
+  /** Maps vertical mouse wheel movement to horizontal scrolling. */
   readonly wheelSideways?: boolean;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
 }
 
 interface ControlWithNames {
   readonly iconOnly?: false;
   /**
-   * Which names are shortened until they are pointed at: `auto` once there is no room, `others` all but the chosen one,
-   * or `all`.
+   * Controls which labels collapse to their short form until hovered: `auto` when space runs out, `others` for
+   * unselected items, or `all`.
    */
   readonly shorten?: SegmentShortening;
 }
 
 interface ControlWithIcons {
-  /** Shows only the icons. The labels are still read out and stand in the tooltips. */
+  /** Displays only the icons while keeping labels accessible to screen readers and visible in tooltips. */
   readonly iconOnly: true;
   readonly shorten?: undefined;
 }

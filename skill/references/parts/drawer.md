@@ -13,7 +13,7 @@ Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `drawer-pull`, `icon`, 
 ## Components
 
 - `Drawer`: plus the props of Base UI [`Drawer.Root`](https://base-ui.com/react/components/drawer#root)
-  - `side?: DrawerSide`: The edge it comes from and is swiped back to; `bottom` is the sheet of a phone.
+  - `side?: DrawerSide`: The edge the drawer slides in from and swipes back toward; `bottom` renders a mobile sheet.
   - `children?: ReactNode`: The trigger and the `DrawerContent`.
   - `open?: boolean`, from Base UI: Whether the drawer is currently open.
   - `defaultOpen?: boolean`, from Base UI: Whether the drawer is initially open.
@@ -21,20 +21,20 @@ Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `drawer-pull`, `icon`, 
   - `onOpenChange?: (open: boolean, eventDetails: Drawer.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the drawer is opened or closed.
 - `DrawerTrigger`: plus the props of Base UI [`Drawer.Trigger`](https://base-ui.com/react/components/drawer#trigger)
 - `DrawerContent`: plus the props of Base UI [`Drawer.Popup`](https://base-ui.com/react/components/drawer#popup)
-  - `className?: string`: Adds classes to its outermost element.
-  - `size?: DrawerSize`: `large` for a record with its form or a table: 640 px wide at the side instead of 420, 960 as a sheet instead of 640.
-  - `container?: PortalContainer`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
-  - `backdropClassName?: string`: Adds classes to the layer that dims the page behind it.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `size?: DrawerSize`: `large` fits detailed forms or tables: 640 px wide on the side (vs. 420) and 960 px as a bottom sheet (vs. 640).
+  - `container?: PortalContainer`: The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`.
+  - `backdropClassName?: string`: Adds CSS classes to the backdrop overlay behind the popup.
 - `DrawerHeader`: plus the props of `<header>`
 - `DrawerTitle`: plus the props of Base UI [`Drawer.Title`](https://base-ui.com/react/components/drawer#title)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `DrawerDescription`: plus the props of Base UI [`Drawer.Description`](https://base-ui.com/react/components/drawer#description)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `DrawerBody`: plus the props of `<div>`
 - `DrawerFooter`: plus the props of `<footer>`
 - `DrawerClose`: plus the props of Base UI [`Drawer.Close`](https://base-ui.com/react/components/drawer#close)
-  - `className?: string`: Adds classes to its outermost element.
-  - `label?: string`: The name of the button that closes it, for a screen reader. With `render` the button and its text are yours.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `label?: string`: The accessible name of the close button. When using `render`, you provide the button and its label yourself.
 
 ## Types
 

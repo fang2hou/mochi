@@ -13,15 +13,15 @@ Files: `citation.tsx`, `citation.css`. Comes with: `part`, `press`, `preview-car
 ## Components
 
 - `InlineCitation`
-  - `source: Source`: The source with its title, its place in it, an excerpt and its address.
-  - `number: number`: Its place in the list under the answer, counted from 1.
-  - `side?: "top" | "bottom" | "left" | "right" | "inline-end" | "inline-start"`: The side the card with the source opens on.
-  - `label?: string`: Your own words for a source, for a screen reader.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `source: Source`: Citation metadata including title, section location, excerpt, and URL.
+  - `number: number`: One-based citation index matching the reference list below the response.
+  - `side?: "top" | "bottom" | "left" | "right" | "inline-end" | "inline-start"`: Preferred side of the trigger where the source preview popup opens.
+  - `label?: string`: Overrides the default accessible text for a citation. Read by screen readers.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
 - `SourceList`: plus the props of `<section>`
-  - `sources: readonly Source[]`: The sources in the order of their numbers.
-  - `label?: string`: The heading over the sources, in place of the built-in one.
+  - `sources: readonly Source[]`: Cited sources ordered by their reference number.
+  - `label?: string`: Heading text above the source list, replacing the built-in heading.
 
 ## Types
 

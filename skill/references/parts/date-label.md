@@ -11,15 +11,15 @@ Files: `date-label.tsx`, `date-label.css`. Comes with: `calendar-days`, `part`, 
 ## Components
 
 - `DateLabel`: plus the props of `<time>`
-  - `at: number`: The moment to write, in milliseconds since 1970.
-  - `size?: "regular" | "small"`: `small` stands in a row or a line of text, `regular` by itself.
-  - `year?: boolean`: Writes the year as well.
-  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `at: number`: The timestamp to format, in milliseconds since the Unix epoch.
+  - `size?: "regular" | "small"`: `small` fits inline in a row or line of text; `regular` is for standalone display.
+  - `year?: boolean`: Includes the year in the formatted date.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
 - `WeekdayBadge`: plus the props of `<span>`
-  - `weekday: number`: The day of the week, from 0 for Sunday, as in `Date.getDay()`.
-  - `size?: "regular" | "small"`: `small` stands in a row or a line of text, `regular` by itself.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `weekday: number`: The day of the week from 0 for Sunday, matching `Date.getDay()`.
+  - `size?: "regular" | "small"`: `small` fits inline in a row or line of text; `regular` is for standalone display.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
 
 ## Sample
 

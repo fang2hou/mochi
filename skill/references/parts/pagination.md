@@ -13,16 +13,16 @@ Files: `pagination.tsx`, `pagination.css`. Comes with: `button`, `icon`, `page-s
 ## Components
 
 - `Pagination`: plus the props of `<nav>`
-  - `page: number`: The page that is shown, counted from 1.
-  - `pageCount: number`: How many pages there are.
-  - `onPageChange?: (page: number) => void`: Called with the number of the page that was pressed.
-  - `form?: PaginationForm`: `full` shows the numbers, `short` only the current page of how many, and `auto` chooses by the room.
-  - `size?: "regular" | "compact"`: `compact` for the foot of a table or a panel, `regular` for that of a page.
-  - `siblings?: number`: How many numbers stand on either side of the current page.
-  - `link?: (page: number) => ReactElement`: Draws a page as a link, such as `(page) => <a href={"?page=" + page} />`.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `previousLabel?: string`: Your own words for the button to the page before.
-  - `nextLabel?: string`: Your own words for the button to the next page.
+  - `page: number`: The current 1-based page number.
+  - `pageCount: number`: The total number of pages.
+  - `onPageChange?: (page: number) => void`: Called with the 1-based page number when a page is selected.
+  - `form?: PaginationForm`: `full` shows page numbers, `short` shows current-of-total text, and `auto` switches based on available width.
+  - `size?: "regular" | "compact"`: `compact` for table or panel footers; `regular` for full-page pagination.
+  - `siblings?: number`: Number of sibling page buttons shown on each side of the current page.
+  - `link?: (page: number) => ReactElement`: Renders each page button as a link element, such as `(page) => <a href={"?page=" + page} />`.
+  - `label?: string`: Overrides the default accessible name.
+  - `previousLabel?: string`: Overrides the default label of the previous page button.
+  - `nextLabel?: string`: Overrides the default label of the next page button.
 
 ## Types
 

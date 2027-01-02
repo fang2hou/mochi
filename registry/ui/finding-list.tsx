@@ -23,13 +23,13 @@ export interface FindingListProps extends Omit<
   ComponentProps<"ul">,
   "children" | "onSelect"
 > {
-  /** What the findings are, for a screen reader. */
+  /** The accessible name describing the list of findings. */
   readonly label: string;
-  /** What was found, each with its `id`, its text and its place in the source. */
+  /** The findings to display, each with its `id`, text, and source location. */
   readonly findings: readonly Finding[];
-  /** The id of the finding whose place is shown. */
+  /** The ID of the finding whose source location is currently shown. */
   readonly current?: string;
-  /** Called with the id of the finding that was pressed, to show its place. Without it they are no buttons. */
+  /** Called with the clicked finding's ID to reveal its location. Omit it to render items as non-interactive rows. */
   readonly onSelect?: (id: string) => void;
 }
 

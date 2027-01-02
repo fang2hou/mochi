@@ -8,27 +8,27 @@ import { useUiLocale, useUiText } from "./ui-text";
 import "./price.css";
 
 export interface PriceProps extends Omit<ComponentProps<"span">, "children"> {
-  /** The price as a number in the `currency`, or as a text that is already written. */
+  /** The price as a numeric value in `currency`, or as a preformatted string. */
   readonly amount: number | string;
-  /** The currency as a code such as `JPY` or `EUR`. */
+  /** The ISO currency code, such as `JPY` or `EUR`. */
   readonly currency?: string;
-  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
+  /** The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale. */
   readonly locale?: string;
-  /** The former price, which stands struck beside the new one. Nothing is shown where the two are the same. */
+  /** The previous price, shown struck through beside the current one. Hidden when both prices match. */
   readonly before?: number | string | undefined;
-  /** Says that it is the lowest of several prices. */
+  /** Indicates that this is the lowest of several prices. */
   readonly from?: boolean;
-  /** What one gets for it, after the amount: “per month”, “per 100 g”. */
+  /** The unit shown after the amount, such as “per month” or “per 100 g”. */
   readonly per?: string;
-  /** `large` for the price of a page, `regular` for a card, `small` for a row. */
+  /** Use `large` for a main page price, `regular` on a card, or `small` in a row. */
   readonly size?: "small" | "regular" | "large";
-  /** Every price it shows in turn, as with a switch of the period. It keeps the height of the tallest. */
+  /** All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest. */
   readonly variants?: readonly Pick<PriceProps, "amount" | "before">[];
-  /** Your own words for the price of now, for a screen reader. */
+  /** Overrides the default text for the current price. Read by screen readers. */
   readonly nowLabel?: string | undefined;
-  /** Your own words for the former price, for a screen reader. */
+  /** Overrides the default text for the previous price. Read by screen readers. */
   readonly beforeLabel?: string | undefined;
-  /** Your own words for a lowest price, with `{amount}` in the place of the amount. */
+  /** Overrides the default text for a starting price, with `{amount}` as the placeholder. */
   readonly fromText?: string;
 }
 

@@ -13,34 +13,34 @@ Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `ca
 ## Components
 
 - `Carousel`: plus the props of `<section>`
-  - `label?: string`: What it holds, for a screen reader.
-  - `index?: number`: The first item in view, counted from 0, where the app keeps it.
-  - `defaultIndex?: number`: The first item in view at the beginning, counted from 0.
-  - `onIndexChange?: (index: number) => void`: Called with the first item in view whenever it comes to rest at another.
-  - `itemWidth?: number`: The least width of an item, in pixels; as many stand side by side as there is room for. Without it one fills the room.
-  - `gap?: number`: The room between two items, in pixels.
-  - `peek?: number`: How much of the next item shows, in pixels, so that one sees there is more.
-  - `wheelSideways?: boolean`: Lets an ordinary wheel, which only goes up and down, move it sideways too.
+  - `label?: string`: The accessible name describing the carousel contents. Read by screen readers.
+  - `index?: number`: The controlled zero-based index of the first visible item.
+  - `defaultIndex?: number`: The initial zero-based index of the first visible item, when uncontrolled.
+  - `onIndexChange?: (index: number) => void`: Called with the new zero-based index whenever scrolling settles on another item.
+  - `itemWidth?: number`: Minimum item width in pixels, fitting as many columns as space allows. By default, a single item fills the viewport.
+  - `gap?: number`: Spacing between adjacent items, in pixels.
+  - `peek?: number`: Pixels of the next item revealed at the edge to hint at scrollable overflow.
+  - `wheelSideways?: boolean`: Maps vertical mouse wheel movement to horizontal scrolling.
 - `CarouselContent`: plus the props of `<div>`
 - `CarouselItem`: plus the props of `<div>`
 - `CarouselPrevious`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
-  - `size?: ButtonSize`: `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control.
-  - `tone?: IconButtonTone`: `plain` shows its ground only under the pointer, `quiet` and `secondary` always; `primary` is for the one main action.
-  - `count?: number`: How many there are of it, written beside the icon: what is in the basket, what is new.
-  - `tooltip?: boolean`: Shows `label` in a tooltip. Turn it off where the same words stand beside the button.
-  - `tooltipAlign?: "center" | "end"`: Where the tooltip lines up; `end` for a button at the right edge of the window.
-  - `tooltipSide?: "bottom" | "top"`: The side the tooltip shows on; `top` for a button with something important below it.
-  - `className?: string`: Adds classes to its outermost element.
-  - `label?: string`: Your own words for the button, for a screen reader.
+  - `size?: ButtonSize`: The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested inside another control.
+  - `tone?: IconButtonTone`: Visual style: `plain` shows a background only on hover, `quiet` and `secondary` always show a background, and `primary` marks the main action.
+  - `count?: number`: A numeric badge shown next to the icon, such as cart items or unread notifications.
+  - `tooltip?: boolean`: Displays `label` in a tooltip on hover. Set to `false` when the same label is already visible nearby.
+  - `tooltipAlign?: "center" | "end"`: Horizontal alignment of the tooltip; use `end` near the right viewport edge.
+  - `tooltipSide?: "bottom" | "top"`: Preferred side for the tooltip; use `top` when important content sits directly below the button.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `label?: string`: Overrides the default accessible label of the button. Read by screen readers.
 - `CarouselNext`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
-  - `size?: ButtonSize`: `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control.
-  - `tone?: IconButtonTone`: `plain` shows its ground only under the pointer, `quiet` and `secondary` always; `primary` is for the one main action.
-  - `count?: number`: How many there are of it, written beside the icon: what is in the basket, what is new.
-  - `tooltip?: boolean`: Shows `label` in a tooltip. Turn it off where the same words stand beside the button.
-  - `tooltipAlign?: "center" | "end"`: Where the tooltip lines up; `end` for a button at the right edge of the window.
-  - `tooltipSide?: "bottom" | "top"`: The side the tooltip shows on; `top` for a button with something important below it.
-  - `className?: string`: Adds classes to its outermost element.
-  - `label?: string`: Your own words for the button, for a screen reader.
+  - `size?: ButtonSize`: The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested inside another control.
+  - `tone?: IconButtonTone`: Visual style: `plain` shows a background only on hover, `quiet` and `secondary` always show a background, and `primary` marks the main action.
+  - `count?: number`: A numeric badge shown next to the icon, such as cart items or unread notifications.
+  - `tooltip?: boolean`: Displays `label` in a tooltip on hover. Set to `false` when the same label is already visible nearby.
+  - `tooltipAlign?: "center" | "end"`: Horizontal alignment of the tooltip; use `end` near the right viewport edge.
+  - `tooltipSide?: "bottom" | "top"`: Preferred side for the tooltip; use `top` when important content sits directly below the button.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `label?: string`: Overrides the default accessible label of the button. Read by screen readers.
 - `CarouselDots`: plus the props of `<div>`
 - `CarouselThumbs`: plus the props of `<div>`
 - `CarouselCount`: plus the props of `<span>`
