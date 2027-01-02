@@ -30,8 +30,7 @@ export default {
     inviteTitle: "멤버 초대",
     addresses: "이메일 주소",
     addressesHint: "여러 주소는 쉼표로 구분",
-    notAddress: (text: string) =>
-      `“${text}” 형식은 올바른 이메일 주소가 아닙니다.`,
+    notAddress: "이메일 주소가 올바르지 않습니다",
     alreadyHere: (name: string) => `${name} 님은 이미 팀에 있습니다.`,
     cancel: "취소",
     invited: (count: number) => `초대 ${count}건을 보냈습니다`,

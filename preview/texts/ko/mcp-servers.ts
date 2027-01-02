@@ -8,18 +8,15 @@ export default {
     exampleStates: "문제가 발생했을 때",
     addServer: "MCP 서버 추가",
     source: "주소, 명령어 또는 JSON 구성",
-    brokenJson:
-      "이 JSON에 서버 정보가 없습니다. 중괄호까지 블록 전체를 복사해 주세요.",
-    unreadable: "https://로 시작하는 주소나 명령어를 붙여넣어 주세요.",
+    brokenJson: "JSON에 서버 정보가 없습니다",
+    unreadable: "URL이나 명령어를 입력해 주세요",
     runsHere: "이 컴퓨터에서 실행됩니다",
     runsHereText:
       "이 명령어는 사용자와 동일한 권한으로 실행됩니다. 배포자를 신뢰할 수 있을 때만 계속하세요.",
     name: "이름",
     key: "API 키",
-    needsKey:
-      "이 서버는 API 키가 필요합니다. 서버 설정에서 키를 발급받을 수 있습니다.",
-    wrongKey:
-      "서버에서 이 키를 거부했습니다. 빠짐없이 복사했는지 확인해 주세요.",
+    needsKey: "서버 설정에서 발급받을 수 있습니다",
+    wrongKey: "서버에서 이 키를 거부했습니다",
     reach: "서버 응답 확인",
     signIn: "로그인",
     readTools: "도구 불러오기",

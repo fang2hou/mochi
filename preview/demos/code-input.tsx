@@ -31,7 +31,7 @@ export const texts = defineTexts({
     paste: "貼り付けボタン付き",
     pasteNote:
       'pasteButtonを指定すると、枠の後ろにあるボタンでコピーした認証コードを貼り付けられ、source="authenticator"を指定していてもパスワードマネージャーの候補は出ません。',
-    appHint: "認証アプリに表示されている6桁のコードを入力してください",
+    appHint: "認証アプリに表示される6桁のコード",
     label: "認証コード",
     sent: "yui@example.com に送信しました",
     wrong: "認証コードが正しくありません",
@@ -117,7 +117,7 @@ function CheckingTheCode() {
   };
   return (
     <Form onFormSubmit={nothing} style={{ width: 300 }}>
-      <Field>
+      <Field align="center">
         <FieldLabel>{t.label}</FieldLabel>
         <CodeInput
           value={code}
@@ -133,7 +133,7 @@ function CheckingTheCode() {
           {feedback === "done" ? t.right : t.sent}
         </FieldMessage>
       </Field>
-      <FormActions align="start">
+      <FormActions align="center">
         <Button
           tone="secondary"
           size="small"

@@ -62,20 +62,20 @@ export const texts = defineTexts({
     exampleStates: "コードが使えないとき",
     title: "ログイン",
     mail: "メールアドレス",
-    mailWrong: "yui.morimoto@example.com の形式で入力してください",
+    mailWrong: "メールアドレスが正しくありません",
     next: "続ける",
     or: "または",
     passkey: "パスキーでログイン",
     company: "会社のアカウントでログイン",
     checkMail: "メールを確認してください",
-    sentTo: (address: string) => `${address} に確認コードを送信しました。`,
+    sentTo: "確認コードの送信先",
     otherAddress: "メールアドレスを変更",
     code: "確認コード",
     signIn: "ログイン",
     sendAgain: "新しいコードを送信",
     sendAgainIn: (seconds: number) => `${seconds}秒後に再送できます`,
-    wrong: "コードが正しくありません。最新のメールを確認してください。",
-    expired: "このコードは有効期限が切れています。",
+    wrong: "コードが正しくありません",
+    expired: "コードの有効期限が切れています",
     lockedTitle: "試行回数の上限に達しました",
     lockedText: "10:45以降にもう一度入力できます。",
     offlineTitle: "インターネット未接続",
@@ -113,20 +113,20 @@ export const texts = defineTexts({
     exampleStates: "验证码无法使用时",
     title: "登录",
     mail: "邮箱地址",
-    mailWrong: "请输入类似 zhixia@example.com 的邮箱地址",
+    mailWrong: "邮箱格式不正确",
     next: "继续",
     or: "或",
     passkey: "使用通行密钥",
     company: "使用企业单点登录",
     checkMail: "查收邮件",
-    sentTo: (address: string) => `我们已向 ${address} 发送验证码。`,
+    sentTo: "验证码已发送至",
     otherAddress: "更换邮箱",
     code: "验证码",
     signIn: "登录",
     sendAgain: "重新发送验证码",
     sendAgainIn: (seconds: number) => `${seconds} 秒后可重发`,
-    wrong: "验证码不正确，请查看最新一封邮件。",
-    expired: "此验证码已过期。",
+    wrong: "验证码不正确",
+    expired: "此验证码已过期",
     lockedTitle: "尝试次数过多",
     lockedText: "你可以在上午 10:45 后重新输入验证码。",
     offlineTitle: "无网络连接",
@@ -165,20 +165,20 @@ export const texts = defineTexts({
     exampleStates: "When the code doesn’t work",
     title: "Sign in",
     mail: "Email address",
-    mailWrong: "Enter an address like maya@example.com",
+    mailWrong: "Enter a valid email address",
     next: "Continue",
     or: "or",
     passkey: "Use a passkey",
     company: "Use company sign-in",
     checkMail: "Check your email",
-    sentTo: (address: string) => `We sent a code to ${address}.`,
+    sentTo: "We sent a code to",
     otherAddress: "Change address",
     code: "Code",
     signIn: "Sign in",
     sendAgain: "Send a new code",
     sendAgainIn: (seconds: number) => `New code in ${seconds} s`,
-    wrong: "That code isn’t right. Check the latest email.",
-    expired: "This code has expired.",
+    wrong: "That code isn’t right",
+    expired: "This code has expired",
     lockedTitle: "Too many tries",
     lockedText: "You can enter a code again at 10:45 AM.",
     offlineTitle: "No connection",
@@ -354,10 +354,12 @@ function CodeStep({
         else if (code.length === 6) check(code);
       }}
     >
-      <CardHeader>
+      <CardHeader align="center">
         <CardTitle>{t.checkMail}</CardTitle>
         <CardDescription style={{ overflowWrap: "anywhere" }}>
-          {t.sentTo(address)}
+          {t.sentTo}
+          <br />
+          {address}
         </CardDescription>
       </CardHeader>
       {isLocked ? (
@@ -365,7 +367,10 @@ function CodeStep({
           {t.lockedText}
         </Notice>
       ) : (
-        <Field invalid={problem === "wrong" || problem === "expired"}>
+        <Field
+          align="center"
+          invalid={problem === "wrong" || problem === "expired"}
+        >
           <CodeInput
             autoFocus={startProblem === undefined}
             label={t.code}

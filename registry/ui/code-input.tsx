@@ -97,6 +97,8 @@ export interface CodeInputProps extends Omit<
   // A button behind the boxes that pastes a copied code. It stands where a manager puts its sign, so none offers itself,
   // whatever the source.
   readonly pasteButton?: boolean;
+  // `center` puts the boxes in the middle of their place. In a `Field` with `align="center"` they stand there by themselves.
+  readonly align?: "start" | "center";
   // Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
   readonly mask?: boolean;
   // The code was wrong: all of it is selected, so the next character begins a new one.
@@ -151,6 +153,7 @@ export function CodeInput({
   validationType = "numeric",
   source = "message",
   pasteButton = false,
+  align,
   mask = false,
   invalid = false,
   feedback,
@@ -410,6 +413,7 @@ export function CodeInput({
       style={
         {
           "--code-count": length,
+          "--code-dashes": parts.length - 1,
           "--code-step": `${stepMs(length)}ms`,
           ...style,
         } as CSSProperties
@@ -420,6 +424,7 @@ export function CodeInput({
       onMouseDown={pressDown}
       data-source={source}
       data-paste={pasteButton || undefined}
+      data-align={align}
       data-sealed={isSealed || undefined}
       data-focused={(isFocused && !isBusy && (invalid || !isWide)) || undefined}
       data-invalid={invalid || undefined}

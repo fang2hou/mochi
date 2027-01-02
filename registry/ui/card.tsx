@@ -36,8 +36,14 @@ export function Card({
   );
 }
 
-export function CardHeader(props: PartProps<"div">) {
-  return usePart("header", "ui-card__header", props);
+export interface CardHeaderProps extends PartProps<"div"> {
+  // `center` for a title without buttons above something that stands in the middle.
+  readonly align?: "start" | "center";
+}
+
+export function CardHeader({ align = "start", ...rest }: CardHeaderProps) {
+  const header = { "data-align": align, ...rest };
+  return usePart("header", "ui-card__header", header);
 }
 
 export interface CardTextProps extends PartProps<"div"> {

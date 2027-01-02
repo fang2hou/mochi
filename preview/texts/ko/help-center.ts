@@ -121,7 +121,7 @@ export default {
     whatHint: "원래 하려던 작업과 화면에 나타난 결과를 적어 주세요",
     replyTo: "답변받을 이메일",
     mail: "minji@example.com",
-    mailWrong: "name@example.com 형식으로 이메일 주소를 입력해 주세요.",
+    mailWrong: "이메일 주소가 올바르지 않습니다",
     send: "보내기",
     cancelForm: "취소",
     sentTitle: "문의가 접수되었습니다",

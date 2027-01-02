@@ -53,6 +53,10 @@
     margin-block-start: var(--space-4);
   }
 
+  .ui-form-actions[data-align="center"] {
+    justify-content: center;
+  }
+
   .ui-form-actions[data-align="end"] {
     justify-content: flex-end;
   }
@@ -61,6 +65,10 @@
     .ui-form-actions {
       width: fit-content;
       max-width: 100%;
+    }
+
+    .ui-form-actions[data-align="center"] {
+      margin-inline: auto;
     }
 
     .ui-form-actions[data-align="end"] {

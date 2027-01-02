@@ -111,7 +111,7 @@ export default {
     whatHint: "請簡述原本預期的結果，以及實際看到的情況",
     replyTo: "接收回覆的信箱",
     mail: "yahsin@example.com",
-    mailWrong: "請輸入如name@example.com格式的電子郵件地址。",
+    mailWrong: "電子郵件格式不正確",
     send: "傳送",
     cancelForm: "取消",
     sentTitle: "已收到你的訊息",

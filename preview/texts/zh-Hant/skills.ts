@@ -25,7 +25,7 @@ export default {
     version: "版本",
     remove: "移除",
     purpose: "用途",
-    noSkill: "在該處找不到包含名稱與說明的 SKILL.md。",
+    noSkill: "SKILL.md 需要包含名稱與說明",
     address: "網址",
     chooseFile: "選擇檔案",
     chooseFolder: "選擇資料夾",

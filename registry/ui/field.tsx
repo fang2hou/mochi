@@ -19,7 +19,12 @@ import "./field.css";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
 
-export type FieldProps = Styled<ComponentProps<typeof BaseField.Root>>;
+export interface FieldProps extends Styled<
+  ComponentProps<typeof BaseField.Root>
+> {
+  // `center` for a field that stands alone under a centred title, such as the code of a sign-in.
+  readonly align?: "start" | "center";
+}
 
 type Fillable = HTMLInputElement | HTMLTextAreaElement;
 
@@ -38,6 +43,7 @@ function withoutChecks(root: HTMLElement | null, check: () => void) {
 }
 
 export function Field({
+  align = "start",
   className,
   validate,
   actionsRef,
@@ -66,6 +72,7 @@ export function Field({
         begins.current ? null : (validate?.(value, values) ?? null)
       }
       className={classes("ui-field", className)}
+      data-align={align}
       {...rest}
     />
   );

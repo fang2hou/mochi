@@ -25,8 +25,7 @@ export default {
     version: "Version",
     remove: "Retirer",
     purpose: "Rôle",
-    noSkill:
-      "Aucun fichier SKILL.md avec un nom et une description n’y a été trouvé.",
+    noSkill: "SKILL.md sans nom ni description",
     address: "Adresse",
     chooseFile: "Choisir un fichier",
     chooseFolder: "Choisir un dossier",
