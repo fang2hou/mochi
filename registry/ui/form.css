@@ -57,7 +57,7 @@
     justify-content: flex-end;
   }
 
-  @media (width > 400px) {
+  @media (width >= 600px) {
     .ui-form-actions {
       width: fit-content;
       max-width: 100%;

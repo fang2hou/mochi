@@ -198,25 +198,13 @@
     min-width: 96px;
   }
 
-  @media (max-width: 400px) {
+  @media (width < 600px) {
     .ui-button-row--end {
       display: flex;
       align-self: stretch;
     }
 
     .ui-button-row--end > .ui-button {
-      min-width: fit-content;
-    }
-  }
-
-  /* Three names may have no room side by side in a wider window either. */
-  @media (width < 600px) {
-    .ui-button-row--end:has(> .ui-button:nth-child(3)) {
-      display: flex;
-      align-self: stretch;
-    }
-
-    .ui-button-row--end:has(> .ui-button:nth-child(3)) > .ui-button {
       min-width: fit-content;
     }
   }

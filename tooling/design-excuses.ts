@@ -36,7 +36,6 @@ export const excusedHere: readonly Excuse[] = [
       "ui-segmented__",
       "ui-statement__words ",
       "ui-notice__actions ",
-      "ui-dialog__footer ",
       "ui-table__",
     ],
     because:

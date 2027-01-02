@@ -152,7 +152,7 @@
   }
 
   /* Below the text the buttons fill the row; beside it the text takes the room. */
-  @media (max-width: 400px) {
+  @media (width < 600px) {
     .ui-proposed-change__reason,
     .ui-change-summary__text {
       flex-grow: 999;
