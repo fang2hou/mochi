@@ -191,7 +191,7 @@ export interface ListRowProps extends PartProps<"button"> {
   readonly selected?: boolean;
   /** Says that the content of the row is on its way. */
   readonly busy?: boolean;
-  /** Puts a dot before a row nobody has read yet. It fades once this is `false`. */
+  /** Puts a dot at the end of the first line, before the time, of a row nobody has read yet. It fades once this is `false`. */
   readonly unread?: boolean;
 }
 
@@ -204,9 +204,16 @@ const unreadText = {
   en: { unread: "Unread" },
 };
 
-function Unread({ isRead }: { readonly isRead: boolean }) {
-  const dot = useRef<HTMLSpanElement>(null);
+// Whether the row has been read; undefined where it does not say.
+const ReadContext = createContext<boolean | undefined>(undefined);
+
+function UnreadWord() {
   const { unread } = useUiText(unreadText);
+  return <span className="ui-spoken">{unread}</span>;
+}
+
+function UnreadDot({ isRead }: { readonly isRead: boolean }) {
+  const dot = useRef<HTMLSpanElement>(null);
   // Whenever a dot has come, its glow keeps the time of the page, so all of them glow in one beat.
   useLayoutEffect(() => {
     if (isRead) return;
@@ -218,10 +225,12 @@ function Unread({ isRead }: { readonly isRead: boolean }) {
         glow.startTime = 0;
   }, [isRead]);
   return (
-    <>
-      {!isRead && <span className="ui-spoken">{unread}</span>}
-      <span ref={dot} className="ui-list__unread" aria-hidden />
-    </>
+    <span
+      ref={dot}
+      className="ui-list__unread"
+      data-read={isRead ? "" : undefined}
+      aria-hidden
+    />
   );
 }
 
@@ -252,8 +261,10 @@ export function ListRow({
     render,
     children: (
       <>
-        {unread !== undefined && <Unread isRead={!unread} />}
-        <span className="ui-list__cells ui-picture-row">{children}</span>
+        {unread === true && <UnreadWord />}
+        <ReadContext value={unread === undefined ? undefined : !unread}>
+          <span className="ui-list__cells ui-picture-row">{children}</span>
+        </ReadContext>
         {arrow && (
           <span className="ui-list__arrow">
             <Icon icon={ChevronRight} />
@@ -307,6 +318,7 @@ export function ListText({
   ...rest
 }: ListTextProps) {
   const { highlight } = use(ListContext);
+  const isRead = use(ReadContext);
   const isName = highlight && description === undefined;
   const hasStatus = status !== undefined && status !== null && status !== false;
   const limited = (text: ReactElement<Record<string, unknown>>) =>
@@ -326,6 +338,7 @@ export function ListText({
             {title}
           </span>,
         )}
+        {isRead !== undefined && <UnreadDot isRead={isRead} />}
         {count !== undefined && (
           <span className="ui-list__count ui-tabular">{count}</span>
         )}

@@ -532,9 +532,7 @@ function NewsList({ news, unread, opened, onOpen }: NewsListProps) {
         const rows = news.filter((each) => each.day === day);
         return rows.length === 0 ? null : (
           <section key={day} style={{ minWidth: 0 }}>
-            <ListLabel id={`${headings}-${day}`} style={{ paddingInline: 0 }}>
-              {heading}
-            </ListLabel>
+            <ListLabel id={`${headings}-${day}`}>{heading}</ListLabel>
             <List
               aria-labelledby={`${headings}-${day}`}
               style={{ gap: "var(--space-2)" }}

@@ -104,48 +104,56 @@ test.each(Object.entries(blocks))(
   },
 );
 
-test("The ground of an unread row keeps to the edges of its list", async () => {
-  const html = renderToStaticMarkup(
-    <List>
-      <ListItem>
-        <ListRow unread>
-          <ListText title="Maya Reed" description="Mentioned you" />
-        </ListRow>
-      </ListItem>
-      <ListItem>
-        <ListRow unread={false}>
-          <ListText title="Theo Lang" description="Asked for time off" />
-        </ListRow>
-      </ListItem>
-    </List>,
-  );
-  await tab.run(
-    (body) => {
-      document.body.innerHTML = body;
-    },
-    `<style>${sheets.join("\n")}</style><div style="width: 320px">${html}</div>`,
-  );
-  const { reach, room, starts } = await tab.run(() => {
-    const edges = (selector: string) =>
-      [...document.querySelectorAll(selector)].map((each) =>
-        each.getBoundingClientRect(),
-      );
-    const [list] = edges(".ui-list");
-    const [dot] = edges(".ui-list__unread");
-    const titles = edges(".ui-list__title").map(({ left }) => left);
-    return {
-      reach: edges(".ui-list__row").map(({ left, right }) => [
-        Math.round(left - list!.left),
-        Math.round(list!.right - right),
-      ]),
-      room: [dot!.left - list!.left, titles[0]! - dot!.right],
-      starts: new Set(titles).size,
-    };
-  });
-  expect(reach).toEqual([
-    [0, 0],
-    [0, 0],
-  ]);
-  expect(Math.min(...room)).toBeGreaterThanOrEqual(10);
-  expect(starts).toBe(1);
+test("An unread dot stands in the first line before the time and moves nothing", async () => {
+  const placesOf = async (unread: boolean) => {
+    const html = renderToStaticMarkup(
+      <List>
+        <ListItem>
+          <ListRow unread={unread}>
+            <ListText
+              title="Maya Reed"
+              description="Mentioned you"
+              meta="10:24"
+            />
+          </ListRow>
+        </ListItem>
+      </List>,
+    );
+    await tab.run(
+      (body) => {
+        document.body.innerHTML = body;
+      },
+      `<style>${sheets.join("\n")}</style><div style="width: 320px">${html}</div>`,
+    );
+    return tab.run(() => {
+      const edgesOf = (name: string) => {
+        const { left, right, top, bottom } = document
+          .querySelector(`.ui-list${name}`)!
+          .getBoundingClientRect();
+        return [left, right, top, bottom].map(Math.round) as [
+          number,
+          number,
+          number,
+          number,
+        ];
+      };
+      return {
+        list: edgesOf(""),
+        row: edgesOf("__row"),
+        title: edgesOf("__title"),
+        time: edgesOf("__meta"),
+        description: edgesOf("__description"),
+        dot: edgesOf("__unread"),
+      };
+    });
+  };
+  const places = await placesOf(true);
+  const { list, row, title, time, description, dot } = places;
+  expect(row.slice(0, 2)).toEqual(list.slice(0, 2));
+  expect(title[0] - row[0]).toBe(row[1] - time[1]);
+  expect(time[0] - dot[1]).toBe(8);
+  expect(dot[3]).toBeLessThan(description[2]);
+  expect(description[1]).toBe(time[1]);
+  const read = await placesOf(false);
+  expect({ ...read, dot }).toEqual(places);
 });

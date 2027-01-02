@@ -3564,7 +3564,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them. A short text such as a time is its meta: it stands at the end of the line of the title, and running text below takes the whole width. unread on a ListRow puts a dot before it, which is announced too and fades once it is false. In a narrow panel, lines={1} on ListText keeps title and description on one line each.",
+      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them. A short text such as a time is its meta: it stands at the end of the line of the title, and running text below takes the whole width. unread on a ListRow puts a dot at the end of the first line of its ListText, before the time, which is announced too and fades once it is false. In a narrow panel, lines={1} on ListText keeps title and description on one line each.",
       "categories": ["data"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
