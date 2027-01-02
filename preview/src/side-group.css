@@ -4,7 +4,47 @@
 }
 
 .pv-side-list {
+  container: pv-side / inline-size;
+  font-size: var(--text-body);
   overflow-anchor: none;
+}
+
+/* The English names are there on all rows or on none: these are the widths at which the longest row holds both. */
+.pv-side-group__row code {
+  transition: opacity var(--fade-in);
+}
+
+@container pv-side (width < 22em) {
+  .pv-side-group__row:lang(en) code {
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .pv-side-found:lang(en) code {
+    display: none;
+  }
+}
+
+@container pv-side (width < 23em) {
+  .pv-side-group__row:lang(fr) code {
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .pv-side-found:lang(fr) code {
+    display: none;
+  }
+}
+
+@container pv-side (width < 24.4em) {
+  .pv-side-group__row:lang(ja) code {
+    opacity: 0;
+    transition: opacity var(--fade-out);
+  }
+
+  .pv-side-found:lang(ja) code {
+    display: none;
+  }
 }
 
 .pv-side-group__head {

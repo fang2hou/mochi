@@ -413,11 +413,11 @@ const id = toast.add({
     not: "ordinary content (`card`).",
   },
   card: {
-    use: "A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events.",
+    use: "A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events. `lines` on `CardTitle`, `CardDescription` and `CardText` limits the text to one line or several, with a tooltip for what is cut; `free` lifts the two lines of a small card.",
     not: "nested cards (use `surface` or spacing), or list rows (`list`).",
   },
   "scroll-area": {
-    use: "Scroll container with edge fades and custom scrollbar.",
+    use: "Scroll container with edge fades and custom scrollbar. `horizontal` for what is wider than its room. Add `wheelSideways` where the strip is what one wants to move (chips, cards, pictures), so an ordinary wheel moves it too; leave it off for wide content one reads past, such as code and tables. `carousel`, `tabs` and `segmented-control` have it on.",
     not: "dialog bodies (`DialogScroll`), or menus and selects, which scroll on their own.",
   },
   "button-pair": {
@@ -425,7 +425,7 @@ const id = toast.add({
     not: "actions in a dialog footer (`DialogFooter`).",
   },
   collapsible: {
-    use: "Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents.",
+    use: "Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents. Any button becomes the trigger through `render`; put `CollapsibleIcon` in it, whose two chevrons point apart while closed and at each other while open.",
     not: "multiple sections (`accordion`).",
   },
   accordion: {
@@ -460,7 +460,7 @@ const id = toast.add({
 />`,
   },
   list: {
-    use: "Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. A short text such as a time is its `meta`: it stands at the end of the line of the title, and running text below takes the whole width. `unread` on a `ListRow` puts a dot before it, which is announced too and fades once it is false.",
+    use: "Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. A short text such as a time is its `meta`: it stands at the end of the line of the title, and running text below takes the whole width. `unread` on a `ListRow` puts a dot before it, which is announced too and fades once it is false. In a narrow panel, `lines={1}` on `ListText` keeps title and description on one line each.",
     not: "metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).",
   },
   "resizable-frame": {
@@ -622,7 +622,7 @@ const id = toast.add({
 </ResizablePanel>`,
   },
   sidebar: {
-    use: "Grouped, searchable app or site navigation beside the main content; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. `resizable` lets users drag the edge to resize, `storageKey` persists both states, and narrow viewports switch to a drawer automatically. `description` puts a second line below the name of a row, and with `trailingWraps` what stands at its end goes below a long name instead of leaving. `SidebarInset` holds the main page, laying out long content once instead of on every frame while expanding or collapsing.",
+    use: "Grouped, searchable app or site navigation beside the main content; wrap with `SidebarProvider` and place `SidebarTrigger` in the header. `collapsible` hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. `resizable` lets users drag the edge to resize between `minWidth` and `maxWidth`: set `minWidth` to the width at which the longest row fits on one line. With `collapsible`, dragging well past it or pressing the arrow key once more hides the sidebar, and the trigger reopens it at the last width. `storageKey` persists both states, and narrow viewports switch to a drawer automatically. `description` puts a second line below the name of a row, and with `trailingWraps` what stands at its end goes below a long name instead of leaving. `SidebarInset` holds the main page, laying out long content once instead of on every frame while expanding or collapsing.",
     sample: `<SidebarProvider collapsible resizable storageKey="app-sidebar">
   <header>
     <SidebarTrigger />
@@ -1040,6 +1040,12 @@ const id = toast.add({
   },
   "use-steady-text": {
     use: "Displays a streamed reply at a steady rate even when the model sends it in chunks, with at most 300 ms of delay.",
+  },
+  "sideways-wheel": {
+    use: "How a vertical wheel moves an element that only scrolls sideways; `use-sideways-wheel` loads it.",
+  },
+  "use-sideways-wheel": {
+    use: "Lets a vertical wheel move an element that only scrolls sideways, and hands over to the page at either end. `ScrollArea` has it as `wheelSideways`.",
   },
   "use-follow-end": {
     use: "Follows growing content at the end of a `scroll-area` until the user scrolls up.",

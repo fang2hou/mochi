@@ -46,7 +46,7 @@ function Samples() {
     if (right > seen.right) strip.scrollLeft += left - seen.left;
   }, []);
   return (
-    <ScrollArea horizontal className="pv-wide">
+    <ScrollArea horizontal wheelSideways className="pv-wide">
       <RadioGroup
         ref={samples}
         aria-label={t.themes}

@@ -48,6 +48,13 @@ export const texts = defineTexts({
     danger: "エラーと警告",
     sizes: "サイズ",
     sizesNote: 'size="large" は余白とタイトルが一回り大きくなります。',
+    lines: "行数の制限",
+    linesNote:
+      "linesに1や2を指定すると、あふれた部分が省略記号になります。省略された全文はツールチップで読めます。",
+    moveTitle:
+      "総務部とデザイン部とサポート部の3階オフィスへの移転スケジュール",
+    moveText:
+      "段ボールは木曜日に届きます。名前と階を書いて、金曜日の夕方までに廊下へ出してください。",
     minutesTitle: "議事録",
     shared: "共有中",
     updated: "12月17日に更新",
@@ -109,6 +116,11 @@ export const texts = defineTexts({
     danger: "异常警示",
     sizes: "尺寸",
     sizesNote: "设为 large 时，内边距更宽，标题字号也更大。",
+    lines: "限制行数",
+    linesNote:
+      "用 lines 指定 1 行或几行，放不下的部分显示省略号，悬停时可查看全文。",
+    moveTitle: "行政部、设计部和客服部搬到三楼新办公室的时间和注意事项",
+    moveText: "纸箱周四送到。请在箱子上写好姓名和楼层，周五下班前放到走廊里。",
     minutesTitle: "会议纪要",
     shared: "已共享",
     updated: "12 月 17 日更新",
@@ -168,6 +180,13 @@ export const texts = defineTexts({
     danger: "Danger",
     sizes: "Sizes",
     sizesNote: "The large size adds padding and a larger title.",
+    lines: "Line limits",
+    linesNote:
+      "Set lines to 1 or more to truncate with an ellipsis. A tooltip shows the full text.",
+    moveTitle:
+      "Design, support, and office teams are moving to the third floor in January",
+    moveText:
+      "Boxes arrive on Thursday. Write your name and floor on each one and leave them in the hallway by Friday evening.",
     minutesTitle: "Meeting notes",
     shared: "Shared",
     updated: "Updated Dec 17",
@@ -301,6 +320,36 @@ function Sizes() {
         {t.digest}
       </Card>
     </Variants>
+  );
+}
+
+function Lines() {
+  const t = useTexts(texts);
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "flex-start",
+        justifyContent: "center",
+        gap: "var(--space-8)",
+      }}
+    >
+      <Card size="small" style={{ width: 200 }}>
+        <CardTitle lines={1} trailing={<Badge leading={null}>3</Badge>}>
+          {t.moveTitle}
+        </CardTitle>
+        <CardDescription lines={1}>{t.moveText}</CardDescription>
+      </Card>
+      <Card size="small" style={{ width: 200 }}>
+        <CardTitle lines={2}>{t.moveTitle}</CardTitle>
+        <CardDescription lines={2}>{t.moveText}</CardDescription>
+      </Card>
+      <Card size="small" style={{ width: 200 }}>
+        <CardTitle lines="free">{t.moveTitle}</CardTitle>
+        <CardDescription>{t.moveText}</CardDescription>
+      </Card>
+    </div>
   );
 }
 
@@ -526,6 +575,7 @@ export default function CardDemo() {
       <Example title={t.actions} ground="desk" of={HeaderActions} />
       <Example title={t.footer} ground="desk" of={WithFooter} />
       <Example title={t.sizes} note={t.sizesNote} ground="desk" of={Sizes} />
+      <Example title={t.lines} note={t.linesNote} ground="desk" of={Lines} />
       <Example title={t.accent} ground="desk" of={Accent} />
       <Example title={t.danger} ground="desk" of={Danger} />
       <Example title={t.goods} note={t.goodsNote} ground="desk" of={Product} />

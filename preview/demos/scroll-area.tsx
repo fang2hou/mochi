@@ -10,7 +10,9 @@ import {
   ListRow,
   ListText,
 } from "../../registry/ui/list";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import { Switch } from "../../registry/ui/switch";
 import { TextMorph } from "../../registry/ui/text-morph";
 import {
   type DemoMeta,
@@ -30,6 +32,10 @@ export const texts = defineTexts({
     shrinking: "内容が収まるとき",
     coloured: "色付きの背景",
     sideways: "横スクロール",
+    wheel: "ホイールで横スクロール",
+    wheelNote:
+      "縦ホイールだけのマウスでも横に動かせます。端まで進むと、続きはページのスクロールになります。",
+    wheelSwitch: "ホイールで横に動かす",
     fades: "縦スクロール",
     fadesNote:
       "本文とスクロールバーは重ならず、続きがある端には最初からフェードが表示されます。",
@@ -72,6 +78,9 @@ export const texts = defineTexts({
     shrinking: "内容高度变化",
     coloured: "有色背景",
     sideways: "横向滚动",
+    wheel: "用滚轮横向滚动",
+    wheelNote: "只有竖向滚轮的鼠标也能横向滚动；滚到尽头后，继续滚动的是页面。",
+    wheelSwitch: "滚轮横向滚动",
     fades: "边缘渐隐与滚动条",
     fadesNote: "上下边缘自动渐隐，右侧为滚动条留出空间，不遮挡正文。",
     header: "吸顶表头与横向滚动",
@@ -112,6 +121,10 @@ export const texts = defineTexts({
     shrinking: "Dynamic height",
     coloured: "Tinted background",
     sideways: "Horizontal",
+    wheel: "Scroll sideways with the wheel",
+    wheelNote:
+      "A mouse with only a vertical wheel can move the strip. At either end, the page scrolls on.",
+    wheelSwitch: "Wheel scrolls sideways",
     fades: "Fade masks and scrollbar",
     fadesNote: "",
     header: "Sticky header with horizontal scroll",
@@ -258,6 +271,40 @@ function Sideways() {
   );
 }
 
+function WithWheel() {
+  const t = useTexts(texts);
+  const [isOn, setIsOn] = useState(true);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-8)", width: 360 }}>
+      <FormControlLabel
+        control={<Switch checked={isOn} onCheckedChange={setIsOn} />}
+      >
+        {t.wheelSwitch}
+      </FormControlLabel>
+      <Card>
+        <ScrollArea horizontal wheelSideways={isOn}>
+          <div
+            style={{
+              display: "flex",
+              gap: "var(--group-gap)",
+              width: "max-content",
+            }}
+          >
+            <Badge>{t.d1}</Badge>
+            <Badge>{t.d2}</Badge>
+            <Badge>{t.d3}</Badge>
+            <Badge>{t.d4}</Badge>
+            <Badge>{t.d5}</Badge>
+            <Badge>{t.d6}</Badge>
+            <Badge>{t.d7}</Badge>
+            <Badge>{t.d8}</Badge>
+          </div>
+        </ScrollArea>
+      </Card>
+    </div>
+  );
+}
+
 const layout = {
   columns: "minmax(200px, 2fr) 120px 140px 220px 96px",
 };
@@ -325,6 +372,12 @@ export default function ScrollAreaDemo() {
       <Example title={t.shrinking} ground="desk" of={Shrinking} />
       <Example title={t.coloured} ground="desk" of={OnColour} />
       <Example title={t.sideways} ground="desk" of={Sideways} />
+      <Example
+        title={t.wheel}
+        note={t.wheelNote}
+        ground="desk"
+        of={WithWheel}
+      />
       <Example
         title={t.header}
         note={t.headerNote}

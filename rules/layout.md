@@ -29,7 +29,7 @@ Read before you lay out a row, a list, a card, a badge or a notice. `check:site`
 
 ## Lists
 
-- In a regular list without columns a name is never cut, for one knows the row by it, and the line below it only after three lines. A badge is the `status` of `ListText`, which goes below the words where both have no room side by side. The second line of a title with a sign or an icon hangs under its first word.
+- In a regular list without columns a name is never cut, for one knows the row by it, and the line below it only after three lines; where one draws the panel narrower, `lines={1}` keeps both on one line. How many lines a text takes is `lines` in every part that offers it (`LimitedText`), which brings the tooltip for what is cut. A badge is the `status` of `ListText`, which goes below the words where both have no room side by side. The second line of a title with a sign or an icon hangs under its first word.
 - A row of names that must not be cut, such as `navigation-menu`, folds by what fits and never by a width of the window. Its panel is one that goes on to the next name; in a `menubar` the next menu is there at once, without a movement.
 
 - A person without a picture has a drawn mochi (`avatar-mochi.tsx`), beside their name as text and announced once. The tile with the short name is `variant="name"`, only for where no name stands near. The drawings tell nothing about a person, are put together from shared parts without an id, weigh evenly around the middle and are told apart at 20 px; neighbours in an example have different ones.

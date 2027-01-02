@@ -9,6 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { Availability } from "../registry/ui/availability";
+import { Badge } from "../registry/ui/badge";
 import { Button } from "../registry/ui/button";
 import { Card, CardActions, CardHeader, CardTitle } from "../registry/ui/card";
 import { Calendar } from "../registry/ui/calendar";
@@ -241,6 +242,14 @@ function LongPalette() {
 }
 
 export const cases = {
+  "cut title": () => (
+    <Card size="small" style={{ width: 160 }}>
+      <CardTitle lines={1} trailing={<Badge>New</Badge>}>
+        A title that goes on for longer than its card
+      </CardTitle>
+      <CardTitle lines={1}>Short</CardTitle>
+    </Card>
+  ),
   "broken-picture": () => (
     <>
       <Avatar name="Emma Clark" identity="u-1" />
@@ -410,6 +419,28 @@ export const cases = {
         </div>
       </ScrollArea>
     </div>
+  ),
+  // The second strip comes under the pointer once the page has scrolled.
+  wheel: () => (
+    <ScrollArea style={{ width: 300, height: 600 }}>
+      <ScrollArea horizontal wheelSideways>
+        <div style={{ width: 900, height: 100 }} />
+      </ScrollArea>
+      <Carousel itemWidth={200} style={{ marginTop: 200 }}>
+        <CarouselContent>
+          <CarouselItem style={{ height: 100 }} />
+          <CarouselItem />
+          <CarouselItem />
+          <CarouselItem />
+        </CarouselContent>
+      </Carousel>
+      <div dir="rtl" style={{ marginTop: 50 }}>
+        <ScrollArea horizontal wheelSideways>
+          <div style={{ width: 900, height: 100 }} />
+        </ScrollArea>
+      </div>
+      <div style={{ height: 2000 }} />
+    </ScrollArea>
   ),
   // One name twice, and only the first is where one reads. In these fonts its bold form is a fraction wider than Safari
   // makes a box as wide as its words.

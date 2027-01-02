@@ -8,15 +8,16 @@ Not for: content everyone has to see (stack it, or use `card`s in a grid), or si
 npx @fang2hou/mochi@latest add carousel
 ```
 
-Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `carousel-stops`, `glide`, `icon`, `part`, `press`, `scroll-fade`, `text-morph`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
+Files: `carousel.tsx`, `carousel.css`. Comes with: `announcement`, `button`, `carousel-stops`, `glide`, `icon`, `part`, `press`, `scroll-fade`, `text-morph`, `together`, `ui-text`, `use-joined-ref`, `use-sideways-wheel`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
-- `Carousel`: `label?: string`, `index?: number`, `defaultIndex?: number`, `onIndexChange?: (index: number) => void`, `itemWidth?: number`, `gap?: number`, `peek?: number`; plus the props of `<section>`
+- `Carousel`: `label?: string`, `index?: number`, `defaultIndex?: number`, `onIndexChange?: (index: number) => void`, `itemWidth?: number`, `gap?: number`, `peek?: number`, `wheelSideways?: boolean`; plus the props of `<section>`
   - `label`: What it holds, for a screen reader.
   - `index`: The first item in view, from 0 on.
   - `itemWidth`: The least width of an item: as many stand side by side as there is room for. Without it one fills the room.
   - `peek`: How much of the next item shows, so one sees that there is more.
+  - `wheelSideways`: An ordinary wheel, which only goes up and down, moves it too, and it rests at an item.
 - `CarouselContent`: plus the props of `<div>`
 - `CarouselItem`: plus the props of `<div>`
 - `CarouselPrevious`: `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`; plus the props of Base UI `Button`

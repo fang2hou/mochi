@@ -1,13 +1,19 @@
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import type {
+  ComponentProps,
+  CSSProperties,
+  ReactElement,
+  ReactNode,
+} from "react";
 import { classes, type PartProps, usePart } from "./part";
 import { pressBodyClass, pressCoverClass } from "./press";
 import { Surface, type SurfaceProps } from "./surface";
+import { LimitedText, type TextLines } from "./text-lines";
 import "./card.css";
 
 export { CardActions } from "./card-actions";
 
 export interface CardProps extends Omit<SurfaceProps, "radius"> {
-  // `small` for many of them beside each other; its title may take two lines.
+  // `small` for many of them beside each other; its title takes two lines unless it says otherwise by `lines`.
   readonly size?: "regular" | "large" | "small";
 }
 
@@ -34,13 +40,27 @@ export function CardHeader(props: PartProps<"div">) {
   return usePart("header", "ui-card__header", props);
 }
 
-interface CardTitleProps extends PartProps<"div"> {
+export interface CardTextProps extends PartProps<"div"> {
+  // One line or several, which end in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
+  readonly lines?: TextLines;
+}
+
+interface CardTitleProps extends CardTextProps {
   // Beside the title, such as a badge or a count; it stays whole while the title truncates.
   readonly trailing?: ReactNode;
 }
 
-export function CardTitle({ trailing, ...rest }: CardTitleProps) {
-  const title = usePart("h2", "ui-card__title", rest);
+const withLines = (text: ReactElement, lines: TextLines | undefined) =>
+  lines === undefined ? (
+    text
+  ) : (
+    <LimitedText lines={lines}>
+      {text as ReactElement<Record<string, unknown>>}
+    </LimitedText>
+  );
+
+export function CardTitle({ trailing, lines, ...rest }: CardTitleProps) {
+  const title = withLines(usePart("h2", "ui-card__title", rest), lines);
   if (trailing === undefined) return title;
   return (
     <div className="ui-card__title-row">
@@ -50,8 +70,13 @@ export function CardTitle({ trailing, ...rest }: CardTitleProps) {
   );
 }
 
-export function CardDescription(props: PartProps<"div">) {
-  return usePart("p", "ui-card__description", props);
+export function CardDescription({ lines, ...rest }: CardTextProps) {
+  return withLines(usePart("p", "ui-card__description", rest), lines);
+}
+
+// A text in the body of the card, for one that is not to be longer than so many lines.
+export function CardText({ lines, ...rest }: CardTextProps) {
+  return withLines(usePart("p", "ui-card__text", rest), lines);
 }
 
 export function CardFooter({ className, ...rest }: ComponentProps<"footer">) {

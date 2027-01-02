@@ -75,6 +75,8 @@ export interface AvailabilityProps extends Omit<
   readonly zone?: AvailabilityZone;
   // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
   readonly timeZone?: string;
+  // An ordinary wheel, which only goes up and down, moves the days sideways. Off, for one reads past a calendar.
+  readonly wheelSideways?: boolean;
   readonly label?: string;
   readonly freeText?: string;
   readonly oneText?: string;
@@ -126,6 +128,7 @@ export function Availability({
   proposals = [],
   zone,
   timeZone: givenZone,
+  wheelSideways,
   label,
   freeText,
   oneText,
@@ -372,6 +375,7 @@ export function Availability({
         </div>
         <ScrollArea
           horizontal
+          wheelSideways={wheelSideways}
           className="ui-availability__scroll"
           viewportClassName="ui-availability__view"
           viewportRef={lane}

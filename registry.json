@@ -252,6 +252,7 @@
         "fang2hou/mochi/sidebar",
         "fang2hou/mochi/sidebar-inset",
         "fang2hou/mochi/sidebar-peek",
+        "fang2hou/mochi/sideways-wheel",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/skeleton-shape",
         "fang2hou/mochi/slider",
@@ -281,6 +282,7 @@
         "fang2hou/mochi/terminal",
         "fang2hou/mochi/text-diff",
         "fang2hou/mochi/text-difference",
+        "fang2hou/mochi/text-lines",
         "fang2hou/mochi/text-match",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/textarea",
@@ -320,6 +322,7 @@
         "fang2hou/mochi/use-narrow",
         "fang2hou/mochi/use-now",
         "fang2hou/mochi/use-reading",
+        "fang2hou/mochi/use-sideways-wheel",
         "fang2hou/mochi/use-steady-text",
         "fang2hou/mochi/use-takeover",
         "fang2hou/mochi/use-time-zone",
@@ -1481,7 +1484,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A page section with a title, content, and actions. CardMedia is a picture from edge to edge, and CardLink in the title makes the whole card one link while its buttons still work: products, articles, events.",
+      "description": "A page section with a title, content, and actions. CardMedia is a picture from edge to edge, and CardLink in the title makes the whole card one link while its buttons still work: products, articles, events. lines on CardTitle, CardDescription and CardText limits the text to one line or several, with a tooltip for what is cut; free lifts the two lines of a small card.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -1489,6 +1492,7 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/surface",
+        "fang2hou/mochi/text-lines",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -1586,7 +1590,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-joined-ref"
+        "fang2hou/mochi/use-joined-ref",
+        "fang2hou/mochi/use-sideways-wheel"
       ],
       "files": [
         {
@@ -2005,7 +2010,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Single expandable section. Expanded content never drives width; set an explicit width in shrink-to-fit parents.",
+      "description": "Single expandable section. Expanded content never drives width; set an explicit width in shrink-to-fit parents. Any button becomes the trigger through render; put CollapsibleIcon in it, whose two chevrons point apart while closed and at each other while open.",
       "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3558,7 +3563,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them. A short text such as a time is its meta: it stands at the end of the line of the title, and running text below takes the whole width. unread on a ListRow puts a dot before it, which is announced too and fades once it is false.",
+      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them. A short text such as a time is its meta: it stands at the end of the line of the title, and running text below takes the whole width. unread on a ListRow puts a dot before it, which is announced too and fades once it is false. In a narrow panel, lines={1} on ListText keeps title and description on one line each.",
       "categories": ["data"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3568,6 +3573,7 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/text-lines",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -5782,7 +5788,7 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll area",
-      "description": "Scroll container with edge fades and custom scrollbar.",
+      "description": "Scroll container with edge fades and custom scrollbar. horizontal for what is wider than its room. Add wheelSideways where the strip is what one wants to move (chips, cards, pictures), so an ordinary wheel moves it too; leave it off for wide content one reads past, such as code and tables. carousel, tabs and segmented-control have it on.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -5790,7 +5796,8 @@
         "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
-        "fang2hou/mochi/use-joined-ref"
+        "fang2hou/mochi/use-joined-ref",
+        "fang2hou/mochi/use-sideways-wheel"
       ],
       "files": [
         {
@@ -6034,7 +6041,8 @@
         "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/use-form-value"
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/use-sideways-wheel"
       ],
       "files": [
         {
@@ -6217,7 +6225,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Grouped, searchable app or site navigation beside the main content; wrap with SidebarProvider and place SidebarTrigger in the header. collapsible hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. resizable lets users drag the edge to resize, storageKey persists both states, and narrow viewports switch to a drawer automatically. description puts a second line below the name of a row, and with trailingWraps what stands at its end goes below a long name instead of leaving. SidebarInset holds the main page, laying out long content once instead of on every frame while expanding or collapsing.",
+      "description": "Grouped, searchable app or site navigation beside the main content; wrap with SidebarProvider and place SidebarTrigger in the header. collapsible hides it via the trigger, Cmd+B, or Ctrl+B, showing an overlay when hovering the edge while collapsed. resizable lets users drag the edge to resize between minWidth and maxWidth: set minWidth to the width at which the longest row fits on one line. With collapsible, dragging well past it or pressing the arrow key once more hides the sidebar, and the trigger reopens it at the last width. storageKey persists both states, and narrow viewports switch to a drawer automatically. description puts a second line below the name of a row, and with trailingWraps what stands at its end goes below a long name instead of leaving. SidebarInset holds the main page, laying out long content once instead of on every frame while expanding or collapsing.",
       "categories": ["navigation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -6283,6 +6291,21 @@
           "path": "registry/ui/sidebar-peek.ts",
           "type": "registry:ui",
           "target": "@ui/sidebar-peek.ts"
+        }
+      ]
+    },
+    {
+      "name": "sideways-wheel",
+      "type": "registry:ui",
+      "title": "sideways-wheel",
+      "description": "How a vertical wheel moves an element that only scrolls sideways; use-sideways-wheel loads it.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/glide", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/sideways-wheel.ts",
+          "type": "registry:ui",
+          "target": "@ui/sideways-wheel.ts"
         }
       ]
     },
@@ -6912,7 +6935,8 @@
         "fang2hou/mochi/segment-name",
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/selection-indicator",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-sideways-wheel"
       ],
       "files": [
         {
@@ -7004,6 +7028,28 @@
           "path": "registry/ui/text-difference.ts",
           "type": "registry:ui",
           "target": "@ui/text-difference.ts"
+        }
+      ]
+    },
+    {
+      "name": "text-lines",
+      "type": "registry:ui",
+      "title": "text-lines",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/text-lines.tsx",
+          "type": "registry:ui",
+          "target": "@ui/text-lines.tsx"
+        },
+        {
+          "path": "registry/ui/text-lines.css",
+          "type": "registry:ui",
+          "target": "@ui/text-lines.css"
         }
       ]
     },
@@ -7950,6 +7996,24 @@
           "path": "registry/ui/use-reading.ts",
           "type": "registry:ui",
           "target": "@ui/use-reading.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-sideways-wheel",
+      "type": "registry:ui",
+      "title": "use-sideways-wheel",
+      "description": "Lets a vertical wheel move an element that only scrolls sideways, and hands over to the page at either end. ScrollArea has it as wheelSideways.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/sideways-wheel",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-sideways-wheel.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-sideways-wheel.ts"
         }
       ]
     },

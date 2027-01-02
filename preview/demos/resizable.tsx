@@ -267,17 +267,17 @@ function SideBySide() {
         <List>
           <ListItem>
             <ListRow selected>
-              <ListText title={t.trip} description={t.tripNote} />
+              <ListText lines={1} title={t.trip} description={t.tripNote} />
             </ListRow>
           </ListItem>
           <ListItem>
             <ListRow>
-              <ListText title={t.gift} description={t.giftNote} />
+              <ListText lines={1} title={t.gift} description={t.giftNote} />
             </ListRow>
           </ListItem>
           <ListItem>
             <ListRow>
-              <ListText title={t.books} description={t.booksNote} />
+              <ListText lines={1} title={t.books} description={t.booksNote} />
             </ListRow>
           </ListItem>
         </List>
@@ -505,7 +505,7 @@ function ListAndLetter() {
                   onClick={() => setOpen(subject)}
                 >
                   <Avatar name={from} face={face} aria-hidden />
-                  <ListText title={from} description={subject} />
+                  <ListText lines={1} title={from} description={subject} />
                 </ListRow>
               </ListItem>
             ))}
@@ -551,10 +551,10 @@ function Beside({ least }: { readonly least: number }) {
           }}
         >
           <ListItem>
-            <ListText title={t.from1} description={t.subject} />
+            <ListText lines={1} title={t.from1} description={t.subject} />
           </ListItem>
           <ListItem>
-            <ListText title={t.from2} description={t.subject2} />
+            <ListText lines={1} title={t.from2} description={t.subject2} />
           </ListItem>
         </List>
       </ResizablePanel>

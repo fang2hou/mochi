@@ -53,7 +53,7 @@ function moveByKey(
     const turned =
       orientation === "horizontal" && isRightToLeft(event.currentTarget);
     const px = event.shiftKey ? largeStepPx : stepPx;
-    hand.step(sign * px * (turned ? -1 : 1));
+    hand.step(sign * px * (turned ? -1 : 1), event.repeat);
     return true;
   }
   if (event.key === "Home") hand.toEnd("least");

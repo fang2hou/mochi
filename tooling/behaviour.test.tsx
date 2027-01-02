@@ -743,6 +743,77 @@ test.concurrent("a carousel goes by key to its ends and says where it is", () =>
   }),
 );
 
+test.concurrent.each(["chrome", "webkit"] as const)(
+  "a wheel moves a strip sideways and leaves the page its own in %s",
+  (engine) =>
+    on(
+      "wheel",
+      async (page) => {
+        const placesOf = () =>
+          page.evaluate(() => ({
+            strips: [
+              ...document.querySelectorAll(
+                ".ui-scroll-area__lane, .ui-carousel__view",
+              ),
+            ].map((strip) => Math.round(strip.scrollLeft)),
+            page: document.querySelector(".ui-scroll-area__viewport")!
+              .scrollTop,
+          }));
+        const turn = async (...turns: readonly number[]) => {
+          for (const by of turns) await page.mouse.wheel(0, by);
+          await page.waitForTimeout(700);
+          return placesOf();
+        };
+        const over = async (at: number) => {
+          const box = await page
+            .locator(".ui-scroll-area__lane, .ui-carousel__view")
+            .nth(at)
+            .boundingBox();
+          await page.mouse.move(box!.x + 100, box!.y + 50);
+        };
+        await over(0);
+        expect(await turn(120)).toEqual({ strips: [120, 0, 0], page: 0 });
+        const end = await page
+          .locator(".ui-scroll-area__lane")
+          .first()
+          .evaluate((strip) => strip.scrollWidth - strip.clientWidth);
+        expect(await turn(2000)).toEqual({ strips: [end, 0, 0], page: 0 });
+        expect(await turn(30)).toEqual({ strips: [end, 0, 0], page: 30 });
+        expect(await turn(-120)).toEqual({
+          strips: [end - 120, 0, 0],
+          page: 30,
+        });
+
+        await over(2);
+        const turned = await turn(120);
+        expect(turned.strips).toEqual([end - 120, 0, -120]);
+
+        await over(1);
+        const rested = await turn(30);
+        const item = await page.evaluate(
+          () =>
+            (document.querySelectorAll(".ui-carousel__item")[1] as HTMLElement)
+              .offsetLeft -
+            (document.querySelector(".ui-carousel__item") as HTMLElement)
+              .offsetLeft,
+        );
+        expect([0, item]).toContain(rested.strips[1]!);
+
+        // Above the carousel at first, and over it from the first turn on.
+        await page.evaluate(() => {
+          document.querySelector(".ui-scroll-area__viewport")!.scrollTop = 0;
+        });
+        const box = await page.locator(".ui-carousel__view").boundingBox();
+        await page.mouse.move(box!.x + 100, box!.y - 50);
+        await page.waitForTimeout(400);
+        const passed = await turn(100, 100, 100);
+        expect(passed.page).toBe(300);
+        expect(passed.strips[1]).toBe(rested.strips[1]);
+      },
+      { engine },
+    ),
+);
+
 test.concurrent(
   "a calendar goes by day, week and month, not past its last",
   () =>
@@ -1232,6 +1303,23 @@ test("a block too low for its sentence says it in a tooltip", () =>
     const hint = page.locator(".ui-tooltip");
     await hint.waitFor();
     expect(await hint.textContent()).toBe("Unavailable: Grace, Daniel");
+  }));
+
+test("a title of one line shows all of it in a tooltip where it is cut, and only there", () =>
+  on("cut title", async (page) => {
+    const [cut, short] = [
+      page.locator(".ui-card__title").first(),
+      page.locator(".ui-card__title").last(),
+    ];
+    const hint = page.locator(".ui-tooltip");
+    await short.hover();
+    await page.waitForTimeout(600);
+    expect(await hint.count()).toBe(0);
+    await cut.hover();
+    await hint.waitFor();
+    expect(await hint.textContent()).toBe(
+      "A title that goes on for longer than its card",
+    );
   }));
 
 test("a list in a drawer scrolls under a slanted flick, and a swipe aside still closes it", () =>

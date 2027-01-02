@@ -3,6 +3,7 @@
 import { animate, type AnimationPlaybackControls } from "motion/react";
 import { leading, still } from "./glide";
 import {
+  foldedByStep,
   give,
   type Folded,
   type LineLimits,
@@ -34,7 +35,8 @@ export interface Hold {
 
 export interface LineHand {
   readonly take: () => Hold;
-  readonly step: (by: number) => void;
+  // At the limit of a panel that folds the next step folds it, unless the key is only held.
+  readonly step: (by: number, isHeld?: boolean) => void;
   readonly toEnd: (end: "least" | "most") => void;
   readonly toNormal: () => void;
   readonly toggle: () => void;
@@ -154,10 +156,13 @@ export function lineHand(owner: LineOwner): LineHand {
       stop();
       shown = undefined;
     },
-    step: (by) => {
+    step: (by, isHeld = false) => {
       const { size, folded } = owner.place();
-      if (folded === undefined) goTo(size + by);
-      else if (by > 0 === (folded === "before")) goTo(owner.opened());
+      if (folded === undefined) {
+        const asked = foldedByStep(size, by, owner.limits());
+        if (asked === undefined) goTo(size + by);
+        else if (!isHeld) goTo(size, asked);
+      } else if (by > 0 === (folded === "before")) goTo(owner.opened());
     },
     toEnd: (end) => goTo(owner.limits()[end]),
     toNormal: () => goTo(owner.normal()),

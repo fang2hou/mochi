@@ -63,10 +63,17 @@ export function Prose({
 export interface ProseTableProps extends ComponentProps<"table"> {
   // What it shows, for a screen reader.
   readonly label?: string;
+  // An ordinary wheel, which only goes up and down, moves it sideways. Off, for one reads past a table.
+  readonly wheelSideways?: boolean;
 }
 
 // For `table` in a Markdown renderer: a table too wide for the text scrolls by itself.
-export function ProseTable({ label, className, ...rest }: ProseTableProps) {
+export function ProseTable({
+  label,
+  wheelSideways,
+  className,
+  ...rest
+}: ProseTableProps) {
   const text = useUiText(
     {
       ja: { table: "表" },
@@ -81,6 +88,7 @@ export function ProseTable({ label, className, ...rest }: ProseTableProps) {
   return (
     <ScrollArea
       horizontal
+      wheelSideways={wheelSideways}
       role="group"
       aria-label={text.table}
       className="ui-prose__scroll"

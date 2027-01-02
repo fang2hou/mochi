@@ -1,6 +1,6 @@
 # list
 
-Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. A short text such as a time is its `meta`: it stands at the end of the line of the title, and running text below takes the whole width. `unread` on a `ListRow` puts a dot before it, which is announced too and fades once it is false.
+Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. A short text such as a time is its `meta`: it stands at the end of the line of the title, and running text below takes the whole width. `unread` on a `ListRow` puts a dot before it, which is announced too and fades once it is false. In a narrow panel, `lines={1}` on `ListText` keeps title and description on one line each.
 
 Not for: metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).
 
@@ -8,7 +8,7 @@ Not for: metrics to compare (`table`), or rows in a card that are not pressed th
 npx @fang2hou/mochi@latest add list
 ```
 
-Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highlight`, `part`, `press`, `rest-unseen`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highlight`, `part`, `press`, `rest-unseen`, `text-lines`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -28,14 +28,19 @@ Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highli
   - `busy`: Its content is on its way.
   - `unread`: Nobody has read it yet: a dot before it, which fades once it is false.
 - `ListRowActions`: `always?: boolean`; plus the props of `<div>` and `render`
-- `ListText`: `title: ReactNode`, `description?: ReactNode`, `count?: ReactNode`, `meta?: ReactNode`, `status?: ReactNode`; plus the props of `<span>`
+- `ListText`: `title: ReactNode`, `description?: ReactNode`, `count?: ReactNode`, `meta?: ReactNode`, `status?: ReactNode`, `lines?: TextLines`; plus the props of `<span>`
   - `count`: How many wait there. It goes before the title would be cut, and is a dot at the mark where the panel is a rail.
   - `meta`: A short text at the end of the line of the title, such as a time. The description below it takes the whole width, so it is for running text.
   - `status`: A badge. It goes below the words where both have no room side by side.
+  - `lines`: For the title and for the line below it: one line or several, which end in an ellipsis, or `free`. A tooltip shows all of a text that is cut, and a count stays beside it.
 - `ListCell`: plus the props of `<span>`
 - `ListLabel`: plus the props of `<div>`
 
 Also exports: `listLeaveMs`.
+
+## Types
+
+- `TextLines`: `number | "free"`
 
 ## Sample
 

@@ -9,6 +9,11 @@ export default {
     danger: "警示樣式",
     sizes: "尺寸",
     sizesNote: "large 尺寸會加大內距與標題字級。",
+    lines: "限制行數",
+    linesNote:
+      "以 lines 指定一行或多行，超出的部分會以省略號表示，停留時可查看全文。",
+    moveTitle: "行政部、設計部與客服部搬到三樓新辦公室的時間與注意事項",
+    moveText: "紙箱週四送達。請在箱子上寫好姓名和樓層，週五下班前放到走廊。",
     minutesTitle: "會議記錄",
     shared: "已分享",
     updated: "12月17日更新",

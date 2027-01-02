@@ -1,9 +1,9 @@
 "use client";
 
 import { Collapsible as Primitive } from "@base-ui/react/collapsible";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronsUpDown } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import { Icon } from "./icon";
+import { Icon, type IconSize } from "./icon";
 import { classes } from "./part";
 import { pressClass } from "./press";
 import "./collapsible.css";
@@ -57,6 +57,23 @@ export function CollapsibleTrigger({
         <span className="ui-collapsible__trailing">{trailing}</span>
       )}
     </Primitive.Trigger>
+  );
+}
+
+export interface CollapsibleIconProps {
+  readonly size?: IconSize;
+  readonly className?: string;
+}
+
+// For a button of yours as the trigger: two chevrons that point apart, and at each other while the part is open. It
+// follows any button around it that says `aria-expanded`.
+export function CollapsibleIcon({ size, className }: CollapsibleIconProps) {
+  return (
+    <Icon
+      icon={ChevronsUpDown}
+      size={size}
+      className={classes("ui-collapsible__arrows", className)}
+    />
   );
 }
 
