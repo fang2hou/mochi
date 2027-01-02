@@ -52,6 +52,7 @@ const visitsInATab = 24;
 const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
 const limitMs = 420_000;
+const picturesMs = 60_000;
 const watchedFrames = 16;
 // The longest values stand in the field of an agent. The tokens page has whole cards in a column that an open sidebar
 // makes much narrower than the window.
@@ -223,6 +224,8 @@ async function lookAtMiddles(
     await page.evaluate((next) => {
       document.body.style.width = next;
     }, width);
+    // What works out its size from its room follows a frame later.
+    await page.evaluate(paintedTwice);
     for (const row of await page.evaluate(almostCentred, allowedOff))
       report(row);
     for (const row of await page.evaluate(unevenLines)) report(row);
@@ -262,6 +265,8 @@ async function visit(language: string, own: readonly string[]) {
     }, route);
     try {
       await page.waitForFunction(isThere, route, { timeout: patienceMs });
+      // What was built last asks for its letters when it is painted.
+      await page.evaluate(paintedTwice);
       await page.evaluate(() => document.fonts.ready);
       const broken = page.locator("[data-broken]");
       if ((await broken.count()) > 0) report(await broken.first().innerText());
@@ -406,13 +411,8 @@ const paintedTwice = () =>
 // With the larger letters of a finger, at rest and while every scene plays. They load on the desk, where it takes a third
 // of the time, and all of them are near at once in a window as high as the page; Safari's engine takes them one after the
 // other.
-async function lookAtTiles(
-  language: SiteLanguage,
-  route: "" | "screens",
-  report: Report,
-) {
-  const where = `#/${route}`;
-  const name = `the tiles of ${where} (${language})`;
+async function lookAtTiles(language: SiteLanguage, report: Report) {
+  const name = `the tiles of the opening page (${language})`;
   standing.set(name, name);
   const page = await browser.newPage({
     hasTouch: true,
@@ -424,11 +424,11 @@ async function lookAtTiles(
       await (inSafari ? page.evaluate(passTiles) : page.waitForTimeout(100));
   };
   try {
-    await page.goto(`${site.address}?lang=${language}${where}`);
+    await page.goto(`${site.address}?lang=${language}#/`);
     await page.waitForSelector(".pv-tile", { timeout: patienceMs });
     await areThere();
     for (const leak of await page.evaluate(leaksOfTiles))
-      problems.add(`${where}: ${leak}`);
+      problems.add(`#/: ${leak}`);
     await page.addStyleTag({
       content: ".pv-tile__stage { content-visibility: visible !important; }",
     });
@@ -462,13 +462,45 @@ async function lookAtTiles(
         before = found;
       }
       for (const problem of twice) {
-        const named = `${where} (${language}, ${width} px): ${problem}`;
+        const named = `#/ (${language}, ${width} px): ${problem}`;
         if (before.includes(problem)) problems.add(named);
         else report(named);
       }
     }
   } catch (error) {
-    report(`${where} (${language}): The tiles stop. ${String(error)}`);
+    report(`#/ (${language}): The tiles stop. ${String(error)}`);
+  }
+  await page.close();
+  standing.delete(name);
+}
+
+const namesWithoutPicture = () =>
+  [...document.querySelectorAll(".pv-screen-tile")]
+    .filter((tile) => tile.querySelector("[data-still]") === null)
+    .map((tile) => tile.querySelector("code")?.textContent);
+
+// Each screen is looked at on its own page in every language; here it has to come, and to leave nothing behind.
+async function lookAtPictures(report: Report) {
+  const name = "the pictures of #/screens";
+  standing.set(name, name);
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 40_000 },
+  });
+  const until = performance.now() + picturesMs;
+  try {
+    await page.goto(`${site.address}?lang=ja#/screens`);
+    await page.waitForSelector(".pv-screen-tile", { timeout: patienceMs });
+    let missing = await page.evaluate(namesWithoutPicture);
+    while (missing.length > 0 && performance.now() < until) {
+      await page.waitForTimeout(200);
+      missing = await page.evaluate(namesWithoutPicture);
+    }
+    if (missing.length > 0)
+      report(`#/screens: No picture of ${missing.join(", ")}`);
+    for (const leak of await page.evaluate(leaksOfTiles))
+      report(`#/screens: ${leak}`);
+  } catch (error) {
+    report(`#/screens: The pictures stop. ${String(error)}`);
   }
   await page.close();
   standing.delete(name);
@@ -809,14 +841,13 @@ await run([
   ["code-input", () => timed(followRing)],
   ["chat", async () => void (await watchThreads())],
 ]);
-await run(
-  (["", "screens"] as const).flatMap((route) =>
-    completeLanguages.map((language): Job => [
-      route,
-      () => timed((report) => lookAtTiles(language, route, report)),
-    ]),
-  ),
-);
+await run([
+  ...completeLanguages.map((language): Job => [
+    "",
+    () => timed((report) => lookAtTiles(language, report)),
+  ]),
+  ["screens", () => timed(lookAtPictures)],
+]);
 limit.refresh();
 for (const check of missed) await check((problem) => problems.add(problem));
 await browser.close();
