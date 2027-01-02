@@ -128,17 +128,21 @@ export interface PageTitleProps extends Omit<
   ComponentProps<"div">,
   "title" | "children"
 > {
+  /** The icon of the page, before its title. */
   readonly icon?: LucideIcon;
-  // undefined while it loads.
+  /** The name of the page. `undefined` shows a skeleton while it loads. */
   readonly title: string | undefined;
-  // Stands in for an empty title.
+  /** What stands there while the title is empty. */
   readonly placeholder?: string;
-  // Beside the title, such as a badge; it stays whole while the title truncates.
+  /** Beside the title, such as a badge. It stays whole while the title is cut. */
   readonly status?: ReactNode;
-  // With it the title can be edited in place.
+  /** Called with the new title. With it the title can be edited in its place. */
   readonly onRename?: (title: string) => void;
+  /** Your own words for the button that begins to rename. */
   readonly renameLabel?: string;
+  /** Your own words for the field for the new title, for a screen reader. */
   readonly fieldLabel?: string;
+  /** The greatest number of characters the title may have. */
   readonly maxLength?: number;
 }
 

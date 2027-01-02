@@ -19,8 +19,9 @@ export const optionClass = (className?: string) =>
 
 // Names the figures in the cells of the rows below it.
 export interface OptionColumnsProps {
-  // What the figures are per, over the labels.
+  /** What the figures are per, over the labels, such as “per month”. */
   readonly unit?: string;
+  /** The name of each column of figures. */
   readonly names: readonly string[];
 }
 
@@ -38,8 +39,9 @@ export function OptionColumns({ unit, names }: OptionColumnsProps) {
 }
 
 interface OptionScrollProps {
-  // Stays above the rows while they scroll.
+  /** Stays above the rows while they scroll. */
   readonly header?: ReactNode;
+  /** The rows that scroll. */
   readonly children: ReactNode;
 }
 
@@ -52,28 +54,33 @@ export function OptionScroll({ header, children }: OptionScrollProps) {
 }
 
 export interface OptionFaceProps {
+  /** The icon before the label. */
   readonly icon?: LucideIcon;
-  // The colour of a maker or a product, which its icon has while the option is chosen.
+  /** The colour of a maker or a product, which the icon has while the option is chosen. */
   readonly iconColor?: IconColor;
-  // A badge or a short text after the label.
+  /** A badge or a short text after the label. */
   readonly tag?: ReactNode;
-  // A second line under the label.
+  /** A second line under the label. */
   readonly description?: ReactNode;
-  // One figure for each column of the head.
+  /** One figure for each column of the head. */
   readonly cells?: readonly string[];
 }
 
 interface OptionRowProps extends OptionFaceProps {
-  // The label, wrapped in the part that names the option for the library.
+  /** The label, wrapped in the part that names the option for the library. */
   readonly label: ReactNode;
-  // The same label as plain text, which holds the width of its bold form.
+  /** The same label as plain text, which keeps room for its bold form. */
   readonly text: string | undefined;
 }
 
 interface OptionIconProps {
+  /** The icon to draw. */
   readonly icon: LucideIcon;
+  /** The colour of a maker or a product, which the icon has while the option is chosen. */
   readonly color?: IconColor;
+  /** Draws it larger and on a ground, for an option with a description. */
   readonly isBesideLines: boolean;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 

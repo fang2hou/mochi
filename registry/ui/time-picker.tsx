@@ -54,17 +54,21 @@ const timesName: ByLanguage<(label: string) => string> = {
 };
 
 interface TimePickerOwnProps extends PickerFieldOwnProps {
-  // The minutes from one time to the next.
+  /** The minutes from one time to the next. */
   readonly step?: number;
+  /** The first time that can be chosen, as `09:00`. */
   readonly min?: string;
+  /** The last time that can be chosen, as `18:00`. */
   readonly max?: string;
-  // A time that is taken: it stays in view and cannot be chosen, and no range goes across it. One may end there.
+  /** Says which times are taken. They stay in view and cannot be chosen; only a range may end at one. */
   readonly unavailable?: (time: string) => boolean;
-  // The times stand open in the page, such as beside a calendar, and no field opens them.
+  /** Shows the times open in the page, such as beside a calendar, instead of behind a field. */
   readonly inline?: boolean;
+  /** Shows the button that empties the choice. */
   readonly clearable?: boolean;
+  /** Your own words for the button that empties the choice. */
   readonly clearLabel?: string;
-  // For a part in another language than the page; without it the language of the page holds.
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
 }
 
@@ -77,15 +81,19 @@ interface TimeChoice {
 }
 
 interface ClockRangeChoice {
-  // A start and an end. An end that is not after the start is on the next day. A form is sent "10:00/11:30".
+  /** `range` asks for a start and an end, sent as `10:00/11:30`. An end before the start is on the next day. */
   readonly mode: "range";
+  /** The start and the end, where the app keeps them. */
   readonly value?: ClockRange | undefined;
+  /** The start and the end it begins with. */
   readonly defaultValue?: ClockRange;
-  // Called at every choice, always with both times, or with two empty ones when the range is cleared.
+  /** Called at every choice with both times, or with two empty ones when the range is cleared. */
   readonly onValueChange?: (value: ClockRange) => void;
+  /** Your own words for the start. */
   readonly startLabel?: string;
+  /** Your own words for the end. */
   readonly endLabel?: string;
-  // Stands before an end that is on the next day.
+  /** Your own words for an end that is on the next day. */
   readonly nextDayLabel?: string;
 }
 

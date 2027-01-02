@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Sidebar } from "../../registry/ui/sidebar";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Skeleton } from "../../registry/ui/skeleton";
-import { Wide } from "./demo";
 import { textsIn, useLanguage, useTexts } from "./language";
 import type { Page, PartView } from "./pages";
 import type { Demo } from "./demos";
@@ -103,9 +102,14 @@ function PropsShape() {
           <div className="pv-part__head">
             <Skeleton width={148} height={14} line="var(--leading-title)" />
           </div>
-          <Wide>
+          <div className="pv-props-skeleton">
             <SkeletonShape shape="table" count={rows} columns={propsColumns} />
-          </Wide>
+          </div>
+          <div className="pv-props-skeleton pv-props-skeleton--narrow">
+            {Array.from({ length: rows }, (_, row) => (
+              <SkeletonShape key={row} shape="text" count={3} />
+            ))}
+          </div>
         </div>
       ))}
     </div>

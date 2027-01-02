@@ -13,12 +13,15 @@ export interface DateLabelProps extends Omit<
   ComponentProps<"time">,
   "children" | "dateTime"
 > {
+  /** The moment to write, in milliseconds since 1970. */
   readonly at: number;
+  /** `small` stands in a row or a line of text, `regular` by itself. */
   readonly size?: "regular" | "small";
+  /** Writes the year as well. */
   readonly year?: boolean;
-  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
   readonly timeZone?: string;
-  // For a part in another language than the page; without it the language of the page holds.
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
 }
 
@@ -54,10 +57,11 @@ export interface WeekdayBadgeProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  // 0 is Sunday, as in `Date.getDay()`.
+  /** The day of the week, from 0 for Sunday, as in `Date.getDay()`. */
   readonly weekday: number;
+  /** `small` stands in a row or a line of text, `regular` by itself. */
   readonly size?: "regular" | "small";
-  // For a part in another language than the page; without it the language of the page holds.
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
 }
 

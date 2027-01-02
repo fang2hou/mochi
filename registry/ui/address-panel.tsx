@@ -83,19 +83,27 @@ const Choice = memo(function Choice({
 });
 
 export interface AddressPanelProps {
+  /** The id of the list, by which the field that controls it refers to it. */
   readonly id: string;
+  /** The name of the list; without it the place whose level is shown names it. */
   readonly label: string;
+  /** The language the names are written in, as a tag such as `ja`. */
   readonly language: string;
-  // Names the level; another one fades over in the same room.
+  /** Names the level; the list of another one fades over in the same room. */
   readonly stage: string;
+  /** The places to choose from, in groups where there are several kinds. */
   readonly groups: readonly AddressChoices[];
+  /** The index of the choice the arrow keys have reached, counted over all groups. */
   readonly active?: number;
-  // The piece of the path that belongs to this level.
+  /** The name that is already chosen on this level; it has the tick. */
   readonly chosen?: string;
+  /** Shows a skeleton in place of the names while they are on their way. */
   readonly isLoading: boolean;
-  // Stands in place of the names.
+  /** Stands in place of the names, such as an error or that nothing was found. */
   readonly notice?: ReactNode;
+  /** Called with the index of the choice that is pointed at, or `undefined` once the pointer has left. */
   readonly onActive: (index: number | undefined) => void;
+  /** Called with the choice and the box of its name on the screen, from which the name can move on. */
   readonly onChoose: (choice: AddressChoice, pressed: DOMRect) => void;
 }
 
@@ -282,8 +290,11 @@ export function AddressPanel({
 }
 
 interface AddressPanelErrorProps {
+  /** What went wrong, in a short sentence. */
   readonly children: ReactNode;
+  /** The text of the button that tries again. */
   readonly action: string;
+  /** Called when the button is pressed, to ask for the names again. */
   readonly onRetry: () => void;
 }
 

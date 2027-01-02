@@ -12,13 +12,28 @@ Files: `message-editor.tsx`, `message-editor.css`. Comes with: `announcement`, `
 
 ## Components
 
-- `MessageEditor`: `initial: string`, `onSend: (text: string) => void`, `onCancel: () => void`, `label?: string`, `sendLabel?: string`, `cancelLabel?: string`, `className?: string`, `style?: CSSProperties`
-  - `onSend`: Enter or the button; never without a word.
-  - `onCancel`: Escape or the button.
-- `EditableContent`: `text: string`, `onSend: (text: string) => void`, `editLabel?: string`, `sendLabel?: string`, `cancelLabel?: string`; plus the props of `<div>`
-  - `onSend`: The message as it was changed. What came after it is up to the app; `MessageVersions` leads back to it.
-- `MessageVersions`: `current: number`, `count: number`, `onCurrentChange: (current: number) => void`, `label?: string`, `previousLabel?: string`, `nextLabel?: string`; plus the props of `<div>`
-  - `current`: Counted from 1.
+- `MessageEditor`
+  - `initial: string`: The text it begins with.
+  - `onSend: (text: string) => void`: Called with the text on Enter or by the button, never with an empty one.
+  - `onCancel: () => void`: Called on Escape or by the button, to leave the message as it was.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `sendLabel?: string`: Your own words for the button that sends.
+  - `cancelLabel?: string`: Your own words for the button that cancels.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+- `EditableContent`: plus the props of `<div>`
+  - `text: string`: The words of the message, shown and edited.
+  - `onSend: (text: string) => void`: Called with the changed message. What came after it is up to the app; `MessageVersions` leads back to it.
+  - `editLabel?: string`: Your own words for the button that begins the edit.
+  - `sendLabel?: string`: Your own words for the button that sends.
+  - `cancelLabel?: string`: Your own words for the button that cancels.
+- `MessageVersions`: plus the props of `<div>`
+  - `current: number`: The version that is shown, counted from 1.
+  - `count: number`: How many versions there are.
+  - `onCurrentChange: (current: number) => void`: Called with the number of the version to show, counted from 1.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `previousLabel?: string`: Your own words for the button to the version before.
+  - `nextLabel?: string`: Your own words for the button to the version after.
 
 ## Sample
 

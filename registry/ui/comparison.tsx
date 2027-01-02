@@ -40,18 +40,26 @@ export interface ComparisonProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** What is compared, for a screen reader. */
   readonly label: string;
-  // Two to four, in the order of the columns.
+  /** The two to four things to compare, in the order of their columns. */
   readonly items: readonly ComparedItem[];
+  /** What they are compared in, each row with a value for every item and, if you like, its group. */
   readonly rows: readonly ComparedRow[];
-  // The one that is chosen; its column has a ground.
+  /** The id of the item that is chosen; its column has a ground. */
   readonly current?: string;
-  // The names of the items stay in view while the rows scroll by. `--comparison-top` is what lies over them there,
-  // or `--sticky-top` for all parts of a page that stay in view.
+  /**
+   * Keeps the names of the items in view while the rows scroll by. `--comparison-top` says how much lies over them
+   * there.
+   */
   readonly stickyHead?: boolean;
+  /** Your own words for a value that is not known. */
   readonly unknownText?: string;
+  /** Your own words for a value that is `true`. */
   readonly yesText?: string;
+  /** Your own words for a value that is `false`. */
   readonly noText?: string;
+  /** Writes the line under which the rows that are alike are folded away, from their number. */
   readonly alikeText?: (count: number) => string;
 }
 

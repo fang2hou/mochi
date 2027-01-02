@@ -51,3 +51,17 @@ export const declarationOf = (statement: Node): Node =>
   /^Export(Named|Default)Declaration$/.test(statement.type)
     ? (nodeOf(statement["declaration"]) ?? statement)
     : statement;
+
+// The words of the `/** … */` right before a place, without its tags.
+export function docComment(text: string, start: number): string | undefined {
+  const comment = /\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*$/.exec(
+    text.slice(0, start),
+  )?.[1];
+  const words = comment
+    ?.replace(/^\s*\* ?/gm, "")
+    .replace(/^\s*@deprecated /, "")
+    .replace(/^\s*@[\s\S]*/m, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return words === "" ? undefined : words;
+}

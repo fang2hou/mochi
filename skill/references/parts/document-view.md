@@ -12,20 +12,24 @@ Files: `document-view.tsx`, `document-view.css`. Comes with: `button`, `document
 
 ## Components
 
-- `DocumentView`: `label: string`, `children: ReactNode`, `place?: string`, `onPlacePoint?: (place: string | undefined) => void`, `zoom?: DocumentZoom`, `defaultZoom?: DocumentZoom`, `onZoomChange?: (zoom: DocumentZoom) => void`, `magnification?: number`, `keepsLine?: boolean`, `hideZoom?: boolean`, `closeLabel?: string`, `wholeLabel?: string`; plus the props of `<figure>`
-  - `label`: Which document it is, for a screen reader.
-  - `children`: Document content, with a `DocumentRegion` for each region that can be highlighted.
-  - `place`: The id of the place that is lit. Where one value stands twice on the page, both are lit and both stay in view.
-  - `onPlacePoint`: The pointer rests on a place, or has left it.
-  - `zoom`: Up close it goes to the lit place; without one the page is whole.
-  - `magnification`: How many times its size the page has up close.
-  - `keepsLine`: Up close the words before the place stay in view with it, and the page comes only as close as they allow: for a form, where the name of a value stands before it.
-  - `hideZoom`: Leaves out the button that changes between the two.
-- `DocumentPage`: `shape?: "sheet" | "slip"`; plus the props of `<div>`
-  - `shape`: A sheet, or the narrow strip that comes out of a till.
-- `DocumentRegion`: `id: string`, `box?: readonly [ left: number, top: number, width: number, height: number, ]`; plus the props of `<span>`
-  - `id`: What `place` of the view calls it. One value can have several places.
-  - `box`: On a picture: left, top, width and height in percent of it. The element that holds both is `position: relative`.
+- `DocumentView`: plus the props of `<figure>`
+  - `label: string`: Which document it is, for a screen reader.
+  - `children: ReactNode`: The pages of the document, with a `DocumentRegion` around each place that can be lit.
+  - `place?: string`: The id of the place that is lit. All regions with this id are lit and stay in view.
+  - `onPlacePoint?: (place: string | undefined) => void`: Called with the id of the place the pointer rests on, or `undefined` once it has left.
+  - `zoom?: DocumentZoom`: `whole` shows the page, `close` goes to the lit place, where the app keeps it.
+  - `defaultZoom?: DocumentZoom`: How close it is at the beginning: `whole` or `close`.
+  - `onZoomChange?: (zoom: DocumentZoom) => void`: Called when the button changes between the whole page and the close view.
+  - `magnification?: number`: How many times its size the page has in the close view.
+  - `keepsLine?: boolean`: Keeps the words before the place in view too, for a form in which the name of a value stands before it.
+  - `hideZoom?: boolean`: Leaves out the button that changes between the two views.
+  - `closeLabel?: string`: Your own words for the button that goes close.
+  - `wholeLabel?: string`: Your own words for the button that shows the whole page.
+- `DocumentPage`: plus the props of `<div>`
+  - `shape?: "sheet" | "slip"`: `sheet` for a page of paper, `slip` for the narrow strip of a till.
+- `DocumentRegion`: plus the props of `<span>`
+  - `id: string`: The id by which `place` of the view finds it. Several regions may have the same.
+  - `box?: readonly [ left: number, top: number, width: number, height: number, ]`: Its left, top, width and height on a picture, in percent. The element that holds both is `position: relative`.
 
 ## Types
 

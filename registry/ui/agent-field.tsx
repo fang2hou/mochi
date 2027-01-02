@@ -48,37 +48,47 @@ export interface AgentFieldProps extends Omit<
   ComponentProps<"div">,
   "children" | "ref"
 > {
+  /** What the value is, such as “Invoice number”. */
   readonly label: string;
-  // What the agent filled in. Empty where it found nothing.
+  /** What the agent filled in, or an empty text where it found nothing. */
   readonly value: string;
-  // What the person put in its place.
+  /** What the user put in place of the value. */
   readonly correction?: string;
-  // Why it needs a look, in one or two sentences. Without it the agent is certain and the field stays calm.
+  /** Why it needs a look, in one or two sentences. Without it the agent is certain and the field stays calm. */
   readonly asks?: string;
-  // The word on the badge of a field that asks, such as "Changed".
+  /** Your own word on the badge of a field that asks, such as “Changed”. */
   readonly flag?: string;
-  // Where the value comes from: the document and the place in it.
+  /** Where the value comes from: the document and the place in it. */
   readonly source?: ReactNode;
-  // What stood there before the agent changed it.
+  /** What stood there before the agent changed it. */
   readonly before?: string;
-  // The likely values where the agent could not decide, the likeliest first. One press takes one of them.
+  /** The likely values where the agent could not decide, the likeliest first. One press takes one of them. */
   readonly readings?: readonly Reading[];
-  // Leaves out the field to write in, where only the readings make sense.
+  /** Leaves out the field to write in, where only one of the `readings` can be right. */
   readonly onlyReadings?: boolean;
+  /** Somebody has checked the value: the field is calm and shows a tick. */
   readonly checked?: boolean;
-  // `correction` is missing where the value stays as the agent filled it in. Without it the field cannot be opened.
+  /**
+   * Called when the value is accepted, with the `correction` if it was changed. Without it the field cannot be opened.
+   */
   readonly onCheck?: (correction: string | undefined) => void;
-  // Takes the check and the correction back.
+  /** Called when the check is taken back, together with the correction. */
   readonly onReopen?: () => void;
+  /** Opens and closes the field from outside. Without `onCheck` it stays closed. */
   readonly open?: boolean;
+  /** Lets it start open; from then on it opens and closes by itself. */
   readonly defaultOpen?: boolean;
+  /** Called with the new state when it opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
-  // As it opens, the focus goes to its first button: the field before it has just been checked.
+  /** Moves the focus to its first button as it opens, for when the field before it has just been checked. */
   readonly takesFocus?: boolean;
-  // The pointer or the focus is on the field, for `place` of a `DocumentView`.
+  /** Called with `true` while the pointer or the focus is on the field, to light up its `place` in a `DocumentView`. */
   readonly onPoint?: (pointed: boolean) => void;
+  /** Your own words for the button that accepts the value as it is. */
   readonly acceptLabel?: string;
+  /** Your own words for the button that saves the correction. */
   readonly saveLabel?: string;
+  /** Your own words for the button that takes the check back. */
   readonly reopenLabel?: string;
 }
 

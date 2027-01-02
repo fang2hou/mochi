@@ -10,6 +10,7 @@ import {
   registryJson,
   type DemoMeta,
 } from "./registry-items";
+import { unexplainedProps } from "./prop-notes";
 import { skillPages, strayPages } from "./skill";
 import { partsBaseSheet, tailwindSheet } from "./tailwind";
 
@@ -47,6 +48,7 @@ for (const [file, source] of await sources("preview/demos", "*.tsx")) {
 }
 
 problems.push(
+  ...unexplainedProps(files),
   ...formerUses(files, formerFiles(files)),
   ...formerUses(demoSources, formerFiles(files)),
   ...sceneProblems(await sources("preview/scenes", "*"), new Set(demos.keys())),

@@ -16,13 +16,17 @@ import "./reasoning.css";
 
 export interface ReasoningProps
   extends Omit<ComponentProps<"div">, "children">, ActivityOpenProps {
-  // It still thinks: open while the words come, one line afterwards.
+  /** Says that it still thinks: open while the words come, one line afterwards. */
   readonly thinking?: boolean;
+  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
   readonly since?: number;
+  /** How long it took, in milliseconds; the clock stops once it is there. */
   readonly durationMs?: number;
+  /** Your own words for the line while it thinks. */
   readonly thinkingLabel?: string;
+  /** Your own words for the line once it has thought. */
   readonly doneLabel?: string;
-  // Its thoughts, as text or as what your renderer makes of them. Until there are any, the line stands alone.
+  /** Its thoughts, as text or as what your renderer makes of them. Until there are any, the line stands alone. */
   readonly children?: ReactNode;
 }
 

@@ -12,7 +12,8 @@ Files: `stat-change.tsx`, `stat-change.css`. Comes with: `state-sign`, `text-mor
 
 ## Components
 
-- `StatChange`: `value: number`, `better?: "up" | "down"`, `format?: Intl.NumberFormatOptions`, `note?: ReactNode`
-  - `value`: 0.12 is written +12%, unless `format` says otherwise.
-  - `better`: Which way is good. Without it a change is neither good nor bad.
-  - `note`: What it is compared with, in a few words.
+- `StatChange`
+  - `value: number`: The change; 0.12 is written +12%, unless `format` says otherwise.
+  - `better?: "up" | "down"`: Which way is good, and so gets the colour of success. Without it a change is neither good nor bad.
+  - `format?: Intl.NumberFormatOptions`: How the change is written, as options of `Intl.NumberFormat`.
+  - `note?: ReactNode`: What it is compared with, in a few words.

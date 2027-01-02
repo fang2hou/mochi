@@ -18,12 +18,15 @@ import "./rest-unseen";
 import "./terminal.css";
 
 interface TerminalContent {
+  /** The command that was run, which can be copied. */
   readonly command: string;
-  // As plain text; what is added at the end is followed.
+  /** What it prints, as plain text. What is added at the end is kept in view. */
   readonly output?: string;
+  /** How far it is: `running`, `done` or `failed`. */
   readonly state?: RunState;
+  /** The number the command ended with. Any but 0 is shown. */
   readonly exitCode?: number;
-  // Longer output scrolls inside.
+  /** The greatest height in lines. Longer output scrolls inside. */
   readonly maxRows?: number;
 }
 
@@ -85,10 +88,13 @@ export interface TerminalProps
     Omit<ComponentProps<"div">, "children">,
     ActivityOpenProps,
     TerminalContent {
+  /** How far it is: `running`, `done` or `failed`. */
   readonly state: RunState;
-  // What the command is for, in one sentence.
+  /** What the command is for, in one sentence. */
   readonly text?: string;
+  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
   readonly since?: number;
+  /** How long it took, in milliseconds; the clock stops once it is there. */
   readonly durationMs?: number;
 }
 

@@ -12,31 +12,58 @@ Files: `select.tsx`. Comes with: `badge`, `field-box`, `icon`, `option-list`, `p
 
 ## Components
 
-- `Select`: `options?: readonly SelectOption<Value>[]`, `label?: string`, `value?: Value`, `defaultValue?: Value`, `onValueChange?: (value: Value) => void`, `name?: string`, `required?: boolean`, `placeholder?: string`, `columns?: OptionColumnsProps`, `size?: FieldSize`, `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `disabled?: boolean`, `className?: string`, `style?: CSSProperties`, `menuClassName?: string`; plus the props of Base UI [`Select.Root`](https://base-ui.com/react/components/select#root)
-  - `options`: A plain list. Groups, several values and rows of your own are written as children instead. The `items` of Base UI only name the values of such children.
-  - `onValueChange`: Also told when the option already chosen is chosen again.
-  - `name`: The name in a form.
-  - `columns`: With these the menu is a table: what the figures are per, then the name of each figure.
+- `Select`: plus the props of Base UI [`Select.Root`](https://base-ui.com/react/components/select#root)
+  - `options?: readonly SelectOption<Value>[]`: The options of a plain list. Write groups, several values and rows of your own as children instead.
+  - `label?: string`: The name of the field, for a screen reader, where no label stands beside it.
+  - `value?: Value`: The value, where the app keeps it. Change it in `onValueChange`.
+  - `defaultValue?: Value`: The value it begins with; from then on it keeps it itself.
+  - `onValueChange?: (value: Value) => void`: Called with the value that was chosen, also when it is the one chosen already.
+  - `name?: string`: The name under which the form sends the value.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `placeholder?: string`: What stands in the field while nothing is chosen.
+  - `columns?: OptionColumnsProps`: Makes the menu a table: what the figures are per, then the name of each figure.
+  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
+  - `side?: OptionSide`: The side it opens on. Where it has no room there, it takes the other one.
+  - `align?: OptionAlign`: The edge of the trigger it lines up with, or its middle.
+  - `sideOffset?: number`: The distance to the trigger, in pixels.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `menuClassName?: string`: Adds classes to the menu.
   - `open?: boolean`, from Base UI: Whether the select popup is currently open.
   - `defaultOpen?: boolean`, from Base UI: Whether the select popup is initially open.
   - `modal?: boolean`, from Base UI: Determines if the select enters a modal state when open.
   - `onOpenChange?: (open: boolean, eventDetails: Select.Root.OpenChangeEventDetails) => void`, from Base UI: Event handler called when the select popup is opened or closed.
   - `multiple?: boolean`, from Base UI: Whether multiple items can be selected.
-- `SelectTrigger`: `size?: FieldSize`, `leading?: ReactNode`, `className?: string`; plus the props of Base UI [`Select.Trigger`](https://base-ui.com/react/components/select#trigger)
+- `SelectTrigger`: plus the props of Base UI [`Select.Trigger`](https://base-ui.com/react/components/select#trigger)
+  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
+  - `leading?: ReactNode`: Before the text, such as an icon.
+  - `className?: string`: Adds classes to its outermost element.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
-- `SelectValue`: `className?: string`; plus the props of Base UI [`Select.Value`](https://base-ui.com/react/components/select#value)
-- `SelectContent`: `side?: OptionSide`, `align?: OptionAlign`, `sideOffset?: number`, `columns?: OptionColumnsProps`, `container?: PortalContainer`, `className?: string`; plus the props of Base UI [`Select.Popup`](https://base-ui.com/react/components/select#popup)
-  - `columns`: The menu becomes a table: each item brings one of its `cells` for every name.
-- `SelectItem`: `className?: string`, `icon?: LucideIcon`, `iconColor?: IconColor`, `tag?: ReactNode`, `description?: ReactNode`, `cells?: readonly string[]`; plus the props of Base UI [`Select.Item`](https://base-ui.com/react/components/select#item)
-  - `iconColor`: The colour of a maker or a product, which its icon has while the option is chosen.
-  - `tag`: A badge or a short text after the label.
-  - `description`: A second line under the label.
-  - `cells`: One figure for each column of the head.
+- `SelectValue`: plus the props of Base UI [`Select.Value`](https://base-ui.com/react/components/select#value)
+  - `className?: string`: Adds classes to its outermost element.
+- `SelectContent`: plus the props of Base UI [`Select.Popup`](https://base-ui.com/react/components/select#popup)
+  - `side?: OptionSide`: The side it opens on. Where it has no room there, it takes the other one.
+  - `align?: OptionAlign`: The edge of the trigger it lines up with, or its middle.
+  - `sideOffset?: number`: The distance to the trigger, in pixels.
+  - `columns?: OptionColumnsProps`: Makes the menu a table, in which each item brings one of its `cells` for every name.
+  - `container?: PortalContainer`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+  - `className?: string`: Adds classes to its outermost element.
+- `SelectItem`: plus the props of Base UI [`Select.Item`](https://base-ui.com/react/components/select#item)
+  - `className?: string`: Adds classes to its outermost element.
+  - `icon?: LucideIcon`: The icon before the label.
+  - `iconColor?: IconColor`: The colour of a maker or a product, which the icon has while the option is chosen.
+  - `tag?: ReactNode`: A badge or a short text after the label.
+  - `description?: ReactNode`: A second line under the label.
+  - `cells?: readonly string[]`: One figure for each column of the head.
   - `value?: any`, from Base UI: A unique value that identifies this select item.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
-- `SelectGroup`: `className?: string`; plus the props of Base UI [`Select.Group`](https://base-ui.com/react/components/select#group)
-- `SelectGroupLabel`: `className?: string`; plus the props of Base UI [`Select.GroupLabel`](https://base-ui.com/react/components/select#grouplabel)
-- `SelectSeparator`: `className?: string`; plus the props of Base UI [`Select.Separator`](https://base-ui.com/react/components/select#separator)
+- `SelectGroup`: plus the props of Base UI [`Select.Group`](https://base-ui.com/react/components/select#group)
+  - `className?: string`: Adds classes to its outermost element.
+- `SelectGroupLabel`: plus the props of Base UI [`Select.GroupLabel`](https://base-ui.com/react/components/select#grouplabel)
+  - `className?: string`: Adds classes to its outermost element.
+- `SelectSeparator`: plus the props of Base UI [`Select.Separator`](https://base-ui.com/react/components/select#separator)
+  - `className?: string`: Adds classes to its outermost element.
 
 ## Types
 

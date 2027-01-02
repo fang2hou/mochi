@@ -12,10 +12,16 @@ Files: `reasoning.tsx`, `reasoning.css`. Comes with: `activity-row`, `agent-icon
 
 ## Components
 
-- `Reasoning`: `thinking?: boolean`, `since?: number`, `durationMs?: number`, `thinkingLabel?: string`, `doneLabel?: string`, `children?: ReactNode`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<div>`
-  - `thinking`: It still thinks: open while the words come, one line afterwards.
-  - `children`: Its thoughts, as text or as what your renderer makes of them. Until there are any, the line stands alone.
-  - `open`: Open while it works and closed to one line once it is done, unless the user or this says otherwise.
+- `Reasoning`: plus the props of `<div>`
+  - `thinking?: boolean`: Says that it still thinks: open while the words come, one line afterwards.
+  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
+  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
+  - `thinkingLabel?: string`: Your own words for the line while it thinks.
+  - `doneLabel?: string`: Your own words for the line once it has thought.
+  - `children?: ReactNode`: Its thoughts, as text or as what your renderer makes of them. Until there are any, the line stands alone.
+  - `open?: boolean`: Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done.
+  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
 
 ## Sample
 

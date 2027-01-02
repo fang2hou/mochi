@@ -10,9 +10,18 @@ Files: `address-root.tsx`, `address-root.css`. Comes with: `address`, `address-f
 
 ## Components
 
-- `Address`: `size?: "large" | "regular"`, `disabled?: boolean`, `required?: boolean`, `autoComplete?: string`, `name?: string`, `texts?: Partial<AddressTexts>`, `country: AddressCountry`, `source: AddressSource`, `value?: AddressValue`, `defaultValue?: AddressValue`, `onValueChange?: (value: AddressValue) => void`; plus the props of `<div>`
-  - `autoComplete`: What goes before the tokens for the browser, such as "shipping", or "off".
-  - `name`: The name in a form, which is sent `name.postalCode`, `name.places`, `name.street` and `name.building`.
+- `Address`: plus the props of `<div>`
+  - `size?: "large" | "regular"`: The height of every field in it: `regular` in a form, `large` for an address that is the whole task.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `autoComplete?: string`: What goes before the tokens for the browser, such as `shipping`, or `off` to keep it from filling in.
+  - `name?: string`: The name in a form, which is sent `name.postalCode`, `name.places`, `name.street` and `name.building`.
+  - `texts?: Partial<AddressTexts>`: Your own words for any of the built-in texts, by their key.
+  - `country: AddressCountry`: The country, which brings its levels, its postal code and how an address is written.
+  - `source: AddressSource`: Where the places come from: a service, a file or a table.
+  - `value?: AddressValue`: The address, where the app keeps it.
+  - `defaultValue?: AddressValue`: The address it begins with.
+  - `onValueChange?: (value: AddressValue) => void`: Called with the whole address whenever a part of it changes.
 
 Also exports: `useAddressContext(): AddressContextValue`.
 

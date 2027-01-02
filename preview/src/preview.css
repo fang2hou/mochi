@@ -651,14 +651,11 @@
 }
 
 .pv-part {
+  container: pv-part / inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
   padding: var(--space-8) 0;
-}
-
-.pv-part__head {
-  container: pv-part-head / inline-size;
 }
 
 .pv-part__head > div {
@@ -669,7 +666,7 @@
 }
 
 /* One limit for every entry of a page, above which the longest name has room beside its note in every language. */
-@container pv-part-head (width < 640px) {
+@container pv-part (width < 640px) {
   .pv-part__head > div {
     flex-direction: column;
     align-items: flex-start;
@@ -708,19 +705,24 @@
 
 .pv-prop-note {
   margin: var(--space-2) 0 0;
-  color: var(--color-text-3);
-  font-size: var(--text-label);
+  color: var(--color-text);
+  font-size: var(--text-note);
   line-height: var(--leading-note);
 }
 
-.pv-props th > code {
+.pv-prop-note > code {
   color: var(--color-text-strong);
   font-size: var(--text-label);
   overflow-wrap: anywhere;
 }
 
+.pv-props th > code {
+  color: var(--color-text-strong);
+  font-size: var(--text-label);
+}
+
 .pv-type-name {
-  color: var(--color-text-2);
+  color: var(--color-text-3);
   font-size: var(--text-label);
   overflow-wrap: anywhere;
 }
@@ -729,6 +731,84 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--group-gap);
+}
+
+/* A default may be a whole function. */
+.pv-props td:last-child > .pv-code {
+  height: auto;
+  min-height: var(--leading-note);
+  max-width: 100%;
+  text-box: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pv-props :is(tbody th, td) {
+  padding-block: var(--space-5);
+  vertical-align: top;
+}
+
+.pv-props-skeleton--narrow {
+  display: none;
+}
+
+@container pv-part (width < 640px) {
+  .pv-props,
+  .pv-props tbody {
+    display: block;
+  }
+
+  .pv-props colgroup {
+    display: none;
+  }
+
+  .pv-props thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: clip;
+    clip-path: inset(50%);
+  }
+
+  .pv-props tbody > tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-6);
+  }
+
+  .pv-props tbody > tr:not(:last-child) {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .pv-props tbody > tr > * {
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .pv-props td:last-child {
+    margin-inline-start: auto;
+  }
+
+  .pv-props td:last-child:empty {
+    display: none;
+  }
+
+  .pv-props td:nth-child(2) {
+    order: 1;
+    flex: 0 0 100%;
+  }
+
+  .pv-props-skeleton {
+    display: none;
+  }
+
+  .pv-props-skeleton--narrow {
+    display: grid;
+    gap: var(--space-10);
+  }
 }
 
 .pv-wide {

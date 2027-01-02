@@ -10,7 +10,7 @@ import "./prose.css";
 export type ProseSize = "regular" | "compact";
 
 export interface ProseProps extends ComponentProps<"div"> {
-  // `compact` is the size of the messages in a chat and of a note inside an app.
+  /** `regular` for an article, `compact` for a message in a chat or a note inside an app. */
   readonly size?: ProseSize;
 }
 
@@ -61,9 +61,9 @@ export function Prose({
 }
 
 export interface ProseTableProps extends ComponentProps<"table"> {
-  // What it shows, for a screen reader.
+  /** What the table shows, for a screen reader. */
   readonly label?: string;
-  // An ordinary wheel, which only goes up and down, moves it sideways. Off, for one reads past a table.
+  /** Lets an ordinary wheel move it sideways. Off by itself, so that one can scroll past it. */
   readonly wheelSideways?: boolean;
 }
 

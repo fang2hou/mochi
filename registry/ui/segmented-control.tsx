@@ -46,34 +46,49 @@ export type SegmentedOption<Value extends string> = OptionBase<Value> &
   (OptionWithText | OptionWithIcon | OptionWithShortIcon);
 
 interface ControlBase<Value extends string> {
+  /** What is chosen here, for a screen reader. */
   readonly label: string;
+  /** The options in their order, each with its `value`, its `label` and, if you like, an icon or a short form. */
   readonly options: readonly SegmentedOption<Value>[];
+  /** The value, where the app keeps it. Change it in `onValueChange`. */
   readonly value?: Value | undefined;
+  /** The value it begins with; from then on it keeps it itself. */
   readonly defaultValue?: Value;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: Value) => void;
-  // The name in a form.
+  /** The name under which the form sends the value. */
   readonly name?: string;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean;
+  /** `regular` in most places, `large` for a choice that leads a page, `compact` for bars and panels. */
   readonly size?: SegmentedSize;
-  // Takes the whole width instead of what the labels need.
+  /** Takes the whole width instead of what the labels need. */
   readonly fill?: boolean;
-  // Each item as wide as its own name instead of the widest: for names of clearly unequal length.
+  /**
+   * `equal` makes all items as wide as the widest, `own` each as wide as its name, for names of clearly unequal length.
+   */
   readonly widths?: SegmentWidths;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
-  // An ordinary wheel, which only goes up and down, moves the row where it is wider than its room.
+  /** Lets an ordinary wheel, which only goes up and down, move it sideways too. */
   readonly wheelSideways?: boolean;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 
 interface ControlWithNames {
   readonly iconOnly?: false;
-  // Which options stand there in their short form until they are pointed at or have the focus: all of them once
-  // there is no room for the names, all but the chosen one, or all.
+  /**
+   * Which names are shortened until they are pointed at: `auto` once there is no room, `others` all but the chosen one,
+   * or `all`.
+   */
   readonly shorten?: SegmentShortening;
 }
 
 interface ControlWithIcons {
+  /** Shows only the icons. The labels are still read out and stand in the tooltips. */
   readonly iconOnly: true;
   readonly shorten?: undefined;
 }

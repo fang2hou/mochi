@@ -13,11 +13,15 @@ Files: `page-header.tsx`, `page-header.css`. Comes with: `button`, `header-layou
 - `PageHeader`: plus the props of `<header>`
 - `PageHeaderNav`: plus the props of `<nav>`
 - `PageHeaderActions`: plus the props of `<div>`
-- `PageTitle`: `icon?: LucideIcon`, `title: string | undefined`, `placeholder?: string`, `status?: ReactNode`, `onRename?: (title: string) => void`, `renameLabel?: string`, `fieldLabel?: string`, `maxLength?: number`; plus the props of `<div>`
-  - `title`: undefined while it loads.
-  - `placeholder`: Stands in for an empty title.
-  - `status`: Beside the title, such as a badge; it stays whole while the title truncates.
-  - `onRename`: With it the title can be edited in place.
+- `PageTitle`: plus the props of `<div>`
+  - `icon?: LucideIcon`: The icon of the page, before its title.
+  - `title: string | undefined`: The name of the page. `undefined` shows a skeleton while it loads.
+  - `placeholder?: string`: What stands there while the title is empty.
+  - `status?: ReactNode`: Beside the title, such as a badge. It stays whole while the title is cut.
+  - `onRename?: (title: string) => void`: Called with the new title. With it the title can be edited in its place.
+  - `renameLabel?: string`: Your own words for the button that begins to rename.
+  - `fieldLabel?: string`: Your own words for the field for the new title, for a screen reader.
+  - `maxLength?: number`: The greatest number of characters the title may have.
 
 ## Sample
 

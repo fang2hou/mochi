@@ -15,12 +15,13 @@ export interface ElapsedTimeProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
+  /** The moment it counts from, in milliseconds since 1970. */
   readonly since: number;
-  // The moment the time stands still, such as a pause; without it the label ticks.
+  /** The moment the time stands still, such as a pause. Without it the clock runs. */
   readonly until?: number;
-  // A clock with seconds, or whole minutes as words, such as 12 min.
+  /** `seconds` for a running clock, `minutes` for whole minutes in words, such as 12 min. */
   readonly unit?: "seconds" | "minutes";
-  // For a part in another language than the page; without it the language of the page holds.
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
 }
 

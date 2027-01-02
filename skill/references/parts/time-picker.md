@@ -12,17 +12,27 @@ Files: `time-picker.tsx`, `time-picker.css`. Comes with: `button`, `field-box`, 
 
 ## Components
 
-- `TimePicker`: `step?: number`, `min?: string`, `max?: string`, `unavailable?: (time: string) => boolean`, `inline?: boolean`, `clearable?: boolean`, `clearLabel?: string`, `locale?: string`, `label: string`, `placeholder?: string`, `name?: string`, `required?: boolean`, `invalid?: boolean`, `mode?: "single" | "range"`, `value?: string | ClockRange`, `defaultValue?: string | ClockRange`, `onValueChange?: (value: string) => void | (value: ClockRange) => void`, `startLabel?: string`, `endLabel?: string`, `nextDayLabel?: string`; plus the props of `<button>`
-  - `step`: The minutes from one time to the next.
-  - `unavailable`: A time that is taken: it stays in view and cannot be chosen, and no range goes across it. One may end there.
-  - `inline`: The times stand open in the page, such as beside a calendar, and no field opens them.
-  - `locale`: For a part in another language than the page; without it the language of the page holds.
-  - `label`: Its name where no `FieldLabel` gives one, and part of the name of what opens.
-  - `name`: The name in a form.
-  - `mode`: A start and an end. An end that is not after the start is on the next day. A form is sent "10:00/11:30".
-  - `value`: Times are written "09:30", from "00:00" to "23:59"; an empty string is no time. A form is sent the same.
-  - `onValueChange`: Called at every choice, always with both times, or with two empty ones when the range is cleared.
-  - `nextDayLabel`: Stands before an end that is on the next day.
+- `TimePicker`: plus the props of `<button>`
+  - `step?: number`: The minutes from one time to the next.
+  - `min?: string`: The first time that can be chosen, as `09:00`.
+  - `max?: string`: The last time that can be chosen, as `18:00`.
+  - `unavailable?: (time: string) => boolean`: Says which times are taken. They stay in view and cannot be chosen; only a range may end at one.
+  - `inline?: boolean`: Shows the times open in the page, such as beside a calendar, instead of behind a field.
+  - `clearable?: boolean`: Shows the button that empties the choice.
+  - `clearLabel?: string`: Your own words for the button that empties the choice.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `label: string`: The name of the field, where no `FieldLabel` gives one, and of what it opens.
+  - `placeholder?: string`: What stands in the field while nothing is chosen.
+  - `name?: string`: The name under which the form sends the value.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `invalid?: boolean`: Marks the value as wrong, also for a screen reader.
+  - `mode?: "single" | "range"`: `range` asks for a start and an end, sent as `10:00/11:30`. An end before the start is on the next day.
+  - `value?: string | ClockRange`: The start and the end, where the app keeps them.
+  - `defaultValue?: string | ClockRange`: The start and the end it begins with.
+  - `onValueChange?: (value: string) => void | (value: ClockRange) => void`: Called at every choice with both times, or with two empty ones when the range is cleared.
+  - `startLabel?: string`: Your own words for the start.
+  - `endLabel?: string`: Your own words for the end.
+  - `nextDayLabel?: string`: Your own words for an end that is on the next day.
 
 ## Types
 

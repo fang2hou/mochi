@@ -26,17 +26,21 @@ export interface VersionListProps extends Omit<
   ComponentProps<"div">,
   "children" | "onSelect"
 > {
-  // The newest first; the first is the one in use.
+  /** The versions, the newest first. The first is the one in use. */
   readonly versions: readonly TextVersion[];
-  // The one that is looked at.
+  /** The id of the version that is looked at. */
   readonly shown?: string;
+  /** Called with the id of the version that was pressed, to show it. */
   readonly onShow: (id: string) => void;
-  // Brings an earlier one back. Add it as a new version, so that nothing gets lost.
+  /** Called with the id when an earlier version is brought back. Add it as a new one, so that nothing gets lost. */
   readonly onReturn?: (id: string) => void;
-  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
   readonly timeZone?: string;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the version in use. */
   readonly currentText?: string;
+  /** Your own words for the button that brings the version back. */
   readonly returnLabel?: string;
 }
 

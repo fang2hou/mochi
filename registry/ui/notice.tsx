@@ -9,18 +9,19 @@ export type NoticeTone = StateTone;
 export type NoticeEmphasis = Emphasis;
 
 export interface NoticeProps extends Omit<PartProps<"div">, "title"> {
+  /** What it says: `info`, `success`, `warning` or `danger`, `ai` for an agent, `neutral` for the rest. */
   readonly tone?: NoticeTone;
-  // `strong` is for the one message on a page that must not be missed, such as a failure that stops the work. A second
-  // one beside it takes the weight from both; everything else stays `quiet`.
+  /** `strong` is for the one message on a page that must not be missed, such as a failure that stops the work. */
   readonly emphasis?: NoticeEmphasis;
-  // A text of more than a line or two should have one.
+  /** The message in a few words. Use it once the text below is longer than a line or two. */
   readonly title?: ReactNode;
-  // Compact buttons. They go below the text when they would leave it too little room.
+  /** Small buttons beside the text. They go below it where there is no room. */
   readonly actions?: ReactNode;
-  // Shows the button that closes it; the app takes the notice away.
+  /** Called by the button that closes it; the app takes the notice away. Without it there is no button. */
   readonly onClose?: () => void;
+  /** Your own words for the button that closes the notice. */
   readonly closeLabel?: string;
-  // From edge to edge of what it stands in, such as a bar over a page: no corners, and only a line below.
+  /** Lets it reach from edge to edge of its place, such as a bar over a page, without corners. */
   readonly flush?: boolean;
 }
 
@@ -98,9 +99,12 @@ export interface ErrorBannerProps extends Omit<
   NoticeProps,
   "tone" | "emphasis"
 > {
-  // What failed, in one short sentence, or what to do about it below a `title`.
+  /** What failed, in one short sentence, or what to do about it below a `title`. */
   readonly children?: ReactNode;
-  /** @deprecated It is `actions`, as in `Notice`. */
+  /**
+   * The former name of `actions`, as `Notice` has it.
+   * @deprecated It is `actions`, as in `Notice`.
+   */
   readonly action?: ReactNode;
 }
 

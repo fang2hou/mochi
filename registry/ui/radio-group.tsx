@@ -18,6 +18,7 @@ export interface RadioGroupProps<Value> extends Omit<
   BaseRadioGroup.Props<Value>,
   "className"
 > {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 
@@ -48,8 +49,9 @@ export interface RadioProps extends Omit<
   ComponentProps<typeof BaseRadio.Root>,
   "className"
 > {
-  // Its name where no visible text stands beside it in a `FormControlLabel`.
+  /** Its name where no visible text stands beside it in a `FormControlLabel`. */
   readonly label?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 
@@ -67,23 +69,30 @@ export interface RadioTileProps extends Omit<
   ComponentProps<typeof BaseRadio.Root>,
   "className"
 > {
-  // Its name, in a word or two: a size, a colour, a time.
+  /** The name of the choice in a word or two: a size, a colour, a time. */
   readonly children: ReactNode;
-  // What it looks like, as a CSS background: a colour, a gradient or a picture. The name beside it says it in words.
+  /** What it looks like, as a CSS background: a colour, a gradient or a picture. */
   readonly swatch?: string;
+  /** A quiet line below the name, such as the price. */
   readonly note?: ReactNode;
-  // How it differs from the chosen one, such as "+30 min" and "+$12". Work it out anew with every choice; from three
-  // tiles on they change in view, so each is a `TextMorph`.
+  /**
+   * How it differs from the chosen one, such as “+30 min”, worked out anew with every choice. Use a `TextMorph` for
+   * each.
+   */
   readonly differences?: readonly ReactNode[];
-  // What an agent says for it, in a few words.
+  /** Why an agent suggests it, in a few words. */
   readonly reason?: ReactNode;
-  // At most one in a group. A text says so in words of its own: "Best price".
+  /** Marks the one you recommend, at most one in a group. A text replaces the built-in word, such as “Best price”. */
   readonly recommended?: boolean | string;
-  // It cannot be had any more. A text says so in place of the note: "Back in May".
+  /** Says that it cannot be had any more. A text stands in place of the note, such as “Back in May”. */
   readonly gone?: boolean | string;
+  /** Your own words for a choice that cannot be had any more. */
   readonly goneText?: string;
-  // The way out of the list, such as "Another address", and the last tile. Alone in its row it is as wide as the group.
+  /**
+   * For the last tile, the way out of the list, such as “Another address”. Alone in its row it is as wide as the group.
+   */
   readonly other?: boolean;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 

@@ -12,30 +12,47 @@ Files: `command.tsx`, `command.css`. Comes with: `button`, `content-transition`,
 
 ## Components
 
-- `Command`: `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `shouldFilter?: boolean`, `label?: string`; plus the props of `<div>`
-  - `value`: What is searched for.
-  - `shouldFilter`: Off where a server finds the rows.
-- `CommandInput`: `backLabel?: string`, `className?: string`; plus the props of Base UI [`Autocomplete.Input`](https://base-ui.com/react/components/autocomplete#input)
+- `Command`: plus the props of `<div>`
+  - `value?: string`: The text that is searched for, where the app keeps it.
+  - `defaultValue?: string`: The text that is searched for at the beginning.
+  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
+  - `shouldFilter?: boolean`: Filters the rows by what is typed. Turn it off where a server finds them.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+- `CommandInput`: plus the props of Base UI [`Autocomplete.Input`](https://base-ui.com/react/components/autocomplete#input)
+  - `backLabel?: string`: Your own words for the button that goes back to the page before.
+  - `className?: string`: Adds classes to its outermost element.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
-- `CommandList`: `children: ReactNode`, `loading?: boolean`, `label?: string`; plus the props of `<div>`
-  - `loading`: The rows are on their way. What takes a moment shows a skeleton in their place.
+- `CommandList`: plus the props of `<div>`
+  - `children: ReactNode`: The groups, items and pages, and a `CommandEmpty` for when nothing fits.
+  - `loading?: boolean`: Says that the rows are on their way. What takes a moment shows a skeleton in their place.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
 - `CommandEmpty`: plus the props of `<div>`
-- `CommandPage`: `name: string`, `children: ReactNode`
-- `CommandGroup`: `heading?: ReactNode`, `hideOnSearch?: boolean`, `className?: string`; plus the props of Base UI [`Autocomplete.Group`](https://base-ui.com/react/components/autocomplete#group)
-  - `hideOnSearch`: Only there before anything is typed, such as what was used last, which its own group has as well.
+- `CommandPage`
+  - `name: string`: The name of the page, as an item has it in its `page`.
+  - `children: ReactNode`: The rows that stand on this page.
+- `CommandGroup`: plus the props of Base UI [`Autocomplete.Group`](https://base-ui.com/react/components/autocomplete#group)
+  - `heading?: ReactNode`: The heading over its rows.
+  - `hideOnSearch?: boolean`: Shows the group only before anything is typed, such as what was used last.
+  - `className?: string`: Adds classes to its outermost element.
 - `CommandSeparator`: plus the props of `<div>`
-- `CommandItem`: `value?: string`, `keywords?: readonly string[]`, `onSelect?: () => void`, `page?: string`, `closeOnSelect?: boolean`, `icon?: LucideIcon`, `description?: ReactNode`, `shortcut?: readonly string[]`; plus the props of Base UI [`Autocomplete.Item`](https://base-ui.com/react/components/autocomplete#item)
-  - `value`: What is searched, where the content is more than a text.
-  - `keywords`: Other words one may look for.
-  - `page`: Opens the `CommandPage` of this name.
-  - `closeOnSelect`: A dialog closes behind it, unless it opens a page.
-  - `shortcut`: Keys that do the same without the palette, as for `Shortcut`.
+- `CommandItem`: plus the props of Base UI [`Autocomplete.Item`](https://base-ui.com/react/components/autocomplete#item)
+  - `value?: string`: The text that is searched, where the content is more than a text.
+  - `keywords?: readonly string[]`: Other words by which the row is found too.
+  - `onSelect?: () => void`: Called when the row is pressed or chosen with Enter.
+  - `page?: string`: The name of the `CommandPage` the row opens.
+  - `closeOnSelect?: boolean`: Closes the dialog behind it. By itself it does so unless the row opens a `page`.
+  - `icon?: LucideIcon`: The icon before the name.
+  - `description?: ReactNode`: A second, quieter line below the name.
+  - `shortcut?: readonly string[]`: The keys that do the same without the palette, as for `Shortcut`.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
 - `CommandShortcut`
-- `CommandDialog`: `onOpenChange?: (open: boolean) => void`, `hotkey?: string`, `label?: string`, `className?: string`, `children: ReactNode`, `locked?: boolean`; plus the props of Base UI [`Dialog.Root`](https://base-ui.com/react/components/dialog#root)
-  - `hotkey`: Opens and closes it with ⌘ on Apple devices and Ctrl elsewhere. A phone has no such key, so a button opens it too.
-  - `children`: A `Command`.
-  - `locked`: Neither Escape nor a close button closes it; only `open` does.
+- `CommandDialog`: plus the props of Base UI [`Dialog.Root`](https://base-ui.com/react/components/dialog#root)
+  - `onOpenChange?: (open: boolean) => void`: Called with the new state when the dialog opens or closes.
+  - `hotkey?: string`: The letter that opens and closes it with ⌘ on Apple devices and Ctrl elsewhere. Offer a button as well, for a phone has no such key.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `className?: string`: Adds classes to its outermost element.
+  - `children: ReactNode`: The `Command` that stands in the dialog.
+  - `locked?: boolean`: Neither Escape nor a close button closes it, only `open` does. For a step that must be finished.
 
 Also exports: `useRecentCommands( key: string, limit = 3, ): readonly [recent: readonly string[], add: (command: string) => void]`.
 

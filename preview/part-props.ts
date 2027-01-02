@@ -7,6 +7,7 @@ import {
 import type { PartEntry, PassedOn, PropEntry } from "./src/part-entry";
 import {
   declarationOf,
+  docComment,
   nameOf,
   nodeOf,
   nodesOf,
@@ -44,6 +45,7 @@ const alsoOne = (name: string) => new Map([[name, new Set<string>()]]);
 const wrappers = new Set(["Readonly", "Styled", "Part", "Partial", "Required"]);
 const oneLine = (text: string) =>
   text
+    .replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "")
     .replace(/\s+/g, " ")
     .replace(/^\| /, "")
     .replace(/([({<]) | ([)}>])(?!=)/g, "$1$2")
@@ -126,17 +128,30 @@ export function partsReader(files: ReadonlyMap<string, string>) {
     return text;
   };
 
-  // A name that stands for a few literal values says less than the values.
+  // A name that stands for a few literal values, or for the prop of another part, says less than the values.
   const typeText = (file: string, node: Node): string => {
+    if (node.type === "TSUnionType")
+      return [
+        ...new Set(nodesOf(node["types"]).map((each) => typeText(file, each))),
+      ].join(" | ");
+    if (node.type === "TSIndexedAccessType") {
+      const prop = literalNames(nodeOf(node["indexType"]))[0] ?? "";
+      const { props, also } = shapeOf(file, nodeOf(node["objectType"]));
+      const theirs = [...also.keys()].flatMap(
+        (each) => baseUiProps(baseUiName(each) ?? "").get(prop)?.type ?? [],
+      );
+      return props.get(prop)?.type ?? theirs[0] ?? slice(file, node);
+    }
     const name =
       node.type === "TSTypeReference" ? nameOf(node["typeName"]) : "";
     const place = name === "" ? undefined : find(file, name);
     const meant = nodeOf(place?.node["typeAnnotation"]);
     const isLiteral = (each: Node) => each.type === "TSLiteralType";
     return place !== undefined &&
-      meant?.type === "TSUnionType" &&
-      nodesOf(meant["types"]).every(isLiteral)
-      ? slice(place.file, meant)
+      ((meant?.type === "TSUnionType" &&
+        nodesOf(meant["types"]).every(isLiteral)) ||
+        meant?.type === "TSIndexedAccessType")
+      ? typeText(place.file, meant)
       : slice(file, node);
   };
 
@@ -144,6 +159,11 @@ export function partsReader(files: ReadonlyMap<string, string>) {
     props: new Map(shapes.flatMap((shape) => [...shape.props])),
     also: new Map(shapes.flatMap((shape) => [...shape.also])),
   });
+
+  const noteAt = (file: string, node: Node) => {
+    const note = docComment(files.get(file)!, node.start);
+    return note === undefined ? {} : { note };
+  };
 
   const membersOf = (file: string, members: readonly Node[]): Shape => ({
     props: new Map(
@@ -160,6 +180,7 @@ export function partsReader(files: ReadonlyMap<string, string>) {
               name,
               type: type === undefined ? "" : typeText(file, type),
               required: each["optional"] !== true,
+              ...noteAt(file, each),
             },
           ];
         }),
@@ -205,10 +226,20 @@ export function partsReader(files: ReadonlyMap<string, string>) {
       "",
     );
     const given = nodesOf(nodeOf(node["typeArguments"])?.["params"]);
-    if (wrappers.has(name))
-      return given[0]?.type === "TSTypeQuery"
-        ? { props: new Map(), also: alsoOne(elementName(file, given[0])) }
-        : shapeOf(file, given[0]);
+    if (wrappers.has(name)) {
+      const inner: Shape =
+        given[0]?.type === "TSTypeQuery"
+          ? { props: new Map(), also: alsoOne(elementName(file, given[0])) }
+          : shapeOf(file, given[0]);
+      // `Styled` or `Part` of a file adds props of its own.
+      const own = find(file, name);
+      const added = nodesOf(
+        nodeOf(own?.node["typeAnnotation"])?.["types"],
+      ).filter(({ type }) => type === "TSTypeLiteral");
+      return own === undefined
+        ? inner
+        : merge([inner, ...added.map((each) => shapeOf(own.file, each))]);
+    }
     if (name === "Omit" || name === "Pick") {
       const whole = shapeOf(file, given[0]);
       const listed = new Set(literalNames(given[1]));
@@ -276,12 +307,27 @@ export function partsReader(files: ReadonlyMap<string, string>) {
           );
     });
 
+  const partNamed = (file: string, name: string): PartEntry | undefined => {
+    for (const statement of sourceOf(file)?.body ?? []) {
+      const from = String(nodeOf(statement["source"])?.["value"]);
+      const imported = nodesOf(statement["specifiers"]).find(
+        (each) => nameOf(each["local"]) === name,
+      );
+      if (imported !== undefined && from.startsWith("./"))
+        return ownParts(`${from.slice(2)}.tsx`).find(
+          (each) => each.name === nameOf(imported["imported"]),
+        );
+    }
+    return ownParts(file).find((each) => each.name === name);
+  };
+
   const ownParts = (file: string): readonly PartEntry[] =>
     (sourceOf(file)?.body ?? []).flatMap((statement): readonly PartEntry[] => {
       const node = declarationOf(statement);
       const constant = nodesOf(node["declarations"])[0];
       const value = nodeOf(constant?.["init"]);
       const name = nameOf((constant ?? node)["id"]);
+      const made = value?.type === "ArrowFunctionExpression" ? value : node;
       if (
         statement.type === "ExportNamedDeclaration" &&
         value?.type === "MemberExpression" &&
@@ -290,17 +336,28 @@ export function partsReader(files: ReadonlyMap<string, string>) {
         return [
           { name, props: [], also: [passedOn(elementName(file, value))] },
         ];
+      // `CommandShortcut` is the `Shortcut` of another file.
+      if (
+        statement.type === "ExportNamedDeclaration" &&
+        value?.type === "Identifier" &&
+        /^[A-Z]/.test(name)
+      ) {
+        const meant = partNamed(file, nameOf(value));
+        return meant === undefined ? [] : [{ ...meant, name }];
+      }
       if (
         statement.type !== "ExportNamedDeclaration" ||
-        !/^(Function|Class)Declaration$/.test(node.type) ||
+        !/^((Function|Class)Declaration|ArrowFunctionExpression)$/.test(
+          made.type,
+        ) ||
         !/^[A-Z]/.test(name)
       )
         return [];
-      const parameter = nodesOf(node["params"])[0];
+      const parameter = nodesOf(made["params"])[0];
       const shape = shapeOf(
         file,
-        node.type === "ClassDeclaration"
-          ? nodesOf(nodeOf(node["superTypeArguments"])?.["params"])[0]
+        made.type === "ClassDeclaration"
+          ? nodesOf(nodeOf(made["superTypeArguments"])?.["params"])[0]
           : nodeOf(nodeOf(parameter?.["typeAnnotation"])?.["typeAnnotation"]),
       );
       const defaults = new Map(

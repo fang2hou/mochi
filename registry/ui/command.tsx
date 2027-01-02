@@ -44,7 +44,10 @@ import { type UiTexts, useUiText } from "./ui-text";
 import { useJoinedRef } from "./use-joined-ref";
 import "./command.css";
 
-type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
+type Styled<Props> = Omit<Props, "className"> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 const texts: UiTexts<
   "label" | "placeholder" | "empty" | "back" | "results" | "loading"
@@ -139,12 +142,15 @@ export interface CommandProps extends Omit<
   ComponentProps<"div">,
   "defaultValue"
 > {
-  // What is searched for.
+  /** The text that is searched for, where the app keeps it. */
   readonly value?: string;
+  /** The text that is searched for at the beginning. */
   readonly defaultValue?: string;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: string) => void;
-  // Off where a server finds the rows.
+  /** Filters the rows by what is typed. Turn it off where a server finds them. */
   readonly shouldFilter?: boolean;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
 }
 
@@ -240,6 +246,7 @@ export function Command({
 export interface CommandInputProps extends Styled<
   ComponentProps<typeof Autocomplete.Input>
 > {
+  /** Your own words for the button that goes back to the page before. */
   readonly backLabel?: string;
 }
 
@@ -330,9 +337,11 @@ export interface CommandListProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** The groups, items and pages, and a `CommandEmpty` for when nothing fits. */
   readonly children: ReactNode;
-  // The rows are on their way. What takes a moment shows a skeleton in their place.
+  /** Says that the rows are on their way. What takes a moment shows a skeleton in their place. */
   readonly loading?: boolean;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
 }
 
@@ -409,7 +418,9 @@ export function CommandEmpty({
 }
 
 export interface CommandPageProps {
+  /** The name of the page, as an item has it in its `page`. */
   readonly name: string;
+  /** The rows that stand on this page. */
   readonly children: ReactNode;
 }
 
@@ -423,8 +434,9 @@ export function CommandPage({ name, children }: CommandPageProps) {
 export interface CommandGroupProps extends Styled<
   Omit<ComponentProps<typeof Autocomplete.Group>, "items">
 > {
+  /** The heading over its rows. */
   readonly heading?: ReactNode;
-  // Only there before anything is typed, such as what was used last, which its own group has as well.
+  /** Shows the group only before anything is typed, such as what was used last. */
   readonly hideOnSearch?: boolean;
 }
 
@@ -472,18 +484,21 @@ export interface CommandItemProps extends Omit<
   Styled<ComponentProps<typeof Autocomplete.Item>>,
   "value" | "onSelect" | "onClick"
 > {
-  // What is searched, where the content is more than a text.
+  /** The text that is searched, where the content is more than a text. */
   readonly value?: string;
-  // Other words one may look for.
+  /** Other words by which the row is found too. */
   readonly keywords?: readonly string[];
+  /** Called when the row is pressed or chosen with Enter. */
   readonly onSelect?: () => void;
-  // Opens the `CommandPage` of this name.
+  /** The name of the `CommandPage` the row opens. */
   readonly page?: string;
-  // A dialog closes behind it, unless it opens a page.
+  /** Closes the dialog behind it. By itself it does so unless the row opens a `page`. */
   readonly closeOnSelect?: boolean;
+  /** The icon before the name. */
   readonly icon?: LucideIcon;
+  /** A second, quieter line below the name. */
   readonly description?: ReactNode;
-  // Keys that do the same without the palette, as for `Shortcut`.
+  /** The keys that do the same without the palette, as for `Shortcut`. */
   readonly shortcut?: readonly string[];
 }
 
@@ -561,12 +576,18 @@ export interface CommandDialogProps extends Omit<
   DialogProps,
   "children" | "onOpenChange"
 > {
+  /** Called with the new state when the dialog opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
-  // Opens and closes it with ⌘ on Apple devices and Ctrl elsewhere. A phone has no such key, so a button opens it too.
+  /**
+   * The letter that opens and closes it with ⌘ on Apple devices and Ctrl elsewhere. Offer a button as well, for a phone
+   * has no such key.
+   */
   readonly hotkey?: string;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
-  // A `Command`.
+  /** The `Command` that stands in the dialog. */
   readonly children: ReactNode;
 }
 

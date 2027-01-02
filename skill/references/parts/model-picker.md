@@ -12,8 +12,16 @@ Files: `model-picker.tsx`, `model-picker.css`. Comes with: `icon`, `menu`, `part
 
 ## Components
 
-- `ModelPicker`: `models: readonly PickerOption<Model>[]`, `model: Model`, `onModelChange: (model: Model) => void`, `efforts?: readonly PickerOption<Effort>[]`, `effort?: Effort`, `onEffortChange?: (effort: Effort) => void`, `disabled?: boolean`, `modelLabel?: string`, `effortLabel?: string`; plus the props of `<div>`
-  - `efforts`: How long it thinks; without them only the models are offered.
+- `ModelPicker`: plus the props of `<div>`
+  - `models: readonly PickerOption<Model>[]`: The models to choose from, each with its `value` and its name.
+  - `model: Model`: The model that is chosen.
+  - `onModelChange: (model: Model) => void`: Called with the model when another one is chosen.
+  - `efforts?: readonly PickerOption<Effort>[]`: How long it may think, as options. Without them only the models are offered.
+  - `effort?: Effort`: The effort that is chosen.
+  - `onEffortChange?: (effort: Effort) => void`: Called with the effort when another one is chosen.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `modelLabel?: string`: Your own words for the menu with the models, for a screen reader.
+  - `effortLabel?: string`: Your own words for the menu with the efforts, for a screen reader.
 
 ## Types
 

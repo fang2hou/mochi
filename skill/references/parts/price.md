@@ -12,13 +12,17 @@ Files: `price.tsx`, `price.css`. Comes with: `money-format`, `part`, `text-morph
 
 ## Components
 
-- `Price`: `amount: number | string`, `currency?: string`, `locale?: string`, `before?: number | string | undefined`, `from?: boolean`, `per?: string`, `size?: "small" | "regular" | "large"`, `nowLabel?: string | undefined`, `beforeLabel?: string | undefined`, `fromText?: string`; plus the props of `<span>`
-  - `amount`: In the currency, or as a text that is already written.
-  - `currency`: A code such as `JPY` or `EUR`.
-  - `before`: What it was. It stands struck beside the new one, and not at all where the two are the same.
-  - `from`: It is the least of several.
-  - `per`: What one gets for it, as one says it after the amount: "per month", "per 100 g".
-  - `fromText`: With `{amount}` in the place of the amount.
+- `Price`: plus the props of `<span>`
+  - `amount: number | string`: The price as a number in the `currency`, or as a text that is already written.
+  - `currency?: string`: The currency as a code such as `JPY` or `EUR`.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `before?: number | string | undefined`: The former price, which stands struck beside the new one. Nothing is shown where the two are the same.
+  - `from?: boolean`: Says that it is the lowest of several prices.
+  - `per?: string`: What one gets for it, after the amount: “per month”, “per 100 g”.
+  - `size?: "small" | "regular" | "large"`: `large` for the price of a page, `regular` for a card, `small` for a row.
+  - `nowLabel?: string | undefined`: Your own words for the price of now, for a screen reader.
+  - `beforeLabel?: string | undefined`: Your own words for the former price, for a screen reader.
+  - `fromText?: string`: Your own words for a lowest price, with `{amount}` in the place of the amount.
 
 ## Sample
 

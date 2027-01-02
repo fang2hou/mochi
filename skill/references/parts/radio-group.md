@@ -12,23 +12,28 @@ Files: `radio-group.tsx`, `radio-group.css`. Comes with: `agent-icons`, `badge`,
 
 ## Components
 
-- `RadioGroup`: `className?: string`; plus the props of Base UI [`RadioGroup`](https://base-ui.com/react/components/radio-group#api-reference)
+- `RadioGroup`: plus the props of Base UI [`RadioGroup`](https://base-ui.com/react/components/radio-group#api-reference)
+  - `className?: string`: Adds classes to its outermost element.
   - `value?: Value`, from Base UI: The controlled value of the radio item that should be currently selected.
   - `defaultValue?: Value`, from Base UI: The uncontrolled value of the radio button that should be initially selected.
   - `onValueChange?: (value: Value, eventDetails: RadioGroup.ChangeEventDetails) => void`, from Base UI: Callback fired when the value changes.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
-- `Radio`: `label?: string`, `className?: string`; plus the props of Base UI [`Radio.Root`](https://base-ui.com/react/components/radio-group#root)
-  - `label`: Its name where no visible text stands beside it in a `FormControlLabel`.
+- `Radio`: plus the props of Base UI [`Radio.Root`](https://base-ui.com/react/components/radio-group#root)
+  - `label?: string`: Its name where no visible text stands beside it in a `FormControlLabel`.
+  - `className?: string`: Adds classes to its outermost element.
   - `value: Value`, from Base UI: The unique identifying value of the radio in a group.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
-- `RadioTile`: `children: ReactNode`, `swatch?: string`, `note?: ReactNode`, `differences?: readonly ReactNode[]`, `reason?: ReactNode`, `recommended?: boolean | string`, `gone?: boolean | string`, `goneText?: string`, `other?: boolean`, `className?: string`; plus the props of Base UI [`Radio.Root`](https://base-ui.com/react/components/radio-group#root)
-  - `children`: Its name, in a word or two: a size, a colour, a time.
-  - `swatch`: What it looks like, as a CSS background: a colour, a gradient or a picture. The name beside it says it in words.
-  - `differences`: How it differs from the chosen one, such as "+30 min" and "+$12". Work it out anew with every choice; from three tiles on they change in view, so each is a `TextMorph`.
-  - `reason`: What an agent says for it, in a few words.
-  - `recommended`: At most one in a group. A text says so in words of its own: "Best price".
-  - `gone`: It cannot be had any more. A text says so in place of the note: "Back in May".
-  - `other`: The way out of the list, such as "Another address", and the last tile. Alone in its row it is as wide as the group.
+- `RadioTile`: plus the props of Base UI [`Radio.Root`](https://base-ui.com/react/components/radio-group#root)
+  - `children: ReactNode`: The name of the choice in a word or two: a size, a colour, a time.
+  - `swatch?: string`: What it looks like, as a CSS background: a colour, a gradient or a picture.
+  - `note?: ReactNode`: A quiet line below the name, such as the price.
+  - `differences?: readonly ReactNode[]`: How it differs from the chosen one, such as “+30 min”, worked out anew with every choice. Use a `TextMorph` for each.
+  - `reason?: ReactNode`: Why an agent suggests it, in a few words.
+  - `recommended?: boolean | string`: Marks the one you recommend, at most one in a group. A text replaces the built-in word, such as “Best price”.
+  - `gone?: boolean | string`: Says that it cannot be had any more. A text stands in place of the note, such as “Back in May”.
+  - `goneText?: string`: Your own words for a choice that cannot be had any more.
+  - `other?: boolean`: For the last tile, the way out of the list, such as “Another address”. Alone in its row it is as wide as the group.
+  - `className?: string`: Adds classes to its outermost element.
   - `value: Value`, from Base UI: The unique identifying value of the radio in a group.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
 

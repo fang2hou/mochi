@@ -46,28 +46,39 @@ export interface RankedChoiceProps extends Omit<
   ComponentProps<"div">,
   "children" | "onChange" | "defaultValue"
 > {
+  /** What is chosen between, for a screen reader. */
   readonly label: string;
-  // Three as a rule.
+  /** The things to choose from, three as a rule, each with how well it does in every criterion. */
   readonly items: readonly RankedOption[];
-  // Three to five, in the order in which their pieces lie in every strand.
+  /** The three to five criteria, in the order of their pieces in every strand. */
   readonly criteria: readonly Criterion[];
-  // Which of them count more.
+  /** The criteria that count more, by their id, where the app keeps them. */
   readonly counting?: readonly string[];
+  /** The criteria that count more at the beginning, by their id. */
   readonly defaultCounting?: readonly string[];
+  /** Called with all criteria that count more when one is pressed. */
   readonly onCountingChange?: (counting: string[]) => void;
+  /** The thing that is chosen, or `null` for none. Without it the first one is at the beginning. */
   readonly value?: string | null;
+  /** The thing that is chosen at the beginning, in place of the first one. */
   readonly defaultValue?: string;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: string) => void;
-  // The name in a form.
+  /** The name under which the form sends the value. */
   readonly name?: string;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean;
-  // One sentence on why this one leads now.
+  /** Why this one leads now, in one sentence. */
   readonly because?: ReactNode;
-  // So many more are still being looked for.
+  /** How many more are still being looked for; a skeleton stands for each. */
   readonly pending?: number;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Your own words for the heading over the criteria. */
   readonly countingLabel?: string;
+  /** Your own words for the badge on the first one. */
   readonly firstText?: string;
+  /** Your own words for the drawback of a thing, for a screen reader. */
   readonly drawbackLabel?: string;
 }
 

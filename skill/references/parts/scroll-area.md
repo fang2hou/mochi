@@ -12,9 +12,14 @@ Files: `scroll-area.tsx`, `scroll-area.css`. Comes with: `part`, `scroll-fade`, 
 
 ## Components
 
-- `ScrollArea`: `viewportRef?: Ref<HTMLDivElement>`, `viewportClassName?: string`, `viewportProps?: HTMLAttributes<HTMLDivElement>`, `header?: ReactNode`, `horizontal?: boolean`, `wheelSideways?: boolean`, `children: ReactNode`; plus the props of `<div>`
-  - `header`: Lies above the content and outside what scrolls vertically, so a bounce at either end leaves it in place.
-  - `wheelSideways`: With `horizontal`: an ordinary wheel, which only goes up and down, moves it sideways. For a strip one wants to move, such as chips or cards, and not for wide content in a page one reads past, such as code or a table.
+- `ScrollArea`: plus the props of `<div>`
+  - `viewportRef?: Ref<HTMLDivElement>`: Leads to the element that scrolls, such as to move it from outside.
+  - `viewportClassName?: string`: Adds classes to the element that scrolls.
+  - `viewportProps?: HTMLAttributes<HTMLDivElement>`: Further props for the element that scrolls, such as `onScroll`.
+  - `header?: ReactNode`: Stays above the content while that scrolls down, and goes along sideways, such as the head of a table.
+  - `horizontal?: boolean`: Lets the content scroll sideways too.
+  - `wheelSideways?: boolean`: With `horizontal`, lets an ordinary wheel move it sideways. For a strip such as chips or cards, not for code or a table one reads past.
+  - `children: ReactNode`: The content that scrolls.
 
 ## Sample
 

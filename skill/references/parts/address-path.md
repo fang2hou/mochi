@@ -10,10 +10,15 @@ Files: `address-path.tsx`, `address-path.css`. Comes with: `address`, `address-m
 
 ## Components
 
-- `AddressPath`: `path: Path`, `language: string`, `current?: number`, `arrival?: AddressArrival`, `disabled?: boolean`, `isStop?: boolean`, `onPiece: (index: number) => void`, `onLeave: () => void`
-  - `current`: The piece whose level is open; those after it would be given up.
-  - `isStop`: The last piece can be reached with Tab, because nothing else of the names can.
-  - `onLeave`: The caret goes back into the field.
+- `AddressPath`
+  - `path: Path`: The places known so far, from the largest to the smallest.
+  - `language: string`: The language the names are written in, as a tag such as `ja`.
+  - `current?: number`: How many places stand before the level that is open; those after it are given up by the next choice.
+  - `arrival?: AddressArrival`: The pieces that have just been added and where the last one was pressed, so that its name moves from there.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `isStop?: boolean`: Lets the Tab key reach the last piece, for when nothing else of the names can be reached.
+  - `onPiece: (index: number) => void`: Called with the index of the piece that was pressed, to go back to its level.
+  - `onLeave: () => void`: Called when the keyboard leaves the pieces, to put the caret back into the field.
 
 ## Types
 

@@ -16,24 +16,28 @@ import { recall, remember } from "./remembered";
 import { type Step, together, watchSize } from "./together";
 
 export interface PanelOptions {
-  // In pixels, or as a share of the group such as "30%". Without one the panel takes what the others leave.
+  /** The size it begins with, in pixels or as a share such as `30%`. Without one it takes what the others leave. */
   readonly defaultSize?: PanelSize;
+  /** The least size, in pixels or as a share of the group. */
   readonly minSize?: PanelSize;
+  /** The greatest size, in pixels or as a share of the group. */
   readonly maxSize?: PanelSize;
-  // Drawn well below its least size it folds: to nothing, or to its `collapsedSize`.
+  /** Lets the panel fold once it is drawn well below its least size: to nothing, or to its `collapsedSize`. */
   readonly collapsible?: boolean;
-  // In pixels, what is left of it once folded, such as a rail of icons. A `List` in it takes that form by itself; for
-  // your own CSS the box says `data-collapsed`, and `--panel-short` is how much less there is seen than laid out.
+  /**
+   * What is left of the panel once it is folded, in pixels, such as a rail of icons. The box then says `data-collapsed`
+   * for your CSS.
+   */
   readonly collapsedSize?: number;
-  // Folded or not, from outside. Opened again it has the size it had.
+  /** Folds and opens the panel from outside. Opened again it has the size it had. */
   readonly collapsed?: boolean;
-  // Once when it folds and once when it opens, also while the line is still held.
+  /** Called once when it folds and once when it opens, also while the line is still held. */
   readonly onCollapsedChange?: (collapsed: boolean) => void;
-  // The size from outside; one that is not above `collapsedSize` is a folded panel.
+  /** The size in pixels or as a share, where the app keeps it. At `collapsedSize` or below the panel is folded. */
   readonly size?: PanelSize;
-  // In pixels, with every step while the line is drawn; `collapsedSize` when the panel is folded.
+  /** Called with the size in pixels at every step while the line is drawn. */
   readonly onSizeChange?: (size: number) => void;
-  // The same once, when the hand has let go or a key was pressed.
+  /** Called once with the size in pixels when the hand has let go or a key was pressed. */
   readonly onSizeCommitted?: (size: number) => void;
 }
 

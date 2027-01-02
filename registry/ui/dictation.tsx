@@ -24,7 +24,10 @@ export type DictationPhase =
 export type DictationButtonProps = Omit<
   ComponentProps<typeof IconButton>,
   "label" | "children"
-> & { readonly label?: string };
+> & {
+  /** Your own words for the button that starts to listen. */
+  readonly label?: string;
+};
 
 // The way in, for `voice` of a `Composer`.
 export function DictationButton({ label, ...rest }: DictationButtonProps) {
@@ -56,24 +59,37 @@ export interface DictationProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /**
+   * Where it is: `asking` for the microphone, `listening`, or stopped because it was `refused`, `silent` or `broken`.
+   */
   readonly phase: DictationPhase;
+  /** How loud the voice is, from 0 to 1. A function is asked in every frame and renders nothing. */
   readonly level?: Loudness;
-  // When it began to listen; the clock runs from here.
+  /** When it began to listen, in milliseconds since 1970; the clock runs from here. */
   readonly since?: number;
-  // Keeps the words, to be changed and sent.
+  /** Called when the words are to be kept in the text, where they can be changed and sent. */
   readonly onAccept: () => void;
-  // Leaves the text as it was before. Escape does the same.
+  /** Called when the text is to be left as it was before, by the button or by Escape. */
   readonly onCancel: () => void;
+  /** Called by the button that begins to listen again after it has stopped. */
   readonly onRetry: () => void;
-  // Words have come, so that they can be kept although it broke off.
+  /** Says that words have come, so that they can be kept although it broke off. */
   readonly hasText?: boolean;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the button that gives the words up. */
   readonly cancelLabel?: string;
+  /** Your own words for the button that keeps the words. */
   readonly acceptLabel?: string;
+  /** Your own words for the button that tries again. */
   readonly retryLabel?: string;
+  /** Your own words for the line while it asks for the microphone. */
   readonly askingText?: string;
+  /** Your own words for the line when the microphone was refused. */
   readonly refusedText?: string;
+  /** Your own words for the line when nothing was heard. */
   readonly silentText?: string;
+  /** Your own words for the line when the connection broke off. */
   readonly brokenText?: string;
 }
 

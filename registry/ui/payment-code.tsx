@@ -55,17 +55,23 @@ export interface PaymentCodeProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  // What the code says, as the payment provider gives it.
+  /** What the code says, as the payment provider gives it. */
   readonly value: string;
-  // When it was made and until when it holds, in milliseconds.
+  /** When the code was made, in milliseconds since 1970. */
   readonly since: number;
+  /** Until when the code holds, in milliseconds since 1970. A bar shows how much of the time is left. */
   readonly until: number;
+  /** Called by the button that asks for a new code. Without it there is no button. */
   readonly onRenew?: () => void;
-  // Beside the code, such as what to do with it.
+  /** Beside the code, such as what to do with it. */
   readonly children?: ReactNode;
+  /** Your own words for the code, for a screen reader. */
   readonly label?: string;
+  /** Your own words for the time that is left. */
   readonly leftLabel?: string;
+  /** Your own words for the code that no longer holds. */
   readonly overLabel?: string;
+  /** Your own words for the button that asks for a new code. */
   readonly renewLabel?: string;
 }
 

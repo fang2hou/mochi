@@ -12,15 +12,18 @@ Files: `skeleton.tsx`, `skeleton.css`, `skeleton-shape.tsx`, `skeleton-shape.css
 
 ## Components
 
-- `SkeletonGroup`: `label?: string`; plus the props of `<div>`
-  - `label`: What a screen reader says once, when the skeleton comes.
-- `SkeletonShape`: `shape: "text" | "row" | "table" | "card" | "chart"`, `count?: number`, `columns?: readonly string[]`, `height?: number`; plus the props of `<div>`
-  - `count`: Lines of a text or a card, rows of a list or a table, bars of a chart.
-  - `columns`: The widths of the columns of a table; "auto" shares what is left.
-  - `height`: Of a chart, in pixels.
-- `Skeleton`: `width?: number | string`, `height?: number`, `line?: number | string`, `radius?: "text" | "tag" | "button" | "full"`; plus the props of `<span>`
-  - `width`: A number is pixels; a string is any CSS length.
-  - `line`: The line box the bar stands in for, so a skeleton line is exactly as tall as the text it replaces.
+- `SkeletonGroup`: plus the props of `<div>`
+  - `label?: string`: What a screen reader says once when the skeleton comes.
+- `SkeletonShape`: plus the props of `<div>`
+  - `shape: "text" | "row" | "table" | "card" | "chart"`: The part it stands for: lines of `text`, a `row` of a list, a `table`, a `card` or a `chart`.
+  - `count?: number`: How many there are: lines of a text or a card, rows of a list or a table, bars of a chart.
+  - `columns?: readonly string[]`: The widths of the columns of a table; `auto` shares what is left.
+  - `height?: number`: The height of a chart, in pixels.
+- `Skeleton`: plus the props of `<span>`
+  - `width?: number | string`: The width, in pixels or as any CSS length.
+  - `height?: number`: The height of the bar, in pixels.
+  - `line?: number | string`: The height of the line it stands for, so that it takes as much room as the text that replaces it.
+  - `radius?: "text" | "tag" | "button" | "full"`: The corners of what it stands for: `text`, a `tag`, a `button`, or `full` for a circle.
 
 Also exports: `useSettling()`, `replacesSkeleton`.
 

@@ -1,5 +1,6 @@
 "use client";
 
+import type { Popover } from "@base-ui/react/popover";
 import {
   createContext,
   type ReactNode,
@@ -18,6 +19,30 @@ import { watchPresses } from "./press";
 import { useJoinedRef } from "./use-joined-ref";
 
 export type PortalContainer = HTMLElement | ShadowRoot;
+
+type Positioned = Popover.Positioner.Props;
+
+// Where a popup stands beside what it hangs on, the same for menus and popovers.
+export interface PopupPlacement {
+  /** The side it opens on. Where it has no room there, it takes the other one. */
+  readonly side?: Positioned["side"];
+  /** The edge of the trigger it lines up with, or its middle. */
+  readonly align?: Positioned["align"];
+  /** The distance to the trigger, in pixels. */
+  readonly sideOffset?: Positioned["sideOffset"];
+  /** Moves it along the edge of the trigger, in pixels. */
+  readonly alignOffset?: Positioned["alignOffset"];
+  /** What it hangs on instead of the trigger: an element, its ref or a place such as one in a text. */
+  readonly anchor?: Positioned["anchor"];
+  /** The room it keeps to the edge of the window, in pixels. */
+  readonly collisionPadding?: Positioned["collisionPadding"];
+  /** The area it stays in, such as an element. Without it that is what cuts it off, mostly the window. */
+  readonly collisionBoundary?: Positioned["collisionBoundary"];
+  /** What it does without room on its side: `flip` to the other side, `shift` along the edge, or `none`. */
+  readonly collisionAvoidance?: Positioned["collisionAvoidance"];
+  /** Keeps it in view once the trigger has been scrolled away. */
+  readonly sticky?: Positioned["sticky"];
+}
 
 interface Host {
   // Null where nothing opens.
@@ -42,7 +67,9 @@ export function foreignBody(
 }
 
 interface PortalHostProps {
+  /** Where every overlay inside opens, such as the body of another window. With `null` none opens. */
   readonly container: PortalContainer | null | undefined;
+  /** The tree whose overlays open there. */
   readonly children: ReactNode;
 }
 
@@ -66,6 +93,7 @@ const closedHost: Host = { container: null, track: ignore };
 export function DisableOverlays({
   children,
 }: {
+  /** The tree in which no overlay opens, such as a small picture of a page. */
   readonly children: ReactNode;
 }) {
   return <HostContext value={closedHost}>{children}</HostContext>;
@@ -77,7 +105,12 @@ export function useOverlaysDisabled(): { readonly open?: false } {
 }
 
 // Around one overlay: its portal follows the document its trigger is in.
-export function TriggerHost({ children }: { readonly children: ReactNode }) {
+export function TriggerHost({
+  children,
+}: {
+  /** The overlay whose portal follows the document of its trigger. */
+  readonly children: ReactNode;
+}) {
   const inherited = use(HostContext).container;
   const [found, setFound] = useState<HTMLElement>();
   const trigger = useRef<Element | null>(null);

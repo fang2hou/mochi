@@ -12,8 +12,9 @@ Files: `spinner.tsx`, `spinner.css`. Comes with: `icon`, `part`, `rest-unseen`, 
 
 ## Components
 
-- `Spinner`: `size?: IconSize`, `label?: string`; plus the props of `<span>`
-  - `label`: Only where no words beside it say what is being waited for.
+- `Spinner`: plus the props of `<span>`
+  - `size?: IconSize`: The size in pixels.
+  - `label?: string`: What is being waited for, for a screen reader. Only where no words beside it say so.
 
 ## Types
 

@@ -12,11 +12,12 @@ Files: `voice-avatar.tsx`, `voice-avatar.css`. Comes with: `glide`, `part`, `res
 
 ## Components
 
-- `VoiceAvatar`: `state: VoiceState`, `level?: Loudness`, `muted?: boolean`, `paused?: boolean`, `size?: number`; plus the props of `<div>`
-  - `level`: The user's voice while it listens, its own while it speaks.
-  - `muted`: It hears nothing: the eyes are closed until it has something to say.
-  - `paused`: A picture of itself, such as one among others to choose from: it does not breathe, blink or follow a voice.
-  - `size`: How wide it is, in pixels; without it as wide as `--face-size`.
+- `VoiceAvatar`: plus the props of `<div>`
+  - `state: VoiceState`: What the agent is doing: `connecting`, `listening`, `thinking` or `speaking`.
+  - `level?: Loudness`: How loud the voice is, from 0 to 1: the user's while it listens, its own while it speaks. A function is asked in every frame.
+  - `muted?: boolean`: Closes its eyes, for it hears nothing, until it has something to say.
+  - `paused?: boolean`: Holds it still, as a picture of itself, such as one among others to choose from.
+  - `size?: number`: How wide it is, in pixels. Without it it takes the width from `--face-size`.
 
 ## Types
 

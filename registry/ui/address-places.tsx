@@ -147,11 +147,15 @@ function useChoices() {
 }
 
 export interface AddressPlacesProps {
+  /** The label over the line; without it the built-in one for the address. */
   readonly label?: ReactNode;
+  /** What to know before typing. An error takes its place. */
   readonly description?: ReactNode;
+  /** What is wrong with the address, shown below the line. */
   readonly error?: string;
-  // Off where the places alone are asked for.
+  /** Asks for the number behind the places. Turn it off where the places alone are needed. */
   readonly number?: boolean;
+  /** An example for the number, shown while it is empty. */
   readonly numberPlaceholder?: string;
 }
 

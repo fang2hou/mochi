@@ -22,15 +22,21 @@ import { useUiText } from "./ui-text";
 import "./message-editor.css";
 
 export interface MessageEditorProps {
+  /** The text it begins with. */
   readonly initial: string;
-  // Enter or the button; never without a word.
+  /** Called with the text on Enter or by the button, never with an empty one. */
   readonly onSend: (text: string) => void;
-  // Escape or the button.
+  /** Called on Escape or by the button, to leave the message as it was. */
   readonly onCancel: () => void;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the button that sends. */
   readonly sendLabel?: string;
+  /** Your own words for the button that cancels. */
   readonly cancelLabel?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 
@@ -112,11 +118,15 @@ export interface EditableContentProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** The words of the message, shown and edited. */
   readonly text: string;
-  // The message as it was changed. What came after it is up to the app; `MessageVersions` leads back to it.
+  /** Called with the changed message. What came after it is up to the app; `MessageVersions` leads back to it. */
   readonly onSend: (text: string) => void;
+  /** Your own words for the button that begins the edit. */
   readonly editLabel?: string;
+  /** Your own words for the button that sends. */
   readonly sendLabel?: string;
+  /** Your own words for the button that cancels. */
   readonly cancelLabel?: string;
 }
 
@@ -189,12 +199,17 @@ export interface MessageVersionsProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  // Counted from 1.
+  /** The version that is shown, counted from 1. */
   readonly current: number;
+  /** How many versions there are. */
   readonly count: number;
+  /** Called with the number of the version to show, counted from 1. */
   readonly onCurrentChange: (current: number) => void;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the button to the version before. */
   readonly previousLabel?: string;
+  /** Your own words for the button to the version after. */
   readonly nextLabel?: string;
 }
 

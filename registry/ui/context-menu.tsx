@@ -9,6 +9,7 @@ import {
   usePopupSide,
   usePortalContainer,
   useTriggerRef,
+  type PopupPlacement,
 } from "./portal-host";
 import { popMotion } from "./presence";
 
@@ -50,27 +51,17 @@ export function ContextMenuTrigger({ ref, ...rest }: ContextMenuTriggerProps) {
   return <BaseContextMenu.Trigger ref={useTriggerRef(ref)} {...rest} />;
 }
 
-type PositionerProps = ComponentProps<typeof BaseContextMenu.Positioner>;
-
 export type ContextMenuContentProps = Readonly<
   Omit<ComponentProps<typeof BaseContextMenu.Popup>, "className">
 > &
-  Readonly<
-    Pick<
-      PositionerProps,
-      | "side"
-      | "align"
-      | "sideOffset"
-      | "alignOffset"
-      | "anchor"
-      | "collisionPadding"
-      | "collisionBoundary"
-      | "collisionAvoidance"
-    >
-  > & {
+  Omit<PopupPlacement, "sticky"> & {
+    /** Adds classes to its outermost element. */
     readonly className?: string;
+    /** Its name for a screen reader, in place of the built-in one. */
     readonly label?: string;
+    /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
     readonly container?: PortalContainer;
+    /** Adds classes to the element that places it on the page. */
     readonly positionerClassName?: string;
   };
 

@@ -24,18 +24,25 @@ export interface NumberFieldProps extends Omit<
   BaseNumberField.Root.Props,
   "className" | "children" | "ref"
 > {
-  // Its name where no `FieldLabel` gives one.
+  /** The name of the field, where no `FieldLabel` gives one. */
   readonly label?: string;
+  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
   readonly size?: FieldSize;
+  /** Before the number, such as an icon or a currency sign. */
   readonly leading?: ReactNode;
-  // Written behind the number: 分, 円, %, or a small field for the unit.
+  /** Behind the number, such as `%`, a currency or a small field for the unit. */
   readonly unit?: ReactNode;
+  /** Shows the two buttons that make the number smaller and larger by `step`. */
   readonly steppers?: boolean;
+  /** What stands there while the field is empty. */
   readonly placeholder?: string;
+  /** Your own words for the button that makes the number smaller. */
   readonly decreaseLabel?: string;
+  /** Your own words for the button that makes the number larger. */
   readonly increaseLabel?: string;
-  // The number itself; `className` and the rest go to the frame.
+  /** Leads to the field with the number; `className` and the rest go to its frame. */
   readonly ref?: Ref<HTMLInputElement>;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 

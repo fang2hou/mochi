@@ -10,8 +10,9 @@ Files: `action-bar.tsx`, `action-bar.css`. Comes with: `part`.
 
 ## Components
 
-- `ActionBar`: `open?: boolean`, `framed?: boolean`; plus the props of `<div>`
-  - `framed`: Its parts lie on one surface instead of floating each on its own.
+- `ActionBar`: plus the props of `<div>`
+  - `open?: boolean`: Brings it in and takes it out. While it is out, nothing in it can be pressed.
+  - `framed?: boolean`: Puts all its parts on one surface. Without it each of them floats on its own.
 - `ActionBarText`: plus the props of `<span>`
 
 ## Sample

@@ -12,9 +12,15 @@ Files: `questionnaire.tsx`, `questionnaire.css`. Comes with: `button`, `checkbox
 
 ## Components
 
-- `Questionnaire`: `questions: readonly Question[]`, `onSubmit: (answers: Answers) => void`, `defaultAnswers?: Answers`, `closed?: boolean`, `summaryTitle?: string`, `submitLabel?: string`, `sentText?: string`, `closedText?: string`; plus the props of `<section>`
-  - `onSubmit`: The answers by the id of the question. One that was passed over is missing; `text` holds the user's own words.
-  - `closed`: The user has answered with a message instead. While questions are open, keep the `Composer` below usable, pass what is sent there to the agent as the answer, and set this: nothing can be chosen any more.
+- `Questionnaire`: plus the props of `<section>`
+  - `questions: readonly Question[]`: The questions in their order, each with its `id`, its text and its options.
+  - `onSubmit: (answers: Answers) => void`: Called with the answers by the id of the question. One that was passed over is missing; `text` holds the user's own words.
+  - `defaultAnswers?: Answers`: The answers it begins with, by the id of the question.
+  - `closed?: boolean`: Ends the questions once the user has answered with a message instead. Pass that message on to the agent as the answer.
+  - `summaryTitle?: string`: Your own words for the heading over all answers before they are sent.
+  - `submitLabel?: string`: Your own words for the button that sends the answers.
+  - `sentText?: string`: Your own words for the line once the answers are sent.
+  - `closedText?: string`: Your own words for the line once the questions are closed.
 
 ## Types
 

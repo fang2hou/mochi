@@ -28,13 +28,15 @@ export interface ContentTransitionProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  // Names the content. Another value exchanges it; under the same one it changes as ever.
+  /** Names the content. Another value exchanges it; under the same one it changes without a transition. */
   readonly value: string | number | boolean;
+  /** The content that is shown for this `value`. */
   readonly children?: ReactNode;
-  // The content is on its way: the old one stays for a moment, then the skeleton comes.
+  /** Says that the content is on its way: the old one stays for a moment, then the skeleton comes. */
   readonly loading?: boolean;
+  /** What stands there while it is `loading`, in the shape of the content. */
   readonly skeleton?: ReactNode;
-  // Off where the box around it takes care of its own height.
+  /** Lets the height glide to that of the new content. Turn it off where the box around it takes care of its height. */
   readonly animateHeight?: boolean;
 }
 

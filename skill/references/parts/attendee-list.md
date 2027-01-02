@@ -12,8 +12,15 @@ Files: `attendee-list.tsx`, `attendee-list.css`. Comes with: `avatar`, `badge`, 
 
 ## Components
 
-- `AttendeeList`: `people: readonly Attendee[]`, `freeText?: string`, `busyText?: string`, `offText?: string`, `nightText?: string`, `waitingText?: string`, `acceptedText?: string`, `declinedText?: string`; plus the props of `<ul>`
-  - `offText`: Awake, but outside the working hours.
+- `AttendeeList`: plus the props of `<ul>`
+  - `people: readonly Attendee[]`: Everybody who is asked, each with a name and, where known, their place, their time and their answer.
+  - `freeText?: string`: Your own words for somebody who has time.
+  - `busyText?: string`: Your own words for somebody who has something else then.
+  - `offText?: string`: Your own words for a time outside the working hours.
+  - `nightText?: string`: Your own words for a time at which it is night there.
+  - `waitingText?: string`: Your own words for somebody who has not answered.
+  - `acceptedText?: string`: Your own words for somebody who has accepted.
+  - `declinedText?: string`: Your own words for somebody who has declined.
 
 ## Types
 

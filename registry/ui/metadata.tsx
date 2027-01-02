@@ -11,8 +11,9 @@ export interface InlineMetaProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
+  /** The facts side by side. The first leads in bold unless they are `uniform`. */
   readonly items: readonly ReactNode[];
-  // None leads: all in one weight, as in the quiet line below a title.
+  /** Gives all facts the same weight, for facts of equal rank. */
   readonly uniform?: boolean;
 }
 
@@ -46,6 +47,7 @@ export interface InlineCountsProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
+  /** The figures, each as a pair of label and value. */
   readonly items: readonly (readonly [label: ReactNode, value: ReactNode])[];
 }
 
@@ -72,13 +74,13 @@ export interface DescriptionListProps extends Omit<
   ComponentProps<"dl">,
   "children"
 > {
-  // The note stands beside the name, such as the type of a parameter.
+  /** The facts, each as a name, its value and, if you like, a note below. */
   readonly items: readonly (readonly [
     name: string,
     value: ReactNode,
     note?: ReactNode,
   ])[];
-  // `stacked` for values that are a text or have fields of their own: each stands below its name, over the whole width.
+  /** `columns` puts the names in a column of their own, `stacked` puts each value below its name. */
   readonly layout?: "columns" | "stacked";
 }
 

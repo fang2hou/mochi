@@ -12,16 +12,21 @@ Files: `collapsible.tsx`, `collapsible.css`. Comes with: `icon`, `part`, `press`
 
 ## Components
 
-- `Collapsible`: `className?: string`; plus the props of Base UI [`Collapsible.Root`](https://base-ui.com/react/components/collapsible#root)
+- `Collapsible`: plus the props of Base UI [`Collapsible.Root`](https://base-ui.com/react/components/collapsible#root)
+  - `className?: string`: Adds classes to its outermost element.
   - `open?: boolean`, from Base UI: Whether the collapsible panel is currently open.
   - `defaultOpen?: boolean`, from Base UI: Whether the collapsible panel is initially open.
   - `onOpenChange?: (open: boolean, eventDetails: Collapsible.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the panel is opened or closed.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
-- `CollapsibleTrigger`: `trailing?: ReactNode`, `className?: string`; plus the props of Base UI [`Collapsible.Trigger`](https://base-ui.com/react/components/collapsible#trigger)
-  - `trailing`: At the end of the line, such as a count.
-- `CollapsibleIcon`: `size?: IconSize`, `className?: string`
-- `CollapsiblePanel`: `framed?: boolean`, `className?: string`; plus the props of Base UI [`Collapsible.Panel`](https://base-ui.com/react/components/collapsible#panel)
-  - `framed`: A box of its own, which grows with its corners unchanged. A box put into a plain panel is cut off square instead.
+- `CollapsibleTrigger`: plus the props of Base UI [`Collapsible.Trigger`](https://base-ui.com/react/components/collapsible#trigger)
+  - `trailing?: ReactNode`: At the end of the line, such as a count.
+  - `className?: string`: Adds classes to its outermost element.
+- `CollapsibleIcon`
+  - `size?: IconSize`: The size of the icon, in pixels.
+  - `className?: string`: Adds classes to its outermost element.
+- `CollapsiblePanel`: plus the props of Base UI [`Collapsible.Panel`](https://base-ui.com/react/components/collapsible#panel)
+  - `framed?: boolean`: Draws the panel as a box of its own, whose corners stay round while it grows.
+  - `className?: string`: Adds classes to its outermost element.
 
 ## Types
 

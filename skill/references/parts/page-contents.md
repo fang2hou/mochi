@@ -12,10 +12,10 @@ Files: `page-contents.tsx`, `page-contents.css`. Comes with: `floating-placement
 
 ## Components
 
-- `PageContents`: `items: readonly PageContentsItem[]`, `label?: string`, `breakpoint?: number`; plus the props of `<nav>`
-  - `items`: The headings of the page, from the top down.
-  - `label`: The name of the list, seen above it.
-  - `breakpoint`: In windows narrower than this, in pixels, it is one line with the heading being read, which opens the list; 0 keeps the list at every width.
+- `PageContents`: plus the props of `<nav>`
+  - `items: readonly PageContentsItem[]`: The headings of the page, from the top down.
+  - `label?: string`: The name of the list, which stands above it.
+  - `breakpoint?: number`: In windows narrower than this, in pixels, it is one line that opens the list. 0 keeps the list at every width.
 
 ## Types
 

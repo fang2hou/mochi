@@ -14,21 +14,27 @@ export interface RatingProps extends Omit<
   ComponentProps<"div">,
   "children" | "defaultValue"
 > {
-  // From 1 to 5, and between them for an average. `null` while nobody has given any.
+  /** The stars from 1 to 5, with fractions for an average, or `null` while nobody has given any. */
   readonly value?: number | null;
+  /** The stars it begins with. */
   readonly defaultValue?: number;
-  // How many have given stars. With it the average stands in figures too.
+  /** How many people have given stars. With it the average stands beside them in figures. */
   readonly count?: number;
-  // With it, or with a `name`, the stars are there to be given.
+  /** Called with the stars that were given. With it, or with a `name`, the stars can be pressed. */
   readonly onValueChange?: (value: number) => void;
+  /** `small` for a row, `regular` for reading, `large` for giving stars. */
   readonly size?: "small" | "regular" | "large";
-  // What is rated, for a screen reader.
+  /** What is rated, for a screen reader. */
   readonly label?: string;
-  // The name in a form.
+  /** The name under which the form sends the value. */
   readonly name?: string;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Writes the stars for a screen reader, such as “4.5 out of 5”. */
   readonly starsText?: (value: string) => string;
+  /** Writes how many people have given stars, such as “128 reviews”. */
   readonly countText?: (count: string) => string;
 }
 

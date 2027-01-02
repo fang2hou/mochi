@@ -12,12 +12,18 @@ Files: `rating.tsx`, `rating.css`. Comes with: `locale`, `part`, `press`, `radio
 
 ## Components
 
-- `Rating`: `value?: number | null`, `defaultValue?: number`, `count?: number`, `onValueChange?: (value: number) => void`, `size?: "small" | "regular" | "large"`, `label?: string`, `name?: string`, `required?: boolean`, `disabled?: boolean`, `starsText?: (value: string) => string`, `countText?: (count: string) => string`; plus the props of `<div>`
-  - `value`: From 1 to 5, and between them for an average. `null` while nobody has given any.
-  - `count`: How many have given stars. With it the average stands in figures too.
-  - `onValueChange`: With it, or with a `name`, the stars are there to be given.
-  - `label`: What is rated, for a screen reader.
-  - `name`: The name in a form.
+- `Rating`: plus the props of `<div>`
+  - `value?: number | null`: The stars from 1 to 5, with fractions for an average, or `null` while nobody has given any.
+  - `defaultValue?: number`: The stars it begins with.
+  - `count?: number`: How many people have given stars. With it the average stands beside them in figures.
+  - `onValueChange?: (value: number) => void`: Called with the stars that were given. With it, or with a `name`, the stars can be pressed.
+  - `size?: "small" | "regular" | "large"`: `small` for a row, `regular` for reading, `large` for giving stars.
+  - `label?: string`: What is rated, for a screen reader.
+  - `name?: string`: The name under which the form sends the value.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `starsText?: (value: string) => string`: Writes the stars for a screen reader, such as “4.5 out of 5”.
+  - `countText?: (count: string) => string`: Writes how many people have given stars, such as “128 reviews”.
 
 ## Sample
 

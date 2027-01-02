@@ -34,9 +34,11 @@ const closeAfterMs = 900;
 const shortestMs = 500;
 
 export interface ActivityOpenProps {
-  // Open while it works and closed to one line once it is done, unless the user or this says otherwise.
+  /** Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done. */
   readonly open?: boolean;
+  /** Lets it start open; from then on it opens and closes by itself. */
   readonly defaultOpen?: boolean;
+  /** Called with the new state when it opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
 }
 
@@ -80,8 +82,9 @@ export function useActivityAnnouncement(
 }
 
 interface RunIconProps {
+  /** Where the step is: `waiting`, `running`, `done` or `failed`. */
   readonly state: AgentStepState;
-  // Stands in the place of the check, for a line whose kind matters more than its end.
+  /** In place of the check, for a line whose kind matters more than how it ended. */
   readonly icon?: LucideIcon;
 }
 
@@ -133,20 +136,23 @@ function RunClock({ since }: { readonly since: number }) {
 
 export interface ActivityRowProps
   extends Omit<ComponentProps<"div">, "children">, RunIconProps {
-  // One sentence: what it does, or did.
+  /** What it does or did, in one sentence. */
   readonly text: string;
-  // Before the sentence: who does it.
+  /** Who does it, before the sentence. */
   readonly lead?: string;
-  // The other forms the sentence takes, so the time after it does not move.
+  /** The other forms the sentence takes. The widest keeps the room, so that the time after it does not move. */
   readonly variants?: readonly string[];
-  // Leads the lines under it.
+  /** Writes the sentence stronger, for a line that leads those below it. */
   readonly strong?: boolean;
-  // When it began; the clock runs from here until `durationMs` is known.
+  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
   readonly since?: number;
+  /** How long it took, in milliseconds; the clock stops once it is there. */
   readonly durationMs?: number;
-  // Opens under the line.
+  /** What opens below the line, such as the input and the output. Without it the line is no button. */
   readonly detail?: ReactNode;
+  /** Opens and closes it from outside. Change it in `onOpenChange`. */
   readonly open?: boolean;
+  /** Called with the new state when it opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
 }
 

@@ -12,8 +12,11 @@ Files: `empty-state.tsx`, `empty-state.css`. Comes with: `icon`, `part`. npm: `l
 
 ## Components
 
-- `EmptyState`: `icon?: LucideIcon | ReactElement`, `title: ReactNode`, `description?: ReactNode`, `actions?: ReactNode`; plus the props of `<div>`
-  - `icon`: Or an element of 24 px, such as a `Spinner` while the first search runs.
+- `EmptyState`: plus the props of `<div>`
+  - `icon?: LucideIcon | ReactElement`: What is empty, as an icon or an element of 24 px, such as a `Spinner` while the first search runs.
+  - `title: ReactNode`: What is missing here, in a few words.
+  - `description?: ReactNode`: Why it is empty or what to do about it, in a sentence.
+  - `actions?: ReactNode`: Buttons below the text that help to go on.
 
 ## Sample
 

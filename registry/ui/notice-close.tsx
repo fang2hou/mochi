@@ -15,7 +15,9 @@ const texts: UiTexts<"close"> = {
 };
 
 export interface NoticeCloseProps {
+  /** Your own words for the button that closes the notice. */
   readonly label: string | undefined;
+  /** Called when the button is pressed, to take the notice away. */
   readonly onClose: () => void;
 }
 

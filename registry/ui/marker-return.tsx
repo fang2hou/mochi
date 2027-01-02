@@ -13,8 +13,11 @@ const texts: UiTexts<"return"> = {
 };
 
 export interface MarkerReturnProps {
+  /** The point one returns to, for the name of the button. */
   readonly name: string;
+  /** Your own words for the button that returns there. */
   readonly label: string | undefined;
+  /** Called when the button is pressed, to take the conversation back. */
   readonly onReturn: () => void;
 }
 

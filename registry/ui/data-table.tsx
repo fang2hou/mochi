@@ -160,43 +160,60 @@ export interface DataTableProps<Row> extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** The columns in their order, each with its key, its head and how its cells are drawn and sorted. */
   readonly columns: readonly DataTableColumn<Row>[];
+  /** The rows. With `rowCount` they are only those of the page that is shown. */
   readonly data: readonly Row[];
-  // Without it a row is known by its `id`.
+  /** Gives the id of a row, for choosing and for React. Without it a row is known by its `id`. */
   readonly getRowId?: (row: Row) => string;
+  /** Shows a search field over the table. */
   readonly searchable?: boolean;
+  /** Puts a box before each row to choose it. The chosen ones are reported by `onSelectedChange`. */
   readonly selectable?: boolean;
+  /** Lets one draw the columns wider and narrower at their edges. */
   readonly resizable?: boolean;
-  // Lets one choose which columns are shown.
+  /** Shows a menu in which one chooses the columns to see. */
   readonly columnMenu?: boolean;
+  /** How many rows stand on one page. Without it all of them stand on one. */
   readonly pageSize?: number;
-  // The rows on the server. Then `data` is the page to show as it is, and sort, query and page are only reported.
+  /** How many rows the server has. The table then shows `data` as it is and only reports sort, query and page. */
   readonly rowCount?: number;
+  /** Shows a skeleton of the rows while the data is on its way. */
   readonly loading?: boolean;
-  // The rows scroll below the head.
+  /** The greatest height of the table, in pixels; the rows then scroll below the head. */
   readonly maxHeight?: number;
-  // In a place narrower than this each row is a card. With 0 it stays a table.
+  /** In a place narrower than this, in pixels, each row is a card. With 0 it stays a table. */
   readonly cardsBelow?: number;
-  // An ordinary wheel, which only goes up and down, moves the columns sideways. Off, for one reads past a table.
+  /** Lets an ordinary wheel move it sideways. Off by itself, so that one can scroll past it. */
   readonly wheelSideways?: boolean;
+  /** The column it is sorted by and the direction, or `null` for the order of `data`. */
   readonly sort?: DataTableSort | null;
+  /** The column and direction it is sorted by at the beginning. */
   readonly defaultSort?: DataTableSort;
+  /** Called with the column and the direction when the order changes, or with `null`. */
   readonly onSortChange?: (sort: DataTableSort | null) => void;
+  /** The text in the search field, where the app keeps it. */
   readonly query?: string;
+  /** Called with the text whenever the search changes. */
   readonly onQueryChange?: (query: string) => void;
+  /** The page that is shown, counted from 1, where the app keeps it. */
   readonly page?: number;
+  /** Called with the number of the page that is to be shown. */
   readonly onPageChange?: (page: number) => void;
+  /** The ids of the chosen rows, where the app keeps them. */
   readonly selected?: readonly string[];
+  /** Called with the ids of all chosen rows when the choice changes. */
   readonly onSelectedChange?: (selected: readonly string[]) => void;
-  // The buttons of the bar that comes while rows are chosen.
+  /** Draws the buttons of the bar that comes while rows are chosen. `clear` takes the choice back. */
   readonly actions?: (
     selected: readonly string[],
     clear: () => void,
   ) => ReactNode;
-  // Beside the search field, such as another filter.
+  /** Beside the search field, such as another filter. */
   readonly toolbar?: ReactNode;
+  /** What stands in place of the rows when there are none, such as an `EmptyState`. */
   readonly empty?: ReactNode;
-  // For the dates in the cells, such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
   readonly timeZone?: string;
 }
 

@@ -2,6 +2,8 @@ export interface PropEntry {
   readonly name: string;
   readonly type: string;
   readonly required: boolean;
+  // What it does, from the comment beside it.
+  readonly note?: string;
   readonly fallback?: string;
   // The part of Base UI that brings it, where it is not ours.
   readonly from?: string;

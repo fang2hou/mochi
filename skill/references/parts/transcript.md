@@ -10,6 +10,6 @@ Files: `transcript.tsx`, `transcript.css`. Comes with: `part`.
 
 ## Components
 
-- `Transcript`: `text: string`, `rest?: string`; plus the props of `<span>`
-  - `text`: What is settled: the words that were recognised for good, or those the agent has said.
-  - `rest`: What follows it and is quieter: words still uncertain, or still to be said.
+- `Transcript`: plus the props of `<span>`
+  - `text: string`: The words that are settled: recognised for good, or already said by the agent.
+  - `rest?: string`: The quieter words after them: still uncertain, or still to be said.

@@ -12,11 +12,22 @@ Files: `icon.tsx`, `icon.css`. Comes with: `icon-tint`. npm: `lucide-react@^1.91
 
 ## Components
 
-- `Icon`: `icon: LucideIcon`, `size?: IconSize`, `opticalScale?: number`, `sign?: boolean`, `color?: IconColor`, `className?: string`, `style?: CSSProperties`
-  - `sign`: Beside two lines or more: it stands on a quiet ground as high as they are, like an `Avatar` in the same list.
-  - `color`: The colour of a maker or a product, as they give it, a list for a gradient from top to bottom, or `"theme"` for what has none. It shows on the ground of what is chosen, no further from what was given than it takes to be seen there.
-- `PauseGlyph`: `size?: IconSize`, `className?: string`, `style?: CSSProperties`
-- `StopGlyph`: `size?: IconSize`, `className?: string`, `style?: CSSProperties`
+- `Icon`
+  - `icon: LucideIcon`: The icon, from `lucide-react`.
+  - `size?: IconSize`: The size in pixels. The thickness of its lines follows it.
+  - `opticalScale?: number`: Draws the icon larger or smaller in the same box, for one that looks unlike its neighbours. 1 leaves it as it is.
+  - `sign?: boolean`: Puts it on a quiet ground as high as two lines, like an `Avatar` in the same list.
+  - `color?: IconColor`: The colour of a maker or a product, a list for a gradient, or `"theme"`. It shows once the thing is chosen, adjusted so that it can be seen.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+- `PauseGlyph`
+  - `size?: IconSize`: The size in pixels.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+- `StopGlyph`
+  - `size?: IconSize`: The size in pixels.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
 
 ## Types
 

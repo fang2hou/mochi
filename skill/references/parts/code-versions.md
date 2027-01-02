@@ -12,15 +12,21 @@ Files: `code-versions.tsx`, `code-versions.css`. Comes with: `code-block`, `cont
 
 ## Components
 
-- `CodeVersions`: `maxRows?: number`, `versions: readonly CodeVersion[]`, `label: string`, `copyLabel?: string`, `value?: string`, `onValueChange?: (value: string) => void`, `storageKey?: string`; plus the props of `<figure>`
-  - `maxRows`: Higher code scrolls inside.
-  - `label`: What one chooses between, for a screen reader.
-  - `value`: The version that is shown, where the app keeps it. Otherwise the first one is until another is chosen.
-  - `storageKey`: Remembers the choice in this browser under this name, for all blocks of code that have it.
-- `CommandVersions`: `versions: readonly CodeVersion[]`, `label: string`, `copyLabel?: string`, `value?: string`, `onValueChange?: (value: string) => void`, `storageKey?: string`; plus the props of `<div>`
-  - `label`: What one chooses between, for a screen reader.
-  - `value`: The version that is shown, where the app keeps it. Otherwise the first one is until another is chosen.
-  - `storageKey`: Remembers the choice in this browser under this name, for all blocks of code that have it.
+- `CodeVersions`: plus the props of `<figure>`
+  - `maxRows?: number`: The greatest height in lines. Longer code scrolls inside.
+  - `versions: readonly CodeVersion[]`: The same code in its versions, each with its name and its text.
+  - `label: string`: What one chooses between, such as languages, for a screen reader.
+  - `copyLabel?: string`: Your own words for the button that copies.
+  - `value?: string`: The version that is shown, where the app keeps it. Otherwise the first one is shown until another is chosen.
+  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
+  - `storageKey?: string`: Remembers the choice in this browser under this name, for all blocks of code that have the same.
+- `CommandVersions`: plus the props of `<div>`
+  - `versions: readonly CodeVersion[]`: The same code in its versions, each with its name and its text.
+  - `label: string`: What one chooses between, such as languages, for a screen reader.
+  - `copyLabel?: string`: Your own words for the button that copies.
+  - `value?: string`: The version that is shown, where the app keeps it. Otherwise the first one is shown until another is chosen.
+  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
+  - `storageKey?: string`: Remembers the choice in this browser under this name, for all blocks of code that have the same.
 
 ## Types
 

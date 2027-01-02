@@ -12,19 +12,33 @@ Files: `composer.tsx`, `composer.css`. Comes with: `agent-icons`, `button`, `com
 
 ## Components
 
-- `Composer`: `onSend: (value: string) => void`, `working?: boolean`, `onStop?: () => void`, `onQueue?: (value: string) => void`, `onTalk?: () => void`, `attachments?: ReactNode`, `onFiles?: (files: readonly File[]) => void`, `tools?: ReactNode`, `voice?: ReactNode`, `row?: ReactNode`, `uncertain?: string`, `sendable?: boolean`, `label?: string`, `sendLabel?: string`, `stopLabel?: string`, `queueLabel?: string`, `talkLabel?: string`, `dropLabel?: string`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `minRows?: number`, `maxRows?: number`, `className?: string`, `style?: CSSProperties`, `inputClassName?: string`; plus the props of `<textarea>`
-  - `onSend`: Enter or the button. Text of its own is cleared by the composer; with `value` the caller clears it.
-  - `working`: The agent works: the button stops it, and Enter waits.
-  - `onQueue`: What is written while the agent works, to be sent after its answer. With it the button sends, and stop stands beside it as long as there is text.
-  - `onTalk`: Begins to talk with the agent. The button offers it as long as there is nothing to send.
-  - `attachments`: An `AttachmentList` over the text.
-  - `onFiles`: Files pasted into the text or dropped on the box. Without it the browser does what it always does.
-  - `tools`: At the start of the row below: attach a file, a menu.
-  - `voice`: Beside the send button, such as a `DictationButton`.
-  - `row`: Takes the place of the whole row for a while, such as `Dictation`. The text is shown meanwhile, not written.
-  - `uncertain`: Words that are still being recognised, after the text and quieter; with `row` only.
-  - `sendable`: Says whether there is something to send when it is not the text, such as a file, or when a file is still on its way.
-  - `minRows`: Grows with its text from `minRows` to `maxRows`, then scrolls.
+- `Composer`: plus the props of `<textarea>`
+  - `onSend: (value: string) => void`: Called with the text on Enter or by the button. With `value` the app empties the field itself.
+  - `working?: boolean`: Says that the agent is working: the button stops it, and Enter waits.
+  - `onStop?: () => void`: Called by the button that stops the agent while it is `working`.
+  - `onQueue?: (value: string) => void`: Called with what is written while the agent works, to be sent after its answer. Without it nothing can be sent meanwhile.
+  - `onTalk?: () => void`: Called to begin a spoken conversation. The button offers it as long as there is nothing to send.
+  - `attachments?: ReactNode`: Over the text, such as an `AttachmentList`.
+  - `onFiles?: (files: readonly File[]) => void`: Called with files that are pasted into the text or dropped on the box. Without it the browser does what it always does.
+  - `tools?: ReactNode`: At the start of the row below the text, such as a button to attach a file or a menu.
+  - `voice?: ReactNode`: Beside the send button, such as a `DictationButton`.
+  - `row?: ReactNode`: Takes the place of the whole row for a while, such as `Dictation`. The text is then shown and cannot be written.
+  - `uncertain?: string`: Words that are still being recognised, quieter and after the text. Only with `row`.
+  - `sendable?: boolean`: Says whether there is something to send, where the text alone does not tell, such as a file or one still on its way.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `sendLabel?: string`: Your own words for the button that sends.
+  - `stopLabel?: string`: Your own words for the button that stops the agent.
+  - `queueLabel?: string`: Your own words for the button that puts the text into the queue.
+  - `talkLabel?: string`: Your own words for the button that begins to talk.
+  - `dropLabel?: string`: Your own words for the hint while a file is held over the box.
+  - `value?: string`: The value, where the app keeps it. Change it in `onValueChange`.
+  - `defaultValue?: string`: The value it begins with; from then on it keeps it itself.
+  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
+  - `minRows?: number`: The least height in lines. It grows with its text up to `maxRows`.
+  - `maxRows?: number`: The greatest height in lines; after that the text scrolls.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `inputClassName?: string`: Adds classes to the text in the field.
 
 ## Sample
 
