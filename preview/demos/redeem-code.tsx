@@ -31,7 +31,7 @@ export const texts = defineTexts({
     adviceDont:
       "「無効なコードです」だけでは理由がわからず、欄が空になると入力し直す手間も増えます。",
     gain: "¥500引き",
-    tooSmall: "¥5,000以上のご注文で使えます。あと¥200で適用できます。",
+    tooSmall: "あと¥200のご注文で使えます。",
     vague: "無効なコードです。",
     code: "WINTER500",
   },
@@ -64,7 +64,7 @@ export const texts = defineTexts({
     adviceDont:
       "“Invalid” doesn’t help, and clearing the field forces retyping.",
     gain: "$8 off",
-    tooSmall: "Valid on orders of $75 or more. Add $11 to use it.",
+    tooSmall: "Add $11 more to use this code.",
     vague: "Invalid code.",
     code: "WINTER8",
   },

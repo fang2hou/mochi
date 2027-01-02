@@ -8,18 +8,15 @@ export default {
     exampleStates: "En cas de problème",
     addServer: "Ajouter un serveur MCP",
     source: "Adresse, commande ou configuration JSON",
-    brokenJson:
-      "Ce JSON ne contient aucun serveur. Copiez tout le bloc, accolades comprises.",
-    unreadable: "Collez une adresse commençant par https:// ou une commande.",
+    brokenJson: "Aucun serveur dans ce JSON",
+    unreadable: "Collez une URL ou une commande",
     runsHere: "S’exécute sur cet ordinateur",
     runsHereText:
       "Cette commande a accès à tout ce que vous pouvez faire. Continuez uniquement si vous faites confiance à son éditeur.",
     name: "Nom",
     key: "Clé API",
-    needsKey:
-      "Ce serveur demande une clé API. Vous pouvez en créer une dans ses paramètres.",
-    wrongKey:
-      "Le serveur a refusé cette clé. Vérifiez que vous l’avez copiée en entier.",
+    needsKey: "À créer dans ses paramètres",
+    wrongKey: "Le serveur a refusé cette clé",
     reach: "Joindre le serveur",
     signIn: "Se connecter",
     readTools: "Lire ses outils",

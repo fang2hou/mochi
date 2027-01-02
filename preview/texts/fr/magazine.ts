@@ -15,10 +15,10 @@ export default {
     subscribe: "S’abonner",
     subscribed: "Abonné",
     letterTitle: "Un récit chaque dimanche",
-    letterText: "Gratuit, et vous pouvez partir à tout moment.",
+    letterText: "Gratuit, désinscription à tout moment",
     email: "Adresse e-mail",
     emailHint: "name@example.com",
-    emailWrong: "Saisissez une adresse comme name@example.com.",
+    emailWrong: "Cette adresse e-mail est incorrecte",
     nightTitle: "La ville qui a baissé la lumière",
     nightLead:
       "Un petit port a tamisé ses réverbères le temps d’un hiver. Personne ne regrette les anciens.",

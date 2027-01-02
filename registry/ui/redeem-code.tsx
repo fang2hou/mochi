@@ -37,9 +37,8 @@ const redeemTexts = {
     used: "このコードはすでに使用されています。",
     expired: "このコードは有効期限が切れています。",
     unfit: "この注文では使えません。",
-    missing: "コードが見つかりません。入力を確認してください。",
-    blocked:
-      "入力回数が上限に達しました。{time}待ってからもう一度お試しください。",
+    missing: "コードが見つかりません。",
+    blocked: "{time}後にもう一度入力できます。",
   },
   zh: {
     label: "优惠码或礼品卡码",
@@ -48,8 +47,8 @@ const redeemTexts = {
     used: "这个码已经用过了。",
     expired: "这个码已过期。",
     unfit: "这笔订单不能使用此码。",
-    missing: "找不到这个码，请检查输入是否正确。",
-    blocked: "尝试次数过多，请在 {time} 后重试。",
+    missing: "找不到这个码。",
+    blocked: "尝试次数过多，{time} 后可重试。",
   },
   "zh-Hant": {
     label: "優惠碼或禮物卡代碼",
@@ -58,8 +57,8 @@ const redeemTexts = {
     used: "這組代碼已使用過。",
     expired: "這組代碼已過期。",
     unfit: "這筆訂單不能使用這組代碼。",
-    missing: "找不到這組代碼，請確認是否輸入正確。",
-    blocked: "嘗試次數過多，請於 {time} 後再試。",
+    missing: "找不到這組代碼。",
+    blocked: "嘗試次數過多，{time} 後可再試。",
   },
   ko: {
     label: "할인 코드 또는 기프트카드 코드",
@@ -68,8 +67,8 @@ const redeemTexts = {
     used: "이미 사용한 코드입니다.",
     expired: "유효기간이 지난 코드입니다.",
     unfit: "이 주문에는 사용할 수 없는 코드입니다.",
-    missing: "코드를 찾을 수 없습니다. 입력한 내용을 확인해 주세요.",
-    blocked: "입력 횟수를 초과했습니다. {time} 뒤에 다시 시도해 주세요.",
+    missing: "코드를 찾을 수 없습니다.",
+    blocked: "{time} 뒤에 다시 입력할 수 있습니다.",
   },
   fr: {
     label: "Code promo ou de carte cadeau",
@@ -78,7 +77,7 @@ const redeemTexts = {
     used: "Ce code a déjà été utilisé.",
     expired: "Ce code a expiré.",
     unfit: "Ce code ne s’applique pas à cette commande.",
-    missing: "Code introuvable. Vérifiez le code saisi.",
+    missing: "Ce code est introuvable.",
     blocked: "Trop de tentatives. Réessayez dans {time}.",
   },
   en: {
@@ -88,7 +87,7 @@ const redeemTexts = {
     used: "This code has already been used.",
     expired: "This code has expired.",
     unfit: "This code doesn’t apply to this order.",
-    missing: "We couldn’t find that code. Check what you entered.",
+    missing: "We couldn’t find that code.",
     blocked: "Too many attempts. Try again in {time}.",
   },
 };

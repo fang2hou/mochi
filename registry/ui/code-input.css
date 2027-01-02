@@ -28,6 +28,18 @@
     margin-inline-end: var(--code-sign-room);
   }
 
+  /* The room for the sign lies behind the boxes alone, and they leave the middle only where both have no room. */
+  .ui-code-input[data-align="center"],
+  .ui-field[data-align="center"] > .ui-code-input:not([data-align]) {
+    --code-width: calc(
+      var(--code-count) * 40px + var(--code-dashes) * 20px +
+        (var(--code-count) + var(--code-dashes) - 1) * var(--space-3)
+    );
+
+    margin-inline: auto
+      max(var(--code-sign-room, 0px), 50% - var(--code-width) / 2);
+  }
+
   .ui-code-input__cells {
     position: relative;
     display: flex;
@@ -150,6 +162,13 @@
 
   .ui-code-input__seal[data-beside] {
     inset-inline-end: calc(20px + var(--space-3));
+  }
+
+  .ui-code-input[data-align="center"] .ui-code-input__seal,
+  .ui-field[data-align="center"]
+    > .ui-code-input:not([data-align])
+    .ui-code-input__seal {
+    inset-inline-end: 0;
   }
 
   .ui-code-input[data-sealed] .ui-code-input__seal {
@@ -390,6 +409,15 @@
     place-items: center;
     width: 20px;
     color: var(--color-text-2);
+  }
+
+  .ui-code-input[data-align="center"] .ui-code-input__sign:not([data-split]),
+  .ui-field[data-align="center"]
+    > .ui-code-input:not([data-align])
+    .ui-code-input__sign:not([data-split]) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(100% + var(--space-3));
   }
 
   .ui-code-input__sign > * {

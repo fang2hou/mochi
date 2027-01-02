@@ -107,6 +107,8 @@ export interface CodeInputProps extends Omit<
   // whatever the source.
   /** Shows a button behind the boxes that pastes a copied code, whatever the `source`. */
   readonly pasteButton?: boolean;
+  /** Where the boxes stand in their place. Without it they follow the `align` of the `Field` around them. */
+  readonly align?: "start" | "center";
   // Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
   /** Shows dots instead of the characters, for a code one keeps. */
   readonly mask?: boolean;
@@ -168,6 +170,7 @@ export function CodeInput({
   validationType = "numeric",
   source = "message",
   pasteButton = false,
+  align,
   mask = false,
   invalid = false,
   feedback,
@@ -427,6 +430,7 @@ export function CodeInput({
       style={
         {
           "--code-count": length,
+          "--code-dashes": parts.length - 1,
           "--code-step": `${stepMs(length)}ms`,
           ...style,
         } as CSSProperties
@@ -437,6 +441,7 @@ export function CodeInput({
       onMouseDown={pressDown}
       data-source={source}
       data-paste={pasteButton || undefined}
+      data-align={align}
       data-sealed={isSealed || undefined}
       data-focused={(isFocused && !isBusy && (invalid || !isWide)) || undefined}
       data-invalid={invalid || undefined}

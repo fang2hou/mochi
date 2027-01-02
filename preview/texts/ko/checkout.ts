@@ -45,8 +45,8 @@ export default {
     bankNote: "입금 확인 후 출고됩니다",
     numberError: "카드 번호를 확인해 주세요",
     nameError: "카드 소유자 이름을 입력해 주세요",
-    expiryError: "유효기간을 확인해 주세요",
-    codeError: "보안 코드를 입력해 주세요",
+    expiryError: "유효기간 확인",
+    codeError: "필수 항목",
     declinedTitle: "카드 결제가 거절되었습니다",
     declinedText:
       "결제된 금액은 없습니다. 다른 카드를 사용하거나 계좌이체로 결제해 주세요.",

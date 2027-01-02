@@ -30,14 +30,14 @@ export default {
     inviteTitle: "Inviter des personnes",
     addresses: "Adresses e-mail",
     addressesHint: "Séparez plusieurs adresses par des virgules",
-    notAddress: (text: string) => `« ${text} » n’est pas une adresse e-mail.`,
-    alreadyHere: (name: string) => `${name} fait déjà partie de l’équipe.`,
+    notAddress: "Cette adresse e-mail est incorrecte",
+    alreadyHere: (name: string) => `${name} est déjà dans l’équipe.`,
     cancel: "Annuler",
     invited: (count: number) =>
       count === 1 ? `Invitation envoyée` : `${count} invitations envoyées`,
     places: (left: number, total: number) =>
       `${left} sur ${total} places disponibles`,
-    placesFull: "Il n’y a pas assez de places disponibles.",
+    placesFull: "Pas assez de places disponibles",
     removeTitle: (name: string) => `Retirer ${name} ?`,
     handOver: "Transférer les tâches à",
     nobody: "Laisser sans responsable",

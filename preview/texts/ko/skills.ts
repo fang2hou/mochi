@@ -25,7 +25,7 @@ export default {
     version: "버전",
     remove: "제거",
     purpose: "용도",
-    noSkill: "이름과 설명이 포함된 SKILL.md 파일을 찾을 수 없습니다.",
+    noSkill: "SKILL.md에 이름과 설명이 필요합니다",
     address: "주소",
     chooseFile: "파일 선택",
     chooseFolder: "폴더 선택",

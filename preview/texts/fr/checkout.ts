@@ -45,9 +45,9 @@ export default {
     bank: "Virement bancaire",
     bankNote: "Expédié dès réception du virement",
     numberError: "Vérifiez le numéro de carte",
-    nameError: "Saisissez le nom figurant sur la carte",
-    expiryError: "Vérifiez la date d’expiration",
-    codeError: "Saisissez le code de sécurité",
+    nameError: "Saisissez le nom du titulaire",
+    expiryError: "Date invalide",
+    codeError: "Code requis",
     declinedTitle: "Votre carte a été refusée",
     declinedText:
       "Aucun montant n’a été débité. Essayez une autre carte ou réglez par virement bancaire.",

@@ -59,7 +59,7 @@ export const texts = defineTexts({
     letterText: "無料で読めて、いつでも解除できます。",
     email: "メールアドレス",
     emailHint: "name@example.com",
-    emailWrong: "name@example.comの形式で入力してください。",
+    emailWrong: "メールアドレスの形式が違います",
     nightTitle: "街灯を落とした港町",
     nightLead:
       "小さな港町がひと冬だけ街灯の明かりを絞りました。元の明るさに戻したい人はもういません。",
@@ -122,7 +122,7 @@ export const texts = defineTexts({
     letterText: "完全免费，随时可以退订。",
     email: "电子邮箱",
     emailHint: "name@example.com",
-    emailWrong: "请输入类似name@example.com的邮箱地址。",
+    emailWrong: "邮箱格式不正确",
     nightTitle: "把路灯调暗的海边小镇",
     nightLead:
       "一座海港小镇试着把路灯调暗了一个冬天，如今没人想换回从前的灯光。",
@@ -180,10 +180,10 @@ export const texts = defineTexts({
     subscribe: "Subscribe",
     subscribed: "Subscribed",
     letterTitle: "One story every Sunday",
-    letterText: "Free to read, and you can leave whenever you like.",
+    letterText: "Free, and you can leave anytime",
     email: "Email address",
     emailHint: "name@example.com",
-    emailWrong: "Enter an address such as name@example.com.",
+    emailWrong: "Enter a valid email address",
     nightTitle: "The town that dimmed its lights",
     nightLead:
       "A small harbor town tried softer street lamps for one winter. Nobody wants the old ones back.",

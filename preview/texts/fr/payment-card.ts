@@ -26,7 +26,7 @@ export default {
       "color change le fond de la carte et marks remplace le logo fourni par votre propre visuel.",
     errors: "Erreurs",
     numberError: "Vérifiez le numéro de carte",
-    expiryError: "Cette carte a expiré",
+    expiryError: "Carte expirée",
     holder: "Claire Moreau",
     work: "Carte pro",
     private: "Carte perso",

@@ -43,7 +43,7 @@ export const texts = defineTexts({
     name: "お名前",
     nameNeeded: "お名前を入力してください",
     mail: "メールアドレス",
-    mailWrong: "有効なメールアドレスを入力してください",
+    mailWrong: "メールアドレスの形式が違います",
     mailHelp: "このアドレスに返信します",
     send: "送信",
     server: "サーバーからのエラー",
