@@ -199,7 +199,7 @@ function InText() {
         showsKeys
         current={current}
         onCurrentChange={setCurrent}
-        style={{ paddingInline: "42px 12px" }}
+        style={{ paddingInline: "42px 16px" }}
       >
         <Prose>
           <p>
