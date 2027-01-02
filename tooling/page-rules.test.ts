@@ -70,7 +70,7 @@ test("a picture beside higher text begins with its letters", () =>
   both(
     offCentre,
     (style) =>
-      `<div style="display: flex"><img width="36" height="36" style="align-self: flex-start"><div class="ui-ink-box" style="${style}"><div>Maya Reed</div><div>Can we move</div><div>the travel costs?</div></div></div>`,
+      `<div style="display: flex"><svg width="36" height="36" style="flex: none; align-self: flex-start"></svg><div class="ui-ink-box" style="${style}"><div>Maya Reed</div><div>Can we move</div><div>the travel costs?</div></div></div>`,
     "",
     "margin-top: -5px",
     "H",

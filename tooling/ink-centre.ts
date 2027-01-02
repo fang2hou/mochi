@@ -53,7 +53,7 @@ export function offCentre(sample: string): string[] {
     const begins =
       !onFirst &&
       sign !== null &&
-      getComputedStyle(sign).alignSelf === "flex-start" &&
+      getComputedStyle(sign).alignSelf.endsWith("start") &&
       inkBottom - inkTop > mark.height;
     const off = begins
       ? inkTop - mark.top
