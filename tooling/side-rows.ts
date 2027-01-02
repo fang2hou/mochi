@@ -1,5 +1,5 @@
-// In the page: the switch at the top of the open sidebar where it does not fit, and the rows that are higher than one line, cut, or without the English name that others
-// have.
+// In the page: what has no room in the open sidebar. The switch between its two sides, and rows that are higher than one
+// line, cut, or without the English name that others have.
 export function unevenSideRows(): readonly string[] {
   const rows = [
     ...document.querySelectorAll<HTMLElement>(

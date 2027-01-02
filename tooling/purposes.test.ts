@@ -32,12 +32,11 @@ const purposesIn = async (language: string) =>
   ((await import(`../preview/purposes/${language}`)) as { default: Purposes })
     .default;
 
-test("every group holds up to twelve pages, and every page is in one", () => {
+test("every group holds three to twelve pages, and every page is in one", () => {
   const count = Map.groupBy(metas.values(), sideGroupOf);
   expect([...count.keys()].sort()).toEqual([...sideGroups].sort());
-  for (const [group, members] of count) {
-    const isTopic = screenTopics.some((topic) => topic === group);
-    expect(members.length).toBeGreaterThanOrEqual(isTopic ? 2 : 3);
+  for (const members of count.values()) {
+    expect(members.length).toBeGreaterThanOrEqual(3);
     expect(members.length).toBeLessThanOrEqual(12);
   }
 });

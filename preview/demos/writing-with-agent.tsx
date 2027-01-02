@@ -73,7 +73,7 @@ export const meta: DemoMeta = {
     en: "Writing with an agent",
   },
   group: "screens",
-  topic: "app",
+  topic: "assisted",
 };
 
 export const texts = defineTexts({
@@ -1274,7 +1274,7 @@ function Writing() {
 
   return (
     <div
-      style={{ height: isPhone ? 680 : 760 }}
+      style={{ height: "100dvh" }}
       onKeyDown={changeKeys({
         onNext: () => stepBy(1),
         onPrevious: () => stepBy(-1),
