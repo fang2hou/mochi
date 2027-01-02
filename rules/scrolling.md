@@ -13,7 +13,7 @@ Read before you change what scrolls, what stays in view, or what is drawn wider 
 
 ## Panels
 
-- A line between two panels is a `PanelResizeHandle`: it follows the hand in the same frame and without React, gives by a few pixels past a limit (`give`) and springs back, and changes only the two panels at it. The arithmetic is in `panel-sizes.ts`, and the size one wished for is kept apart from the one there is room for.
+- A line between two panels is a `PanelResizeHandle`: it follows the hand in the same frame and without React, gives by a few pixels past a limit (`give`) and springs back, and changes only the two panels at it. The arithmetic is in `panel-sizes.ts`, and the size one wished for is kept apart from the one there is room for. A panel that folds stops at its least size first: the hand folds it halfway to the folded size, a key with the next press and never by being held.
 - A box that one draws to see how its content adapts is a `ResizableFrame`, never `resize` of the browser. Its handle stands outside the box, in the middle of the edge or parallel to the corner, in room the frame keeps for it, and follows the hand also where the frame stands in the middle and grows at both ends (`lineHand`, `followPointer`). The hint by movement comes once in a visit.
 - A panel that folds to a rail changes its form by `data-collapsed` and `--panel-short` alone: the marks stand still, for the rail is exactly as wide as a mark with its room on both sides, the ground of a row ends with the panel, and what is beside the mark keeps its width, fades and is covered by the edge. No row changes its height, and nothing is squeezed or set anew.
 

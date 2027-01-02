@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import {
+  foldedByStep,
   foldedIn,
   give,
   limitsBetween,
@@ -130,6 +131,15 @@ test("drawn well below its least size a panel goes, and comes back in the same h
     size: 1000,
     folded: "after",
   });
+});
+
+test("a key stops at the least size, and the next step folds the panel", () => {
+  const limits = { least: 200, most: 420, foldsAt: { before: 0 } };
+  expect(foldedByStep(208, -8, limits)).toBeUndefined();
+  expect(foldedByStep(200, -8, limits)).toBe("before");
+  expect(foldedByStep(200, 8, limits)).toBeUndefined();
+  expect(foldedByStep(420, 8, limits)).toBeUndefined();
+  expect(foldedByStep(200, -8, { least: 200, most: 420 })).toBeUndefined();
 });
 
 test("a folded panel keeps the size it folds to, and its own for later", () => {
