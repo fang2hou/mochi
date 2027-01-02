@@ -3,14 +3,12 @@
 @layer components {
   /* The sheet lies under the text, so no word is ever covered. */
   .ui-proposed-changes {
+    --change-inset: 16px;
+
     position: relative;
     min-width: 0;
     isolation: isolate;
     outline: none;
-  }
-
-  .ui-proposed-changes {
-    --change-inset: 16px;
   }
 
   /* The signs need this much beside the text. */
@@ -46,41 +44,25 @@
     stroke-linejoin: round;
   }
 
-  /* As wide as the text, it has no room in the line of its words and goes below it, and only the lines after that one
-     make way. */
-  .ui-change-room {
-    display: block;
-    float: inline-start;
-    width: 100%;
-  }
-
-  /* A passage is as high as a card at its end. */
-  .ui-proposed-changes :has(> .ui-change-room)::after {
-    content: "";
-    display: block;
-    clear: both;
-  }
-
   /* The ground of a whole block goes into the room around it, which is as large above it as below. */
-  .ui-proposed-changes[data-form="paragraph"] :is(h1, h2, h3, h4) + * {
+  .ui-proposed-changes :is(h1, h2, h3, h4) + * {
     margin-block-start: 1em;
   }
 
   /* Without motion everything has a transition of no time, and the room would come a frame after the page was held. */
-  .ui-proposed-changes[data-form="paragraph"] :is(p, li, blockquote) {
+  .ui-proposed-changes :is(p, li, blockquote) {
     transition-property: none;
   }
 
-  .ui-proposed-changes[data-form="paragraph"]
-    :is(p, li, blockquote):has([data-hand]) {
+  .ui-proposed-changes :is(p, li, blockquote):has([data-hand]) {
     margin-block-start: var(--space-12);
   }
 
-  .ui-proposed-changes[data-form="paragraph"] li:has([data-hand="seat"]) {
+  .ui-proposed-changes li:has([data-hand="seat"]) {
     margin-block-end: var(--space-8);
   }
 
-  .ui-proposed-changes[data-form="paragraph"]
+  .ui-proposed-changes
     :is(p, li, blockquote):has([data-hand="other"]):not(
       :has([data-hand="seat"])
     ) {
@@ -88,16 +70,11 @@
   }
 
   /* The line of a row would cut it from its own buttons. */
-  .ui-proposed-changes[data-form="paragraph"] tr:has([data-hand="seat"]) > * {
+  .ui-proposed-changes tr:has([data-hand="seat"]) > * {
     border-block-end-color: transparent;
   }
 
-  /* With both values in one cell the old one gives way, or the table would be wider than the text. */
-  .ui-proposed-changes td .ui-changed-text[data-whole] > del {
-    white-space: normal;
-  }
-
-  .ui-proposed-changes[data-form="paragraph"] .ui-change-foot {
+  .ui-proposed-changes .ui-change-foot {
     margin: 0;
   }
 

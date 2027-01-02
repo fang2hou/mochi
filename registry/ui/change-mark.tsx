@@ -41,10 +41,12 @@ import "./change-mark.css";
 import "./rest-unseen";
 
 // What the words stand in as a whole: a passage, a heading, a row of a list or of a table.
-export const blockOf = (words: HTMLElement) =>
+export const blockOf = (words: HTMLElement): HTMLElement =>
   words.closest<HTMLElement>(
     "tr, p, li, h1, h2, h3, h4, blockquote, dd, figcaption",
-  );
+  ) ??
+  words.parentElement ??
+  words;
 
 // From the inside out, as far as the text goes.
 export function listsAround(block: HTMLElement): readonly HTMLElement[] {
@@ -58,23 +60,23 @@ export function listsAround(block: HTMLElement): readonly HTMLElement[] {
     : [list, ...listsAround(list)];
 }
 
-// Where the foot of a change stands in the form `paragraph`: after the whole block, or at the end of a row of a list,
-// and always as wide as the text.
+// Where the foot of a change stands: after the whole block, or at the end of a row of a list or a cell, and always as wide
+// as the text.
 function useFoot(words: HTMLElement | null) {
   const [foot, setFoot] = useState<HTMLElement>();
   useLayoutEffect(() => {
-    const block = words === null ? null : blockOf(words);
-    if (block === null || block.matches("tr")) return undefined;
+    if (words === null) return undefined;
+    const block = blockOf(words);
     const made = block.ownerDocument.createElement("div");
     made.className = "ui-change-foot";
     made.contentEditable = "false";
-    if (block.matches("li")) {
-      let indent = 0;
-      for (const list of listsAround(block))
-        indent += Number.parseFloat(getComputedStyle(list).paddingInlineStart);
-      made.style.marginInlineStart = `${-indent}px`;
-      block.append(made);
-    } else block.after(made);
+    const around = words.closest("li, td, th");
+    if (around === null) block.after(made);
+    else around.append(made);
+    let indent = 0;
+    for (const list of block.matches("li") ? listsAround(block) : [])
+      indent += Number.parseFloat(getComputedStyle(list).paddingInlineStart);
+    made.style.marginInlineStart = `${-indent}px`;
     setFoot(made);
     return () => {
       made.remove();
@@ -83,31 +85,15 @@ function useFoot(words: HTMLElement | null) {
   }, [words]);
   // Words that were written anew may have come in behind it.
   useLayoutEffect(() => {
-    if (foot?.parentElement?.matches("li") !== true) return;
-    const last = foot.parentElement.lastElementChild;
-    if (last?.matches(".ui-change-foot") === false)
-      foot.parentElement.append(foot);
+    const around = foot?.parentElement;
+    const last = around?.lastElementChild;
+    if (foot === undefined || around?.matches("li, td, th") !== true) return;
+    if (last?.matches(".ui-change-foot") === false) around.append(foot);
   });
   return foot;
 }
 
-// Whether other words stand before or after it in its block.
-export function wordsAround(mark: HTMLElement) {
-  const block = mark.closest("p, li, td, th, h1, h2, h3, h4, blockquote");
-  const range = mark.ownerDocument.createRange();
-  const room = mark.nextElementSibling;
-  const end = room?.matches(".ui-change-room") === true ? room : mark;
-  const holds = (side: "before" | "after") => {
-    if (block === null) return false;
-    range.selectNodeContents(block);
-    if (side === "before") range.setEndBefore(mark);
-    else range.setStartAfter(end);
-    return range.toString().trim() !== "";
-  };
-  return { before: holds("before"), after: holds("after") };
-}
-
-// A change in a text: its words, its sign in the margin and the card that opens under them.
+// A change in a text: its words, its sign in the margin and the foot that opens under its passage.
 export function ChangeMark({
   id = "",
   before,
@@ -135,21 +121,24 @@ export function ChangeMark({
     leaveLabel,
   });
   const seat = useId();
-  const [room, setRoom] = useState<HTMLElement | null>(null);
+  const [words, setWords] = useState<HTMLElement | null>(null);
   const { noteStart, hasMarked } = useMarking();
   const isOpen = state === "open";
   const isInHand = isOpen && inText.current === id;
   const isSeat = isInHand && inText.seat === seat;
   const { mounted, closing } = usePresence(isSeat, "--duration-screen");
-  const isWhole = inText.form === "paragraph";
-  const foot = useFoot(isWhole ? room : null);
-  const given = inText.slots.get(id);
-  const slot =
-    (isWhole && given?.matches("td") !== true ? foot : given) ?? room;
+  const foot = useFoot(words);
+  const slot = inText.slots.get(id) ?? foot;
   const Sign = changeSigns[kind];
-  const showsBoth = inText.form !== "card" && isInHand;
+  const quiet =
+    kind === "new" ? (
+      <span className="ui-change-mark__place">{text.here}</span>
+    ) : (
+      before
+    );
   const mark = isOpen ? (
     <span
+      ref={setWords}
       role="button"
       tabIndex={0}
       aria-expanded={isInHand}
@@ -190,19 +179,25 @@ export function ChangeMark({
         </span>
       </span>
       <span className="ui-change-mark__words">
-        {showsBoth ? (
-          <ChangedText before={before} after={after} whole={unit === "value"} />
-        ) : kind === "new" ? (
-          <span className="ui-change-mark__place">{text.here}</span>
-        ) : isInHand ? (
-          <ChangedText before={before} after={after} show="before" />
+        {isInHand ? (
+          <>
+            <span className="ui-change-mark__width" aria-hidden>
+              {quiet}
+            </span>
+            <ChangedText
+              before={before}
+              after={after}
+              whole={unit === "value"}
+            />
+          </>
         ) : (
-          before
+          quiet
         )}
       </span>
     </span>
   ) : (
     <span
+      ref={setWords}
       className={classes("ui-change-mark", className)}
       contentEditable={false}
       data-change={id}
@@ -217,12 +212,11 @@ export function ChangeMark({
   return (
     <>
       {mark}
-      <span ref={setRoom} className="ui-change-room" contentEditable={false} />
       {mounted &&
-        slot !== null &&
+        slot !== undefined &&
         createPortal(
           <ChangeCard
-            {...{ before, after, kind, reason, own, editable, onTake, onLeave }}
+            {...{ after, kind, reason, own, editable, onTake, onLeave }}
             {...{ onAskAgain, take, leave, text, closing, inText, seat }}
             id={id}
             ownText={ownText ?? text.own}
@@ -236,7 +230,6 @@ export function ChangeMark({
 interface ChangeCardProps {
   readonly id: string;
   readonly seat: string;
-  readonly before: string;
   readonly after: string;
   readonly kind: ChangeKind;
   readonly reason: ReactNode;
@@ -256,7 +249,6 @@ interface ChangeCardProps {
 function ChangeCard({
   id,
   seat,
-  before,
   after,
   kind,
   reason,
@@ -277,17 +269,6 @@ function ChangeCard({
   const [why, setWhy] = useState("");
   const [others, setOthers] = useState<readonly string[]>([]);
   const card = useRef<HTMLDivElement>(null);
-  const { form } = inText;
-  useLayoutEffect(() => {
-    const room = card.current?.parentElement;
-    const mark = room?.previousElementSibling;
-    card.current?.toggleAttribute(
-      "data-last",
-      mark instanceof HTMLElement &&
-        mark.matches(".ui-change-mark") &&
-        !wordsAround(mark).after,
-    );
-  }, []);
   useLayoutEffect(() => {
     const marks = card.current
       ?.closest(".ui-proposed-changes")
@@ -393,31 +374,16 @@ function ChangeCard({
     </span>
   );
   const shown = {
-    read:
-      form !== "card" ? (
-        <div className="ui-change-card__row">
-          {reasonLine}
-          {together}
-          <span className="ui-change-card__end">
-            {tools}
-            {buttons}
-          </span>
-        </div>
-      ) : (
-        <div className="ui-change-card__lines">
-          {kind !== "gone" && (
-            <div className="ui-change-card__words">
-              <ChangedText before={before} after={after} show="after" />
-            </div>
-          )}
-          {reasonLine}
-          {together}
-          <div className="ui-change-card__foot">
-            {tools}
-            {buttons}
-          </div>
-        </div>
-      ),
+    read: (
+      <div className="ui-change-card__row">
+        {reasonLine}
+        {together}
+        <span className="ui-change-card__end">
+          {tools}
+          {buttons}
+        </span>
+      </div>
+    ),
     edit: (
       <div className="ui-change-card__lines">
         <Textarea
@@ -478,7 +444,6 @@ function ChangeCard({
       role="group"
       aria-label={text.proposed}
       className="ui-change-card"
-      data-form={mode === "read" || form === "paragraph" ? form : "card"}
       {...presenceProps(closing)}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || isComposing(event)) return;

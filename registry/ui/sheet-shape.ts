@@ -8,12 +8,7 @@ export interface SheetRow {
 const written = (value: number) => Math.round(value * 10) / 10;
 
 // The outline of rows that lie on each other, as one body: every corner is round, also those that turn inwards.
-export function sheetShape(
-  rows: readonly SheetRow[],
-  radius: number,
-  // For the corners that turn inwards, where words of others may stand.
-  inner = radius,
-): string {
+export function sheetShape(rows: readonly SheetRow[], radius: number): string {
   const right = rows.flatMap(
     (row) =>
       [
@@ -35,14 +30,9 @@ export function sheetShape(
     return !((beforeX === x && nextX === x) || (beforeY === y && nextY === y));
   });
   const steps = corners.map(([x, y], index) => {
-    const before = corners.at(index - 1)!;
-    const next = corners[(index + 1) % corners.length]!;
-    const turnsIn =
-      (x - before[0]) * (next[1] - y) < (y - before[1]) * (next[0] - x);
-    const round = turnsIn ? inner : radius;
     const towards = ([otherX, otherY]: readonly [number, number]) => {
       const far = Math.abs(otherX - x) + Math.abs(otherY - y);
-      const bend = Math.min(round, far / 2);
+      const bend = Math.min(radius, far / 2);
       return [
         x + Math.sign(otherX - x) * bend,
         y + Math.sign(otherY - y) * bend,
@@ -50,8 +40,8 @@ export function sheetShape(
         .map(written)
         .join(" ");
     };
-    const from = towards(before);
-    const to = towards(next);
+    const from = towards(corners.at(index - 1)!);
+    const to = towards(corners[(index + 1) % corners.length]!);
     return `${index === 0 ? "M" : "L"}${from}Q${written(x)} ${written(y)} ${to}`;
   });
   return steps.length === 0 ? "" : `${steps.join("")}Z`;

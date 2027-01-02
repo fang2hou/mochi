@@ -1,6 +1,6 @@
 # proposed-change
 
-Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. `ChangeSlot` opens a card below a table row or a heading. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.
+Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. In a table a `ChangeSlot` below the row takes the reason and the buttons. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.
 
 Not for: changed files (`file-changes`), or permission for an action (`approval`).
 
@@ -16,7 +16,6 @@ Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, 
   - `before: string`: The removed text. Pass an empty string for newly added passages.
   - `after: string`: The added text. Pass an empty string for deleted passages.
   - `whole?: boolean`: Replaces the text as a single block instead of word by word. Use it for atomic values such as dates.
-  - `show?: "both" | "before" | "after"`: Shows `both` versions, or only the `before` or `after` text, with the differences marked.
 - `ChangeReason`
   - `own: boolean`: Shows the badge for text written by the user instead of the agent icon.
   - `ownText: string`: The text of that badge.

@@ -497,8 +497,6 @@ export interface ChangedTextProps extends Omit<
   readonly after: string;
   /** Replaces the text as a single block instead of word by word. Use it for atomic values such as dates. */
   readonly whole?: boolean;
-  /** Shows `both` versions, or only the `before` or `after` text, with the differences marked. */
-  readonly show?: "both" | "before" | "after";
 }
 
 // Two versions of a passage in one: what goes is struck out, what comes stands beside it.
@@ -506,7 +504,6 @@ export function ChangedText({
   before,
   after,
   whole = false,
-  show = "both",
   className,
   ...rest
 }: ChangedTextProps) {
@@ -522,7 +519,6 @@ export function ChangedText({
         : differenceOf(before, after, locale),
     [before, after, whole, locale],
   );
-  const hidden = { both: undefined, before: "new", after: "gone" }[show];
   return (
     <span
       {...rest}
@@ -530,13 +526,13 @@ export function ChangedText({
       data-whole={whole || undefined}
     >
       {pieces.map((piece, index) => {
-        if (piece.text === "" || piece.kind === hidden) return null;
+        if (piece.text === "") return null;
         if (piece.kind === "same") return <span key={index}>{piece.text}</span>;
         const Piece = piece.kind === "gone" ? "del" : "ins";
         const follows = pieces[index - 1]?.kind === "gone";
         return (
           <Fragment key={index}>
-            {follows && show === "both" && " "}
+            {follows && " "}
             <Piece>
               <span className="ui-beside-words">
                 <span className="ui-spoken">{text[piece.kind]} </span>

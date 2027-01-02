@@ -7,7 +7,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { AgentIcon } from "../../registry/ui/agent-icons";
 import { AgentSteps } from "../../registry/ui/agent-steps";
@@ -550,15 +549,6 @@ interface Version {
   readonly work: Work;
 }
 
-// How the change in hand shows itself. `?hand=card` or `?hand=bar` in the address shows the other two.
-const handForms = ["paragraph", "card", "bar"] as const;
-const [handForm] = handForms;
-const stays = () => () => undefined;
-const formInAddress = () => {
-  const asked = new URLSearchParams(window.location.search).get("hand");
-  return handForms.find((form) => form === asked) ?? handForm;
-};
-
 const plan = [
   { id: "title", pieces: ["title"], unit: "heading" },
   { id: "greeting", pieces: ["greeting"], unit: "sentence" },
@@ -657,7 +647,6 @@ function Passage({ as: Tag, locked, onWrite, children }: PassageProps) {
 function Writing() {
   const t = useTexts(texts);
   const isPhone = useNarrow(720);
-  const form = useSyncExternalStore(stays, formInAddress, () => handForm);
   const [work, setWork] = useState<Work>({ words: t.words, changes: [] });
   const [past, setPast] = useState<readonly Work[]>([]);
   const [settled, setSettled] = useState<readonly string[]>([]);
@@ -673,6 +662,7 @@ function Writing() {
   const [marked, setMarked] = useState<Range>();
   const [how, setHow] = useState("");
   const paper = useRef<HTMLDivElement>(null);
+  const text = useRef<HTMLDivElement>(null);
   const now = useRef(work);
   useEffect(() => {
     now.current = work;
@@ -752,6 +742,10 @@ function Writing() {
     say({ id: "answer", kind: "answer" });
   };
 
+  // The button that was pressed is gone with what it did, and the keys go on from the text.
+  const goToText = () => {
+    if (!chatIsOpen) text.current?.focus({ preventScroll: true });
+  };
   const settle = (
     ids: readonly string[],
     state: "taken" | "left",
@@ -779,6 +773,7 @@ function Writing() {
     setPast([...past, before]);
     setWork(next);
     setSettled(ids);
+    if (ids.length > 1) goToText();
     const at = ready.findIndex(({ id }) => id === current);
     const left = [...ready.slice(at + 1), ...ready.slice(0, at + 1)].filter(
       ({ id }) => !ids.includes(id),
@@ -815,6 +810,7 @@ function Writing() {
     });
     setEntries((all) => all.filter(({ kind }) => kind !== "done"));
     setCurrent(id);
+    goToText();
   };
   const undo = () => {
     const before = past.at(-1);
@@ -835,6 +831,7 @@ function Writing() {
     setWork(version.work);
     setCurrent(undefined);
     setShown(undefined);
+    goToText();
     keep(t.returned, false, version.work);
     setEntries((all) => [
       ...all.filter(({ kind }) => kind !== "done"),
@@ -1162,7 +1159,7 @@ function Writing() {
           }}
         >
           <ProposedChanges
-            form={form}
+            ref={text}
             showsKeys
             current={current}
             onCurrentChange={setCurrent}
@@ -1178,7 +1175,6 @@ function Writing() {
                 {piece("title")}
               </Passage>
               <Passage as="p" {...passage}>
-                <ChangeSlot of="title" />
                 {piece("greeting")}
                 {t.gap}
                 {piece("why")}

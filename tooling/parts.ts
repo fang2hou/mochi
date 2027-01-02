@@ -919,7 +919,7 @@ const id = toast.add({
     not: "small source numbers in an answer (`citation`), or single values (`agent-field`).",
   },
   "proposed-change": {
-    use: "Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. `ChangeSlot` opens a card below a table row or a heading. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.",
+    use: "Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. In a table a `ChangeSlot` below the row takes the reason and the buttons. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.",
     not: "changed files (`file-changes`), or permission for an action (`approval`).",
   },
   timeline: {
@@ -994,10 +994,10 @@ const id = toast.add({
     use: "Outline of a sheet that is one body with the lines of a sentence, and where it ends without cutting a line; used by `traced-text`.",
   },
   "change-in-text": {
-    use: "`ProposedChanges` around a text with a `ProposedChange` in each place: the words in hand keep their place while a change opens, closes or is exchanged, and one sheet lies under them and their card. With `ChangeSlot` for the cards below a table row or a heading, and `changeKeys`.",
+    use: "`ProposedChanges` around a text with a `ProposedChange` in each place: the words in hand keep their place while a change opens, closes or is exchanged, and the passage they stand in lies on one ground with the reason and the buttons at its foot. With `ChangeSlot` for the foot below a table row, and `changeKeys`.",
   },
   "change-mark": {
-    use: "A change as a mark in the text, with its sign in the margin and the card that opens under it; used by `change-in-text`.",
+    use: "A change as a mark in the text, with its sign in the margin and the reason and buttons at the foot of its passage; used by `change-in-text`.",
   },
   "change-context": {
     use: "Which change of a text is in hand and which is lit, and the keys that go through them; used by `proposed-change` and `change-in-text`.",

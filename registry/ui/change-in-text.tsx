@@ -12,34 +12,20 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  type ChangeForm,
-  ChangesInTextContext,
-  type ChangesInText,
-} from "./change-context";
-import { blockOf, ChangeMark, listsAround, wordsAround } from "./change-mark";
+import { ChangesInTextContext, type ChangesInText } from "./change-context";
+import { blockOf, ChangeMark, listsAround } from "./change-mark";
 import { still } from "./glide";
 import { classes } from "./part";
-import { linesOf } from "./selected-lines";
 import { type SheetRow, sheetShape } from "./sheet-shape";
 import { watchSize } from "./together";
 import { useJoinedRef } from "./use-joined-ref";
 import "./change-in-text.css";
 
-export {
-  type ChangeForm,
-  type ChangeKeyActions,
-  changeKeys,
-} from "./change-context";
+export { type ChangeKeyActions, changeKeys } from "./change-context";
 
 const passageMs = 240;
 const fadeMs = 150;
-// How far the sheet reaches over the words in hand: less to a side where other words go on in the line.
-const outset = 6;
-const beside = 2;
 const corner = 12;
-const innerCorner = 5;
-const near = 30;
 const clear = 16;
 // The view fades out at its foot.
 const clearBelow = 48;
@@ -98,22 +84,6 @@ function scrollerOf(element: HTMLElement): HTMLElement {
   return page;
 }
 
-// Rows that do not lie over each other, such as the end of one line and the beginning of the next, are bodies of their own.
-function bodiesOf(rows: readonly SheetRow[]): readonly (readonly SheetRow[])[] {
-  const bodies: SheetRow[][] = [];
-  for (const row of rows) {
-    const body = bodies.at(-1);
-    const above = body?.at(-1);
-    const shared =
-      above === undefined
-        ? 0
-        : Math.min(above.right, row.right) - Math.max(above.left, row.left);
-    if (body !== undefined && shared >= corner) body.push(row);
-    else bodies.push([row]);
-  }
-  return bodies;
-}
-
 const insetOf = (box: HTMLElement) =>
   Number.parseFloat(getComputedStyle(box).getPropertyValue("--change-inset"));
 
@@ -123,11 +93,11 @@ function groundsOf(
   marks: readonly HTMLElement[],
   seat: string | undefined,
   fromBox: (rect: DOMRect) => SheetRow,
-): readonly (readonly SheetRow[])[] {
+): readonly SheetRow[] {
   const inset = insetOf(box);
   const blocks = new Map<HTMLElement, boolean>();
   for (const mark of marks) {
-    const block = blockOf(mark) ?? mark;
+    const block = blockOf(mark);
     blocks.set(
       block,
       blocks.get(block) === true || mark.dataset["seat"] === seat,
@@ -144,17 +114,15 @@ function groundsOf(
     const room = block.matches("tr") ? 0 : inset - leading;
     const own = fromBox(block.getBoundingClientRect());
     const { left, right } = fromBox(frame.getBoundingClientRect());
-    return [
-      {
-        left: left - inset,
-        right: right + inset,
-        top: own.top - room,
-        bottom:
-          isSeat && card !== null
-            ? fromBox(card.getBoundingClientRect()).bottom
-            : own.bottom + room,
-      },
-    ];
+    return {
+      left: left - inset,
+      right: right + inset,
+      top: own.top - room,
+      bottom:
+        isSeat && card !== null
+          ? Math.max(own.bottom, fromBox(card.getBoundingClientRect()).bottom)
+          : own.bottom + room,
+    };
   });
 }
 
@@ -167,11 +135,13 @@ function signsOf(box: HTMLElement, area: DOMRect, zoom: number) {
   const all = [
     ...box.querySelectorAll<HTMLElement>(".ui-change-mark__sign"),
   ].flatMap((sign) => {
-    const words = [
-      ...(sign.parentElement
-        ?.querySelector(".ui-change-mark__words")
-        ?.getClientRects() ?? []),
-    ].find(({ width }) => width > 0);
+    const mark = sign.parentElement;
+    const shown =
+      mark?.querySelector(".ui-changed-text > *") ??
+      mark?.querySelector(".ui-change-mark__words");
+    const words = [...(shown?.getClientRects() ?? [])].find(
+      ({ width }) => width > 0,
+    );
     if (words === undefined) return [];
     const { left, top, width, height } = sign.getBoundingClientRect();
     const margin = getComputedStyle(sign);
@@ -216,26 +186,16 @@ interface ThreadEnd {
   readonly middle: number;
 }
 
-// From sign to sign of one change in the margin, where it goes over no words: beside the signs of others that stand in
-// between, or behind them where there is no room for that.
-function threadOf(ends: readonly ThreadEnd[], sheet: number): string {
-  return ends
-    .flatMap(({ left, right, middle }, index) => {
+// From sign to sign of one change in the margin, where it goes over no words, behind the signs of others.
+const threadOf = (ends: readonly ThreadEnd[]): string =>
+  ends
+    .map(({ left, right, middle }, index) => {
       const next = ends[index + 1];
-      if (next === undefined || next.middle - middle < 24) return [];
-      const free = sheet - right;
-      if (free < 8)
-        return `M${(left + right) / 2} ${middle + 12}V${next.middle - 12}`;
-      const bend = free / 2;
-      const along = right + bend;
-      return [
-        `M${right} ${middle}Q${along} ${middle} ${along} ${middle + bend}`,
-        `V${next.middle - bend}`,
-        `Q${along} ${next.middle} ${right} ${next.middle}`,
-      ].join("");
+      return next === undefined || next.middle - middle < 24
+        ? ""
+        : `M${(left + right) / 2} ${middle + 12}V${next.middle - 12}`;
     })
     .join("");
-}
 
 interface SteadyProps {
   readonly look: () => Seen | undefined;
@@ -267,20 +227,18 @@ export interface ProposedChangesProps extends ComponentProps<"div"> {
   readonly lit?: string | undefined;
   /** Called with the ID of the change under the pointer, or `undefined` when the pointer leaves. */
   readonly onPoint?: (id: string | undefined) => void;
-  /** `paragraph` highlights the whole passage, with both versions inline and the actions below. `card` shows the new text below the old one. `bar` shows both versions inline with a small bar. */
-  readonly form?: ChangeForm;
   /** Shows the `changeKeys` shortcuts in tooltips. */
   readonly showsKeys?: boolean;
 }
 
-// A text with proposed changes in it, each a quiet mark, and one of them in hand. Whatever opens, closes or is exchanged,
+// A text with proposed changes in it, each a quiet mark, and one of them in hand: its passage and its foot lie on one
+// ground. Whatever opens, closes or is exchanged,
 // the words in hand keep their place on the screen and the lines below move once.
 export function ProposedChanges({
   current,
   onCurrentChange,
   lit,
   onPoint,
-  form = "paragraph",
   showsKeys = false,
   className,
   children,
@@ -292,6 +250,7 @@ export function ProposedChanges({
   const thread = useRef<SVGPathElement>(null);
   const frame = useRef(0);
   const drawn = useRef<string>(undefined);
+  const arrives = useRef(false);
   const focused = useRef<Element>(null);
   const [chosen, setChosen] = useState<{
     readonly id: string;
@@ -318,7 +277,7 @@ export function ProposedChanges({
     place.current = { current, seat };
   });
 
-  // The sheet under the words in hand and their card, one body.
+  // The ground under the passage in hand, its foot included.
   const read = useCallback(() => {
     const box = root.current;
     if (box === null || box.offsetWidth === 0) return undefined;
@@ -331,117 +290,22 @@ export function ProposedChanges({
       bottom: (rect.bottom - area.top) / zoom,
     });
     const { current: id, seat: at } = place.current;
-    const marks = marksOf(box, id);
-    const card = box.querySelector<HTMLElement>(
-      ".ui-change-card:not([data-closing])",
-    );
     const signs = signsOf(box, area, zoom);
-    const style = getComputedStyle(box);
-    const edge = Number.parseFloat(style.paddingInlineStart);
-    const room =
-      box.clientWidth - edge - Number.parseFloat(style.paddingInlineEnd);
-    let shift: number | undefined;
-    const sheets = () =>
-      marks.flatMap((mark) => {
-        const height = Number.parseFloat(getComputedStyle(mark).lineHeight);
-        const words = [...mark.querySelectorAll(".ui-change-mark__words")];
-        const row = mark.closest("tr");
-        const around = wordsAround(mark);
-        const isSeat = card !== null && mark.dataset["seat"] === at;
-        const inTable = isSeat && row !== null && !row.contains(card);
-        const rows = inTable
-          ? [fromBox(row.getBoundingClientRect())]
-          : linesOf(
-              words
-                .flatMap((each) => [...each.getClientRects()])
-                .filter(({ width }) => width > 0)
-                .map((rect) => {
-                  const line = fromBox(rect);
-                  const middle = (line.top + line.bottom) / 2;
-                  return {
-                    left: line.left,
-                    right: line.right,
-                    top: middle - height / 2,
-                    bottom: middle + height / 2,
-                  };
-                }),
-            ).map((line, index, { length }) => ({
-              ...line,
-              left:
-                line.left -
-                (index === 0 && around.before && line.left > edge + 1
-                  ? beside
-                  : outset),
-              right:
-                line.right +
-                (index === length - 1 && around.after ? beside : outset),
-            }));
-        const [begin] = rows;
-        const last = rows.at(-1);
-        if (begin === undefined || last === undefined) return [];
-        if (!isSeat) return bodiesOf(rows);
-        const own = fromBox(card.getBoundingClientRect());
-        if (form === "bar" && !inTable) {
-          const width = own.right - own.left;
-          shift = Math.max(
-            0,
-            Math.min(last.left + outset - edge, room - width + 2 * corner),
-          );
-        }
-        const before = Number.parseFloat(card.style.marginInlineStart) || 0;
-        const moved = shift === undefined ? 0 : shift - corner - before;
-        // To the side it goes as far as the card, or the longest line where that is hardly longer.
-        const widest = Math.max(...rows.map(({ right }) => right));
-        const end = own.right + moved;
-        const side = end < widest && widest - end < near ? widest : end;
-        const sheet = {
-          ...own,
-          left: own.left + moved,
-          right: side,
-          top: last.bottom,
-          bottom: Math.max(own.bottom, last.bottom),
-        };
-        const wide = inTable
-          ? rows.map((each) => ({
-              ...each,
-              left: sheet.left,
-              right: sheet.right,
-            }))
-          : rows.map((each, index) => ({
-              ...each,
-              left:
-                Math.abs(each.left - sheet.left) < corner
-                  ? sheet.left
-                  : each.left,
-              right:
-                index < rows.length - 1 || !around.after
-                  ? Math.max(side, widest)
-                  : each.right,
-            }));
-        return bodiesOf([...wide, sheet]);
-      });
-    const shape =
-      form === "paragraph" ? groundsOf(box, marks, at, fromBox) : sheets();
-    const outline = shape
-      .map((body) => sheetShape(body, corner, innerCorner))
+    const outline = groundsOf(box, marksOf(box, id), at, fromBox)
+      .map((passage) => sheetShape([passage], corner))
       .join("");
-    const way = threadOf(
-      signs.filter(({ inHand }) => inHand),
-      edge - (form === "paragraph" ? insetOf(box) : corner),
-    );
+    const way = threadOf(signs.filter(({ inHand }) => inHand));
     return () => {
       for (const { sign, inline, block, covered } of signs) {
         sign.style.marginInlineStart = `${inline}px`;
         sign.style.marginBlockStart = `${block}px`;
         sign.toggleAttribute("data-covered", covered);
       }
-      if (card !== null && shift !== undefined)
-        card.style.marginInlineStart = `${Math.round(shift - corner)}px`;
       ground.current?.setAttribute("d", outline);
       thread.current?.setAttribute("d", way);
       return undefined;
     };
-  }, [form]);
+  }, []);
 
   const look = useCallback((): Seen | undefined => {
     const box = root.current;
@@ -494,7 +358,9 @@ export function ProposedChanges({
     }
     const { held, top: from } = seen;
     const now = held.getBoundingClientRect().top;
-    let moves = isOther || Math.abs(now - from) > 0.5;
+    // A render on the way, as when the foot comes, does not end the way.
+    arrives.current ||= isOther;
+    let moves = arrives.current || Math.abs(now - from) > 0.5;
     const isStill = still();
     for (const [block, before] of seen.tops) {
       if (!block.isConnected || block.contains(held)) continue;
@@ -517,15 +383,12 @@ export function ProposedChanges({
     const [upper, lower] = isPage
       ? [0, scroller.clientHeight]
       : [view.top, view.bottom];
-    const card = box.querySelector(".ui-change-card:not([data-closing])");
-    // Asked anew on the way, for the card learns only then how many lines it has.
+    // Asked anew on the way, for the card comes and learns how many lines it has only then.
     const placeOf = () => {
-      if (!isOther || current === undefined) return from;
+      if (!arrives.current || current === undefined) return from;
+      const card = box.querySelector(".ui-change-card:not([data-closing])");
       const words = held.getBoundingClientRect();
-      const whole =
-        form === "paragraph"
-          ? (blockOf(held)?.getBoundingClientRect() ?? words)
-          : words;
+      const whole = blockOf(held).getBoundingClientRect();
       const below = card?.getBoundingClientRect().top ?? words.bottom;
       const inside = card?.querySelector(".ui-change-card__inside");
       const end =
@@ -548,19 +411,24 @@ export function ProposedChanges({
       read()?.();
     };
     const letGo = () => {
+      arrives.current = false;
       cancelAnimationFrame(frame.current);
       scroller.removeEventListener("wheel", letGo);
       scroller.removeEventListener("touchmove", letGo);
     };
     const step = (at: number) => {
       const share = Math.min(1, Math.max(0, (at - begun) / (passageMs + 30)));
-      if (!held.isConnected) return;
+      if (!held.isConnected) {
+        letGo();
+        return;
+      }
       hold(share);
       if (share < 1) frame.current = requestAnimationFrame(step);
       else letGo();
     };
     if (isStill) {
       hold(1);
+      letGo();
       return;
     }
     scroller.addEventListener("wheel", letGo, { passive: true });
@@ -602,7 +470,6 @@ export function ProposedChanges({
   const inText = useMemo(
     (): ChangesInText => ({
       Mark: ChangeMark,
-      form,
       showsKeys,
       current,
       seat,
@@ -619,7 +486,6 @@ export function ProposedChanges({
       keepSlot,
     }),
     [
-      form,
       showsKeys,
       current,
       seat,
@@ -638,7 +504,6 @@ export function ProposedChanges({
       {...rest}
       ref={useJoinedRef(root, ref)}
       className={classes("ui-proposed-changes", className)}
-      data-form={form}
     >
       <ChangesInTextContext value={inText}>
         <Steady look={look} settle={settle}>
@@ -654,24 +519,19 @@ export function ProposedChanges({
 }
 
 export interface ChangeSlotProps {
-  /** The ID of the change whose card opens here. */
+  /** The ID of the change whose reason and buttons open here. */
   readonly of: string;
   /** Renders the slot as a table row that spans this many columns. */
-  readonly colSpan?: number;
+  readonly colSpan: number;
 }
 
-// Where the card of a change opens when it has no room in the line of its words: below the row of a table, or at the
-// beginning of the text under a heading.
+// Where the foot of a change in a table opens: a row of its own below that of the cell.
 export function ChangeSlot({ of, colSpan }: ChangeSlotProps) {
   const keep = use(ChangesInTextContext)?.keepSlot;
   const hold = useCallback(
     (slot: HTMLElement | null) => keep?.(of, slot),
     [keep, of],
   );
-  if (colSpan === undefined)
-    return (
-      <span ref={hold} className="ui-change-room" contentEditable={false} />
-    );
   return (
     <tr className="ui-change-row">
       <td ref={hold} colSpan={colSpan} />

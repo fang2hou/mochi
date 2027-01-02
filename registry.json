@@ -1646,14 +1646,13 @@
       "name": "change-in-text",
       "type": "registry:ui",
       "title": "change-in-text",
-      "description": "ProposedChanges around a text with a ProposedChange in each place: the words in hand keep their place while a change opens, closes or is exchanged, and one sheet lies under them and their card. With ChangeSlot for the cards below a table row or a heading, and changeKeys.",
+      "description": "ProposedChanges around a text with a ProposedChange in each place: the words in hand keep their place while a change opens, closes or is exchanged, and the passage they stand in lies on one ground with the reason and the buttons at its foot. With ChangeSlot for the foot below a table row, and changeKeys.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/change-context",
         "fang2hou/mochi/change-mark",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/part",
-        "fang2hou/mochi/selected-lines",
         "fang2hou/mochi/sheet-shape",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
@@ -1676,7 +1675,7 @@
       "name": "change-mark",
       "type": "registry:ui",
       "title": "change-mark",
-      "description": "A change as a mark in the text, with its sign in the margin and the card that opens under it; used by change-in-text.",
+      "description": "A change as a mark in the text, with its sign in the margin and the reason and buttons at the foot of its passage; used by change-in-text.",
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/button",
@@ -5251,7 +5250,7 @@
       "name": "proposed-change",
       "type": "registry:ui",
       "title": "Proposed change",
-      "description": "Changes an agent proposes in running text. In a ProposedChanges (change-in-text) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one id belong together. Keep room in the margin for the signs (--change-sign-at), and pass changeKeys to onKeyDown around text and panel. ChangeSlot opens a card below a table row or a heading. By itself ProposedChange is a card. What acts on all changes stands in ChangeSummary, and ChangeList names them in a panel.",
+      "description": "Changes an agent proposes in running text. In a ProposedChanges (change-in-text) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one id belong together. Keep room in the margin for the signs (--change-sign-at), and pass changeKeys to onKeyDown around text and panel. In a table a ChangeSlot below the row takes the reason and the buttons. By itself ProposedChange is a card. What acts on all changes stands in ChangeSummary, and ChangeList names them in a panel.",
       "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [

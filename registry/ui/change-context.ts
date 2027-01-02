@@ -4,12 +4,9 @@ import { type ComponentType, createContext, type KeyboardEvent } from "react";
 import { isComposing } from "./is-composing";
 import type { ProposedChangeProps } from "./proposed-change";
 
-export type ChangeForm = "paragraph" | "card" | "bar";
-
 export interface ChangesInText {
   // What a change is in the text. A change that stands alone does not load it.
   readonly Mark: ComponentType<ProposedChangeProps>;
-  readonly form: ChangeForm;
   readonly showsKeys: boolean;
   readonly current: string | undefined;
   // Which of the places of the change in hand holds its buttons.
