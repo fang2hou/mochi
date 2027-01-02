@@ -1347,5 +1347,6 @@
   "Overrides the default text for the status line while connecting.": "接続中のステータス行のデフォルトテキストを上書きします。",
   "Overrides the default text for the status line while listening.": "聞き取り中のステータス行のデフォルトテキストを上書きします。",
   "Overrides the default text for the status line while speaking.": "発話中のステータス行のデフォルトテキストを上書きします。",
-  "Overrides the default text for the status line while muted.": "ミュート中のステータス行のデフォルトテキストを上書きします。"
+  "Overrides the default text for the status line while muted.": "ミュート中のステータス行のデフォルトテキストを上書きします。",
+  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "請求期間ごとの価格など、切り替えて表示するすべての価格です。最大の高さを確保します。"
 }

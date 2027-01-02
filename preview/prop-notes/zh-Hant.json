@@ -1347,5 +1347,6 @@
   "Overrides the default text for the status line while connecting.": "覆寫連線中狀態列的預設文字。",
   "Overrides the default text for the status line while listening.": "覆寫聆聽中狀態列的預設文字。",
   "Overrides the default text for the status line while speaking.": "覆寫說話中狀態列的預設文字。",
-  "Overrides the default text for the status line while muted.": "覆寫靜音時狀態列的預設文字。"
+  "Overrides the default text for the status line while muted.": "覆寫靜音時狀態列的預設文字。",
+  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "所有可切換顯示的價格，例如各計費週期的價格。會預留最高項目的高度。"
 }

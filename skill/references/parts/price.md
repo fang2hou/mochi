@@ -20,9 +20,14 @@ Files: `price.tsx`, `price.css`. Comes with: `money-format`, `part`, `text-morph
   - `from?: boolean`: Indicates that this is the lowest of several prices.
   - `per?: string`: The unit shown after the amount, such as “per month” or “per 100 g”.
   - `size?: "small" | "regular" | "large"`: Use `large` for a main page price, `regular` on a card, or `small` in a row.
+  - `variants?: readonly Pick<PriceProps, "amount" | "before">[]`: All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.
   - `nowLabel?: string | undefined`: Overrides the default text for the current price. Read by screen readers.
   - `beforeLabel?: string | undefined`: Overrides the default text for the previous price. Read by screen readers.
   - `fromText?: string`: Overrides the default text for a starting price, with `{amount}` as the placeholder.
+
+## Types
+
+- `PriceProps`: `{ amount: number | string; currency?: string; locale?: string; before?: number | string | undefined; from?: boolean; per?: string; size?: "small" | "regular" | "large"; variants?: readonly Pick<PriceProps, "amount" | "before">[]; nowLabel?: string | undefined; beforeLabel?: string | undefined; fromText?: string }`
 
 ## Sample
 

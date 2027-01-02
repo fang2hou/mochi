@@ -54,6 +54,12 @@
     outline-offset: 2px;
   }
 
+  /* Beside the edge of a field or a bar there are only 4 px for it. */
+  :is(.ui-field-box, .ui-action-bar, .ui-code-command)
+    :is(.ui-button, .ui-icon-button):focus-visible {
+    outline-offset: 0;
+  }
+
   .ui-button--regular {
     height: 36px;
     padding: 0 var(--space-7);

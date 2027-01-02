@@ -22,6 +22,8 @@ export interface PriceProps extends Omit<ComponentProps<"span">, "children"> {
   readonly per?: string;
   /** Use `large` for a main page price, `regular` on a card, or `small` in a row. */
   readonly size?: "small" | "regular" | "large";
+  /** All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest. */
+  readonly variants?: readonly Pick<PriceProps, "amount" | "before">[];
   /** Overrides the default text for the current price. Read by screen readers. */
   readonly nowLabel?: string | undefined;
   /** Overrides the default text for the previous price. Read by screen readers. */
@@ -39,6 +41,7 @@ export function Price({
   from = false,
   per,
   size = "regular",
+  variants,
   nowLabel,
   beforeLabel,
   fromText,
@@ -61,8 +64,10 @@ export function Price({
     },
     { now: nowLabel, before: beforeLabel, from: fromText },
   );
-  const short = [amount, before].every(
-    (sum) => typeof sum !== "number" || Number.isInteger(sum),
+  const short = [{ amount, before }, ...(variants ?? [])].every((each) =>
+    [each.amount, each.before].every(
+      (sum) => typeof sum !== "number" || Number.isInteger(sum),
+    ),
   );
   const write = (sum: number | string) => {
     if (typeof sum === "string") return sum;
@@ -74,15 +79,8 @@ export function Price({
   const earlier = before === undefined ? now : write(before);
   const hasFallen = earlier !== now;
   const [ahead = "", behind = ""] = from ? text.from.split("{amount}") : [];
-  return (
-    <span
-      {...rest}
-      className={classes(
-        "ui-price ui-tabular",
-        size !== "regular" && `ui-price--${size}`,
-        className,
-      )}
-    >
+  const sums = (
+    <>
       <span className="ui-price__now">
         {hasFallen && <span className="ui-spoken">{text.now} </span>}
         {ahead !== "" && <span className="ui-price__word">{ahead}</span>}
@@ -98,10 +96,44 @@ export function Price({
           </span>
         </>
       )}
+    </>
+  );
+  return (
+    <span
+      {...rest}
+      className={classes(
+        "ui-price ui-tabular",
+        size !== "regular" && `ui-price--${size}`,
+        className,
+      )}
+    >
+      {variants === undefined ? (
+        sums
+      ) : (
+        <span className="ui-price__variants">
+          <span>{sums}</span>
+          {variants.map((each) => {
+            const own = write(each.amount);
+            const former = each.before === undefined ? own : write(each.before);
+            return (
+              <span key={`${own} ${former}`} aria-hidden>
+                <span className="ui-price__now">
+                  <span className="ui-price__word">{ahead}</span>
+                  <span className="ui-price__amount">{own}</span>
+                  <span className="ui-price__word">{behind}</span>
+                </span>
+                {former !== own && (
+                  <span className="ui-price__earlier">{former}</span>
+                )}
+              </span>
+            );
+          })}
+        </span>
+      )}
       {per !== undefined && (
         <>
           {" "}
-          <span className="ui-price__word">{per}</span>
+          <span className="ui-price__word ui-price__per">{per}</span>
         </>
       )}
     </span>

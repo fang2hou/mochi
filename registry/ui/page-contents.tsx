@@ -71,6 +71,9 @@ function useLine(
       return () => line.removeAttribute("data-apart");
     }
     const before = scroller.style.scrollPaddingBlockStart;
+    const kept =
+      Number.parseFloat(getComputedStyle(scroller).scrollPaddingBlockStart) ||
+      0;
     const look = () => {
       const below =
         (Number.parseFloat(getComputedStyle(line).top) || 0) +
@@ -83,7 +86,7 @@ function useLine(
         ),
       );
       return () => {
-        if (below > own)
+        if (below > own + kept)
           scroller.style.scrollPaddingBlockStart = `${below - own}px`;
         return undefined;
       };

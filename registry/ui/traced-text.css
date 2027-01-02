@@ -250,6 +250,11 @@
     margin-inline-start: auto;
   }
 
+  /* They stand at the edge of what scrolls. */
+  .ui-statement-source__steps > .ui-icon-button:focus-visible {
+    outline-offset: -2px;
+  }
+
   /* In the line that names the place, and in its middle where that wraps. */
   .ui-source-quote__place > .ui-statement-source__steps {
     position: absolute;
