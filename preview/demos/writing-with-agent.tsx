@@ -7,6 +7,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { AgentIcon } from "../../registry/ui/agent-icons";
 import { AgentSteps } from "../../registry/ui/agent-steps";
@@ -552,7 +553,8 @@ interface Version {
 // How the change in hand shows itself. `?hand=card` or `?hand=bar` in the address shows the other two.
 const handForms = ["paragraph", "card", "bar"] as const;
 const [handForm] = handForms;
-const formInHand = () => {
+const stays = () => () => undefined;
+const formInAddress = () => {
   const asked = new URLSearchParams(window.location.search).get("hand");
   return handForms.find((form) => form === asked) ?? handForm;
 };
@@ -655,6 +657,7 @@ function Passage({ as: Tag, locked, onWrite, children }: PassageProps) {
 function Writing() {
   const t = useTexts(texts);
   const isPhone = useNarrow(720);
+  const form = useSyncExternalStore(stays, formInAddress, () => handForm);
   const [work, setWork] = useState<Work>({ words: t.words, changes: [] });
   const [past, setPast] = useState<readonly Work[]>([]);
   const [settled, setSettled] = useState<readonly string[]>([]);
@@ -1159,7 +1162,7 @@ function Writing() {
           }}
         >
           <ProposedChanges
-            form={formInHand()}
+            form={form}
             showsKeys
             current={current}
             onCurrentChange={setCurrent}
