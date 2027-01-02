@@ -1,0 +1,1 @@
+var e={texts:{copied:`Lien copié`,saved:`Note enregistrée`}};export{e as default};

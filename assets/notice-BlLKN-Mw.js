@@ -1,0 +1,1 @@
+var e={texts:{title:`Coupure samedi`,text:`Éteignez vos postes ce soir.`}};export{e as default};

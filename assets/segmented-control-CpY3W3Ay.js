@@ -1,0 +1,1 @@
+var e={texts:{label:`範圍`,day:`日`,week:`週`,month:`月`}};export{e as default};

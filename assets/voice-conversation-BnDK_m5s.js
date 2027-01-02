@@ -1,0 +1,1 @@
+var e={texts:[`Alors, pour `,`mardi…`]};export{e as default};

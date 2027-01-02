@@ -1,0 +1,1 @@
+var e={texts:{currency:`TWD`,balance:380,fare:20,from:`忠孝復興`,to:`忠孝敦化`}};export{e as default};

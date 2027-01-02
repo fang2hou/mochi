@@ -1,0 +1,1 @@
+var e={texts:{edited:`단가표.csv`,added:`공지.md`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{title:`本週訂單`,unit:`筆`}};export{e as default};

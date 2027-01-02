@@ -1,0 +1,1 @@
+var e={texts:{label:`택배`,packed:`준비 완료`,way:`배송 중`,there:`도착`}};export{e as default};

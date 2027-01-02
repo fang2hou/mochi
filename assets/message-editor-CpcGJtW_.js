@@ -1,0 +1,1 @@
+var e={texts:{words:[`회의는`,`월요일에`,`금요일에`,``],cancel:`취소`,send:`전송`}};export{e as default};

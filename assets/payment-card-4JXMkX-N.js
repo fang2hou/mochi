@@ -1,0 +1,1 @@
+var e={texts:{holder:`CHEN YA-TING`}};export{e as default};

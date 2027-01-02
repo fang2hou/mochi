@@ -1,0 +1,1 @@
+var e={texts:{label:`新簽約客戶`,unit:`家`,note:`較上月 +12`}};export{e as default};

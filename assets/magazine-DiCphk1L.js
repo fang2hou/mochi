@@ -1,0 +1,1 @@
+var e={texts:{name:`後巷手記`,ferry:`清晨6點10分的渡輪`}};export{e as default};

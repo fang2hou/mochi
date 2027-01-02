@@ -1,0 +1,1 @@
+var e={texts:{work:`번역하는 중`}};export{e as default};

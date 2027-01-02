@@ -1,0 +1,1 @@
+var e={texts:{label:`E-mail`,hint:`Pour votre justificatif`,error:`Manque-t-il « .fr » ?`}};export{e as default};

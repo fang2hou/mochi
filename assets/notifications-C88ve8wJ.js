@@ -1,0 +1,1 @@
+var e={texts:{who:`이지은`,what:`탕비실에 케이크 있어요`}};export{e as default};

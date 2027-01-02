@@ -1,0 +1,1 @@
+var e={texts:[`預訂飯店`,`購買車票`]};export{e as default};

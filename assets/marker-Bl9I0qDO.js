@@ -1,0 +1,1 @@
+var e={texts:{before:`À demain !`,day:`Aujourd’hui`,after:`Bonjour !`}};export{e as default};

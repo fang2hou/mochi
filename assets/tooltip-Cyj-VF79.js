@@ -1,0 +1,1 @@
+var e={texts:{reply:`답변`,archive:`보관`,star:`별표`,remove:`삭제`}};export{e as default};

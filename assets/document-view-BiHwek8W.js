@@ -1,0 +1,1 @@
+var e={texts:{shop:`Bistrot du Quai`,lunch:`Formule midi`,lunchPrice:`19,00 €`,coffee:`Café`,coffeePrice:`2,40 €`,total:`Total`,totalValue:`21,40 €`}};export{e as default};

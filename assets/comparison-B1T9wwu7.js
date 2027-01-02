@@ -1,0 +1,1 @@
+var e={texts:{label:`Valises`,small:`Cabine`,large:`Séjour`,weight:`Poids`,smallWeight:`2,1 kg`,largeWeight:`3,6 kg`,days:`Capacité`,smallDays:`3 jours`,largeDays:`10 jours`}};export{e as default};

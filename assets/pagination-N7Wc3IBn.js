@@ -1,0 +1,1 @@
+import{t as e}from"./pagination-Bz5vfK-M.js";import{Au as t,n,t as r}from"./index-6fS1s7VO.js";var i=t();function a(){let t=n(520,520,700),a=[3,4,8,9][t]??3;return(0,i.jsx)(r,{name:`pagination`,beat:t,ground:`desk`,children:(0,i.jsx)(e,{form:`full`,page:a,pageCount:12})})}export{a as default};

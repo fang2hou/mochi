@@ -1,0 +1,1 @@
+var e={texts:{save:`찜하기`,sweater:`램스울 스웨터`,shirt:`옥스퍼드 셔츠`,beanie:`리브 비니`,currency:`KRW`,prices:[98e3,69e3,32e3]}};export{e as default};

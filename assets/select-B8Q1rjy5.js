@@ -1,0 +1,1 @@
+var e={texts:[`玉山會議室`,`雪山會議室`,`合歡會議室`]};export{e as default};

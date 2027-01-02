@@ -1,0 +1,1 @@
+var e={texts:[`早會問候`,`介紹新同事`,`吃蛋糕`]};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{train:`往高雄列車`,meeting:`客戶會議`}};export{e as default};

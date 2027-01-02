@@ -1,0 +1,1 @@
+var e={texts:{report:`Rapport hebdomadaire`,invoices:`Vérification de factures`,travel:`Demande de déplacement`}};export{e as default};

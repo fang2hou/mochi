@@ -1,0 +1,1 @@
+var e={texts:{color:`색상`,sage:`세이지`,navy:`네이비`,rust:`러스트`}};export{e as default};

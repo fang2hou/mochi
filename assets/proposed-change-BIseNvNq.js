@@ -1,0 +1,1 @@
+var e={texts:{before:`週二老地方見。`,after:`週四老地方見。`}};export{e as default};

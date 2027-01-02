@@ -1,0 +1,1 @@
+var e={texts:{file:`좌석배치도.pdf`,open:`열기`,copy:`복사`,print:`인쇄`,remove:`삭제`}};export{e as default};

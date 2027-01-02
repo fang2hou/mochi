@@ -1,0 +1,1 @@
+var e={texts:{half:`6명 식당`,whole:`6명 식당 예약`,attach:`첨부`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{title:`토요일 건물 단전`,text:`퇴근 전 PC 전원을 꺼 주세요.`}};export{e as default};

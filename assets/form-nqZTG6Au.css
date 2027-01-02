@@ -1,0 +1,1 @@
+.pv-reply{--form-gap:var(--space-6);zoom:1.3;width:196px}@container pv-scene (height<210px){.pv-reply{--form-gap:var(--space-4);zoom:.92}}@container pv-scene (width<220px){.pv-reply{zoom:1;width:calc(100% - 28px)}.pv-reply>.ui-field:first-child{display:none}}

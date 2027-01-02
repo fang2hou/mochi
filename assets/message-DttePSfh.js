@@ -1,0 +1,1 @@
+var e={texts:{words:`준비됐어요!`,good:`좋아요`}};export{e as default};

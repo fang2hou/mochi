@@ -1,0 +1,24 @@
+# shimmer-text
+
+Short active-status text with a soft white shimmer sweep while work runs; customize color via `--shimmer-color`.
+
+Not for: static callouts (`badge`, `notice`), or long-form body text.
+
+```sh
+npx @fang2hou/mochi@latest add shimmer-text
+```
+
+Files: `shimmer-text.tsx`, `shimmer-text.css`. Comes with: `part`, `rest-unseen`.
+
+## Components
+
+- `ShimmerText`: plus the props of `<span>` and `render`
+  - `active?: boolean`: Animates a light sweep across the text. Fades out smoothly in place when turned off.
+
+## Sample
+
+```tsx
+import { ShimmerText } from "./shimmer-text";
+
+<ShimmerText>Thinking</ShimmerText>;
+```

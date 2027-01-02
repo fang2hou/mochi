@@ -1,0 +1,1 @@
+var e={texts:{name:`Stockage photos`,left:`5 Go libres`,little:`1 Go libre`}};export{e as default};

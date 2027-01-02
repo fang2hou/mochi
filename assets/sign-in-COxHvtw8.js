@@ -1,0 +1,1 @@
+var e={texts:{name:`김서연`,welcome:`반갑습니다, 서연 님`,signIn:`로그인`}};export{e as default};

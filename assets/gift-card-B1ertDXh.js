@@ -1,0 +1,1 @@
+var e={texts:{shop:`新南書局`,message:`謝謝你這陣子的照顧`,giver:`品妤`,currency:`TWD`,amount:1e3,purchase:380}};export{e as default};

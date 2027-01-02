@@ -1,0 +1,1 @@
+var e={texts:`咖啡沖煮中`};export{e as default};

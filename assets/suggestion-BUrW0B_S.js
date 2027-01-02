@@ -1,0 +1,1 @@
+var e={texts:[`Raccourcir`,`Traduire en anglais`,`En faire un e-mail`]};export{e as default};

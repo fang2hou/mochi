@@ -1,0 +1,1 @@
+var e={texts:{label:`Nouveaux clients`,unit:`comptes`,note:`+12 vs mois dernier`}};export{e as default};

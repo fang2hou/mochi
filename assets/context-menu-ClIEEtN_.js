@@ -1,0 +1,1 @@
+var e={texts:{file:`Plan.pdf`,open:`Ouvrir`,copy:`Copier`,print:`Imprimer`,remove:`Supprimer`}};export{e as default};

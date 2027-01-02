@@ -1,0 +1,1 @@
+var e={texts:{before:`각별한 성원에 깊이 감사드립니다.`,after:`늘 이용해 주셔서 고맙습니다.`,take:`이 문장으로 변경`}};export{e as default};

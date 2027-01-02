@@ -1,0 +1,1 @@
+import{Pd as e}from"./index-6fS1s7VO.js";var t=e(`postal`,[[`path`,{key:`bars`,d:`M3 4.5h18M3 11h18`}],[`path`,{key:`stem`,d:`M12 11v10`}]]);export{t};

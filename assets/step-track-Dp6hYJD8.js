@@ -1,0 +1,1 @@
+var e={texts:{label:`包裹`,packed:`已包裝`,way:`配送中`,there:`已送達`}};export{e as default};

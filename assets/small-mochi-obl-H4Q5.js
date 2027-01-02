@@ -1,0 +1,1 @@
+import{au as e,dr as t,fr as n,uu as r}from"./index-BuHgqjt0.js";var i=r(),a=n(t(),16);function o({className:t,...n}){return(0,i.jsxs)(`svg`,{"aria-hidden":!0,...n,className:e(`ui-small-mochi ui-chrome`,t),viewBox:`0 0 100 68`,children:[(0,i.jsx)(`path`,{d:a}),(0,i.jsx)(`circle`,{cx:`40`,cy:`36`,r:`4.5`}),(0,i.jsx)(`circle`,{cx:`62`,cy:`36`,r:`4.5`})]})}export{o as t};

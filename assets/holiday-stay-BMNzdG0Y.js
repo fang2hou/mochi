@@ -1,0 +1,1 @@
+var e={texts:{house:`호숫가 집`,nights:`3박`}};export{e as default};

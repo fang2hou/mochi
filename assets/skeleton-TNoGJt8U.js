@@ -1,0 +1,1 @@
+var e={texts:{name:`Emma Faure`,first:`Le point de vendredi`,second:`passe à 15 h.`}};export{e as default};

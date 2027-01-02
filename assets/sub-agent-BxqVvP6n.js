@@ -1,0 +1,1 @@
+var e={texts:[`Réserver hôtel`,`Prendre billets`]};export{e as default};

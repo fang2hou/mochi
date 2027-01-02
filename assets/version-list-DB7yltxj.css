@@ -1,0 +1,1 @@
+.pv-scene--version-list .ui-version-list{width:min(300px,100cqw - 20px)}@container pv-scene (width<300px){.pv-scene--version-list .ui-version-list{width:calc(100% - 12px)}}

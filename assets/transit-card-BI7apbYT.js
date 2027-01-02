@@ -1,0 +1,1 @@
+var e={texts:{currency:`EUR`,balance:18.5,fare:2.5,from:`Châtelet`,to:`Gare de Lyon`}};export{e as default};

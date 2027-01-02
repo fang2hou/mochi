@@ -1,0 +1,1 @@
+var e={texts:{approve:`승인`,later:`나중에`}};export{e as default};

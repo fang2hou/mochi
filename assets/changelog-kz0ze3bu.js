@@ -1,0 +1,1 @@
+var e={texts:{dark:`深色模式`,search:`搜尋更快`,drafts:`共用草稿`,isNew:`最新`}};export{e as default};

@@ -1,0 +1,1 @@
+import{Tr as e,Xi as t,Yi as n,n as r,uu as i}from"./index-BuHgqjt0.js";var a=i(),o=t({ja:{work:`翻訳中`},zh:{work:`翻译中`},en:{work:`Translating`}},`scenes/shimmer-text.texts`);function s(){let t=n(o);return(0,a.jsx)(r,{name:`shimmer-text`,ground:`sunken`,children:(0,a.jsx)(e,{children:t.work})})}export{s as default,o as texts};

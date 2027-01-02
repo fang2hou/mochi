@@ -1,0 +1,1 @@
+var e={texts:{label:`Code de vérification`,done:`Confirmé`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{points:`惠家點數`,gift:`禮物卡`,currency:`TWD`,total:1280,byPoints:320,byGift:500}};export{e as default};

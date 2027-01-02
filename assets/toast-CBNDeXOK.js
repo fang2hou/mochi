@@ -1,0 +1,1 @@
+var e={texts:{copied:`已複製連結`,saved:`筆記已儲存`}};export{e as default};

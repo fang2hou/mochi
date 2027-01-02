@@ -1,0 +1,1 @@
+var e={texts:{words:[`約在`,`星期一`,`星期五`,``],cancel:`取消`,send:`傳送`}};export{e as default};

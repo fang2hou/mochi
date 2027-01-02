@@ -1,0 +1,1 @@
+var e={texts:{request:`可以查看你的行事曆嗎？`,connect:`連接`,notNow:`暫不連接`,connected:`已連接`}};export{e as default};

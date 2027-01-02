@@ -1,0 +1,1 @@
+var e={texts:{gain:`折抵 $100`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{saved:`Visa 末四碼 4242`,wallet:`alipay`,cash:`超商代碼`}};export{e as default};

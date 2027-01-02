@@ -1,0 +1,1 @@
+import{du as e,n as t,no as n,r}from"./index-GCj3aPmc.js";var i=e();function a(){let e=r(260,260,500);return(0,i.jsx)(t,{name:`kbd`,beat:e,children:(0,i.jsx)(n,{keys:[`mod`,`K`]})})}export{a as default};

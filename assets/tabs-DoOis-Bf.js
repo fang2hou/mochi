@@ -1,0 +1,1 @@
+var e={texts:{label:`Réunion`,plan:`Plan`,people:`Équipe`,items:[[`10:00`,`Accueil`],[`10:15`,`Essais`],[`11:00`,`Questions`]]}};export{e as default};

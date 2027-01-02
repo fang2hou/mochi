@@ -1,0 +1,1 @@
+var e={texts:{title:`Objectifs`,draft:`Brouillon`,open:`Partagé`,publish:`Partager`}};export{e as default};

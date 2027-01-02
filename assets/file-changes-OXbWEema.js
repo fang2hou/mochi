@@ -1,0 +1,1 @@
+var e={texts:{edited:`報價表.csv`,added:`公告.md`}};export{e as default};

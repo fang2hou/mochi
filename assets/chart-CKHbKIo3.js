@@ -1,0 +1,1 @@
+var e={texts:{title:`이번 주 주문`,unit:`건`}};export{e as default};

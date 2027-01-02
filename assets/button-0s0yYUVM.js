@@ -1,0 +1,1 @@
+var e={texts:{approve:`Valider`,later:`Plus tard`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{dinner:`Dîner client`,missing:`Sans reçu`,attached:`Justificatif joint`,currency:`EUR`,rate:1}};export{e as default};

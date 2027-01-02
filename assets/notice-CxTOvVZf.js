@@ -1,0 +1,1 @@
+var e={texts:{title:`週六機房停電`,text:`下班前請先關機。`}};export{e as default};

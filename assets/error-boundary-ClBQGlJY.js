@@ -1,0 +1,1 @@
+var e={texts:{today:`오늘`,time:`오후 2:00`,what:`치과 예약`,retry:`재시도`}};export{e as default};

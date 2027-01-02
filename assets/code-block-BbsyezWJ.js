@@ -1,0 +1,1 @@
+var e={texts:{copy:`複製`,what:`紅茶`,where:`大廳`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{before:`À mardi au café habituel.`,after:`À jeudi au café habituel.`}};export{e as default};

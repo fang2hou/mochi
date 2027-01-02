@@ -1,0 +1,1 @@
+var e={texts:[`改短一點`,`翻成英文`,`改成信件格式`]};export{e as default};

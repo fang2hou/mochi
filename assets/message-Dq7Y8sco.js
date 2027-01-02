@@ -1,0 +1,1 @@
+var e={texts:{words:`整理好了！`,good:`有幫助`}};export{e as default};

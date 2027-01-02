@@ -1,0 +1,1 @@
+import{fu as e,ji as t,su as n}from"./index-DU5dCm-t.js";var r=e();function i({className:e,children:i,...a}){let o=i!=null;return(0,r.jsx)(t,{"aria-label":typeof i==`string`?i:void 0,...a,className:n(`ui-separator ui-chrome`,e),"data-labelled":o||void 0,children:o&&(0,r.jsx)(`span`,{className:`ui-separator__label`,children:i})})}export{i as t};

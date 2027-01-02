@@ -1,0 +1,1 @@
+var e={texts:{answer:`La salle est libre vendredi.`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{programme:`惠家點數`,digits:16,number:`2904182760395514`}};export{e as default};

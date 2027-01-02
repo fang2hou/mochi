@@ -1,0 +1,1 @@
+import{eo as e,lu as t,n,r}from"./index-CdAl2mnB.js";var i=t();function a(){let t=r(260,260,500);return(0,i.jsx)(n,{name:`kbd`,beat:t,children:(0,i.jsx)(e,{keys:[`mod`,`K`]})})}export{a as default};

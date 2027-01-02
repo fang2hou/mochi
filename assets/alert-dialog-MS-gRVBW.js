@@ -1,0 +1,1 @@
+var e={texts:{title:`사진 12장을 삭제할까요?`,cancel:`취소`,remove:`삭제`}};export{e as default};

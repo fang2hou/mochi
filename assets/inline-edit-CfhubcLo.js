@@ -1,0 +1,1 @@
+var e={texts:{chosen:`하반기`,rest:` 워크숍`,note:`6월 12일 작성`}};export{e as default};

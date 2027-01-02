@@ -1,0 +1,1 @@
+var e={texts:{title:`Commandes de la semaine`,unit:`commandes`}};export{e as default};

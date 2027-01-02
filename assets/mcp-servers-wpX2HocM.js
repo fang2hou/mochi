@@ -1,0 +1,1 @@
+var e={texts:{search:`Rechercher des pages`,remove:`Supprimer une page`,always:`Accepter`,ask:`Demander`,never:`Refuser`}};export{e as default};

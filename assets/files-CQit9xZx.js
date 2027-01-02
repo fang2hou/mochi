@@ -1,0 +1,1 @@
+var e={texts:{photo:`Terrasse.jpg`,plan:`Plan.pdf`}};export{e as default};

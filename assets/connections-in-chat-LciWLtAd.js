@@ -1,0 +1,1 @@
+var e={texts:{request:`캘린더를 봐도 될까요?`,connect:`연결`,notNow:`지금 안 함`,connected:`연결됨`}};export{e as default};

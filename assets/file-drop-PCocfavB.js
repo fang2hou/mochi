@@ -1,0 +1,1 @@
+var e={texts:{scan:`영수증.pdf`}};export{e as default};

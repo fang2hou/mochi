@@ -1,0 +1,1 @@
+var e={texts:[`한라 회의실`,`백두 회의실`,`설악 회의실`]};export{e as default};

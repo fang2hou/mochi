@@ -1,0 +1,1 @@
+var e={texts:{name:`Camille Moreau`,welcome:`Bon retour, Camille`,signIn:`Connexion`}};export{e as default};

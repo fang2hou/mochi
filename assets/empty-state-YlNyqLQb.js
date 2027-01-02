@@ -1,0 +1,1 @@
+var e={texts:{done:`全部處理完了，休息一下。`,short:`全部處理完了。`,write:`撰寫新郵件`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{currency:`KRW`,balance:18500,fare:1550,from:`시청`,to:`을지로입구`}};export{e as default};

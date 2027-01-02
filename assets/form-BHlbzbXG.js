@@ -1,0 +1,1 @@
+var e={texts:{name:`Nom`,nameValue:`Camille`,bring:`J’apporte`,bringValue:`Clafoutis`,send:`J’y serai`}};export{e as default};

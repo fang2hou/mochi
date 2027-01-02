@@ -1,0 +1,1 @@
+var e={texts:{post:[`Standard`,`Livré sous trois jours`],fast:[`Express`,`Livré demain matin`],pick:[`Retrait`,`Prêt à l’accueil aujourd’hui`]}};export{e as default};

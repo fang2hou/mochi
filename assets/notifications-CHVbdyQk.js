@@ -1,0 +1,1 @@
+var e={texts:{who:`周予安`,what:`茶水間有蛋糕喔`}};export{e as default};

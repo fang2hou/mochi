@@ -1,0 +1,1 @@
+import{Mu as e,Ti as t,ju as n}from"./index-glnm_Mig.js";var r=n();function i({className:n,children:i,...a}){let o=i!=null;return(0,r.jsx)(t,{"aria-label":typeof i==`string`?i:void 0,...a,className:e(`ui-separator ui-chrome`,n),"data-labelled":o||void 0,children:o&&(0,r.jsx)(`span`,{className:`ui-separator__label`,children:i})})}export{i as t};

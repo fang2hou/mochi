@@ -1,0 +1,1 @@
+var e={texts:{cake1:`Gâteau livré`,cake2:`Déjà coupé`,cake3:`Tout mangé`}};export{e as default};

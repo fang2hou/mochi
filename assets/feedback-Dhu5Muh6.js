@@ -1,0 +1,1 @@
+var e={texts:`Envoyer la demande`};export{e as default};

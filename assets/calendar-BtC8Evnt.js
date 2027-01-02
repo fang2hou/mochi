@@ -1,0 +1,1 @@
+import{t as e}from"./calendar-DcmmV4zt.js";import{Q as t,at as n,ju as r,n as i,t as a}from"./index-glnm_Mig.js";var o=r();function s(){let r=i(1100),s=n(),c=s.day===9||s.day===10?12:9;return(0,o.jsx)(a,{name:`calendar`,beat:r,children:(0,o.jsx)(e,{className:`pv-month`,value:t({...s,day:r===1?c+1:c}),onValueChange:()=>void 0})})}export{s as default};

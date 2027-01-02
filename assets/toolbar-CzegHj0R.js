@@ -1,0 +1,1 @@
+var e={texts:{bar:`Mise en forme`,bold:`Gras`,italic:`Italique`,underline:`Souligné`,strike:`Barré`,list:`Liste`,link:`Lien`}};export{e as default};

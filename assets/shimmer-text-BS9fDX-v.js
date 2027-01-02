@@ -1,0 +1,1 @@
+var e={texts:{work:`Traduction`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{rooms:[`Atelier`,`Verrière`,`Cèdre`],seats:[`8 places`,`4 places`,`12 places`]}};export{e as default};

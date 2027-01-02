@@ -1,0 +1,1 @@
+var e={texts:{statement:`6월 3일에 오픈합니다.`,source:`회의`,before:`좋습니다, `,words:`6월 3일 오픈`,after:`으로 하죠!`}};export{e as default};

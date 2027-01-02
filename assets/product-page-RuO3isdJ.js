@@ -1,0 +1,1 @@
+var e={texts:{color:`顏色`,sage:`灰綠`,navy:`藏青`,rust:`鏽紅`}};export{e as default};

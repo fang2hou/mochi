@@ -1,0 +1,1 @@
+var e={"data-1p-ignore":`true`,"data-lpignore":`true`,"data-form-type":`other`,"data-bwignore":`true`};export{e as t};

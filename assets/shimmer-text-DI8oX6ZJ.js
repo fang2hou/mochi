@@ -1,0 +1,1 @@
+import{Ji as e,Tr as t,Yi as n,ju as r,t as i}from"./index-glnm_Mig.js";var a=r(),o=n({ja:{work:`翻訳中`},zh:{work:`翻译中`},en:{work:`Translating`}},`scenes/shimmer-text.texts`);function s(){let n=e(o);return(0,a.jsx)(i,{name:`shimmer-text`,ground:`sunken`,children:(0,a.jsx)(t,{children:n.work})})}export{s as default,o as texts};

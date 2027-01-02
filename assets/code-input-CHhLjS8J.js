@@ -1,0 +1,1 @@
+var e={texts:{label:`驗證碼`,done:`已驗證`}};export{e as default};

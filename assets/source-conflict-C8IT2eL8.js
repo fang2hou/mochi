@@ -1,0 +1,1 @@
+var e={texts:{question:`晚餐有幾位？`,list:`名單`,call:`通話`,twelve:`12 位`,fifteen:`15 位`,use:`採用`}};export{e as default};

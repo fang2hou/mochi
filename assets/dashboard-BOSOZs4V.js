@@ -1,0 +1,1 @@
+var e={texts:{sales:`本週銷售額`,currency:`TWD`,rate:30}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{label:`Deux boutiques`,near:`Grain & Filtre`,far:`Halle Centrale`,shipping:`Livraison`,prices:{near:48,far:44},shippings:{near:0,far:9},write:e=>e<0?`−${-e} €`:`${e} €`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{a:`Camille Moreau`,b:`Inès Chevalier`,c:`Théo Marchand`,d:`Julien Lefèvre`,three:`3 personnes`,four:`4 personnes`}};export{e as default};

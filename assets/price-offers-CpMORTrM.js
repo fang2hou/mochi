@@ -1,0 +1,1 @@
+var e={texts:{label:`兩家比價`,near:`青焙選物`,far:`開木市集`,shipping:`運費`,prices:{near:680,far:620},shippings:{near:0,far:100},write:e=>e<0?`−NT$${-e}`:`NT$${e}`}};export{e as default};

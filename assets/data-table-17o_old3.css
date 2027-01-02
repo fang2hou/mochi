@@ -1,0 +1,1 @@
+.pv-ledger{zoom:.9;position:absolute;inset-block-start:20px;inset-inline:22px}.pv-ledger :is(.ui-table__head,.ui-table__cell){padding-inline:8px}@container pv-scene (width<220px){.pv-ledger{zoom:.66;inset-block-start:12px;inset-inline:10px}}

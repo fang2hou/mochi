@@ -1,0 +1,1 @@
+var e={texts:{name:`Petites rues`,ferry:`Le bac de 6 h 10`}};export{e as default};

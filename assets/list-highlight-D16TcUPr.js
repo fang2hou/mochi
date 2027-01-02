@@ -1,0 +1,1 @@
+var e={texts:{day:[`晨會`,`午餐`,`喝咖啡`]}};export{e as default};

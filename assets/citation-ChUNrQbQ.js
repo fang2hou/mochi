@@ -1,0 +1,1 @@
+var e={texts:{said:`6월 18일 회식`,title:`상반기 팀 회식`,place:`사내 공지`,quote:`“18일 금요일 오후 7시, 옥상 테라스”`}};export{e as default};

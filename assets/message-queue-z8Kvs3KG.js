@@ -1,0 +1,1 @@
+var e={texts:[`전체 메일 발송`,`점심 도시락 주문`,`회의실 예약`]};export{e as default};

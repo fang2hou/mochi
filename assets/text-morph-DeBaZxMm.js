@@ -1,0 +1,1 @@
+var e={texts:{sales:`이번 달 매출`,before:`₩421,800`,after:`₩438,650`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{query:`not`,items:[`Notes de réunion`,`Notifications`,`Nouvelle note`],group:`Résultats`,shortcutKeys:[`M`,`G`,`T`]}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{today:`Aujourd’hui`,time:`14:00`,what:`Dentiste`,retry:`Réessayer`}};export{e as default};

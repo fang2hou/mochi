@@ -1,0 +1,1 @@
+var e={texts:{bowl:`Bol bleu`,cup:`Tasse en grès`,pack:`À traiter`,way:`En route`}};export{e as default};

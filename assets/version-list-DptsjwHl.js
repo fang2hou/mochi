@@ -1,0 +1,1 @@
+var e={texts:{shorter:`Plus court`,nicer:`Ton plus chaleureux`,first:`Premier jet`}};export{e as default};

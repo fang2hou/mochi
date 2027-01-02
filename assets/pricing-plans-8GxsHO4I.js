@@ -1,0 +1,1 @@
+var e={texts:{paid:`Facturation`,monthly:`Mensuel`,yearly:`Annuel`,each:`par personne par mois`,currency:`EUR`,rate:1}};export{e as default};

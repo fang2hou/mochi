@@ -1,0 +1,1 @@
+var e={texts:[`Léa M`,`Léa Ma`,`Léa Mart`,`Léa Martin`]};export{e as default};

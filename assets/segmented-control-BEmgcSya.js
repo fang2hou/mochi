@@ -1,0 +1,1 @@
+var e={texts:{label:`기간`,day:`일`,week:`주`,month:`월`}};export{e as default};

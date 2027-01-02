@@ -1,0 +1,1 @@
+import{Yn as e,_ as t,lu as n,n as r}from"./index-CdAl2mnB.js";var i=n();function a(){return(0,i.jsx)(r,{name:`voice-avatar`,ground:`desk`,children:(0,i.jsx)(e,{state:`speaking`,paused:t()})})}export{a as default};

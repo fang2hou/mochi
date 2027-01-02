@@ -1,0 +1,1 @@
+var e={texts:{before:`Nous vous témoignons notre profonde gratitude.`,after:`Merci de votre confiance.`,take:`Prendre`}};export{e as default};

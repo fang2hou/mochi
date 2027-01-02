@@ -1,0 +1,1 @@
+import{ia as e,lu as t,n,r,ra as i}from"./index-CdAl2mnB.js";var a=t();function o(){let t=r(1300);return(0,a.jsx)(n,{name:`agent-icons`,beat:t,ground:`gold`,children:(0,a.jsxs)(`div`,{className:`pv-two-of-them`,children:[(0,a.jsx)(i,{size:148,strokeWidth:1.5}),(0,a.jsx)(e,{size:76,strokeWidth:1.9})]})})}export{o as default};

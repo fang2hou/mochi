@@ -1,0 +1,1 @@
+var e={texts:`고정`};export{e as default};

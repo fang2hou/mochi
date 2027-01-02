@@ -1,0 +1,1 @@
+var e={texts:{when:[`일시`,`금요일 오후 6시`,`금요일 오후 7시`],where:[`장소`,`화덕피자집`],who:[`인원`,`12명`]}};export{e as default};

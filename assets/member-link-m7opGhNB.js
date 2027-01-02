@@ -1,0 +1,1 @@
+var e={texts:{programme:`Points Valprix`,digits:13,number:`2913048572164`}};export{e as default};

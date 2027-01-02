@@ -1,0 +1,1 @@
+var e={texts:{shop:`청계문고`,message:`항상 고마워요`,giver:`서연`,currency:`KRW`,amount:5e4,purchase:18e3}};export{e as default};

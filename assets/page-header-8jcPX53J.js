@@ -1,0 +1,1 @@
+var e={texts:{title:`목표`,draft:`초안`,open:`공유됨`,publish:`공유`}};export{e as default};

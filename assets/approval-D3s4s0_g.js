@@ -1,0 +1,1 @@
+var e={texts:{ask:`Envoyer la facture ?`,yes:`Envoyer`,no:`Attendre`,done:`Envoyée`}};export{e as default};

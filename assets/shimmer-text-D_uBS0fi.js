@@ -1,0 +1,1 @@
+import{Ji as e,Yi as t,lu as n,n as r,wr as i}from"./index-CdAl2mnB.js";var a=n(),o=t({ja:{work:`翻訳中`},zh:{work:`翻译中`},en:{work:`Translating`}},`scenes/shimmer-text.texts`);function s(){let t=e(o);return(0,a.jsx)(r,{name:`shimmer-text`,ground:`sunken`,children:(0,a.jsx)(i,{children:t.work})})}export{s as default,o as texts};

@@ -1,0 +1,1 @@
+var e={texts:{label:`與花藝師通話`,said:`拜託不要選味道太濃的花材。`,mark:`避免濃烈花香`}};export{e as default};

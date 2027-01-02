@@ -1,0 +1,1 @@
+var e={texts:{before:`明天見！`,day:`今天`,after:`早安！`}};export{e as default};

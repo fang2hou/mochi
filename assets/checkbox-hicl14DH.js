@@ -1,0 +1,1 @@
+var e={texts:{room:`회의실 예약`,slides:`발표 자료 인쇄`,invite:`초대장 발송`}};export{e as default};

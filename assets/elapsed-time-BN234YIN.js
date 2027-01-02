@@ -1,0 +1,1 @@
+var e={texts:`커피 내리는 중`};export{e as default};

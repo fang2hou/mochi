@@ -1,0 +1,1 @@
+var e={texts:{ask:`On apporte quoi ?`,one:`Croissants`,other:`Fruits`,own:`Autre chose…`}};export{e as default};

@@ -1,0 +1,1 @@
+import{aa as e,ia as t,n,r,uu as i}from"./index-BuHgqjt0.js";var a=i();function o(){let i=r(1300);return(0,a.jsx)(n,{name:`agent-icons`,beat:i,ground:`gold`,children:(0,a.jsxs)(`div`,{className:`pv-two-of-them`,children:[(0,a.jsx)(t,{size:148,strokeWidth:1.5}),(0,a.jsx)(e,{size:76,strokeWidth:1.9})]})})}export{o as default};

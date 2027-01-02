@@ -1,0 +1,1 @@
+var e={texts:{photo:`옥상 테라스.jpg`,plan:`평면도.pdf`}};export{e as default};

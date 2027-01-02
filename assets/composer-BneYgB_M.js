@@ -1,0 +1,1 @@
+var e={texts:{half:`訂餐廳`,whole:`訂餐廳 6 個人的位子`,attach:`附加檔案`}};export{e as default};

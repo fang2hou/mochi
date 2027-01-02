@@ -1,0 +1,1 @@
+var e={texts:{work:`翻譯中`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{train:`Train pour Nantes`,meeting:`Réunion`}};export{e as default};

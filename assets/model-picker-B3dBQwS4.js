@@ -1,0 +1,1 @@
+var e={texts:{levels:[[`輕快`,`快速回覆`],[`均衡`,`日常工作`],[`深入`,`處理難題`]]}};export{e as default};

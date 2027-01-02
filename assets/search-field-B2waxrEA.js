@@ -1,0 +1,1 @@
+var e={texts:{word:`로고`,files:[`로고 시안`,`로고 흰색 배경`,`로고 견적서`]}};export{e as default};

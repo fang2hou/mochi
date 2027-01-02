@@ -1,0 +1,1 @@
+var e={texts:{month:`Mois`,orders:`Commandes`,sales:`Ventes`,months:[`Sept.`,`Oct.`,`Nov.`,`Déc.`]}};export{e as default};

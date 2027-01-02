@@ -1,0 +1,1 @@
+var e={texts:{photo:`頂樓露台.jpg`,plan:`平面圖.pdf`}};export{e as default};

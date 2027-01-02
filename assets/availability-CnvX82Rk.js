@@ -1,0 +1,1 @@
+var e={texts:{one:`冠宇`,other:`哲維`}};export{e as default};

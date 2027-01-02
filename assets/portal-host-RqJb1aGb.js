@@ -1,0 +1,1 @@
+var e={texts:{rest:`休息一下`,later:[`5 分鐘`,`10 分鐘`],more:`延長`}};export{e as default};

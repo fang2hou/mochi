@@ -1,0 +1,1 @@
+var e={texts:{steps:`Étapes de commande`,basket:`Panier`,delivery:`Livraison`,payment:`Paiement`,beanie:`Bonnet côtelé`,oneSize:`Taille unique`,currency:`EUR`,sum:112}};export{e as default};

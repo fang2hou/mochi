@@ -1,0 +1,1 @@
+var e={texts:{paid:`결제 주기`,monthly:`월간`,yearly:`연간`,each:`1인당 매월`,currency:`KRW`,rate:1e3}};export{e as default};

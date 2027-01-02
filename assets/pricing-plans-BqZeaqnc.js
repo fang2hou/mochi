@@ -1,0 +1,1 @@
+var e={texts:{paid:`計費週期`,monthly:`月繳`,yearly:`年繳`,each:`每人每月`,currency:`TWD`,rate:30}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:`퇴근 시간`};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{photo:`Sortie.jpg`,file:`Devis salle.pdf`}};export{e as default};

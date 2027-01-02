@@ -1,0 +1,1 @@
+var e={texts:{title:`Déménagement`,steps:[`Choisir le transporteur`,`Faire les cartons`,`Prévenir les clients`]}};export{e as default};

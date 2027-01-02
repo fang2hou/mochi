@@ -1,0 +1,1 @@
+var e={texts:{label:`摘自通話`,wish:`需求`,limit:`限制`,question:`待確認`,window:`靠窗的辦公桌`,budget:`上限 NT$48,000`,dog:`可以帶狗上班嗎？`}};export{e as default};

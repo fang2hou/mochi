@@ -1,0 +1,1 @@
+var e={texts:{report:`每週報告`,invoices:`請款單核對`,travel:`出差申請`}};export{e as default};

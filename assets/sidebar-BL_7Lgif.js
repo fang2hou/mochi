@@ -1,0 +1,1 @@
+var e={texts:{inbox:`Réception`,today:`Aujourd’hui`,minutes:`Comptes rendus`,members:`Membres`,starred:`Favoris`}};export{e as default};

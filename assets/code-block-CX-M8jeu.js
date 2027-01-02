@@ -1,0 +1,1 @@
+var e={texts:{copy:`복사`,what:`녹차`,where:`로비`}};export{e as default};

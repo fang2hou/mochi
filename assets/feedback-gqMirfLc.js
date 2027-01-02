@@ -1,0 +1,1 @@
+var e={texts:`요청 보내기`};export{e as default};

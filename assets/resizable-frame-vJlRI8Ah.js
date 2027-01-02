@@ -1,0 +1,1 @@
+var e={texts:{line:`따뜻한 커피 내렸습니다.`}};export{e as default};

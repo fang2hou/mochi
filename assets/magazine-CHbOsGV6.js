@@ -1,0 +1,1 @@
+var e={texts:{name:`골목수첩`,ferry:`오전 6시 10분 연락선`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{line:`剛沖好一壺熱騰騰的咖啡。`}};export{e as default};

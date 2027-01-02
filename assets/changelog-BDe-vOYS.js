@@ -1,0 +1,1 @@
+var e={texts:{dark:`Mode sombre`,search:`Recherche rapide`,drafts:`Brouillon commun`,isNew:`Nouveau`}};export{e as default};

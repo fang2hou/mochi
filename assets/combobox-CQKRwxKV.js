@@ -1,0 +1,1 @@
+var e={texts:{first:`臺`,word:`臺北`,stations:[`臺北車站`,`臺北橋`,`臺中車站`,`臺南車站`]}};export{e as default};

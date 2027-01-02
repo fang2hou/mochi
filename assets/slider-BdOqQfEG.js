@@ -1,0 +1,1 @@
+var e={texts:{length:`Durée de la réunion`,minutes:`min`}};export{e as default};

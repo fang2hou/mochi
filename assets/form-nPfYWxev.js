@@ -1,0 +1,1 @@
+var e={texts:{name:`姓名`,nameValue:`陳怡君`,bring:`我會帶`,bringValue:`檸檬塔`,send:`我會出席`}};export{e as default};

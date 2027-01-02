@@ -1,0 +1,1 @@
+var e={texts:{title:`Des réunions qui finissent à l’heure`,text:`Écrivez en une phrase ce qui aura changé à la sortie.`,mark:`ce qui aura changé à la sortie`}};export{e as default};

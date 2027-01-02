@@ -1,0 +1,1 @@
+var e={texts:{copy:`Copier`,what:`Café`,where:`Accueil`}};export{e as default};

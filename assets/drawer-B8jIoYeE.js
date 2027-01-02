@@ -1,0 +1,1 @@
+var e={texts:{title:`부산 출장`,items:[[`KTX`,`₩119,600`],[`숙박`,`₩110,000`]],total:[`합계`,`₩229,600`]}};export{e as default};

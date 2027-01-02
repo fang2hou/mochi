@@ -1,0 +1,1 @@
+import{t as e}from"./pagination-DkChTIZg.js";import{lu as t,n,r}from"./index-CM4ERr-A.js";var i=t();function a(){let t=r(520,520,700),a=[3,4,8,9][t]??3;return(0,i.jsx)(n,{name:`pagination`,beat:t,ground:`desk`,children:(0,i.jsx)(e,{form:`full`,page:a,pageCount:12})})}export{a as default};

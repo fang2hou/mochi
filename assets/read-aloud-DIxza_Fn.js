@@ -1,0 +1,1 @@
+var e={texts:{answer:`금요일 오후에 회의실이 비어 있어요.`}};export{e as default};

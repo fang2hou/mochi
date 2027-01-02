@@ -1,0 +1,1 @@
+var e={texts:`Épingler`};export{e as default};

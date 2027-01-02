@@ -1,0 +1,1 @@
+var e={texts:{shorter:`더 짧게`,nicer:`부드러운 말투로`,first:`초안`}};export{e as default};

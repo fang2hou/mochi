@@ -1,0 +1,1 @@
+.pv-scene--pagination .ui-pagination{zoom:1.2}@container pv-scene (width<380px){.pv-scene--pagination .ui-pagination__body>.ui-icon-button{display:none}}@container pv-scene (width<220px){.pv-scene--pagination .ui-pagination{zoom:1}}

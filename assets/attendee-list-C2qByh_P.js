@@ -1,0 +1,1 @@
+var e={texts:{one:`김서연`,other:`박지훈`,third:`정현우`}};export{e as default};

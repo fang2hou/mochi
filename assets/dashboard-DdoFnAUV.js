@@ -1,0 +1,1 @@
+var e={texts:{sales:`Ventes cette semaine`,currency:`EUR`,rate:1}};export{e as default};

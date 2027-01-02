@@ -1,0 +1,1 @@
+var e={texts:{courses:[`Entrées`,`Plats`,`Desserts`,`Café`]}};export{e as default};

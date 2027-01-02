@@ -1,0 +1,1 @@
+var e={texts:{name:`김서연`,first:`금요일 회의 시간이`,second:`오후 3시로 바뀌었어요.`}};export{e as default};

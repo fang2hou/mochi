@@ -1,0 +1,1 @@
+var e={texts:{home:`Accueil`,levels:[`Ventes`,`Clients`,`2026`],page:`Salon`}};export{e as default};

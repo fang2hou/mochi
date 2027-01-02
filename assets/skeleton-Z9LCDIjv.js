@@ -1,0 +1,1 @@
+var e={texts:{name:`林佳穎`,first:`週五例會改到`,second:`下午 3 點開始。`}};export{e as default};

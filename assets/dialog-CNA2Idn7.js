@@ -1,0 +1,1 @@
+var e={texts:{title:`전원에게 발송할까요?`,text:`128명에게 이메일이 전송됩니다.`,cancel:`취소`,send:`발송`}};export{e as default};

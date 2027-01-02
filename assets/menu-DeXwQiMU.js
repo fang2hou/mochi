@@ -1,0 +1,1 @@
+var e={texts:{file:`Devis.pdf`,more:`Plus`,rename:`Renommer`,share:`Partager`,copy:`Dupliquer`,remove:`Supprimer`}};export{e as default};

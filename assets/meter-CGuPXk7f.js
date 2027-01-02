@@ -1,0 +1,1 @@
+var e={texts:{name:`사진 저장 공간`,left:`5GB 남음`,little:`1GB 남음`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:[`숙소 예약`,`승차권 예매`]};export{e as default};

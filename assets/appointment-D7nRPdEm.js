@@ -1,0 +1,1 @@
+var e={texts:{free:`週二可預約時段`}};export{e as default};

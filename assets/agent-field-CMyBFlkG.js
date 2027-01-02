@@ -1,0 +1,1 @@
+var e={texts:{phone:`전화번호`,value:`555-0178`,other:`555-0173`,asks:`끝자리가 8인가요, 3인가요?`}};export{e as default};

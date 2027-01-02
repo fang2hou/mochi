@@ -1,0 +1,1 @@
+var e={texts:{notes:[`Anniv de Léa`,`Papier imprimante`,`Plan des bureaux`],note:`Toit à 19 h. Motus devant Léa !`}};export{e as default};

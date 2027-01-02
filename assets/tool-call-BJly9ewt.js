@@ -1,0 +1,1 @@
+var e={texts:{call:`已查詢天氣`,found:`臺北`,value:`晴朗，22°C`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{words:[`Dis à Camille `,`que j’arrive `,`en retard`],stop:`Annuler`,keep:`Garder`}};export{e as default};

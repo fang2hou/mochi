@@ -1,0 +1,1 @@
+var e={texts:{label:`Colis`,packed:`Préparé`,way:`En route`,there:`Livré`}};export{e as default};

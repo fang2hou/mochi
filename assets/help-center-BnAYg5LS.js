@@ -1,0 +1,1 @@
+var e={texts:{word:`手機遺失`,answer:`使用復原碼登入`,other:`設定新手機`}};export{e as default};

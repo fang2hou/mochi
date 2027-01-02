@@ -1,0 +1,1 @@
+var e={texts:{path:[`도쿄도`,`시부야구`,`진구마에`]}};export{e as default};

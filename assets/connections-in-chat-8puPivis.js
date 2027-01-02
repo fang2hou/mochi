@@ -1,0 +1,1 @@
+var e={texts:{request:`Puis-je voir l’agenda ?`,connect:`Associer`,notNow:`Pas maintenant`,connected:`Associé`}};export{e as default};

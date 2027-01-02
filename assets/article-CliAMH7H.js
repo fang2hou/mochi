@@ -1,0 +1,1 @@
+var e={texts:{title:`Rues tamisées, ciel étoilé`,minutes:`5 min de lecture`}};export{e as default};

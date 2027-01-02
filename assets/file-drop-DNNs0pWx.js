@@ -1,0 +1,1 @@
+var e={texts:{scan:`Reçu.pdf`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{courses:[`前菜`,`主餐`,`甜點`,`咖啡`]}};export{e as default};

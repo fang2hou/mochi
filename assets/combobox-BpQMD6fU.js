@@ -1,0 +1,1 @@
+var e={texts:{first:`강`,word:`강남`,stations:[`강남역`,`강남구청역`,`강변역`,`강동역`]}};export{e as default};

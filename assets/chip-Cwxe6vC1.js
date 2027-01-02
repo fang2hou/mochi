@@ -1,0 +1,1 @@
+var e={texts:[`Clara`,`Lucas`,`Inès`,`Théo`]};export{e as default};

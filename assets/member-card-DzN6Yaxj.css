@@ -1,0 +1,1 @@
+.pv-scene--member-card .ui-card-wallet{--head:44px;width:min(84cqw,300px);margin-block-start:10px}.pv-scene--member-card{align-items:start}@container pv-scene (width<220px){.pv-scene--member-card .ui-card-wallet{--head:36px}.pv-scene--member-card .ui-card-wallet__pocket>.ui-button{padding-inline:var(--space-3);font-size:var(--text-label)}}

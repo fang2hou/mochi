@@ -1,0 +1,1 @@
+var e={texts:{label:`참석자`,unit:`명`}};export{e as default};

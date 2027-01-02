@@ -1,0 +1,1 @@
+import{Au as e,Cr as t,t as n}from"./index-BQNLF7kw.js";var r=e();function i(){return(0,r.jsx)(n,{name:`spinner`,ground:`sunken`,children:(0,r.jsx)(t,{})})}export{i as default};

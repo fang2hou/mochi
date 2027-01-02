@@ -1,0 +1,1 @@
+import{fu as e,n as t,r as n,ut as r}from"./index-DU5dCm-t.js";var i=e();function a(){let e=n(160,1200);return(0,i.jsx)(t,{name:`switch`,beat:e,ground:`sunken`,children:(0,i.jsx)(r,{checked:e===2,"data-held":e===1?``:void 0})})}export{a as default};

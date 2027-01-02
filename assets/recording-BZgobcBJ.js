@@ -1,0 +1,1 @@
+var e={texts:{label:`Appel avec la fleuriste`,said:`Évitez juste ce qui sent trop fort, s’il vous plaît.`,mark:`Pas de parfum fort`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{words:`C’est prêt !`,good:`Bien`}};export{e as default};

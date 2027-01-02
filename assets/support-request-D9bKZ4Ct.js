@@ -1,0 +1,1 @@
+var e={texts:{ask:`Ce n’est pas le bon mug.`,answer:`Le bon est en route.`,customer:`Élise`,me:`Thomas`,waiting:`En attente`,solved:`Résolu`}};export{e as default};

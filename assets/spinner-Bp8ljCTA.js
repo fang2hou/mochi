@@ -1,0 +1,1 @@
+import{ju as e,t,wr as n}from"./index-glnm_Mig.js";var r=e();function i(){return(0,r.jsx)(t,{name:`spinner`,ground:`sunken`,children:(0,r.jsx)(n,{})})}export{i as default};

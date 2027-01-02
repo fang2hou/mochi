@@ -1,0 +1,1 @@
+var e={texts:{word:`Logo`,files:[`Logo 初稿`,`Logo 反白版`,`Logo 請款單`]}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{length:`회의 시간`,minutes:`분`}};export{e as default};

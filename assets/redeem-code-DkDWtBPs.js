@@ -1,0 +1,1 @@
+var e={texts:{gain:`₩3,000 할인`}};export{e as default};

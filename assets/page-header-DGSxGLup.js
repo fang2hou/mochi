@@ -1,0 +1,1 @@
+var e={texts:{title:`年度目標`,draft:`草稿`,open:`已共用`,publish:`共用`}};export{e as default};

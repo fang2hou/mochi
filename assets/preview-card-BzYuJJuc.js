@@ -1,0 +1,1 @@
+var e={texts:{text:[`Demander les clés à `,`Emma`,`.`],name:`Emma Martin`,place:[`Accueil`,`3e étage`],phone:[`Poste`,`8021`]}};export{e as default};

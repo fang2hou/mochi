@@ -1,0 +1,1 @@
+var e={texts:`釘選`};export{e as default};

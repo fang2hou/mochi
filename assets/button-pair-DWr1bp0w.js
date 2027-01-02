@@ -1,0 +1,1 @@
+var e={texts:{lunch:`一起吃午餐？`,no:`改天`,yes:`一起去`}};export{e as default};

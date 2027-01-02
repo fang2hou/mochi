@@ -1,0 +1,1 @@
+var e={texts:{menus:[`檔案`,`編輯`,`檢視`],items:[`復原`,`重做`,`尋找…`]}};export{e as default};

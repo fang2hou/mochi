@@ -1,0 +1,1 @@
+var e={texts:{trip:`部門秋季旅遊`,when:`10月18日，日月潭`}};export{e as default};

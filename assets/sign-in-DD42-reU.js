@@ -1,0 +1,1 @@
+var e={texts:{name:`陳品妤`,welcome:`歡迎回來，品妤`,signIn:`登入`}};export{e as default};

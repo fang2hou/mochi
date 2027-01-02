@@ -1,0 +1,1 @@
+var e={texts:{one:`Camille Laurent`,other:`Sarah Benali`,third:`Julien Pelletier`}};export{e as default};

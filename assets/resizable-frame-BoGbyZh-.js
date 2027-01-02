@@ -1,0 +1,1 @@
+var e={texts:{line:`Le café chaud est prêt.`}};export{e as default};

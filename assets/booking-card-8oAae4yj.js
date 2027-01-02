@@ -1,0 +1,1 @@
+var e={texts:{train:`Train du matin`,from:`Paris`,to:`Nantes`,seat:`Place`,seatValue:`12A, fenêtre`}};export{e as default};

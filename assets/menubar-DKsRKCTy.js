@@ -1,0 +1,1 @@
+var e={texts:{menus:[`Fichier`,`Édition`,`Affichage`],items:[`Annuler`,`Rétablir`,`Rechercher…`]}};export{e as default};

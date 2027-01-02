@@ -1,0 +1,1 @@
+var e={texts:{scan:`收據.pdf`}};export{e as default};

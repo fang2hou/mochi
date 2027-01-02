@@ -1,0 +1,1 @@
+var e={texts:{headline:`Triés au réveil`}};export{e as default};

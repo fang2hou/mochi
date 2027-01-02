@@ -1,0 +1,1 @@
+var e={texts:{points:`Points Valprix`,gift:`Carte cadeau`,currency:`EUR`,total:48,byPoints:6.4,byGift:25}};export{e as default};

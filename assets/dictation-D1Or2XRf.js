@@ -1,0 +1,1 @@
+var e={texts:{words:[`서연 님께 `,`조금 늦는다고 `,`전해 주세요`],stop:`취소`,keep:`유지`}};export{e as default};

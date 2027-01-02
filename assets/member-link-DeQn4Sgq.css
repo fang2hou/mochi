@@ -1,0 +1,1 @@
+.pv-scene--member-link .ui-member-link{width:min(92cqw,320px)}@container pv-scene (width<220px){.pv-scene--member-link .ui-member-link{width:234px;translate:calc(50cqw - 50% - 14px) 6px}.pv-scene--member-link :is(.ui-member-link__head,.ui-member-link__answer,.ui-member-link__count,.ui-icon-button,.ui-field__label,.ui-field__message){display:none}}

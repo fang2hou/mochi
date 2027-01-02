@@ -1,0 +1,1 @@
+var e={texts:{done:`Tout est traité. Pause café.`,short:`Tout est fait.`,write:`Écrire un e-mail`}};export{e as default};

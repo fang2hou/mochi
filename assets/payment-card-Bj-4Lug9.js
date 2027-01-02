@@ -1,0 +1,1 @@
+var e={texts:{holder:`KIM SEOYEON`}};export{e as default};

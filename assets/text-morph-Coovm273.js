@@ -1,0 +1,1 @@
+var e={texts:{sales:`本月營收`,before:`NT$421,800`,after:`NT$438,650`}};export{e as default};

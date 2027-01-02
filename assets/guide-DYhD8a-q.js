@@ -1,0 +1,1 @@
+var e={texts:{question:`Page utile ?`,thanks:`Merci`,next:`Suivant`,nextPage:`Remboursements`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{bell:`Alertes`,quiet:`Muet`,until:`Jusqu’à 18 h`}};export{e as default};

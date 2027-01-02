@@ -1,0 +1,1 @@
+var e={texts:{shorter:`精簡篇幅`,nicer:`語氣更親切`,first:`初稿`}};export{e as default};

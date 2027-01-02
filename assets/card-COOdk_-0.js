@@ -1,0 +1,1 @@
+var e={texts:{trip:`Séminaire d’automne`,when:`16 oct., Annecy`}};export{e as default};

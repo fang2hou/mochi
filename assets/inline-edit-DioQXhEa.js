@@ -1,0 +1,1 @@
+var e={texts:{chosen:`夏季`,rest:`員工旅遊`,note:`建立於 6月12日`}};export{e as default};

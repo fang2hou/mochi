@@ -1,0 +1,1 @@
+var e={texts:{path:[`Tokyo`,`Shibuya`,`Jingumae`]}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{question:`저녁 식사 몇 명?`,list:`명단`,call:`통화`,twelve:`12명`,fifteen:`15명`,use:`선택`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{first:`B`,word:`Bel`,stations:[`Belleville`,`Belfort`,`Bordeaux`,`Brest`]}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{lunch:`같이 점심?`,no:`다음에`,yes:`좋아요`}};export{e as default};

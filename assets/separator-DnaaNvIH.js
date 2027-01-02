@@ -1,0 +1,1 @@
+var e={texts:{food:[[`Velouté de tomates`,`6 €`],[`Salade césar`,`9 €`]],drink:[`Café ou thé`,`offert`]}};export{e as default};

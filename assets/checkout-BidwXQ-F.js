@@ -1,0 +1,1 @@
+var e={texts:{steps:`결제 단계`,basket:`장바구니`,delivery:`배송`,payment:`결제`,beanie:`리브 비니`,oneSize:`원사이즈`,currency:`KRW`,sum:125e3}};export{e as default};

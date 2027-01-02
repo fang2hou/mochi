@@ -1,0 +1,1 @@
+var e={texts:{text:[`鑰匙請找`,`雅筑`,`拿。`],name:`許雅筑`,place:[`總務櫃檯`,`3 樓`],phone:[`分機`,`8021`]}};export{e as default};

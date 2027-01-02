@@ -1,0 +1,1 @@
+var e={texts:{house:`Maison au bord du lac`,nights:`3 nuits`}};export{e as default};

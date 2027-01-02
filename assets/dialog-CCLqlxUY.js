@@ -1,0 +1,1 @@
+var e={texts:{title:`Envoyer à tout le monde ?`,text:`128 personnes recevront un e-mail.`,cancel:`Annuler`,send:`Envoyer`}};export{e as default};

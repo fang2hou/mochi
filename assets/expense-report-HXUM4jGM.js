@@ -1,0 +1,1 @@
+var e={texts:{dinner:`고객사 만찬`,missing:`미첨부`,attached:`첨부됨`,currency:`KRW`,rate:1e3}};export{e as default};

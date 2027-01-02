@@ -1,0 +1,1 @@
+var e={texts:{mentions:`Mentions`,night:`Silence la nuit`,weekly:`Résumé hebdo`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{save:`Ajouter aux favoris`,sweater:`Pull laine`,shirt:`Chemise oxford`,beanie:`Bonnet côtelé`,currency:`EUR`,prices:[85,59,29]}};export{e as default};

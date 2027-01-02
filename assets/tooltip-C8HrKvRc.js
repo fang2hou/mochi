@@ -1,0 +1,1 @@
+var e={texts:{reply:`Répondre`,archive:`Archiver`,star:`Suivre`,remove:`Supprimer`}};export{e as default};

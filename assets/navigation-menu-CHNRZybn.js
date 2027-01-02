@@ -1,0 +1,1 @@
+var e={texts:{names:[`Produit`,`Ressources`],items:[`Guides`,`Formations`,`Centre d’aide`]}};export{e as default};

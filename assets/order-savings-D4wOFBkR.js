@@ -1,0 +1,1 @@
+var e={texts:{points:`태성포인트`,gift:`기프트카드`,currency:`KRW`,total:38e3,byPoints:3200,byGift:2e4}};export{e as default};

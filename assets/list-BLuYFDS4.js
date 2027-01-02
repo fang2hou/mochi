@@ -1,0 +1,1 @@
+var e={texts:[[`Plan de l’an prochain`,`Emma, ce matin`],[`Déménagement bureaux`,`Hier`],[`Supports de formation`,`5 décembre`],[`Nouveau plan de salle`,`1er décembre`]]};export{e as default};

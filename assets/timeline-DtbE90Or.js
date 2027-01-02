@@ -1,0 +1,1 @@
+var e={texts:{cake1:`蛋糕到了`,cake2:`已經切好了`,cake3:`吃光了`}};export{e as default};

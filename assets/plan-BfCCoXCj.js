@@ -1,0 +1,1 @@
+var e={texts:{title:`辦公室搬遷`,steps:[`選定搬家公司`,`打包裝箱`,`通知客戶`]}};export{e as default};

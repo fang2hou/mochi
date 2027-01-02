@@ -1,0 +1,1 @@
+var e={texts:{headline:`아침이면 정리 완료`}};export{e as default};

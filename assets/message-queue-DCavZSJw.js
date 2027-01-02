@@ -1,0 +1,1 @@
+var e={texts:[`寄信通知大家`,`訂午餐便當`,`預約會議室`]};export{e as default};

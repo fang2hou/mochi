@@ -1,0 +1,1 @@
+var e={texts:{bell:`알림`,quiet:`방해 금지`,until:`오후 6시까지`}};export{e as default};

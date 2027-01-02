@@ -1,0 +1,1 @@
+var e={texts:{text:[`열쇠는 `,`서연 님`,`께 문의하세요.`],name:`김서연`,place:[`안내 데스크`,`3층`],phone:[`내선`,`8021`]}};export{e as default};

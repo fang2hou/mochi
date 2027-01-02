@@ -1,0 +1,1 @@
+var e={texts:{edited:`tarifs.csv`,added:`note.md`}};export{e as default};

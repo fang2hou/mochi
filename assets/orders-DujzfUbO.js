@@ -1,0 +1,1 @@
+var e={texts:{bowl:`푸른 사발`,cup:`돌결 컵`,pack:`포장 대기`,way:`배송 중`}};export{e as default};

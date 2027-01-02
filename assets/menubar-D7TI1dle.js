@@ -1,0 +1,1 @@
+var e={texts:{menus:[`파일`,`편집`,`보기`],items:[`실행 취소`,`다시 실행`,`찾기…`]}};export{e as default};

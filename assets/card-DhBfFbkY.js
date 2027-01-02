@@ -1,0 +1,1 @@
+var e={texts:{trip:`가을 워크숍`,when:`10월 18일, 춘천`}};export{e as default};

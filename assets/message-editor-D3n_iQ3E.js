@@ -1,0 +1,1 @@
+var e={texts:{words:[`Point`,`lundi`,`vendredi`,``],cancel:`Annuler`,send:`Envoyer`}};export{e as default};

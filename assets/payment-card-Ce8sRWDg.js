@@ -1,0 +1,1 @@
+var e={texts:{holder:`Claire Moreau`}};export{e as default};

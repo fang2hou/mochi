@@ -1,0 +1,1 @@
+var e={texts:`Le café passe`};export{e as default};

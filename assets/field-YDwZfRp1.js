@@ -1,0 +1,1 @@
+var e={texts:{label:`電子郵件`,hint:`用於寄送收據`,error:`少了「.com」嗎？`}};export{e as default};

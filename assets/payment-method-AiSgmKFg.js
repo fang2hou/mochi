@@ -1,0 +1,1 @@
+var e={texts:{saved:`Visa •••• 4242`,wallet:`apple-pay`,cash:`En magasin`}};export{e as default};

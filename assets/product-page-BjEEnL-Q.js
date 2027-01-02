@@ -1,0 +1,1 @@
+var e={texts:{color:`Couleur`,sage:`Sauge`,navy:`Marine`,rust:`Rouille`}};export{e as default};

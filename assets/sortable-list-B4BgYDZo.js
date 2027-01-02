@@ -1,0 +1,1 @@
+var e={texts:[`Mot d’accueil`,`Nouvelle équipe`,`Gâteau`]};export{e as default};

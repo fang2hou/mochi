@@ -1,0 +1,1 @@
+var e={texts:{search:`搜尋頁面`,remove:`刪除頁面`,always:`允許`,ask:`詢問`,never:`禁止`}};export{e as default};

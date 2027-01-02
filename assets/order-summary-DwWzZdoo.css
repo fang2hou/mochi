@@ -1,0 +1,1 @@
+.pv-scene--order-summary .ui-order-summary{--section-air:var(--space-6);zoom:1.25;width:200px}@container pv-scene (width<220px){.pv-scene--order-summary .ui-order-summary{zoom:1;width:calc(100% - 28px)}.pv-scene--order-summary .ui-order-summary__note{display:none}}

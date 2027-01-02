@@ -1,0 +1,1 @@
+var e={texts:{question:`Combien à dîner ?`,list:`Liste`,call:`Appel`,twelve:`12`,fifteen:`15`,use:`Retenir`}};export{e as default};

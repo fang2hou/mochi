@@ -1,0 +1,1 @@
+var e={texts:{copied:`링크 복사됨`,saved:`회의록 저장됨`}};export{e as default};

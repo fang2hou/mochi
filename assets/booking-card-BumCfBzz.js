@@ -1,0 +1,1 @@
+var e={texts:{train:`早班列車`,from:`台北`,to:`高雄`,seat:`座位`,seatValue:`12A 靠窗`}};export{e as default};

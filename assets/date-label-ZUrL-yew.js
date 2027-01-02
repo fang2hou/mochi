@@ -1,0 +1,1 @@
+import{H as e,fu as t,n,r}from"./index-DU5dCm-t.js";var i=t(),a=[1,2,3,4,5,6];function o(){let t=r(1100),o=t===1?4:3;return(0,i.jsx)(n,{name:`date-label`,beat:t,ground:`desk`,children:a.map(t=>(0,i.jsx)(e,{at:new Date(2026,3,t).getTime(),"data-away":Math.min(Math.abs(t-o),3),style:{"--away":t-o}},t))})}export{o as default};

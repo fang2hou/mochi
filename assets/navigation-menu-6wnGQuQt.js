@@ -1,0 +1,1 @@
+var e={texts:{names:[`產品`,`資源`],items:[`使用指南`,`課程`,`說明中心`]}};export{e as default};

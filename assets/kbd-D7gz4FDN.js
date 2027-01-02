@@ -1,0 +1,1 @@
+import{n as e,r as t,to as n,uu as r}from"./index-BuHgqjt0.js";var i=r();function a(){let r=t(260,260,500);return(0,i.jsx)(e,{name:`kbd`,beat:r,children:(0,i.jsx)(n,{keys:[`mod`,`K`]})})}export{a as default};

@@ -1,0 +1,1 @@
+var e={texts:{back:`Tout est rétabli`,strip:`30 derniers jours`}};export{e as default};

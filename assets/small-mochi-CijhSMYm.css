@@ -1,0 +1,1 @@
+@layer theme,base;@layer components{.ui-small-mochi{fill:var(--color-dough);display:block;overflow:visible}.ui-small-mochi>circle{fill:oklch(from var(--color-ink) min(l, .34) c h)}}@layer utilities;

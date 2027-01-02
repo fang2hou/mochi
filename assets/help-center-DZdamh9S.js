@@ -1,0 +1,1 @@
+var e={texts:{word:`téléphone perdu`,answer:`Code de secours`,other:`Ajouter un mobile`}};export{e as default};

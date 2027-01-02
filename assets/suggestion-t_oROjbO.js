@@ -1,0 +1,1 @@
+var e={texts:[`짧게 줄여 주세요`,`영어로 바꿔 주세요`,`메일로 바꿔 주세요`]};export{e as default};

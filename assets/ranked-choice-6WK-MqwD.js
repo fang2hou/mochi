@@ -1,0 +1,1 @@
+var e={texts:{label:`Moulins à café`,quiet:`Silencieux`,cheap:`Moins cher`,hand:`Manuel`,motor:`Électrique`}};export{e as default};

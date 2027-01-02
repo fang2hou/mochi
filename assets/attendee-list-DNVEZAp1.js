@@ -1,0 +1,1 @@
+var e={texts:{one:`陳雅婷`,other:`林冠宇`,third:`周子軒`}};export{e as default};

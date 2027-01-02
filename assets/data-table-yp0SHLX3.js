@@ -1,0 +1,1 @@
+var e={texts:{customer:`Client`,amount:`Montant`,rows:[[`Librairie du Chêne`,`1 350 €`],[`Clinique des Érables`,`3 180 €`],[`Imprimerie du Port`,`640 €`],[`Hôtel du Lac`,`920 €`]]}};export{e as default};

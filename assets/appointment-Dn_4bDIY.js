@@ -1,0 +1,1 @@
+var e={texts:{free:`화요일 예약 가능`}};export{e as default};

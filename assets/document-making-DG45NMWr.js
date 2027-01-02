@@ -1,0 +1,1 @@
+var e={texts:{title:`Des commandes sans saisie`,ask:`En trois points`}};export{e as default};

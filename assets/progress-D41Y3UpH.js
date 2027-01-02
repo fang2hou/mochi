@@ -1,0 +1,1 @@
+var e={texts:{file:`3분기 보고서.pdf`,left:[`40초 남음`,`25초 남음`,`10초 남음`]}};export{e as default};

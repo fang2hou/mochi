@@ -1,0 +1,1 @@
+var e={texts:{report:`주간 보고서`,invoices:`청구서 대조`,travel:`출장 신청`}};export{e as default};

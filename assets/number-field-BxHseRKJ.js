@@ -1,0 +1,1 @@
+var e={texts:{label:`出席人數`,unit:`人`}};export{e as default};

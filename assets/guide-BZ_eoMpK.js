@@ -1,0 +1,1 @@
+var e={texts:{question:`這有幫助嗎？`,thanks:`感謝回饋`,next:`下一篇`,nextPage:`退款作業`}};export{e as default};

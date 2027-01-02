@@ -1,0 +1,1 @@
+var e={texts:`마감일`};export{e as default};

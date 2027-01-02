@@ -1,0 +1,1 @@
+var e={texts:{label:`Participants`,unit:`personnes`}};export{e as default};

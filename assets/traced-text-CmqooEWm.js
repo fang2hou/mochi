@@ -1,0 +1,1 @@
+var e={texts:{statement:`Ouverture le 3 juin.`,source:`Réunion`,before:`Parfait, `,words:`va pour le 3 juin`,after:` !`}};export{e as default};

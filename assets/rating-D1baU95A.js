@@ -1,0 +1,1 @@
+var e={texts:{question:`이 셔츠는 어떠셨습니까?`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{half:`Réserver`,whole:`Réserver pour six`,attach:`Joindre`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{approve:`核准`,later:`稍後`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{before:[`Invitations envoyées`,`Liste vérifiée`,`Plan de table prêt`],now:`Impression des badges`,then:`Badges imprimés`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{room:`Réserver la salle`,slides:`Imprimer les supports`,invite:`Envoyer les invitations`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:`Échéance`};export{e as default};

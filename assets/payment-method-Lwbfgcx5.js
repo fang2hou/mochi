@@ -1,0 +1,1 @@
+var e={texts:{saved:`Visa 끝자리 4242`,wallet:`apple-pay`,cash:`편의점 결제`}};export{e as default};

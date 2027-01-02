@@ -1,0 +1,1 @@
+var e={texts:{free:`Libre mardi`}};export{e as default};

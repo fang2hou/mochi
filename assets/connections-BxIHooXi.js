@@ -1,0 +1,1 @@
+var e={texts:{calendar:`Agenda`,mail:`Messagerie`,drive:`Stockage cloud`,signIn:`Se reconnecter`,connected:`Associé`}};export{e as default};

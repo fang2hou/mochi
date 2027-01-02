@@ -1,0 +1,1 @@
+var e={texts:{label:`판매처 두 곳`,near:`원두상회`,far:`한결마켓`,shipping:`배송비`,prices:{near:48e3,far:45e3},shippings:{near:0,far:5e3},write:e=>e<0?`−₩${(-e).toLocaleString(`ko-KR`)}`:`₩${e.toLocaleString(`ko-KR`)}`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{file:`Q3 季報.pdf`,left:[`還剩 40 秒`,`還剩 25 秒`,`還剩 10 秒`]}};export{e as default};

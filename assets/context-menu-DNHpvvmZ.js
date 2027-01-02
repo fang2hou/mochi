@@ -1,0 +1,1 @@
+var e={texts:{file:`座位表.pdf`,open:`開啟`,copy:`複製`,print:`列印`,remove:`刪除`}};export{e as default};

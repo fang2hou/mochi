@@ -1,0 +1,1 @@
+var e={texts:{names:[`제품`,`리소스`],items:[`가이드`,`강좌`,`고객센터`]}};export{e as default};

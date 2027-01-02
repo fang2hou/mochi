@@ -1,0 +1,1 @@
+var e={texts:{label:`Pendant l’appel`,wish:`Souhait`,limit:`Contrainte`,question:`En suspens`,window:`Bureau côté fenêtre`,budget:`1 900 € max.`,dog:`Chien accepté ?`}};export{e as default};

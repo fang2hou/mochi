@@ -1,0 +1,1 @@
+var e={texts:{before:`承蒙惠顧，謹致謝忱。`,after:`謝謝您一直以來的支持。`,take:`改用這句話`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{rows:[`Frais de train`,`Cartes de visite`,`Fournitures`,`Affranchissement`],dates:[`8 déc.`,`5 déc.`,`4 déc.`,`1 déc.`],chosen:`2 sélectionnés`,archive:`Archiver`,remove:`Supprimer`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{call:`Météo consultée`,found:`Lyon`,value:`Soleil, 18 °C`}};export{e as default};

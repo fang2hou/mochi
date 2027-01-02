@@ -1,0 +1,1 @@
+var e={texts:{photo:`야유회.jpg`,file:`장소 견적서.pdf`}};export{e as default};

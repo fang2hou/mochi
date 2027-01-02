@@ -1,0 +1,1 @@
+var e={texts:{courses:[`전채 요리`,`메인 요리`,`디저트`,`커피`]}};export{e as default};

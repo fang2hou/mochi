@@ -1,0 +1,1 @@
+var e={texts:{home:`首頁`,levels:[`業務部`,`客戶`,`2026 年`],page:`秋季商展`}};export{e as default};

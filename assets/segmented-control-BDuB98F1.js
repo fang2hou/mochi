@@ -1,0 +1,1 @@
+var e={texts:{label:`Période`,day:`Jour`,week:`Semaine`,month:`Mois`}};export{e as default};

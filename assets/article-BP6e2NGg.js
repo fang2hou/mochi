@@ -1,0 +1,1 @@
+var e={texts:{title:`路燈暗下來，星星亮起來`,minutes:`閱讀約5分鐘`}};export{e as default};

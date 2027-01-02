@@ -1,0 +1,1 @@
+var e={texts:{who:`Camille Laurent`,what:`Gâteau dans la cuisine`}};export{e as default};

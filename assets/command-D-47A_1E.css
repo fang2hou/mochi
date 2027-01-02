@@ -1,0 +1,1 @@
+.pv-scene--command .ui-command{width:auto;box-shadow:var(--shadow-popover);zoom:1.1;position:absolute;inset-block-start:24px;inset-inline:28px}@container pv-scene (width<220px){.pv-scene--command .ui-command{zoom:.85;inset-block-start:14px;inset-inline:12px}}

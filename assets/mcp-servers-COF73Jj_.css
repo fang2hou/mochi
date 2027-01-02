@@ -1,0 +1,1 @@
+.pv-permissions{zoom:1.15;gap:8px;width:230px;display:grid}.pv-permissions>strong:not(:first-child){margin-block-start:8px}@container pv-scene (width<220px){.pv-permissions{zoom:1;width:calc(100% - 20px)}.pv-permissions:lang(fr){zoom:.68}.pv-permissions>:is(strong,.ui-segmented):nth-child(-n+2){display:none}}

@@ -1,0 +1,1 @@
+var e={texts:{rest:`휴식`,later:[`5분`,`10분`],more:`추가`}};export{e as default};

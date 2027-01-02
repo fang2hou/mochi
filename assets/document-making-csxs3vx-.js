@@ -1,0 +1,1 @@
+var e={texts:{title:`訂單直接進入系統`,ask:`濃縮成三點`}};export{e as default};

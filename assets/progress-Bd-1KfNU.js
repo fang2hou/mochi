@@ -1,0 +1,1 @@
+var e={texts:{file:`Bilan T3.pdf`,left:[`Encore 40 s`,`Encore 25 s`,`Encore 10 s`]}};export{e as default};

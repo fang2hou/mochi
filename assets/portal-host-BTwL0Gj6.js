@@ -1,0 +1,1 @@
+var e={texts:{rest:`Pause`,later:[`5 minutes`,`10 minutes`],more:`Ajouter`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{bowl:`青釉碗`,cup:`粗陶杯`,pack:`待包裝`,way:`配送中`}};export{e as default};

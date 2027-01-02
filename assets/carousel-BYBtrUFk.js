@@ -1,0 +1,1 @@
+var e={texts:{rooms:[`玉山`,`樟樹`,`松林`],seats:[`8 人座`,`4 人座`,`12 人座`]}};export{e as default};

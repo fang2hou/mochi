@@ -1,0 +1,1 @@
+var e={texts:{dinner:`客戶餐敘`,missing:`缺收據`,attached:`已附收據`,currency:`TWD`,rate:30}};export{e as default};

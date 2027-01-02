@@ -1,0 +1,1 @@
+var e={texts:{reply:`回覆`,archive:`封存`,star:`星號`,remove:`刪除`}};export{e as default};

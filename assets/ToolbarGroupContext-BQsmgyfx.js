@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dl_DZoUm.js";import{Wd as t}from"./index-CM4ERr-A.js";var n=e(t(),1),r=n.createContext(void 0);function i(){return n.useContext(r)}export{i as n,r as t};

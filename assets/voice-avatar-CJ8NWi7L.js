@@ -1,0 +1,1 @@
+import{Zn as e,g as t,ju as n,t as r}from"./index-glnm_Mig.js";var i=n();function a(){return(0,i.jsx)(r,{name:`voice-avatar`,ground:`desk`,children:(0,i.jsx)(e,{state:`speaking`,paused:t()})})}export{a as default};

@@ -1,0 +1,1 @@
+var e={texts:{sales:`이번 주 매출`,currency:`KRW`,rate:1e3}};export{e as default};

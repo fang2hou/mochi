@@ -1,0 +1,1 @@
+var e={texts:{label:`인증번호`,done:`확인됨`}};export{e as default};

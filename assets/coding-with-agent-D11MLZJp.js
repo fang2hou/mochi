@@ -1,0 +1,1 @@
+var e={texts:{failed:`1 test a échoué`,fixed:`Arrondi corrigé`,now:`Nouveau test en cours`,then:`Tous les tests passent`}};export{e as default};

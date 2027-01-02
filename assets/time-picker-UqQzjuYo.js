@@ -1,0 +1,1 @@
+var e={texts:`Sur le départ`};export{e as default};

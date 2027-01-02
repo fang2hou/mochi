@@ -1,0 +1,1 @@
+var e={texts:{chosen:`Sortie`,rest:` d’été`,note:`Créé le 12 juin`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{lamp:`Lampe de bureau`,note:`Sauge`,price:`42 €`,shipping:`Livraison`,shippingPrice:`4 €`,free:`offerte`,sum:`46 €`,freeSum:`42 €`}};export{e as default};

@@ -1,0 +1,1 @@
+var e={texts:{label:`회의`,plan:`일정`,people:`참석자`,items:[[`10:00`,`오프닝`],[`10:15`,`시안 공유`],[`11:00`,`질의응답`]]}};export{e as default};

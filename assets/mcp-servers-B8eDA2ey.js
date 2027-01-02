@@ -1,0 +1,1 @@
+var e={texts:{search:`페이지 검색`,remove:`페이지 삭제`,always:`허용`,ask:`확인`,never:`차단`}};export{e as default};

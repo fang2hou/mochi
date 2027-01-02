@@ -1,0 +1,1 @@
+var e={texts:{title:`Mission à Lyon`,items:[[`TGV`,`84 €`],[`Hôtel`,`126 €`]],total:[`Total`,`210 €`]}};export{e as default};

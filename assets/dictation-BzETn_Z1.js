@@ -1,0 +1,1 @@
+var e={texts:{words:[`跟雅筑說`,`我會稍微`,`晚到`],stop:`取消`,keep:`保留`}};export{e as default};

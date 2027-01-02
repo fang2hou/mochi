@@ -1,0 +1,1 @@
+var e={texts:[`Salle Érable`,`Salle Cèdre`,`Salle Bouleau`]};export{e as default};

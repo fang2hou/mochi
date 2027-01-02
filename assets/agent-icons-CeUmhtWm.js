@@ -1,0 +1,1 @@
+import{fu as e,n as t,oa as n,r,sa as i}from"./index-DU5dCm-t.js";var a=e();function o(){let e=r(1300);return(0,a.jsx)(t,{name:`agent-icons`,beat:e,ground:`gold`,children:(0,a.jsxs)(`div`,{className:`pv-two-of-them`,children:[(0,a.jsx)(n,{size:148,strokeWidth:1.5}),(0,a.jsx)(i,{size:76,strokeWidth:1.9})]})})}export{o as default};

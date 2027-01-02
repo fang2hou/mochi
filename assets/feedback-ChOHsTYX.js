@@ -1,0 +1,1 @@
+var e={texts:`送出申請`};export{e as default};

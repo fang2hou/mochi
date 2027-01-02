@@ -1,0 +1,1 @@
+var e={texts:{badge:`Badge perdu ?`,badgeAnswer:`Voir l’accueil.`,leave:`Poser un congé ?`,leaveAnswer:`Prévenir la veille.`,costs:`Notes de frais ?`,costsAnswer:`Avec la paie.`}};export{e as default};

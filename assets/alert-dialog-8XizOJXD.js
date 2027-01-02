@@ -1,0 +1,1 @@
+var e={texts:{title:`Supprimer 12 photos ?`,cancel:`Annuler`,remove:`Supprimer`}};export{e as default};

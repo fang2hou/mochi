@@ -1,0 +1,1 @@
+var e={texts:{back:`服務已全面恢復正常`,strip:`過去30天`}};export{e as default};

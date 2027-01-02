@@ -1,0 +1,1 @@
+var e={texts:{word:`Logo`,files:[`Logo esquisse`,`Logo blanc`,`Logo facture`]}};export{e as default};

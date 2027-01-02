@@ -1,0 +1,1 @@
+var e={texts:{levels:[[`Vif`,`Réponses rapides`],[`Courant`,`Travail quotidien`],[`Poussé`,`Cas complexes`]]}};export{e as default};

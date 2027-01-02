@@ -1,0 +1,1 @@
+var e={texts:{back:`모두 정상 복구됨`,strip:`최근 30일`}};export{e as default};

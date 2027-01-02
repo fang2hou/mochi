@@ -1,0 +1,1 @@
+import{Au as e,Xn as t,g as n,t as r}from"./index-CiOPeR9O.js";var i=e();function a(){return(0,i.jsx)(r,{name:`voice-avatar`,ground:`desk`,children:(0,i.jsx)(t,{state:`speaking`,paused:n()})})}export{a as default};

@@ -1,0 +1,1 @@
+var e={texts:{title:`주문이 바로 들어옵니다`,ask:`세 가지로 줄여 줘`}};export{e as default};

@@ -1,0 +1,1 @@
+.pv-scene--review-strip .ui-review-strip{zoom:1.7;flex-direction:column;width:132px}.pv-scene--review-strip .ui-review-strip__marks{flex:none;width:100%}@container pv-scene (width<220px){.pv-scene--review-strip .ui-review-strip{zoom:1.2;width:100px}}

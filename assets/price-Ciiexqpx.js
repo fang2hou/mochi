@@ -1,0 +1,1 @@
+var e={texts:{currency:`TWD`,now:1280,before:1680}};export{e as default};
