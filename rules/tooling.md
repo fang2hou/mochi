@@ -5,6 +5,7 @@ Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font,
 ## The registry
 
 - `registry.json` is worked out from the files: one item per file in `registry/ui`, its npm packages and its other items from the imports, title and group from the `meta` of the demo, the description from `tooling/parts.ts`. A component exports nothing extra for it.
+- A whole screen is an item of its own (`registry:block`), with the parts it imports as its items. Its one file, `registry/screens/<name>.tsx`, is the first example of its demo in English, as the page gives it to copy (`tooling/screens.ts`): only the way to the parts differs, `@/registry/mochi/ui/`, which the shadcn CLI and our command both put right, and `"use client"` stands above. So a screen is changed in its demo alone, and `mise run registry --check` fails while the two differ. The chat has no demo and is not among them.
 
 ## The setup
 
@@ -12,6 +13,7 @@ Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font,
 - An error is one line that says what is wrong and what to do (`Refusal`), never a stack; `DEBUG=1` shows it.
 - The parts it brings lie beside it in the package (`packaged.ts`), and the version a project has comes from npm to compare. git is asked only where the package does not know a copy: one from before the package, one of the shadcn CLI, `--commit`, or `--from <folder of the repository>` to try a branch (`library.ts`). Merging what both sides have changed is git's as well.
 - How the package is called and started stands in `command.ts` alone.
+- A screen goes to `components/screens/<name>` and belongs to the app at once (`screens.ts`): neither `add` nor `update` writes one that is there. `mise run check:examples` adds one of each topic by the command and compiles them.
 - The Pages Router of Next.js takes global sheets only through its `_app`: `pages-styles.ts` gathers them in `mochi-pages.css`.
 - `mise run publish` keeps `setup.mjs` and `setup.tgz` on the site for those who started with them; nothing names them any more.
 - Its `check` (`check.ts`, with `name-rules.ts`, `inside-rules.ts` and `skill/scripts/source-rules.ts`) reads a project as `mise run check:design` reads this repository; `writeSetup` puts all of it into the one script. What the parts do among themselves for a reason stands in `part-excuses.ts`, which goes along, and what the preview does in `tooling/design-excuses.ts`. A rule must be right in a project that has a few parts only and an older version of them: a fault mended here stays excused there.

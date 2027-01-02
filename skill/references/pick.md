@@ -1,6 +1,19 @@
 # Pick
 
-Start from what the person has to do, not from a part. [The catalogue](catalogue.md) has one line for each part, with what it is not for; the tables here settle the choices that are often made wrongly: [the usual ones and those of a chat](#by-need), [shopping](#shopping-and-paying), [time](#dates-and-time), [checking an agent](#checking-what-an-agent-made), [forms](#forms-beyond-a-line-of-text) and [motion](#motion-in-a-part-of-your-own).
+Start from what the person has to do, not from a part. [The catalogue](catalogue.md) has one line for each part, with what it is not for; the tables here settle the choices that are often made wrongly: [a whole screen or single parts](#a-whole-screen-or-single-parts), [the usual ones and those of a chat](#by-need), [shopping](#shopping-and-paying), [time](#dates-and-time), [checking an agent](#checking-what-an-agent-made), [forms](#forms-beyond-a-line-of-text) and [motion](#motion-in-a-part-of-your-own).
+
+## A whole screen or single parts
+
+Besides the parts there are whole screens put together from them, such as a checkout, a list of connected services or a settings page. They stand in the last table of [the catalogue](catalogue.md#screens), with their states.
+
+| The task                                                                    | Take                                                                              |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| a new page that does what one of the screens is for                         | [the screen](take.md#take-a-whole-screen), then change it                         |
+| a page the app has, which needs a control, a list or a dialog               | the parts it lacks                                                                |
+| a page that shares only its frame with a screen, such as a list and details | the parts, by [the frames of pages](#frames-of-pages); read the screen as a model |
+| a new app with several pages                                                | a screen for each page that fits, then one `Sidebar` or header around them        |
+
+Take a screen for what it does, not for how it looks: one of which you would delete more than half costs more than the parts alone. Never add several to choose from; each brings its parts with it.
 
 ## By need
 

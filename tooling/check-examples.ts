@@ -2,9 +2,11 @@ import { cp, mkdir, mkdtemp, readdir, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { examplesOfPage } from "../preview/example-code";
+import { isScreen, type RegistryItem } from "./registry-items";
+import { writePackage } from "./setup-package";
 
 // Compiles all parts and the code of every example as a new project would: the parts in `ui` beside it, and nothing of the
-// preview.
+// preview. In an app beside them the command of the package adds a screen of each topic, and that has to compile as well.
 const root = join(import.meta.dir, "..");
 const demoFolder = join(root, "preview/demos");
 
@@ -27,6 +29,40 @@ const compilerOptions = {
   erasableSyntaxOnly: true,
   noFallthroughCasesInSwitch: true,
 };
+
+interface Manifest {
+  readonly dependencies: Readonly<Record<string, string>>;
+}
+
+async function screensTaken(project: string): Promise<readonly string[]> {
+  const { items } = (await Bun.file(join(root, "registry.json")).json()) as {
+    readonly items: readonly RegistryItem[];
+  };
+  const { dependencies } = (await Bun.file(
+    join(root, "package.json"),
+  ).json()) as Manifest;
+  const ofTopics = Map.groupBy(
+    items.filter(isScreen),
+    ({ categories }) => categories?.[1],
+  );
+  const names = [...ofTopics.values()].flatMap(([first]) => first?.name ?? []);
+  const app = join(project, "src/app");
+  await writePackage(join(project, "package"));
+  await Bun.write(join(app, "package.json"), JSON.stringify({ dependencies }));
+  const adding = Bun.spawn(
+    [
+      "node",
+      join(project, "package/mochi.mjs"),
+      ...["add", ...names, "--yes", "--no-agents"],
+    ],
+    { cwd: app, stdout: "pipe", stderr: "inherit" },
+  );
+  const said = await new Response(adding.stdout).text();
+  if ((await adding.exited) !== 0) throw new Error(said);
+  return names.map((name) =>
+    join("src/app/components/screens", name, `${name}.tsx`),
+  );
+}
 
 const start = performance.now();
 const project = await mkdtemp(join(tmpdir(), "examples-"));
@@ -70,6 +106,7 @@ try {
   await cp(join(root, "registry/ui"), join(project, "src/ui"), {
     recursive: true,
   });
+  const taken = await screensTaken(project);
   const paths = written.flat();
   const check = Bun.spawn(
     [
@@ -80,13 +117,14 @@ try {
       "--all",
       ...parts,
       ...paths,
+      ...taken,
     ],
     { cwd: project, stdout: "inherit", stderr: "inherit" },
   );
   failed = (await check.exited) !== 0;
   const seconds = ((performance.now() - start) / 1000).toFixed(1);
   console.log(
-    `${paths.length} codes of examples ${failed ? "do not all compile" : "compile"}, ${seconds} s`,
+    `${paths.length} codes of examples and ${taken.length} screens of the command ${failed ? "do not all compile" : "compile"}, ${seconds} s`,
   );
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);

@@ -14,7 +14,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { mochiCommand } from "./command";
-import { bring, nameOf, partsToAdd, reportOf } from "./install";
+import { bring, isScreen, nameOf, partsToAdd, reportOf } from "./install";
 import { Refusal } from "./library";
 import {
   looseElements,
@@ -176,7 +176,7 @@ export function agentNote(folder, hasPage, hasTailwind = true, runner = "npm") {
 
 ## Interface: mochi
 
-The parts are in \`${folder}\`, plain CSS on Base UI${hasTailwind ? `, connected with Tailwind by \`${folder}/tailwind.css\`` : ""}. Only some of them may be here; \`${mochiCommand(runner, "add", "card", "switch")}\` adds the ones it names, with all they need, and \`${mochiCommand(runner, "update")}\` brings all of them up to date; changes made here are kept. The list of parts: ${site}llms.txt
+The parts are in \`${folder}\`, plain CSS on Base UI${hasTailwind ? `, connected with Tailwind by \`${folder}/tailwind.css\`` : ""}. Only some of them may be here; \`${mochiCommand(runner, "add", "card", "switch")}\` adds the ones it names, with all they need, a whole screen such as \`connections\` as well, and \`${mochiCommand(runner, "update")}\` brings all of them up to date; changes made here are kept. The list of parts: ${site}llms.txt
 
 ${basics}
 ${hasPage ? "- The page itself does not scroll; what scrolls is a `ScrollArea`.\n" : ""}${proof(mochiCommand(runner, "check"))}
@@ -276,6 +276,12 @@ const packagesOf = ({ dependencies, devDependencies, peerDependencies }) => ({
   ...devDependencies,
 });
 
+function componentsFolder(aliases) {
+  const own = aliases?.components;
+  if (own !== undefined && own !== aliases.ui) return folderOf(own);
+  return existsSync("src") ? "src/components" : "components";
+}
+
 function firstConfig(sheet, ui, isRsc) {
   return {
     $schema: "https://ui.shadcn.com/schema.json",
@@ -289,7 +295,7 @@ function firstConfig(sheet, ui, isRsc) {
       cssVariables: true,
     },
     aliases: {
-      components: ui,
+      components: componentsFolder(),
       ui,
       lib: ui,
       hooks: ui,
@@ -541,8 +547,9 @@ function remarkOnPage(hasPage, sheets) {
 const readable = /\.(?:css|scss|less|[cm]?[jt]sx?|mdx?|html|vue|svelte|astro)$/;
 
 async function fetchParts(asked, folder, otherFolder, options, nextPages) {
+  const components = componentsFolder(settingsIn("components.json")?.aliases);
   const outcome = await bring({
-    ...{ asked, folder, otherFolder, isTrial, nextPages },
+    ...{ asked, folder, otherFolder, components, isTrial, nextPages },
     ...{ from: options.from, commit: options.commit },
     project: [...filesIn(".")]
       .filter((path) => readable.test(path))
@@ -573,6 +580,13 @@ function needsReact(react) {
     throw new Refusal(`mochi needs React 19, and this project has ${react}.`);
 }
 
+const remarkOnScreens = (screens) =>
+  screens.length === 0
+    ? []
+    : [
+        `Put ${screens.map(({ file, component }) => `<${component} /> of ${slashed(file)}`).join(", ")} into a page of the app, which gives it the whole window. Texts and data are samples, and what waits a moment stands for the server: replace them with your own.`,
+      ];
+
 async function connect(parts, options) {
   const packagesHere = packagesOf(manifest());
   needsReact(packagesHere.react);
@@ -601,13 +615,14 @@ async function connect(parts, options) {
   const tookPage = options.page || before.includes("/base.css");
   const base = hasTailwind ? ["tailwind"] : tookPage ? [] : ["parts-base"];
 
-  const { folder, packages, docs, steps, pagesStyles } = await fetchParts(
-    ["theme", ...base, ...parts],
-    known ?? (existing === undefined ? own : beside),
-    known === undefined && existing === undefined ? beside : undefined,
-    options,
-    isPagesRouter,
-  );
+  const { folder, packages, screens, docs, steps, pagesStyles } =
+    await fetchParts(
+      ["theme", ...base, ...parts],
+      known ?? (existing === undefined ? own : beside),
+      known === undefined && existing === undefined ? beside : undefined,
+      options,
+      isPagesRouter,
+    );
   const hasPage = tookPage || (!hasTailwind && !steps.has("parts-base.css"));
   if (existing === undefined)
     write(
@@ -667,6 +682,7 @@ async function connect(parts, options) {
     ...(parts.length === 0
       ? [`Now add a part: ${mochiCommand(runner(), "add", "button", "dialog")}`]
       : [
+          ...remarkOnScreens(screens.filter(({ isNew }) => isNew)),
           `Import what you need from ${slashed(folder)}. Samples and props of each part: ${site}`,
         ]),
   ];
@@ -725,27 +741,40 @@ async function check(showsAll, addresses) {
 
 function list(from) {
   const folder = partsAlreadyHere();
-  const isHere = (name) =>
-    folder !== undefined &&
-    ["tsx", "ts", "css"].some((end) =>
-      existsSync(join(folder, `${name}.${end}`)),
-    );
+  const screensFolder = join(
+    componentsFolder(settingsIn("components.json")?.aliases),
+    "screens",
+  );
+  const isHere = (item) =>
+    isScreen(item)
+      ? existsSync(join(screensFolder, item.name))
+      : folder !== undefined &&
+        ["tsx", "ts", "css"].some((end) =>
+          existsSync(join(folder, `${item.name}.${end}`)),
+        );
   const items = partsToAdd(from).filter(
     ({ name, categories }) =>
       categories !== undefined || /^(?:fonts|theme-)/.test(name),
   );
-  const groups = Map.groupBy(
-    items,
-    ({ name, categories }) => categories?.[0] ?? name.replace(/-.*/, ""),
-  );
+  const [screens, parts] = [
+    items.filter(isScreen),
+    items.filter((item) => !isScreen(item)),
+  ];
+  const groups = [
+    ...Map.groupBy(
+      parts,
+      ({ name, categories }) => categories?.[0] ?? name.replace(/-.*/, ""),
+    ),
+    ["Whole screens, made of these parts", screens],
+  ].filter(([, members]) => members.length > 0);
   const width = Math.max(...items.map(({ name }) => name.length)) + 2;
   for (const [group, members] of groups)
     console.log(
       [
         `\n${group}`,
         ...members.map(
-          ({ name, description = "" }) =>
-            `${isHere(name) ? "✓" : " "} ${name.padEnd(width)}${
+          ({ name, type, description = "" }) =>
+            `${isHere({ name, type }) ? "✓" : " "} ${name.padEnd(width)}${
               /^.*?[.;:](?=\s|$)/
                 .exec(description)?.[0]
                 .slice(0, -1)
@@ -764,11 +793,11 @@ const help = `mochi copies React components into your project. Run it in the fol
   ${mochiCommand("npm", "add", "button", "dialog")}
 
 Commands
-  add <parts…>           add parts by name with all they need, or all of them with: add all
+  add <names…>           add parts and whole screens with all they need, or all parts with: add all
   init                   connect the styles and write the settings, without a part
   update                 bring the parts up to date and keep what you changed in them
   check                  say what breaks the design; --page <address>… measures running pages
-  list                   show the parts there are, and which are here
+  list                   show the parts and the screens there are, and which are here
   rename [files…]        change the old names of tokens in the project
 
 Options
@@ -838,7 +867,7 @@ async function main() {
   const meant = isCommand || values.all ? undefined : commandMeant(first);
   if (meant !== undefined)
     throw new Refusal(
-      `mochi has no command or part ${first}. Did you mean ${meant}?`,
+      `mochi has no command, part or screen ${first}. Did you mean ${meant}?`,
     );
   if (values.cwd !== undefined) {
     if (!existsSync(values.cwd))

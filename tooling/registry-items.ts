@@ -1,21 +1,23 @@
-import { brand } from "./brand";
+import { screenTarget } from "../registry/setup/screens";
+import { brand, screenPath } from "./brand";
 import { formerFiles } from "./former-names";
 import { partNotes } from "./parts";
 import { type PlexFont, plexFonts, plexWeights } from "./plex-fonts";
 import { importsOf, resolveSibling } from "./registry-contracts";
+import type { ScreenSource } from "./screens";
 import { presetNames, presets } from "./theme-presets";
 
 const { repository } = brand;
 
 export interface RegistryFile {
   readonly path: string;
-  readonly type: "registry:ui" | "registry:file";
+  readonly type: "registry:ui" | "registry:component" | "registry:file";
   readonly target: string;
 }
 
 export interface RegistryItem {
   readonly name: string;
-  readonly type: "registry:ui" | "registry:item";
+  readonly type: "registry:ui" | "registry:block" | "registry:item";
   readonly title: string;
   readonly description?: string;
   readonly categories?: readonly string[];
@@ -41,6 +43,7 @@ export interface DemoMeta {
 export interface RegistryInput {
   readonly files: ReadonlyMap<string, string>;
   readonly demos: ReadonlyMap<string, DemoMeta>;
+  readonly screens?: ReadonlyMap<string, ScreenSource>;
   readonly versions: Readonly<Record<string, string>>;
 }
 
@@ -140,6 +143,9 @@ function plexDocs(font: PlexFont, versions: RegistryInput["versions"]) {
   ].join("\n");
 }
 
+/** Whether an item is a whole screen and not a part. */
+export const isScreen = ({ type }: RegistryItem) => type === "registry:block";
+
 const isCode = (name: string) =>
   /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name);
 const itemNameOf = (file: string) => file.replace(/\.(tsx?|css)$/, "");
@@ -201,6 +207,11 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
     )
       ownerOfSheet.set(name, itemNameOf(name));
 
+  const withVersion = (name: string) => {
+    const version = input.versions[name];
+    return version === undefined ? name : `${name}@^${version}`;
+  };
+
   const former = formerFiles(input.files);
   const components = codeFiles.map((file): RegistryItem => {
     const name = itemNameOf(file);
@@ -234,10 +245,7 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
       dependencies: [...packages]
         .filter((each) => !providedByTheProject.has(each))
         .sort()
-        .map((each) => {
-          const version = input.versions[each];
-          return version === undefined ? each : `${each}@^${version}`;
-        }),
+        .map(withVersion),
       registryDependencies: [...items].sort().map(address),
       files: names.has(sheet) ? [uiFile(file), uiFile(sheet)] : [uiFile(file)],
     };
@@ -333,7 +341,31 @@ export function buildItems(input: RegistryInput): readonly RegistryItem[] {
       .filter(({ name }) => !optional.has(name) && !former.has(name))
       .map((item) => address(item.name)),
   };
-  return [all, setup, ...parts];
+  const screens = [...(input.screens ?? [])].map(
+    ([name, { use, parts: used, packages }]): RegistryItem => {
+      const { title, topic = "" } = input.demos.get(name)!;
+      return {
+        name,
+        type: "registry:block",
+        title: title.en,
+        description: `${use}. A whole screen made of the parts, with sample texts and data.`,
+        categories: ["screens", topic],
+        dependencies: [...new Set(packages)]
+          .filter((each) => !providedByTheProject.has(each))
+          .sort()
+          .map(withVersion),
+        registryDependencies: [...new Set(used)].sort().map(address),
+        files: [
+          {
+            path: screenPath(name),
+            type: "registry:component",
+            target: screenTarget(name),
+          },
+        ],
+      };
+    },
+  );
+  return [all, setup, ...parts, ...screens];
 }
 
 export function registryJson(items: readonly RegistryItem[]): string {
