@@ -531,6 +531,25 @@
     "js": 10.8,
     "css": 5.3
   },
+  "code-changes": {
+    "nodes": 116,
+    "listeners": 4,
+    "observers": 25,
+    "mountRenders": 61,
+    "mountCommits": 2,
+    "mountForced": 4,
+    "updateRenders": 45,
+    "updateCommits": 2,
+    "updateStyled": 0,
+    "updateForced": 0,
+    "actRenders": 33,
+    "actForced": 6,
+    "layers": 3,
+    "endless": 0,
+    "restWork": 0,
+    "js": 36.8,
+    "css": 10.9
+  },
   "code-input": {
     "nodes": 32,
     "listeners": 1,

@@ -159,6 +159,10 @@ export interface ActivityRowProps
   readonly open?: boolean;
   /** Called with the next open state when it opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
+  /** Called when the row is clicked to go to the place it is about, such as a line of code. Only works without `detail`. */
+  readonly onPlace?: (() => void) | undefined;
+  /** Highlights the row, such as while the place it is about is shown. */
+  readonly lit?: boolean | undefined;
 }
 
 // The one shape of everything an agent does: an icon, a sentence, the time, and what lies behind it.
@@ -174,6 +178,8 @@ export function ActivityRow({
   detail,
   open,
   onOpenChange,
+  onPlace,
+  lit = false,
   className,
   ...rest
 }: ActivityRowProps) {
@@ -259,9 +265,18 @@ export function ActivityRow({
       className={classes("ui-activity-row", className)}
       data-state={state}
       data-strong={strong || undefined}
+      data-lit={lit || undefined}
     >
       <ActivityIcon state={state} icon={icon} />
-      {detail === undefined ? (
+      {detail === undefined && onPlace !== undefined ? (
+        <button
+          type="button"
+          className={`ui-activity-row__row ${pressClass}`}
+          onClick={onPlace}
+        >
+          {line}
+        </button>
+      ) : detail === undefined ? (
         <div className="ui-activity-row__row">{line}</div>
       ) : (
         <Collapsible

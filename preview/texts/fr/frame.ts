@@ -11,6 +11,8 @@ export default {
     appointment: "Rendez-vous",
     "document-making": "Création de documents",
     "writing-with-agent": "Écrire avec un agent",
+    "coding-with-agent": "Coder avec un agent",
+    "code-changes": "Changements de code",
     files: "Fichiers",
     "support-request": "Demande d’assistance",
     "help-center": "Centre d’aide",

@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  Check,
   ChevronDown,
+  File,
   FilePen,
   FilePlus,
   FileX,
@@ -30,7 +32,7 @@ import "./file-changes.css";
 export type { ChangedFile } from "./file-tree";
 
 const icons: Readonly<Record<NonNullable<ChangedFile["change"]>, LucideIcon>> =
-  { added: FilePlus, edited: FilePen, deleted: FileX };
+  { added: FilePlus, edited: FilePen, deleted: FileX, unchanged: File };
 
 const headings: ByLanguage<(files: number) => string> = {
   ja: (files) => `${files}件のファイルを変更`,
@@ -79,17 +81,54 @@ function Lines({ added = 0, removed = 0 }: LinesProps) {
 interface BranchProps {
   readonly nodes: readonly TreeNode[];
   readonly depth: number;
+  readonly current: string | undefined;
   readonly onOpenFile: ((file: ChangedFile) => void) | undefined;
 }
 
-function Branch({ nodes, depth, onOpenFile }: BranchProps) {
+function Branch({ nodes, depth, current, onOpenFile }: BranchProps) {
   const text = useUiText({
-    ja: { added: "追加", edited: "編集", deleted: "削除" },
-    zh: { added: "新增", edited: "修改", deleted: "删除" },
-    "zh-Hant": { added: "新增", edited: "修改", deleted: "刪除" },
-    ko: { added: "추가", edited: "수정", deleted: "삭제" },
-    fr: { added: "Ajouté", edited: "Modifié", deleted: "Supprimé" },
-    en: { added: "Added", edited: "Edited", deleted: "Deleted" },
+    ja: {
+      added: "追加",
+      edited: "編集",
+      deleted: "削除",
+      unchanged: "",
+      reviewed: "確認済み",
+    },
+    zh: {
+      added: "新增",
+      edited: "修改",
+      deleted: "删除",
+      unchanged: "",
+      reviewed: "已查看",
+    },
+    "zh-Hant": {
+      added: "新增",
+      edited: "修改",
+      deleted: "刪除",
+      unchanged: "",
+      reviewed: "已檢視",
+    },
+    ko: {
+      added: "추가",
+      edited: "수정",
+      deleted: "삭제",
+      unchanged: "",
+      reviewed: "확인함",
+    },
+    fr: {
+      added: "Ajouté",
+      edited: "Modifié",
+      deleted: "Supprimé",
+      unchanged: "",
+      reviewed: "Relu",
+    },
+    en: {
+      added: "Added",
+      edited: "Edited",
+      deleted: "Deleted",
+      unchanged: "",
+      reviewed: "Reviewed",
+    },
   });
   return (
     <ul
@@ -118,6 +157,7 @@ function Branch({ nodes, depth, onOpenFile }: BranchProps) {
                   <Branch
                     nodes={node.children}
                     depth={depth + 1}
+                    current={current}
                     onOpenFile={onOpenFile}
                   />
                 </CollapsiblePanel>
@@ -130,11 +170,11 @@ function Branch({ nodes, depth, onOpenFile }: BranchProps) {
         const row = (
           <>
             <span className="ui-file-changes__icon">
-              <Icon icon={icons[change]} size={14} />
+              <Icon icon={file.reviewed ? Check : icons[change]} size={14} />
             </span>
             <span className="ui-file-changes__name">
               <span className="ui-spoken">
-                {text[change]} {name}
+                {text[change]} {name} {file.reviewed && text.reviewed}
               </span>
               <span className="ui-file-changes__start" aria-hidden>
                 {start}
@@ -155,6 +195,8 @@ function Branch({ nodes, depth, onOpenFile }: BranchProps) {
                 type="button"
                 className={`ui-file-changes__row ${pressClass}`}
                 data-change={change}
+                data-reviewed={file.reviewed || undefined}
+                aria-current={file.path === current || undefined}
                 onClick={() => onOpenFile(file)}
               >
                 {row}
@@ -175,6 +217,10 @@ export interface FileChangesProps extends Omit<
   readonly files: readonly ChangedFile[];
   /** Overrides the default heading that shows the file count. */
   readonly title?: string;
+  /** `card` has its own frame and a heading with the totals, `plain` lists the files alone, for a side panel. */
+  readonly form?: "card" | "plain";
+  /** The path of the file that is open, which is highlighted. */
+  readonly current?: string | undefined;
   /** Called with the clicked file to view its diff. Omit it to render rows as static items instead of buttons. */
   readonly onOpenFile?: (file: ChangedFile) => void;
 }
@@ -183,6 +229,8 @@ export interface FileChangesProps extends Omit<
 export function FileChanges({
   files,
   title,
+  form = "card",
+  current,
   onOpenFile,
   className,
   ...rest
@@ -193,13 +241,25 @@ export function FileChanges({
     <section
       aria-label={heading}
       {...rest}
-      className={classes("ui-file-changes ui-lined", className)}
+      className={classes(
+        "ui-file-changes",
+        form === "card" && "ui-lined",
+        className,
+      )}
+      data-form={form}
     >
-      <div className="ui-file-changes__head">
-        <span className="ui-file-changes__title ui-shortened">{heading}</span>
-        <Lines {...linesOf(files)} />
-      </div>
-      <Branch nodes={fileTreeOf(files)} depth={0} onOpenFile={onOpenFile} />
+      {form === "card" && (
+        <div className="ui-file-changes__head">
+          <span className="ui-file-changes__title ui-shortened">{heading}</span>
+          <Lines {...linesOf(files)} />
+        </div>
+      )}
+      <Branch
+        nodes={fileTreeOf(files)}
+        depth={0}
+        current={current}
+        onOpenFile={onOpenFile}
+      />
     </section>
   );
 }

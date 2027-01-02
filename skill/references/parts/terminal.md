@@ -13,6 +13,7 @@ Files: `terminal.tsx`, `terminal.css`. Comes with: `activity-row`, `code-block`,
 ## Components
 
 - `TerminalOutput`
+  - `form?: "card" | "plain"`: `card` has its own frame and grows with its lines, `plain` fills the panel it stands in.
   - `command: string`: The executed shell command, with built-in copy support.
   - `output?: string`: Plain-text command output, automatically scrolled to follow appended lines.
   - `state?: RunState`: The execution status: `running`, `done`, or `failed`.

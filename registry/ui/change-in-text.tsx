@@ -16,6 +16,7 @@ import { ChangesInTextContext, type ChangesInText } from "./change-context";
 import { blockOf, ChangeMark, listsAround } from "./change-mark";
 import { still } from "./glide";
 import { classes } from "./part";
+import { scrollerOf } from "./scroller-of";
 import { type SheetRow, sheetShape } from "./sheet-shape";
 import { watchSize } from "./together";
 import { useJoinedRef } from "./use-joined-ref";
@@ -69,19 +70,6 @@ function blocksOf(root: HTMLElement): readonly HTMLElement[] {
       );
     box = only;
   }
-}
-
-function scrollerOf(element: HTMLElement): HTMLElement {
-  const page = element.ownerDocument.documentElement;
-  for (
-    let around = element.parentElement;
-    around !== null && around !== page;
-    around = around.parentElement
-  ) {
-    const { overflowY } = getComputedStyle(around);
-    if (overflowY === "auto" || overflowY === "scroll") return around;
-  }
-  return page;
 }
 
 const insetOf = (box: HTMLElement) =>
@@ -504,6 +492,7 @@ export function ProposedChanges({
       {...rest}
       ref={useJoinedRef(root, ref)}
       className={classes("ui-proposed-changes", className)}
+      data-changes=""
     >
       <ChangesInTextContext value={inText}>
         <Steady look={look} settle={settle}>

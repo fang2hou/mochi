@@ -514,7 +514,7 @@ const id = toast.add({
   },
   "stat-change": {
     use: "How a figure has changed, for `change` of `StatTile`. `value` is a share such as 0.12, unless `format` says otherwise, and `better` says whether up or down is good; without it the change is neutral.",
-    not: "the lines of a changed file (`file-changes`).",
+    not: "the lines of a changed file (`code-changes`).",
   },
   "state-strip": {
     use: "One bar per day for the state of a service, as on a status page. `data` lists `{ day, state, note }` from the oldest day on, and `config` gives each state its label and tone. Trouble stands higher as well as in another color, and a narrow strip shows the latest days only.",
@@ -833,7 +833,11 @@ const id = toast.add({
   },
   "file-changes": {
     use: "Files changed by an agent, grouped by folder with lines added and removed.",
-    not: "a folder’s file list (`list`) or message attachments (`attachment`).",
+    not: "the changed lines themselves (`code-changes`), a folder’s file list (`list`) or message attachments (`attachment`).",
+  },
+  "code-changes": {
+    use: "What an agent changes in a file, line by line, in one column or side by side: unchanged lines fold, each change has its reason above it, and the one in hand (`current`) has the buttons to accept it, keep the code, edit it or ask for another version. A change may have several places (`edits`) and its `earlier` attempts. Put it into a `ScrollArea`, which scrolls up and down; it scrolls sideways itself. `highlight` takes the highlighter of the app. `editsBetween` makes the edits from two versions of a file, `codeWith` the file with the changes taken.",
+    not: "code to read or copy (`code-block`), a list of changed files (`file-changes`), changes in running text (`proposed-change`), or writing code (an editor).",
   },
   "agent-field": {
     use: "Shows a value filled in by an agent, with its source, previous value, or candidate readings when supplied. Provide `onCheck` to let users open the field and accept or correct the value.",
@@ -1001,6 +1005,12 @@ const id = toast.add({
   },
   "change-context": {
     use: "Which change of a text is in hand and which is lit, and the keys that go through them; used by `proposed-change` and `change-in-text`.",
+  },
+  "code-lines": {
+    use: "The lines of a file with its changes, folded, paired and counted, without any markup; used by `code-changes`.",
+  },
+  "scroller-of": {
+    use: "The box that scrolls around an element, or the page.",
   },
   "selected-lines": {
     use: "The lines a selection covers, and which of their corners are round; used by `selection-drawing`.",

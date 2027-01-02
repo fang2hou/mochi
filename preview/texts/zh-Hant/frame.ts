@@ -11,6 +11,8 @@ export default {
     appointment: "預約",
     "document-making": "文件製作",
     "writing-with-agent": "協作改稿",
+    "coding-with-agent": "協作改程式",
+    "code-changes": "程式碼修改",
     files: "檔案",
     "support-request": "客服案件",
     "help-center": "說明中心",

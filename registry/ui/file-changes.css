@@ -15,6 +15,38 @@
     line-height: var(--leading-note);
   }
 
+  .ui-file-changes[data-form="plain"] {
+    max-width: none;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* In a narrow panel the name is never cut: what has no room beside it goes below. */
+  .ui-file-changes[data-form="plain"] .ui-file-changes__row {
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    padding-block: 6px;
+    padding-inline: calc(var(--space-4) + var(--tree-depth) * 14px)
+      var(--space-4);
+    line-height: 20px;
+  }
+
+  .ui-file-changes[data-form="plain"] .ui-file-changes__name {
+    flex: 1 0 auto;
+    max-width: calc(100% - 22px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-file-changes[data-form="plain"] .ui-file-changes__start {
+    overflow: visible;
+  }
+
+  .ui-file-changes[data-form="plain"] .ui-file-changes__lines {
+    margin-inline-start: 22px;
+  }
+
   .ui-file-changes__head {
     display: flex;
     align-items: baseline;
@@ -70,6 +102,20 @@
 
   button.ui-file-changes__row:is(:active, [data-held]) {
     background: var(--color-fill);
+  }
+
+  button.ui-file-changes__row[aria-current] {
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+  }
+
+  .ui-file-changes__row[data-reviewed] > .ui-file-changes__icon {
+    color: var(--color-success);
+  }
+
+  .ui-file-changes__row[data-change="unchanged"] > .ui-file-changes__name {
+    color: var(--color-text-2);
+    font-weight: 400;
   }
 
   button.ui-file-changes__row:focus-visible {

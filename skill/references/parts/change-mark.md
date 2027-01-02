@@ -27,5 +27,30 @@ Files: `change-mark.tsx`, `change-mark.css`. Comes with: `button`, `change-conte
   - `leaveLabel?: string`: Overrides the default label of the reject button.
   - `ownText?: string`: Overrides the default text for the badge on a manually written passage.
   - `children?: ReactNode`: Custom content shown instead of plain text, such as table rows containing `ChangedText`.
+- `ChangeCard`
+  - `id: string`: The ID of the change whose reason and buttons open here.
+  - `seat: string`: The ID of this place, as one change can have several.
+  - `after: string`: The passage proposed by the agent. Pass an empty string for a deleted passage.
+  - `kind: ChangeKind`: Whether the change adds text (`new`), removes it (`gone`), or replaces it (`both`).
+  - `reason: ReactNode`: The agent's explanation or source for proposing the change.
+  - `own: boolean`: Shows the badge for text written by the user instead of the agent icon.
+  - `ownText: string`: The text of that badge.
+  - `editable: boolean`: Lets the user edit the suggestion before accepting it.
+  - `onTake: (edited?: string) => void`: Called when the proposed change is accepted, with the user's version if they edited the suggestion.
+  - `onLeave: () => void`: Called when the proposed change is rejected.
+  - `onAskAgain: ((why: string) => void) | undefined`: Called with the user's instructions when they ask for another version.
+  - `take: string`: The label of the accept button.
+  - `leave: string`: The label of the reject button.
+  - `text: ReturnType<typeof useChangeText>`: The built-in texts of the buttons and fields, from `useChangeText`.
+  - `closing: boolean`: Whether the card is on its way out.
+  - `inText: Pick<ChangesInText, "showsKeys" | "choose">`: The part of the changes around the card that it needs: whether shortcuts are shown, and how another change is chosen.
+  - `isCode?: boolean`: Treats the words as lines of code, which keep their indent and use the font of code.
+  - `children?: ReactNode`: What stands at the beginning of the row, such as a choice between two versions.
 
 Also exports: `blockOf`, `listsAround(block: HTMLElement): readonly HTMLElement[]`.
+
+## Types
+
+- `ChangeKind`: `"both" | "gone" | "new"`
+- `ChangesInText`: `{ Mark: ComponentType<ProposedChangeProps>; showsKeys: boolean; current: string | undefined; seat: string | undefined; lit: string | undefined; choose: (id: string | undefined, seat?: string) => void; point: (id: string | undefined) => void; slots: ReadonlyMap<string, HTMLElement>; keepSlot: (id: string, slot: HTMLElement | null) => void }`
+- `ProposedChangeProps`: `{ id?: string; before: string; after: string; unit?: ChangeUnit; reason?: ReactNode; own?: boolean; state?: "open" | "taken" | "left"; working?: boolean; onTake: (edited?: string) => void; onLeave: () => void; editable?: boolean; onAskAgain?: (why: string) => void; takeLabel?: string; leaveLabel?: string; ownText?: string; children?: ReactNode }`

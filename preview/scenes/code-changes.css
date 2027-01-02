@@ -1,0 +1,36 @@
+.pv-steep {
+  --surface-color: var(--color-surface);
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline-start: 24px;
+  width: 340px;
+  padding: 12px 0;
+  border-radius: calc(16px * var(--squircle-extent));
+  corner-shape: squircle;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+.pv-steep > .ui-code-changes {
+  font-size: 15px;
+  line-height: 26px;
+}
+
+.pv-steep [data-kind="gone"] {
+  transition: opacity 320ms var(--ease);
+}
+
+.pv-scene--code-changes[data-beat="1"] [data-kind="gone"] {
+  opacity: 0.3;
+}
+
+@container pv-scene (width < 220px) {
+  .pv-steep {
+    inset-block-start: 16px;
+    inset-inline-start: 12px;
+  }
+
+  .pv-steep > .ui-code-changes {
+    font-size: 12px;
+  }
+}

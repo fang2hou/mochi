@@ -6,7 +6,7 @@
 npx @fang2hou/mochi@latest add change-in-text
 ```
 
-Files: `change-in-text.tsx`, `change-in-text.css`. Comes with: `change-context`, `change-mark`, `glide`, `part`, `sheet-shape`, `together`, `use-joined-ref`.
+Files: `change-in-text.tsx`, `change-in-text.css`. Comes with: `change-context`, `change-mark`, `glide`, `part`, `scroller-of`, `sheet-shape`, `together`, `use-joined-ref`.
 
 ## Components
 
