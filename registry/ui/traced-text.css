@@ -154,7 +154,9 @@
   .ui-statement-source {
     position: absolute;
     z-index: 1;
-    height: 0;
+    /* Safari paints no fade of a box without a height. */
+    height: 1px;
+    pointer-events: none;
     font-size: var(--text-note);
     line-height: var(--leading-note);
     transition: opacity var(--duration-pop-out) var(--ease);
@@ -188,6 +190,7 @@
 
     position: absolute;
     z-index: 1;
+    pointer-events: auto;
     inset-inline: -12px;
     display: flex;
     flex-direction: column;
