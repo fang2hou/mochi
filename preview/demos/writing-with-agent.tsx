@@ -73,12 +73,13 @@ export const meta: DemoMeta = {
     en: "Writing with an agent",
   },
   group: "screens",
-  topic: "app",
+  topic: "assisted",
 };
 
 export const texts = defineTexts({
   ja: {
     example: "お知らせを短く、親しみやすく直す",
+    exampleReviewing: "提案をひとつずつ確認する",
     file: "受付時間のお知らせ",
     gap: "",
     byWords: false,
@@ -215,6 +216,7 @@ export const texts = defineTexts({
   },
   zh: {
     example: "把通知改得更短、更亲切",
+    exampleReviewing: "逐条查看修改建议",
     file: "受理时间调整通知",
     gap: "",
     byWords: false,
@@ -348,6 +350,7 @@ export const texts = defineTexts({
   },
   en: {
     example: "Make a notice shorter and friendlier",
+    exampleReviewing: "Going through the changes",
     file: "Support hours notice",
     gap: " ",
     byWords: true,
@@ -644,19 +647,70 @@ function Passage({ as: Tag, locked, onWrite, children }: PassageProps) {
   );
 }
 
-function Writing() {
+const ownAtFirst = ["sorry"];
+
+// With `reviewed` the agent is through already, and its changes wait for a decision.
+function Writing({ reviewed = false }: { readonly reviewed?: boolean }) {
   const t = useTexts(texts);
   const isPhone = useNarrow(720);
-  const [work, setWork] = useState<Work>({ words: t.words, changes: [] });
+  const proposed = (
+    { id, pieces, unit }: (typeof plan)[number],
+    words: Words,
+    written: readonly string[],
+  ): Change => {
+    const planned = t.changes[id];
+    return {
+      id,
+      pieces,
+      unit,
+      before: words[pieces[0]],
+      label: planned.label,
+      after: planned.after,
+      reason: planned.reason,
+      again: "again" in planned ? planned.again : undefined,
+      own: pieces.some((piece) => written.includes(piece)),
+      state: "open",
+    };
+  };
+  const [work, setWork] = useState<Work>(() => ({
+    words: t.words,
+    changes: reviewed
+      ? plan.map((place) => proposed(place, t.words, ownAtFirst))
+      : [],
+  }));
   const [past, setPast] = useState<readonly Work[]>([]);
   const [settled, setSettled] = useState<readonly string[]>([]);
-  const [written, setWritten] = useState<readonly string[]>(["sorry"]);
-  const [current, setCurrent] = useState<string>();
+  const [written, setWritten] = useState<readonly string[]>(ownAtFirst);
+  const [current, setCurrent] = useState<string | undefined>(
+    reviewed ? "greeting" : undefined,
+  );
   const [lit, setLit] = useState<string>();
-  const [entries, setEntries] = useState<readonly Entry[]>([]);
-  const [wish, setWish] = useState(t.wish);
-  const [step, setStep] = useState<number>();
-  const [versions, setVersions] = useState<readonly Version[]>([]);
+  const [entries, setEntries] = useState<readonly Entry[]>(
+    reviewed
+      ? [
+          { id: "wish", kind: "user", text: t.wish },
+          { id: "run", kind: "run" },
+          { id: "answer", kind: "answer" },
+        ]
+      : [],
+  );
+  const [wish, setWish] = useState(reviewed ? "" : t.wish);
+  const [step, setStep] = useState<number | undefined>(
+    reviewed ? t.steps.length : undefined,
+  );
+  const [versions, setVersions] = useState<readonly Version[]>(() =>
+    reviewed
+      ? [
+          {
+            id: "original",
+            name: t.original,
+            at: Date.now(),
+            byAgent: false,
+            work: { words: t.words, changes: [] },
+          },
+        ]
+      : [],
+  );
   const [shown, setShown] = useState<string>();
   const [chatIsOpen, setChatIsOpen] = useState(false);
   const [marked, setMarked] = useState<Range>();
@@ -715,26 +769,11 @@ function Writing() {
       setStep(index);
       await wait(1100);
     }
-    for (const { id, pieces, unit } of plan) {
-      const before = now.current.words[pieces[0] ?? "closing"];
-      const planned = t.changes[id];
+    for (const place of plan) {
+      const change = proposed(place, now.current.words, written);
       setWork((work) => ({
         ...work,
-        changes: [
-          ...work.changes.filter((each) => each.id !== id),
-          {
-            id,
-            pieces,
-            unit,
-            before,
-            label: planned.label,
-            after: planned.after,
-            reason: planned.reason,
-            again: "again" in planned ? planned.again : undefined,
-            own: pieces.some((piece) => written.includes(piece)),
-            state: "open",
-          },
-        ],
+        changes: [...work.changes.filter(({ id }) => id !== change.id), change],
       }));
       await wait(110);
     }
@@ -1274,7 +1313,7 @@ function Writing() {
 
   return (
     <div
-      style={{ height: isPhone ? 680 : 760 }}
+      style={{ height: "100dvh" }}
       onKeyDown={changeKeys({
         onNext: () => stepBy(1),
         onPrevious: () => stepBy(-1),
@@ -1287,7 +1326,9 @@ function Writing() {
         onUndo: undo,
       })}
     >
-      <Page style={{ background: "var(--color-surface)" }}>
+      <Page
+        style={{ "--surface-color": "var(--color-surface)" } as CSSProperties}
+      >
         <PageHeader>
           <PageTitle title={t.file} />
           <PageHeaderActions>
@@ -1425,11 +1466,16 @@ function Writing() {
   );
 }
 
+function Reviewing() {
+  return <Writing reviewed />;
+}
+
 export default function WritingWithAgentDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
       <Example title={t.example} flush of={Writing} />
+      <Example title={t.exampleReviewing} flush of={Reviewing} />
     </Examples>
   );
 }

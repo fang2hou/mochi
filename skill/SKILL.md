@@ -13,6 +13,7 @@ mochi gives a project the source of its parts, not a package: the files land in 
 | The task                                        | Read                                                            |
 | ----------------------------------------------- | --------------------------------------------------------------- |
 | Build a page, a form, a dialog                  | [pick](references/pick.md), then [design](references/design.md) |
+| Start a page from a whole screen                | [take](references/take.md#take-a-whole-screen)                  |
 | Put mochi into a project, or add a part         | [take](references/take.md)                                      |
 | Use mochi beside Tailwind, or rename old tokens | [tailwind](references/tailwind.md)                              |
 | Change how a part looks or works; update parts  | [change](references/change.md)                                  |
@@ -25,7 +26,7 @@ The props, the command and a sample of each part are in `references/parts/<name>
 ## The way of working
 
 1. Find the parts folder: the one whose `tokens.css` has `--squircle-extent`. None means the project is not set up; see [take](references/take.md).
-2. Pick a part for each need. Write your own markup only for what no part covers, and then with the tokens.
+2. For a new page, look first whether one of the screens in [the catalogue](references/catalogue.md#screens) does the same task, and start from it. Else pick a part for each need. Write your own markup only for what no part covers, and then with the tokens.
 3. Add what is missing, and import from that folder.
 4. After every change of styles, run the check in the root of the project. It knows the installed parts, and each line says what to write instead; errors are to be mended, hints looked at:
 

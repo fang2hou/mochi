@@ -1,0 +1,116 @@
+.pv-ways-in {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10);
+}
+
+.pv-way-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+}
+
+.pv-way-in:has(:focus-visible) {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 4px;
+}
+
+.pv-way-in__picture {
+  position: relative;
+  height: 264px;
+  overflow: clip;
+  contain: layout paint;
+  border-radius: var(--surface-radius-section);
+  corner-shape: squircle;
+  background: var(--color-desk);
+  transition: box-shadow var(--fade-out);
+}
+
+.pv-way-in__picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+@media (hover: hover) {
+  .pv-way-in:hover .pv-way-in__picture {
+    box-shadow: var(--shadow-floating);
+    transition-duration: var(--duration-fade-in);
+  }
+}
+
+/* Single pieces, each by itself. */
+.pv-way-in__picture[data-of="parts"] {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  padding: var(--space-10);
+}
+
+.pv-way__part {
+  overflow: clip;
+  border-radius: var(--surface-radius-card);
+  corner-shape: squircle;
+  box-shadow: var(--shadow-raised);
+}
+
+.pv-way__part .pv-scene.pv-scene {
+  --surface-color: var(--color-surface);
+}
+
+.pv-way-in h2,
+.pv-way-in p {
+  margin: 0;
+}
+
+.pv-way-in h2 {
+  color: var(--color-text-strong);
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+}
+
+.pv-way-in a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  outline: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole of it answers. */
+.pv-way-in a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.pv-way-in a > .ui-icon {
+  color: var(--color-text-3);
+}
+
+.pv-way-in__words {
+  padding-inline: var(--space-3);
+}
+
+.pv-way-in p {
+  margin-top: var(--space-1);
+  color: var(--color-text-2);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+:where(.pv-opening[data-below~="760"]) .pv-ways-in {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+:where(.pv-opening[data-below~="480"]) .pv-way-in__picture {
+  height: 208px;
+}

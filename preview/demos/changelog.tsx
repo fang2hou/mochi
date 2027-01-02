@@ -357,7 +357,7 @@ function Changelog() {
   const fresh = shown.filter(({ at }) => at > lastVisit);
   const seen = shown.filter(({ at }) => at <= lastVisit);
   return (
-    <div style={{ height: 720 }}>
+    <div style={{ height: "100dvh" }}>
       <Page>
         <header
           style={{

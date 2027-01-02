@@ -530,7 +530,7 @@ function Now() {
   const [followed, setFollowed] = useState<readonly ServiceId[]>([]);
   const isFollowing = followed.length > 0;
   return (
-    <div style={{ width: "100%", height: 760 }}>
+    <div style={{ width: "100%", height: "100dvh" }}>
       <Page>
         <PageHeader>
           <PageTitle icon={Activity} title={t.title} />

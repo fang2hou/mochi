@@ -44,9 +44,9 @@ ${proof(mochiCommand(defaultManager, "check"))}
 
 ## Guides
 
-- [Which part](pick.md): By what somebody has to do, with the frames of pages such as settings, and the sizes of dialogs.
+- [Which part](pick.md): A whole screen or single parts, by what somebody has to do, with the frames of pages such as settings, and the sizes of dialogs.
 - [Design](design.md): The rules, each with a right and a wrong example.
-- [Take](take.md): Installing, fonts, light and dark.
+- [Take](take.md): Installing parts and whole screens, what to change in a screen, fonts, light and dark.
 - [Tailwind](tailwind.md): The utilities, dark, and what the check names.
 - [Themes](themes.md): Choosing the colors or making them.
 - [Change](change.md): Changing a part and updating it.
@@ -57,6 +57,6 @@ ${partList(catalogue)}
 
 ## Optional
 
-- [Catalogue](catalogue.md): Every part with all of its use and what it is not for.
+- [Catalogue](catalogue.md): Every part and screen, with all of its use and what it is not for.
 - [Source](https://github.com/${brand.repository}): The repository.
 `;

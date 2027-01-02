@@ -194,7 +194,7 @@ const chatFrame = {
   display: "flex",
   flexDirection: "column",
   width: "100%",
-  height: 680,
+  height: "100dvh",
 } as const;
 
 function ConnectWhileWorking() {

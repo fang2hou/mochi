@@ -18,14 +18,20 @@ export default function App() {
 }
 ```
 
-| Command        | What it does                                                         |
-| -------------- | -------------------------------------------------------------------- |
-| `add <parts…>` | Adds parts by name, or all of them with `add all`                    |
-| `init`         | Connects the styles and writes the settings, without a part          |
-| `update`       | Brings the parts up to date and keeps what you changed in them       |
-| `check`        | Says what breaks the design in your code, and what to write instead  |
-| `list`         | Shows the parts there are, and which are in your project             |
-| `--help`       | All options, such as `--dry-run`, which only shows what would happen |
+Whole screens put together from the parts, such as `connections` or `checkout`, are added by their names too. Each is one file in `components/screens`, with sample texts and data to replace, and no update touches it:
+
+```sh
+npx @fang2hou/mochi@latest add connections
+```
+
+| Command        | What it does                                                             |
+| -------------- | ------------------------------------------------------------------------ |
+| `add <names…>` | Adds parts and screens by name, or all parts with `add all`              |
+| `init`         | Connects the styles and writes the settings, without a part              |
+| `update`       | Brings the parts up to date and keeps what you changed in them           |
+| `check`        | Says what breaks the design in your code, and what to write instead      |
+| `list`         | Shows the parts and the screens there are, and which are in your project |
+| `--help`       | All options, such as `--dry-run`, which only shows what would happen     |
 
 Every part with samples, props and tokens: **<https://mochi.fang2hou.com/>**. The source, and how to report a fault: [fang2hou/mochi](https://github.com/fang2hou/mochi).
 

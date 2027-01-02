@@ -145,3 +145,18 @@
 .pv-side-group__row {
   padding-inline-start: calc(var(--space-5) + 16px + var(--space-4));
 }
+
+.pv-side-switch {
+  flex: none;
+  padding-inline: var(--sidebar-start) var(--sidebar-end);
+}
+
+.pv-side-lists {
+  flex: 1;
+}
+
+.pv-side-lists__side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}

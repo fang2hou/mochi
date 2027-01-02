@@ -3,6 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     example: "把通知改得更短、更親切",
+    exampleReviewing: "逐條檢視修改建議",
     file: "服務時間調整通知",
     gap: "",
     byWords: false,

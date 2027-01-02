@@ -180,7 +180,7 @@ export default {
     chat: "Agent 對話",
     example: "展示",
     search: "依名稱或用途搜尋",
-    nothingFound: (word) => `找不到符合「${word}」的元件`,
+    nothingFound: (word) => `找不到符合「${word}」的內容`,
     language: "語言",
     side: "外觀模式",
     followSystem: "系統",
@@ -228,7 +228,6 @@ export default {
   zoneNames: {
     parts: "通用元件",
     ai: "AI 元件",
-    screens: "頁面範例",
     developers: "開發者工具",
   },
   groupNames: {
@@ -249,11 +248,60 @@ export default {
     voice: "語音互動",
     motion: "動態",
     setup: "應用設定",
+    assisted: "與 AI 協作",
     connecting: "工具與串接",
     app: "商務後台",
     shop: "商店與預約",
     reading: "文件與閱讀",
     support: "客服與支援",
+  },
+  screenTexts: {
+    sides: "切換元件與範例",
+    components: "元件",
+    screens: "範例",
+    allScreens: "全部範例",
+    allScreensText: "用元件組成的完整頁面，複製後就能當作應用程式的起點。",
+    componentsWay: "按鈕、輸入框這類基礎零件，需要哪個就安裝哪個。",
+    screensWay: "用元件組成的完整頁面，整頁複製，直接當作應用程式的起點。",
+    width: "頁面寬度",
+    desktop: "桌面",
+    tablet: "平板",
+    phone: "手機",
+    alone: "在新分頁中單獨開啟",
+    use: "使用這個頁面",
+    byCommand: "用指令加入",
+    byCommandNote: "頁面與所用的元件會一併安裝。",
+    byAgent: "交給 Agent",
+    byAgentNote: "一段提示詞，從加入頁面到替換文案與資料都說明清楚。",
+    byHand: "複製程式碼",
+    byHandNote: "所用的元件需另外安裝。",
+    copyPrompt: "複製提示詞",
+    copyCode: "複製程式碼",
+    copyPartsCommand: "複製安裝指令",
+    madeOf: "使用的元件",
+    states: "各種狀態",
+    code: "程式碼",
+    file: "檔案",
+    usedIn: "使用這個元件的範例",
+    reviewed: "作者已審閱",
+  },
+  screenPrompts: ({
+    title,
+    adding,
+    address,
+  }) => `請把 mochi 的範例頁面「${title}」加入這個應用程式。
+
+1. ${adding}
+2. 先問我要放在哪個頁面，再接進去。
+3. 把範例文案與資料換成這個應用程式自己的，並把代替伺服器的那個函式換成真正的請求。
+4. 確認型別檢查與建置都能通過，最後告訴我改了什麼。
+
+參考畫面：${address}`,
+  screenSteps: {
+    byCommand: ({ command }) =>
+      `在專案根目錄執行 ${command}，它會複製這個頁面與所用的全部元件。如果會更動既有檔案，請先加上 --dry-run 執行，把結果給我看。`,
+    fromGitHub: ({ command, file, name }) =>
+      `在專案根目錄執行 ${command}，它會複製所用的全部元件並接好樣式。如果會更動既有檔案，請先加上 --dry-run 執行，把結果給我看。接著把 ${file} 存到應用程式元件資料夾下的 screens/${name}/${name}.tsx，並把以 @/registry/mochi/ui/ 開頭的匯入路徑改成指令輸出的那個資料夾。`,
   },
   headTexts: {
     title: "mochi - 手感柔軟有彈性的 React 元件庫",
@@ -266,6 +314,7 @@ export default {
   typeof import("../../src/texts") &
     typeof import("../../src/groups") &
     typeof import("../../src/head-texts") &
+    typeof import("../../src/screen-texts") &
     typeof import("../../src/replay") &
     typeof import("../../src/language-switch")
 > &

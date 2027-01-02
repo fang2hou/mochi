@@ -572,7 +572,7 @@ function Stay() {
   const sum =
     booking === undefined ? "" : money(priceOf(booking.stay) + cleaningPrice);
   return (
-    <div style={{ height: 760 }}>
+    <div style={{ height: "100dvh" }}>
       <Page>
         <ScrollArea style={{ flex: 1 }}>
           <main

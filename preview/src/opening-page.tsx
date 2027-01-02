@@ -16,6 +16,7 @@ import { fullRows } from "./row-sums";
 import { samePlace } from "./same-place";
 import { openingTexts } from "./texts";
 import { Tile } from "./tile";
+import { componentsPlace, WaysIn } from "./ways-in";
 import "./opening-page.css";
 
 const sides = `:root {
@@ -114,6 +115,7 @@ export function OpeningPage() {
     <ScrollArea className="pv-main pv-main--opening pv-ends">
       <OpeningBanner />
       <div ref={page} className="pv-opening">
+        <WaysIn />
         <AgentSetup />
         <OpeningWall key={language} onArranged={keepPlace} />
         <section className="pv-opening__section">
@@ -121,7 +123,11 @@ export function OpeningPage() {
           <Start />
         </section>
         {zones.map((zone) => (
-          <section key={zone.name} className="pv-opening__section">
+          <section
+            key={zone.name}
+            id={zone.name === "parts" ? componentsPlace : undefined}
+            className="pv-opening__section"
+          >
             <h2 className="ui-chrome">{zoneTitles[zone.name]}</h2>
             {zone.groups.map((group) => (
               <section key={group} className="pv-opening__group">

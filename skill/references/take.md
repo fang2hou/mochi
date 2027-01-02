@@ -35,6 +35,27 @@ Take the form of the project's own package manager, which its lock file names; o
 
 It asks only in a terminal, and only where the project leaves it open; an agent gets an error that names the option instead. With the Pages Router of Next.js, which takes global sheets only through `pages/_app`, it gathers the sheets of the parts in `mochi-pages.css`, imports that there and keeps it up to date.
 
+## Take a whole screen
+
+A screen is added by its name, together with parts or alone. [The catalogue](catalogue.md#screens) has the names, [pick](pick.md#a-whole-screen-or-single-parts) says when to take one, and `list` shows the screens in a group of their own:
+
+```sh
+npx @fang2hou/mochi@latest add connections
+```
+
+It brings every part the screen uses, and writes the screen as one file into the folder of the app's components: `src/components/screens/connections/connections.tsx`, or the folder `aliases.components` of `components.json` names. The file belongs to the app from then on. A second `add` and `update` leave it alone; to have the original again, remove it first.
+
+If `list` shows no screens, the published command is older than they are. Then add the parts by the names the file imports, with `--commit main`, save `https://raw.githubusercontent.com/fang2hou/mochi/main/registry/screens/<name>.tsx` to the same place, and point its imports of `@/registry/mochi/ui/` to the folder of the parts. The shadcn CLI takes `fang2hou/mochi/<name>` too, [with its limits](#with-the-shadcn-cli).
+
+Then make it the app's own, in this order:
+
+1. **Put it into a page.** It is a component that needs no props, and most are as high as the window (`100dvh`). Inside a frame that is there already, such as beside a sidebar, give it `100%` in place of `100dvh` and leave out a header the frame has.
+2. **Texts.** They are written out in English. Write them anew in the language of the product, or move them to where the app keeps its texts; the words of the parts follow `<html lang>`.
+3. **Data.** Samples stand at the top, as constants or in a function such as `useServices`. Replace them with what the app loads, and keep their type as long as it fits.
+4. **The server.** What a server would do stands in one function with a short wait, a timer or a promise. Put the request there and keep what it answers, for the waiting, the success and the failure on the page hang on it. Some answers fail on purpose, to show it: take that out.
+5. **States.** Loading, empty and failed are not in the file. The catalogue names those its demo shows; their code is in [`preview/demos/<name>.tsx`](https://github.com/fang2hou/mochi/tree/main/preview/demos) of the repository.
+6. Remove what the product does not have, then run the type check and `check`.
+
 ## Render a component
 
 Import the component from the folder setup printed. For `src/ui/button.tsx`, use this in `src/App.tsx`:

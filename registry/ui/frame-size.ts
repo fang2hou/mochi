@@ -174,7 +174,11 @@ export class FrameDrawing {
       show: (size, place) => {
         const { root } = this.#parts;
         root.style.setProperty(`--frame-${side}`, `${size}px`);
-        if (Math.abs(size - place.size) < 0.01) this.#goal.delete(side);
+        if (Math.abs(size - place.size) < 0.01) {
+          this.#goal.delete(side);
+          if (!this.#isHeld && this.#asksForMore(side, size))
+            root.style.removeProperty(`--frame-${side}`);
+        }
         this.#tell(side, place.size);
       },
       settle: ({ size }) => {
@@ -184,6 +188,12 @@ export class FrameDrawing {
         this.#commit();
       },
     };
+  }
+
+  // A page that asks for more than there is gets all the room, also when that changes.
+  #asksForMore(side: FrameSide, size: number): boolean {
+    const { most } = this.#limitsOf(side);
+    return size >= most && (this.#options().size?.[side] ?? 0) > most;
   }
 
   #snapsOf(side: FrameSide): readonly number[] {

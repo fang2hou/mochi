@@ -3,6 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     exampleWhole: "요청부터 다운로드까지",
+    exampleReviewing: "제안된 수정 검토하기",
     newDocument: "새 문서",
     startTitle: "어떤 문서를 만들까요?",
     request: "만들 문서",

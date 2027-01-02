@@ -671,7 +671,7 @@ function AllSkills() {
       now.map((each) => (each.id === id ? { ...each, ...next } : each)),
     );
   return (
-    <div style={{ width: "100%", height: 640 }}>
+    <div style={{ width: "100%", height: "100dvh" }}>
       <Page>
         <PageHeader>
           <PageTitle icon={Puzzle} title={t.title} />

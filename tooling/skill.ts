@@ -4,15 +4,17 @@ import {
   buildCatalogue,
   cataloguePage,
   partPage,
+  screenRows,
   type CataloguePart,
 } from "./catalogue";
 import { basics } from "../registry/setup/mochi.mjs";
-import { groupNames, groups } from "../preview/src/groups";
+import { groupNames, groups, screenTopics } from "../preview/src/groups";
 import { setupCommand } from "./brand";
 import { formerFiles, formerTable } from "./former-names";
 import { defaultManager } from "./package-managers";
 import { partNotes } from "./parts";
-import type { RegistryItem } from "./registry-items";
+import { isScreen, type RegistryItem } from "./registry-items";
+import type { ScreenSource } from "./screens";
 import { themePage } from "./theme-page";
 
 const references = "skill/references";
@@ -30,12 +32,14 @@ export function skillPages(input: {
   readonly items: readonly RegistryItem[];
   readonly files: ReadonlyMap<string, string>;
   readonly demos: ReadonlyMap<string, string>;
+  readonly screens: ReadonlyMap<string, ScreenSource>;
 }): {
   readonly pages: ReadonlyMap<string, string>;
   readonly problems: readonly string[];
 } {
   const { parts, problems } = buildCatalogue({
     ...input,
+    items: input.items.filter((item) => !isScreen(item)),
     notes: partNotes,
     command: (...parts) => setupCommand(defaultManager, ...parts),
   });
@@ -48,12 +52,20 @@ export function skillPages(input: {
       ],
       [
         `${references}/catalogue.md`,
-        cataloguePage(parts, {
-          ...Object.fromEntries(
-            groups.map((group) => [group, groupNames.en[group]]),
+        cataloguePage(
+          parts,
+          {
+            ...Object.fromEntries(
+              groups.map((group) => [group, groupNames.en[group]]),
+            ),
+            helper: "Helpers",
+          },
+          screenRows(
+            input.items.filter(isScreen),
+            input.screens,
+            screenTopics.map((topic) => [topic, groupNames.en[topic]]),
           ),
-          helper: "Helpers",
-        }),
+        ),
       ],
       [`${references}/themes.md`, themePage()],
       ...parts.map((part: CataloguePart): [string, string] => [
@@ -65,12 +77,16 @@ export function skillPages(input: {
   };
 }
 
-export function strayPages(
+/** What was written once for a part or a screen that is gone. */
+export const strayFiles = (
   root: string,
-  pages: ReadonlyMap<string, string>,
-): readonly string[] {
-  const folder = join(root, references, "parts");
-  return (existsSync(folder) ? readdirSync(folder) : [])
-    .map((name) => `${references}/parts/${name}`)
-    .filter((path) => !pages.has(path));
-}
+  written: ReadonlySet<string>,
+): readonly string[] =>
+  [`${references}/parts`, "registry/screens"]
+    .flatMap((folder) =>
+      (existsSync(join(root, folder))
+        ? readdirSync(join(root, folder))
+        : []
+      ).map((name) => `${folder}/${name}`),
+    )
+    .filter((path) => !written.has(path));

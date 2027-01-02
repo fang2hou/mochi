@@ -2,7 +2,9 @@ import type { Page } from "playwright-core";
 
 // Lets every kind of control on a page glow once and compares its light, pixel by pixel, with that of the same control
 // in free space.
-const controls = ".ui-feedback-button, .ui-checkbox";
+// A picture of parts comes later than the rest and would change their number.
+const controls =
+  ":is(.ui-feedback-button, .ui-checkbox):not(.pv-tile *, [inert] *)";
 const margin = 22;
 // Of the light on one side of the control; soft edges and rounding stay well below it.
 const mayMiss = 0.12;
@@ -55,7 +57,6 @@ function kindsOf(selector: string): number[] {
   return [...document.querySelectorAll<HTMLElement>(selector)].flatMap(
     (control, index) => {
       if (
-        control.closest(".pv-tile, [inert]") !== null ||
         !control.checkVisibility() ||
         control.matches(":disabled, [data-disabled], [data-readonly]")
       )

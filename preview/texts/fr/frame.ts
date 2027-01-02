@@ -229,7 +229,6 @@ export default {
   zoneNames: {
     parts: "Composants",
     ai: "Composants d’IA",
-    screens: "Écrans types",
     developers: "Développeurs",
   },
   groupNames: {
@@ -250,11 +249,64 @@ export default {
     voice: "Voix et parole",
     motion: "Animations",
     setup: "Configuration",
+    assisted: "Travail avec l’IA",
     connecting: "Outils connectés",
     app: "Espace de travail",
     shop: "Vente et réservation",
     reading: "Guides et articles",
     support: "Aide et assistance",
+  },
+  screenTexts: {
+    sides: "Composants ou écrans",
+    components: "Composants",
+    screens: "Écrans",
+    allScreens: "Tous les écrans",
+    allScreensText:
+      "Des écrans complets, assemblés à partir des composants. Copiez-en un pour démarrer votre application.",
+    componentsWay:
+      "Les éléments de base, comme les boutons et les champs. Installez seulement ceux qu’il vous faut.",
+    screensWay:
+      "Des écrans complets, assemblés à partir de ces éléments. Copiez-en un et partez de là.",
+    width: "Largeur de l’écran",
+    desktop: "Ordinateur",
+    tablet: "Tablette",
+    phone: "Téléphone",
+    alone: "Ouvrir seul dans un nouvel onglet",
+    use: "Utiliser cet écran",
+    byCommand: "L’ajouter par une commande",
+    byCommandNote: "Installe l’écran et tous ses composants.",
+    byAgent: "Le confier à un agent",
+    byAgentNote:
+      "Un prompt complet, de l’ajout de l’écran au remplacement des textes et des données.",
+    byHand: "Copier le code",
+    byHandNote: "Les composants utilisés s’installent à part.",
+    copyPrompt: "Copier le prompt",
+    copyCode: "Copier le code",
+    copyPartsCommand: "Copier la commande",
+    madeOf: "Composants utilisés",
+    states: "États",
+    code: "Code",
+    file: "Fichier",
+    usedIn: "Écrans avec ce composant",
+    reviewed: "Vérifié par l’auteur",
+  },
+  screenPrompts: ({
+    title,
+    adding,
+    address,
+  }) => `Ajoute l’écran mochi « ${title} » à cette application.
+
+1. ${adding}
+2. Demande-moi sur quelle page il doit apparaître, puis intègre-le.
+3. Remplace les textes et les données d’exemple par ceux de l’application, et la fonction qui tient lieu de serveur par de vraies requêtes.
+4. Vérifie que le contrôle des types et le build passent, puis résume tes modifications.
+
+Aperçu : ${address}`,
+  screenSteps: {
+    byCommand: ({ command }) =>
+      `Lance ${command} à la racine du projet. La commande copie l’écran et tous ses composants. Si des fichiers existants doivent changer, montre-moi d’abord le résultat avec --dry-run.`,
+    fromGitHub: ({ command, file, name }) =>
+      `Lance ${command} à la racine du projet. La commande copie tous les composants utilisés et relie les styles. Si des fichiers existants doivent changer, montre-moi d’abord le résultat avec --dry-run. Enregistre ensuite ${file} sous screens/${name}/${name}.tsx dans le dossier des composants de l’application, puis fais pointer les imports qui commencent par @/registry/mochi/ui/ vers le dossier indiqué par la commande.`,
   },
   headTexts: {
     title: "mochi - Composants UI souples et moelleux",
@@ -267,6 +319,7 @@ export default {
   typeof import("../../src/texts") &
     typeof import("../../src/groups") &
     typeof import("../../src/head-texts") &
+    typeof import("../../src/screen-texts") &
     typeof import("../../src/replay") &
     typeof import("../../src/language-switch")
 > &

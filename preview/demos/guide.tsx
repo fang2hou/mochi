@@ -601,7 +601,7 @@ function Guide() {
   );
   return (
     <SidebarProvider>
-      <div style={{ height: 720 }}>
+      <div style={{ height: "100dvh" }}>
         <Page>
           <header
             style={{

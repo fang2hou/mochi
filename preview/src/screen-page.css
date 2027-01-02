@@ -1,0 +1,236 @@
+.pv-screen-alone {
+  height: 100dvh;
+}
+
+/* The screen takes the whole width, and its name stands over its edge. */
+.pv-screen-page .pv-top {
+  --side: 0px;
+  padding-inline-end: var(--space-8);
+}
+
+.pv-screen-page .pv-page {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* Its end is as wide as the screen above it. */
+.pv-screen-page .pv-end {
+  --aside: 0px;
+}
+
+/* The handle stands in the room at the end, so the frame itself is in the middle. */
+.pv-screen__stage {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-16) calc(var(--space-16) - 16px);
+}
+
+/* As high as its content, and no higher than the window lets one see it whole. */
+.pv-screen__frame {
+  height: min(
+    var(--fitting-height, 1000px),
+    clamp(520px, 100dvh - 232px, 1000px)
+  );
+}
+
+/* It grows with what one opens in it, and only then. */
+.pv-screen__stage[data-grows] .pv-screen__frame {
+  transition: height var(--duration-screen) var(--ease-move);
+}
+
+.pv-window {
+  position: relative;
+  height: 100%;
+}
+
+.pv-window > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transition: opacity var(--fade-in);
+}
+
+.pv-window[data-here] > iframe {
+  opacity: 1;
+}
+
+.pv-window > .pv-live-skeleton {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--fade-out);
+}
+
+.pv-window[data-here] > .pv-live-skeleton {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pv-page-skeleton .pv-screen__frame {
+  flex: 1;
+  margin-inline-end: 16px;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: var(--surface-radius-card);
+  corner-shape: squircle;
+}
+
+.pv-live-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-12);
+  background: var(--color-desk);
+}
+
+.pv-screen__about {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: var(--space-10) var(--space-16) 0;
+}
+
+.pv-screen__about > .pv-example:first-of-type {
+  margin-top: -16px;
+}
+
+.pv-screen__use {
+  min-height: var(--leading-heading);
+  max-width: 680px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+}
+
+.pv-screen__states {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.pv-screen__states h3 {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+}
+
+/* What fills a window has the height of one here. */
+.pv-example__stage[data-flush] > [style*="100dvh"] {
+  height: 720px !important;
+}
+
+.pv-take {
+  width: 560px;
+}
+
+.pv-take > ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pv-take__way {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.pv-take__way[data-leading] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-5);
+}
+
+.pv-take__way .ui-button {
+  flex: none;
+}
+
+.pv-take__copies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--group-gap);
+}
+
+.pv-take__way h3 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.pv-take__way p {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+}
+
+/* Narrower than a tablet there is nothing to choose, and the screen stands from edge to edge. */
+@media (width < 900px) {
+  .pv-top__tools .pv-screen-width {
+    display: none;
+  }
+
+  .pv-screen__about {
+    padding-inline: var(--space-10);
+  }
+
+  .pv-screen__stage {
+    padding-inline: var(--space-10);
+  }
+
+  .pv-screen__frame {
+    flex: 1;
+    min-width: 0;
+    overflow: clip;
+    border: 1px solid var(--color-border);
+    border-radius: var(--surface-radius-card);
+    corner-shape: squircle;
+  }
+
+  .pv-page-skeleton .pv-screen__frame {
+    margin-inline-end: 0;
+  }
+
+  .pv-screen-page .pv-top__tools .ui-icon-button {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-button);
+  }
+}
+
+@media (width < 600px) {
+  .pv-screen__stage {
+    padding: 0;
+  }
+
+  .pv-screen__frame.pv-screen__frame {
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .pv-screen-page .pv-top {
+    padding-inline-end: var(--space-2);
+  }
+
+  .pv-screen-page .pv-use-button {
+    flex: 1;
+  }
+
+  .pv-take__copies .ui-button {
+    flex: auto;
+  }
+
+  .pv-take__way:not([data-leading]) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-5);
+  }
+}

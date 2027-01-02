@@ -2,18 +2,30 @@ import { expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { findPages } from "../preview/src/find-pages";
-import { sideGroupOf, sideGroups } from "../preview/src/groups";
+import { screenTopics, sideGroupOf, sideGroups } from "../preview/src/groups";
 import { completeLanguages } from "../preview/src/languages";
 import type { Purposes } from "../preview/src/purposes";
-import { demoMetaOf } from "./registry-items";
+import { frameTexts } from "../preview/src/texts";
+import { type DemoMeta, demoMetaOf } from "./registry-items";
 
 const preview = join(import.meta.dir, "../preview");
-const metas = new Map(
-  readdirSync(join(preview, "demos")).map((file) => [
+// The chat is a whole app and has no file among the demos.
+const chat: DemoMeta = {
+  title: {
+    ja: frameTexts.ja.chat,
+    zh: frameTexts.zh.chat,
+    en: frameTexts.en.chat,
+  },
+  group: "screens",
+  topic: screenTopics[0],
+};
+const metas = new Map<string, DemoMeta>([
+  ["chat", chat],
+  ...readdirSync(join(preview, "demos")).map((file): [string, DemoMeta] => [
     file.replace(/\.tsx$/, ""),
     demoMetaOf(readFileSync(join(preview, "demos", file), "utf8"))!,
   ]),
-);
+]);
 const pages = [...metas.keys()].sort();
 
 const purposesIn = async (language: string) =>

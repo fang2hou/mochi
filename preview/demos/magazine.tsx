@@ -852,7 +852,7 @@ function FrontPage() {
     setIsWhole(true);
   };
   return (
-    <div style={{ height: 760 }}>
+    <div style={{ height: "100dvh" }}>
       <Page>
         <header
           style={{

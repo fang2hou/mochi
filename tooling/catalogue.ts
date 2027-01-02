@@ -4,6 +4,7 @@ import { baseUiAddress, baseUiProps } from "./base-ui";
 import { formerFiles } from "./former-names";
 import { importsOf } from "./registry-contracts";
 import type { RegistryItem } from "./registry-items";
+import type { ScreenSource } from "./screens";
 
 export interface PartNote {
   readonly use: string;
@@ -774,14 +775,30 @@ export function partPage(part: CataloguePart): string {
   return `${lines.join("\n")}\n`;
 }
 
+/** The screens by topic, in the order of the site. */
+export const screenRows = (
+  items: readonly RegistryItem[],
+  sources: ReadonlyMap<string, ScreenSource>,
+  topics: readonly (readonly [string, string])[],
+): readonly string[] =>
+  topics.flatMap(([topic, title]) =>
+    items
+      .filter(({ categories }) => categories?.includes(topic))
+      .map(({ name }) => {
+        const { use = "", states = [] } = sources.get(name) ?? {};
+        return `| \`${name}\` | ${title} | ${use} | ${states.join("; ")} |`;
+      }),
+  );
+
 export function cataloguePage(
   parts: readonly CataloguePart[],
   groups: Readonly<Record<string, string>>,
+  screens: readonly string[],
 ): string {
   const lines = [
     "# Catalogue",
     "",
-    "Generated from the library; do not edit. One line per part: what it is for, and what it is not for. The props, the command and a sample of a part are in `parts/<name>.md`.",
+    "Generated from the library; do not edit. One line per part: what it is for, and what it is not for. The props, the command and a sample of a part are in `parts/<name>.md`. Whole screens made of them stand in the last table.",
   ];
   for (const [group, name] of Object.entries(groups)) {
     const members = parts.filter((part) => part.group === group);
@@ -792,5 +809,15 @@ export function cataloguePage(
         `- \`${part.name}\`: ${part.use}${part.not === undefined ? "" : ` Not for: ${part.not}`}`,
       );
   }
+  lines.push(
+    "",
+    "## Screens",
+    "",
+    "Each is one file with sample texts and data, added by its name like a part ([take](take.md#take-a-whole-screen)). The states are those its demo shows besides.",
+    "",
+    "| Screen | Topic | What for | States |",
+    "| --- | --- | --- | --- |",
+    ...screens,
+  );
   return `${lines.join("\n")}\n`;
 }

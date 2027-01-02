@@ -35,11 +35,16 @@ export function unparallelCorners(isAnyButton: boolean): string[] {
     const style = getComputedStyle(element);
     const box = element.getBoundingClientRect();
     const most = Math.min(box.width, box.height) / 2;
+    const scene = element.closest<HTMLElement>(".pv-scene");
+    const scale =
+      scene === null
+        ? 1
+        : scene.getBoundingClientRect().width / scene.offsetWidth;
     return {
       box,
       most,
       radii: corners.map(([, , name]) =>
-        Math.min(Number.parseFloat(style[name]), most),
+        Math.min(Number.parseFloat(style[name]) * scale, most),
       ),
       pressed: style.cursor === "pointer",
       painted:

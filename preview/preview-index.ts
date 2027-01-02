@@ -34,7 +34,12 @@ const read = (folder: string, pattern: RegExp) =>
 
 interface DemoFile extends DemoMeta {
   readonly inFrames: boolean;
+  readonly parts: readonly string[];
 }
+
+const partsIn = (source: string) => [
+  ...new Set(source.match(/(?<=from "\.\.\/\.\.\/registry\/ui\/)[\w-]+/g)),
+];
 
 function demoFiles(): ReadonlyMap<string, DemoFile> {
   const demos = new Map<string, DemoFile>();
@@ -44,6 +49,7 @@ function demoFiles(): ReadonlyMap<string, DemoFile> {
       demos.set(file.replace(/\.tsx$/, ""), {
         ...meta,
         inFrames: source.includes("<Examples>"),
+        parts: meta.group === "screens" ? partsIn(source) : [],
       });
   }
   return demos;

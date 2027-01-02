@@ -22,7 +22,7 @@ import {
   Type,
   Waves,
 } from "lucide-react";
-import { VoiceIcon } from "../../registry/ui/agent-icons";
+import { AgentIcon, VoiceIcon } from "../../registry/ui/agent-icons";
 import type { SideGroupName } from "./groups";
 
 export const groupSigns: Readonly<Record<SideGroupName, LucideIcon>> = {
@@ -41,6 +41,7 @@ export const groupSigns: Readonly<Record<SideGroupName, LucideIcon>> = {
   agents: ListTodo,
   evidence: ScanSearch,
   voice: VoiceIcon,
+  assisted: AgentIcon,
   connecting: Plug,
   app: LayoutDashboard,
   shop: Store,

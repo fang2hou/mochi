@@ -3,6 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     exampleWhole: "De la demande au téléchargement",
+    exampleReviewing: "Examiner une modification proposée",
     newDocument: "Nouveau document",
     startTitle: "Quel document voulez-vous créer ?",
     request: "Le document souhaité",
