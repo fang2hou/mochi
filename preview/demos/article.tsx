@@ -90,7 +90,7 @@ export const texts = defineTexts({
     email: "メールアドレス",
     emailHint: "name@example.com",
     subscribe: "購読する",
-    emailWrong: "メールアドレスが正しくありません",
+    emailWrong: "メールアドレスの形式が違います",
     sentTitle: "確認メールを送りました",
     sentText: (email: string) =>
       `${email}に送ったリンクを開いて登録を確認してください。`,

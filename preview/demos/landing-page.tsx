@@ -130,7 +130,7 @@ export const texts = defineTexts({
     startTitle: "無料で始める",
     email: "仕事用メールアドレス",
     emailHint: "mei@example.com",
-    emailWrong: "メールアドレスが正しくありません",
+    emailWrong: "メールアドレスの形式が違います",
     sendLink: "リンクを送信",
     sentTitle: "メールをご確認ください",
     sentText: (email: string) =>

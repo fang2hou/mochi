@@ -62,7 +62,7 @@ export const texts = defineTexts({
     exampleStates: "コードが使えないとき",
     title: "ログイン",
     mail: "メールアドレス",
-    mailWrong: "メールアドレスが正しくありません",
+    mailWrong: "メールアドレスの形式が違います",
     next: "続ける",
     or: "または",
     passkey: "パスキーでログイン",

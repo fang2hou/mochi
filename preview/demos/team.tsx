@@ -105,7 +105,7 @@ export const texts = defineTexts({
     inviteTitle: "メンバーを招待",
     addresses: "メールアドレス",
     addressesHint: "カンマ区切りで複数入力できます",
-    notAddress: "メールアドレスが正しくありません",
+    notAddress: "メールアドレスの形式が違います",
     alreadyHere: (name: string) => `${name}さんは参加済みです。`,
     cancel: "キャンセル",
     invited: (count: number) => `${count}件の招待を送信しました`,

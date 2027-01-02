@@ -96,7 +96,7 @@ export const texts = defineTexts({
     bankNote: "ご入金確認後に発送します",
     numberError: "カード番号を確認してください",
     nameError: "カード名義を入力してください",
-    expiryError: "有効期限が無効です",
+    expiryError: "無効な日付",
     codeError: "未入力です",
     declinedTitle: "カードで決済できませんでした",
     declinedText:
@@ -231,7 +231,7 @@ export const texts = defineTexts({
     numberError: "Check the card number",
     nameError: "Enter the name on the card",
     expiryError: "Invalid date",
-    codeError: "Enter the code",
+    codeError: "Required",
     declinedTitle: "Your card was declined",
     declinedText:
       "You haven’t been charged. Try another card or pay by bank transfer.",

@@ -59,7 +59,7 @@ export const texts = defineTexts({
     letterText: "無料で読めて、いつでも解除できます。",
     email: "メールアドレス",
     emailHint: "name@example.com",
-    emailWrong: "メールアドレスが正しくありません",
+    emailWrong: "メールアドレスの形式が違います",
     nightTitle: "街灯を落とした港町",
     nightLead:
       "小さな港町がひと冬だけ街灯の明かりを絞りました。元の明るさに戻したい人はもういません。",

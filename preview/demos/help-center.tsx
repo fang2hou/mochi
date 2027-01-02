@@ -192,7 +192,7 @@ export const texts = defineTexts({
     whatHint: "行いたかった操作と、実際の表示をお書きください",
     replyTo: "返信先メールアドレス",
     mail: "aoki@example.com",
-    mailWrong: "メールアドレスが正しくありません",
+    mailWrong: "メールアドレスの形式が違います",
     send: "送信",
     cancelForm: "キャンセル",
     sentTitle: "メッセージの送信完了",

@@ -83,7 +83,7 @@ export const texts = defineTexts({
     name: "名前",
     nameValue: "森本 結衣",
     mail: "メールアドレス",
-    mailWrong: "メールアドレスが正しくありません",
+    mailWrong: "メールアドレスの形式が違います",
     language: "言語",
     timeZone: "タイムゾーン",
     zoneNear: "東京",

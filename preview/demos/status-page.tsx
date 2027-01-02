@@ -110,7 +110,7 @@ export const texts = defineTexts({
     followTitle: "稼働状況の更新をメールで受け取る",
     mail: "メールアドレス",
     mailValue: "yui.saeki@example.com",
-    mailWrong: "メールアドレスが正しくありません",
+    mailWrong: "メールアドレスの形式が違います",
     which: "通知を受け取る対象",
     subscribe: "登録する",
     stop: "配信を停止",
