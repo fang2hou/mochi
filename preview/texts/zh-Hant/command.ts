@@ -47,6 +47,8 @@ export default {
     ],
     cities: ["台北", "高雄", "台中", "台南", "新竹", "桃園"],
     chosen: "上次執行",
+    ran: "已執行範例指令",
+    customer: "已選客戶",
     none: "尚無紀錄",
     keywordsHint: "試試「發票」",
     keywordsOf: {

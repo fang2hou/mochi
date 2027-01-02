@@ -890,6 +890,79 @@ test.concurrent(
     }),
 );
 
+const litRow = ".ui-command__item[data-highlighted]";
+
+test.concurrent(
+  "a palette has one row lit for mouse and keys, and a click runs it",
+  () =>
+    on("long palette", async (page) => {
+      const rows = page.getByRole("option");
+      await page.getByText("Open").click();
+      await rows.nth(3).hover();
+      await page.waitForSelector(`${litRow} >> text=Command 3`);
+      // The list scrolls under the pointer, which rests.
+      for (let row = 4; row < 20; row++) {
+        await press(page, "ArrowDown");
+        await page.waitForSelector(`${litRow} >> text=Command ${row}`);
+      }
+      expect(await page.locator(litRow).count()).toBe(1);
+      await rows.nth(17).click();
+      await expectTold(page, ["ran 17"]);
+      await expectFocus(page, "button Open");
+    }),
+);
+
+test.concurrent(
+  "on a phone a palette fills the screen, a flick scrolls it and a tap runs a row",
+  () =>
+    on(
+      "long palette",
+      async (page) => {
+        const client = await page.context().newCDPSession(page);
+        const popup = page.getByRole("dialog");
+        await page.getByText("Open").tap();
+        await page.waitForFunction(
+          () =>
+            document.querySelector("[role=dialog]")?.getBoundingClientRect()
+              .top === 0,
+        );
+        expect(await popup.boundingBox()).toEqual({
+          x: 0,
+          y: 0,
+          width: 390,
+          height: 780,
+        });
+        const row = (await page.getByRole("option").nth(6).boundingBox())!;
+        expect(row.height).toBeGreaterThanOrEqual(44);
+        await client.send("Input.synthesizeScrollGesture", {
+          x: 100,
+          y: row.y + 20,
+          yDistance: -200,
+          speed: 1500,
+          gestureSourceType: "touch",
+        });
+        const scrolled = await popup
+          .locator(".ui-scroll-area__viewport")
+          .evaluate((list) => list.scrollTop);
+        expect(scrolled).toBeGreaterThan(100);
+        expect(await page.evaluate(() => scrollY)).toBe(0);
+        await page.getByRole("option", { name: "Command 9" }).tap();
+        // Only the tap has run one.
+        await expectTold(page, ["ran 9"]);
+        await expectFocus(page, "button Open");
+        await page.getByText("Open").tap();
+        await page.getByRole("button", { name: "Close" }).tap();
+        await popup.waitFor({ state: "detached" });
+      },
+      {
+        options: {
+          viewport: { width: 390, height: 780 },
+          hasTouch: true,
+        },
+      },
+    ),
+);
+
 test.concurrent("a popover without a trigger stays by what it hangs on", () =>
   on("hanging", async (page, told) => {
     const button = (name: string) => page.getByRole("button", { name });

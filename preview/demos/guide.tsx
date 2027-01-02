@@ -554,8 +554,9 @@ function Guide() {
   const [pageId, setPageId] = useState("receive");
   const [version, setVersion] = useState<Version>("4");
   const [isSearching, setIsSearching] = useState(false);
-  const [asked, setAsked] = useState<string>();
+  const [asked, setAsked] = useState<{ readonly section?: string }>({});
   const article = useRef<HTMLElement>(null);
+  const view = useRef<HTMLDivElement>(null);
   const isNarrow = useNarrow(1400);
   const isPhone = useNarrow(600);
 
@@ -569,11 +570,14 @@ function Guide() {
   const hasSections = page.id === "receive";
   const go = (id: string, section?: string) => {
     setPageId(id);
-    setAsked(section);
+    setAsked({ section });
   };
   useEffect(() => {
-    if (asked !== undefined)
-      document.getElementById(asked)?.scrollIntoView({ block: "start" });
+    if (asked.section === undefined) view.current?.scrollTo({ top: 0 });
+    else
+      document
+        .getElementById(asked.section)
+        ?.scrollIntoView({ block: "start" });
   }, [asked, pageId]);
   const link = (id: string) => ({
     current: id === pageId,
@@ -679,6 +683,7 @@ function Guide() {
               {!isNarrow && contents}
               <ScrollArea
                 key={page.id}
+                viewportRef={view}
                 style={{ flex: 1 }}
                 viewportProps={
                   isPhone ? { style: { marginInlineEnd: 0 } } : undefined

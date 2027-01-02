@@ -18,7 +18,13 @@ import {
 } from "react";
 import { IconButton } from "./button";
 import { ContentTransition } from "./content-transition";
-import { Dialog, DialogContent, type DialogProps, DialogTitle } from "./dialog";
+import {
+  Dialog,
+  DialogCloseButton,
+  DialogContent,
+  type DialogProps,
+  DialogTitle,
+} from "./dialog";
 import { Icon } from "./icon";
 import { isComposing } from "./is-composing";
 import { Shortcut } from "./kbd";
@@ -29,6 +35,7 @@ import {
   plainText,
 } from "./option-list";
 import { classes } from "./part";
+import { pressClass } from "./press";
 import { useRemembered } from "./remembered";
 import { Skeleton } from "./skeleton";
 import { SkeletonGroup } from "./skeleton-shape";
@@ -116,7 +123,8 @@ const CommandContext = createContext<CommandState | undefined>(undefined);
 // The page a row was drawn for; on its way out it is no longer the one that is open.
 const DrawnPageContext = createContext<string | undefined>(undefined);
 const RowPageContext = createContext<string | undefined>(undefined);
-const CloseContext = createContext<() => void>(() => undefined);
+// Only in a `CommandDialog`.
+const CloseContext = createContext<(() => void) | undefined>(undefined);
 
 const useCommand = () => {
   const command = use(CommandContext);
@@ -248,6 +256,7 @@ export function CommandInput({
 }: CommandInputProps) {
   const text = useUiText(texts, { back: backLabel });
   const { label, query, page, field, compose, change, back } = useCommand();
+  const isInDialog = use(CloseContext) !== undefined;
   const hint = page?.title ?? placeholder ?? text.placeholder;
   const press = (
     event: KeyboardEvent<HTMLInputElement> & {
@@ -312,6 +321,7 @@ export function CommandInput({
           compose(undefined);
         }}
       />
+      {isInDialog && <DialogCloseButton className="ui-command__close" />}
     </div>
   );
 }
@@ -520,7 +530,7 @@ export function CommandItem({
       )}
     </>
   );
-  const look = optionClass(classes("ui-command__item", className));
+  const look = optionClass(classes(pressClass, "ui-command__item", className));
   // On its way out it is only a picture, and the arrow keys go over the rows that come.
   if (isLeft)
     return (
@@ -536,7 +546,7 @@ export function CommandItem({
       onClick={() => {
         onSelect?.();
         if (page !== undefined) command.open({ name: page, title: name });
-        if (closeOnSelect) close();
+        if (closeOnSelect) close?.();
       }}
     >
       {face}
@@ -552,7 +562,7 @@ export interface CommandDialogProps extends Omit<
   "children" | "onOpenChange"
 > {
   readonly onOpenChange?: (open: boolean) => void;
-  // Opens and closes it with ⌘ on Apple devices and Ctrl elsewhere.
+  // Opens and closes it with ⌘ on Apple devices and Ctrl elsewhere. A phone has no such key, so a button opens it too.
   readonly hotkey?: string;
   readonly label?: string;
   readonly className?: string;
@@ -573,6 +583,32 @@ const isHotkey = (event: globalThis.KeyboardEvent, key: string) => {
     event.key.toLowerCase() === key.toLowerCase()
   );
 };
+
+// The keyboard of a screen lies over the page, which learns of it from the visual viewport alone.
+function followKeyboard(popup: HTMLElement | null) {
+  const view = popup?.ownerDocument.defaultView;
+  const seen = view?.visualViewport;
+  if (!popup || !seen) return undefined;
+  const follow = () => {
+    // Enlarged by two fingers the page shows a part of itself, and nothing lies over it.
+    const isEnlarged = seen.scale > 1.01;
+    const room = Math.max(
+      popup.ownerDocument.documentElement.clientHeight,
+      popup.offsetTop + popup.offsetHeight,
+    );
+    const above = isEnlarged ? 0 : seen.offsetTop;
+    const below = isEnlarged ? 0 : Math.max(0, room - above - seen.height);
+    popup.style.setProperty("--command-hidden-above", `${above}px`);
+    popup.style.setProperty("--command-hidden-below", `${below}px`);
+  };
+  follow();
+  seen.addEventListener("resize", follow);
+  seen.addEventListener("scroll", follow);
+  return () => {
+    seen.removeEventListener("resize", follow);
+    seen.removeEventListener("scroll", follow);
+  };
+}
 
 export function CommandDialog({
   open,
@@ -614,7 +650,8 @@ export function CommandDialog({
       onOpenChange={change}
     >
       <DialogContent
-        ref={popup}
+        ref={useJoinedRef(popup, followKeyboard)}
+        size="large"
         className={classes("ui-command-dialog", className)}
         initialFocus={() => popup.current?.querySelector("input")}
       >

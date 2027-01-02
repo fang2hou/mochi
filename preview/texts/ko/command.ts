@@ -47,6 +47,8 @@ export default {
     ],
     cities: ["서울", "부산", "대구", "대전", "광주", "수원"],
     chosen: "마지막 실행",
+    ran: "예제 명령을 실행했습니다",
+    customer: "선택한 고객사",
     none: "아직 없음",
     keywordsHint: "‘세금계산서’로 검색해 보세요",
     keywordsOf: {

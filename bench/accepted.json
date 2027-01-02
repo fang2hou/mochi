@@ -613,7 +613,7 @@
     "observers": 8,
     "mountRenders": 43,
     "mountCommits": 3,
-    "mountForced": 3,
+    "mountForced": 5,
     "updateRenders": 36,
     "updateCommits": 1,
     "updateStyled": 0,
@@ -623,8 +623,8 @@
     "layers": 5,
     "endless": 0,
     "restWork": 0,
-    "js": 12.3,
-    "css": 8.9
+    "js": 13.5,
+    "css": 11.1
   },
   "comparison": {
     "nodes": 13,

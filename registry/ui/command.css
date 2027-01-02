@@ -3,6 +3,7 @@
 @layer components {
   .ui-command {
     --command-height: 320px;
+    --command-row-height: 36px;
     --command-inset: var(--space-4);
     --command-row-radius: calc(
       var(--surface-radius-control) - var(--command-inset) *
@@ -100,7 +101,7 @@
     gap: var(--menu-gap);
   }
 
-  .ui-command__group + .ui-command__group {
+  .ui-command__group:has(.ui-command__item) ~ .ui-command__group {
     margin-block-start: var(--space-3);
   }
 
@@ -109,9 +110,14 @@
   }
 
   .ui-command .ui-command__item {
+    min-height: var(--command-row-height);
     border-radius: var(--command-row-radius);
     font-size: var(--text-body);
     line-height: var(--leading-body);
+  }
+
+  .ui-command .ui-command__item:is(:active, [data-held]):not([data-disabled]) {
+    background: var(--color-border-strong);
   }
 
   .ui-command__name {
@@ -149,22 +155,36 @@
     display: flex;
     align-items: center;
     gap: var(--space-5);
-    height: 38px;
+    height: max(38px, var(--command-row-height));
     padding-inline: var(--space-5);
+  }
+
+  .ui-command__head > .ui-command__close {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    .ui-command {
+      --command-row-height: 44px;
+    }
   }
 
   /* It hangs from the upper third, so the line one types in stands still whatever is below it. */
   .ui-dialog.ui-command-dialog {
     --ui-dialog-width: 600px;
+    --command-top: min(16dvh, 160px);
 
     inset-block-end: auto;
-    margin-block-start: min(16dvh, 160px);
+    margin-block-start: var(--command-top);
     padding: 0;
     overflow: clip;
   }
 
   .ui-command-dialog > .ui-command {
-    --command-height: min(400px, 100dvh - min(16dvh, 160px) - 120px);
+    --command-height: min(
+      400px,
+      100dvh - var(--command-top) - 120px - var(--command-hidden-below, 0px)
+    );
     --command-row-radius: var(--radius-button);
     --line-width: 0px;
 
@@ -181,14 +201,39 @@
     --command-inset: var(--space-6);
   }
 
-  @media (width < 600px) {
+  /* The form of a large dialog where there is too little room for a card. */
+  @media (width < 600px), (height < 480px) {
     .ui-dialog.ui-command-dialog {
-      margin-block-start: 12px;
+      inset-block-end: 0;
+      margin-block-start: 0;
+      padding-block: max(
+          env(safe-area-inset-top, 0px),
+          var(--command-hidden-above, 0px)
+        )
+        max(env(safe-area-inset-bottom, 0px), var(--command-hidden-below, 0px));
+      padding-inline: env(safe-area-inset-left, 0px)
+        env(safe-area-inset-right, 0px);
     }
 
-    /* The keyboard takes the lower half of the screen. */
     .ui-command-dialog > .ui-command {
-      --command-height: min(400px, 48dvh);
+      --command-row-height: 44px;
+
+      flex: 1;
+      min-height: 0;
+    }
+
+    .ui-command-dialog .ui-command__body {
+      flex: 1;
+      height: auto;
+    }
+
+    .ui-command-dialog .ui-command__head {
+      padding-inline-end: var(--space-6);
+    }
+
+    .ui-command__head > .ui-command__close {
+      display: inline-flex;
+      margin-inline-start: 0;
     }
   }
 }
