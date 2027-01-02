@@ -47,6 +47,7 @@ Files: `dialog.tsx`, `dialog.css`. Comes with: `button`, `icon`, `part`, `portal
   - `header?: ReactNode`: Sticky header that stays pinned vertically while scrolling horizontally with the content, such as a table header.
   - `horizontal?: boolean`: Enables horizontal scrolling in addition to vertical scrolling.
   - `wheelSideways?: boolean`: Translates vertical mouse-wheel scrolling into horizontal movement when `horizontal` is enabled. Use it for chip or card strips, not code blocks or tables.
+  - `foot?: ReactNode`: Controls that float over the lower edge while the content scrolls on behind them, such as an `ActionBar`. The content ends clear above them.
   - `children: ReactNode`: The scrollable content.
 - `DialogFooter`: plus the props of `<footer>`
   - `className?: string`: Adds CSS classes to the root element.

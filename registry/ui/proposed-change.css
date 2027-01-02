@@ -215,7 +215,7 @@
     gap: var(--space-5) var(--space-6);
   }
 
-  .ui-change-summary__steps {
+  .ui-change-steps {
     display: flex;
     flex: none;
     align-items: center;

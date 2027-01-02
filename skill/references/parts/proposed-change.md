@@ -1,6 +1,6 @@
 # proposed-change
 
-Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. In a table a `ChangeSlot` below the row takes the reason and the buttons. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.
+Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. In a table a `ChangeSlot` below the row takes the reason and the buttons. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeBar` (`change-bar`) over a text that scrolls and otherwise in `ChangeSummary`, and `ChangeList` names them in a panel.
 
 Not for: changed files (`file-changes`), or permission for an action (`approval`).
 
@@ -38,6 +38,12 @@ Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, 
   - `leaveLabel?: string`: Overrides the default label of the reject button.
   - `ownText?: string`: Overrides the default text for the badge on a manually written passage.
   - `children?: ReactNode`: Custom content shown instead of plain text, such as table rows containing `ChangedText`.
+- `ChangeSteps`
+  - `places: readonly ChangedPlace[]`: The remaining unresolved locations in text order, each with an `id` and a name.
+  - `current: string | undefined`: The ID of the active change.
+  - `onCurrentChange: (id: string) => void`: Called with the ID of the previous or next change.
+  - `showsKeys: boolean`: Shows the `changeKeys` shortcuts in tooltips.
+  - `size?: "small" | "compact"`: Button size, such as `small` or `compact`.
 - `ChangeSummary`: plus the props of `<div>`
   - `title: string`: The user's request in their own words, or the number of changes. With `onCurrentChange`, the position of the active change replaces it.
   - `places: readonly ChangedPlace[]`: The remaining unresolved locations in text order, each with an `id` and a name.

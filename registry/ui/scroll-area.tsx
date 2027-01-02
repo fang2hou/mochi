@@ -43,6 +43,11 @@ export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
    * card strips, not code blocks or tables.
    */
   readonly wheelSideways?: boolean;
+  /**
+   * Controls that float over the lower edge while the content scrolls on behind them, such as an `ActionBar`. The
+   * content ends clear above them.
+   */
+  readonly foot?: ReactNode;
   /** The scrollable content. */
   readonly children: ReactNode;
 }
@@ -56,6 +61,7 @@ export function ScrollArea({
   header,
   horizontal = false,
   wheelSideways = false,
+  foot,
   className,
   children,
   ...rest
@@ -66,6 +72,7 @@ export function ScrollArea({
   const lane = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLDivElement>(null);
   const thumbX = useRef<HTMLDivElement>(null);
+  const footBox = useRef<HTMLDivElement>(null);
   const fadeTop = useRef<HTMLDivElement>(null);
   const fadeBottom = useRef<HTMLDivElement>(null);
   const fadeLeft = useRef<HTMLDivElement>(null);
@@ -86,6 +93,7 @@ export function ScrollArea({
     let shown = false;
     const across = lane.current;
     const written = new Map<HTMLElement, string>();
+    let clear = 0;
 
     // What was hidden stands there as it is; only what changes after its first frame moves.
     const appear = (visible: boolean) => {
@@ -143,7 +151,8 @@ export function ScrollArea({
       const { scrollTop, scrollHeight, clientHeight } = view;
       const [above, below] = hiddenEnds(scrollTop, scrollHeight - clientHeight);
       const topSize = fadeTop.current?.offsetHeight ?? 0;
-      const bottomSize = fadeBottom.current?.offsetHeight ?? 0;
+      const footSize = footBox.current?.offsetHeight ?? 0;
+      const bottomSize = footSize || (fadeBottom.current?.offsetHeight ?? 0);
       const barX = thumbX.current;
       const { scrollLeft, scrollWidth, clientWidth } = across ?? view;
       const overflowX = across === null ? 0 : scrollWidth - clientWidth;
@@ -185,6 +194,13 @@ export function ScrollArea({
       };
       return () => {
         appear(clientHeight > 0);
+        if (footSize !== clear) {
+          clear = footSize;
+          const size = footSize === 0 ? "" : `${footSize}px`;
+          view.style.scrollPaddingBlockEnd = size;
+          if (fadeBottom.current !== null)
+            fadeBottom.current.style.height = size;
+        }
         if (stops !== undefined) setStop(stops);
         if (wasSaid) return show(known);
         area.toggleAttribute("data-scrollable", scrollable);
@@ -295,7 +311,16 @@ export function ScrollArea({
         {...viewportProps}
         className={classes("ui-scroll-area__viewport", viewportClassName)}
       >
-        {children}
+        {foot === undefined ? (
+          children
+        ) : (
+          <>
+            <div className="ui-scroll-area__above">{children}</div>
+            <div ref={footBox} className="ui-scroll-area__foot">
+              {foot}
+            </div>
+          </>
+        )}
       </div>
     </>
   );
