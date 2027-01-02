@@ -8,18 +8,18 @@ Not for: one control alone (`field`), settings that take effect at once (`switch
 npx @fang2hou/mochi@latest add form
 ```
 
-Files: `form.tsx`, `form.css`. Comes with: `feedback`, `notice`, `part`, `ui-text`, `use-form-value`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`.
+Files: `form.tsx`, `form.css`. Comes with: `feedback`, `notice`, `part`, `ui-text`, `use-form-value`, `use-joined-ref`. npm: `@base-ui/react@^1.10.0`. Built on Base UI [Form](https://base-ui.com/react/components/form).
 
 ## Components
 
-- `Form`: `onFormSubmit?: ( values: Values, details: Form.SubmitEventDetails, ) => FormReply | Promise<FormReply>`, `errors?: FormErrors`, `onFailure?: (error: unknown) => void`, `failedText?: ReactNode`, `className?: string`; plus the props of Base UI `Form`
+- `Form`: `onFormSubmit?: ( values: Values, details: Form.SubmitEventDetails, ) => FormReply | Promise<FormReply>`, `errors?: FormErrors`, `onFailure?: (error: unknown) => void`, `failedText?: ReactNode`, `className?: string`; plus the props of Base UI [`Form`](https://base-ui.com/react/components/form#api-reference)
   - `onFormSubmit`: Is called once every field is right. The form works for as long as the promise is open, takes no second press, and shows what it answers. Without an answer all went well; after `false` nothing was sent and nothing is said.
   - `errors`: Errors the app has found elsewhere.
   - `onFailure`: Is told what `onFormSubmit` has thrown; the form then says `failedText`.
 - `FormRow`: `least?: number`; plus the props of `<div>`
   - `least`: The least width of a field, in pixels, before they stand below each other.
 - `FormActions`: `align?: "start" | "end"`; plus the props of `<div>`
-- `FormSubmit`: `tone?: FeedbackButtonProps["tone"]`, `size?: ButtonSize`, `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`, `workingLabel?: string`, `doneLabel?: string`, `failedLabel?: string`; plus the props of Base UI `Button`
+- `FormSubmit`: `tone?: FeedbackButtonProps["tone"]`, `size?: ButtonSize`, `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`, `workingLabel?: string`, `doneLabel?: string`, `failedLabel?: string`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
 
 Also exports: `useFormState`, `errorsOf( issues: readonly { readonly message: string; readonly path?: readonly (PropertyKey | { readonly key: PropertyKey })[] | undefined; }[], ): FormErrors`.
 

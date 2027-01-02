@@ -12,7 +12,7 @@ Files: `dictation.tsx`, `dictation.css`. Comes with: `announcement`, `audio-visu
 
 ## Components
 
-- `DictationButton`: `label?: string`; plus the props of Base UI `IconButton`
+- `DictationButton`: `label?: string`; plus the props of `IconButton`
 - `Dictation`: `phase: DictationPhase`, `level?: Loudness`, `since?: number`, `onAccept: () => void`, `onCancel: () => void`, `onRetry: () => void`, `hasText?: boolean`, `label?: string`, `cancelLabel?: string`, `acceptLabel?: string`, `retryLabel?: string`, `askingText?: string`, `refusedText?: string`, `silentText?: string`, `brokenText?: string`; plus the props of `<div>`
   - `since`: When it began to listen; the clock runs from here.
   - `onAccept`: Keeps the words, to be changed and sent.

@@ -122,6 +122,10 @@ run = "bun tooling/check-texts.ts"
 description = "Names that stand for nothing, insides of other parts and values written by hand"
 run = "bun tooling/check-design.ts"
 
+[tasks.links]
+description = "Ask the docs of Base UI whether every page and section we link to is there; by hand, after a new version of Base UI"
+run = "bun tooling/check-base-ui-links.ts"
+
 [tasks.perf]
 description = "Measure what the parts changed against origin/main cost beside the bare ones; mise run perf [parts] | --all | --pages, with --accept to write the limits"
 run = "bun tooling/perf.ts"

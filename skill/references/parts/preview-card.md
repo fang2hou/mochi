@@ -8,13 +8,16 @@ Not for: interactive or exclusive content (`popover`), or a type `badge` redunda
 npx @fang2hou/mochi@latest add preview-card
 ```
 
-Files: `preview-card.tsx`, `preview-card.css`. Comes with: `floating-placement`, `metadata`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`.
+Files: `preview-card.tsx`, `preview-card.css`. Comes with: `floating-placement`, `metadata`, `part`, `portal-host`, `presence`. npm: `@base-ui/react@^1.10.0`. Built on Base UI [Preview Card](https://base-ui.com/react/components/preview-card).
 
 ## Components
 
-- `PreviewCard`: plus the props of Base UI `PreviewCard.Root`
-- `PreviewCardTrigger`: `className?: string`; plus the props of Base UI `PreviewCard.Trigger`
-- `PreviewCardContent`: `className?: string`, `side?: PositionerProps["side"]`, `align?: PositionerProps["align"]`, `sideOffset?: PositionerProps["sideOffset"]`, `alignOffset?: PositionerProps["alignOffset"]`, `anchor?: PositionerProps["anchor"]`, `container?: PortalContainer | null`; plus the props of Base UI `PreviewCard.Popup`
+- `PreviewCard`: plus the props of Base UI [`PreviewCard.Root`](https://base-ui.com/react/components/preview-card#root)
+  - `open?: boolean`, from Base UI: Whether the preview card is currently open.
+  - `defaultOpen?: boolean`, from Base UI: Whether the preview card is initially open.
+  - `onOpenChange?: (open: boolean, eventDetails: PreviewCard.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the preview card is opened or closed.
+- `PreviewCardTrigger`: `className?: string`; plus the props of Base UI [`PreviewCard.Trigger`](https://base-ui.com/react/components/preview-card#trigger)
+- `PreviewCardContent`: `className?: string`, `side?: PositionerProps["side"]`, `align?: PositionerProps["align"]`, `sideOffset?: PositionerProps["sideOffset"]`, `alignOffset?: PositionerProps["alignOffset"]`, `anchor?: PositionerProps["anchor"]`, `container?: PortalContainer | null`; plus the props of Base UI [`PreviewCard.Popup`](https://base-ui.com/react/components/preview-card#popup)
 - `PreviewCardHeader`: `mark?: ReactNode`; plus the props of `<div>`
   - `mark`: What kind of thing it is, at a glance: an `Avatar`, of the person or around an icon and named after the kind.
 - `PreviewCardTitle`: plus the props of `<div>` and `render`

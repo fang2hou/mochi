@@ -8,16 +8,22 @@ Not for: content most people need; show it.
 npx @fang2hou/mochi@latest add accordion
 ```
 
-Files: `accordion.tsx`, `accordion.css`. Comes with: `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `accordion.tsx`, `accordion.css`. Comes with: `icon`, `part`, `press`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`. Built on Base UI [Accordion](https://base-ui.com/react/components/accordion).
 
 ## Components
 
-- `Accordion`: `variant?: "surfaces" | "lines"`, `multiple?: boolean`, `className?: string`; plus the props of Base UI `Accordion.Root`
+- `Accordion`: `variant?: "surfaces" | "lines"`, `multiple?: boolean`, `className?: string`; plus the props of Base UI [`Accordion.Root`](https://base-ui.com/react/components/accordion#root)
   - `variant`: Each item on a surface of its own, or rows with lines between them inside a card.
   - `multiple`: Any number stays open. With `false` opening one closes the other, and what stands below that one moves.
-- `AccordionItem`: `className?: string`; plus the props of Base UI `Accordion.Item`
-- `AccordionTrigger`: `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`; plus the props of Base UI `Accordion.Trigger`
-- `AccordionPanel`: `className?: string`; plus the props of Base UI `Accordion.Panel`
+  - `value?: Value[]`, from Base UI: The controlled value of the item(s) that should be expanded.
+  - `defaultValue?: Value[]`, from Base UI: The uncontrolled value of the item(s) that should be initially expanded.
+  - `onValueChange?: (value: Value[], eventDetails: Accordion.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when an accordion item is expanded or collapsed.
+  - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
+- `AccordionItem`: `className?: string`; plus the props of Base UI [`Accordion.Item`](https://base-ui.com/react/components/accordion#item)
+  - `value?: any`, from Base UI: A unique value that identifies this accordion item.
+  - `onOpenChange?: (open: boolean, eventDetails: Accordion.Item.ChangeEventDetails) => void`, from Base UI: Event handler called when the panel is opened or closed.
+- `AccordionTrigger`: `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`; plus the props of Base UI [`Accordion.Trigger`](https://base-ui.com/react/components/accordion#trigger)
+- `AccordionPanel`: `className?: string`; plus the props of Base UI [`Accordion.Panel`](https://base-ui.com/react/components/accordion#panel)
 
 ## Sample
 

@@ -8,13 +8,16 @@ Not for: the navigation of an app (`sidebar`), commands (`menu`, `menubar`), or 
 npx @fang2hou/mochi@latest add navigation-menu
 ```
 
-Files: `navigation-menu.tsx`, `navigation-menu.css`. Comes with: `button`, `collapsible`, `drawer`, `floating-placement`, `icon`, `part`, `portal-host`, `presence`, `press`, `together`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `navigation-menu.tsx`, `navigation-menu.css`. Comes with: `button`, `collapsible`, `drawer`, `floating-placement`, `icon`, `part`, `portal-host`, `presence`, `press`, `together`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`. Built on Base UI [Navigation Menu](https://base-ui.com/react/components/navigation-menu).
 
 ## Components
 
-- `NavigationMenu`: `label?: string`, `openLabel?: string`, `drawerTitle?: string`, `align?: NavigationMenu.Positioner.Props["align"]`, `style?: CSSProperties`, `className?: string`; plus the props of Base UI `NavigationMenu.Root`
+- `NavigationMenu`: `label?: string`, `openLabel?: string`, `drawerTitle?: string`, `align?: NavigationMenu.Positioner.Props["align"]`, `style?: CSSProperties`, `className?: string`; plus the props of Base UI [`NavigationMenu.Root`](https://base-ui.com/react/components/navigation-menu#root)
   - `label`: The spoken name of the navigation.
   - `openLabel`: The button and the title of the drawer that takes the place of the row.
+  - `value?: Value | null`, from Base UI: The controlled value of the navigation menu item that should be currently open.
+  - `defaultValue?: Value | null`, from Base UI: The uncontrolled value of the item that should be initially selected.
+  - `onValueChange?: (value: Value | null, eventDetails: NavigationMenu.Root.ChangeEventDetails) => void`, from Base UI: Callback fired when the value changes.
 - `NavigationMenuList`: `className?: string`; plus the props of `<ul>`
 - `NavigationMenuItem`: `value?: string`, `className?: string`; plus the props of `<li>`
 - `NavigationMenuTrigger`: `className?: string`; plus the props of `<button>`

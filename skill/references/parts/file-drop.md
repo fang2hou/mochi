@@ -12,7 +12,7 @@ Files: `file-drop.tsx`, `file-drop.css`. Comes with: `attachment`, `file-limits`
 
 ## Components
 
-- `FileDrop`: `value?: readonly File[] | undefined`, `defaultValue?: readonly File[]`, `onValueChange?: (value: readonly File[]) => void`, `onFiles?: (files: readonly File[]) => void`, `accept?: string`, `maxBytes?: number`, `multiple?: boolean`, `children?: ReactNode`, `label?: string`, `className?: string`, `style?: React.CSSProperties`, `accept?: string | undefined`, `maxBytes?: number | undefined`, `multiple?: boolean | undefined`; plus the props of Base UI `Field.Control`
+- `FileDrop`: `value?: readonly File[] | undefined`, `defaultValue?: readonly File[]`, `onValueChange?: (value: readonly File[]) => void`, `onFiles?: (files: readonly File[]) => void`, `accept?: string`, `maxBytes?: number`, `multiple?: boolean`, `children?: ReactNode`, `label?: string`, `className?: string`, `style?: React.CSSProperties`, `accept?: string | undefined`, `maxBytes?: number | undefined`, `multiple?: boolean | undefined`; plus the props of Base UI [`Field.Control`](https://base-ui.com/react/components/field#control)
   - `value`: The files that are there, for a form that sends them. The part shows them itself unless it has `children`.
   - `onFiles`: The files that keep to the limits, as soon as they are chosen or dropped. The others are listed with the reason. Without a `value` the app keeps them then, and a form does not send them.
   - `accept`: As in HTML: ".pdf, image/*".

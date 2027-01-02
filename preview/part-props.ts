@@ -1,4 +1,10 @@
-import type { PartEntry, PropEntry } from "./src/part-entry";
+import {
+  baseUiAddress,
+  baseUiPage,
+  baseUiProps,
+  commonProps,
+} from "../tooling/base-ui";
+import type { PartEntry, PassedOn, PropEntry } from "./src/part-entry";
 import {
   declarationOf,
   nameOf,
@@ -16,13 +22,24 @@ interface Source {
 
 interface Shape {
   readonly props: ReadonlyMap<string, PropEntry>;
-  readonly also: ReadonlySet<string>;
+  // What else it takes, each with the props left out of it.
+  readonly also: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
 interface Place {
   readonly file: string;
   readonly node: Node;
 }
+
+const ofBaseUi = "Base UI ";
+const baseUiName = (name: string) =>
+  name.startsWith(ofBaseUi) ? name.slice(ofBaseUi.length) : undefined;
+const passedOn = (name: string): PassedOn => {
+  const from = baseUiName(name);
+  const address = from && baseUiAddress(from);
+  return { name: from ?? name, ...(address && { address }) };
+};
+const alsoOne = (name: string) => new Map([[name, new Set<string>()]]);
 
 const wrappers = new Set(["Readonly", "Styled", "Part", "Partial", "Required"]);
 const oneLine = (text: string) =>
@@ -102,7 +119,7 @@ export function partsReader(files: ReadonlyMap<string, string>) {
       if (imported !== undefined)
         return `${
           String(nodeOf(statement["source"])?.["value"]).startsWith("@base-ui/")
-            ? "Base UI "
+            ? ofBaseUi
             : ""
         }${[nameOf(imported["imported"]), ...rest].join(".")}`;
     }
@@ -125,7 +142,7 @@ export function partsReader(files: ReadonlyMap<string, string>) {
 
   const merge = (shapes: readonly Shape[]): Shape => ({
     props: new Map(shapes.flatMap((shape) => [...shape.props])),
-    also: new Set(shapes.flatMap((shape) => [...shape.also])),
+    also: new Map(shapes.flatMap((shape) => [...shape.also])),
   });
 
   const membersOf = (file: string, members: readonly Node[]): Shape => ({
@@ -147,7 +164,7 @@ export function partsReader(files: ReadonlyMap<string, string>) {
           ];
         }),
     ),
-    also: new Set(),
+    also: new Map(),
   });
 
   const shapeOf = (file: string, node: Node | undefined): Shape => {
@@ -190,41 +207,53 @@ export function partsReader(files: ReadonlyMap<string, string>) {
     const given = nodesOf(nodeOf(node["typeArguments"])?.["params"]);
     if (wrappers.has(name))
       return given[0]?.type === "TSTypeQuery"
-        ? { props: new Map(), also: new Set([elementName(file, given[0])]) }
+        ? { props: new Map(), also: alsoOne(elementName(file, given[0])) }
         : shapeOf(file, given[0]);
     if (name === "Omit" || name === "Pick") {
       const whole = shapeOf(file, given[0]);
       const listed = new Set(literalNames(given[1]));
       const keeps = (prop: string) => listed.has(prop) === (name === "Pick");
       const props = new Map([...whole.props].filter(([prop]) => keeps(prop)));
-      if (name === "Omit") return { props, also: whole.also };
-      const [from] = whole.also;
+      if (name === "Omit")
+        return {
+          props,
+          also: new Map(
+            [...whole.also].map(([each, left]) => [
+              each,
+              new Set([...left, ...listed]),
+            ]),
+          ),
+        };
+      const [from] = whole.also.keys();
       for (const prop of listed)
         if (from !== undefined && !props.has(prop))
           props.set(prop, {
             name: prop,
-            type: `${from}["${prop}"]`,
+            type:
+              baseUiProps(baseUiName(from) ?? "").get(prop)?.type ??
+              `${from}["${prop}"]`,
             required: false,
           });
-      return { props, also: new Set() };
+      return { props, also: new Map() };
     }
     if (/^(ComponentProps|PartProps|HTMLAttributes)$/.test(name))
       return {
         props: new Map(),
-        also: new Set(
+        also: new Map(
           given
             .slice(0, 1)
             .map((each) => elementName(file, each))
-            .filter((each) => each !== "T"),
+            .filter((each) => each !== "T")
+            .map((each) => [each, new Set()]),
         ),
       };
     const place = find(file, name);
     if (place === undefined && name.endsWith(".Props"))
       return {
         props: new Map(),
-        also: new Set([
+        also: alsoOne(
           elementName(file, nodeOf(node["typeName"] ?? node["expression"])!),
-        ]),
+        ),
       };
     if (place === undefined) return merge([]);
     if (place.node.type === "TSTypeAliasDeclaration")
@@ -237,7 +266,17 @@ export function partsReader(files: ReadonlyMap<string, string>) {
     ]);
   };
 
-  return (file: string): readonly PartEntry[] =>
+  const inherited = ({ props, also }: Shape): readonly PropEntry[] =>
+    [...also].flatMap(([name, left]) => {
+      const from = baseUiName(name);
+      return from === undefined
+        ? []
+        : commonProps(from, (prop) => props.has(prop) || left.has(prop)).map(
+            ({ note: _, ...prop }) => ({ ...prop, from }),
+          );
+    });
+
+  const ownParts = (file: string): readonly PartEntry[] =>
     (sourceOf(file)?.body ?? []).flatMap((statement): readonly PartEntry[] => {
       const node = declarationOf(statement);
       const constant = nodesOf(node["declarations"])[0];
@@ -248,7 +287,9 @@ export function partsReader(files: ReadonlyMap<string, string>) {
         value?.type === "MemberExpression" &&
         /^[A-Z]/.test(name)
       )
-        return [{ name, props: [], also: [elementName(file, value)] }];
+        return [
+          { name, props: [], also: [passedOn(elementName(file, value))] },
+        ];
       if (
         statement.type !== "ExportNamedDeclaration" ||
         !/^(Function|Class)Declaration$/.test(node.type) ||
@@ -274,12 +315,55 @@ export function partsReader(files: ReadonlyMap<string, string>) {
       return [
         {
           name,
-          props: [...shape.props.values()].map((prop) => {
+          props: [...shape.props.values(), ...inherited(shape)].map((prop) => {
             const fallback = defaults.get(prop.name);
             return fallback === undefined ? prop : { ...prop, fallback };
           }),
-          also: [...shape.also],
+          also: [...shape.also.keys()].map(passedOn),
         },
       ];
     });
+
+  // What a file takes over from another stands behind its own, under the name it has here.
+  const partsOf = (file: string): readonly PartEntry[] => [
+    ...ownParts(file),
+    ...(sourceOf(file)?.body ?? []).flatMap((statement) => {
+      const from = String(nodeOf(statement["source"])?.["value"]);
+      if (statement.type !== "ExportNamedDeclaration" || !from.startsWith("./"))
+        return [];
+      const there = partsOf(`${from.slice(2)}.tsx`);
+      return nodesOf(statement["specifiers"]).flatMap((each) => {
+        const part = there.find(({ name }) => name === nameOf(each["local"]));
+        return part === undefined
+          ? []
+          : [{ ...part, name: nameOf(each["exported"]) }];
+      });
+    }),
+  ];
+
+  // The page of Base UI all of it rests on: the only one it imports from, whose outermost part it passes on.
+  const basisOf = (file: string): PassedOn | undefined => {
+    const pages = new Map(
+      (sourceOf(file)?.body ?? [])
+        .filter(
+          (each) =>
+            each.type === "ImportDeclaration" &&
+            String(nodeOf(each["source"])?.["value"]).startsWith("@base-ui/"),
+        )
+        .flatMap((each) => nodesOf(each["specifiers"]))
+        .map((each) => baseUiPage(nameOf(each["imported"])))
+        .flatMap((page) => (page === undefined ? [] : [[page.address, page]])),
+    );
+    const [page] = pages.values();
+    const isPassedOn = partsOf(file).some(({ also }) =>
+      also.some(
+        ({ name, address }) =>
+          address?.startsWith(`${page?.address}#`) &&
+          /^\w+(\.(Root|Provider))?$/.test(name),
+      ),
+    );
+    return pages.size === 1 && isPassedOn ? page : undefined;
+  };
+
+  return { partsOf, basisOf };
 }

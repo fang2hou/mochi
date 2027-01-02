@@ -8,14 +8,17 @@ Not for: notifications (`toast`), or undoable actions (run first, offer undo in 
 npx @fang2hou/mochi@latest add alert-dialog
 ```
 
-Files: `alert-dialog.tsx`, `alert-dialog.css`. Comes with: `button`, `dialog`, `icon`, `part`, `portal-host`, `strong-ground`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`.
+Files: `alert-dialog.tsx`, `alert-dialog.css`. Comes with: `button`, `dialog`, `icon`, `part`, `portal-host`, `strong-ground`, `ui-text`. npm: `@base-ui/react@^1.10.0`, `lucide-react@^1.91.0`. Built on Base UI [Alert Dialog](https://base-ui.com/react/components/alert-dialog).
 
 ## Components
 
-- `AlertDialog`: `locked?: boolean`; plus the props of Base UI `AlertDialog.Root`
+- `AlertDialog`: `locked?: boolean`; plus the props of Base UI [`AlertDialog.Root`](https://base-ui.com/react/components/alert-dialog#root)
   - `locked`: Neither Escape nor a close button closes it; only `open` does.
-- `AlertDialogTrigger`: plus the props of Base UI `AlertDialog.Trigger`
-- `AlertDialogContent`: `emphasis?: Emphasis`, `tone?: "neutral" | "warning" | "danger"`, `className?: string`, `container?: PortalContainer`, `backdropClassName?: string`; plus the props of Base UI `AlertDialog.Popup`
+  - `open?: boolean`, from Base UI: Whether the dialog is currently open.
+  - `defaultOpen?: boolean`, from Base UI: Whether the dialog is initially open.
+  - `onOpenChange?: (open: boolean, eventDetails: AlertDialog.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the alert dialog is opened or closed.
+- `AlertDialogTrigger`: plus the props of Base UI [`AlertDialog.Trigger`](https://base-ui.com/react/components/alert-dialog#trigger)
+- `AlertDialogContent`: `emphasis?: Emphasis`, `tone?: "neutral" | "warning" | "danger"`, `className?: string`, `container?: PortalContainer`, `backdropClassName?: string`; plus the props of Base UI [`AlertDialog.Popup`](https://base-ui.com/react/components/alert-dialog#popup)
   - `emphasis`: `strong` is for a question whose answer has heavy consequences and cannot be taken back, such as deleting a workspace with all its data. An ordinary delete stays `quiet`, or the deep ground would say nothing.
   - `tone`: What the ground says when it is `strong`.
 - `ConfirmDialog`: `open: boolean`, `title: ReactNode`, `body?: ReactNode`, `confirmLabel: ReactNode`, `onConfirm: () => void`, `onCancel: () => void`, `icon?: LucideIcon`, `tone?: Extract<ButtonTone, "primary" | "danger" | "warning">`, `emphasis?: Emphasis`, `cancelLabel?: string`, `closeLabel?: string`, `locked?: boolean`, `className?: string`, `style?: CSSProperties`, `container?: PortalContainer`
@@ -24,13 +27,13 @@ Files: `alert-dialog.tsx`, `alert-dialog.css`. Comes with: `button`, `dialog`, `
 - `AlertDialogBody`: `className?: string`, `flush?: boolean`, `columns?: string`; plus the props of `<div>`
   - `flush`: Reaches the edges of the dialog, for a table, a picture or columns, which bring their own scroll areas.
   - `columns`: Columns with a line between them, as `grid-template-columns`; one below the other where the dialog is narrow.
-- `AlertDialogClose`: plus the props of Base UI `Dialog.Close`
-- `AlertDialogCloseButton`: `className?: string`, `label?: string`, `children?: ReactNode`; plus the props of Base UI `Dialog.Close`
-- `AlertDialogDescription`: `className?: string`; plus the props of Base UI `Dialog.Description`
+- `AlertDialogClose`: plus the props of Base UI [`Dialog.Close`](https://base-ui.com/react/components/dialog#close)
+- `AlertDialogCloseButton`: `className?: string`, `label?: string`, `children?: ReactNode`; plus the props of Base UI [`Dialog.Close`](https://base-ui.com/react/components/dialog#close)
+- `AlertDialogDescription`: `className?: string`; plus the props of Base UI [`Dialog.Description`](https://base-ui.com/react/components/dialog#description)
 - `AlertDialogFooter`: `className?: string`; plus the props of `<footer>`
 - `AlertDialogHeader`: `className?: string`; plus the props of `<header>`
 - `AlertDialogIcon`: `className?: string`, `tone?: "accent" | "ai" | "danger" | "warning"`; plus the props of `<span>`
-- `AlertDialogTitle`: `className?: string`, `size?: "regular" | "large"`; plus the props of Base UI `Dialog.Title`
+- `AlertDialogTitle`: `className?: string`, `size?: "regular" | "large"`; plus the props of Base UI [`Dialog.Title`](https://base-ui.com/react/components/dialog#title)
 
 ## Types
 

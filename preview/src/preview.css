@@ -441,20 +441,24 @@
   margin: 0;
 }
 
-:is(.pv-install__facts, .pv-example__needs) a {
+:is(.pv-install__facts, .pv-example__needs, .pv-part__head, .pv-basis) a {
   display: flex;
   border-radius: var(--radius-button-tiny);
   corner-shape: squircle;
   text-decoration: none;
 }
 
-:is(.pv-install__facts, .pv-example__needs) a .pv-code {
+:is(.pv-install__facts, .pv-example__needs, .pv-part__head, .pv-basis)
+  a
+  .pv-code {
   color: var(--color-accent-ink);
   transition: background-color var(--fade-out);
 }
 
 @media (hover: hover) {
-  :is(.pv-install__facts, .pv-example__needs) a:hover .pv-code {
+  :is(.pv-install__facts, .pv-example__needs, .pv-part__head, .pv-basis)
+    a:hover
+    .pv-code {
     background: var(--color-tag-hover);
   }
 }
@@ -654,11 +658,23 @@
 }
 
 .pv-part__head {
+  container: pv-part-head / inline-size;
+}
+
+.pv-part__head > div {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
+  gap: var(--space-8);
+}
+
+/* One limit for every entry of a page, above which the longest name has room beside its note in every language. */
+@container pv-part-head (width < 640px) {
+  .pv-part__head > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
 }
 
 .pv-part__head h2 {
@@ -668,14 +684,33 @@
   line-height: var(--leading-title);
 }
 
-.pv-part__head p {
+.pv-part__head p,
+.pv-basis {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   margin: 0;
   color: var(--color-text-3);
   font-size: var(--text-label);
   line-height: var(--leading-label);
+}
+
+:is(.pv-part__head, .pv-basis) a .pv-code {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pv-basis {
+  padding-top: var(--space-4);
+}
+
+.pv-prop-note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-3);
+  font-size: var(--text-label);
+  line-height: var(--leading-note);
 }
 
 .pv-props th > code {
@@ -788,7 +823,16 @@
     --inset: 6px;
   }
 
-  .pv-install__facts a {
+  .pv-part__head > div {
+    row-gap: 0;
+  }
+
+  /* As high with a link as without one, so each stands equally near its name. */
+  .pv-part__head p {
+    min-height: 40px;
+  }
+
+  :is(.pv-install__facts, .pv-part__head, .pv-basis) a {
     align-items: center;
     height: 40px;
   }

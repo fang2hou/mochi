@@ -8,20 +8,23 @@ Not for: choosing a value (`segmented-control`), or navigating between pages (li
 npx @fang2hou/mochi@latest add tabs
 ```
 
-Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transition-layers`, `icon`, `option-list`, `part`, `segment-forms`, `segment-layout`, `segment-name`, `segmented`, `selection-indicator`, `use-sideways-wheel`. npm: `@base-ui/react@^1.10.0`.
+Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transition-layers`, `icon`, `option-list`, `part`, `segment-forms`, `segment-layout`, `segment-name`, `segmented`, `selection-indicator`, `use-sideways-wheel`. npm: `@base-ui/react@^1.10.0`. Built on Base UI [Tabs](https://base-ui.com/react/components/tabs).
 
 ## Components
 
-- `Tabs`: `value?: Value`, `defaultValue?: Value`, `onValueChange?: (value: Value) => void`, `className?: string`; plus the props of Base UI `Tabs.Root`
-- `TabsList`: `label: string`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `shorten?: SegmentShortening`, `thumbGroup?: string`, `wheelSideways?: boolean`, `className?: string`; plus the props of Base UI `Tabs.List`
+- `Tabs`: `value?: Value`, `defaultValue?: Value`, `onValueChange?: (value: Value) => void`, `className?: string`; plus the props of Base UI [`Tabs.Root`](https://base-ui.com/react/components/tabs#root)
+- `TabsList`: `label: string`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `shorten?: SegmentShortening`, `thumbGroup?: string`, `wheelSideways?: boolean`, `className?: string`; plus the props of Base UI [`Tabs.List`](https://base-ui.com/react/components/tabs#list)
   - `widths`: Each item as wide as its own name instead of the widest: for names of clearly unequal length.
   - `shorten`: Which tabs stand there in their short form until they are pointed at or have the focus: all of them once there is no room for the names, all but the chosen one, or all.
   - `thumbGroup`: Lists with the same name on different screens let the background glide from one to the other.
   - `wheelSideways`: An ordinary wheel, which only goes up and down, moves the row where it is wider than its room.
-- `TabsTab`: `className?: string`, `short?: SegmentShort`, `iconColor?: IconColor`, `children?: string`; plus the props of Base UI `Tabs.Tab`
+- `TabsTab`: `className?: string`, `short?: SegmentShort`, `iconColor?: IconColor`, `children?: string`; plus the props of Base UI [`Tabs.Tab`](https://base-ui.com/react/components/tabs#tab)
   - `short`: What `shorten` may leave of the name: a shorter text, or an icon, which also stays beside the full name.
   - `iconColor`: The colour of a maker or a product, which the icon has while the tab is chosen. An `Icon` in the content of a tab takes it as its `color`.
-- `TabsPanel`: `className?: string`; plus the props of Base UI `Tabs.Panel`
+  - `value: TabsTab.Value`, from Base UI: The value of the Tab.
+  - `disabled?: boolean`, from Base UI: Whether the Tab is disabled.
+- `TabsPanel`: `className?: string`; plus the props of Base UI [`Tabs.Panel`](https://base-ui.com/react/components/tabs#panel)
+  - `value: TabsTab.Value`, from Base UI: The value of the TabPanel.
 
 ## Types
 

@@ -8,11 +8,11 @@ Not for: dividers between inline facts (use spacing, color, or `chip`), or under
 npx @fang2hou/mochi@latest add separator
 ```
 
-Files: `separator.tsx`, `separator.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`.
+Files: `separator.tsx`, `separator.css`. Comes with: `part`. npm: `@base-ui/react@^1.10.0`. Built on Base UI [Separator](https://base-ui.com/react/components/separator).
 
 ## Components
 
-- `Separator`: `className?: string`; plus the props of Base UI `Separator`
+- `Separator`: `className?: string`; plus the props of Base UI [`Separator`](https://base-ui.com/react/components/separator#api-reference)
 
 ## Sample
 

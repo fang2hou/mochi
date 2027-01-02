@@ -19,13 +19,13 @@ Files: `sidebar.tsx`, `sidebar.css`. Comes with: `button`, `collapsible`, `drawe
   - `defaultWidth`: A sidebar that is neither hidden nor drawn takes its width from `--sidebar-width` in the sheet.
   - `storageKey`: Remembers in this browser, under this name, how wide it is and whether it is hidden.
   - `shortcut`: Hides and shows it together with Cmd or Ctrl. One sidebar inside the page of another leaves the key to that one.
-- `SidebarTrigger`: `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`, `children?: ReactNode`; plus the props of Base UI `Button`
+- `SidebarTrigger`: `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `label?: string`, `children?: ReactNode`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
   - `count`: How many there are of it, beside the icon: what is in the basket, what is new.
 - `Sidebar`: `label?: string`; plus the props of `<nav>`
   - `label`: Its name, which is also the title of the drawer.
 - `SidebarInset`: plus the props of `<main>`
 - `SidebarHeader`: plus the props of `<div>`
-- `SidebarSearch`: `children?: ReactNode`, `focusKey?: string`, `label?: string`, `clearLabel?: string`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `size?: FieldSize`, `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`, `className?: string`, `style?: React.CSSProperties`, `inputClassName?: string`; plus the props of Base UI `Input`
+- `SidebarSearch`: `children?: ReactNode`, `focusKey?: string`, `label?: string`, `clearLabel?: string`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `size?: FieldSize`, `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`, `className?: string`, `style?: React.CSSProperties`, `inputClassName?: string`; plus the props of Base UI [`Input`](https://base-ui.com/react/components/input#api-reference)
   - `children`: Another control in the place of the search field.
   - `focusKey`: A key such as "/" that leads into the field from anywhere on the page, and brings a hidden sidebar in for it.
   - `onEnter`: Enter that was meant for the field, not for the input method.
