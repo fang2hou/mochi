@@ -425,7 +425,7 @@ const id = toast.add({
     not: "actions in a dialog footer (`DialogFooter`).",
   },
   collapsible: {
-    use: "Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents.",
+    use: "Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents. Any button becomes the trigger through `render`; put `CollapsibleIcon` in it, whose two chevrons point apart while closed and at each other while open.",
     not: "multiple sections (`accordion`).",
   },
   accordion: {
