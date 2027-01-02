@@ -496,7 +496,7 @@ function LoadingList() {
         width: 520,
       }}
     >
-      <div style={{ display: "flex", gap: "var(--space-4)" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-4)" }}>
         <Button tone="primary" onClick={() => setLoading(!loading)}>
           <TextMorph
             text={loading ? t.show : t.back}

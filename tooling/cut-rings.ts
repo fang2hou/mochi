@@ -87,6 +87,11 @@ export function cutRings(within: string): string[] {
     return true;
   };
 
+  // A ring that fades in would be measured on its way.
+  const still = document.createElement("style");
+  still.textContent =
+    "*, ::before, ::after { transition: none !important; scroll-behavior: auto !important; }";
+  document.head.append(still);
   for (const control of document.querySelectorAll<HTMLElement>(within)) {
     if (
       !control.matches(focusable) ||
@@ -106,13 +111,16 @@ export function cutRings(within: string): string[] {
         `${nameOf(control)}: its focus ring ${how} ${names[side] ?? ""} (${by.toFixed(0)} px)`,
       );
     const own = sidesOf(drawn);
+    // What scrolls goes up to the edges of its box and has its ring inside itself.
+    const scrolls = /auto|scroll/.test(getComputedStyle(drawn).overflow);
     // Beyond the first box that cuts it along an axis, nothing of the ring is seen there.
     const isOpen = [true, true];
     let isBoxed = false;
     let placed = getComputedStyle(drawn).position;
     for (let at = drawn.parentElement; at; at = at.parentElement) {
       const style = getComputedStyle(at);
-      if (placed === "fixed") break;
+      // Cards of a wallet lie behind each other, and their rings with them.
+      if (placed === "fixed" || style.clipPath !== "none") break;
       // What is out of the flow passes over the edges of boxes it is not placed by.
       if (placed === "absolute" && style.position === "static") continue;
       placed = style.position;
@@ -124,7 +132,7 @@ export function cutRings(within: string): string[] {
           (sides[0] === true && sides[2] === true) ||
           (sides[1] === true && sides[3] === true);
         isBoxed = !sides.every(Boolean);
-        if (!isWhole)
+        if (!isWhole && !scrolls)
           gapsOf(ring, box).forEach((gap, side) => {
             if (isOpen[side % 2] === true && gap < clear)
               say(`lies on the edge of ${nameOf(at)} at the`, side, gap);
@@ -157,6 +165,7 @@ export function cutRings(within: string): string[] {
         say("is cut by the window at the", side, -gap);
     });
   }
+  still.remove();
   if (document.activeElement instanceof HTMLElement)
     document.activeElement.blur();
   return [...found];

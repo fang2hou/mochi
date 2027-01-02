@@ -113,6 +113,13 @@
     white-space: nowrap;
   }
 
+  /* The cell cuts what is too long for it, and would cut the ring. */
+  .ui-data-table__table
+    .ui-table__body
+    :is(.ui-button, .ui-icon-button):focus-visible {
+    outline-offset: -2px;
+  }
+
   .ui-data-table__table .ui-table__header .ui-table__head {
     position: relative;
     height: 41px;
