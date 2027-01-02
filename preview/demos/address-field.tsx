@@ -16,8 +16,8 @@ import { AddressPlaces } from "../../registry/ui/address-places";
 import { AddressPostalCode } from "../../registry/ui/address-postal-code";
 import { Address } from "../../registry/ui/address-root";
 import { Button } from "../../registry/ui/button";
-import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
 import { Field, FieldLabel } from "../../registry/ui/field";
+import { Form, FormSubmit } from "../../registry/ui/form";
 import { Input } from "../../registry/ui/input";
 import { PostalCodeField } from "../../registry/ui/postal-code-field";
 import { Select } from "../../registry/ui/select";
@@ -211,6 +211,8 @@ const inChina = addressList(
   { hasPostalCodes: false },
 );
 
+const nothing = () => undefined;
+
 const office: AddressValue = {
   postalCode: "150-0001",
   path: [
@@ -224,60 +226,64 @@ const office: AddressValue = {
 
 function Basic() {
   return (
-    <AddressField country={japan} source={inJapan} style={{ width: 440 }} />
+    <Form style={{ width: 440 }}>
+      <AddressField country={japan} source={inJapan} />
+    </Form>
   );
 }
 
 function InChina() {
   return (
-    <AddressField country={china} source={inChina} style={{ width: 440 }} />
+    <Form style={{ width: 440 }}>
+      <AddressField country={china} source={inChina} />
+    </Form>
   );
 }
 
 function SeveralPlaces() {
   const t = useTexts(texts);
   return (
-    <AddressField
-      country={japan}
-      source={inJapan}
-      postalCodeDescription={t.severalHint}
-      style={{ width: 440 }}
-    />
+    <Form style={{ width: 440 }}>
+      <AddressField
+        country={japan}
+        source={inJapan}
+        postalCodeDescription={t.severalHint}
+      />
+    </Form>
   );
 }
 
 function SeveralCodes() {
   const t = useTexts(texts);
   return (
-    <AddressField
-      country={japan}
-      source={inJapan}
-      description={t.severalCodesHint}
-      style={{ width: 440 }}
-    />
+    <Form style={{ width: 440 }}>
+      <AddressField
+        country={japan}
+        source={inJapan}
+        description={t.severalCodesHint}
+      />
+    </Form>
   );
 }
 
 function Offices() {
   const t = useTexts(texts);
   return (
-    <AddressField
-      country={japan}
-      source={inJapan}
-      postalCodeDescription={t.officesHint}
-      style={{ width: 440 }}
-    />
+    <Form style={{ width: 440 }}>
+      <AddressField
+        country={japan}
+        source={inJapan}
+        postalCodeDescription={t.officesHint}
+      />
+    </Form>
   );
 }
 
 function Filled() {
   return (
-    <AddressField
-      country={japan}
-      source={inJapan}
-      defaultValue={office}
-      style={{ width: 440 }}
-    />
+    <Form style={{ width: 440 }}>
+      <AddressField country={japan} source={inJapan} defaultValue={office} />
+    </Form>
   );
 }
 
@@ -285,70 +291,82 @@ function Invalid() {
   const t = useTexts(texts);
   const [address, setAddress] = useState(emptyAddress);
   return (
-    <AddressField
-      required
-      country={japan}
-      source={inJapan}
-      value={address}
-      onValueChange={setAddress}
-      error={address.path.length === 0 ? t.missing : undefined}
-      style={{ width: 440 }}
-    />
+    <Form style={{ width: 440 }}>
+      <AddressField
+        required
+        country={japan}
+        source={inJapan}
+        value={address}
+        onValueChange={setAddress}
+        error={address.path.length === 0 ? t.missing : undefined}
+      />
+    </Form>
   );
 }
 
 function Disabled() {
   return (
-    <AddressField
-      disabled
-      country={japan}
-      source={inJapan}
-      defaultValue={office}
-      style={{ width: 440 }}
-    />
+    <Form style={{ width: 440 }}>
+      <AddressField
+        disabled
+        country={japan}
+        source={inJapan}
+        defaultValue={office}
+      />
+    </Form>
   );
 }
 
 function Sizes() {
   return (
-    <Variants by="size" wide>
-      <AddressField
-        size="large"
-        country={japan}
-        source={inJapan}
-        style={{ width: 280 }}
-      />
-      <AddressField
-        size="regular"
-        country={japan}
-        source={inJapan}
-        style={{ width: 280 }}
-      />
-    </Variants>
+    <Form style={{ width: "100%" }}>
+      <Variants by="size" wide>
+        <AddressField
+          size="large"
+          country={japan}
+          source={inJapan}
+          style={{ width: 280 }}
+        />
+        <AddressField
+          size="regular"
+          country={japan}
+          source={inJapan}
+          style={{ width: 280 }}
+        />
+      </Variants>
+    </Form>
   );
 }
 
 function OwnLayout() {
   return (
-    <Address country={china} source={inChina} style={{ width: 440 }}>
-      <AddressPlaces />
-      <AddressBuilding />
-      <AddressPostalCode />
-    </Address>
+    <Form style={{ width: 440 }}>
+      <Address country={china} source={inChina}>
+        <AddressPlaces />
+        <AddressBuilding />
+        <AddressPostalCode />
+      </Address>
+    </Form>
   );
 }
 
 function PlacesOnly() {
   const t = useTexts(texts);
   return (
-    <Address country={japan} source={inJapan} style={{ width: 440 }}>
-      <AddressPlaces label={t.area} number={false} />
-    </Address>
+    <Form style={{ width: 440 }}>
+      <Address country={japan} source={inJapan}>
+        <AddressPlaces label={t.area} number={false} />
+      </Address>
+    </Form>
   );
 }
 
 function CodeOnly() {
-  return <PostalCodeField />;
+  return (
+    <Form onFormSubmit={nothing}>
+      <PostalCodeField />
+    </Form>
+  );
 }
 
 const known: Readonly<Record<string, readonly AddressPlace[]>> = {
@@ -374,7 +392,9 @@ const service: AddressSource = {
 
 function OwnService() {
   return (
-    <AddressField country={japan} source={service} style={{ width: 440 }} />
+    <Form style={{ width: 440 }}>
+      <AddressField country={japan} source={service} />
+    </Form>
   );
 }
 
@@ -382,62 +402,59 @@ function Delivery() {
   const t = useTexts(texts);
   const [name, setName] = useState(t.person);
   const [address, setAddress] = useState(emptyAddress);
-  const saving = useFeedback();
   const lines = addressLines(japan, address);
   return (
-    <div style={{ display: "grid", gap: 36, width: 440 }}>
-      <Field>
-        <FieldLabel>{t.recipient}</FieldLabel>
-        <Input
-          autoComplete="shipping name"
-          value={name}
-          onValueChange={setName}
+    <Form
+      onFormSubmit={() => new Promise((done) => setTimeout(done, 700))}
+      style={{ width: 440 }}
+    >
+      <div style={{ display: "grid", gap: 36 }}>
+        <Field>
+          <FieldLabel>{t.recipient}</FieldLabel>
+          <Input
+            autoComplete="shipping name"
+            value={name}
+            onValueChange={setName}
+          />
+        </Field>
+        <AddressField
+          label={t.deliverTo}
+          country={japan}
+          source={inJapan}
+          value={address}
+          onValueChange={setAddress}
+          autoComplete="shipping"
         />
-      </Field>
-      <AddressField
-        label={t.deliverTo}
-        country={japan}
-        source={inJapan}
-        value={address}
-        onValueChange={setAddress}
-        autoComplete="shipping"
-      />
-      <div style={{ display: "grid", gap: "var(--space-2)", minHeight: 118 }}>
-        <span
-          className="ui-label"
-          style={{
-            color: "var(--color-text-2)",
-            fontSize: "var(--text-label)",
-          }}
+        <div style={{ display: "grid", gap: "var(--space-2)", minHeight: 118 }}>
+          <span
+            className="ui-label"
+            style={{
+              color: "var(--color-text-2)",
+              fontSize: "var(--text-label)",
+            }}
+          >
+            {t.letter}
+          </span>
+          {lines.length === 0 ? (
+            <span style={{ color: "var(--color-text-3)" }}>{t.noAddress}</span>
+          ) : (
+            [...lines, name].map((line) => (
+              <span key={line} lang="ja">
+                {line}
+              </span>
+            ))
+          )}
+        </div>
+        <FormSubmit
+          disabled={address.street === ""}
+          style={{ justifySelf: "end" }}
         >
-          {t.letter}
-        </span>
-        {lines.length === 0 ? (
-          <span style={{ color: "var(--color-text-3)" }}>{t.noAddress}</span>
-        ) : (
-          [...lines, name].map((line) => (
-            <span key={line} lang="ja">
-              {line}
-            </span>
-          ))
-        )}
+          {t.save}
+        </FormSubmit>
       </div>
-      <FeedbackButton
-        tone="primary"
-        feedback={saving.state}
-        disabled={address.street === ""}
-        onClick={() =>
-          void saving.run(() => new Promise((done) => setTimeout(done, 700)))
-        }
-        style={{ justifySelf: "end" }}
-      >
-        {t.save}
-      </FeedbackButton>
-    </div>
+    </Form>
   );
 }
-
-const nothing = () => undefined;
 
 export default function AddressFieldDemo() {
   const t = useTexts(texts);
@@ -459,12 +476,13 @@ export default function AddressFieldDemo() {
       <Example title={t.scene} of={Delivery} />
       <Advice title={t.advice}>
         <DemoDo note={t.adviceDo}>
-          <AddressField
-            country={japan}
-            source={inJapan}
-            defaultValue={{ ...office, building: "" }}
-            style={{ width: "100%" }}
-          />
+          <Form style={{ width: "100%" }}>
+            <AddressField
+              country={japan}
+              source={inJapan}
+              defaultValue={{ ...office, building: "" }}
+            />
+          </Form>
         </DemoDo>
         <DemoDont note={t.adviceDont}>
           <div
@@ -495,7 +513,9 @@ export default function AddressFieldDemo() {
           </div>
         </DemoDont>
         <DemoDo note={t.adviceDoCode}>
-          <PostalCodeField description={t.codeHint} />
+          <Form onFormSubmit={nothing}>
+            <PostalCodeField description={t.codeHint} />
+          </Form>
         </DemoDo>
         <DemoDont note={t.adviceDontCode}>
           <div

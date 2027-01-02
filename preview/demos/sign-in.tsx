@@ -345,7 +345,15 @@ function CodeStep({
     });
   const isLocked = problem === "locked";
   return (
-    <div style={{ ...column, gap: "var(--space-8)" }}>
+    <form
+      noValidate
+      style={{ ...column, gap: "var(--space-8)" }}
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (problem === "expired") sendAgain();
+        else if (code.length === 6) check(code);
+      }}
+    >
       <CardHeader>
         <CardTitle>{t.checkMail}</CardTitle>
         <CardDescription style={{ overflowWrap: "anywhere" }}>
@@ -396,15 +404,15 @@ function CodeStep({
             {t.passkey}
           </Button>
         ) : problem === "expired" ? (
-          <FeedbackButton tone="primary" feedback={state} onClick={sendAgain}>
+          <FeedbackButton type="submit" tone="primary" feedback={state}>
             {t.sendAgain}
           </FeedbackButton>
         ) : (
           <FeedbackButton
+            type="submit"
             tone="primary"
             feedback={state}
             disabled={code.length < 6 || problem === "wrong"}
-            onClick={() => check(code)}
           >
             {problem === "offline" ? t.tryAgain : t.signIn}
           </FeedbackButton>
@@ -432,7 +440,7 @@ function CodeStep({
           )}
         </div>
       </div>
-    </div>
+    </form>
   );
 }
 

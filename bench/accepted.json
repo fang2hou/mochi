@@ -1615,10 +1615,10 @@
     "css": 3.3
   },
   "payment-card-fields": {
-    "nodes": 124,
+    "nodes": 125,
     "listeners": 5,
     "observers": 2,
-    "mountRenders": 115,
+    "mountRenders": 151,
     "mountCommits": 3,
     "mountForced": 2,
     "updateRenders": 116,
@@ -1630,7 +1630,7 @@
     "layers": 3,
     "endless": 0,
     "restWork": 0,
-    "js": 24.2,
+    "js": 24.3,
     "css": 5.6
   },
   "payment-code": {

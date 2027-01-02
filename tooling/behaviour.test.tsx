@@ -1553,6 +1553,34 @@ for (const engine of ["chrome", "webkit"] as const) {
   );
 }
 
+test.concurrent("each of several cards on a page gets a whole number", () =>
+  on("two cards", async (page) => {
+    const numbers = page.getByLabel("Card number");
+    const wanted = ["", "", ""];
+    for (const at of wanted.keys()) {
+      await numbers
+        .nth(at)
+        .evaluate((field: HTMLInputElement) =>
+          window.behaviour.shareOut(field, "4242424242424242"),
+        );
+      wanted[at] = "4242 4242 4242 4242";
+      expect(
+        await numbers.evaluateAll((all) =>
+          all.map((field) => (field as HTMLInputElement).value),
+        ),
+      ).toEqual(wanted);
+    }
+    // A form around the fields stays the one they belong to.
+    expect(
+      await numbers.evaluateAll((all) =>
+        all.map(
+          (field) => (field as HTMLInputElement).form === field.closest("form"),
+        ),
+      ),
+    ).toEqual([false, false, true]);
+  }),
+);
+
 test.concurrent("the caret stays by its digit in a grouped number", () =>
   on("filled fields", async (page) => {
     const field = page.getByLabel("Card number");

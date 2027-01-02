@@ -4,6 +4,7 @@ import {
   type ComponentProps,
   type FocusEvent,
   type ReactNode,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -29,6 +30,7 @@ import {
 } from "./payment-number";
 import { useUiText } from "./ui-text";
 import { useFormValue, useWrittenText } from "./use-form-value";
+import { useJoinedRef } from "./use-joined-ref";
 import "./payment-card-fields.css";
 
 export interface PaymentCardDetails {
@@ -137,10 +139,18 @@ export function PaymentCardFields({
   ref,
   ...rest
 }: PaymentCardFieldsProps) {
+  const fields = useRef<HTMLDivElement>(null);
   const [value, setValue, hold] = useFormValue(
     { value: givenValue, defaultValue, onValueChange },
-    ref,
+    useJoinedRef(fields, ref),
   );
+  // A password manager takes all fields outside a form for those of one card and shares its number out among them.
+  const formId = useId();
+  const [isLoose, setLoose] = useState(false);
+  useLayoutEffect(() => {
+    setLoose(fields.current?.closest("form") === null);
+  }, []);
+  const form = isLoose ? formId : undefined;
   const words = useUiText(fieldTexts, {
     number: numberLabel,
     name: nameLabel,
@@ -199,6 +209,7 @@ export function PaymentCardFields({
         "number",
         <DigitsInput
           size={size}
+          form={form}
           autoComplete="cc-number"
           placeholder="1234 1234 1234 1234"
           value={value.number}
@@ -218,6 +229,7 @@ export function PaymentCardFields({
         "expiry",
         <DigitsInput
           size={size}
+          form={form}
           autoComplete="cc-exp"
           placeholder={words.expiryHint}
           value={value.expiry}
@@ -230,6 +242,7 @@ export function PaymentCardFields({
         "code",
         <DigitsInput
           size={size}
+          form={form}
           autoComplete="cc-csc"
           placeholder={"1234".slice(0, codeLength)}
           value={value.code}
@@ -244,12 +257,14 @@ export function PaymentCardFields({
         "name",
         <Input
           size={size}
+          form={form}
           autoComplete="cc-name"
           spellCheck={false}
           value={value.name}
           {...name}
         />,
       )}
+      {isLoose && <form id={formId} hidden />}
     </div>
   );
 }

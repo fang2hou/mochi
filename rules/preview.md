@@ -16,6 +16,7 @@ Read before you change a demo, an example, an example screen, a scene, a chat sc
 - Tones, sizes and the like stand in one `<Variants by="tone">`, one element after another, each with that prop written out. `wide` is for fields.
 - The stage centres the example. `ground="desk"` is for what is a white surface itself, `flush` for what fills a window. A width is written as `style={{ width: 360 }}`; the page narrows it where there is less room. The button stands above what it changes, a composer at the foot of a fixed height, and the stage lays out from its upper edge.
 - The code folds when it has more than 16 lines without its imports. Folded, it begins below the imports; unfolded, they open upwards and the rows in view stay where they are. No fold hides fewer than six lines, and copying takes the whole.
+- Fields a password manager or the browser fills stand in a `Form` the example writes itself. All that stand in no form are filled as one, and a card number or a code is shared out among them. A `Form` with a single field always has an `onFormSubmit`, for Enter would load the page anew.
 - What an example needs that the install command of its page does not bring is worked out by `preview/missing-parts.ts`; nobody writes it by hand.
 
 ## Example screens
