@@ -20,7 +20,7 @@ import { PostalIcon } from "./postal-icon";
 import { typedCode } from "./postal-code";
 import { tokenMs } from "./presence";
 import { useUiText } from "./ui-text";
-import { useTextReset } from "./use-form-value";
+import { useTextReset, useWrittenText } from "./use-form-value";
 import { useJoinedRef } from "./use-joined-ref";
 import "./postal-code-field.css";
 
@@ -166,6 +166,11 @@ export function PostalCodeField({
     onValueChange?.(next.written);
   };
 
+  const heard = useWrittenText(code, (input, event) => {
+    const raw = input.value;
+    if ("isComposing" in event && event.isComposing) setComposed(raw);
+    take(raw, input.selectionStart ?? raw.length);
+  });
   const digits = code.replace(/\D/g, "").length;
   const isShort = left && digits > 0 && digits < country.postalDigits;
   const complaint =
@@ -202,15 +207,12 @@ export function PostalCodeField({
           required={required}
           aria-busy={loading || undefined}
           value={composed ?? code}
-          onChange={({ currentTarget, nativeEvent }) => {
-            const raw = currentTarget.value;
-            if ("isComposing" in nativeEvent && nativeEvent.isComposing)
-              setComposed(raw);
-            take(raw, currentTarget.selectionStart ?? raw.length);
-          }}
+          onChange={heard.onChange}
+          onInput={heard.onInput}
           onCompositionEnd={() => setComposed(undefined)}
           onFocus={() => setLeft(false)}
-          onBlur={() => {
+          onBlur={(event) => {
+            heard.onBlur(event);
             setComposed(undefined);
             setLeft(true);
           }}

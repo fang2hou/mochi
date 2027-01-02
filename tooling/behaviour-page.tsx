@@ -11,6 +11,10 @@ import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { Availability } from "../registry/ui/availability";
 import { Button } from "../registry/ui/button";
 import { Card, CardActions, CardHeader, CardTitle } from "../registry/ui/card";
+import { CodeInput } from "../registry/ui/code-input";
+import { MemberLink } from "../registry/ui/member-link";
+import { PaymentCardForm } from "../registry/ui/payment-card-fields";
+import { PostalCodeField } from "../registry/ui/postal-code-field";
 import { Calendar } from "../registry/ui/calendar";
 import {
   Carousel,
@@ -71,6 +75,7 @@ import { TransitTrips } from "../registry/ui/transit-card";
 import { TripTimeline } from "../registry/ui/trip-timeline";
 import { UiTextProvider } from "../registry/ui/ui-text";
 import { VersionList } from "../registry/ui/version-list";
+import { fillers, fillField } from "./field-fillers";
 import { heldParts } from "./held-page";
 import { tell, told } from "./told";
 import "../registry/ui/tokens.css";
@@ -237,6 +242,25 @@ function LongPalette() {
         </Command>
       </CommandDialog>
     </div>
+  );
+}
+
+function FilledFields() {
+  const [member, setMember] = useState("");
+  return (
+    <>
+      <PaymentCardForm />
+      <PostalCodeField />
+      <CodeInput source="authenticator" />
+      <MemberLink
+        name="Mochi"
+        value={member}
+        onValueChange={setMember}
+        rule={{ digits: 16 }}
+        state="idle"
+        onCheck={() => undefined}
+      />
+    </>
   );
 }
 
@@ -532,6 +556,7 @@ export const cases = {
       ))}
     </ScrollArea>
   ),
+  "filled fields": () => <FilledFields />,
 } satisfies Readonly<Record<string, ComponentType>>;
 
 export type CaseName = keyof typeof cases;
@@ -542,6 +567,8 @@ declare global {
       readonly told: readonly string[];
       readonly show: (name: CaseName, served?: string) => void;
       readonly leave: () => void;
+      readonly fillField: typeof fillField;
+      readonly fillers: typeof fillers;
     };
   }
 }
@@ -579,5 +606,7 @@ if (typeof document !== "undefined") {
       );
     },
     leave: () => root?.unmount(),
+    fillField,
+    fillers,
   };
 }

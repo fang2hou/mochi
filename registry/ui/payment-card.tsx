@@ -275,7 +275,7 @@ export function PaymentCard({
   const typed = (number ?? "").normalize("NFKC").replace(/[^\d•]/g, "");
   const network = given ?? networkOf(typed);
   const rule = ruleOf(network);
-  const usual = Math.min(shortNumber, ...rule.lengths);
+  const usual = rule.lengths[0] ?? shortNumber;
   const shown =
     last4 === undefined ? typed : last4.padStart(usual, hidden).slice(-usual);
   const count = Math.max(usual, shown.length);

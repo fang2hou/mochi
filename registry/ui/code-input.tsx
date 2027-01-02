@@ -276,6 +276,7 @@ export function CodeInput({
       setDraft(raw);
       return;
     }
+    if (draft !== undefined) setDraft(undefined);
     // A whole code that is put in at the caret replaces what is there, as a pasted one does.
     const whole = codeOf(data ?? "", validationType, length);
     if (whole.length === length) {
@@ -471,6 +472,8 @@ export function CodeInput({
         }}
         onBlur={(event) => {
           onBlur?.(event);
+          const { value: left } = event.currentTarget;
+          if (left !== code) take(left, event.nativeEvent);
           setIsFocused(false);
         }}
       />

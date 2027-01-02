@@ -5,6 +5,7 @@ export interface NetworkRule {
   readonly name: string;
   // First and last beginning of its numbers, with as many digits as the network gives out in one piece.
   readonly ranges: readonly (readonly [first: number, last: number])[];
+  // The usual one first.
   readonly lengths: readonly number[];
   readonly groups: readonly number[];
   readonly codeLength: 3 | 4;
@@ -18,7 +19,7 @@ export const networkRules: Readonly<Record<PaymentNetwork, NetworkRule>> = {
   visa: {
     name: "Visa",
     ranges: [[4, 4]],
-    lengths: [16],
+    lengths: [16, 13, 18, 19],
     groups: fours,
     codeLength: 3,
     checked: true,
@@ -37,7 +38,7 @@ export const networkRules: Readonly<Record<PaymentNetwork, NetworkRule>> = {
   jcb: {
     name: "JCB",
     ranges: [[3528, 3589]],
-    lengths: [16],
+    lengths: [16, 17, 18, 19],
     groups: fours,
     codeLength: 3,
     checked: true,
@@ -92,7 +93,7 @@ export const networkRules: Readonly<Record<PaymentNetwork, NetworkRule>> = {
 };
 
 const unknownRule: Omit<NetworkRule, "name" | "ranges"> = {
-  lengths: [16, 17, 18, 19],
+  lengths: [16, 12, 13, 14, 15, 17, 18, 19],
   groups: fours,
   codeLength: 3,
   checked: true,
@@ -164,17 +165,21 @@ export function numberProblem(number: string): CardProblem | undefined {
 
 // Month and year as four digits. A month that can only have one digit gets its zero.
 export function expiryDigits(text: string): string {
-  const parts = text.normalize("NFKC").split("/");
-  const month = digitsOf(parts[0] ?? "");
+  const written = text.normalize("NFKC").trim().split(/\D+/);
+  const parts =
+    written.length > 1 && /^20\d\d$/.test(written[0] ?? "")
+      ? [...written.slice(1), written[0]]
+      : written;
+  const [month = "", ...year] = parts;
   const wanted =
-    /^[2-9]/.test(month) || (parts.length > 1 && month.length === 1)
+    /^[2-9]/.test(month) || (year.length > 0 && month.length === 1)
       ? `0${month}`
       : month;
-  const digits = `${wanted}${digitsOf(parts.slice(1).join(""))}`;
-  // The browser may fill in the year with all its digits.
-  return digits.length === 6 && digits.slice(2, 4) === "20"
-    ? digits.slice(0, 2) + digits.slice(4)
-    : digits.slice(0, 4);
+  const digits = `${wanted}${year.join("")}`;
+  // A year may come with all its digits, also one by one.
+  if (digits.length < 5 || digits.slice(2, 4) !== "20")
+    return digits.slice(0, 4);
+  return digits.length === 5 ? digits : digits.slice(0, 2) + digits.slice(4, 6);
 }
 
 export const formatExpiry = (digits: string): string =>
@@ -184,7 +189,7 @@ export function expiryProblem(
   digits: string,
   now: Date,
 ): CardProblem | undefined {
-  if (digits.length < 4) return "short";
+  if (digits.length !== 4) return "short";
   const month = Number(digits.slice(0, 2));
   if (month < 1 || month > 12) return "wrong";
   // A card holds until the end of its month.

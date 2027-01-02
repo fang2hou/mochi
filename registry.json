@@ -2594,6 +2594,7 @@
         "fang2hou/mochi/input",
         "fang2hou/mochi/payment-number",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-form-value",
         "fang2hou/mochi/use-joined-ref"
       ],
       "files": [

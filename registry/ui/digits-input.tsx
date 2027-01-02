@@ -1,14 +1,9 @@
 "use client";
 
-import {
-  type ChangeEvent,
-  type ComponentProps,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ComponentProps, useLayoutEffect, useRef, useState } from "react";
 import { Input } from "./input";
 import { digitsOf } from "./payment-number";
+import { useWrittenText } from "./use-form-value";
 import { useJoinedRef } from "./use-joined-ref";
 
 export interface DigitsInputProps extends Omit<
@@ -37,6 +32,9 @@ export function DigitsInput({
   format,
   read,
   onDigits,
+  onInput,
+  onBlur,
+  onCompositionEnd,
   ref,
   ...rest
 }: DigitsInputProps) {
@@ -44,28 +42,42 @@ export function DigitsInput({
   const caret = useRef<number>(undefined);
   // What an input method is still writing.
   const [draft, setDraft] = useState<string>();
+  const [, setTurn] = useState(0);
   const text = draft ?? format(value);
   useLayoutEffect(() => {
-    if (caret.current === undefined || field.current === null) return;
-    const at = placeAfter(field.current.value, caret.current);
-    field.current.setSelectionRange(at, at);
+    const count = caret.current;
+    const input = field.current;
     caret.current = undefined;
+    if (count === undefined || input === null) return;
+    if (input.ownerDocument.activeElement !== input) return;
+    const at = placeAfter(input.value, count);
+    input.setSelectionRange(at, at);
   });
-  const take = (element: HTMLInputElement, erases: boolean) => {
+  const take = (element: HTMLInputElement, inputType?: string) => {
     const at = element.selectionStart ?? element.value.length;
     let written = element.value;
     let count = digitsBefore(written, at);
-    // Only the gap has gone: the digit before it is meant.
-    if (erases && digitsOf(written) === digitsOf(text) && count > 0) {
-      const place = placeAfter(written, count);
+    // Only the gap has gone: the digit beside it is meant.
+    const isBack = inputType === "deleteContentBackward" && count > 0;
+    if (
+      (isBack || inputType === "deleteContentForward") &&
+      digitsOf(written) === digitsOf(text)
+    ) {
+      const place = placeAfter(written, isBack ? count : count + 1);
       written = written.slice(0, place - 1) + written.slice(place);
-      count--;
+      if (isBack) count--;
     }
     // At the end it stays there, behind a zero or a slash that has come by itself.
     caret.current = at === element.value.length ? Infinity : count;
     setDraft(undefined);
+    setTurn((turn) => turn + 1);
     onDigits(read(written));
   };
+  const heard = useWrittenText(format(value), (element, event) => {
+    const { isComposing, inputType } = event as InputEvent;
+    if (isComposing) setDraft(element.value);
+    else take(element, inputType);
+  });
   return (
     <Input
       {...rest}
@@ -73,12 +85,19 @@ export function DigitsInput({
       inputMode="numeric"
       inputClassName="ui-tabular"
       value={text}
-      onChange={(event: ChangeEvent<HTMLInputElement>) => {
-        const { isComposing, inputType } = event.nativeEvent as InputEvent;
-        if (isComposing) setDraft(event.currentTarget.value);
-        else take(event.currentTarget, inputType === "deleteContentBackward");
+      onChange={heard.onChange}
+      onInput={(event) => {
+        onInput?.(event);
+        heard.onInput(event);
       }}
-      onCompositionEnd={(event) => take(event.currentTarget, false)}
+      onBlur={(event) => {
+        onBlur?.(event);
+        heard.onBlur(event);
+      }}
+      onCompositionEnd={(event) => {
+        onCompositionEnd?.(event);
+        take(event.currentTarget);
+      }}
     />
   );
 }

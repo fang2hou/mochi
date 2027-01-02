@@ -1376,3 +1376,120 @@ test("the buttons of a card go below its text in the document too, and keep the 
     await order("Skip,Confirmed,Terms");
     expect(await focused(page)).toBe("Confirmed");
   }));
+
+// Public test numbers.
+const filled = [
+  ["Card number", "4242424242424242", "4242 4242 4242 4242"],
+  ["Card number", "4242 4242 4242 4242", "4242 4242 4242 4242"],
+  ["Card number", "４２４２-4242-4242-4242", "4242 4242 4242 4242"],
+  ["Card number", "500000000009", "5000 0000 0009"],
+  ["Card number", "4222222222222", "4222 2222 2222 2"],
+  ["Card number", "378282246310005", "3782 822463 10005"],
+  ["Card number", "6205 5000 0000 0000 004", "6205 5000 0000 0000 004"],
+  ["Expiration date", "12/28", "12/28"],
+  ["Expiration date", "12/2028", "12/28"],
+  ["Security code", "1234", "1234"],
+  ["Postal code", "1500001", "150-0001"],
+  ["Postal code", "150-0001", "150-0001"],
+  ["Verification code", "123 456", "123456"],
+  ["Member number", "4242424242424242", "4242 4242 4242 4242"],
+] as const;
+
+const wholeCard = [
+  ["Security code", "1234", "1234"],
+  ["Card number", "378282246310005", "3782 822463 10005"],
+  ["Name on card", "Mika Sato", "Mika Sato"],
+  ["Expiration date", "12/2028", "12/28"],
+] as const;
+
+for (const engine of ["chrome", "webkit"] as const) {
+  test.concurrent(`a field keeps all that is filled in, in ${engine}`, () =>
+    on(
+      "filled fields",
+      async (page) => {
+        const lost = await page.evaluate(async (filled) => {
+          const { fillers, fillField } = window.behaviour;
+          const lost: string[] = [];
+          for (const [label, text, wanted] of filled)
+            for (const way of fillers) {
+              const found = await fillField(label, text, way);
+              if (found !== wanted)
+                lost.push(`${label}, ${text}, ${way}: ${found}`);
+              await fillField(label, "", "at once");
+            }
+          return lost;
+        }, filled);
+        expect(lost).toEqual([]);
+      },
+      { engine },
+    ),
+  );
+  test.concurrent(`a whole card is filled in any order, in ${engine}`, () =>
+    on(
+      "filled fields",
+      async (page) => {
+        const lost = await page.evaluate(async (card) => {
+          const { fillers, fillField } = window.behaviour;
+          const lost: string[] = [];
+          const fields = card.map(([label]) =>
+            [...document.querySelectorAll("input")].find(
+              ({ labels }) => labels?.[0]?.textContent === label,
+            )!,
+          );
+          const compare = (way: string) =>
+            card.forEach(([label, , wanted], at) => {
+              const found = fields[at]!.value;
+              if (found !== wanted) lost.push(`${label}, ${way}: ${found}`);
+            });
+          for (const way of fillers) {
+            for (const [label, text] of card) await fillField(label, text, way);
+            compare(way);
+            for (const [label] of card) await fillField(label, "", "at once");
+          }
+          // All in one go, and the focus stays where it was.
+          fields[2]!.focus();
+          card.forEach(([, text], at) => {
+            const field = fields[at]!;
+            Reflect.set(HTMLInputElement.prototype, "value", text, field);
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+          });
+          await new Promise(requestAnimationFrame);
+          compare("in one go");
+          if (document.activeElement !== fields[2]) lost.push("the focus");
+          return lost;
+        }, wholeCard);
+        expect(lost).toEqual([]);
+      },
+      { engine },
+    ),
+  );
+}
+
+test.concurrent("the caret stays by its digit in a grouped number", () =>
+  on("filled fields", async (page) => {
+    const field = page.getByLabel("Card number");
+    const caretTo = (at: number) =>
+      field.evaluate(
+        (input: HTMLInputElement, at) => input.setSelectionRange(at, at),
+        at,
+      );
+    const expectShown = async (wanted: string) =>
+      expect(
+        await field.evaluate(
+          ({ value, selectionStart }: HTMLInputElement) =>
+            `${value.slice(0, selectionStart!)}|${value.slice(selectionStart!)}`,
+        ),
+      ).toBe(wanted);
+    await field.pressSequentially("424242424");
+    await expectShown("4242 4242 4|");
+    await caretTo(5);
+    await page.keyboard.press("Backspace");
+    await expectShown("424|4 2424");
+    await page.keyboard.type("2");
+    await expectShown("4242| 4242 4");
+    await page.keyboard.press("Delete");
+    await expectShown("4242| 2424");
+    await page.keyboard.type("4");
+    await expectShown("4242 4|242 4");
+  }),
+);
