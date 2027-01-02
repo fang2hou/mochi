@@ -52,13 +52,17 @@ export interface AddressProps
   extends
     AddressOptions,
     Omit<ComponentProps<"div">, "defaultValue" | "value" | "onChange"> {
+  /** The height of every field in it: `regular` in a form, `large` for an address that is the whole task. */
   readonly size?: "large" | "regular";
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean;
-  // What goes before the tokens for the browser, such as "shipping", or "off".
+  /** What goes before the tokens for the browser, such as `shipping`, or `off` to keep it from filling in. */
   readonly autoComplete?: string;
-  // The name in a form, which is sent `name.postalCode`, `name.places`, `name.street` and `name.building`.
+  /** The name in a form, which is sent `name.postalCode`, `name.places`, `name.street` and `name.building`. */
   readonly name?: string;
+  /** Your own words for any of the built-in texts, by their key. */
   readonly texts?: Partial<AddressTexts>;
 }
 

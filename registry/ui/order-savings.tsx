@@ -85,14 +85,19 @@ export interface OrderSavingsProps extends Omit<
   ComponentProps<"section">,
   "children"
 > {
+  /** The sum of the order before anything is taken off. */
   readonly total: number;
-  // What is left to pay after all of them; `takeOff` works it out.
+  /** What is left to pay after all of them; `takeOff` works it out. */
   readonly left: number;
+  /** The currency as a code such as `JPY` or `EUR`. */
   readonly currency: string;
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
+  /** Your own words for the name of the sum. */
   readonly totalLabel?: string;
+  /** Your own words for the name of what is left to pay. */
   readonly payLabel?: string;
-  // `OrderSaving` elements, in the order in which they are taken off.
+  /** The `OrderSaving` elements, in the order in which they are taken off. */
   readonly children: ReactNode;
 }
 
@@ -143,23 +148,29 @@ export interface OrderSavingProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  // The sign of what is used, an `Icon` of 20 or a mark. It stands in one column with those of a `PaymentMethodList`.
+  /** The sign of what is used: an `Icon` of 20 px or a mark. */
   readonly mark: ReactNode;
+  /** What is used, such as “Points” or the name of a gift card. */
   readonly name: ReactNode;
+  /** A quiet line below the name, such as how much there is. */
   readonly note?: ReactNode;
-  // What it takes off, and what is left to pay after it.
+  /** How much it takes off. */
   readonly off: number;
+  /** What is left to pay after it. */
   readonly left: number;
-  // Whether it is used. Without `onUsedChange` there is no switch.
+  /** Whether it is used. Without `onUsedChange` there is no switch. */
   readonly used?: boolean;
+  /** Called with the new state when the switch is pressed. Without it the row has no switch. */
   readonly onUsedChange?: (used: boolean) => void;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Your own words for what is left to pay, with `{amount}` in the place of the sum. */
   readonly leftLabel?: string;
-  // At the end of the row in the place of the switch, such as a button that takes it back.
+  /** At the end of the row in place of the switch, such as a button that takes it back. */
   readonly trailing?: ReactNode;
-  // Whether `children` are seen. By itself while it is used, or always without a switch.
+  /** Shows `children`. Without it they show while the row is used, and always where there is no switch. */
   readonly open?: boolean;
-  // How much of it is used, or the field for a code.
+  /** How much of it is used, such as `PointsAmount`, or the field for a code. */
   readonly children?: ReactNode;
 }
 
@@ -243,12 +254,17 @@ export function OrderSaving({
 }
 
 export interface PointsAmountProps extends PointsRule {
+  /** How many points are used. */
   readonly value: number;
+  /** Called with the number of points whenever it changes. */
   readonly onValueChange: (value: number) => void;
-  // What is left to pay before the points.
+  /** What is left to pay before the points, which limits how many can be used. */
   readonly left: number;
+  /** The name of the field, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the button that uses all points. */
   readonly allLabel?: string;
+  /** Your own words for the unit after the number of points. */
   readonly unit?: string;
 }
 

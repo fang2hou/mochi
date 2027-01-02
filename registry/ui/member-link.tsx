@@ -110,22 +110,29 @@ export interface MemberLinkProps extends Omit<
   ComponentProps<"div">,
   "onChange" | "children"
 > {
-  // The name of the programme, and its sign.
+  /** The name of the programme. */
   readonly name: string;
+  /** The sign of the programme. Without it an icon of a member card stands there. */
   readonly mark?: ReactNode;
-  // Digits alone.
+  /** The number that was typed, digits alone. */
   readonly value: string;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange: (value: string) => void;
+  /** How many digits the number has, how they stand together and how the last one is worked out. */
   readonly rule: MemberNumberRule;
+  /** What came of the check: `found`, already `taken`, `missing`, or `down` when nobody could be asked. */
   readonly state: MemberLinkState;
-  // Called once the number is complete, and when somebody asks again.
+  /** Called with the number once it is complete, and when somebody asks again. */
   readonly onCheck: (number: string) => void;
-  // Opens the camera of your app; without it there is no button.
+  /** Called to open the camera of your app. Without it there is no button to scan. */
   readonly onScan?: () => void;
+  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
   readonly size?: FieldSize;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
-  // What was found, such as the `MemberCard` and the button that links it. It opens below the number.
+  /** What was found, such as the `MemberCard` with the button that links it. It opens below the number. */
   readonly children?: ReactNode;
+  /** Your own words for any of the built-in texts, by their key. */
   readonly texts?: Readonly<Partial<Record<LinkText, string>>>;
 }
 

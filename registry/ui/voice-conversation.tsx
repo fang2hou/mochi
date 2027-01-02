@@ -40,27 +40,42 @@ export interface VoiceConversationProps extends Omit<
   ComponentProps<"section">,
   "children"
 > {
+  /** What the agent is doing: `connecting`, `listening`, `thinking` or `speaking`. */
   readonly state: VoiceState;
-  // The user's voice while it listens, the agent's while it speaks.
+  /**
+   * How loud the voice is, from 0 to 1: the user's while it listens, the agent's while it speaks. A function is asked
+   * in every frame.
+   */
   readonly level?: Loudness;
-  // One sentence or two at a time, for it is read while it is spoken.
+  /** What is being said, with who says it. One sentence or two at a time, for it is read while it is spoken. */
   readonly caption?: VoiceCaption;
+  /** Says that the microphone is off. */
   readonly muted: boolean;
+  /** Called with the new state when the microphone is turned off or on. */
   readonly onMutedChange: (muted: boolean) => void;
-  // The user breaks in while it speaks. An app that hears them do so says it with `state` alone.
+  /** Called when the user breaks in by the button while the agent speaks. */
   readonly onInterrupt: () => void;
-  // Escape does the same.
+  /** Called when the conversation is to end, by the button or by Escape. */
   readonly onEnd: () => void;
-  // Stands in the place of the mochi.
+  /** In place of the mochi, such as a picture of your agent. */
   readonly face?: ReactNode;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the button that turns the microphone off. */
   readonly muteLabel?: string;
+  /** Your own words for the button that breaks in. */
   readonly interruptLabel?: string;
+  /** Your own words for the button that ends the conversation. */
   readonly endLabel?: string;
+  /** Your own words for the line while it connects. */
   readonly connectingText?: string;
+  /** Your own words for the line while it listens. */
   readonly listeningText?: string;
+  /** Your own words for the line while it thinks. */
   readonly thinkingText?: string;
+  /** Your own words for the line while it speaks. */
   readonly speakingText?: string;
+  /** Your own words for the line while the microphone is off. */
   readonly mutedText?: string;
 }
 

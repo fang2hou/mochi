@@ -12,18 +12,30 @@ Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `i
 
 ## Components
 
-- `PaymentMethod`: `value: string`, `kind?: PaymentMethodKind`, `name?: ReactNode`, `note?: ReactNode`, `mark?: ReactNode`, `trailing?: ReactNode`, `disabled?: boolean`, `children?: ReactNode`; plus the props of `<div>`
-  - `kind`: Gives it its name, its icon, its group and its place in the list. Without it `name` and `mark` say what it is.
-  - `mark`: The mark of the brand from `payment-marks` and its neighbours, a `PaymentCard` in `mini`, or an image of your own. Without it stands the icon of the group.
-  - `trailing`: At the end of the row, such as a badge.
-  - `children`: What it needs. It opens in the row once the row is chosen.
-- `PaymentMethodList`: `value?: string | undefined`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `name?: string`, `required?: boolean`, `shown?: number`, `byLocale?: boolean`, `lastUsed?: string`, `locale?: string`, `label?: string`, `moreLabel?: string`, `markTone?: PaymentMarkTone`, `disabled?: boolean`, `children: ReactNode`; plus the props of `<div>`
-  - `name`: The name in a form.
-  - `shown`: How many stand in the list; the others wait under one more line.
-  - `byLocale`: Off for an order of your own.
-  - `lastUsed`: The `value` of the one used last time. It stands first and says so.
-  - `markTone`: By itself a mark has its colours under the pointer and once it is chosen, and is quiet otherwise.
-  - `children`: `PaymentMethod` elements, each directly.
+- `PaymentMethod`: plus the props of `<div>`
+  - `value: string`: The value the list reports once this way to pay is chosen.
+  - `kind?: PaymentMethodKind`: A common way to pay, which gives the row its name, its icon and its place in the list. Without it `name` and `mark` say what it is.
+  - `name?: ReactNode`: The name of the way to pay, in place of the built-in one of its `kind`.
+  - `note?: ReactNode`: A quiet line below the name, such as the last digits of a card.
+  - `mark?: ReactNode`: The mark of the brand, a `PaymentCard` in `mini`, or an image of your own. Without it the icon of the group stands there.
+  - `trailing?: ReactNode`: At the end of the row, such as a badge.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `children?: ReactNode`: What this way needs, such as the fields of a card. It opens in the row once the row is chosen.
+- `PaymentMethodList`: plus the props of `<div>`
+  - `value?: string | undefined`: The way to pay that is chosen, where the app keeps it.
+  - `defaultValue?: string`: The value it begins with; from then on it keeps it itself.
+  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
+  - `name?: string`: The name under which the form sends the value.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `shown?: number`: How many stand in the list at once. The others wait under one more line.
+  - `byLocale?: boolean`: Puts first what is usual in the country of the reader. Turn it off for an order of your own.
+  - `lastUsed?: string`: The `value` of the one used last time. It stands first and says so.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `moreLabel?: string`: Your own words for the line that shows the others.
+  - `markTone?: PaymentMarkTone`: `color` or `mono` for the marks. With `auto` they show their colours under the pointer and once chosen.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `children: ReactNode`: The `PaymentMethod` elements, each as a direct child.
 
 ## Types
 

@@ -19,15 +19,24 @@ const classes = (className: string | undefined) =>
   className === undefined ? "ui-icon" : `ui-icon ${className}`;
 
 interface IconProps {
+  /** The icon, from `lucide-react`. */
   readonly icon: LucideIcon;
+  /** The size in pixels. The thickness of its lines follows it. */
   readonly size?: IconSize;
+  /**
+   * Draws the icon larger or smaller in the same box, for one that looks unlike its neighbours. 1 leaves it as it is.
+   */
   readonly opticalScale?: number;
-  // Beside two lines or more: it stands on a quiet ground as high as they are, like an `Avatar` in the same list.
+  /** Puts it on a quiet ground as high as two lines, like an `Avatar` in the same list. */
   readonly sign?: boolean;
-  // The colour of a maker or a product, as they give it, a list for a gradient from top to bottom, or `"theme"` for what
-  // has none. It shows on the ground of what is chosen, no further from what was given than it takes to be seen there.
+  /**
+   * The colour of a maker or a product, a list for a gradient, or `"theme"`. It shows once the thing is chosen,
+   * adjusted so that it can be seen.
+   */
   readonly color?: IconColor;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 
@@ -111,8 +120,11 @@ export function Icon({
 }
 
 interface GlyphProps {
+  /** The size in pixels. */
   readonly size?: IconSize;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 

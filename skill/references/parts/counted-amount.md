@@ -10,6 +10,9 @@ Files: `counted-amount.tsx`. Comes with: `money-format`, `part`, `ui-text`, `use
 
 ## Components
 
-- `CountedAmount`: `currency?: string`, `locale?: string`, `value: number`, `short?: boolean`, `className?: string`
-  - `currency`: A code such as `JPY` or `EUR`. Without it the figure is a plain count, such as points.
-  - `short`: As in `formatMoney`: a round sum without its cents.
+- `CountedAmount`
+  - `currency?: string`: A code such as `JPY` or `EUR`. Without it the figure is a plain count, such as points.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `value: number`: The amount. When it changes, the figure counts to it.
+  - `short?: boolean`: Leaves out the cents of a round sum, as in `formatMoney`.
+  - `className?: string`: Adds classes to its outermost element.

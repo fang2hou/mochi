@@ -34,7 +34,10 @@ import {
 } from "./portal-host";
 import { useFormChoice, useFormValue } from "./use-form-value";
 
-type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
+type Styled<Props> = Omit<Props, "className"> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 export interface SelectOption<Value extends string = string> {
   readonly value: Value;
@@ -50,27 +53,39 @@ export interface SelectOption<Value extends string = string> {
 }
 
 export interface SelectFromOptionsProps<Value extends string> {
-  // A plain list. Groups, several values and rows of your own are written as children instead. The `items` of Base UI
-  // only name the values of such children.
+  /** The options of a plain list. Write groups, several values and rows of your own as children instead. */
   readonly options: readonly SelectOption<Value>[];
+  /** The name of the field, for a screen reader, where no label stands beside it. */
   readonly label: string;
+  /** The value, where the app keeps it. Change it in `onValueChange`. */
   readonly value?: Value | undefined;
+  /** The value it begins with; from then on it keeps it itself. */
   readonly defaultValue?: Value;
-  // Also told when the option already chosen is chosen again.
+  /** Called with the value that was chosen, also when it is the one chosen already. */
   readonly onValueChange?: (value: Value) => void;
-  // The name in a form.
+  /** The name under which the form sends the value. */
   readonly name?: string;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean;
+  /** What stands in the field while nothing is chosen. */
   readonly placeholder?: string;
-  // With these the menu is a table: what the figures are per, then the name of each figure.
+  /** Makes the menu a table: what the figures are per, then the name of each figure. */
   readonly columns?: OptionColumnsProps;
+  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
   readonly size?: FieldSize;
+  /** The side it opens on. Where it has no room there, it takes the other one. */
   readonly side?: OptionSide;
+  /** The edge of the trigger it lines up with, or its middle. */
   readonly align?: OptionAlign;
+  /** The distance to the trigger, in pixels. */
   readonly sideOffset?: number;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
+  /** Adds classes to the menu. */
   readonly menuClassName?: string;
   readonly children?: undefined;
 }
@@ -228,7 +243,9 @@ function SelectRoot<Value, Multiple extends boolean | undefined = false>({
 export interface SelectTriggerProps extends Styled<
   ComponentProps<typeof BaseSelect.Trigger>
 > {
+  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
   readonly size?: FieldSize;
+  /** Before the text, such as an icon. */
   readonly leading?: ReactNode;
 }
 
@@ -269,11 +286,15 @@ export function SelectValue({ className, ...rest }: SelectValueProps) {
 export interface SelectContentProps extends Styled<
   ComponentProps<typeof BaseSelect.Popup>
 > {
+  /** The side it opens on. Where it has no room there, it takes the other one. */
   readonly side?: OptionSide;
+  /** The edge of the trigger it lines up with, or its middle. */
   readonly align?: OptionAlign;
+  /** The distance to the trigger, in pixels. */
   readonly sideOffset?: number;
-  // The menu becomes a table: each item brings one of its `cells` for every name.
+  /** Makes the menu a table, in which each item brings one of its `cells` for every name. */
   readonly columns?: OptionColumnsProps;
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer;
 }
 

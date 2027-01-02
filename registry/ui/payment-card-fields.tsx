@@ -4,6 +4,7 @@ import {
   type ComponentProps,
   type FocusEvent,
   type ReactNode,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -29,6 +30,7 @@ import {
 } from "./payment-number";
 import { useUiText } from "./ui-text";
 import { useFormValue, useWrittenText } from "./use-form-value";
+import { useJoinedRef } from "./use-joined-ref";
 import "./payment-card-fields.css";
 
 export interface PaymentCardDetails {
@@ -101,18 +103,32 @@ export interface PaymentCardFieldsProps extends Omit<
   ComponentProps<"div">,
   "defaultValue" | "onChange"
 > {
+  /** The details of the card, where the app keeps them. */
   readonly value?: PaymentCardDetails | undefined;
+  /** The details of the card it begins with. */
   readonly defaultValue?: PaymentCardDetails;
+  /** Called with all details whenever one of them changes. */
   readonly onValueChange?: (value: PaymentCardDetails) => void;
-  // For the card beside the fields.
+  /**
+   * Called with the field that has the focus, to show the same on a `PaymentCard` beside it, or `undefined` without
+   * one.
+   */
   readonly onPartChange?: (part: PaymentCardPart | undefined) => void;
+  /** What is wrong, by the name of the field, shown below each. */
   readonly errors?: Readonly<Partial<Record<PaymentCardPart, string>>>;
+  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
   readonly size?: FieldSize;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Your own words for the field for the number. */
   readonly numberLabel?: string;
+  /** Your own words for the field for the name. */
   readonly nameLabel?: string;
+  /** Your own words for the field for the expiry date. */
   readonly expiryLabel?: string;
+  /** Your own words for the field for the security code. */
   readonly codeLabel?: string;
+  /** The hint in the empty field for the expiry date, such as `MM/YY`. */
   readonly expiryHint?: string;
 }
 
@@ -137,10 +153,18 @@ export function PaymentCardFields({
   ref,
   ...rest
 }: PaymentCardFieldsProps) {
+  const fields = useRef<HTMLDivElement>(null);
   const [value, setValue, hold] = useFormValue(
     { value: givenValue, defaultValue, onValueChange },
-    ref,
+    useJoinedRef(fields, ref),
   );
+  // A password manager takes all fields outside a form for those of one card and shares its number out among them.
+  const formId = useId();
+  const [isLoose, setLoose] = useState(false);
+  useLayoutEffect(() => {
+    setLoose(fields.current?.closest("form") === null);
+  }, []);
+  const form = isLoose ? formId : undefined;
   const words = useUiText(fieldTexts, {
     number: numberLabel,
     name: nameLabel,
@@ -199,6 +223,7 @@ export function PaymentCardFields({
         "number",
         <DigitsInput
           size={size}
+          form={form}
           autoComplete="cc-number"
           placeholder="1234 1234 1234 1234"
           value={value.number}
@@ -218,6 +243,7 @@ export function PaymentCardFields({
         "expiry",
         <DigitsInput
           size={size}
+          form={form}
           autoComplete="cc-exp"
           placeholder={words.expiryHint}
           value={value.expiry}
@@ -230,6 +256,7 @@ export function PaymentCardFields({
         "code",
         <DigitsInput
           size={size}
+          form={form}
           autoComplete="cc-csc"
           placeholder={"1234".slice(0, codeLength)}
           value={value.code}
@@ -244,18 +271,20 @@ export function PaymentCardFields({
         "name",
         <Input
           size={size}
+          form={form}
           autoComplete="cc-name"
           spellCheck={false}
           value={value.name}
           {...name}
         />,
       )}
+      {isLoose && <form id={formId} hidden />}
     </div>
   );
 }
 
 export interface PaymentCardFormProps extends PaymentCardFieldsProps {
-  // What else the card is to look like.
+  /** How the card beside the fields looks, with the props of `PaymentCard`. */
   readonly card?: Pick<
     PaymentCardProps,
     "accepted" | "color" | "marks" | "markTone" | "tilt"

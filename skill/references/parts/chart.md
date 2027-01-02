@@ -15,12 +15,23 @@ Files: `chart.tsx`, `chart.css`. Comes with: `chart-reading`, `chart-shape`, `co
 - `BarChart`
 - `LineChart`
 - `AreaChart`
-- `PieChart`: `data: readonly ChartDatum[]`, `config?: ChartConfig`, `dataKey: string`, `nameKey: string`, `label?: string`, `size?: number`, `valueFormat?: ChartNumberFormat`, `totalLabel?: string`, `loading?: boolean`, `empty?: ReactNode`, `emptyLabel?: string`; plus the props of `<figure>`
-  - `config`: Names and colours by the values of `nameKey`; without an entry the value itself is the name.
-  - `size`: The side of the ring, in pixels.
-  - `totalLabel`: Stands in the ring while no share is pointed at.
-- `Sparkline`: `data: readonly (number | null)[]`, `form?: Form`, `label?: string`, `valueFormat?: ChartNumberFormat`; plus the props of `<span>`
-  - `label`: What the figures are; the first, the last, the highest and the lowest are said after it.
+- `PieChart`: plus the props of `<figure>`
+  - `data: readonly ChartDatum[]`: The shares, one object each, with the keys named in `dataKey` and `nameKey`.
+  - `config?: ChartConfig`: Names and colours by the values of `nameKey`. Without an entry the value itself is the name.
+  - `dataKey: string`: The key of the amount in each object of `data`.
+  - `nameKey: string`: The key of the name in each object of `data`.
+  - `label?: string`: What the chart shows, for a screen reader.
+  - `size?: number`: The width of the ring, in pixels.
+  - `valueFormat?: ChartNumberFormat`: How the amounts are written: options of `Intl.NumberFormat`, such as a currency, or a function.
+  - `totalLabel?: string`: Your own words in the middle of the ring, over the sum, while no share is pointed at.
+  - `loading?: boolean`: Shows a skeleton of the ring while the data is on its way.
+  - `empty?: ReactNode`: What stands in place of the ring when there is no data, such as an `EmptyState`.
+  - `emptyLabel?: string`: Your own words for the sentence that there is no data.
+- `Sparkline`: plus the props of `<span>`
+  - `data: readonly (number | null)[]`: The values from the oldest to the latest; `null` leaves a gap.
+  - `form?: Form`: `line` for a course over time, `area` to stress the amount, `bar` for single amounts.
+  - `label?: string`: What the figures are, for a screen reader. The first, the last, the highest and the lowest are said after it.
+  - `valueFormat?: ChartNumberFormat`: How the figures read out are written: options of `Intl.NumberFormat` or a function.
 
 ## Types
 

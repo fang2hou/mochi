@@ -12,13 +12,17 @@ Files: `code-block.tsx`, `code-block.css`. Comes with: `copy-button`, `part`, `s
 
 ## Components
 
-- `CodeBlock`: `code: string`, `fileName?: string`, `children?: ReactNode`, `maxRows?: number`, `label?: string`, `copyLabel?: string`; plus the props of `<figure>`
-  - `code`: What is shown and copied.
-  - `children`: The same code painted by a highlighter of yours; `data-kind` on its spans (keyword, string, comment, constant, name) takes the colours of the tokens.
-  - `maxRows`: Higher code scrolls inside.
-  - `label`: For a screen reader, where no file name says what it is.
-- `CodeCommand`: `command: string`, `label?: string`, `copyLabel?: string`; plus the props of `<div>`
-  - `label`: For a screen reader, where no file name says what it is.
+- `CodeBlock`: plus the props of `<figure>`
+  - `code: string`: The code that is shown and copied.
+  - `fileName?: string`: The name of the file, over the code.
+  - `children?: ReactNode`: The same code coloured by a highlighter of yours. `data-kind` on its spans (`keyword`, `string`, `comment`, `constant`, `name`) gives them our colours.
+  - `maxRows?: number`: The greatest height in lines. Longer code scrolls inside.
+  - `label?: string`: What the code is, for a screen reader, where no file name says it.
+  - `copyLabel?: string`: Your own words for the button that copies.
+- `CodeCommand`: plus the props of `<div>`
+  - `command: string`: The command that is shown and copied. Line breaks in it are shown as spaces.
+  - `label?: string`: What the code is, for a screen reader, where no file name says it.
+  - `copyLabel?: string`: Your own words for the button that copies.
 - `CodeLines`
 - `CommandLine`
 

@@ -109,24 +109,34 @@ export interface RedeemCodeProps extends Omit<
   ComponentProps<"div">,
   "onChange" | "children"
 > {
-  // As it stands in the field. It stays there whatever comes of it.
+  /** The code as it stands in the field. It stays there whatever comes of it. */
   readonly value: string;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange: (value: string) => void;
+  /**
+   * What came of the code: `checking`, `done`, or why it does not hold, such as `used`, `expired`, `missing` or
+   * `blocked`.
+   */
   readonly state: RedeemState;
-  // With the code as it was meant: without gaps, in capitals.
+  /** Called with the code as it was meant: without gaps and in capitals. */
   readonly onRedeem: (code: string) => void;
+  /** Called when a code in use is taken back. Without it there is no button. */
   readonly onRemove?: () => void;
+  /** Which characters a code may have and how they stand together, so that slips of the hand are put right. */
   readonly rule?: RedeemCodeRule;
-  // What one gets, once it is `done`.
+  /** What one gets for the code, once it is `done`. */
   readonly gain?: ReactNode;
-  // Says more than the usual sentence, such as from which sum the code holds.
+  /** Says more than the built-in sentence, such as from which sum the code holds. */
   readonly message?: string;
-  // Until when nobody can try, in milliseconds, for `blocked`.
+  /** Until when nobody can try again, in milliseconds since 1970, for the state `blocked`. */
   readonly blockedUntil?: number;
+  /** An example of a code in the empty field. */
   readonly placeholder?: string;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
-  // Off where a heading beside it says the same; it is still read out.
+  /** Shows the label. Turn it off where a heading beside it says the same; it is still read out. */
   readonly showLabel?: boolean;
+  /** Your own words for any of the built-in texts, by their key. */
   readonly texts?: Readonly<Partial<Record<RedeemText, string>>>;
 }
 
@@ -155,6 +165,7 @@ export function RemoveCode({
   className,
   ...rest
 }: Omit<ComponentProps<typeof IconButton>, "label" | "children"> & {
+  /** Your own words for the button that takes the code back. */
   readonly label?: string | undefined;
 }) {
   const words = useUiText(redeemTexts, { remove: label });

@@ -16,17 +16,22 @@ import { useUiText } from "./ui-text";
 import "./tool-call.css";
 
 interface ToolCallContent {
-  // What it was given: facts, or anything else such as a `CodeBlock`.
+  /** What it was given: pairs of name and value, or anything else such as a `CodeBlock`. */
   readonly input?: readonly (readonly [name: string, value: ReactNode])[];
+  /** What came out, as text or any part. */
   readonly output?: ReactNode;
-  // Why it failed, in the place of the output.
+  /** Why it failed, in place of the output. */
   readonly error?: ReactNode;
+  /** Your own words for the heading over the input. */
   readonly inputLabel?: string;
+  /** Your own words for the heading over the output. */
   readonly outputLabel?: string;
+  /** Your own words for the heading over the error. */
   readonly errorLabel?: string;
 }
 
 export interface ToolCallDetailProps extends ToolCallContent {
+  /** Your own words for the line while there is no output yet. */
   readonly waitingLabel?: string;
 }
 
@@ -110,11 +115,15 @@ export interface ToolCallProps
     Omit<ComponentProps<"div">, "children">,
     ActivityOpenProps,
     ToolCallContent {
+  /** How far it is: `running`, `done` or `failed`. */
   readonly state: RunState;
-  // One sentence: what it looks up or changes.
+  /** What it looks up or changes, in one sentence. */
   readonly text: string;
+  /** The icon of the tool. */
   readonly icon?: LucideIcon;
+  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
   readonly since?: number;
+  /** How long it took, in milliseconds; the clock stops once it is there. */
   readonly durationMs?: number;
 }
 

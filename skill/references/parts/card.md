@@ -12,20 +12,22 @@ Files: `card.tsx`, `card.css`. Comes with: `card-actions`, `part`, `press`, `sur
 
 ## Components
 
-- `Card`: `size?: "regular" | "large" | "small"`, `tone?: SurfaceTone`, `outlined?: boolean`; plus the props of `<div>` and `render`
-  - `size`: `small` for many of them beside each other; its title takes two lines unless it says otherwise by `lines`.
+- `Card`: plus the props of `<div>` and `render`
+  - `size?: "regular" | "large" | "small"`: `small` for many cards beside each other, `large` for one that leads the page.
+  - `tone?: SurfaceTone`: The ground: `surface` for a card, `subtle` and `sunken` for what lies deeper, `ai` for an agent, the others for states.
+  - `outlined?: boolean`: Draws a line around it, for a ground like the one it lies on.
 - `CardHeader`: plus the props of `<div>` and `render`
-- `CardTitle`: `trailing?: ReactNode`, `lines?: TextLines`; plus the props of `<div>` and `render`
-  - `trailing`: Beside the title, such as a badge or a count; it stays whole while the title truncates.
-  - `lines`: One line or several, which end in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
-- `CardDescription`: `lines?: TextLines`; plus the props of `<div>` and `render`
-  - `lines`: One line or several, which end in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
-- `CardText`: `lines?: TextLines`; plus the props of `<div>` and `render`
-  - `lines`: One line or several, which end in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
+- `CardTitle`: plus the props of `<div>` and `render`
+  - `trailing?: ReactNode`: Beside the title, such as a badge or a count. It stays whole while the title is cut.
+  - `lines?: TextLines`: How many lines the text may take before it ends in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
+- `CardDescription`: plus the props of `<div>` and `render`
+  - `lines?: TextLines`: How many lines the text may take before it ends in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
+- `CardText`: plus the props of `<div>` and `render`
+  - `lines?: TextLines`: How many lines the text may take before it ends in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
 - `CardFooter`: plus the props of `<footer>`
 - `CardLink`: plus the props of `<a>` and `render`
-- `CardMedia`: `ratio?: number`; plus the props of `<div>`
-  - `ratio`: Width to height. The room is there before the picture is.
+- `CardMedia`: plus the props of `<div>`
+  - `ratio?: number`: The width divided by the height. The room is there before the picture is.
 - `CardActions`: plus the props of `<div>` and `render`
 
 ## Types

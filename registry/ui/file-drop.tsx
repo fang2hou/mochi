@@ -39,22 +39,27 @@ export interface FileDropProps
       | "type"
       | "value"
     > {
-  // The files that are there, for a form that sends them. The part shows them itself unless it has `children`.
+  /** The files that are there, for a form that sends them. They are listed below unless there are `children`. */
   readonly value?: readonly File[] | undefined;
+  /** The files it begins with. */
   readonly defaultValue?: readonly File[];
+  /** Called with all files that are there whenever one is added or removed. */
   readonly onValueChange?: (value: readonly File[]) => void;
-  // The files that keep to the limits, as soon as they are chosen or dropped. The others are listed with the reason.
-  // Without a `value` the app keeps them then, and a form does not send them.
+  /** Called with the new files that keep to the limits. The others are listed with the reason. */
   readonly onFiles?: (files: readonly File[]) => void;
-  // As in HTML: ".pdf, image/*".
+  /** The kinds of files it takes, as in HTML: `.pdf, image/*`. */
   readonly accept?: string;
-  // The largest size of one file.
+  /** The largest size of one file, in bytes. */
   readonly maxBytes?: number;
+  /** Takes several files instead of one. */
   readonly multiple?: boolean;
-  // One `Attachment` for each file that was taken.
+  /** One `Attachment` for each file, in place of the list it draws itself. */
   readonly children?: ReactNode;
+  /** The words in the field that ask for a file, in place of the built-in ones. */
   readonly label?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: React.CSSProperties;
 }
 

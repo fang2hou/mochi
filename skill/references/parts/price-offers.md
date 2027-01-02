@@ -12,10 +12,18 @@ Files: `price-offers.tsx`, `price-offers.css`. Comes with: `badge`, `end-prices`
 
 ## Components
 
-- `PriceOffers`: `label: string`, `offers: readonly PriceOffer[]`, `format: (amount: number) => string`, `value?: string | null`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `name?: string`, `required?: boolean`, `disabled?: boolean`, `itemLabel?: string`, `cheapestText?: string`; plus the props of `<div>`
-  - `offers`: In any order: the cheapest in the end stands first.
-  - `format`: How an amount is written; what comes off has its minus from here too.
-  - `name`: The name in a form.
+- `PriceOffers`: plus the props of `<div>`
+  - `label: string`: What is offered, for a screen reader.
+  - `offers: readonly PriceOffer[]`: The shops with their price and what is added or comes off. The cheapest in the end stands first.
+  - `format: (amount: number) => string`: Writes an amount, also one that comes off, with its minus.
+  - `value?: string | null`: The offer that is chosen, or `null` for none. Without it the cheapest is at the beginning.
+  - `defaultValue?: string`: The offer that is chosen at the beginning, in place of the cheapest.
+  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
+  - `name?: string`: The name under which the form sends the value.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `itemLabel?: string`: Your own words for the price of the thing itself.
+  - `cheapestText?: string`: Your own words for the badge on the cheapest one.
 
 ## Types
 

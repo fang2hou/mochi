@@ -4567,7 +4567,8 @@
         "fang2hou/mochi/payment-number",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-form-value"
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/use-joined-ref"
       ],
       "files": [
         {
@@ -4929,7 +4930,7 @@
       "title": "Portal host",
       "description": "Scopes portals for UI inside a Picture-in-Picture window so menus, tooltips, and dialogs render there instead of the main window.",
       "categories": ["setup"],
-      "dependencies": [],
+      "dependencies": ["@base-ui/react@^1.10.0"],
       "registryDependencies": [
         "fang2hou/mochi/press",
         "fang2hou/mochi/theme",

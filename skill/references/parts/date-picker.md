@@ -12,16 +12,25 @@ Files: `date-picker.tsx`. Comes with: `calendar`, `calendar-days`, `locale`, `pi
 
 ## Components
 
-- `DatePicker`: `min?: string`, `max?: string`, `unavailable?: (day: string) => boolean`, `dayNote?: (day: string) => string | undefined`, `clearable?: boolean`, `weekStart?: Weekday`, `locale?: string`, `label: string`, `placeholder?: string`, `name?: string`, `required?: boolean`, `invalid?: boolean`, `mode?: "single" | "range"`, `unit?: RangeUnit`, `value?: string | DayRange`, `defaultValue?: string | DayRange`, `onValueChange?: (value: string) => void | (value: DayRange) => void`, `onChange?: (value: string) => void | (value: DayRange) => void`; plus the props of `<button>`
-  - `unavailable`: A day that is taken: it stays in view, cannot be chosen, and no range goes across it. Of nights it is the one that begins on this day, so a stay may still end there.
-  - `dayNote`: A few letters below the day, such as its price.
-  - `locale`: For a part in another language than the page; without it the language of the page holds.
-  - `label`: Its name where no `FieldLabel` gives one, and part of the name of what opens.
-  - `name`: The name in a form.
-  - `mode`: A first and a last day. Two months stand side by side where there is room.
-  - `unit`: `nights` for a stay: from the day one arrives to the day one leaves, one night at least.
-  - `value`: Dates are written "2026-12-07"; an empty string is no date.
-  - `onValueChange`: Called once both days are chosen, or with two empty ones when the range is cleared.
+- `DatePicker`: plus the props of `<button>`
+  - `min?: string`: The first day that can be chosen, as `2026-04-01`.
+  - `max?: string`: The last day that can be chosen, as `2026-04-30`.
+  - `unavailable?: (day: string) => boolean`: Says which days are taken. They stay in view and cannot be chosen; only a stay counted in nights may end on one.
+  - `dayNote?: (day: string) => string | undefined`: A few letters below each day, such as its price.
+  - `clearable?: boolean`: Shows the button that empties the choice.
+  - `weekStart?: Weekday`: The first day of the week, from 0 for Sunday. Without it the language decides.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `label: string`: The name of the field, where no `FieldLabel` gives one, and of what it opens.
+  - `placeholder?: string`: What stands in the field while nothing is chosen.
+  - `name?: string`: The name under which the form sends the value.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `invalid?: boolean`: Marks the value as wrong, also for a screen reader.
+  - `mode?: "single" | "range"`: `range` asks for a first and a last day. Two months stand side by side where there is room.
+  - `unit?: RangeUnit`: `nights` counts a stay from the day of arrival to the day of departure, one night at least; `days` counts both days.
+  - `value?: string | DayRange`: The first and the last day, where the app keeps them.
+  - `defaultValue?: string | DayRange`: The first and the last day it begins with.
+  - `onValueChange?: (value: string) => void | (value: DayRange) => void`: Called once both days are chosen, or with two empty ones when the range is cleared.
+  - `onChange?: (value: string) => void | (value: DayRange) => void`: The former name of `onValueChange`.
 
 ## Sample
 

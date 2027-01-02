@@ -8,8 +8,13 @@ import "./meter.css";
 export type MeterTone = "accent" | "success" | "warning" | "danger" | "ai";
 
 export interface MeterProps extends Omit<BaseMeter.Root.Props, "className"> {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** What is measured, for a screen reader, where no `MeterLabel` says it. */
   readonly label?: string;
+  /**
+   * What the value means: `success` is good, `warning` is near the limit, `danger` is over it, `ai` is for an agent.
+   */
   readonly tone?: MeterTone;
 }
 
@@ -37,7 +42,10 @@ export function Meter({
 export function MeterLabel({
   className,
   ...rest
-}: Omit<BaseMeter.Label.Props, "className"> & { readonly className?: string }) {
+}: Omit<BaseMeter.Label.Props, "className"> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+}) {
   return (
     <BaseMeter.Label
       {...rest}
@@ -49,7 +57,10 @@ export function MeterLabel({
 export function MeterValue({
   className,
   ...rest
-}: Omit<BaseMeter.Value.Props, "className"> & { readonly className?: string }) {
+}: Omit<BaseMeter.Value.Props, "className"> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+}) {
   return (
     <BaseMeter.Value
       {...rest}

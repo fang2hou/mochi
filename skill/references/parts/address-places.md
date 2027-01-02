@@ -10,5 +10,9 @@ Files: `address-places.tsx`, `address-places.css`. Comes with: `address`, `addre
 
 ## Components
 
-- `AddressPlaces`: `label?: ReactNode`, `description?: ReactNode`, `error?: string`, `number?: boolean`, `numberPlaceholder?: string`
-  - `number`: Off where the places alone are asked for.
+- `AddressPlaces`
+  - `label?: ReactNode`: The label over the line; without it the built-in one for the address.
+  - `description?: ReactNode`: What to know before typing. An error takes its place.
+  - `error?: string`: What is wrong with the address, shown below the line.
+  - `number?: boolean`: Asks for the number behind the places. Turn it off where the places alone are needed.
+  - `numberPlaceholder?: string`: An example for the number, shown while it is empty.

@@ -57,23 +57,31 @@ export interface AttachmentProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** The name of the file with its extension, from which its icon is chosen. */
   readonly name: string;
+  /** `regular` for a tile with an icon and details, `compact` for one line in a composer. */
   readonly size?: AttachmentSize;
+  /** The size of the file in bytes, written in a readable unit. */
   readonly bytes?: number;
-  // Worked out from the extension; say it where the name does not tell.
+  /** The kind of file, which chooses the icon. Worked out from the extension unless it is said here. */
   readonly kind?: FileKind;
-  // The address of a small picture in the place of the icon.
+  /** The address of a small picture in place of the icon. */
   readonly thumbnail?: string;
-  // From 0 to 100 while it is sent; null as long as the end is not known.
+  /** How much of it is sent, from 0 to 100, or `null` as long as the end is not known. */
   readonly progress?: number | null;
-  // It could not be sent: true, or a few words that say why.
+  /** Marks a file that could not be sent: `true`, or a few words that say why. */
   readonly failed?: boolean | string;
+  /** Called when the file is pressed, to show it. Without it the tile is no button. */
   readonly onOpen?: () => void;
+  /** Called by the button that tries again, which shows once the file has `failed`. */
   readonly onRetry?: () => void;
-  // Called once the file has faded out.
+  /** Called once the file has faded out after its button was pressed. Without it there is no button to remove it. */
   readonly onRemove?: () => void;
+  /** Your own words for the button that removes the file. */
   readonly removeLabel?: string;
+  /** Your own words for the button that sends it again. */
   readonly retryLabel?: string;
+  /** Your own words for the state while it is sent. */
   readonly uploadingLabel?: string;
 }
 

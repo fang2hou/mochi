@@ -235,9 +235,15 @@ function typeText(
     const input = /^React\.ComponentProps<"input">\["(\w+)"\]$/.exec(
       whole,
     )?.[1];
+    const key = [...literalsIn(nodeOf(type["indexType"]))][0] ?? "";
+    const owner = find({
+      file,
+      name: nameOf(nodeOf(type["objectType"])?.["typeName"]),
+    });
     return (
       (part && baseUiProps(part).get(prop)?.type) ??
       (input && typeOfInput(input)) ??
+      (owner && propsIn(owner.file, owner.node).get(key)?.type) ??
       whole
     );
   }
@@ -245,6 +251,11 @@ function typeText(
   if (limit !== undefined) return typeText(file, limit);
   const alias = find({ file, name: nameOf(type["typeName"]) })?.node;
   const meant = nodeOf(alias?.["typeAnnotation"]);
+  if (
+    meant?.type === "TSUnionType" &&
+    nodesOf(meant["types"]).every((each) => each.type === "TSLiteralType")
+  )
+    return typeText(file, meant);
   const names = nodesOf(nodeOf(alias?.["typeParameters"])?.["params"]);
   const given = nodesOf(nodeOf(type["typeArguments"])?.["params"]);
   return meant !== undefined &&
@@ -336,7 +347,7 @@ function propsIn(file: string, node: Node | undefined): Props {
 
 export const baseUiProps = keep((name): Props => {
   const part = allParts().get(name);
-  const found = part && findProps(part);
+  const found = part && existsSync(part.file) ? findProps(part) : undefined;
   if (found === undefined) return new Map();
   // `DialogRoot.ChangeEventDetails` is only to be had as `Dialog.Root.ChangeEventDetails`.
   const inside = new RegExp(`\\b${part?.name}\\.?(?=[A-Z]\\w*Details\\b)`, "g");

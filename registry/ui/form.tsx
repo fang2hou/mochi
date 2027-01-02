@@ -44,17 +44,21 @@ export type FormProps<Values extends FormValues = FormValues> = Omit<
   BaseForm.Props<Values>,
   "className" | "errors" | "onFormSubmit"
 > & {
-  // Is called once every field is right. The form works for as long as the promise is open, takes no second press, and
-  // shows what it answers. Without an answer all went well; after `false` nothing was sent and nothing is said.
+  /**
+   * Called with all values once every field is right, and may return a promise. Return errors to show them, or `false`
+   * when nothing was sent.
+   */
   readonly onFormSubmit?: (
     values: Values,
     details: BaseForm.SubmitEventDetails,
   ) => FormReply | Promise<FormReply>;
-  // Errors the app has found elsewhere.
+  /** Errors the app has found elsewhere, by the names of the fields. */
   readonly errors?: FormErrors;
-  // Is told what `onFormSubmit` has thrown; the form then says `failedText`.
+  /** Called with what `onFormSubmit` has thrown. The form then shows `failedText`. */
   readonly onFailure?: (error: unknown) => void;
+  /** Your own words for the message when sending has failed. */
   readonly failedText?: ReactNode;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 };
 
@@ -217,7 +221,7 @@ export function Form<Values extends FormValues = FormValues>({
 }
 
 export interface FormRowProps extends ComponentProps<"div"> {
-  // The least width of a field, in pixels, before they stand below each other.
+  /** The least width of a field, in pixels, before they stand below each other. */
   readonly least?: number;
 }
 
@@ -240,6 +244,7 @@ export function FormRow({
 }
 
 export interface FormActionsProps extends ComponentProps<"div"> {
+  /** The side of the form the buttons stand at. */
   readonly align?: "start" | "end";
 }
 
@@ -262,6 +267,7 @@ export interface FormSubmitProps extends Omit<
   FeedbackButtonProps,
   "feedback" | "tone" | "type"
 > {
+  /** `primary` for the one button that sends; another tone where it stands beside something more important. */
   readonly tone?: FeedbackButtonProps["tone"];
 }
 

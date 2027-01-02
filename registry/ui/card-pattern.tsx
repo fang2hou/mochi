@@ -102,6 +102,7 @@ export interface CardPatternProps extends Omit<
   ComponentProps<"svg">,
   "children" | "viewBox"
 > {
+  /** The drawing: coffee `beans`, `leaves`, `waves`, `sweets` or the `seats` of a cinema. */
   readonly kind: CardPatternKind;
 }
 

@@ -53,6 +53,7 @@ const texts: UiTexts<"label" | "open" | "title"> = {
 };
 
 type Styled<Props> = Omit<Props, "className"> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 };
 
@@ -101,12 +102,15 @@ function useFolded(place: RefObject<HTMLElement | null>, locale: string) {
 export interface NavigationMenuProps extends Styled<
   Omit<Base.Root.Props<string>, "render" | "style">
 > {
-  // The spoken name of the navigation.
+  /** The name of the navigation, for a screen reader. */
   readonly label?: string;
-  // The button and the title of the drawer that takes the place of the row.
+  /** Your own words for the button that opens the drawer where the row has no room. */
   readonly openLabel?: string;
+  /** Your own words for the title of that drawer. */
   readonly drawerTitle?: string;
+  /** Which edge of the trigger the panel lines up with. */
   readonly align?: Base.Positioner.Props["align"];
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 
@@ -211,6 +215,7 @@ export function NavigationMenuList({
 }
 
 export interface NavigationMenuItemProps extends Styled<ComponentProps<"li">> {
+  /** Names the item, so that the app can open it by the `value` of the menu. */
   readonly value?: string;
 }
 
@@ -275,7 +280,7 @@ export function NavigationMenuTrigger({
 export interface NavigationMenuContentProps extends Styled<
   ComponentProps<"div">
 > {
-  // How many links stand side by side. In the drawer it is always one.
+  /** How many links stand side by side in the panel. In the drawer it is always one. */
   readonly columns?: number;
 }
 
@@ -314,10 +319,13 @@ export function NavigationMenuContent({
 }
 
 export interface NavigationMenuLinkProps extends PartProps<"a"> {
-  // The page one is on.
+  /** Marks the link to the page one is on. */
   readonly active?: boolean;
+  /** Closes the panel or the drawer once the link is pressed. */
   readonly closeOnClick?: boolean;
+  /** The icon before the name of the link. */
   readonly icon?: LucideIcon;
+  /** What one finds there, as a second line in the panel. */
   readonly description?: ReactNode;
 }
 

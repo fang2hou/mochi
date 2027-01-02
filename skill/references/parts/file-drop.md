@@ -12,12 +12,21 @@ Files: `file-drop.tsx`, `file-drop.css`. Comes with: `attachment`, `file-limits`
 
 ## Components
 
-- `FileDrop`: `value?: readonly File[] | undefined`, `defaultValue?: readonly File[]`, `onValueChange?: (value: readonly File[]) => void`, `onFiles?: (files: readonly File[]) => void`, `accept?: string`, `maxBytes?: number`, `multiple?: boolean`, `children?: ReactNode`, `label?: string`, `className?: string`, `style?: React.CSSProperties`, `accept?: string | undefined`, `maxBytes?: number | undefined`, `multiple?: boolean | undefined`; plus the props of Base UI [`Field.Control`](https://base-ui.com/react/components/field#control)
-  - `value`: The files that are there, for a form that sends them. The part shows them itself unless it has `children`.
-  - `onFiles`: The files that keep to the limits, as soon as they are chosen or dropped. The others are listed with the reason. Without a `value` the app keeps them then, and a form does not send them.
-  - `accept`: As in HTML: ".pdf, image/*".
-  - `maxBytes`: The largest size of one file.
-  - `children`: One `Attachment` for each file that was taken.
+- `FileDrop`: plus the props of Base UI [`Field.Control`](https://base-ui.com/react/components/field#control)
+  - `value?: readonly File[] | undefined`: The files that are there, for a form that sends them. They are listed below unless there are `children`.
+  - `defaultValue?: readonly File[]`: The files it begins with.
+  - `onValueChange?: (value: readonly File[]) => void`: Called with all files that are there whenever one is added or removed.
+  - `onFiles?: (files: readonly File[]) => void`: Called with the new files that keep to the limits. The others are listed with the reason.
+  - `accept?: string`: The kinds of files it takes, as in HTML: `.pdf, image/*`.
+  - `maxBytes?: number`: The largest size of one file, in bytes.
+  - `multiple?: boolean`: Takes several files instead of one.
+  - `children?: ReactNode`: One `Attachment` for each file, in place of the list it draws itself.
+  - `label?: string`: The words in the field that ask for a file, in place of the built-in ones.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: React.CSSProperties`: Inline styles for its outermost element.
+  - `accept?: string | undefined`: The kinds of files it takes, as in HTML: `.pdf, image/*`.
+  - `maxBytes?: number | undefined`: The largest size of one file, in bytes.
+  - `multiple?: boolean | undefined`: Takes several files instead of one.
 
 ## Sample
 

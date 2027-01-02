@@ -23,9 +23,11 @@ export interface ScanCodeProps extends Omit<
   ComponentProps<"svg">,
   "children" | "format"
 > {
+  /** What the scanner reads. */
   readonly value: string;
-  // `bar` is Code 128, which tills read; it holds plain Latin letters and digits.
+  /** `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text. */
   readonly format?: ScanCodeFormat;
+  /** Your own words for the code, for a screen reader. */
   readonly label?: string;
 }
 

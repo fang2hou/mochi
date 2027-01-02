@@ -1,6 +1,7 @@
 import { AtSign, Copy, Eye, EyeOff, Link, Plus } from "lucide-react";
 import { useState } from "react";
 import { IconButton } from "../../registry/ui/button";
+import { Form } from "../../registry/ui/form";
 import { Icon } from "../../registry/ui/icon";
 import { Input } from "../../registry/ui/input";
 import {
@@ -195,22 +196,23 @@ function Password() {
   const t = useTexts(texts);
   const [shown, setShown] = useState(false);
   return (
-    <Input
-      type={shown ? "text" : "password"}
-      aria-label={t.password}
-      defaultValue="asagao-2048"
-      trailing={
-        <IconButton
-          label={shown ? t.hide : t.show}
-          tone="plain"
-          size="compact"
-          onClick={() => setShown(!shown)}
-        >
-          <Icon icon={shown ? EyeOff : Eye} />
-        </IconButton>
-      }
-      style={{ width: 280 }}
-    />
+    <Form onFormSubmit={() => setShown(false)} style={{ width: 280 }}>
+      <Input
+        type={shown ? "text" : "password"}
+        aria-label={t.password}
+        defaultValue="asagao-2048"
+        trailing={
+          <IconButton
+            label={shown ? t.hide : t.show}
+            tone="plain"
+            size="compact"
+            onClick={() => setShown(!shown)}
+          >
+            <Icon icon={shown ? EyeOff : Eye} />
+          </IconButton>
+        }
+      />
+    </Form>
   );
 }
 

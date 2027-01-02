@@ -12,9 +12,16 @@ Files: `citation.tsx`, `citation.css`. Comes with: `part`, `press`, `preview-car
 
 ## Components
 
-- `InlineCitation`: `source: Source`, `number: number`, `side?: PreviewCardContentProps["side"]`, `label?: string`, `className?: string`, `style?: CSSProperties`
-  - `number`: Its place in the list under the answer, from 1.
-- `SourceList`: `sources: readonly Source[]`, `label?: string`; plus the props of `<section>`
+- `InlineCitation`
+  - `source: Source`: The source with its title, its place in it, an excerpt and its address.
+  - `number: number`: Its place in the list under the answer, counted from 1.
+  - `side?: "top" | "bottom" | "left" | "right" | "inline-end" | "inline-start"`: The side the card with the source opens on.
+  - `label?: string`: Your own words for a source, for a screen reader.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+- `SourceList`: plus the props of `<section>`
+  - `sources: readonly Source[]`: The sources in the order of their numbers.
+  - `label?: string`: The heading over the sources, in place of the built-in one.
 
 ## Types
 

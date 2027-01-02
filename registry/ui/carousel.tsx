@@ -113,18 +113,24 @@ function useCarousel(): CarouselState {
 }
 
 export interface CarouselProps extends ComponentProps<"section"> {
-  // What it holds, for a screen reader.
+  /** What it holds, for a screen reader. */
   readonly label?: string;
-  // The first item in view, from 0 on.
+  /** The first item in view, counted from 0, where the app keeps it. */
   readonly index?: number;
+  /** The first item in view at the beginning, counted from 0. */
   readonly defaultIndex?: number;
+  /** Called with the first item in view whenever it comes to rest at another. */
   readonly onIndexChange?: (index: number) => void;
-  // The least width of an item: as many stand side by side as there is room for. Without it one fills the room.
+  /**
+   * The least width of an item, in pixels; as many stand side by side as there is room for. Without it one fills the
+   * room.
+   */
   readonly itemWidth?: number;
+  /** The room between two items, in pixels. */
   readonly gap?: number;
-  // How much of the next item shows, so one sees that there is more.
+  /** How much of the next item shows, in pixels, so that one sees there is more. */
   readonly peek?: number;
-  // An ordinary wheel, which only goes up and down, moves it too, and it rests at an item.
+  /** Lets an ordinary wheel, which only goes up and down, move it sideways too. */
   readonly wheelSideways?: boolean;
 }
 
@@ -436,6 +442,7 @@ export type CarouselButtonProps = Omit<
   IconButtonProps,
   "label" | "children"
 > & {
+  /** Your own words for the button, for a screen reader. */
   readonly label?: string;
 };
 

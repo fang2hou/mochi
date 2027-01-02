@@ -3,8 +3,9 @@ import { classes } from "./part";
 import "./action-bar.css";
 
 export interface ActionBarProps extends ComponentProps<"div"> {
+  /** Brings it in and takes it out. While it is out, nothing in it can be pressed. */
   readonly open?: boolean;
-  // Its parts lie on one surface instead of floating each on its own.
+  /** Puts all its parts on one surface. Without it each of them floats on its own. */
   readonly framed?: boolean;
 }
 

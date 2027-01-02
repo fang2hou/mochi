@@ -59,7 +59,7 @@ const texts: UiTexts<"cancel"> = {
 export type AlertDialogProps = Readonly<
   ComponentProps<typeof BaseAlertDialog.Root>
 > & {
-  // Neither Escape nor a close button closes it; only `open` does.
+  /** Neither Escape nor a close button closes it, only `open` does. For a step that must be finished. */
   readonly locked?: boolean;
 };
 
@@ -96,13 +96,18 @@ export function AlertDialogTrigger({ ref, ...rest }: AlertDialogTriggerProps) {
 export type AlertDialogContentProps = Readonly<
   Omit<ComponentProps<typeof BaseAlertDialog.Popup>, "className">
 > & {
-  // `strong` is for a question whose answer has heavy consequences and cannot be taken back, such as deleting a
-  // workspace with all its data. An ordinary delete stays `quiet`, or the deep ground would say nothing.
+  /**
+   * `strong` gives it a deep ground, for a decision with heavy consequences that cannot be taken back. An ordinary
+   * delete stays `quiet`.
+   */
   readonly emphasis?: Emphasis;
-  // What the ground says when it is `strong`.
+  /** The colour of the deep ground with `emphasis="strong"`: `warning` for a risk, `danger` for a loss. */
   readonly tone?: "neutral" | "warning" | "danger";
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer;
+  /** Adds classes to the layer that dims the page behind it. */
   readonly backdropClassName?: string;
 };
 
@@ -147,22 +152,37 @@ export function AlertDialogContent({
 }
 
 export interface ConfirmDialogProps {
+  /** Shows the dialog. Set it back to `false` in `onConfirm` and `onCancel`. */
   readonly open: boolean;
+  /** The question, short and with the thing it is about. */
   readonly title: ReactNode;
+  /** What follows from a yes, below the title. */
   readonly body?: ReactNode;
+  /** The text of the button that does it, best the verb itself, such as “Delete”. */
   readonly confirmLabel: ReactNode;
+  /** Called when the user confirms. Close the dialog by `open` once the work is done. */
   readonly onConfirm: () => void;
+  /** Called when the user cancels, closes the dialog or presses Escape. */
   readonly onCancel: () => void;
+  /** An icon for what is asked, over the title. */
   readonly icon?: LucideIcon;
+  /**
+   * The colour of the confirming button: `danger` for what deletes, `warning` for what is risky, otherwise `primary`.
+   */
   readonly tone?: Extract<ButtonTone, "primary" | "danger" | "warning">;
-  // `strong` only where the consequence is heavy and cannot be taken back; an ordinary delete stays `quiet`.
+  /** `strong` only where the consequence is heavy and cannot be taken back. An ordinary delete stays `quiet`. */
   readonly emphasis?: Emphasis;
+  /** Your own words for the button that cancels. */
   readonly cancelLabel?: string;
+  /** Your own words for the button that closes the dialog. */
   readonly closeLabel?: string;
-  // While the confirmed work runs: nothing closes the dialog and its buttons rest.
+  /** Keeps the dialog open and its buttons at rest while the confirmed work runs. */
   readonly locked?: boolean;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer;
 }
 

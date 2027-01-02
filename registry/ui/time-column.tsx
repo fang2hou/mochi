@@ -26,25 +26,35 @@ export interface TimeSlotOption {
 }
 
 export interface TimeColumnProps {
-  // Stands over the times; without it `label` alone names them.
+  /** Stands over the times. Without it only `label` names them. */
   readonly name?: string;
-  // Stands in the place of the name, such as what one types the time into.
+  /** In place of the name, such as the field one types the time into. */
   readonly heading?: ReactNode;
-  // Of two columns the one a time is chosen in now; its name is in strong ink and the other one quiet.
+  /** Says which of two columns a time is chosen in now, by strong ink on its name. */
   readonly isAsked?: boolean;
+  /** What the times are for, for a screen reader. */
   readonly label: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Marks the column as wrong, also for a screen reader. */
   readonly isInvalid?: boolean;
+  /** Tells a screen reader that a time has to be chosen. */
   readonly isRequired?: boolean;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
-  // The one time the Tab key reaches.
+  /** Leads to the one time the Tab key reaches. */
   readonly slotRef?: Ref<HTMLDivElement> | undefined;
+  /** The times to choose from, each with its `value`, its text and whether it is taken. */
   readonly slots: readonly TimeSlotOption[];
+  /** The `value` of the time that is chosen. */
   readonly selected: number | undefined;
+  /** The `value` of the time that stands in view at the beginning. */
   readonly anchor: number;
+  /** Called with the `value` of the time that was pressed. */
   readonly onSelect: (value: number) => void;
+  /** Called when the focus comes into the column. */
   readonly onFocus?: FocusEventHandler;
-  // A digit pressed on a time, before it is written anywhere.
+  /** Called when a digit is pressed on a time, to take it into the field for typing. */
   readonly onDigit?: () => void;
 }
 

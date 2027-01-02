@@ -20,11 +20,15 @@ export interface PlanProps extends Omit<
   ComponentProps<"section">,
   "children" | "title"
 > {
+  /** The heading over the steps, in place of the built-in one. */
   readonly title?: string;
-  // In the order it will take them; the same steps as in `AgentSteps`.
+  /** The steps in the order it will take them, as for `AgentSteps`. */
   readonly steps: readonly AgentStep[];
+  /** Opens and closes it from outside. Change it in `onOpenChange`. */
   readonly open?: boolean;
+  /** Lets it start open; from then on it opens and closes by itself. */
   readonly defaultOpen?: boolean;
+  /** Called with the new state when it opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
 }
 

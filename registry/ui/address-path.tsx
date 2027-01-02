@@ -26,16 +26,21 @@ const changing: ByLanguage<(name: string) => string> = {
 };
 
 export interface AddressPathProps {
+  /** The places known so far, from the largest to the smallest. */
   readonly path: Path;
+  /** The language the names are written in, as a tag such as `ja`. */
   readonly language: string;
-  // The piece whose level is open; those after it would be given up.
+  /** How many places stand before the level that is open; those after it are given up by the next choice. */
   readonly current?: number;
+  /** The pieces that have just been added and where the last one was pressed, so that its name moves from there. */
   readonly arrival?: AddressArrival;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
-  // The last piece can be reached with Tab, because nothing else of the names can.
+  /** Lets the Tab key reach the last piece, for when nothing else of the names can be reached. */
   readonly isStop?: boolean;
+  /** Called with the index of the piece that was pressed, to go back to its level. */
   readonly onPiece: (index: number) => void;
-  // The caret goes back into the field.
+  /** Called when the keyboard leaves the pieces, to put the caret back into the field. */
   readonly onLeave: () => void;
 }
 

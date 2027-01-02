@@ -12,8 +12,10 @@ Files: `scan-code.tsx`, `scan-code.css`. Comes with: `bar-code`, `part`, `soft-c
 
 ## Components
 
-- `ScanCode`: `value: string`, `format?: ScanCodeFormat`, `label?: string`; plus the props of `<svg>`
-  - `format`: `bar` is Code 128, which tills read; it holds plain Latin letters and digits.
+- `ScanCode`: plus the props of `<svg>`
+  - `value: string`: What the scanner reads.
+  - `format?: ScanCodeFormat`: `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text.
+  - `label?: string`: Your own words for the code, for a screen reader.
 
 ## Types
 

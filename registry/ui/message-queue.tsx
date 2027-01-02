@@ -24,17 +24,26 @@ export interface MessageQueueProps extends Omit<
   ComponentProps<"ul">,
   "children"
 > {
-  // In the order in which they will be sent. Keep the list there while it is empty, so that the first one opens its
-  // room and the last one closes it.
+  /**
+   * The messages in the order they will be sent. Keep the part in the page while there are none, so that it opens and
+   * closes smoothly.
+   */
   readonly messages: readonly QueuedMessage[];
+  /** Called with the id and the new text when a waiting message was changed. */
   readonly onEdit: (id: string, text: string) => void;
+  /** Called with the id when a waiting message is removed. */
   readonly onRemove: (id: string) => void;
-  // Does not wait for the answer.
+  /** Called with the id when a message is to be sent without waiting for the answer. */
   readonly onSendNow: (id: string) => void;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the button that edits a message. */
   readonly editLabel?: string;
+  /** Your own words for the button that removes a message. */
   readonly removeLabel?: string;
+  /** Your own words for the button that sends at once. */
   readonly sendNowLabel?: string;
+  /** Your own words for the button that saves the change. */
   readonly saveLabel?: string;
 }
 

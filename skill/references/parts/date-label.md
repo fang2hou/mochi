@@ -10,12 +10,16 @@ Files: `date-label.tsx`, `date-label.css`. Comes with: `calendar-days`, `part`, 
 
 ## Components
 
-- `DateLabel`: `at: number`, `size?: "regular" | "small"`, `year?: boolean`, `timeZone?: string`, `locale?: string`; plus the props of `<time>`
-  - `timeZone`: Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
-  - `locale`: For a part in another language than the page; without it the language of the page holds.
-- `WeekdayBadge`: `weekday: number`, `size?: "regular" | "small"`, `locale?: string`; plus the props of `<span>`
-  - `weekday`: 0 is Sunday, as in `Date.getDay()`.
-  - `locale`: For a part in another language than the page; without it the language of the page holds.
+- `DateLabel`: plus the props of `<time>`
+  - `at: number`: The moment to write, in milliseconds since 1970.
+  - `size?: "regular" | "small"`: `small` stands in a row or a line of text, `regular` by itself.
+  - `year?: boolean`: Writes the year as well.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+- `WeekdayBadge`: plus the props of `<span>`
+  - `weekday: number`: The day of the week, from 0 for Sunday, as in `Date.getDay()`.
+  - `size?: "regular" | "small"`: `small` stands in a row or a line of text, `regular` by itself.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
 
 ## Sample
 

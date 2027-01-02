@@ -64,13 +64,15 @@ export interface TripTimelineProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** The days of the trip, each with its stops and their times. */
   readonly days: readonly TripDay[];
-  // The stop whose content is open. Without it the part remembers it itself.
+  /** The stop whose content is open, or `null` for none. Without it the part remembers it itself. */
   readonly open?: string | null;
+  /** Called with the stop that opens, or with `null` when it closes. */
   readonly onOpenChange?: (stop: string | null) => void;
-  // With less than this between two stops the gap is marked as tight.
+  /** With fewer minutes than this between two stops the gap is marked as tight. */
   readonly tightMinutes?: number;
-  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
   readonly timeZone?: string;
 }
 

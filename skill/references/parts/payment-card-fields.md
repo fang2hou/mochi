@@ -8,15 +8,37 @@ Not for: a production checkout: card data belongs in the hosted fields of your p
 npx @fang2hou/mochi@latest add payment-card-fields
 ```
 
-Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `digits-input`, `field`, `field-box`, `input`, `part`, `payment-card`, `payment-number`, `ui-text`, `use-form-value`.
+Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `digits-input`, `field`, `field-box`, `input`, `part`, `payment-card`, `payment-number`, `ui-text`, `use-form-value`, `use-joined-ref`.
 
 ## Components
 
-- `PaymentCardFields`: `value?: PaymentCardDetails | undefined`, `defaultValue?: PaymentCardDetails`, `onValueChange?: (value: PaymentCardDetails) => void`, `onPartChange?: (part: PaymentCardPart | undefined) => void`, `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`, `size?: FieldSize`, `disabled?: boolean`, `numberLabel?: string`, `nameLabel?: string`, `expiryLabel?: string`, `codeLabel?: string`, `expiryHint?: string`; plus the props of `<div>`
-  - `onPartChange`: For the card beside the fields.
-- `PaymentCardForm`: `card?: Pick< PaymentCardProps, "accepted" | "color" | "marks" | "markTone" | "tilt" >`, `value?: PaymentCardDetails | undefined`, `defaultValue?: PaymentCardDetails`, `onValueChange?: (value: PaymentCardDetails) => void`, `onPartChange?: (part: PaymentCardPart | undefined) => void`, `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`, `size?: FieldSize`, `disabled?: boolean`, `numberLabel?: string`, `nameLabel?: string`, `expiryLabel?: string`, `codeLabel?: string`, `expiryHint?: string`; plus the props of `<div>`
-  - `card`: What else the card is to look like.
-  - `onPartChange`: For the card beside the fields.
+- `PaymentCardFields`: plus the props of `<div>`
+  - `value?: PaymentCardDetails | undefined`: The details of the card, where the app keeps them.
+  - `defaultValue?: PaymentCardDetails`: The details of the card it begins with.
+  - `onValueChange?: (value: PaymentCardDetails) => void`: Called with all details whenever one of them changes.
+  - `onPartChange?: (part: PaymentCardPart | undefined) => void`: Called with the field that has the focus, to show the same on a `PaymentCard` beside it, or `undefined` without one.
+  - `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`: What is wrong, by the name of the field, shown below each.
+  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `numberLabel?: string`: Your own words for the field for the number.
+  - `nameLabel?: string`: Your own words for the field for the name.
+  - `expiryLabel?: string`: Your own words for the field for the expiry date.
+  - `codeLabel?: string`: Your own words for the field for the security code.
+  - `expiryHint?: string`: The hint in the empty field for the expiry date, such as `MM/YY`.
+- `PaymentCardForm`: plus the props of `<div>`
+  - `card?: Pick< PaymentCardProps, "accepted" | "color" | "marks" | "markTone" | "tilt" >`: How the card beside the fields looks, with the props of `PaymentCard`.
+  - `value?: PaymentCardDetails | undefined`: The details of the card, where the app keeps them.
+  - `defaultValue?: PaymentCardDetails`: The details of the card it begins with.
+  - `onValueChange?: (value: PaymentCardDetails) => void`: Called with all details whenever one of them changes.
+  - `onPartChange?: (part: PaymentCardPart | undefined) => void`: Called with the field that has the focus, to show the same on a `PaymentCard` beside it, or `undefined` without one.
+  - `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`: What is wrong, by the name of the field, shown below each.
+  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `numberLabel?: string`: Your own words for the field for the number.
+  - `nameLabel?: string`: Your own words for the field for the name.
+  - `expiryLabel?: string`: Your own words for the field for the expiry date.
+  - `codeLabel?: string`: Your own words for the field for the security code.
+  - `expiryHint?: string`: The hint in the empty field for the expiry date, such as `MM/YY`.
 
 Also exports: `emptyCard`.
 

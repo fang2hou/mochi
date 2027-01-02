@@ -11,7 +11,10 @@ import "./collapsible.css";
 type Part<T extends React.ElementType> = Omit<
   ComponentProps<T>,
   "className"
-> & { readonly className?: string };
+> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 export function Collapsible({
   className,
@@ -26,7 +29,7 @@ export function Collapsible({
 }
 
 interface CollapsibleTriggerProps extends Part<typeof Primitive.Trigger> {
-  // At the end of the line, such as a count.
+  /** At the end of the line, such as a count. */
   readonly trailing?: ReactNode;
 }
 
@@ -61,7 +64,9 @@ export function CollapsibleTrigger({
 }
 
 export interface CollapsibleIconProps {
+  /** The size of the icon, in pixels. */
   readonly size?: IconSize;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 
@@ -78,7 +83,7 @@ export function CollapsibleIcon({ size, className }: CollapsibleIconProps) {
 }
 
 interface CollapsiblePanelProps extends Part<typeof Primitive.Panel> {
-  // A box of its own, which grows with its corners unchanged. A box put into a plain panel is cut off square instead.
+  /** Draws the panel as a box of its own, whose corners stay round while it grows. */
   readonly framed?: boolean;
 }
 

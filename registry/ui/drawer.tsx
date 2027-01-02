@@ -26,6 +26,7 @@ import { type UiTexts, useUiText } from "./ui-text";
 import { classes } from "./part";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 };
 
@@ -52,8 +53,9 @@ const SideContext = createContext<DrawerSide>("right");
 export type DrawerProps = Readonly<
   Omit<ComponentProps<typeof BaseDrawer.Root>, "children" | "swipeDirection">
 > & {
-  // The edge it comes from and is swiped back to; "bottom" is the sheet.
+  /** The edge it comes from and is swiped back to; `bottom` is the sheet of a phone. */
   readonly side?: DrawerSide;
+  /** The trigger and the `DrawerContent`. */
   readonly children?: ReactNode;
 };
 
@@ -84,9 +86,14 @@ export type DrawerSize = "regular" | "large";
 export type DrawerContentProps = Styled<
   ComponentProps<typeof BaseDrawer.Popup>
 > & {
-  // `large` for a record with its form or a table; at the side 640 px instead of 420, as a sheet 960 instead of 640.
+  /**
+   * `large` for a record with its form or a table: 640 px wide at the side instead of 420, 960 as a sheet instead of
+   * 640.
+   */
   readonly size?: DrawerSize;
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer;
+  /** Adds classes to the layer that dims the page behind it. */
   readonly backdropClassName?: string;
 };
 
@@ -231,7 +238,7 @@ export function DrawerFooter({ className, ...rest }: DrawerFooterProps) {
 export type DrawerCloseProps = Styled<
   ComponentProps<typeof BaseDrawer.Close>
 > & {
-  // The name of the icon button; with `render` the button is yours and so is its text.
+  /** The name of the button that closes it, for a screen reader. With `render` the button and its text are yours. */
   readonly label?: string;
 };
 

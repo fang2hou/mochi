@@ -18,7 +18,10 @@ import "./toolbar.css";
 type Part<T extends React.ElementType> = Omit<
   ComponentProps<T>,
   "className"
-> & { readonly className?: string };
+> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 // A part in another row needs the room above and below it for itself.
 function markRows(toolbar: HTMLElement) {
@@ -107,9 +110,11 @@ interface ToolbarIconButtonProps extends Omit<
   Part<typeof Primitive.Button>,
   "children" | "render"
 > {
+  /** The icon of the tool. */
   readonly icon: LucideIcon;
+  /** What the tool does. A screen reader says it, and the tooltip shows it. */
   readonly label: string;
-  // For a tool that is on or off; leave it out for one that only acts.
+  /** Says whether the tool is on. Leave it out for one that only acts. */
   readonly pressed?: boolean;
 }
 
@@ -139,7 +144,9 @@ export function ToolbarIconButton({
 }
 
 interface ToolbarButtonProps extends Part<typeof Primitive.Button> {
+  /** Before the text, such as an icon. */
   readonly leading?: ReactNode;
+  /** After the text, such as an arrow. */
   readonly trailing?: ReactNode;
 }
 

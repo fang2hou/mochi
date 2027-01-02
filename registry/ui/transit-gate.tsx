@@ -10,11 +10,13 @@ export interface TransitGateProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** What the gate does: `closed`, `touching` while the card is read, `open`, or `refused`. */
   readonly state: TransitGateState;
-  // What the gate says: that it waits, the fare, or why it stays closed.
+  /** What the gate says: that it waits, the fare, or why it stays closed. */
   readonly text: string;
+  /** A second, quieter line, such as what is left on the card. */
   readonly note?: string;
-  // The card that is held to it, a `TransitCard`.
+  /** The card that is held to the gate, a `TransitCard`. */
   readonly children: ReactNode;
 }
 

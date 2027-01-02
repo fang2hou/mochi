@@ -171,9 +171,11 @@ export interface FileChangesProps extends Omit<
   ComponentProps<"section">,
   "children" | "title"
 > {
+  /** The changed files with their path and the number of lines added and removed. */
   readonly files: readonly ChangedFile[];
+  /** Your own heading, in place of the built-in one with the number of files. */
   readonly title?: string;
-  // Shows what changed in it, in a drawer or beside.
+  /** Called with the file that was pressed, to show what changed in it. Without it the files are no buttons. */
   readonly onOpenFile?: (file: ChangedFile) => void;
 }
 

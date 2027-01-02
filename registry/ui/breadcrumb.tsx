@@ -52,7 +52,7 @@ const PlaceContext = createContext<Place>({
 });
 
 export interface BreadcrumbProps extends ComponentProps<"nav"> {
-  // The spoken name of the path.
+  /** The name of the path for a screen reader, in place of the built-in one. */
   readonly label?: string;
 }
 
@@ -128,7 +128,7 @@ function useFold(list: RefObject<HTMLOListElement | null>): Fold {
 }
 
 export interface BreadcrumbListProps extends ComponentProps<"ol"> {
-  // The spoken name of the button that shows the folded levels.
+  /** The name of the button that shows the folded levels, for a screen reader. */
   readonly moreLabel?: string;
 }
 

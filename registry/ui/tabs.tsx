@@ -24,7 +24,10 @@ import { SelectionIndicator } from "./selection-indicator";
 import { useSidewaysWheel } from "./use-sideways-wheel";
 import "./tabs.css";
 
-type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
+type Styled<Props> = Omit<Props, "className"> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 interface ListLook {
   readonly size?: SegmentedSize | undefined;
@@ -43,8 +46,11 @@ export interface TabsProps<Value extends string> extends Styled<
     "value" | "defaultValue" | "onValueChange"
   >
 > {
+  /** The value, where the app keeps it. Change it in `onValueChange`. */
   readonly value?: Value;
+  /** The value it begins with; from then on it keeps it itself. */
   readonly defaultValue?: Value;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: Value) => void;
 }
 
@@ -77,17 +83,24 @@ export function Tabs<Value extends string>({
 export interface TabsListProps extends Styled<
   ComponentProps<typeof BaseTabs.List>
 > {
+  /** What the tabs are about, for a screen reader. */
   readonly label: string;
+  /** `regular` in most places, `large` for a choice that leads a page, `compact` for bars and panels. */
   readonly size?: SegmentedSize;
+  /** Takes the whole width instead of what the names need. */
   readonly fill?: boolean;
-  // Each item as wide as its own name instead of the widest: for names of clearly unequal length.
+  /**
+   * `equal` makes all items as wide as the widest, `own` each as wide as its name, for names of clearly unequal length.
+   */
   readonly widths?: SegmentWidths;
-  // Which tabs stand there in their short form until they are pointed at or have the focus: all of them once there
-  // is no room for the names, all but the chosen one, or all.
+  /**
+   * Which names are shortened until they are pointed at: `auto` once there is no room, `others` all but the chosen one,
+   * or `all`.
+   */
   readonly shorten?: SegmentShortening;
-  // Lists with the same name on different screens let the background glide from one to the other.
+  /** A name that several lists share, such as on different screens, so that the ground glides from one to the other. */
   readonly thumbGroup?: string;
-  // An ordinary wheel, which only goes up and down, moves the row where it is wider than its room.
+  /** Lets an ordinary wheel, which only goes up and down, move it sideways too. */
   readonly wheelSideways?: boolean;
 }
 
@@ -134,11 +147,11 @@ interface TabWithName {
 }
 
 interface TabWithShortName {
+  /** The name of the tab. */
   readonly children: string;
-  // What `shorten` may leave of the name: a shorter text, or an icon, which also stays beside the full name.
+  /** What `shorten` leaves of the name: a shorter text, or an icon, which also stays beside the full name. */
   readonly short: SegmentShort;
-  // The colour of a maker or a product, which the icon has while the tab is chosen. An `Icon` in the content of a tab
-  // takes it as its `color`.
+  /** The colour of a maker or a product, which the icon has while the tab is chosen. */
   readonly iconColor?: IconColor | undefined;
 }
 

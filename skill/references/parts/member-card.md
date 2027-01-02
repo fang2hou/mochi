@@ -12,23 +12,39 @@ Files: `member-card.tsx`, `member-card.css`. Comes with: `counted-amount`, `icon
 
 ## Components
 
-- `MemberCard`: `name: string`, `mark?: ReactNode`, `wordmark?: ReactNode`, `background?: ReactNode`, `level?: ReactNode`, `points?: number`, `unit?: string`, `balance?: number`, `worth?: number`, `currency?: string`, `locale?: string`, `next?: { readonly name: string; readonly left: string; readonly share: number; }`, `stamps?: { readonly got: number; readonly of: number }`, `note?: ReactNode`, `pointsLabel?: string`, `balanceLabel?: string`, `worthLabel?: string`, `nextLabel?: string`, `stampsLabel?: string`, `value?: string`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `codeNote?: ReactNode`, `copyLabel?: string`, `copiedLabel?: string`, `color?: string`, `selected?: boolean`, `number: string`, `code?: string`, `format?: ScanCodeFormat`, `groups?: readonly number[]`; plus the props of `<div>`, `CardLook`
-  - `mark`: The sign of the programme, or an `Icon` of what the shop sells. Small in the head, it grows as the card comes out: an icon large and pale behind the figures, the mark of a brand whole and in its colours beside them.
-  - `wordmark`: The whole mark of a programme whose sign is its name. It stands in the place of both, and the name is read out.
-  - `background`: On the face under what is written: a `CardPattern`, an element, or the address of a picture, which is toned down. The mark stays small beside it.
-  - `points`: Points, or whatever is counted, such as visits that are left; say so by `pointsLabel` and `unit`.
-  - `balance`: Money that lies on the card, in the place of points.
-  - `worth`: What the points are worth in a shop, in the money of `currency`.
-  - `note`: The line at the foot, such as a reward or when points expire.
-  - `worthLabel`: With `{amount}` in it.
-  - `nextLabel`: With `{left}` and `{name}` in it.
-  - `stampsLabel`: With `{got}` and `{of}` in it.
-  - `value`: Names it in a `CardWallet`.
-  - `codeNote`: A line below the number, such as a PIN or when the code changes.
-  - `color`: The colour of whoever gives out the card, a token or their own. Only its hue and a part of its strength are taken, so what is written on the card can be read on either side.
-  - `selected`: A line around the card that has been chosen.
-  - `code`: What the code says where that is not the number itself.
-  - `groups`: How the digits below it stand together.
+- `MemberCard`: plus the props of `<div>`, `CardLook`
+  - `name: string`: The name of the programme or the shop.
+  - `mark?: ReactNode`: The sign of the programme, or an `Icon` of what the shop sells.
+  - `wordmark?: ReactNode`: The whole mark of a programme whose sign is its name. It stands in place of `name` and `mark`.
+  - `background?: ReactNode`: The ground of the card: a `CardPattern`, an element, or the address of a picture, which is toned down.
+  - `level?: ReactNode`: The level of the member, such as “Gold”.
+  - `points?: number`: The points on the card, or whatever is counted, such as visits; then name it with `pointsLabel` and `unit`.
+  - `unit?: string`: What is counted, after the figure, such as “points”.
+  - `balance?: number`: The money on the card, in place of `points`.
+  - `worth?: number`: What the points are worth in a shop, in the money of `currency`.
+  - `currency?: string`: The currency as a code such as `JPY` or `EUR`.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `next?: { readonly name: string; readonly left: string; readonly share: number; }`: The next level: its `name`, what is `left` in words, and the `share` reached from 0 to 1.
+  - `stamps?: { readonly got: number; readonly of: number }`: The stamps collected (`got`) out of those needed (`of`).
+  - `note?: ReactNode`: The line at the foot, such as a reward or when points expire.
+  - `pointsLabel?: string`: Your own words for the name of the points.
+  - `balanceLabel?: string`: Your own words for the name of the money on the card.
+  - `worthLabel?: string`: Your own words for what the points are worth, with `{amount}` in the place of the sum.
+  - `nextLabel?: string`: Your own words for the way to the next level, with `{left}` and `{name}` in it.
+  - `stampsLabel?: string`: Your own words for the stamps for a screen reader, with `{got}` and `{of}` in it.
+  - `value?: string`: Names the card in a `CardWallet`.
+  - `open?: boolean`: Draws the slip with the code out from under the card, and back.
+  - `defaultOpen?: boolean`: Shows the slip with the code at the beginning.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new state when the slip is drawn out or goes back.
+  - `codeNote?: ReactNode`: A line below the number, such as a PIN or when the code changes.
+  - `copyLabel?: string`: Your own words for the button that copies the number.
+  - `copiedLabel?: string`: Your own words for the state once the number is copied.
+  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
+  - `selected?: boolean`: Draws a line around the card that has been chosen.
+  - `number: string`: The number of the card, below its code, with a button that copies it.
+  - `code?: string`: What the code says, where that is not the number itself.
+  - `format?: ScanCodeFormat`: `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text.
+  - `groups?: readonly number[]`: How many digits of the number stand together, such as `[4, 4, 4]`.
 
 ## Sample
 

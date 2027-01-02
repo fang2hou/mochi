@@ -78,11 +78,11 @@ export interface ChangedTextProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  // Empty for a passage that is new.
+  /** The words that go. Empty for a passage that is new. */
   readonly before: string;
-  // Empty for one that goes.
+  /** The words that come. Empty for a passage that goes. */
   readonly after: string;
-  // For a value, such as a date: it is exchanged as one, and not word by word.
+  /** Exchanges the text as one and not word by word, for a value such as a date. */
   readonly whole?: boolean;
 }
 
@@ -137,18 +137,27 @@ export interface ProposedChangeProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** The passage as it is now. Empty for one that is new. */
   readonly before: string;
+  /** The passage as the agent proposes it. Empty for one that goes. */
   readonly after: string;
-  // Why the agent proposes it, or what it follows from.
+  /** Why the agent proposes it, or what it follows from. */
   readonly reason?: ReactNode;
-  // The user has written the passage by hand. Leave it out of `onTakeAll`: it is changed only by a press of its own.
+  /**
+   * Marks a passage the user has written by hand. Leave it out of `onTakeAll`, so that only its own button changes it.
+   */
   readonly own?: boolean;
+  /** Called when the change is taken. */
   readonly onTake: () => void;
+  /** Called when the change is left. */
   readonly onLeave: () => void;
+  /** Your own words for the button that takes the change. */
   readonly takeLabel?: string;
+  /** Your own words for the button that leaves it. */
   readonly leaveLabel?: string;
+  /** Your own words for the badge of a passage written by hand. */
   readonly ownText?: string;
-  // In place of the running text, such as the rows of a table with `ChangedText` in them.
+  /** In place of the running text, such as the rows of a table with `ChangedText` in them. */
   readonly children?: ReactNode;
 }
 
@@ -227,17 +236,23 @@ export interface ChangeSummaryProps extends Omit<
   ComponentProps<"div">,
   "title"
 > {
-  // What was asked for, in the words of the user.
+  /** What was asked for, in the words of the user. */
   readonly title: string;
-  // The places that are still open.
+  /** The places that are still open, each with its `id` and its name. */
   readonly places: readonly ChangedPlace[];
-  // What it comes to, such as the new sum.
+  /** What it comes to, such as the new sum. */
   readonly outcome?: string;
+  /** Called with the id of the place that was pressed, to bring it into view. */
   readonly onPlace?: (id: string) => void;
-  // Without it nothing is left that may be taken together.
+  /**
+   * Called when all changes are taken. Without it the button is not there, for when nothing is left to take together.
+   */
   readonly onTakeAll?: (() => void) | undefined;
+  /** Called when all changes are left. */
   readonly onLeaveAll: () => void;
+  /** Your own words for the button that takes all changes. */
   readonly takeAllLabel?: string;
+  /** Your own words for the button that leaves all changes. */
   readonly leaveAllLabel?: string;
 }
 

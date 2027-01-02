@@ -12,23 +12,55 @@ Files: `calendar.tsx`, `calendar.css`. Comes with: `button`, `calendar-days`, `f
 
 ## Components
 
-- `Calendar`: `dayRef?: Ref<HTMLButtonElement>`, `previousLabel?: string`, `nextLabel?: string`, `todayLabel?: string`, `clearLabel?: string`, `min?: string`, `max?: string`, `unavailable?: (day: string) => boolean`, `dayNote?: (day: string) => string | undefined`, `clearable?: boolean`, `weekStart?: Weekday`, `locale?: string`, `name?: string`, `required?: boolean`, `invalid?: boolean`, `disabled?: boolean`, `mode?: "single" | "range"`, `unit?: RangeUnit`, `value?: string | DayRange`, `defaultValue?: string | DayRange`, `onValueChange?: (value: string) => void | (value: DayRange) => void`, `onChange?: (value: string) => void | (value: DayRange) => void`; plus the props of `<div>`
-  - `dayRef`: The one day the Tab key reaches, for whoever opens the calendar and moves the focus into it.
-  - `unavailable`: A day that is taken: it stays in view, cannot be chosen, and no range goes across it. Of nights it is the one that begins on this day, so a stay may still end there.
-  - `dayNote`: A few letters below the day, such as its price.
-  - `locale`: For a part in another language than the page; without it the language of the page holds.
-  - `mode`: A first and a last day. Two months stand side by side where there is room.
-  - `unit`: `nights` for a stay: from the day one arrives to the day one leaves, one night at least.
-  - `value`: Dates are written "2026-12-07"; an empty string is no date.
-  - `onValueChange`: Called once both days are chosen, or with two empty ones when the range is cleared.
-- `CalendarSheet`: `isRange: boolean`, `unit?: RangeUnit | undefined`, `days: DayRange`, `onDays: (days: DayRange) => void`, `min?: string`, `max?: string`, `unavailable?: (day: string) => boolean`, `dayNote?: (day: string) => string | undefined`, `clearable?: boolean`, `weekStart?: Weekday`, `locale?: string`, `dayRef?: Ref<HTMLButtonElement>`, `previousLabel?: string`, `nextLabel?: string`, `todayLabel?: string`, `clearLabel?: string`, `min?: string`, `max?: string`, `unavailable?: (day: string) => boolean`, `dayNote?: (day: string) => string | undefined`, `clearable?: boolean`, `weekStart?: Weekday`, `locale?: string`, `invalid?: boolean`, `disabled?: boolean`; plus the props of `<div>`
-  - `unavailable`: A day that is taken: it stays in view, cannot be chosen, and no range goes across it. Of nights it is the one that begins on this day, so a stay may still end there.
-  - `dayNote`: A few letters below the day, such as its price.
-  - `locale`: For a part in another language than the page; without it the language of the page holds.
-  - `dayRef`: The one day the Tab key reaches, for whoever opens the calendar and moves the focus into it.
-  - `unavailable`: A day that is taken: it stays in view, cannot be chosen, and no range goes across it. Of nights it is the one that begins on this day, so a stay may still end there.
-  - `dayNote`: A few letters below the day, such as its price.
-  - `locale`: For a part in another language than the page; without it the language of the page holds.
+- `Calendar`: plus the props of `<div>`
+  - `dayRef?: Ref<HTMLButtonElement>`: Leads to the one day the Tab key reaches, to move the focus into the calendar.
+  - `previousLabel?: string`: Your own words for the button to the previous month.
+  - `nextLabel?: string`: Your own words for the button to the next month.
+  - `todayLabel?: string`: Your own words for the button that goes to today.
+  - `clearLabel?: string`: Your own words for the button that empties the choice.
+  - `min?: string`: The first day that can be chosen, as `2026-04-01`.
+  - `max?: string`: The last day that can be chosen, as `2026-04-30`.
+  - `unavailable?: (day: string) => boolean`: Says which days are taken. They stay in view and cannot be chosen; only a stay counted in nights may end on one.
+  - `dayNote?: (day: string) => string | undefined`: A few letters below each day, such as its price.
+  - `clearable?: boolean`: Shows the button that empties the choice.
+  - `weekStart?: Weekday`: The first day of the week, from 0 for Sunday. Without it the language decides.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `name?: string`: The name under which the form sends the value.
+  - `required?: boolean`: Has to be filled in before the form can be sent.
+  - `invalid?: boolean`: Marks the value as wrong, also for a screen reader.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `mode?: "single" | "range"`: `range` asks for a first and a last day. Two months stand side by side where there is room.
+  - `unit?: RangeUnit`: `nights` counts a stay from the day of arrival to the day of departure, one night at least; `days` counts both days.
+  - `value?: string | DayRange`: The first and the last day, where the app keeps them.
+  - `defaultValue?: string | DayRange`: The first and the last day it begins with.
+  - `onValueChange?: (value: string) => void | (value: DayRange) => void`: Called once both days are chosen, or with two empty ones when the range is cleared.
+  - `onChange?: (value: string) => void | (value: DayRange) => void`: The former name of `onValueChange`.
+- `CalendarSheet`: plus the props of `<div>`
+  - `isRange: boolean`: Chooses a first and a last day instead of one.
+  - `unit?: RangeUnit | undefined`: What a range counts: `days`, or `nights` for a stay from the day of arrival to the day of departure.
+  - `days: DayRange`: The days that are chosen; for a single day `from` and `to` are the same.
+  - `onDays: (days: DayRange) => void`: Called with the first and the last day after every choice.
+  - `min?: string`: The first day that can be chosen, as `2026-04-01`.
+  - `max?: string`: The last day that can be chosen, as `2026-04-30`.
+  - `unavailable?: (day: string) => boolean`: Says which days are taken. They stay in view and cannot be chosen; only a stay counted in nights may end on one.
+  - `dayNote?: (day: string) => string | undefined`: A few letters below each day, such as its price.
+  - `clearable?: boolean`: Shows the button that empties the choice.
+  - `weekStart?: Weekday`: The first day of the week, from 0 for Sunday. Without it the language decides.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `dayRef?: Ref<HTMLButtonElement>`: Leads to the one day the Tab key reaches, to move the focus into the calendar.
+  - `previousLabel?: string`: Your own words for the button to the previous month.
+  - `nextLabel?: string`: Your own words for the button to the next month.
+  - `todayLabel?: string`: Your own words for the button that goes to today.
+  - `clearLabel?: string`: Your own words for the button that empties the choice.
+  - `min?: string`: The first day that can be chosen, as `2026-04-01`.
+  - `max?: string`: The last day that can be chosen, as `2026-04-30`.
+  - `unavailable?: (day: string) => boolean`: Says which days are taken. They stay in view and cannot be chosen; only a stay counted in nights may end on one.
+  - `dayNote?: (day: string) => string | undefined`: A few letters below each day, such as its price.
+  - `clearable?: boolean`: Shows the button that empties the choice.
+  - `weekStart?: Weekday`: The first day of the week, from 0 for Sunday. Without it the language decides.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `invalid?: boolean`: Marks the value as wrong, also for a screen reader.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
 
 Also exports: `sentDays`, `useDays( { mode, value, defaultValue, onValueChange, onChange, }: DayChoice | RangeChoice, given?: Ref<HTMLElement>, )`.
 

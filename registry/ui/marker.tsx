@@ -9,17 +9,17 @@ import { StateSign, type StateTone } from "./state-sign";
 import "./marker.css";
 
 export interface MarkerProps extends PartProps<"div"> {
-  // Between two lines, for a date or where something new begins.
+  /** Puts the words between two lines, for a date or where something new begins. */
   readonly line?: boolean;
-  // The filled sign of a state, such as `success` for what is done.
+  /** Puts the filled sign of a state before the words, such as `success` for what is done. */
   readonly tone?: StateTone;
-  // For what is no state, such as a file.
+  /** An icon before the words for what is no state, such as a file. */
   readonly icon?: LucideIcon;
-  // Instead of a sign or an icon, such as a `Spinner`.
+  /** In place of a sign or an icon, such as a `Spinner`. */
   readonly leading?: ReactNode;
-  // Something goes on: light passes over the words, and a screen reader says them.
+  /** Says that something goes on: light passes over the words, and a screen reader says them. */
   readonly working?: boolean;
-  // One small button, such as try again.
+  /** One small button after the words, such as try again. */
   readonly action?: ReactNode;
 }
 
@@ -71,11 +71,13 @@ export interface CheckpointProps extends Omit<
   ComponentProps<"div">,
   "children" | "role"
 > {
-  // What was done up to here, in a few words.
+  /** What was done up to here, in a few words. */
   readonly name: string;
+  /** When that was, such as a `DateLabel`. */
   readonly at?: ReactNode;
-  // Takes the conversation back to this point. Do it at once and offer the undo in a `toast`.
+  /** Called to take the conversation back to this point. Do it at once and offer the undo in a `toast`. */
   readonly onReturn?: () => void;
+  /** Your own words for the button that returns there. */
   readonly returnLabel?: string;
 }
 

@@ -12,19 +12,27 @@ Files: `agent-field.tsx`, `agent-field.css`. Comes with: `agent-icons`, `badge`,
 
 ## Components
 
-- `AgentField`: `label: string`, `value: string`, `correction?: string`, `asks?: string`, `flag?: string`, `source?: ReactNode`, `before?: string`, `readings?: readonly Reading[]`, `onlyReadings?: boolean`, `checked?: boolean`, `onCheck?: (correction: string | undefined) => void`, `onReopen?: () => void`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `takesFocus?: boolean`, `onPoint?: (pointed: boolean) => void`, `acceptLabel?: string`, `saveLabel?: string`, `reopenLabel?: string`; plus the props of `<div>`
-  - `value`: What the agent filled in. Empty where it found nothing.
-  - `correction`: What the person put in its place.
-  - `asks`: Why it needs a look, in one or two sentences. Without it the agent is certain and the field stays calm.
-  - `flag`: The word on the badge of a field that asks, such as "Changed".
-  - `source`: Where the value comes from: the document and the place in it.
-  - `before`: What stood there before the agent changed it.
-  - `readings`: The likely values where the agent could not decide, the likeliest first. One press takes one of them.
-  - `onlyReadings`: Leaves out the field to write in, where only the readings make sense.
-  - `onCheck`: `correction` is missing where the value stays as the agent filled it in. Without it the field cannot be opened.
-  - `onReopen`: Takes the check and the correction back.
-  - `takesFocus`: As it opens, the focus goes to its first button: the field before it has just been checked.
-  - `onPoint`: The pointer or the focus is on the field, for `place` of a `DocumentView`.
+- `AgentField`: plus the props of `<div>`
+  - `label: string`: What the value is, such as “Invoice number”.
+  - `value: string`: What the agent filled in, or an empty text where it found nothing.
+  - `correction?: string`: What the user put in place of the value.
+  - `asks?: string`: Why it needs a look, in one or two sentences. Without it the agent is certain and the field stays calm.
+  - `flag?: string`: Your own word on the badge of a field that asks, such as “Changed”.
+  - `source?: ReactNode`: Where the value comes from: the document and the place in it.
+  - `before?: string`: What stood there before the agent changed it.
+  - `readings?: readonly Reading[]`: The likely values where the agent could not decide, the likeliest first. One press takes one of them.
+  - `onlyReadings?: boolean`: Leaves out the field to write in, where only one of the `readings` can be right.
+  - `checked?: boolean`: Somebody has checked the value: the field is calm and shows a tick.
+  - `onCheck?: (correction: string | undefined) => void`: Called when the value is accepted, with the `correction` if it was changed. Without it the field cannot be opened.
+  - `onReopen?: () => void`: Called when the check is taken back, together with the correction.
+  - `open?: boolean`: Opens and closes the field from outside. Without `onCheck` it stays closed.
+  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
+  - `takesFocus?: boolean`: Moves the focus to its first button as it opens, for when the field before it has just been checked.
+  - `onPoint?: (pointed: boolean) => void`: Called with `true` while the pointer or the focus is on the field, to light up its `place` in a `DocumentView`.
+  - `acceptLabel?: string`: Your own words for the button that accepts the value as it is.
+  - `saveLabel?: string`: Your own words for the button that saves the correction.
+  - `reopenLabel?: string`: Your own words for the button that takes the check back.
 
 ## Types
 

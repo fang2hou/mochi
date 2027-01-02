@@ -12,22 +12,29 @@ Files: `drawer.tsx`, `drawer.css`. Comes with: `button`, `drawer-pull`, `icon`, 
 
 ## Components
 
-- `Drawer`: `side?: DrawerSide`, `children?: ReactNode`; plus the props of Base UI [`Drawer.Root`](https://base-ui.com/react/components/drawer#root)
-  - `side`: The edge it comes from and is swiped back to; "bottom" is the sheet.
+- `Drawer`: plus the props of Base UI [`Drawer.Root`](https://base-ui.com/react/components/drawer#root)
+  - `side?: DrawerSide`: The edge it comes from and is swiped back to; `bottom` is the sheet of a phone.
+  - `children?: ReactNode`: The trigger and the `DrawerContent`.
   - `open?: boolean`, from Base UI: Whether the drawer is currently open.
   - `defaultOpen?: boolean`, from Base UI: Whether the drawer is initially open.
   - `modal?: boolean | "trap-focus"`, from Base UI: Determines if the drawer enters a modal state when open.
   - `onOpenChange?: (open: boolean, eventDetails: Drawer.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the drawer is opened or closed.
 - `DrawerTrigger`: plus the props of Base UI [`Drawer.Trigger`](https://base-ui.com/react/components/drawer#trigger)
-- `DrawerContent`: `className?: string`, `size?: DrawerSize`, `container?: PortalContainer`, `backdropClassName?: string`; plus the props of Base UI [`Drawer.Popup`](https://base-ui.com/react/components/drawer#popup)
-  - `size`: `large` for a record with its form or a table; at the side 640 px instead of 420, as a sheet 960 instead of 640.
+- `DrawerContent`: plus the props of Base UI [`Drawer.Popup`](https://base-ui.com/react/components/drawer#popup)
+  - `className?: string`: Adds classes to its outermost element.
+  - `size?: DrawerSize`: `large` for a record with its form or a table: 640 px wide at the side instead of 420, 960 as a sheet instead of 640.
+  - `container?: PortalContainer`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+  - `backdropClassName?: string`: Adds classes to the layer that dims the page behind it.
 - `DrawerHeader`: plus the props of `<header>`
-- `DrawerTitle`: `className?: string`; plus the props of Base UI [`Drawer.Title`](https://base-ui.com/react/components/drawer#title)
-- `DrawerDescription`: `className?: string`; plus the props of Base UI [`Drawer.Description`](https://base-ui.com/react/components/drawer#description)
+- `DrawerTitle`: plus the props of Base UI [`Drawer.Title`](https://base-ui.com/react/components/drawer#title)
+  - `className?: string`: Adds classes to its outermost element.
+- `DrawerDescription`: plus the props of Base UI [`Drawer.Description`](https://base-ui.com/react/components/drawer#description)
+  - `className?: string`: Adds classes to its outermost element.
 - `DrawerBody`: plus the props of `<div>`
 - `DrawerFooter`: plus the props of `<footer>`
-- `DrawerClose`: `className?: string`, `label?: string`; plus the props of Base UI [`Drawer.Close`](https://base-ui.com/react/components/drawer#close)
-  - `label`: The name of the icon button; with `render` the button is yours and so is its text.
+- `DrawerClose`: plus the props of Base UI [`Drawer.Close`](https://base-ui.com/react/components/drawer#close)
+  - `className?: string`: Adds classes to its outermost element.
+  - `label?: string`: The name of the button that closes it, for a screen reader. With `render` the button and its text are yours.
 
 ## Types
 

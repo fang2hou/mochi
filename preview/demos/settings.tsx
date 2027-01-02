@@ -465,46 +465,56 @@ function ProfileForm() {
   const [isWrong, setWrong] = useState(false);
   const { state, run } = useFeedback();
   const isChanged = JSON.stringify(draft) !== JSON.stringify(saved);
+  const save = () => {
+    if (!/^\S+@\S+\.\S+$/.test(draft.mail)) {
+      setWrong(true);
+      return;
+    }
+    void run(async () => {
+      await answer(1000);
+      setSaved(draft);
+    });
+  };
   return (
     <Card>
-      <ProfileFields
-        value={draft}
-        onChange={(next) => {
-          setDraft(next);
-          setWrong(false);
+      <form
+        noValidate
+        style={{ display: "contents" }}
+        onSubmit={(event) => {
+          event.preventDefault();
+          save();
         }}
-        mailError={isWrong ? t.mailWrong : undefined}
-      />
-      <div style={buttons}>
-        {isChanged && state === "idle" && (
-          <Button
-            tone="ghost"
-            onClick={() => {
-              setDraft(saved);
-              setWrong(false);
-            }}
-          >
-            {t.discard}
-          </Button>
-        )}
-        <FeedbackButton
-          tone="primary"
-          feedback={state}
-          disabled={!isChanged && state === "idle"}
-          onClick={() => {
-            if (!/^\S+@\S+\.\S+$/.test(draft.mail)) {
-              setWrong(true);
-              return;
-            }
-            void run(async () => {
-              await answer(1000);
-              setSaved(draft);
-            });
+      >
+        <ProfileFields
+          value={draft}
+          onChange={(next) => {
+            setDraft(next);
+            setWrong(false);
           }}
-        >
-          {t.save}
-        </FeedbackButton>
-      </div>
+          mailError={isWrong ? t.mailWrong : undefined}
+        />
+        <div style={buttons}>
+          {isChanged && state === "idle" && (
+            <Button
+              tone="ghost"
+              onClick={() => {
+                setDraft(saved);
+                setWrong(false);
+              }}
+            >
+              {t.discard}
+            </Button>
+          )}
+          <FeedbackButton
+            type="submit"
+            tone="primary"
+            feedback={state}
+            disabled={!isChanged && state === "idle"}
+          >
+            {t.save}
+          </FeedbackButton>
+        </div>
+      </form>
     </Card>
   );
 }
@@ -892,42 +902,51 @@ function SettingsStates() {
         onValueChange={setState}
       />
       <Card style={{ width: "100%", minHeight: 420 }}>
-        <ContentTransition
-          value={state}
-          loading={state === "loading"}
-          skeleton={
-            <SkeletonGroup>
-              <SkeletonShape shape="row" count={5} />
-            </SkeletonGroup>
-          }
+        <form
+          noValidate
+          style={{ display: "contents" }}
+          onSubmit={(event) => {
+            event.preventDefault();
+            save();
+          }}
         >
-          <div style={column}>
-            {state === "offline" && !isSaved && (
-              <ErrorBanner title={t.notSaved}>{t.notSavedText}</ErrorBanner>
-            )}
-            <ProfileFields
-              value={draft}
-              onChange={(next) => {
-                setDraft(next);
-                if (state === "taken" && next.mail !== draft.mail)
-                  setSaved(true);
-              }}
-              mailError={state === "taken" && !isSaved ? t.taken : undefined}
-            />
-          </div>
-        </ContentTransition>
-        {state !== "loading" && (
-          <div style={buttons}>
-            <FeedbackButton
-              tone="primary"
-              feedback={feedback}
-              disabled={state === "taken" && !isSaved}
-              onClick={save}
-            >
-              {state === "offline" && !isSaved ? t.tryAgain : t.save}
-            </FeedbackButton>
-          </div>
-        )}
+          <ContentTransition
+            value={state}
+            loading={state === "loading"}
+            skeleton={
+              <SkeletonGroup>
+                <SkeletonShape shape="row" count={5} />
+              </SkeletonGroup>
+            }
+          >
+            <div style={column}>
+              {state === "offline" && !isSaved && (
+                <ErrorBanner title={t.notSaved}>{t.notSavedText}</ErrorBanner>
+              )}
+              <ProfileFields
+                value={draft}
+                onChange={(next) => {
+                  setDraft(next);
+                  if (state === "taken" && next.mail !== draft.mail)
+                    setSaved(true);
+                }}
+                mailError={state === "taken" && !isSaved ? t.taken : undefined}
+              />
+            </div>
+          </ContentTransition>
+          {state !== "loading" && (
+            <div style={buttons}>
+              <FeedbackButton
+                type="submit"
+                tone="primary"
+                feedback={feedback}
+                disabled={state === "taken" && !isSaved}
+              >
+                {state === "offline" && !isSaved ? t.tryAgain : t.save}
+              </FeedbackButton>
+            </div>
+          )}
+        </form>{" "}
       </Card>
     </div>
   );

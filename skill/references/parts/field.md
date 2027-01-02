@@ -12,17 +12,25 @@ Files: `field.tsx`, `field.css`. Comes with: `icon`, `part`, `state-sign`, `use-
 
 ## Components
 
-- `Field`: `className?: string`; plus the props of Base UI [`Field.Root`](https://base-ui.com/react/components/field#root)
+- `Field`: plus the props of Base UI [`Field.Root`](https://base-ui.com/react/components/field#root)
+  - `className?: string`: Adds classes to its outermost element.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
-- `FieldLabel`: `note?: ReactNode`, `className?: string`; plus the props of Base UI [`Field.Label`](https://base-ui.com/react/components/field#label)
-  - `note`: Stands after the label: 任意, a badge, a count.
-- `FieldDescription`: `className?: string`; plus the props of Base UI [`Field.Description`](https://base-ui.com/react/components/field#description)
-- `FieldError`: `className?: string`; plus the props of Base UI [`Field.Error`](https://base-ui.com/react/components/field#error)
-- `FieldMessage`: `children?: ReactNode`, `error?: string`, `className?: string`, `style?: CSSProperties`
-  - `children`: What to know before typing. The error takes its place.
-  - `error`: An error found outside the field; without it the field's own validation speaks.
-- `Fieldset`: `className?: string`; plus the props of Base UI [`Fieldset.Root`](https://base-ui.com/react/components/fieldset#root)
-- `FieldsetLegend`: `className?: string`; plus the props of Base UI [`Fieldset.Legend`](https://base-ui.com/react/components/fieldset#legend)
+- `FieldLabel`: plus the props of Base UI [`Field.Label`](https://base-ui.com/react/components/field#label)
+  - `note?: ReactNode`: Stands after the label, such as “optional”, a badge or a count.
+  - `className?: string`: Adds classes to its outermost element.
+- `FieldDescription`: plus the props of Base UI [`Field.Description`](https://base-ui.com/react/components/field#description)
+  - `className?: string`: Adds classes to its outermost element.
+- `FieldError`: plus the props of Base UI [`Field.Error`](https://base-ui.com/react/components/field#error)
+  - `className?: string`: Adds classes to its outermost element.
+- `FieldMessage`
+  - `children?: ReactNode`: What to know before typing. The error takes its place.
+  - `error?: string`: An error found outside the field, such as by a server. Without it the field's own validation speaks.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+- `Fieldset`: plus the props of Base UI [`Fieldset.Root`](https://base-ui.com/react/components/fieldset#root)
+  - `className?: string`: Adds classes to its outermost element.
+- `FieldsetLegend`: plus the props of Base UI [`Fieldset.Legend`](https://base-ui.com/react/components/fieldset#legend)
+  - `className?: string`: Adds classes to its outermost element.
 
 ## Sample
 

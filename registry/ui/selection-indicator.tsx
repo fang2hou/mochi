@@ -387,7 +387,9 @@ function slideThumb(
 const neverChanges = () => () => undefined;
 
 export interface SelectionIndicatorProps {
-  // Tracks with the same name on different screens hand the background over to each other.
+  /**
+   * A name that several tracks share, such as on different screens, so that the ground glides from one to the other.
+   */
   readonly group?: string;
 }
 

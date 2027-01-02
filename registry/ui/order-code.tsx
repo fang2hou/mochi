@@ -13,13 +13,19 @@ export interface OrderCodeProps extends Omit<
   RedeemCodeProps,
   "gain" | "showLabel" | "onRemove" | "className" | "style"
 > {
-  // What stands in the row until a code is in use, whose place it then takes.
+  /** What stands in the row until a code is in use, such as “Promo code”. */
   readonly name: string;
+  /** The sign before the name, an `Icon` of 20 px or a mark. */
   readonly mark?: ReactNode;
+  /** How much the code takes off, in the currency of the `OrderSavings`. */
   readonly off: number;
+  /** What is left to pay after it. */
   readonly left: number;
+  /** Your own words for what is left to pay, with `{amount}` in the place of the sum. */
   readonly leftLabel?: string;
+  /** Called when the code in use is taken back. */
   readonly onRemove: () => void;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 

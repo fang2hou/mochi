@@ -3,7 +3,7 @@ import { classes } from "./part";
 import "./table.css";
 
 export interface TableProps extends ComponentProps<"table"> {
-  // The columns keep their widths whatever the cells hold, so data that arrives moves nothing.
+  /** Keeps the widths of the columns whatever the cells hold, so that data that arrives moves nothing. */
   readonly fixed?: boolean;
 }
 
@@ -39,6 +39,7 @@ export function TableFooter({ className, ...rest }: ComponentProps<"tfoot">) {
 }
 
 interface TableRowProps extends ComponentProps<"tr"> {
+  /** Gives the row a ground, such as for the one that is chosen or new. */
   readonly highlighted?: boolean;
 }
 
@@ -57,7 +58,7 @@ export function TableRow({
 }
 
 interface CellProps {
-  // Figures line up at the end, digit under digit.
+  /** Lines figures up at the end, digit under digit. */
   readonly numeric?: boolean;
 }
 

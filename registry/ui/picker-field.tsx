@@ -19,12 +19,15 @@ export interface PickerFieldOwnProps extends Omit<
   ComponentProps<"button">,
   "children" | "defaultValue" | "onChange" | "value"
 > {
-  // Its name where no `FieldLabel` gives one, and part of the name of what opens.
+  /** The name of the field, where no `FieldLabel` gives one, and of what it opens. */
   readonly label: string;
+  /** What stands in the field while nothing is chosen. */
   readonly placeholder?: string;
-  // The name in a form.
+  /** The name under which the form sends the value. */
   readonly name?: string;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean;
+  /** Marks the value as wrong, also for a screen reader. */
   readonly invalid?: boolean;
 }
 
@@ -32,13 +35,19 @@ export interface PickerFieldProps extends Omit<
   PickerFieldOwnProps,
   "placeholder"
 > {
+  /** The icon at the end of the field, such as a calendar. */
   readonly icon: LucideIcon;
-  // As it is written in the field, and as the form sends it.
+  /** What was chosen, as it is written in the field. */
   readonly written: string;
+  /** What was chosen, as the form sends it. */
   readonly sent: string;
+  /** The name of what opens, for a screen reader. */
   readonly popupLabel: string;
+  /** Adds classes to the popup. */
   readonly popupClassName?: string;
+  /** What gets the focus as the popup opens. */
   readonly initialFocus: RefObject<HTMLElement | null>;
+  /** Draws what is in the popup and gets a function that closes it. */
   readonly children: (close: () => void) => ReactNode;
 }
 

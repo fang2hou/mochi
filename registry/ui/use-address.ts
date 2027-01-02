@@ -37,10 +37,15 @@ const slowAfterMs = 3000;
 const leastWritten = 4;
 
 export interface AddressOptions {
+  /** The country, which brings its levels, its postal code and how an address is written. */
   readonly country: AddressCountry;
+  /** Where the places come from: a service, a file or a table. */
   readonly source: AddressSource;
+  /** The address, where the app keeps it. */
   readonly value?: AddressValue;
+  /** The address it begins with. */
   readonly defaultValue?: AddressValue;
+  /** Called with the whole address whenever a part of it changes. */
   readonly onValueChange?: (value: AddressValue) => void;
 }
 

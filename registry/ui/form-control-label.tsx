@@ -5,15 +5,19 @@ import { wholeNumbers } from "./whole-numbers";
 import "./form-control-label.css";
 
 export interface FormControlLabelProps {
-  // The check box, the radio or the switch.
+  /** The `Checkbox`, `Radio` or `Switch` the text belongs to. */
   readonly control: ReactNode;
+  /** The text beside the control, which a press on it works too. */
   readonly children: ReactNode;
+  /** A second, quieter line below the text. */
   readonly description?: ReactNode;
-  // A frame around it that shows what is chosen, for a few weighty options.
+  /** Draws a frame around it that shows what is chosen, for a few weighty options. */
   readonly card?: boolean;
-  // Puts the control behind the text, at the end of the line.
+  /** Puts the control behind the text, at the end of the line. */
   readonly controlAtEnd?: boolean;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 

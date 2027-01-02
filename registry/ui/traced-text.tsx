@@ -89,12 +89,13 @@ const tallest = 400;
 const clear = 2;
 
 export interface TracedTextProps extends ComponentProps<"div"> {
-  // The statement whose source is shown.
+  /** The id of the statement whose source is shown, or `null` for none. */
   readonly open?: string | null;
+  /** The id of the statement whose source is shown at the beginning. */
   readonly defaultOpen?: string;
+  /** Called with the id of the statement whose source opens, or `undefined` when it closes. */
   readonly onOpenChange?: (open: string | undefined) => void;
-  // IDs of `Statement` and `ChangeAnchor` elements affected by the change, with the starting ID first. It rests
-  // while a source is open.
+  /** The ids of everything a change reaches, the one it starts from first. A thread in the margin joins them. */
   readonly change?: readonly string[];
 }
 
@@ -354,14 +355,16 @@ export function TracedText({
 export type StatementCertainty = "sourced" | "assumed" | "missing";
 
 export interface StatementProps extends Omit<ComponentProps<"span">, "id"> {
+  /** The id by which its `StatementSource` and a `change` find it. */
   readonly id: string;
+  /** `sourced` has a source, `assumed` is the agent's own guess, `missing` lacks what it needs. */
   readonly certainty?: StatementCertainty;
-  // In place of the word the certainty brings.
+  /** Your own word in place of the one `certainty` brings. */
   readonly flag?: string;
 }
 
 export interface EvidenceHighlightProps extends ComponentProps<"mark"> {
-  // In a source that carries several statements: the one these words belong to.
+  /** The id of the statement these words belong to, in a source that carries several. */
   readonly of?: string;
 }
 
@@ -498,6 +501,7 @@ export function Statement({
 }
 
 export interface ChangeAnchorProps extends Omit<ComponentProps<"div">, "id"> {
+  /** The id by which a `change` finds it. */
   readonly id: string;
 }
 
@@ -511,16 +515,19 @@ export function ChangeAnchor({ id, ...rest }: ChangeAnchorProps) {
 }
 
 export interface SourceQuoteProps extends Omit<ComponentProps<"div">, "title"> {
+  /** The icon for the kind of source, such as a mail or a sheet. */
   readonly icon?: LucideIcon;
+  /** The name of the source. */
   readonly title?: ReactNode;
-  // Where in it: a page, a sheet, a minute. Several facts, such as who speaks and when, are a list.
+  /** Where in the source it stands: a page, a sheet, a minute. Several facts are a list. */
   readonly place?: ReactNode;
-  // The words around, and between them those the statement rests on. Several of them, or words for several statements, go
-  // into `children` as `EvidenceHighlight`.
+  /** The words of the source before those the statement rests on. */
   readonly before?: string;
+  /** The words the statement rests on, which are lit. */
   readonly words?: string;
+  /** The words of the source after them. */
   readonly after?: string;
-  // A button that opens the document there, or plays the moment.
+  /** A button that opens the document there, or plays the moment. */
   readonly action?: ReactNode;
 }
 
@@ -575,9 +582,9 @@ export function SourceQuote({
 }
 
 export interface StatementSourceProps extends SourceQuoteProps {
-  // The id of the statement, or of each one that rests on it. It stands anywhere in the text.
+  /** The id of the statement, or of each one that rests on this source. */
   readonly of: string | readonly string[];
-  // Without a source: why the agent has written it all the same.
+  /** Without a source, why the agent has written it all the same. */
   readonly reason?: ReactNode;
 }
 

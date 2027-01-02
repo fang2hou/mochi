@@ -12,11 +12,17 @@ Files: `pagination.tsx`, `pagination.css`. Comes with: `button`, `icon`, `page-s
 
 ## Components
 
-- `Pagination`: `page: number`, `pageCount: number`, `onPageChange?: (page: number) => void`, `form?: PaginationForm`, `size?: "regular" | "compact"`, `siblings?: number`, `link?: (page: number) => ReactElement`, `label?: string`, `previousLabel?: string`, `nextLabel?: string`; plus the props of `<nav>`
-  - `page`: From 1 on.
-  - `form`: `short` is the current page and their number. `auto` takes it where the numbers do not fit.
-  - `siblings`: So many numbers stand on either side of the current page.
-  - `link`: Draws a page as a link, such as `(page) => <a href={`?page=${page}`} />`.
+- `Pagination`: plus the props of `<nav>`
+  - `page: number`: The page that is shown, counted from 1.
+  - `pageCount: number`: How many pages there are.
+  - `onPageChange?: (page: number) => void`: Called with the number of the page that was pressed.
+  - `form?: PaginationForm`: `full` shows the numbers, `short` only the current page of how many, and `auto` chooses by the room.
+  - `size?: "regular" | "compact"`: `compact` for the foot of a table or a panel, `regular` for that of a page.
+  - `siblings?: number`: How many numbers stand on either side of the current page.
+  - `link?: (page: number) => ReactElement`: Draws a page as a link, such as `(page) => <a href={"?page=" + page} />`.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `previousLabel?: string`: Your own words for the button to the page before.
+  - `nextLabel?: string`: Your own words for the button to the next page.
 
 ## Types
 

@@ -46,7 +46,10 @@ export function TooltipRoot(props: TooltipRootProps) {
 
 export type TooltipTriggerProps = Readonly<
   Omit<ComponentProps<typeof BaseTooltip.Trigger>, "className">
-> & { readonly className?: string };
+> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 export function TooltipTrigger({
   ref,
@@ -66,12 +69,19 @@ export type TooltipAlign = NonNullable<PositionerProps["align"]>;
 export type TooltipContentProps = Readonly<
   Omit<ComponentProps<typeof BaseTooltip.Popup>, "className">
 > & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** The side it opens on. Where it has no room there, it takes the other one. */
   readonly side?: TooltipSide;
+  /** The edge of the trigger it lines up with, or its middle. */
   readonly align?: TooltipAlign;
+  /** The distance to the trigger, in pixels. */
   readonly sideOffset?: PositionerProps["sideOffset"];
+  /** Moves it along the edge of the trigger, in pixels. */
   readonly alignOffset?: PositionerProps["alignOffset"];
+  /** What it hangs on instead of the trigger: an element, its ref or a place such as one in a text. */
   readonly anchor?: PositionerProps["anchor"];
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer | null;
 };
 
@@ -118,19 +128,31 @@ export function TooltipShortcut({
 }
 
 export interface TooltipProps {
+  /** The text in the tooltip. */
   readonly label: ReactNode;
-  // The element the tooltip describes; it becomes the trigger and keeps its own props.
+  /** The element the tooltip describes. It becomes the trigger and keeps its own props. */
   readonly children: ReactElement<Record<string, unknown>>;
+  /** The keys that do the same, after the text. */
   readonly shortcut?: ReactNode;
+  /** The side it opens on. Where it has no room there, it takes the other one. */
   readonly side?: TooltipSide;
+  /** The edge of the trigger it lines up with, or its middle. */
   readonly align?: TooltipAlign;
+  /** How long the pointer rests before it shows, in milliseconds. */
   readonly delay?: number;
+  /** Shows no tooltip, such as while the same words are in view. */
   readonly disabled?: boolean;
+  /** Opens and closes it from outside. Change it in `onOpenChange`. */
   readonly open?: boolean;
+  /** Lets it start open; from then on it opens and closes by itself. */
   readonly defaultOpen?: boolean;
+  /** Called with the new state when it opens or closes. */
   readonly onOpenChange?: TooltipRootProps["onOpenChange"];
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer | null;
 }
 

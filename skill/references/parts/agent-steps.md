@@ -12,10 +12,18 @@ Files: `agent-steps.tsx`, `agent-steps.css`. Comes with: `activity-row`, `part`,
 
 ## Components
 
-- `AgentStepList`: `steps: readonly AgentStep[]`; plus the props of `<ol>`
-- `AgentSteps`: `steps: readonly AgentStep[]`, `since?: number`, `durationMs?: number`, `runningLabel?: string`, `doneLabel?: string`, `failedLabel?: string`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`; plus the props of `<div>`
-  - `since`: When the work began; the clock runs from here until `durationMs` is known.
-  - `open`: Open while it works and closed to one line once it is done, unless the user or this says otherwise.
+- `AgentStepList`: plus the props of `<ol>`
+  - `steps: readonly AgentStep[]`: The steps in their order, each with its `id`, its state and what it does.
+- `AgentSteps`: plus the props of `<div>`
+  - `steps: readonly AgentStep[]`: The steps in their order, each with its `id`, its state and what it does.
+  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
+  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
+  - `runningLabel?: string`: The line over the steps while it works, in place of the built-in count of steps.
+  - `doneLabel?: string`: The line over the steps once all are done, in place of the built-in count of steps.
+  - `failedLabel?: string`: The line over the steps when one has failed.
+  - `open?: boolean`: Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done.
+  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
 
 ## Types
 
