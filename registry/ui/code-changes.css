@@ -235,10 +235,11 @@
     padding-block: var(--space-4);
   }
 
-  /* Ground and line of the change in hand stay with the view while its lines go sideways. */
+  /* Ground and line of the change in hand stay with the view while its lines go sideways. Last in the change,
+     it lies over its buttons and under what floats over the code. */
   .ui-code-changes__ground {
     position: absolute;
-    z-index: 4;
+    z-index: 3;
     inset-block: var(--space-2);
     inset-inline: 0;
     pointer-events: none;
@@ -348,7 +349,8 @@
     font-family: var(--font-body-latin);
   }
 
-  .ui-code-changes__foot::before {
+  .ui-code-changes__foot::before,
+  .ui-code-changes__foot::after {
     content: "";
     position: absolute;
     inset-inline: 0;
@@ -357,6 +359,11 @@
     background: linear-gradient(to top, var(--code-ground), transparent);
     opacity: var(--foot-fade, 0);
     pointer-events: none;
+  }
+
+  .ui-code-changes__foot::after {
+    inset-block: 100% auto;
+    background: linear-gradient(var(--code-ground), transparent);
   }
 
   .ui-code-changes__outcome {

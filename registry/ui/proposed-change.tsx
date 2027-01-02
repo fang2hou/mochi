@@ -746,26 +746,20 @@ export interface ChangeSummaryProps extends Omit<
   ComponentProps<"div">,
   "title"
 > {
-  /** The user's request in their own words, or the number of changes. With `onCurrentChange`, the position of the active change replaces it. */
+  /** The user's request in their own words, or the number of changes. */
   readonly title: string;
   /** The remaining unresolved locations in text order, each with an `id` and a name. */
   readonly places: readonly ChangedPlace[];
   /** `card` has its own background and border. `bar` uses the background of the surrounding footer or card. */
   readonly form?: "card" | "bar";
-  /** The ID of the active change. */
-  readonly current?: string | undefined;
-  /** Called with the ID of the previous or next change. Omit it to hide the navigation buttons. */
-  readonly onCurrentChange?: (id: string) => void;
   /** The resulting summary, such as an updated total. */
   readonly outcome?: string;
-  /** Called with the ID of the clicked location to scroll it into view. A `bar` lists the locations only when this is set. */
+  /** Called with the ID of the clicked location to scroll it into view. */
   readonly onPlace?: (id: string) => void;
   /** Called when all changes are accepted. Omit it to hide the button when nothing remains to accept in bulk. */
   readonly onTakeAll?: (() => void) | undefined;
   /** Called when all changes are rejected. */
   readonly onLeaveAll: () => void;
-  /** Shows the `changeKeys` shortcuts in tooltips. */
-  readonly showsKeys?: boolean;
   /** Overrides the default label of the accept-all button. */
   readonly takeAllLabel?: string;
   /** Overrides the default label of the reject-all button. */
@@ -844,22 +838,16 @@ export function ChangeSummary({
   title,
   places,
   form = "card",
-  current,
-  onCurrentChange,
   outcome,
   onPlace,
   onTakeAll,
   onLeaveAll,
-  showsKeys = false,
   takeAllLabel,
   leaveAllLabel,
   className,
   ...rest
 }: ChangeSummaryProps) {
   const text = useChangeText();
-  const at = places.findIndex(({ id }) => id === current);
-  const showsSteps = onCurrentChange !== undefined;
-  const showsPlaces = form === "card" || onPlace !== undefined;
   return (
     <div
       role="group"
@@ -871,49 +859,34 @@ export function ChangeSummary({
         className,
       )}
       data-form={form}
-      data-steps={showsSteps || undefined}
     >
-      {showsSteps && (
-        <ChangeSteps {...{ places, current, onCurrentChange, showsKeys }} />
-      )}
       <div className="ui-change-summary__text">
-        <strong className="ui-change-summary__title ui-tabular">
-          {showsSteps ? (
-            <TextMorph
-              text={at === -1 ? title : `${at + 1} / ${places.length}`}
-            />
-          ) : (
-            title
+        <strong className="ui-change-summary__title">{title}</strong>
+        <ul className="ui-change-summary__places">
+          {places.map(({ id, label }) => (
+            <li key={id}>
+              <button
+                type="button"
+                className={`ui-change-summary__place ${pressClass}`}
+                onClick={() => onPlace?.(id)}
+              >
+                {label}
+              </button>
+            </li>
+          ))}
+          {outcome !== undefined && (
+            <li className="ui-change-summary__outcome ui-tabular">
+              <TextMorph text={outcome} />
+            </li>
           )}
-        </strong>
-        {(showsPlaces || outcome !== undefined) && (
-          <ul className="ui-change-summary__places">
-            {showsPlaces &&
-              places.map(({ id, label }) => (
-                <li key={id}>
-                  <button
-                    type="button"
-                    className={`ui-change-summary__place ${pressClass}`}
-                    onClick={() => onPlace?.(id)}
-                  >
-                    {label}
-                  </button>
-                </li>
-              ))}
-            {outcome !== undefined && (
-              <li className="ui-change-summary__outcome ui-tabular">
-                <TextMorph text={outcome} />
-              </li>
-            )}
-          </ul>
-        )}
+        </ul>
       </div>
       <div className="ui-change-summary__actions ui-button-row">
         <Button tone="quiet" onClick={onLeaveAll}>
           {leaveAllLabel ?? text.leaveAll}
         </Button>
         {onTakeAll !== undefined && (
-          <Button tone={at === -1 ? "primary" : "quiet"} onClick={onTakeAll}>
+          <Button tone="primary" onClick={onTakeAll}>
             {takeAllLabel ?? text.takeAll}
           </Button>
         )}

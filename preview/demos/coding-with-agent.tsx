@@ -17,11 +17,13 @@ import {
   useRef,
   useState,
 } from "react";
+import { ActionBar } from "../../registry/ui/action-bar";
 import { ActivityRow } from "../../registry/ui/activity-row";
 import { AgentIcon } from "../../registry/ui/agent-icons";
 import { AgentSteps } from "../../registry/ui/agent-steps";
 import { Approval } from "../../registry/ui/approval";
 import { Button, IconButton } from "../../registry/ui/button";
+import { ChangeBar } from "../../registry/ui/change-bar";
 import { changeKeys } from "../../registry/ui/change-in-text";
 import {
   ChatThread,
@@ -63,7 +65,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "../../registry/ui/popover";
-import { ChangeList, ChangeSummary } from "../../registry/ui/proposed-change";
+import { ChangeList } from "../../registry/ui/proposed-change";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -1289,6 +1291,15 @@ function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
   const thread = useRef<ChatThreadActions>(null);
   const lastRun = useRef(runs.length);
   const room = useRef({ filesAreShown, side });
+  const codeView = useRef<HTMLDivElement>(null);
+  const pathInView = useRef(path);
+  // A file opened by its name begins at its top; a change or a place in it comes into view by itself.
+  useLayoutEffect(() => {
+    const isOther = pathInView.current !== path;
+    pathInView.current = path;
+    if (isOther && current === undefined && shownLines === undefined)
+      codeView.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [path, current, shownLines]);
 
   // What answers a decision in the code, or comes once plan and steps have folded, is read from its beginning.
   const last = entries.at(-1);
@@ -1541,6 +1552,10 @@ function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
       await wait(900);
       if (!isWanted()) return;
       if (failures === 0) setTerminalIsOpen(false);
+    } else if (!chatIsSeen) {
+      // The way to the summary stands where the bar still says that all is decided.
+      await wait(2800);
+      if (!isWanted()) return;
     }
     say({
       id: crypto.randomUUID(),
@@ -2057,26 +2072,84 @@ function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
 
   const chatIsSeen = isPhone ? chatIsOpen : showsChat;
   const running = steps.at(-1);
-  const isDeciding = isReview && ready.length > 0;
-  const nextAct =
-    phase === "calm" && !chatIsSeen
-      ? { id: "ask", label: t.askAgent, icon: AgentIcon, does: showChat }
-      : asks && !chatIsSeen
-        ? { id: "asks", label: t.needsLeave, icon: AgentIcon, does: showChat }
-        : phase === "running" && !asks && !follows
-          ? {
-              id: "follow",
-              label: t.follow,
-              icon: PencilLine,
-              does: () => {
-                setFollows(true);
-                const at = running && changeOfStep[running.id];
-                if (at !== undefined) goTo(at);
-              },
-            }
-          : last?.kind === "done" && !chatIsSeen
-            ? { id: "sum", label: t.toSummary, icon: AgentIcon, does: showChat }
-            : undefined;
+  const acts = [
+    {
+      id: "ask",
+      isDue: phase === "calm" && !chatIsSeen,
+      label: t.askAgent,
+      icon: AgentIcon,
+      does: showChat,
+    },
+    {
+      id: "asks",
+      isDue: asks && !chatIsSeen,
+      label: t.needsLeave,
+      icon: AgentIcon,
+      does: showChat,
+    },
+    {
+      id: "follow",
+      isDue: phase === "running" && !asks && !follows,
+      label: t.follow,
+      icon: PencilLine,
+      does: () => {
+        setFollows(true);
+        const at = running && changeOfStep[running.id];
+        if (at !== undefined) goTo(at);
+      },
+    },
+    {
+      id: "sum",
+      isDue: last?.kind === "done" && !chatIsSeen,
+      label: t.toSummary,
+      icon: AgentIcon,
+      does: showChat,
+    },
+  ];
+  const foot = (
+    <>
+      <ChangeBar
+        showsKeys
+        title={t.open(ready.length)}
+        places={
+          isReview
+            ? ready.map(({ id }) => ({ id, label: t.changes[id].label }))
+            : []
+        }
+        working={isReview && open.length > ready.length}
+        current={current}
+        onCurrentChange={goTo}
+        leaveAllLabel={t.leaveAll}
+        onLeaveAll={() =>
+          settle(
+            ready.map(({ id }) => id),
+            "left",
+          )
+        }
+        onTakeAll={() =>
+          settle(
+            ready.map(({ id }) => id),
+            "taken",
+          )
+        }
+      />
+      {acts.map(({ id, isDue, label, icon, does }) => (
+        <ActionBar
+          key={id}
+          open={isDue}
+          style={{ justifySelf: isPhone ? "end" : "center" }}
+        >
+          <Button
+            tone={id === "follow" ? "secondary" : "primary"}
+            leading={<Icon icon={icon} />}
+            onClick={does}
+          >
+            {label}
+          </Button>
+        </ActionBar>
+      ))}
+    </>
+  );
 
   const ownChanges = changes.filter((each) => each.path === path);
   const toTake = ownChanges.filter((each) => isOpen(each) && !each.working);
@@ -2190,12 +2263,12 @@ function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
           </Toggle>
         )}
       </div>
-      <ContentTransition
-        value={path}
-        animateHeight={false}
+      <ScrollArea
+        viewportRef={codeView}
+        foot={foot}
         style={{ flex: 1, minHeight: 0 }}
       >
-        <ScrollArea style={{ height: "100%" }}>
+        <ContentTransition value={path} animateHeight={false}>
           <CodeChanges
             label={path}
             code={codeOf(path)}
@@ -2237,8 +2310,8 @@ function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
             })}
             style={{ padding: "var(--space-4) var(--space-4) var(--space-16)" }}
           />
-        </ScrollArea>
-      </ContentTransition>
+        </ContentTransition>
+      </ScrollArea>
     </div>
   );
 
@@ -2315,29 +2388,6 @@ function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
           style={{ position: "relative", height: "100%" }}
         >
           {editor}
-          <div
-            style={{
-              position: "absolute",
-              insetBlockEnd: "var(--space-8)",
-              insetInline: 0,
-              display: "grid",
-              justifyItems: "center",
-              pointerEvents: "none",
-            }}
-          >
-            <ContentTransition value={nextAct?.id ?? "none"}>
-              {nextAct && (
-                <Button
-                  tone={nextAct.id === "follow" ? "secondary" : "primary"}
-                  leading={<Icon icon={nextAct.icon} />}
-                  onClick={nextAct.does}
-                  style={{ pointerEvents: "auto" }}
-                >
-                  {nextAct.label}
-                </Button>
-              )}
-            </ContentTransition>
-          </div>
         </ResizablePanel>
         <ResizableHandle disabled={isPhone && !terminalIsOpen} />
         <ResizablePanel
@@ -2352,37 +2402,6 @@ function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
           {terminal}
         </ResizablePanel>
       </ResizablePanelGroup>
-      {isDeciding && (
-        <div
-          style={{
-            padding: "var(--space-5) var(--space-8)",
-            borderBlockStart: "1px solid var(--color-border)",
-          }}
-        >
-          <ChangeSummary
-            form="bar"
-            showsKeys
-            title={t.open(ready.length)}
-            places={ready.map(({ id }) => ({ id, label: t.changes[id].label }))}
-            current={current}
-            onCurrentChange={goTo}
-            leaveAllLabel={t.leaveAll}
-            onLeaveAll={() =>
-              settle(
-                ready.map(({ id }) => id),
-                "left",
-              )
-            }
-            onTakeAll={() =>
-              settle(
-                ready.map(({ id }) => id),
-                "taken",
-              )
-            }
-            style={{ minHeight: 40 }}
-          />
-        </div>
-      )}
     </div>
   );
 

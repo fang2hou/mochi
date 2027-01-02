@@ -8659,11 +8659,13 @@
       "categories": ["screens", "assisted"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
+        "fang2hou/mochi/action-bar",
         "fang2hou/mochi/activity-row",
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/agent-steps",
         "fang2hou/mochi/approval",
         "fang2hou/mochi/button",
+        "fang2hou/mochi/change-bar",
         "fang2hou/mochi/change-in-text",
         "fang2hou/mochi/chat-thread",
         "fang2hou/mochi/code-block",

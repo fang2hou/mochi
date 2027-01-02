@@ -19,11 +19,13 @@ import {
   useRef,
   useState,
 } from "react";
+import { ActionBar } from "@/registry/mochi/ui/action-bar";
 import { ActivityRow } from "@/registry/mochi/ui/activity-row";
 import { AgentIcon } from "@/registry/mochi/ui/agent-icons";
 import { AgentSteps } from "@/registry/mochi/ui/agent-steps";
 import { Approval } from "@/registry/mochi/ui/approval";
 import { Button, IconButton } from "@/registry/mochi/ui/button";
+import { ChangeBar } from "@/registry/mochi/ui/change-bar";
 import { changeKeys } from "@/registry/mochi/ui/change-in-text";
 import {
   ChatThread,
@@ -65,7 +67,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/registry/mochi/ui/popover";
-import { ChangeList, ChangeSummary } from "@/registry/mochi/ui/proposed-change";
+import { ChangeList } from "@/registry/mochi/ui/proposed-change";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -906,6 +908,15 @@ export function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
   const thread = useRef<ChatThreadActions>(null);
   const lastRun = useRef(runs.length);
   const room = useRef({ filesAreShown, side });
+  const codeView = useRef<HTMLDivElement>(null);
+  const pathInView = useRef(path);
+  // A file opened by its name begins at its top; a change or a place in it comes into view by itself.
+  useLayoutEffect(() => {
+    const isOther = pathInView.current !== path;
+    pathInView.current = path;
+    if (isOther && current === undefined && shownLines === undefined)
+      codeView.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [path, current, shownLines]);
 
   // What answers a decision in the code, or comes once plan and steps have folded, is read from its beginning.
   const last = entries.at(-1);
@@ -1199,6 +1210,10 @@ export function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
       await wait(900);
       if (!isWanted()) return;
       if (failures === 0) setTerminalIsOpen(false);
+    } else if (!chatIsSeen) {
+      // The way to the summary stands where the bar still says that all is decided.
+      await wait(2800);
+      if (!isWanted()) return;
     }
     say({
       id: crypto.randomUUID(),
@@ -1884,36 +1899,129 @@ export function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
 
   const chatIsSeen = isPhone ? chatIsOpen : showsChat;
   const running = steps.at(-1);
-  const isDeciding = isReview && ready.length > 0;
-  const nextAct =
-    phase === "calm" && !chatIsSeen
-      ? { id: "ask", label: "Ask the agent", icon: AgentIcon, does: showChat }
-      : asks && !chatIsSeen
-        ? {
-            id: "asks",
-            label: "The agent needs your OK to run the tests",
-            icon: AgentIcon,
-            does: showChat,
-          }
-        : phase === "running" && !asks && !follows
-          ? {
-              id: "follow",
-              label: "Go to current edit",
-              icon: PencilLine,
-              does: () => {
-                setFollows(true);
-                const at = running && changeOfStep[running.id];
-                if (at !== undefined) goTo(at);
-              },
-            }
-          : last?.kind === "done" && !chatIsSeen
-            ? {
-                id: "sum",
-                label: "Show summary",
-                icon: AgentIcon,
-                does: showChat,
-              }
-            : undefined;
+  const acts = [
+    {
+      id: "ask",
+      isDue: phase === "calm" && !chatIsSeen,
+      label: "Ask the agent",
+      icon: AgentIcon,
+      does: showChat,
+    },
+    {
+      id: "asks",
+      isDue: asks && !chatIsSeen,
+      label: "The agent needs your OK to run the tests",
+      icon: AgentIcon,
+      does: showChat,
+    },
+    {
+      id: "follow",
+      isDue: phase === "running" && !asks && !follows,
+      label: "Go to current edit",
+      icon: PencilLine,
+      does: () => {
+        setFollows(true);
+        const at = running && changeOfStep[running.id];
+        if (at !== undefined) goTo(at);
+      },
+    },
+    {
+      id: "sum",
+      isDue: last?.kind === "done" && !chatIsSeen,
+      label: "Show summary",
+      icon: AgentIcon,
+      does: showChat,
+    },
+  ];
+  const foot = (
+    <>
+      <ChangeBar
+        showsKeys
+        title={
+          ready.length === 1 ? "1 suggestion" : `${ready.length} suggestions`
+        }
+        places={
+          isReview
+            ? ready.map(({ id }) => ({
+                id,
+                label: {
+                  round: {
+                    label: "Round once",
+                    reason:
+                      "Each night was rounded on its own, which added up to 2 cents too much. Now the total is rounded once, and down, as on the receipt.",
+                    first: "Rounds the total once, to the nearest cent.",
+                    outcome: "Gives $44.42 for 3 nights, and the test failed",
+                    outcomeByHand:
+                      "Gives $44.42 for 3 nights, still 1 cent too much",
+                    redone:
+                      "Rounds down right where the total is worked out, without a function of its own.",
+                  },
+                  check: {
+                    label: "Expected amount",
+                    reason:
+                      "This test took the wrong result for the right amount.",
+                  },
+                  cases: {
+                    label: "Test for 1 to 3 nights",
+                    reason:
+                      "Makes sure the discount matches the receipt to the cent, however many nights.",
+                    redone:
+                      "Also covers 7 nights, so longer stays are checked too.",
+                  },
+                  row: {
+                    label: "Discount row",
+                    reason:
+                      "There is no discount per night any more, so it gets one row above the total.",
+                    redone: "The row now says how many percent it is.",
+                  },
+                  columns: {
+                    label: "Column widths",
+                    reason:
+                      "The discount column is gone, so this fits the two that are left.",
+                  },
+                  note: {
+                    label: "README",
+                    reason:
+                      "It still said that every night is rounded on its own.",
+                  },
+                }[id].label,
+              }))
+            : []
+        }
+        working={isReview && open.length > ready.length}
+        current={current}
+        onCurrentChange={goTo}
+        leaveAllLabel="Keep all as is"
+        onLeaveAll={() =>
+          settle(
+            ready.map(({ id }) => id),
+            "left",
+          )
+        }
+        onTakeAll={() =>
+          settle(
+            ready.map(({ id }) => id),
+            "taken",
+          )
+        }
+      />
+      {acts.map(({ id, isDue, label, icon, does }) => (
+        <ActionBar
+          key={id}
+          open={isDue}
+          style={{ justifySelf: isPhone ? "end" : "center" }}
+        >
+          <Button
+            tone={id === "follow" ? "secondary" : "primary"}
+            leading={<Icon icon={icon} />}
+            onClick={does}
+          >
+            {label}
+          </Button>
+        </ActionBar>
+      ))}
+    </>
+  );
 
   const ownChanges = changes.filter((each) => each.path === path);
   const toTake = ownChanges.filter((each) => isOpen(each) && !each.working);
@@ -2027,12 +2135,12 @@ export function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
           </Toggle>
         )}
       </div>
-      <ContentTransition
-        value={path}
-        animateHeight={false}
+      <ScrollArea
+        viewportRef={codeView}
+        foot={foot}
         style={{ flex: 1, minHeight: 0 }}
       >
-        <ScrollArea style={{ height: "100%" }}>
+        <ContentTransition value={path} animateHeight={false}>
           <CodeChanges
             label={path}
             code={codeOf(path)}
@@ -2074,8 +2182,8 @@ export function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
             })}
             style={{ padding: "var(--space-4) var(--space-4) var(--space-16)" }}
           />
-        </ScrollArea>
-      </ContentTransition>
+        </ContentTransition>
+      </ScrollArea>
     </div>
   );
 
@@ -2150,29 +2258,6 @@ export function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
           style={{ position: "relative", height: "100%" }}
         >
           {editor}
-          <div
-            style={{
-              position: "absolute",
-              insetBlockEnd: "var(--space-8)",
-              insetInline: 0,
-              display: "grid",
-              justifyItems: "center",
-              pointerEvents: "none",
-            }}
-          >
-            <ContentTransition value={nextAct?.id ?? "none"}>
-              {nextAct && (
-                <Button
-                  tone={nextAct.id === "follow" ? "secondary" : "primary"}
-                  leading={<Icon icon={nextAct.icon} />}
-                  onClick={nextAct.does}
-                  style={{ pointerEvents: "auto" }}
-                >
-                  {nextAct.label}
-                </Button>
-              )}
-            </ContentTransition>
-          </div>
         </ResizablePanel>
         <ResizableHandle disabled={isPhone && !terminalIsOpen} />
         <ResizablePanel
@@ -2187,84 +2272,6 @@ export function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
           {terminal}
         </ResizablePanel>
       </ResizablePanelGroup>
-      {isDeciding && (
-        <div
-          style={{
-            padding: "var(--space-5) var(--space-8)",
-            borderBlockStart: "1px solid var(--color-border)",
-          }}
-        >
-          <ChangeSummary
-            form="bar"
-            showsKeys
-            title={
-              ready.length === 1
-                ? "1 suggestion"
-                : `${ready.length} suggestions`
-            }
-            places={ready.map(({ id }) => ({
-              id,
-              label: {
-                round: {
-                  label: "Round once",
-                  reason:
-                    "Each night was rounded on its own, which added up to 2 cents too much. Now the total is rounded once, and down, as on the receipt.",
-                  first: "Rounds the total once, to the nearest cent.",
-                  outcome: "Gives $44.42 for 3 nights, and the test failed",
-                  outcomeByHand:
-                    "Gives $44.42 for 3 nights, still 1 cent too much",
-                  redone:
-                    "Rounds down right where the total is worked out, without a function of its own.",
-                },
-                check: {
-                  label: "Expected amount",
-                  reason:
-                    "This test took the wrong result for the right amount.",
-                },
-                cases: {
-                  label: "Test for 1 to 3 nights",
-                  reason:
-                    "Makes sure the discount matches the receipt to the cent, however many nights.",
-                  redone:
-                    "Also covers 7 nights, so longer stays are checked too.",
-                },
-                row: {
-                  label: "Discount row",
-                  reason:
-                    "There is no discount per night any more, so it gets one row above the total.",
-                  redone: "The row now says how many percent it is.",
-                },
-                columns: {
-                  label: "Column widths",
-                  reason:
-                    "The discount column is gone, so this fits the two that are left.",
-                },
-                note: {
-                  label: "README",
-                  reason:
-                    "It still said that every night is rounded on its own.",
-                },
-              }[id].label,
-            }))}
-            current={current}
-            onCurrentChange={goTo}
-            leaveAllLabel="Keep all as is"
-            onLeaveAll={() =>
-              settle(
-                ready.map(({ id }) => id),
-                "left",
-              )
-            }
-            onTakeAll={() =>
-              settle(
-                ready.map(({ id }) => id),
-                "taken",
-              )
-            }
-            style={{ minHeight: 40 }}
-          />
-        </div>
-      )}
     </div>
   );
 

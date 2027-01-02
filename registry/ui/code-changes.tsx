@@ -394,7 +394,6 @@ function Changed({
       }}
       onPointerLeave={() => actions.point(undefined)}
     >
-      <span className="ui-code-changes__ground" aria-hidden />
       {hasHead && (
         <div className="ui-code-changes__head ui-content">
           <div className="ui-code-changes__told">
@@ -536,6 +535,7 @@ function Changed({
           </ChangeCard>
         </div>
       )}
+      <span className="ui-code-changes__ground" aria-hidden />
     </section>
   );
 }

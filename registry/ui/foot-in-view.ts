@@ -5,7 +5,8 @@ const fadeWithin = 24;
 
 // Keeps the foot of a box in view while the box goes on below it, and never lifts it above `least`, counted from the top
 // of the box. A sticky foot cannot do so where something between it and the scroller scrolls sideways. The box is what
-// `offsetTop` of the foot is measured from. Its `::before` shows while it is lifted, for a fade over what goes on below it.
+// `offsetTop` of the foot is measured from. Its `::before` and `::after` show while it is lifted, for
+// fades over what goes on above and below it.
 export function keepFootInView(
   foot: HTMLElement,
   box: HTMLElement,
@@ -61,11 +62,9 @@ export function keepFootInView(
         if (lifted.length === 0)
           lifted = [
             foot.animate(lifts, { timeline, fill: "both" }),
-            foot.animate(fades, {
-              timeline,
-              fill: "both",
-              pseudoElement: "::before",
-            }),
+            ...["::before", "::after"].map((pseudoElement) =>
+              foot.animate(fades, { timeline, fill: "both", pseudoElement }),
+            ),
           ];
         else
           for (const [index, { effect }] of lifted.entries())
