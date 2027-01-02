@@ -14,7 +14,6 @@ export default {
     },
     scenes: "Scénarios",
     restart: "Recommencer",
-    questions: "Aller au message",
     greeting: "Comment puis-je vous aider aujourd’hui ?",
     greetingNote:
       "Je peux consulter vos fichiers, vos e-mails et votre agenda. Je vous demanderai toujours confirmation avant d’envoyer ou de modifier quoi que ce soit.",

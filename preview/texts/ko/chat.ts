@@ -10,7 +10,6 @@ export default {
     groups: { today: "오늘", yesterday: "어제", earlier: "지난주" },
     scenes: "시나리오",
     restart: "처음부터 다시",
-    questions: "메시지로 이동",
     greeting: "오늘 어떤 일을 도와드릴까요?",
     greetingNote:
       "파일과 이메일, 캘린더를 확인할 수 있어요. 메일을 보내거나 일정을 바꾸기 전에는 항상 먼저 여쭤볼게요.",

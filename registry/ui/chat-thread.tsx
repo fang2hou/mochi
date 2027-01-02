@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, TableOfContents } from "lucide-react";
 import {
   type ComponentProps,
   type ReactNode,
@@ -12,7 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Button } from "./button";
+import { Button, IconButton } from "./button";
 import {
   type ChatScroll,
   type ChatThreadStart,
@@ -20,9 +20,19 @@ import {
 } from "./chat-scroll";
 import { type LatestPlace, watchLatestPlace } from "./chat-latest";
 import { Icon } from "./icon";
+import {
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuTrigger,
+} from "./menu";
 import { classes, type PartProps, usePart } from "./part";
+import { presenceProps, usePresence } from "./presence";
 import { ScrollArea } from "./scroll-area";
 import { Spinner } from "./spinner";
+import { LimitedText, type TextLines } from "./text-lines";
 import { useUiText } from "./ui-text";
 import "./chat-thread.css";
 
@@ -33,6 +43,8 @@ export interface ChatThreadActions {
   readonly scrollToEnd: () => void;
   // Brings a message to the top and marks it for a moment. False when it is not in the thread.
   readonly scrollToMessage: (id: string) => boolean;
+  // Which of these messages the reader is at: the last one that has come to the top.
+  readonly currentMessage: (among: readonly string[]) => string | undefined;
   // Said before a change the reader has asked for in the middle of the text, such as another version of a message:
   // what they are looking at keeps its place, also at the end.
   readonly keepPosition: () => void;
@@ -171,6 +183,7 @@ export function ChatThread({
     () => ({
       scrollToEnd: () => scroll.current?.toEnd(),
       scrollToMessage: (id) => scroll.current?.toMessage(id) ?? false,
+      currentMessage: (among) => scroll.current?.currentAmong(among),
       keepPosition: () => scroll.current?.stay(),
     }),
     [],
@@ -311,4 +324,132 @@ export function ChatThreadItem({
     "data-starts-turn": startsTurn || undefined,
   };
   return usePart("div", "ui-chat-thread__item", props);
+}
+
+export interface ChatQuestion {
+  // The `message` of its `ChatThreadItem`.
+  readonly message: string;
+  readonly text: string;
+  // Stands above it where a part of the conversation begins, such as a day.
+  readonly heading?: string;
+}
+
+export type ChatThreadQuestionsProps = Omit<
+  ComponentProps<typeof IconButton>,
+  "label" | "children"
+> & {
+  /** The `actionsRef` of the `ChatThread` the questions belong to. */
+  readonly thread: RefObject<ChatThreadActions | null>;
+  /**
+   * User questions in thread order, each with the `message` of its `ChatThreadItem`, its `text`, and an optional
+   * `heading` such as a date. With fewer than two the button is not shown.
+   */
+  readonly questions: readonly ChatQuestion[];
+  /**
+   * Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.
+   */
+  readonly lines?: TextLines;
+  /** Overrides the default accessible name. */
+  readonly label?: string;
+};
+
+function parted(
+  questions: readonly ChatQuestion[],
+): readonly (readonly ChatQuestion[])[] {
+  const parts: ChatQuestion[][] = [];
+  for (const question of questions) {
+    const last = parts.at(-1);
+    if (last === undefined || question.heading !== undefined)
+      parts.push([question]);
+    else last.push(question);
+  }
+  return parts;
+}
+
+// The menu begins at the question one is at, which a long one would otherwise hide.
+function showInMenu(item: HTMLElement | null) {
+  requestAnimationFrame(() => {
+    item?.focus({ preventScroll: true });
+    item?.scrollIntoView({ block: "nearest" });
+  });
+}
+
+// A button for the head of a conversation: everything one has asked, and a press goes there.
+export function ChatThreadQuestions({
+  thread,
+  questions,
+  lines = 2,
+  label,
+  ...rest
+}: ChatThreadQuestionsProps) {
+  const text = useUiText(
+    {
+      ja: { label: "質問の一覧" },
+      zh: { label: "提问目录" },
+      "zh-Hant": { label: "提問目錄" },
+      ko: { label: "질문 목록" },
+      fr: { label: "Vos questions" },
+      en: { label: "Your questions" },
+    },
+    { label },
+  );
+  const [current, setCurrent] = useState<string>();
+  const chosen = useRef<string>(undefined);
+  const { mounted, closing } = usePresence(
+    questions.length > 1,
+    "--duration-screen",
+  );
+  if (!mounted) return null;
+  return (
+    <span className="ui-chat-questions__place" {...presenceProps(closing)}>
+      {/* The menu gives the focus back as it closes, and only then can the message take it. */}
+      <Menu
+        onOpenChange={(open) => {
+          if (!open) return;
+          const ids = questions.map(({ message }) => message);
+          setCurrent(thread.current?.currentMessage(ids));
+        }}
+        onOpenChangeComplete={(open) => {
+          if (open || chosen.current === undefined) return;
+          thread.current?.scrollToMessage(chosen.current);
+          chosen.current = undefined;
+        }}
+      >
+        <MenuTrigger
+          render={
+            <IconButton tone="plain" {...rest} label={text.label}>
+              <Icon icon={TableOfContents} size={20} />
+            </IconButton>
+          }
+        />
+        <MenuContent label={text.label} className="ui-chat-questions">
+          {parted(questions).map((part) => (
+            <MenuGroup key={part[0]?.message}>
+              {part[0]?.heading !== undefined && (
+                <MenuGroupLabel>{part[0].heading}</MenuGroupLabel>
+              )}
+              {part.map(({ message, text: question }) => {
+                const isCurrent = message === current;
+                return (
+                  <MenuItem
+                    key={message}
+                    ref={isCurrent ? showInMenu : undefined}
+                    aria-current={isCurrent ? "location" : undefined}
+                    className="ui-chat-questions__item"
+                    onClick={() => {
+                      chosen.current = message;
+                    }}
+                  >
+                    <LimitedText lines={lines}>
+                      <span>{question}</span>
+                    </LimitedText>
+                  </MenuItem>
+                );
+              })}
+            </MenuGroup>
+          ))}
+        </MenuContent>
+      </Menu>
+    </span>
+  );
 }

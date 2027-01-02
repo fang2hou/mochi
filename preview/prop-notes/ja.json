@@ -1414,5 +1414,9 @@
   "The number of changes, such as “8 suggestions”. The position of the active change replaces it.": "「提案 8件」のような変更の件数です。変更を選択している間は、その位置に切り替わります。",
   "Called when all changes are accepted. Omit it to disable the button when nothing remains to accept in bulk.": "すべての変更が一括承認されたときに呼ばれます。一括承認できる残り項目がない場合は、省略してボタンを無効にします。",
   "Keeps the bar in place while the agent rewrites the last remaining change.": "最後に残った変更をエージェントが書き直している間も、バーを表示し続けます。",
-  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "すべての変更を確認し終えたあと、バーが消える前に少しの間表示する文です。"
+  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "すべての変更を確認し終えたあと、バーが消える前に少しの間表示する文です。",
+  "The sources in the order of their numbers, so `[1]` is the first. A number without a source is left out. Inside another `ProseCitations` it defaults to the sources of that one.": "番号順の出典。`[1]` が先頭の出典を指します。該当する出典のない番号は表示されません。別の `ProseCitations` の中では、外側の出典が既定値になります。",
+  "Text or plain elements such as `p`, `li`, and `strong` with `[1]`, `[1][2]`, or `[1, 2]` in their text. Inside your own components, such as those of a Markdown renderer, wrap the children in another `ProseCitations`.": "文字列、または `p`、`li`、`strong` などの要素。文中に `[1]`、`[1][2]`、`[1, 2]` と書きます。Markdown レンダラーなど独自のコンポーネントの中では、子要素をもう一つの `ProseCitations` で囲みます。",
+  "The `actionsRef` of the `ChatThread` the questions belong to.": "質問が含まれる `ChatThread` の `actionsRef` に渡した ref。",
+  "User questions in thread order, each with the `message` of its `ChatThreadItem`, its `text`, and an optional `heading` such as a date. With fewer than two the button is not shown.": "会話の順に並べたユーザーの質問。それぞれに `ChatThreadItem` の `message` と `text` を指定し、日付などの `heading` も付けられます。2件未満ではボタンを表示しません。"
 }

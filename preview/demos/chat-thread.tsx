@@ -5,6 +5,7 @@ import {
   ChatThread,
   type ChatThreadActions,
   ChatThreadItem,
+  ChatThreadQuestions,
 } from "../../registry/ui/chat-thread";
 import { Composer } from "../../registry/ui/composer";
 import { DateLabel } from "../../registry/ui/date-label";
@@ -64,6 +65,25 @@ export const texts = defineTexts({
       "数量の変更を希望されたお客さまが2名いらっしゃいます。午前中に担当者から連絡すれば、本日の出荷に間に合います。",
       "急ぎの注文はありませんでした。",
     ],
+    questions: "質問への移動",
+    questionsNote:
+      "右上のボタンで質問の一覧が開き、選ぶとその質問まで移動します。",
+    room: "会議室の準備",
+    yesterday: "昨日",
+    today: "今日",
+    seats: "3階の空き部屋には何人入れますか？",
+    buying:
+      "モニターとカメラ、ホワイトボードを置きたいです。今月の予算で買えるのが2つまでだとしたら、どれを先に買って、どれを春まで待てばいいですか？",
+    approval: "購入の承認は誰にもらえばいいですか？",
+    ready: "いつから使えそうですか？",
+    seatsReply:
+      "机を囲むなら8人、棚を置かなければ12人まで入れます。広さは4.2m×5.6mで、ドアは外開きです。",
+    buyingReply:
+      "先にモニターとカメラを買うのがおすすめです。会議の半分には、社外や在宅の参加者がいます。ホワイトボードは、倉庫にあるキャスター付きのものをしばらく使えます。",
+    approvalReply:
+      "10万円を超えるので、部長の承認が必要です。申請書に見積書を添えておくと、確認が一度で済みます。",
+    readyReply:
+      "1月20日ごろの見込みです。納品までに10日、設置に半日かかります。",
   },
   zh: {
     basic: "基本用法",
@@ -97,6 +117,23 @@ export const texts = defineTexts({
       "有两位客户希望修改数量，上午联系的话还赶得上今天发货。",
       "没有加急订单。",
     ],
+    questions: "跳转到提问",
+    questionsNote: "点击右上角的按钮打开提问目录，选中一条即可跳到对应位置。",
+    room: "布置会议室",
+    yesterday: "昨天",
+    today: "今天",
+    seats: "三楼那间空房间能坐多少人？",
+    buying:
+      "想放显示屏、摄像头和白板。如果这个月的预算只够买两样，应该先买哪两样，哪样可以等到开春再说？",
+    approval: "采购要找谁审批？",
+    ready: "大概什么时候能用上？",
+    seatsReply:
+      "围着桌子坐能坐 8 人，不放柜子的话能坐 12 人。房间长 5.6 米、宽 4.2 米，门朝外开。",
+    buyingReply:
+      "建议先买显示屏和摄像头，因为有一半的会议都有人远程参加。白板可以先用仓库里那块带轮子的，目前没人在用。",
+    approvalReply:
+      "金额超过 5,000 元，需要部门负责人审批。申请时附上报价单，一次就能审完。",
+    readyReply: "预计 1 月 20 日前后。送货要 10 天，安装半天就够了。",
   },
   en: {
     basic: "Basic",
@@ -131,6 +168,25 @@ export const texts = defineTexts({
       "Two customers would like to change their quantities. If someone calls them this morning, today’s shipment can still be adjusted.",
       "No rush orders came in.",
     ],
+    questions: "Jump to a question",
+    questionsNote:
+      "The button at the top right lists every question, and choosing one scrolls to it.",
+    room: "Meeting room setup",
+    yesterday: "Yesterday",
+    today: "Today",
+    seats: "How many people fit in the empty room on the third floor?",
+    buying:
+      "We’d like a screen, a camera, and a whiteboard in there. If this month’s budget only covers two of them, which should we buy first, and what can wait until spring?",
+    approval: "Who needs to approve the order?",
+    ready: "When could we start using the room?",
+    seatsReply:
+      "Eight around a table, or twelve without the cabinet. The room is 14 by 18 feet, and the door opens outward.",
+    buyingReply:
+      "Start with the screen and the camera, since half of your meetings have someone joining remotely. For now, you can use the whiteboard on wheels that’s in storage.",
+    approvalReply:
+      "Your department head, because it’s over $1,000. Attach the quote to the request so it only needs one review.",
+    readyReply:
+      "Around January 20. Delivery takes ten days, and installation takes half a day.",
   },
 });
 
@@ -339,6 +395,84 @@ function LongConversation() {
   );
 }
 
+function JumpToQuestion() {
+  const t = useTexts(texts);
+  const thread = useRef<ChatThreadActions>(null);
+  return (
+    <div style={{ ...frame, height: 420 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "var(--space-4) var(--space-8)",
+          borderBottom: "1px solid var(--color-border)",
+        }}
+      >
+        <strong>{t.room}</strong>
+        <ChatThreadQuestions
+          thread={thread}
+          tooltipAlign="end"
+          questions={[
+            { message: "ask-0", text: t.seats, heading: t.yesterday },
+            { message: "ask-1", text: t.buying },
+            { message: "ask-2", text: t.approval, heading: t.today },
+            { message: "ask-3", text: t.ready },
+          ]}
+        />
+      </div>
+      <ChatThread actionsRef={thread}>
+        <ChatThreadItem message="yesterday">
+          <Marker line>{t.yesterday}</Marker>
+        </ChatThreadItem>
+        <ChatThreadItem message="ask-0" startsTurn>
+          <Message from="user">
+            <MessageContent>{t.seats}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="reply-0">
+          <Message from="agent">
+            <MessageContent>{t.seatsReply}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="ask-1" startsTurn>
+          <Message from="user">
+            <MessageContent>{t.buying}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="reply-1">
+          <Message from="agent">
+            <MessageContent>{t.buyingReply}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="today">
+          <Marker line>{t.today}</Marker>
+        </ChatThreadItem>
+        <ChatThreadItem message="ask-2" startsTurn>
+          <Message from="user">
+            <MessageContent>{t.approval}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="reply-2">
+          <Message from="agent">
+            <MessageContent>{t.approvalReply}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="ask-3" startsTurn>
+          <Message from="user">
+            <MessageContent>{t.ready}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+        <ChatThreadItem message="reply-3">
+          <Message from="agent">
+            <MessageContent>{t.readyReply}</MessageContent>
+          </Message>
+        </ChatThreadItem>
+      </ChatThread>
+    </div>
+  );
+}
+
 export default function ChatThreadDemo() {
   const t = useTexts(texts);
   return (
@@ -351,6 +485,12 @@ export default function ChatThreadDemo() {
         of={FromQuestionToAnswer}
       />
       <Example title={t.long} note={t.longNote} flush of={LongConversation} />
+      <Example
+        title={t.questions}
+        note={t.questionsNote}
+        flush
+        of={JumpToQuestion}
+      />
     </Examples>
   );
 }

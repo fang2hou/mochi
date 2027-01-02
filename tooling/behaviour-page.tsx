@@ -19,6 +19,12 @@ import {
   CardTitle,
 } from "../registry/ui/card";
 import { CodeInput } from "../registry/ui/code-input";
+import {
+  Message,
+  MessageContent,
+  MessageCopyButton,
+} from "../registry/ui/message";
+import { ProseCitations } from "../registry/ui/prose";
 import { MemberLink } from "../registry/ui/member-link";
 import { PaymentCardForm } from "../registry/ui/payment-card-fields";
 import { PostalCodeField } from "../registry/ui/postal-code-field";
@@ -55,6 +61,7 @@ import {
   ChatThread,
   type ChatThreadActions,
   ChatThreadItem,
+  ChatThreadQuestions,
 } from "../registry/ui/chat-thread";
 import { Input } from "../registry/ui/input";
 import {
@@ -415,6 +422,70 @@ function FoldsInChat() {
   );
 }
 
+const asked = [
+  ...Array.from({ length: 20 }, (_, at) => ({
+    message: `early ${at}`,
+    text: `Early question ${at + 1}`,
+  })),
+  { message: "first", text: "When does it open?" },
+  { message: "second", text: "Is there parking?", heading: "Today" },
+  { message: "third", text: "And a table for six?" },
+];
+
+function QuestionsInChat() {
+  const [count, setCount] = useState(asked.length);
+  const thread = useRef<ChatThreadActions>(null);
+  return (
+    <div style={{ height: 400 }}>
+      <button type="button" onClick={() => setCount(1)}>
+        One
+      </button>
+      <ChatThreadQuestions thread={thread} questions={asked.slice(0, count)} />
+      <ChatThread actionsRef={thread} style={{ height: "100%" }}>
+        {asked.map(({ message, text }) => (
+          <ChatThreadItem key={message} message={message} startsTurn>
+            <p style={{ margin: 0, height: 500 }}>{text}</p>
+          </ChatThreadItem>
+        ))}
+      </ChatThread>
+    </div>
+  );
+}
+
+function CitedText() {
+  const [sources, setSources] = useState([{ title: "Guide", place: "Files" }]);
+  return (
+    <Message from="agent">
+      <button
+        type="button"
+        onClick={() =>
+          setSources([...sources, { title: "Plan", place: "Mail" }])
+        }
+      >
+        More
+      </button>
+      <MessageContent>
+        <ProseCitations sources={sources}>
+          <p>
+            Two <strong>rooms [1]</strong> are free [1, 2]. <code>a[1]</code>
+          </p>
+          <ul>
+            <li>
+              <Said>Call first [7] [1</Said>
+            </li>
+          </ul>
+        </ProseCitations>
+      </MessageContent>
+      <MessageCopyButton />
+    </Message>
+  );
+}
+
+// As a component of a Markdown renderer.
+function Said({ children }: { readonly children: ReactNode }) {
+  return <ProseCitations>{children}</ProseCitations>;
+}
+
 function ChangesInCode() {
   const [current, setCurrent] = useState<string>();
   const [taken, setTaken] = useState<readonly string[]>([]);
@@ -484,6 +555,8 @@ function BarOverText() {
 
 export const cases = {
   "changes in code": () => <ChangesInCode />,
+  "questions in chat": () => <QuestionsInChat />,
+  "cited text": () => <CitedText />,
   "folds in chat": () => <FoldsInChat />,
   "bar over text": () => <BarOverText />,
   "long card": () => <LongCard />,

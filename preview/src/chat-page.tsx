@@ -2,7 +2,6 @@ import {
   ArrowLeft,
   CalendarSearch,
   ListChecks,
-  TableOfContents,
   type LucideIcon,
   Reply,
   Paperclip,
@@ -24,9 +23,11 @@ import { Attachment, AttachmentList } from "../../registry/ui/attachment";
 import { Badge } from "../../registry/ui/badge";
 import { IconButton } from "../../registry/ui/button";
 import {
+  type ChatQuestion,
   ChatThread,
   type ChatThreadActions,
   ChatThreadItem,
+  ChatThreadQuestions,
 } from "../../registry/ui/chat-thread";
 import { Checkpoint, Marker } from "../../registry/ui/marker";
 import { Composer } from "../../registry/ui/composer";
@@ -36,12 +37,6 @@ import { Dictation, DictationButton } from "../../registry/ui/dictation";
 import { TextMorph } from "../../registry/ui/text-morph";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { Icon } from "../../registry/ui/icon";
-import {
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuTrigger,
-} from "../../registry/ui/menu";
 import { presenceProps, usePresence } from "../../registry/ui/presence";
 import { Message } from "../../registry/ui/message";
 import {
@@ -88,6 +83,9 @@ const starterIcons: Readonly<Record<SuggestionIcon, LucideIcon>> = {
 
 const sceneIn = (scenes: readonly ChatScene[], id: string) =>
   scenes.find((scene) => scene.id === id);
+
+const messageOf = (turn: Turn) =>
+  (turn.from === "user" ? turn.asked : undefined) ?? turn.id;
 
 const groups = ["today", "yesterday", "earlier"] as const;
 
@@ -175,66 +173,22 @@ function ChatList({ chats, current, onOpen, onCreate }: ChatListProps) {
   );
 }
 
-interface QuestionMenuProps {
-  readonly turns: readonly Turn[];
-  readonly thread: RefObject<ChatThreadActions | null>;
-}
-
-function QuestionMenu({ turns, thread }: QuestionMenuProps) {
-  const t = useTexts(chatTexts);
-  const locale = useUiLocale();
-  const chosen = useRef<string>(undefined);
-  const questions = turns.flatMap((turn, index) => {
+const questionsOf = (
+  turns: readonly Turn[],
+  locale: string,
+): readonly ChatQuestion[] =>
+  turns.flatMap((turn, index) => {
+    if (turn.from !== "user") return [];
     const before = turns[index - 1];
-    return turn.from === "user"
-      ? [{ ...turn, at: before?.from === "date" ? before.at : undefined }]
-      : [];
+    return [
+      {
+        message: messageOf(turn),
+        text: turn.text === "" ? (turn.files[0]?.name ?? "") : turn.text,
+        heading:
+          before?.from === "date" ? formatDate(before.at, locale) : undefined,
+      },
+    ];
   });
-  const { mounted, closing } = usePresence(
-    questions.length > 1,
-    "--duration-screen",
-  );
-  if (!mounted) return null;
-  return (
-    <span className="pv-fades" {...presenceProps(closing)}>
-      {/* The menu gives the focus back as it closes, and only then can the message take it. */}
-      <Menu
-        onOpenChangeComplete={(open) => {
-          if (open || chosen.current === undefined) return;
-          thread.current?.scrollToMessage(chosen.current);
-          chosen.current = undefined;
-        }}
-      >
-        <MenuTrigger
-          render={
-            <IconButton label={t.questions} tone="plain" tooltipAlign="end">
-              <Icon icon={TableOfContents} size={20} />
-            </IconButton>
-          }
-        />
-        <MenuContent align="end" className="pv-talk-questions">
-          {questions.map((turn) => (
-            <MenuItem
-              key={turn.id}
-              onClick={() => {
-                chosen.current = turn.id;
-              }}
-            >
-              <span className="pv-talk-questions__text">
-                {turn.text === "" ? turn.files[0]?.name : turn.text}
-              </span>
-              {turn.at !== undefined && (
-                <span className="pv-talk-questions__at ui-tabular">
-                  {formatDate(turn.at, locale)}
-                </span>
-              )}
-            </MenuItem>
-          ))}
-        </MenuContent>
-      </Menu>
-    </span>
-  );
-}
 
 interface Upload extends SentFile {
   readonly id: string;
@@ -510,7 +464,7 @@ const TurnItem = memo(function TurnItem({
   };
   return (
     <ChatThreadItem
-      message={(turn.from === "user" ? turn.asked : undefined) ?? turn.id}
+      message={messageOf(turn)}
       startsTurn={turn.from === "user" && turn.restored !== true}
     >
       {turn.from === "user" ? (
@@ -723,6 +677,7 @@ const opened = (
 
 function Chats() {
   const t = useTexts(chatTexts);
+  const locale = useUiLocale();
   const [chats, agent] = useChatAgent();
   const [, inAddress] = useShownRoute().split("/");
   const [{ current, thread }, setOpened] = useState(() =>
@@ -760,7 +715,11 @@ function Chats() {
             <Badge size="row" className="pv-talk__example">
               {t.example}
             </Badge>
-            <QuestionMenu turns={chat?.turns ?? []} thread={thread} />
+            <ChatThreadQuestions
+              thread={thread}
+              questions={questionsOf(chat?.turns ?? [], locale)}
+              tooltipAlign="end"
+            />
             {chat?.when === "scenes" && chat.turns.length > 0 && (
               <IconButton
                 label={t.restart}

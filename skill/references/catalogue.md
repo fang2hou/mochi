@@ -88,7 +88,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `code-block`: Code snippet with filename and copy button (`CodeBlock`), or a one-line command (`CodeCommand`). Not for: keyboard shortcuts (`kbd`) or editable code.
 - `icon`: Renders any Lucide icon at five sizes with matched stroke widths. Use `lucide-react` outlines by default; use `lucide-extended-react` filled icons for active states (`pressedIcon` on `toggle`) and duotone icons for large, subtle spots like an `empty-state` (20 px and up, best in light mode). Not for: icons on tinted tiles (except the type icon in `preview-card`), or agent, reasoning, and voice icons (`agent-icons`).
 - `kbd`: Displays a key or shortcut inline or at row end.
-- `prose`: Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll. Not for: interface text, or a message in a chat (`message` includes it).
+- `prose`: Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll. `ProseCitations` turns `[1]` in the text into an `InlineCitation`, also while it streams and inside `MessageContent`; with a renderer, put a second one around the children of its `p` and `li`, in components defined once outside yours. Not for: interface text, or a message in a chat (`message` includes it).
 
 ## Layout
 
@@ -134,8 +134,8 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Chat
 
 - `attachment`: File attached to a message with name, size, thumbnail, upload progress, and error state; group multiple in `AttachmentList`. Not for: files in a folder (`list`).
-- `chat-thread`: Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, and prepends older messages without scroll jump. Not for: a few turns in an already scrolling page (`Conversation` from `message`) or a record list (`list`).
-- `citation`: Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`). Not for: a regular link preview (`preview-card`).
+- `chat-thread`: Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, prepends older messages without scroll jump, and lists the user’s questions in a menu that scrolls to them (`ChatThreadQuestions`). Not for: a few turns in an already scrolling page (`Conversation` from `message`) or a record list (`list`).
+- `citation`: Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`). `ProseCitations` from `prose` puts the badges into streamed text. Not for: a regular link preview (`preview-card`).
 - `composer`: Prompt input for an agent: auto-grows, accepts tools and pasted or dropped files, submits on Enter, and switches Send to Stop while running. `onQueue` enables `message-queue` while busy, `voice` and `row` slot in `dictation`, and `onTalk` starts a `voice-conversation` when empty. Not for: a comment box or form field (`textarea`).
 - `context-meter`: Compact ring showing context window usage in a `composer` row, with a breakdown on hover or press. Not for: other usage or quota bars (`meter`).
 - `marker`: Inline non-message divider in a chat thread for states, events, dates, or section breaks. `Checkpoint` is a shorthand for a point in the thread to return to. Not for: agent steps (`agent-steps`), an actionable error (`notice`), or a layout divider (`separator`).
@@ -226,6 +226,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `chat-flow`: Works out how the view of `chat-thread` moves: one even speed that follows how fast text comes.
 - `chat-follow`: Calculates `chat-thread` scroll targets from element dimensions.
 - `chat-scroll`: Manages `chat-thread` scroll: auto-follow, release, and anchor.
+- `citation-marks`: Finds the `[1]` of sources in a text for `ProseCitations`, without one that is only half there.
 - `code-lines`: The lines of a file with its changes, folded, paired and counted, without any markup; used by `code-changes`.
 - `code-versions`: Code in several languages (`CodeVersions`) or a command for several package managers (`CommandVersions`), chosen at the top; the height stays the same, and blocks with one `storageKey` share the choice. Not for: different files (`tabs` around a `code-block` each).
 - `column-layout`: Calculates how many `list` columns fit the container width, keeping the title and hiding trailing columns first.

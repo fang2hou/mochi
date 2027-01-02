@@ -172,4 +172,39 @@
     margin-inline: auto;
     padding: 0 16px 16px;
   }
+
+  .ui-chat-questions__place {
+    display: inline-flex;
+    flex: none;
+    transition: opacity var(--duration-screen) var(--ease-move);
+  }
+
+  .ui-chat-questions__place[data-closing] {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .ui-chat-questions__place {
+      opacity: 0;
+    }
+  }
+
+  .ui-chat-questions.ui-chrome {
+    width: 360px;
+    max-height: min(var(--available-height), 480px);
+  }
+
+  .ui-chat-questions .ui-chat-questions__item {
+    height: auto;
+    min-height: 36px;
+    padding-block: var(--space-4);
+    line-height: var(--leading-body);
+  }
+
+  .ui-chat-questions
+    .ui-chat-questions__item[aria-current="location"]:not([data-disabled]) {
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+    font-weight: 700;
+  }
 }
