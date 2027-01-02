@@ -11,17 +11,17 @@ Files: `address-root.tsx`, `address-root.css`. Comes with: `address`, `address-f
 ## Components
 
 - `Address`: plus the props of `<div>`
-  - `size?: "large" | "regular"`: The height of every field in it: `regular` in a form, `large` for an address that is the whole task.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `required?: boolean`: Has to be filled in before the form can be sent.
-  - `autoComplete?: string`: What goes before the tokens for the browser, such as `shipping`, or `off` to keep it from filling in.
-  - `name?: string`: The name in a form, which is sent `name.postalCode`, `name.places`, `name.street` and `name.building`.
-  - `texts?: Partial<AddressTexts>`: Your own words for any of the built-in texts, by their key.
-  - `country: AddressCountry`: The country, which brings its levels, its postal code and how an address is written.
-  - `source: AddressSource`: Where the places come from: a service, a file or a table.
-  - `value?: AddressValue`: The address, where the app keeps it.
-  - `defaultValue?: AddressValue`: The address it begins with.
-  - `onValueChange?: (value: AddressValue) => void`: Called with the whole address whenever a part of it changes.
+  - `size?: "large" | "regular"`: The height of all inner inputs: `regular` for standard forms, or `large` when the address is the primary task.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `required?: boolean`: Requires a value before the form can be submitted.
+  - `autoComplete?: string`: The browser autocomplete prefix, such as `shipping`, or `off` to disable autofill.
+  - `name?: string`: The base form field name, submitted as `name.postalCode`, `name.places`, `name.street`, and `name.building`.
+  - `texts?: Partial<AddressTexts>`: Overrides the default text for any built-in strings, keyed by name.
+  - `country: AddressCountry`: The country configuration defining administrative levels, postal code rules, and address formatting.
+  - `source: AddressSource`: The data source for administrative places, such as a service, file, or lookup table.
+  - `value?: AddressValue`: The controlled address value.
+  - `defaultValue?: AddressValue`: The initial address value, when uncontrolled.
+  - `onValueChange?: (value: AddressValue) => void`: Called with the full address object whenever any part changes.
 
 Also exports: `useAddressContext(): AddressContextValue`.
 

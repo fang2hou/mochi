@@ -13,9 +13,9 @@ Files: `file-changes.tsx`, `file-changes.css`. Comes with: `collapsible`, `file-
 ## Components
 
 - `FileChanges`: plus the props of `<section>`
-  - `files: readonly ChangedFile[]`: The changed files with their path and the number of lines added and removed.
-  - `title?: string`: Your own heading, in place of the built-in one with the number of files.
-  - `onOpenFile?: (file: ChangedFile) => void`: Called with the file that was pressed, to show what changed in it. Without it the files are no buttons.
+  - `files: readonly ChangedFile[]`: The modified files, including each file's path and added or removed line counts.
+  - `title?: string`: Overrides the default heading that shows the file count.
+  - `onOpenFile?: (file: ChangedFile) => void`: Called with the clicked file to view its diff. Omit it to render rows as static items instead of buttons.
 
 ## Types
 

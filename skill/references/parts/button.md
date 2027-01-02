@@ -13,21 +13,21 @@ Files: `button.tsx`, `button.css`. Comes with: `control-count`, `part`, `press`.
 ## Components
 
 - `Button`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
-  - `tone: ButtonTone`: `primary` for the one main action, `secondary` beside it, `ghost`, `quiet` and `plain` for less, `danger` for what deletes.
-  - `size?: ButtonSize`: `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control.
-  - `leading?: ReactNode`: Before the text, mostly an `Icon`.
-  - `trailing?: ReactNode`: After the text, such as an arrow or a count.
-  - `className?: string`: Adds classes to its outermost element.
+  - `tone: ButtonTone`: Visual prominence: `primary` for the main call to action, `secondary` alongside it, `ghost`, `quiet`, or `plain` for lower emphasis, and `danger` for destructive actions.
+  - `size?: ButtonSize`: The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested inside another control.
+  - `leading?: ReactNode`: Content placed before the label, typically an `Icon`.
+  - `trailing?: ReactNode`: Content placed after the label, such as an arrow or count.
+  - `className?: string`: Adds CSS classes to the root element.
 - `IconButton`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
-  - `label: string`: What the button does. A screen reader says it, and the tooltip shows it.
-  - `size?: ButtonSize`: `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control.
-  - `tone?: IconButtonTone`: `plain` shows its ground only under the pointer, `quiet` and `secondary` always; `primary` is for the one main action.
-  - `count?: number`: How many there are of it, written beside the icon: what is in the basket, what is new.
-  - `tooltip?: boolean`: Shows `label` in a tooltip. Turn it off where the same words stand beside the button.
-  - `tooltipAlign?: "center" | "end"`: Where the tooltip lines up; `end` for a button at the right edge of the window.
-  - `tooltipSide?: "bottom" | "top"`: The side the tooltip shows on; `top` for a button with something important below it.
-  - `className?: string`: Adds classes to its outermost element.
-  - `children: ReactNode`: The icon, or anything else that stands for what the button does.
+  - `label: string`: Describes the button action; announced by screen readers and shown in the tooltip.
+  - `size?: ButtonSize`: The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested inside another control.
+  - `tone?: IconButtonTone`: Visual style: `plain` shows a background only on hover, `quiet` and `secondary` always show a background, and `primary` marks the main action.
+  - `count?: number`: A numeric badge shown next to the icon, such as cart items or unread notifications.
+  - `tooltip?: boolean`: Displays `label` in a tooltip on hover. Set to false when the same label is already visible nearby.
+  - `tooltipAlign?: "center" | "end"`: Horizontal alignment of the tooltip; use `end` near the right viewport edge.
+  - `tooltipSide?: "bottom" | "top"`: Preferred side for the tooltip; use `top` when important content sits directly below the button.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `children: ReactNode`: The icon or symbol representing the button action.
 
 ## Types
 

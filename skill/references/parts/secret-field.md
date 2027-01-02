@@ -13,20 +13,20 @@ Files: `secret-field.tsx`, `secret-field.css`. Comes with: `button`, `field-box`
 ## Components
 
 - `SecretField`: plus the props of Base UI [`Input`](https://base-ui.com/react/components/input#api-reference)
-  - `value?: string`: The text in the field, where the app keeps it.
-  - `defaultValue?: string`: The value it begins with; from then on it keeps it itself.
-  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
-  - `saved?: string`: The last characters of the secret that is kept, never all of it. The field shows them until somebody replaces it.
-  - `showLabel?: string`: Your own words for the button that shows what is typed.
-  - `hideLabel?: string`: Your own words for the button that hides it again.
-  - `replaceLabel?: string`: Your own words for the button that replaces the kept secret.
-  - `keepLabel?: string`: Your own words for the button that keeps the old one after all.
-  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
-  - `leading?: ReactNode`: Before the text, such as an icon or a currency sign.
-  - `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`: Called with the text on Enter, but not when Enter only ends a conversion of the input method.
-  - `className?: string`: Adds classes to the frame; `inputClassName` is for the text in it.
-  - `style?: React.CSSProperties`: Inline styles for the frame of the field.
-  - `inputClassName?: string`: Adds classes to the text in the field.
+  - `value?: string`: The controlled input value.
+  - `defaultValue?: string`: The initial input value, when uncontrolled.
+  - `onValueChange?: (value: string) => void`: Called with the next value whenever the selection changes.
+  - `saved?: string`: The trailing characters of a stored secret (never the full value) shown until the user replaces it.
+  - `showLabel?: string`: Overrides the default label of the button that reveals the typed value.
+  - `hideLabel?: string`: Overrides the default label of the button that masks the value again.
+  - `replaceLabel?: string`: Overrides the default label of the button that replaces the saved secret.
+  - `keepLabel?: string`: Overrides the default label of the button that cancels replacement and keeps the saved secret.
+  - `size?: FieldSize`: Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and tables.
+  - `leading?: ReactNode`: Content placed before the input text, such as an icon or currency symbol.
+  - `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`: Called with the current text on Enter, ignoring Enter presses that finish IME composition.
+  - `className?: string`: CSS classes added to the outer field wrapper; use `inputClassName` for the inner input.
+  - `style?: React.CSSProperties`: Inline styles applied to the outer field wrapper.
+  - `inputClassName?: string`: Adds CSS classes to the inner text input element.
 
 ## Sample
 

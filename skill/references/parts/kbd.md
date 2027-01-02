@@ -12,7 +12,7 @@ Files: `kbd.tsx`, `kbd.css`. Comes with: `part`.
 
 - `Kbd`: plus the props of `<span>` and `render`
 - `Shortcut`: plus the props of `<span>` and `render`
-  - `keys: readonly string[]`: The keys in their order. `mod` is ⌘ on Apple devices and Ctrl elsewhere; any other key stands as written.
+  - `keys: readonly string[]`: Ordered key names; `mod` renders ⌘ on Apple platforms and Ctrl elsewhere, while other keys render verbatim.
 
 ## Sample
 

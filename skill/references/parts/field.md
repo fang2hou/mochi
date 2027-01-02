@@ -13,24 +13,24 @@ Files: `field.tsx`, `field.css`. Comes with: `icon`, `part`, `state-sign`, `use-
 ## Components
 
 - `Field`: plus the props of Base UI [`Field.Root`](https://base-ui.com/react/components/field#root)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
 - `FieldLabel`: plus the props of Base UI [`Field.Label`](https://base-ui.com/react/components/field#label)
-  - `note?: ReactNode`: Stands after the label, such as “optional”, a badge or a count.
-  - `className?: string`: Adds classes to its outermost element.
+  - `note?: ReactNode`: Secondary content placed after the label, such as “optional”, a badge, or a count.
+  - `className?: string`: Adds CSS classes to the root element.
 - `FieldDescription`: plus the props of Base UI [`Field.Description`](https://base-ui.com/react/components/field#description)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `FieldError`: plus the props of Base UI [`Field.Error`](https://base-ui.com/react/components/field#error)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `FieldMessage`
-  - `children?: ReactNode`: What to know before typing. The error takes its place.
-  - `error?: string`: An error found outside the field, such as by a server. Without it the field's own validation speaks.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `children?: ReactNode`: Helper text shown before typing, replaced by any validation error.
+  - `error?: string`: An external error message, such as from a server. Defaults to the field's built-in validation message.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
 - `Fieldset`: plus the props of Base UI [`Fieldset.Root`](https://base-ui.com/react/components/fieldset#root)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `FieldsetLegend`: plus the props of Base UI [`Fieldset.Legend`](https://base-ui.com/react/components/fieldset#legend)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 
 ## Sample
 

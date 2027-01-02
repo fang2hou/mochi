@@ -11,7 +11,7 @@ Files: `address-postal-code.tsx`, `address-postal-code.css`. Comes with: `addres
 ## Components
 
 - `AddressPostalCode`
-  - `label?: ReactNode`: The label over the field; without it the built-in one for the postal code.
-  - `note?: ReactNode`: Stands after the label, such as a badge.
-  - `description?: ReactNode`: What to know before typing. What the code has found, or an error, takes its place.
-  - `error?: string`: What is wrong with the code, shown below the field. Without it an unknown code is reported by itself.
+  - `label?: ReactNode`: The label above the field. Defaults to the built-in postal code label.
+  - `note?: ReactNode`: Content shown after the label, such as a badge.
+  - `description?: ReactNode`: Helper text shown before input. Replaced by the resolved place name or a validation error.
+  - `error?: string`: Validation error message shown below the field. By default, unrecognized postal codes report an error automatically.

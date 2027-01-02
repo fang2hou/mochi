@@ -13,20 +13,20 @@ Files: `code-versions.tsx`, `code-versions.css`. Comes with: `code-block`, `cont
 ## Components
 
 - `CodeVersions`: plus the props of `<figure>`
-  - `maxRows?: number`: The greatest height in lines. Longer code scrolls inside.
-  - `versions: readonly CodeVersion[]`: The same code in its versions, each with its name and its text.
-  - `label: string`: What one chooses between, such as languages, for a screen reader.
-  - `copyLabel?: string`: Your own words for the button that copies.
-  - `value?: string`: The version that is shown, where the app keeps it. Otherwise the first one is shown until another is chosen.
-  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
-  - `storageKey?: string`: Remembers the choice in this browser under this name, for all blocks of code that have the same.
+  - `maxRows?: number`: Maximum visible line count before scrolling vertically.
+  - `versions: readonly CodeVersion[]`: Alternate variants of the snippet, each with a tab label and source string.
+  - `label: string`: Accessible label for the variant switcher, such as programming language. Read by screen readers.
+  - `copyLabel?: string`: Overrides the default label of the copy button.
+  - `value?: string`: The controlled active variant key. Defaults to the first variant until the user switches tabs.
+  - `onValueChange?: (value: string) => void`: Called with the next value whenever the selection changes.
+  - `storageKey?: string`: Local storage key syncing the selected variant across all blocks sharing this key in the browser.
 - `CommandVersions`: plus the props of `<div>`
-  - `versions: readonly CodeVersion[]`: The same code in its versions, each with its name and its text.
-  - `label: string`: What one chooses between, such as languages, for a screen reader.
-  - `copyLabel?: string`: Your own words for the button that copies.
-  - `value?: string`: The version that is shown, where the app keeps it. Otherwise the first one is shown until another is chosen.
-  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
-  - `storageKey?: string`: Remembers the choice in this browser under this name, for all blocks of code that have the same.
+  - `versions: readonly CodeVersion[]`: Alternate variants of the snippet, each with a tab label and source string.
+  - `label: string`: Accessible label for the variant switcher, such as programming language. Read by screen readers.
+  - `copyLabel?: string`: Overrides the default label of the copy button.
+  - `value?: string`: The controlled active variant key. Defaults to the first variant until the user switches tabs.
+  - `onValueChange?: (value: string) => void`: Called with the next value whenever the selection changes.
+  - `storageKey?: string`: Local storage key syncing the selected variant across all blocks sharing this key in the browser.
 
 ## Types
 

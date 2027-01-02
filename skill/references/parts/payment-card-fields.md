@@ -13,32 +13,32 @@ Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `digits
 ## Components
 
 - `PaymentCardFields`: plus the props of `<div>`
-  - `value?: PaymentCardDetails | undefined`: The details of the card, where the app keeps them.
-  - `defaultValue?: PaymentCardDetails`: The details of the card it begins with.
-  - `onValueChange?: (value: PaymentCardDetails) => void`: Called with all details whenever one of them changes.
-  - `onPartChange?: (part: PaymentCardPart | undefined) => void`: Called with the field that has the focus, to show the same on a `PaymentCard` beside it, or `undefined` without one.
-  - `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`: What is wrong, by the name of the field, shown below each.
-  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `numberLabel?: string`: Your own words for the field for the number.
-  - `nameLabel?: string`: Your own words for the field for the name.
-  - `expiryLabel?: string`: Your own words for the field for the expiry date.
-  - `codeLabel?: string`: Your own words for the field for the security code.
-  - `expiryHint?: string`: The hint in the empty field for the expiry date, such as `MM/YY`.
+  - `value?: PaymentCardDetails | undefined`: The controlled payment card field values.
+  - `defaultValue?: PaymentCardDetails`: The initial payment card field values, when uncontrolled.
+  - `onValueChange?: (value: PaymentCardDetails) => void`: Called with the complete card details object whenever any field changes.
+  - `onPartChange?: (part: PaymentCardPart | undefined) => void`: Called with the currently focused field key to highlight it on a companion `PaymentCard`, or `undefined` on blur.
+  - `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`: Validation error messages keyed by card field name and displayed beneath each input.
+  - `size?: FieldSize`: Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and tables.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `numberLabel?: string`: Overrides the default text for the card number field label.
+  - `nameLabel?: string`: Overrides the default text for the cardholder name field label.
+  - `expiryLabel?: string`: Overrides the default text for the expiration date field label.
+  - `codeLabel?: string`: Overrides the default text for the security code field label.
+  - `expiryHint?: string`: Placeholder format hint inside the empty expiration date field, such as `MM/YY`.
 - `PaymentCardForm`: plus the props of `<div>`
-  - `card?: Pick< PaymentCardProps, "accepted" | "color" | "marks" | "markTone" | "tilt" >`: How the card beside the fields looks, with the props of `PaymentCard`.
-  - `value?: PaymentCardDetails | undefined`: The details of the card, where the app keeps them.
-  - `defaultValue?: PaymentCardDetails`: The details of the card it begins with.
-  - `onValueChange?: (value: PaymentCardDetails) => void`: Called with all details whenever one of them changes.
-  - `onPartChange?: (part: PaymentCardPart | undefined) => void`: Called with the field that has the focus, to show the same on a `PaymentCard` beside it, or `undefined` without one.
-  - `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`: What is wrong, by the name of the field, shown below each.
-  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `numberLabel?: string`: Your own words for the field for the number.
-  - `nameLabel?: string`: Your own words for the field for the name.
-  - `expiryLabel?: string`: Your own words for the field for the expiry date.
-  - `codeLabel?: string`: Your own words for the field for the security code.
-  - `expiryHint?: string`: The hint in the empty field for the expiry date, such as `MM/YY`.
+  - `card?: Pick< PaymentCardProps, "accepted" | "color" | "marks" | "markTone" | "tilt" >`: Visual options forwarded to the companion `PaymentCard` preview.
+  - `value?: PaymentCardDetails | undefined`: The controlled payment card field values.
+  - `defaultValue?: PaymentCardDetails`: The initial payment card field values, when uncontrolled.
+  - `onValueChange?: (value: PaymentCardDetails) => void`: Called with the complete card details object whenever any field changes.
+  - `onPartChange?: (part: PaymentCardPart | undefined) => void`: Called with the currently focused field key to highlight it on a companion `PaymentCard`, or `undefined` on blur.
+  - `errors?: Readonly<Partial<Record<PaymentCardPart, string>>>`: Validation error messages keyed by card field name and displayed beneath each input.
+  - `size?: FieldSize`: Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and tables.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `numberLabel?: string`: Overrides the default text for the card number field label.
+  - `nameLabel?: string`: Overrides the default text for the cardholder name field label.
+  - `expiryLabel?: string`: Overrides the default text for the expiration date field label.
+  - `codeLabel?: string`: Overrides the default text for the security code field label.
+  - `expiryHint?: string`: Placeholder format hint inside the empty expiration date field, such as `MM/YY`.
 
 Also exports: `emptyCard`.
 

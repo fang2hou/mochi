@@ -13,5 +13,5 @@ Files: `toggle-icon.tsx`, `toggle-icon.css`.
 ## Components
 
 - `ToggleIcon`
-  - `off: ReactNode`: The icon while the button is off, mostly the outline.
-  - `on: ReactNode`: The icon while the button is on, mostly the filled one.
+  - `off: ReactNode`: The icon shown while unpressed, typically an outline style.
+  - `on: ReactNode`: The icon shown while pressed, typically a filled style.

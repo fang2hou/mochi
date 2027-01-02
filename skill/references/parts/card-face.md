@@ -13,9 +13,9 @@ Files: `card-face.tsx`, `card-face.css`. Comes with: `glide`, `part`.
 ## Components
 
 - `CardFace`: plus the props of `<div>`
-  - `size?: "regular" | "mini"`: `mini` is a small card for a row of a list, without the details; `regular` fills its box.
-  - `back?: ReactNode`: What is on the back. Without it the card has none and cannot turn.
-  - `turned?: boolean`: Turns the card over and shows its back.
-  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
-  - `selected?: boolean`: Draws a line around the card that has been chosen.
-  - `tilt?: boolean`: Lets the card lean a little towards the pointer. Turn it off in a list.
+  - `size?: "regular" | "mini"`: The card scale: `mini` renders a compact thumbnail without details for list rows, while `regular` fills its container.
+  - `back?: ReactNode`: Content rendered on the reverse side. By default, the card has no back and cannot flip.
+  - `turned?: boolean`: Flips the card to show its reverse side.
+  - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
+  - `selected?: boolean`: Draws a selection border around the card.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.

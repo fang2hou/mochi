@@ -13,24 +13,24 @@ Files: `code-input.tsx`, `code-input.css`. Comes with: `button`, `code-text`, `f
 ## Components
 
 - `CodeInput`: plus the props of Base UI [`Input`](https://base-ui.com/react/components/input#api-reference)
-  - `length?: number`: How many characters the code has.
-  - `groups?: readonly number[]`: How many characters stand together, such as `[3, 3]`.
-  - `value?: string`: The value, where the app keeps it. Change it in `onValueChange`.
-  - `defaultValue?: string`: The value it begins with; from then on it keeps it itself.
-  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
-  - `onValueComplete?: (value: string) => void`: Called with the whole code once its last character is there.
-  - `validationType?: CodeCharacters`: Which characters are taken: digits (`numeric`), letters (`alpha`) or both.
-  - `source?: "message" | "authenticator"`: Where the code comes from. Password managers stay away from one out of a `message` and may fill in one from an `authenticator`.
-  - `pasteButton?: boolean`: Shows a button behind the boxes that pastes a copied code, whatever the `source`.
-  - `mask?: boolean`: Shows dots instead of the characters, for a code one keeps.
-  - `invalid?: boolean`: Says that the code was wrong and selects all of it, so the next character begins a new one.
-  - `feedback?: Feedback`: Shows that the code is being checked (`working`) and that it was right (`done`).
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `workingLabel?: string`: Your own words for the state while the code is checked.
-  - `doneLabel?: string`: Your own words for the state once the code was right.
-  - `pasteLabel?: string`: Your own words for the button that pastes the code.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `length?: number`: Total number of characters in the verification code.
+  - `groups?: readonly number[]`: Character counts per visual group, such as `[3, 3]`.
+  - `value?: string`: The controlled input value. Update it in `onValueChange`.
+  - `defaultValue?: string`: The initial input value, when uncontrolled.
+  - `onValueChange?: (value: string) => void`: Called with the next value whenever the selection changes.
+  - `onValueComplete?: (value: string) => void`: Called with the complete code once all character slots are filled.
+  - `validationType?: CodeCharacters`: Allowed character set: digits (`numeric`), letters (`alpha`), or both.
+  - `source?: "message" | "authenticator"`: Expected code origin: `message` suppresses password-manager autofill, while `authenticator` permits TOTP autofill.
+  - `pasteButton?: boolean`: Displays a trailing button to paste a code from the clipboard regardless of `source`.
+  - `mask?: boolean`: Replaces entered characters with dots. Use it for secret PINs or passcodes.
+  - `invalid?: boolean`: Marks the code invalid and selects all slots so typing immediately replaces it.
+  - `feedback?: Feedback`: Verification state showing a spinner during `working` and confirmation on `done`.
+  - `label?: string`: Overrides the default accessible name.
+  - `workingLabel?: string`: Overrides the default text for the verifying state.
+  - `doneLabel?: string`: Overrides the default text for the verified state.
+  - `pasteLabel?: string`: Overrides the default label of the paste button.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
 
 ## Types
 

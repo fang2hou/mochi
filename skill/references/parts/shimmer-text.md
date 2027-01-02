@@ -13,7 +13,7 @@ Files: `shimmer-text.tsx`, `shimmer-text.css`. Comes with: `part`, `rest-unseen`
 ## Components
 
 - `ShimmerText`: plus the props of `<span>` and `render`
-  - `active?: boolean`: Lets the light pass over the words. Once it is off, the light fades where it is.
+  - `active?: boolean`: Animates a light sweep across the text. Fades out smoothly in place when turned off.
 
 ## Sample
 

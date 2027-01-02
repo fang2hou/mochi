@@ -13,9 +13,9 @@ Files: `page-contents.tsx`, `page-contents.css`. Comes with: `floating-placement
 ## Components
 
 - `PageContents`: plus the props of `<nav>`
-  - `items: readonly PageContentsItem[]`: The headings of the page, from the top down.
-  - `label?: string`: The name of the list, which stands above it.
-  - `breakpoint?: number`: In windows narrower than this, in pixels, it is one line that opens the list. 0 keeps the list at every width.
+  - `items: readonly PageContentsItem[]`: Ordered list of page headings from top to bottom.
+  - `label?: string`: Heading displayed above the table of contents.
+  - `breakpoint?: number`: Viewport width in pixels below which the list collapses into a disclosure bar; pass 0 to always stay expanded.
 
 ## Types
 

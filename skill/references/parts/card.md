@@ -13,21 +13,21 @@ Files: `card.tsx`, `card.css`. Comes with: `card-actions`, `part`, `press`, `sur
 ## Components
 
 - `Card`: plus the props of `<div>` and `render`
-  - `size?: "regular" | "large" | "small"`: `small` for many cards beside each other, `large` for one that leads the page.
-  - `tone?: SurfaceTone`: The ground: `surface` for a card, `subtle` and `sunken` for what lies deeper, `ai` for an agent, the others for states.
-  - `outlined?: boolean`: Draws a line around it, for a ground like the one it lies on.
+  - `size?: "regular" | "large" | "small"`: Padding and typography scale: `small` for dense card grids, or `large` for a hero card.
+  - `tone?: SurfaceTone`: The background color: `surface` for standard cards, `subtle` or `sunken` for recessed areas, `ai` for agent content, and status tones for alerts.
+  - `outlined?: boolean`: Draws a border around the container. Use it when matching the surrounding background color.
 - `CardHeader`: plus the props of `<div>` and `render`
 - `CardTitle`: plus the props of `<div>` and `render`
-  - `trailing?: ReactNode`: Beside the title, such as a badge or a count. It stays whole while the title is cut.
-  - `lines?: TextLines`: How many lines the text may take before it ends in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
+  - `trailing?: ReactNode`: Content placed beside the title, such as a badge or count, remaining untruncated when the title clips.
+  - `lines?: TextLines`: Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.
 - `CardDescription`: plus the props of `<div>` and `render`
-  - `lines?: TextLines`: How many lines the text may take before it ends in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
+  - `lines?: TextLines`: Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.
 - `CardText`: plus the props of `<div>` and `render`
-  - `lines?: TextLines`: How many lines the text may take before it ends in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
+  - `lines?: TextLines`: Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.
 - `CardFooter`: plus the props of `<footer>`
 - `CardLink`: plus the props of `<a>` and `render`
 - `CardMedia`: plus the props of `<div>`
-  - `ratio?: number`: The width divided by the height. The room is there before the picture is.
+  - `ratio?: number`: Aspect ratio as width divided by height, reserving layout space before the image loads.
 - `CardActions`: plus the props of `<div>` and `render`
 
 ## Types

@@ -13,16 +13,16 @@ Files: `price.tsx`, `price.css`. Comes with: `money-format`, `part`, `text-morph
 ## Components
 
 - `Price`: plus the props of `<span>`
-  - `amount: number | string`: The price as a number in the `currency`, or as a text that is already written.
-  - `currency?: string`: The currency as a code such as `JPY` or `EUR`.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
-  - `before?: number | string | undefined`: The former price, which stands struck beside the new one. Nothing is shown where the two are the same.
-  - `from?: boolean`: Says that it is the lowest of several prices.
-  - `per?: string`: What one gets for it, after the amount: “per month”, “per 100 g”.
-  - `size?: "small" | "regular" | "large"`: `large` for the price of a page, `regular` for a card, `small` for a row.
-  - `nowLabel?: string | undefined`: Your own words for the price of now, for a screen reader.
-  - `beforeLabel?: string | undefined`: Your own words for the former price, for a screen reader.
-  - `fromText?: string`: Your own words for a lowest price, with `{amount}` in the place of the amount.
+  - `amount: number | string`: The price as a numeric value in `currency`, or as a preformatted string.
+  - `currency?: string`: The ISO currency code, such as `JPY` or `EUR`.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
+  - `before?: number | string | undefined`: The previous price, shown struck through beside the current one. Hidden when both prices match.
+  - `from?: boolean`: Indicates that this is the lowest of several prices.
+  - `per?: string`: The unit shown after the amount, such as “per month” or “per 100 g”.
+  - `size?: "small" | "regular" | "large"`: Use `large` for a main page price, `regular` on a card, or `small` in a row.
+  - `nowLabel?: string | undefined`: Overrides the default text for the current price. Read by screen readers.
+  - `beforeLabel?: string | undefined`: Overrides the default text for the previous price. Read by screen readers.
+  - `fromText?: string`: Overrides the default text for a starting price, with `{amount}` as the placeholder.
 
 ## Sample
 

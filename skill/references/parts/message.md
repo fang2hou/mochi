@@ -14,29 +14,29 @@ Files: `message.tsx`, `message.css`. Comes with: `announcement`, `button`, `copy
 
 - `Conversation`: plus the props of `<div>`
 - `Message`: plus the props of `<article>`
-  - `from: MessageFrom`: Who wrote it: `user` stands at the right on a ground, `agent` on the page itself.
-  - `streaming?: boolean`: Says that the answer is on its way. A screen reader hears it once it is whole.
-  - `speaker?: string`: Who speaks, for a screen reader, in place of the built-in name.
-  - `streamingLabel?: string`: Your own words for the state while the answer is written, for a screen reader.
+  - `from: MessageFrom`: The message author: `user` aligns right on a filled bubble, and `agent` sits directly on the page.
+  - `streaming?: boolean`: Indicates that the response is still streaming; screen readers announce it once complete.
+  - `speaker?: string`: Overrides the default speaker name announced by screen readers.
+  - `streamingLabel?: string`: Overrides the default text for the streaming status announced by screen readers.
 - `MessageContent`: plus the props of `<div>`
 - `MessageActions`: plus the props of `<div>`
 - `MessageCopyButton`
-  - `tone?: "plain" | "quiet"`: `quiet` gives the button a ground of its own, `plain` shows it only under the pointer.
-  - `labelled?: boolean`: Shows the word beside the icon.
-  - `label?: string`: Your own words for the button that copies.
-  - `copyingLabel?: string`: Your own words for the state while it copies.
-  - `copiedLabel?: string`: Your own words for the state once it is copied.
-  - `failedLabel?: string`: Your own words for the state when it could not be copied.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
-  - `text?: string | (() => string)`: What is copied. Without it the words of the message are copied as they stand.
+  - `tone?: "plain" | "quiet"`: Background style: `quiet` always shows a subtle background, while `plain` shows one only on hover.
+  - `labelled?: boolean`: Displays a visible text label next to the copy icon.
+  - `label?: string`: Overrides the default label of the copy button.
+  - `copyingLabel?: string`: Overrides the default text for the copying state.
+  - `copiedLabel?: string`: Overrides the default text for the copied confirmation state.
+  - `failedLabel?: string`: Overrides the default text for the copy failure state.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
+  - `text?: string | (() => string)`: Custom string or getter to copy. Defaults to copying the rendered message text.
 - `MessageRetryButton`: plus the props of `IconButton`
-  - `label?: string`: Your own words for the button that asks for another answer.
+  - `label?: string`: Overrides the default label of the regenerate button.
 - `MessageRating`
-  - `value: Rating | undefined`: The rating that was given: `good`, `bad`, or `undefined` for none.
-  - `onValueChange: (value: Rating | undefined) => void`: Called with the rating, or with `undefined` when a second press takes it back.
-  - `goodLabel?: string`: Your own words for the button for a good answer.
-  - `badLabel?: string`: Your own words for the button for a bad answer.
+  - `value: Rating | undefined`: The current rating: `good`, `bad`, or `undefined` when unrated.
+  - `onValueChange: (value: Rating | undefined) => void`: Called with the selected rating, or `undefined` when clicking the active rating clears it.
+  - `goodLabel?: string`: Overrides the default label of the good-answer button.
+  - `badLabel?: string`: Overrides the default label of the bad-answer button.
 
 ## Types
 

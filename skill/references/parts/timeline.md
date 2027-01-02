@@ -13,21 +13,21 @@ Files: `timeline.tsx`, `timeline.css`. Comes with: `avatar`, `icon`, `part`, `st
 ## Components
 
 - `Timeline`: plus the props of `<ol>`
-  - `line?: boolean`: Joins the marks by a line, for what follows one another, such as releases. Without it each entry stands for itself, as in a talk.
-  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
+  - `line?: boolean`: Connects timeline markers with a vertical line for sequential events like releases. By default, entries appear standalone, as in a discussion.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering.
 - `TimelineItem`: plus the props of `<li>`
-  - `by?: string`: Who said or did it. Their avatar is the mark, unless there is another one.
-  - `byId?: string`: What stays the same about them, such as an id. It chooses their drawing; without it `by` does.
-  - `face?: AvatarFace`: The name of one drawing for them, instead of the one chosen by `byId`.
-  - `title?: ReactNode`: What happened: a sentence that goes on after `by`, or the title of the text below it.
-  - `at?: ReactNode`: When it was. A number is written as day and time; anything else stands there as it is.
-  - `trailing?: ReactNode`: At the end of the line of the title, such as a badge.
-  - `tone?: StateTone`: The filled sign of a state as the mark, such as `success` for what is solved.
-  - `icon?: LucideIcon`: An icon as the mark, for what is no state.
-  - `leading?: ReactNode`: In place of a sign or an icon, such as an `Avatar` with a picture.
-  - `actions?: ReactNode`: Small buttons below the text.
-  - `replies?: ReactNode`: Further entries that answer this one.
-  - `repliesLabel?: string`: Your own words for the line over the replies.
+  - `by?: string`: The actor's name, whose generated avatar serves as the marker unless overridden.
+  - `byId?: string`: A stable identifier used to pick a consistent avatar illustration; defaults to `by`.
+  - `face?: AvatarFace`: A specific avatar illustration name, overriding the one derived from `byId`.
+  - `title?: ReactNode`: The event summary: either a phrase continuing after `by`, or a heading above the body content.
+  - `at?: ReactNode`: The event timestamp; numeric values format as date and time, while other nodes render as provided.
+  - `trailing?: ReactNode`: Content at the end of the title row, such as a badge.
+  - `tone?: StateTone`: Renders a filled status icon as the marker, such as `success` for a resolved item.
+  - `icon?: LucideIcon`: An icon used as the marker for non-status events.
+  - `leading?: ReactNode`: Custom leading marker replacing the status sign or icon, such as an image `Avatar`.
+  - `actions?: ReactNode`: Compact action buttons rendered below the body.
+  - `replies?: ReactNode`: Nested timeline entries replying to this item.
+  - `repliesLabel?: string`: Overrides the default text for the replies heading.
 
 ## Types
 

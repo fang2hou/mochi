@@ -13,20 +13,20 @@ Files: `chat-thread.tsx`, `chat-thread.css`. Comes with: `button`, `chat-latest`
 ## Components
 
 - `ChatThread`: plus the props of `<div>`
-  - `children?: ReactNode`: One `ChatThreadItem` for each message or marker, each as a direct child.
-  - `footer?: ReactNode`: Below the part that scrolls and as wide as its column, such as suggestions and a `Composer`.
-  - `openAt?: ChatThreadStart`: Where a saved conversation opens: at the `last-turn`, at its `end` or at its `start`.
-  - `autoScroll?: boolean`: Keeps the newest text in view while the reader is at its end.
-  - `streaming?: boolean`: Says that an answer is on its way, on the button that leads back to the end.
-  - `onLoadEarlier?: () => void`: Called to load earlier messages, shortly before the reader gets to the first one or by a button. Without it there are none.
-  - `loadingEarlier?: boolean`: Shows that earlier messages are on their way.
-  - `actionsRef?: Ref<ChatThreadActions>`: Takes the functions that move the thread from outside, such as `scrollToEnd` and `scrollToMessage`.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `latestLabel?: string`: Your own words for the button that leads to the newest message.
-  - `earlierLabel?: string`: Your own words for the button that loads earlier messages.
+  - `children?: ReactNode`: Direct `ChatThreadItem` children representing each message or divider in the conversation.
+  - `footer?: ReactNode`: Pinned content below the scroll viewport matching the thread column width, such as prompt suggestions and a `Composer`.
+  - `openAt?: ChatThreadStart`: Initial scroll anchor when opening an existing thread: `last-turn`, `end`, or `start`.
+  - `autoScroll?: boolean`: Follows incoming content automatically while scrolled to the bottom.
+  - `streaming?: boolean`: Indicates active response generation on the scroll-to-bottom button.
+  - `onLoadEarlier?: () => void`: Called to fetch older messages when scrolling near the top or pressing the load button. Omit it when no earlier history exists.
+  - `loadingEarlier?: boolean`: Shows a loading indicator while older messages are being fetched.
+  - `actionsRef?: Ref<ChatThreadActions>`: Ref populated with imperative scroll helpers such as `scrollToEnd` and `scrollToMessage`.
+  - `label?: string`: Overrides the default accessible name.
+  - `latestLabel?: string`: Overrides the default label of the button that scrolls to the latest message.
+  - `earlierLabel?: string`: Overrides the default label of the load earlier messages button.
 - `ChatThreadItem`: plus the props of `<div>` and `render`
-  - `message: string`: The id of the message, for `scrollToMessage`. It stays the same while an answer is written.
-  - `startsTurn?: boolean`: Marks the reader's own question: once sent, it goes to the top and its answer grows below it.
+  - `message: string`: Stable message identifier targeted by `scrollToMessage`, preserved across streaming updates.
+  - `startsTurn?: boolean`: Marks a user prompt so sending scrolls it to the top while the response streams beneath it.
 
 ## Types
 

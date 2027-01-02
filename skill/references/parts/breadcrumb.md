@@ -13,9 +13,9 @@ Files: `breadcrumb.tsx`, `breadcrumb.css`. Comes with: `button`, `crumb-fold`, `
 ## Components
 
 - `Breadcrumb`: plus the props of `<nav>`
-  - `label?: string`: The name of the path for a screen reader, in place of the built-in one.
+  - `label?: string`: Overrides the default accessible name for the breadcrumb navigation.
 - `BreadcrumbList`: plus the props of `<ol>`
-  - `moreLabel?: string`: The name of the button that shows the folded levels, for a screen reader.
+  - `moreLabel?: string`: The accessible name of the button that expands collapsed breadcrumb items. Read by screen readers.
 - `BreadcrumbItem`: plus the props of `<li>`
 - `BreadcrumbLink`: plus the props of `<a>` and `render`
 - `BreadcrumbPage`: plus the props of `<span>`

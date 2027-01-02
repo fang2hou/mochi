@@ -13,12 +13,12 @@ Files: `portal-host.tsx`. Comes with: `press`, `use-joined-ref`. npm: `@base-ui/
 ## Components
 
 - `PortalHost`
-  - `container: PortalContainer | null | undefined`: Where every overlay inside opens, such as the body of another window. With `null` none opens.
-  - `children: ReactNode`: The tree whose overlays open there.
+  - `container: PortalContainer | null | undefined`: DOM container where descendant overlays mount, such as a child window's body, or `null` to suppress overlays.
+  - `children: ReactNode`: Subtree whose overlays portal into the specified container.
 - `DisableOverlays`
-  - `children: ReactNode`: The tree in which no overlay opens, such as a small picture of a page.
+  - `children: ReactNode`: Subtree inside which overlays are suppressed, such as a miniature page preview.
 - `TriggerHost`
-  - `children: ReactNode`: The overlay whose portal follows the document of its trigger.
+  - `children: ReactNode`: Overlay subtree whose portal mounts into the same `document` as its trigger.
 
 Also exports: `foreignBody( element: Element | null | undefined, ): HTMLElement | undefined`, `useOverlaysDisabled(): { readonly open?: false }`, `useTriggerRef<Target extends Element>( ref: Ref<Target> | undefined, ): RefCallback<Target>`, `placeOf(anchor: Anchor | (() => Anchor) | undefined): Place`, `elementOf( anchor: Anchor | (() => Anchor) | undefined, ): Element | undefined`, `usePopupSide( anchor?: Anchor | (() => Anchor), ): readonly [classes: string | undefined, hold: RefCallback<HTMLElement>]`, `usePopupFocus<Target extends HTMLElement>( ref: Ref<Target> | undefined, ): readonly [hold: RefCallback<Target>, popup: RefObject<Target | null>]`, `usePortalContainer( explicit?: PortalContainer | null, ): PortalContainer | null | undefined`.
 

@@ -2,10 +2,12 @@ import { readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { furtherFolders, textsFolder } from "../preview/example-code";
 import { keyOf } from "../preview/src/define-texts";
-import { furtherWritten } from "../preview/src/languages";
+import { propNotesIn } from "../preview/prop-notes";
+import { completeLanguages, furtherWritten } from "../preview/src/languages";
 import { nameOf, nodeOf, nodesOf, parse, type Node } from "../preview/syntax";
 import { definedTexts } from "../preview/text-keys";
 import { exportedTexts, missingTexts } from "./missing-texts";
+import { propNoteProblems } from "./prop-notes";
 import { demoMetaOf } from "./registry-items";
 
 // Names the texts a further language lacks, and fails for one that stands in the menu.
@@ -63,6 +65,23 @@ for (const language of new Set([...furtherWritten, ...furtherFolders()])) {
   }
   console.log(`${language}: ${missing.length} texts missing`);
 }
+
+const ui = join(import.meta.dir, "../registry/ui");
+const files = new Map(
+  await Promise.all(
+    (await readdir(ui))
+      .filter((name) => /\.tsx?$/.test(name))
+      .map(
+        async (name) => [name, await Bun.file(join(ui, name)).text()] as const,
+      ),
+  ),
+);
+for (const language of completeLanguages.filter((each) => each !== "en"))
+  problems.push(
+    ...propNoteProblems(files, propNotesIn(language)).map(
+      (problem) => `preview/prop-notes/${language}.json: ${problem}`,
+    ),
+  );
 
 for (const problem of problems) console.error(problem);
 process.exit(problems.length === 0 ? 0 : 1);

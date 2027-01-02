@@ -13,13 +13,13 @@ Files: `input.tsx`. Comes with: `field-box`, `is-composing`, `part`, `use-form-v
 ## Components
 
 - `Input`: plus the props of Base UI [`Input`](https://base-ui.com/react/components/input#api-reference)
-  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
-  - `leading?: ReactNode`: Before the text, such as an icon or a currency sign.
-  - `trailing?: ReactNode`: After the text, such as a unit or an icon button.
-  - `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`: Called with the text on Enter, but not when Enter only ends a conversion of the input method.
-  - `className?: string`: Adds classes to the frame; `inputClassName` is for the text in it.
-  - `style?: React.CSSProperties`: Inline styles for the frame of the field.
-  - `inputClassName?: string`: Adds classes to the text in the field.
+  - `size?: FieldSize`: Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and tables.
+  - `leading?: ReactNode`: Content placed before the input text, such as an icon or currency symbol.
+  - `trailing?: ReactNode`: Content placed after the input text, such as a unit or icon button.
+  - `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`: Called with the current text on Enter, ignoring Enter presses that finish IME composition.
+  - `className?: string`: CSS classes added to the outer field wrapper; use `inputClassName` for the inner input.
+  - `style?: React.CSSProperties`: Inline styles applied to the outer field wrapper.
+  - `inputClassName?: string`: Adds CSS classes to the inner text input element.
   - `value?: string | readonly string[] | number`, from Base UI: The value of the input.
   - `defaultValue?: string | number | readonly string[]`, from Base UI: The default value of the input.
   - `onValueChange?: (value: string, eventDetails: Input.ChangeEventDetails) => void`, from Base UI: Callback fired when the `value` changes.

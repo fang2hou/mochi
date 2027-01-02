@@ -13,17 +13,17 @@ Files: `agent-steps.tsx`, `agent-steps.css`. Comes with: `activity-row`, `part`,
 ## Components
 
 - `AgentStepList`: plus the props of `<ol>`
-  - `steps: readonly AgentStep[]`: The steps in their order, each with its `id`, its state and what it does.
+  - `steps: readonly AgentStep[]`: The ordered list of steps, each with an `id`, status, and description.
 - `AgentSteps`: plus the props of `<div>`
-  - `steps: readonly AgentStep[]`: The steps in their order, each with its `id`, its state and what it does.
-  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
-  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
-  - `runningLabel?: string`: The line over the steps while it works, in place of the built-in count of steps.
-  - `doneLabel?: string`: The line over the steps once all are done, in place of the built-in count of steps.
-  - `failedLabel?: string`: The line over the steps when one has failed.
-  - `open?: boolean`: Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done.
-  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
+  - `steps: readonly AgentStep[]`: The ordered list of steps, each with an `id`, status, and description.
+  - `since?: number`: The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set.
+  - `durationMs?: number`: The elapsed duration in milliseconds, which stops the live timer once set.
+  - `runningLabel?: string`: Header text shown above the steps while running, replacing the default step count.
+  - `doneLabel?: string`: Header text shown above the steps once all complete, replacing the default step count.
+  - `failedLabel?: string`: Header text shown above the steps when a step fails.
+  - `open?: boolean`: The controlled open state. By default, stays open while running and collapses to a summary row when finished.
+  - `defaultOpen?: boolean`: Opens it initially when uncontrolled.
+  - `onOpenChange?: (open: boolean) => void`: Called with the next open state when it opens or closes.
 
 ## Types
 

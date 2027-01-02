@@ -13,15 +13,15 @@ Files: `model-picker.tsx`, `model-picker.css`. Comes with: `icon`, `menu`, `part
 ## Components
 
 - `ModelPicker`: plus the props of `<div>`
-  - `models: readonly PickerOption<Model>[]`: The models to choose from, each with its `value` and its name.
-  - `model: Model`: The model that is chosen.
-  - `onModelChange: (model: Model) => void`: Called with the model when another one is chosen.
-  - `efforts?: readonly PickerOption<Effort>[]`: How long it may think, as options. Without them only the models are offered.
-  - `effort?: Effort`: The effort that is chosen.
-  - `onEffortChange?: (effort: Effort) => void`: Called with the effort when another one is chosen.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `modelLabel?: string`: Your own words for the menu with the models, for a screen reader.
-  - `effortLabel?: string`: Your own words for the menu with the efforts, for a screen reader.
+  - `models: readonly PickerOption<Model>[]`: Available models, each with a `value` and display name.
+  - `model: Model`: The selected model.
+  - `onModelChange: (model: Model) => void`: Called with the newly selected model.
+  - `efforts?: readonly PickerOption<Effort>[]`: Reasoning effort options; omit to offer model selection alone.
+  - `effort?: Effort`: The selected reasoning effort.
+  - `onEffortChange?: (effort: Effort) => void`: Called with the newly selected reasoning effort.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `modelLabel?: string`: Overrides the default text for the accessible name of the model menu.
+  - `effortLabel?: string`: Overrides the default text for the accessible name of the effort menu.
 
 ## Types
 

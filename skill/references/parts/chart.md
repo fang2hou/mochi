@@ -16,22 +16,22 @@ Files: `chart.tsx`, `chart.css`. Comes with: `chart-reading`, `chart-shape`, `co
 - `LineChart`
 - `AreaChart`
 - `PieChart`: plus the props of `<figure>`
-  - `data: readonly ChartDatum[]`: The shares, one object each, with the keys named in `dataKey` and `nameKey`.
-  - `config?: ChartConfig`: Names and colours by the values of `nameKey`. Without an entry the value itself is the name.
-  - `dataKey: string`: The key of the amount in each object of `data`.
-  - `nameKey: string`: The key of the name in each object of `data`.
-  - `label?: string`: What the chart shows, for a screen reader.
-  - `size?: number`: The width of the ring, in pixels.
-  - `valueFormat?: ChartNumberFormat`: How the amounts are written: options of `Intl.NumberFormat`, such as a currency, or a function.
-  - `totalLabel?: string`: Your own words in the middle of the ring, over the sum, while no share is pointed at.
-  - `loading?: boolean`: Shows a skeleton of the ring while the data is on its way.
-  - `empty?: ReactNode`: What stands in place of the ring when there is no data, such as an `EmptyState`.
-  - `emptyLabel?: string`: Your own words for the sentence that there is no data.
+  - `data: readonly ChartDatum[]`: Slice records, each containing the properties named by `dataKey` and `nameKey`.
+  - `config?: ChartConfig`: Display labels and colors mapped by `nameKey` value. Defaults to using the raw `nameKey` value as the label.
+  - `dataKey: string`: Property key reading each slice's numeric value from `data`.
+  - `nameKey: string`: Property key reading each slice's category identifier from `data`.
+  - `label?: string`: Accessible summary of what the chart displays. Read by screen readers.
+  - `size?: number`: Outer diameter of the donut ring, in pixels.
+  - `valueFormat?: ChartNumberFormat`: Formats numeric values using `Intl.NumberFormat` options (such as currency) or a custom formatter function.
+  - `totalLabel?: string`: Overrides the default text for the center label shown above the total when no slice is hovered.
+  - `loading?: boolean`: Shows a ring skeleton while data is loading.
+  - `empty?: ReactNode`: Fallback content rendered when `data` is empty, such as an `EmptyState`.
+  - `emptyLabel?: string`: Overrides the default text for the empty data message.
 - `Sparkline`: plus the props of `<span>`
-  - `data: readonly (number | null)[]`: The values from the oldest to the latest; `null` leaves a gap.
-  - `form?: Form`: `line` for a course over time, `area` to stress the amount, `bar` for single amounts.
-  - `label?: string`: What the figures are, for a screen reader. The first, the last, the highest and the lowest are said after it.
-  - `valueFormat?: ChartNumberFormat`: How the figures read out are written: options of `Intl.NumberFormat` or a function.
+  - `data: readonly (number | null)[]`: Ordered values from oldest to newest; `null` renders a break in the series.
+  - `form?: Form`: Visual style: `line` for trends, `area` to emphasize volume, or `bar` for discrete values.
+  - `label?: string`: Accessible name for the metric; screen readers announce it followed by the first, last, min, and max values.
+  - `valueFormat?: ChartNumberFormat`: Formats screen-reader numeric values using `Intl.NumberFormat` options or a custom function.
 
 ## Types
 

@@ -13,21 +13,21 @@ Files: `notice.tsx`, `notice.css`. Comes with: `notice-close`, `part`, `state-si
 ## Components
 
 - `Notice`: plus the props of `<div>` and `render`
-  - `tone?: NoticeTone`: What it says: `info`, `success`, `warning` or `danger`, `ai` for an agent, `neutral` for the rest.
-  - `emphasis?: NoticeEmphasis`: `strong` is for the one message on a page that must not be missed, such as a failure that stops the work.
-  - `title?: ReactNode`: The message in a few words. Use it once the text below is longer than a line or two.
-  - `actions?: ReactNode`: Small buttons beside the text. They go below it where there is no room.
-  - `onClose?: () => void`: Called by the button that closes it; the app takes the notice away. Without it there is no button.
-  - `closeLabel?: string`: Your own words for the button that closes the notice.
-  - `flush?: boolean`: Lets it reach from edge to edge of its place, such as a bar over a page, without corners.
+  - `tone?: NoticeTone`: Semantic tone: `info`, `success`, `warning`, `danger`, `ai` for agent notices, or `neutral`.
+  - `emphasis?: NoticeEmphasis`: `strong` gives high-contrast emphasis for a single critical message on the page, such as a blocking error.
+  - `title?: ReactNode`: Short summary heading. Use it when the body message exceeds one or two lines.
+  - `actions?: ReactNode`: Compact action buttons placed beside the message, wrapping below when space is tight.
+  - `onClose?: () => void`: Called when the close button is clicked so the app can remove the notice. Omit it to hide the button.
+  - `closeLabel?: string`: Overrides the default label of the close notice button.
+  - `flush?: boolean`: Removes border radius so the banner spans edge-to-edge, such as across the top of a page.
 - `ErrorBanner`: plus the props of `<div>` and `render`
-  - `children?: ReactNode`: What failed, in one short sentence, or what to do about it below a `title`.
-  - `action?: ReactNode`: The former name of `actions`, as `Notice` has it.
-  - `title?: ReactNode`: The message in a few words. Use it once the text below is longer than a line or two.
-  - `actions?: ReactNode`: Small buttons beside the text. They go below it where there is no room.
-  - `onClose?: () => void`: Called by the button that closes it; the app takes the notice away. Without it there is no button.
-  - `closeLabel?: string`: Your own words for the button that closes the notice.
-  - `flush?: boolean`: Lets it reach from edge to edge of its place, such as a bar over a page, without corners.
+  - `children?: ReactNode`: A brief sentence describing what failed, or recovery instructions beneath a `title`.
+  - `action?: ReactNode`: Deprecated alias for `actions`, matching `Notice`.
+  - `title?: ReactNode`: Short summary heading. Use it when the body message exceeds one or two lines.
+  - `actions?: ReactNode`: Compact action buttons placed beside the message, wrapping below when space is tight.
+  - `onClose?: () => void`: Called when the close button is clicked so the app can remove the notice. Omit it to hide the button.
+  - `closeLabel?: string`: Overrides the default label of the close notice button.
+  - `flush?: boolean`: Removes border radius so the banner spans edge-to-edge, such as across the top of a page.
 
 ## Types
 

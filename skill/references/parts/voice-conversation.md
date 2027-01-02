@@ -13,23 +13,23 @@ Files: `voice-conversation.tsx`, `voice-conversation.css`. Comes with: `announce
 ## Components
 
 - `VoiceConversation`: plus the props of `<section>`
-  - `state: VoiceState`: What the agent is doing: `connecting`, `listening`, `thinking` or `speaking`.
-  - `level?: Loudness`: How loud the voice is, from 0 to 1: the user's while it listens, the agent's while it speaks. A function is asked in every frame.
-  - `caption?: VoiceCaption`: What is being said, with who says it. One sentence or two at a time, for it is read while it is spoken.
-  - `muted: boolean`: Says that the microphone is off.
-  - `onMutedChange: (muted: boolean) => void`: Called with the new state when the microphone is turned off or on.
-  - `onInterrupt: () => void`: Called when the user breaks in by the button while the agent speaks.
-  - `onEnd: () => void`: Called when the conversation is to end, by the button or by Escape.
-  - `face?: ReactNode`: In place of the mochi, such as a picture of your agent.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `muteLabel?: string`: Your own words for the button that turns the microphone off.
-  - `interruptLabel?: string`: Your own words for the button that breaks in.
-  - `endLabel?: string`: Your own words for the button that ends the conversation.
-  - `connectingText?: string`: Your own words for the line while it connects.
-  - `listeningText?: string`: Your own words for the line while it listens.
-  - `thinkingText?: string`: Your own words for the line while it thinks.
-  - `speakingText?: string`: Your own words for the line while it speaks.
-  - `mutedText?: string`: Your own words for the line while the microphone is off.
+  - `state: VoiceState`: The agent's current voice activity: `connecting`, `listening`, `thinking`, or `speaking`.
+  - `level?: Loudness`: Voice loudness from 0 to 1 (tracking the user while listening and the agent while speaking) or a function sampled every frame.
+  - `caption?: VoiceCaption`: Live caption text and speaker, kept to one or two sentences at a time to match spoken pacing.
+  - `muted: boolean`: Mutes the microphone.
+  - `onMutedChange: (muted: boolean) => void`: Called with the updated mute state when the microphone is toggled.
+  - `onInterrupt: () => void`: Called when the user clicks the interrupt button while the agent is speaking.
+  - `onEnd: () => void`: Called when the user ends the session via the end button or Escape.
+  - `face?: ReactNode`: Custom avatar visual replacing the default mochi, such as an agent portrait.
+  - `label?: string`: Overrides the default accessible name.
+  - `muteLabel?: string`: Overrides the default label of the mute button.
+  - `interruptLabel?: string`: Overrides the default label of the interrupt button.
+  - `endLabel?: string`: Overrides the default label of the end-conversation button.
+  - `connectingText?: string`: Overrides the default text for the status line while connecting.
+  - `listeningText?: string`: Overrides the default text for the status line while listening.
+  - `thinkingText?: string`: Overrides the default text for the status line while thinking.
+  - `speakingText?: string`: Overrides the default text for the status line while speaking.
+  - `mutedText?: string`: Overrides the default text for the status line while muted.
 
 ## Types
 

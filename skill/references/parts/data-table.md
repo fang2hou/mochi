@@ -13,32 +13,32 @@ Files: `data-table.tsx`, `data-table.css`. Comes with: `action-bar`, `button`, `
 ## Components
 
 - `DataTable`: plus the props of `<div>`
-  - `columns: readonly DataTableColumn<Row>[]`: The columns in their order, each with its key, its head and how its cells are drawn and sorted.
-  - `data: readonly Row[]`: The rows. With `rowCount` they are only those of the page that is shown.
-  - `getRowId?: (row: Row) => string`: Gives the id of a row, for choosing and for React. Without it a row is known by its `id`.
-  - `searchable?: boolean`: Shows a search field over the table.
-  - `selectable?: boolean`: Puts a box before each row to choose it. The chosen ones are reported by `onSelectedChange`.
-  - `resizable?: boolean`: Lets one draw the columns wider and narrower at their edges.
-  - `columnMenu?: boolean`: Shows a menu in which one chooses the columns to see.
-  - `pageSize?: number`: How many rows stand on one page. Without it all of them stand on one.
-  - `rowCount?: number`: How many rows the server has. The table then shows `data` as it is and only reports sort, query and page.
-  - `loading?: boolean`: Shows a skeleton of the rows while the data is on its way.
-  - `maxHeight?: number`: The greatest height of the table, in pixels; the rows then scroll below the head.
-  - `cardsBelow?: number`: In a place narrower than this, in pixels, each row is a card. With 0 it stays a table.
-  - `wheelSideways?: boolean`: Lets an ordinary wheel move it sideways. Off by itself, so that one can scroll past it.
-  - `sort?: DataTableSort | null`: The column it is sorted by and the direction, or `null` for the order of `data`.
-  - `defaultSort?: DataTableSort`: The column and direction it is sorted by at the beginning.
-  - `onSortChange?: (sort: DataTableSort | null) => void`: Called with the column and the direction when the order changes, or with `null`.
-  - `query?: string`: The text in the search field, where the app keeps it.
-  - `onQueryChange?: (query: string) => void`: Called with the text whenever the search changes.
-  - `page?: number`: The page that is shown, counted from 1, where the app keeps it.
-  - `onPageChange?: (page: number) => void`: Called with the number of the page that is to be shown.
-  - `selected?: readonly string[]`: The ids of the chosen rows, where the app keeps them.
-  - `onSelectedChange?: (selected: readonly string[]) => void`: Called with the ids of all chosen rows when the choice changes.
-  - `actions?: ( selected: readonly string[], clear: () => void, ) => ReactNode`: Draws the buttons of the bar that comes while rows are chosen. `clear` takes the choice back.
-  - `toolbar?: ReactNode`: Beside the search field, such as another filter.
-  - `empty?: ReactNode`: What stands in place of the rows when there are none, such as an `EmptyState`.
-  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
+  - `columns: readonly DataTableColumn<Row>[]`: Ordered column definitions specifying keys, headers, cell renderers, and sort behavior.
+  - `data: readonly Row[]`: Row records to display; when `rowCount` is set, contains only the current page slice.
+  - `getRowId?: (row: Row) => string`: Extracts a unique row key for selection and React rendering. Defaults to reading `id` on each row.
+  - `searchable?: boolean`: Displays a search input above the table.
+  - `selectable?: boolean`: Adds selection checkboxes to each row and reports changes via `onSelectedChange`.
+  - `resizable?: boolean`: Allows dragging column header borders to resize column widths.
+  - `columnMenu?: boolean`: Displays a menu to toggle individual column visibility.
+  - `pageSize?: number`: Rows displayed per page. By default, all rows render on a single page.
+  - `rowCount?: number`: Total row count on the server, switching the table to manual pagination, sorting, and filtering over `data`.
+  - `loading?: boolean`: Shows skeleton rows while data is loading.
+  - `maxHeight?: number`: Maximum table height in pixels, scrolling rows vertically beneath a sticky header.
+  - `cardsBelow?: number`: Renders each row as a card below this container width, in pixels. Pass 0 to always keep a table.
+  - `wheelSideways?: boolean`: Maps vertical mouse wheel scrolling to horizontal movement. Defaults to false so vertical page scrolling passes smoothly over it.
+  - `sort?: DataTableSort | null`: The controlled sort column and direction, or `null` to keep the order of `data`.
+  - `defaultSort?: DataTableSort`: The initial sort column and direction, when uncontrolled.
+  - `onSortChange?: (sort: DataTableSort | null) => void`: Called with the column and direction when the sort order changes, or `null` when cleared.
+  - `query?: string`: The controlled search query.
+  - `onQueryChange?: (query: string) => void`: Called with the search text whenever it changes.
+  - `page?: number`: The controlled current page, starting at 1.
+  - `onPageChange?: (page: number) => void`: Called with the 1-based page number to show.
+  - `selected?: readonly string[]`: The controlled IDs of the selected rows.
+  - `onSelectedChange?: (selected: readonly string[]) => void`: Called with the IDs of all selected rows when selection changes.
+  - `actions?: ( selected: readonly string[], clear: () => void, ) => ReactNode`: Renders action buttons in the bar shown while rows are selected. Call `clear` to clear the selection.
+  - `toolbar?: ReactNode`: Content placed beside the search field, such as an extra filter.
+  - `empty?: ReactNode`: Content shown when there are no rows, such as an `EmptyState`.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering.
 
 ## Types
 

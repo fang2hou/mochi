@@ -13,28 +13,28 @@ Files: `payment-card.tsx`, `payment-card.css`. Comes with: `card-face`, `part`, 
 ## Components
 
 - `PaymentCard`: plus the props of `<div>`
-  - `number?: string`: The number as far as it is known. A `•` stands for a digit nobody is shown.
-  - `last4?: string`: The last four digits of a saved card, in place of `number`.
-  - `name?: string`: The name of the holder, as it is printed on the card.
-  - `expiry?: string`: The month and the year as four digits, such as `0828`.
-  - `code?: string`: The security code. Only how many digits it has is shown.
-  - `network?: PaymentNetwork`: The network of the card, such as `visa`. Without it it is read from the number.
-  - `marks?: NetworkMarks`: Marks of your own in place of those that come along, all of them or some.
-  - `markTone?: PaymentMarkTone`: `color` or `mono` for the marks. With `auto` they are quiet until the number names one of them.
-  - `accepted?: readonly PaymentNetwork[]`: The networks you take. They stand in a row until the number says which it is; `[]` shows none.
-  - `focus?: PaymentCardPart`: The field that is being filled in, which is lit. The card turns over for a code on its back.
-  - `expired?: boolean`: Says on the card that it can no longer be used.
-  - `expiryLabel?: string`: Your own words for the name of the expiry date.
-  - `codeLabel?: string`: Your own words for the name of the security code.
-  - `cardLabel?: string`: Your own words for the card, for a screen reader.
-  - `expiredLabel?: string`: Your own words for a card that has expired.
-  - `size?: "regular" | "mini"`: `mini` is a small card for a row of a list, without the details; `regular` fills its box.
-  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
-  - `selected?: boolean`: Draws a line around the card that has been chosen.
-  - `tilt?: boolean`: Lets the card lean a little towards the pointer. Turn it off in a list.
-  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
-  - `selected?: boolean`: Draws a line around the card that has been chosen.
-  - `tilt?: boolean`: Lets the card lean a little towards the pointer. Turn it off in a list.
+  - `number?: string`: Known card digits, using `•` to mask hidden digits.
+  - `last4?: string`: Last four digits of a saved card, used instead of `number`.
+  - `name?: string`: Cardholder name as printed on the card.
+  - `expiry?: string`: Four-digit expiration month and year, such as `0828`.
+  - `code?: string`: Security code, rendered as masked dots matching its length.
+  - `network?: PaymentNetwork`: Card network such as `visa`. Defaults to detecting the network from `number`.
+  - `marks?: NetworkMarks`: Custom network logos overriding some or all built-in marks.
+  - `markTone?: PaymentMarkTone`: `color` or `mono` network logos; `auto` keeps marks muted until the card number identifies one.
+  - `accepted?: readonly PaymentNetwork[]`: Accepted card networks shown in a row until a network is detected, or `[]` to show none.
+  - `focus?: PaymentCardPart`: Highlights the active field on the card. The card flips over when `code` is focused and the code is on its back.
+  - `expired?: boolean`: Marks the card visually as expired.
+  - `expiryLabel?: string`: Overrides the default text for the expiration date caption.
+  - `codeLabel?: string`: Overrides the default text for the security code caption.
+  - `cardLabel?: string`: Overrides the default text for the accessible description of the card.
+  - `expiredLabel?: string`: Overrides the default text for the expired badge.
+  - `size?: "regular" | "mini"`: The card scale: `mini` renders a compact thumbnail without details for list rows, while `regular` fills its container.
+  - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
+  - `selected?: boolean`: Draws a selection border around the card.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.
+  - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
+  - `selected?: boolean`: Draws a selection border around the card.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.
 
 ## Types
 

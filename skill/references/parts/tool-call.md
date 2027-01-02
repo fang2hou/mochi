@@ -13,28 +13,28 @@ Files: `tool-call.tsx`, `tool-call.css`. Comes with: `activity-row`, `metadata`,
 ## Components
 
 - `ToolCallDetail`
-  - `waitingLabel?: string`: Your own words for the line while there is no output yet.
-  - `input?: readonly (readonly [name: string, value: ReactNode])[]`: What it was given: pairs of name and value, or anything else such as a `CodeBlock`.
-  - `output?: ReactNode`: What came out, as text or any part.
-  - `error?: ReactNode`: Why it failed, in place of the output.
-  - `inputLabel?: string`: Your own words for the heading over the input.
-  - `outputLabel?: string`: Your own words for the heading over the output.
-  - `errorLabel?: string`: Your own words for the heading over the error.
+  - `waitingLabel?: string`: Overrides the default text for the placeholder line while awaiting output.
+  - `input?: readonly (readonly [name: string, value: ReactNode])[]`: Arguments passed to the tool, as name-value pairs or a custom node such as a `CodeBlock`.
+  - `output?: ReactNode`: The returned result, rendered as text or custom elements.
+  - `error?: ReactNode`: An error explanation displayed in place of the output.
+  - `inputLabel?: string`: Overrides the default text for the input heading.
+  - `outputLabel?: string`: Overrides the default text for the output heading.
+  - `errorLabel?: string`: Overrides the default text for the error heading.
 - `ToolCall`: plus the props of `<div>`
-  - `state: RunState`: How far it is: `running`, `done` or `failed`.
-  - `text: string`: What it looks up or changes, in one sentence.
-  - `icon?: LucideIcon`: The icon of the tool.
-  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
-  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
-  - `open?: boolean`: Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done.
-  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
-  - `input?: readonly (readonly [name: string, value: ReactNode])[]`: What it was given: pairs of name and value, or anything else such as a `CodeBlock`.
-  - `output?: ReactNode`: What came out, as text or any part.
-  - `error?: ReactNode`: Why it failed, in place of the output.
-  - `inputLabel?: string`: Your own words for the heading over the input.
-  - `outputLabel?: string`: Your own words for the heading over the output.
-  - `errorLabel?: string`: Your own words for the heading over the error.
+  - `state: RunState`: The execution status: `running`, `done`, or `failed`.
+  - `text: string`: A one-sentence summary of what the tool reads or modifies.
+  - `icon?: LucideIcon`: The icon representing the tool.
+  - `since?: number`: The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set.
+  - `durationMs?: number`: The elapsed duration in milliseconds, which stops the live timer once set.
+  - `open?: boolean`: The controlled open state. By default, stays open while running and collapses to a summary row when finished.
+  - `defaultOpen?: boolean`: Opens it initially when uncontrolled.
+  - `onOpenChange?: (open: boolean) => void`: Called with the next open state when it opens or closes.
+  - `input?: readonly (readonly [name: string, value: ReactNode])[]`: Arguments passed to the tool, as name-value pairs or a custom node such as a `CodeBlock`.
+  - `output?: ReactNode`: The returned result, rendered as text or custom elements.
+  - `error?: ReactNode`: An error explanation displayed in place of the output.
+  - `inputLabel?: string`: Overrides the default text for the input heading.
+  - `outputLabel?: string`: Overrides the default text for the output heading.
+  - `errorLabel?: string`: Overrides the default text for the error heading.
 
 ## Types
 

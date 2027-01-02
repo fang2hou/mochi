@@ -13,17 +13,17 @@ Files: `price-offers.tsx`, `price-offers.css`. Comes with: `badge`, `end-prices`
 ## Components
 
 - `PriceOffers`: plus the props of `<div>`
-  - `label: string`: What is offered, for a screen reader.
-  - `offers: readonly PriceOffer[]`: The shops with their price and what is added or comes off. The cheapest in the end stands first.
-  - `format: (amount: number) => string`: Writes an amount, also one that comes off, with its minus.
-  - `value?: string | null`: The offer that is chosen, or `null` for none. Without it the cheapest is at the beginning.
-  - `defaultValue?: string`: The offer that is chosen at the beginning, in place of the cheapest.
-  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
-  - `name?: string`: The name under which the form sends the value.
-  - `required?: boolean`: Has to be filled in before the form can be sent.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `itemLabel?: string`: Your own words for the price of the thing itself.
-  - `cheapestText?: string`: Your own words for the badge on the cheapest one.
+  - `label: string`: The accessible name describing what is offered.
+  - `offers: readonly PriceOffer[]`: The stores with their base prices, fees, and discounts. Put the lowest final price first.
+  - `format: (amount: number) => string`: Formats an amount, including discounts with their minus sign.
+  - `value?: string | null`: The selected offer, or `null` for none. Defaults to the cheapest offer initially.
+  - `defaultValue?: string`: The initial selected offer when uncontrolled, instead of the cheapest one.
+  - `onValueChange?: (value: string) => void`: Called with the next value whenever the selection changes.
+  - `name?: string`: The field name submitted with form data.
+  - `required?: boolean`: Requires a value before the form can be submitted.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `itemLabel?: string`: Overrides the default text for the base item price.
+  - `cheapestText?: string`: Overrides the default text for the badge on the cheapest offer.
 
 ## Types
 

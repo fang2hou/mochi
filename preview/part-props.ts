@@ -4,6 +4,7 @@ import {
   baseUiProps,
   commonProps,
 } from "../tooling/base-ui";
+import { commonNote } from "./prop-notes";
 import type { PartEntry, PassedOn, PropEntry } from "./src/part-entry";
 import {
   declarationOf,
@@ -425,15 +426,20 @@ export function partsReader(files: ReadonlyMap<string, string>) {
     );
   };
 
-  const inherited = ({ props, also }: Shape): readonly PropEntry[] =>
-    [...also].flatMap(([name, left]) => {
+  const inherited = ({ props, also }: Shape): readonly PropEntry[] => {
+    const theirs = [...also].flatMap(([name, left]) => {
       const from = baseUiName(name);
       return from === undefined
         ? []
         : commonProps(from, (prop) => props.has(prop) || left.has(prop)).map(
-            ({ note: _, ...prop }) => ({ ...prop, from }),
+            (prop) => ({ ...prop, from }),
           );
     });
+    const isTold =
+      props.has("onValueChange") ||
+      theirs.some(({ name }) => name === "onValueChange");
+    return theirs.map((prop) => ({ ...prop, note: commonNote(prop, isTold) }));
+  };
 
   const partNamed = (file: string, name: string): PartEntry | undefined => {
     for (const statement of sourceOf(file)?.body ?? []) {

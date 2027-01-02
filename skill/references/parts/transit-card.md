@@ -13,40 +13,40 @@ Files: `transit-card.tsx`, `transit-card.css`. Comes with: `card-face`, `counted
 ## Components
 
 - `TransitCard`: plus the props of `<div>`
-  - `balance: number`: How much money is on the card.
-  - `trip?: TransitTrip`: The trip on the line of the card, from where one got on to where one got off.
-  - `name?: string`: The name of the card.
-  - `mark?: ReactNode`: The sign of whoever gives out the card.
-  - `balanceLabel?: string`: Your own words for the name of what is on the card.
-  - `ridingLabel?: string`: Your own words for the state while one is on the way.
-  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
-  - `selected?: boolean`: Draws a line around the card that has been chosen.
-  - `tilt?: boolean`: Lets the card lean a little towards the pointer. Turn it off in a list.
-  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
-  - `selected?: boolean`: Draws a line around the card that has been chosen.
-  - `tilt?: boolean`: Lets the card lean a little towards the pointer. Turn it off in a list.
-  - `currency: string`: The currency as a code such as `JPY` or `EUR`.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `balance: number`: The current stored-value balance on the card.
+  - `trip?: TransitTrip`: An active or recent ride on the card's line, from boarding station to exit station.
+  - `name?: string`: The display name of the transit card.
+  - `mark?: ReactNode`: The logo or emblem of the card issuer.
+  - `balanceLabel?: string`: Overrides the default text for the balance label.
+  - `ridingLabel?: string`: Overrides the default text for the in-transit status.
+  - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
+  - `selected?: boolean`: Draws a selection border around the card.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.
+  - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
+  - `selected?: boolean`: Draws a selection border around the card.
+  - `tilt?: boolean`: Tilts the card subtly toward the pointer on hover. Set to false inside lists.
+  - `currency: string`: The ISO currency code, such as `JPY` or `EUR`.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
 - `TransitTrips`
-  - `entries: readonly TransitEntry[]`: The trips and top-ups, the latest first, each with its time and its amount.
-  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
-  - `label?: string`: The heading over the trips, in place of the built-in one.
-  - `topUpLabel?: string`: Your own words for a sum that was put on the card.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
-  - `currency: string`: The currency as a code such as `JPY` or `EUR`.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `entries: readonly TransitEntry[]`: Rides and top-ups ordered newest first, each with its timestamp and amount.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering.
+  - `label?: string`: Overrides the default heading above the trip history.
+  - `topUpLabel?: string`: Overrides the default text for a top-up entry.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
+  - `currency: string`: The ISO currency code, such as `JPY` or `EUR`.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
 - `TransitTopUp`: plus the props of `<div>`
-  - `sums: readonly number[]`: The sums to choose from.
-  - `value: number`: The sum that is chosen.
-  - `onValueChange: (value: number) => void`: Called with the sum when another one is chosen.
-  - `balance: number`: How much money is on the card before.
-  - `most?: number`: The most the card holds. A sum that would go beyond it cannot be chosen.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `sumsLabel?: string`: Your own words for the sums to choose from.
-  - `afterLabel?: string`: Your own words for what the card will hold.
-  - `currency: string`: The currency as a code such as `JPY` or `EUR`.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `sums: readonly number[]`: Preset top-up amounts to choose from.
+  - `value: number`: The selected top-up amount.
+  - `onValueChange: (value: number) => void`: Called with the newly selected top-up amount.
+  - `balance: number`: The card balance prior to topping up.
+  - `most?: number`: The maximum allowed balance on the card; amounts exceeding this limit are disabled.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `sumsLabel?: string`: Overrides the default text for the top-up amount options.
+  - `afterLabel?: string`: Overrides the default text for the resulting balance after top-up.
+  - `currency: string`: The ISO currency code, such as `JPY` or `EUR`.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
 
 ## Types
 

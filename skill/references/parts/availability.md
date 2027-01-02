@@ -13,21 +13,21 @@ Files: `availability.tsx`, `availability.css`. Comes with: `availability-times`,
 ## Components
 
 - `Availability`: plus the props of `<div>`
-  - `days: readonly number[]`: Midnight of each day shown, in milliseconds. Where they have no room they scroll sideways.
-  - `from?: number`: The first hour shown, from 0 to 24.
-  - `to?: number`: The last hour shown, from 0 to 24.
-  - `people: readonly AvailabilityPerson[]`: The people whose calendars lie over the days, each with the times at which they are busy.
-  - `minutes?: number`: How long the meeting is, in minutes. A press takes a time of this length.
-  - `value?: TimeRange | undefined`: The time that is chosen, with its `start` and `end`.
-  - `onValueChange?: (range: TimeRange) => void`: Called with the new value whenever it changes.
-  - `proposals?: readonly TimeRange[]`: Times to suggest, which shine out of those that are free for everybody.
-  - `zone?: AvailabilityZone`: A second clock for somebody elsewhere, at the other side of the days.
-  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
-  - `wheelSideways?: boolean`: Lets an ordinary wheel move it sideways. Off by itself, so that one can scroll past it.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `freeText?: string`: Your own words for a time at which everybody is free.
-  - `oneText?: string`: Your own words for a time at which one person is busy, with the name in it.
-  - `severalText?: string`: Your own words for a time at which several are busy, with their number in it.
+  - `days: readonly number[]`: Start-of-day timestamps in Unix milliseconds for each displayed column, scrolling horizontally on overflow.
+  - `from?: number`: The first visible hour of the grid, from 0 to 24.
+  - `to?: number`: The last visible hour of the grid, from 0 to 24.
+  - `people: readonly AvailabilityPerson[]`: Participants overlaid on the grid, each with their busy time intervals.
+  - `minutes?: number`: The meeting duration in minutes selected when pressing a time slot.
+  - `value?: TimeRange | undefined`: The selected time slot, containing `start` and `end`.
+  - `onValueChange?: (range: TimeRange) => void`: Called with the next value whenever the selection changes.
+  - `proposals?: readonly TimeRange[]`: Suggested time ranges highlighted among the mutually available slots.
+  - `zone?: AvailabilityZone`: A secondary time zone axis displayed along the opposite edge of the grid.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering.
+  - `wheelSideways?: boolean`: Maps vertical mouse wheel scrolling to horizontal movement. Defaults to false so vertical page scrolling passes smoothly over it.
+  - `label?: string`: Overrides the default accessible name.
+  - `freeText?: string`: Overrides the default text for slots where everyone is available.
+  - `oneText?: string`: Overrides the default text for slots where one person is busy, including their name.
+  - `severalText?: string`: Overrides the default text for slots where multiple people are busy, including the count.
 
 ## Types
 
