@@ -1,0 +1,292 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* A passage in the text that the agent would change: it can be read over, and its sign stands in the margin. */
+  .ui-change-mark {
+    border-radius: var(--radius-tag);
+    outline: none;
+    transition: background-color var(--fade-out);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Its sign goes by the text as a whole. */
+  .ui-change-mark.ui-touch {
+    position: static;
+  }
+
+  .ui-change-mark[role="button"] {
+    cursor: pointer;
+  }
+
+  /* An area out of the flow would add nothing and narrow it in Safari before 27. */
+  .ui-change-mark.ui-touch::before {
+    content: none;
+  }
+
+  .ui-change-mark__words {
+    transition: color var(--fade-out);
+  }
+
+  .ui-change-mark[data-kind]:not([data-hand]) > .ui-change-mark__words {
+    text-decoration: underline 1.5px var(--color-ai-line);
+    text-underline-offset: 0.3em;
+  }
+
+  .ui-change-mark[data-kind]:focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 2px;
+  }
+
+  .ui-change-mark[data-lit]:not([data-hand]) {
+    background: var(--color-ai-tint);
+  }
+
+  /* In the line its passage begins in, at the edge of the text. */
+  .ui-change-mark__sign {
+    /* Inline, or it would be put below the line it is written in. */
+    position: absolute;
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    margin-block-start: calc((1lh - 20px) / 2);
+    inset-inline-start: var(--change-sign-at, -42px);
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    background: var(--color-ai-tint);
+    color: var(--color-ai);
+    font-size: inherit;
+    transition:
+      background-color var(--fade-out),
+      color var(--fade-out);
+  }
+
+  .ui-change-mark__sign[data-covered] {
+    visibility: hidden;
+  }
+
+  .ui-change-mark[data-lit] > .ui-change-mark__sign {
+    background: var(--color-ai-selected);
+  }
+
+  .ui-change-mark[data-hand] > .ui-change-mark__sign {
+    z-index: 1;
+    background: var(--color-hit-current);
+    color: var(--color-on-hit);
+  }
+
+  .ui-change-mark__place {
+    color: var(--color-ai);
+    font-size: var(--text-note);
+    font-weight: 500;
+  }
+
+  .ui-change-mark[data-working] {
+    cursor: default;
+  }
+
+  .ui-change-mark[data-working] > :not(.ui-beside-words) {
+    animation: ui-change-works 900ms var(--ease-move) infinite alternate;
+  }
+
+  .ui-change-mark[data-hand] .ui-changed-text > ins,
+  .ui-change-card .ui-changed-text > ins {
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+    text-decoration-color: var(--color-hit-current);
+  }
+
+  .ui-change-mark__width {
+    display: none;
+  }
+
+  /* A table stays as wide as it was: the width of a cell comes from the words at rest, and the new value goes below the
+     old one where both have no room in it. */
+  td > .ui-change-mark[data-hand] {
+    display: grid;
+  }
+
+  td > .ui-change-mark[data-hand] > * {
+    grid-area: 1 / 1;
+  }
+
+  td > .ui-change-mark[data-hand] > .ui-change-mark__words {
+    display: block;
+  }
+
+  td > .ui-change-mark .ui-change-mark__width {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  td > .ui-change-mark .ui-changed-text {
+    display: block;
+    contain: inline-size;
+  }
+
+  td > .ui-change-mark .ui-changed-text > :is(del, ins) {
+    white-space: normal;
+  }
+
+  td > .ui-change-mark .ui-changed-text > ins {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  /* It grows from no height to its own, and the lines below it with it. */
+  .ui-change-card {
+    --block-radius: var(--surface-radius-inside);
+    --surface-color: var(--color-popover);
+
+    display: grid;
+    grid-template-rows: 1fr;
+    color: var(--color-text);
+    font-size: var(--text-note);
+    font-weight: 400;
+    line-height: var(--leading-note);
+    text-align: start;
+    white-space: normal;
+    transition:
+      grid-template-rows var(--duration-screen) var(--ease-move),
+      opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-change-card[data-closing] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--duration-screen) var(--ease-move),
+      opacity var(--duration-pop-out) var(--ease);
+  }
+
+  @starting-style {
+    .ui-change-card {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+
+  .ui-change-card__fold {
+    min-height: 0;
+    overflow: visible clip;
+  }
+
+  .ui-change-card__inside {
+    padding: var(--space-5) 0 var(--change-inset);
+  }
+
+  .ui-change-card__lines {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .ui-change-card__foot,
+  .ui-change-card__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .ui-change-card__tools {
+    display: flex;
+    flex: none;
+    gap: var(--group-gap);
+    margin-inline-start: -6px;
+  }
+
+  .ui-change-card__tools:empty {
+    display: none;
+  }
+
+  .ui-change-card__buttons {
+    max-width: 100%;
+    gap: var(--group-gap);
+    margin-inline-start: auto;
+  }
+
+  /* The tools follow the reason, or begin the row below it. */
+  .ui-change-card__end {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--group-gap);
+  }
+
+  .ui-change-card__row > .ui-change-card__reason {
+    flex: 0 1 auto;
+  }
+
+  .ui-change-card__together {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-6);
+    color: var(--color-text-2);
+  }
+
+  /* In a line of its own its word begins where the text does. */
+  .ui-change-card__together > .ui-button {
+    margin-inline-start: -11px;
+  }
+
+  /* The small tools stand beside the reason, and the two buttons fill the row below. */
+  @media (width < 600px) {
+    .ui-change-card__row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-5) 0;
+    }
+
+    .ui-change-card__end:has(> .ui-change-card__tools) {
+      display: contents;
+    }
+
+    .ui-change-card__row > :not(.ui-change-card__reason),
+    .ui-change-card .ui-change-card__buttons {
+      grid-column: 1 / -1;
+    }
+
+    .ui-change-card__row > .ui-change-card__reason {
+      order: -1;
+    }
+
+    .ui-change-card__together,
+    .ui-change-card .ui-change-card__buttons {
+      order: 1;
+    }
+
+    .ui-change-card .ui-change-card__buttons {
+      flex-grow: 1;
+      margin-inline-start: 0;
+    }
+
+    .ui-change-card .ui-change-card__tools {
+      align-self: start;
+      margin-block: -3px;
+      margin-inline: var(--space-3) -6px;
+    }
+  }
+
+  @keyframes ui-change-works {
+    to {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-change-mark[data-working] > * {
+      animation: none;
+    }
+
+    .ui-change-card {
+      transition: none;
+    }
+  }
+}

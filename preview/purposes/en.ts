@@ -2101,4 +2101,16 @@ export default {
       "realtime voice",
     ],
   },
+  "writing-with-agent": {
+    use: "Review an agent’s edits to a text one by one",
+    words: [
+      "track changes",
+      "proofreading",
+      "copy editing",
+      "AI writing assistant",
+      "document editor",
+      "redline",
+      "suggesting mode",
+    ],
+  },
 } satisfies Purposes;

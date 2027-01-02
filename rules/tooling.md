@@ -15,7 +15,7 @@ Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font,
 - The Pages Router of Next.js takes global sheets only through its `_app`: `pages-styles.ts` gathers them in `mochi-pages.css`.
 - `mise run publish` keeps `setup.mjs` and `setup.tgz` on the site for those who started with them; nothing names them any more.
 - Its `check` (`check.ts`, with `name-rules.ts`, `inside-rules.ts` and `skill/scripts/source-rules.ts`) reads a project as `mise run check:design` reads this repository; `writeSetup` puts all of it into the one script. What the parts do among themselves for a reason stands in `part-excuses.ts`, which goes along, and what the preview does in `tooling/design-excuses.ts`. A rule must be right in a project that has a few parts only and an older version of them: a fault mended here stays excused there.
-- `check --page <address>` (`look.ts`, `browser.ts`) measures a page in the Chrome that is there, with the functions `check:site` uses. Each rule is one function in `tooling/` that runs in the page and needs nothing around it, has a wrong and a right picture in `tooling/page-rules.test.ts`, and says only what is certain, for a false alarm has somebody mend what is right. `data-mochi-ok="why"` on an element excuses it and what is in it.
+- `check --page <address>` (`look.ts`, `browser.ts`) measures a page in the Chrome that is there, with the functions `check:site` uses. Each rule is one function in `tooling/` that runs in the page and needs nothing around it, has a wrong and a right picture in `tooling/page-rules.browser.test.ts`, and says only what is certain, for a false alarm has somebody mend what is right. `data-mochi-ok="why"` on an element excuses it and what is in it.
 - The commands per agent live in `tooling/agent-setup.ts`, the form each package manager gives a command in `tooling/package-managers.ts`. On the site every command is written for the one manager that was chosen (`usePackageManager`). A command stands there only after it was run, and an agent only when its own documentation agrees.
 
 ## The package
@@ -43,7 +43,8 @@ Read before you touch `tooling/`, `registry/setup/`, `skill/`, `brand/`, a font,
 ## The checks
 
 - `mise run check:site` opens each part in four of the languages and a whole screen in all (`tooling/site-visits.ts`). A fault that depends on time or movement counts once it shows again, alone. A new rule goes into a visit that is made anyway, and into the fewest languages and widths in which its fault can show.
-- `tooling/behaviour.test.tsx` presses, types and follows the focus in cases that stand in `behaviour-page.tsx` and `held-page.tsx`, and `served-examples.test.ts` draws every example on a server.
+- `tooling/behaviour.browser.test.tsx` presses, types and follows the focus in cases that stand in `behaviour-page.tsx` and `held-page.tsx`, and `served-examples.test.ts` draws every example on a server.
+- A test that drives a browser is named `*.browser.test.ts` or `.tsx`, by which `ci.yml` leaves it out, and takes the browser from `tooling/browser-hooks.ts`, whose hooks have the time a busy machine needs.
 - `mise run check` notes a tree that has passed without uncommitted changes in the common git folder (`tooling/passed-trees.ts`), and neither the hook nor a publish checks it again.
 
 ## Fonts and brand

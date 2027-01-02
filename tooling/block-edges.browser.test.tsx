@@ -1,23 +1,17 @@
 /// <reference types="vite/client" />
-import { afterAll, beforeAll, expect, test } from "bun:test";
+import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import {
-  type Browser,
-  findBrowser,
-  startBrowser,
-  type Tab,
-} from "../registry/setup/browser";
 import { Button } from "../registry/ui/button";
 import { Card } from "../registry/ui/card";
 import { CodeBlock } from "../registry/ui/code-block";
 import { List, ListItem, ListRow, ListText } from "../registry/ui/list";
 import { Notice } from "../registry/ui/notice";
+import { tabForTests } from "./browser-hooks";
 
-let browser: Browser;
-let tab: Tab;
+const tab = tabForTests();
 
 const sheets = [
   "tokens",
@@ -35,14 +29,6 @@ const sheets = [
 ].map((name) =>
   readFileSync(join(import.meta.dir, `../registry/ui/${name}.css`), "utf8"),
 );
-
-beforeAll(async () => {
-  const path = findBrowser(process.cwd());
-  if (path === undefined) throw new Error("No browser to measure in");
-  browser = startBrowser(path);
-  tab = await browser.open();
-});
-afterAll(() => browser.close());
 
 // The corner of the block, and how far its first sign or word and its last button or sign are from its edges.
 async function edgesOf(block: ReactElement, width: number) {

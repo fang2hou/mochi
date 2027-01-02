@@ -10,6 +10,7 @@ export default {
     "holiday-stay": "휴가 숙소",
     appointment: "예약",
     "document-making": "문서 만들기",
+    "writing-with-agent": "함께 글쓰기",
     files: "파일",
     "support-request": "고객 문의",
     "help-center": "도움말 센터",

@@ -216,6 +216,11 @@ export function ActivityRow({
     },
   });
   const carried = useRef<SeenText>(null);
+  const time =
+    durationMs !== undefined
+      ? durationMs >= shortestMs && <RunTime ms={durationMs} />
+      : since !== undefined &&
+        state === "running" && <RunClock since={since} />;
   const line = (
     <span className="ui-activity-row__text">
       <span className="ui-beside-words">
@@ -235,11 +240,8 @@ export function ActivityRow({
         />
       ) : (
         <TextMorph text={text} sharedRef={carried} />
-      )}{" "}
-      {durationMs !== undefined
-        ? durationMs >= shortestMs && <RunTime ms={durationMs} />
-        : since !== undefined &&
-          state === "running" && <RunClock since={since} />}
+      )}
+      {time !== false && <> {time}</>}
       {detail !== undefined && (
         <Icon
           icon={ChevronDown}

@@ -2114,4 +2114,14 @@ export default {
       "voix continue",
     ],
   },
+  "writing-with-agent": {
+    use: "Relire un texte et choisir une à une les retouches d’un agent",
+    words: [
+      "relecture",
+      "correction de texte",
+      "suivi des modifications",
+      "assistant d’écriture",
+      "éditeur de texte",
+    ],
+  },
 } satisfies Purposes;
