@@ -80,7 +80,12 @@ export function CardText({ lines, ...rest }: CardTextProps) {
 }
 
 export function CardFooter({ className, ...rest }: ComponentProps<"footer">) {
-  return <footer className={classes("ui-card__footer", className)} {...rest} />;
+  return (
+    <footer
+      className={classes("ui-card__footer ui-button-row", className)}
+      {...rest}
+    />
+  );
 }
 
 // In the title: the whole card leads where it leads, and what else can be pressed in the card still works by itself.

@@ -300,7 +300,13 @@ export type DialogFooterProps = Styled<ComponentProps<"footer">>;
 
 export function DialogFooter({ className, ...rest }: DialogFooterProps) {
   return (
-    <footer className={classes("ui-dialog__footer", className)} {...rest} />
+    <footer
+      className={classes(
+        "ui-dialog__footer ui-button-row ui-button-row--end",
+        className,
+      )}
+      {...rest}
+    />
   );
 }
 

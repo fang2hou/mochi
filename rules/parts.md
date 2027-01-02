@@ -15,7 +15,7 @@ Read before you write or change a file in `registry/ui`. Names, imports, the fir
 - Component rules are in `@layer components`. The layers are those of Tailwind v4, so its utilities override us, and in a project without it plain rules do.
 - Classes are `ui-button`, `ui-button--primary`, `ui-button__label`. States come from data attributes, Base UI's where it has them.
 - Colours, radii, sizes, durations and layers come from `tokens.css`. A value one component needs alone is a local variable in its sheet. Token names do not change, and a name that Tailwind or shadcn has is not taken for something else; `bun tooling/rename-tokens.ts` brings work from before up to the names of today.
-- Shared helpers are classes of `base.css`; use them and do not copy their rule: `ui-hover-fade`, `ui-press`, `ui-touch`, `ui-neighbour`, `ui-bold-room`, `ui-ink-box`, `ui-line-sign`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-lined`, `ui-encloses`, `ui-spoken`, `ui-typed`, `ui-chrome`, `ui-word`, `ui-content`, `ui-beside-words`, `ui-under-words`, `ui-shortened`.
+- Shared helpers are classes of `base.css`; use them and do not copy their rule: `ui-hover-fade`, `ui-press`, `ui-touch`, `ui-neighbour`, `ui-bold-room`, `ui-ink-box`, `ui-line-sign`, `ui-label`, `ui-tabular`, `ui-surface`, `ui-lined`, `ui-encloses`, `ui-spoken`, `ui-typed`, `ui-chrome`, `ui-word`, `ui-content`, `ui-beside-words`, `ui-under-words`, `ui-shortened`, `ui-button-row`.
 - What opens in a portal from a part takes its side and its theme through `usePopupSide`; dialogs, drawers and toasts take those of the page.
 
 ## API

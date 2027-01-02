@@ -138,10 +138,3 @@
     width: 100%;
   }
 }
-
-/* Side by side the two names do not fit on a phone in every language. */
-@media (width < 480px) {
-  .pv-shopping__asks .ui-dialog__footer {
-    grid-auto-flow: row;
-  }
-}

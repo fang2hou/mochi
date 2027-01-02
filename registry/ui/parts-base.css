@@ -167,6 +167,48 @@
     white-space: nowrap;
   }
 
+  /* Buttons that fill their row: equally wide while every name has its room, then as wide as the names need, and at last
+     in rows of their own. Icons stay square. */
+  :where(.ui-button-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-4);
+  }
+
+  .ui-button-row > .ui-button {
+    flex: 1 1 0;
+    min-width: fit-content;
+  }
+
+  /* At the foot of a dialog or a drawer: equally wide at the end, and filling the row where there is little room. */
+  .ui-button-row--end {
+    display: grid;
+    grid-auto-columns: minmax(96px, 1fr);
+    grid-auto-flow: column;
+    align-self: flex-end;
+  }
+
+  .ui-button-row--end:not(:has(> :not(.ui-button))) {
+    grid-auto-columns: minmax(max-content, 1fr);
+  }
+
+  .ui-button-row--end > .ui-button {
+    min-width: 96px;
+  }
+
+  @media (width < 600px) {
+    .ui-button-row--end {
+      display: flex;
+      align-self: stretch;
+    }
+
+    .ui-button-row--end > .ui-button {
+      min-width: fit-content;
+    }
+  }
+
   /* What holds a control inside itself. It says its height, its radius and its inset; the control in it takes
      `--inner-radius`, which keeps the two curves parallel. No corner is rounder than half the height, whatever radius
      it was given, so the outer one is counted as it is drawn. The inset itself is a transparent border: borders fall

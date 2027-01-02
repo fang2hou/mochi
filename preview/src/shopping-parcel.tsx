@@ -173,7 +173,6 @@ export function ShoppingParcel({ work, kept, onKeep, isLast }: WorkProps) {
         tone="danger"
         title={t.cancelTitle}
         body={t.cancelBody(name, bought.sum)}
-        className="pv-shopping__asks"
         confirmLabel={t.cancel}
         cancelLabel={t.keep}
         onCancel={() => setAsked(false)}
