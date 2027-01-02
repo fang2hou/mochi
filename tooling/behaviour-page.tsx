@@ -75,6 +75,11 @@ import { Slider } from "../registry/ui/slider";
 import { Tabs, TabsList, TabsTab } from "../registry/ui/tabs";
 import { Avatar } from "../registry/ui/avatar";
 import { Timeline, TimelineItem } from "../registry/ui/timeline";
+import {
+  Statement,
+  StatementSource,
+  TracedText,
+} from "../registry/ui/traced-text";
 import { TransitTrips } from "../registry/ui/transit-card";
 import { TripTimeline } from "../registry/ui/trip-timeline";
 import { UiTextProvider } from "../registry/ui/ui-text";
@@ -682,6 +687,16 @@ export const cases = {
   ),
   "filled fields": () => <FilledFields />,
   "two cards": () => <TwoCards />,
+  traced: () => (
+    <TracedText>
+      <p>
+        Words before it.{" "}
+        <Statement id="a">The first sentence has a source.</Statement> Words
+        between. <Statement id="b">So does the second.</Statement> Words after.
+      </p>
+      <StatementSource of={["a", "b"]} words="The words of the source." />
+    </TracedText>
+  ),
 } satisfies Readonly<Record<string, ComponentType>>;
 
 export type CaseName = keyof typeof cases;

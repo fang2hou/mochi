@@ -45,6 +45,14 @@
     -webkit-touch-callout: default;
   }
 
+  /* Words one presses, for as long as a finger rests on them; see `press.ts`. */
+  [data-finger-rests],
+  [data-finger-rests] * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
   .ui-tabular {
     font-variant-numeric: tabular-nums;
   }

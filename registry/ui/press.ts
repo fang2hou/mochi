@@ -230,6 +230,9 @@ function begin(event: PointerEvent | KeyboardEvent) {
 const field =
   'input, textarea, [contenteditable]:not([contenteditable="false"])';
 
+// Words one presses although they are content, which a drag marks and no press does.
+const pressedWords = 'a[href], button, [role="button"]';
+
 const isInterface = (element: Element) =>
   getComputedStyle(element).getPropertyValue("-webkit-user-select") === "none";
 
@@ -250,15 +253,58 @@ function keepRepeatsFromSelecting(page: Document) {
     (event) => {
       const target = event.composedPath()[0];
       if (event.button !== 0 || !(target instanceof Element)) return;
-      if (strays(event.detail, isInterface(target)) && !target.closest(field))
+      const isPressed =
+        isInterface(target) || target.closest(pressedWords) !== null;
+      if (strays(event.detail, isPressed) && !target.closest(field))
         event.preventDefault();
     },
     { capture: true },
   );
 }
 
+// A finger that rests on a word selects it. A link keeps the menu that a long press opens, a button has nothing to offer
+// there. A drag by a pen has begun to select before this takes effect, and goes on.
+function keepHoldFromSelecting(page: Document) {
+  page.addEventListener(
+    "pointerdown",
+    (event) => {
+      const target = event.composedPath()[0];
+      if (event.pointerType === "mouse" || !(target instanceof Element)) return;
+      const words = target.closest<HTMLElement>('button, [role="button"]');
+      if (words === null || isInterface(target) || target.closest(field))
+        return;
+      const listening = new AbortController();
+      const options = {
+        signal: listening.signal,
+        capture: true,
+        passive: true,
+      };
+      const waiting = setTimeout(
+        () => words.setAttribute("data-finger-rests", ""),
+        beforeHoldMs,
+      );
+      const end = ({ pointerId }: PointerEvent) => {
+        if (pointerId !== event.pointerId) return;
+        clearTimeout(waiting);
+        words.removeAttribute("data-finger-rests");
+        listening.abort();
+      };
+      const move = (now: PointerEvent) => {
+        const { clientX, clientY } = event;
+        if (Math.hypot(now.clientX - clientX, now.clientY - clientY) > scrollPx)
+          end(now);
+      };
+      page.addEventListener("pointerup", end, options);
+      page.addEventListener("pointercancel", end, options);
+      page.addEventListener("pointermove", move, options);
+    },
+    { capture: true, passive: true },
+  );
+}
+
 export function watchPresses(page: Document): void {
   keepRepeatsFromSelecting(page);
+  keepHoldFromSelecting(page);
   for (const type of ["pointerdown", "keydown"] as const)
     page.addEventListener(type, begin, { capture: true, passive: true });
   // Safari on a phone matches `:active` only on a page that listens to touches.

@@ -32,8 +32,8 @@ Read before you change a font, a size, how text breaks or what can be marked.
 Every text is one of the two, and the part decides which. What one presses is interface, with everything in it, and so are the names that lead: nobody can mark them. All else is content and can always be marked.
 
 - `base.css` does it for buttons, labels and pressed links, `ui-chrome` for the rest: a heading of a group, or the whole of a shell such as a sidebar or a menu, in which `ui-content` gives it back. `ui-word` is for a badge or a key cap: interface alone, a word where it stands in a sentence, a cell or a message. A drawing somebody may press takes `ui-chrome`.
-- Three things are pressed and still content: a field, a link in running text, and the title of a page that is edited in place (`useMarking` tells a drag over it from a press).
-- Quick presses never mark a text: `press.ts` keeps every press of a row after the first from selecting when the row began on interface, also where the control has moved away or is disabled by then.
+- Four things are pressed and still content: a field, a link in running text, a sentence with a source, and the title of a page that is edited in place (`useMarking` tells a drag over it from a press).
+- Quick presses never mark a text: `press.ts` keeps every press of a row after the first from selecting when the row began on interface or on words that are a button or a link, also where the control has moved away or is disabled by then.
 - A selection we paint ourselves, with the round corners a native one cannot have, comes from `selection-drawing.ts`, for a field as for a text (`useRoundSelection`), and follows `selectionchange` in the frame it changes, never the `select` event.
 
 | Borderline                                     | It is     | Because                                                                         |
