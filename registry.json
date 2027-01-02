@@ -2010,7 +2010,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Single expandable section. Expanded content never drives width; set an explicit width in shrink-to-fit parents.",
+      "description": "Single expandable section. Expanded content never drives width; set an explicit width in shrink-to-fit parents. Any button becomes the trigger through render; put CollapsibleIcon in it, whose two chevrons point apart while closed and at each other while open.",
       "categories": ["layout"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [

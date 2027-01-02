@@ -66,6 +66,21 @@
     translate: none;
   }
 
+  /* Each turns around its own middle, the upper one to the left and the lower one to the right. */
+  .ui-collapsible__arrows > path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: rotate var(--duration-screen) var(--ease-move);
+  }
+
+  [aria-expanded="true"] .ui-collapsible__arrows > path {
+    rotate: 180deg;
+  }
+
+  [aria-expanded="true"] .ui-collapsible__arrows > path + path {
+    rotate: -180deg;
+  }
+
   .ui-collapsible__label {
     flex: 1;
     min-width: 0;
