@@ -413,7 +413,7 @@ const id = toast.add({
     not: "ordinary content (`card`).",
   },
   card: {
-    use: "A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events. `lines` on `CardTitle`, `CardDescription` and `CardText` limits the text to one line or several, with a tooltip for what is cut; `free` lifts the two lines of a small card.",
+    use: "A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events. `lines` on `CardTitle`, `CardDescription` and `CardText` limits the text to one line or several, with a tooltip for what is cut; `free` lifts the two lines of a small card. `sticky` on `CardFooter` keeps the main action of a long card in view; a `Separator` above it is the line at its end.",
     not: "nested cards (use `surface` or spacing), or list rows (`list`).",
   },
   "scroll-area": {
@@ -820,7 +820,7 @@ const id = toast.add({
     not: "past actions logged in the chat (`agent-steps`).",
   },
   questionnaire: {
-    use: "Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`).",
+    use: "Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`). `answers` shows what was answered earlier, such as in a saved conversation.",
     not: "confirming an action (`approval`) or a regular form (`field`).",
   },
   "model-picker": {
@@ -1016,7 +1016,7 @@ const id = toast.add({
     use: "The box that scrolls around an element, or the page.",
   },
   "foot-in-view": {
-    use: "Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by `code-changes`.",
+    use: "Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by `card` and `code-changes`.",
   },
   "selected-lines": {
     use: "The lines a selection covers, and which of their corners are round; used by `selection-drawing`.",

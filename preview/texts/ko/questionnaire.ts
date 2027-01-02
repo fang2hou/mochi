@@ -13,6 +13,9 @@ export default {
     filled: "미리 채워진 답변",
     filledNote:
       "이미 아는 내용은 defaultAnswers로 미리 채워 두어 검토 후 바로 제출하게 합니다.",
+    earlier: "이전 답변",
+    earlierNote:
+      "저장된 답변을 answers로 전달하면 대화를 다시 열었을 때 답변 내용이 표시됩니다.",
     only: "선택지만 표시",
     onlyNote: "주어진 보기 중에서만 골라야 할 때는 직접 입력 행을 숨깁니다.",
     closed: "채팅창에서 바로 답변",

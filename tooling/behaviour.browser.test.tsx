@@ -1875,3 +1875,45 @@ test.concurrent("a sentence lies on its sheet until that has faded", () =>
     expect(await page.locator("[data-on-sheet]").count()).toBe(1);
   }),
 );
+
+test.each(["chrome", "webkit"] as const)(
+  "a field that takes the focus is never below the footer that stays, in %s",
+  (engine) =>
+    on(
+      "long card",
+      async (page) => {
+        const foot = page.getByRole("button", { name: "Send" }).locator("..");
+        const top = async () => (await foot.boundingBox())!.y;
+        const stuck = await top();
+        for (let line = 1; line <= 12; line++) {
+          const field = page.getByLabel(`Line ${line}`, { exact: true });
+          await (line === 1 ? field.focus() : page.keyboard.press("Tab"));
+          expect(await field.evaluate((e) => e.matches(":focus"))).toBe(true);
+          await page.evaluate(
+            () =>
+              new Promise((done) =>
+                requestAnimationFrame(() => requestAnimationFrame(done)),
+              ),
+          );
+          const box = (await field.boundingBox())!;
+          expect(box.y + box.height).toBeLessThanOrEqual(await top());
+        }
+        expect(await top()).toBeGreaterThanOrEqual(stuck);
+      },
+      { engine },
+    ),
+);
+
+test("answers given earlier are there at once, in the words of the questions", () =>
+  on(
+    "earlier answers",
+    async (page) => {
+      expect(await page.getByRole("listitem").allInnerTexts()).toEqual([
+        "Which train?\nThe night train",
+        "What should the hotel have?\nA short walk\nA quiet room",
+        "Anything else?\nSkipped",
+      ]);
+      expect(await page.getByRole("button").count()).toBe(0);
+    },
+    { options: { reducedMotion: "no-preference" } },
+  ));

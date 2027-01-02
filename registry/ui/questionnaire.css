@@ -41,6 +41,10 @@
     --page-from: -12px;
   }
 
+  .ui-questionnaire[data-still] .ui-questionnaire__page {
+    animation: none;
+  }
+
   .ui-questionnaire__page[data-forward] {
     --page-from: 12px;
   }

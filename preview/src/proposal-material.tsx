@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Card, CardFooter } from "../../registry/ui/card";
+import { Separator } from "../../registry/ui/separator";
 import { Attachment } from "../../registry/ui/attachment";
 import { Button } from "../../registry/ui/button";
 import { ContentTransition } from "../../registry/ui/content-transition";
@@ -15,7 +17,6 @@ import {
   useProposalWords,
 } from "./proposal-sources";
 import type { DocumentId, ItemId, PageId } from "./proposal-state";
-import { WorkFoot } from "./work-foot";
 import "./agent-work.css";
 import "./proposal-work.css";
 
@@ -89,7 +90,8 @@ export function ProposalMaterial({
     (document) => all.indexOf(factsIn(document).at(-1)!) < count,
   );
   return (
-    <section
+    <Card
+      size="small"
       className="pv-work pv-proposal ui-lined"
       aria-label={t.reading.found}
     >
@@ -137,7 +139,8 @@ export function ProposalMaterial({
           })}
         </div>
       </div>
-      <WorkFoot>
+      <Separator />
+      <CardFooter className="pv-work__bar" sticky={!isRead}>
         <div className="pv-work__foot">
           <span className="pv-proposal__state" role="status">
             {stopped
@@ -160,7 +163,7 @@ export function ProposalMaterial({
             </Button>
           )}
         </div>
-      </WorkFoot>
-    </section>
+      </CardFooter>
+    </Card>
   );
 }

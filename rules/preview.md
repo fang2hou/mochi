@@ -45,7 +45,6 @@ Read before you change a demo, an example, a screen, a scene, a chat scene or th
 - A scene (`#/chat/expenses`) is a conversation from the request to the result, with a wait, a change of mind and an error, and only parts in it. No model is called. Its script and samples are `preview/src/<name>-texts.ts`, its further languages `preview/texts/<language>/chat-<name>.ts`, which `chatCode` in `app.tsx` loads; it takes its place in `chat-scenes.ts` and in `screens` of `check-site.ts`.
 - What one works in is a component in `chat-works.tsx`, which its script names by `work`. Figures in an answer come from the work (`{sum}`), so they agree with what was decided there; `withFigures` gives no script while a value it names is missing. The names under which works go on (`sent`) hold in their scene alone. What a later work has to know of an earlier one stands in its script as `given`, and a work that only shows a result says `isResult`, so nobody is waited for. One that first goes on by itself says `goesOn`, and `waits` in what it keeps once the user is needed.
 - A paper in it is printed clean: a doubt is two printed places that do not agree, both lit, and never drawn damage.
-- A bar that stays in view at the end of a card is a `WorkFoot`: it rests above the fade of the thread and has a soft upper edge for as much as lies hidden beneath it.
 
 ## The frame
 

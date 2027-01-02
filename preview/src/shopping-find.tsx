@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Card, CardFooter } from "../../registry/ui/card";
+import { Separator } from "../../registry/ui/separator";
 import { Sparkline } from "../../registry/ui/chart";
 import {
   Collapsible,
@@ -32,7 +34,6 @@ import {
   shopsByPrice,
 } from "./shopping-goods";
 import { shoppingTexts } from "./shopping-texts";
-import { WorkFoot } from "./work-foot";
 import { useWorkMoney } from "./work-money";
 import "./agent-work.css";
 import "./shopping.css";
@@ -121,7 +122,11 @@ export function ShoppingFind({
     values: Object.fromEntries(there.map((id) => [id, t.rows[key].value])),
   });
   return (
-    <section className="pv-work pv-shopping ui-lined" aria-label={t.choice}>
+    <Card
+      size="small"
+      className="pv-work pv-shopping ui-lined"
+      aria-label={t.choice}
+    >
       <p className="pv-shopping__search" role="status">
         {isSearching && <Spinner size={16} />}
         {isSearching
@@ -223,7 +228,8 @@ export function ShoppingFind({
           </div>
         </>
       )}
-      <WorkFoot>
+      <Separator />
+      <CardFooter className="pv-work__bar" sticky={!delivered}>
         <div className="pv-work__foot">
           <span>{t.arrives(day(goods))}</span>
           {delivered ? (
@@ -240,7 +246,7 @@ export function ShoppingFind({
             </Button>
           )}
         </div>
-      </WorkFoot>
-    </section>
+      </CardFooter>
+    </Card>
   );
 }
