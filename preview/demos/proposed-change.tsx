@@ -3,12 +3,11 @@ import { useState } from "react";
 import { Button } from "../../registry/ui/button";
 import { Icon } from "../../registry/ui/icon";
 import { Prose } from "../../registry/ui/prose";
+import { changeKeys, ProposedChanges } from "../../registry/ui/change-in-text";
 import {
   ChangedText,
-  changeKeys,
   ChangeSummary,
   ProposedChange,
-  ProposedChanges,
 } from "../../registry/ui/proposed-change";
 import {
   Example,
@@ -199,7 +198,7 @@ function InText() {
         showsKeys
         current={current}
         onCurrentChange={setCurrent}
-        style={{ paddingInlineStart: 44 }}
+        style={{ paddingInline: "42px 12px" }}
       >
         <Prose>
           <p>

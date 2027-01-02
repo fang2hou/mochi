@@ -5,11 +5,9 @@ import {
   ChevronDown,
   ChevronUp,
   type LucideIcon,
-  MessageSquareText,
   Minus,
   PencilLine,
   Plus,
-  TextCursorInput,
   Undo2,
   X,
 } from "lucide-react";
@@ -19,51 +17,24 @@ import {
   type ReactElement,
   type ReactNode,
   use,
-  useEffect,
-  useId,
-  useLayoutEffect,
   useMemo,
-  useRef,
-  useState,
 } from "react";
-import { createPortal } from "react-dom";
 import { AgentIcon } from "./agent-icons";
 import { Badge } from "./badge";
 import { Button, IconButton } from "./button";
-import {
-  type ChangesInText,
-  ChangesInTextContext,
-  keysOfChange,
-} from "./change-in-text";
-import { ContentTransition } from "./content-transition";
+import { ChangesInTextContext, keysOfChange } from "./change-context";
 import { Icon } from "./icon";
-import { Input } from "./input";
-import { isComposing } from "./is-composing";
 import { Shortcut } from "./kbd";
 import { type ByLanguage, textIn } from "./locale";
-import { useMarking } from "./marked-text";
 import { classes } from "./part";
-import { presenceProps, usePresence } from "./presence";
 import { pressClass } from "./press";
 import { differenceOf, type TextPiece } from "./text-difference";
 import { TextMorph } from "./text-morph";
-import { Textarea } from "./textarea";
 import { Tooltip } from "./tooltip";
 import { useUiLocale, useUiText } from "./ui-text";
 import "./proposed-change.css";
-import "./rest-unseen";
 
-export {
-  type ChangeForm,
-  type ChangeKeyActions,
-  changeKeys,
-  ChangeSlot,
-  type ChangeSlotProps,
-  ProposedChanges,
-  type ProposedChangesProps,
-} from "./change-in-text";
-
-const useChangeText = () =>
+export const useChangeText = () =>
   useUiText(
     {
       ja: {
@@ -74,6 +45,7 @@ const useChangeText = () =>
         own: "手入力",
         gone: "削除",
         new: "追加",
+        here: "ここに追加",
         proposed: "変更の提案",
         working: "書き直しています",
         edit: "提案を編集",
@@ -98,6 +70,7 @@ const useChangeText = () =>
         own: "手动编写",
         gone: "删除",
         new: "新增",
+        here: "在这里加入",
         proposed: "修改建议",
         working: "正在改写",
         edit: "编辑建议",
@@ -122,6 +95,7 @@ const useChangeText = () =>
         own: "你寫的內容",
         gone: "刪除",
         new: "新增",
+        here: "在這裡加入",
         proposed: "修改建議",
         working: "正在改寫",
         edit: "編輯建議",
@@ -146,6 +120,7 @@ const useChangeText = () =>
         own: "직접 작성",
         gone: "삭제됨",
         new: "추가됨",
+        here: "여기에 추가",
         proposed: "수정 제안",
         working: "다시 쓰는 중",
         edit: "제안 편집",
@@ -170,6 +145,7 @@ const useChangeText = () =>
         own: "Écrit par vous",
         gone: "Supprimé",
         new: "Ajouté",
+        here: "À ajouter ici",
         proposed: "Modification proposée",
         working: "Réécriture en cours",
         edit: "Retoucher la proposition",
@@ -194,6 +170,7 @@ const useChangeText = () =>
         own: "Your edit",
         gone: "Removed",
         new: "Added",
+        here: "Add here",
         proposed: "Proposed change",
         working: "Rewriting",
         edit: "Edit suggestion",
@@ -217,14 +194,14 @@ const useChangeText = () =>
 export type ChangeUnit =
   "word" | "sentence" | "paragraph" | "heading" | "value";
 
-type ChangeKind = "both" | "gone" | "new";
+export type ChangeKind = "both" | "gone" | "new";
 
 const kindOf = (before: string, after: string): ChangeKind => {
   if (before === "") return "new";
   return after === "" ? "gone" : "both";
 };
 
-const signs: Readonly<Record<ChangeKind, LucideIcon>> = {
+export const changeSigns: Readonly<Record<ChangeKind, LucideIcon>> = {
   both: PencilLine,
   gone: Minus,
   new: Plus,
@@ -252,11 +229,11 @@ const names = (
 const unitNames: ByLanguage<Readonly<Record<ChangeUnit, UnitNames>>> = {
   ja: {
     word: names(
-      "この語句に変更",
-      "この語句を削除",
-      "この語句を追加",
-      "元の語句のまま",
-      "語句を残す",
+      "この語に変更",
+      "この語を削除",
+      "この語を追加",
+      "元の語のまま",
+      "語を残す",
       "追加しない",
     ),
     sentence: names(
@@ -607,7 +584,7 @@ export interface ProposedChangeProps extends Omit<
   readonly children?: ReactNode;
 }
 
-function useChangeNames({
+export function useChangeNames({
   before,
   after,
   unit,
@@ -629,16 +606,27 @@ function useChangeNames({
   };
 }
 
-interface ReasonProps {
+export interface ChangeReasonProps {
+  /** Says that the user has written the passage, in place of the sign of the agent. */
   readonly own: boolean;
+  /** The words of the badge that says so. */
   readonly ownText: string;
+  /** Classes of the card it stands in. */
+  readonly className?: string;
+  /** Why the agent proposes it. */
   readonly children: ReactNode;
 }
 
-function Reason({ own, ownText, children }: ReasonProps) {
+// The reason of a change, with the sign of whom its words come from.
+export function ChangeReason({
+  own,
+  ownText,
+  className,
+  children,
+}: ChangeReasonProps) {
   if (!own && children === undefined) return null;
   return (
-    <span className="ui-proposed-change__reason">
+    <span className={classes("ui-proposed-change__reason", className)}>
       {!own && <Icon icon={AgentIcon} size={14} className="ui-line-sign" />}
       <span className="ui-ink-box">
         <span>
@@ -657,12 +645,8 @@ function Reason({ own, ownText, children }: ReasonProps) {
 // A change the agent proposes, in its place in the text, to be taken or left. By itself it is a card with its words, its
 // reason and its buttons; in a `ProposedChanges` it is a mark in the text whose card opens when it is in hand.
 export function ProposedChange(props: ProposedChangeProps) {
-  const inText = use(ChangesInTextContext);
-  return inText === undefined ? (
-    <ChangeBlock {...props} />
-  ) : (
-    <ChangeMark {...props} inText={inText} />
-  );
+  const Shown = use(ChangesInTextContext)?.Mark ?? ChangeBlock;
+  return <Shown {...props} />;
 }
 
 function ChangeBlock({
@@ -707,9 +691,9 @@ function ChangeBlock({
         {children ?? <ChangedText before={before} after={after} />}
       </div>
       <div className="ui-proposed-change__foot">
-        <Reason own={own} ownText={ownText ?? text.own}>
+        <ChangeReason own={own} ownText={ownText ?? text.own}>
           {reason}
-        </Reason>
+        </ChangeReason>
         <span className="ui-proposed-change__actions ui-button-row">
           <Button
             tone="quiet"
@@ -730,380 +714,6 @@ function ChangeBlock({
             {take}
           </Button>
         </span>
-      </div>
-    </div>
-  );
-}
-
-interface ChangeMarkProps extends ProposedChangeProps {
-  readonly inText: ChangesInText;
-}
-
-function ChangeMark({
-  id = "",
-  before,
-  after,
-  unit,
-  reason,
-  own = false,
-  state = "open",
-  working = false,
-  onTake,
-  onLeave,
-  editable = false,
-  onAskAgain,
-  takeLabel,
-  leaveLabel,
-  ownText,
-  className,
-  inText,
-}: ChangeMarkProps) {
-  const { text, kind, take, leave } = useChangeNames({
-    before,
-    after,
-    unit,
-    takeLabel,
-    leaveLabel,
-  });
-  const seat = useId();
-  const [room, setRoom] = useState<HTMLElement | null>(null);
-  const { noteStart, hasMarked } = useMarking();
-  const isOpen = state === "open";
-  const isInHand = isOpen && inText.current === id;
-  const isSeat = isInHand && inText.seat === seat;
-  const { mounted, closing } = usePresence(isSeat, "--duration-screen");
-  const slot = inText.slots.get(id) ?? room;
-  const Sign = signs[kind];
-  const showsBoth = inText.form === "bar" && isInHand;
-  const mark = isOpen ? (
-    <span
-      role="button"
-      tabIndex={0}
-      aria-expanded={isInHand}
-      aria-disabled={working || undefined}
-      className={classes("ui-change-mark ui-content ui-touch", className)}
-      contentEditable={false}
-      data-change={id}
-      data-seat={seat}
-      data-kind={kind}
-      data-hand={isInHand || undefined}
-      data-lit={inText.lit === id || undefined}
-      data-working={working || undefined}
-      onPointerEnter={({ pointerType }) => {
-        if (pointerType === "mouse") inText.point(id);
-      }}
-      onPointerLeave={() => inText.point(undefined)}
-      onMouseDown={noteStart}
-      onClick={(event) => {
-        if (working || hasMarked(event, event.currentTarget)) return;
-        inText.choose(isSeat ? undefined : id, seat);
-      }}
-      onKeyDown={(event) => {
-        const isPress = event.key === "Enter" || event.key === " ";
-        const isMod = event.metaKey || event.ctrlKey || event.altKey;
-        if (isMod || working) return;
-        if (isPress) inText.choose(isSeat ? undefined : id, seat);
-        else if (event.key === "Escape" && isInHand) inText.choose(undefined);
-        else return;
-        event.preventDefault();
-      }}
-    >
-      <span className="ui-change-mark__sign" aria-hidden>
-        <Icon icon={Sign} size={12} />
-      </span>
-      <span className="ui-beside-words">
-        <span className="ui-spoken">
-          {working ? text.working : text.proposed}{" "}
-        </span>
-      </span>
-      <span className="ui-change-mark__words">
-        {showsBoth ? (
-          <ChangedText before={before} after={after} />
-        ) : kind === "new" ? (
-          <span className="ui-change-mark__place">{take}</span>
-        ) : isInHand ? (
-          <ChangedText before={before} after={after} show="before" />
-        ) : (
-          before
-        )}
-      </span>
-    </span>
-  ) : (
-    <span
-      className={classes("ui-change-mark", className)}
-      contentEditable={false}
-      data-change={id}
-      data-seat={seat}
-      data-state={state}
-    >
-      <span className="ui-change-mark__words">
-        {state === "taken" ? after : before}
-      </span>
-    </span>
-  );
-  return (
-    <>
-      {mark}
-      <span ref={setRoom} className="ui-change-room" contentEditable={false} />
-      {mounted &&
-        slot !== null &&
-        createPortal(
-          <ChangeCard
-            {...{ before, after, kind, reason, own, editable, onTake, onLeave }}
-            {...{ onAskAgain, take, leave, text, closing, inText, seat }}
-            id={id}
-            ownText={ownText ?? text.own}
-          />,
-          slot,
-        )}
-    </>
-  );
-}
-
-interface ChangeCardProps {
-  readonly id: string;
-  readonly seat: string;
-  readonly before: string;
-  readonly after: string;
-  readonly kind: ChangeKind;
-  readonly reason: ReactNode;
-  readonly own: boolean;
-  readonly ownText: string;
-  readonly editable: boolean;
-  readonly onTake: (edited?: string) => void;
-  readonly onLeave: () => void;
-  readonly onAskAgain: ((why: string) => void) | undefined;
-  readonly take: string;
-  readonly leave: string;
-  readonly text: ReturnType<typeof useChangeText>;
-  readonly closing: boolean;
-  readonly inText: ChangesInText;
-}
-
-function ChangeCard({
-  id,
-  seat,
-  before,
-  after,
-  kind,
-  reason,
-  own,
-  ownText,
-  editable,
-  onTake,
-  onLeave,
-  onAskAgain,
-  take,
-  leave,
-  text,
-  closing,
-  inText,
-}: ChangeCardProps) {
-  const [mode, setMode] = useState<"read" | "edit" | "ask">("read");
-  const [words, setWords] = useState(after);
-  const [why, setWhy] = useState("");
-  const [others, setOthers] = useState<readonly string[]>([]);
-  const card = useRef<HTMLDivElement>(null);
-  const isBar = inText.form === "bar";
-  useLayoutEffect(() => {
-    const marks = card.current
-      ?.closest(".ui-proposed-changes")
-      ?.querySelectorAll<HTMLElement>(`[data-change="${CSS.escape(id)}"]`);
-    setOthers(
-      [...(marks ?? [])].flatMap(({ dataset }) =>
-        dataset["seat"] === seat ? [] : (dataset["seat"] ?? []),
-      ),
-    );
-  }, [id, seat]);
-  useEffect(() => {
-    if (mode !== "read")
-      card.current
-        ?.querySelector<HTMLElement>("textarea, input")
-        ?.focus({ preventScroll: true });
-  }, [mode]);
-  const close = () => {
-    setMode("read");
-    setWords(after);
-    card.current
-      ?.closest(".ui-proposed-changes")
-      ?.querySelector<HTMLElement>(`[data-seat="${CSS.escape(seat)}"]`)
-      ?.focus({ preventScroll: true });
-  };
-  const ask = () => {
-    if (why.trim() !== "") onAskAgain?.(why.trim());
-  };
-  const [other] = others;
-  const reasonLine = (
-    <Reason own={own} ownText={ownText}>
-      {reason}
-    </Reason>
-  );
-  const tools = (
-    <span className="ui-change-card__tools">
-      {editable && kind !== "gone" && (
-        <IconButton
-          label={text.edit}
-          size="compact"
-          tone="plain"
-          onClick={() => setMode("edit")}
-        >
-          <Icon icon={TextCursorInput} />
-        </IconButton>
-      )}
-      {onAskAgain !== undefined && (
-        <IconButton
-          label={text.ask}
-          size="compact"
-          tone="plain"
-          onClick={() => setMode("ask")}
-        >
-          <Icon icon={MessageSquareText} />
-        </IconButton>
-      )}
-    </span>
-  );
-  const hint = (
-    label: string,
-    keys: readonly string[],
-    button: ReactElement,
-  ) =>
-    inText.showsKeys ? (
-      <Tooltip label={label} shortcut={<Shortcut keys={keys} />} side="bottom">
-        {button as ReactElement<Record<string, unknown>>}
-      </Tooltip>
-    ) : (
-      button
-    );
-  const buttons = (
-    <span className="ui-proposed-change__actions ui-button-row">
-      {hint(
-        leave,
-        keysOfChange.leave,
-        <Button tone="quiet" size="compact" onClick={onLeave}>
-          {leave}
-        </Button>,
-      )}
-      {hint(
-        take,
-        keysOfChange.take,
-        <Button
-          tone="secondary"
-          size="compact"
-          leading={<Icon icon={kind === "gone" ? Minus : Check} size={14} />}
-          onClick={() => onTake()}
-        >
-          {take}
-        </Button>,
-      )}
-    </span>
-  );
-  const together = other !== undefined && (
-    <span className="ui-change-card__together">
-      <span>{text.elsewhere}</span>
-      <Button tone="plain" size="tiny" onClick={() => inText.choose(id, other)}>
-        {text.show}
-      </Button>
-    </span>
-  );
-  const shown = {
-    read: isBar ? (
-      <div className="ui-change-card__row">
-        {reasonLine}
-        {together}
-        <span className="ui-change-card__end">
-          {tools}
-          {buttons}
-        </span>
-      </div>
-    ) : (
-      <div className="ui-change-card__lines">
-        {kind !== "gone" && (
-          <div className="ui-change-card__words">
-            <ChangedText before={before} after={after} show="after" />
-          </div>
-        )}
-        {reasonLine}
-        {together}
-        <div className="ui-change-card__foot">
-          {tools}
-          {buttons}
-        </div>
-      </div>
-    ),
-    edit: (
-      <div className="ui-change-card__lines">
-        <Textarea
-          aria-label={text.edit}
-          minRows={1}
-          value={words}
-          onValueChange={setWords}
-          onSubmit={(value) => onTake(value.trim())}
-        />
-        <div className="ui-change-card__foot">
-          <span className="ui-proposed-change__actions ui-button-row">
-            <Button tone="quiet" size="compact" onClick={close}>
-              {text.cancel}
-            </Button>
-            <Button
-              tone="secondary"
-              size="compact"
-              leading={<Icon icon={Check} size={14} />}
-              disabled={words.trim() === ""}
-              onClick={() => onTake(words.trim())}
-            >
-              {text.takeEdited}
-            </Button>
-          </span>
-        </div>
-      </div>
-    ),
-    ask: (
-      <div className="ui-change-card__lines">
-        <Input
-          aria-label={text.ask}
-          placeholder={text.why}
-          value={why}
-          onValueChange={setWhy}
-          onEnter={ask}
-        />
-        <div className="ui-change-card__foot">
-          <span className="ui-proposed-change__actions ui-button-row">
-            <Button tone="quiet" size="compact" onClick={close}>
-              {text.cancel}
-            </Button>
-            <Button
-              tone="secondary"
-              size="compact"
-              disabled={why.trim() === ""}
-              onClick={ask}
-            >
-              {text.send}
-            </Button>
-          </span>
-        </div>
-      </div>
-    ),
-  }[mode];
-  return (
-    <div
-      ref={card}
-      role="group"
-      aria-label={text.proposed}
-      className="ui-change-card"
-      data-form={mode === "read" ? inText.form : "card"}
-      {...presenceProps(closing)}
-      onKeyDown={(event) => {
-        if (event.key !== "Escape" || isComposing(event)) return;
-        event.preventDefault();
-        event.stopPropagation();
-        if (mode === "read") inText.choose(undefined);
-        else close();
-      }}
-    >
-      <div className="ui-change-card__fold">
-        <div className="ui-change-card__inside">
-          <ContentTransition value={mode}>{shown}</ContentTransition>
-        </div>
       </div>
     </div>
   );
@@ -1327,7 +937,9 @@ export function ChangeList({
               >
                 <span className="ui-change-list__sign">
                   <Icon
-                    icon={isOpen ? signs[kind] : state === "taken" ? Check : X}
+                    icon={
+                      isOpen ? changeSigns[kind] : state === "taken" ? Check : X
+                    }
                     size={14}
                   />
                 </span>

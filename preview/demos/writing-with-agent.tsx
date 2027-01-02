@@ -1,5 +1,6 @@
 import { History, MessagesSquare, Undo2 } from "lucide-react";
 import {
+  type CSSProperties,
   type FormEvent,
   type ReactNode,
   useEffect,
@@ -35,15 +36,17 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "../../registry/ui/popover";
-import { Prose, ProseTable } from "../../registry/ui/prose";
+import { Prose } from "../../registry/ui/prose";
 import {
-  ChangeList,
   changeKeys,
   ChangeSlot,
+  ProposedChanges,
+} from "../../registry/ui/change-in-text";
+import {
+  ChangeList,
   ChangeSummary,
   type ChangeUnit,
   ProposedChange,
-  ProposedChanges,
 } from "../../registry/ui/proposed-change";
 import {
   ResizableHandle,
@@ -175,7 +178,7 @@ export const texts = defineTexts({
       "直し方を8か所にまとめました",
     ],
     running: "お知らせを読んでいます",
-    ran: "読み終えて、直し方をまとめました",
+    ran: "直し方をまとめました",
     answer:
       "8か所の直し方を提案しました。堅い言い回しをほどき、なくても困らない段落を1つ外しています。手入力の一文は「すべて反映」では変わりません。",
     chat: "エージェント",
@@ -448,7 +451,7 @@ export const texts = defineTexts({
       "Put together 8 changes",
     ],
     running: "Reading the notice",
-    ran: "Read it and put together changes",
+    ran: "Changes are ready",
     answer:
       "I suggest 8 changes: plainer wording throughout, and one paragraph gone that nobody will miss. “Take all” leaves the sentence you wrote yourself alone.",
     chat: "Agent",
@@ -467,7 +470,7 @@ export const texts = defineTexts({
       "This is already short. Cutting more would change what it says, so I left it.",
     open: (count: number) =>
       count === 1 ? "1 change left" : `${count} changes left`,
-    apart: "Your own sentence stays",
+    apart: "Your sentence stays",
     leaveAll: "Keep all as is",
     done: (taken: number, left: number) =>
       left === 0
@@ -556,6 +559,8 @@ const plan = [
   { id: "sorry", pieces: ["sorry"], unit: "sentence" },
   { id: "reply", pieces: ["reply"], unit: "paragraph" },
 ] as const;
+
+const whole: CSSProperties = { whiteSpace: "nowrap" };
 
 const order: readonly PieceId[] = [
   "title",
@@ -1136,7 +1141,7 @@ function Writing() {
             maxWidth: 560,
             margin: "0 auto",
             padding: isPhone
-              ? "var(--space-10) var(--space-8) var(--space-16) 36px"
+              ? "var(--space-10) var(--space-8) var(--space-16) 40px"
               : "var(--space-16) 48px 64px",
           }}
         >
@@ -1172,7 +1177,10 @@ function Writing() {
                 {piece("from")}
                 {piece("fromAfter")}
               </Passage>
-              <ProseTable label={t.table}>
+              <table
+                aria-label={t.table}
+                style={isPhone ? { fontSize: "var(--text-note)" } : undefined}
+              >
                 <thead>
                   <tr>
                     <th scope="col">{t.day}</th>
@@ -1182,23 +1190,29 @@ function Writing() {
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">{t.weekdays}</th>
-                    <td>{t.weekdaysUntil}</td>
-                    <td>{t.weekdaysSince}</td>
+                    <th scope="row" style={whole}>
+                      {t.weekdays}
+                    </th>
+                    <td style={whole}>{t.weekdaysUntil}</td>
+                    <td style={whole}>{t.weekdaysSince}</td>
                   </tr>
                   <tr>
-                    <th scope="row">{t.saturdays}</th>
+                    <th scope="row" style={whole}>
+                      {t.saturdays}
+                    </th>
                     <td>{piece("saturday")}</td>
-                    <td>{t.saturdaysSince}</td>
+                    <td style={whole}>{t.saturdaysSince}</td>
                   </tr>
                   <ChangeSlot of="saturday" colSpan={3} />
                   <tr>
-                    <th scope="row">{t.sundays}</th>
+                    <th scope="row" style={whole}>
+                      {t.sundays}
+                    </th>
                     <td>{t.closed}</td>
                     <td>{t.closed}</td>
                   </tr>
                 </tbody>
-              </ProseTable>
+              </table>
               <Passage as="h2" {...passage}>
                 {piece("asksHeading")}
               </Passage>

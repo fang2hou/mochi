@@ -1,6 +1,6 @@
 # proposed-change
 
-Changes an agent proposes in running text. In a `ProposedChanges` each is a quiet mark, and the one in hand opens with its reason and buttons under its words; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. `ChangeSlot` opens a card below a table row or a heading. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.
+Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand opens with its reason and buttons under its words; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. `ChangeSlot` opens a card below a table row or a heading. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.
 
 Not for: changed files (`file-changes`), or permission for an action (`approval`).
 
@@ -8,7 +8,7 @@ Not for: changed files (`file-changes`), or permission for an action (`approval`
 npx @fang2hou/mochi@latest add proposed-change
 ```
 
-Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, `badge`, `button`, `change-in-text`, `content-transition`, `icon`, `input`, `is-composing`, `kbd`, `locale`, `marked-text`, `part`, `presence`, `press`, `rest-unseen`, `text-difference`, `text-morph`, `textarea`, `tooltip`, `ui-text`. npm: `lucide-react@^1.91.0`.
+Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, `badge`, `button`, `change-context`, `icon`, `kbd`, `locale`, `part`, `press`, `text-difference`, `text-morph`, `tooltip`, `ui-text`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -17,6 +17,11 @@ Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, 
   - `after: string`: The words that come. Empty for a passage that goes.
   - `whole?: boolean`: Exchanges the text as one and not word by word, for a value such as a date.
   - `show?: "both" | "before" | "after"`: `both` versions in one, or only the words `before` or `after`, each with what differs marked.
+- `ChangeReason`
+  - `own: boolean`: Says that the user has written the passage, in place of the sign of the agent.
+  - `ownText: string`: The words of the badge that says so.
+  - `className?: string`: Classes of the card it stands in.
+  - `children: ReactNode`: Why the agent proposes it.
 - `ProposedChange`: plus the props of `<div>`
   - `id?: string`: In a `ProposedChanges`, the name by which `current` finds it. Places that belong together have the same.
   - `before: string`: The passage as it is now. Empty for one that is new.
@@ -54,16 +59,8 @@ Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, 
   - `onPlace: (id: string) => void`: Called with the id of the open change that was pressed.
   - `onPoint?: (id: string | undefined) => void`: Called with the id of the change the pointer rests on, or `undefined` once it has left.
   - `onUndo?: (id: string) => void`: Called with the id of a decided change to open it again. Without it the button is not there.
-- `ChangeSlot`
-  - `of: string`: The id of the change whose card opens here.
-  - `colSpan?: number`: Makes it a row of a table that goes over so many columns.
-- `ProposedChanges`: plus the props of `<div>`
-  - `current?: string | undefined`: The id of the change in hand, whose reason and buttons are open. Several places may have the same id.
-  - `onCurrentChange?: (id: string | undefined) => void`: Called with the id of the change that was pressed, or `undefined` when it is closed.
-  - `lit?: string | undefined`: The id of the change that is lit, such as the one whose row in a list is under the pointer.
-  - `onPoint?: (id: string | undefined) => void`: Called with the id of the change the pointer rests on, or `undefined` once it has left.
-  - `form?: ChangeForm`: `card` leaves the words as they are and shows the new ones below them, `bar` shows both in the text with a small bar under them.
-  - `showsKeys?: boolean`: Shows the keys of `changeKeys` in the tooltips.
+
+Also exports: `useChangeText`, `changeSigns`, `useChangeNames({ before, after, unit, takeLabel, leaveLabel, }: Pick< ProposedChangeProps, "before" | "after" | "unit" | "takeLabel" | "leaveLabel" >)`.
 
 ## Types
 

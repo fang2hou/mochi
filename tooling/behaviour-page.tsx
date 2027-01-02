@@ -81,11 +81,8 @@ import { heldParts } from "./held-page";
 import { tell, told } from "./told";
 import "../registry/ui/tokens.css";
 import "../registry/ui/base.css";
-import {
-  changeKeys,
-  ProposedChange,
-  ProposedChanges,
-} from "../registry/ui/proposed-change";
+import { changeKeys, ProposedChanges } from "../registry/ui/change-in-text";
+import { ProposedChange } from "../registry/ui/proposed-change";
 
 // A ref with a clean-up of its own, as React lets a project write one.
 const followed = (name: string) => () => {
@@ -298,7 +295,7 @@ function ChangesInText() {
         onTake: () => current && take(current),
       })}
     >
-      <div id="view" style={{ height: 240, overflowY: "auto" }}>
+      <div style={{ height: 480, overflowY: "auto" }}>
         <ProposedChanges
           current={current}
           onCurrentChange={setCurrent}

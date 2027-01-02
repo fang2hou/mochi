@@ -121,7 +121,7 @@ export default {
     rewrittenReason: "선택하신 부분만 고쳤습니다.",
     asItIs: "이미 충분히 짧습니다. 더 줄이면 뜻이 달라져서 그대로 두었습니다.",
     open: (count: number) => `남은 제안 ${count}개`,
-    apart: "직접 쓴 문장은 따로 확인",
+    apart: "직접 쓴 문장은 따로",
     leaveAll: "모두 그대로 두기",
     done: (taken: number, left: number) =>
       left === 0

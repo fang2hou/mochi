@@ -9,6 +9,13 @@
     outline: none;
   }
 
+  /* The signs need this much beside the text. */
+  @media (width < 600px) {
+    .ui-proposed-changes {
+      --change-sign-at: -36px;
+    }
+  }
+
   .ui-proposed-changes__ground {
     position: absolute;
     z-index: -1;
@@ -40,6 +47,13 @@
     display: block;
     float: inline-start;
     width: 100%;
+  }
+
+  /* A passage is as high as a card at its end. */
+  .ui-proposed-changes :has(> .ui-change-room)::after {
+    content: "";
+    display: block;
+    clear: both;
   }
 
   .ui-proposed-changes .ui-change-row > td {

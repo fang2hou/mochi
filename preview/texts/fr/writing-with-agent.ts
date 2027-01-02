@@ -125,11 +125,8 @@ export default {
     rewrittenReason: "Seul le passage sélectionné a changé.",
     asItIs:
       "C’est déjà court : couper davantage changerait le sens, j’ai donc laissé tel quel.",
-    open: (count: number) =>
-      count === 1
-        ? "1 modification restante"
-        : `${count} modifications restantes`,
-    apart: "Votre phrase reste à part",
+    open: (count: number) => `${count} à examiner`,
+    apart: "La vôtre à part",
     leaveAll: "Tout garder tel quel",
     done: (taken: number, left: number) =>
       left === 0

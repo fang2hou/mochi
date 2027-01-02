@@ -112,7 +112,7 @@ export default {
     rewrittenReason: "只改了您選取的地方。",
     asItIs: "這裡已經很短了，再刪意思就會改變，所以保留原樣。",
     open: (count: number) => `還有 ${count} 則建議`,
-    apart: "您寫的那句請個別確認",
+    apart: "您寫的那句另行確認",
     leaveAll: "全部保留原樣",
     done: (taken: number, left: number) =>
       left === 0

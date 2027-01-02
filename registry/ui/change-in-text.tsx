@@ -3,8 +3,6 @@
 import {
   Component,
   type ComponentProps,
-  createContext,
-  type KeyboardEvent,
   type ReactNode,
   use,
   useCallback,
@@ -14,47 +12,38 @@ import {
   useRef,
   useState,
 } from "react";
+import {
+  type ChangeForm,
+  ChangesInTextContext,
+  type ChangesInText,
+} from "./change-context";
+import { ChangeMark, wordsAround } from "./change-mark";
 import { still } from "./glide";
-import { isComposing } from "./is-composing";
 import { classes } from "./part";
 import { linesOf } from "./selected-lines";
 import { type SheetRow, sheetShape } from "./sheet-shape";
-import { pathsOfChange, type ThreadStop } from "./thread-path";
 import { watchSize } from "./together";
 import { useJoinedRef } from "./use-joined-ref";
 import "./change-in-text.css";
 
-export type ChangeForm = "card" | "bar";
-
-export interface ChangesInText {
-  readonly form: ChangeForm;
-  readonly showsKeys: boolean;
-  readonly current: string | undefined;
-  // Which of the places of the change in hand holds its buttons.
-  readonly seat: string | undefined;
-  readonly lit: string | undefined;
-  readonly choose: (id: string | undefined, seat?: string) => void;
-  readonly point: (id: string | undefined) => void;
-  readonly slots: ReadonlyMap<string, HTMLElement>;
-  readonly keepSlot: (id: string, slot: HTMLElement | null) => void;
-}
-
-export const ChangesInTextContext = createContext<ChangesInText | undefined>(
-  undefined,
-);
+export {
+  type ChangeForm,
+  type ChangeKeyActions,
+  changeKeys,
+} from "./change-context";
 
 const passageMs = 240;
 const fadeMs = 150;
 // How far the sheet reaches over the words in hand: less to a side where other words go on in the line.
 const outset = 6;
 const beside = 2;
-// A line that ends this near to the edge of the card ends with it.
-const nearEdge = 30;
 const corner = 12;
+const innerCorner = 5;
+const near = 30;
 const clear = 16;
+// The view fades out at its foot.
+const clearBelow = 48;
 const signAt = -42;
-// Where the thread between two places of one change runs.
-const threadAt = -17;
 
 const easeMove = "cubic-bezier(0.65, 0, 0.35, 1)";
 const eased = (share: number) =>
@@ -125,36 +114,38 @@ function bodiesOf(rows: readonly SheetRow[]): readonly (readonly SheetRow[])[] {
   return bodies;
 }
 
-// Whether other words stand before or after it in its block.
-function wordsAround(mark: HTMLElement) {
-  const block = mark.closest("p, li, td, th, h1, h2, h3, h4, blockquote");
-  const range = mark.ownerDocument.createRange();
-  const holds = (side: "before" | "after") => {
-    if (block === null) return false;
-    range.selectNodeContents(block);
-    if (side === "before") range.setEndBefore(mark);
-    else range.setStartAfter(mark);
-    return range.toString().trim() !== "";
-  };
-  return { before: holds("before"), after: holds("after") };
-}
-
 // The signs stand at the edge of the text, whatever box their words are in, and one of them stands for a whole line.
-function signsOf(box: HTMLElement, edge: number, zoom: number) {
+function signsOf(box: HTMLElement, area: DOMRect, zoom: number) {
+  const own = getComputedStyle(box);
   const to =
-    Number.parseFloat(
-      getComputedStyle(box).getPropertyValue("--change-sign-at"),
-    ) || signAt;
+    Number.parseFloat(own.paddingInlineStart) +
+    (Number.parseFloat(own.getPropertyValue("--change-sign-at")) || signAt);
   const all = [
     ...box.querySelectorAll<HTMLElement>(".ui-change-mark__sign"),
-  ].map((sign) => {
-    const { left, top, height } = sign.getBoundingClientRect();
-    const before = Number.parseFloat(sign.style.marginInlineStart) || 0;
+  ].flatMap((sign) => {
+    const words = [
+      ...(sign.parentElement
+        ?.querySelector(".ui-change-mark__words")
+        ?.getClientRects() ?? []),
+    ].find(({ width }) => width > 0);
+    if (words === undefined) return [];
+    const { left, top, width, height } = sign.getBoundingClientRect();
+    const margin = getComputedStyle(sign);
+    const middle = words.top + words.height / 2;
     return {
       sign,
-      top,
-      height,
-      margin: Math.round(before + to - (left - edge) / zoom),
+      height: height / zoom,
+      left: to,
+      right: to + width / zoom,
+      middle: (middle - area.top) / zoom,
+      inline: Math.round(
+        (Number.parseFloat(margin.marginInlineStart) || 0) +
+          to -
+          (left - area.left) / zoom,
+      ),
+      block:
+        (Number.parseFloat(margin.marginBlockStart) || 0) +
+        (middle - (top + height / 2)) / zoom,
       inHand: sign.closest("[data-hand]") !== null,
     };
   });
@@ -163,7 +154,7 @@ function signsOf(box: HTMLElement, edge: number, zoom: number) {
     covered: all.some(
       (other, at) =>
         other !== one &&
-        Math.abs(other.top - one.top) < one.height / 2 &&
+        Math.abs(other.middle - one.middle) < one.height / 2 &&
         (other.inHand ? !one.inHand || at < index : !one.inHand && at < index),
     ),
   }));
@@ -173,6 +164,33 @@ interface Seen {
   readonly held: HTMLElement;
   readonly top: number;
   readonly tops: ReadonlyMap<HTMLElement, number>;
+}
+
+interface ThreadEnd {
+  readonly left: number;
+  readonly right: number;
+  readonly middle: number;
+}
+
+// From sign to sign of one change in the margin, where it goes over no words: beside the signs of others that stand in
+// between, or behind them where there is no room for that.
+function threadOf(ends: readonly ThreadEnd[], sheet: number): string {
+  return ends
+    .flatMap(({ left, right, middle }, index) => {
+      const next = ends[index + 1];
+      if (next === undefined || next.middle - middle < 24) return [];
+      const free = sheet - right;
+      if (free < 8)
+        return `M${(left + right) / 2} ${middle + 12}V${next.middle - 12}`;
+      const bend = free / 2;
+      const along = right + bend;
+      return [
+        `M${right} ${middle}Q${along} ${middle} ${along} ${middle + bend}`,
+        `V${next.middle - bend}`,
+        `Q${along} ${next.middle} ${right} ${next.middle}`,
+      ].join("");
+    })
+    .join("");
 }
 
 interface SteadyProps {
@@ -233,6 +251,7 @@ export function ProposedChanges({
   const thread = useRef<SVGPathElement>(null);
   const frame = useRef(0);
   const drawn = useRef<string>(undefined);
+  const focused = useRef<Element>(null);
   const [chosen, setChosen] = useState<{
     readonly id: string;
     readonly seat: string | undefined;
@@ -275,8 +294,11 @@ export function ProposedChanges({
     const card = box.querySelector<HTMLElement>(
       ".ui-change-card:not([data-closing])",
     );
-    const signs = signsOf(box, area.left, zoom);
-    const stops: ThreadStop[] = [];
+    const signs = signsOf(box, area, zoom);
+    const style = getComputedStyle(box);
+    const edge = Number.parseFloat(style.paddingInlineStart);
+    const room =
+      box.clientWidth - edge - Number.parseFloat(style.paddingInlineEnd);
     let shift: number | undefined;
     const shape = marks.flatMap((mark) => {
       const height = Number.parseFloat(getComputedStyle(mark).lineHeight);
@@ -305,7 +327,9 @@ export function ProposedChanges({
             ...line,
             left:
               line.left -
-              (index === 0 && around.before && line.left > 1 ? beside : outset),
+              (index === 0 && around.before && line.left > edge + 1
+                ? beside
+                : outset),
             right:
               line.right +
               (index === length - 1 && around.after ? beside : outset),
@@ -313,25 +337,25 @@ export function ProposedChanges({
       const [begin] = rows;
       const last = rows.at(-1);
       if (begin === undefined || last === undefined) return [];
-      stops.push({
-        left: begin.left,
-        middle: (begin.top + Math.min(begin.bottom, begin.top + height)) / 2,
-      });
       if (!isSeat) return bodiesOf(rows);
       const own = fromBox(card.getBoundingClientRect());
       if (form === "bar" && !inTable) {
         const width = own.right - own.left;
         shift = Math.max(
           0,
-          Math.min(last.left + outset, area.width / zoom - width + 24),
+          Math.min(last.left + outset - edge, room - width + 2 * corner),
         );
       }
-      const moved = shift ?? 0;
       const before = Number.parseFloat(card.style.marginInlineStart) || 0;
+      const moved = shift === undefined ? 0 : shift - corner - before;
+      // To the side it goes as far as the card, or the longest line where that is hardly longer.
+      const widest = Math.max(...rows.map(({ right }) => right));
+      const end = own.right + moved;
+      const side = end < widest && widest - end < near ? widest : end;
       const sheet = {
         ...own,
-        left: own.left + (shift === undefined ? 0 : moved - 12 - before),
-        right: own.right + (shift === undefined ? 0 : moved - 12 - before),
+        left: own.left + moved,
+        right: side,
         top: last.bottom,
         bottom: Math.max(own.bottom, last.bottom),
       };
@@ -348,22 +372,27 @@ export function ProposedChanges({
                 ? sheet.left
                 : each.left,
             right:
-              (index < rows.length - 1 || !around.after) &&
-              Math.abs(sheet.right - each.right) < nearEdge
-                ? sheet.right
+              index < rows.length - 1 || !around.after
+                ? Math.max(side, widest)
                 : each.right,
           }));
       return bodiesOf([...wide, sheet]);
     });
-    const outline = shape.map((body) => sheetShape(body, corner)).join("");
-    const way = pathsOfChange(stops, threadAt).join("");
+    const outline = shape
+      .map((body) => sheetShape(body, corner, innerCorner))
+      .join("");
+    const way = threadOf(
+      signs.filter(({ inHand }) => inHand),
+      edge - corner,
+    );
     return () => {
-      for (const { sign, margin, covered } of signs) {
-        sign.style.marginInlineStart = `${margin}px`;
+      for (const { sign, inline, block, covered } of signs) {
+        sign.style.marginInlineStart = `${inline}px`;
+        sign.style.marginBlockStart = `${block}px`;
         sign.toggleAttribute("data-covered", covered);
       }
       if (card !== null && shift !== undefined)
-        card.style.marginInlineStart = `${Math.round(shift - 12)}px`;
+        card.style.marginInlineStart = `${Math.round(shift - corner)}px`;
       ground.current?.setAttribute("d", outline);
       thread.current?.setAttribute("d", way);
       return undefined;
@@ -373,6 +402,8 @@ export function ProposedChanges({
   const look = useCallback((): Seen | undefined => {
     const box = root.current;
     if (box === null) return undefined;
+    const { activeElement } = box.ownerDocument;
+    focused.current = box.contains(activeElement) ? activeElement : null;
     const blocks = blocksOf(box);
     const view = scrollerOf(box);
     const edge =
@@ -451,7 +482,7 @@ export function ProposedChanges({
         from +
         held.getBoundingClientRect().height +
         (card?.getBoundingClientRect().height ?? 0) +
-        clear;
+        clearBelow;
       to = Math.max(upper + clear, from - Math.max(0, end - lower));
     }
     cancelAnimationFrame(frame.current);
@@ -488,13 +519,12 @@ export function ProposedChanges({
     const box = root.current;
     if (box === null) return;
     setFirst(markAt(box, current, undefined)?.dataset["seat"]);
-    const active = box.ownerDocument.activeElement;
-    if (active === null || active === box.ownerDocument.body) return;
-    if (!box.contains(active)) return;
+    const active = focused.current;
+    if (active === null) return;
     // The button that was pressed is gone with its card, so the keys go on from the next change.
     const next = markAt(box, current, place.current.seat);
     if (next !== undefined) next.focus({ preventScroll: true });
-    else if (active.closest(".ui-change-card") !== null)
+    else if (active.closest(".ui-change-card, .ui-change-mark") !== null)
       box.focus({ preventScroll: true });
   }, [current]);
 
@@ -511,6 +541,7 @@ export function ProposedChanges({
 
   const inText = useMemo(
     (): ChangesInText => ({
+      Mark: ChangeMark,
       form,
       showsKeys,
       current,
@@ -587,44 +618,3 @@ export function ChangeSlot({ of, colSpan }: ChangeSlotProps) {
     </tr>
   );
 }
-
-export interface ChangeKeyActions {
-  readonly onNext?: () => void;
-  readonly onPrevious?: () => void;
-  readonly onTake?: () => void;
-  readonly onLeave?: () => void;
-  readonly onUndo?: () => void;
-}
-
-export const keysOfChange = {
-  next: ["alt", "down"],
-  previous: ["alt", "up"],
-  take: ["mod", "enter"],
-  leave: ["mod", "backspace"],
-  undo: ["mod", "Z"],
-} as const;
-
-// For `onKeyDown` of everything around the text, its list and its bar. A field keeps the keys it has itself.
-export const changeKeys =
-  ({ onNext, onPrevious, onTake, onLeave, onUndo }: ChangeKeyActions) =>
-  (event: KeyboardEvent) => {
-    if (event.defaultPrevented || isComposing(event)) return;
-    const { target, key, altKey, shiftKey } = event;
-    const isMod = event.metaKey || event.ctrlKey;
-    const isField =
-      target instanceof Element && target.matches("input, textarea");
-    const isWritten =
-      isField || (target instanceof HTMLElement && target.isContentEditable);
-    const action = ((): (() => void) | undefined => {
-      if (altKey && !isMod && key === "ArrowDown") return onNext;
-      if (altKey && !isMod && key === "ArrowUp") return onPrevious;
-      if (!isMod || altKey || shiftKey) return undefined;
-      if (key === "Enter" && !isField) return onTake;
-      if (isWritten) return undefined;
-      if (key === "Backspace") return onLeave;
-      return key.toLowerCase() === "z" ? onUndo : undefined;
-    })();
-    if (action === undefined) return;
-    event.preventDefault();
-    action();
-  };

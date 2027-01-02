@@ -8,4 +8,4 @@ npx @fang2hou/mochi@latest add sheet-shape
 
 Files: `sheet-shape.ts`.
 
-Also exports: `sheetShape(rows: readonly SheetRow[], radius: number): string`, `endsOfView( boxes: Iterable<ViewBox>, ): Pick<SheetRow, "top" | "bottom">`, `pastTheLine( bottom: number, lines: Iterable<Pick<SheetRow, "top" | "bottom">>, room: number, ): number`, `upToTheLine( limit: number, lines: Iterable<Pick<SheetRow, "top" | "bottom">>, room: number, ): number`.
+Also exports: `sheetShape( rows: readonly SheetRow[], radius: number, inner = radius, ): string`, `endsOfView( boxes: Iterable<ViewBox>, ): Pick<SheetRow, "top" | "bottom">`, `pastTheLine( bottom: number, lines: Iterable<Pick<SheetRow, "top" | "bottom">>, room: number, ): number`, `upToTheLine( limit: number, lines: Iterable<Pick<SheetRow, "top" | "bottom">>, room: number, ): number`.
