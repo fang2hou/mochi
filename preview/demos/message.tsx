@@ -12,8 +12,9 @@ import {
   MessageRetryButton,
   type Rating,
 } from "../../registry/ui/message";
+import { ProseCitations } from "../../registry/ui/prose";
 import { AgentSteps } from "../../registry/ui/agent-steps";
-import { SourceList, InlineCitation } from "../../registry/ui/citation";
+import { SourceList } from "../../registry/ui/citation";
 import {
   type DemoMeta,
   defineTexts,
@@ -64,6 +65,11 @@ export const texts = defineTexts({
     nextQuestion: "領収書をなくしてしまった場合は、どうすればよいですか？",
     nextReply:
       "まずは店舗に再発行を依頼してください。難しい場合は、支払日、金額、利用先、紛失の理由を記入した申請書に上長の承認をもらい、経理部へ提出すれば精算できます。カード払いの場合は利用明細も添えると確認がスムーズです。",
+    citing: "出典付きの回答",
+    citingNote:
+      "本文の [1] は、番号が最後まで届いてから出典に変わります。「回答をやり直す」で生成中の様子を見られます。",
+    cited:
+      "見積もりの再提出は12月29日までで、保守の費用は別立てにします。[1] 会場の仮予約は電話でのみ受け付けています。[2]\n\n会場の年内の営業は28日までなので、先に電話しておくと、どちらも休み前に片づきます。[1][2]",
   },
   zh: {
     withActions: "消息操作",
@@ -98,6 +104,11 @@ export const texts = defineTexts({
     nextQuestion: "发票丢了怎么办？",
     nextReply:
       "先联系商家，看能不能补开。补不了的话，写一份说明，注明付款日期、金额、商家名称和原因，请上级签字后交给财务部，也可以报销。如果是刷卡付的，附上消费记录会处理得更快。",
+    citing: "带来源的回答",
+    citingNote:
+      "正文中的 [1] 会在编号完整后变成来源标记。点击“重新生成”可查看生成过程。",
+    cited:
+      "报价要在 12 月 29 日前重新提交，维护费用单独列出。[1] 会场只接受电话预订。[2]\n\n会场年底营业到 28 日，最好先打电话，这样两件事都能在放假前办完。[1][2]",
   },
   en: {
     withActions: "Response actions",
@@ -137,6 +148,11 @@ export const texts = defineTexts({
     nextQuestion: "What if I lost a receipt?",
     nextReply:
       "Ask the vendor for a duplicate first. If they can’t provide one, write a brief note with the date, amount, vendor name, and reason, get your manager’s signature, and submit it to accounting. Include your card statement if you paid by card to speed up approval.",
+    citing: "Sources in a reply",
+    citingNote:
+      "Each [1] in the text becomes a citation once the whole number has arrived. Select “Try again” to watch it stream.",
+    cited:
+      "The revised quote is due December 29, with maintenance as a separate line item.[1] The venue only takes holds by phone.[2]\n\nThe venue closes for the holidays after December 28, so call there first and both will be done before the break.[1][2]",
   },
 });
 
@@ -213,24 +229,20 @@ function WithSources() {
         durationMs={12_400}
       />
       <MessageContent>
-        <p>
-          {t.answer}
-          <InlineCitation number={1} source={minutes} />
-        </p>
-        <ul>
-          <li>
-            <strong>{t.point1}</strong>
-            {t.rest1}
-          </li>
-          <li>
-            <strong>{t.point2}</strong>
-            {t.rest2}
-          </li>
-        </ul>
-        <p>
-          {t.close}
-          <InlineCitation number={2} source={venue} />
-        </p>
+        <ProseCitations sources={[minutes, venue]}>
+          <p>{t.answer}[1]</p>
+          <ul>
+            <li>
+              <strong>{t.point1}</strong>
+              {t.rest1}
+            </li>
+            <li>
+              <strong>{t.point2}</strong>
+              {t.rest2}
+            </li>
+          </ul>
+          <p>{t.close}[2]</p>
+        </ProseCitations>
       </MessageContent>
       <SourceList sources={[minutes, venue]} />
     </Message>
@@ -259,6 +271,37 @@ function useReply() {
     }, 90);
   };
   return { shown, writing, start, stop };
+}
+
+function SourcesInReply() {
+  const t = useTexts(texts);
+  const reply = useReply();
+  const text = reply.writing ? t.cited.slice(0, reply.shown) : t.cited;
+  const sources = [
+    { title: t.minutesTitle, place: t.minutesPlace, excerpt: t.minutesExcerpt },
+    { title: t.venueTitle, place: t.venuePlace, excerpt: t.venueExcerpt },
+  ];
+  return (
+    <Message
+      from="agent"
+      streaming={reply.writing}
+      style={{ width: "100%", maxWidth: 640 }}
+    >
+      <MessageContent>
+        {text !== "" && (
+          <ProseCitations sources={sources}>
+            {text.split("\n\n").map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </ProseCitations>
+        )}
+      </MessageContent>
+      <MessageActions>
+        <MessageCopyButton />
+        <MessageRetryButton onClick={() => reply.start(t.cited.length)} />
+      </MessageActions>
+    </Message>
+  );
 }
 
 function CarryingOn() {
@@ -337,6 +380,7 @@ export default function MessageDemo() {
       <Example title={t.writing} of={Writing} />
       <Example title={t.withFile} of={WithFile} />
       <Example title={t.withSources} of={WithSources} />
+      <Example title={t.citing} note={t.citingNote} of={SourcesInReply} />
       <Example title={t.scene} note={t.sceneNote} of={CarryingOn} />
     </Examples>
   );

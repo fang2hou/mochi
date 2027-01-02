@@ -1422,5 +1422,9 @@
   "Returns whether an item keeps its place. It has a pin instead of a grip, and the others pass over it.": "返回某一项是否固定不动。固定的行以图钉代替把手，其他行会越过它。",
   "Called with all items in their new order once a row has been dropped at another place.": "某一行放到新位置后调用，传入按新顺序排列的全部项。",
   "Renders what stands in a row. `index` is the place the row has at the moment, also while one is dragged.": "渲染行内的内容。`index` 是该行此刻的位置，拖动过程中也会更新。",
-  "Overrides the default texts for the grips and the announcements.": "覆盖把手名称和朗读内容的默认文本。"
+  "Overrides the default texts for the grips and the announcements.": "覆盖把手名称和朗读内容的默认文本。",
+  "The sources in the order of their numbers, so `[1]` is the first. A number without a source is left out. Inside another `ProseCitations` it defaults to the sources of that one.": "按编号排列的来源，`[1]` 对应第一项。没有对应来源的编号不会显示。嵌套在另一个 `ProseCitations` 中时，默认使用外层的来源。",
+  "Text or plain elements such as `p`, `li`, and `strong` with `[1]`, `[1][2]`, or `[1, 2]` in their text. Inside your own components, such as those of a Markdown renderer, wrap the children in another `ProseCitations`.": "文本，或 `p`、`li`、`strong` 等原生元素，文中可写 `[1]`、`[1][2]` 或 `[1, 2]`。在自定义组件（例如 Markdown 渲染器的组件）内，需要再用一个 `ProseCitations` 包住子内容。",
+  "The `actionsRef` of the `ChatThread` the questions belong to.": "提问所在的 `ChatThread` 的 `actionsRef`。",
+  "User questions in thread order, each with the `message` of its `ChatThreadItem`, its `text`, and an optional `heading` such as a date. With fewer than two the button is not shown.": "按对话顺序排列的用户提问，每项包含对应 `ChatThreadItem` 的 `message`、`text`，以及可选的 `heading`（如日期）。少于两条时不显示按钮。"
 }

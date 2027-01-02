@@ -41,5 +41,10 @@ export default {
     nextQuestion: "Et si j’ai perdu un ticket ?",
     nextReply:
       "Demandez d’abord un duplicata au commerçant. S’il ne peut pas en fournir, rédigez une attestation sur l’honneur avec la date, le montant, le nom de l’enseigne et le motif, faites-la signer par votre responsable et transmettez-la à la comptabilité. Joignez le relevé bancaire en cas de paiement par carte pour accélérer la validation.",
+    citing: "Sources dans une réponse",
+    citingNote:
+      "Chaque [1] du texte devient une citation dès que le numéro est complet. « Réessayer » relance l’affichage progressif.",
+    cited:
+      "Le devis révisé est attendu pour le 29 décembre, avec la maintenance sur une ligne à part.[1] La salle ne prend les options que par téléphone.[2]\n\nElle ferme après le 28 décembre : appelez-la d’abord et tout sera réglé avant les fêtes.[1][2]",
   },
 } satisfies FurtherTexts<typeof import("../../demos/message")>;

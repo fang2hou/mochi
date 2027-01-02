@@ -1422,5 +1422,9 @@
   "Returns whether an item keeps its place. It has a pin instead of a grip, and the others pass over it.": "항목의 자리를 고정할지 반환합니다. 고정된 행에는 손잡이 대신 핀이 표시되고 다른 행은 그 자리를 건너뜁니다.",
   "Called with all items in their new order once a row has been dropped at another place.": "행을 다른 자리에 놓으면 새 순서의 전체 항목과 함께 호출됩니다.",
   "Renders what stands in a row. `index` is the place the row has at the moment, also while one is dragged.": "행의 내용을 그립니다. `index`는 그 순간의 위치이며 끄는 동안에도 갱신됩니다.",
-  "Overrides the default texts for the grips and the announcements.": "손잡이 이름과 음성 안내의 기본 텍스트를 바꿉니다."
+  "Overrides the default texts for the grips and the announcements.": "손잡이 이름과 음성 안내의 기본 텍스트를 바꿉니다.",
+  "The sources in the order of their numbers, so `[1]` is the first. A number without a source is left out. Inside another `ProseCitations` it defaults to the sources of that one.": "번호 순서대로 나열한 출처로, `[1]`은 첫 번째 출처입니다. 해당하는 출처가 없는 번호는 표시하지 않습니다. 다른 `ProseCitations` 안에서는 바깥쪽의 출처를 기본값으로 씁니다.",
+  "Text or plain elements such as `p`, `li`, and `strong` with `[1]`, `[1][2]`, or `[1, 2]` in their text. Inside your own components, such as those of a Markdown renderer, wrap the children in another `ProseCitations`.": "텍스트 또는 `p`, `li`, `strong` 같은 기본 요소로, 본문에 `[1]`, `[1][2]`, `[1, 2]`처럼 적습니다. Markdown 렌더러의 컴포넌트 등 직접 만든 컴포넌트 안에서는 자식 요소를 `ProseCitations`로 한 번 더 감쌉니다.",
+  "The `actionsRef` of the `ChatThread` the questions belong to.": "질문이 들어 있는 `ChatThread`의 `actionsRef`.",
+  "User questions in thread order, each with the `message` of its `ChatThreadItem`, its `text`, and an optional `heading` such as a date. With fewer than two the button is not shown.": "대화 순서대로 나열한 사용자 질문입니다. 각 항목에 `ChatThreadItem`의 `message`와 `text`를 넣고, 날짜 같은 `heading`을 덧붙일 수 있습니다. 질문이 두 개 미만이면 버튼을 표시하지 않습니다."
 }

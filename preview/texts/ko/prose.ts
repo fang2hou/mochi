@@ -58,5 +58,9 @@ export default {
     note1: "2026년 봄 직원 214명 대상 설문 조사.",
     note2: "6주간의 자체 측정 결과.",
     back: "본문으로 돌아가기",
+    sources: "출처 표기",
+    sourcesNote:
+      "ProseCitations가 본문의 [1]을 출처 표시로 바꿉니다. Markdown 렌더러의 결과에도 쓸 수 있습니다.",
+    place: "사내 포털",
   },
 } satisfies FurtherTexts<typeof import("../../demos/prose")>;

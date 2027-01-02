@@ -10,7 +10,6 @@ export default {
     groups: { today: "今天", yesterday: "昨天", earlier: "上週" },
     scenes: "互動情境",
     restart: "重新開始",
-    questions: "跳至訊息",
     greeting: "今天需要處理什麼事？",
     greetingNote:
       "我可以幫你查詢檔案、信件與行事曆；寄信或修改內容前都會先請你確認。",

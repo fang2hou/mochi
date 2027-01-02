@@ -76,6 +76,7 @@
         "fang2hou/mochi/chip",
         "fang2hou/mochi/chip-remove",
         "fang2hou/mochi/citation",
+        "fang2hou/mochi/citation-marks",
         "fang2hou/mochi/code-block",
         "fang2hou/mochi/code-changes",
         "fang2hou/mochi/code-input",
@@ -1905,7 +1906,7 @@
       "name": "chat-thread",
       "type": "registry:ui",
       "title": "Chat thread",
-      "description": "Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, and prepends older messages without scroll jump.",
+      "description": "Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, prepends older messages without scroll jump, and lists the user’s questions in a menu that scrolls to them (ChatThreadQuestions).",
       "categories": ["conversation"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -1913,9 +1914,12 @@
         "fang2hou/mochi/chat-latest",
         "fang2hou/mochi/chat-scroll",
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/menu",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/spinner",
+        "fang2hou/mochi/text-lines",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -2028,7 +2032,7 @@
       "name": "citation",
       "type": "registry:ui",
       "title": "Citation",
-      "description": "Source attribution: numbered inline badge with hover card (InlineCitation) and a source list below the reply (SourceList).",
+      "description": "Source attribution: numbered inline badge with hover card (InlineCitation) and a source list below the reply (SourceList). ProseCitations from prose puts the badges into streamed text.",
       "categories": ["conversation"],
       "dependencies": [],
       "registryDependencies": [
@@ -2048,6 +2052,21 @@
           "path": "registry/ui/citation.css",
           "type": "registry:ui",
           "target": "@ui/citation.css"
+        }
+      ]
+    },
+    {
+      "name": "citation-marks",
+      "type": "registry:ui",
+      "title": "citation-marks",
+      "description": "Finds the [1] of sources in a text for ProseCitations, without one that is only half there.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/citation-marks.ts",
+          "type": "registry:ui",
+          "target": "@ui/citation-marks.ts"
         }
       ]
     },
@@ -5446,10 +5465,12 @@
       "name": "prose",
       "type": "registry:ui",
       "title": "Prose",
-      "description": "Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. size=\"compact\" is the size of chat messages, which use the same rules. Give ProseTable to the renderer for table, so that wide tables scroll.",
+      "description": "Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. size=\"compact\" is the size of chat messages, which use the same rules. Give ProseTable to the renderer for table, so that wide tables scroll. ProseCitations turns [1] in the text into an InlineCitation, also while it streams and inside MessageContent; with a renderer, put a second one around the children of its p and li, in components defined once outside yours.",
       "categories": ["text"],
       "dependencies": [],
       "registryDependencies": [
+        "fang2hou/mochi/citation",
+        "fang2hou/mochi/citation-marks",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/part",
         "fang2hou/mochi/scroll-area",

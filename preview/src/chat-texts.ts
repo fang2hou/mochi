@@ -37,7 +37,6 @@ export interface ChatTexts {
   // Work one can play through, from the request to the result.
   readonly scenes: string;
   readonly restart: string;
-  readonly questions: string;
   readonly greeting: string;
   readonly greetingNote: string;
   readonly thinking: string;
@@ -86,7 +85,6 @@ export const chatTexts = defineTexts<ChatTexts>({
     groups: { today: "今日", yesterday: "昨日", earlier: "先週" },
     scenes: "シナリオ",
     restart: "最初からやり直す",
-    questions: "質問へ移動",
     greeting: "今日は何から始めましょうか？",
     greetingNote:
       "社内の資料、メール、予定表から必要な情報を探してお手伝いします。メールの送信や予定の登録は、実行する前に必ず確認します。",
@@ -509,7 +507,6 @@ export const chatTexts = defineTexts<ChatTexts>({
     groups: { today: "今天", yesterday: "昨天", earlier: "上周" },
     scenes: "示例场景",
     restart: "重新开始",
-    questions: "提问目录",
     greeting: "今天想先处理什么？",
     greetingNote:
       "我可以帮你查公司的资料、邮件和日程，需要发送或提交前都会先找你确认。",
@@ -906,7 +903,6 @@ export const chatTexts = defineTexts<ChatTexts>({
     groups: { today: "Today", yesterday: "Yesterday", earlier: "Last week" },
     scenes: "Scenarios",
     restart: "Start over",
-    questions: "Jump to message",
     greeting: "What can I help with today?",
     greetingNote:
       "I can check your files, email, and calendar. I’ll always ask before sending or changing anything.",

@@ -1,6 +1,6 @@
 # citation
 
-Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`).
+Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`). `ProseCitations` from `prose` puts the badges into streamed text.
 
 Not for: a regular link preview (`preview-card`).
 

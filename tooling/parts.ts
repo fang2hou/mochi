@@ -584,11 +584,21 @@ const id = toast.add({
 </Menubar>`,
   },
   prose: {
-    use: 'Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll.',
+    use: 'Running text from plain HTML elements, as a Markdown renderer writes them: headings, lists, quotes, tables, code, images, and footnotes, with line height and measure set per language. `size="compact"` is the size of chat messages, which use the same rules. Give `ProseTable` to the renderer for `table`, so that wide tables scroll. `ProseCitations` turns `[1]` in the text into an `InlineCitation`, also while it streams and inside `MessageContent`; with a renderer, put a second one around the children of its `p` and `li`, in components defined once outside yours.',
     not: "interface text, or a message in a chat (`message` includes it).",
     sample: `<Prose>
   <Markdown components={{ table: ProseTable }}>{article}</Markdown>
-</Prose>`,
+</Prose>
+
+const cited = {
+  p: ({ children }) => <p><ProseCitations>{children}</ProseCitations></p>,
+  li: ({ children }) => <li><ProseCitations>{children}</ProseCitations></li>,
+};
+<MessageContent>
+  <ProseCitations sources={sources}>
+    <Markdown components={cited}>{answer}</Markdown>
+  </ProseCitations>
+</MessageContent>`,
   },
   resizable: {
     use: "Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. The group binds `ResizableHandle` to its adjacent panels; `PanelResizeHandle` is the lower-level control for layouts that manage their own sizes. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes.",
@@ -796,7 +806,7 @@ const id = toast.add({
     not: "files in a folder (`list`).",
   },
   citation: {
-    use: "Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`).",
+    use: "Source attribution: numbered inline badge with hover card (`InlineCitation`) and a source list below the reply (`SourceList`). `ProseCitations` from `prose` puts the badges into streamed text.",
     not: "a regular link preview (`preview-card`).",
   },
   "agent-steps": {
@@ -963,7 +973,7 @@ const id = toast.add({
 />`,
   },
   "chat-thread": {
-    use: "Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, and prepends older messages without scroll jump.",
+    use: "Scrolling agent chat container: pins new prompts to the top while replies stream below, auto-follows until the user scrolls up, prepends older messages without scroll jump, and lists the user’s questions in a menu that scrolls to them (`ChatThreadQuestions`).",
     not: "a few turns in an already scrolling page (`Conversation` from `message`) or a record list (`list`).",
   },
   marker: {
@@ -1063,6 +1073,9 @@ const id = toast.add({
   },
   "activity-row": {
     use: "Shared row primitive for agent activity (icon, label, time, and expandable details) used by `agent-steps`, `reasoning`, `tool-call`, `terminal`, and `sub-agent`.",
+  },
+  "citation-marks": {
+    use: "Finds the `[1]` of sources in a text for `ProseCitations`, without one that is only half there.",
   },
   "steady-text": {
     use: "Calculates how much streamed text `use-steady-text` should display.",

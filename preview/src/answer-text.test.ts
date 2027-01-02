@@ -5,10 +5,7 @@ test("an answer becomes paragraphs and points with their marks", () => {
   expect(blocksOf("Two things.[1]\n\n- **Rooms** are free\n- Lunch")).toEqual([
     {
       kind: "paragraph",
-      pieces: [
-        { kind: "text", text: "Two things." },
-        { kind: "source", number: 1 },
-      ],
+      pieces: [{ kind: "text", text: "Two things.[1]" }],
     },
     {
       kind: "points",
@@ -29,7 +26,7 @@ test("a begun answer never shows half a mark", () => {
     begunText(text, length),
   );
   for (const each of shown) {
-    expect(each).not.toMatch(/\[\d?$|(?<!\*)\*$|\n-?$/);
+    expect(each).not.toMatch(/(?<!\*)\*$|\n-?$/);
     expect(each.split("**").length % 2).toBe(1);
   }
   expect(shown.at(-1)).toBe(text);

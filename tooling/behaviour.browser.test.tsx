@@ -1778,6 +1778,59 @@ test.concurrent(
     }),
 );
 
+test.concurrent("the questions of a conversation lead to their message", () =>
+  on("questions in chat", async (page) => {
+    const button = page.getByRole("button", { name: "Your questions" });
+    const current = page.locator('[role="menuitem"][aria-current]');
+    await button.press("Enter");
+    await current.and(page.locator(":focus")).waitFor();
+    expect(await current.textContent()).toBe("And a table for six?");
+    const isInView = await current.evaluate((each) => {
+      const menu = each.closest(".ui-menu")!;
+      const { bottom } = menu.getBoundingClientRect();
+      return (
+        menu.scrollTop > 0 && each.getBoundingClientRect().bottom <= bottom
+      );
+    });
+    expect(isInView).toBe(true);
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("Enter");
+    const item = page.locator('[data-message="second"]');
+    await item.and(page.locator(":focus")).waitFor();
+    expect(await item.getAttribute("data-found")).toBe("");
+    const clear = await item.evaluate(
+      (each) =>
+        each.getBoundingClientRect().top -
+        each.closest(".ui-chat-thread__view")!.getBoundingClientRect().top,
+    );
+    expect(clear).toBeGreaterThan(40);
+    await button.click();
+    expect(await current.textContent()).toBe("Is there parking?");
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "One" }).click();
+    await button.waitFor({ state: "detached" });
+  }),
+);
+
+test.concurrent("numbers in a text become its sources", () =>
+  on("cited text", async (page) => {
+    const text = page.locator(".ui-message__content");
+    const numbers = text.locator(".ui-inline-citation");
+    expect(await numbers.allTextContents()).toEqual(["1", "1"]);
+    await page.getByRole("button", { name: "More" }).click();
+    expect(await numbers.allTextContents()).toEqual(["1", "1", "2"]);
+    expect(await text.locator("code").textContent()).toBe("a[1]");
+    expect(
+      await text.locator("p").evaluate((each) => {
+        for (const mark of each.querySelectorAll("[data-unspoken]"))
+          mark.remove();
+        return each.textContent;
+      }),
+    ).toBe("Two rooms are free. a[1]");
+    expect(await text.locator("li").textContent()).toBe("Call first");
+  }),
+);
+
 test.concurrent(
   "code is copied as it is now, and lines that come and go are named",
   () =>

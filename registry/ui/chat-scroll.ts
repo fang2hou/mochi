@@ -30,6 +30,7 @@ export interface ChatScroll {
   readonly toEnd: () => void;
   // False when there is no such message in the thread.
   readonly toMessage: (id: string) => boolean;
+  readonly currentAmong: (ids: readonly string[]) => string | undefined;
   readonly stay: () => void;
   // The agent has begun to work.
   readonly begin: () => void;
@@ -145,6 +146,8 @@ export function followChat({
   let frame = 0;
   let lastFrame = 0;
   let foundTimer = 0;
+  // Where the view came to rest at a message. Near the end it cannot bring every one of them to the top.
+  let found: { readonly id: string; readonly at: number } | undefined;
 
   const items = () => column.querySelectorAll<HTMLElement>("[data-message]");
   const turns = () => [
@@ -152,8 +155,13 @@ export function followChat({
   ];
   const idsOf = (elements: readonly HTMLElement[]) =>
     elements.map((element) => element.dataset["message"] ?? "");
-  const topOf = (item: HTMLElement) =>
-    Math.max(0, item.offsetTop + pushed - peek);
+  const topOf = (item: HTMLElement, above = peek) =>
+    Math.max(0, item.offsetTop + pushed - above);
+  // What floats above the thread says its height by the `scroll-margin-top` of the items.
+  const clearTopOf = (item: HTMLElement) => {
+    const margin = Number.parseFloat(getComputedStyle(item).scrollMarginTop);
+    return topOf(item, Math.max(peek, margin || 0));
+  };
   const lowest = () => view.scrollHeight - view.clientHeight;
   const place = () => withinReach(view.scrollTop, lowest());
   const sizes = (): ThreadSizes => ({
@@ -756,6 +764,7 @@ export function followChat({
       if (item === undefined) return false;
       const showFound = () => {
         hold(item);
+        found = { id, at };
         item.tabIndex = -1;
         item.focus({ preventScroll: true });
         item.setAttribute("data-found", "");
@@ -767,9 +776,21 @@ export function followChat({
       };
       whenStill(() => {
         following = false;
-        glideFar(() => Math.min(topOf(item), endOf(sizes())), showFound);
+        glideFar(() => Math.min(clearTopOf(item), endOf(sizes())), showFound);
       });
       return true;
+    },
+    currentAmong: (ids) => {
+      if (found && ids.includes(found.id) && Math.abs(found.at - at) <= ownMove)
+        return found.id;
+      const own = [...items()].filter((item) =>
+        ids.includes(item.dataset["message"] ?? ""),
+      );
+      const isAtEnd = at >= endOf(sizes()) - ownMove;
+      const current = isAtEnd
+        ? own.at(-1)
+        : (own.findLast((item) => clearTopOf(item) <= at + ownMove) ?? own[0]);
+      return current?.dataset["message"];
     },
     begin,
     stay: () => {
