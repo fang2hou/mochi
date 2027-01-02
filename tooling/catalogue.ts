@@ -23,8 +23,6 @@ export interface Prop {
 
 export interface PartExport {
   readonly name: string;
-  // The name it has in the file it comes from.
-  readonly source?: string;
   readonly props: readonly Prop[];
   readonly rest?: string;
   // Those of Base UI one reaches for first.
@@ -395,7 +393,6 @@ export function exportsOf(
         components.push({
           ...component,
           name: renamed ?? component.name,
-          source: component.source ?? component.name,
         });
     }
   }
@@ -649,7 +646,7 @@ export function buildCatalogue(input: CatalogueInput): {
         ...shape,
         components: shape.components.map((component) => ({
           ...component,
-          inherited: inherited.get(component.source ?? component.name) ?? [],
+          inherited: inherited.get(component.name) ?? [],
         })),
         ...(basis !== undefined && { basis }),
         ...(shown === undefined ? {} : { sample: shown }),

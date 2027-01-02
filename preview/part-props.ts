@@ -276,7 +276,7 @@ export function partsReader(files: ReadonlyMap<string, string>) {
           );
     });
 
-  const partsOf = (file: string): readonly PartEntry[] =>
+  const ownParts = (file: string): readonly PartEntry[] =>
     (sourceOf(file)?.body ?? []).flatMap((statement): readonly PartEntry[] => {
       const node = declarationOf(statement);
       const constant = nodesOf(node["declarations"])[0];
@@ -323,6 +323,23 @@ export function partsReader(files: ReadonlyMap<string, string>) {
         },
       ];
     });
+
+  // What a file takes over from another stands behind its own, under the name it has here.
+  const partsOf = (file: string): readonly PartEntry[] => [
+    ...ownParts(file),
+    ...(sourceOf(file)?.body ?? []).flatMap((statement) => {
+      const from = String(nodeOf(statement["source"])?.["value"]);
+      if (statement.type !== "ExportNamedDeclaration" || !from.startsWith("./"))
+        return [];
+      const there = partsOf(`${from.slice(2)}.tsx`);
+      return nodesOf(statement["specifiers"]).flatMap((each) => {
+        const part = there.find(({ name }) => name === nameOf(each["local"]));
+        return part === undefined
+          ? []
+          : [{ ...part, name: nameOf(each["exported"]) }];
+      });
+    }),
+  ];
 
   // The page of Base UI all of it rests on: the only one it imports from, whose outermost part it passes on.
   const basisOf = (file: string): PassedOn | undefined => {

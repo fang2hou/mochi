@@ -658,11 +658,23 @@
 }
 
 .pv-part__head {
+  container: pv-part-head / inline-size;
+}
+
+.pv-part__head > div {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
+  gap: var(--space-8);
+}
+
+/* One limit for every entry of a page, above which the longest name has room beside its note in every language. */
+@container pv-part-head (width < 640px) {
+  .pv-part__head > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
 }
 
 .pv-part__head h2 {
@@ -809,6 +821,15 @@
   .pv-command--block {
     --height: 52px;
     --inset: 6px;
+  }
+
+  .pv-part__head > div {
+    row-gap: 0;
+  }
+
+  /* As high with a link as without one, so each stands equally near its name. */
+  .pv-part__head p {
+    min-height: 40px;
   }
 
   :is(.pv-install__facts, .pv-part__head, .pv-basis) a {

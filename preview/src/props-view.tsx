@@ -64,17 +64,19 @@ function Part({ part }: { readonly part: PartEntry }) {
   return (
     <section className="pv-part">
       <header className="pv-part__head">
-        <h2>
-          <code>{part.name}</code>
-        </h2>
-        {part.also.length === 0 ? null : (
-          <p>
-            {t.alsoTakes}
-            {part.also.map((each) => (
-              <DocsLink key={each.name} {...each} />
-            ))}
-          </p>
-        )}
+        <div>
+          <h2>
+            <code>{part.name}</code>
+          </h2>
+          {part.also.length === 0 ? null : (
+            <p>
+              {t.alsoTakes}
+              {part.also.map((each) => (
+                <DocsLink key={each.name} {...each} />
+              ))}
+            </p>
+          )}
+        </div>
       </header>
       {part.props.length === 0 ? null : (
         <Wide>
