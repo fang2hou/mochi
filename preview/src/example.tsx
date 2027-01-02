@@ -23,6 +23,7 @@ import { PageContents } from "../../registry/ui/page-contents";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { fadeShown } from "../../registry/ui/scroll-fade";
 import { TextMorph } from "../../registry/ui/text-morph";
+import { type Step, together, watchSize } from "../../registry/ui/together";
 import { setupCommand } from "../../tooling/brand";
 import { packageCommand } from "../../tooling/package-managers";
 import { painted } from "./code-block";
@@ -330,8 +331,30 @@ interface VariantsProps {
 
 // Samples side by side, each with its name. In the code they stand in a plain row.
 export function Variants({ by, wide = false, children }: VariantsProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const grid = ref.current;
+    if (grid === null || wide) return undefined;
+    const samples = [
+      ...grid.querySelectorAll<HTMLElement>(
+        ":scope > .pv-variant > .pv-variant__sample",
+      ),
+    ];
+    const measure: Step = () => {
+      const widest = Math.max(...samples.map((each) => each.offsetWidth));
+      return () => {
+        // `offsetWidth` may have rounded down.
+        grid.style.setProperty("--widest-sample", `${widest + 1}px`);
+        return undefined;
+      };
+    };
+    together([measure]);
+    const watch = watchSize(measure);
+    for (const sample of samples) watch.observe(sample);
+    return watch.disconnect;
+  }, [wide, children]);
   return (
-    <div className="pv-variants" data-wide={wide || undefined}>
+    <div ref={ref} className="pv-variants" data-wide={wide || undefined}>
       {Children.map(children, (child) => {
         const value = isValidElement<Readonly<Record<string, unknown>>>(child)
           ? child.props[by]

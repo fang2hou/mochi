@@ -115,9 +115,14 @@
   max-width: 100%;
 }
 
+/* As many equal columns as fit, each wide enough for the widest sample. */
 .pv-variants {
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(96px, var(--widest-sample, 0px))), 1fr)
+  );
   gap: var(--space-12) var(--space-8);
   width: 100%;
 }
@@ -138,11 +143,13 @@
 .pv-variant__sample {
   display: flex;
   justify-content: center;
-  max-width: 100%;
+  width: max-content;
+  max-width: 100cqi;
 }
 
 .pv-variants[data-wide] .pv-variant__sample {
   width: 100%;
+  max-width: 100%;
 }
 
 .pv-variant > code {

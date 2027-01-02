@@ -44,11 +44,23 @@
   }
 
   .ui-empty-state__actions {
-    display: grid;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
+    display: flex;
+    flex-wrap: wrap;
+    align-self: stretch;
+    justify-content: center;
     gap: var(--space-4);
     margin-top: var(--space-3);
+  }
+
+  /* Equally wide while every name has its room, then as wide as the names need, and at last below each other. */
+  .ui-empty-state__actions > .ui-button:not(:only-child) {
+    flex: 1 1 0;
+    min-width: fit-content;
+    max-width: 160px;
+
+    @media (width < 600px) {
+      max-width: 100%;
+    }
   }
 
   @keyframes ui-empty-state-in {
