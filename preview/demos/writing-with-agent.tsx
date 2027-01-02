@@ -8,12 +8,13 @@ import {
   useRef,
   useState,
 } from "react";
+import { ActionBar, ActionBarText } from "../../registry/ui/action-bar";
 import { AgentIcon } from "../../registry/ui/agent-icons";
 import { AgentSteps } from "../../registry/ui/agent-steps";
 import { Button, IconButton } from "../../registry/ui/button";
+import { ChangeBar } from "../../registry/ui/change-bar";
 import { ChatThread, ChatThreadItem } from "../../registry/ui/chat-thread";
 import { Composer } from "../../registry/ui/composer";
-import { ContentTransition } from "../../registry/ui/content-transition";
 import {
   Drawer,
   DrawerClose,
@@ -44,7 +45,6 @@ import {
 } from "../../registry/ui/change-in-text";
 import {
   ChangeList,
-  ChangeSummary,
   type ChangeUnit,
   ProposedChange,
 } from "../../registry/ui/proposed-change";
@@ -1105,40 +1105,14 @@ function Writing({ reviewed = false }: { readonly reviewed?: boolean }) {
     </ChatThread>
   );
 
-  const mode = old !== undefined ? "old" : ready.length > 0 ? "open" : "calm";
-  const foot = {
-    old: (
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "var(--group-gap)",
-          height: 40,
-        }}
-      >
-        <span
-          style={{
-            flex: 1,
-            color: "var(--color-text-2)",
-            fontSize: "var(--text-note)",
-          }}
-        >
-          {t.looking}
-        </span>
-        <Button tone="quiet" onClick={() => setShown(undefined)}>
-          {t.toLatest}
-        </Button>
-        <Button tone="primary" onClick={() => returnTo(old)}>
-          {t.bringBack}
-        </Button>
-      </div>
-    ),
-    open: (
-      <ChangeSummary
-        form="bar"
+  const foot = (
+    <>
+      <ChangeBar
         showsKeys
         title={t.open(ready.length)}
-        places={ready}
+        places={old === undefined ? ready : []}
+        working={old === undefined && open.length > ready.length}
+        done={taken === 0 ? t.unchanged : t.done(taken, left)}
         current={current}
         onCurrentChange={setCurrent}
         leaveAllLabel={t.leaveAll}
@@ -1157,158 +1131,146 @@ function Writing({ reviewed = false }: { readonly reviewed?: boolean }) {
                   "taken",
                 )
         }
-        style={{ minHeight: 40 }}
+        style={{ maxWidth: 464 }}
       />
-    ),
-    calm: (
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          height: 40,
-          color: "var(--color-text-2)",
-          fontSize: "var(--text-note)",
-        }}
+      <ActionBar framed open={old !== undefined}>
+        <ActionBarText>{t.looking}</ActionBarText>
+        <Button tone="quiet" size="small" onClick={() => setShown(undefined)}>
+          {t.toLatest}
+        </Button>
+        <Button tone="primary" size="small" onClick={() => returnTo(old)}>
+          {t.bringBack}
+        </Button>
+      </ActionBar>
+      <ActionBar
+        open={isPhone && step === undefined}
+        style={{ justifySelf: "end" }}
       >
-        <TextMorph text={t.count(count)} />
-        {isPhone && (
-          <Button
-            tone="secondary"
-            leading={<Icon icon={AgentIcon} />}
-            onClick={() => setChatIsOpen(true)}
-          >
-            {t.askAgent}
-          </Button>
-        )}
-      </div>
-    ),
-  }[mode];
+        <Button
+          tone="surface"
+          leading={<Icon icon={AgentIcon} />}
+          onClick={() => setChatIsOpen(true)}
+        >
+          {t.askAgent}
+        </Button>
+      </ActionBar>
+    </>
+  );
 
   const desk = (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-      <ScrollArea style={{ flex: 1, minHeight: 0 }}>
-        <div
-          style={{
-            maxWidth: 560,
-            margin: "0 auto",
-            padding: isPhone
-              ? "var(--space-10) var(--space-8) var(--space-16) 40px"
-              : "var(--space-16) 48px 64px",
-          }}
-        >
-          <ProposedChanges
-            ref={text}
-            showsKeys
-            current={current}
-            onCurrentChange={setCurrent}
-            lit={lit}
-            onPoint={setLit}
-          >
-            <Prose
-              ref={paper}
-              onPointerUp={noteSelection}
-              onKeyUp={({ shiftKey }) => shiftKey && noteSelection()}
-            >
-              <Passage as="h1" {...passage}>
-                {piece("title")}
-              </Passage>
-              <Passage as="p" {...passage}>
-                {piece("greeting")}
-                {t.gap}
-                {piece("why")}
-                {piece("nameFirst")}
-                {piece("whyEnd")}
-              </Passage>
-              <Passage as="h2" {...passage}>
-                {piece("hoursHeading")}
-              </Passage>
-              <Passage as="p" {...passage}>
-                {piece("fromBefore")}
-                {piece("from")}
-                {piece("fromAfter")}
-              </Passage>
-              <table
-                aria-label={t.table}
-                style={isPhone ? { fontSize: "var(--text-note)" } : undefined}
-              >
-                <thead>
-                  <tr>
-                    <th scope="col">{t.day}</th>
-                    <th scope="col">{t.until}</th>
-                    <th scope="col">{t.since}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row" style={whole}>
-                      {t.weekdays}
-                    </th>
-                    <td style={whole}>{t.weekdaysUntil}</td>
-                    <td style={whole}>{t.weekdaysSince}</td>
-                  </tr>
-                  <tr>
-                    <th scope="row" style={whole}>
-                      {t.saturdays}
-                    </th>
-                    <td>{piece("saturday")}</td>
-                    <td style={whole}>{t.saturdaysSince}</td>
-                  </tr>
-                  <ChangeSlot of="saturday" colSpan={3} />
-                  <tr>
-                    <th scope="row" style={whole}>
-                      {t.sundays}
-                    </th>
-                    <td>{t.closed}</td>
-                    <td>{t.closed}</td>
-                  </tr>
-                </tbody>
-              </table>
-              <Passage as="h2" {...passage}>
-                {piece("asksHeading")}
-              </Passage>
-              <ul>
-                <Passage as="li" {...passage}>
-                  {piece("busy")}
-                </Passage>
-                <Passage as="li" {...passage}>
-                  {piece("urgent")}
-                  {piece("nameSecond")}
-                  {piece("urgentEnd")}
-                </Passage>
-                <Passage as="li" {...passage}>
-                  {piece("contract")}
-                </Passage>
-              </ul>
-              {isThere("detour") && (
-                <Passage as="p" {...passage}>
-                  {piece("detour")}
-                </Passage>
-              )}
-              <Passage as="p" {...passage}>
-                {piece("sorry")}
-              </Passage>
-              {isThere("reply") && (
-                <Passage as="p" {...passage}>
-                  {piece("reply")}
-                </Passage>
-              )}
-              <Passage as="p" {...passage}>
-                {piece("closing")}
-              </Passage>
-            </Prose>
-          </ProposedChanges>
-        </div>
-      </ScrollArea>
+    <ScrollArea foot={foot} style={{ height: "100%" }}>
       <div
         style={{
-          padding: "var(--space-5) var(--space-8)",
-          borderBlockStart: "1px solid var(--color-border)",
+          maxWidth: 560,
+          margin: "0 auto",
+          padding: isPhone
+            ? "var(--space-10) var(--space-8) var(--space-16) 40px"
+            : "var(--space-16) 48px",
         }}
       >
-        <ContentTransition value={mode}>{foot}</ContentTransition>
+        <ProposedChanges
+          ref={text}
+          showsKeys
+          current={current}
+          onCurrentChange={setCurrent}
+          lit={lit}
+          onPoint={setLit}
+        >
+          <Prose
+            ref={paper}
+            onPointerUp={noteSelection}
+            onKeyUp={({ shiftKey }) => shiftKey && noteSelection()}
+          >
+            <Passage as="h1" {...passage}>
+              {piece("title")}
+            </Passage>
+            <Passage as="p" {...passage}>
+              {piece("greeting")}
+              {t.gap}
+              {piece("why")}
+              {piece("nameFirst")}
+              {piece("whyEnd")}
+            </Passage>
+            <Passage as="h2" {...passage}>
+              {piece("hoursHeading")}
+            </Passage>
+            <Passage as="p" {...passage}>
+              {piece("fromBefore")}
+              {piece("from")}
+              {piece("fromAfter")}
+            </Passage>
+            <table
+              aria-label={t.table}
+              style={isPhone ? { fontSize: "var(--text-note)" } : undefined}
+            >
+              <thead>
+                <tr>
+                  <th scope="col">{t.day}</th>
+                  <th scope="col">{t.until}</th>
+                  <th scope="col">{t.since}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" style={whole}>
+                    {t.weekdays}
+                  </th>
+                  <td style={whole}>{t.weekdaysUntil}</td>
+                  <td style={whole}>{t.weekdaysSince}</td>
+                </tr>
+                <tr>
+                  <th scope="row" style={whole}>
+                    {t.saturdays}
+                  </th>
+                  <td>{piece("saturday")}</td>
+                  <td style={whole}>{t.saturdaysSince}</td>
+                </tr>
+                <ChangeSlot of="saturday" colSpan={3} />
+                <tr>
+                  <th scope="row" style={whole}>
+                    {t.sundays}
+                  </th>
+                  <td>{t.closed}</td>
+                  <td>{t.closed}</td>
+                </tr>
+              </tbody>
+            </table>
+            <Passage as="h2" {...passage}>
+              {piece("asksHeading")}
+            </Passage>
+            <ul>
+              <Passage as="li" {...passage}>
+                {piece("busy")}
+              </Passage>
+              <Passage as="li" {...passage}>
+                {piece("urgent")}
+                {piece("nameSecond")}
+                {piece("urgentEnd")}
+              </Passage>
+              <Passage as="li" {...passage}>
+                {piece("contract")}
+              </Passage>
+            </ul>
+            {isThere("detour") && (
+              <Passage as="p" {...passage}>
+                {piece("detour")}
+              </Passage>
+            )}
+            <Passage as="p" {...passage}>
+              {piece("sorry")}
+            </Passage>
+            {isThere("reply") && (
+              <Passage as="p" {...passage}>
+                {piece("reply")}
+              </Passage>
+            )}
+            <Passage as="p" {...passage}>
+              {piece("closing")}
+            </Passage>
+          </Prose>
+        </ProposedChanges>
       </div>
-    </div>
+    </ScrollArea>
   );
 
   return (
@@ -1331,7 +1293,17 @@ function Writing({ reviewed = false }: { readonly reviewed?: boolean }) {
       >
         <PageHeader>
           <PageTitle title={t.file} />
-          <PageHeaderActions>
+          <PageHeaderActions style={{ alignItems: "center" }}>
+            {!isPhone && (
+              <TextMorph
+                text={t.count(count)}
+                style={{
+                  marginInlineEnd: "var(--space-4)",
+                  color: "var(--color-text-2)",
+                  fontSize: "var(--text-note)",
+                }}
+              />
+            )}
             {versions.length > 1 && (
               <Popover>
                 <PopoverTrigger

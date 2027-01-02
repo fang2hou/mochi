@@ -27,8 +27,8 @@ export { type ChangeKeyActions, changeKeys } from "./change-context";
 const passageMs = 240;
 const fadeMs = 150;
 const corner = 12;
-const clear = 16;
-// The view fades out at its foot.
+// The view fades out at its head and its foot.
+const clear = 48;
 const clearBelow = 48;
 const signAt = -42;
 
@@ -368,6 +368,13 @@ export function ProposedChanges({
     const scroller = scrollerOf(box);
     const isPage = scroller === box.ownerDocument.documentElement;
     const view = scroller.getBoundingClientRect();
+    const below = Math.max(
+      clearBelow,
+      Number.parseFloat(getComputedStyle(scroller).scrollPaddingBottom) || 0,
+    );
+    // On a phone what somebody did not press in the text itself comes to where the thumb is.
+    const comesDown =
+      chosen?.id !== current && window.matchMedia("(width < 600px)").matches;
     const [upper, lower] = isPage
       ? [0, scroller.clientHeight]
       : [view.top, view.bottom];
@@ -377,16 +384,17 @@ export function ProposedChanges({
       const card = box.querySelector(".ui-change-card:not([data-closing])");
       const words = held.getBoundingClientRect();
       const whole = blockOf(held).getBoundingClientRect();
-      const below = card?.getBoundingClientRect().top ?? words.bottom;
+      const foot = card?.getBoundingClientRect().top ?? words.bottom;
       const inside = card?.querySelector(".ui-change-card__inside");
       const end =
         from +
-        (below - words.top) +
+        (foot - words.top) +
         (inside?.getBoundingClientRect().height ?? 0) +
-        clearBelow;
+        below;
+      const lowest = from + lower - end;
       return Math.max(
         upper + clear + (words.top - whole.top),
-        from - Math.max(0, end - lower),
+        comesDown ? lowest : Math.min(from, lowest),
       );
     };
     cancelAnimationFrame(frame.current);

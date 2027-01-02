@@ -95,6 +95,7 @@ import { heldParts } from "./held-page";
 import { tell, told } from "./told";
 import "../registry/ui/tokens.css";
 import "../registry/ui/base.css";
+import { ChangeBar } from "../registry/ui/change-bar";
 import { changeKeys, ProposedChanges } from "../registry/ui/change-in-text";
 import { ProposedChange } from "../registry/ui/proposed-change";
 
@@ -414,9 +415,36 @@ function ChangesInCode() {
   );
 }
 
+function BarOverText() {
+  const [places, setPlaces] = useState([
+    { id: "a", label: "Opening" },
+    { id: "b", label: "Closing" },
+  ]);
+  const [current, setCurrent] = useState<string>();
+  return (
+    <ScrollArea
+      style={{ height: 300 }}
+      foot={
+        <ChangeBar
+          title={`${places.length} suggestions`}
+          places={places}
+          current={current}
+          onCurrentChange={setCurrent}
+          onTakeAll={() => setPlaces([])}
+          onLeaveAll={() => setPlaces([])}
+        />
+      }
+    >
+      <p style={{ height: 600 }}>A long letter</p>
+      <p id="last">Kind regards</p>
+    </ScrollArea>
+  );
+}
+
 export const cases = {
   "changes in code": () => <ChangesInCode />,
   "folds in chat": () => <FoldsInChat />,
+  "bar over text": () => <BarOverText />,
   "changes in text": () => <ChangesInText />,
   "cut title": () => (
     <Card size="small" style={{ width: 160 }}>

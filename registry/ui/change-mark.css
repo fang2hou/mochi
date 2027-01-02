@@ -102,6 +102,11 @@
     display: none;
   }
 
+  /* Chrome takes the baseline of such a cell from the width kept in it. */
+  td:has(> .ui-change-mark[data-hand]) {
+    vertical-align: top;
+  }
+
   /* A table stays as wide as it was: the width of a cell comes from the words at rest, and the new value goes below the
      old one where both have no room in it. */
   td > .ui-change-mark[data-hand] {
@@ -265,6 +270,12 @@
     .ui-change-card .ui-change-card__buttons {
       flex-grow: 1;
       margin-inline-start: 0;
+    }
+
+    .ui-change-card .ui-change-card__buttons > .ui-button {
+      height: 44px;
+      border-radius: var(--radius-button);
+      font-size: var(--text-note);
     }
 
     .ui-change-card .ui-change-card__tools {

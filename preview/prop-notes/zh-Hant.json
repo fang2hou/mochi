@@ -1406,5 +1406,12 @@
   "How many lines were removed.": "刪除的行數。",
   "Which attempt of the active change is shown, counted from 0. Leave it out for the latest one; the earlier ones can only be read.": "目前的修改顯示第幾版，從 0 開始計數。省略時顯示最新一版；先前的版本只能檢視。",
   "Called with the chosen attempt, or `undefined` for the latest one.": "選擇某一版時呼叫，並傳入其序號；最新一版為 `undefined`。",
-  "Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare.": "採用修改時呼叫；如果使用者改寫過，也會傳入改寫後的編輯內容。省略時僅供比較。"
+  "Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare.": "採用修改時呼叫；如果使用者改寫過，也會傳入改寫後的編輯內容。省略時僅供比較。",
+  "Controls that float over the lower edge while the content scrolls on behind them, such as an `ActionBar`. The content ends clear above them.": "懸浮在底部邊緣的操作，例如 `ActionBar`。內容會在其後方繼續捲動，結尾不會被遮住。",
+  "Called with the ID of the previous or next change.": "跳到上一處或下一處修改時呼叫並傳入其 ID。",
+  "Button size, such as `small` or `compact`.": "按鈕尺寸，例如 `small` 或 `compact`。",
+  "The number of changes, such as “8 suggestions”. The position of the active change replaces it.": "修改的數量，例如「8 則建議」。選取某處修改時會改為顯示其序號。",
+  "Called when all changes are accepted. Omit it to disable the button when nothing remains to accept in bulk.": "全部接受修改時呼叫。當沒有可批次接受的項目時，省略即可停用按鈕。",
+  "Keeps the bar in place while the agent rewrites the last remaining change.": "Agent 改寫最後一處修改期間，操作列保持顯示。",
+  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "所有修改處理完畢後、操作列消失前短暫顯示的一句話。"
 }

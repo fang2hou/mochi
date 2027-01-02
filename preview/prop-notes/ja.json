@@ -1406,5 +1406,12 @@
   "How many lines were removed.": "削除された行数です。",
   "Which attempt of the active change is shown, counted from 0. Leave it out for the latest one; the earlier ones can only be read.": "操作中の変更のうち、どの案を表示するかを0から数えた番号で指定します。省略すると最新の案になり、それより前の案は読むだけです。",
   "Called with the chosen attempt, or `undefined` for the latest one.": "選んだ案の番号とともに呼ばれます。最新の案では `undefined` になります。",
-  "Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare.": "変更を反映するときに呼ばれます。ユーザーが書き直した場合は、その編集内容も渡されます。省略すると比較表示だけになります。"
+  "Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare.": "変更を反映するときに呼ばれます。ユーザーが書き直した場合は、その編集内容も渡されます。省略すると比較表示だけになります。",
+  "Controls that float over the lower edge while the content scrolls on behind them, such as an `ActionBar`. The content ends clear above them.": "下端に浮かぶ操作で、`ActionBar` などを渡します。内容はその後ろをスクロールし、末尾は操作に隠れない位置で終わります。",
+  "Called with the ID of the previous or next change.": "前または次の変更の ID を引数として呼ばれます。",
+  "Button size, such as `small` or `compact`.": "ボタンのサイズです。`small` または `compact` を指定します。",
+  "The number of changes, such as “8 suggestions”. The position of the active change replaces it.": "「提案 8件」のような変更の件数です。変更を選択している間は、その位置に切り替わります。",
+  "Called when all changes are accepted. Omit it to disable the button when nothing remains to accept in bulk.": "すべての変更が一括承認されたときに呼ばれます。一括承認できる残り項目がない場合は、省略してボタンを無効にします。",
+  "Keeps the bar in place while the agent rewrites the last remaining change.": "最後に残った変更をエージェントが書き直している間も、バーを表示し続けます。",
+  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "すべての変更を確認し終えたあと、バーが消える前に少しの間表示する文です。"
 }

@@ -2114,18 +2114,18 @@
     "observers": 11,
     "mountRenders": 2,
     "mountCommits": 1,
-    "mountForced": 4,
+    "mountForced": 6,
     "updateRenders": 2,
     "updateCommits": 1,
     "updateStyled": 0,
-    "updateForced": 0,
+    "updateForced": 1,
     "actRenders": 0,
     "actForced": 0,
     "layers": 5,
     "endless": 0,
     "restWork": 0,
-    "js": 3.9,
-    "css": 1.1
+    "js": 4.1,
+    "css": 1.8
   },
   "search-field": {
     "nodes": 12,

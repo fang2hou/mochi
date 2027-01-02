@@ -1,0 +1,157 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-action-bar.ui-change-bar[data-open] {
+    display: grid;
+  }
+
+  .ui-change-bar > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-change-bar > [data-away] {
+    opacity: 0;
+  }
+
+  .ui-change-bar__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+
+  .ui-change-bar .ui-press {
+    border-radius: var(--inner-radius);
+  }
+
+  .ui-change-bar__steps,
+  .ui-change-bar__all {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--group-gap);
+  }
+
+  .ui-change-bar[data-folded] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ui-change-bar[data-folded] > .ui-change-bar__row {
+    position: relative;
+    align-items: flex-end;
+    align-self: stretch;
+    gap: var(--between, var(--group-gap));
+  }
+
+  .ui-change-bar__rest {
+    display: flex;
+    margin-inline-start: auto;
+    transition: opacity var(--fade-in);
+  }
+
+  /* What goes keeps its place at the end and takes no part in the width. */
+  .ui-change-bar__rest[data-away],
+  .ui-change-bar__choice:is([data-moving], [data-closing]) {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+  }
+
+  .ui-change-bar__rest[data-away],
+  .ui-change-bar__choice[data-closing] {
+    opacity: 0;
+  }
+
+  .ui-change-bar__choice {
+    flex: 1 1 auto;
+    gap: var(--between, var(--group-gap));
+    transition: opacity var(--fade-in);
+    /* A second tap on the sign does not decide on all. */
+    animation: ui-change-bar-waits 400ms;
+  }
+
+  .ui-change-bar__choice > .ui-button {
+    padding-inline: var(--space-5);
+  }
+
+  @starting-style {
+    .ui-change-bar__choice {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ui-change-bar-waits {
+    from,
+    to {
+      pointer-events: none;
+    }
+  }
+
+  .ui-change-bar__sign {
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .ui-change-bar__sign > .ui-icon {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--fade-in),
+      scale var(--fade-in);
+  }
+
+  .ui-change-bar__sign[data-all] > .ui-icon:first-child,
+  .ui-change-bar__sign:not([data-all]) > .ui-icon:last-child {
+    opacity: 0;
+    scale: 0.7;
+  }
+
+  .ui-change-bar__count {
+    padding-inline: var(--space-6) var(--space-3);
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-change-bar__says {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    /* A long sentence takes a second line and never makes the bar wider. */
+    contain: inline-size;
+    padding-inline: var(--space-6);
+    color: var(--color-text);
+    line-height: 18px;
+    white-space: normal;
+    pointer-events: none;
+  }
+
+  /* No wider than what is needed again and again, where the thumb is, and all of the row for the choice. */
+  @media (width < 600px) {
+    .ui-action-bar.ui-change-bar {
+      justify-self: end;
+    }
+
+    .ui-change-bar:has(.ui-change-bar__sign[data-all]) {
+      width: 100%;
+    }
+  }
+
+  @media (width < 600px), (pointer: coarse) {
+    .ui-action-bar.ui-change-bar {
+      --holder-height: 54px;
+      --between: var(--space-4);
+    }
+
+    .ui-change-bar :is(.ui-button, .ui-icon-button) {
+      --icon-button-size: 44px;
+      height: 44px;
+    }
+
+    .ui-change-bar .ui-change-steps {
+      gap: var(--space-4);
+    }
+  }
+}
