@@ -13,8 +13,12 @@ const isCut = (text: HTMLElement) =>
   text.scrollHeight > text.clientHeight + 4;
 
 interface LimitedTextProps {
+  /**
+   * How many lines the text may take before it ends in an ellipsis, or `free`. A tooltip shows all of a text that is
+   * cut.
+   */
   readonly lines: TextLines;
-  // The element that holds the text.
+  /** The element that holds the text. */
   readonly children: ReactElement<Record<string, unknown>>;
 }
 

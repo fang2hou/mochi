@@ -12,9 +12,22 @@ Files: `button.tsx`, `button.css`. Comes with: `control-count`, `part`, `press`.
 
 ## Components
 
-- `Button`: `tone: ButtonTone`, `size?: ButtonSize`, `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
-- `IconButton`: `label: string`, `size?: ButtonSize`, `tone?: IconButtonTone`, `count?: number`, `tooltip?: boolean`, `tooltipAlign?: "center" | "end"`, `tooltipSide?: "bottom" | "top"`, `className?: string`, `children: ReactNode`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
-  - `count`: How many there are of it, beside the icon: what is in the basket, what is new.
+- `Button`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
+  - `tone: ButtonTone`: `primary` for the one main action, `secondary` beside it, `ghost`, `quiet` and `plain` for less, `danger` for what deletes.
+  - `size?: ButtonSize`: `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control.
+  - `leading?: ReactNode`: Before the text, mostly an `Icon`.
+  - `trailing?: ReactNode`: After the text, such as an arrow or a count.
+  - `className?: string`: Adds classes to its outermost element.
+- `IconButton`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
+  - `label: string`: What the button does. A screen reader says it, and the tooltip shows it.
+  - `size?: ButtonSize`: `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control.
+  - `tone?: IconButtonTone`: `plain` shows its ground only under the pointer, `quiet` and `secondary` always; `primary` is for the one main action.
+  - `count?: number`: How many there are of it, written beside the icon: what is in the basket, what is new.
+  - `tooltip?: boolean`: Shows `label` in a tooltip. Turn it off where the same words stand beside the button.
+  - `tooltipAlign?: "center" | "end"`: Where the tooltip lines up; `end` for a button at the right edge of the window.
+  - `tooltipSide?: "bottom" | "top"`: The side the tooltip shows on; `top` for a button with something important below it.
+  - `className?: string`: Adds classes to its outermost element.
+  - `children: ReactNode`: The icon, or anything else that stands for what the button does.
 
 ## Types
 

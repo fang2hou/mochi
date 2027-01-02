@@ -5,6 +5,7 @@ import { classes } from "./part";
 import "./separator.css";
 
 export interface SeparatorProps extends Omit<BaseSeparator.Props, "className"> {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 }
 

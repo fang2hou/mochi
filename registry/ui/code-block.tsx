@@ -8,20 +8,24 @@ import { useUiText } from "./ui-text";
 import "./code-block.css";
 
 interface CodeLabels {
-  // For a screen reader, where no file name says what it is.
+  /** What the code is, for a screen reader, where no file name says it. */
   readonly label?: string;
+  /** Your own words for the button that copies. */
   readonly copyLabel?: string;
 }
 
 export interface CodeBlockProps
   extends Omit<ComponentProps<"figure">, "children">, CodeLabels {
-  // What is shown and copied.
+  /** The code that is shown and copied. */
   readonly code: string;
+  /** The name of the file, over the code. */
   readonly fileName?: string;
-  // The same code painted by a highlighter of yours; `data-kind` on its spans (keyword, string, comment, constant,
-  // name) takes the colours of the tokens.
+  /**
+   * The same code coloured by a highlighter of yours. `data-kind` on its spans (`keyword`, `string`, `comment`,
+   * `constant`, `name`) gives them our colours.
+   */
   readonly children?: ReactNode;
-  // Higher code scrolls inside.
+  /** The greatest height in lines. Longer code scrolls inside. */
   readonly maxRows?: number;
 }
 
@@ -73,6 +77,7 @@ export function CodeBlock({
 
 export interface CodeCommandProps
   extends Omit<ComponentProps<"div">, "children">, CodeLabels {
+  /** The command that is shown and copied. Line breaks in it are shown as spaces. */
   readonly command: string;
 }
 
@@ -112,6 +117,7 @@ export const inOneLine = (command: string) =>
   command.trim().replaceAll(/\s*\\?\n\s*/g, " ");
 
 interface Lines {
+  /** The code or command that is shown, as text or as coloured spans. */
   readonly children: ReactNode;
 }
 

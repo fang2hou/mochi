@@ -45,7 +45,10 @@ import { useUiText } from "./ui-text";
 import { useFormValue } from "./use-form-value";
 import "./combobox.css";
 
-type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
+type Styled<Props> = Omit<Props, "className"> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 const texts = {
   ja: {
@@ -91,8 +94,10 @@ export type ComboboxProps<
   Multiple extends boolean | undefined = false,
   Item = Value,
 > = BaseCombobox.Root.Props<Value, Multiple, Item> & {
-  // Makes a choice of what was typed and stands in no list, or undefined where it cannot be one. Give it only with a
-  // plain list of `items`. With `multiple` a comma ends an entry, and several can be pasted at once.
+  /**
+   * Makes a choice of a text that stands in no list, or returns `undefined` where it cannot be one. With `multiple` a
+   * comma ends an entry.
+   */
   readonly create?: (typed: string) => Value | undefined;
 };
 
@@ -292,12 +297,19 @@ export interface ComboboxInputProps extends Omit<
   ComponentProps<typeof BaseCombobox.Input>,
   "size" | "className" | "style"
 > {
+  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
   readonly size?: FieldSize;
+  /** Before the text, such as an icon. */
   readonly leading?: ReactNode;
+  /** Shows a button that empties the field once something is chosen. */
   readonly clearable?: boolean;
+  /** Your own words for the button that empties the field. */
   readonly clearLabel?: string;
+  /** Your own words for the button that opens the list. */
   readonly openLabel?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: React.CSSProperties;
 }
 
@@ -356,9 +368,11 @@ export interface ComboboxChipsProps<Value> extends Omit<
   ComponentProps<typeof BaseCombobox.Input>,
   "size" | "className" | "style" | "children"
 > {
-  // Draws one `ComboboxChip` for each chosen value.
+  /** Gets the chosen values and draws one `ComboboxChip` for each. */
   readonly children: (values: readonly Value[]) => ReactNode;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: React.CSSProperties;
 }
 
@@ -410,6 +424,7 @@ export function ComboboxChips<Value>({
 export interface ComboboxChipProps extends Styled<
   ComponentProps<typeof BaseCombobox.Chip>
 > {
+  /** Your own words for the button that removes the chip. */
   readonly removeLabel?: string;
 }
 
@@ -434,7 +449,9 @@ export function ComboboxChip({
 export interface ComboboxTriggerProps extends Styled<
   ComponentProps<typeof BaseCombobox.Trigger>
 > {
+  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
   readonly size?: FieldSize;
+  /** Before the text, such as an icon. */
   readonly leading?: ReactNode;
 }
 
@@ -463,16 +480,21 @@ export function ComboboxTrigger({
 export interface ComboboxContentProps extends Styled<
   Omit<ComponentProps<typeof BaseCombobox.Popup>, "children">
 > {
+  /** The options, or a function that draws the `ComboboxItem` of each one. */
   readonly children: ComponentProps<typeof BaseCombobox.List>["children"];
+  /** The side it opens on. Where it has no room there, it takes the other one. */
   readonly side?: OptionSide;
+  /** The edge of the trigger it lines up with, or its middle. */
   readonly align?: OptionAlign;
+  /** The distance to the trigger, in pixels. */
   readonly sideOffset?: number;
-  // Puts a search field with this placeholder over the options.
+  /** Puts a search field over the options, with this text as its placeholder. */
   readonly search?: string;
-  // Said when nothing matches. With an empty text no list opens then, for a field whose choices are only typed.
+  /** What is said when nothing matches. With an empty text no list opens then, for choices that are only typed. */
   readonly empty?: ReactNode;
-  // Stays under the options, for a button that creates what was not found.
+  /** Stays below the options while they scroll, such as a button that creates what was not found. */
   readonly footer?: ReactNode;
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer;
 }
 

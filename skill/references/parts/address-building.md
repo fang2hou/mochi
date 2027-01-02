@@ -10,4 +10,8 @@ Files: `address-building.tsx`. Comes with: `address-filled`, `address-root`, `fi
 
 ## Components
 
-- `AddressBuilding`: `label?: ReactNode`, `note?: ReactNode`, `placeholder?: string`, `error?: string`
+- `AddressBuilding`
+  - `label?: ReactNode`: The label over the field; without it the built-in one for the building.
+  - `note?: ReactNode`: Stands after the label, in place of the built-in “optional”.
+  - `placeholder?: string`: An example in the empty field.
+  - `error?: string`: What is wrong with the building, shown below the field.

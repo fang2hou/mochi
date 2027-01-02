@@ -12,12 +12,24 @@ Files: `voice-conversation.tsx`, `voice-conversation.css`. Comes with: `announce
 
 ## Components
 
-- `VoiceConversation`: `state: VoiceState`, `level?: Loudness`, `caption?: VoiceCaption`, `muted: boolean`, `onMutedChange: (muted: boolean) => void`, `onInterrupt: () => void`, `onEnd: () => void`, `face?: ReactNode`, `label?: string`, `muteLabel?: string`, `interruptLabel?: string`, `endLabel?: string`, `connectingText?: string`, `listeningText?: string`, `thinkingText?: string`, `speakingText?: string`, `mutedText?: string`; plus the props of `<section>`
-  - `level`: The user's voice while it listens, the agent's while it speaks.
-  - `caption`: One sentence or two at a time, for it is read while it is spoken.
-  - `onInterrupt`: The user breaks in while it speaks. An app that hears them do so says it with `state` alone.
-  - `onEnd`: Escape does the same.
-  - `face`: Stands in the place of the mochi.
+- `VoiceConversation`: plus the props of `<section>`
+  - `state: VoiceState`: What the agent is doing: `connecting`, `listening`, `thinking` or `speaking`.
+  - `level?: Loudness`: How loud the voice is, from 0 to 1: the user's while it listens, the agent's while it speaks. A function is asked in every frame.
+  - `caption?: VoiceCaption`: What is being said, with who says it. One sentence or two at a time, for it is read while it is spoken.
+  - `muted: boolean`: Says that the microphone is off.
+  - `onMutedChange: (muted: boolean) => void`: Called with the new state when the microphone is turned off or on.
+  - `onInterrupt: () => void`: Called when the user breaks in by the button while the agent speaks.
+  - `onEnd: () => void`: Called when the conversation is to end, by the button or by Escape.
+  - `face?: ReactNode`: In place of the mochi, such as a picture of your agent.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `muteLabel?: string`: Your own words for the button that turns the microphone off.
+  - `interruptLabel?: string`: Your own words for the button that breaks in.
+  - `endLabel?: string`: Your own words for the button that ends the conversation.
+  - `connectingText?: string`: Your own words for the line while it connects.
+  - `listeningText?: string`: Your own words for the line while it listens.
+  - `thinkingText?: string`: Your own words for the line while it thinks.
+  - `speakingText?: string`: Your own words for the line while it speaks.
+  - `mutedText?: string`: Your own words for the line while the microphone is off.
 
 ## Types
 

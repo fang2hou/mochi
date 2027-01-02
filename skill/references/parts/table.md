@@ -12,17 +12,18 @@ Files: `table.tsx`, `table.css`. Comes with: `part`.
 
 ## Components
 
-- `Table`: `fixed?: boolean`; plus the props of `<table>`
-  - `fixed`: The columns keep their widths whatever the cells hold, so data that arrives moves nothing.
+- `Table`: plus the props of `<table>`
+  - `fixed?: boolean`: Keeps the widths of the columns whatever the cells hold, so that data that arrives moves nothing.
 - `TableCaption`: plus the props of `<caption>`
 - `TableHeader`: plus the props of `<thead>`
 - `TableBody`: plus the props of `<tbody>`
 - `TableFooter`: plus the props of `<tfoot>`
-- `TableRow`: `highlighted?: boolean`; plus the props of `<tr>`
-- `TableHead`: `numeric?: boolean`; plus the props of `<th>`
-  - `numeric`: Figures line up at the end, digit under digit.
-- `TableCell`: `numeric?: boolean`; plus the props of `<td>`
-  - `numeric`: Figures line up at the end, digit under digit.
+- `TableRow`: plus the props of `<tr>`
+  - `highlighted?: boolean`: Gives the row a ground, such as for the one that is chosen or new.
+- `TableHead`: plus the props of `<th>`
+  - `numeric?: boolean`: Lines figures up at the end, digit under digit.
+- `TableCell`: plus the props of `<td>`
+  - `numeric?: boolean`: Lines figures up at the end, digit under digit.
 
 ## Sample
 

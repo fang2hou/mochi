@@ -11,12 +11,17 @@ import "./accordion.css";
 type Part<T extends React.ElementType> = Omit<
   ComponentProps<T>,
   "className"
-> & { readonly className?: string };
+> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 interface AccordionProps extends Part<typeof Primitive.Root> {
-  // Each item on a surface of its own, or rows with lines between them inside a card.
+  /**
+   * `surfaces` puts each item on a surface of its own, `lines` draws rows with lines between them, for inside a card.
+   */
   readonly variant?: "surfaces" | "lines";
-  // Any number stays open. With `false` opening one closes the other, and what stands below that one moves.
+  /** Lets several items be open at once. With `false` opening one closes the other, so what stands below moves. */
   readonly multiple?: boolean;
 }
 
@@ -49,7 +54,9 @@ export function AccordionItem({
 }
 
 interface AccordionTriggerProps extends Part<typeof Primitive.Trigger> {
+  /** Before the title, such as an icon. */
   readonly leading?: ReactNode;
+  /** At the end of the title, before the arrow, such as a count. */
   readonly trailing?: ReactNode;
 }
 

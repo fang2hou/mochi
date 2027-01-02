@@ -12,9 +12,16 @@ Files: `message-queue.tsx`, `message-queue.css`. Comes with: `announcement`, `bu
 
 ## Components
 
-- `MessageQueue`: `messages: readonly QueuedMessage[]`, `onEdit: (id: string, text: string) => void`, `onRemove: (id: string) => void`, `onSendNow: (id: string) => void`, `label?: string`, `editLabel?: string`, `removeLabel?: string`, `sendNowLabel?: string`, `saveLabel?: string`; plus the props of `<ul>`
-  - `messages`: In the order in which they will be sent. Keep the list there while it is empty, so that the first one opens its room and the last one closes it.
-  - `onSendNow`: Does not wait for the answer.
+- `MessageQueue`: plus the props of `<ul>`
+  - `messages: readonly QueuedMessage[]`: The messages in the order they will be sent. Keep the part in the page while there are none, so that it opens and closes smoothly.
+  - `onEdit: (id: string, text: string) => void`: Called with the id and the new text when a waiting message was changed.
+  - `onRemove: (id: string) => void`: Called with the id when a waiting message is removed.
+  - `onSendNow: (id: string) => void`: Called with the id when a message is to be sent without waiting for the answer.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `editLabel?: string`: Your own words for the button that edits a message.
+  - `removeLabel?: string`: Your own words for the button that removes a message.
+  - `sendNowLabel?: string`: Your own words for the button that sends at once.
+  - `saveLabel?: string`: Your own words for the button that saves the change.
 
 ## Types
 

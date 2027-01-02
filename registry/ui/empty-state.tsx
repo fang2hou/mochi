@@ -12,10 +12,13 @@ import { classes } from "./part";
 import "./empty-state.css";
 
 export interface EmptyStateProps extends Omit<ComponentProps<"div">, "title"> {
-  // Or an element of 24 px, such as a `Spinner` while the first search runs.
+  /** What is empty, as an icon or an element of 24 px, such as a `Spinner` while the first search runs. */
   readonly icon?: LucideIcon | ReactElement;
+  /** What is missing here, in a few words. */
   readonly title: ReactNode;
+  /** Why it is empty or what to do about it, in a sentence. */
   readonly description?: ReactNode;
+  /** Buttons below the text that help to go on. */
   readonly actions?: ReactNode;
 }
 

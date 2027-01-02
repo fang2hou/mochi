@@ -18,12 +18,32 @@ Files: `tooltip.tsx`, `tooltip.css`. Comes with: `floating-placement`, `part`, `
   - `defaultOpen?: boolean`, from Base UI: Whether the tooltip is initially open.
   - `onOpenChange?: (open: boolean, eventDetails: Tooltip.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the tooltip is opened or closed.
   - `disabled?: boolean`, from Base UI: Whether the tooltip is disabled.
-- `TooltipTrigger`: `className?: string`; plus the props of Base UI [`Tooltip.Trigger`](https://base-ui.com/react/components/tooltip#trigger)
+- `TooltipTrigger`: plus the props of Base UI [`Tooltip.Trigger`](https://base-ui.com/react/components/tooltip#trigger)
+  - `className?: string`: Adds classes to its outermost element.
   - `disabled?: boolean`, from Base UI: If `true`, the tooltip will not open when interacting with this trigger.
-- `TooltipContent`: `className?: string`, `side?: TooltipSide`, `align?: TooltipAlign`, `sideOffset?: PositionerProps["sideOffset"]`, `alignOffset?: PositionerProps["alignOffset"]`, `anchor?: PositionerProps["anchor"]`, `container?: PortalContainer | null`; plus the props of Base UI [`Tooltip.Popup`](https://base-ui.com/react/components/tooltip#popup)
+- `TooltipContent`: plus the props of Base UI [`Tooltip.Popup`](https://base-ui.com/react/components/tooltip#popup)
+  - `className?: string`: Adds classes to its outermost element.
+  - `side?: TooltipSide`: The side it opens on. Where it has no room there, it takes the other one.
+  - `align?: TooltipAlign`: The edge of the trigger it lines up with, or its middle.
+  - `sideOffset?: number | OffsetFunction`: The distance to the trigger, in pixels.
+  - `alignOffset?: number | OffsetFunction`: Moves it along the edge of the trigger, in pixels.
+  - `anchor?: Element | null | VirtualElement | React.RefObject<Element | null> | () => Element`: What it hangs on instead of the trigger: an element, its ref or a place such as one in a text.
+  - `container?: PortalContainer | null`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
 - `TooltipShortcut`: plus the props of `<span>`
-- `Tooltip`: `label: ReactNode`, `children: ReactElement<Record<string, unknown>>`, `shortcut?: ReactNode`, `side?: TooltipSide`, `align?: TooltipAlign`, `delay?: number`, `disabled?: boolean`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: TooltipRootProps["onOpenChange"]`, `className?: string`, `style?: CSSProperties`, `container?: PortalContainer | null`
-  - `children`: The element the tooltip describes; it becomes the trigger and keeps its own props.
+- `Tooltip`
+  - `label: ReactNode`: The text in the tooltip.
+  - `children: ReactElement<Record<string, unknown>>`: The element the tooltip describes. It becomes the trigger and keeps its own props.
+  - `shortcut?: ReactNode`: The keys that do the same, after the text.
+  - `side?: TooltipSide`: The side it opens on. Where it has no room there, it takes the other one.
+  - `align?: TooltipAlign`: The edge of the trigger it lines up with, or its middle.
+  - `delay?: number`: How long the pointer rests before it shows, in milliseconds.
+  - `disabled?: boolean`: Shows no tooltip, such as while the same words are in view.
+  - `open?: boolean`: Opens and closes it from outside. Change it in `onOpenChange`.
+  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
+  - `onOpenChange?: (open: boolean, eventDetails: Tooltip.Root.ChangeEventDetails) => void`: Called with the new state when it opens or closes.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `container?: PortalContainer | null`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
 
 ## Types
 

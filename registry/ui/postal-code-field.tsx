@@ -52,27 +52,41 @@ const texts = {
 };
 
 export interface PostalCodeFieldProps {
-  // As the country writes it: "150-0001".
+  /** The code as the country writes it, such as `150-0001`. */
   readonly value?: string;
+  /** The value it begins with; from then on it keeps it itself. */
   readonly defaultValue?: string;
-  // Also with a code that is not whole yet.
+  /** Called with the code at every change, also while it is not whole yet. */
   readonly onValueChange?: (value: string) => void;
-  // A whole address was pasted into it. Without this only its code is taken.
+  /** Called with the text when a whole address was pasted. Without it only its code is taken. */
   readonly onAddress?: (text: string) => void;
+  /** The country whose codes are typed, which says how many digits there are and how they are written. */
   readonly country?: AddressCountry;
+  /** The label over the field; without it the built-in one for the postal code. */
   readonly label?: ReactNode;
-  // Stands after the label: 任意, a badge.
+  /** Stands after the label, such as “optional” or a badge. */
   readonly note?: ReactNode;
+  /** What to know before typing. An error takes its place. */
   readonly description?: ReactNode;
+  /** What is wrong with the code, shown below the field. Without it a code that is too short is reported by itself. */
   readonly error?: string;
+  /** `regular` in a form, `large` for an address that is the whole task. */
   readonly size?: "large" | "regular";
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean;
+  /** Shows that the code is being looked up. */
   readonly loading?: boolean;
+  /** The name under which the form sends the value. */
   readonly name?: string;
+  /** The token for the browser, such as `shipping postal-code`, or `off`. */
   readonly autoComplete?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Leads to the field itself. */
   readonly ref?: Ref<HTMLInputElement>;
+  /** Leads to the frame of the field, such as to hang a popup on it. */
   readonly boxRef?: Ref<HTMLSpanElement>;
 }
 

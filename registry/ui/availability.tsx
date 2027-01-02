@@ -60,26 +60,35 @@ export interface AvailabilityProps extends Omit<
   ComponentProps<"div">,
   "children" | "onChange"
 > {
-  // Midnight of each day shown. Where there is no room for all of them they scroll sideways.
+  /** Midnight of each day shown, in milliseconds. Where they have no room they scroll sideways. */
   readonly days: readonly number[];
+  /** The first hour shown, from 0 to 24. */
   readonly from?: number;
+  /** The last hour shown, from 0 to 24. */
   readonly to?: number;
+  /** The people whose calendars lie over the days, each with the times at which they are busy. */
   readonly people: readonly AvailabilityPerson[];
-  // How long the meeting is. A press takes a time of this length.
+  /** How long the meeting is, in minutes. A press takes a time of this length. */
   readonly minutes?: number;
+  /** The time that is chosen, with its `start` and `end`. */
   readonly value?: TimeRange | undefined;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (range: TimeRange) => void;
-  // Shine out of the times that are free for everybody.
+  /** Times to suggest, which shine out of those that are free for everybody. */
   readonly proposals?: readonly TimeRange[];
-  // The clock of somebody elsewhere, at the other side of the days.
+  /** A second clock for somebody elsewhere, at the other side of the days. */
   readonly zone?: AvailabilityZone;
-  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
   readonly timeZone?: string;
-  // An ordinary wheel, which only goes up and down, moves the days sideways. Off, for one reads past a calendar.
+  /** Lets an ordinary wheel move it sideways. Off by itself, so that one can scroll past it. */
   readonly wheelSideways?: boolean;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for a time at which everybody is free. */
   readonly freeText?: string;
+  /** Your own words for a time at which one person is busy, with the name in it. */
   readonly oneText?: string;
+  /** Your own words for a time at which several are busy, with their number in it. */
   readonly severalText?: string;
 }
 

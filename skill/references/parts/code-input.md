@@ -12,14 +12,25 @@ Files: `code-input.tsx`, `code-input.css`. Comes with: `button`, `code-text`, `f
 
 ## Components
 
-- `CodeInput`: `length?: number`, `groups?: readonly number[]`, `value?: string`, `defaultValue?: string`, `onValueChange?: (value: string) => void`, `onValueComplete?: (value: string) => void`, `validationType?: CodeCharacters`, `source?: "message" | "authenticator"`, `pasteButton?: boolean`, `mask?: boolean`, `invalid?: boolean`, `feedback?: Feedback`, `label?: string`, `workingLabel?: string`, `doneLabel?: string`, `pasteLabel?: string`, `className?: string`, `style?: CSSProperties`; plus the props of Base UI [`Input`](https://base-ui.com/react/components/input#api-reference)
-  - `groups`: How many characters stand together, such as `[3, 3]`.
-  - `onValueComplete`: Called with the last character that was missing.
-  - `source`: A code out of a message is in no password manager, so they stay away (`no-login`). One that an authenticator makes may come from there: they are welcome, and behind the boxes is room for their sign.
-  - `pasteButton`: A button behind the boxes that pastes a copied code. It stands where a manager puts its sign, so none offers itself, whatever the source.
-  - `mask`: Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
-  - `invalid`: The code was wrong: all of it is selected, so the next character begins a new one.
-  - `feedback`: Checking the code, and the code was right.
+- `CodeInput`: plus the props of Base UI [`Input`](https://base-ui.com/react/components/input#api-reference)
+  - `length?: number`: How many characters the code has.
+  - `groups?: readonly number[]`: How many characters stand together, such as `[3, 3]`.
+  - `value?: string`: The value, where the app keeps it. Change it in `onValueChange`.
+  - `defaultValue?: string`: The value it begins with; from then on it keeps it itself.
+  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
+  - `onValueComplete?: (value: string) => void`: Called with the whole code once its last character is there.
+  - `validationType?: CodeCharacters`: Which characters are taken: digits (`numeric`), letters (`alpha`) or both.
+  - `source?: "message" | "authenticator"`: Where the code comes from. Password managers stay away from one out of a `message` and may fill in one from an `authenticator`.
+  - `pasteButton?: boolean`: Shows a button behind the boxes that pastes a copied code, whatever the `source`.
+  - `mask?: boolean`: Shows dots instead of the characters, for a code one keeps.
+  - `invalid?: boolean`: Says that the code was wrong and selects all of it, so the next character begins a new one.
+  - `feedback?: Feedback`: Shows that the code is being checked (`working`) and that it was right (`done`).
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `workingLabel?: string`: Your own words for the state while the code is checked.
+  - `doneLabel?: string`: Your own words for the state once the code was right.
+  - `pasteLabel?: string`: Your own words for the button that pastes the code.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
 
 ## Types
 

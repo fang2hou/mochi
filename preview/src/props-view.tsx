@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { parts } from "virtual:preview-parts";
+import { Fragment } from "react";
 import { Badge } from "../../registry/ui/badge";
 import { Icon } from "../../registry/ui/icon";
 import {
@@ -10,13 +11,34 @@ import {
   TableHeader,
   TableRow,
 } from "../../registry/ui/table";
-import { Code, Wide } from "./demo";
+import { Code } from "./demo";
 import { useTexts } from "./language";
 import { propsColumns } from "./page-skeletons";
 import type { PartEntry, PassedOn, PropEntry } from "./part-entry";
 import { frameTexts } from "./texts";
 
-const isValue = (text: string) => /^"[^"]*"$/.test(text);
+const isValue = (text: string) => /^("[^"]*"|\d+)$/.test(text);
+const bare = (value: string) => value.replace(/^"(.*)"$/, "$1");
+
+// A long name breaks before a capital and nowhere else.
+const Name = ({ children }: { readonly children: string }) => (
+  <code>
+    {children.split(/(?=[A-Z])/).map((piece, index) => (
+      <Fragment key={index}>
+        {index > 0 && <wbr />}
+        {piece}
+      </Fragment>
+    ))}
+  </code>
+);
+
+// What stands between backticks is code.
+const Said = ({ children }: { readonly children: string }) =>
+  children
+    .split("`")
+    .map((piece, index) =>
+      index % 2 === 0 ? piece : <code key={index}>{piece}</code>,
+    );
 
 function TypeOf({ type }: { readonly type: string }) {
   const values = type.split(" | ");
@@ -25,7 +47,7 @@ function TypeOf({ type }: { readonly type: string }) {
   return (
     <span className="pv-values">
       {values.map((value) => (
-        <Code key={value}>{value.slice(1, -1)}</Code>
+        <Code key={value}>{bare(value)}</Code>
       ))}
     </span>
   );
@@ -46,10 +68,17 @@ function DocsLink({ name, address }: PassedOn) {
   );
 }
 
-// What a prop of Base UI does, by its name. A `value` nobody is told about is that of an item among others.
+// What a prop does: ours from its source, one of Base UI by its name. A `value` nobody is told about is that of an
+// item among others.
 function NoteOf({ prop, part }: { prop: PropEntry; part: PartEntry }) {
   const { commonProps } = useTexts(frameTexts);
   const notes: Readonly<Record<string, string>> = commonProps;
+  if (prop.from === undefined)
+    return (
+      <p className="pv-prop-note" lang="en">
+        <Said>{prop.note ?? ""}</Said>
+      </p>
+    );
   const isItem =
     prop.name === "value" &&
     !prop.type.startsWith("number") &&
@@ -79,44 +108,41 @@ function Part({ part }: { readonly part: PartEntry }) {
         </div>
       </header>
       {part.props.length === 0 ? null : (
-        <Wide>
-          <Table fixed className="pv-props">
-            <colgroup>
-              {propsColumns.map((width) => (
-                <col key={width} style={{ width }} />
-              ))}
-            </colgroup>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t.prop}</TableHead>
-                <TableHead>{t.type}</TableHead>
-                <TableHead>{t.fallback}</TableHead>
+        // The roles hold where a narrow column lays the rows out as blocks.
+        <Table fixed role="table" className="pv-props">
+          <colgroup>
+            {propsColumns.map((width) => (
+              <col key={width} style={{ width }} />
+            ))}
+          </colgroup>
+          <TableHeader role="rowgroup">
+            <TableRow role="row">
+              <TableHead role="columnheader">{t.prop}</TableHead>
+              <TableHead role="columnheader">{t.type}</TableHead>
+              <TableHead role="columnheader">{t.fallback}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody role="rowgroup">
+            {part.props.map((prop) => (
+              <TableRow key={prop.name} role="row">
+                <TableHead scope="row" role="rowheader">
+                  <Name>{prop.name}</Name>
+                </TableHead>
+                <TableCell role="cell">
+                  <TypeOf type={prop.type} />
+                  <NoteOf prop={prop} part={part} />
+                </TableCell>
+                <TableCell role="cell">
+                  {prop.required ? (
+                    <Badge tone="info">{t.required}</Badge>
+                  ) : prop.fallback === undefined ? null : (
+                    <Code>{bare(prop.fallback)}</Code>
+                  )}
+                </TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {part.props.map((prop) => (
-                <TableRow key={prop.name}>
-                  <TableHead scope="row">
-                    <code>{prop.name}</code>
-                  </TableHead>
-                  <TableCell>
-                    <TypeOf type={prop.type} />
-                    {prop.from === undefined ? null : (
-                      <NoteOf prop={prop} part={part} />
-                    )}
-                  </TableCell>
-                  <TableCell>
-                    {prop.required ? (
-                      <Badge tone="info">{t.required}</Badge>
-                    ) : prop.fallback === undefined ? null : (
-                      <Code>{prop.fallback.replace(/^"(.*)"$/, "$1")}</Code>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Wide>
+            ))}
+          </TableBody>
+        </Table>
       )}
     </section>
   );

@@ -20,15 +20,19 @@ export interface OrderSummaryProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** What is bought, each with its name, its amount and, if you like, a note and a picture. */
   readonly items: readonly OrderItem[];
-  // What is added and what comes off, each by name.
+  /** What is added and what comes off, as pairs of name and amount. */
   readonly parts?: readonly (readonly [name: string, amount: string])[];
+  /** The total, as a text that is already written. */
   readonly total: string;
-  // What it was before something changed. It stands struck beside the new one.
+  /** The total before something changed. It stands struck beside the new one. */
   readonly before?: string;
-  // Under the total: what comes back later, such as points.
+  /** Below the total, such as the points that come back later. */
   readonly note?: ReactNode;
+  /** Your own words for the name of the total. */
   readonly totalLabel?: string;
+  /** Your own words for the former total, for a screen reader. */
   readonly beforeLabel?: string;
 }
 

@@ -12,8 +12,15 @@ Files: `review-strip.tsx`, `review-strip.css`. Comes with: `button`, `feedback`,
 
 ## Components
 
-- `ReviewStrip`: `items: readonly ReviewItem[]`, `checks: Checks`, `current?: string`, `onCurrentChange?: (id: string) => void`, `label?: string`, `doneText?: string`, `previousLabel?: string`, `nextLabel?: string`; plus the props of `<div>`
-  - `items`: Everything the agent filled in, in the order of the page.
+- `ReviewStrip`: plus the props of `<div>`
+  - `items: readonly ReviewItem[]`: Everything the agent filled in, in the order of the page.
+  - `checks: Checks`: What has been checked so far, by the id of the value.
+  - `current?: string`: The id of the value one is at.
+  - `onCurrentChange?: (id: string) => void`: Called with the id of the value to go to. Without it the buttons to the sides are not there.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `doneText?: string`: Your own words for the line once everything is checked.
+  - `previousLabel?: string`: Your own words for the button to the value before.
+  - `nextLabel?: string`: Your own words for the button to the next value.
 
 Also exports: `useReview({ items, checks: given, onChecksChange, }: ReviewOptions): Review`.
 

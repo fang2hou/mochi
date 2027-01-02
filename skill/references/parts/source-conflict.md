@@ -12,9 +12,14 @@ Files: `source-conflict.tsx`, `source-conflict.css`. Comes with: `button`, `feed
 
 ## Components
 
-- `SourceConflict`: `title: string`, `sources: readonly ConflictingSource[]`, `value?: string`, `onValueChange?: (value: string | undefined) => void`, `locked?: boolean`, `chosenText?: string`, `changeLabel?: string`; plus the props of `<section>`
-  - `title`: What they differ about, as a question.
-  - `locked`: It is settled and stays as a record.
+- `SourceConflict`: plus the props of `<section>`
+  - `title: string`: What the sources differ about, as a question.
+  - `sources: readonly ConflictingSource[]`: The two sources, each with its `value`, its words and where they come from.
+  - `value?: string`: The `value` of the source that was taken.
+  - `onValueChange?: (value: string | undefined) => void`: Called with the source that was taken, or with `undefined` when the decision is taken back.
+  - `locked?: boolean`: Says that it is settled: it stays as a record and can no longer be changed.
+  - `chosenText?: string`: Your own words for the source that was taken.
+  - `changeLabel?: string`: Your own words for the button that takes the decision back.
 
 ## Types
 

@@ -12,16 +12,18 @@ Files: `marker.tsx`, `marker.css`. Comes with: `icon`, `marker-return`, `metadat
 
 ## Components
 
-- `Marker`: `line?: boolean`, `tone?: StateTone`, `icon?: LucideIcon`, `leading?: ReactNode`, `working?: boolean`, `action?: ReactNode`; plus the props of `<div>` and `render`
-  - `line`: Between two lines, for a date or where something new begins.
-  - `tone`: The filled sign of a state, such as `success` for what is done.
-  - `icon`: For what is no state, such as a file.
-  - `leading`: Instead of a sign or an icon, such as a `Spinner`.
-  - `working`: Something goes on: light passes over the words, and a screen reader says them.
-  - `action`: One small button, such as try again.
-- `Checkpoint`: `name: string`, `at?: ReactNode`, `onReturn?: () => void`, `returnLabel?: string`; plus the props of `<div>`
-  - `name`: What was done up to here, in a few words.
-  - `onReturn`: Takes the conversation back to this point. Do it at once and offer the undo in a `toast`.
+- `Marker`: plus the props of `<div>` and `render`
+  - `line?: boolean`: Puts the words between two lines, for a date or where something new begins.
+  - `tone?: StateTone`: Puts the filled sign of a state before the words, such as `success` for what is done.
+  - `icon?: LucideIcon`: An icon before the words for what is no state, such as a file.
+  - `leading?: ReactNode`: In place of a sign or an icon, such as a `Spinner`.
+  - `working?: boolean`: Says that something goes on: light passes over the words, and a screen reader says them.
+  - `action?: ReactNode`: One small button after the words, such as try again.
+- `Checkpoint`: plus the props of `<div>`
+  - `name: string`: What was done up to here, in a few words.
+  - `at?: ReactNode`: When that was, such as a `DateLabel`.
+  - `onReturn?: () => void`: Called to take the conversation back to this point. Do it at once and offer the undo in a `toast`.
+  - `returnLabel?: string`: Your own words for the button that returns there.
 
 ## Types
 

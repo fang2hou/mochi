@@ -80,8 +80,9 @@ const transitTexts = {
 };
 
 export interface TransitMoney {
-  // A code such as `JPY` or `EUR`.
+  /** The currency as a code such as `JPY` or `EUR`. */
   readonly currency: string;
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
 }
 
@@ -96,13 +97,17 @@ export interface TransitCardProps
     Omit<CardFaceProps, "back" | "turned" | "children" | "size">,
     CardLook,
     TransitMoney {
+  /** How much money is on the card. */
   readonly balance: number;
-  // The line on the card is this trip: it begins where one got on and ends where one got off.
+  /** The trip on the line of the card, from where one got on to where one got off. */
   readonly trip?: TransitTrip;
+  /** The name of the card. */
   readonly name?: string;
-  // The sign of whoever gives out the card. The cards of real networks are protected, so none is drawn here.
+  /** The sign of whoever gives out the card. */
   readonly mark?: ReactNode;
+  /** Your own words for the name of what is on the card. */
   readonly balanceLabel?: string;
+  /** Your own words for the state while one is on the way. */
   readonly ridingLabel?: string;
 }
 
@@ -183,12 +188,17 @@ const kindIcons: Readonly<Record<TransitEntry["kind"], LucideIcon>> = {
 };
 
 export interface TransitTripsProps extends TransitMoney {
+  /** The trips and top-ups, the latest first, each with its time and its amount. */
   readonly entries: readonly TransitEntry[];
-  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
   readonly timeZone?: string;
+  /** The heading over the trips, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for a sum that was put on the card. */
   readonly topUpLabel?: string;
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** Inline styles for its outermost element. */
   readonly style?: CSSProperties;
 }
 
@@ -254,14 +264,21 @@ export function TransitTrips({
 
 export interface TransitTopUpProps
   extends Omit<ComponentProps<"div">, "onChange">, TransitMoney {
+  /** The sums to choose from. */
   readonly sums: readonly number[];
+  /** The sum that is chosen. */
   readonly value: number;
+  /** Called with the sum when another one is chosen. */
   readonly onValueChange: (value: number) => void;
+  /** How much money is on the card before. */
   readonly balance: number;
-  // The most the card holds. A sum that would go beyond it cannot be chosen.
+  /** The most the card holds. A sum that would go beyond it cannot be chosen. */
   readonly most?: number;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Your own words for the sums to choose from. */
   readonly sumsLabel?: string;
+  /** Your own words for what the card will hold. */
   readonly afterLabel?: string;
 }
 

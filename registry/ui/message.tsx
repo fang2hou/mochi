@@ -60,11 +60,13 @@ export function Conversation({ className, ...rest }: ComponentProps<"div">) {
 }
 
 export interface MessageProps extends ComponentProps<"article"> {
+  /** Who wrote it: `user` stands at the right on a ground, `agent` on the page itself. */
   readonly from: MessageFrom;
-  // The answer is on its way. It is read out once it is whole, not letter by letter.
+  /** Says that the answer is on its way. A screen reader hears it once it is whole. */
   readonly streaming?: boolean;
-  // Who speaks, for a screen reader.
+  /** Who speaks, for a screen reader, in place of the built-in name. */
   readonly speaker?: string;
+  /** Your own words for the state while the answer is written, for a screen reader. */
   readonly streamingLabel?: string;
 }
 
@@ -172,7 +174,7 @@ export function MessageActions({ className, ...rest }: ComponentProps<"div">) {
 }
 
 export type MessageCopyButtonProps = Omit<CopyButtonProps, "text"> & {
-  // Without it the words of the message are copied as they stand.
+  /** What is copied. Without it the words of the message are copied as they stand. */
   readonly text?: CopyButtonProps["text"];
 };
 
@@ -193,7 +195,10 @@ export function MessageCopyButton({ text, ...rest }: MessageCopyButtonProps) {
 export type MessageRetryButtonProps = Omit<
   ComponentProps<typeof IconButton>,
   "label" | "children"
-> & { readonly label?: string };
+> & {
+  /** Your own words for the button that asks for another answer. */
+  readonly label?: string;
+};
 
 export function MessageRetryButton({
   label,
@@ -220,10 +225,13 @@ export function MessageRetryButton({
 export type Rating = "good" | "bad";
 
 export interface MessageRatingProps {
+  /** The rating that was given: `good`, `bad`, or `undefined` for none. */
   readonly value: Rating | undefined;
-  // A second press takes the rating back.
+  /** Called with the rating, or with `undefined` when a second press takes it back. */
   readonly onValueChange: (value: Rating | undefined) => void;
+  /** Your own words for the button for a good answer. */
   readonly goodLabel?: string;
+  /** Your own words for the button for a bad answer. */
   readonly badLabel?: string;
 }
 

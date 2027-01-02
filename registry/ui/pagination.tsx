@@ -99,19 +99,25 @@ export interface PaginationProps extends Omit<
   ComponentProps<"nav">,
   "children"
 > {
-  // From 1 on.
+  /** The page that is shown, counted from 1. */
   readonly page: number;
+  /** How many pages there are. */
   readonly pageCount: number;
+  /** Called with the number of the page that was pressed. */
   readonly onPageChange?: (page: number) => void;
-  // `short` is the current page and their number. `auto` takes it where the numbers do not fit.
+  /** `full` shows the numbers, `short` only the current page of how many, and `auto` chooses by the room. */
   readonly form?: PaginationForm;
+  /** `compact` for the foot of a table or a panel, `regular` for that of a page. */
   readonly size?: "regular" | "compact";
-  // So many numbers stand on either side of the current page.
+  /** How many numbers stand on either side of the current page. */
   readonly siblings?: number;
-  // Draws a page as a link, such as `(page) => <a href={`?page=${page}`} />`.
+  /** Draws a page as a link, such as `(page) => <a href={"?page=" + page} />`. */
   readonly link?: (page: number) => ReactElement;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the button to the page before. */
   readonly previousLabel?: string;
+  /** Your own words for the button to the next page. */
   readonly nextLabel?: string;
 }
 

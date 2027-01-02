@@ -12,19 +12,42 @@ Files: `gift-card.tsx`, `gift-card.css`. Comes with: `card-face`, `counted-amoun
 
 ## Components
 
-- `GiftCard`: `amount: number`, `balance?: number`, `currency: string`, `locale?: string`, `look?: GiftCardLook`, `name?: string`, `mark?: ReactNode`, `from?: string`, `message?: string`, `until?: ReactNode`, `balanceLabel?: string`, `ofLabel?: string`, `fromLabel?: string`, `value?: string`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `codeNote?: ReactNode`, `copyLabel?: string`, `copiedLabel?: string`, `color?: string`, `selected?: boolean`, `number: string`, `code?: string`, `format?: ScanCodeFormat`, `groups?: readonly number[]`; plus the props of `<div>`, `CardLook`
-  - `amount`: What it was given with, and what of it is left; without `balance` all of it.
-  - `until`: Until when it can be used, in words.
-  - `ofLabel`: With `{amount}` in it.
-  - `fromLabel`: With `{name}` in it.
-  - `value`: Names it in a `CardWallet`.
-  - `codeNote`: A line below the number, such as a PIN or when the code changes.
-  - `color`: The colour of whoever gives out the card, a token or their own. Only its hue and a part of its strength are taken, so what is written on the card can be read on either side.
-  - `selected`: A line around the card that has been chosen.
-  - `code`: What the code says where that is not the number itself.
-  - `groups`: How the digits below it stand together.
-- `GiftCardDesignPicker`: `value: GiftCardLook`, `onValueChange: (value: GiftCardLook) => void`, `looks?: readonly GiftCardLook[]`, `color?: string`, `label?: string`, `names?: Readonly<Partial<Record<GiftCardLook, string>>>`, `className?: string`, `style?: CSSProperties`
-  - `names`: Names of your own for the looks.
+- `GiftCard`: plus the props of `<div>`, `CardLook`
+  - `amount: number`: What the card was given with.
+  - `balance?: number`: What is left of `amount`. Without it all of it is left.
+  - `currency: string`: The currency as a code such as `JPY` or `EUR`.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `look?: GiftCardLook`: The drawing on the card: `plain`, `mochi`, `ribbon` or `dots`.
+  - `name?: string`: The name on the card, such as that of the shop.
+  - `mark?: ReactNode`: The sign of whoever gives out the card. Without it an icon of a gift card stands there.
+  - `from?: string`: The name of whoever gives it.
+  - `message?: string`: A few words from whoever gives it, on the card.
+  - `until?: ReactNode`: Until when it can be used, in words.
+  - `balanceLabel?: string`: Your own words for the name of what is left.
+  - `ofLabel?: string`: Your own words for what it was given with, with `{amount}` in the place of the sum.
+  - `fromLabel?: string`: Your own words for whom it is from, with `{name}` in the place of the name.
+  - `value?: string`: Names the card in a `CardWallet`.
+  - `open?: boolean`: Draws the slip with the code out from under the card, and back.
+  - `defaultOpen?: boolean`: Shows the slip with the code at the beginning.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new state when the slip is drawn out or goes back.
+  - `codeNote?: ReactNode`: A line below the number, such as a PIN or when the code changes.
+  - `copyLabel?: string`: Your own words for the button that copies the number.
+  - `copiedLabel?: string`: Your own words for the state once the number is copied.
+  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
+  - `selected?: boolean`: Draws a line around the card that has been chosen.
+  - `number: string`: The number of the card, below its code, with a button that copies it.
+  - `code?: string`: What the code says, where that is not the number itself.
+  - `format?: ScanCodeFormat`: `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text.
+  - `groups?: readonly number[]`: How many digits of the number stand together, such as `[4, 4, 4]`.
+- `GiftCardDesignPicker`
+  - `value: GiftCardLook`: The look that is chosen.
+  - `onValueChange: (value: GiftCardLook) => void`: Called with the new value whenever it changes.
+  - `looks?: readonly GiftCardLook[]`: The looks to choose from, in this order.
+  - `color?: string`: The colour the small cards are shown in.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `names?: Readonly<Partial<Record<GiftCardLook, string>>>`: Names of your own for the looks, by their key.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
 
 ## Types
 

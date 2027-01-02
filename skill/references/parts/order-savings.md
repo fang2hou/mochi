@@ -12,20 +12,37 @@ Files: `order-savings.tsx`, `order-savings.css`. Comes with: `button`, `collapsi
 
 ## Components
 
-- `OrderSavings`: `total: number`, `left: number`, `currency: string`, `locale?: string`, `totalLabel?: string`, `payLabel?: string`, `children: ReactNode`; plus the props of `<section>`
-  - `left`: What is left to pay after all of them; `takeOff` works it out.
-  - `children`: `OrderSaving` elements, in the order in which they are taken off.
-- `OrderSaving`: `mark: ReactNode`, `name: ReactNode`, `note?: ReactNode`, `off: number`, `left: number`, `used?: boolean`, `onUsedChange?: (used: boolean) => void`, `disabled?: boolean`, `leftLabel?: string`, `trailing?: ReactNode`, `open?: boolean`, `children?: ReactNode`; plus the props of `<div>`
-  - `mark`: The sign of what is used, an `Icon` of 20 or a mark. It stands in one column with those of a `PaymentMethodList`.
-  - `off`: What it takes off, and what is left to pay after it.
-  - `used`: Whether it is used. Without `onUsedChange` there is no switch.
-  - `trailing`: At the end of the row in the place of the switch, such as a button that takes it back.
-  - `open`: Whether `children` are seen. By itself while it is used, or always without a switch.
-  - `children`: How much of it is used, or the field for a code.
-- `PointsAmount`: `value: number`, `onValueChange: (value: number) => void`, `left: number`, `label?: string`, `allLabel?: string`, `unit?: string`, `balance: number`, `worth: number`, `step?: number`
-  - `left`: What is left to pay before the points.
-  - `worth`: What one point is worth, such as 1 for a yen or 0.01 for a cent.
-  - `step`: They are used in such steps.
+- `OrderSavings`: plus the props of `<section>`
+  - `total: number`: The sum of the order before anything is taken off.
+  - `left: number`: What is left to pay after all of them; `takeOff` works it out.
+  - `currency: string`: The currency as a code such as `JPY` or `EUR`.
+  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
+  - `totalLabel?: string`: Your own words for the name of the sum.
+  - `payLabel?: string`: Your own words for the name of what is left to pay.
+  - `children: ReactNode`: The `OrderSaving` elements, in the order in which they are taken off.
+- `OrderSaving`: plus the props of `<div>`
+  - `mark: ReactNode`: The sign of what is used: an `Icon` of 20 px or a mark.
+  - `name: ReactNode`: What is used, such as “Points” or the name of a gift card.
+  - `note?: ReactNode`: A quiet line below the name, such as how much there is.
+  - `off: number`: How much it takes off.
+  - `left: number`: What is left to pay after it.
+  - `used?: boolean`: Whether it is used. Without `onUsedChange` there is no switch.
+  - `onUsedChange?: (used: boolean) => void`: Called with the new state when the switch is pressed. Without it the row has no switch.
+  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
+  - `leftLabel?: string`: Your own words for what is left to pay, with `{amount}` in the place of the sum.
+  - `trailing?: ReactNode`: At the end of the row in place of the switch, such as a button that takes it back.
+  - `open?: boolean`: Shows `children`. Without it they show while the row is used, and always where there is no switch.
+  - `children?: ReactNode`: How much of it is used, such as `PointsAmount`, or the field for a code.
+- `PointsAmount`
+  - `value: number`: How many points are used.
+  - `onValueChange: (value: number) => void`: Called with the number of points whenever it changes.
+  - `left: number`: What is left to pay before the points, which limits how many can be used.
+  - `label?: string`: The name of the field, in place of the built-in one.
+  - `allLabel?: string`: Your own words for the button that uses all points.
+  - `unit?: string`: Your own words for the unit after the number of points.
+  - `balance: number`: How many points there are.
+  - `worth: number`: What one point is worth in the currency, such as 1 for a yen or 0.01 for a cent.
+  - `step?: number`: The step in which points are used, such as 100.
 
 ## Sample
 

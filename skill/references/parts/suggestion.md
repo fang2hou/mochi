@@ -12,12 +12,16 @@ Files: `suggestion.tsx`, `suggestion.css`. Comes with: `button`, `icon`, `part`,
 
 ## Components
 
-- `SuggestionList`: `onSend?: (prompt: string) => void`, `disabled?: boolean`, `layout?: "wrap" | "grid"`, `label?: string`; plus the props of `<ul>`
-  - `onSend`: One press sends the words; the same function as `onSend` of the `Composer`.
-  - `disabled`: While the agent works.
-  - `layout`: Equal columns for the start of a conversation, or one after the other below an answer.
-- `Suggestion`: `icon?: LucideIcon`, `prompt?: string`, `children: string`, `className?: string`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
-  - `prompt`: What is sent when it is more than what the button says.
+- `SuggestionList`: plus the props of `<ul>`
+  - `onSend?: (prompt: string) => void`: Called with the words when a suggestion is pressed; the same function as `onSend` of the `Composer`.
+  - `disabled?: boolean`: Lets nothing be pressed, such as while the agent works.
+  - `layout?: "wrap" | "grid"`: `grid` has equal columns, for the start of a conversation; `wrap` puts them one after the other, below an answer.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+- `Suggestion`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
+  - `icon?: LucideIcon`: The icon before the words.
+  - `prompt?: string`: What is sent, where it is more than the button says.
+  - `children: string`: The words on the button, which are also sent unless there is a `prompt`.
+  - `className?: string`: Adds classes to its outermost element.
 
 ## Sample
 

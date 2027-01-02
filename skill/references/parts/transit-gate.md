@@ -10,9 +10,11 @@ Files: `transit-gate.tsx`, `transit-gate.css`. Comes with: `part`, `small-mochi`
 
 ## Components
 
-- `TransitGate`: `state: TransitGateState`, `text: string`, `note?: string`, `children: ReactNode`; plus the props of `<div>`
-  - `text`: What the gate says: that it waits, the fare, or why it stays closed.
-  - `children`: The card that is held to it, a `TransitCard`.
+- `TransitGate`: plus the props of `<div>`
+  - `state: TransitGateState`: What the gate does: `closed`, `touching` while the card is read, `open`, or `refused`.
+  - `text: string`: What the gate says: that it waits, the fare, or why it stays closed.
+  - `note?: string`: A second, quieter line, such as what is left on the card.
+  - `children: ReactNode`: The card that is held to the gate, a `TransitCard`.
 
 ## Types
 

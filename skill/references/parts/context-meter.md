@@ -12,9 +12,16 @@ Files: `context-meter.tsx`, `context-meter.css`. Comes with: `context-use`, `met
 
 ## Components
 
-- `ContextMeter`: `used: number`, `limit: number`, `parts?: readonly (readonly [name: string, amount: number])[]`, `note?: ReactNode`, `label?: string`, `side?: PreviewCardContentProps["side"]`, `align?: PreviewCardContentProps["align"]`, `className?: string`, `style?: CSSProperties`
-  - `parts`: What takes the room: the conversation, files, instructions.
-  - `note`: Under the parts, such as what to do when little is left.
+- `ContextMeter`
+  - `used: number`: How much is taken, in tokens.
+  - `limit: number`: How much there is room for, in tokens.
+  - `parts?: readonly (readonly [name: string, amount: number])[]`: What takes the room, as pairs of name and amount: the conversation, files, instructions.
+  - `note?: ReactNode`: Below the parts, such as what to do when little is left.
+  - `label?: string`: Its name for a screen reader, in place of the built-in one.
+  - `side?: "top" | "bottom" | "left" | "right" | "inline-end" | "inline-start"`: The side the card with the parts opens on.
+  - `align?: "start" | "center" | "end"`: Which edge of the ring the card lines up with.
+  - `className?: string`: Adds classes to its outermost element.
+  - `style?: CSSProperties`: Inline styles for its outermost element.
 
 ## Types
 

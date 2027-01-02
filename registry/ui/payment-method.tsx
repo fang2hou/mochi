@@ -284,18 +284,27 @@ export interface PaymentMethodProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
+  /** The value the list reports once this way to pay is chosen. */
   readonly value: string;
-  // Gives it its name, its icon, its group and its place in the list. Without it `name` and `mark` say what it is.
+  /**
+   * A common way to pay, which gives the row its name, its icon and its place in the list. Without it `name` and `mark`
+   * say what it is.
+   */
   readonly kind?: PaymentMethodKind;
+  /** The name of the way to pay, in place of the built-in one of its `kind`. */
   readonly name?: ReactNode;
+  /** A quiet line below the name, such as the last digits of a card. */
   readonly note?: ReactNode;
-  // The mark of the brand from `payment-marks` and its neighbours, a `PaymentCard` in `mini`, or an image of your own.
-  // Without it stands the icon of the group.
+  /**
+   * The mark of the brand, a `PaymentCard` in `mini`, or an image of your own. Without it the icon of the group stands
+   * there.
+   */
   readonly mark?: ReactNode;
-  // At the end of the row, such as a badge.
+  /** At the end of the row, such as a badge. */
   readonly trailing?: ReactNode;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
-  // What it needs. It opens in the row once the row is chosen.
+  /** What this way needs, such as the fields of a card. It opens in the row once the row is chosen. */
   readonly children?: ReactNode;
 }
 
@@ -377,25 +386,33 @@ export interface PaymentMethodListProps extends Omit<
   ComponentProps<"div">,
   "children" | "defaultValue"
 > {
+  /** The way to pay that is chosen, where the app keeps it. */
   readonly value?: string | undefined;
+  /** The value it begins with; from then on it keeps it itself. */
   readonly defaultValue?: string;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: string) => void;
-  // The name in a form.
+  /** The name under which the form sends the value. */
   readonly name?: string;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean;
-  // How many stand in the list; the others wait under one more line.
+  /** How many stand in the list at once. The others wait under one more line. */
   readonly shown?: number;
-  // Off for an order of your own.
+  /** Puts first what is usual in the country of the reader. Turn it off for an order of your own. */
   readonly byLocale?: boolean;
-  // The `value` of the one used last time. It stands first and says so.
+  /** The `value` of the one used last time. It stands first and says so. */
   readonly lastUsed?: string;
+  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
   readonly locale?: string;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the line that shows the others. */
   readonly moreLabel?: string;
-  // By itself a mark has its colours under the pointer and once it is chosen, and is quiet otherwise.
+  /** `color` or `mono` for the marks. With `auto` they show their colours under the pointer and once chosen. */
   readonly markTone?: PaymentMarkTone;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
-  // `PaymentMethod` elements, each directly.
+  /** The `PaymentMethod` elements, each as a direct child. */
   readonly children: ReactNode;
 }
 

@@ -30,19 +30,27 @@ export interface PriceOffersProps extends Omit<
   ComponentProps<"div">,
   "children" | "onChange" | "defaultValue"
 > {
+  /** What is offered, for a screen reader. */
   readonly label: string;
-  // In any order: the cheapest in the end stands first.
+  /** The shops with their price and what is added or comes off. The cheapest in the end stands first. */
   readonly offers: readonly PriceOffer[];
-  // How an amount is written; what comes off has its minus from here too.
+  /** Writes an amount, also one that comes off, with its minus. */
   readonly format: (amount: number) => string;
+  /** The offer that is chosen, or `null` for none. Without it the cheapest is at the beginning. */
   readonly value?: string | null;
+  /** The offer that is chosen at the beginning, in place of the cheapest. */
   readonly defaultValue?: string;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: string) => void;
-  // The name in a form.
+  /** The name under which the form sends the value. */
   readonly name?: string;
+  /** Has to be filled in before the form can be sent. */
   readonly required?: boolean;
+  /** Turns it off: it cannot be used and is drawn quieter. */
   readonly disabled?: boolean;
+  /** Your own words for the price of the thing itself. */
   readonly itemLabel?: string;
+  /** Your own words for the badge on the cheapest one. */
   readonly cheapestText?: string;
 }
 

@@ -237,27 +237,35 @@ const Sign = ({ form, series: { style, mark } }: SignProps) =>
 type Form = "bar" | "line" | "area";
 
 export interface ChartProps extends Omit<ComponentProps<"figure">, "children"> {
+  /** The rows of values, each an object with the keys named in `config` and `xKey`. */
   readonly data: readonly ChartDatum[];
+  /** The series by their key in `data`, each with its name and, if you like, its colour. */
   readonly config: ChartConfig;
-  // The key of what stands below: a name, or a date, which is written in the language of the page.
+  /** The key of what stands below the chart: a name, or a date, which is written in the language of the page. */
   readonly xKey: string;
-  // What the chart shows, for a screen reader.
+  /** What the chart shows, for a screen reader. */
   readonly label?: string;
+  /** The height of the chart, in pixels. */
   readonly height?: number;
-  // The series stand on each other and add up to a whole.
+  /** Puts the series on each other, for parts that add up to a whole. */
   readonly stacked?: boolean;
+  /** How the amounts are written: options of `Intl.NumberFormat`, such as a currency, or a function. */
   readonly valueFormat?: ChartNumberFormat;
+  /** How names and dates below the chart are written: options of `Intl.DateTimeFormat` or a function. */
   readonly xFormat?: ChartNameFormat;
-  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
   readonly timeZone?: string;
-  // Without it the names of the series show as soon as there are two.
+  /** Shows the names of the series. Without it they show as soon as there are two. */
   readonly legend?: boolean;
-  // The figures and names along the edges.
+  /** Shows the figures and names along the edges. */
   readonly axes?: boolean;
-  // Fixes the ends of the scale, which otherwise follow the values.
+  /** The lowest and the highest value of the scale, which otherwise follows the data. */
   readonly domain?: readonly [low: number, high: number];
+  /** Shows a skeleton of the chart while the data is on its way. */
   readonly loading?: boolean;
+  /** What stands in place of the chart when there is no data, such as an `EmptyState`. */
   readonly empty?: ReactNode;
+  /** Your own words for the sentence that there is no data. */
   readonly emptyLabel?: string;
 }
 
@@ -892,19 +900,27 @@ export interface PieChartProps extends Omit<
   ComponentProps<"figure">,
   "children"
 > {
+  /** The shares, one object each, with the keys named in `dataKey` and `nameKey`. */
   readonly data: readonly ChartDatum[];
-  // Names and colours by the values of `nameKey`; without an entry the value itself is the name.
+  /** Names and colours by the values of `nameKey`. Without an entry the value itself is the name. */
   readonly config?: ChartConfig;
+  /** The key of the amount in each object of `data`. */
   readonly dataKey: string;
+  /** The key of the name in each object of `data`. */
   readonly nameKey: string;
+  /** What the chart shows, for a screen reader. */
   readonly label?: string;
-  // The side of the ring, in pixels.
+  /** The width of the ring, in pixels. */
   readonly size?: number;
+  /** How the amounts are written: options of `Intl.NumberFormat`, such as a currency, or a function. */
   readonly valueFormat?: ChartNumberFormat;
-  // Stands in the ring while no share is pointed at.
+  /** Your own words in the middle of the ring, over the sum, while no share is pointed at. */
   readonly totalLabel?: string;
+  /** Shows a skeleton of the ring while the data is on its way. */
   readonly loading?: boolean;
+  /** What stands in place of the ring when there is no data, such as an `EmptyState`. */
   readonly empty?: ReactNode;
+  /** Your own words for the sentence that there is no data. */
   readonly emptyLabel?: string;
 }
 
@@ -1129,10 +1145,13 @@ export interface SparklineProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
+  /** The values from the oldest to the latest; `null` leaves a gap. */
   readonly data: readonly (number | null)[];
+  /** `line` for a course over time, `area` to stress the amount, `bar` for single amounts. */
   readonly form?: Form;
-  // What the figures are; the first, the last, the highest and the lowest are said after it.
+  /** What the figures are, for a screen reader. The first, the last, the highest and the lowest are said after it. */
   readonly label?: string;
+  /** How the figures read out are written: options of `Intl.NumberFormat` or a function. */
   readonly valueFormat?: ChartNumberFormat;
 }
 

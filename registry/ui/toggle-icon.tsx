@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import "./toggle-icon.css";
 
 export interface ToggleIconProps {
+  /** The icon while the button is off, mostly the outline. */
   readonly off: ReactNode;
+  /** The icon while the button is on, mostly the filled one. */
   readonly on: ReactNode;
 }
 

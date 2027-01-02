@@ -12,18 +12,28 @@ Files: `toolbar.tsx`, `toolbar.css`. Comes with: `button`, `icon`, `part`, `pres
 
 ## Components
 
-- `Toolbar`: `className?: string`; plus the props of Base UI [`Toolbar.Root`](https://base-ui.com/react/components/toolbar#root)
+- `Toolbar`: plus the props of Base UI [`Toolbar.Root`](https://base-ui.com/react/components/toolbar#root)
+  - `className?: string`: Adds classes to its outermost element.
   - `disabled?: boolean`, from Base UI
-- `ToolbarGroup`: `className?: string`; plus the props of Base UI [`Toolbar.Group`](https://base-ui.com/react/components/toolbar#group)
+- `ToolbarGroup`: plus the props of Base UI [`Toolbar.Group`](https://base-ui.com/react/components/toolbar#group)
+  - `className?: string`: Adds classes to its outermost element.
   - `disabled?: boolean`, from Base UI: When `true` all toolbar items in the group are disabled.
-- `ToolbarSeparator`: `className?: string`; plus the props of Base UI [`Toolbar.Separator`](https://base-ui.com/react/components/toolbar#separator)
-- `ToolbarIconButton`: `icon: LucideIcon`, `label: string`, `pressed?: boolean`; plus the props of Base UI [`Toolbar.Button`](https://base-ui.com/react/components/toolbar#button)
-  - `pressed`: For a tool that is on or off; leave it out for one that only acts.
+- `ToolbarSeparator`: plus the props of Base UI [`Toolbar.Separator`](https://base-ui.com/react/components/toolbar#separator)
+  - `className?: string`: Adds classes to its outermost element.
+- `ToolbarIconButton`: plus the props of Base UI [`Toolbar.Button`](https://base-ui.com/react/components/toolbar#button)
+  - `icon: LucideIcon`: The icon of the tool.
+  - `label: string`: What the tool does. A screen reader says it, and the tooltip shows it.
+  - `pressed?: boolean`: Says whether the tool is on. Leave it out for one that only acts.
   - `disabled?: boolean`, from Base UI: When `true` the item is disabled.
-- `ToolbarButton`: `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`; plus the props of Base UI [`Toolbar.Button`](https://base-ui.com/react/components/toolbar#button)
+- `ToolbarButton`: plus the props of Base UI [`Toolbar.Button`](https://base-ui.com/react/components/toolbar#button)
+  - `leading?: ReactNode`: Before the text, such as an icon.
+  - `trailing?: ReactNode`: After the text, such as an arrow.
+  - `className?: string`: Adds classes to its outermost element.
   - `disabled?: boolean`, from Base UI: When `true` the item is disabled.
-- `ToolbarLink`: `className?: string`; plus the props of Base UI [`Toolbar.Link`](https://base-ui.com/react/components/toolbar#link)
-- `ToolbarInput`: `className?: string`; plus the props of Base UI [`Toolbar.Input`](https://base-ui.com/react/components/toolbar#input)
+- `ToolbarLink`: plus the props of Base UI [`Toolbar.Link`](https://base-ui.com/react/components/toolbar#link)
+  - `className?: string`: Adds classes to its outermost element.
+- `ToolbarInput`: plus the props of Base UI [`Toolbar.Input`](https://base-ui.com/react/components/toolbar#input)
+  - `className?: string`: Adds classes to its outermost element.
   - `disabled?: boolean`, from Base UI: When `true` the item is disabled.
 
 ## Sample

@@ -18,12 +18,14 @@ import {
   usePopupSide,
   usePortalContainer,
   useTriggerRef,
+  type PopupPlacement,
 } from "./portal-host";
 import { popMotion } from "./presence";
 import { classes } from "./part";
 import { pressClass } from "./press";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 };
 
@@ -32,7 +34,10 @@ export const InMenubarContext = createContext(false);
 
 export type MenuProps = Readonly<
   Omit<ComponentProps<typeof BaseMenu.Root>, "children">
-> & { readonly children?: ReactNode };
+> & {
+  /** The trigger and the content of the menu. */
+  readonly children?: ReactNode;
+};
 
 export function Menu({ modal = false, children, ...rest }: MenuProps) {
   const isInMenubar = use(InMenubarContext);
@@ -51,26 +56,13 @@ export function MenuTrigger({ ref, ...rest }: MenuTriggerProps) {
   return <BaseMenu.Trigger ref={useTriggerRef(ref)} {...rest} />;
 }
 
-type PositionerProps = ComponentProps<typeof BaseMenu.Positioner>;
-
-type Placement = Pick<
-  PositionerProps,
-  | "side"
-  | "align"
-  | "sideOffset"
-  | "alignOffset"
-  | "anchor"
-  | "collisionPadding"
-  | "collisionBoundary"
-  | "collisionAvoidance"
-  | "sticky"
->;
-
 export type MenuContentProps = Styled<ComponentProps<typeof BaseMenu.Popup>> &
-  Readonly<Placement> & {
-    // The accessible name, for a trigger that shows only an icon.
+  PopupPlacement & {
+    /** The name of the menu for a screen reader, where the trigger shows only an icon. */
     readonly label?: string;
+    /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
     readonly container?: PortalContainer;
+    /** Adds classes to the element that places it on the page. */
     readonly positionerClassName?: string;
   };
 
@@ -141,6 +133,7 @@ const itemClass = (tone: MenuItemTone, className: string | undefined) =>
   );
 
 export type MenuItemProps = Styled<ComponentProps<typeof BaseMenu.Item>> & {
+  /** `danger` colours what deletes or cannot be undone. */
   readonly tone?: MenuItemTone;
 };
 
@@ -202,7 +195,10 @@ export function MenuSeparator({ className, ...rest }: MenuSeparatorProps) {
 
 export type MenuRadioGroupProps<Value = unknown> = Styled<
   BaseMenu.RadioGroup.Props<Value>
-> & { readonly ref?: Ref<HTMLDivElement> };
+> & {
+  /** Leads to its element in the page. */
+  readonly ref?: Ref<HTMLDivElement>;
+};
 
 export function MenuRadioGroup<Value = unknown>({
   className,
@@ -322,15 +318,23 @@ export function MenuShortcut({ className, ...rest }: MenuShortcutProps) {
 }
 
 export interface MenuRadioOptionsProps<Value extends string> {
+  /** The heading over the options, which also names them for a screen reader. */
   readonly label: string;
+  /** The value of the option that is chosen. */
   readonly value: Value;
+  /** The options in their order, each with its `value` and its `label`. */
   readonly options: readonly {
     readonly value: Value;
     readonly label: string;
   }[];
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: Value) => void;
-  /** @deprecated It is `onValueChange` now. */
+  /**
+   * The former name of `onValueChange`.
+   * @deprecated It is `onValueChange` now.
+   */
   readonly onChange?: (value: Value) => void;
+  /** Draws a line above the heading, to part it from what stands before. */
   readonly separated?: boolean;
 }
 

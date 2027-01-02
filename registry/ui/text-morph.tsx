@@ -70,10 +70,13 @@ class Letters extends Component<LettersProps> {
 }
 
 interface TextMorphOwnProps extends Omit<PartProps<"span">, "children"> {
+  /** The text that is shown. When it changes, the letters both have stay and the others pass each other. */
   readonly text: string;
-  // One ref for all the places a text may move between, such as a row that turns into a button: its letters go on there.
+  /**
+   * One ref for all places a text may move between, such as a row that turns into a button: its letters go on there.
+   */
   readonly sharedRef?: RefObject<SeenText | null>;
-  // For a text in a room of its own that keeps its width: letters only go up and down, and none slides along the line.
+  /** Lets the letters go only up and down, for a text in a room that keeps its width. */
   readonly inPlace?: boolean;
 }
 
@@ -83,9 +86,9 @@ interface FreeText {
 }
 
 interface TextWithRoom {
-  // All the texts that may stand here. The widest of them sets the width, so nothing beside it moves.
+  /** All texts that may stand here. The widest sets the width, so that nothing beside it moves. */
   readonly variants: readonly string[];
-  // Where a shorter text stands in that room.
+  /** Where a shorter text stands in the room that `variants` keep. */
   readonly align?: "start" | "center" | "end";
 }
 

@@ -35,10 +35,12 @@ const TimelineContext = createContext<Place>({
 });
 
 export interface TimelineProps extends ComponentProps<"ol"> {
-  // Joins the marks: one thing after another, such as releases or the history of a record. Off for a talk, where each
-  // entry stands for itself.
+  /**
+   * Joins the marks by a line, for what follows one another, such as releases. Without it each entry stands for itself,
+   * as in a talk.
+   */
   readonly line?: boolean;
-  // Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
   readonly timeZone?: string;
 }
 
@@ -76,27 +78,29 @@ function Entries({
 }
 
 export interface TimelineItemProps extends Omit<ComponentProps<"li">, "title"> {
-  // Who said or did it. Their avatar is the mark, unless there is another one.
+  /** Who said or did it. Their avatar is the mark, unless there is another one. */
   readonly by?: string;
-  // What stays the same about them, such as an id, and chooses their drawing; without it `by` does.
+  /** What stays the same about them, such as an id. It chooses their drawing; without it `by` does. */
   readonly byId?: string;
-  // One drawing by its name instead.
+  /** The name of one drawing for them, instead of the one chosen by `byId`. */
   readonly face?: AvatarFace;
-  // What happened: a sentence that goes on after `by`, or alone the title of the text below it.
+  /** What happened: a sentence that goes on after `by`, or the title of the text below it. */
   readonly title?: ReactNode;
-  // When. A number is written as day and time; anything else, such as a `DateLabel`, stands there as it is.
+  /** When it was. A number is written as day and time; anything else stands there as it is. */
   readonly at?: ReactNode;
-  // At the end of the line of the title, such as a badge.
+  /** At the end of the line of the title, such as a badge. */
   readonly trailing?: ReactNode;
-  // The filled sign of a state, such as `success` for what is solved.
+  /** The filled sign of a state as the mark, such as `success` for what is solved. */
   readonly tone?: StateTone;
+  /** An icon as the mark, for what is no state. */
   readonly icon?: LucideIcon;
-  // Instead of a sign or an icon, such as an `Avatar` with a picture.
+  /** In place of a sign or an icon, such as an `Avatar` with a picture. */
   readonly leading?: ReactNode;
-  // Compact buttons below the text.
+  /** Small buttons below the text. */
   readonly actions?: ReactNode;
-  // Further entries that answer this one.
+  /** Further entries that answer this one. */
   readonly replies?: ReactNode;
+  /** Your own words for the line over the replies. */
   readonly repliesLabel?: string;
 }
 

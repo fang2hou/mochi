@@ -16,16 +16,21 @@ import "./sub-agent.css";
 
 export interface SubagentProps
   extends Omit<ComponentProps<"div">, "children">, ActivityOpenProps {
-  // What it is called by its task: 経費の確認担当.
+  /** The name of the agent by its task, such as “Expense check”. */
   readonly name: string;
-  // What it was asked to do, in one sentence.
+  /** What it was asked to do, in one sentence. */
   readonly text: string;
+  /** How far it is: `running`, `done` or `failed`. */
   readonly state: RunState;
+  /** What it does, step by step, shown when the line is opened. */
   readonly steps?: readonly AgentStep[];
-  // What it reported back.
+  /** What it reported back, shown when the line is opened. */
   readonly result?: ReactNode;
+  /** Your own words for the heading over the result. */
   readonly resultLabel?: string;
+  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
   readonly since?: number;
+  /** How long it took, in milliseconds; the clock stops once it is there. */
   readonly durationMs?: number;
 }
 

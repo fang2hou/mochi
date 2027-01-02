@@ -34,7 +34,10 @@ export {
 
 export type MenubarProps = Readonly<
   Omit<ComponentProps<typeof BaseMenubar>, "className">
-> & { readonly className?: string };
+> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 // The commands of an app in a row of menus. While one is open, the pointer and the arrow keys open its neighbour.
 export function Menubar({ modal = false, className, ...rest }: MenubarProps) {
@@ -58,6 +61,7 @@ export function MenubarMenu(props: MenubarMenuProps) {
 }
 
 export type MenubarTriggerProps = Omit<MenuTriggerProps, "className"> & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
 };
 

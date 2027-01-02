@@ -12,16 +12,19 @@ export interface StatTileProps extends Omit<
   SurfaceProps,
   "tone" | "radius" | "outlined" | "children"
 > {
+  /** What the figure is. */
   readonly label: ReactNode;
-  // undefined while it loads.
+  /** The figure. `undefined` shows a skeleton while it loads. */
   readonly value: ReactNode;
+  /** After the figure and smaller, such as `%` or “hours”. */
   readonly unit?: ReactNode;
+  /** A quiet line below the figure. */
   readonly note?: ReactNode;
-  // A `StatChange`; null keeps its line while it loads.
+  /** A `StatChange` below the figure. `null` keeps its line free while it loads. */
   readonly change?: ReactNode;
-  // The figure the group is about.
+  /** Stresses the figure the group is about, by a ground. */
   readonly primary?: boolean;
-  // For a value of words or of two amounts, which may break its line.
+  /** Lets the value break its line, for words or two amounts. */
   readonly wrap?: boolean;
 }
 

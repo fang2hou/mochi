@@ -12,12 +12,20 @@ Files: `attachment.tsx`, `attachment.css`. Comes with: `button`, `file-name`, `i
 
 ## Components
 
-- `Attachment`: `name: string`, `size?: AttachmentSize`, `bytes?: number`, `kind?: FileKind`, `thumbnail?: string`, `progress?: number | null`, `failed?: boolean | string`, `onOpen?: () => void`, `onRetry?: () => void`, `onRemove?: () => void`, `removeLabel?: string`, `retryLabel?: string`, `uploadingLabel?: string`; plus the props of `<div>`
-  - `kind`: Worked out from the extension; say it where the name does not tell.
-  - `thumbnail`: The address of a small picture in the place of the icon.
-  - `progress`: From 0 to 100 while it is sent; null as long as the end is not known.
-  - `failed`: It could not be sent: true, or a few words that say why.
-  - `onRemove`: Called once the file has faded out.
+- `Attachment`: plus the props of `<div>`
+  - `name: string`: The name of the file with its extension, from which its icon is chosen.
+  - `size?: AttachmentSize`: `regular` for a tile with an icon and details, `compact` for one line in a composer.
+  - `bytes?: number`: The size of the file in bytes, written in a readable unit.
+  - `kind?: FileKind`: The kind of file, which chooses the icon. Worked out from the extension unless it is said here.
+  - `thumbnail?: string`: The address of a small picture in place of the icon.
+  - `progress?: number | null`: How much of it is sent, from 0 to 100, or `null` as long as the end is not known.
+  - `failed?: boolean | string`: Marks a file that could not be sent: `true`, or a few words that say why.
+  - `onOpen?: () => void`: Called when the file is pressed, to show it. Without it the tile is no button.
+  - `onRetry?: () => void`: Called by the button that tries again, which shows once the file has `failed`.
+  - `onRemove?: () => void`: Called once the file has faded out after its button was pressed. Without it there is no button to remove it.
+  - `removeLabel?: string`: Your own words for the button that removes the file.
+  - `retryLabel?: string`: Your own words for the button that sends it again.
+  - `uploadingLabel?: string`: Your own words for the state while it is sent.
 - `AttachmentList`: plus the props of `<ul>`
 
 ## Types

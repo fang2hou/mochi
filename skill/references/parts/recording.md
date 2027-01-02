@@ -12,14 +12,25 @@ Files: `recording.tsx`, `recording.css`. Comes with: `button`, `glide`, `icon`, 
 
 ## Components
 
-- `Recording`: `label: string`, `durationMs: number`, `position: number | (() => number)`, `playing?: boolean`, `onPlayingChange?: (playing: boolean) => void`, `onSeek?: (at: number) => void`, `levels: readonly number[]`, `heardMs?: number`, `words?: readonly SaidWords[]`, `gaps?: readonly RecordingSpan[]`, `marks?: readonly RecordingMark[]`, `currentMark?: string`, `onMark?: (id: string) => void`, `playLabel?: string`, `pauseLabel?: string`, `positionLabel?: string`, `transcriptLabel?: string`, `lostText?: ReactNode`; plus the props of `<section>`
-  - `label`: Which recording it is.
-  - `durationMs`: All times are milliseconds from the beginning.
-  - `position`: Where it plays. A function is asked once per frame while it plays and renders nothing: `() => audio.currentTime * 1000`.
-  - `levels`: How loud it is, from 0 to 1, in even steps; 60 to 120 of them.
-  - `heardMs`: How far it has been turned into text. All of it without a value.
-  - `words`: What was said. Nobody is named: who speaks is not known.
-  - `gaps`: What could not be understood.
+- `Recording`: plus the props of `<section>`
+  - `label: string`: Which recording it is.
+  - `durationMs: number`: How long the recording is, in milliseconds.
+  - `position: number | (() => number)`: Where it plays, in milliseconds. A function is asked in every frame and renders nothing: `() => audio.currentTime * 1000`.
+  - `playing?: boolean`: Says that it is playing, so that the button pauses it.
+  - `onPlayingChange?: (playing: boolean) => void`: Called with `true` to play and `false` to pause; the app moves the sound.
+  - `onSeek?: (at: number) => void`: Called with the place to go to, in milliseconds from the beginning.
+  - `levels: readonly number[]`: How loud it is from 0 to 1, in even steps over the whole length, 60 to 120 of them.
+  - `heardMs?: number`: How far it has been turned into text, in milliseconds. Without it all of it is.
+  - `words?: readonly SaidWords[]`: What was said, each passage with its time. Nobody is named, for who speaks is not known.
+  - `gaps?: readonly RecordingSpan[]`: The passages that could not be understood, each with its beginning and end.
+  - `marks?: readonly RecordingMark[]`: The moments that count, each with its `id`, its time and its name.
+  - `currentMark?: string`: The id of the moment that is chosen.
+  - `onMark?: (id: string) => void`: Called with the id of the moment that was pressed.
+  - `playLabel?: string`: Your own words for the button that plays.
+  - `pauseLabel?: string`: Your own words for the button that pauses.
+  - `positionLabel?: string`: Your own words for the slider for the place, for a screen reader.
+  - `transcriptLabel?: string`: Your own words for the heading over what was said.
+  - `lostText?: ReactNode`: Your own words for a passage that could not be understood.
 
 ## Types
 

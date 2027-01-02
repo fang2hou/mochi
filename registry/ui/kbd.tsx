@@ -35,7 +35,7 @@ export function Kbd({ render = <kbd />, ...rest }: KbdProps) {
 }
 
 export interface ShortcutProps extends Omit<PartProps<"span">, "children"> {
-  // Names such as "mod", which is ⌘ on Apple devices and Ctrl elsewhere; any other key stands as written.
+  /** The keys in their order. `mod` is ⌘ on Apple devices and Ctrl elsewhere; any other key stands as written. */
   readonly keys: readonly string[];
 }
 

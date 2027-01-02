@@ -27,35 +27,52 @@ export interface ComposerProps extends Omit<
   TextareaProps,
   "header" | "footer" | "cover" | "inert" | "onSubmit" | "aria-label"
 > {
-  // Enter or the button. Text of its own is cleared by the composer; with `value` the caller clears it.
+  /** Called with the text on Enter or by the button. With `value` the app empties the field itself. */
   readonly onSend: (value: string) => void;
-  // The agent works: the button stops it, and Enter waits.
+  /** Says that the agent is working: the button stops it, and Enter waits. */
   readonly working?: boolean;
+  /** Called by the button that stops the agent while it is `working`. */
   readonly onStop?: () => void;
-  // What is written while the agent works, to be sent after its answer. With it the button sends, and stop stands
-  // beside it as long as there is text.
+  /**
+   * Called with what is written while the agent works, to be sent after its answer. Without it nothing can be sent
+   * meanwhile.
+   */
   readonly onQueue?: (value: string) => void;
-  // Begins to talk with the agent. The button offers it as long as there is nothing to send.
+  /** Called to begin a spoken conversation. The button offers it as long as there is nothing to send. */
   readonly onTalk?: () => void;
-  // An `AttachmentList` over the text.
+  /** Over the text, such as an `AttachmentList`. */
   readonly attachments?: ReactNode;
-  // Files pasted into the text or dropped on the box. Without it the browser does what it always does.
+  /**
+   * Called with files that are pasted into the text or dropped on the box. Without it the browser does what it always
+   * does.
+   */
   readonly onFiles?: (files: readonly File[]) => void;
-  // At the start of the row below: attach a file, a menu.
+  /** At the start of the row below the text, such as a button to attach a file or a menu. */
   readonly tools?: ReactNode;
-  // Beside the send button, such as a `DictationButton`.
+  /** Beside the send button, such as a `DictationButton`. */
   readonly voice?: ReactNode;
-  // Takes the place of the whole row for a while, such as `Dictation`. The text is shown meanwhile, not written.
+  /**
+   * Takes the place of the whole row for a while, such as `Dictation`. The text is then shown and cannot be written.
+   */
   readonly row?: ReactNode;
-  // Words that are still being recognised, after the text and quieter; with `row` only.
+  /** Words that are still being recognised, quieter and after the text. Only with `row`. */
   readonly uncertain?: string;
-  // Says whether there is something to send when it is not the text, such as a file, or when a file is still on its way.
+  /**
+   * Says whether there is something to send, where the text alone does not tell, such as a file or one still on its
+   * way.
+   */
   readonly sendable?: boolean;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
+  /** Your own words for the button that sends. */
   readonly sendLabel?: string;
+  /** Your own words for the button that stops the agent. */
   readonly stopLabel?: string;
+  /** Your own words for the button that puts the text into the queue. */
   readonly queueLabel?: string;
+  /** Your own words for the button that begins to talk. */
   readonly talkLabel?: string;
+  /** Your own words for the hint while a file is held over the box. */
   readonly dropLabel?: string;
 }
 

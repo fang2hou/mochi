@@ -26,14 +26,17 @@ export interface CodeVersion {
 }
 
 interface CodeChoice {
+  /** The same code in its versions, each with its name and its text. */
   readonly versions: readonly CodeVersion[];
-  // What one chooses between, for a screen reader.
+  /** What one chooses between, such as languages, for a screen reader. */
   readonly label: string;
+  /** Your own words for the button that copies. */
   readonly copyLabel?: string;
-  // The version that is shown, where the app keeps it. Otherwise the first one is until another is chosen.
+  /** The version that is shown, where the app keeps it. Otherwise the first one is shown until another is chosen. */
   readonly value?: string;
+  /** Called with the new value whenever it changes. */
   readonly onValueChange?: (value: string) => void;
-  // Remembers the choice in this browser under this name, for all blocks of code that have it.
+  /** Remembers the choice in this browser under this name, for all blocks of code that have the same. */
   readonly storageKey?: string;
 }
 
@@ -87,7 +90,7 @@ const rowsOf = ({ code }: CodeVersion) => code.split("\n").length;
 
 export interface CodeVersionsProps
   extends Omit<ComponentProps<"figure">, "children">, CodeChoice {
-  // Higher code scrolls inside.
+  /** The greatest height in lines. Longer code scrolls inside. */
   readonly maxRows?: number;
 }
 

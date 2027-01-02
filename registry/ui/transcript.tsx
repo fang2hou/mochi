@@ -13,9 +13,9 @@ export interface TranscriptProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  // What is settled: the words that were recognised for good, or those the agent has said.
+  /** The words that are settled: recognised for good, or already said by the agent. */
   readonly text: string;
-  // What follows it and is quieter: words still uncertain, or still to be said.
+  /** The quieter words after them: still uncertain, or still to be said. */
   readonly rest?: string;
 }
 

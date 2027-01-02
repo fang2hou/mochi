@@ -25,12 +25,15 @@ const SuggestionContext = createContext<SuggestionState>({
 });
 
 export interface SuggestionListProps extends ComponentProps<"ul"> {
-  // One press sends the words; the same function as `onSend` of the `Composer`.
+  /** Called with the words when a suggestion is pressed; the same function as `onSend` of the `Composer`. */
   readonly onSend?: (prompt: string) => void;
-  // While the agent works.
+  /** Lets nothing be pressed, such as while the agent works. */
   readonly disabled?: boolean;
-  // Equal columns for the start of a conversation, or one after the other below an answer.
+  /**
+   * `grid` has equal columns, for the start of a conversation; `wrap` puts them one after the other, below an answer.
+   */
   readonly layout?: "wrap" | "grid";
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
 }
 
@@ -78,9 +81,11 @@ export interface SuggestionProps extends Omit<
   ButtonProps,
   "tone" | "size" | "leading" | "trailing" | "children"
 > {
+  /** The icon before the words. */
   readonly icon?: LucideIcon;
-  // What is sent when it is more than what the button says.
+  /** What is sent, where it is more than the button says. */
   readonly prompt?: string;
+  /** The words on the button, which are also sent unless there is a `prompt`. */
   readonly children: string;
 }
 

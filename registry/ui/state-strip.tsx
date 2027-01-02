@@ -46,11 +46,13 @@ export interface StateStripProps extends Omit<
   ComponentProps<"figure">,
   "children"
 > {
-  // The oldest day first. Where there is no room for all of them the latest ones stay.
+  /** The days with their state, the oldest first. Where there is no room for all, the latest ones stay. */
   readonly data: readonly StripDay[];
+  /** The states by their key in `data`, each with its name and its tone. */
   readonly config: StripConfig;
-  // What the days are of, for a screen reader.
+  /** What the days are of, for a screen reader. */
   readonly label: string;
+  /** Your own words for a day without a state. */
   readonly noneLabel?: string;
 }
 

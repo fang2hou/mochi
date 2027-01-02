@@ -12,10 +12,16 @@ Files: `comparison.tsx`, `comparison.css`. Comes with: `collapsible`, `icon`, `l
 
 ## Components
 
-- `Comparison`: `label: string`, `items: readonly ComparedItem[]`, `rows: readonly ComparedRow[]`, `current?: string`, `stickyHead?: boolean`, `unknownText?: string`, `yesText?: string`, `noText?: string`, `alikeText?: (count: number) => string`; plus the props of `<div>`
-  - `items`: Two to four, in the order of the columns.
-  - `current`: The one that is chosen; its column has a ground.
-  - `stickyHead`: The names of the items stay in view while the rows scroll by. `--comparison-top` is what lies over them there, or `--sticky-top` for all parts of a page that stay in view.
+- `Comparison`: plus the props of `<div>`
+  - `label: string`: What is compared, for a screen reader.
+  - `items: readonly ComparedItem[]`: The two to four things to compare, in the order of their columns.
+  - `rows: readonly ComparedRow[]`: What they are compared in, each row with a value for every item and, if you like, its group.
+  - `current?: string`: The id of the item that is chosen; its column has a ground.
+  - `stickyHead?: boolean`: Keeps the names of the items in view while the rows scroll by. `--comparison-top` says how much lies over them there.
+  - `unknownText?: string`: Your own words for a value that is not known.
+  - `yesText?: string`: Your own words for a value that is `true`.
+  - `noText?: string`: Your own words for a value that is `false`.
+  - `alikeText?: (count: number) => string`: Writes the line under which the rows that are alike are folded away, from their number.
 
 ## Types
 

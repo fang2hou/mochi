@@ -12,14 +12,25 @@ Files: `form.tsx`, `form.css`. Comes with: `feedback`, `notice`, `part`, `ui-tex
 
 ## Components
 
-- `Form`: `onFormSubmit?: ( values: Values, details: Form.SubmitEventDetails, ) => FormReply | Promise<FormReply>`, `errors?: FormErrors`, `onFailure?: (error: unknown) => void`, `failedText?: ReactNode`, `className?: string`; plus the props of Base UI [`Form`](https://base-ui.com/react/components/form#api-reference)
-  - `onFormSubmit`: Is called once every field is right. The form works for as long as the promise is open, takes no second press, and shows what it answers. Without an answer all went well; after `false` nothing was sent and nothing is said.
-  - `errors`: Errors the app has found elsewhere.
-  - `onFailure`: Is told what `onFormSubmit` has thrown; the form then says `failedText`.
-- `FormRow`: `least?: number`; plus the props of `<div>`
-  - `least`: The least width of a field, in pixels, before they stand below each other.
-- `FormActions`: `align?: "start" | "end"`; plus the props of `<div>`
-- `FormSubmit`: `tone?: FeedbackButtonProps["tone"]`, `size?: ButtonSize`, `leading?: ReactNode`, `trailing?: ReactNode`, `className?: string`, `workingLabel?: string`, `doneLabel?: string`, `failedLabel?: string`; plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
+- `Form`: plus the props of Base UI [`Form`](https://base-ui.com/react/components/form#api-reference)
+  - `onFormSubmit?: ( values: Values, details: Form.SubmitEventDetails, ) => FormReply | Promise<FormReply>`: Called with all values once every field is right, and may return a promise. Return errors to show them, or `false` when nothing was sent.
+  - `errors?: FormErrors`: Errors the app has found elsewhere, by the names of the fields.
+  - `onFailure?: (error: unknown) => void`: Called with what `onFormSubmit` has thrown. The form then shows `failedText`.
+  - `failedText?: ReactNode`: Your own words for the message when sending has failed.
+  - `className?: string`: Adds classes to its outermost element.
+- `FormRow`: plus the props of `<div>`
+  - `least?: number`: The least width of a field, in pixels, before they stand below each other.
+- `FormActions`: plus the props of `<div>`
+  - `align?: "start" | "end"`: The side of the form the buttons stand at.
+- `FormSubmit`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
+  - `tone?: "primary" | "secondary" | "ghost" | "quiet" | "plain" | "danger" | "danger-soft" | "danger-tint" | "warning" | "warning-soft" | "surface" | "ai"`: `primary` for the one button that sends; another tone where it stands beside something more important.
+  - `size?: ButtonSize`: `regular` in most places, `small` and `compact` for bars, rows and cards, `tiny` inside another control.
+  - `leading?: ReactNode`: Before the text, mostly an `Icon`.
+  - `trailing?: ReactNode`: After the text, such as an arrow or a count.
+  - `className?: string`: Adds classes to its outermost element.
+  - `workingLabel?: string`: Your own words for the state while it works.
+  - `doneLabel?: string`: Your own words for the state once it is done.
+  - `failedLabel?: string`: Your own words for the state when it has failed.
 
 Also exports: `useFormState`, `errorsOf( issues: readonly { readonly message: string; readonly path?: readonly (PropertyKey | { readonly key: PropertyKey })[] | undefined; }[], ): FormErrors`.
 

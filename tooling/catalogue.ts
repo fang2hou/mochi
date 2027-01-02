@@ -87,21 +87,10 @@ const withoutComments = (text: string) =>
   text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
 export function membersOf(block: string): readonly Prop[] {
-  const notes = new Map(
-    [
-      ...block.matchAll(
-        /((?:^[ \t]*\/\/.*\n)+)\s*(?:readonly\s+)?["']?([\w-]+)/gm,
-      ),
-    ].map((match) => [
-      match[2],
-      oneLine((match[1] ?? "").replace(/^\s*\/\//gm, "")),
-    ]),
-  );
   return topLevelParts(withoutComments(block), ";").flatMap((member) => {
     const match = /^(?:readonly\s+)?["']?([\w-]+)["']?(\?)?:\s*([\s\S]+)$/.exec(
       member,
     );
-    const note = notes.get(match?.[1]);
     return match === null
       ? []
       : [
@@ -109,7 +98,6 @@ export function membersOf(block: string): readonly Prop[] {
             name: match[1] ?? "",
             required: match[2] === undefined,
             type: oneLine(match[3] ?? "").replace(/^\| /, ""),
-            ...(note === undefined ? {} : { note }),
           },
         ];
   });
@@ -213,11 +201,9 @@ function eitherOf(shapes: readonly Shape[]): readonly Prop[] {
     );
     types.delete("undefined");
     if (types.delete("true") && types.delete("false")) types.add("boolean");
-    const note = taken.find((prop) => prop?.note !== undefined)?.note;
     return [
       {
         ...first,
-        ...(note !== undefined && { note }),
         type: [...types].join(" | "),
         required: all.every((prop) => prop?.required === true),
       },
@@ -526,15 +512,21 @@ export function buildCatalogue(input: CatalogueInput): {
   const former = formerFiles(input.files);
   const items = input.items.filter(({ name }) => !former.has(name));
   const { partsOf, basisOf } = partsReader(input.files);
-  const inherited = new Map(
+  const read = new Map(
     [...input.files.keys()]
       .filter((file) => file.endsWith(".tsx"))
       .flatMap(partsOf)
-      .map(({ name, props }) => [
-        name,
-        props.filter(({ from }) => from !== undefined),
-      ]),
+      .map(({ name, props }) => [name, props]),
   );
+  // What it says of a prop stands in the source, and so does what a type such as `Positioned["side"]` means.
+  const explained = (component: string, prop: Prop): Prop => {
+    const known = read.get(component)?.find(({ name }) => name === prop.name);
+    return {
+      ...prop,
+      ...(known?.note !== undefined && { note: known.note }),
+      type: prop.type.includes('["') ? (known?.type ?? prop.type) : prop.type,
+    };
+  };
   const owner = new Map<string, string>();
   const shapes = new Map<string, ReturnType<typeof exportsOf>>();
   for (const item of items) {
@@ -646,7 +638,11 @@ export function buildCatalogue(input: CatalogueInput): {
         ...shape,
         components: shape.components.map((component) => ({
           ...component,
-          inherited: inherited.get(component.name) ?? [],
+          props: component.props.map((prop) => explained(component.name, prop)),
+          inherited:
+            read
+              .get(component.name)
+              ?.filter(({ from }) => from !== undefined) ?? [],
         })),
         ...(basis !== undefined && { basis }),
         ...(shown === undefined ? {} : { sample: shown }),
@@ -716,15 +712,15 @@ export function partPage(part: CataloguePart): string {
   if (part.components.length > 0) {
     lines.push("", "## Components", "");
     for (const component of part.components) {
-      const own = component.props.map(propLine).join(", ");
       const rest =
         component.rest === undefined
           ? ""
           : `plus ${restInWords(component.rest)}`;
       lines.push(
-        `- \`${component.name}\`${own === "" && rest === "" ? "" : ": "}${[own, rest].filter((each) => each !== "").join("; ")}`,
-        ...component.props.flatMap((prop) =>
-          prop.note === undefined ? [] : [`  - \`${prop.name}\`: ${prop.note}`],
+        `- \`${component.name}\`${rest === "" ? "" : `: ${rest}`}`,
+        ...component.props.map(
+          (prop) =>
+            `  - ${propLine(prop)}${prop.note === undefined ? "" : `: ${prop.note}`}`,
         ),
         ...(component.inherited ?? []).map((prop) => {
           const note = baseUiProps(prop.from ?? "").get(prop.name)?.note;

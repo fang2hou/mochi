@@ -222,23 +222,29 @@ function keptIn(text: string | undefined): Kept {
 }
 
 export interface SidebarProviderProps {
-  // In windows narrower than this, in pixels, the sidebar is a drawer; 0 keeps it beside the page at every width.
+  /** In windows narrower than this, in pixels, the sidebar is a drawer. 0 keeps it beside the page at every width. */
   readonly breakpoint?: number;
-  // Its button and a key hide it, and it comes in at the edge. Without this the button is there in narrow windows alone.
+  /** Lets its button and a key hide it. Without it the button is there in narrow windows alone. */
   readonly collapsible?: boolean;
-  // Its width is drawn at the edge.
+  /** Lets one draw its width at the edge. */
   readonly resizable?: boolean;
-  // A sidebar that is neither hidden nor drawn takes its width from `--sidebar-width` in the sheet.
+  /** The width it begins with, in pixels. A fixed sidebar takes its width from `--sidebar-width` instead. */
   readonly defaultWidth?: number;
+  /** The least width one can draw it to, in pixels. */
   readonly minWidth?: number;
+  /** The greatest width one can draw it to, in pixels. */
   readonly maxWidth?: number;
+  /** Hides it at the beginning. What the user has chosen before, by `storageKey`, goes first. */
   readonly defaultHidden?: boolean;
+  /** Hides and shows it from outside. */
   readonly hidden?: boolean;
+  /** Called with the new state when it is hidden or shown. */
   readonly onHiddenChange?: (hidden: boolean) => void;
-  // Remembers in this browser, under this name, how wide it is and whether it is hidden.
+  /** Remembers in this browser, under this name, how wide it is and whether it is hidden. */
   readonly storageKey?: string;
-  // Hides and shows it together with Cmd or Ctrl. One sidebar inside the page of another leaves the key to that one.
+  /** The letter that hides and shows it together with Cmd or Ctrl, or `false` for none. */
   readonly shortcut?: string | false;
+  /** The sidebar and the page beside it. */
   readonly children: ReactNode;
 }
 
@@ -401,7 +407,9 @@ export type SidebarTriggerProps = Omit<
   IconButtonProps,
   "label" | "children" | "ref"
 > & {
+  /** Your own words for the button that shows and hides the sidebar. */
   readonly label?: string;
+  /** The icon of the button; without it the built-in one. */
   readonly children?: ReactNode;
 };
 
@@ -544,7 +552,7 @@ function useWidth(place: RefObject<HTMLElement | null>) {
 }
 
 export interface SidebarProps extends ComponentProps<"nav"> {
-  // Its name, which is also the title of the drawer.
+  /** The name of the sidebar, which is also the title of the drawer. */
   readonly label?: string;
 }
 
@@ -691,9 +699,9 @@ export function SidebarHeader({ className, ...rest }: ComponentProps<"div">) {
 }
 
 export interface SidebarSearchProps extends SearchFieldProps {
-  // Another control in the place of the search field.
+  /** Another control in place of the search field. */
   readonly children?: ReactNode;
-  // A key such as "/" that leads into the field from anywhere on the page, and brings a hidden sidebar in for it.
+  /** A key such as `/` that leads into the field from anywhere on the page and brings in a hidden sidebar. */
   readonly focusKey?: string;
 }
 
@@ -782,6 +790,7 @@ export function SidebarContent({
 }
 
 export interface SidebarGroupProps extends ComponentProps<"section"> {
+  /** The heading over its rows. */
   readonly heading?: ReactNode;
 }
 
@@ -814,14 +823,15 @@ export function SidebarEmpty({ className, ...rest }: ComponentProps<"p">) {
 }
 
 export interface SidebarItemProps extends PartProps<"a"> {
+  /** Marks the row of the page one is on. */
   readonly current?: boolean;
+  /** The icon before the name. */
   readonly icon?: LucideIcon;
-  // A short text or a count at the end of the row, there whole or not at all: the name comes first. A badge or a spinner
-  // says a state and stays; there the name gives way.
+  /** A count, a badge or a spinner at the end of the row. A count goes where the name needs its room, a badge stays. */
   readonly trailing?: ReactNode;
-  // What stands at the end goes below the name where both have no room side by side, and never leaves.
+  /** Puts what stands at the end below the name where both have no room side by side. */
   readonly trailingWraps?: boolean;
-  // What the row is for, below its name.
+  /** What the row is for, below its name. */
   readonly description?: ReactNode;
 }
 
@@ -917,12 +927,15 @@ const holdsCurrent = (rows: ReactNode): boolean =>
   );
 
 export interface SidebarBranchProps extends Omit<SidebarItemProps, "children"> {
+  /** The name of the row. */
   readonly label: ReactNode;
-  // Without them it is open where the current page is, and opens when that page comes to be in it.
+  /** Opens and closes it from outside. By itself it is open where the current page is in it. */
   readonly open?: boolean;
+  /** Starts open, also where the current page is not in it. */
   readonly defaultOpen?: boolean;
+  /** Called with the new state when it opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
-  // The rows below it: items, and branches again.
+  /** The rows below it: items, and branches again. */
   readonly children: ReactNode;
 }
 

@@ -8,8 +8,9 @@ import "./spinner.css";
 const film = filmPath();
 
 export interface SpinnerProps extends Omit<ComponentProps<"span">, "children"> {
+  /** The size in pixels. */
   readonly size?: IconSize;
-  // Only where no words beside it say what is being waited for.
+  /** What is being waited for, for a screen reader. Only where no words beside it say so. */
   readonly label?: string;
 }
 

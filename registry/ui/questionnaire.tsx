@@ -53,16 +53,27 @@ export interface QuestionnaireProps extends Omit<
   ComponentProps<"section">,
   "children" | "onSubmit"
 > {
+  /** The questions in their order, each with its `id`, its text and its options. */
   readonly questions: readonly Question[];
-  // The answers by the id of the question. One that was passed over is missing; `text` holds the user's own words.
+  /**
+   * Called with the answers by the id of the question. One that was passed over is missing; `text` holds the user's own
+   * words.
+   */
   readonly onSubmit: (answers: Answers) => void;
+  /** The answers it begins with, by the id of the question. */
   readonly defaultAnswers?: Answers;
-  // The user has answered with a message instead. While questions are open, keep the `Composer` below usable, pass what
-  // is sent there to the agent as the answer, and set this: nothing can be chosen any more.
+  /**
+   * Ends the questions once the user has answered with a message instead. Pass that message on to the agent as the
+   * answer.
+   */
   readonly closed?: boolean;
+  /** Your own words for the heading over all answers before they are sent. */
   readonly summaryTitle?: string;
+  /** Your own words for the button that sends the answers. */
   readonly submitLabel?: string;
+  /** Your own words for the line once the answers are sent. */
   readonly sentText?: string;
+  /** Your own words for the line once the questions are closed. */
   readonly closedText?: string;
 }
 

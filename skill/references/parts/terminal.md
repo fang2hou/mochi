@@ -12,14 +12,25 @@ Files: `terminal.tsx`, `terminal.css`. Comes with: `activity-row`, `code-block`,
 
 ## Components
 
-- `TerminalOutput`: `command: string`, `output?: string`, `state?: RunState`, `exitCode?: number`, `maxRows?: number`
-  - `output`: As plain text; what is added at the end is followed.
-  - `maxRows`: Longer output scrolls inside.
-- `Terminal`: `state: RunState`, `text?: string`, `since?: number`, `durationMs?: number`, `open?: boolean`, `defaultOpen?: boolean`, `onOpenChange?: (open: boolean) => void`, `command: string`, `output?: string`, `state?: RunState`, `exitCode?: number`, `maxRows?: number`; plus the props of `<div>`
-  - `text`: What the command is for, in one sentence.
-  - `open`: Open while it works and closed to one line once it is done, unless the user or this says otherwise.
-  - `output`: As plain text; what is added at the end is followed.
-  - `maxRows`: Longer output scrolls inside.
+- `TerminalOutput`
+  - `command: string`: The command that was run, which can be copied.
+  - `output?: string`: What it prints, as plain text. What is added at the end is kept in view.
+  - `state?: RunState`: How far it is: `running`, `done` or `failed`.
+  - `exitCode?: number`: The number the command ended with. Any but 0 is shown.
+  - `maxRows?: number`: The greatest height in lines. Longer output scrolls inside.
+- `Terminal`: plus the props of `<div>`
+  - `state: RunState`: How far it is: `running`, `done` or `failed`.
+  - `text?: string`: What the command is for, in one sentence.
+  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
+  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
+  - `open?: boolean`: Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done.
+  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
+  - `command: string`: The command that was run, which can be copied.
+  - `output?: string`: What it prints, as plain text. What is added at the end is kept in view.
+  - `state?: RunState`: How far it is: `running`, `done` or `failed`.
+  - `exitCode?: number`: The number the command ended with. Any but 0 is shown.
+  - `maxRows?: number`: The greatest height in lines. Longer output scrolls inside.
 
 ## Types
 

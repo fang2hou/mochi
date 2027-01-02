@@ -29,7 +29,10 @@ export function PreviewCard(props: PreviewCardProps) {
 
 export type PreviewCardTriggerProps = Readonly<
   Omit<ComponentProps<typeof BasePreviewCard.Trigger>, "className">
-> & { readonly className?: string };
+> & {
+  /** Adds classes to its outermost element. */
+  readonly className?: string;
+};
 
 export function PreviewCardTrigger({
   ref,
@@ -50,12 +53,19 @@ type PositionerProps = ComponentProps<typeof BasePreviewCard.Positioner>;
 export type PreviewCardContentProps = Readonly<
   Omit<ComponentProps<typeof BasePreviewCard.Popup>, "className">
 > & {
+  /** Adds classes to its outermost element. */
   readonly className?: string;
+  /** The side it opens on. Where it has no room there, it takes the other one. */
   readonly side?: PositionerProps["side"];
+  /** The edge of the trigger it lines up with, or its middle. */
   readonly align?: PositionerProps["align"];
+  /** The distance to the trigger, in pixels. */
   readonly sideOffset?: PositionerProps["sideOffset"];
+  /** Moves it along the edge of the trigger, in pixels. */
   readonly alignOffset?: PositionerProps["alignOffset"];
+  /** What it hangs on instead of the trigger: an element, its ref or a place such as one in a text. */
   readonly anchor?: PositionerProps["anchor"];
+  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
   readonly container?: PortalContainer | null;
 };
 
@@ -93,7 +103,7 @@ export function PreviewCardContent({
 }
 
 export interface PreviewCardHeaderProps extends ComponentProps<"div"> {
-  // What kind of thing it is, at a glance: an `Avatar`, of the person or around an icon and named after the kind.
+  /** The sign of the thing at the left, mostly an `Avatar`. */
   readonly mark?: ReactNode;
 }
 

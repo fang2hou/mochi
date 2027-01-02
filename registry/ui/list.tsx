@@ -25,13 +25,14 @@ import "./rest-unseen";
 import "./list.css";
 
 export interface ListLayout {
-  // The columns every row and the head share, as `grid-template-columns`. Without them the parts of a row follow each
-  // other. The first column that stretches is the title: it stays readable, and where there is too little room the last
-  // columns go one after another, so the least important one stands last.
+  /**
+   * The columns all rows share, as `grid-template-columns`. The first that stretches is the title; the last ones go
+   * below it first.
+   */
   readonly columns?: string;
-  // How many compact icon buttons a row can show. Their slot is kept free in every row, so nothing lies under them.
+  /** How many icon buttons a row can show at its end. Their room is kept free in every row. */
   readonly actions?: number;
-  // Every row ends in an arrow: it opens something.
+  /** Ends every row in an arrow, for rows that open something. */
   readonly arrow?: boolean;
 }
 
@@ -91,11 +92,11 @@ const layoutAttributes = ({ columns, arrow }: ListLayout, count?: number) => ({
 });
 
 export interface ListProps extends ComponentProps<"ul">, ListLayout {
-  // Lines between the rows, for long lists of records; otherwise a small gap.
+  /** Draws lines between the rows, for long lists of records, instead of a small gap. */
   readonly divided?: boolean;
+  /** `compact` for rows of one line in a panel, `regular` for rows with a title and a description. */
   readonly size?: "regular" | "compact";
-  // For the places of an app: one ground slides to the chosen row and one follows the pointer, as in the sidebar. Keep
-  // 4 px free at both sides.
+  /** Lets a ground slide to the chosen row, for the places of an app. Keep 4 px free at both sides. */
   readonly highlight?: boolean;
 }
 
@@ -164,7 +165,7 @@ export function ListHeader({
 }
 
 export interface ListItemProps extends ComponentProps<"li"> {
-  // The row has been removed and closes; take it out of the list after `listLeaveMs`.
+  /** Closes the row that was removed. Take it out of the list after `listLeaveMs`. */
   readonly leaving?: boolean;
 }
 
@@ -186,10 +187,11 @@ export function ListItem({
 }
 
 export interface ListRowProps extends PartProps<"button"> {
+  /** Marks the row that is open or chosen. */
   readonly selected?: boolean;
-  // Its content is on its way.
+  /** Says that the content of the row is on its way. */
   readonly busy?: boolean;
-  // Nobody has read it yet: a dot before it, which fades once it is false.
+  /** Puts a dot before a row nobody has read yet. It fades once this is `false`. */
   readonly unread?: boolean;
 }
 
@@ -266,23 +268,29 @@ export function ListRow({
 export function ListRowActions({
   always = false,
   ...rest
-}: PartProps<"div"> & { readonly always?: boolean }) {
+}: PartProps<"div"> & {
+  /** Shows the buttons at all times, and not only while the row is pointed at or has the focus. */
+  readonly always?: boolean;
+}) {
   const attributes = { "data-always": always ? "" : undefined };
   return usePart("div", "ui-list__actions", { ...attributes, ...rest });
 }
 
 export interface ListTextProps extends Omit<ComponentProps<"span">, "title"> {
+  /** The name of the row. */
   readonly title: ReactNode;
+  /** A second, quieter line below the title. */
   readonly description?: ReactNode;
-  // How many wait there. It goes before the title would be cut, and is a dot at the mark where the panel is a rail.
+  /** How many wait there. In a narrow rail it becomes a dot. */
   readonly count?: ReactNode;
-  // A short text at the end of the line of the title, such as a time. The description below it takes the whole width, so
-  // it is for running text.
+  /** A short text at the end of the first line, such as a time. */
   readonly meta?: ReactNode;
-  // A badge. It goes below the words where both have no room side by side.
+  /** A badge at the end of the row. It goes below the words where there is no room beside them. */
   readonly status?: ReactNode;
-  // For the title and for the line below it: one line or several, which end in an ellipsis, or `free`. A tooltip shows
-  // all of a text that is cut, and a count stays beside it.
+  /**
+   * How many lines the title and the description may take before they end in an ellipsis, or `free`. A tooltip shows
+   * the whole text.
+   */
   readonly lines?: TextLines;
 }
 

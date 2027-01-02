@@ -12,10 +12,20 @@ Files: `booking-card.tsx`, `booking-card.css`. Comes with: `badge`, `copy-button
 
 ## Components
 
-- `BookingCard`: `icon: LucideIcon`, `title: string`, `note?: ReactNode`, `price?: string`, `from?: BookingPlace`, `to?: BookingPlace`, `number?: string`, `facts?: readonly (readonly [name: string, value: string])[]`, `state?: "booked" | "held" | "cancelled"`, `numberLabel?: string`, `bookedText?: string`, `heldText?: string`, `cancelledText?: string`; plus the props of `<article>`
-  - `from`: A leg from one place to another, or the first and the last day.
-  - `number`: Under the seam: the number of the booking, which can be copied, and what one shows at the door.
-  - `state`: `held` is not booked yet, only set aside.
+- `BookingCard`: plus the props of `<article>`
+  - `icon: LucideIcon`: The icon for the kind of booking, such as a bed or a train.
+  - `title: string`: What is booked, such as the name of the hotel or the train.
+  - `note?: ReactNode`: A quiet line below the title, such as the room or the seat.
+  - `price?: string`: The price, as a text that is already written.
+  - `from?: BookingPlace`: Where a journey begins, or the first day, with its time and place. Give it together with `to`.
+  - `to?: BookingPlace`: Where a journey ends, or the last day, with its time and place. Give it together with `from`.
+  - `number?: string`: The number of the booking, below the seam, with a button that copies it.
+  - `facts?: readonly (readonly [name: string, value: string])[]`: What one shows at the door, below the seam, as pairs of name and value.
+  - `state?: "booked" | "held" | "cancelled"`: Whether it is `booked`, `cancelled` or only `held`, which means set aside and not booked yet.
+  - `numberLabel?: string`: Your own words for the name of the booking number.
+  - `bookedText?: string`: Your own words for the state `booked`.
+  - `heldText?: string`: Your own words for the state `held`.
+  - `cancelledText?: string`: Your own words for the state `cancelled`.
 
 ## Types
 

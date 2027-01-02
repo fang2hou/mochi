@@ -12,10 +12,12 @@ Files: `trip-timeline.tsx`, `trip-timeline.css`. Comes with: `collapsible`, `ico
 
 ## Components
 
-- `TripTimeline`: `days: readonly TripDay[]`, `open?: string | null`, `onOpenChange?: (stop: string | null) => void`, `tightMinutes?: number`, `timeZone?: string`; plus the props of `<div>`
-  - `open`: The stop whose content is open. Without it the part remembers it itself.
-  - `tightMinutes`: With less than this between two stops the gap is marked as tight.
-  - `timeZone`: Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+- `TripTimeline`: plus the props of `<div>`
+  - `days: readonly TripDay[]`: The days of the trip, each with its stops and their times.
+  - `open?: string | null`: The stop whose content is open, or `null` for none. Without it the part remembers it itself.
+  - `onOpenChange?: (stop: string | null) => void`: Called with the stop that opens, or with `null` when it closes.
+  - `tightMinutes?: number`: With fewer minutes than this between two stops the gap is marked as tight.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
 
 ## Types
 

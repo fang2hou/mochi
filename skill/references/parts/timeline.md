@@ -12,20 +12,22 @@ Files: `timeline.tsx`, `timeline.css`. Comes with: `avatar`, `icon`, `part`, `st
 
 ## Components
 
-- `Timeline`: `line?: boolean`, `timeZone?: string`; plus the props of `<ol>`
-  - `line`: Joins the marks: one thing after another, such as releases or the history of a record. Off for a talk, where each entry stands for itself.
-  - `timeZone`: Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
-- `TimelineItem`: `by?: string`, `byId?: string`, `face?: AvatarFace`, `title?: ReactNode`, `at?: ReactNode`, `trailing?: ReactNode`, `tone?: StateTone`, `icon?: LucideIcon`, `leading?: ReactNode`, `actions?: ReactNode`, `replies?: ReactNode`, `repliesLabel?: string`; plus the props of `<li>`
-  - `by`: Who said or did it. Their avatar is the mark, unless there is another one.
-  - `byId`: What stays the same about them, such as an id, and chooses their drawing; without it `by` does.
-  - `face`: One drawing by its name instead.
-  - `title`: What happened: a sentence that goes on after `by`, or alone the title of the text below it.
-  - `at`: When. A number is written as day and time; anything else, such as a `DateLabel`, stands there as it is.
-  - `trailing`: At the end of the line of the title, such as a badge.
-  - `tone`: The filled sign of a state, such as `success` for what is solved.
-  - `leading`: Instead of a sign or an icon, such as an `Avatar` with a picture.
-  - `actions`: Compact buttons below the text.
-  - `replies`: Further entries that answer this one.
+- `Timeline`: plus the props of `<ol>`
+  - `line?: boolean`: Joins the marks by a line, for what follows one another, such as releases. Without it each entry stands for itself, as in a talk.
+  - `timeZone?: string`: The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know.
+- `TimelineItem`: plus the props of `<li>`
+  - `by?: string`: Who said or did it. Their avatar is the mark, unless there is another one.
+  - `byId?: string`: What stays the same about them, such as an id. It chooses their drawing; without it `by` does.
+  - `face?: AvatarFace`: The name of one drawing for them, instead of the one chosen by `byId`.
+  - `title?: ReactNode`: What happened: a sentence that goes on after `by`, or the title of the text below it.
+  - `at?: ReactNode`: When it was. A number is written as day and time; anything else stands there as it is.
+  - `trailing?: ReactNode`: At the end of the line of the title, such as a badge.
+  - `tone?: StateTone`: The filled sign of a state as the mark, such as `success` for what is solved.
+  - `icon?: LucideIcon`: An icon as the mark, for what is no state.
+  - `leading?: ReactNode`: In place of a sign or an icon, such as an `Avatar` with a picture.
+  - `actions?: ReactNode`: Small buttons below the text.
+  - `replies?: ReactNode`: Further entries that answer this one.
+  - `repliesLabel?: string`: Your own words for the line over the replies.
 
 ## Types
 

@@ -80,11 +80,13 @@ interface Place {
 const Place = createContext<Place | undefined>(undefined);
 
 export interface TillCode {
+  /** The number of the card, below its code, with a button that copies it. */
   readonly number: string;
-  // What the code says where that is not the number itself.
+  /** What the code says, where that is not the number itself. */
   readonly code?: string;
+  /** `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text. */
   readonly format?: ScanCodeFormat;
-  // How the digits below it stand together.
+  /** How many digits of the number stand together, such as `[4, 4, 4]`. */
   readonly groups?: readonly number[];
 }
 
@@ -93,14 +95,19 @@ export interface TillCardProps
     Omit<CardFaceProps, "back" | "turned" | "size" | "tilt">,
     Omit<CardLook, "tilt">,
     TillCode {
-  // Names it in a `CardWallet`.
+  /** Names the card in a `CardWallet`. */
   readonly value?: string;
+  /** Draws the slip with the code out from under the card, and back. */
   readonly open?: boolean;
+  /** Shows the slip with the code at the beginning. */
   readonly defaultOpen?: boolean;
+  /** Called with the new state when the slip is drawn out or goes back. */
   readonly onOpenChange?: (open: boolean) => void;
-  // A line below the number, such as a PIN or when the code changes.
+  /** A line below the number, such as a PIN or when the code changes. */
   readonly codeNote?: ReactNode;
+  /** Your own words for the button that copies the number. */
   readonly copyLabel?: string;
+  /** Your own words for the state once the number is copied. */
   readonly copiedLabel?: string;
 }
 
@@ -228,16 +235,17 @@ export interface CardWalletProps extends Omit<
   ComponentProps<"div">,
   "children" | "defaultValue"
 > {
-  // The card that has been drawn out.
+  /** The `value` of the card that is drawn out, or `undefined` for none. */
   readonly value?: string | undefined;
+  /** The `value` of the card that is drawn out at the beginning. */
   readonly defaultValue?: string;
+  /** Called with the card that is drawn out, or with `undefined` when it goes back. */
   readonly onValueChange?: (value: string | undefined) => void;
-  // On the front of the pocket, such as a button that links one more card. Without it there is no pocket, and the last
-  // card lies there whole.
+  /** On the front of the pocket, such as a button that links one more card. Without it there is no pocket. */
   readonly action?: ReactNode;
+  /** Its name for a screen reader, in place of the built-in one. */
   readonly label?: string;
-  // `MemberCard`, `GiftCard` or `TillCard` elements, each directly and with a `value`. Of a card behind others only what
-  // has `data-head` is seen.
+  /** The `MemberCard`, `GiftCard` or `TillCard` elements, each as a direct child and with a `value`. */
   readonly children: ReactNode;
 }
 
