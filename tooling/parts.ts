@@ -413,7 +413,7 @@ const id = toast.add({
     not: "ordinary content (`card`).",
   },
   card: {
-    use: "A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events. `lines` on `CardTitle`, `CardDescription` and `CardText` limits the text to one line or several, with a tooltip for what is cut; `free` lifts the two lines of a small card.",
+    use: "A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events. `lines` on `CardTitle`, `CardDescription` and `CardText` limits the text to one line or several, with a tooltip for what is cut; `free` lifts the two lines of a small card. `sticky` on `CardFooter` keeps the main action of a long card in view; a `Separator` above it is the line at its end.",
     not: "nested cards (use `surface` or spacing), or list rows (`list`).",
   },
   "scroll-area": {
@@ -1016,7 +1016,7 @@ const id = toast.add({
     use: "The box that scrolls around an element, or the page.",
   },
   "foot-in-view": {
-    use: "Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by `code-changes`.",
+    use: "Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by `card` and `code-changes`.",
   },
   "selected-lines": {
     use: "The lines a selection covers, and which of their corners are round; used by `selection-drawing`.",

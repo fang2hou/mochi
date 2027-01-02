@@ -93,7 +93,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 ## Layout
 
 - `accordion`: Stacked collapsible sections with headings. Multiple can expand by default, or one at a time with `multiple={false}`. Set `width` in shrink-to-fit parents. Not for: content most people need; show it.
-- `card`: A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events. `lines` on `CardTitle`, `CardDescription` and `CardText` limits the text to one line or several, with a tooltip for what is cut; `free` lifts the two lines of a small card. Not for: nested cards (use `surface` or spacing), or list rows (`list`).
+- `card`: A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events. `lines` on `CardTitle`, `CardDescription` and `CardText` limits the text to one line or several, with a tooltip for what is cut; `free` lifts the two lines of a small card. `sticky` on `CardFooter` keeps the main action of a long card in view; a `Separator` above it is the line at its end. Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 - `carousel`: A row of equal items one swipes through, on native scrolling with snap points. `itemWidth` sets the least width, so as many fit as there is room for, and `peek` how much of the next one shows. Add `CarouselControls`, or `CarouselPrevious`, `CarouselNext`, `CarouselDots`, and `CarouselCount` separately, or `CarouselThumbs` with a small picture for each item; they hide when everything fits. It never plays by itself. Not for: content everyone has to see (stack it, or use `card`s in a grid), or sibling views (`tabs`).
 - `collapsible`: Single expandable section. Expanded content never drives width; set an explicit `width` in shrink-to-fit parents. Any button becomes the trigger through `render`; put `CollapsibleIcon` in it, whose two chevrons point apart while closed and at each other while open. Not for: multiple sections (`accordion`).
 - `page`: Full-viewport multi-column screen layout; use `CenteredPage` for a single centered card.
@@ -239,7 +239,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `error-reports`: Dispatches errors caught by `error-boundary`.
 - `file-name`: File type, formatted size, and middle-truncated filename preserving the extension.
 - `file-tree`: Builds a folder and file tree from paths, summing their changed lines.
-- `foot-in-view`: Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by `code-changes`.
+- `foot-in-view`: Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by `card` and `code-changes`.
 - `form-control-label`: Label, description, and card wrapper for a checkbox, radio, or switch.
 - `glide`: Springs for motion along a single axis.
 - `glow-bounds`: Measures how far `success-glow` can extend on each side of a control, and makes the mask with which it runs out.

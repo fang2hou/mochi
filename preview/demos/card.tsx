@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Check, Heart, Pencil, Plus } from "lucide-react";
 import { HeartFilled } from "lucide-extended-react";
 import { Badge } from "../../registry/ui/badge";
@@ -12,6 +13,8 @@ import {
   CardMedia,
   CardTitle,
 } from "../../registry/ui/card";
+import { Checkbox, CheckboxGroup } from "../../registry/ui/checkbox";
+import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Icon } from "../../registry/ui/icon";
 import {
   List,
@@ -24,6 +27,7 @@ import { InlineMeta } from "../../registry/ui/metadata";
 import { Price } from "../../registry/ui/price";
 import { Rating } from "../../registry/ui/rating";
 import { ScrollArea } from "../../registry/ui/scroll-area";
+import { Separator } from "../../registry/ui/separator";
 import { Toggle } from "../../registry/ui/toggle";
 import {
   type DemoMeta,
@@ -107,6 +111,23 @@ export const texts = defineTexts({
     eventSeats: "残り4席",
     eventJoin: "参加申込",
     currency: "JPY",
+    stays: "常に見えるフッター",
+    staysNote:
+      "sticky を指定すると、長いカードをスクロールしてもフッターが見え続けます。",
+    start: "佐藤さんの入社準備",
+    startText: "初出社は1月11日（月）",
+    share: "リストを共有",
+    laptop: "ノートパソコンを手配する",
+    mail: "メールとカレンダーを設定する",
+    key: "入館証を用意する",
+    desk: "窓側の席を確保する",
+    pay: "振込口座を経理に連絡する",
+    buddy: "鈴木さんに相談役をお願いする",
+    lunch: "歓迎ランチの店を予約する",
+    tour: "オフィス案内の順番を決める",
+    way: "道順と集合時間を送る",
+    first: "最初の面談を設定する",
+    ofAll: (count: number, all: number) => `${all}件中${count}件完了`,
   },
   zh: {
     basic: "基本用法",
@@ -171,6 +192,22 @@ export const texts = defineTexts({
     eventSeats: "仅剩4个名额",
     eventJoin: "报名",
     currency: "CNY",
+    stays: "始终可见的底部操作",
+    staysNote: "设置 sticky 后，长卡片滚动时底部操作始终可见。",
+    start: "林晓雯的入职准备",
+    startText: "1 月 11 日（周一）入职",
+    share: "分享清单",
+    laptop: "申领笔记本电脑",
+    mail: "开通邮箱和日历",
+    key: "制作门禁卡",
+    desk: "预留靠窗的工位",
+    pay: "把银行卡信息交给财务",
+    buddy: "请陈宇带新同事熟悉工作",
+    lunch: "订团队午餐的餐厅",
+    tour: "安排参观办公室",
+    way: "发送路线和到岗时间",
+    first: "约好第一次一对一沟通",
+    ofAll: (count: number, all: number) => `已完成 ${count}/${all} 项`,
   },
   en: {
     basic: "Basic",
@@ -241,6 +278,23 @@ export const texts = defineTexts({
     eventSeats: "4 seats left",
     eventJoin: "Sign up",
     currency: "USD",
+    stays: "Footer that stays",
+    staysNote:
+      "With sticky, the footer stays in view while a long card scrolls behind it.",
+    start: "Before Maya starts",
+    startText: "First day on Monday, January 11",
+    share: "Share list",
+    laptop: "Order a laptop",
+    mail: "Set up email and calendar",
+    key: "Prepare a key card",
+    desk: "Reserve a desk by the window",
+    pay: "Send bank details to payroll",
+    buddy: "Ask Owen to be the buddy",
+    lunch: "Book a table for a team lunch",
+    tour: "Plan the office tour",
+    way: "Send directions and the arrival time",
+    first: "Schedule the first one-on-one",
+    ofAll: (count: number, all: number) => `${count} of ${all} done`,
   },
 });
 
@@ -291,6 +345,62 @@ function WithFooter() {
         <Button tone="primary">{t.accept}</Button>
       </CardFooter>
     </Card>
+  );
+}
+
+function StickyFooter() {
+  const t = useTexts(texts);
+  const [done, setDone] = useState(["laptop", "mail", "key"]);
+  return (
+    <ScrollArea style={{ width: 420, height: 400 }}>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t.start}</CardTitle>
+          <CardDescription>{t.startText}</CardDescription>
+        </CardHeader>
+        <CheckboxGroup
+          aria-label={t.start}
+          value={done}
+          onValueChange={setDone}
+        >
+          <FormControlLabel control={<Checkbox value="laptop" />}>
+            {t.laptop}
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox value="mail" />}>
+            {t.mail}
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox value="key" />}>
+            {t.key}
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox value="desk" />}>
+            {t.desk}
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox value="pay" />}>
+            {t.pay}
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox value="buddy" />}>
+            {t.buddy}
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox value="lunch" />}>
+            {t.lunch}
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox value="tour" />}>
+            {t.tour}
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox value="way" />}>
+            {t.way}
+          </FormControlLabel>
+          <FormControlLabel control={<Checkbox value="first" />}>
+            {t.first}
+          </FormControlLabel>
+        </CheckboxGroup>
+        <Separator />
+        <CardFooter sticky>
+          <span className="ui-tabular">{t.ofAll(done.length, 10)}</span>
+          <Button tone="primary">{t.share}</Button>
+        </CardFooter>
+      </Card>
+    </ScrollArea>
   );
 }
 
@@ -574,6 +684,12 @@ export default function CardDemo() {
       <Example title={t.basic} ground="desk" of={Basic} />
       <Example title={t.actions} ground="desk" of={HeaderActions} />
       <Example title={t.footer} ground="desk" of={WithFooter} />
+      <Example
+        title={t.stays}
+        note={t.staysNote}
+        ground="desk"
+        of={StickyFooter}
+      />
       <Example title={t.sizes} note={t.sizesNote} ground="desk" of={Sizes} />
       <Example title={t.lines} note={t.linesNote} ground="desk" of={Lines} />
       <Example title={t.accent} ground="desk" of={Accent} />

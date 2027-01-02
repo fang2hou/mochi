@@ -256,6 +256,7 @@
   "Draws a border around the container. Use it when matching the surrounding background color.": "컨테이너 둘레에 테두리를 그립니다. 주변 배경색과 같을 때 사용합니다.",
   "Padding and typography scale: `small` for dense card grids, or `large` for a hero card.": "패딩 및 타이포그래피 크기입니다. 촘촘한 카드 그리드에는 `small`을, 히어로 카드에는 `large`를 사용합니다.",
   "Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.": "말줄임표로 자르기 전까지 표시할 최대 줄 수(전체 텍스트는 툴팁에 표시)이며, 제한을 두지 않으려면 `free`를 지정합니다.",
+  "Keeps the footer in view at the lower edge while a long card scrolls behind it. At the end of the card it rests in its ordinary place.": "긴 카드를 스크롤하는 동안 푸터를 화면 아래쪽에 계속 표시합니다. 카드 끝에서는 원래 위치에 놓입니다.",
   "Content placed beside the title, such as a badge or count, remaining untruncated when the title clips.": "배지나 개수처럼 제목 옆에 배치되는 콘텐츠로, 제목이 잘려도 잘리지 않고 유지됩니다.",
   "Aspect ratio as width divided by height, reserving layout space before the image loads.": "가로를 세로로 나눈 종횡비로, 이미지가 로드되기 전에 레이아웃 공간을 미리 확보합니다.",
   "The accessible name describing the carousel contents. Read by screen readers.": "캐러셀 콘텐츠를 설명하는 접근성 이름입니다. 스크린 리더가 읽습니다.",

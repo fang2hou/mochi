@@ -231,6 +231,11 @@
     );
   }
 
+  /* A footer that stays at the lower edge is soft above by itself. */
+  .ui-scroll-area[data-foot-stays] > .ui-scroll-area__fade--bottom {
+    opacity: 0 !important;
+  }
+
   .ui-scroll-area__track {
     position: absolute;
     z-index: 3;

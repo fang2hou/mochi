@@ -1,6 +1,6 @@
 # card
 
-A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events. `lines` on `CardTitle`, `CardDescription` and `CardText` limits the text to one line or several, with a tooltip for what is cut; `free` lifts the two lines of a small card.
+A page section with a title, content, and actions. `CardMedia` is a picture from edge to edge, and `CardLink` in the title makes the whole card one link while its buttons still work: products, articles, events. `lines` on `CardTitle`, `CardDescription` and `CardText` limits the text to one line or several, with a tooltip for what is cut; `free` lifts the two lines of a small card. `sticky` on `CardFooter` keeps the main action of a long card in view; a `Separator` above it is the line at its end.
 
 Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 
@@ -8,7 +8,7 @@ Not for: nested cards (use `surface` or spacing), or list rows (`list`).
 npx @fang2hou/mochi@latest add card
 ```
 
-Files: `card.tsx`, `card.css`. Comes with: `card-actions`, `part`, `press`, `surface`, `text-lines`.
+Files: `card.tsx`, `card.css`. Comes with: `card-actions`, `card-footer`, `part`, `press`, `surface`, `text-lines`.
 
 ## Components
 
@@ -25,11 +25,12 @@ Files: `card.tsx`, `card.css`. Comes with: `card-actions`, `part`, `press`, `sur
   - `lines?: TextLines`: Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.
 - `CardText`: plus the props of `<div>` and `render`
   - `lines?: TextLines`: Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.
-- `CardFooter`: plus the props of `<footer>`
 - `CardLink`: plus the props of `<a>` and `render`
 - `CardMedia`: plus the props of `<div>`
   - `ratio?: number`: Aspect ratio as width divided by height, reserving layout space before the image loads.
 - `CardActions`: plus the props of `<div>` and `render`
+- `CardFooter`: plus the props of `<footer>`
+  - `sticky?: boolean`: Keeps the footer in view at the lower edge while a long card scrolls behind it. At the end of the card it rests in its ordinary place.
 
 ## Types
 

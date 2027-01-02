@@ -256,6 +256,7 @@
   "Draws a border around the container. Use it when matching the surrounding background color.": "在容器周圍繪製邊框。背景色與周圍相同時請啟用。",
   "Padding and typography scale: `small` for dense card grids, or `large` for a hero card.": "內距與字級比例：緊湊卡片網格用 `small`，主視覺大卡片用 `large`。",
   "Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.": "以刪節號截斷前的最大顯示行數（完整文字顯示於工具提示），設為 `free` 則不限行數。",
+  "Keeps the footer in view at the lower edge while a long card scrolls behind it. At the end of the card it rests in its ordinary place.": "捲動長卡片時，讓底部操作停留在可見範圍的下緣；捲到卡片末端時則回到原本的位置。",
   "Content placed beside the title, such as a badge or count, remaining untruncated when the title clips.": "置於標題旁的內容，例如徽章或數量；標題截斷時仍會完整顯示。",
   "Aspect ratio as width divided by height, reserving layout space before the image loads.": "寬除以高的長寬比，在圖片載入前預先保留版面空間。",
   "The accessible name describing the carousel contents. Read by screen readers.": "描述輪播內容的無障礙名稱。供螢幕閱讀器朗讀。",

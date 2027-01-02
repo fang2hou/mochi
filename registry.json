@@ -56,6 +56,7 @@
         "fang2hou/mochi/card",
         "fang2hou/mochi/card-actions",
         "fang2hou/mochi/card-face",
+        "fang2hou/mochi/card-footer",
         "fang2hou/mochi/card-pattern",
         "fang2hou/mochi/carousel",
         "fang2hou/mochi/carousel-stops",
@@ -1492,11 +1493,12 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A page section with a title, content, and actions. CardMedia is a picture from edge to edge, and CardLink in the title makes the whole card one link while its buttons still work: products, articles, events. lines on CardTitle, CardDescription and CardText limits the text to one line or several, with a tooltip for what is cut; free lifts the two lines of a small card.",
+      "description": "A page section with a title, content, and actions. CardMedia is a picture from edge to edge, and CardLink in the title makes the whole card one link while its buttons still work: products, articles, events. lines on CardTitle, CardDescription and CardText limits the text to one line or several, with a tooltip for what is cut; free lifts the two lines of a small card. sticky on CardFooter keeps the main action of a long card in view; a Separator above it is the line at its end.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/card-actions",
+        "fang2hou/mochi/card-footer",
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/surface",
@@ -1555,6 +1557,27 @@
           "path": "registry/ui/card-face.css",
           "type": "registry:ui",
           "target": "@ui/card-face.css"
+        }
+      ]
+    },
+    {
+      "name": "card-footer",
+      "type": "registry:ui",
+      "title": "card-footer",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/foot-in-view",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/scroller-of",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/use-joined-ref"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card-footer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card-footer.tsx"
         }
       ]
     },
@@ -3353,7 +3376,7 @@
       "name": "foot-in-view",
       "type": "registry:ui",
       "title": "foot-in-view",
-      "description": "Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by code-changes.",
+      "description": "Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by card and code-changes.",
       "dependencies": [],
       "registryDependencies": [
         "fang2hou/mochi/scroller-of",

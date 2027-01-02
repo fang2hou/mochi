@@ -256,6 +256,7 @@
   "Draws a border around the container. Use it when matching the surrounding background color.": "コンテナの周囲にボーダーを描画します。周囲の背景色と同じ色になるときに使用します。",
   "Padding and typography scale: `small` for dense card grids, or `large` for a hero card.": "パディングとタイポグラフィのスケールです。高密度なカードグリッドには `small` を、ヒーローカードには `large` を使用します。",
   "Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.": "省略記号で切り詰める（全文はツールチップに表示）までの最大表示行数です。無制限にするには `free` を指定します。",
+  "Keeps the footer in view at the lower edge while a long card scrolls behind it. At the end of the card it rests in its ordinary place.": "長いカードがスクロールする間、フッターを下端に表示し続けます。カードの末尾では通常の位置に収まります。",
   "Content placed beside the title, such as a badge or count, remaining untruncated when the title clips.": "バッジや件数など、タイトルの横に配置するコンテンツです。タイトルが切り詰められても省略されずに残ります。",
   "Aspect ratio as width divided by height, reserving layout space before the image loads.": "幅÷高さで表すアスペクト比です。画像の読み込み前にレイアウト領域を確保します。",
   "The accessible name describing the carousel contents. Read by screen readers.": "カルーセルの内容を説明するアクセシブルな名前です。スクリーンリーダーで読み上げられます。",

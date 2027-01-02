@@ -11,7 +11,13 @@ import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { Availability } from "../registry/ui/availability";
 import { Badge } from "../registry/ui/badge";
 import { Button } from "../registry/ui/button";
-import { Card, CardActions, CardHeader, CardTitle } from "../registry/ui/card";
+import {
+  Card,
+  CardActions,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "../registry/ui/card";
 import { CodeInput } from "../registry/ui/code-input";
 import { MemberLink } from "../registry/ui/member-link";
 import { PaymentCardForm } from "../registry/ui/payment-card-fields";
@@ -344,6 +350,21 @@ function ChangesInText() {
   );
 }
 
+function LongCard() {
+  return (
+    <ScrollArea style={{ width: 300, height: 300 }}>
+      <Card>
+        {Array.from({ length: 12 }, (_, at) => (
+          <input key={at} aria-label={`Line ${at + 1}`} />
+        ))}
+        <CardFooter sticky>
+          <button>Send</button>
+        </CardFooter>
+      </Card>
+    </ScrollArea>
+  );
+}
+
 const wide = Array.from(
   { length: 30 },
   (_, at) => `line ${at + 1}${" and on".repeat(at % 9 === 0 ? 12 : 1)}\n`,
@@ -445,6 +466,7 @@ export const cases = {
   "changes in code": () => <ChangesInCode />,
   "folds in chat": () => <FoldsInChat />,
   "bar over text": () => <BarOverText />,
+  "long card": () => <LongCard />,
   "changes in text": () => <ChangesInText />,
   "cut title": () => (
     <Card size="small" style={{ width: 160 }}>

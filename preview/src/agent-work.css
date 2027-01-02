@@ -1,9 +1,11 @@
 .pv-work {
   --surface-color: light-dark(var(--color-surface), var(--color-subtle));
   --section-air: var(--space-8);
+  --card-padding: var(--section-air);
+  --card-gap: var(--space-4);
 
   display: grid;
-  gap: var(--space-4);
+  gap: var(--card-gap);
   container: pv-work / inline-size;
   min-width: 0;
   padding: var(--space-4) var(--section-air) var(--section-air);
@@ -169,6 +171,24 @@
   color: var(--color-text-2);
 }
 
+.pv-work__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.pv-work__bar > * {
+  min-width: 0;
+}
+
+.pv-work__bar > .pv-work__foot {
+  flex-wrap: wrap;
+}
+
+.pv-work__bar > .pv-work__foot > p {
+  padding-inline: 0;
+}
+
 .pv-work__foot > p {
   padding-inline: var(--space-6);
 }
@@ -229,5 +249,18 @@
 
   .pv-work__done {
     justify-content: center;
+  }
+
+  .pv-work__bar > .pv-work__foot {
+    gap: var(--space-4);
+  }
+
+  /* What a press does is said in full, over two lines where it has to be. */
+  .pv-work__bar > .pv-work__foot > .ui-button {
+    height: auto;
+    min-height: 36px;
+    padding-block: 7px;
+    line-height: var(--leading-note);
+    white-space: normal;
   }
 }

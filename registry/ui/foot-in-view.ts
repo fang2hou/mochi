@@ -3,6 +3,13 @@ import { watchSize } from "./together";
 
 const fadeWithin = 24;
 
+export interface FootPlace {
+  // How far from the top of the box it is never lifted further.
+  readonly least: () => number;
+  // How far above the lower edge it stays. Without it, as far as the scroller pads what it scrolls to.
+  readonly gap?: () => number;
+}
+
 // Keeps the foot of a box in view while the box goes on below it, and never lifts it above `least`, counted from the top
 // of the box. A sticky foot cannot do so where something between it and the scroller scrolls sideways. The box is what
 // `offsetTop` of the foot is measured from. Its `::before` and `::after` show while it is lifted, for
@@ -10,7 +17,7 @@ const fadeWithin = 24;
 export function keepFootInView(
   foot: HTMLElement,
   box: HTMLElement,
-  least: () => number,
+  { least, gap }: FootPlace,
 ): () => void {
   const scroller = scrollerOf(box);
   const isPage = scroller === box.ownerDocument.documentElement;
@@ -35,7 +42,9 @@ export function keepFootInView(
     // What floats over the lower edge keeps its room by this.
     const clientHeight =
       scroller.clientHeight -
-      (Number.parseFloat(getComputedStyle(scroller).scrollPaddingBottom) || 0);
+      (gap?.() ??
+        (Number.parseFloat(getComputedStyle(scroller).scrollPaddingBottom) ||
+          0));
     const edge = isPage ? 0 : scroller.getBoundingClientRect().top;
     const top = box.getBoundingClientRect().top - edge + scrollTop;
     const below = top + foot.offsetTop + foot.offsetHeight - clientHeight;
