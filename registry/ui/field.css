@@ -34,6 +34,17 @@
     max-width: 100%;
   }
 
+  .ui-field[data-align="center"] > .ui-field__label {
+    align-self: center;
+  }
+
+  /* The sign hangs in the room before the text, so both stand in the middle as one. */
+  .ui-field[data-align="center"]
+    > :is(.ui-field__message, .ui-field__description, .ui-field__error) {
+    text-align: center;
+    text-wrap-style: var(--centered-wrap);
+  }
+
   .ui-field__note {
     display: inline-flex;
     align-items: center;

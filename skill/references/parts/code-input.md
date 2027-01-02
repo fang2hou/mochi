@@ -1,6 +1,6 @@
 # code-input
 
-One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. The input discourages password manager autofill by default. Set `source="authenticator"` to allow it, or `pasteButton` to show a paste button instead.
+One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. The input discourages password manager autofill by default. Set `source="authenticator"` to allow it, or `pasteButton` to show a paste button instead. Alone under a centred title it goes into a `Field` with `align="center"`, which centres the label and the message as well.
 
 Not for: numbers that mean an amount (`number-field`), or passwords (`input`).
 
@@ -22,6 +22,7 @@ Files: `code-input.tsx`, `code-input.css`. Comes with: `button`, `code-text`, `f
   - `validationType?: CodeCharacters`: Which characters are taken: digits (`numeric`), letters (`alpha`) or both.
   - `source?: "message" | "authenticator"`: Where the code comes from. Password managers stay away from one out of a `message` and may fill in one from an `authenticator`.
   - `pasteButton?: boolean`: Shows a button behind the boxes that pastes a copied code, whatever the `source`.
+  - `align?: "start" | "center"`: Where the boxes stand in their place. Without it they follow the `align` of the `Field` around them.
   - `mask?: boolean`: Shows dots instead of the characters, for a code one keeps.
   - `invalid?: boolean`: Says that the code was wrong and selects all of it, so the next character begins a new one.
   - `feedback?: Feedback`: Shows that the code is being checked (`working`) and that it was right (`done`).

@@ -17,11 +17,18 @@
 
   /* What stays in view in here has nothing of the page around it above itself. */
   .ui-scroll-area__viewport {
-    --sticky-top: 0px;
+    --sticky-top: var(--scroll-reach-block);
     flex: 1;
     min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
+  }
+
+  /* What takes the focus comes to rest clear of the fades, with all of its ring. */
+  :where(.ui-scroll-area:not(.ui-option-scroll))
+    > .ui-scroll-area__viewport:where([data-plain]) {
+    scroll-padding-block: min(var(--scroll-fade-top), 20%)
+      min(var(--scroll-fade-bottom), 20%);
   }
 
   /* Content stops 4 px short of the 10 px track wherever the track reaches into the area. */
@@ -32,6 +39,31 @@
       .ui-scroll-area__lane
     ) {
     margin-inline-end: max(0px, calc(var(--scroll-track-inset, 2px) + 14px));
+  }
+
+  /* A control at the edge of what scrolls keeps its focus ring, and stays in its place. */
+  .ui-scroll-area:where(
+      :not(.ui-dialog__scroll, .ui-option-scroll, .ui-textarea__scroll)
+    ):where(:has(> .ui-scroll-area__viewport[data-plain])) {
+    --scroll-reach-inline: var(--space-3);
+
+    > .ui-scroll-area__viewport {
+      margin-inline: calc(var(--scroll-reach-inline) * -1)
+        calc(
+          max(0px, var(--scroll-track-inset, 2px) + 14px) -
+            var(--scroll-reach-inline)
+        );
+      padding-inline: var(--scroll-reach-inline);
+    }
+
+    &:where(:not(.ui-scroll-area--grid)) {
+      --scroll-reach-block: var(--space-2);
+
+      > .ui-scroll-area__viewport {
+        margin-block: calc(var(--scroll-reach-block) * -1);
+        padding-block: var(--scroll-reach-block);
+      }
+    }
   }
 
   /* What has a ground wider than its words keeps all of it, and the words stay on their line. */

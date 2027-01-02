@@ -2,6 +2,7 @@
 
 What a project has to change in its own code when it takes a later version, the latest first. `update` of the setup shows the lines that concern the parts a project has ([change](change.md#take-a-later-version)).
 
+- 2027-01-02 `price`, `accordion`, `collapsible`: `per` of a `large` `Price` stands on a line of its own, and with `variants` the price keeps its height while a switch of the period changes it. The rows of `Accordion` and `Collapsible` reach out by `--section-air` of the box around them; a `Card` takes it from a single length in `style.padding`, and a box of your own sets it.
 - 2027-01-02 `parts-base`, `card`, `dialog`, `drawer`, `form`, `proposed-change`: The row of buttons at the foot is a flex row with the class `ui-button-row`, and on a phone the buttons of `DrawerFooter`, `FormActions`, `ProposedChange` and `ChangeSummary` fill it. Columns of your own on `CardFooter` need `display: grid` beside them.
 - 2027-01-01 `tokens`, `card`, `popover`: A `Separator` directly in a `Card` or a `Popover` has the padding of the box on both sides; take a margin of your own off it. A box of your own around `OrderSummary` sets `--section-air` to its padding, which is 20 px where nothing says it.
 - 2026-12-31 `parts-base`, `empty-state`, `command`, `data-table`, `chart`, `comparison`, `file-drop`, `till-card`, `voice-conversation`: A centred sentence has lines of similar length in every language. One of your own takes `text-wrap-style: var(--centered-wrap)` beside `text-align: center`.

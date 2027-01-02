@@ -16,6 +16,8 @@
   flex-direction: column;
   gap: 48px;
   min-width: 0;
+  /* The focus ring of the first title, which the edge of the page would cut. */
+  padding-top: var(--space-4);
 }
 
 .pv-examples__marks {
@@ -50,6 +52,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-4);
+  margin-inline: calc(var(--space-2) * -1);
+  padding-inline: var(--space-2);
   border-radius: var(--radius-button-tiny);
   corner-shape: squircle;
   color: inherit;
@@ -322,6 +326,7 @@
   flex: 1;
   flex-wrap: wrap;
   gap: var(--group-gap);
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -390,7 +395,14 @@
   }
 
   .pv-example {
-    scroll-margin-top: var(--below-contents);
+    scroll-margin-top: calc(
+      var(--below-contents) - var(--contents-height) - var(--space-4)
+    );
+  }
+
+  /* What takes the focus comes to rest below the line, with its ring. */
+  .pv-ends > .ui-scroll-area__viewport {
+    scroll-padding-block-start: calc(var(--contents-height) + var(--space-4));
   }
 
   /* What stays in view in an example stops where the fade ends, and all of the example goes under it. */

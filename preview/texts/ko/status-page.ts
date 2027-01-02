@@ -48,7 +48,7 @@ export default {
     followTitle: "이메일로 상태 알림 받기",
     mail: "이메일",
     mailValue: "seoyeon.kim@example.com",
-    mailWrong: "name@example.com 형식으로 이메일 주소를 입력해 주세요.",
+    mailWrong: "이메일 주소가 올바르지 않습니다",
     which: "알림 받을 서비스",
     subscribe: "구독하기",
     stop: "구독 해지",

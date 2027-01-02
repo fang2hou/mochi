@@ -48,7 +48,7 @@ export default {
     email: "電子信箱",
     emailHint: "name@example.com",
     subscribe: "訂閱",
-    emailWrong: "請輸入如name@example.com的信箱格式。",
+    emailWrong: "電子郵件格式不正確",
     sentTitle: "請查看收件匣",
     sentText: (email: string) => `開啟寄到${email}的連結即可完成確認。`,
     otherAddress: "改用其他信箱",

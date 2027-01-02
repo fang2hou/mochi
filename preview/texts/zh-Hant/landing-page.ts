@@ -58,7 +58,7 @@ export default {
     startTitle: "免費開始",
     email: "工作信箱",
     emailHint: "yuting@example.com",
-    emailWrong: "請輸入有效的信箱，例如 yuting@example.com",
+    emailWrong: "電子郵件格式不正確",
     sendLink: "傳送連結",
     sentTitle: "請查看信箱",
     sentText: (email: string) => `寄送至 ${email} 的連結在 1 小時內有效。`,

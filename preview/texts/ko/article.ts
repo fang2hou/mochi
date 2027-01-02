@@ -50,7 +50,7 @@ export default {
     email: "이메일 주소",
     emailHint: "name@example.com",
     subscribe: "구독하기",
-    emailWrong: "name@example.com 같은 형식으로 입력해 주세요.",
+    emailWrong: "이메일 주소가 올바르지 않습니다",
     sentTitle: "메일함을 확인해 주세요",
     sentText: (email: string) =>
       `${email} 주소로 보낸 링크를 열면 구독이 확인돼요.`,

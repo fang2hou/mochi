@@ -48,7 +48,7 @@ export default {
     followTitle: "Recevoir les mises à jour par e-mail",
     mail: "Adresse e-mail",
     mailValue: "claire.moreau@example.com",
-    mailWrong: "Saisissez une adresse e-mail au format nom@example.com.",
+    mailWrong: "Cette adresse e-mail est incorrecte",
     which: "Services à suivre",
     subscribe: "S’abonner",
     stop: "Se désabonner",

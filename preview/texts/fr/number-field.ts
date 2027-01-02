@@ -15,7 +15,7 @@ export default {
     disabled: "Désactivé",
     readOnly: "Lecture seule",
     invalid: "Invalide",
-    over: "La capacité maximale est de 30 personnes",
+    over: "Maximum : 30 personnes",
     time: "Durée",
     minutes: "min",
     people: "Participants",

@@ -18,7 +18,7 @@ export default {
     letterText: "完全免費，隨時可以取消訂閱。",
     email: "電子信箱",
     emailHint: "name@example.com",
-    emailWrong: "請輸入如name@example.com的信箱格式。",
+    emailWrong: "電子郵件格式不正確",
     nightTitle: "把路燈調暗的海港小鎮",
     nightLead:
       "一座小漁港試著把街燈調暗了一個冬天，如今沒有人想換回從前的燈光。",

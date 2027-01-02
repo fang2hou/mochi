@@ -14,8 +14,7 @@ export default {
     paste: "Avec bouton de collage",
     pasteNote:
       'Avec pasteButton, un bouton après les cases colle le code copié et les gestionnaires de mots de passe n’interviennent pas, même avec source="authenticator".',
-    appHint:
-      "Entrez le code à 6 chiffres de votre application d’authentification",
+    appHint: "Les 6 chiffres affichés dans l’application",
     label: "Code de vérification",
     sent: "Code envoyé à camille@example.com",
     wrong: "Ce code est incorrect",

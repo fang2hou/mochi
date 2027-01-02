@@ -17,6 +17,7 @@ Files: `card.tsx`, `card.css`. Comes with: `card-actions`, `part`, `press`, `sur
   - `tone?: SurfaceTone`: The ground: `surface` for a card, `subtle` and `sunken` for what lies deeper, `ai` for an agent, the others for states.
   - `outlined?: boolean`: Draws a line around it, for a ground like the one it lies on.
 - `CardHeader`: plus the props of `<div>` and `render`
+  - `align?: "start" | "center"`: Where title and description stand: `center` above something that stands in the middle, without `CardActions`.
 - `CardTitle`: plus the props of `<div>` and `render`
   - `trailing?: ReactNode`: Beside the title, such as a badge or a count. It stays whole while the title is cut.
   - `lines?: TextLines`: How many lines the text may take before it ends in an ellipsis, or `free`. A tooltip shows all of a text that is cut.
