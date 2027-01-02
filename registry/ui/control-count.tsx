@@ -1,7 +1,7 @@
 import "./control-count.css";
 
 export interface ControlCountProps {
-  /** The number that is shown. */
+  /** Numeric count displayed inside the badge. */
   readonly value: number;
 }
 

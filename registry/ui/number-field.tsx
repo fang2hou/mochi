@@ -24,25 +24,28 @@ export interface NumberFieldProps extends Omit<
   BaseNumberField.Root.Props,
   "className" | "children" | "ref"
 > {
-  /** The name of the field, where no `FieldLabel` gives one. */
+  /** The accessible name of the input when no `FieldLabel` is present. */
   readonly label?: string;
-  /** `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables. */
+  /**
+   * Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and
+   * tables.
+   */
   readonly size?: FieldSize;
-  /** Before the number, such as an icon or a currency sign. */
+  /** Content placed before the number, such as an icon or currency symbol. */
   readonly leading?: ReactNode;
-  /** Behind the number, such as `%`, a currency or a small field for the unit. */
+  /** Trailing unit indicator, such as `%`, a currency code, or a compact unit selector. */
   readonly unit?: ReactNode;
-  /** Shows the two buttons that make the number smaller and larger by `step`. */
+  /** Shows decrement and increment buttons that adjust the value by `step`. */
   readonly steppers?: boolean;
-  /** What stands there while the field is empty. */
+  /** Placeholder text shown while the input is empty. */
   readonly placeholder?: string;
-  /** Your own words for the button that makes the number smaller. */
+  /** Overrides the default label of the decrement button. */
   readonly decreaseLabel?: string;
-  /** Your own words for the button that makes the number larger. */
+  /** Overrides the default label of the increment button. */
   readonly increaseLabel?: string;
-  /** Leads to the field with the number; `className` and the rest go to its frame. */
+  /** Ref to the underlying number input; `className` and other wrapper props go to the outer frame. */
   readonly ref?: Ref<HTMLInputElement>;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 

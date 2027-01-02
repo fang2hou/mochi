@@ -16,17 +16,17 @@ import "./reasoning.css";
 
 export interface ReasoningProps
   extends Omit<ComponentProps<"div">, "children">, ActivityOpenProps {
-  /** Says that it still thinks: open while the words come, one line afterwards. */
+  /** Indicates active reasoning: expanded while streaming thoughts, then collapsed to a single line. */
   readonly thinking?: boolean;
-  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
+  /** The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set. */
   readonly since?: number;
-  /** How long it took, in milliseconds; the clock stops once it is there. */
+  /** The elapsed duration in milliseconds, which stops the live timer once set. */
   readonly durationMs?: number;
-  /** Your own words for the line while it thinks. */
+  /** Overrides the default text for the status line while thinking. */
   readonly thinkingLabel?: string;
-  /** Your own words for the line once it has thought. */
+  /** Overrides the default text for the status line once thinking finishes. */
   readonly doneLabel?: string;
-  /** Its thoughts, as text or as what your renderer makes of them. Until there are any, the line stands alone. */
+  /** The reasoning content, as plain text or rendered elements. Shows only the status line until content arrives. */
   readonly children?: ReactNode;
 }
 

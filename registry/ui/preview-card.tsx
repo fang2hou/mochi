@@ -30,7 +30,7 @@ export function PreviewCard(props: PreviewCardProps) {
 export type PreviewCardTriggerProps = Readonly<
   Omit<ComponentProps<typeof BasePreviewCard.Trigger>, "className">
 > & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -53,19 +53,19 @@ type PositionerProps = ComponentProps<typeof BasePreviewCard.Positioner>;
 export type PreviewCardContentProps = Readonly<
   Omit<ComponentProps<typeof BasePreviewCard.Popup>, "className">
 > & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** The side it opens on. Where it has no room there, it takes the other one. */
+  /** Preferred side of the trigger to open on, flipping automatically when space is insufficient. */
   readonly side?: PositionerProps["side"];
-  /** The edge of the trigger it lines up with, or its middle. */
+  /** Alignment along the trigger edge, or centered. */
   readonly align?: PositionerProps["align"];
-  /** The distance to the trigger, in pixels. */
+  /** Gap between the trigger and popup, in pixels. */
   readonly sideOffset?: PositionerProps["sideOffset"];
-  /** Moves it along the edge of the trigger, in pixels. */
+  /** Shifts the popup along the alignment axis, in pixels. */
   readonly alignOffset?: PositionerProps["alignOffset"];
-  /** What it hangs on instead of the trigger: an element, its ref or a place such as one in a text. */
+  /** Custom positioning target overriding the trigger, accepting an element, ref, virtual element, or getter. */
   readonly anchor?: PositionerProps["anchor"];
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer | null;
 };
 
@@ -103,7 +103,7 @@ export function PreviewCardContent({
 }
 
 export interface PreviewCardHeaderProps extends ComponentProps<"div"> {
-  /** The sign of the thing at the left, mostly an `Avatar`. */
+  /** Leading visual for the item on the left, typically an `Avatar`. */
   readonly mark?: ReactNode;
 }
 

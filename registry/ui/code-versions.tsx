@@ -26,17 +26,17 @@ export interface CodeVersion {
 }
 
 interface CodeChoice {
-  /** The same code in its versions, each with its name and its text. */
+  /** Alternate variants of the snippet, each with a tab label and source string. */
   readonly versions: readonly CodeVersion[];
-  /** What one chooses between, such as languages, for a screen reader. */
+  /** Accessible label for the variant switcher, such as programming language. Read by screen readers. */
   readonly label: string;
-  /** Your own words for the button that copies. */
+  /** Overrides the default label of the copy button. */
   readonly copyLabel?: string;
-  /** The version that is shown, where the app keeps it. Otherwise the first one is shown until another is chosen. */
+  /** The controlled active variant key. Defaults to the first variant until the user switches tabs. */
   readonly value?: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /** Remembers the choice in this browser under this name, for all blocks of code that have the same. */
+  /** Local storage key syncing the selected variant across all blocks sharing this key in the browser. */
   readonly storageKey?: string;
 }
 
@@ -90,7 +90,7 @@ const rowsOf = ({ code }: CodeVersion) => code.split("\n").length;
 
 export interface CodeVersionsProps
   extends Omit<ComponentProps<"figure">, "children">, CodeChoice {
-  /** The greatest height in lines. Longer code scrolls inside. */
+  /** Maximum visible line count before scrolling vertically. */
   readonly maxRows?: number;
 }
 

@@ -13,23 +13,23 @@ Files: `approval.tsx`, `approval.css`. Comes with: `announcement`, `button`, `co
 ## Components
 
 - `Approval`: plus the props of `<section>`
-  - `request: string`: What the agent wants to do, in one sentence.
-  - `facts?: readonly (readonly [name: string, value: ReactNode])[]`: What one has to know to decide, as pairs of name and value: to whom, how many, when.
-  - `children?: ReactNode`: Below the facts, such as a command (`CodeCommand`) or the text of a mail.
-  - `decision?: Decision`: The answer, where the app keeps it. Without it the part remembers the answer itself.
-  - `onDecide?: (decision: Decision, words?: string) => void`: Called with the answer and with the `words` the user wrote beside it. Give both to the agent.
-  - `reply?: string`: What the user said with the answer, where `decision` comes from outside.
-  - `hideReply?: boolean`: Leaves out the field for the user's own words, for a plain yes or no such as a consent.
-  - `allowAlways?: boolean`: Adds a button that allows this kind of thing from now on, without asking again.
-  - `decidedBy?: readonly ReactNode[]`: Who took the decision and when, shown beside it.
-  - `allowLabel?: string`: Your own words for the button that allows it once.
-  - `alwaysLabel?: string`: Your own words for the button that always allows it.
-  - `refuseLabel?: string`: Your own words for the button that refuses it.
-  - `insteadLabel?: string`: The name of the field in which the user says what to do instead.
-  - `insteadPlaceholder?: string`: The hint in the empty field, such as an example. Without it `insteadLabel` stands there.
-  - `allowedText?: string`: Your own words for the line once it is allowed.
-  - `alwaysText?: string`: Your own words for the line once it is always allowed.
-  - `refusedText?: string`: Your own words for the line once it is refused.
+  - `request: string`: A single sentence describing the action the agent wants to take.
+  - `facts?: readonly (readonly [name: string, value: ReactNode])[]`: Key-value pairs providing essential context for the decision, such as recipient, count, or time.
+  - `children?: ReactNode`: Additional detail below the facts, such as a `CodeCommand` or email draft.
+  - `decision?: Decision`: The controlled decision state. By default, the component manages the decision internally.
+  - `onDecide?: (decision: Decision, words?: string) => void`: Called with the user's decision and any accompanying `words` so both can be forwarded to the agent.
+  - `reply?: string`: The user's accompanying note when `decision` is controlled.
+  - `hideReply?: boolean`: Hides the free-text reply input. Use it for simple binary prompts such as consent requests.
+  - `allowAlways?: boolean`: Adds an option to permanently allow similar actions without prompting again.
+  - `decidedBy?: readonly ReactNode[]`: Attribution details showing who decided and when, displayed beside the outcome.
+  - `allowLabel?: string`: Overrides the default label of the allow-once button.
+  - `alwaysLabel?: string`: Overrides the default label of the always-allow button.
+  - `refuseLabel?: string`: Overrides the default label of the refuse button.
+  - `insteadLabel?: string`: The label for the text input where the user specifies alternative instructions.
+  - `insteadPlaceholder?: string`: Placeholder text for the alternative instructions input. Defaults to `insteadLabel`.
+  - `allowedText?: string`: Overrides the default text for the status line after allowing once.
+  - `alwaysText?: string`: Overrides the default text for the status line after always allowing.
+  - `refusedText?: string`: Overrides the default text for the status line after refusing.
 
 ## Types
 

@@ -11,7 +11,7 @@ Files: `card-pattern.tsx`, `card-pattern.css`. Comes with: `part`.
 ## Components
 
 - `CardPattern`: plus the props of `<svg>`
-  - `kind: CardPatternKind`: The drawing: coffee `beans`, `leaves`, `waves`, `sweets` or the `seats` of a cinema.
+  - `kind: CardPatternKind`: The decorative background motif: coffee `beans`, `leaves`, `waves`, `sweets`, or cinema `seats`.
 
 ## Types
 

@@ -9,17 +9,17 @@ import { StateSign, type StateTone } from "./state-sign";
 import "./marker.css";
 
 export interface MarkerProps extends PartProps<"div"> {
-  /** Puts the words between two lines, for a date or where something new begins. */
+  /** Centers the label between horizontal divider lines. Use it for dates or section breaks. */
   readonly line?: boolean;
-  /** Puts the filled sign of a state before the words, such as `success` for what is done. */
+  /** Shows a filled status indicator before the label, such as `success` for completed steps. */
   readonly tone?: StateTone;
-  /** An icon before the words for what is no state, such as a file. */
+  /** Leading icon for non-status markers, such as a file reference. */
   readonly icon?: LucideIcon;
-  /** In place of a sign or an icon, such as a `Spinner`. */
+  /** Custom leading element replacing the status indicator or icon, such as a `Spinner`. */
   readonly leading?: ReactNode;
-  /** Says that something goes on: light passes over the words, and a screen reader says them. */
+  /** Animates a shimmer across the text and announces the active status to screen readers. */
   readonly working?: boolean;
-  /** One small button after the words, such as try again. */
+  /** A compact trailing action button, such as a retry action. */
   readonly action?: ReactNode;
 }
 
@@ -71,13 +71,13 @@ export interface CheckpointProps extends Omit<
   ComponentProps<"div">,
   "children" | "role"
 > {
-  /** What was done up to here, in a few words. */
+  /** A brief summary of what was completed up to this checkpoint. */
   readonly name: string;
-  /** When that was, such as a `DateLabel`. */
+  /** Timestamp display for the checkpoint, such as a `DateLabel`. */
   readonly at?: ReactNode;
-  /** Called to take the conversation back to this point. Do it at once and offer the undo in a `toast`. */
+  /** Called to rewind the conversation to this checkpoint; apply it immediately and offer undo in a `toast`. */
   readonly onReturn?: () => void;
-  /** Your own words for the button that returns there. */
+  /** Overrides the default label of the return button. */
   readonly returnLabel?: string;
 }
 

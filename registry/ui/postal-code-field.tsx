@@ -52,41 +52,47 @@ const texts = {
 };
 
 export interface PostalCodeFieldProps {
-  /** The code as the country writes it, such as `150-0001`. */
+  /** Formatted postal code string matching the country's convention, such as `150-0001`. */
   readonly value?: string;
-  /** The value it begins with; from then on it keeps it itself. */
+  /** The initial input value, when uncontrolled. */
   readonly defaultValue?: string;
-  /** Called with the code at every change, also while it is not whole yet. */
+  /** Called with the postal code on every change, including partial input. */
   readonly onValueChange?: (value: string) => void;
-  /** Called with the text when a whole address was pasted. Without it only its code is taken. */
+  /**
+   * Called with the full pasted string when a complete address is pasted. By default, only the postal code is
+   * extracted.
+   */
   readonly onAddress?: (text: string) => void;
-  /** The country whose codes are typed, which says how many digits there are and how they are written. */
+  /** Target country determining expected digit count and automatic formatting. */
   readonly country?: AddressCountry;
-  /** The label over the field; without it the built-in one for the postal code. */
+  /** The label above the field. Defaults to the built-in postal code label. */
   readonly label?: ReactNode;
-  /** Stands after the label, such as “optional” or a badge. */
+  /** Content shown after the label, such as “optional” or a badge. */
   readonly note?: ReactNode;
-  /** What to know before typing. An error takes its place. */
+  /** Helper text shown before input. Replaced by any validation error. */
   readonly description?: ReactNode;
-  /** What is wrong with the code, shown below the field. Without it a code that is too short is reported by itself. */
+  /**
+   * An error message for the postal code, shown below the field. By default, a code that is too short reports an error
+   * automatically.
+   */
   readonly error?: string;
-  /** `regular` in a form, `large` for an address that is the whole task. */
+  /** Use `regular` in a form, or `large` when entering an address is the main task. */
   readonly size?: "large" | "regular";
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Has to be filled in before the form can be sent. */
+  /** Requires a value before the form can be submitted. */
   readonly required?: boolean;
-  /** Shows that the code is being looked up. */
+  /** Indicates that the postal code is being looked up. */
   readonly loading?: boolean;
-  /** The name under which the form sends the value. */
+  /** The field name submitted with form data. */
   readonly name?: string;
-  /** The token for the browser, such as `shipping postal-code`, or `off`. */
+  /** The browser autocomplete token, such as `shipping postal-code` or `off`. */
   readonly autoComplete?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Leads to the field itself. */
+  /** A ref to the input element. */
   readonly ref?: Ref<HTMLInputElement>;
-  /** Leads to the frame of the field, such as to hang a popup on it. */
+  /** A ref to the field wrapper element, such as for anchoring a popup. */
   readonly boxRef?: Ref<HTMLSpanElement>;
 }
 

@@ -13,41 +13,41 @@ Files: `gift-card.tsx`, `gift-card.css`. Comes with: `card-face`, `counted-amoun
 ## Components
 
 - `GiftCard`: plus the props of `<div>`, `CardLook`
-  - `amount: number`: What the card was given with.
-  - `balance?: number`: What is left of `amount`. Without it all of it is left.
-  - `currency: string`: The currency as a code such as `JPY` or `EUR`.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
-  - `look?: GiftCardLook`: The drawing on the card: `plain`, `mochi`, `ribbon` or `dots`.
-  - `name?: string`: The name on the card, such as that of the shop.
-  - `mark?: ReactNode`: The sign of whoever gives out the card. Without it an icon of a gift card stands there.
-  - `from?: string`: The name of whoever gives it.
-  - `message?: string`: A few words from whoever gives it, on the card.
-  - `until?: ReactNode`: Until when it can be used, in words.
-  - `balanceLabel?: string`: Your own words for the name of what is left.
-  - `ofLabel?: string`: Your own words for what it was given with, with `{amount}` in the place of the sum.
-  - `fromLabel?: string`: Your own words for whom it is from, with `{name}` in the place of the name.
-  - `value?: string`: Names the card in a `CardWallet`.
-  - `open?: boolean`: Draws the slip with the code out from under the card, and back.
-  - `defaultOpen?: boolean`: Shows the slip with the code at the beginning.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when the slip is drawn out or goes back.
-  - `codeNote?: ReactNode`: A line below the number, such as a PIN or when the code changes.
-  - `copyLabel?: string`: Your own words for the button that copies the number.
-  - `copiedLabel?: string`: Your own words for the state once the number is copied.
-  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
-  - `selected?: boolean`: Draws a line around the card that has been chosen.
-  - `number: string`: The number of the card, below its code, with a button that copies it.
-  - `code?: string`: What the code says, where that is not the number itself.
-  - `format?: ScanCodeFormat`: `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text.
-  - `groups?: readonly number[]`: How many digits of the number stand together, such as `[4, 4, 4]`.
+  - `amount: number`: The original starting value loaded onto the gift card.
+  - `balance?: number`: The remaining balance out of `amount`. Defaults to the full `amount`.
+  - `currency: string`: The ISO currency code, such as `JPY` or `EUR`.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
+  - `look?: GiftCardLook`: The decorative artwork on the card: `plain`, `mochi`, `ribbon`, or `dots`.
+  - `name?: string`: The issuer or store name displayed on the card.
+  - `mark?: ReactNode`: The issuer's logo or mark. Defaults to a generic gift card icon.
+  - `from?: string`: The sender's name.
+  - `message?: string`: A short personal message from the sender printed on the card.
+  - `until?: ReactNode`: Formatted expiration text showing how long the card is valid.
+  - `balanceLabel?: string`: Overrides the default text for the remaining balance label.
+  - `ofLabel?: string`: Overrides the default text for the original amount, using `{amount}` for the value.
+  - `fromLabel?: string`: Overrides the default text for the sender line, using `{name}` for the sender's name.
+  - `value?: string`: Unique identifier for this card inside a `CardWallet`.
+  - `open?: boolean`: The controlled open state of the code slip sliding out from beneath the card.
+  - `defaultOpen?: boolean`: Shows the code slip initially, when uncontrolled.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new open state when the code slip slides out or retracts.
+  - `codeNote?: ReactNode`: Helper text below the card number, such as a PIN or code refresh notice.
+  - `copyLabel?: string`: Overrides the default label of the copy number button.
+  - `copiedLabel?: string`: Overrides the default text for the copied confirmation state.
+  - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
+  - `selected?: boolean`: Draws a selection border around the card.
+  - `number: string`: The card number shown below the barcode or QR code, paired with a copy button.
+  - `code?: string`: The raw payload encoded in the barcode or QR code when different from the visible card number.
+  - `format?: ScanCodeFormat`: `bar` renders retail-compatible Code 128 for ASCII letters and digits; `qr` encodes arbitrary text.
+  - `groups?: readonly number[]`: Digit grouping lengths for formatting the card number, such as `[4, 4, 4]`.
 - `GiftCardDesignPicker`
-  - `value: GiftCardLook`: The look that is chosen.
-  - `onValueChange: (value: GiftCardLook) => void`: Called with the new value whenever it changes.
-  - `looks?: readonly GiftCardLook[]`: The looks to choose from, in this order.
-  - `color?: string`: The colour the small cards are shown in.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `names?: Readonly<Partial<Record<GiftCardLook, string>>>`: Names of your own for the looks, by their key.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `value: GiftCardLook`: The selected card artwork style.
+  - `onValueChange: (value: GiftCardLook) => void`: Called with the next value whenever the selection changes.
+  - `looks?: readonly GiftCardLook[]`: The available card artwork styles, displayed in the given order.
+  - `color?: string`: The accent color applied to the preview thumbnails.
+  - `label?: string`: Overrides the default accessible name.
+  - `names?: Readonly<Partial<Record<GiftCardLook, string>>>`: Custom display names for the artwork styles, keyed by style name.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
 
 ## Types
 

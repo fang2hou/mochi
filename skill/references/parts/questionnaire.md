@@ -13,14 +13,14 @@ Files: `questionnaire.tsx`, `questionnaire.css`. Comes with: `button`, `checkbox
 ## Components
 
 - `Questionnaire`: plus the props of `<section>`
-  - `questions: readonly Question[]`: The questions in their order, each with its `id`, its text and its options.
-  - `onSubmit: (answers: Answers) => void`: Called with the answers by the id of the question. One that was passed over is missing; `text` holds the user's own words.
-  - `defaultAnswers?: Answers`: The answers it begins with, by the id of the question.
-  - `closed?: boolean`: Ends the questions once the user has answered with a message instead. Pass that message on to the agent as the answer.
-  - `summaryTitle?: string`: Your own words for the heading over all answers before they are sent.
-  - `submitLabel?: string`: Your own words for the button that sends the answers.
-  - `sentText?: string`: Your own words for the line once the answers are sent.
-  - `closedText?: string`: Your own words for the line once the questions are closed.
+  - `questions: readonly Question[]`: The ordered list of questions, each with an `id`, prompt text, and options.
+  - `onSubmit: (answers: Answers) => void`: Called with the answers keyed by question ID. Skipped questions are omitted, and `text` holds a free-form response.
+  - `defaultAnswers?: Answers`: The initial answers keyed by question ID, when uncontrolled.
+  - `closed?: boolean`: Closes the questionnaire when the user replies with a chat message instead. Forward that message to the agent as the answer.
+  - `summaryTitle?: string`: Overrides the default text for the heading above the answers summary before submission.
+  - `submitLabel?: string`: Overrides the default label of the submit button.
+  - `sentText?: string`: Overrides the default text for the status line after answers are sent.
+  - `closedText?: string`: Overrides the default text for the status line once the questionnaire is closed.
 
 ## Types
 

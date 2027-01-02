@@ -13,27 +13,27 @@ Files: `toolbar.tsx`, `toolbar.css`. Comes with: `button`, `icon`, `part`, `pres
 ## Components
 
 - `Toolbar`: plus the props of Base UI [`Toolbar.Root`](https://base-ui.com/react/components/toolbar#root)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
   - `disabled?: boolean`, from Base UI
 - `ToolbarGroup`: plus the props of Base UI [`Toolbar.Group`](https://base-ui.com/react/components/toolbar#group)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
   - `disabled?: boolean`, from Base UI: When `true` all toolbar items in the group are disabled.
 - `ToolbarSeparator`: plus the props of Base UI [`Toolbar.Separator`](https://base-ui.com/react/components/toolbar#separator)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `ToolbarIconButton`: plus the props of Base UI [`Toolbar.Button`](https://base-ui.com/react/components/toolbar#button)
-  - `icon: LucideIcon`: The icon of the tool.
-  - `label: string`: What the tool does. A screen reader says it, and the tooltip shows it.
-  - `pressed?: boolean`: Says whether the tool is on. Leave it out for one that only acts.
+  - `icon: LucideIcon`: The icon representing the tool.
+  - `label: string`: Describes what the tool does, announced by screen readers and shown in the tooltip.
+  - `pressed?: boolean`: Indicates whether the toggleable tool is active. Omit it for stateless action buttons.
   - `disabled?: boolean`, from Base UI: When `true` the item is disabled.
 - `ToolbarButton`: plus the props of Base UI [`Toolbar.Button`](https://base-ui.com/react/components/toolbar#button)
-  - `leading?: ReactNode`: Before the text, such as an icon.
-  - `trailing?: ReactNode`: After the text, such as an arrow.
-  - `className?: string`: Adds classes to its outermost element.
+  - `leading?: ReactNode`: Content placed before the input text, such as an icon.
+  - `trailing?: ReactNode`: Trailing element after the label, such as a disclosure arrow.
+  - `className?: string`: Adds CSS classes to the root element.
   - `disabled?: boolean`, from Base UI: When `true` the item is disabled.
 - `ToolbarLink`: plus the props of Base UI [`Toolbar.Link`](https://base-ui.com/react/components/toolbar#link)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `ToolbarInput`: plus the props of Base UI [`Toolbar.Input`](https://base-ui.com/react/components/toolbar#input)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
   - `disabled?: boolean`, from Base UI: When `true` the item is disabled.
 
 ## Sample

@@ -19,9 +19,9 @@ export interface CheckboxProps extends Omit<
   ComponentProps<typeof BaseCheckbox.Root>,
   "className"
 > {
-  /** Its name where no visible text stands beside it in a `FormControlLabel` or a `Field`. */
+  /** Accessible label used when not wrapped in a `FormControlLabel` or `Field` with visible text. */
   readonly label?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 
@@ -88,9 +88,9 @@ export interface CheckboxGroupProps extends Omit<
   ComponentProps<typeof BaseCheckboxGroup>,
   "className"
 > {
-  /** Asks for at least one of them before the form can be sent. */
+  /** Requires at least one checked box before form submission. */
   readonly required?: boolean;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 

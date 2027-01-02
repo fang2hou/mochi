@@ -19,9 +19,9 @@ export const optionClass = (className?: string) =>
 
 // Names the figures in the cells of the rows below it.
 export interface OptionColumnsProps {
-  /** What the figures are per, over the labels, such as “per month”. */
+  /** Shared unit note displayed above the column headers, such as “per month”. */
   readonly unit?: string;
-  /** The name of each column of figures. */
+  /** Header labels for each numeric column. */
   readonly names: readonly string[];
 }
 
@@ -39,9 +39,9 @@ export function OptionColumns({ unit, names }: OptionColumnsProps) {
 }
 
 interface OptionScrollProps {
-  /** Stays above the rows while they scroll. */
+  /** Sticky header that stays pinned above the scrolling option rows. */
   readonly header?: ReactNode;
-  /** The rows that scroll. */
+  /** The scrollable option rows. */
   readonly children: ReactNode;
 }
 
@@ -54,33 +54,33 @@ export function OptionScroll({ header, children }: OptionScrollProps) {
 }
 
 export interface OptionFaceProps {
-  /** The icon before the label. */
+  /** Icon displayed before the option label. */
   readonly icon?: LucideIcon;
-  /** The colour of a maker or a product, which the icon has while the option is chosen. */
+  /** Brand or product color applied to the icon while the option is selected. */
   readonly iconColor?: IconColor;
-  /** A badge or a short text after the label. */
+  /** Badge or short annotation placed after the label. */
   readonly tag?: ReactNode;
-  /** A second line under the label. */
+  /** Secondary description line below the label. */
   readonly description?: ReactNode;
-  /** One figure for each column of the head. */
+  /** Formatted values matching each column in the header. */
   readonly cells?: readonly string[];
 }
 
 interface OptionRowProps extends OptionFaceProps {
-  /** The label, wrapped in the part that names the option for the library. */
+  /** The option label wrapped in the library's item-text primitive. */
   readonly label: ReactNode;
-  /** The same label as plain text, which keeps room for its bold form. */
+  /** Plain-text copy of the label used to reserve width for its bold selected state without layout shift. */
   readonly text: string | undefined;
 }
 
 interface OptionIconProps {
-  /** The icon to draw. */
+  /** The icon to render. */
   readonly icon: LucideIcon;
-  /** The colour of a maker or a product, which the icon has while the option is chosen. */
+  /** Brand or product color applied to the icon while the option is selected. */
   readonly color?: IconColor;
-  /** Draws it larger and on a ground, for an option with a description. */
+  /** Renders a larger icon inside a subtle tile to pair with two-line options that have a description. */
   readonly isBesideLines: boolean;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 

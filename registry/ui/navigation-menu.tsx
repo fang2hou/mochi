@@ -53,7 +53,7 @@ const texts: UiTexts<"label" | "open" | "title"> = {
 };
 
 type Styled<Props> = Omit<Props, "className"> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -102,15 +102,15 @@ function useFolded(place: RefObject<HTMLElement | null>, locale: string) {
 export interface NavigationMenuProps extends Styled<
   Omit<Base.Root.Props<string>, "render" | "style">
 > {
-  /** The name of the navigation, for a screen reader. */
+  /** The accessible name of the navigation landmark. */
   readonly label?: string;
-  /** Your own words for the button that opens the drawer where the row has no room. */
+  /** Overrides the default label of the button that opens the overflow drawer on narrow viewports. */
   readonly openLabel?: string;
-  /** Your own words for the title of that drawer. */
+  /** Overrides the default text for the overflow drawer title. */
   readonly drawerTitle?: string;
-  /** Which edge of the trigger the panel lines up with. */
+  /** Which edge of the trigger the dropdown panel aligns with. */
   readonly align?: Base.Positioner.Props["align"];
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
 }
 
@@ -215,7 +215,7 @@ export function NavigationMenuList({
 }
 
 export interface NavigationMenuItemProps extends Styled<ComponentProps<"li">> {
-  /** Names the item, so that the app can open it by the `value` of the menu. */
+  /** Unique item identifier used to control the open item via the menu's `value`. */
   readonly value?: string;
 }
 
@@ -280,7 +280,7 @@ export function NavigationMenuTrigger({
 export interface NavigationMenuContentProps extends Styled<
   ComponentProps<"div">
 > {
-  /** How many links stand side by side in the panel. In the drawer it is always one. */
+  /** Number of link columns in the desktop panel; the mobile drawer always uses a single column. */
   readonly columns?: number;
 }
 
@@ -319,13 +319,13 @@ export function NavigationMenuContent({
 }
 
 export interface NavigationMenuLinkProps extends PartProps<"a"> {
-  /** Marks the link to the page one is on. */
+  /** Marks the link matching the current page. */
   readonly active?: boolean;
-  /** Closes the panel or the drawer once the link is pressed. */
+  /** Closes the dropdown panel or drawer when the link is clicked. */
   readonly closeOnClick?: boolean;
-  /** The icon before the name of the link. */
+  /** Icon displayed before the link label. */
   readonly icon?: LucideIcon;
-  /** What one finds there, as a second line in the panel. */
+  /** Secondary description line shown below the link label inside a panel. */
   readonly description?: ReactNode;
 }
 

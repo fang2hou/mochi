@@ -74,9 +74,9 @@ export function ButtonPair({
   first,
   second,
 }: {
-  /** The button at the left, with its icon at the left of the text. Where there is no room it shows its icon alone. */
+  /** The left button, placing its icon before the label and collapsing to icon-only when space is tight. */
   readonly first: PairButton;
-  /** The button at the right, with its icon at the right. It always shows its text. */
+  /** The right button, placing its icon after the label and always keeping its text visible. */
   readonly second: PairButton;
 }) {
   const row = useRef<HTMLDivElement>(null);

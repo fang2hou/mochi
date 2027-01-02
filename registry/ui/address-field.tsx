@@ -7,21 +7,21 @@ import { AddressPostalCode } from "./address-postal-code";
 import { Address, type AddressProps } from "./address-root";
 
 export interface AddressFieldProps extends Omit<AddressProps, "children"> {
-  /** Asks for the postal code. Without it the `country` decides. */
+  /** Shows the postal code field. By default, visibility follows the `country` rules. */
   readonly postalCode?: boolean;
-  /** The label over the line with the places and the number. */
+  /** The label above the administrative places and street number row. */
   readonly label?: ReactNode;
-  /** What to know before typing, below the line with the places. An error takes its place. */
+  /** Helper text shown below the places row before input. Replaced by any validation error. */
   readonly description?: ReactNode;
-  /** What to know before typing the postal code, below its field. */
+  /** Helper text shown below the postal code field before input. */
   readonly postalCodeDescription?: ReactNode;
-  /** What is wrong with the postal code, shown below its field. */
+  /** Validation error message shown below the postal code field. */
   readonly postalCodeError?: string;
-  /** What is wrong with the places or the number, shown below their line. */
+  /** Validation error message for the places or street number, shown below that row. */
   readonly error?: string;
-  /** What is wrong with the building, shown below its field. */
+  /** Validation error message shown below the building field. */
   readonly buildingError?: string;
-  /** An example in the empty field for the building. */
+  /** Example text shown when the building field is empty. */
   readonly buildingPlaceholder?: string;
 }
 

@@ -16,19 +16,22 @@ export interface ToggleProps<Value extends string> extends Omit<
   BaseToggle.Props<Value>,
   "className"
 > {
-  /** What it turns on, for a screen reader, where it shows only an icon. It then is a square. */
+  /** The accessible name for an icon-only toggle, which also renders the button as a square. */
   readonly label?: string;
-  /** `outline` has a line around it, `quiet` a ground, and `plain` neither until it is pointed at or on. */
+  /**
+   * Visual style: `outline` adds a border, `quiet` adds a subtle background, and `plain` shows neither until hovered or
+   * pressed.
+   */
   readonly tone?: ToggleTone;
-  /** `regular` in most places, `small` and `compact` for bars, `tiny` inside another control. */
+  /** Use `regular` in most places, `small` or `compact` in toolbars, and `tiny` inside another control. */
   readonly size?: ToggleSize;
-  /** Before the text, such as an icon. */
+  /** Content placed before the input text, such as an icon. */
   readonly leading?: ReactNode;
-  /** The filled form of the icon, shown while it is on. */
+  /** An alternate filled icon displayed while pressed. */
   readonly pressedIcon?: ReactNode;
-  /** How many there are of it, beside the icon or the name, such as likes. */
+  /** A numeric counter beside the icon or label, such as a like count. */
   readonly count?: number;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 
@@ -84,11 +87,14 @@ export interface ToggleGroupProps<Value extends string> extends Omit<
   BaseToggleGroup.Props<Value>,
   "className"
 > {
-  /** What the toggles are for, for a screen reader. */
+  /** The accessible name describing the toggle group. */
   readonly label: string;
-  /** Puts the toggles on one shared ground, as in the toolbar of an editor. Otherwise they stand apart and wrap. */
+  /**
+   * Places the toggles inside a shared background container, like an editor toolbar. By default, items stay separate
+   * and wrap.
+   */
   readonly joined?: boolean;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 }
 

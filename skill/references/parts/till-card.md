@@ -11,26 +11,26 @@ Files: `till-card.tsx`, `till-card.css`. Comes with: `card-face`, `feedback`, `i
 ## Components
 
 - `TillCard`: plus the props of `<div>`, `CardLook`
-  - `value?: string`: Names the card in a `CardWallet`.
-  - `open?: boolean`: Draws the slip with the code out from under the card, and back.
-  - `defaultOpen?: boolean`: Shows the slip with the code at the beginning.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when the slip is drawn out or goes back.
-  - `codeNote?: ReactNode`: A line below the number, such as a PIN or when the code changes.
-  - `copyLabel?: string`: Your own words for the button that copies the number.
-  - `copiedLabel?: string`: Your own words for the state once the number is copied.
-  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
-  - `selected?: boolean`: Draws a line around the card that has been chosen.
-  - `number: string`: The number of the card, below its code, with a button that copies it.
-  - `code?: string`: What the code says, where that is not the number itself.
-  - `format?: ScanCodeFormat`: `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text.
-  - `groups?: readonly number[]`: How many digits of the number stand together, such as `[4, 4, 4]`.
+  - `value?: string`: Unique identifier for this card inside a `CardWallet`.
+  - `open?: boolean`: The controlled open state of the code slip sliding out from beneath the card.
+  - `defaultOpen?: boolean`: Shows the code slip initially, when uncontrolled.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new open state when the code slip slides out or retracts.
+  - `codeNote?: ReactNode`: Helper text below the card number, such as a PIN or code refresh notice.
+  - `copyLabel?: string`: Overrides the default label of the copy number button.
+  - `copiedLabel?: string`: Overrides the default text for the copied confirmation state.
+  - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
+  - `selected?: boolean`: Draws a selection border around the card.
+  - `number: string`: The card number shown below the barcode or QR code, paired with a copy button.
+  - `code?: string`: The raw payload encoded in the barcode or QR code when different from the visible card number.
+  - `format?: ScanCodeFormat`: `bar` renders retail-compatible Code 128 for ASCII letters and digits; `qr` encodes arbitrary text.
+  - `groups?: readonly number[]`: Digit grouping lengths for formatting the card number, such as `[4, 4, 4]`.
 - `CardWallet`: plus the props of `<div>`
-  - `value?: string | undefined`: The `value` of the card that is drawn out, or `undefined` for none.
-  - `defaultValue?: string`: The `value` of the card that is drawn out at the beginning.
-  - `onValueChange?: (value: string | undefined) => void`: Called with the card that is drawn out, or with `undefined` when it goes back.
-  - `action?: ReactNode`: On the front of the pocket, such as a button that links one more card. Without it there is no pocket.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `children: ReactNode`: The `MemberCard`, `GiftCard` or `TillCard` elements, each as a direct child and with a `value`.
+  - `value?: string | undefined`: The `value` of the currently pulled-out card, or `undefined` when all cards are tucked in.
+  - `defaultValue?: string`: The `value` of the card pulled out initially, when uncontrolled.
+  - `onValueChange?: (value: string | undefined) => void`: Called with the newly pulled-out card value, or `undefined` when returned to the wallet.
+  - `action?: ReactNode`: Content on the front pocket, such as a button to link another card. Omit it to hide the pocket.
+  - `label?: string`: Overrides the default accessible name.
+  - `children: ReactNode`: Direct `MemberCard`, `GiftCard`, or `TillCard` children, each with a `value`.
 
 ## Types
 

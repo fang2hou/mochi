@@ -60,35 +60,38 @@ export interface AvailabilityProps extends Omit<
   ComponentProps<"div">,
   "children" | "onChange"
 > {
-  /** Midnight of each day shown, in milliseconds. Where they have no room they scroll sideways. */
+  /** Start-of-day timestamps in Unix milliseconds for each displayed column, scrolling horizontally on overflow. */
   readonly days: readonly number[];
-  /** The first hour shown, from 0 to 24. */
+  /** The first visible hour of the grid, from 0 to 24. */
   readonly from?: number;
-  /** The last hour shown, from 0 to 24. */
+  /** The last visible hour of the grid, from 0 to 24. */
   readonly to?: number;
-  /** The people whose calendars lie over the days, each with the times at which they are busy. */
+  /** Participants overlaid on the grid, each with their busy time intervals. */
   readonly people: readonly AvailabilityPerson[];
-  /** How long the meeting is, in minutes. A press takes a time of this length. */
+  /** The meeting duration in minutes selected when pressing a time slot. */
   readonly minutes?: number;
-  /** The time that is chosen, with its `start` and `end`. */
+  /** The selected time slot, containing `start` and `end`. */
   readonly value?: TimeRange | undefined;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (range: TimeRange) => void;
-  /** Times to suggest, which shine out of those that are free for everybody. */
+  /** Suggested time ranges highlighted among the mutually available slots. */
   readonly proposals?: readonly TimeRange[];
-  /** A second clock for somebody elsewhere, at the other side of the days. */
+  /** A secondary time zone axis displayed along the opposite edge of the grid. */
   readonly zone?: AvailabilityZone;
-  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
+  /** The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering. */
   readonly timeZone?: string;
-  /** Lets an ordinary wheel move it sideways. Off by itself, so that one can scroll past it. */
+  /**
+   * Maps vertical mouse wheel scrolling to horizontal movement. Defaults to `false` so vertical page scrolling passes
+   * smoothly over it.
+   */
   readonly wheelSideways?: boolean;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for a time at which everybody is free. */
+  /** Overrides the default text for slots where everyone is available. */
   readonly freeText?: string;
-  /** Your own words for a time at which one person is busy, with the name in it. */
+  /** Overrides the default text for slots where one person is busy, including their name. */
   readonly oneText?: string;
-  /** Your own words for a time at which several are busy, with their number in it. */
+  /** Overrides the default text for slots where multiple people are busy, including the count. */
   readonly severalText?: string;
 }
 

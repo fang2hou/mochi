@@ -11,15 +11,15 @@ Files: `change-in-text.tsx`, `change-in-text.css`. Comes with: `change-context`,
 ## Components
 
 - `ProposedChanges`: plus the props of `<div>`
-  - `current?: string | undefined`: The id of the change in hand, whose reason and buttons are open. Several places may have the same id.
-  - `onCurrentChange?: (id: string | undefined) => void`: Called with the id of the change that was pressed, or `undefined` when it is closed.
-  - `lit?: string | undefined`: The id of the change that is lit, such as the one whose row in a list is under the pointer.
-  - `onPoint?: (id: string | undefined) => void`: Called with the id of the change the pointer rests on, or `undefined` once it has left.
-  - `form?: ChangeForm`: `paragraph` lays one ground under the whole passage, with both versions in the text and the reason and the buttons below it. `card` shows the new words below the old ones, `bar` both in the text with a small bar under them.
-  - `showsKeys?: boolean`: Shows the keys of `changeKeys` in the tooltips.
+  - `current?: string | undefined`: The ID of the active change, whose reason and buttons are shown. Multiple places can share the same ID.
+  - `onCurrentChange?: (id: string | undefined) => void`: Called with the ID of the clicked change, or `undefined` when it closes.
+  - `lit?: string | undefined`: The ID of the highlighted change, such as the one whose list row is hovered.
+  - `onPoint?: (id: string | undefined) => void`: Called with the ID of the change under the pointer, or `undefined` when the pointer leaves.
+  - `form?: ChangeForm`: `paragraph` highlights the whole passage, with both versions inline and the actions below. `card` shows the new text below the old one. `bar` shows both versions inline with a small bar.
+  - `showsKeys?: boolean`: Shows the `changeKeys` shortcuts in tooltips.
 - `ChangeSlot`
-  - `of: string`: The id of the change whose card opens here.
-  - `colSpan?: number`: Makes it a row of a table that goes over so many columns.
+  - `of: string`: The ID of the change whose card opens here.
+  - `colSpan?: number`: Renders the slot as a table row that spans this many columns.
 
 ## Types
 

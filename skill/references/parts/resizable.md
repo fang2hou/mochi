@@ -13,26 +13,26 @@ Files: `resizable.tsx`, `resizable.css`. Comes with: `panel-group`, `panel-line`
 ## Components
 
 - `ResizablePanelGroup`: plus the props of `<div>`
-  - `orientation?: PanelsOrientation`: How the panels lie: `horizontal` side by side, `vertical` one above the other.
-  - `storageKey?: string`: Remembers the sizes in this browser under this name.
+  - `orientation?: PanelsOrientation`: Panel arrangement: `horizontal` places panels side by side, and `vertical` stacks them.
+  - `storageKey?: string`: Persists panel sizes in browser storage under this key.
 - `ResizablePanel`: plus the props of `<div>`
-  - `defaultSize?: PanelSize`: The size it begins with, in pixels or as a share such as `30%`. Without one it takes what the others leave.
-  - `minSize?: PanelSize`: The least size, in pixels or as a share of the group.
-  - `maxSize?: PanelSize`: The greatest size, in pixels or as a share of the group.
-  - `collapsible?: boolean`: Lets the panel fold once it is drawn well below its least size: to nothing, or to its `collapsedSize`.
-  - `collapsedSize?: number`: What is left of the panel once it is folded, in pixels, such as a rail of icons. The box then says `data-collapsed` for your CSS.
-  - `collapsed?: boolean`: Folds and opens the panel from outside. Opened again it has the size it had.
-  - `onCollapsedChange?: (collapsed: boolean) => void`: Called once when it folds and once when it opens, also while the line is still held.
-  - `size?: PanelSize`: The size in pixels or as a share, where the app keeps it. At `collapsedSize` or below the panel is folded.
-  - `onSizeChange?: (size: number) => void`: Called with the size in pixels at every step while the line is drawn.
-  - `onSizeCommitted?: (size: number) => void`: Called once with the size in pixels when the hand has let go or a key was pressed.
+  - `defaultSize?: PanelSize`: The initial size, in pixels or as a percentage such as `30%`. Defaults to sharing the remaining space.
+  - `minSize?: PanelSize`: The minimum size, in pixels or as a percentage of the group.
+  - `maxSize?: PanelSize`: The maximum size, in pixels or as a percentage of the group.
+  - `collapsible?: boolean`: Allows collapsing the panel when dragged well past its minimum size, down to zero or `collapsedSize`.
+  - `collapsedSize?: number`: The remaining width or height when collapsed, in pixels, such as for an icon rail. Sets `data-collapsed` on the root element for styling.
+  - `collapsed?: boolean`: Controls the collapsed state externally. Reopening restores the previous size.
+  - `onCollapsedChange?: (collapsed: boolean) => void`: Called when the panel collapses or expands, including mid-drag.
+  - `size?: PanelSize`: The controlled size, in pixels or as a percentage. Values at or below `collapsedSize` collapse the panel.
+  - `onSizeChange?: (size: number) => void`: Called continuously with the size in pixels while dragging the divider.
+  - `onSizeCommitted?: (size: number) => void`: Called once with the size in pixels when dragging ends or after a keyboard resize.
 - `ResizablePanelHeader`: plus the props of `<div>`
-  - `action?: ReactNode`: What stands at the end, such as the button that folds the panel.
+  - `action?: ReactNode`: Trailing content in the header, such as a collapse button.
 - `ResizableHandle`: plus the props of `<div>`
-  - `label?: string`: The name of the line, for a screen reader.
-  - `showLine?: boolean`: Draws the line. Turn it off where the grounds of the panels part them already.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `onHeldChange?: (held: boolean) => void`: Called with `true` when the line is taken and with `false` when it is let go.
+  - `label?: string`: The accessible name of the resize divider.
+  - `showLine?: boolean`: Renders a visible divider line; disable it when distinct panel backgrounds already separate them.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `onHeldChange?: (held: boolean) => void`: Called with `true` when dragging starts and `false` when released.
 
 ## Types
 

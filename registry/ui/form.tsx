@@ -45,20 +45,20 @@ export type FormProps<Values extends FormValues = FormValues> = Omit<
   "className" | "errors" | "onFormSubmit"
 > & {
   /**
-   * Called with all values once every field is right, and may return a promise. Return errors to show them, or `false`
-   * when nothing was sent.
+   * Called with all values once validation passes; may be async. Return field errors to display them, or `false` if
+   * nothing was sent.
    */
   readonly onFormSubmit?: (
     values: Values,
     details: BaseForm.SubmitEventDetails,
   ) => FormReply | Promise<FormReply>;
-  /** Errors the app has found elsewhere, by the names of the fields. */
+  /** External validation errors keyed by field name. */
   readonly errors?: FormErrors;
-  /** Called with what `onFormSubmit` has thrown. The form then shows `failedText`. */
+  /** Called with any error thrown by `onFormSubmit`, after which the form displays `failedText`. */
   readonly onFailure?: (error: unknown) => void;
-  /** Your own words for the message when sending has failed. */
+  /** Overrides the default text for the submission failure message. */
   readonly failedText?: ReactNode;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -221,7 +221,7 @@ export function Form<Values extends FormValues = FormValues>({
 }
 
 export interface FormRowProps extends ComponentProps<"div"> {
-  /** The least width of a field, in pixels, before they stand below each other. */
+  /** The minimum field width, in pixels, before fields wrap onto separate lines. */
   readonly least?: number;
 }
 
@@ -244,7 +244,7 @@ export function FormRow({
 }
 
 export interface FormActionsProps extends ComponentProps<"div"> {
-  /** Where in the form the buttons stand. */
+  /** Aligns the action buttons to the start, center, or end of the form. */
   readonly align?: "start" | "center" | "end";
 }
 
@@ -267,7 +267,7 @@ export interface FormSubmitProps extends Omit<
   FeedbackButtonProps,
   "feedback" | "tone" | "type"
 > {
-  /** `primary` for the one button that sends; another tone where it stands beside something more important. */
+  /** `primary` for the main submit button, or a quieter tone when paired with a more prominent action. */
   readonly tone?: FeedbackButtonProps["tone"];
 }
 

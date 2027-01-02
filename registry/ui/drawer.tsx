@@ -26,7 +26,7 @@ import { type UiTexts, useUiText } from "./ui-text";
 import { classes } from "./part";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -53,7 +53,7 @@ const SideContext = createContext<DrawerSide>("right");
 export type DrawerProps = Readonly<
   Omit<ComponentProps<typeof BaseDrawer.Root>, "children" | "swipeDirection">
 > & {
-  /** The edge it comes from and is swiped back to; `bottom` is the sheet of a phone. */
+  /** The edge the drawer slides in from and swipes back toward; `bottom` renders a mobile sheet. */
   readonly side?: DrawerSide;
   /** The trigger and the `DrawerContent`. */
   readonly children?: ReactNode;
@@ -87,13 +87,12 @@ export type DrawerContentProps = Styled<
   ComponentProps<typeof BaseDrawer.Popup>
 > & {
   /**
-   * `large` for a record with its form or a table: 640 px wide at the side instead of 420, 960 as a sheet instead of
-   * 640.
+   * `large` fits detailed forms or tables: 640 px wide on the side (vs. 420) and 960 px as a bottom sheet (vs. 640).
    */
   readonly size?: DrawerSize;
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer;
-  /** Adds classes to the layer that dims the page behind it. */
+  /** Adds CSS classes to the backdrop overlay behind the popup. */
   readonly backdropClassName?: string;
 };
 
@@ -238,7 +237,7 @@ export function DrawerFooter({ className, ...rest }: DrawerFooterProps) {
 export type DrawerCloseProps = Styled<
   ComponentProps<typeof BaseDrawer.Close>
 > & {
-  /** The name of the button that closes it, for a screen reader. With `render` the button and its text are yours. */
+  /** The accessible name of the close button. When using `render`, you provide the button and its label yourself. */
   readonly label?: string;
 };
 

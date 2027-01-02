@@ -205,32 +205,6 @@ export default {
     alsoTakes: "Accepte aussi les props de",
     builtOn: "Basé sur",
     newTab: "documentation de Base UI, s’ouvre dans un nouvel onglet",
-    commonProps: {
-      open: "Indique si l’élément est ouvert. À associer à onOpenChange pour le contrôler vous-même.",
-      defaultOpen: "Ouvert au départ ou non.",
-      onOpenChange: "Appelé à l’ouverture et à la fermeture.",
-      modal:
-        "Bloque ou non la page en arrière-plan tant que l’élément est ouvert.",
-      checked:
-        "Indique si l’option est activée. À associer à onCheckedChange pour la contrôler vous-même.",
-      defaultChecked: "Activée au départ ou non.",
-      onCheckedChange: "Appelé quand l’option est activée ou désactivée.",
-      pressed:
-        "Indique si le bouton est enfoncé. À associer à onPressedChange pour le contrôler vous-même.",
-      defaultPressed: "Enfoncé au départ ou non.",
-      onPressedChange: "Appelé quand le bouton est enfoncé ou relâché.",
-      value: "Valeur actuelle.",
-      defaultValue:
-        "Valeur initiale ; le composant gère ensuite les changements.",
-      onValueChange: "Appelé avec la nouvelle valeur à chaque changement.",
-      itemValue: "Valeur qui identifie cet élément.",
-      multiple:
-        "Permet ou non d’en sélectionner ou d’en ouvrir plusieurs à la fois.",
-      min: "Valeur minimale.",
-      max: "Valeur maximale.",
-      step: "Écart entre deux valeurs.",
-      disabled: "Désactive ou non les interactions.",
-    },
     code: "Voir le code",
     marksNotice:
       "Ces pages montrent des exemples et non un vrai service de paiement. Les logos appartiennent à leurs propriétaires, remplacez-les en production par les visuels officiels selon les règles de chaque marque.",

@@ -39,17 +39,17 @@ const useSourceText = (label: string | undefined) =>
   ).label;
 
 export interface InlineCitationProps {
-  /** The source with its title, its place in it, an excerpt and its address. */
+  /** Citation metadata including title, section location, excerpt, and URL. */
   readonly source: Source;
-  /** Its place in the list under the answer, counted from 1. */
+  /** One-based citation index matching the reference list below the response. */
   readonly number: number;
-  /** The side the card with the source opens on. */
+  /** Preferred side of the trigger where the source preview popup opens. */
   readonly side?: PreviewCardContentProps["side"];
-  /** Your own words for a source, for a screen reader. */
+  /** Overrides the default accessible text for a citation. Read by screen readers. */
   readonly label?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
 }
 
@@ -118,9 +118,9 @@ export interface SourceListProps extends Omit<
   ComponentProps<"section">,
   "children"
 > {
-  /** The sources in the order of their numbers. */
+  /** Cited sources ordered by their reference number. */
   readonly sources: readonly Source[];
-  /** The heading over the sources, in place of the built-in one. */
+  /** Heading text above the source list, replacing the built-in heading. */
   readonly label?: string;
 }
 

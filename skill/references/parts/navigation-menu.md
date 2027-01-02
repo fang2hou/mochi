@@ -13,30 +13,30 @@ Files: `navigation-menu.tsx`, `navigation-menu.css`. Comes with: `button`, `coll
 ## Components
 
 - `NavigationMenu`: plus the props of Base UI [`NavigationMenu.Root`](https://base-ui.com/react/components/navigation-menu#root)
-  - `label?: string`: The name of the navigation, for a screen reader.
-  - `openLabel?: string`: Your own words for the button that opens the drawer where the row has no room.
-  - `drawerTitle?: string`: Your own words for the title of that drawer.
-  - `align?: "start" | "center" | "end"`: Which edge of the trigger the panel lines up with.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
-  - `className?: string`: Adds classes to its outermost element.
+  - `label?: string`: The accessible name of the navigation landmark.
+  - `openLabel?: string`: Overrides the default label of the button that opens the overflow drawer on narrow viewports.
+  - `drawerTitle?: string`: Overrides the default text for the overflow drawer title.
+  - `align?: "start" | "center" | "end"`: Which edge of the trigger the dropdown panel aligns with.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
+  - `className?: string`: Adds CSS classes to the root element.
   - `value?: Value | null`, from Base UI: The controlled value of the navigation menu item that should be currently open.
   - `defaultValue?: Value | null`, from Base UI: The uncontrolled value of the item that should be initially selected.
   - `onValueChange?: (value: Value | null, eventDetails: NavigationMenu.Root.ChangeEventDetails) => void`, from Base UI: Callback fired when the value changes.
 - `NavigationMenuList`: plus the props of `<ul>`
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `NavigationMenuItem`: plus the props of `<li>`
-  - `value?: string`: Names the item, so that the app can open it by the `value` of the menu.
-  - `className?: string`: Adds classes to its outermost element.
+  - `value?: string`: Unique item identifier used to control the open item via the menu's `value`.
+  - `className?: string`: Adds CSS classes to the root element.
 - `NavigationMenuTrigger`: plus the props of `<button>`
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `NavigationMenuContent`: plus the props of `<div>`
-  - `columns?: number`: How many links stand side by side in the panel. In the drawer it is always one.
-  - `className?: string`: Adds classes to its outermost element.
+  - `columns?: number`: Number of link columns in the desktop panel; the mobile drawer always uses a single column.
+  - `className?: string`: Adds CSS classes to the root element.
 - `NavigationMenuLink`: plus the props of `<a>` and `render`
-  - `active?: boolean`: Marks the link to the page one is on.
-  - `closeOnClick?: boolean`: Closes the panel or the drawer once the link is pressed.
-  - `icon?: LucideIcon`: The icon before the name of the link.
-  - `description?: ReactNode`: What one finds there, as a second line in the panel.
+  - `active?: boolean`: Marks the link matching the current page.
+  - `closeOnClick?: boolean`: Closes the dropdown panel or drawer when the link is clicked.
+  - `icon?: LucideIcon`: Icon displayed before the link label.
+  - `description?: ReactNode`: Secondary description line shown below the link label inside a panel.
 
 ## Sample
 

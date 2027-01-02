@@ -39,27 +39,29 @@ export interface FileDropProps
       | "type"
       | "value"
     > {
-  /** The files that are there, for a form that sends them. They are listed below unless there are `children`. */
+  /**
+   * The controlled list of files for form submission, rendered as a list below unless custom `children` are provided.
+   */
   readonly value?: readonly File[] | undefined;
-  /** The files it begins with. */
+  /** The initial files, when uncontrolled. */
   readonly defaultValue?: readonly File[];
-  /** Called with all files that are there whenever one is added or removed. */
+  /** Called with the full list of files whenever a file is added or removed. */
   readonly onValueChange?: (value: readonly File[]) => void;
-  /** Called with the new files that keep to the limits. The others are listed with the reason. */
+  /** Called with newly added files that pass validation. Rejected files are listed automatically with their reasons. */
   readonly onFiles?: (files: readonly File[]) => void;
-  /** The kinds of files it takes, as in HTML: `.pdf, image/*`. */
+  /** Accepted file types in standard HTML format, such as `.pdf, image/*`. */
   readonly accept?: string;
-  /** The largest size of one file, in bytes. */
+  /** The maximum allowed size of a single file, in bytes. */
   readonly maxBytes?: number;
-  /** Takes several files instead of one. */
+  /** Allows selecting multiple files instead of one. */
   readonly multiple?: boolean;
-  /** One `Attachment` for each file, in place of the list it draws itself. */
+  /** Custom `Attachment` items for each file, replacing the built-in file list. */
   readonly children?: ReactNode;
-  /** The words in the field that ask for a file, in place of the built-in ones. */
+  /** Overrides the default prompt text inside the drop zone. */
   readonly label?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: React.CSSProperties;
 }
 

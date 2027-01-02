@@ -55,19 +55,22 @@ export type { DayRange, RangeUnit } from "./calendar-days";
 
 // What a calendar and the field that opens one have in common.
 export interface CalendarOptions {
-  /** The first day that can be chosen, as `2026-04-01`. */
+  /** The earliest selectable date in ISO format, such as `2026-04-01`. */
   readonly min?: string;
-  /** The last day that can be chosen, as `2026-04-30`. */
+  /** The latest selectable date in ISO format, such as `2026-04-30`. */
   readonly max?: string;
-  /** Says which days are taken. They stay in view and cannot be chosen; only a stay counted in nights may end on one. */
+  /**
+   * Returns `true` for booked or blocked dates, keeping them visible but unselectable except as the checkout date of a
+   * stay counted in nights.
+   */
   readonly unavailable?: (day: string) => boolean;
-  /** A few letters below each day, such as its price. */
+  /** Returns a short annotation shown under a date cell, such as a nightly rate. */
   readonly dayNote?: (day: string) => string | undefined;
-  /** Shows the button that empties the choice. */
+  /** Shows a button to clear the current selection. */
   readonly clearable?: boolean;
-  /** The first day of the week, from 0 for Sunday. Without it the language decides. */
+  /** The first day of the week, starting at 0 for Sunday. Defaults to the locale convention. */
   readonly weekStart?: Weekday;
-  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
+  /** The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale. */
   readonly locale?: string;
 }
 
@@ -83,35 +86,32 @@ export interface DayChoice {
 }
 
 export interface RangeChoice {
-  /** `range` asks for a first and a last day. Two months stand side by side where there is room. */
+  /** Enables start-and-end date selection with `range`, displaying two months side by side when space permits. */
   readonly mode: "range";
   /**
-   * `nights` counts a stay from the day of arrival to the day of departure, one night at least; `days` counts both
-   * days.
+   * How ranges are counted: `nights` measures arrival to departure (minimum one night), while `days` includes both
+   * endpoints.
    */
   readonly unit?: RangeUnit;
-  /** The first and the last day, where the app keeps them. */
+  /** The controlled start and end dates. */
   readonly value?: DayRange | undefined;
-  /** The first and the last day it begins with. */
+  /** The initial start and end dates, when uncontrolled. */
   readonly defaultValue?: DayRange;
-  /** Called once both days are chosen, or with two empty ones when the range is cleared. */
+  /** Called once both dates are selected, or with empty dates when cleared. */
   readonly onValueChange?: (value: DayRange) => void;
-  /**
-   * The former name of `onValueChange`.
-   * @deprecated It is `onValueChange` now.
-   */
+  /** Deprecated alias for `onValueChange`. */
   readonly onChange?: (value: DayRange) => void;
 }
 
 // The value in a form: a day as it is, a range "2026-12-07/2026-12-09".
 export interface DayFormProps {
-  /** The name under which the form sends the value. */
+  /** The field name submitted with form data. */
   readonly name?: string;
-  /** Has to be filled in before the form can be sent. */
+  /** Requires a value before the form can be submitted. */
   readonly required?: boolean;
-  /** Marks the value as wrong, also for a screen reader. */
+  /** Marks the control as invalid visually and for screen readers. */
   readonly invalid?: boolean;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
 }
 
@@ -120,15 +120,15 @@ interface CalendarOwnProps
     CalendarOptions,
     DayFormProps,
     Omit<ComponentProps<"div">, "children" | "defaultValue" | "onChange"> {
-  /** Leads to the one day the Tab key reaches, to move the focus into the calendar. */
+  /** Ref attached to the currently tabbable day button for programmatic focus. */
   readonly dayRef?: Ref<HTMLButtonElement>;
-  /** Your own words for the button to the previous month. */
+  /** Overrides the default label of the previous month button. */
   readonly previousLabel?: string;
-  /** Your own words for the button to the next month. */
+  /** Overrides the default label of the next month button. */
   readonly nextLabel?: string;
-  /** Your own words for the button that goes to today. */
+  /** Overrides the default label of the button that jumps to today. */
   readonly todayLabel?: string;
-  /** Your own words for the button that empties the choice. */
+  /** Overrides the default label of the clear button. */
   readonly clearLabel?: string;
 }
 
@@ -339,13 +339,13 @@ interface CalendarSheetProps
   extends
     CalendarOptions,
     Omit<CalendarOwnProps, "name" | "required" | keyof CalendarOptions> {
-  /** Chooses a first and a last day instead of one. */
+  /** Enables date range selection instead of a single date. */
   readonly isRange: boolean;
-  /** What a range counts: `days`, or `nights` for a stay from the day of arrival to the day of departure. */
+  /** The range counting mode: `days` for inclusive dates, or `nights` for arrival-to-departure stays. */
   readonly unit?: RangeUnit | undefined;
-  /** The days that are chosen; for a single day `from` and `to` are the same. */
+  /** The selected date range; single-date selections set `from` and `to` to the same date. */
   readonly days: DayRange;
-  /** Called with the first and the last day after every choice. */
+  /** Called with the updated start and end dates on every selection. */
   readonly onDays: (days: DayRange) => void;
 }
 

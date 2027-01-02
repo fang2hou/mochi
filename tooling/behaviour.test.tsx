@@ -1445,6 +1445,56 @@ test("a person has one drawing, on a server too and when the picture fails", () 
     expect(fromServer("broken-picture")).toContain(one!);
   }));
 
+const moving = { options: { reducedMotion: "no-preference" } } as const;
+
+// Runs in the page: what the case does in its first frames, or in those after a change of the box around it.
+async function firstFrames([name, style]: readonly [
+  CaseName | undefined,
+  Readonly<Record<string, string>>,
+]) {
+  if (name !== undefined) {
+    window.behaviour.leave();
+    window.behaviour.show(name);
+  }
+  const around = () => document.getElementById("around");
+  while (around() === null) await new Promise((done) => setTimeout(done));
+  Object.assign(around()!.style, style);
+  for (let frame = 0; frame < 2; frame += 1)
+    await new Promise(requestAnimationFrame);
+  const form = around()!
+    .querySelector("[data-form]")
+    ?.getAttribute("data-form");
+  return [form, around()!.getAnimations({ subtree: true }).length > 0];
+}
+
+test("a row of names moves when they fold, and never when it appears", () =>
+  on(
+    "short names",
+    async (page) => {
+      const row = (style: Record<string, string>, name?: CaseName) =>
+        page.evaluate(firstFrames, [name, style] as const);
+      expect(await row({}, "short names")).toEqual(["full", false]);
+      expect(await row({ width: "500px" })).toEqual(["full", false]);
+      expect(await row({ width: "120px" })).toEqual(["short", true]);
+      await row({ display: "none", width: "600px" });
+      expect(await row({ display: "" })).toEqual(["full", false]);
+    },
+    moving,
+  ));
+
+test("a slider and a queue of messages stand finished when they appear", () =>
+  on(
+    "first places",
+    async (page) => {
+      const seen = await page.evaluate(firstFrames, [
+        "first places",
+        {},
+      ] as const);
+      expect(seen[1]).toBe(false);
+    },
+    moving,
+  ));
+
 test("the buttons of a card go below its text in the document too, and keep the focus", () =>
   on("card actions", async (page) => {
     const order = (wanted: string) =>

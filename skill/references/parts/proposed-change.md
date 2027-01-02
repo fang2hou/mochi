@@ -13,52 +13,52 @@ Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, 
 ## Components
 
 - `ChangedText`: plus the props of `<span>`
-  - `before: string`: The words that go. Empty for a passage that is new.
-  - `after: string`: The words that come. Empty for a passage that goes.
-  - `whole?: boolean`: Exchanges the text as one and not word by word, for a value such as a date.
-  - `show?: "both" | "before" | "after"`: `both` versions in one, or only the words `before` or `after`, each with what differs marked.
+  - `before: string`: The removed text. Pass an empty string for newly added passages.
+  - `after: string`: The added text. Pass an empty string for deleted passages.
+  - `whole?: boolean`: Replaces the text as a single block instead of word by word. Use it for atomic values such as dates.
+  - `show?: "both" | "before" | "after"`: Shows `both` versions, or only the `before` or `after` text, with the differences marked.
 - `ChangeReason`
-  - `own: boolean`: Says that the user has written the passage, in place of the sign of the agent.
-  - `ownText: string`: The words of the badge that says so.
-  - `className?: string`: Classes of the card it stands in.
-  - `children: ReactNode`: Why the agent proposes it.
+  - `own: boolean`: Shows the badge for text written by the user instead of the agent icon.
+  - `ownText: string`: The text of that badge.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `children: ReactNode`: The agent's explanation or source for proposing the change.
 - `ProposedChange`: plus the props of `<div>`
-  - `id?: string`: In a `ProposedChanges`, the name by which `current` finds it. Places that belong together have the same.
-  - `before: string`: The passage as it is now. Empty for one that is new.
-  - `after: string`: The passage as the agent proposes it. Empty for one that goes.
-  - `unit?: ChangeUnit`: What the passage is, so that the buttons name it, as in “Take this sentence”.
-  - `reason?: ReactNode`: Why the agent proposes it, or what it follows from.
-  - `own?: boolean`: Marks a passage the user has written by hand. Leave it out of `onTakeAll`, so that only its own button changes it.
-  - `state?: "open" | "taken" | "left"`: `taken` and `left` show the passage as it was decided.
-  - `working?: boolean`: Says that the agent is at work on the passage. It can be read and not be opened.
-  - `onTake: (edited?: string) => void`: Called when the change is taken, with the words of the user where they edited the suggestion.
-  - `onLeave: () => void`: Called when the change is left.
-  - `editable?: boolean`: Lets the user edit the suggestion before taking it. Only in a `ProposedChanges`.
-  - `onAskAgain?: (why: string) => void`: Called with what should be different, to ask for another version. Only in a `ProposedChanges`.
-  - `takeLabel?: string`: Your own words for the button that takes the change.
-  - `leaveLabel?: string`: Your own words for the button that leaves it.
-  - `ownText?: string`: Your own words for the badge of a passage written by hand.
-  - `children?: ReactNode`: In place of the running text, such as the rows of a table with `ChangedText` in them.
+  - `id?: string`: Identifies the change for `current` inside `ProposedChanges`. Places that change together share the same ID.
+  - `before: string`: The current passage. Pass an empty string for a newly added passage.
+  - `after: string`: The passage proposed by the agent. Pass an empty string for a deleted passage.
+  - `unit?: ChangeUnit`: The kind of passage, used to label the buttons, such as “Take this sentence”.
+  - `reason?: ReactNode`: The agent's explanation or source for proposing the change.
+  - `own?: boolean`: Marks a passage edited manually by the user. Exclude it from `onTakeAll` so only its own button can change it.
+  - `state?: "open" | "taken" | "left"`: `taken` and `left` show the passage as it was resolved.
+  - `working?: boolean`: Indicates that the agent is rewriting the passage. It stays readable but cannot be opened.
+  - `onTake: (edited?: string) => void`: Called when the proposed change is accepted, with the user's version if they edited the suggestion.
+  - `onLeave: () => void`: Called when the proposed change is rejected.
+  - `editable?: boolean`: Lets the user edit the suggestion before accepting it. Only works inside `ProposedChanges`.
+  - `onAskAgain?: (why: string) => void`: Called with the user's instructions when they ask for another version. Only works inside `ProposedChanges`.
+  - `takeLabel?: string`: Overrides the default label of the accept button.
+  - `leaveLabel?: string`: Overrides the default label of the reject button.
+  - `ownText?: string`: Overrides the default text for the badge on a manually written passage.
+  - `children?: ReactNode`: Custom content shown instead of plain text, such as table rows containing `ChangedText`.
 - `ChangeSummary`: plus the props of `<div>`
-  - `title: string`: What was asked for, in the words of the user, or how many changes there are. With `onCurrentChange` the place of the change in hand stands there as long as there is one.
-  - `places: readonly ChangedPlace[]`: The places that are still open, in the order of the text, each with its `id` and its name.
-  - `form?: "card" | "bar"`: `card` has a ground of its own, `bar` lies on the ground of the foot or the card it stands in.
-  - `current?: string | undefined`: The id of the change in hand.
-  - `onCurrentChange?: (id: string) => void`: Called with the id of the change before or after the one in hand. Without it the buttons to them are not there.
-  - `outcome?: string`: What it comes to, such as the new sum.
-  - `onPlace?: (id: string) => void`: Called with the id of the place that was pressed, to bring it into view. A `bar` names the places only with it.
-  - `onTakeAll?: (() => void) | undefined`: Called when all changes are taken. Without it the button is not there, for when nothing is left to take together.
-  - `onLeaveAll: () => void`: Called when all changes are left.
-  - `showsKeys?: boolean`: Shows the keys of `changeKeys` in the tooltips.
-  - `takeAllLabel?: string`: Your own words for the button that takes all changes.
-  - `leaveAllLabel?: string`: Your own words for the button that leaves all changes.
+  - `title: string`: The user's request in their own words, or the number of changes. With `onCurrentChange`, the position of the active change replaces it.
+  - `places: readonly ChangedPlace[]`: The remaining unresolved locations in text order, each with an `id` and a name.
+  - `form?: "card" | "bar"`: `card` has its own background and border. `bar` uses the background of the surrounding footer or card.
+  - `current?: string | undefined`: The ID of the active change.
+  - `onCurrentChange?: (id: string) => void`: Called with the ID of the previous or next change. Omit it to hide the navigation buttons.
+  - `outcome?: string`: The resulting summary, such as an updated total.
+  - `onPlace?: (id: string) => void`: Called with the ID of the clicked location to scroll it into view. A `bar` lists the locations only when this is set.
+  - `onTakeAll?: (() => void) | undefined`: Called when all changes are accepted. Omit it to hide the button when nothing remains to accept in bulk.
+  - `onLeaveAll: () => void`: Called when all changes are rejected.
+  - `showsKeys?: boolean`: Shows the `changeKeys` shortcuts in tooltips.
+  - `takeAllLabel?: string`: Overrides the default label of the accept-all button.
+  - `leaveAllLabel?: string`: Overrides the default label of the reject-all button.
 - `ChangeList`: plus the props of `<ul>`
-  - `changes: readonly ListedChange[]`: All changes in the order of the text, also those that have been decided.
-  - `current?: string | undefined`: The id of the change in hand.
-  - `lit?: string | undefined`: The id of the change that is lit, such as the one under the pointer in the text.
-  - `onPlace: (id: string) => void`: Called with the id of the open change that was pressed.
-  - `onPoint?: (id: string | undefined) => void`: Called with the id of the change the pointer rests on, or `undefined` once it has left.
-  - `onUndo?: (id: string) => void`: Called with the id of a decided change to open it again. Without it the button is not there.
+  - `changes: readonly ListedChange[]`: All changes in text order, including resolved ones.
+  - `current?: string | undefined`: The ID of the active change.
+  - `lit?: string | undefined`: The ID of the highlighted change, such as the one hovered in the text.
+  - `onPlace: (id: string) => void`: Called with the ID of the clicked open change.
+  - `onPoint?: (id: string | undefined) => void`: Called with the ID of the change under the pointer, or `undefined` when the pointer leaves.
+  - `onUndo?: (id: string) => void`: Called with the ID of a resolved change to reopen it. Omit it to hide the button.
 
 Also exports: `useChangeText`, `changeSigns`, `useChangeNames({ before, after, unit, takeLabel, leaveLabel, }: Pick< ProposedChangeProps, "before" | "after" | "unit" | "takeLabel" | "leaveLabel" >)`.
 

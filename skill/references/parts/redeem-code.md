@@ -13,27 +13,26 @@ Files: `redeem-code.tsx`, `redeem-code.css`. Comes with: `button`, `content-tran
 ## Components
 
 - `RemoveCode`: plus the props of `IconButton`
-  - `label?: string | undefined`: Your own words for the button that takes the code back.
+  - `label?: string | undefined`: Overrides the default label of the remove-code button.
 - `RedeemCode`: plus the props of `<div>`
-  - `value: string`: The code as it stands in the field. It stays there whatever comes of it.
-  - `onValueChange: (value: string) => void`: Called with the new value whenever it changes.
-  - `state: RedeemState`: What came of the code: `checking`, `done`, or why it does not hold, such as `used`, `expired`, `missing` or `blocked`.
-  - `onRedeem: (code: string) => void`: Called with the code as it was meant: without gaps and in capitals.
-  - `onRemove?: () => void`: Called when a code in use is taken back. Without it there is no button.
-  - `rule?: RedeemCodeRule`: Which characters a code may have and how they stand together, so that slips of the hand are put right.
-  - `gain?: ReactNode`: What one gets for the code, once it is `done`.
-  - `message?: string`: Says more than the built-in sentence, such as from which sum the code holds.
-  - `blockedUntil?: number`: Until when nobody can try again, in milliseconds since 1970, for the state `blocked`.
-  - `placeholder?: string`: An example of a code in the empty field.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `showLabel?: boolean`: Shows the label. Turn it off where a heading beside it says the same; it is still read out.
-  - `texts?: Readonly<Partial<Record<RedeemText, string>>>`: Your own words for any of the built-in texts, by their key.
+  - `value: string`: The controlled code string in the input, kept visible regardless of validation outcome.
+  - `onValueChange: (value: string) => void`: Called with the next value whenever the selection changes.
+  - `state: RedeemState`: Redemption status: `idle`, `checking`, `done`, or a rejection reason (`used`, `expired`, `unfit`, `missing`, `blocked`).
+  - `onRedeem: (code: string) => void`: Called with the normalized code (trimmed of spaces and uppercased) when submitted.
+  - `onRemove?: () => void`: Called when an applied code is removed. Omit it to hide the button.
+  - `rule?: RedeemCodeRule`: Allowed character set and grouping pattern used to auto-correct minor typing slips.
+  - `gain?: ReactNode`: The benefit unlocked by the code once its state is `done`.
+  - `message?: string`: Supplemental detail added to the status message, such as a minimum order amount.
+  - `blockedUntil?: number`: Timestamp until retries are unlocked in the `blocked` state, in milliseconds since the Unix epoch.
+  - `placeholder?: string`: Example code shown as placeholder text when the field is empty.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `showLabel?: boolean`: Shows the visible label. Set it to `false` when an adjacent heading already names it; screen readers still announce it.
+  - `texts?: Readonly<Partial<Record<"label" | "apply" | "remove" | "used" | "expired" | "unfit" | "missing" | "blocked", string>>>`: Overrides the default text for any built-in strings, keyed by name.
 
 ## Types
 
 - `RedeemState`: `"idle" | "checking" | "done" | "used" | "expired" | "unfit" | "missing" | "blocked"`
 - `RedeemCodeRule`: `{ alphabet?: string; groups?: readonly number[] }`
-- `RedeemText`: `keyof (typeof redeemTexts)["en"]`
 
 ## Sample
 

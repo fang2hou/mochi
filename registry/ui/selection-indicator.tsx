@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef } from "react";
 import {
   arrivalMs,
   type Course,
@@ -116,12 +116,7 @@ const labelPart = ":is(.ui-segmented__name, .ui-segmented__short)";
 const isOfPassage = ({ target }: MutationRecord) =>
   target instanceof Element && target.matches(".ui-segmented__passage");
 
-function slideThumb(
-  track: HTMLElement,
-  thumb: HTMLElement,
-  ride: GroundRide,
-  isHydrated: boolean,
-) {
+function slideThumb(track: HTMLElement, thumb: HTMLElement, ride: GroundRide) {
   const ground = new SlidingGround(thumb, ride);
   const row = segmentRow(track);
   let places: ReadonlyMap<HTMLElement, Place> = new Map();
@@ -218,8 +213,7 @@ function slideThumb(
     ? new SegmentPointer(track, () => answer("asked"))
     : undefined;
   const movement =
-    pointer &&
-    new SegmentMovement(track, pointer, isHydrated, () => answer("resized"));
+    pointer && new SegmentMovement(track, pointer, () => answer("resized"));
 
   const movedStep = (reason: RowReason, isNew = false): Step | undefined => {
     const glides = viewWidth === window.innerWidth;
@@ -228,7 +222,8 @@ function slideThumb(
     return movement?.fit(request, (row) => {
       places = placesIn(row);
       way = row.way;
-      place(glides && (isNew || ride.moving || way !== undefined), isNew);
+      const goesOn = way !== undefined || (ride.moving && !row.appears);
+      place(glides && (isNew || goesOn), isNew);
       keepInView(isNew);
     });
   };
@@ -384,11 +379,9 @@ function slideThumb(
   };
 }
 
-const neverChanges = () => () => undefined;
-
 export interface SelectionIndicatorProps {
   /**
-   * A name that several tracks share, such as on different screens, so that the ground glides from one to the other.
+   * A shared identifier across tracks, such as across views, allowing the active background to animate between them.
    */
   readonly group?: string;
 }
@@ -397,13 +390,6 @@ export interface SelectionIndicatorProps {
 // finds the selected item by itself.
 export function SelectionIndicator({ group }: SelectionIndicatorProps) {
   const thumb = useRef<HTMLSpanElement>(null);
-  const isHydrated = useSyncExternalStore(
-    neverChanges,
-    () => false,
-    () => true,
-  );
-  // Asked while the page of a server comes to life: what it shows then is where the row begins.
-  const wasServed = useRef(isHydrated);
   useLayoutEffect(() => {
     const track = thumb.current?.parentElement;
     if (!track || thumb.current === null) return undefined;
@@ -411,7 +397,6 @@ export function SelectionIndicator({ group }: SelectionIndicatorProps) {
       track,
       thumb.current,
       group === undefined ? new GroundRide(thumbFeel) : sharedRide(group),
-      wasServed.current,
     );
   }, [group]);
   return <span ref={thumb} className="ui-selection-indicator" aria-hidden />;

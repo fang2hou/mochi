@@ -85,19 +85,19 @@ export interface OrderSavingsProps extends Omit<
   ComponentProps<"section">,
   "children"
 > {
-  /** The sum of the order before anything is taken off. */
+  /** Order subtotal before any discounts or credits are deducted. */
   readonly total: number;
-  /** What is left to pay after all of them; `takeOff` works it out. */
+  /** Final amount left to pay after all deductions, as computed by `takeOff`. */
   readonly left: number;
-  /** The currency as a code such as `JPY` or `EUR`. */
+  /** The ISO currency code, such as `JPY` or `EUR`. */
   readonly currency: string;
-  /** The language to write in, as a tag such as `en-GB`. Without it that of the page holds. */
+  /** The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale. */
   readonly locale?: string;
-  /** Your own words for the name of the sum. */
+  /** Overrides the default text for the subtotal label. */
   readonly totalLabel?: string;
-  /** Your own words for the name of what is left to pay. */
+  /** Overrides the default text for the amount-due label. */
   readonly payLabel?: string;
-  /** The `OrderSaving` elements, in the order in which they are taken off. */
+  /** The `OrderSaving` rows, ordered as each deduction is applied. */
   readonly children: ReactNode;
 }
 
@@ -148,29 +148,29 @@ export interface OrderSavingProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** The sign of what is used: an `Icon` of 20 px or a mark. */
+  /** Leading 20 px `Icon` or brand mark for the payment credit or discount. */
   readonly mark: ReactNode;
-  /** What is used, such as “Points” or the name of a gift card. */
+  /** Name of the deduction source, such as “Points” or a gift card name. */
   readonly name: ReactNode;
-  /** A quiet line below the name, such as how much there is. */
+  /** Muted subtitle below the name, such as the available balance. */
   readonly note?: ReactNode;
-  /** How much it takes off. */
+  /** Amount deducted by this item. */
   readonly off: number;
-  /** What is left to pay after it. */
+  /** Remaining balance due after this deduction. */
   readonly left: number;
-  /** Whether it is used. Without `onUsedChange` there is no switch. */
+  /** Whether this deduction is applied; hides the toggle switch when `onUsedChange` is omitted. */
   readonly used?: boolean;
-  /** Called with the new state when the switch is pressed. Without it the row has no switch. */
+  /** Called with the new state when the row switch is toggled. Omit it to hide the switch. */
   readonly onUsedChange?: (used: boolean) => void;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Your own words for what is left to pay, with `{amount}` in the place of the sum. */
+  /** Overrides the default text for the remaining balance due, using `{amount}` for the sum. */
   readonly leftLabel?: string;
-  /** At the end of the row in place of the switch, such as a button that takes it back. */
+  /** Custom trailing element rendered instead of the switch, such as a remove button. */
   readonly trailing?: ReactNode;
-  /** Shows `children`. Without it they show while the row is used, and always where there is no switch. */
+  /** Controls visibility of `children`. Defaults to open while applied, or always open when there is no switch. */
   readonly open?: boolean;
-  /** How much of it is used, such as `PointsAmount`, or the field for a code. */
+  /** Expanded controls configuring how much to apply, such as `PointsAmount` or a code input. */
   readonly children?: ReactNode;
 }
 
@@ -254,17 +254,17 @@ export function OrderSaving({
 }
 
 export interface PointsAmountProps extends PointsRule {
-  /** How many points are used. */
+  /** Number of points currently redeemed. */
   readonly value: number;
-  /** Called with the number of points whenever it changes. */
+  /** Called with the redeemed point count whenever it changes. */
   readonly onValueChange: (value: number) => void;
-  /** What is left to pay before the points, which limits how many can be used. */
+  /** Remaining order balance before points, capping the maximum points that can be applied. */
   readonly left: number;
-  /** The name of the field, in place of the built-in one. */
+  /** Overrides the default accessible label of the points input. */
   readonly label?: string;
-  /** Your own words for the button that uses all points. */
+  /** Overrides the default label of the use-all-points button. */
   readonly allLabel?: string;
-  /** Your own words for the unit after the number of points. */
+  /** Overrides the default text for the unit shown after the point count. */
   readonly unit?: string;
 }
 

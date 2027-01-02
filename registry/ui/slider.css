@@ -118,4 +118,13 @@
       inset-inline-start 160ms var(--ease-arrive),
       width 160ms var(--ease-arrive);
   }
+
+  /* Hidden until the thumb is measured. No way leads from `auto`, so both stand in their first place at once. */
+  .ui-slider__fill[style*="hidden"] {
+    width: auto !important;
+  }
+
+  .ui-slider__thumb[style*="hidden"] {
+    inset-inline-start: auto !important;
+  }
 }

@@ -113,24 +113,24 @@ function useCarousel(): CarouselState {
 }
 
 export interface CarouselProps extends ComponentProps<"section"> {
-  /** What it holds, for a screen reader. */
+  /** The accessible name describing the carousel contents. Read by screen readers. */
   readonly label?: string;
-  /** The first item in view, counted from 0, where the app keeps it. */
+  /** The controlled zero-based index of the first visible item. */
   readonly index?: number;
-  /** The first item in view at the beginning, counted from 0. */
+  /** The initial zero-based index of the first visible item, when uncontrolled. */
   readonly defaultIndex?: number;
-  /** Called with the first item in view whenever it comes to rest at another. */
+  /** Called with the new zero-based index whenever scrolling settles on another item. */
   readonly onIndexChange?: (index: number) => void;
   /**
-   * The least width of an item, in pixels; as many stand side by side as there is room for. Without it one fills the
-   * room.
+   * Minimum item width in pixels, fitting as many columns as space allows. By default, a single item fills the
+   * viewport.
    */
   readonly itemWidth?: number;
-  /** The room between two items, in pixels. */
+  /** Spacing between adjacent items, in pixels. */
   readonly gap?: number;
-  /** How much of the next item shows, in pixels, so that one sees there is more. */
+  /** Pixels of the next item revealed at the edge to hint at scrollable overflow. */
   readonly peek?: number;
-  /** Lets an ordinary wheel, which only goes up and down, move it sideways too. */
+  /** Maps vertical mouse wheel movement to horizontal scrolling. */
   readonly wheelSideways?: boolean;
 }
 
@@ -442,7 +442,7 @@ export type CarouselButtonProps = Omit<
   IconButtonProps,
   "label" | "children"
 > & {
-  /** Your own words for the button, for a screen reader. */
+  /** Overrides the default accessible label of the button. Read by screen readers. */
   readonly label?: string;
 };
 

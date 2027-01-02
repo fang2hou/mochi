@@ -9,9 +9,9 @@ import { useUiText } from "./ui-text";
 import "./chip-remove.css";
 
 export interface ChipRemoveProps extends ComponentProps<"button"> {
-  /** Your own words for the button, for a screen reader. */
+  /** Overrides the default accessible label of the button. Read by screen readers. */
   readonly label?: string | undefined;
-  /** Called when the button is pressed, to take the chip away. */
+  /** Called when the remove button is pressed to dismiss the chip. */
   readonly onRemove?: () => void;
 }
 

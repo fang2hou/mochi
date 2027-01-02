@@ -11,10 +11,10 @@ Files: `form-control-label.tsx`, `form-control-label.css`. Comes with: `part`, `
 ## Components
 
 - `FormControlLabel`
-  - `control: ReactNode`: The `Checkbox`, `Radio` or `Switch` the text belongs to.
-  - `children: ReactNode`: The text beside the control, which a press on it works too.
-  - `description?: ReactNode`: A second, quieter line below the text.
-  - `card?: boolean`: Draws a frame around it that shows what is chosen, for a few weighty options.
-  - `controlAtEnd?: boolean`: Puts the control behind the text, at the end of the line.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `control: ReactNode`: The `Checkbox`, `Radio`, or `Switch` associated with this label.
+  - `children: ReactNode`: The label text next to the control; clicking it also toggles the control.
+  - `description?: ReactNode`: Secondary helper text shown on a muted line below the label.
+  - `card?: boolean`: Wraps the item in a bordered card that highlights when selected. Use it for a small set of prominent choices.
+  - `controlAtEnd?: boolean`: Places the control after the text at the end of the row.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.

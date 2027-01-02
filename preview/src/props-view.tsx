@@ -1,5 +1,4 @@
 import { ExternalLink } from "lucide-react";
-import { parts } from "virtual:preview-parts";
 import { Fragment } from "react";
 import { Badge } from "../../registry/ui/badge";
 import { Icon } from "../../registry/ui/icon";
@@ -14,7 +13,7 @@ import {
 import { Code } from "./demo";
 import { useTexts } from "./language";
 import { propsColumns } from "./page-skeletons";
-import type { PartEntry, PassedOn, PropEntry } from "./part-entry";
+import type { PartEntry, PartProps, PassedOn, PropEntry } from "./part-entry";
 import { frameTexts } from "./texts";
 
 const isValue = (text: string) => /^("[^"]*"|\d+)$/.test(text);
@@ -40,10 +39,20 @@ const Said = ({ children }: { readonly children: string }) =>
       index % 2 === 0 ? piece : <code key={index}>{piece}</code>,
     );
 
-function TypeOf({ type }: { readonly type: string }) {
+function TypeOf({ type, shapes = {} }: PropEntry) {
   const values = type.split(" | ");
   if (!values.every(isValue))
-    return <code className="pv-type-name">{type}</code>;
+    return (
+      <span className="pv-type">
+        <code className="pv-type-name">{type}</code>
+        {Object.entries(shapes).map(([name, shape]) => (
+          <code
+            key={name}
+            className="pv-type-name"
+          >{`${name} = ${shape}`}</code>
+        ))}
+      </span>
+    );
   return (
     <span className="pv-values">
       {values.map((value) => (
@@ -65,26 +74,6 @@ function DocsLink({ name, address }: PassedOn) {
       </code>
       <span className="ui-spoken">{` (${t.newTab})`}</span>
     </a>
-  );
-}
-
-// What a prop does: ours from its source, one of Base UI by its name. A `value` nobody is told about is that of an
-// item among others.
-function NoteOf({ prop, part }: { prop: PropEntry; part: PartEntry }) {
-  const { commonProps } = useTexts(frameTexts);
-  const notes: Readonly<Record<string, string>> = commonProps;
-  if (prop.from === undefined)
-    return (
-      <p className="pv-prop-note" lang="en">
-        <Said>{prop.note ?? ""}</Said>
-      </p>
-    );
-  const isItem =
-    prop.name === "value" &&
-    !prop.type.startsWith("number") &&
-    !part.props.some(({ name }) => name === "onValueChange");
-  return (
-    <p className="pv-prop-note">{notes[isItem ? "itemValue" : prop.name]}</p>
   );
 }
 
@@ -129,8 +118,10 @@ function Part({ part }: { readonly part: PartEntry }) {
                   <Name>{prop.name}</Name>
                 </TableHead>
                 <TableCell role="cell">
-                  <TypeOf type={prop.type} />
-                  <NoteOf prop={prop} part={part} />
+                  <TypeOf {...prop} />
+                  <p className="pv-prop-note">
+                    <Said>{prop.note ?? ""}</Said>
+                  </p>
                 </TableCell>
                 <TableCell role="cell">
                   {prop.required ? (
@@ -148,9 +139,8 @@ function Part({ part }: { readonly part: PartEntry }) {
   );
 }
 
-export default function PropsView({ name }: { readonly name: string }) {
+export default function PropsView({ page }: { readonly page?: PartProps }) {
   const t = useTexts(frameTexts);
-  const page = parts[name];
   return (
     <>
       {page?.basis === undefined ? null : (

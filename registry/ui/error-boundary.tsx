@@ -22,24 +22,27 @@ export type ErrorBoundaryFrame =
   "bar" | "card" | "dialog" | "screen" | ((notice: ReactNode) => ReactNode);
 
 interface ErrorFallbackProps {
-  /** What the part is called, for the sentence that it cannot be shown. */
+  /** The name of the failed section, used in the fallback message. */
   readonly name: string;
-  /** What stands around the notice: a `bar`, a `card` or a whole `screen`; a `dialog` leaves a toast. A function draws your own. */
+  /**
+   * How the fallback notice is framed: `bar`, `card`, `screen`, `dialog` (which shows a toast), or a custom render
+   * function.
+   */
   readonly frame: ErrorBoundaryFrame;
-  /** Your own sentence in place of the built-in one. */
+  /** Overrides the default error message. */
   readonly message?: string | undefined;
-  /** Your own words for the button that tries again. */
+  /** Overrides the default label of the retry button. */
   readonly retryLabel?: string | undefined;
 }
 
 export interface ErrorBoundaryProps extends ErrorFallbackProps {
-  /** Names the part in the log of errors. */
+  /** Identifies this boundary in error logs. */
   readonly id: string;
-  /** A function that draws the content, so that an error in it stays in here. */
+  /** Render function for the protected content so errors thrown during rendering are caught here. */
   readonly children: () => ReactNode;
-  /** Called after an error in the content has been caught. */
+  /** Called after an error in the content is caught. */
   readonly onError?: () => void;
-  /** Called when the user tries again, such as to load the data anew. */
+  /** Called when the user clicks retry, for example to reload data. */
   readonly onRetry?: () => void;
 }
 

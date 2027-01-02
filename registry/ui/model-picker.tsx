@@ -29,23 +29,23 @@ export interface ModelPickerProps<
   Model extends string,
   Effort extends string,
 > extends Omit<ComponentProps<"div">, "children" | "role"> {
-  /** The models to choose from, each with its `value` and its name. */
+  /** Available models, each with a `value` and display name. */
   readonly models: readonly PickerOption<Model>[];
-  /** The model that is chosen. */
+  /** The selected model. */
   readonly model: Model;
-  /** Called with the model when another one is chosen. */
+  /** Called with the newly selected model. */
   readonly onModelChange: (model: Model) => void;
-  /** How long it may think, as options. Without them only the models are offered. */
+  /** Reasoning effort options; omit to offer model selection alone. */
   readonly efforts?: readonly PickerOption<Effort>[];
-  /** The effort that is chosen. */
+  /** The selected reasoning effort. */
   readonly effort?: Effort;
-  /** Called with the effort when another one is chosen. */
+  /** Called with the newly selected reasoning effort. */
   readonly onEffortChange?: (effort: Effort) => void;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Your own words for the menu with the models, for a screen reader. */
+  /** Overrides the default text for the accessible name of the model menu. */
   readonly modelLabel?: string;
-  /** Your own words for the menu with the efforts, for a screen reader. */
+  /** Overrides the default text for the accessible name of the effort menu. */
   readonly effortLabel?: string;
 }
 

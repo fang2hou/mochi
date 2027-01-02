@@ -11,12 +11,12 @@ Files: `payment-code.tsx`, `payment-code.css`. Comes with: `announcement`, `butt
 ## Components
 
 - `PaymentCode`: plus the props of `<div>`
-  - `value: string`: What the code says, as the payment provider gives it.
-  - `since: number`: When the code was made, in milliseconds since 1970.
-  - `until: number`: Until when the code holds, in milliseconds since 1970. A bar shows how much of the time is left.
-  - `onRenew?: () => void`: Called by the button that asks for a new code. Without it there is no button.
-  - `children?: ReactNode`: Beside the code, such as what to do with it.
-  - `label?: string`: Your own words for the code, for a screen reader.
-  - `leftLabel?: string`: Your own words for the time that is left.
-  - `overLabel?: string`: Your own words for the code that no longer holds.
-  - `renewLabel?: string`: Your own words for the button that asks for a new code.
+  - `value: string`: Raw payment payload string supplied by the payment provider.
+  - `since: number`: Timestamp when the code was issued, in milliseconds since the Unix epoch.
+  - `until: number`: Expiration timestamp in milliseconds since the Unix epoch, shown with a countdown progress bar.
+  - `onRenew?: () => void`: Called when the refresh button is clicked to request a new code. Omit it to hide the button.
+  - `children?: ReactNode`: Companion content placed beside the code, such as scan instructions.
+  - `label?: string`: Overrides the default text for the accessible name of the code.
+  - `leftLabel?: string`: Overrides the default text for the remaining validity time.
+  - `overLabel?: string`: Overrides the default text for an expired code.
+  - `renewLabel?: string`: Overrides the default label of the refresh code button.

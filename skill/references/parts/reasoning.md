@@ -13,15 +13,15 @@ Files: `reasoning.tsx`, `reasoning.css`. Comes with: `activity-row`, `agent-icon
 ## Components
 
 - `Reasoning`: plus the props of `<div>`
-  - `thinking?: boolean`: Says that it still thinks: open while the words come, one line afterwards.
-  - `since?: number`: When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known.
-  - `durationMs?: number`: How long it took, in milliseconds; the clock stops once it is there.
-  - `thinkingLabel?: string`: Your own words for the line while it thinks.
-  - `doneLabel?: string`: Your own words for the line once it has thought.
-  - `children?: ReactNode`: Its thoughts, as text or as what your renderer makes of them. Until there are any, the line stands alone.
-  - `open?: boolean`: Opens and closes it from outside. By itself it is open while it works and closes to one line once it is done.
-  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
+  - `thinking?: boolean`: Indicates active reasoning: expanded while streaming thoughts, then collapsed to a single line.
+  - `since?: number`: The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set.
+  - `durationMs?: number`: The elapsed duration in milliseconds, which stops the live timer once set.
+  - `thinkingLabel?: string`: Overrides the default text for the status line while thinking.
+  - `doneLabel?: string`: Overrides the default text for the status line once thinking finishes.
+  - `children?: ReactNode`: The reasoning content, as plain text or rendered elements. Shows only the status line until content arrives.
+  - `open?: boolean`: The controlled open state. By default, stays open while running and collapses to a summary row when finished.
+  - `defaultOpen?: boolean`: Opens it initially when uncontrolled.
+  - `onOpenChange?: (open: boolean) => void`: Called with the next open state when it opens or closes.
 
 ## Sample
 

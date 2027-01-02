@@ -14,11 +14,11 @@ const line = "address-line1";
 const filledAfterMs = 60;
 
 export interface AddressAutofillProps {
-  /** What goes before the tokens for the browser, such as `shipping`; with `off` the fields are left out. */
+  /** The browser autocomplete prefix, such as `shipping`, or `off` to omit the hidden autofill fields. */
   readonly autoComplete: string;
-  /** Lets the browser fill in the line with the number too, as long as that has no field of its own. */
+  /** Includes the street number line in browser autofill when it does not have a dedicated field. */
   readonly withLine: boolean;
-  /** Called with the names of the places and the line with the number that the browser has filled in. */
+  /** Called with the autofilled administrative place names and street number line from the browser. */
   readonly onFill: (names: string, line: string) => void;
 }
 

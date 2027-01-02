@@ -11,21 +11,21 @@ Files: `change-mark.tsx`, `change-mark.css`. Comes with: `button`, `change-conte
 ## Components
 
 - `ChangeMark`: plus the props of `<div>`
-  - `id?: string`: In a `ProposedChanges`, the name by which `current` finds it. Places that belong together have the same.
-  - `before: string`: The passage as it is now. Empty for one that is new.
-  - `after: string`: The passage as the agent proposes it. Empty for one that goes.
-  - `unit?: ChangeUnit`: What the passage is, so that the buttons name it, as in “Take this sentence”.
-  - `reason?: ReactNode`: Why the agent proposes it, or what it follows from.
-  - `own?: boolean`: Marks a passage the user has written by hand. Leave it out of `onTakeAll`, so that only its own button changes it.
-  - `state?: "open" | "taken" | "left"`: `taken` and `left` show the passage as it was decided.
-  - `working?: boolean`: Says that the agent is at work on the passage. It can be read and not be opened.
-  - `onTake: (edited?: string) => void`: Called when the change is taken, with the words of the user where they edited the suggestion.
-  - `onLeave: () => void`: Called when the change is left.
-  - `editable?: boolean`: Lets the user edit the suggestion before taking it. Only in a `ProposedChanges`.
-  - `onAskAgain?: (why: string) => void`: Called with what should be different, to ask for another version. Only in a `ProposedChanges`.
-  - `takeLabel?: string`: Your own words for the button that takes the change.
-  - `leaveLabel?: string`: Your own words for the button that leaves it.
-  - `ownText?: string`: Your own words for the badge of a passage written by hand.
-  - `children?: ReactNode`: In place of the running text, such as the rows of a table with `ChangedText` in them.
+  - `id?: string`: Identifies the change for `current` inside `ProposedChanges`. Places that change together share the same ID.
+  - `before: string`: The current passage. Pass an empty string for a newly added passage.
+  - `after: string`: The passage proposed by the agent. Pass an empty string for a deleted passage.
+  - `unit?: ChangeUnit`: The kind of passage, used to label the buttons, such as “Take this sentence”.
+  - `reason?: ReactNode`: The agent's explanation or source for proposing the change.
+  - `own?: boolean`: Marks a passage edited manually by the user. Exclude it from `onTakeAll` so only its own button can change it.
+  - `state?: "open" | "taken" | "left"`: `taken` and `left` show the passage as it was resolved.
+  - `working?: boolean`: Indicates that the agent is rewriting the passage. It stays readable but cannot be opened.
+  - `onTake: (edited?: string) => void`: Called when the proposed change is accepted, with the user's version if they edited the suggestion.
+  - `onLeave: () => void`: Called when the proposed change is rejected.
+  - `editable?: boolean`: Lets the user edit the suggestion before accepting it. Only works inside `ProposedChanges`.
+  - `onAskAgain?: (why: string) => void`: Called with the user's instructions when they ask for another version. Only works inside `ProposedChanges`.
+  - `takeLabel?: string`: Overrides the default label of the accept button.
+  - `leaveLabel?: string`: Overrides the default label of the reject button.
+  - `ownText?: string`: Overrides the default text for the badge on a manually written passage.
+  - `children?: ReactNode`: Custom content shown instead of plain text, such as table rows containing `ChangedText`.
 
 Also exports: `blockOf`, `wordsAround(mark: HTMLElement)`.

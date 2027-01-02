@@ -13,29 +13,29 @@ Files: `payment-method.tsx`, `payment-method.css`. Comes with: `collapsible`, `i
 ## Components
 
 - `PaymentMethod`: plus the props of `<div>`
-  - `value: string`: The value the list reports once this way to pay is chosen.
-  - `kind?: PaymentMethodKind`: A common way to pay, which gives the row its name, its icon and its place in the list. Without it `name` and `mark` say what it is.
-  - `name?: ReactNode`: The name of the way to pay, in place of the built-in one of its `kind`.
-  - `note?: ReactNode`: A quiet line below the name, such as the last digits of a card.
-  - `mark?: ReactNode`: The mark of the brand, a `PaymentCard` in `mini`, or an image of your own. Without it the icon of the group stands there.
-  - `trailing?: ReactNode`: At the end of the row, such as a badge.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `children?: ReactNode`: What this way needs, such as the fields of a card. It opens in the row once the row is chosen.
+  - `value: string`: Identifier reported by the list when this payment method is selected.
+  - `kind?: PaymentMethodKind`: Built-in payment method preset supplying a default label, icon, and sort rank; omit to specify `name` and `mark` manually.
+  - `name?: ReactNode`: Custom display name overriding the preset label from `kind`.
+  - `note?: ReactNode`: Muted subtitle below the name, such as a saved card's last four digits.
+  - `mark?: ReactNode`: Brand mark, `mini` `PaymentCard`, or custom image. Defaults to the payment category icon.
+  - `trailing?: ReactNode`: Trailing content at the end of the row, such as a badge.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `children?: ReactNode`: Additional inputs required by this method, such as card fields, expanded inline when selected.
 - `PaymentMethodList`: plus the props of `<div>`
-  - `value?: string | undefined`: The way to pay that is chosen, where the app keeps it.
-  - `defaultValue?: string`: The value it begins with; from then on it keeps it itself.
-  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
-  - `name?: string`: The name under which the form sends the value.
-  - `required?: boolean`: Has to be filled in before the form can be sent.
-  - `shown?: number`: How many stand in the list at once. The others wait under one more line.
-  - `byLocale?: boolean`: Puts first what is usual in the country of the reader. Turn it off for an order of your own.
-  - `lastUsed?: string`: The `value` of the one used last time. It stands first and says so.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `moreLabel?: string`: Your own words for the line that shows the others.
-  - `markTone?: PaymentMarkTone`: `color` or `mono` for the marks. With `auto` they show their colours under the pointer and once chosen.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `children: ReactNode`: The `PaymentMethod` elements, each as a direct child.
+  - `value?: string | undefined`: The controlled selected payment method value.
+  - `defaultValue?: string`: The initial input value, when uncontrolled.
+  - `onValueChange?: (value: string) => void`: Called with the next value whenever the selection changes.
+  - `name?: string`: The field name submitted with form data.
+  - `required?: boolean`: Requires a value before the form can be submitted.
+  - `shown?: number`: Number of methods shown initially before collapsing the rest behind an expand row.
+  - `byLocale?: boolean`: Sorts methods common in the user's locale first; set to `false` to preserve child order.
+  - `lastUsed?: string`: The `value` of the previously used method, pinned to the top with a badge.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
+  - `label?: string`: Overrides the default accessible name.
+  - `moreLabel?: string`: Overrides the default text for the row that reveals hidden payment methods.
+  - `markTone?: PaymentMarkTone`: `color` or `mono` brand marks; `auto` reveals brand colors on hover and when selected.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `children: ReactNode`: The `PaymentMethod` items passed as direct children.
 
 ## Types
 

@@ -491,13 +491,13 @@ export interface ChangedTextProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** The words that go. Empty for a passage that is new. */
+  /** The removed text. Pass an empty string for newly added passages. */
   readonly before: string;
-  /** The words that come. Empty for a passage that goes. */
+  /** The added text. Pass an empty string for deleted passages. */
   readonly after: string;
-  /** Exchanges the text as one and not word by word, for a value such as a date. */
+  /** Replaces the text as a single block instead of word by word. Use it for atomic values such as dates. */
   readonly whole?: boolean;
-  /** `both` versions in one, or only the words `before` or `after`, each with what differs marked. */
+  /** Shows `both` versions, or only the `before` or `after` text, with the differences marked. */
   readonly show?: "both" | "before" | "after";
 }
 
@@ -554,39 +554,37 @@ export interface ProposedChangeProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** In a `ProposedChanges`, the name by which `current` finds it. Places that belong together have the same. */
+  /** Identifies the change for `current` inside `ProposedChanges`. Places that change together share the same ID. */
   readonly id?: string;
-  /** The passage as it is now. Empty for one that is new. */
+  /** The current passage. Pass an empty string for a newly added passage. */
   readonly before: string;
-  /** The passage as the agent proposes it. Empty for one that goes. */
+  /** The passage proposed by the agent. Pass an empty string for a deleted passage. */
   readonly after: string;
-  /** What the passage is, so that the buttons name it, as in “Take this sentence”. */
+  /** The kind of passage, used to label the buttons, such as “Take this sentence”. */
   readonly unit?: ChangeUnit;
-  /** Why the agent proposes it, or what it follows from. */
+  /** The agent's explanation or source for proposing the change. */
   readonly reason?: ReactNode;
-  /**
-   * Marks a passage the user has written by hand. Leave it out of `onTakeAll`, so that only its own button changes it.
-   */
+  /** Marks a passage edited manually by the user. Exclude it from `onTakeAll` so only its own button can change it. */
   readonly own?: boolean;
-  /** `taken` and `left` show the passage as it was decided. */
+  /** `taken` and `left` show the passage as it was resolved. */
   readonly state?: "open" | "taken" | "left";
-  /** Says that the agent is at work on the passage. It can be read and not be opened. */
+  /** Indicates that the agent is rewriting the passage. It stays readable but cannot be opened. */
   readonly working?: boolean;
-  /** Called when the change is taken, with the words of the user where they edited the suggestion. */
+  /** Called when the proposed change is accepted, with the user's version if they edited the suggestion. */
   readonly onTake: (edited?: string) => void;
-  /** Called when the change is left. */
+  /** Called when the proposed change is rejected. */
   readonly onLeave: () => void;
-  /** Lets the user edit the suggestion before taking it. Only in a `ProposedChanges`. */
+  /** Lets the user edit the suggestion before accepting it. Only works inside `ProposedChanges`. */
   readonly editable?: boolean;
-  /** Called with what should be different, to ask for another version. Only in a `ProposedChanges`. */
+  /** Called with the user's instructions when they ask for another version. Only works inside `ProposedChanges`. */
   readonly onAskAgain?: (why: string) => void;
-  /** Your own words for the button that takes the change. */
+  /** Overrides the default label of the accept button. */
   readonly takeLabel?: string;
-  /** Your own words for the button that leaves it. */
+  /** Overrides the default label of the reject button. */
   readonly leaveLabel?: string;
-  /** Your own words for the badge of a passage written by hand. */
+  /** Overrides the default text for the badge on a manually written passage. */
   readonly ownText?: string;
-  /** In place of the running text, such as the rows of a table with `ChangedText` in them. */
+  /** Custom content shown instead of plain text, such as table rows containing `ChangedText`. */
   readonly children?: ReactNode;
 }
 
@@ -613,13 +611,13 @@ export function useChangeNames({
 }
 
 export interface ChangeReasonProps {
-  /** Says that the user has written the passage, in place of the sign of the agent. */
+  /** Shows the badge for text written by the user instead of the agent icon. */
   readonly own: boolean;
-  /** The words of the badge that says so. */
+  /** The text of that badge. */
   readonly ownText: string;
-  /** Classes of the card it stands in. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Why the agent proposes it. */
+  /** The agent's explanation or source for proposing the change. */
   readonly children: ReactNode;
 }
 
@@ -734,34 +732,29 @@ export interface ChangeSummaryProps extends Omit<
   ComponentProps<"div">,
   "title"
 > {
-  /**
-   * What was asked for, in the words of the user, or how many changes there are. With `onCurrentChange` the place of the
-   * change in hand stands there as long as there is one.
-   */
+  /** The user's request in their own words, or the number of changes. With `onCurrentChange`, the position of the active change replaces it. */
   readonly title: string;
-  /** The places that are still open, in the order of the text, each with its `id` and its name. */
+  /** The remaining unresolved locations in text order, each with an `id` and a name. */
   readonly places: readonly ChangedPlace[];
-  /** `card` has a ground of its own, `bar` lies on the ground of the foot or the card it stands in. */
+  /** `card` has its own background and border. `bar` uses the background of the surrounding footer or card. */
   readonly form?: "card" | "bar";
-  /** The id of the change in hand. */
+  /** The ID of the active change. */
   readonly current?: string | undefined;
-  /** Called with the id of the change before or after the one in hand. Without it the buttons to them are not there. */
+  /** Called with the ID of the previous or next change. Omit it to hide the navigation buttons. */
   readonly onCurrentChange?: (id: string) => void;
-  /** What it comes to, such as the new sum. */
+  /** The resulting summary, such as an updated total. */
   readonly outcome?: string;
-  /** Called with the id of the place that was pressed, to bring it into view. A `bar` names the places only with it. */
+  /** Called with the ID of the clicked location to scroll it into view. A `bar` lists the locations only when this is set. */
   readonly onPlace?: (id: string) => void;
-  /**
-   * Called when all changes are taken. Without it the button is not there, for when nothing is left to take together.
-   */
+  /** Called when all changes are accepted. Omit it to hide the button when nothing remains to accept in bulk. */
   readonly onTakeAll?: (() => void) | undefined;
-  /** Called when all changes are left. */
+  /** Called when all changes are rejected. */
   readonly onLeaveAll: () => void;
-  /** Shows the keys of `changeKeys` in the tooltips. */
+  /** Shows the `changeKeys` shortcuts in tooltips. */
   readonly showsKeys?: boolean;
-  /** Your own words for the button that takes all changes. */
+  /** Overrides the default label of the accept-all button. */
   readonly takeAllLabel?: string;
-  /** Your own words for the button that leaves all changes. */
+  /** Overrides the default label of the reject-all button. */
   readonly leaveAllLabel?: string;
 }
 
@@ -899,17 +892,17 @@ export interface ChangeListProps extends Omit<
   ComponentProps<"ul">,
   "children"
 > {
-  /** All changes in the order of the text, also those that have been decided. */
+  /** All changes in text order, including resolved ones. */
   readonly changes: readonly ListedChange[];
-  /** The id of the change in hand. */
+  /** The ID of the active change. */
   readonly current?: string | undefined;
-  /** The id of the change that is lit, such as the one under the pointer in the text. */
+  /** The ID of the highlighted change, such as the one hovered in the text. */
   readonly lit?: string | undefined;
-  /** Called with the id of the open change that was pressed. */
+  /** Called with the ID of the clicked open change. */
   readonly onPlace: (id: string) => void;
-  /** Called with the id of the change the pointer rests on, or `undefined` once it has left. */
+  /** Called with the ID of the change under the pointer, or `undefined` when the pointer leaves. */
   readonly onPoint?: (id: string | undefined) => void;
-  /** Called with the id of a decided change to open it again. Without it the button is not there. */
+  /** Called with the ID of a resolved change to reopen it. Omit it to hide the button. */
   readonly onUndo?: (id: string) => void;
 }
 

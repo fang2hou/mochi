@@ -11,5 +11,5 @@ Files: `transcript.tsx`, `transcript.css`. Comes with: `part`.
 ## Components
 
 - `Transcript`: plus the props of `<span>`
-  - `text: string`: The words that are settled: recognised for good, or already said by the agent.
-  - `rest?: string`: The quieter words after them: still uncertain, or still to be said.
+  - `text: string`: Finalized text: confirmed speech recognition or words already spoken by the agent.
+  - `rest?: string`: Dimmed trailing text: tentative recognition or upcoming agent speech.

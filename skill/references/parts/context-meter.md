@@ -13,15 +13,15 @@ Files: `context-meter.tsx`, `context-meter.css`. Comes with: `context-use`, `met
 ## Components
 
 - `ContextMeter`
-  - `used: number`: How much is taken, in tokens.
-  - `limit: number`: How much there is room for, in tokens.
-  - `parts?: readonly (readonly [name: string, amount: number])[]`: What takes the room, as pairs of name and amount: the conversation, files, instructions.
-  - `note?: ReactNode`: Below the parts, such as what to do when little is left.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `side?: "top" | "bottom" | "left" | "right" | "inline-end" | "inline-start"`: The side the card with the parts opens on.
-  - `align?: "start" | "center" | "end"`: Which edge of the ring the card lines up with.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `used: number`: Consumed context size, in tokens.
+  - `limit: number`: Maximum context capacity, in tokens.
+  - `parts?: readonly (readonly [name: string, amount: number])[]`: Token breakdown by category as `[name, amount]` pairs, such as conversation history, files, and system instructions.
+  - `note?: ReactNode`: Helper content below the breakdown, such as guidance when nearing the token limit.
+  - `label?: string`: Overrides the default accessible name.
+  - `side?: "top" | "bottom" | "left" | "right" | "inline-end" | "inline-start"`: Preferred side of the ring where the breakdown popup opens.
+  - `align?: "start" | "center" | "end"`: Alignment of the popup relative to the ring.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
 
 ## Types
 

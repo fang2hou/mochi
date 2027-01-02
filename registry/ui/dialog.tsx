@@ -27,7 +27,7 @@ import { classes } from "./part";
 import { useJoinedRef } from "./use-joined-ref";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -109,7 +109,10 @@ export function useEasedHeight<Target extends HTMLElement>(
 
 // A press outside leaves it open, or a slip would lose what was typed; `disablePointerDismissal={false}` has it close.
 export type DialogProps = Readonly<ComponentProps<typeof BaseDialog.Root>> & {
-  /** Neither Escape nor a close button closes it, only `open` does. For a step that must be finished. */
+  /**
+   * Prevents closing with Escape or the close button, so only `open` can close it. Use it for steps that must be
+   * completed.
+   */
   readonly locked?: boolean;
 };
 
@@ -150,18 +153,17 @@ export type DialogSize = "small" | "regular" | "large" | "wide" | "full";
 export type DialogContentProps = Styled<
   ComponentProps<typeof BaseDialog.Popup>
 > & {
-  /**
-   * `small` for a short question, `large` for a long form, `wide` for two columns, `full` for work that needs the
-   * window.
-   */
+  /** `small` for brief prompts, `large` for long forms, `wide` for two columns, and `full` to fill the window. */
   readonly size?: DialogSize;
-  /** Keeps one height whatever it holds, for tabs, steps or a preview that changes. `full` always does. */
+  /**
+   * Keeps a constant height regardless of content, always on for `full`. Use it for tabs, steps, or dynamic previews.
+   */
   readonly fixedHeight?: boolean;
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer;
-  /** Keeps the content in the page while it is closed, so that what was typed stays. */
+  /** Keeps the content mounted in the DOM while closed so typed input is preserved. */
   readonly keepMounted?: boolean;
-  /** Adds classes to the layer that dims the page behind it. */
+  /** Adds CSS classes to the backdrop overlay behind the popup. */
   readonly backdropClassName?: string;
 };
 
@@ -207,7 +209,10 @@ export function DialogHeader({ className, ...rest }: DialogHeaderProps) {
 }
 
 export type DialogIconProps = Styled<ComponentProps<"span">> & {
-  /** The colour of the icon: `danger` for a loss, `warning` for a risk, `ai` for an agent, `accent` for the rest. */
+  /**
+   * The icon color: `danger` for destructive actions, `warning` for risks, `ai` for agent actions, or `accent`
+   * otherwise.
+   */
   readonly tone?: "accent" | "ai" | "danger" | "warning";
 };
 
@@ -231,7 +236,7 @@ export function DialogIcon({
 export type DialogTitleProps = Styled<
   ComponentProps<typeof BaseDialog.Title>
 > & {
-  /** `large` is for a dialog that is a page of its own, such as a welcome. */
+  /** The title size. Use `large` for standalone full-topic dialogs such as welcome screens. */
   readonly size?: "regular" | "large";
 };
 
@@ -270,10 +275,11 @@ export function DialogDescription({
 
 export type DialogBodyProps = Styled<ComponentProps<"div">> & {
   /**
-   * Lets the content reach the edges of the dialog, for a table, a picture or columns with scroll areas of their own.
+   * Removes the padding so content reaches the dialog edges. Use it for tables, full-bleed images, or independently
+   * scrolling columns.
    */
   readonly flush?: boolean;
-  /** Columns with a line between them, as `grid-template-columns`. In a narrow dialog they stand below each other. */
+  /** Defines divided columns using a `grid-template-columns` value, stacking vertically on narrow viewports. */
   readonly columns?: string;
 };
 
@@ -332,9 +338,9 @@ export function DialogClose(props: DialogCloseProps) {
 export type DialogCloseButtonProps = Styled<
   Omit<ComponentProps<typeof BaseDialog.Close>, "render">
 > & {
-  /** Your own words for the button that closes it. */
+  /** Overrides the default label of the close button. */
   readonly label?: string;
-  /** The icon of the button; without it a cross. */
+  /** Custom icon inside the button. Defaults to an X icon. */
   readonly children?: ReactNode;
 };
 

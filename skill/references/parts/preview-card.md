@@ -17,20 +17,20 @@ Files: `preview-card.tsx`, `preview-card.css`. Comes with: `floating-placement`,
   - `defaultOpen?: boolean`, from Base UI: Whether the preview card is initially open.
   - `onOpenChange?: (open: boolean, eventDetails: PreviewCard.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the preview card is opened or closed.
 - `PreviewCardTrigger`: plus the props of Base UI [`PreviewCard.Trigger`](https://base-ui.com/react/components/preview-card#trigger)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `PreviewCardContent`: plus the props of Base UI [`PreviewCard.Popup`](https://base-ui.com/react/components/preview-card#popup)
-  - `className?: string`: Adds classes to its outermost element.
-  - `side?: "top" | "bottom" | "left" | "right" | "inline-end" | "inline-start"`: The side it opens on. Where it has no room there, it takes the other one.
-  - `align?: "start" | "center" | "end"`: The edge of the trigger it lines up with, or its middle.
-  - `sideOffset?: number | OffsetFunction`: The distance to the trigger, in pixels.
-  - `alignOffset?: number | OffsetFunction`: Moves it along the edge of the trigger, in pixels.
-  - `anchor?: Element | null | VirtualElement | React.RefObject<Element | null> | () => Element`: What it hangs on instead of the trigger: an element, its ref or a place such as one in a text.
-  - `container?: PortalContainer | null`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `side?: "top" | "bottom" | "left" | "right" | "inline-end" | "inline-start"`: Preferred side of the trigger to open on, flipping automatically when space is insufficient.
+  - `align?: "start" | "center" | "end"`: Alignment along the trigger edge, or centered.
+  - `sideOffset?: number | OffsetFunction`: Gap between the trigger and popup, in pixels.
+  - `alignOffset?: number | OffsetFunction`: Shifts the popup along the alignment axis, in pixels.
+  - `anchor?: Element | null | VirtualElement | React.RefObject<Element | null> | () => Element`: Custom positioning target overriding the trigger, accepting an element, ref, virtual element, or getter.
+  - `container?: PortalContainer | null`: The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`.
 - `PreviewCardHeader`: plus the props of `<div>`
-  - `mark?: ReactNode`: The sign of the thing at the left, mostly an `Avatar`.
+  - `mark?: ReactNode`: Leading visual for the item on the left, typically an `Avatar`.
 - `PreviewCardTitle`: plus the props of `<div>` and `render`
 - `PreviewCardMeta`: plus the props of `<span>`
-  - `items: readonly ReactNode[]`: The facts side by side. The first leads in bold unless they are `uniform`.
+  - `items: readonly ReactNode[]`: Metadata items shown inline; the first item is bold unless `uniform` is set.
 - `PreviewCardText`: plus the props of `<div>` and `render`
 
 ## Types
