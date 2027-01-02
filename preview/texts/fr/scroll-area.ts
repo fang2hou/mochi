@@ -5,6 +5,10 @@ export default {
     shrinking: "Hauteur variable",
     coloured: "Fond teinté",
     sideways: "Défilement horizontal",
+    wheel: "Défilement horizontal à la molette",
+    wheelNote:
+      "Une molette verticale suffit pour faire défiler la bande. Arrivé au bout, c’est la page qui défile.",
+    wheelSwitch: "Défilement horizontal à la molette",
     fades: "Fondus de bord et barre de défilement",
     fadesNote: "",
     header: "En-tête fixe et défilement horizontal",

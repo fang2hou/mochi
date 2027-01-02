@@ -36,6 +36,7 @@ import { TextMorph } from "./text-morph";
 import { watchSize } from "./together";
 import { type UiTexts, useUiText } from "./ui-text";
 import { useJoinedRef } from "./use-joined-ref";
+import { useSidewaysWheel } from "./use-sideways-wheel";
 import "./carousel.css";
 
 const texts: UiTexts<"label" | "item" | "previous" | "next"> = {
@@ -94,6 +95,7 @@ interface CarouselState {
   readonly itemWidth: number | undefined;
   readonly gap: number;
   readonly peek: number;
+  readonly wheelSideways: boolean;
   readonly goTo: (index: number) => void;
   readonly onScrolled: () => void;
   readonly onHand: () => void;
@@ -122,6 +124,8 @@ export interface CarouselProps extends ComponentProps<"section"> {
   readonly gap?: number;
   // How much of the next item shows, so one sees that there is more.
   readonly peek?: number;
+  // An ordinary wheel, which only goes up and down, moves it too, and it rests at an item.
+  readonly wheelSideways?: boolean;
 }
 
 const fadeWidth = 40;
@@ -148,6 +152,7 @@ export function Carousel({
   itemWidth,
   gap = 12,
   peek = 32,
+  wheelSideways = true,
   className,
   children,
   ref,
@@ -252,6 +257,7 @@ export function Carousel({
       itemWidth,
       gap,
       peek,
+      wheelSideways,
       goTo,
       onScrolled,
       onHand,
@@ -266,6 +272,7 @@ export function Carousel({
       itemWidth,
       gap,
       peek,
+      wheelSideways,
       goTo,
       onScrolled,
       onHand,
@@ -311,12 +318,14 @@ export function CarouselContent({
     itemWidth,
     gap,
     peek,
+    wheelSideways,
     goTo,
     onScrolled,
     onHand,
     setView,
     itemLabel,
   } = useCarousel();
+  useSidewaysWheel(view, wheelSideways);
   const items = Children.toArray(children).filter((item) =>
     isValidElement(item),
   );

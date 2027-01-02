@@ -12,6 +12,7 @@ import { classes } from "./part";
 import { fadeShown, hiddenEnds } from "./scroll-fade";
 import { type Step, together, watchSize } from "./together";
 import { useJoinedRef } from "./use-joined-ref";
+import { useSidewaysWheel } from "./use-sideways-wheel";
 import "./scroll-area.css";
 
 const sideways = "data-scrolls-sideways";
@@ -31,6 +32,9 @@ export interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {
   // Lies above the content and outside what scrolls vertically, so a bounce at either end leaves it in place.
   readonly header?: ReactNode;
   readonly horizontal?: boolean;
+  // With `horizontal`: an ordinary wheel, which only goes up and down, moves it sideways. For a strip one wants to move,
+  // such as chips or cards, and not for wide content in a page one reads past, such as code or a table.
+  readonly wheelSideways?: boolean;
   readonly children: ReactNode;
 }
 
@@ -42,6 +46,7 @@ export function ScrollArea({
   viewportProps,
   header,
   horizontal = false,
+  wheelSideways = false,
   className,
   children,
   ...rest
@@ -57,6 +62,7 @@ export function ScrollArea({
   const fadeLeft = useRef<HTMLDivElement>(null);
   const fadeRight = useRef<HTMLDivElement>(null);
   const setViewport = useJoinedRef(viewport, viewportRef);
+  useSidewaysWheel(lane, horizontal && wheelSideways);
 
   // Measured before the first paint and on every resize or mutation in the same frame, so a list shown again
   // after a tab switch already carries its fades. How much of a fade shows depends on the content behind it alone.

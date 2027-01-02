@@ -252,6 +252,7 @@
         "fang2hou/mochi/sidebar",
         "fang2hou/mochi/sidebar-inset",
         "fang2hou/mochi/sidebar-peek",
+        "fang2hou/mochi/sideways-wheel",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/skeleton-shape",
         "fang2hou/mochi/slider",
@@ -320,6 +321,7 @@
         "fang2hou/mochi/use-narrow",
         "fang2hou/mochi/use-now",
         "fang2hou/mochi/use-reading",
+        "fang2hou/mochi/use-sideways-wheel",
         "fang2hou/mochi/use-steady-text",
         "fang2hou/mochi/use-takeover",
         "fang2hou/mochi/use-time-zone",
@@ -1586,7 +1588,8 @@
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
         "fang2hou/mochi/ui-text",
-        "fang2hou/mochi/use-joined-ref"
+        "fang2hou/mochi/use-joined-ref",
+        "fang2hou/mochi/use-sideways-wheel"
       ],
       "files": [
         {
@@ -5781,7 +5784,7 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll area",
-      "description": "Scroll container with edge fades and custom scrollbar.",
+      "description": "Scroll container with edge fades and custom scrollbar. horizontal for what is wider than its room. Add wheelSideways where the strip is what one wants to move (chips, cards, pictures), so an ordinary wheel moves it too; leave it off for wide content one reads past, such as code and tables. carousel, tabs and segmented-control have it on.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -5789,7 +5792,8 @@
         "fang2hou/mochi/scroll-fade",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
-        "fang2hou/mochi/use-joined-ref"
+        "fang2hou/mochi/use-joined-ref",
+        "fang2hou/mochi/use-sideways-wheel"
       ],
       "files": [
         {
@@ -6033,7 +6037,8 @@
         "fang2hou/mochi/selection-indicator",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/theme",
-        "fang2hou/mochi/use-form-value"
+        "fang2hou/mochi/use-form-value",
+        "fang2hou/mochi/use-sideways-wheel"
       ],
       "files": [
         {
@@ -6282,6 +6287,21 @@
           "path": "registry/ui/sidebar-peek.ts",
           "type": "registry:ui",
           "target": "@ui/sidebar-peek.ts"
+        }
+      ]
+    },
+    {
+      "name": "sideways-wheel",
+      "type": "registry:ui",
+      "title": "sideways-wheel",
+      "description": "How a vertical wheel moves an element that only scrolls sideways; use-sideways-wheel loads it.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/glide", "fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/sideways-wheel.ts",
+          "type": "registry:ui",
+          "target": "@ui/sideways-wheel.ts"
         }
       ]
     },
@@ -6911,7 +6931,8 @@
         "fang2hou/mochi/segment-name",
         "fang2hou/mochi/segmented",
         "fang2hou/mochi/selection-indicator",
-        "fang2hou/mochi/theme"
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/use-sideways-wheel"
       ],
       "files": [
         {
@@ -7949,6 +7970,24 @@
           "path": "registry/ui/use-reading.ts",
           "type": "registry:ui",
           "target": "@ui/use-reading.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-sideways-wheel",
+      "type": "registry:ui",
+      "title": "use-sideways-wheel",
+      "description": "Lets a vertical wheel move an element that only scrolls sideways, and hands over to the page at either end. ScrollArea has it as wheelSideways.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/sideways-wheel",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/use-sideways-wheel.ts",
+          "type": "registry:ui",
+          "target": "@ui/use-sideways-wheel.ts"
         }
       ]
     },

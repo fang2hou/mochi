@@ -3,7 +3,7 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import type { LucideIcon } from "lucide-react";
-import type { CSSProperties } from "react";
+import { type CSSProperties, useRef } from "react";
 import { Icon, type IconColor } from "./icon";
 import type { SegmentShortening } from "./segment-forms";
 import { segmentRowClass, type SegmentWidths } from "./segment-layout";
@@ -12,6 +12,7 @@ import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionIndicator } from "./selection-indicator";
 import { Skeleton } from "./skeleton";
 import { useFormChoice } from "./use-form-value";
+import { useSidewaysWheel } from "./use-sideways-wheel";
 
 interface OptionBase<Value extends string> {
   readonly value: Value;
@@ -59,6 +60,8 @@ interface ControlBase<Value extends string> {
   // Each item as wide as its own name instead of the widest: for names of clearly unequal length.
   readonly widths?: SegmentWidths;
   readonly disabled?: boolean;
+  // An ordinary wheel, which only goes up and down, moves the row where it is wider than its room.
+  readonly wheelSideways?: boolean;
   readonly className?: string;
   readonly style?: CSSProperties;
 }
@@ -92,9 +95,12 @@ export function SegmentedControl<Value extends string>({
   shorten,
   iconOnly = false,
   disabled = false,
+  wheelSideways = true,
   className,
   style,
 }: SegmentedControlProps<Value>) {
+  const row = useRef<HTMLDivElement>(null);
+  useSidewaysWheel(row, wheelSideways);
   const { group } = useFormChoice({ value, defaultValue, onValueChange });
   const shortening = shorten === "never" ? undefined : shorten;
   return (
@@ -108,6 +114,7 @@ export function SegmentedControl<Value extends string>({
       disabled={disabled}
     >
       <div
+        ref={row}
         className={segmentRowClass}
         data-widths={widths}
         data-shorten={shortening}

@@ -12,12 +12,13 @@ Files: `availability.tsx`, `availability.css`. Comes with: `availability-times`,
 
 ## Components
 
-- `Availability`: `days: readonly number[]`, `from?: number`, `to?: number`, `people: readonly AvailabilityPerson[]`, `minutes?: number`, `value?: TimeRange | undefined`, `onValueChange?: (range: TimeRange) => void`, `proposals?: readonly TimeRange[]`, `zone?: AvailabilityZone`, `timeZone?: string`, `label?: string`, `freeText?: string`, `oneText?: string`, `severalText?: string`; plus the props of `<div>`
+- `Availability`: `days: readonly number[]`, `from?: number`, `to?: number`, `people: readonly AvailabilityPerson[]`, `minutes?: number`, `value?: TimeRange | undefined`, `onValueChange?: (range: TimeRange) => void`, `proposals?: readonly TimeRange[]`, `zone?: AvailabilityZone`, `timeZone?: string`, `wheelSideways?: boolean`, `label?: string`, `freeText?: string`, `oneText?: string`, `severalText?: string`; plus the props of `<div>`
   - `days`: Midnight of each day shown. Where there is no room for all of them they scroll sideways.
   - `minutes`: How long the meeting is. A press takes a time of this length.
   - `proposals`: Shine out of the times that are free for everybody.
   - `zone`: The clock of somebody elsewhere, at the other side of the days.
   - `timeZone`: Such as "Asia/Tokyo"; without it the zone of the reader holds, which a server does not know.
+  - `wheelSideways`: An ordinary wheel, which only goes up and down, moves the days sideways. Off, for one reads past a calendar.
 
 ## Types
 

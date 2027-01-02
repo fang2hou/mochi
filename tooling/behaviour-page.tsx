@@ -383,6 +383,28 @@ export const cases = {
       </ScrollArea>
     </div>
   ),
+  // The second strip comes under the pointer once the page has scrolled.
+  wheel: () => (
+    <ScrollArea style={{ width: 300, height: 600 }}>
+      <ScrollArea horizontal wheelSideways>
+        <div style={{ width: 900, height: 100 }} />
+      </ScrollArea>
+      <Carousel itemWidth={200} style={{ marginTop: 200 }}>
+        <CarouselContent>
+          <CarouselItem style={{ height: 100 }} />
+          <CarouselItem />
+          <CarouselItem />
+          <CarouselItem />
+        </CarouselContent>
+      </Carousel>
+      <div dir="rtl" style={{ marginTop: 50 }}>
+        <ScrollArea horizontal wheelSideways>
+          <div style={{ width: 900, height: 100 }} />
+        </ScrollArea>
+      </div>
+      <div style={{ height: 2000 }} />
+    </ScrollArea>
+  ),
   // One name twice, and only the first is where one reads. In these fonts its bold form is a fraction wider than Safari
   // makes a box as wide as its words.
   contents: () => (
