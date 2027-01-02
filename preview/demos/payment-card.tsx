@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge } from "../../registry/ui/badge";
-import { FeedbackButton, useFeedback } from "../../registry/ui/feedback";
+import { Form, FormActions, FormSubmit } from "../../registry/ui/form";
 import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
 import { PaymentCard } from "../../registry/ui/payment-card";
 import {
@@ -148,20 +148,14 @@ export const texts = defineTexts({
 function CardForm() {
   const t = useTexts(texts);
   const [card, setCard] = useState(emptyCard);
-  const { state, run } = useFeedback();
   const pay = () => new Promise<void>((done) => setTimeout(done, 1200));
   return (
-    <div style={{ display: "grid", gap: "var(--space-8)", width: 720 }}>
+    <Form onFormSubmit={pay} style={{ width: 720 }}>
       <PaymentCardForm value={card} onValueChange={setCard} />
-      <FeedbackButton
-        tone="primary"
-        feedback={state}
-        style={{ justifySelf: "end" }}
-        onClick={() => void run(pay)}
-      >
-        {t.pay}
-      </FeedbackButton>
-    </div>
+      <FormActions>
+        <FormSubmit>{t.pay}</FormSubmit>
+      </FormActions>
+    </Form>
   );
 }
 

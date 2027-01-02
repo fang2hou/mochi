@@ -3,6 +3,7 @@ export const fillers = [
   "at once, without focus",
   "at once, change alone",
   "at once, by the setter of React",
+  "between bare keys",
   "by character",
   "by character, without focus",
   "by character, with pauses",
@@ -13,6 +14,54 @@ export const fillers = [
   "until it holds",
   "the second half without an event",
 ] as const;
+
+// As the extension of a password manager writes it: the whole text by the setter of the browser, between keys without
+// a name.
+function fillWhole(field: HTMLInputElement, text: string) {
+  const keys = () => {
+    field.dispatchEvent(
+      new KeyboardEvent("keydown", { bubbles: true, cancelable: true }),
+    );
+    for (const type of ["keypress", "keyup"])
+      field.dispatchEvent(new KeyboardEvent(type));
+  };
+  field.click();
+  field.focus();
+  keys();
+  Reflect.set(HTMLInputElement.prototype, "value", text, field);
+  keys();
+  for (const type of ["input", "change"])
+    field.dispatchEvent(
+      new Event(type, { bubbles: true, cancelable: true, composed: true }),
+    );
+  field.blur();
+}
+
+// What it takes for one card: the fields of the form the focus is in or, outside of any, all that stand in none. Number
+// fields that are alike among them are the parts of one number, each of the same length.
+export async function shareOut(
+  active: HTMLInputElement,
+  number: string,
+): Promise<void> {
+  const formOf = (field: Element) =>
+    document.getElementById(field.getAttribute("form") ?? "") ??
+    field.closest("form");
+  const parts = [
+    ...document.querySelectorAll<HTMLInputElement>(
+      `input[autocomplete$="cc-number"]`,
+    ),
+  ].filter(
+    (field) =>
+      formOf(field) === formOf(active) &&
+      field.type === active.type &&
+      field.maxLength === active.maxLength,
+  );
+  const size = Math.floor(number.length / parts.length);
+  for (const [index, field] of parts.entries()) {
+    fillWhole(field, number.slice(index * size, (index + 1) * size));
+    await new Promise((done) => setTimeout(done));
+  }
+}
 
 // How password managers, browsers and scripts put a text into a field. Says what stands there once
 // the field is left.
@@ -65,6 +114,9 @@ export async function fillField(
     case "at once, by the setter of React":
       field.value = text;
       say("input");
+      break;
+    case "between bare keys":
+      fillWhole(field, text);
       break;
     case "by character":
     case "by character, without focus":

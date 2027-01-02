@@ -8,7 +8,7 @@ Not for: a production checkout: card data belongs in the hosted fields of your p
 npx @fang2hou/mochi@latest add payment-card-fields
 ```
 
-Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `digits-input`, `field`, `field-box`, `input`, `part`, `payment-card`, `payment-number`, `ui-text`, `use-form-value`.
+Files: `payment-card-fields.tsx`, `payment-card-fields.css`. Comes with: `digits-input`, `field`, `field-box`, `input`, `part`, `payment-card`, `payment-number`, `ui-text`, `use-form-value`, `use-joined-ref`.
 
 ## Components
 

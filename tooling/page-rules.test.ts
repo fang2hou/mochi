@@ -13,6 +13,7 @@ import { crossingWords } from "./crossing-words";
 import { markedNames } from "./marked-names";
 import { overTheBar } from "./over-the-bar";
 import { unparallelCorners } from "./parallel-corners";
+import { sharedForms } from "./shared-forms";
 import { almostCentred } from "./true-middle";
 import { unevenLines } from "./uneven-lines";
 
@@ -54,6 +55,15 @@ async function both(
 const icon = (style: string) =>
   `<svg class="ui-icon" width="20" height="20" style="flex: none; ${style}"></svg>`;
 const twoLines = "<div><div>Lunch order</div><div>Two bento</div></div>";
+
+test("fields a password manager fills stand in a form of their own", () =>
+  both(
+    sharedForms,
+    (form) =>
+      `<section data-example="pay"><form id="own"></form><input autocomplete="cc-number" form="${form}"></section>`,
+    "",
+    "own",
+  ));
 
 test("one line stands in the middle of its ground", () =>
   both(

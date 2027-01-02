@@ -76,7 +76,7 @@ import { TransitTrips } from "../registry/ui/transit-card";
 import { TripTimeline } from "../registry/ui/trip-timeline";
 import { UiTextProvider } from "../registry/ui/ui-text";
 import { VersionList } from "../registry/ui/version-list";
-import { fillers, fillField } from "./field-fillers";
+import { fillers, fillField, shareOut } from "./field-fillers";
 import { heldParts } from "./held-page";
 import { tell, told } from "./told";
 import "../registry/ui/tokens.css";
@@ -243,6 +243,18 @@ function LongPalette() {
         </Command>
       </CommandDialog>
     </div>
+  );
+}
+
+function TwoCards() {
+  return (
+    <>
+      <PaymentCardForm />
+      <PaymentCardForm />
+      <form>
+        <PaymentCardForm />
+      </form>
+    </>
   );
 }
 
@@ -588,6 +600,7 @@ export const cases = {
     </ScrollArea>
   ),
   "filled fields": () => <FilledFields />,
+  "two cards": () => <TwoCards />,
 } satisfies Readonly<Record<string, ComponentType>>;
 
 export type CaseName = keyof typeof cases;
@@ -600,6 +613,7 @@ declare global {
       readonly leave: () => void;
       readonly fillField: typeof fillField;
       readonly fillers: typeof fillers;
+      readonly shareOut: typeof shareOut;
     };
   }
 }
@@ -638,6 +652,7 @@ if (typeof document !== "undefined") {
     },
     leave: () => root?.unmount(),
     fillField,
+    shareOut,
     fillers,
   };
 }

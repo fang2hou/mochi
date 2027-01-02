@@ -30,6 +30,7 @@ import { asideTexts } from "./aside-texts";
 import { bareSigns } from "./bare-signs";
 import { clippedTexts } from "./clipped-texts";
 import { unevenLines } from "./uneven-lines";
+import { sharedForms } from "./shared-forms";
 import { squareGrounds } from "./square-grounds";
 import { almostCentred, showHoverGrounds, turnParts } from "./true-middle";
 import { unevenSideRows } from "./side-rows";
@@ -273,6 +274,7 @@ async function visit(language: string, own: readonly string[]) {
       for (const line of await page.evaluate(narrowLines)) report(line);
       for (const words of await page.evaluate(crossingWords, "")) report(words);
       for (const field of await page.evaluate(cutFields)) report(field);
+      for (const field of await page.evaluate(sharedForms)) report(field);
       for (const text of await page.evaluate(clippedTexts)) report(text);
       for (const text of await page.evaluate(asideTexts)) report(text);
       // Safari rounds lengths in its own way, above all under a zoom, so it is the one where a part may never settle.

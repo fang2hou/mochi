@@ -3,6 +3,7 @@ import { Button } from "../../registry/ui/button";
 import { CodeInput } from "../../registry/ui/code-input";
 import type { Feedback } from "../../registry/ui/feedback";
 import { Field, FieldLabel, FieldMessage } from "../../registry/ui/field";
+import { Form, FormActions } from "../../registry/ui/form";
 import {
   type DemoMeta,
   defineTexts,
@@ -91,8 +92,14 @@ export const texts = defineTexts({
   },
 });
 
+const nothing = () => undefined;
+
 function Basic() {
-  return <CodeInput />;
+  return (
+    <Form onFormSubmit={nothing}>
+      <CodeInput />
+    </Form>
+  );
 }
 
 function CheckingTheCode() {
@@ -109,7 +116,7 @@ function CheckingTheCode() {
     }, 900);
   };
   return (
-    <div style={{ width: 300 }}>
+    <Form onFormSubmit={nothing} style={{ width: 300 }}>
       <Field>
         <FieldLabel>{t.label}</FieldLabel>
         <CodeInput
@@ -126,72 +133,87 @@ function CheckingTheCode() {
           {feedback === "done" ? t.right : t.sent}
         </FieldMessage>
       </Field>
-      <Button
-        tone="secondary"
-        size="small"
-        disabled={feedback !== "done"}
-        style={{ marginTop: "var(--space-6)" }}
-        onClick={() => {
-          setCode("");
-          setFeedback("idle");
-        }}
-      >
-        {t.again}
-      </Button>
-    </div>
+      <FormActions align="start">
+        <Button
+          tone="secondary"
+          size="small"
+          disabled={feedback !== "done"}
+          onClick={() => {
+            setCode("");
+            setFeedback("idle");
+          }}
+        >
+          {t.again}
+        </Button>
+      </FormActions>
+    </Form>
   );
 }
 
 function FromAnAuthenticatorApp() {
   const t = useTexts(texts);
   return (
-    <div style={{ width: 360 }}>
+    <Form onFormSubmit={nothing} style={{ width: 360 }}>
       <Field>
         <FieldLabel>{t.label}</FieldLabel>
         <CodeInput source="authenticator" />
         <FieldMessage>{t.appHint}</FieldMessage>
       </Field>
-    </div>
+    </Form>
   );
 }
 
 function WithAPasteButton() {
   const t = useTexts(texts);
   return (
-    <div style={{ width: 360 }}>
+    <Form onFormSubmit={nothing} style={{ width: 360 }}>
       <Field>
         <FieldLabel>{t.label}</FieldLabel>
         <CodeInput source="authenticator" pasteButton />
         <FieldMessage>{t.appHint}</FieldMessage>
       </Field>
-    </div>
+    </Form>
   );
 }
 
 function FourDigits() {
-  return <CodeInput length={4} />;
+  return (
+    <Form onFormSubmit={nothing}>
+      <CodeInput length={4} />
+    </Form>
+  );
 }
 
 function LettersAndDigits() {
   const t = useTexts(texts);
   return (
-    <CodeInput
-      length={8}
-      groups={[4, 4]}
-      validationType="alphanumeric"
-      label={t.seat}
-      defaultValue="K7Q2"
-    />
+    <Form onFormSubmit={nothing}>
+      <CodeInput
+        length={8}
+        groups={[4, 4]}
+        validationType="alphanumeric"
+        label={t.seat}
+        defaultValue="K7Q2"
+      />
+    </Form>
   );
 }
 
 function HiddenDigits() {
   const t = useTexts(texts);
-  return <CodeInput length={4} mask label={t.pin} defaultValue="20" />;
+  return (
+    <Form onFormSubmit={nothing}>
+      <CodeInput length={4} mask label={t.pin} defaultValue="20" />
+    </Form>
+  );
 }
 
 function Disabled() {
-  return <CodeInput disabled defaultValue="482" />;
+  return (
+    <Form>
+      <CodeInput disabled defaultValue="482" />
+    </Form>
+  );
 }
 
 export default function CodeInputDemo() {
