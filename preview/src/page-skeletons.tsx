@@ -173,7 +173,7 @@ export function ScreenShape() {
         </div>
       </div>
       <div className="pv-screen__about">
-        <Skeleton width="min(100%, 420px)" line="var(--leading-page)" />
+        <Skeleton width="min(100%, 420px)" line="var(--leading-heading)" />
       </div>
     </div>
   );

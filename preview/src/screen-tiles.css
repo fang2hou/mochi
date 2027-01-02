@@ -27,7 +27,6 @@
   color: var(--color-text-2);
   font-size: var(--text-note);
   line-height: var(--leading-note);
-  text-wrap: balance;
 }
 
 :where(.pv-opening[data-below~="480"]) .pv-screen-tiles {

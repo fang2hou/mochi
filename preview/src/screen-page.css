@@ -97,13 +97,12 @@
 }
 
 .pv-screen__use {
-  min-height: var(--leading-page);
+  min-height: var(--leading-heading);
   max-width: 680px;
   margin: 0;
   color: var(--color-text);
   font-size: var(--text-heading);
-  line-height: var(--leading-page);
-  text-wrap: balance;
+  line-height: var(--leading-heading);
 }
 
 .pv-screen__states {
@@ -168,10 +167,9 @@
 
 .pv-take__way p {
   margin: 0;
-  text-wrap: balance;
   color: var(--color-text-2);
   font-size: var(--text-label);
-  line-height: var(--leading-note);
+  line-height: var(--leading-label);
 }
 
 /* Narrower than a tablet there is nothing to choose, and the screen stands from edge to edge. */
