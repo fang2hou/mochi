@@ -97,7 +97,7 @@ export default {
     running: "正在閱讀通知",
     ran: "已讀完並整理好建議",
     answer:
-      "我提了 8 處修改建議：把生硬的說法改得自然，並拿掉一段可有可無的內容。您親手寫的那句不會隨「全部採用」更動。",
+      "我提了 8 處修改建議：把生硬的說法改得自然，並拿掉一段可有可無的內容。",
     chat: "Agent",
     askAgent: "請 Agent 修改",
     close: "關閉",
@@ -111,8 +111,8 @@ export default {
     rewritten: "改好了，請在內文中確認。",
     rewrittenReason: "只改了您選取的地方。",
     asItIs: "這裡已經很短了，再刪意思就會改變，所以保留原樣。",
-    open: (count: number) => `還有 ${count} 則建議`,
-    apart: "您寫的那句另行確認",
+    open: (count: number) => `${count} 則建議`,
+    apart: (count: number) => `您親手寫的 ${count} 句沒有更動。`,
     leaveAll: "全部保留原樣",
     done: (taken: number, left: number) =>
       left === 0

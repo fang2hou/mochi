@@ -28,4 +28,4 @@ Files: `change-mark.tsx`, `change-mark.css`. Comes with: `button`, `change-conte
   - `ownText?: string`: Your own words for the badge of a passage written by hand.
   - `children?: ReactNode`: In place of the running text, such as the rows of a table with `ChangedText` in them.
 
-Also exports: `wordsAround(mark: HTMLElement)`.
+Also exports: `blockOf`, `wordsAround(mark: HTMLElement)`.

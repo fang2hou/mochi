@@ -16,7 +16,7 @@ export default {
     omitted:
       "아울러 이번 변경의 상세 경위는 지면 관계상 생략함을 양해하여 주시기 바랍니다.",
     omittedReason: "생략한다는 말만 있는 단락이라 없어도 괜찮습니다.",
-    left: "남은 제안",
+    left: (count: number) => `제안 ${count}개`,
     screen: "편집 화면에서 보기",
     basic: "수정안 반영과 유지",
     own: "직접 작성한 문장",

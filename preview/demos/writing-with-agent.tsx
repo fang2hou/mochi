@@ -180,7 +180,7 @@ export const texts = defineTexts({
     running: "お知らせを読んでいます",
     ran: "直し方をまとめました",
     answer:
-      "8か所の直し方を提案しました。堅い言い回しをほどき、なくても困らない段落を1つ外しています。手入力の一文は「すべて反映」では変わりません。",
+      "8か所の直し方を提案しました。堅い言い回しをほどき、なくても困らない段落を1つ外しています。",
     chat: "エージェント",
     askAgent: "エージェントに頼む",
     close: "閉じる",
@@ -195,8 +195,8 @@ export const texts = defineTexts({
     rewrittenReason: "選んだ箇所だけを直しました。",
     asItIs:
       "ここはもう十分に短く、これ以上削ると意味が変わるため、そのままにしました。",
-    open: (count: number) => `提案は残り${count}件`,
-    apart: "手入力の文は個別に",
+    open: (count: number) => `提案 ${count}件`,
+    apart: (count: number) => `手入力の${count}文は変えずに残しました。`,
     leaveAll: "すべて元のまま",
     done: (taken: number, left: number) =>
       left === 0
@@ -314,7 +314,7 @@ export const texts = defineTexts({
     running: "正在阅读通知",
     ran: "已读完并整理好建议",
     answer:
-      "我提了 8 处修改建议：把生硬的说法改得自然，并去掉一段可有可无的内容。您亲手写的那句不会随“全部采纳”改动。",
+      "我提了 8 处修改建议：把生硬的说法改得自然，并去掉一段可有可无的内容。",
     chat: "Agent",
     askAgent: "让 Agent 修改",
     close: "关闭",
@@ -328,8 +328,8 @@ export const texts = defineTexts({
     rewritten: "改好了，请在正文里确认。",
     rewrittenReason: "只改了您选中的地方。",
     asItIs: "这一处已经很短了，再删意思就会变，所以保留原样。",
-    open: (count: number) => `还剩 ${count} 条建议`,
-    apart: "您写的那句单独确认",
+    open: (count: number) => `${count} 条建议`,
+    apart: (count: number) => `您亲手写的 ${count} 句没有改动。`,
     leaveAll: "全部保留原文",
     done: (taken: number, left: number) =>
       left === 0
@@ -453,7 +453,7 @@ export const texts = defineTexts({
     running: "Reading the notice",
     ran: "Changes are ready",
     answer:
-      "I suggest 8 changes: plainer wording throughout, and one paragraph gone that nobody will miss. “Take all” leaves the sentence you wrote yourself alone.",
+      "I suggest 8 changes: plainer wording throughout, and one paragraph gone that nobody will miss.",
     chat: "Agent",
     askAgent: "Ask the agent",
     close: "Close",
@@ -469,8 +469,11 @@ export const texts = defineTexts({
     asItIs:
       "This is already short. Cutting more would change what it says, so I left it.",
     open: (count: number) =>
-      count === 1 ? "1 change left" : `${count} changes left`,
-    apart: "Your sentence stays",
+      count === 1 ? "1 suggestion" : `${count} suggestions`,
+    apart: (count: number) =>
+      count === 1
+        ? "The sentence you wrote yourself is untouched."
+        : `The ${count} sentences you wrote yourself are untouched.`,
     leaveAll: "Keep all as is",
     done: (taken: number, left: number) =>
       left === 0
@@ -546,8 +549,13 @@ interface Version {
   readonly work: Work;
 }
 
-// How the change in hand shows itself: "card" below the line, or "bar" fixed to the sentence.
-const handForm: "card" | "bar" = "card";
+// How the change in hand shows itself. `?hand=card` or `?hand=bar` in the address shows the other two.
+const handForms = ["paragraph", "card", "bar"] as const;
+const [handForm] = handForms;
+const formInHand = () => {
+  const asked = new URLSearchParams(window.location.search).get("hand");
+  return handForms.find((form) => form === asked) ?? handForm;
+};
 
 const plan = [
   { id: "title", pieces: ["title"], unit: "heading" },
@@ -775,12 +783,14 @@ function Writing() {
     setCurrent(
       current === undefined || ids.length > 1 ? undefined : left[0]?.id,
     );
-    if (left.length === 0) {
+    const isDone = left.every(({ own }) => own && ids.length > 1);
+    if (isDone) {
       setEntries((all) => [
         ...all.filter(({ kind }) => kind !== "done"),
         { id: crypto.randomUUID(), kind: "done" },
       ]);
-      if (next.changes.some((change) => change.state === "taken"))
+      const last = versions[0]?.work.words;
+      if (Object.values(next.words).join() !== Object.values(last ?? {}).join())
         keep(t.revised, true, next);
     }
   };
@@ -970,6 +980,8 @@ function Writing() {
   const taken = work.changes.filter(({ state }) => state === "taken").length;
   const left = work.changes.filter(({ state }) => state === "left").length;
 
+  const untouched = open.filter(({ own }) => own).length;
+
   const chat = (
     <ChatThread
       label={t.chat}
@@ -1028,6 +1040,7 @@ function Writing() {
             <Message from="agent">
               <MessageContent>
                 {taken === 0 ? t.unchanged : t.done(taken, left)}
+                {untouched > 0 && t.gap + t.apart(untouched)}
               </MessageContent>
               {taken > 0 && (
                 <div>
@@ -1085,7 +1098,6 @@ function Writing() {
         form="bar"
         showsKeys
         title={t.open(ready.length)}
-        {...(ready.some(({ own }) => own) && { outcome: t.apart })}
         places={ready}
         current={current}
         onCurrentChange={setCurrent}
@@ -1146,7 +1158,7 @@ function Writing() {
           }}
         >
           <ProposedChanges
-            form={handForm}
+            form={formInHand()}
             showsKeys
             current={current}
             onCurrentChange={setCurrent}

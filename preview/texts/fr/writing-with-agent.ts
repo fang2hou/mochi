@@ -109,7 +109,7 @@ export default {
     running: "Lecture de l’avis",
     ran: "Avis lu, modifications prêtes",
     answer:
-      "Je propose 8 modifications : des mots plus simples partout, et un paragraphe en moins qui ne manquera à personne. « Tout accepter » ne touche pas à la phrase que vous avez écrite.",
+      "Je propose 8 modifications : des mots plus simples partout, et un paragraphe en moins qui ne manquera à personne.",
     chat: "Agent",
     askAgent: "Demander à l’agent",
     close: "Fermer",
@@ -125,8 +125,12 @@ export default {
     rewrittenReason: "Seul le passage sélectionné a changé.",
     asItIs:
       "C’est déjà court : couper davantage changerait le sens, j’ai donc laissé tel quel.",
-    open: (count: number) => `${count} à examiner`,
-    apart: "La vôtre à part",
+    open: (count: number) =>
+      count === 1 ? "1 suggestion" : `${count} suggestions`,
+    apart: (count: number) =>
+      count === 1
+        ? "La phrase que vous avez écrite n’a pas bougé."
+        : `Les ${count} phrases que vous avez écrites n’ont pas bougé.`,
     leaveAll: "Tout garder tel quel",
     done: (taken: number, left: number) =>
       left === 0

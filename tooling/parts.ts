@@ -919,7 +919,7 @@ const id = toast.add({
     not: "small source numbers in an answer (`citation`), or single values (`agent-field`).",
   },
   "proposed-change": {
-    use: "Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand opens with its reason and buttons under its words; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. `ChangeSlot` opens a card below a table row or a heading. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.",
+    use: "Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. `ChangeSlot` opens a card below a table row or a heading. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.",
     not: "changed files (`file-changes`), or permission for an action (`approval`).",
   },
   timeline: {

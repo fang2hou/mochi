@@ -129,6 +129,10 @@
     max-width: calc(100% + var(--space-6) * 2);
   }
 
+  .ui-change-card[data-form="paragraph"] {
+    margin: 0;
+  }
+
   .ui-change-card[data-closing] {
     grid-template-rows: 0fr;
     margin-block-end: 0;
@@ -158,6 +162,10 @@
 
   .ui-change-card[data-form="bar"] .ui-change-card__inside {
     padding-block: var(--space-3);
+  }
+
+  .ui-change-card[data-form="paragraph"] .ui-change-card__inside {
+    padding: var(--space-5) 0 var(--change-inset);
   }
 
   .ui-change-card__lines {
@@ -191,6 +199,14 @@
     display: none;
   }
 
+  /* The tools follow the reason, or begin the row below it. */
+  .ui-change-card[data-form="paragraph"] .ui-change-card__end {
+    flex: 1 1 auto;
+  }
+
+  .ui-change-card[data-form="paragraph"]
+    .ui-change-card__end
+    > .ui-change-card__tools,
   .ui-change-card__foot > .ui-change-card__tools {
     margin-inline-start: -6px;
   }

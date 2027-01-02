@@ -176,7 +176,15 @@
     font-size: var(--text-label);
   }
 
-  .ui-change-list__row[data-hand] .ui-change-list__state {
+  .ui-change-list__note {
+    display: block;
+    color: var(--color-text-3);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+  }
+
+  .ui-change-list__row[data-hand]
+    :is(.ui-change-list__state, .ui-change-list__note) {
     color: inherit;
   }
 
@@ -212,14 +220,6 @@
     flex: none;
     align-items: center;
     gap: var(--space-1);
-  }
-
-  .ui-change-summary__count {
-    min-width: 5ch;
-    color: var(--color-text-strong);
-    font-weight: 700;
-    text-align: center;
-    white-space: nowrap;
   }
 
   .ui-change-summary__text {

@@ -17,7 +17,7 @@ import {
   ChangesInTextContext,
   type ChangesInText,
 } from "./change-context";
-import { ChangeMark, wordsAround } from "./change-mark";
+import { blockOf, ChangeMark, wordsAround } from "./change-mark";
 import { still } from "./glide";
 import { classes } from "./part";
 import { linesOf } from "./selected-lines";
@@ -112,6 +112,55 @@ function bodiesOf(rows: readonly SheetRow[]): readonly (readonly SheetRow[])[] {
     else bodies.push([row]);
   }
   return bodies;
+}
+
+// The ground of a whole block, with as much room around the letters above and below as at the sides.
+function groundsOf(
+  box: HTMLElement,
+  marks: readonly HTMLElement[],
+  seat: string | undefined,
+  fromBox: (rect: DOMRect) => SheetRow,
+): readonly (readonly SheetRow[])[] {
+  const inset = Number.parseFloat(
+    getComputedStyle(box).getPropertyValue("--change-inset"),
+  );
+  const blocks = new Map<HTMLElement, boolean>();
+  for (const mark of marks) {
+    const block = blockOf(mark) ?? mark;
+    blocks.set(
+      block,
+      blocks.get(block) === true || mark.dataset["seat"] === seat,
+    );
+  }
+  const card = box.querySelector<HTMLElement>(
+    ".ui-change-card:not([data-closing])",
+  );
+  return [...blocks].map(([block, isSeat]) => {
+    let frame = block;
+    for (
+      let list = block.closest<HTMLElement>("ul, ol");
+      list !== null && box.contains(list);
+      list = list.parentElement?.closest<HTMLElement>("ul, ol") ?? null
+    )
+      frame = list;
+    const { lineHeight, fontSize } = getComputedStyle(block);
+    const leading =
+      (Number.parseFloat(lineHeight) - Number.parseFloat(fontSize)) / 2;
+    const room = block.matches("tr") ? 0 : inset - leading;
+    const own = fromBox(block.getBoundingClientRect());
+    const { left, right } = fromBox(frame.getBoundingClientRect());
+    return [
+      {
+        left: left - inset,
+        right: right + inset,
+        top: own.top - room,
+        bottom:
+          isSeat && card !== null
+            ? fromBox(card.getBoundingClientRect()).bottom
+            : own.bottom + room,
+      },
+    ];
+  });
 }
 
 // The signs stand at the edge of the text, whatever box their words are in, and one of them stands for a whole line.
@@ -224,8 +273,8 @@ export interface ProposedChangesProps extends ComponentProps<"div"> {
   /** Called with the id of the change the pointer rests on, or `undefined` once it has left. */
   readonly onPoint?: (id: string | undefined) => void;
   /**
-   * `card` leaves the words as they are and shows the new ones below them, `bar` shows both in the text with a small bar
-   * under them.
+   * `paragraph` lays one ground under the whole passage, with both versions in the text and the reason and the buttons
+   * below it. `card` shows the new words below the old ones, `bar` both in the text with a small bar under them.
    */
   readonly form?: ChangeForm;
   /** Shows the keys of `changeKeys` in the tooltips. */
@@ -239,7 +288,7 @@ export function ProposedChanges({
   onCurrentChange,
   lit,
   onPoint,
-  form = "card",
+  form = "paragraph",
   showsKeys = false,
   className,
   children,
@@ -300,84 +349,87 @@ export function ProposedChanges({
     const room =
       box.clientWidth - edge - Number.parseFloat(style.paddingInlineEnd);
     let shift: number | undefined;
-    const shape = marks.flatMap((mark) => {
-      const height = Number.parseFloat(getComputedStyle(mark).lineHeight);
-      const words = [...mark.querySelectorAll(".ui-change-mark__words")];
-      const row = mark.closest("tr");
-      const around = wordsAround(mark);
-      const isSeat = card !== null && mark.dataset["seat"] === at;
-      const inTable = isSeat && row !== null && !row.contains(card);
-      const rows = inTable
-        ? [fromBox(row.getBoundingClientRect())]
-        : linesOf(
-            words
-              .flatMap((each) => [...each.getClientRects()])
-              .filter(({ width }) => width > 0)
-              .map((rect) => {
-                const line = fromBox(rect);
-                const middle = (line.top + line.bottom) / 2;
-                return {
-                  left: line.left,
-                  right: line.right,
-                  top: middle - height / 2,
-                  bottom: middle + height / 2,
-                };
-              }),
-          ).map((line, index, { length }) => ({
-            ...line,
-            left:
-              line.left -
-              (index === 0 && around.before && line.left > edge + 1
-                ? beside
-                : outset),
-            right:
-              line.right +
-              (index === length - 1 && around.after ? beside : outset),
-          }));
-      const [begin] = rows;
-      const last = rows.at(-1);
-      if (begin === undefined || last === undefined) return [];
-      if (!isSeat) return bodiesOf(rows);
-      const own = fromBox(card.getBoundingClientRect());
-      if (form === "bar" && !inTable) {
-        const width = own.right - own.left;
-        shift = Math.max(
-          0,
-          Math.min(last.left + outset - edge, room - width + 2 * corner),
-        );
-      }
-      const before = Number.parseFloat(card.style.marginInlineStart) || 0;
-      const moved = shift === undefined ? 0 : shift - corner - before;
-      // To the side it goes as far as the card, or the longest line where that is hardly longer.
-      const widest = Math.max(...rows.map(({ right }) => right));
-      const end = own.right + moved;
-      const side = end < widest && widest - end < near ? widest : end;
-      const sheet = {
-        ...own,
-        left: own.left + moved,
-        right: side,
-        top: last.bottom,
-        bottom: Math.max(own.bottom, last.bottom),
-      };
-      const wide = inTable
-        ? rows.map((each) => ({
-            ...each,
-            left: sheet.left,
-            right: sheet.right,
-          }))
-        : rows.map((each, index) => ({
-            ...each,
-            left:
-              Math.abs(each.left - sheet.left) < corner
-                ? sheet.left
-                : each.left,
-            right:
-              index < rows.length - 1 || !around.after
-                ? Math.max(side, widest)
-                : each.right,
-          }));
-      return bodiesOf([...wide, sheet]);
-    });
+    const sheets = () =>
+      marks.flatMap((mark) => {
+        const height = Number.parseFloat(getComputedStyle(mark).lineHeight);
+        const words = [...mark.querySelectorAll(".ui-change-mark__words")];
+        const row = mark.closest("tr");
+        const around = wordsAround(mark);
+        const isSeat = card !== null && mark.dataset["seat"] === at;
+        const inTable = isSeat && row !== null && !row.contains(card);
+        const rows = inTable
+          ? [fromBox(row.getBoundingClientRect())]
+          : linesOf(
+              words
+                .flatMap((each) => [...each.getClientRects()])
+                .filter(({ width }) => width > 0)
+                .map((rect) => {
+                  const line = fromBox(rect);
+                  const middle = (line.top + line.bottom) / 2;
+                  return {
+                    left: line.left,
+                    right: line.right,
+                    top: middle - height / 2,
+                    bottom: middle + height / 2,
+                  };
+                }),
+            ).map((line, index, { length }) => ({
+              ...line,
+              left:
+                line.left -
+                (index === 0 && around.before && line.left > edge + 1
+                  ? beside
+                  : outset),
+              right:
+                line.right +
+                (index === length - 1 && around.after ? beside : outset),
+            }));
+        const [begin] = rows;
+        const last = rows.at(-1);
+        if (begin === undefined || last === undefined) return [];
+        if (!isSeat) return bodiesOf(rows);
+        const own = fromBox(card.getBoundingClientRect());
+        if (form === "bar" && !inTable) {
+          const width = own.right - own.left;
+          shift = Math.max(
+            0,
+            Math.min(last.left + outset - edge, room - width + 2 * corner),
+          );
+        }
+        const before = Number.parseFloat(card.style.marginInlineStart) || 0;
+        const moved = shift === undefined ? 0 : shift - corner - before;
+        // To the side it goes as far as the card, or the longest line where that is hardly longer.
+        const widest = Math.max(...rows.map(({ right }) => right));
+        const end = own.right + moved;
+        const side = end < widest && widest - end < near ? widest : end;
+        const sheet = {
+          ...own,
+          left: own.left + moved,
+          right: side,
+          top: last.bottom,
+          bottom: Math.max(own.bottom, last.bottom),
+        };
+        const wide = inTable
+          ? rows.map((each) => ({
+              ...each,
+              left: sheet.left,
+              right: sheet.right,
+            }))
+          : rows.map((each, index) => ({
+              ...each,
+              left:
+                Math.abs(each.left - sheet.left) < corner
+                  ? sheet.left
+                  : each.left,
+              right:
+                index < rows.length - 1 || !around.after
+                  ? Math.max(side, widest)
+                  : each.right,
+            }));
+        return bodiesOf([...wide, sheet]);
+      });
+    const shape =
+      form === "paragraph" ? groundsOf(box, marks, at, fromBox) : sheets();
     const outline = shape
       .map((body) => sheetShape(body, corner, innerCorner))
       .join("");
@@ -478,12 +530,20 @@ export function ProposedChanges({
     );
     let to = from;
     if (isOther && current !== undefined) {
+      const words = held.getBoundingClientRect();
+      const whole =
+        form === "paragraph"
+          ? (blockOf(held)?.getBoundingClientRect() ?? words)
+          : words;
       const end =
         from +
-        held.getBoundingClientRect().height +
+        (whole.bottom - words.top) +
         (card?.getBoundingClientRect().height ?? 0) +
         clearBelow;
-      to = Math.max(upper + clear, from - Math.max(0, end - lower));
+      to = Math.max(
+        upper + clear + (words.top - whole.top),
+        from - Math.max(0, end - lower),
+      );
     }
     cancelAnimationFrame(frame.current);
     const begun = performance.now();

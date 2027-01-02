@@ -43,6 +43,7 @@ export const useChangeText = () =>
         takeAll: "すべて反映",
         leaveAll: "提案を採用しない",
         own: "手入力",
+        apart: "手入力のため、個別に反映します",
         gone: "削除",
         new: "追加",
         here: "ここに追加",
@@ -68,6 +69,7 @@ export const useChangeText = () =>
         takeAll: "全部采纳",
         leaveAll: "不采纳建议",
         own: "手动编写",
+        apart: "手动编写，需单独确认",
         gone: "删除",
         new: "新增",
         here: "在这里加入",
@@ -93,6 +95,7 @@ export const useChangeText = () =>
         takeAll: "全部採用",
         leaveAll: "捨棄建議",
         own: "你寫的內容",
+        apart: "你寫的內容，需個別確認",
         gone: "刪除",
         new: "新增",
         here: "在這裡加入",
@@ -118,6 +121,7 @@ export const useChangeText = () =>
         takeAll: "모두 반영",
         leaveAll: "제안 적용 안 함",
         own: "직접 작성",
+        apart: "직접 작성한 내용이라 따로 확인합니다",
         gone: "삭제됨",
         new: "추가됨",
         here: "여기에 추가",
@@ -143,6 +147,7 @@ export const useChangeText = () =>
         takeAll: "Tout accepter",
         leaveAll: "Écarter les suggestions",
         own: "Écrit par vous",
+        apart: "Écrit par vous, à valider à part",
         gone: "Supprimé",
         new: "Ajouté",
         here: "À ajouter ici",
@@ -168,6 +173,7 @@ export const useChangeText = () =>
         takeAll: "Accept all",
         leaveAll: "Discard suggestions",
         own: "Your edit",
+        apart: "Your edit, to accept on its own",
         gone: "Removed",
         new: "Added",
         here: "Add here",
@@ -728,7 +734,10 @@ export interface ChangeSummaryProps extends Omit<
   ComponentProps<"div">,
   "title"
 > {
-  /** What was asked for, in the words of the user, or how many changes there are. */
+  /**
+   * What was asked for, in the words of the user, or how many changes there are. With `onCurrentChange` the place of the
+   * change in hand stands there as long as there is one.
+   */
   readonly title: string;
   /** The places that are still open, in the order of the text, each with its `id` and its name. */
   readonly places: readonly ChangedPlace[];
@@ -829,14 +838,19 @@ export function ChangeSummary({
       {showsSteps && (
         <span className="ui-change-summary__steps">
           {stepButton(-1)}
-          <span className="ui-change-summary__count ui-tabular ui-chrome">
-            {at === -1 ? "–" : at + 1} / {places.length}
-          </span>
           {stepButton(1)}
         </span>
       )}
       <div className="ui-change-summary__text">
-        <strong className="ui-change-summary__title">{title}</strong>
+        <strong className="ui-change-summary__title ui-tabular">
+          {showsSteps ? (
+            <TextMorph
+              text={at === -1 ? title : `${at + 1} / ${places.length}`}
+            />
+          ) : (
+            title
+          )}
+        </strong>
         {(showsPlaces || outcome !== undefined) && (
           <ul className="ui-change-summary__places">
             {showsPlaces &&
@@ -864,7 +878,7 @@ export function ChangeSummary({
           {leaveAllLabel ?? text.leaveAll}
         </Button>
         {onTakeAll !== undefined && (
-          <Button tone="primary" onClick={onTakeAll}>
+          <Button tone={at === -1 ? "primary" : "quiet"} onClick={onTakeAll}>
             {takeAllLabel ?? text.takeAll}
           </Button>
         )}
@@ -943,11 +957,14 @@ export function ChangeList({
                     size={14}
                   />
                 </span>
-                <span className="ui-change-list__label">{label}</span>
-                {(own || !isOpen) && (
-                  <span className="ui-change-list__state">
-                    {isOpen ? text.own : text[state]}
-                  </span>
+                <span className="ui-change-list__label">
+                  {label}
+                  {own && isOpen && (
+                    <span className="ui-change-list__note">{text.apart}</span>
+                  )}
+                </span>
+                {!isOpen && (
+                  <span className="ui-change-list__state">{text[state]}</span>
                 )}
               </button>
               {!isOpen && onUndo !== undefined && (

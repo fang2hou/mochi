@@ -14,7 +14,7 @@ export default {
     hoursEnd: "。",
     omitted: "另，有關本次調整之詳細緣由，因篇幅所限，恕不逐一說明。",
     omittedReason: "這一段只說了「不說明」，拿掉也不影響理解。",
-    left: "剩餘建議",
+    left: (count: number) => `${count} 則建議`,
     screen: "在編輯畫面中查看",
     basic: "採用或保留原樣",
     own: "使用者親手撰寫的句子",

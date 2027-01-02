@@ -38,7 +38,7 @@ export const texts = defineTexts({
     omitted:
       "なお、変更に至った経緯につきましては、紙幅の都合により割愛いたします。",
     omittedReason: "「書かない」と断るだけの段落なので、なくても困りません。",
-    left: "残りの提案",
+    left: (count: number) => `提案 ${count}件`,
     screen: "編集画面で見る",
     basic: "変更を反映するか元のままにする",
     own: "手入力した文への提案",
@@ -83,7 +83,7 @@ export const texts = defineTexts({
     hoursEnd: "。",
     omitted: "另，关于本次调整的具体缘由，因篇幅所限，恕不一一说明。",
     omittedReason: "这一段只说了“不作说明”，删掉也不影响理解。",
-    left: "剩余建议",
+    left: (count: number) => `${count} 条建议`,
     screen: "在编辑页面中查看",
     basic: "采纳或保留原文",
     own: "手动编写的内容",
@@ -130,7 +130,8 @@ export const texts = defineTexts({
       "For reasons of space, the circumstances leading to this change have been omitted from the present notice.",
     omittedReason:
       "It only says that something is left out, so nobody will miss it.",
-    left: "Changes left",
+    left: (count: number) =>
+      count === 1 ? "1 suggestion" : `${count} suggestions`,
     screen: "See it in an editor",
     basic: "Accept or keep a change",
     own: "Hand-edited text",
@@ -245,7 +246,7 @@ function InText() {
         <ChangeSummary
           form="bar"
           showsKeys
-          title={t.left}
+          title={t.left(open.length)}
           places={open}
           current={current}
           onCurrentChange={setCurrent}

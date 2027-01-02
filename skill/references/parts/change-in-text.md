@@ -15,7 +15,7 @@ Files: `change-in-text.tsx`, `change-in-text.css`. Comes with: `change-context`,
   - `onCurrentChange?: (id: string | undefined) => void`: Called with the id of the change that was pressed, or `undefined` when it is closed.
   - `lit?: string | undefined`: The id of the change that is lit, such as the one whose row in a list is under the pointer.
   - `onPoint?: (id: string | undefined) => void`: Called with the id of the change the pointer rests on, or `undefined` once it has left.
-  - `form?: ChangeForm`: `card` leaves the words as they are and shows the new ones below them, `bar` shows both in the text with a small bar under them.
+  - `form?: ChangeForm`: `paragraph` lays one ground under the whole passage, with both versions in the text and the reason and the buttons below it. `card` shows the new words below the old ones, `bar` both in the text with a small bar under them.
   - `showsKeys?: boolean`: Shows the keys of `changeKeys` in the tooltips.
 - `ChangeSlot`
   - `of: string`: The id of the change whose card opens here.
@@ -23,4 +23,4 @@ Files: `change-in-text.tsx`, `change-in-text.css`. Comes with: `change-context`,
 
 ## Types
 
-- `ChangeForm`: `"card" | "bar"`
+- `ChangeForm`: `"paragraph" | "card" | "bar"`

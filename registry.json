@@ -5251,7 +5251,7 @@
       "name": "proposed-change",
       "type": "registry:ui",
       "title": "Proposed change",
-      "description": "Changes an agent proposes in running text. In a ProposedChanges (change-in-text) each is a quiet mark, and the one in hand opens with its reason and buttons under its words; places with one id belong together. Keep room in the margin for the signs (--change-sign-at), and pass changeKeys to onKeyDown around text and panel. ChangeSlot opens a card below a table row or a heading. By itself ProposedChange is a card. What acts on all changes stands in ChangeSummary, and ChangeList names them in a panel.",
+      "description": "Changes an agent proposes in running text. In a ProposedChanges (change-in-text) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one id belong together. Keep room in the margin for the signs (--change-sign-at), and pass changeKeys to onKeyDown around text and panel. ChangeSlot opens a card below a table row or a heading. By itself ProposedChange is a card. What acts on all changes stands in ChangeSummary, and ChangeList names them in a panel.",
       "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [

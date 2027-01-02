@@ -19,7 +19,8 @@ export default {
       "Par ailleurs, faute de place, les raisons de ce changement ne sont pas exposées dans le présent avis.",
     omittedReason:
       "Il dit seulement qu’il ne dira rien : il ne manquera à personne.",
-    left: "Modifications restantes",
+    left: (count: number) =>
+      count === 1 ? "1 suggestion" : `${count} suggestions`,
     screen: "Voir dans un éditeur",
     basic: "Accepter ou garder tel quel",
     own: "Rédigé à la main",

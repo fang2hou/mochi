@@ -9,9 +9,14 @@
     outline: none;
   }
 
+  .ui-proposed-changes {
+    --change-inset: 16px;
+  }
+
   /* The signs need this much beside the text. */
   @media (width < 600px) {
     .ui-proposed-changes {
+      --change-inset: 12px;
       --change-sign-at: -36px;
     }
   }
@@ -54,6 +59,19 @@
     content: "";
     display: block;
     clear: both;
+  }
+
+  /* The ground of a whole block goes into the room around it, so that room is never smaller than between two passages. */
+  .ui-proposed-changes[data-form="paragraph"] :is(h1, h2, h3, h4) + * {
+    margin-block-start: 1em;
+  }
+
+  .ui-proposed-changes[data-form="paragraph"] li:has([data-hand]) {
+    margin-block: var(--space-8);
+  }
+
+  .ui-proposed-changes[data-form="paragraph"] .ui-change-foot {
+    margin: 0;
   }
 
   .ui-proposed-changes .ui-change-row > td {

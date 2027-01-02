@@ -1,6 +1,6 @@
 # proposed-change
 
-Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand opens with its reason and buttons under its words; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. `ChangeSlot` opens a card below a table row or a heading. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.
+Changes an agent proposes in running text. In a `ProposedChanges` (`change-in-text`) each is a quiet mark, and the one in hand lies with its whole passage on one ground, its reason and buttons below; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. `ChangeSlot` opens a card below a table row or a heading. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.
 
 Not for: changed files (`file-changes`), or permission for an action (`approval`).
 
@@ -40,7 +40,7 @@ Files: `proposed-change.tsx`, `proposed-change.css`. Comes with: `agent-icons`, 
   - `ownText?: string`: Your own words for the badge of a passage written by hand.
   - `children?: ReactNode`: In place of the running text, such as the rows of a table with `ChangedText` in them.
 - `ChangeSummary`: plus the props of `<div>`
-  - `title: string`: What was asked for, in the words of the user, or how many changes there are.
+  - `title: string`: What was asked for, in the words of the user, or how many changes there are. With `onCurrentChange` the place of the change in hand stands there as long as there is one.
   - `places: readonly ChangedPlace[]`: The places that are still open, in the order of the text, each with its `id` and its name.
   - `form?: "card" | "bar"`: `card` has a ground of its own, `bar` lies on the ground of the foot or the card it stands in.
   - `current?: string | undefined`: The id of the change in hand.

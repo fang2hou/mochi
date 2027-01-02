@@ -40,6 +40,39 @@ import { Tooltip } from "./tooltip";
 import "./change-mark.css";
 import "./rest-unseen";
 
+// What the words stand in as a whole: a passage, a heading, a row of a list or of a table.
+export const blockOf = (words: HTMLElement) =>
+  words.closest<HTMLElement>(
+    "tr, p, li, h1, h2, h3, h4, blockquote, dd, figcaption",
+  );
+
+// Where the foot of a change stands in the form `paragraph`: after the whole block, or at the end of a row of a list.
+function useFoot(words: HTMLElement | null) {
+  const [foot, setFoot] = useState<HTMLElement>();
+  useLayoutEffect(() => {
+    const block = words === null ? null : blockOf(words);
+    if (block === null || block.matches("tr")) return undefined;
+    const made = block.ownerDocument.createElement("div");
+    made.className = "ui-change-foot";
+    made.contentEditable = "false";
+    if (block.matches("li")) block.append(made);
+    else block.after(made);
+    setFoot(made);
+    return () => {
+      made.remove();
+      setFoot(undefined);
+    };
+  }, [words]);
+  // Words that were written anew may have come in behind it.
+  useLayoutEffect(() => {
+    if (foot?.parentElement?.matches("li") !== true) return;
+    const last = foot.parentElement.lastElementChild;
+    if (last?.matches(".ui-change-foot") === false)
+      foot.parentElement.append(foot);
+  });
+  return foot;
+}
+
 // Whether other words stand before or after it in its block.
 export function wordsAround(mark: HTMLElement) {
   const block = mark.closest("p, li, td, th, h1, h2, h3, h4, blockquote");
@@ -90,9 +123,13 @@ export function ChangeMark({
   const isInHand = isOpen && inText.current === id;
   const isSeat = isInHand && inText.seat === seat;
   const { mounted, closing } = usePresence(isSeat, "--duration-screen");
-  const slot = inText.slots.get(id) ?? room;
+  const isWhole = inText.form === "paragraph";
+  const foot = useFoot(isWhole ? room : null);
+  const given = inText.slots.get(id);
+  const slot =
+    (isWhole && given?.matches("td") !== true ? foot : given) ?? room;
   const Sign = changeSigns[kind];
-  const showsBoth = inText.form === "bar" && isInHand;
+  const showsBoth = inText.form !== "card" && isInHand;
   const mark = isOpen ? (
     <span
       role="button"
@@ -222,7 +259,7 @@ function ChangeCard({
   const [why, setWhy] = useState("");
   const [others, setOthers] = useState<readonly string[]>([]);
   const card = useRef<HTMLDivElement>(null);
-  const isBar = inText.form === "bar";
+  const { form } = inText;
   useLayoutEffect(() => {
     const room = card.current?.parentElement;
     const mark = room?.previousElementSibling;
@@ -319,7 +356,7 @@ function ChangeCard({
         take,
         keysOfChange.take,
         <Button
-          tone="secondary"
+          tone="primary"
           size="compact"
           leading={<Icon icon={kind === "gone" ? Minus : Check} size={14} />}
           onClick={() => onTake()}
@@ -338,30 +375,31 @@ function ChangeCard({
     </span>
   );
   const shown = {
-    read: isBar ? (
-      <div className="ui-change-card__row">
-        {reasonLine}
-        {together}
-        <span className="ui-change-card__end">
-          {tools}
-          {buttons}
-        </span>
-      </div>
-    ) : (
-      <div className="ui-change-card__lines">
-        {kind !== "gone" && (
-          <div className="ui-change-card__words">
-            <ChangedText before={before} after={after} show="after" />
-          </div>
-        )}
-        {reasonLine}
-        {together}
-        <div className="ui-change-card__foot">
-          {tools}
-          {buttons}
+    read:
+      form !== "card" ? (
+        <div className="ui-change-card__row">
+          {reasonLine}
+          {together}
+          <span className="ui-change-card__end">
+            {tools}
+            {buttons}
+          </span>
         </div>
-      </div>
-    ),
+      ) : (
+        <div className="ui-change-card__lines">
+          {kind !== "gone" && (
+            <div className="ui-change-card__words">
+              <ChangedText before={before} after={after} show="after" />
+            </div>
+          )}
+          {reasonLine}
+          {together}
+          <div className="ui-change-card__foot">
+            {tools}
+            {buttons}
+          </div>
+        </div>
+      ),
     edit: (
       <div className="ui-change-card__lines">
         <Textarea
@@ -377,7 +415,7 @@ function ChangeCard({
               {text.cancel}
             </Button>
             <Button
-              tone="secondary"
+              tone="primary"
               size="compact"
               leading={<Icon icon={Check} size={14} />}
               disabled={words.trim() === ""}
@@ -404,7 +442,7 @@ function ChangeCard({
               {text.cancel}
             </Button>
             <Button
-              tone="secondary"
+              tone="primary"
               size="compact"
               disabled={why.trim() === ""}
               onClick={ask}
@@ -422,7 +460,7 @@ function ChangeCard({
       role="group"
       aria-label={text.proposed}
       className="ui-change-card"
-      data-form={mode === "read" ? inText.form : "card"}
+      data-form={mode === "read" || form === "paragraph" ? form : "card"}
       {...presenceProps(closing)}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || isComposing(event)) return;

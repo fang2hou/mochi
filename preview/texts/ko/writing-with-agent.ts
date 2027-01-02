@@ -106,7 +106,7 @@ export default {
     running: "안내문을 읽는 중",
     ran: "다 읽고 제안을 정리했습니다",
     answer:
-      "8곳의 수정을 제안했습니다. 딱딱한 표현을 풀고, 없어도 되는 단락 하나를 뺐습니다. 직접 쓰신 문장은 ‘모두 반영’을 눌러도 바뀌지 않습니다.",
+      "8곳의 수정을 제안했습니다. 딱딱한 표현을 풀고, 없어도 되는 단락 하나를 뺐습니다.",
     chat: "에이전트",
     askAgent: "에이전트에게 맡기기",
     close: "닫기",
@@ -120,8 +120,8 @@ export default {
     rewritten: "다시 썼습니다. 본문에서 확인해 주세요.",
     rewrittenReason: "선택하신 부분만 고쳤습니다.",
     asItIs: "이미 충분히 짧습니다. 더 줄이면 뜻이 달라져서 그대로 두었습니다.",
-    open: (count: number) => `남은 제안 ${count}개`,
-    apart: "직접 쓴 문장은 따로",
+    open: (count: number) => `제안 ${count}개`,
+    apart: (count: number) => `직접 쓰신 문장 ${count}개는 바꾸지 않았습니다.`,
     leaveAll: "모두 그대로 두기",
     done: (taken: number, left: number) =>
       left === 0
