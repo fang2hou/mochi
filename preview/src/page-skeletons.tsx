@@ -4,12 +4,15 @@ import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Skeleton } from "../../registry/ui/skeleton";
 import { textsIn, useLanguage, useTexts } from "./language";
 import type { Page, PartView } from "./pages";
+import { screenTexts } from "./screen-texts";
 import type { Demo } from "./demos";
 import { frameTexts } from "./texts";
 import "./example.css";
 import "./opening-page.css";
 import "./themes-section.css";
+import "./live-screen.css";
 import "./page-skeletons.css";
+import "./screen-page.css";
 
 function SamplesShape() {
   return (
@@ -151,6 +154,78 @@ function PartShape({ demo, view }: PartShapeProps) {
   );
 }
 
+// A screen of an app: a bar with its name and, below, its content.
+export function LiveShape() {
+  return (
+    <div className="pv-live pv-live-skeleton">
+      <Skeleton width={160} height={16} line="var(--leading-page)" />
+      <SkeletonShape shape="table" count={5} />
+    </div>
+  );
+}
+
+export function ScreenShape() {
+  return (
+    <div className="pv-page">
+      <div className="pv-screen__stage">
+        <div className="pv-screen__frame">
+          <LiveShape />
+        </div>
+      </div>
+      <div className="pv-screen__about">
+        <Skeleton width="min(100%, 420px)" line="var(--leading-heading)" />
+      </div>
+    </div>
+  );
+}
+
+function WholeScreenShape({ demo }: { readonly demo: Demo }) {
+  const language = useLanguage();
+  return (
+    <div className="pv-page-skeleton__scrolls pv-screen-page">
+      <div className="pv-top">
+        <div className="pv-top__text">
+          <h1 className="pv-top__title">{textsIn(demo.title, language)}</h1>
+          <code className="pv-top__name">{demo.name}</code>
+        </div>
+        <div className="pv-top__tools">
+          <Skeleton width={128} height={36} radius="button" />
+          <Skeleton width={148} height={36} radius="button" />
+        </div>
+      </div>
+      <ScreenShape />
+    </div>
+  );
+}
+
+export function TilesShape() {
+  return (
+    <div className="pv-tiles">
+      {[0, 1, 2, 3].map((tile) => (
+        <div key={tile} className="pv-tiles-skeleton__tile">
+          <Skeleton height={260} radius="button" />
+          <Skeleton width="48%" line="var(--leading-page)" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ScreensShape() {
+  const t = useTexts(screenTexts);
+  return (
+    <div className="pv-page-skeleton__scrolls">
+      <div className="pv-screens">
+        <div className="pv-screens__head">
+          <h1>{t.allScreens}</h1>
+          <p>{t.allScreensText}</p>
+        </div>
+        <TilesShape />
+      </div>
+    </div>
+  );
+}
+
 function TokensShape() {
   const t = useTexts(frameTexts);
   return (
@@ -212,6 +287,8 @@ function OpeningShape() {
 function PageShape({ page }: { readonly page: Page }) {
   if (page.kind === "part")
     return <PartShape demo={page.demo} view={page.view} />;
+  if (page.kind === "screen") return <WholeScreenShape demo={page.demo} />;
+  if (page.kind === "screens") return <ScreensShape />;
   return page.kind === "tokens" ? <TokensShape /> : <OpeningShape />;
 }
 

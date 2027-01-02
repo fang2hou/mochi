@@ -727,7 +727,7 @@ function Inbox() {
     </PageColumn>
   );
   return (
-    <div style={{ width: "100%", height: 700 }}>
+    <div style={{ width: "100%", height: "100dvh" }}>
       <Page>
         <PageHeader>
           <PageTitle

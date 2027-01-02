@@ -6,7 +6,7 @@ export default {
     search: "搜尋對話",
     nothing: "找不到符合的對話",
     create: "新對話",
-    back: "返回元件列表",
+    back: "返回範例",
     groups: { today: "今天", yesterday: "昨天", earlier: "上週" },
     scenes: "互動情境",
     restart: "重新開始",

@@ -6,15 +6,22 @@ import {
   type ItemEntry,
 } from "virtual:preview-index";
 import type { LazyModule } from "../../registry/ui/lazy-module";
-import { type PartGroup, type ScreenTopic, sideGroupOf } from "./groups";
+import { chatCode } from "./chat-code";
+import {
+  type PartGroup,
+  type ScreenTopic,
+  screenTopics,
+  sideGroupOf,
+} from "./groups";
 import { findPages } from "./find-pages";
 import { type SiteLanguage, type Texts, textsIn } from "./language";
 import { pageCode } from "./page-code";
 import type { Purposes } from "./purposes";
 import { sharedPages } from "./shared-pages";
+import { frameTexts } from "./texts";
 
 export { componentCount } from "virtual:preview-index";
-export { groupNames, zoneNames, zones } from "./groups";
+export { groupNames, screenTopics, zoneNames, zones } from "./groups";
 
 interface PartMeta {
   readonly title: Texts<string>;
@@ -48,7 +55,7 @@ const scenes = import.meta.glob<{ readonly default: ComponentType }>(
 const missing = () =>
   Promise.reject(new Error("The demo file has no default export"));
 
-export const demos: readonly Demo[] = entries.map((entry) => {
+const filed = entries.map((entry): Demo => {
   const scene = scenes[`../scenes/${entry.name}.tsx`];
   return {
     ...entry,
@@ -63,7 +70,42 @@ export const demos: readonly Demo[] = entries.map((entry) => {
   };
 });
 
+const [firstTopic] = screenTopics;
+
+// The one screen without a file of its own here: its page is a whole app.
+const chat: Demo = {
+  name: "chat",
+  title: {
+    ja: frameTexts.ja.chat,
+    zh: frameTexts.zh.chat,
+    en: frameTexts.en.chat,
+    key: "frameTexts.chat",
+  },
+  group: "screens",
+  topic: firstTopic,
+  inFrames: false,
+  parts: [],
+  code: chatCode,
+  scene: undefined,
+  item: undefined,
+};
+
+const before = filed.findIndex(({ topic }) => topic === firstTopic);
+
+export const demos: readonly Demo[] = filed.toSpliced(before, 0, chat);
+
 export const isScreen = (demo: Demo) => demo.group === "screens";
+
+const pageOfPart = (part: string) => sharedPages[part]?.split("/")[0] ?? part;
+
+// The parts with a page of their own that a screen is made of, in the order of the sidebar.
+export function partsOf(screen: Demo): readonly Demo[] {
+  const names = new Set(screen.parts.map(pageOfPart));
+  return demos.filter((demo) => !isScreen(demo) && names.has(demo.name));
+}
+
+export const screensWith = (part: Demo): readonly Demo[] =>
+  demos.filter((demo) => isScreen(demo) && partsOf(demo).includes(part));
 
 const byGroup = Map.groupBy(demos, sideGroupOf);
 

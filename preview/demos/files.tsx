@@ -1139,7 +1139,7 @@ function Team() {
   };
   return (
     <SidebarProvider>
-      <div style={{ width: "100%", height: 680 }}>
+      <div style={{ width: "100%", height: "100dvh" }}>
         <Page>
           <header
             style={{

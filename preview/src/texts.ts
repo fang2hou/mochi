@@ -1,4 +1,4 @@
-import { defineTexts } from "./language";
+import { defineTexts } from "./define-texts";
 
 export const frameTexts = defineTexts({
   ja: {
@@ -7,8 +7,7 @@ export const frameTexts = defineTexts({
     chat: "エージェントチャット",
     example: "デモ",
     search: "名前や用途で検索",
-    nothingFound: (word: string) =>
-      `「${word}」に一致するコンポーネントはありません`,
+    nothingFound: (word: string) => `「${word}」に一致するページはありません`,
     language: "表示言語",
     side: "外観",
     followSystem: "システム",
@@ -60,7 +59,7 @@ export const frameTexts = defineTexts({
     chat: "Agent 对话",
     example: "示例",
     search: "按名称或用途搜索",
-    nothingFound: (word: string) => `没有与“${word}”匹配的组件`,
+    nothingFound: (word: string) => `没有与“${word}”匹配的内容`,
     language: "显示语言",
     side: "外观",
     followSystem: "跟随系统",

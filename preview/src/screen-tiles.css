@@ -1,0 +1,40 @@
+.pv-screen-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-10);
+}
+
+.pv-screen-tile.pv-screen-tile {
+  grid-column: auto;
+}
+
+.pv-screen-tile.pv-screen-tile[data-whole] {
+  grid-column: 1 / -1;
+}
+
+.pv-screen-tile > .pv-tile__stage {
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
+.pv-screen-tile[data-whole] > .pv-tile__stage {
+  aspect-ratio: 16 / 9;
+}
+
+.pv-screen-tile__note {
+  margin: 0;
+  padding: 0 var(--space-3);
+  color: var(--color-text-2);
+  font-size: var(--text-note);
+  line-height: var(--leading-note);
+}
+
+:where(.pv-opening[data-below~="480"]) .pv-screen-tiles {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:where(.pv-opening[data-below~="480"])
+  .pv-screen-tile[class]
+  > .pv-tile__stage {
+  aspect-ratio: 1;
+}

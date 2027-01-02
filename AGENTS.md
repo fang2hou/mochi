@@ -26,7 +26,7 @@ This page holds for all work. The rest stands in `rules/`, one file per subject.
 | `mise run install`           | Install dependencies and turn on the pre-push hook                                                                                                |
 | `mise run dev`               | The preview with hot reload; `PORT=…` chooses the port. `mise run serve` serves the built one                                                     |
 | `mise run check:design`      | Names that stand for nothing, insides of other parts and values written by hand, with the right way; in a second, so after every change of styles |
-| `mise run registry`          | Write `registry.json`, the catalogue of the skill, `parts-base.css` and `tailwind.css` from the files                                             |
+| `mise run registry`          | Write `registry.json`, the screens of `registry/screens`, the catalogue of the skill, `parts-base.css` and `tailwind.css` from the files          |
 | `mise run themes`            | Write `theme-<name>.css` from `tokens.css` and their decisions                                                                                    |
 | `mise run perf`              | What the changed parts cost beside bare Base UI or HTML; `mise run perf <part>` for one                                                           |
 | `mise run check:site <page>` | Build the preview and look at a page in Chrome in every language; without a name at all of them, with `--webkit` in Safari's engine               |
@@ -45,10 +45,10 @@ Bun only, with mise for commands. No pnpm, npm, eslint, prettier, oxlint or biom
 
 ## Layout
 
-- `registry/ui/`: one flat folder with every component, hook and helper, the tokens, the base and the fonts. `registry/setup/`: the command that adds parts to a project, published to npm as `@fang2hou/mochi`.
+- `registry/ui/`: one flat folder with every component, hook and helper, the tokens, the base and the fonts. `registry/screens/`: the whole screens as a project takes them, written from the demos. `registry/setup/`: the command that adds both to a project, published to npm as `@fang2hou/mochi`.
 - `preview/`: the Vite app. `demos/` has one page per component, `scenes/` what its tile on the opening page shows, `purposes/` what each page is for, `texts/` the further languages, `src/` the frame.
 - `tooling/`: generators and checks. `bench/`: a case of cost for each part. `skill/`: the library as an Agent Skill. `design/`: the kit for designers. `brand/`: the letters of the name.
-- Written by a command, never by hand, and not merged but written again: `registry.json`, `skill/references/catalogue.md`, `themes.md` and `parts/`, `parts-base.css`, `tailwind.css`, `theme-<name>.css`, the font sheets, `design/mochi.figcraft`, and the branch `gh-pages`.
+- Written by a command, never by hand, and not merged but written again: `registry.json`, `registry/screens/`, `skill/references/catalogue.md`, `themes.md` and `parts/`, `parts-base.css`, `tailwind.css`, `theme-<name>.css`, the font sheets, `design/mochi.figcraft`, and the branch `gh-pages`.
 
 ## What holds everywhere
 

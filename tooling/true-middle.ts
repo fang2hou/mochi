@@ -118,7 +118,6 @@ export async function almostCentred(allowed: number): Promise<string[]> {
   const itemsOf = (
     ground: Element,
     room: DOMRect,
-    zoom: number,
     scale: number,
   ): Item[] | undefined => {
     const items: Item[] = [];
@@ -128,7 +127,10 @@ export async function almostCentred(allowed: number): Promise<string[]> {
           if (node.data.trim() === "") continue;
           const range = document.createRange();
           range.selectNodeContents(node);
-          const [ascent, over, under, isCode] = measured(styleOf(parent), zoom);
+          const [ascent, over, under, isCode] = measured(
+            styleOf(parent),
+            parent.currentCSSZoom,
+          );
           for (const line of range.getClientRects()) {
             if (line.width < 1) continue;
             const baseline = line.top + ascent * scale;
@@ -200,13 +202,9 @@ export async function almostCentred(allowed: number): Promise<string[]> {
     )
       continue;
     const height = ground instanceof HTMLElement ? ground.offsetHeight : 0;
-    const zoom = ground.currentCSSZoom;
-    const items = itemsOf(
-      ground,
-      room,
-      zoom,
-      height > 0 ? room.height / (height * zoom) : 1,
-    );
+    const scale =
+      height > 0 ? room.height / (height * ground.currentCSSZoom) : 1;
+    const items = itemsOf(ground, room, scale);
     if (items === undefined || items.length === 0) continue;
     const top = Math.max(...items.map((item) => item.top));
     const bottom = Math.min(...items.map((item) => item.bottom));
@@ -232,7 +230,7 @@ export async function almostCentred(allowed: number): Promise<string[]> {
         (Math.min(...row.map((each) => each.top)) +
           Math.max(...row.map((each) => each.bottom))) /
         2;
-      const off = centre - middle;
+      const off = (centre - middle) / scale;
       const isLoose =
         ground.closest(".pv-scene, .ui-avatar") !== null ||
         row.some(({ isCode }) => isCode);

@@ -2,10 +2,12 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": { "@/registry/mochi/*": ["./registry/*"] }
   },
   "include": [
     "registry/ui",
+    "registry/screens",
     "preview/src",
     "preview/demos",
     "preview/scenes",

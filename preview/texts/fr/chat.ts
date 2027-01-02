@@ -6,7 +6,7 @@ export default {
     search: "Rechercher",
     nothing: "Aucune discussion trouvée",
     create: "Nouvelle discussion",
-    back: "Retour aux composants",
+    back: "Retour aux écrans",
     groups: {
       today: "Aujourd’hui",
       yesterday: "Hier",

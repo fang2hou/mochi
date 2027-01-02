@@ -41,3 +41,6 @@ export const setupCommand = (
   manager: PackageManager,
   ...parts: readonly string[]
 ) => mochiCommand(manager, "add", ...parts);
+
+/** Where the code of a whole screen lies in the repository. */
+export const screenPath = (name: string) => `registry/screens/${name}.tsx`;

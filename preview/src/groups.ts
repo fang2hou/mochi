@@ -1,7 +1,11 @@
 import { defineTexts } from "./define-texts";
 
-// What an example screen is about.
+// The two kinds of things the site shows, each with a list of its own.
+export type SiteSide = "components" | "screens";
+
+// What a screen is about.
 export const screenTopics = [
+  "assisted",
   "connecting",
   "app",
   "shop",
@@ -9,7 +13,7 @@ export const screenTopics = [
   "support",
 ] as const;
 
-// The sidebar, the opening page and the catalogue have this order.
+// The sidebar, the opening page and the catalogue have this order. The topics of the screens stand on a side of their own.
 export const zones = [
   {
     name: "parts",
@@ -28,25 +32,25 @@ export const zones = [
     ],
   },
   { name: "ai", groups: ["conversation", "agents", "evidence", "voice"] },
-  { name: "screens", groups: screenTopics },
   { name: "developers", groups: ["motion", "setup"] },
 ] as const;
 
 type Zone = (typeof zones)[number];
 export type ZoneName = Zone["name"];
 export type ScreenTopic = (typeof screenTopics)[number];
-export type SideGroupName = Zone["groups"][number];
-export type PartGroup = Exclude<SideGroupName, ScreenTopic>;
+export type PartGroup = Zone["groups"][number];
+export type SideGroupName = PartGroup | ScreenTopic;
 
-export const sideGroups: readonly SideGroupName[] = zones.flatMap(
-  ({ groups }): readonly SideGroupName[] => groups,
+export const groups: readonly PartGroup[] = zones.flatMap(
+  (zone): readonly PartGroup[] => zone.groups,
 );
 
-export const groups = sideGroups.filter(
-  (group): group is PartGroup => !screenTopics.some((topic) => topic === group),
-);
+export const sideGroups: readonly SideGroupName[] = [
+  ...groups,
+  ...screenTopics,
+];
 
-// An example screen stands under what it is about.
+// A screen stands under what it is about.
 export const sideGroupOf = ({
   group,
   topic,
@@ -59,19 +63,16 @@ export const zoneNames = defineTexts<Readonly<Record<ZoneName, string>>>({
   ja: {
     parts: "コンポーネント",
     ai: "AI コンポーネント",
-    screens: "サンプル画面",
     developers: "開発者向け",
   },
   zh: {
     parts: "通用组件",
     ai: "AI 组件",
-    screens: "页面示例",
     developers: "开发者工具",
   },
   en: {
     parts: "Components",
     ai: "AI components",
-    screens: "Example screens",
     developers: "For developers",
   },
 });
@@ -95,6 +96,7 @@ export const groupNames = defineTexts<Readonly<Record<SideGroupName, string>>>({
     voice: "音声と読み上げ",
     motion: "アニメーション",
     setup: "アプリ設定",
+    assisted: "AI との作業",
     connecting: "外部ツール連携",
     app: "業務と管理",
     shop: "ストアと予約",
@@ -119,6 +121,7 @@ export const groupNames = defineTexts<Readonly<Record<SideGroupName, string>>>({
     voice: "语音交互",
     motion: "动效",
     setup: "应用配置",
+    assisted: "与 AI 协作",
     connecting: "工具与连接",
     app: "后台应用",
     shop: "商城与预订",
@@ -143,6 +146,7 @@ export const groupNames = defineTexts<Readonly<Record<SideGroupName, string>>>({
     voice: "Voice and speech",
     motion: "Motion",
     setup: "App setup",
+    assisted: "Working with AI",
     connecting: "Connected tools",
     app: "Workspace and admin",
     shop: "Storefront and booking",

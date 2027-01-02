@@ -322,6 +322,17 @@ export default {
       "data visualization",
     ],
   },
+  chat: {
+    use: "Ask an agent that works with your files and mail",
+    words: [
+      "chatbot",
+      "assistant chat",
+      "copilot",
+      "chatgpt",
+      "conversation with ai",
+      "ai app",
+    ],
+  },
   "chat-thread": {
     use: "Pin new prompts and auto-follow streaming chat",
     words: [

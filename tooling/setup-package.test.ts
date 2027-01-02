@@ -33,11 +33,14 @@ async function newApp(files: Readonly<Record<string, string>>, more = {}) {
   };
 }
 
-const viteApp = () =>
-  newApp({
-    "index.html": '<script type="module" src="/src/main.tsx"></script>',
-    "src/main.tsx": 'import { Button } from "./ui/button";\n',
-  });
+const viteApp = (more = {}) =>
+  newApp(
+    {
+      "index.html": '<script type="module" src="/src/main.tsx"></script>',
+      "src/main.tsx": 'import { Button } from "./ui/button";\n',
+    },
+    more,
+  );
 
 async function mochiIn(cwd: string, version: string, given: readonly string[]) {
   const child = Bun.spawn(
@@ -126,6 +129,25 @@ test("the package adds a part with all it needs, once", async () => {
     version: "0.0.1",
   });
   expect((await mochi("0.0.1", "button")).said).toContain("up to date");
+});
+
+test("a screen comes with its parts into a folder of its own, and is never touched again", async () => {
+  const { folder, mochi, textOf } = await viteApp({
+    "@floating-ui/dom": "^99.0.0",
+    motion: "^99.0.0",
+  });
+  const path = "src/components/screens/connections/connections.tsx";
+  const added = await mochi("0.0.1", "add", "connections");
+  expect(added).toMatchObject({ exitCode: 0 });
+  expect(added.said).toContain(`<Services /> of ${path}`);
+  const code = await textOf(path);
+  expect(code).toContain('from "../../../ui/list"');
+  expect(code).not.toContain("@/registry");
+  expect(await textOf("src/ui/list.tsx")).not.toBe("");
+  await Bun.write(join(folder, path), `${code}// Ours.\n`);
+  const again = await mochi("0.0.2", "add", "connections");
+  expect(again.said).toContain("there already");
+  expect(await textOf(path)).toEndWith("// Ours.\n");
 });
 
 test("a later package updates against the version npm still has, and an earlier one refuses", async () => {

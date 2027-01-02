@@ -904,7 +904,7 @@ function ExpenseReport() {
       setReport((now) => ({ ...now, ...change })),
   };
   return (
-    <div style={{ height: 760 }}>
+    <div style={{ height: "100dvh" }}>
       <Page>
         <ScrollArea style={{ flex: 1 }}>
           <main

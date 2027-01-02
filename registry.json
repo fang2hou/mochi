@@ -8365,6 +8365,1109 @@
           "target": "@ui/whole-numbers.css"
         }
       ]
+    },
+    {
+      "name": "api-reference",
+      "type": "registry:block",
+      "title": "API reference",
+      "description": "Browse endpoints, parameters, and responses. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "reading"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/code-block",
+        "fang2hou/mochi/code-versions",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/surface",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/api-reference.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/api-reference/api-reference.tsx"
+        }
+      ]
+    },
+    {
+      "name": "appointment",
+      "type": "registry:block",
+      "title": "Appointment",
+      "description": "Pick an open date and time slot to book. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "shop"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/alert-dialog",
+        "fang2hou/mochi/booking-card",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/calendar",
+        "fang2hou/mochi/calendar-days",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/appointment.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/appointment/appointment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "article",
+      "type": "registry:block",
+      "title": "Article",
+      "description": "Read an editorial story with media and notes. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "reading"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/carousel",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-contents",
+        "fang2hou/mochi/progress",
+        "fang2hou/mochi/prose",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/surface",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/use-narrow",
+        "fang2hou/mochi/use-reading"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/article.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/article/article.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog",
+      "type": "registry:block",
+      "title": "Changelog",
+      "description": "Read product updates and fixes by release date. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "reading"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/code-versions",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/date-label",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/prose",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/separator",
+        "fang2hou/mochi/surface",
+        "fang2hou/mochi/timeline",
+        "fang2hou/mochi/toggle",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/changelog.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/changelog/changelog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkout",
+      "type": "registry:block",
+      "title": "Checkout",
+      "description": "Confirm shipping and payment to buy. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "shop"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/form",
+        "fang2hou/mochi/form-control-label",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/list",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/number-field",
+        "fang2hou/mochi/order-summary",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/payment-card-fields",
+        "fang2hou/mochi/payment-method",
+        "fang2hou/mochi/payment-number",
+        "fang2hou/mochi/price",
+        "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/step-track",
+        "fang2hou/mochi/toast",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/checkout.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/checkout/checkout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comments",
+      "type": "registry:block",
+      "title": "Comments",
+      "description": "Read and reply in nested discussion threads. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "reading"],
+      "dependencies": ["lucide-extended-react@^0.18.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/marker",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/textarea",
+        "fang2hou/mochi/timeline",
+        "fang2hou/mochi/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/comments.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/comments/comments.tsx"
+        }
+      ]
+    },
+    {
+      "name": "connections",
+      "type": "registry:block",
+      "title": "Connections",
+      "description": "Manage linked third-party apps and accounts. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "connecting"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/alert-dialog",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/list",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/search-field",
+        "fang2hou/mochi/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/connections.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/connections/connections.tsx"
+        }
+      ]
+    },
+    {
+      "name": "connections-in-chat",
+      "type": "registry:block",
+      "title": "Connections in chat",
+      "description": "Link external accounts right inside a chat. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "connecting"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-steps",
+        "fang2hou/mochi/approval",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/chat-thread",
+        "fang2hou/mochi/composer",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/marker",
+        "fang2hou/mochi/message",
+        "fang2hou/mochi/page-header"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/connections-in-chat.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/connections-in-chat/connections-in-chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "type": "registry:block",
+      "title": "Dashboard",
+      "description": "Track business metrics, charts, and records. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "app"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/calendar-days",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/chart",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/date-picker",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/list",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/stat-change",
+        "fang2hou/mochi/stat-tile",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/dashboard.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/dashboard/dashboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "document-making",
+      "type": "registry:block",
+      "title": "Document making",
+      "description": "Create, revise and download a document with an agent. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "assisted"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/chat-thread",
+        "fang2hou/mochi/composer",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/inline-edit",
+        "fang2hou/mochi/marker",
+        "fang2hou/mochi/message",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/pointer-drag",
+        "fang2hou/mochi/popover",
+        "fang2hou/mochi/proposed-change",
+        "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/resizable",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/shimmer-text",
+        "fang2hou/mochi/skeleton-shape",
+        "fang2hou/mochi/spinner",
+        "fang2hou/mochi/step-track",
+        "fang2hou/mochi/suggestion",
+        "fang2hou/mochi/use-narrow",
+        "fang2hou/mochi/version-list"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/document-making.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/document-making/document-making.tsx"
+        }
+      ]
+    },
+    {
+      "name": "expense-report",
+      "type": "registry:block",
+      "title": "Expense report",
+      "description": "Group receipts and amounts to claim expenses. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "app"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/attachment",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/calendar-days",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/date-picker",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/file-drop",
+        "fang2hou/mochi/form",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/list",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/number-field",
+        "fang2hou/mochi/order-summary",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/step-track",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/expense-report.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/expense-report/expense-report.tsx"
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "type": "registry:block",
+      "title": "Files",
+      "description": "Browse folders and organize documents. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "app"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/attachment",
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/breadcrumb",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/checkbox",
+        "fang2hou/mochi/combobox",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/file-drop",
+        "fang2hou/mochi/file-name",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/list",
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/search-field",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/separator",
+        "fang2hou/mochi/sidebar",
+        "fang2hou/mochi/surface",
+        "fang2hou/mochi/switch",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/toast",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/files.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/files/files.tsx"
+        }
+      ]
+    },
+    {
+      "name": "guide",
+      "type": "registry:block",
+      "title": "Guide",
+      "description": "Follow a tutorial step by step from the start. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "reading"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/button-pair",
+        "fang2hou/mochi/code-block",
+        "fang2hou/mochi/code-versions",
+        "fang2hou/mochi/command",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/copy-button",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/kbd",
+        "fang2hou/mochi/message",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-contents",
+        "fang2hou/mochi/prose",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/separator",
+        "fang2hou/mochi/sidebar",
+        "fang2hou/mochi/surface",
+        "fang2hou/mochi/textarea",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/guide.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/guide/guide.tsx"
+        }
+      ]
+    },
+    {
+      "name": "help-center",
+      "type": "registry:block",
+      "title": "Help center",
+      "description": "Search answers and read self-serve help guides. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "support"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/breadcrumb",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/list",
+        "fang2hou/mochi/message",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/prose",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/search-field",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/separator",
+        "fang2hou/mochi/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/help-center.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/help-center/help-center.tsx"
+        }
+      ]
+    },
+    {
+      "name": "holiday-stay",
+      "type": "registry:block",
+      "title": "Vacation stay",
+      "description": "Pick dates and guests to book a vacation stay. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "shop"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/alert-dialog",
+        "fang2hou/mochi/booking-card",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/calendar",
+        "fang2hou/mochi/calendar-days",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/number-field",
+        "fang2hou/mochi/order-summary",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/rating",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/holiday-stay.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/holiday-stay/holiday-stay.tsx"
+        }
+      ]
+    },
+    {
+      "name": "landing-page",
+      "type": "registry:block",
+      "title": "Landing page",
+      "description": "Pitch a product and guide visitors to try it. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "shop"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/accordion",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/list",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/navigation-menu",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/price",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/landing-page.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/landing-page/landing-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magazine",
+      "type": "registry:block",
+      "title": "Magazine",
+      "description": "Browse featured stories on an editorial front. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "reading"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/toggle",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/magazine.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/magazine/magazine.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mcp-servers",
+      "type": "registry:block",
+      "title": "MCP servers",
+      "description": "Configure external AI tool servers and status. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "connecting"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-steps",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/code-block",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/secret-field",
+        "fang2hou/mochi/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/mcp-servers.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/mcp-servers/mcp-servers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "type": "registry:block",
+      "title": "Notifications",
+      "description": "Review unread alerts and updates by category. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "app"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/list",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/textarea",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/timeline",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/notifications.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/notifications/notifications.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "type": "registry:block",
+      "title": "Orders",
+      "description": "Look up customer purchases and shipments. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "app"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/chip",
+        "fang2hou/mochi/data-table",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/number-field",
+        "fang2hou/mochi/order-summary",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/time-format",
+        "fang2hou/mochi/timeline",
+        "fang2hou/mochi/toast",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/orders.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/orders/orders.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-plans",
+      "type": "registry:block",
+      "title": "Plans",
+      "description": "Compare subscription tiers and pick a plan. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "shop"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/comparison",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/order-summary",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/price",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/slider",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/pricing-plans.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/pricing-plans/pricing-plans.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-listing",
+      "type": "registry:block",
+      "title": "Product listing",
+      "description": "Filter and sort items across a shopping grid. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "shop"],
+      "dependencies": ["lucide-extended-react@^0.18.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/checkbox",
+        "fang2hou/mochi/chip",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/form-control-label",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/order-summary",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/price",
+        "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/rating",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/slider",
+        "fang2hou/mochi/switch",
+        "fang2hou/mochi/toast",
+        "fang2hou/mochi/toggle",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/product-listing.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/product-listing/product-listing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-page",
+      "type": "registry:block",
+      "title": "Product page",
+      "description": "Check photos and details to buy an item. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "shop"],
+      "dependencies": ["lucide-extended-react@^0.18.0", "lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/accordion",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/carousel",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/meter",
+        "fang2hou/mochi/money-format",
+        "fang2hou/mochi/order-summary",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/price",
+        "fang2hou/mochi/radio-group",
+        "fang2hou/mochi/rating",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/timeline",
+        "fang2hou/mochi/toast",
+        "fang2hou/mochi/toggle",
+        "fang2hou/mochi/ui-text"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/product-page.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/product-page/product-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "Settings",
+      "description": "Change account details and app preferences. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "app"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/alert-dialog",
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/form-control-label",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/switch",
+        "fang2hou/mochi/tabs",
+        "fang2hou/mochi/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/settings.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/settings/settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign-in",
+      "description": "Let users log into their account. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "app"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/code-input",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/empty-state",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/form",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/progress",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/separator",
+        "fang2hou/mochi/state-sign"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/sign-in.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/sign-in/sign-in.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skills",
+      "type": "registry:block",
+      "title": "Skills",
+      "description": "Turn on extra capabilities for an AI. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "connecting"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/file-changes",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/list",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/prose",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/switch",
+        "fang2hou/mochi/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/skills.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/skills/skills.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "Status page",
+      "description": "Check live service uptime and past incidents. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "support"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/accordion",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/checkbox",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/form-control-label",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/notice",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/state-sign",
+        "fang2hou/mochi/state-strip",
+        "fang2hou/mochi/timeline",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/status-page.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/status-page/status-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "support-request",
+      "type": "registry:block",
+      "title": "Support request",
+      "description": "Describe a problem and send a support ticket. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "support"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/accordion",
+        "fang2hou/mochi/attachment",
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/surface",
+        "fang2hou/mochi/textarea",
+        "fang2hou/mochi/timeline",
+        "fang2hou/mochi/use-follow-end",
+        "fang2hou/mochi/use-narrow"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/support-request.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/support-request/support-request.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team",
+      "type": "registry:block",
+      "title": "Team",
+      "description": "Manage workspace members, roles, and invites. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "app"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/alert-dialog",
+        "fang2hou/mochi/avatar",
+        "fang2hou/mochi/badge",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/card",
+        "fang2hou/mochi/combobox",
+        "fang2hou/mochi/dialog",
+        "fang2hou/mochi/feedback",
+        "fang2hou/mochi/field",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/menu",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/select",
+        "fang2hou/mochi/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/team.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/team/team.tsx"
+        }
+      ]
+    },
+    {
+      "name": "writing-with-agent",
+      "type": "registry:block",
+      "title": "Writing with an agent",
+      "description": "Review an agent’s edits to a text one by one. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "assisted"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/agent-steps",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/change-in-text",
+        "fang2hou/mochi/chat-thread",
+        "fang2hou/mochi/composer",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/message",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/popover",
+        "fang2hou/mochi/proposed-change",
+        "fang2hou/mochi/prose",
+        "fang2hou/mochi/resizable",
+        "fang2hou/mochi/round-selection",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/use-narrow",
+        "fang2hou/mochi/version-list"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/writing-with-agent.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/writing-with-agent/writing-with-agent.tsx"
+        }
+      ]
     }
   ]
 }
