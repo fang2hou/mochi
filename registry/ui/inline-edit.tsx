@@ -17,35 +17,35 @@ import { useJoinedRef } from "./use-joined-ref";
 import "./inline-edit.css";
 
 export interface InlineEditProps {
-  /** The id of the field, by which a label of your own finds it. */
+  /** The input ID so an external label can reference it. */
   readonly id?: string;
-  /** What is edited, for a screen reader. */
+  /** The accessible name describing what is being edited. */
   readonly label?: string;
-  /** The text it begins with, and goes back to when the edit is cancelled. */
+  /** The starting text, which is also restored if editing is canceled. */
   readonly initial: string;
-  /** What stands there while the text is empty. */
+  /** Placeholder text shown while the input is empty. */
   readonly placeholder?: string;
-  /** The greatest number of characters it takes. */
+  /** The maximum allowed character count. */
   readonly maxLength?: number;
-  /** Puts the caret in the field as soon as it is there. */
+  /** Focuses the input automatically when mounted. */
   readonly focusOnMount?: boolean;
-  /** Selects the whole text at the beginning, so that typing replaces it. */
+  /** Selects all text on focus so typing replaces it immediately. */
   readonly selectAll?: boolean;
-  /** Keeps the text in one line; Enter then saves. */
+  /** Restricts input to a single line and saves on Enter. */
   readonly singleLine?: boolean;
-  /** Saves when the focus leaves the field. */
+  /** Saves automatically when focus leaves the field. */
   readonly saveOnBlur?: boolean;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
-  /** Leads to the field in which the text is written. */
+  /** Ref to the underlying textarea element. */
   readonly ref?: Ref<HTMLTextAreaElement>;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /** Called with the text when it is saved by Enter or by leaving the field. */
+  /** Called with the updated text when saved via Enter or blur. */
   readonly onSave?: (value: string) => void;
-  /** Called when Escape gives the edit up. */
+  /** Called when editing is canceled with Escape. */
   readonly onCancel?: () => void;
 }
 

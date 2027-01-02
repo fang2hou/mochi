@@ -82,51 +82,50 @@ export interface CodeInputProps extends Omit<
   ComponentProps<typeof BaseInput>,
   "value" | "defaultValue" | "onValueChange" | "className" | "style" | "type"
 > {
-  /** How many characters the code has. */
+  /** Total number of characters in the verification code. */
   readonly length?: number;
-  /** How many characters stand together, such as `[3, 3]`. */
+  /** Character counts per visual group, such as `[3, 3]`. */
   readonly groups?: readonly number[];
-  /** The value, where the app keeps it. Change it in `onValueChange`. */
+  /** The controlled input value. Update it in `onValueChange`. */
   readonly value?: string;
-  /** The value it begins with; from then on it keeps it itself. */
+  /** The initial input value, when uncontrolled. */
   readonly defaultValue?: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /** Called with the whole code once its last character is there. */
+  /** Called with the complete code once all character slots are filled. */
   readonly onValueComplete?: (value: string) => void;
-  /** Which characters are taken: digits (`numeric`), letters (`alpha`) or both. */
+  /** Allowed character set: digits (`numeric`), letters (`alpha`), or both. */
   readonly validationType?: CodeCharacters;
   // A code out of a message is in no password manager, so they stay away (`no-login`). One that an authenticator makes
   // may come from there: they are welcome, and behind the boxes is room for their sign.
   /**
-   * Where the code comes from. Password managers stay away from one out of a `message` and may fill in one from an
-   * `authenticator`.
+   * Expected code origin: `message` suppresses password-manager autofill, while `authenticator` permits TOTP autofill.
    */
   readonly source?: "message" | "authenticator";
   // A button behind the boxes that pastes a copied code. It stands where a manager puts its sign, so none offers itself,
   // whatever the source.
-  /** Shows a button behind the boxes that pastes a copied code, whatever the `source`. */
+  /** Displays a trailing button to paste a code from the clipboard regardless of `source`. */
   readonly pasteButton?: boolean;
-  /** Where the boxes stand in their place. Without it they follow the `align` of the `Field` around them. */
+  /** Aligns the character boxes. Defaults to the `align` of the surrounding `Field`. */
   readonly align?: "start" | "center";
   // Shows dots, for a code one keeps. They are drawn: a field of the type `password` would call a password manager.
-  /** Shows dots instead of the characters, for a code one keeps. */
+  /** Replaces entered characters with dots. Use it for secret PINs or passcodes. */
   readonly mask?: boolean;
-  /** Says that the code was wrong and selects all of it, so the next character begins a new one. */
+  /** Marks the code invalid and selects all slots so typing immediately replaces it. */
   readonly invalid?: boolean;
-  /** Shows that the code is being checked (`working`) and that it was right (`done`). */
+  /** Verification state showing a spinner during `working` and confirmation on `done`. */
   readonly feedback?: Feedback;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the state while the code is checked. */
+  /** Overrides the default text for the verifying state. */
   readonly workingLabel?: string;
-  /** Your own words for the state once the code was right. */
+  /** Overrides the default text for the verified state. */
   readonly doneLabel?: string;
-  /** Your own words for the button that pastes the code. */
+  /** Overrides the default label of the paste button. */
   readonly pasteLabel?: string;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
 }
 

@@ -13,14 +13,14 @@ Files: `read-aloud.tsx`, `read-aloud.css`. Comes with: `announcement`, `button`,
 ## Components
 
 - `ReadAloud`: plus the props of `<span>`
-  - `state: Reading`: Where the voice is: `stopped`, `playing` or `paused`.
-  - `onStateChange: (state: Reading) => void`: Called with the state that is asked for; the app starts, pauses or stops the voice.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `centered?: boolean`: Puts what is seen in the middle of its room, for one that stands alone.
-  - `readLabel?: string`: Your own words for the button that reads aloud.
-  - `pauseLabel?: string`: Your own words for the button that pauses.
-  - `resumeLabel?: string`: Your own words for the button that goes on.
-  - `stopLabel?: string`: Your own words for the button that stops.
+  - `state: Reading`: The playback state of the voice: `stopped`, `playing`, or `paused`.
+  - `onStateChange: (state: Reading) => void`: Called with the requested playback state so the app can start, pause, or stop audio.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `centered?: boolean`: Centers the controls within their container. Use it when the component appears on its own.
+  - `readLabel?: string`: Overrides the default label of the read-aloud button.
+  - `pauseLabel?: string`: Overrides the default label of the pause button.
+  - `resumeLabel?: string`: Overrides the default label of the resume button.
+  - `stopLabel?: string`: Overrides the default label of the stop button.
 
 ## Types
 

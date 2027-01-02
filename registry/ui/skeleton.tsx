@@ -15,13 +15,13 @@ export interface SkeletonProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** The width, in pixels or as any CSS length. */
+  /** The width, in pixels or any CSS length. */
   readonly width?: number | string;
-  /** The height of the bar, in pixels. */
+  /** The bar height, in pixels. */
   readonly height?: number;
-  /** The height of the line it stands for, so that it takes as much room as the text that replaces it. */
+  /** The line-height of the text being replaced, preserving exact vertical spacing. */
   readonly line?: number | string;
-  /** The corners of what it stands for: `text`, a `tag`, a `button`, or `full` for a circle. */
+  /** Corner rounding matched to the target element: `text`, `tag`, `button`, or `full` for a circle. */
   readonly radius?: "text" | "tag" | "button" | "full";
 }
 

@@ -13,9 +13,9 @@ Files: `scan-code.tsx`, `scan-code.css`. Comes with: `bar-code`, `part`, `soft-c
 ## Components
 
 - `ScanCode`: plus the props of `<svg>`
-  - `value: string`: What the scanner reads.
-  - `format?: ScanCodeFormat`: `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text.
-  - `label?: string`: Your own words for the code, for a screen reader.
+  - `value: string`: The encoded string read by a scanner.
+  - `format?: ScanCodeFormat`: `bar` renders retail-compatible Code 128 for ASCII letters and digits; `qr` encodes arbitrary text.
+  - `label?: string`: Overrides the default text for the accessible name of the code.
 
 ## Types
 

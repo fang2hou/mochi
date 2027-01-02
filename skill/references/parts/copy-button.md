@@ -11,12 +11,12 @@ Files: `copy-button.tsx`, `copy-button.css`. Comes with: `feedback`, `icon`, `pa
 ## Components
 
 - `CopyButton`
-  - `text: string | (() => string)`: What is copied. A function is asked at the press, for a text that is long or changes.
-  - `tone?: "plain" | "quiet"`: `quiet` gives the button a ground of its own, `plain` shows it only under the pointer.
-  - `labelled?: boolean`: Shows the word beside the icon.
-  - `label?: string`: Your own words for the button that copies.
-  - `copyingLabel?: string`: Your own words for the state while it copies.
-  - `copiedLabel?: string`: Your own words for the state once it is copied.
-  - `failedLabel?: string`: Your own words for the state when it could not be copied.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
+  - `text: string | (() => string)`: String to copy, or a function invoked on press for large or dynamic text.
+  - `tone?: "plain" | "quiet"`: Background style: `quiet` always shows a subtle background, while `plain` shows one only on hover.
+  - `labelled?: boolean`: Displays a visible text label next to the copy icon.
+  - `label?: string`: Overrides the default label of the copy button.
+  - `copyingLabel?: string`: Overrides the default text for the copying state.
+  - `copiedLabel?: string`: Overrides the default text for the copied confirmation state.
+  - `failedLabel?: string`: Overrides the default text for the copy failure state.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.

@@ -55,13 +55,13 @@ export type ContextMenuContentProps = Readonly<
   Omit<ComponentProps<typeof BaseContextMenu.Popup>, "className">
 > &
   Omit<PopupPlacement, "sticky"> & {
-    /** Adds classes to its outermost element. */
+    /** Adds CSS classes to the root element. */
     readonly className?: string;
-    /** Its name for a screen reader, in place of the built-in one. */
+    /** Overrides the default accessible name. */
     readonly label?: string;
-    /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+    /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
     readonly container?: PortalContainer;
-    /** Adds classes to the element that places it on the page. */
+    /** Adds CSS classes to the outer positioning wrapper element. */
     readonly positionerClassName?: string;
   };
 

@@ -13,11 +13,11 @@ Files: `plan.tsx`, `plan.css`. Comes with: `agent-steps`, `collapsible`, `icon`,
 ## Components
 
 - `Plan`: plus the props of `<section>`
-  - `title?: string`: The heading over the steps, in place of the built-in one.
-  - `steps: readonly AgentStep[]`: The steps in the order it will take them, as for `AgentSteps`.
-  - `open?: boolean`: Opens and closes it from outside. Change it in `onOpenChange`.
-  - `defaultOpen?: boolean`: Lets it start open; from then on it opens and closes by itself.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when it opens or closes.
+  - `title?: string`: Overrides the default heading above the plan steps.
+  - `steps: readonly AgentStep[]`: Ordered execution steps, matching the format of `AgentSteps`.
+  - `open?: boolean`: The controlled open state. Update it in `onOpenChange`.
+  - `defaultOpen?: boolean`: Opens it initially when uncontrolled.
+  - `onOpenChange?: (open: boolean) => void`: Called with the next open state when it opens or closes.
 
 ## Types
 

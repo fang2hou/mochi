@@ -13,13 +13,13 @@ Files: `order-summary.tsx`, `order-summary.css`. Comes with: `part`, `price`, `t
 ## Components
 
 - `OrderSummary`: plus the props of `<div>`
-  - `items: readonly OrderItem[]`: What is bought, each with its name, its amount and, if you like, a note and a picture.
-  - `parts?: readonly (readonly [name: string, amount: string])[]`: What is added and what comes off, as pairs of name and amount.
-  - `total: string`: The total, as a text that is already written.
-  - `before?: string`: The total before something changed. It stands struck beside the new one.
-  - `note?: ReactNode`: Below the total, such as the points that come back later.
-  - `totalLabel?: string`: Your own words for the name of the total.
-  - `beforeLabel?: string`: Your own words for the former total, for a screen reader.
+  - `items: readonly OrderItem[]`: Line items purchased, each with a name, formatted price, and optional note and thumbnail.
+  - `parts?: readonly (readonly [name: string, amount: string])[]`: Subtotal adjustments (charges and discounts) as `[name, amount]` string pairs.
+  - `total: string`: Pre-formatted final total string.
+  - `before?: string`: Previous formatted total shown struck through beside the updated total.
+  - `note?: ReactNode`: Footer note below the total, such as points earned on the order.
+  - `totalLabel?: string`: Overrides the default text for the total label.
+  - `beforeLabel?: string`: Overrides the default text for the accessible label of the struck-through previous total.
 
 ## Types
 

@@ -2,6 +2,8 @@ export interface PropEntry {
   readonly name: string;
   readonly type: string;
   readonly required: boolean;
+  // What is in the objects its type names, by their names.
+  readonly shapes?: Readonly<Record<string, string>>;
   // What it does, from the comment beside it.
   readonly note?: string;
   readonly fallback?: string;

@@ -13,15 +13,15 @@ Files: `comparison.tsx`, `comparison.css`. Comes with: `collapsible`, `icon`, `l
 ## Components
 
 - `Comparison`: plus the props of `<div>`
-  - `label: string`: What is compared, for a screen reader.
-  - `items: readonly ComparedItem[]`: The two to four things to compare, in the order of their columns.
-  - `rows: readonly ComparedRow[]`: What they are compared in, each row with a value for every item and, if you like, its group.
-  - `current?: string`: The id of the item that is chosen; its column has a ground.
-  - `stickyHead?: boolean`: Keeps the names of the items in view while the rows scroll by. `--comparison-top` says how much lies over them there.
-  - `unknownText?: string`: Your own words for a value that is not known.
-  - `yesText?: string`: Your own words for a value that is `true`.
-  - `noText?: string`: Your own words for a value that is `false`.
-  - `alikeText?: (count: number) => string`: Writes the line under which the rows that are alike are folded away, from their number.
+  - `label: string`: Accessible name describing what is being compared. Read by screen readers.
+  - `items: readonly ComparedItem[]`: Two to four items to compare, ordered from left to right as columns.
+  - `rows: readonly ComparedRow[]`: Feature rows comparing values across every item, optionally organized by group.
+  - `current?: string`: Identifier of the highlighted item, shading its column background.
+  - `stickyHead?: boolean`: Pins item headers while scrolling rows; set `--comparison-top` to offset for fixed headers above.
+  - `unknownText?: string`: Overrides the default text for missing or unknown values.
+  - `yesText?: string`: Overrides the default text for `true` boolean values.
+  - `noText?: string`: Overrides the default text for `false` boolean values.
+  - `alikeText?: (count: number) => string`: Formats the toggle label that collapses identical rows, given the matching row count.
 
 ## Types
 

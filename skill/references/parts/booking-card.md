@@ -13,19 +13,19 @@ Files: `booking-card.tsx`, `booking-card.css`. Comes with: `badge`, `copy-button
 ## Components
 
 - `BookingCard`: plus the props of `<article>`
-  - `icon: LucideIcon`: The icon for the kind of booking, such as a bed or a train.
-  - `title: string`: What is booked, such as the name of the hotel or the train.
-  - `note?: ReactNode`: A quiet line below the title, such as the room or the seat.
-  - `price?: string`: The price, as a text that is already written.
-  - `from?: BookingPlace`: Where a journey begins, or the first day, with its time and place. Give it together with `to`.
-  - `to?: BookingPlace`: Where a journey ends, or the last day, with its time and place. Give it together with `from`.
-  - `number?: string`: The number of the booking, below the seam, with a button that copies it.
-  - `facts?: readonly (readonly [name: string, value: string])[]`: What one shows at the door, below the seam, as pairs of name and value.
-  - `state?: "booked" | "held" | "cancelled"`: Whether it is `booked`, `cancelled` or only `held`, which means set aside and not booked yet.
-  - `numberLabel?: string`: Your own words for the name of the booking number.
-  - `bookedText?: string`: Your own words for the state `booked`.
-  - `heldText?: string`: Your own words for the state `held`.
-  - `cancelledText?: string`: Your own words for the state `cancelled`.
+  - `icon: LucideIcon`: An icon representing the booking type, such as lodging or rail.
+  - `title: string`: The primary booking subject, such as the hotel or train name.
+  - `note?: ReactNode`: Secondary details below the title, such as room type or seat assignment.
+  - `price?: string`: The pre-formatted price string.
+  - `from?: BookingPlace`: Origin or check-in details including time and location; pair with `to`.
+  - `to?: BookingPlace`: Destination or check-out details including time and location; pair with `from`.
+  - `number?: string`: The confirmation number displayed below the divider with a copy button.
+  - `facts?: readonly (readonly [name: string, value: string])[]`: Key-value details needed at check-in or boarding, shown below the divider.
+  - `state?: "booked" | "held" | "cancelled"`: The reservation status: `booked`, `cancelled`, or `held` for a temporary unconfirmed hold.
+  - `numberLabel?: string`: Overrides the default text for the confirmation number label.
+  - `bookedText?: string`: Overrides the default text for the `booked` status.
+  - `heldText?: string`: Overrides the default text for the `held` status.
+  - `cancelledText?: string`: Overrides the default text for the `cancelled` status.
 
 ## Types
 

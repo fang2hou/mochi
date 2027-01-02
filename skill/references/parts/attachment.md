@@ -13,19 +13,19 @@ Files: `attachment.tsx`, `attachment.css`. Comes with: `button`, `file-name`, `i
 ## Components
 
 - `Attachment`: plus the props of `<div>`
-  - `name: string`: The name of the file with its extension, from which its icon is chosen.
-  - `size?: AttachmentSize`: `regular` for a tile with an icon and details, `compact` for one line in a composer.
-  - `bytes?: number`: The size of the file in bytes, written in a readable unit.
-  - `kind?: FileKind`: The kind of file, which chooses the icon. Worked out from the extension unless it is said here.
-  - `thumbnail?: string`: The address of a small picture in place of the icon.
-  - `progress?: number | null`: How much of it is sent, from 0 to 100, or `null` as long as the end is not known.
-  - `failed?: boolean | string`: Marks a file that could not be sent: `true`, or a few words that say why.
-  - `onOpen?: () => void`: Called when the file is pressed, to show it. Without it the tile is no button.
-  - `onRetry?: () => void`: Called by the button that tries again, which shows once the file has `failed`.
-  - `onRemove?: () => void`: Called once the file has faded out after its button was pressed. Without it there is no button to remove it.
-  - `removeLabel?: string`: Your own words for the button that removes the file.
-  - `retryLabel?: string`: Your own words for the button that sends it again.
-  - `uploadingLabel?: string`: Your own words for the state while it is sent.
+  - `name: string`: The file name including its extension, used to infer the default file icon.
+  - `size?: AttachmentSize`: The layout density: `regular` renders a detailed tile with an icon, and `compact` renders a single line for composers.
+  - `bytes?: number`: The file size in bytes, formatted automatically into human-readable units.
+  - `kind?: FileKind`: The file category used to select the icon. Defaults to inferring from the file extension.
+  - `thumbnail?: string`: Image URL shown as a preview thumbnail instead of the file type icon.
+  - `progress?: number | null`: Upload progress from 0 to 100, or `null` for an indeterminate upload.
+  - `failed?: boolean | string`: Marks the upload as failed when `true`, or displays a short failure reason string.
+  - `onOpen?: () => void`: Called when the attachment is pressed to preview or open it. Omit it to render a non-interactive tile.
+  - `onRetry?: () => void`: Called when the retry button is pressed; shown only when `failed` is set.
+  - `onRemove?: () => void`: Called after the exit animation completes when the remove button is pressed. Omit it to hide the button.
+  - `removeLabel?: string`: Overrides the default label of the remove button.
+  - `retryLabel?: string`: Overrides the default label of the retry button.
+  - `uploadingLabel?: string`: Overrides the default text for the uploading status.
 - `AttachmentList`: plus the props of `<ul>`
 
 ## Types

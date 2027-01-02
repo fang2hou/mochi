@@ -21,29 +21,29 @@ export interface TextareaProps extends Omit<
   ComponentProps<"textarea">,
   "rows" | "className" | "style" | "defaultValue" | "value" | "onSubmit"
 > {
-  /** The value, where the app keeps it. Change it in `onValueChange`. */
+  /** The controlled input value. Update it in `onValueChange`. */
   readonly value?: string;
-  /** The value it begins with; from then on it keeps it itself. */
+  /** The initial input value, when uncontrolled. */
   readonly defaultValue?: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /** The least height in lines. It grows with its text up to `maxRows`. */
+  /** Minimum height in text lines, auto-expanding with input up to `maxRows`. */
   readonly minRows?: number;
-  /** The greatest height in lines; after that the text scrolls. */
+  /** Maximum height in text lines before the input scrolls internally. */
   readonly maxRows?: number;
-  /** Over the text, such as the files that go with it. */
+  /** Content above the input area, such as attached files. */
   readonly header?: ReactNode;
-  /** Shown in place of the text, line for line, while nobody can write in the field. */
+  /** Read-only overlay rendered line-for-line in place of the text while editing is disabled. */
   readonly cover?: ReactNode;
-  /** A row below the text for a count, a hint or buttons. */
+  /** Bottom bar below the text for character counts, hints, or actions. */
   readonly footer?: ReactNode;
-  /** Called with the text on Ctrl+Enter or ⌘+Enter, never while an input method is converting. */
+  /** Called with the current text on Ctrl+Enter or ⌘+Enter, ignoring presses during IME composition. */
   readonly onSubmit?: (value: string) => void;
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Inline styles for its outermost element. */
+  /** Inline styles applied to the root element. */
   readonly style?: CSSProperties;
-  /** Adds classes to the text in the field. */
+  /** Adds CSS classes to the inner text input element. */
   readonly inputClassName?: string;
 }
 

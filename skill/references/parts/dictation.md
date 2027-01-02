@@ -13,23 +13,23 @@ Files: `dictation.tsx`, `dictation.css`. Comes with: `announcement`, `audio-visu
 ## Components
 
 - `DictationButton`: plus the props of `IconButton`
-  - `label?: string`: Your own words for the button that starts to listen.
+  - `label?: string`: Overrides the default label of the start dictation button.
 - `Dictation`: plus the props of `<div>`
-  - `phase: DictationPhase`: Where it is: `asking` for the microphone, `listening`, or stopped because it was `refused`, `silent` or `broken`.
-  - `level?: Loudness`: How loud the voice is, from 0 to 1. A function is asked in every frame and renders nothing.
-  - `since?: number`: When it began to listen, in milliseconds since 1970; the clock runs from here.
-  - `onAccept: () => void`: Called when the words are to be kept in the text, where they can be changed and sent.
-  - `onCancel: () => void`: Called when the text is to be left as it was before, by the button or by Escape.
-  - `onRetry: () => void`: Called by the button that begins to listen again after it has stopped.
-  - `hasText?: boolean`: Says that words have come, so that they can be kept although it broke off.
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `cancelLabel?: string`: Your own words for the button that gives the words up.
-  - `acceptLabel?: string`: Your own words for the button that keeps the words.
-  - `retryLabel?: string`: Your own words for the button that tries again.
-  - `askingText?: string`: Your own words for the line while it asks for the microphone.
-  - `refusedText?: string`: Your own words for the line when the microphone was refused.
-  - `silentText?: string`: Your own words for the line when nothing was heard.
-  - `brokenText?: string`: Your own words for the line when the connection broke off.
+  - `phase: DictationPhase`: The current dictation state: `asking` for microphone access, `listening`, or stopped as `refused`, `silent`, or `broken`.
+  - `level?: Loudness`: Voice volume from 0 to 1, or a getter polled on each animation frame without triggering React renders.
+  - `since?: number`: When listening started, in milliseconds since the Unix epoch, used to drive the elapsed timer.
+  - `onAccept: () => void`: Called when the dictated words are accepted into the input for editing and sending.
+  - `onCancel: () => void`: Called when dictation is canceled via the button or Escape, leaving existing text unchanged.
+  - `onRetry: () => void`: Called when the retry button is pressed to start listening again after stopping.
+  - `hasText?: boolean`: Indicates that dictated words are available so they can still be kept if dictation breaks off.
+  - `label?: string`: Overrides the default accessible name.
+  - `cancelLabel?: string`: Overrides the default label of the discard button.
+  - `acceptLabel?: string`: Overrides the default label of the accept button.
+  - `retryLabel?: string`: Overrides the default label of the retry button.
+  - `askingText?: string`: Overrides the default text for the status line while requesting microphone access.
+  - `refusedText?: string`: Overrides the default text for the status line when microphone access was denied.
+  - `silentText?: string`: Overrides the default text for the status line when no speech was heard.
+  - `brokenText?: string`: Overrides the default text for the status line when the connection dropped.
 
 ## Types
 

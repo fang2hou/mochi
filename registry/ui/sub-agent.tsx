@@ -16,21 +16,21 @@ import "./sub-agent.css";
 
 export interface SubagentProps
   extends Omit<ComponentProps<"div">, "children">, ActivityOpenProps {
-  /** The name of the agent by its task, such as “Expense check”. */
+  /** The task-based name of the subagent, such as “Expense check”. */
   readonly name: string;
-  /** What it was asked to do, in one sentence. */
+  /** A one-sentence summary of the subagent's assigned task. */
   readonly text: string;
-  /** How far it is: `running`, `done` or `failed`. */
+  /** The execution status: `running`, `done`, or `failed`. */
   readonly state: RunState;
-  /** What it does, step by step, shown when the line is opened. */
+  /** Step-by-step actions performed by the subagent, revealed when the row is expanded. */
   readonly steps?: readonly AgentStep[];
-  /** What it reported back, shown when the line is opened. */
+  /** The final output returned by the subagent, revealed when the row is expanded. */
   readonly result?: ReactNode;
-  /** Your own words for the heading over the result. */
+  /** Overrides the default text for the result heading. */
   readonly resultLabel?: string;
-  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
+  /** The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set. */
   readonly since?: number;
-  /** How long it took, in milliseconds; the clock stops once it is there. */
+  /** The elapsed duration in milliseconds, which stops the live timer once set. */
   readonly durationMs?: number;
 }
 

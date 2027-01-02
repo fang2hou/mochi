@@ -13,20 +13,20 @@ Files: `collapsible.tsx`, `collapsible.css`. Comes with: `icon`, `part`, `press`
 ## Components
 
 - `Collapsible`: plus the props of Base UI [`Collapsible.Root`](https://base-ui.com/react/components/collapsible#root)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
   - `open?: boolean`, from Base UI: Whether the collapsible panel is currently open.
   - `defaultOpen?: boolean`, from Base UI: Whether the collapsible panel is initially open.
   - `onOpenChange?: (open: boolean, eventDetails: Collapsible.Root.ChangeEventDetails) => void`, from Base UI: Event handler called when the panel is opened or closed.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
 - `CollapsibleTrigger`: plus the props of Base UI [`Collapsible.Trigger`](https://base-ui.com/react/components/collapsible#trigger)
-  - `trailing?: ReactNode`: At the end of the line, such as a count.
-  - `className?: string`: Adds classes to its outermost element.
+  - `trailing?: ReactNode`: Content placed at the end of the trigger row, such as a count.
+  - `className?: string`: Adds CSS classes to the root element.
 - `CollapsibleIcon`
-  - `size?: IconSize`: The size of the icon, in pixels.
-  - `className?: string`: Adds classes to its outermost element.
+  - `size?: IconSize`: Icon dimensions, in pixels.
+  - `className?: string`: Adds CSS classes to the root element.
 - `CollapsiblePanel`: plus the props of Base UI [`Collapsible.Panel`](https://base-ui.com/react/components/collapsible#panel)
-  - `framed?: boolean`: Draws the panel as a box of its own, whose corners stay round while it grows.
-  - `className?: string`: Adds classes to its outermost element.
+  - `framed?: boolean`: Renders the panel inside a bordered container that preserves rounded corners while animating open.
+  - `className?: string`: Adds CSS classes to the root element.
 
 ## Types
 

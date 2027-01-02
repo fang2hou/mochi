@@ -89,13 +89,13 @@ const tallest = 400;
 const clear = 2;
 
 export interface TracedTextProps extends ComponentProps<"div"> {
-  /** The id of the statement whose source is shown, or `null` for none. */
+  /** The ID of the statement whose source popover is open, or `null` for none. */
   readonly open?: string | null;
-  /** The id of the statement whose source is shown at the beginning. */
+  /** The ID of the statement whose source opens initially, when uncontrolled. */
   readonly defaultOpen?: string;
-  /** Called with the id of the statement whose source opens, or `undefined` when it closes. */
+  /** Called with the ID of the statement whose source opens, or `undefined` when closed. */
   readonly onOpenChange?: (open: string | undefined) => void;
-  /** The ids of everything a change reaches, the one it starts from first. A thread in the margin joins them. */
+  /** Ordered IDs of all elements affected by an edit, starting from the origin, linked by a margin thread. */
   readonly change?: readonly string[];
 }
 
@@ -355,16 +355,19 @@ export function TracedText({
 export type StatementCertainty = "sourced" | "assumed" | "missing";
 
 export interface StatementProps extends Omit<ComponentProps<"span">, "id"> {
-  /** The id by which its `StatementSource` and a `change` find it. */
+  /** Unique identifier linking the statement to its `StatementSource` and any `change` thread. */
   readonly id: string;
-  /** `sourced` has a source, `assumed` is the agent's own guess, `missing` lacks what it needs. */
+  /**
+   * Confidence level: `sourced` is backed by a citation, `assumed` is inferred by the agent, and `missing` lacks
+   * required data.
+   */
   readonly certainty?: StatementCertainty;
-  /** Your own word in place of the one `certainty` brings. */
+  /** Overrides the default badge word determined by `certainty`. */
   readonly flag?: string;
 }
 
 export interface EvidenceHighlightProps extends ComponentProps<"mark"> {
-  /** The id of the statement these words belong to, in a source that carries several. */
+  /** The ID of the statement supported by this highlight within a multi-statement source. */
   readonly of?: string;
 }
 
@@ -501,7 +504,7 @@ export function Statement({
 }
 
 export interface ChangeAnchorProps extends Omit<ComponentProps<"div">, "id"> {
-  /** The id by which a `change` finds it. */
+  /** Unique identifier used by `change` to connect this element. */
   readonly id: string;
 }
 
@@ -515,19 +518,19 @@ export function ChangeAnchor({ id, ...rest }: ChangeAnchorProps) {
 }
 
 export interface SourceQuoteProps extends Omit<ComponentProps<"div">, "title"> {
-  /** The icon for the kind of source, such as a mail or a sheet. */
+  /** An icon indicating the source type, such as an email or spreadsheet. */
   readonly icon?: LucideIcon;
-  /** The name of the source. */
+  /** The title of the source document. */
   readonly title?: ReactNode;
-  /** Where in the source it stands: a page, a sheet, a minute. Several facts are a list. */
+  /** Location within the source (such as a page, sheet, or timestamp) or a list of multiple locations. */
   readonly place?: ReactNode;
-  /** The words of the source before those the statement rests on. */
+  /** Surrounding context appearing immediately before the cited excerpt. */
   readonly before?: string;
-  /** The words the statement rests on, which are lit. */
+  /** The exact cited excerpt supporting the statement, rendered highlighted. */
   readonly words?: string;
-  /** The words of the source after them. */
+  /** Surrounding context appearing immediately after the cited excerpt. */
   readonly after?: string;
-  /** A button that opens the document there, or plays the moment. */
+  /** An action button to open the source at that location or play the timestamp. */
   readonly action?: ReactNode;
 }
 
@@ -582,9 +585,9 @@ export function SourceQuote({
 }
 
 export interface StatementSourceProps extends SourceQuoteProps {
-  /** The id of the statement, or of each one that rests on this source. */
+  /** The statement ID, or list of IDs, backed by this source. */
   readonly of: string | readonly string[];
-  /** Without a source, why the agent has written it all the same. */
+  /** Explains why the agent included an unsourced statement. */
   readonly reason?: ReactNode;
 }
 

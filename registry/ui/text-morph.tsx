@@ -70,13 +70,13 @@ class Letters extends Component<LettersProps> {
 }
 
 interface TextMorphOwnProps extends Omit<PartProps<"span">, "children"> {
-  /** The text that is shown. When it changes, the letters both have stay and the others pass each other. */
+  /** The displayed string; on change, shared characters stay in place while differing ones crossfade. */
   readonly text: string;
   /**
-   * One ref for all places a text may move between, such as a row that turns into a button: its letters go on there.
+   * A shared ref across mounted locations (such as a row morphing into a button) so characters animate between them.
    */
   readonly sharedRef?: RefObject<SeenText | null>;
-  /** Lets the letters go only up and down, for a text in a room that keeps its width. */
+  /** Animates characters vertically only. Use it inside fixed-width containers. */
   readonly inPlace?: boolean;
 }
 
@@ -86,9 +86,9 @@ interface FreeText {
 }
 
 interface TextWithRoom {
-  /** All texts that may stand here. The widest sets the width, so that nothing beside it moves. */
+  /** All candidate strings that may appear here, reserving the widest width so surrounding content never shifts. */
   readonly variants: readonly string[];
-  /** Where a shorter text stands in the room that `variants` keep. */
+  /** Horizontal alignment of shorter strings within the width reserved by `variants`. */
   readonly align?: "start" | "center" | "end";
 }
 

@@ -11,8 +11,8 @@ Files: `address-filled.tsx`, `address-filled.css`.
 ## Components
 
 - `AddressAutofill`
-  - `autoComplete: string`: What goes before the tokens for the browser, such as `shipping`; with `off` the fields are left out.
-  - `withLine: boolean`: Lets the browser fill in the line with the number too, as long as that has no field of its own.
-  - `onFill: (names: string, line: string) => void`: Called with the names of the places and the line with the number that the browser has filled in.
+  - `autoComplete: string`: The browser autocomplete prefix, such as `shipping`, or `off` to omit the hidden autofill fields.
+  - `withLine: boolean`: Includes the street number line in browser autofill when it does not have a dedicated field.
+  - `onFill: (names: string, line: string) => void`: Called with the autofilled administrative place names and street number line from the browser.
 
 Also exports: `tokenOf`.

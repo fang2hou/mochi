@@ -13,11 +13,11 @@ Files: `content-transition.tsx`, `content-transition.css`. Comes with: `content-
 ## Components
 
 - `ContentTransition`: plus the props of `<div>`
-  - `value: string | number | boolean`: Names the content. Another value exchanges it; under the same one it changes without a transition.
-  - `children?: ReactNode`: The content that is shown for this `value`.
-  - `loading?: boolean`: Says that the content is on its way: the old one stays for a moment, then the skeleton comes.
-  - `skeleton?: ReactNode`: What stands there while it is `loading`, in the shape of the content.
-  - `animateHeight?: boolean`: Lets the height glide to that of the new content. Turn it off where the box around it takes care of its height.
+  - `value: string | number | boolean`: Key identifying the current view; changing it triggers a transition, while updates under the same key render immediately.
+  - `children?: ReactNode`: Content rendered for the active `value`.
+  - `loading?: boolean`: Indicates incoming content is loading, briefly holding previous content before fading to the skeleton.
+  - `skeleton?: ReactNode`: Placeholder layout matching the content shape, displayed while `loading` is `true`.
+  - `animateHeight?: boolean`: Animates container height smoothly to match incoming content. Set to `false` when an outer container manages height.
 
 Also exports: `layerClass`.
 

@@ -68,7 +68,7 @@ export interface ThinkingProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** What it is doing, such as “Thinking”. Light passes over the words. */
+  /** Status text shown with a shimmer effect, such as “Thinking”. */
   readonly label?: string;
 }
 
@@ -86,7 +86,7 @@ export function Thinking({ label, className, ...rest }: ThinkingProps) {
 }
 
 interface GlyphProps extends Omit<ComponentProps<"svg">, "children"> {
-  /** The size of the check, in pixels. */
+  /** The checkmark size, in pixels. */
   readonly size?: 16 | 20;
 }
 
@@ -121,14 +121,15 @@ function Said({ text }: { readonly text: string | undefined }) {
 
 export type FeedbackButtonProps = ButtonProps & {
   /**
-   * What the button shows: `working` turns, `done` draws a check and `failed` says so. `idle` is the button as ever.
+   * The current state: `working` shows a spinner, `done` draws a check, `failed` shows failure, and `idle` shows the
+   * normal button.
    */
   readonly feedback: Feedback;
-  /** Your own words for the state while it works. */
+  /** Overrides the default text for the working state. */
   readonly workingLabel?: string;
-  /** Your own words for the state once it is done. */
+  /** Overrides the default text for the completed state. */
   readonly doneLabel?: string;
-  /** Your own words for the state when it has failed. */
+  /** Overrides the default text for the failed state. */
   readonly failedLabel?: string;
 };
 

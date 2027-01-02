@@ -160,60 +160,63 @@ export interface DataTableProps<Row> extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** The columns in their order, each with its key, its head and how its cells are drawn and sorted. */
+  /** Ordered column definitions specifying keys, headers, cell renderers, and sort behavior. */
   readonly columns: readonly DataTableColumn<Row>[];
-  /** The rows. With `rowCount` they are only those of the page that is shown. */
+  /** Row records to display; when `rowCount` is set, contains only the current page slice. */
   readonly data: readonly Row[];
-  /** Gives the id of a row, for choosing and for React. Without it a row is known by its `id`. */
+  /** Extracts a unique row key for selection and React rendering. Defaults to reading `id` on each row. */
   readonly getRowId?: (row: Row) => string;
-  /** Shows a search field over the table. */
+  /** Displays a search input above the table. */
   readonly searchable?: boolean;
-  /** Puts a box before each row to choose it. The chosen ones are reported by `onSelectedChange`. */
+  /** Adds selection checkboxes to each row and reports changes via `onSelectedChange`. */
   readonly selectable?: boolean;
-  /** Lets one draw the columns wider and narrower at their edges. */
+  /** Allows dragging column header borders to resize column widths. */
   readonly resizable?: boolean;
-  /** Shows a menu in which one chooses the columns to see. */
+  /** Displays a menu to toggle individual column visibility. */
   readonly columnMenu?: boolean;
-  /** How many rows stand on one page. Without it all of them stand on one. */
+  /** Rows displayed per page. By default, all rows render on a single page. */
   readonly pageSize?: number;
-  /** How many rows the server has. The table then shows `data` as it is and only reports sort, query and page. */
+  /** Total row count on the server, switching the table to manual pagination, sorting, and filtering over `data`. */
   readonly rowCount?: number;
-  /** Shows a skeleton of the rows while the data is on its way. */
+  /** Shows skeleton rows while data is loading. */
   readonly loading?: boolean;
-  /** The greatest height of the table, in pixels; the rows then scroll below the head. */
+  /** Maximum table height in pixels, scrolling rows vertically beneath a sticky header. */
   readonly maxHeight?: number;
-  /** In a place narrower than this, in pixels, each row is a card. With 0 it stays a table. */
+  /** Renders each row as a card below this container width, in pixels. Pass 0 to always keep a table. */
   readonly cardsBelow?: number;
-  /** Lets an ordinary wheel move it sideways. Off by itself, so that one can scroll past it. */
+  /**
+   * Maps vertical mouse wheel scrolling to horizontal movement. Defaults to `false` so vertical page scrolling passes
+   * smoothly over it.
+   */
   readonly wheelSideways?: boolean;
-  /** The column it is sorted by and the direction, or `null` for the order of `data`. */
+  /** The controlled sort column and direction, or `null` to keep the order of `data`. */
   readonly sort?: DataTableSort | null;
-  /** The column and direction it is sorted by at the beginning. */
+  /** The initial sort column and direction, when uncontrolled. */
   readonly defaultSort?: DataTableSort;
-  /** Called with the column and the direction when the order changes, or with `null`. */
+  /** Called with the column and direction when the sort order changes, or `null` when cleared. */
   readonly onSortChange?: (sort: DataTableSort | null) => void;
-  /** The text in the search field, where the app keeps it. */
+  /** The controlled search query. */
   readonly query?: string;
-  /** Called with the text whenever the search changes. */
+  /** Called with the search text whenever it changes. */
   readonly onQueryChange?: (query: string) => void;
-  /** The page that is shown, counted from 1, where the app keeps it. */
+  /** The controlled current page, starting at 1. */
   readonly page?: number;
-  /** Called with the number of the page that is to be shown. */
+  /** Called with the 1-based page number to show. */
   readonly onPageChange?: (page: number) => void;
-  /** The ids of the chosen rows, where the app keeps them. */
+  /** The controlled IDs of the selected rows. */
   readonly selected?: readonly string[];
-  /** Called with the ids of all chosen rows when the choice changes. */
+  /** Called with the IDs of all selected rows when selection changes. */
   readonly onSelectedChange?: (selected: readonly string[]) => void;
-  /** Draws the buttons of the bar that comes while rows are chosen. `clear` takes the choice back. */
+  /** Renders action buttons in the bar shown while rows are selected. Call `clear` to clear the selection. */
   readonly actions?: (
     selected: readonly string[],
     clear: () => void,
   ) => ReactNode;
-  /** Beside the search field, such as another filter. */
+  /** Content placed beside the search field, such as an extra filter. */
   readonly toolbar?: ReactNode;
-  /** What stands in place of the rows when there are none, such as an `EmptyState`. */
+  /** Content shown when there are no rows, such as an `EmptyState`. */
   readonly empty?: ReactNode;
-  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
+  /** The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering. */
   readonly timeZone?: string;
 }
 

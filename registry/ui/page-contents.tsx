@@ -42,11 +42,11 @@ export interface PageContentsProps extends Omit<
   ComponentProps<"nav">,
   "children"
 > {
-  /** The headings of the page, from the top down. */
+  /** Ordered list of page headings from top to bottom. */
   readonly items: readonly PageContentsItem[];
-  /** The name of the list, which stands above it. */
+  /** Heading displayed above the table of contents. */
   readonly label?: string;
-  /** In windows narrower than this, in pixels, it is one line that opens the list. 0 keeps the list at every width. */
+  /** Viewport width in pixels below which the list collapses into a disclosure bar; pass 0 to always stay expanded. */
   readonly breakpoint?: number;
 }
 

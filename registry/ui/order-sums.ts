@@ -20,11 +20,11 @@ export function takeOff(
 }
 
 export interface PointsRule {
-  /** How many points there are. */
+  /** Total available point balance. */
   readonly balance: number;
-  /** What one point is worth in the currency, such as 1 for a yen or 0.01 for a cent. */
+  /** Currency value of a single point, such as 1 for yen or 0.01 for cents. */
   readonly worth: number;
-  /** The step in which points are used, such as 100. */
+  /** Increment step in which points can be redeemed, such as 100. */
   readonly step?: number;
 }
 

@@ -25,7 +25,7 @@ export type DictationButtonProps = Omit<
   ComponentProps<typeof IconButton>,
   "label" | "children"
 > & {
-  /** Your own words for the button that starts to listen. */
+  /** Overrides the default label of the start dictation button. */
   readonly label?: string;
 };
 
@@ -60,36 +60,37 @@ export interface DictationProps extends Omit<
   "children"
 > {
   /**
-   * Where it is: `asking` for the microphone, `listening`, or stopped because it was `refused`, `silent` or `broken`.
+   * The current dictation state: `asking` for microphone access, `listening`, or stopped as `refused`, `silent`, or
+   * `broken`.
    */
   readonly phase: DictationPhase;
-  /** How loud the voice is, from 0 to 1. A function is asked in every frame and renders nothing. */
+  /** Voice volume from 0 to 1, or a getter polled on each animation frame without triggering React renders. */
   readonly level?: Loudness;
-  /** When it began to listen, in milliseconds since 1970; the clock runs from here. */
+  /** When listening started, in milliseconds since the Unix epoch, used to drive the elapsed timer. */
   readonly since?: number;
-  /** Called when the words are to be kept in the text, where they can be changed and sent. */
+  /** Called when the dictated words are accepted into the input for editing and sending. */
   readonly onAccept: () => void;
-  /** Called when the text is to be left as it was before, by the button or by Escape. */
+  /** Called when dictation is canceled via the button or Escape, leaving existing text unchanged. */
   readonly onCancel: () => void;
-  /** Called by the button that begins to listen again after it has stopped. */
+  /** Called when the retry button is pressed to start listening again after stopping. */
   readonly onRetry: () => void;
-  /** Says that words have come, so that they can be kept although it broke off. */
+  /** Indicates that dictated words are available so they can still be kept if dictation breaks off. */
   readonly hasText?: boolean;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the button that gives the words up. */
+  /** Overrides the default label of the discard button. */
   readonly cancelLabel?: string;
-  /** Your own words for the button that keeps the words. */
+  /** Overrides the default label of the accept button. */
   readonly acceptLabel?: string;
-  /** Your own words for the button that tries again. */
+  /** Overrides the default label of the retry button. */
   readonly retryLabel?: string;
-  /** Your own words for the line while it asks for the microphone. */
+  /** Overrides the default text for the status line while requesting microphone access. */
   readonly askingText?: string;
-  /** Your own words for the line when the microphone was refused. */
+  /** Overrides the default text for the status line when microphone access was denied. */
   readonly refusedText?: string;
-  /** Your own words for the line when nothing was heard. */
+  /** Overrides the default text for the status line when no speech was heard. */
   readonly silentText?: string;
-  /** Your own words for the line when the connection broke off. */
+  /** Overrides the default text for the status line when the connection dropped. */
   readonly brokenText?: string;
 }
 

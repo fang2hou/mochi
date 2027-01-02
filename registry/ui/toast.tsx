@@ -155,11 +155,11 @@ const InsideProvider = createContext(false);
 export type ToastProviderProps = Readonly<
   ComponentProps<typeof BaseToast.Provider>
 > & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
-  /** Your own words for the button that closes a toast. */
+  /** Overrides the default label of the toast close button. */
   readonly closeLabel?: string;
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer | null;
 };
 
@@ -183,9 +183,9 @@ export function ToastProvider({
 }
 
 export interface ToastStackProps {
-  /** The `Toast` elements that are shown. */
+  /** The active `Toast` elements to render. */
   readonly children: ReactNode;
-  /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+  /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
   readonly container?: PortalContainer | null;
 }
 
@@ -197,17 +197,17 @@ export function ToastStack({ children, container }: ToastStackProps) {
 }
 
 export interface ToastProps {
-  /** The text below the title, or the whole message without one. */
+  /** Body text below the title, or the entire message when no title is set. */
   readonly children: ReactNode;
-  /** The message in a few words. */
+  /** A brief heading summarizing the notification. */
   readonly title?: ReactNode;
-  /** `success` for what went well, `danger` for what failed, `neutral` for the rest. */
+  /** Use `success` for completed actions, `danger` for errors, or `neutral` for general updates. */
   readonly tone?: ToastTone;
-  /** Lets a screen reader say it at once, for what cannot wait. */
+  /** Announces the toast immediately to screen readers. Use it for critical alerts that cannot wait. */
   readonly urgent?: boolean;
-  /** One small button, such as undo. */
+  /** A compact action button, such as undo. */
   readonly action?: ReactNode;
-  /** Called by the button that closes it. Without it there is none, and the toast stays as long as it is rendered. */
+  /** Called when the close button is clicked. Omit it to hide the button and keep the toast visible while mounted. */
   readonly onClose?: () => void;
 }
 

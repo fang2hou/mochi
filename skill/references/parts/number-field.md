@@ -13,16 +13,16 @@ Files: `number-field.tsx`, `number-field.css`. Comes with: `field-box`, `icon`, 
 ## Components
 
 - `NumberField`: plus the props of Base UI [`NumberField.Root`](https://base-ui.com/react/components/number-field#root)
-  - `label?: string`: The name of the field, where no `FieldLabel` gives one.
-  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
-  - `leading?: ReactNode`: Before the number, such as an icon or a currency sign.
-  - `unit?: ReactNode`: Behind the number, such as `%`, a currency or a small field for the unit.
-  - `steppers?: boolean`: Shows the two buttons that make the number smaller and larger by `step`.
-  - `placeholder?: string`: What stands there while the field is empty.
-  - `decreaseLabel?: string`: Your own words for the button that makes the number smaller.
-  - `increaseLabel?: string`: Your own words for the button that makes the number larger.
-  - `ref?: Ref<HTMLInputElement>`: Leads to the field with the number; `className` and the rest go to its frame.
-  - `className?: string`: Adds classes to its outermost element.
+  - `label?: string`: The accessible name of the input when no `FieldLabel` is present.
+  - `size?: FieldSize`: Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and tables.
+  - `leading?: ReactNode`: Content placed before the number, such as an icon or currency symbol.
+  - `unit?: ReactNode`: Trailing unit indicator, such as `%`, a currency code, or a compact unit selector.
+  - `steppers?: boolean`: Shows decrement and increment buttons that adjust the value by `step`.
+  - `placeholder?: string`: Placeholder text shown while the input is empty.
+  - `decreaseLabel?: string`: Overrides the default label of the decrement button.
+  - `increaseLabel?: string`: Overrides the default label of the increment button.
+  - `ref?: Ref<HTMLInputElement>`: Ref to the underlying number input; `className` and other wrapper props go to the outer frame.
+  - `className?: string`: Adds CSS classes to the root element.
   - `value?: number | null`, from Base UI: The raw numeric value of the field.
   - `defaultValue?: number`, from Base UI: The uncontrolled value of the field when it's initially rendered.
   - `onValueChange?: (value: number | null, eventDetails: NumberField.Root.ChangeEventDetails) => void`, from Base UI: Callback fired when the number value changes.

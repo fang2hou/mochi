@@ -78,11 +78,11 @@ export interface ChangedTextProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** The words that go. Empty for a passage that is new. */
+  /** The removed text. Pass an empty string for newly added passages. */
   readonly before: string;
-  /** The words that come. Empty for a passage that goes. */
+  /** The added text. Pass an empty string for deleted passages. */
   readonly after: string;
-  /** Exchanges the text as one and not word by word, for a value such as a date. */
+  /** Replaces the text as a single block instead of word by word. Use it for atomic values such as dates. */
   readonly whole?: boolean;
 }
 
@@ -137,27 +137,25 @@ export interface ProposedChangeProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** The passage as it is now. Empty for one that is new. */
+  /** The current passage. Pass an empty string for a newly added passage. */
   readonly before: string;
-  /** The passage as the agent proposes it. Empty for one that goes. */
+  /** The passage proposed by the agent. Pass an empty string for a deleted passage. */
   readonly after: string;
-  /** Why the agent proposes it, or what it follows from. */
+  /** The agent's explanation or source for proposing the change. */
   readonly reason?: ReactNode;
-  /**
-   * Marks a passage the user has written by hand. Leave it out of `onTakeAll`, so that only its own button changes it.
-   */
+  /** Marks a passage edited manually by the user. Exclude it from `onTakeAll` so only its own button can change it. */
   readonly own?: boolean;
-  /** Called when the change is taken. */
+  /** Called when the proposed change is accepted. */
   readonly onTake: () => void;
-  /** Called when the change is left. */
+  /** Called when the proposed change is rejected. */
   readonly onLeave: () => void;
-  /** Your own words for the button that takes the change. */
+  /** Overrides the default label of the accept button. */
   readonly takeLabel?: string;
-  /** Your own words for the button that leaves it. */
+  /** Overrides the default label of the reject button. */
   readonly leaveLabel?: string;
-  /** Your own words for the badge of a passage written by hand. */
+  /** Overrides the default text for the badge on a manually written passage. */
   readonly ownText?: string;
-  /** In place of the running text, such as the rows of a table with `ChangedText` in them. */
+  /** Custom content shown instead of plain text, such as table rows containing `ChangedText`. */
   readonly children?: ReactNode;
 }
 
@@ -236,23 +234,21 @@ export interface ChangeSummaryProps extends Omit<
   ComponentProps<"div">,
   "title"
 > {
-  /** What was asked for, in the words of the user. */
+  /** The user's request, in their own words. */
   readonly title: string;
-  /** The places that are still open, each with its `id` and its name. */
+  /** The remaining unresolved locations, each with an `id` and a name. */
   readonly places: readonly ChangedPlace[];
-  /** What it comes to, such as the new sum. */
+  /** The resulting summary, such as an updated total. */
   readonly outcome?: string;
-  /** Called with the id of the place that was pressed, to bring it into view. */
+  /** Called with the ID of the clicked location to scroll it into view. */
   readonly onPlace?: (id: string) => void;
-  /**
-   * Called when all changes are taken. Without it the button is not there, for when nothing is left to take together.
-   */
+  /** Called when all changes are accepted. Omit it to hide the button when nothing remains to accept in bulk. */
   readonly onTakeAll?: (() => void) | undefined;
-  /** Called when all changes are left. */
+  /** Called when all changes are rejected. */
   readonly onLeaveAll: () => void;
-  /** Your own words for the button that takes all changes. */
+  /** Overrides the default label of the accept-all button. */
   readonly takeAllLabel?: string;
-  /** Your own words for the button that leaves all changes. */
+  /** Overrides the default label of the reject-all button. */
   readonly leaveAllLabel?: string;
 }
 

@@ -46,39 +46,39 @@ export interface RankedChoiceProps extends Omit<
   ComponentProps<"div">,
   "children" | "onChange" | "defaultValue"
 > {
-  /** What is chosen between, for a screen reader. */
+  /** The accessible name describing what is being compared. */
   readonly label: string;
-  /** The things to choose from, three as a rule, each with how well it does in every criterion. */
+  /** The options to compare, typically three, along with their scores for each criterion. */
   readonly items: readonly RankedOption[];
-  /** The three to five criteria, in the order of their pieces in every strand. */
+  /** The three to five evaluation criteria, ordered to match the segments in each bar. */
   readonly criteria: readonly Criterion[];
-  /** The criteria that count more, by their id, where the app keeps them. */
+  /** The controlled IDs of the criteria given extra weight. */
   readonly counting?: readonly string[];
-  /** The criteria that count more at the beginning, by their id. */
+  /** The initial IDs of the criteria given extra weight, when uncontrolled. */
   readonly defaultCounting?: readonly string[];
-  /** Called with all criteria that count more when one is pressed. */
+  /** Called with all weighted criteria IDs whenever one is toggled. */
   readonly onCountingChange?: (counting: string[]) => void;
-  /** The thing that is chosen, or `null` for none. Without it the first one is at the beginning. */
+  /** The selected option, or `null` for none. Defaults to the top-ranked item initially. */
   readonly value?: string | null;
-  /** The thing that is chosen at the beginning, in place of the first one. */
+  /** The initial selected option when uncontrolled, instead of the top-ranked item. */
   readonly defaultValue?: string;
-  /** Called with the new value whenever it changes. */
+  /** Called with the next value whenever the selection changes. */
   readonly onValueChange?: (value: string) => void;
-  /** The name under which the form sends the value. */
+  /** The field name submitted with form data. */
   readonly name?: string;
-  /** Has to be filled in before the form can be sent. */
+  /** Requires a value before the form can be submitted. */
   readonly required?: boolean;
-  /** Why this one leads now, in one sentence. */
+  /** A one-sentence explanation of why the current top option leads. */
   readonly because?: ReactNode;
-  /** How many more are still being looked for; a skeleton stands for each. */
+  /** The number of additional options still loading, rendered as skeletons. */
   readonly pending?: number;
-  /** Turns it off: it cannot be used and is drawn quieter. */
+  /** Disables interaction and renders it in a muted state. */
   readonly disabled?: boolean;
-  /** Your own words for the heading over the criteria. */
+  /** Overrides the default text for the criteria heading. */
   readonly countingLabel?: string;
-  /** Your own words for the badge on the first one. */
+  /** Overrides the default text for the badge on the leading option. */
   readonly firstText?: string;
-  /** Your own words for the drawback of a thing, for a screen reader. */
+  /** Overrides the default text for an option's drawback. Read by screen readers. */
   readonly drawbackLabel?: string;
 }
 

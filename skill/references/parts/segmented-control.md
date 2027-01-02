@@ -13,22 +13,22 @@ Files: `segmented-control.tsx`. Comes with: `icon`, `segment-forms`, `segment-la
 ## Components
 
 - `SegmentedControl`
-  - `label: string`: What is chosen here, for a screen reader.
-  - `options: readonly SegmentedOption<Value>[]`: The options in their order, each with its `value`, its `label` and, if you like, an icon or a short form.
-  - `value?: Value | undefined`: The value, where the app keeps it. Change it in `onValueChange`.
-  - `defaultValue?: Value`: The value it begins with; from then on it keeps it itself.
-  - `onValueChange?: (value: Value) => void`: Called with the new value whenever it changes.
-  - `name?: string`: The name under which the form sends the value.
-  - `required?: boolean`: Has to be filled in before the form can be sent.
-  - `size?: SegmentedSize`: `regular` in most places, `large` for a choice that leads a page, `compact` for bars and panels.
-  - `fill?: boolean`: Takes the whole width instead of what the labels need.
-  - `widths?: SegmentWidths`: `equal` makes all items as wide as the widest, `own` each as wide as its name, for names of clearly unequal length.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `wheelSideways?: boolean`: Lets an ordinary wheel, which only goes up and down, move it sideways too.
-  - `className?: string`: Adds classes to its outermost element.
-  - `style?: CSSProperties`: Inline styles for its outermost element.
-  - `iconOnly?: boolean`: Shows only the icons. The labels are still read out and stand in the tooltips.
-  - `shorten?: SegmentShortening`: Which names are shortened until they are pointed at: `auto` once there is no room, `others` all but the chosen one, or `all`.
+  - `label: string`: The accessible name describing the selection.
+  - `options: readonly SegmentedOption<Value>[]`: The ordered options, each with a `value`, a `label`, and an optional icon or short label.
+  - `value?: Value | undefined`: The controlled input value. Update it in `onValueChange`.
+  - `defaultValue?: Value`: The initial input value, when uncontrolled.
+  - `onValueChange?: (value: Value) => void`: Called with the next value whenever the selection changes.
+  - `name?: string`: The field name submitted with form data.
+  - `required?: boolean`: Requires a value before the form can be submitted.
+  - `size?: SegmentedSize`: Use `regular` in most layouts, `large` for top-level page navigation, or `compact` in toolbars and panels.
+  - `fill?: boolean`: Expands the control to fill the available width rather than sizing to its labels.
+  - `widths?: SegmentWidths`: Column sizing mode: `equal` matches every item to the widest one, while `own` sizes each item to its label. Use `own` when label lengths vary widely.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `wheelSideways?: boolean`: Maps vertical mouse wheel movement to horizontal scrolling.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `style?: CSSProperties`: Inline styles applied to the root element.
+  - `iconOnly?: boolean`: Displays only the icons while keeping labels accessible to screen readers and visible in tooltips.
+  - `shorten?: SegmentShortening`: Controls which labels collapse to their short form until hovered: `auto` when space runs out, `others` for unselected items, or `all`.
 
 ## Types
 

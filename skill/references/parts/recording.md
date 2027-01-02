@@ -13,24 +13,24 @@ Files: `recording.tsx`, `recording.css`. Comes with: `button`, `glide`, `icon`, 
 ## Components
 
 - `Recording`: plus the props of `<section>`
-  - `label: string`: Which recording it is.
-  - `durationMs: number`: How long the recording is, in milliseconds.
-  - `position: number | (() => number)`: Where it plays, in milliseconds. A function is asked in every frame and renders nothing: `() => audio.currentTime * 1000`.
-  - `playing?: boolean`: Says that it is playing, so that the button pauses it.
-  - `onPlayingChange?: (playing: boolean) => void`: Called with `true` to play and `false` to pause; the app moves the sound.
-  - `onSeek?: (at: number) => void`: Called with the place to go to, in milliseconds from the beginning.
-  - `levels: readonly number[]`: How loud it is from 0 to 1, in even steps over the whole length, 60 to 120 of them.
-  - `heardMs?: number`: How far it has been turned into text, in milliseconds. Without it all of it is.
-  - `words?: readonly SaidWords[]`: What was said, each passage with its time. Nobody is named, for who speaks is not known.
-  - `gaps?: readonly RecordingSpan[]`: The passages that could not be understood, each with its beginning and end.
-  - `marks?: readonly RecordingMark[]`: The moments that count, each with its `id`, its time and its name.
-  - `currentMark?: string`: The id of the moment that is chosen.
-  - `onMark?: (id: string) => void`: Called with the id of the moment that was pressed.
-  - `playLabel?: string`: Your own words for the button that plays.
-  - `pauseLabel?: string`: Your own words for the button that pauses.
-  - `positionLabel?: string`: Your own words for the slider for the place, for a screen reader.
-  - `transcriptLabel?: string`: Your own words for the heading over what was said.
-  - `lostText?: ReactNode`: Your own words for a passage that could not be understood.
+  - `label: string`: The title identifying the recording.
+  - `durationMs: number`: The total duration of the recording, in milliseconds.
+  - `position: number | (() => number)`: The current playback position, in milliseconds. Pass a function to sample on each animation frame without re-rendering, such as `() => audio.currentTime * 1000`.
+  - `playing?: boolean`: Indicates active playback so the button switches to pause.
+  - `onPlayingChange?: (playing: boolean) => void`: Called with `true` to play or `false` to pause so the app can control audio playback.
+  - `onSeek?: (at: number) => void`: Called with the target playback position, in milliseconds from the start.
+  - `levels: readonly number[]`: Normalized loudness values from 0 to 1, sampled evenly across the recording in 60 to 120 steps.
+  - `heardMs?: number`: How much of the recording has been transcribed, in milliseconds. Defaults to the entire duration.
+  - `words?: readonly SaidWords[]`: Transcribed segments with their timestamps. Speakers are not identified.
+  - `gaps?: readonly RecordingSpan[]`: Unintelligible spans in the audio, each with a start and end time.
+  - `marks?: readonly RecordingMark[]`: Key moments in the recording, each with an `id`, timestamp, and label.
+  - `currentMark?: string`: The ID of the selected mark.
+  - `onMark?: (id: string) => void`: Called with the ID of the clicked mark.
+  - `playLabel?: string`: Overrides the default label of the play button.
+  - `pauseLabel?: string`: Overrides the default label of the pause button.
+  - `positionLabel?: string`: Overrides the default text for the playback position slider. Read by screen readers.
+  - `transcriptLabel?: string`: Overrides the default text for the transcript heading.
+  - `lostText?: ReactNode`: Overrides the default text for an unintelligible passage.
 
 ## Types
 

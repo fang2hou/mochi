@@ -249,19 +249,17 @@ function typeText(
   }
   const limit = limits.get(nameOf(type["typeName"]));
   if (limit !== undefined) return typeText(file, limit);
-  const alias = find({ file, name: nameOf(type["typeName"]) })?.node;
-  const meant = nodeOf(alias?.["typeAnnotation"]);
-  if (
-    meant?.type === "TSUnionType" &&
-    nodesOf(meant["types"]).every((each) => each.type === "TSLiteralType")
-  )
-    return typeText(file, meant);
-  const names = nodesOf(nodeOf(alias?.["typeParameters"])?.["params"]);
+  const alias = find({ file, name: nameOf(type["typeName"]) });
+  const meant = nodeOf(alias?.node["typeAnnotation"]);
+  const names = nodesOf(nodeOf(alias?.node["typeParameters"])?.["params"]);
+  if (alias && meant?.type === "TSUnionType" && names.length === 0)
+    return typeText(alias.file, meant);
   const given = nodesOf(nodeOf(type["typeArguments"])?.["params"]);
-  return meant !== undefined &&
+  return alias !== undefined &&
+    meant !== undefined &&
     /^TS(Conditional|Array)Type$/.test(meant.type) &&
     names.every((each, index) => nameOf(each["name"]) === text(given[index]!))
-    ? typeText(file, meant)
+    ? typeText(alias.file, meant)
     : text(type);
 }
 

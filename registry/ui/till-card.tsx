@@ -80,13 +80,13 @@ interface Place {
 const Place = createContext<Place | undefined>(undefined);
 
 export interface TillCode {
-  /** The number of the card, below its code, with a button that copies it. */
+  /** The card number shown below the barcode or QR code, paired with a copy button. */
   readonly number: string;
-  /** What the code says, where that is not the number itself. */
+  /** The raw payload encoded in the barcode or QR code when different from the visible card number. */
   readonly code?: string;
-  /** `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text. */
+  /** `bar` renders retail-compatible Code 128 for ASCII letters and digits; `qr` encodes arbitrary text. */
   readonly format?: ScanCodeFormat;
-  /** How many digits of the number stand together, such as `[4, 4, 4]`. */
+  /** Digit grouping lengths for formatting the card number, such as `[4, 4, 4]`. */
   readonly groups?: readonly number[];
 }
 
@@ -95,19 +95,19 @@ export interface TillCardProps
     Omit<CardFaceProps, "back" | "turned" | "size" | "tilt">,
     Omit<CardLook, "tilt">,
     TillCode {
-  /** Names the card in a `CardWallet`. */
+  /** Unique identifier for this card inside a `CardWallet`. */
   readonly value?: string;
-  /** Draws the slip with the code out from under the card, and back. */
+  /** The controlled open state of the code slip sliding out from beneath the card. */
   readonly open?: boolean;
-  /** Shows the slip with the code at the beginning. */
+  /** Shows the code slip initially, when uncontrolled. */
   readonly defaultOpen?: boolean;
-  /** Called with the new state when the slip is drawn out or goes back. */
+  /** Called with the new open state when the code slip slides out or retracts. */
   readonly onOpenChange?: (open: boolean) => void;
-  /** A line below the number, such as a PIN or when the code changes. */
+  /** Helper text below the card number, such as a PIN or code refresh notice. */
   readonly codeNote?: ReactNode;
-  /** Your own words for the button that copies the number. */
+  /** Overrides the default label of the copy number button. */
   readonly copyLabel?: string;
-  /** Your own words for the state once the number is copied. */
+  /** Overrides the default text for the copied confirmation state. */
   readonly copiedLabel?: string;
 }
 
@@ -235,17 +235,17 @@ export interface CardWalletProps extends Omit<
   ComponentProps<"div">,
   "children" | "defaultValue"
 > {
-  /** The `value` of the card that is drawn out, or `undefined` for none. */
+  /** The `value` of the currently pulled-out card, or `undefined` when all cards are tucked in. */
   readonly value?: string | undefined;
-  /** The `value` of the card that is drawn out at the beginning. */
+  /** The `value` of the card pulled out initially, when uncontrolled. */
   readonly defaultValue?: string;
-  /** Called with the card that is drawn out, or with `undefined` when it goes back. */
+  /** Called with the newly pulled-out card value, or `undefined` when returned to the wallet. */
   readonly onValueChange?: (value: string | undefined) => void;
-  /** On the front of the pocket, such as a button that links one more card. Without it there is no pocket. */
+  /** Content on the front pocket, such as a button to link another card. Omit it to hide the pocket. */
   readonly action?: ReactNode;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** The `MemberCard`, `GiftCard` or `TillCard` elements, each as a direct child and with a `value`. */
+  /** Direct `MemberCard`, `GiftCard`, or `TillCard` children, each with a `value`. */
   readonly children: ReactNode;
 }
 

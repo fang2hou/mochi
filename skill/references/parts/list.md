@@ -13,31 +13,31 @@ Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highli
 ## Components
 
 - `List`: plus the props of `<ul>`
-  - `divided?: boolean`: Draws lines between the rows, for long lists of records, instead of a small gap.
-  - `size?: "regular" | "compact"`: `compact` for rows of one line in a panel, `regular` for rows with a title and a description.
-  - `highlight?: boolean`: Lets a ground slide to the chosen row, for the places of an app. Keep 4 px free at both sides.
-  - `columns?: string`: The columns all rows share, as `grid-template-columns`. The first that stretches is the title; the last ones go below it first.
-  - `actions?: number`: How many icon buttons a row can show at its end. Their room is kept free in every row.
-  - `arrow?: boolean`: Ends every row in an arrow, for rows that open something.
+  - `divided?: boolean`: Separates rows with hairline dividers instead of spacing. Use it for long lists of records.
+  - `size?: "regular" | "compact"`: `compact` for single-line rows in side panels; `regular` for rows with a title and description.
+  - `highlight?: boolean`: Animates a sliding selection background across rows for app navigation; leave 4 px of horizontal clearance.
+  - `columns?: string`: Shared column track definition as `grid-template-columns`. The first flexible track holds the title, and trailing columns wrap underneath first.
+  - `actions?: number`: Number of trailing icon button slots reserved on every row to keep alignment consistent.
+  - `arrow?: boolean`: Appends a trailing chevron to every row. Use it for rows that navigate or open details.
 - `ListHeader`: plus the props of `<div>`
-  - `columns?: string`: The columns all rows share, as `grid-template-columns`. The first that stretches is the title; the last ones go below it first.
-  - `actions?: number`: How many icon buttons a row can show at its end. Their room is kept free in every row.
-  - `arrow?: boolean`: Ends every row in an arrow, for rows that open something.
+  - `columns?: string`: Shared column track definition as `grid-template-columns`. The first flexible track holds the title, and trailing columns wrap underneath first.
+  - `actions?: number`: Number of trailing icon button slots reserved on every row to keep alignment consistent.
+  - `arrow?: boolean`: Appends a trailing chevron to every row. Use it for rows that navigate or open details.
 - `ListItem`: plus the props of `<li>`
-  - `leaving?: boolean`: Closes the row that was removed. Take it out of the list after `listLeaveMs`.
+  - `leaving?: boolean`: Triggers the collapse exit animation on a removed row; unmount it after `listLeaveMs`.
 - `ListRow`: plus the props of `<button>` and `render`
-  - `selected?: boolean`: Marks the row that is open or chosen.
-  - `busy?: boolean`: Says that the content of the row is on its way.
-  - `unread?: boolean`: Puts a dot at the end of the first line, before the time, of a row nobody has read yet. It fades once this is `false`.
+  - `selected?: boolean`: Marks the row as currently open or selected.
+  - `busy?: boolean`: Indicates that the row's content is loading or in progress.
+  - `unread?: boolean`: Shows an unread dot at the end of the first line, before the time. It fades out when set to `false`.
 - `ListRowActions`: plus the props of `<div>` and `render`
-  - `always?: boolean`: Shows the buttons at all times, and not only while the row is pointed at or has the focus.
+  - `always?: boolean`: Keeps row action buttons always visible instead of revealing them only on hover or focus.
 - `ListText`: plus the props of `<span>`
-  - `title: ReactNode`: The name of the row.
-  - `description?: ReactNode`: A second, quieter line below the title.
-  - `count?: ReactNode`: How many wait there. In a narrow rail it becomes a dot.
-  - `meta?: ReactNode`: A short text at the end of the first line, such as a time.
-  - `status?: ReactNode`: A badge at the end of the row. It goes below the words where there is no room beside them.
-  - `lines?: TextLines`: How many lines the title and the description may take before they end in an ellipsis, or `free`. A tooltip shows the whole text.
+  - `title: ReactNode`: The primary label of the row.
+  - `description?: ReactNode`: Secondary muted text shown below the title.
+  - `count?: ReactNode`: Pending count badge, collapsing into a dot inside a narrow rail.
+  - `meta?: ReactNode`: Short metadata at the end of the first line, such as a timestamp.
+  - `status?: ReactNode`: Trailing status badge that wraps below the text when horizontal space runs out.
+  - `lines?: TextLines`: Maximum lines for the title and description before truncating with an ellipsis and tooltip, or `free` for no limit.
 - `ListCell`: plus the props of `<span>`
 - `ListLabel`: plus the props of `<div>`
 

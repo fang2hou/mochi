@@ -13,8 +13,8 @@ Files: `ui-text.tsx`. Comes with: `locale`.
 ## Components
 
 - `UiTextProvider`
-  - `language: string`: The language of the built-in texts and the dates, as a tag such as `ja`, `en-GB` or `zh-TW`.
-  - `children: ReactNode`: The parts that are to speak this language, mostly the whole app.
+  - `language: string`: BCP 47 locale tag for built-in UI strings and date formatting, such as `ja`, `en-GB`, or `zh-TW`.
+  - `children: ReactNode`: Subtree that uses this locale, typically the entire app.
 
 Also exports: `useUiLocale(given?: string): string`, `useUiLanguage(): UiLanguage`, `mergeUiText<Key extends string>( text: UiText<Key>, replaced: UiTextReplaced<NoInfer<Key>>, ): UiText<Key>`, `useUiText<Key extends string>( texts: UiTexts<Key>, replaced?: UiTextReplaced<NoInfer<Key>>, locale?: string, ): UiText<Key>`.
 

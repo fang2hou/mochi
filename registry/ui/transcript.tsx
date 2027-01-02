@@ -13,9 +13,9 @@ export interface TranscriptProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** The words that are settled: recognised for good, or already said by the agent. */
+  /** Finalized text: confirmed speech recognition or words already spoken by the agent. */
   readonly text: string;
-  /** The quieter words after them: still uncertain, or still to be said. */
+  /** Dimmed trailing text: tentative recognition or upcoming agent speech. */
   readonly rest?: string;
 }
 

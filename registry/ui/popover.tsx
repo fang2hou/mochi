@@ -30,7 +30,7 @@ import { classes } from "./part";
 import { useJoinedRef } from "./use-joined-ref";
 
 type Styled<Props> = Readonly<Omit<Props, "className">> & {
-  /** Adds classes to its outermost element. */
+  /** Adds CSS classes to the root element. */
   readonly className?: string;
 };
 
@@ -59,7 +59,7 @@ function anchorElement({ anchor }: Hold): HTMLElement | undefined {
 export interface PopoverProps extends Readonly<
   ComponentProps<typeof BasePopover.Root>
 > {
-  /** Keeps it open when something outside is pressed, so that what was typed is not lost. */
+  /** Prevents outside clicks from closing the popover so typed input is not lost. */
   readonly disablePointerDismissal?: boolean;
 }
 
@@ -139,9 +139,9 @@ const isSide = (value: string | undefined): value is Side =>
   value !== undefined && sides.includes(value);
 
 type Placing = PopupPlacement & {
-  /** Keeps it on the side it opened on, for a panel whose height changes while it is open. */
+  /** Locks the popover to its initial placement side. Use it when content height changes dynamically while open. */
   readonly lockSide?: boolean;
-  /** Adds classes to the element that places it on the page. */
+  /** Adds CSS classes to the outer positioning wrapper element. */
   readonly positionerClassName?: string;
 };
 
@@ -202,11 +202,11 @@ export type PopoverContentProps = Styled<
   ComponentProps<typeof BasePopover.Popup>
 > &
   Placing & {
-    /** Where it is put in the page, such as a shadow root. Without it that is the end of the body. */
+    /** The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`. */
     readonly container?: PortalContainer;
-    /** Keeps the content in the page while it is closed, so that what was typed stays. */
+    /** Keeps the content mounted in the DOM while closed so typed input is preserved. */
     readonly keepMounted?: boolean;
-    /** Gives it room for text and fields. Without it rows reach almost to the edge, as in a menu. */
+    /** Adds inner padding for text and form controls. By default, items span nearly edge-to-edge like a menu. */
     readonly padded?: boolean;
   };
 

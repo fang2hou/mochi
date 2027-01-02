@@ -40,42 +40,42 @@ export interface VoiceConversationProps extends Omit<
   ComponentProps<"section">,
   "children"
 > {
-  /** What the agent is doing: `connecting`, `listening`, `thinking` or `speaking`. */
+  /** The agent's current voice activity: `connecting`, `listening`, `thinking`, or `speaking`. */
   readonly state: VoiceState;
   /**
-   * How loud the voice is, from 0 to 1: the user's while it listens, the agent's while it speaks. A function is asked
-   * in every frame.
+   * Voice loudness from 0 to 1 (tracking the user while listening and the agent while speaking) or a function sampled
+   * every frame.
    */
   readonly level?: Loudness;
-  /** What is being said, with who says it. One sentence or two at a time, for it is read while it is spoken. */
+  /** Live caption text and speaker, kept to one or two sentences at a time to match spoken pacing. */
   readonly caption?: VoiceCaption;
-  /** Says that the microphone is off. */
+  /** Mutes the microphone. */
   readonly muted: boolean;
-  /** Called with the new state when the microphone is turned off or on. */
+  /** Called with the updated mute state when the microphone is toggled. */
   readonly onMutedChange: (muted: boolean) => void;
-  /** Called when the user breaks in by the button while the agent speaks. */
+  /** Called when the user clicks the interrupt button while the agent is speaking. */
   readonly onInterrupt: () => void;
-  /** Called when the conversation is to end, by the button or by Escape. */
+  /** Called when the user ends the session via the end button or Escape. */
   readonly onEnd: () => void;
-  /** In place of the mochi, such as a picture of your agent. */
+  /** Custom avatar visual replacing the default mochi, such as an agent portrait. */
   readonly face?: ReactNode;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the button that turns the microphone off. */
+  /** Overrides the default label of the mute button. */
   readonly muteLabel?: string;
-  /** Your own words for the button that breaks in. */
+  /** Overrides the default label of the interrupt button. */
   readonly interruptLabel?: string;
-  /** Your own words for the button that ends the conversation. */
+  /** Overrides the default label of the end-conversation button. */
   readonly endLabel?: string;
-  /** Your own words for the line while it connects. */
+  /** Overrides the default text for the status line while connecting. */
   readonly connectingText?: string;
-  /** Your own words for the line while it listens. */
+  /** Overrides the default text for the status line while listening. */
   readonly listeningText?: string;
-  /** Your own words for the line while it thinks. */
+  /** Overrides the default text for the status line while thinking. */
   readonly thinkingText?: string;
-  /** Your own words for the line while it speaks. */
+  /** Overrides the default text for the status line while speaking. */
   readonly speakingText?: string;
-  /** Your own words for the line while the microphone is off. */
+  /** Overrides the default text for the status line while muted. */
   readonly mutedText?: string;
 }
 

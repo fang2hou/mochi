@@ -13,19 +13,19 @@ Files: `toast.tsx`, `toast.css`. Comes with: `button`, `icon`, `notice`, `part`,
 ## Components
 
 - `ToastProvider`: plus the props of Base UI [`Toast.Provider`](https://base-ui.com/react/components/toast#provider)
-  - `className?: string`: Adds classes to its outermost element.
-  - `closeLabel?: string`: Your own words for the button that closes a toast.
-  - `container?: PortalContainer | null`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `closeLabel?: string`: Overrides the default label of the toast close button.
+  - `container?: PortalContainer | null`: The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`.
 - `ToastStack`
-  - `children: ReactNode`: The `Toast` elements that are shown.
-  - `container?: PortalContainer | null`: Where it is put in the page, such as a shadow root. Without it that is the end of the body.
+  - `children: ReactNode`: The active `Toast` elements to render.
+  - `container?: PortalContainer | null`: The DOM element where the portal mounts, such as a shadow root. Defaults to the end of `document.body`.
 - `Toast`
-  - `children: ReactNode`: The text below the title, or the whole message without one.
-  - `title?: ReactNode`: The message in a few words.
-  - `tone?: ToastTone`: `success` for what went well, `danger` for what failed, `neutral` for the rest.
-  - `urgent?: boolean`: Lets a screen reader say it at once, for what cannot wait.
-  - `action?: ReactNode`: One small button, such as undo.
-  - `onClose?: () => void`: Called by the button that closes it. Without it there is none, and the toast stays as long as it is rendered.
+  - `children: ReactNode`: Body text below the title, or the entire message when no title is set.
+  - `title?: ReactNode`: A brief heading summarizing the notification.
+  - `tone?: ToastTone`: Use `success` for completed actions, `danger` for errors, or `neutral` for general updates.
+  - `urgent?: boolean`: Announces the toast immediately to screen readers. Use it for critical alerts that cannot wait.
+  - `action?: ReactNode`: A compact action button, such as undo.
+  - `onClose?: () => void`: Called when the close button is clicked. Omit it to hide the button and keep the toast visible while mounted.
 
 Also exports: `useToast`, `createToaster`.
 

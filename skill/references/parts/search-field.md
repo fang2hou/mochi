@@ -11,16 +11,16 @@ Files: `search-field.tsx`, `search-field.css`. Comes with: `field-box`, `icon`, 
 ## Components
 
 - `SearchField`: plus the props of Base UI [`Input`](https://base-ui.com/react/components/input#api-reference)
-  - `label?: string`: Its name for a screen reader, in place of the built-in one.
-  - `clearLabel?: string`: Your own words for the button that empties the field.
-  - `value?: string`: The value, where the app keeps it. Change it in `onValueChange`.
-  - `defaultValue?: string`: The value it begins with; from then on it keeps it itself.
-  - `onValueChange?: (value: string) => void`: Called with the new value whenever it changes.
-  - `size?: FieldSize`: `regular` in a form, `large` for a field that leads a page, `small` and `compact` for bars and tables.
-  - `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`: Called with the text on Enter, but not when Enter only ends a conversion of the input method.
-  - `className?: string`: Adds classes to the frame; `inputClassName` is for the text in it.
-  - `style?: React.CSSProperties`: Inline styles for the frame of the field.
-  - `inputClassName?: string`: Adds classes to the text in the field.
+  - `label?: string`: Overrides the default accessible name.
+  - `clearLabel?: string`: Overrides the default label of the clear button.
+  - `value?: string`: The controlled input value. Update it in `onValueChange`.
+  - `defaultValue?: string`: The initial input value, when uncontrolled.
+  - `onValueChange?: (value: string) => void`: Called with the next value whenever the selection changes.
+  - `size?: FieldSize`: Control height: `regular` for forms, `large` for prominent page inputs, and `small` or `compact` for toolbars and tables.
+  - `onEnter?: ( value: string, event: KeyboardEvent<HTMLInputElement>, ) => void`: Called with the current text on Enter, ignoring Enter presses that finish IME composition.
+  - `className?: string`: CSS classes added to the outer field wrapper; use `inputClassName` for the inner input.
+  - `style?: React.CSSProperties`: Inline styles applied to the outer field wrapper.
+  - `inputClassName?: string`: Adds CSS classes to the inner text input element.
 
 ## Types
 

@@ -11,21 +11,21 @@ Files: `postal-code-field.tsx`, `postal-code-field.css`. Comes with: `address`, 
 ## Components
 
 - `PostalCodeField`
-  - `value?: string`: The code as the country writes it, such as `150-0001`.
-  - `defaultValue?: string`: The value it begins with; from then on it keeps it itself.
-  - `onValueChange?: (value: string) => void`: Called with the code at every change, also while it is not whole yet.
-  - `onAddress?: (text: string) => void`: Called with the text when a whole address was pasted. Without it only its code is taken.
-  - `country?: AddressCountry`: The country whose codes are typed, which says how many digits there are and how they are written.
-  - `label?: ReactNode`: The label over the field; without it the built-in one for the postal code.
-  - `note?: ReactNode`: Stands after the label, such as “optional” or a badge.
-  - `description?: ReactNode`: What to know before typing. An error takes its place.
-  - `error?: string`: What is wrong with the code, shown below the field. Without it a code that is too short is reported by itself.
-  - `size?: "large" | "regular"`: `regular` in a form, `large` for an address that is the whole task.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `required?: boolean`: Has to be filled in before the form can be sent.
-  - `loading?: boolean`: Shows that the code is being looked up.
-  - `name?: string`: The name under which the form sends the value.
-  - `autoComplete?: string`: The token for the browser, such as `shipping postal-code`, or `off`.
-  - `className?: string`: Adds classes to its outermost element.
-  - `ref?: Ref<HTMLInputElement>`: Leads to the field itself.
-  - `boxRef?: Ref<HTMLSpanElement>`: Leads to the frame of the field, such as to hang a popup on it.
+  - `value?: string`: Formatted postal code string matching the country's convention, such as `150-0001`.
+  - `defaultValue?: string`: The initial input value, when uncontrolled.
+  - `onValueChange?: (value: string) => void`: Called with the postal code on every change, including partial input.
+  - `onAddress?: (text: string) => void`: Called with the full pasted string when a complete address is pasted. By default, only the postal code is extracted.
+  - `country?: AddressCountry`: Target country determining expected digit count and automatic formatting.
+  - `label?: ReactNode`: The label above the field. Defaults to the built-in postal code label.
+  - `note?: ReactNode`: Content shown after the label, such as “optional” or a badge.
+  - `description?: ReactNode`: Helper text shown before input. Replaced by any validation error.
+  - `error?: string`: An error message for the postal code, shown below the field. By default, a code that is too short reports an error automatically.
+  - `size?: "large" | "regular"`: Use `regular` in a form, or `large` when entering an address is the main task.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `required?: boolean`: Requires a value before the form can be submitted.
+  - `loading?: boolean`: Indicates that the postal code is being looked up.
+  - `name?: string`: The field name submitted with form data.
+  - `autoComplete?: string`: The browser autocomplete token, such as `shipping postal-code` or `off`.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `ref?: Ref<HTMLInputElement>`: A ref to the input element.
+  - `boxRef?: Ref<HTMLSpanElement>`: A ref to the field wrapper element, such as for anchoring a popup.

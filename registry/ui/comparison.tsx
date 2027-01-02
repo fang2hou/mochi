@@ -40,26 +40,23 @@ export interface ComparisonProps extends Omit<
   ComponentProps<"div">,
   "children"
 > {
-  /** What is compared, for a screen reader. */
+  /** Accessible name describing what is being compared. Read by screen readers. */
   readonly label: string;
-  /** The two to four things to compare, in the order of their columns. */
+  /** Two to four items to compare, ordered from left to right as columns. */
   readonly items: readonly ComparedItem[];
-  /** What they are compared in, each row with a value for every item and, if you like, its group. */
+  /** Feature rows comparing values across every item, optionally organized by group. */
   readonly rows: readonly ComparedRow[];
-  /** The id of the item that is chosen; its column has a ground. */
+  /** Identifier of the highlighted item, shading its column background. */
   readonly current?: string;
-  /**
-   * Keeps the names of the items in view while the rows scroll by. `--comparison-top` says how much lies over them
-   * there.
-   */
+  /** Pins item headers while scrolling rows; set `--comparison-top` to offset for fixed headers above. */
   readonly stickyHead?: boolean;
-  /** Your own words for a value that is not known. */
+  /** Overrides the default text for missing or unknown values. */
   readonly unknownText?: string;
-  /** Your own words for a value that is `true`. */
+  /** Overrides the default text for `true` boolean values. */
   readonly yesText?: string;
-  /** Your own words for a value that is `false`. */
+  /** Overrides the default text for `false` boolean values. */
   readonly noText?: string;
-  /** Writes the line under which the rows that are alike are folded away, from their number. */
+  /** Formats the toggle label that collapses identical rows, given the matching row count. */
   readonly alikeText?: (count: number) => string;
 }
 

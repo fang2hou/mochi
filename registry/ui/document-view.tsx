@@ -38,29 +38,29 @@ export interface DocumentViewProps extends Omit<
   ComponentProps<"figure">,
   "children"
 > {
-  /** Which document it is, for a screen reader. */
+  /** The accessible name identifying the document. */
   readonly label: string;
-  /** The pages of the document, with a `DocumentRegion` around each place that can be lit. */
+  /** The document pages, with a `DocumentRegion` wrapping each highlightable area. */
   readonly children: ReactNode;
-  /** The id of the place that is lit. All regions with this id are lit and stay in view. */
+  /** The ID of the highlighted place. Highlights all matching regions and scrolls them into view. */
   readonly place?: string;
-  /** Called with the id of the place the pointer rests on, or `undefined` once it has left. */
+  /** Called with the ID of the hovered region, or `undefined` when the pointer leaves. */
   readonly onPlacePoint?: (place: string | undefined) => void;
-  /** `whole` shows the page, `close` goes to the lit place, where the app keeps it. */
+  /** The controlled zoom mode: `whole` shows the full page, and `close` zooms into the highlighted place. */
   readonly zoom?: DocumentZoom;
-  /** How close it is at the beginning: `whole` or `close`. */
+  /** The initial zoom mode (`whole` or `close`), when uncontrolled. */
   readonly defaultZoom?: DocumentZoom;
-  /** Called when the button changes between the whole page and the close view. */
+  /** Called when the zoom button toggles between the full-page and zoomed-in views. */
   readonly onZoomChange?: (zoom: DocumentZoom) => void;
-  /** How many times its size the page has in the close view. */
+  /** The scale multiplier applied to the page in the zoomed-in view. */
   readonly magnification?: number;
-  /** Keeps the words before the place in view too, for a form in which the name of a value stands before it. */
+  /** Keeps the text preceding the highlighted region in view. Use it for forms where labels precede values. */
   readonly keepsLine?: boolean;
-  /** Leaves out the button that changes between the two views. */
+  /** Hides the button that toggles between zoom modes. */
   readonly hideZoom?: boolean;
-  /** Your own words for the button that goes close. */
+  /** Overrides the default label of the zoom-in button. */
   readonly closeLabel?: string;
-  /** Your own words for the button that shows the whole page. */
+  /** Overrides the default label of the full-page button. */
   readonly wholeLabel?: string;
 }
 
@@ -205,7 +205,7 @@ export function DocumentView({
 }
 
 export interface DocumentPageProps extends ComponentProps<"div"> {
-  /** `sheet` for a page of paper, `slip` for the narrow strip of a till. */
+  /** `sheet` for a standard page of paper, or `slip` for a narrow receipt strip. */
   readonly shape?: "sheet" | "slip";
 }
 
@@ -228,9 +228,9 @@ export interface DocumentRegionProps extends Omit<
   ComponentProps<"span">,
   "id"
 > {
-  /** The id by which `place` of the view finds it. Several regions may have the same. */
+  /** The ID matched against the view's `place` prop. Multiple regions can share the same ID. */
   readonly id: string;
-  /** Its left, top, width and height on a picture, in percent. The element that holds both is `position: relative`. */
+  /** The region's left, top, width, and height over an image, as percentages of a `position: relative` container. */
   readonly box?: readonly [
     left: number,
     top: number,

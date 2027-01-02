@@ -18,23 +18,23 @@ export interface TrackStep {
 }
 
 export interface StepTrackProps extends Omit<ComponentProps<"ol">, "children"> {
-  /** What the steps lead to, for a screen reader. */
+  /** The accessible name describing the overall process. */
   readonly label: string;
-  /** The three to five steps in their order, each with its `id` and its name. */
+  /** The three to five ordered steps, each with an `id` and a label. */
   readonly steps: readonly TrackStep[];
-  /** The id of the step it is at. */
+  /** The ID of the active step. */
   readonly current: string;
-  /** The id of the furthest step somebody has been to, when they have gone back. The way up to it stays open. */
+  /** The ID of the furthest step reached when the user navigates backward, keeping prior steps up to it accessible. */
   readonly reached?: string;
-  /** Called with the id of the step that was pressed. With it, every step up to the furthest one can be pressed. */
+  /** Called with the ID of a clicked step. Enables clicking any step up to the furthest reached step. */
   readonly onCurrentChange?: (id: string) => void;
-  /** Says that the process was given up; the steps after the current one rest. */
+  /** Marks the process as canceled, leaving subsequent steps inactive. */
   readonly cancelled?: boolean;
-  /** Your own words for a step that is done, for a screen reader. */
+  /** Overrides the default text for a completed step. Read by screen readers. */
   readonly doneText?: string;
-  /** Your own words for a step that has failed, for a screen reader. */
+  /** Overrides the default text for a failed step. Read by screen readers. */
   readonly failedText?: string;
-  /** Your own words for a process that was cancelled. */
+  /** Overrides the default text for a canceled process. */
   readonly cancelledText?: string;
 }
 

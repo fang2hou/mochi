@@ -11,11 +11,11 @@ Files: `segment-name.tsx`. Comes with: `icon`, `segment-forms`, `segmented`. npm
 ## Components
 
 - `SegmentName`
-  - `name: string`: The full name, which a screen reader always reads.
-  - `short?: SegmentShort | undefined`: The short form: a shorter text, or an icon, which also stays beside the full name.
-  - `iconColor?: IconColor | undefined`: The colour of a maker or a product, which the icon has while the item is chosen.
-  - `shorten?: SegmentShortening | undefined`: Which names are shortened until they are pointed at: `auto` once there is no room, `others` all but the chosen one, or `all`.
-  - `size?: SegmentedSize | undefined`: The size of the segments around it, which the icon follows.
+  - `name: string`: The full label, always announced by screen readers.
+  - `short?: SegmentShort | undefined`: A compact representation: shorter text, or an icon that also appears beside the full label.
+  - `iconColor?: IconColor | undefined`: A brand or product color applied to the icon while the item is selected.
+  - `shorten?: SegmentShortening | undefined`: Controls which labels collapse to their short form until hovered: `auto` when space runs out, `others` for unselected items, or `all`.
+  - `size?: SegmentedSize | undefined`: The size of the surrounding segments, used to scale the icon.
 
 Also exports: `segmentIconSize`.
 

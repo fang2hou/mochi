@@ -18,15 +18,15 @@ import "./rest-unseen";
 import "./terminal.css";
 
 interface TerminalContent {
-  /** The command that was run, which can be copied. */
+  /** The executed shell command, with built-in copy support. */
   readonly command: string;
-  /** What it prints, as plain text. What is added at the end is kept in view. */
+  /** Plain-text command output, automatically scrolled to follow appended lines. */
   readonly output?: string;
-  /** How far it is: `running`, `done` or `failed`. */
+  /** The execution status: `running`, `done`, or `failed`. */
   readonly state?: RunState;
-  /** The number the command ended with. Any but 0 is shown. */
+  /** The process exit code; non-zero values are displayed. */
   readonly exitCode?: number;
-  /** The greatest height in lines. Longer output scrolls inside. */
+  /** The maximum visible height, in lines, before the output scrolls internally. */
   readonly maxRows?: number;
 }
 
@@ -88,13 +88,13 @@ export interface TerminalProps
     Omit<ComponentProps<"div">, "children">,
     ActivityOpenProps,
     TerminalContent {
-  /** How far it is: `running`, `done` or `failed`. */
+  /** The execution status: `running`, `done`, or `failed`. */
   readonly state: RunState;
-  /** What the command is for, in one sentence. */
+  /** A one-sentence description of what the command does. */
   readonly text?: string;
-  /** When it began, in milliseconds since 1970; the clock runs from here until `durationMs` is known. */
+  /** The start timestamp in Unix milliseconds; the live timer counts up from this time until `durationMs` is set. */
   readonly since?: number;
-  /** How long it took, in milliseconds; the clock stops once it is there. */
+  /** The elapsed duration in milliseconds, which stops the live timer once set. */
   readonly durationMs?: number;
 }
 

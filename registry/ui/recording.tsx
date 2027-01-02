@@ -40,44 +40,44 @@ export interface RecordingProps extends Omit<
   ComponentProps<"section">,
   "children"
 > {
-  /** Which recording it is. */
+  /** The title identifying the recording. */
   readonly label: string;
-  /** How long the recording is, in milliseconds. */
+  /** The total duration of the recording, in milliseconds. */
   readonly durationMs: number;
   /**
-   * Where it plays, in milliseconds. A function is asked in every frame and renders nothing: `() => audio.currentTime *
-   * 1000`.
+   * The current playback position, in milliseconds. Pass a function to sample on each animation frame without
+   * re-rendering, such as `() => audio.currentTime * 1000`.
    */
   readonly position: number | (() => number);
-  /** Says that it is playing, so that the button pauses it. */
+  /** Indicates active playback so the button switches to pause. */
   readonly playing?: boolean;
-  /** Called with `true` to play and `false` to pause; the app moves the sound. */
+  /** Called with `true` to play or `false` to pause so the app can control audio playback. */
   readonly onPlayingChange?: (playing: boolean) => void;
-  /** Called with the place to go to, in milliseconds from the beginning. */
+  /** Called with the target playback position, in milliseconds from the start. */
   readonly onSeek?: (at: number) => void;
-  /** How loud it is from 0 to 1, in even steps over the whole length, 60 to 120 of them. */
+  /** Normalized loudness values from 0 to 1, sampled evenly across the recording in 60 to 120 steps. */
   readonly levels: readonly number[];
-  /** How far it has been turned into text, in milliseconds. Without it all of it is. */
+  /** How much of the recording has been transcribed, in milliseconds. Defaults to the entire duration. */
   readonly heardMs?: number;
-  /** What was said, each passage with its time. Nobody is named, for who speaks is not known. */
+  /** Transcribed segments with their timestamps. Speakers are not identified. */
   readonly words?: readonly SaidWords[];
-  /** The passages that could not be understood, each with its beginning and end. */
+  /** Unintelligible spans in the audio, each with a start and end time. */
   readonly gaps?: readonly RecordingSpan[];
-  /** The moments that count, each with its `id`, its time and its name. */
+  /** Key moments in the recording, each with an `id`, timestamp, and label. */
   readonly marks?: readonly RecordingMark[];
-  /** The id of the moment that is chosen. */
+  /** The ID of the selected mark. */
   readonly currentMark?: string;
-  /** Called with the id of the moment that was pressed. */
+  /** Called with the ID of the clicked mark. */
   readonly onMark?: (id: string) => void;
-  /** Your own words for the button that plays. */
+  /** Overrides the default label of the play button. */
   readonly playLabel?: string;
-  /** Your own words for the button that pauses. */
+  /** Overrides the default label of the pause button. */
   readonly pauseLabel?: string;
-  /** Your own words for the slider for the place, for a screen reader. */
+  /** Overrides the default text for the playback position slider. Read by screen readers. */
   readonly positionLabel?: string;
-  /** Your own words for the heading over what was said. */
+  /** Overrides the default text for the transcript heading. */
   readonly transcriptLabel?: string;
-  /** Your own words for a passage that could not be understood. */
+  /** Overrides the default text for an unintelligible passage. */
   readonly lostText?: ReactNode;
 }
 

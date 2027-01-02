@@ -16,28 +16,28 @@ import { recall, remember } from "./remembered";
 import { type Step, together, watchSize } from "./together";
 
 export interface PanelOptions {
-  /** The size it begins with, in pixels or as a share such as `30%`. Without one it takes what the others leave. */
+  /** The initial size, in pixels or as a percentage such as `30%`. Defaults to sharing the remaining space. */
   readonly defaultSize?: PanelSize;
-  /** The least size, in pixels or as a share of the group. */
+  /** The minimum size, in pixels or as a percentage of the group. */
   readonly minSize?: PanelSize;
-  /** The greatest size, in pixels or as a share of the group. */
+  /** The maximum size, in pixels or as a percentage of the group. */
   readonly maxSize?: PanelSize;
-  /** Lets the panel fold once it is drawn well below its least size: to nothing, or to its `collapsedSize`. */
+  /** Allows collapsing the panel when dragged well past its minimum size, down to zero or `collapsedSize`. */
   readonly collapsible?: boolean;
   /**
-   * What is left of the panel once it is folded, in pixels, such as a rail of icons. The box then says `data-collapsed`
-   * for your CSS.
+   * The remaining width or height when collapsed, in pixels, such as for an icon rail. Sets `data-collapsed` on the
+   * root element for styling.
    */
   readonly collapsedSize?: number;
-  /** Folds and opens the panel from outside. Opened again it has the size it had. */
+  /** Controls the collapsed state externally. Reopening restores the previous size. */
   readonly collapsed?: boolean;
-  /** Called once when it folds and once when it opens, also while the line is still held. */
+  /** Called when the panel collapses or expands, including mid-drag. */
   readonly onCollapsedChange?: (collapsed: boolean) => void;
-  /** The size in pixels or as a share, where the app keeps it. At `collapsedSize` or below the panel is folded. */
+  /** The controlled size, in pixels or as a percentage. Values at or below `collapsedSize` collapse the panel. */
   readonly size?: PanelSize;
-  /** Called with the size in pixels at every step while the line is drawn. */
+  /** Called continuously with the size in pixels while dragging the divider. */
   readonly onSizeChange?: (size: number) => void;
-  /** Called once with the size in pixels when the hand has let go or a key was pressed. */
+  /** Called once with the size in pixels when dragging ends or after a keyboard resize. */
   readonly onSizeCommitted?: (size: number) => void;
 }
 

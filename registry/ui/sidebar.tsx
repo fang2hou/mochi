@@ -222,29 +222,32 @@ function keptIn(text: string | undefined): Kept {
 }
 
 export interface SidebarProviderProps {
-  /** In windows narrower than this, in pixels, the sidebar is a drawer. 0 keeps it beside the page at every width. */
+  /** The viewport width in pixels below which the sidebar becomes a drawer. Pass 0 to keep it inline at all widths. */
   readonly breakpoint?: number;
-  /** Lets its button and a key hide it. Without it the button is there in narrow windows alone. */
+  /**
+   * Allows toggling the sidebar via its trigger button and keyboard shortcut. By default, the trigger appears only on
+   * narrow viewports.
+   */
   readonly collapsible?: boolean;
-  /** Lets one draw its width at the edge. */
+  /** Allows dragging the sidebar edge to resize its width. */
   readonly resizable?: boolean;
-  /** The width it begins with, in pixels. A fixed sidebar takes its width from `--sidebar-width` instead. */
+  /** The initial width, in pixels. Non-resizable sidebars read `--sidebar-width` instead. */
   readonly defaultWidth?: number;
-  /** The least width one can draw it to, in pixels. */
+  /** The minimum draggable width, in pixels. */
   readonly minWidth?: number;
-  /** The greatest width one can draw it to, in pixels. */
+  /** The maximum draggable width, in pixels. */
   readonly maxWidth?: number;
-  /** Hides it at the beginning. What the user has chosen before, by `storageKey`, goes first. */
+  /** Hides the sidebar initially. Any saved preference under `storageKey` takes precedence. */
   readonly defaultHidden?: boolean;
-  /** Hides and shows it from outside. */
+  /** Controls whether the sidebar is hidden. */
   readonly hidden?: boolean;
-  /** Called with the new state when it is hidden or shown. */
+  /** Called with the updated hidden state whenever the sidebar is shown or hidden. */
   readonly onHiddenChange?: (hidden: boolean) => void;
-  /** Remembers in this browser, under this name, how wide it is and whether it is hidden. */
+  /** Persists the sidebar width and hidden state in browser storage under this key. */
   readonly storageKey?: string;
-  /** The letter that hides and shows it together with Cmd or Ctrl, or `false` for none. */
+  /** The key paired with Cmd or Ctrl to toggle the sidebar, or `false` to disable the shortcut. */
   readonly shortcut?: string | false;
-  /** The sidebar and the page beside it. */
+  /** The sidebar and the adjacent page content. */
   readonly children: ReactNode;
 }
 
@@ -407,9 +410,9 @@ export type SidebarTriggerProps = Omit<
   IconButtonProps,
   "label" | "children" | "ref"
 > & {
-  /** Your own words for the button that shows and hides the sidebar. */
+  /** Overrides the default label of the button that toggles the sidebar. */
   readonly label?: string;
-  /** The icon of the button; without it the built-in one. */
+  /** Custom icon for the trigger button. Defaults to the built-in icon. */
   readonly children?: ReactNode;
 };
 
@@ -552,7 +555,7 @@ function useWidth(place: RefObject<HTMLElement | null>) {
 }
 
 export interface SidebarProps extends ComponentProps<"nav"> {
-  /** The name of the sidebar, which is also the title of the drawer. */
+  /** The accessible name of the sidebar, also used as the drawer title. */
   readonly label?: string;
 }
 
@@ -699,9 +702,9 @@ export function SidebarHeader({ className, ...rest }: ComponentProps<"div">) {
 }
 
 export interface SidebarSearchProps extends SearchFieldProps {
-  /** Another control in place of the search field. */
+  /** A custom control rendered in place of the search input. */
   readonly children?: ReactNode;
-  /** A key such as `/` that leads into the field from anywhere on the page and brings in a hidden sidebar. */
+  /** A shortcut key such as `/` that focuses the input from anywhere on the page, revealing the sidebar if hidden. */
   readonly focusKey?: string;
 }
 
@@ -790,7 +793,7 @@ export function SidebarContent({
 }
 
 export interface SidebarGroupProps extends ComponentProps<"section"> {
-  /** The heading over its rows. */
+  /** Section heading displayed above the group's items. */
   readonly heading?: ReactNode;
 }
 
@@ -823,15 +826,18 @@ export function SidebarEmpty({ className, ...rest }: ComponentProps<"p">) {
 }
 
 export interface SidebarItemProps extends PartProps<"a"> {
-  /** Marks the row of the page one is on. */
+  /** Marks the item corresponding to the current page. */
   readonly current?: boolean;
-  /** The icon before the name. */
+  /** Icon displayed before the item label. */
   readonly icon?: LucideIcon;
-  /** A count, a badge or a spinner at the end of the row. A count goes where the name needs its room, a badge stays. */
+  /**
+   * Trailing content such as a count, badge, or spinner. Counts hide when the label needs space, whereas badges stay
+   * visible.
+   */
   readonly trailing?: ReactNode;
-  /** Puts what stands at the end below the name where both have no room side by side. */
+  /** Wraps the trailing content onto a line below the label when horizontal space runs out. */
   readonly trailingWraps?: boolean;
-  /** What the row is for, below its name. */
+  /** Secondary text describing the row below its label. */
   readonly description?: ReactNode;
 }
 
@@ -927,15 +933,15 @@ const holdsCurrent = (rows: ReactNode): boolean =>
   );
 
 export interface SidebarBranchProps extends Omit<SidebarItemProps, "children"> {
-  /** The name of the row. */
+  /** The primary label of the row. */
   readonly label: ReactNode;
-  /** Opens and closes it from outside. By itself it is open where the current page is in it. */
+  /** Controls the expanded state. By default, expands automatically when it contains the current page. */
   readonly open?: boolean;
-  /** Starts open, also where the current page is not in it. */
+  /** Expands the branch initially, even when it does not contain the current page. */
   readonly defaultOpen?: boolean;
-  /** Called with the new state when it opens or closes. */
+  /** Called with the next open state when it opens or closes. */
   readonly onOpenChange?: (open: boolean) => void;
-  /** The rows below it: items, and branches again. */
+  /** Nested rows inside the branch, including items and further branches. */
   readonly children: ReactNode;
 }
 

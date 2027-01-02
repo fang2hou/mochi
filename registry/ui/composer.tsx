@@ -27,52 +27,52 @@ export interface ComposerProps extends Omit<
   TextareaProps,
   "header" | "footer" | "cover" | "inert" | "onSubmit" | "aria-label"
 > {
-  /** Called with the text on Enter or by the button. With `value` the app empties the field itself. */
+  /** Called with the message text on Enter or send button press; clear controlled `value` in your handler. */
   readonly onSend: (value: string) => void;
-  /** Says that the agent is working: the button stops it, and Enter waits. */
+  /** Indicates the agent is generating: switches the primary button to stop and disables Enter submission. */
   readonly working?: boolean;
-  /** Called by the button that stops the agent while it is `working`. */
+  /** Called when the stop button is pressed while `working` is `true`. */
   readonly onStop?: () => void;
   /**
-   * Called with what is written while the agent works, to be sent after its answer. Without it nothing can be sent
-   * meanwhile.
+   * Called with a follow-up message submitted while the agent works to queue it next. Omit it to disable sending while
+   * busy.
    */
   readonly onQueue?: (value: string) => void;
-  /** Called to begin a spoken conversation. The button offers it as long as there is nothing to send. */
+  /** Called to start live voice mode, shown on the action button whenever the input is empty. */
   readonly onTalk?: () => void;
-  /** Over the text, such as an `AttachmentList`. */
+  /** Content rendered above the text input, such as an `AttachmentList`. */
   readonly attachments?: ReactNode;
   /**
-   * Called with files that are pasted into the text or dropped on the box. Without it the browser does what it always
-   * does.
+   * Called with files pasted or dropped onto the composer. By default, standard browser paste and drop behavior
+   * applies.
    */
   readonly onFiles?: (files: readonly File[]) => void;
-  /** At the start of the row below the text, such as a button to attach a file or a menu. */
+  /** Controls placed at the start of the bottom toolbar, such as an attachment button or model menu. */
   readonly tools?: ReactNode;
-  /** Beside the send button, such as a `DictationButton`. */
+  /** Voice control placed beside the send button, such as a `DictationButton`. */
   readonly voice?: ReactNode;
-  /**
-   * Takes the place of the whole row for a while, such as `Dictation`. The text is then shown and cannot be written.
-   */
+  /** Temporarily replaces the bottom toolbar row (for example with `Dictation`), making the text read-only. */
   readonly row?: ReactNode;
-  /** Words that are still being recognised, quieter and after the text. Only with `row`. */
+  /**
+   * In-progress speech recognition transcript rendered in a muted style after committed text; active only when `row` is
+   * set.
+   */
   readonly uncertain?: string;
   /**
-   * Says whether there is something to send, where the text alone does not tell, such as a file or one still on its
-   * way.
+   * Overrides whether submission is enabled when text alone cannot tell, such as with attachments or pending uploads.
    */
   readonly sendable?: boolean;
-  /** Its name for a screen reader, in place of the built-in one. */
+  /** Overrides the default accessible name. */
   readonly label?: string;
-  /** Your own words for the button that sends. */
+  /** Overrides the default label of the send button. */
   readonly sendLabel?: string;
-  /** Your own words for the button that stops the agent. */
+  /** Overrides the default label of the stop button. */
   readonly stopLabel?: string;
-  /** Your own words for the button that puts the text into the queue. */
+  /** Overrides the default label of the queue message button. */
   readonly queueLabel?: string;
-  /** Your own words for the button that begins to talk. */
+  /** Overrides the default label of the voice conversation button. */
   readonly talkLabel?: string;
-  /** Your own words for the hint while a file is held over the box. */
+  /** Overrides the default text for the dropzone overlay while dragging files over the composer. */
   readonly dropLabel?: string;
 }
 

@@ -237,35 +237,35 @@ const Sign = ({ form, series: { style, mark } }: SignProps) =>
 type Form = "bar" | "line" | "area";
 
 export interface ChartProps extends Omit<ComponentProps<"figure">, "children"> {
-  /** The rows of values, each an object with the keys named in `config` and `xKey`. */
+  /** Data points to plot, each an object containing `xKey` and the series keys from `config`. */
   readonly data: readonly ChartDatum[];
-  /** The series by their key in `data`, each with its name and, if you like, its colour. */
+  /** Metadata keyed by series name in `data`, defining each display label and custom color. */
   readonly config: ChartConfig;
-  /** The key of what stands below the chart: a name, or a date, which is written in the language of the page. */
+  /** Property key for horizontal axis labels or dates, formatted automatically in the page locale. */
   readonly xKey: string;
-  /** What the chart shows, for a screen reader. */
+  /** Accessible summary of what the chart displays. Read by screen readers. */
   readonly label?: string;
-  /** The height of the chart, in pixels. */
+  /** Chart height, in pixels. */
   readonly height?: number;
-  /** Puts the series on each other, for parts that add up to a whole. */
+  /** Stacks the series. Use it for parts of a whole. */
   readonly stacked?: boolean;
-  /** How the amounts are written: options of `Intl.NumberFormat`, such as a currency, or a function. */
+  /** Formats numeric values using `Intl.NumberFormat` options (such as currency) or a custom formatter function. */
   readonly valueFormat?: ChartNumberFormat;
-  /** How names and dates below the chart are written: options of `Intl.DateTimeFormat` or a function. */
+  /** Formats horizontal axis labels and dates using `Intl.DateTimeFormat` options or a custom formatter function. */
   readonly xFormat?: ChartNameFormat;
-  /** The time zone, such as `Asia/Tokyo`. Without it that of the reader holds, which a server does not know. */
+  /** The time zone, such as `Asia/Tokyo`. Defaults to the reader's own, which is unknown during server rendering. */
   readonly timeZone?: string;
-  /** Shows the names of the series. Without it they show as soon as there are two. */
+  /** Toggles the series legend. By default, the legend appears automatically when two or more series exist. */
   readonly legend?: boolean;
-  /** Shows the figures and names along the edges. */
+  /** Shows tick labels and values along the horizontal and vertical axes. */
   readonly axes?: boolean;
-  /** The lowest and the highest value of the scale, which otherwise follows the data. */
+  /** Explicit `[low, high]` scale bounds. Defaults to fitting the data range. */
   readonly domain?: readonly [low: number, high: number];
-  /** Shows a skeleton of the chart while the data is on its way. */
+  /** Shows a chart skeleton while data is loading. */
   readonly loading?: boolean;
-  /** What stands in place of the chart when there is no data, such as an `EmptyState`. */
+  /** Fallback content rendered when `data` is empty, such as an `EmptyState`. */
   readonly empty?: ReactNode;
-  /** Your own words for the sentence that there is no data. */
+  /** Overrides the default text for the empty data message. */
   readonly emptyLabel?: string;
 }
 
@@ -900,27 +900,27 @@ export interface PieChartProps extends Omit<
   ComponentProps<"figure">,
   "children"
 > {
-  /** The shares, one object each, with the keys named in `dataKey` and `nameKey`. */
+  /** Slice records, each containing the properties named by `dataKey` and `nameKey`. */
   readonly data: readonly ChartDatum[];
-  /** Names and colours by the values of `nameKey`. Without an entry the value itself is the name. */
+  /** Display labels and colors mapped by `nameKey` value. Defaults to using the raw `nameKey` value as the label. */
   readonly config?: ChartConfig;
-  /** The key of the amount in each object of `data`. */
+  /** Property key reading each slice's numeric value from `data`. */
   readonly dataKey: string;
-  /** The key of the name in each object of `data`. */
+  /** Property key reading each slice's category identifier from `data`. */
   readonly nameKey: string;
-  /** What the chart shows, for a screen reader. */
+  /** Accessible summary of what the chart displays. Read by screen readers. */
   readonly label?: string;
-  /** The width of the ring, in pixels. */
+  /** Outer diameter of the donut ring, in pixels. */
   readonly size?: number;
-  /** How the amounts are written: options of `Intl.NumberFormat`, such as a currency, or a function. */
+  /** Formats numeric values using `Intl.NumberFormat` options (such as currency) or a custom formatter function. */
   readonly valueFormat?: ChartNumberFormat;
-  /** Your own words in the middle of the ring, over the sum, while no share is pointed at. */
+  /** Overrides the default text for the center label shown above the total when no slice is hovered. */
   readonly totalLabel?: string;
-  /** Shows a skeleton of the ring while the data is on its way. */
+  /** Shows a ring skeleton while data is loading. */
   readonly loading?: boolean;
-  /** What stands in place of the ring when there is no data, such as an `EmptyState`. */
+  /** Fallback content rendered when `data` is empty, such as an `EmptyState`. */
   readonly empty?: ReactNode;
-  /** Your own words for the sentence that there is no data. */
+  /** Overrides the default text for the empty data message. */
   readonly emptyLabel?: string;
 }
 
@@ -1145,13 +1145,13 @@ export interface SparklineProps extends Omit<
   ComponentProps<"span">,
   "children"
 > {
-  /** The values from the oldest to the latest; `null` leaves a gap. */
+  /** Ordered values from oldest to newest; `null` renders a break in the series. */
   readonly data: readonly (number | null)[];
-  /** `line` for a course over time, `area` to stress the amount, `bar` for single amounts. */
+  /** Visual style: `line` for trends, `area` to emphasize volume, or `bar` for discrete values. */
   readonly form?: Form;
-  /** What the figures are, for a screen reader. The first, the last, the highest and the lowest are said after it. */
+  /** Accessible name for the metric; screen readers announce it followed by the first, last, min, and max values. */
   readonly label?: string;
-  /** How the figures read out are written: options of `Intl.NumberFormat` or a function. */
+  /** Formats screen-reader numeric values using `Intl.NumberFormat` options or a custom function. */
   readonly valueFormat?: ChartNumberFormat;
 }
 

@@ -13,17 +13,17 @@ Files: `progress.tsx`, `progress.css`. Comes with: `bar`, `part`, `rest-unseen`.
 ## Components
 
 - `Progress`: plus the props of Base UI [`Progress.Root`](https://base-ui.com/react/components/progress#root)
-  - `className?: string`: Adds classes to its outermost element.
-  - `label?: string`: What is going on, for a screen reader, where no `ProgressLabel` says it.
-  - `tone?: ProgressTone`: The colour of the bar: `success` and `accent` for what goes well, `warning` and `danger` for what does not, `ai` for an agent.
-  - `fillRef?: RefCallback<HTMLElement> | undefined`: Gets the filled part, to move it yourself by `translate`, as `useReadingBar` does. `value` is then only read out.
+  - `className?: string`: Adds CSS classes to the root element.
+  - `label?: string`: The accessible name describing the active progress when no `ProgressLabel` is rendered.
+  - `tone?: ProgressTone`: The color of the bar: `success` and `accent` for positive progress, `warning` and `danger` for issues, or `ai` for an agent.
+  - `fillRef?: RefCallback<HTMLElement> | undefined`: Receives the fill element so you can animate it directly with `translate`, as `useReadingBar` does. `value` is then used only for screen readers.
   - `value: number | null`, from Base UI: The current value.
   - `min?: number`, from Base UI: The minimum value.
   - `max?: number`, from Base UI: The maximum value.
 - `ProgressLabel`: plus the props of Base UI [`Progress.Label`](https://base-ui.com/react/components/progress#label)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 - `ProgressValue`: plus the props of Base UI [`Progress.Value`](https://base-ui.com/react/components/progress#value)
-  - `className?: string`: Adds classes to its outermost element.
+  - `className?: string`: Adds CSS classes to the root element.
 
 ## Types
 

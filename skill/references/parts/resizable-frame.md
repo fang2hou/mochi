@@ -13,19 +13,19 @@ Files: `resizable-frame.tsx`, `resizable-frame.css`. Comes with: `frame-handle`,
 ## Components
 
 - `ResizableFrame`: plus the props of `<div>`
-  - `axis?: FrameAxis`: Which sides one can draw: the handle stands at the edge for one of them, in the corner for `both`.
-  - `outlined?: boolean`: Draws a line around the frame.
-  - `nudge?: boolean`: Lets the first frame that comes into view show once in a visit that it can be drawn.
-  - `disabled?: boolean`: Turns it off: it cannot be used and is drawn quieter.
-  - `label?: string`: The name of the handle, for a screen reader.
-  - `hint?: string`: The text in the tooltip of the handle.
-  - `defaultSize?: FrameSize`: The size it begins with and a double click brings back. A side without one is as large as the room or the content.
-  - `minSize?: FrameSize`: The least size one can draw it to, in pixels.
-  - `maxSize?: FrameSize`: The greatest size one can draw it to, in pixels. It never goes past the room around it.
-  - `size?: FrameSize`: The size in pixels, where the app keeps it.
-  - `onSizeChange?: (size: FrameSize) => void`: Called with the size at every step while the handle is drawn.
-  - `onSizeCommitted?: (size: FrameSize) => void`: Called once with the size when the hand has let go or a key was pressed.
-  - `snaps?: FrameSnaps`: Widths and heights in pixels at which the handle catches softly, besides the first size.
+  - `axis?: FrameAxis`: The resizable axes: places the handle on the edge for a single axis, or in the corner for `both`.
+  - `outlined?: boolean`: Draws a border around the frame.
+  - `nudge?: boolean`: Briefly animates the first visible frame once per visit to hint that it can be resized.
+  - `disabled?: boolean`: Disables interaction and renders it in a muted state.
+  - `label?: string`: The accessible name of the resize handle.
+  - `hint?: string`: The tooltip text for the resize handle.
+  - `defaultSize?: FrameSize`: The initial size, which double-clicking the handle also restores. Any omitted dimension sizes to the container or content.
+  - `minSize?: FrameSize`: The minimum size when dragging, in pixels.
+  - `maxSize?: FrameSize`: The maximum size when dragging, in pixels, clamped to the available space.
+  - `size?: FrameSize`: The controlled size, in pixels.
+  - `onSizeChange?: (size: FrameSize) => void`: Called continuously with the current size while dragging the handle.
+  - `onSizeCommitted?: (size: FrameSize) => void`: Called once with the final size when dragging ends or after a keyboard resize.
+  - `snaps?: FrameSnaps`: Pixel widths and heights where the handle gently snaps, in addition to the initial size.
 
 ## Types
 

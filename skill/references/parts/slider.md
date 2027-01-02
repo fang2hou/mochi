@@ -13,10 +13,10 @@ Files: `slider.tsx`, `slider.css`. Comes with: `part`, `use-form-value`. npm: `@
 ## Components
 
 - `Slider`: plus the props of Base UI [`Slider.Root`](https://base-ui.com/react/components/slider#root)
-  - `label?: ReactNode`: The name over the slider. Without it give an `aria-label` or put the slider in a `Field`.
-  - `showValue?: boolean | ((formatted: readonly string[], values: readonly number[]) => ReactNode)`: Shows the value at the end of the line with the label, as `format` writes it or as this function does.
-  - `thumbLabels?: readonly string[]`: The names of the thumbs of a range, in their order, for a screen reader.
-  - `className?: string`: Adds classes to its outermost element.
+  - `label?: ReactNode`: The visible label above the slider. If omitted, provide an `aria-label` or wrap the slider in a `Field`.
+  - `showValue?: boolean | ((formatted: readonly string[], values: readonly number[]) => ReactNode)`: Displays the current value opposite the label, formatted by `format` or by a custom render function.
+  - `thumbLabels?: readonly string[]`: Ordered accessible names for each thumb in a range slider.
+  - `className?: string`: Adds CSS classes to the root element.
   - `value?: number | readonly number[]`, from Base UI: The value of the slider.
   - `defaultValue?: number | readonly number[]`, from Base UI: The uncontrolled value of the slider when it's initially rendered.
   - `onValueChange?: (value: number | readonly number[], eventDetails: Slider.Root.ChangeEventDetails) => void`, from Base UI: Callback function that is fired when the slider's value changed.

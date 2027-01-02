@@ -28,19 +28,19 @@ export interface SourceConflictProps extends Omit<
   ComponentProps<"section">,
   "title" | "children" | "onSelect"
 > {
-  /** What the sources differ about, as a question. */
+  /** The point of disagreement between sources, phrased as a question. */
   readonly title: string;
-  /** The two sources, each with its `value`, its words and where they come from. */
+  /** The two conflicting sources, each with its `value`, excerpt, and attribution. */
   readonly sources: readonly ConflictingSource[];
-  /** The `value` of the source that was taken. */
+  /** The `value` of the chosen source. */
   readonly value?: string;
-  /** Called with the source that was taken, or with `undefined` when the decision is taken back. */
+  /** Called with the chosen source value, or `undefined` when the selection is undone. */
   readonly onValueChange?: (value: string | undefined) => void;
-  /** Says that it is settled: it stays as a record and can no longer be changed. */
+  /** Locks the resolution as a permanent read-only record. */
   readonly locked?: boolean;
-  /** Your own words for the source that was taken. */
+  /** Overrides the default text for the chosen source badge. */
   readonly chosenText?: string;
-  /** Your own words for the button that takes the decision back. */
+  /** Overrides the default label of the button that undoes the decision. */
   readonly changeLabel?: string;
 }
 

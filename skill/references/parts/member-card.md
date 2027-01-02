@@ -13,38 +13,38 @@ Files: `member-card.tsx`, `member-card.css`. Comes with: `counted-amount`, `icon
 ## Components
 
 - `MemberCard`: plus the props of `<div>`, `CardLook`
-  - `name: string`: The name of the programme or the shop.
-  - `mark?: ReactNode`: The sign of the programme, or an `Icon` of what the shop sells.
-  - `wordmark?: ReactNode`: The whole mark of a programme whose sign is its name. It stands in place of `name` and `mark`.
-  - `background?: ReactNode`: The ground of the card: a `CardPattern`, an element, or the address of a picture, which is toned down.
-  - `level?: ReactNode`: The level of the member, such as “Gold”.
-  - `points?: number`: The points on the card, or whatever is counted, such as visits; then name it with `pointsLabel` and `unit`.
-  - `unit?: string`: What is counted, after the figure, such as “points”.
-  - `balance?: number`: The money on the card, in place of `points`.
-  - `worth?: number`: What the points are worth in a shop, in the money of `currency`.
-  - `currency?: string`: The currency as a code such as `JPY` or `EUR`.
-  - `locale?: string`: The language to write in, as a tag such as `en-GB`. Without it that of the page holds.
-  - `next?: { readonly name: string; readonly left: string; readonly share: number; }`: The next level: its `name`, what is `left` in words, and the `share` reached from 0 to 1.
-  - `stamps?: { readonly got: number; readonly of: number }`: The stamps collected (`got`) out of those needed (`of`).
-  - `note?: ReactNode`: The line at the foot, such as a reward or when points expire.
-  - `pointsLabel?: string`: Your own words for the name of the points.
-  - `balanceLabel?: string`: Your own words for the name of the money on the card.
-  - `worthLabel?: string`: Your own words for what the points are worth, with `{amount}` in the place of the sum.
-  - `nextLabel?: string`: Your own words for the way to the next level, with `{left}` and `{name}` in it.
-  - `stampsLabel?: string`: Your own words for the stamps for a screen reader, with `{got}` and `{of}` in it.
-  - `value?: string`: Names the card in a `CardWallet`.
-  - `open?: boolean`: Draws the slip with the code out from under the card, and back.
-  - `defaultOpen?: boolean`: Shows the slip with the code at the beginning.
-  - `onOpenChange?: (open: boolean) => void`: Called with the new state when the slip is drawn out or goes back.
-  - `codeNote?: ReactNode`: A line below the number, such as a PIN or when the code changes.
-  - `copyLabel?: string`: Your own words for the button that copies the number.
-  - `copiedLabel?: string`: Your own words for the state once the number is copied.
-  - `color?: string`: The colour of whoever gives out the card. It is toned so that what is written on the card can always be read.
-  - `selected?: boolean`: Draws a line around the card that has been chosen.
-  - `number: string`: The number of the card, below its code, with a button that copies it.
-  - `code?: string`: What the code says, where that is not the number itself.
-  - `format?: ScanCodeFormat`: `bar` is Code 128, which tills read, for Latin letters and digits. `qr` holds any text.
-  - `groups?: readonly number[]`: How many digits of the number stand together, such as `[4, 4, 4]`.
+  - `name: string`: The loyalty program or store name.
+  - `mark?: ReactNode`: The program logo or an `Icon` representing the store.
+  - `wordmark?: ReactNode`: Full brand wordmark rendered in place of both `name` and `mark`.
+  - `background?: ReactNode`: Card background: a `CardPattern`, a custom element, or an image URL (automatically dimmed for legibility).
+  - `level?: ReactNode`: The member's tier name, such as “Gold”.
+  - `points?: number`: The point balance or other tracked count such as visits, paired with `pointsLabel` and `unit`.
+  - `unit?: string`: Unit shown after the count, such as “points”.
+  - `balance?: number`: Monetary balance displayed on the card instead of `points`.
+  - `worth?: number`: Cash value of the points in the specified `currency`.
+  - `currency?: string`: The ISO currency code, such as `JPY` or `EUR`.
+  - `locale?: string`: The BCP 47 locale tag for formatting, such as `en-GB`. Defaults to the page locale.
+  - `next?: { readonly name: string; readonly left: string; readonly share: number; }`: Next tier progress: target tier `name`, remaining amount `left` in words, and progress `share` from 0 to 1.
+  - `stamps?: { readonly got: number; readonly of: number }`: Stamp card progress, with stamps earned (`got`) out of the required total (`of`).
+  - `note?: ReactNode`: Footer note, such as an available reward or point expiration date.
+  - `pointsLabel?: string`: Overrides the default text for the points heading.
+  - `balanceLabel?: string`: Overrides the default text for the card balance heading.
+  - `worthLabel?: string`: Overrides the default text for the cash value of points, using `{amount}` for the sum.
+  - `nextLabel?: string`: Overrides the default text for next-tier progress, using `{left}` and `{name}`.
+  - `stampsLabel?: string`: Overrides the default text for the accessible stamp count, using `{got}` and `{of}`.
+  - `value?: string`: Unique identifier for this card inside a `CardWallet`.
+  - `open?: boolean`: The controlled open state of the code slip sliding out from beneath the card.
+  - `defaultOpen?: boolean`: Shows the code slip initially, when uncontrolled.
+  - `onOpenChange?: (open: boolean) => void`: Called with the new open state when the code slip slides out or retracts.
+  - `codeNote?: ReactNode`: Helper text below the card number, such as a PIN or code refresh notice.
+  - `copyLabel?: string`: Overrides the default label of the copy number button.
+  - `copiedLabel?: string`: Overrides the default text for the copied confirmation state.
+  - `color?: string`: The issuer brand color, automatically adjusted to preserve text contrast on the card.
+  - `selected?: boolean`: Draws a selection border around the card.
+  - `number: string`: The card number shown below the barcode or QR code, paired with a copy button.
+  - `code?: string`: The raw payload encoded in the barcode or QR code when different from the visible card number.
+  - `format?: ScanCodeFormat`: `bar` renders retail-compatible Code 128 for ASCII letters and digits; `qr` encodes arbitrary text.
+  - `groups?: readonly number[]`: Digit grouping lengths for formatting the card number, such as `[4, 4, 4]`.
 
 ## Sample
 
