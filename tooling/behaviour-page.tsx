@@ -293,6 +293,10 @@ function ChangesInText() {
       onKeyDown={changeKeys({
         onNext: () => setCurrent(open[current ? open.indexOf(current) + 1 : 0]),
         onTake: () => current && take(current),
+        onUndo: () => {
+          setTaken(taken.slice(0, -1));
+          setCurrent(taken.at(-1));
+        },
       })}
     >
       <div style={{ height: 480, overflowY: "auto" }}>
@@ -305,6 +309,7 @@ function ChangesInText() {
             <p key={id}>
               Before it.{" "}
               <ProposedChange
+                key={String(taken.includes(id))}
                 id={id}
                 unit="sentence"
                 before={`The ${id} sentence as it was, over more than one line.`}

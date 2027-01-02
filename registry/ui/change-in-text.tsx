@@ -519,6 +519,12 @@ export function ProposedChanges({
     const box = root.current;
     if (box === null) return;
     setFirst(markAt(box, current, undefined)?.dataset["seat"]);
+    // A change that was taken and is open again has places of its own anew.
+    setChosen((last) =>
+      markAt(box, last?.id, last?.seat)?.dataset["seat"] === last?.seat
+        ? last
+        : undefined,
+    );
     const active = focused.current;
     if (active === null) return;
     // The button that was pressed is gone with its card, so the keys go on from the next change.

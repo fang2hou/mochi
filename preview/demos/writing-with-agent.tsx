@@ -79,7 +79,7 @@ export const meta: DemoMeta = {
 export const texts = defineTexts({
   ja: {
     example: "お知らせを短く、親しみやすく直す",
-    file: "受付時間変更のお知らせ",
+    file: "受付時間のお知らせ",
     gap: "",
     byWords: false,
     count: (count: number) => `全文 ${count}文字`,
@@ -1283,11 +1283,17 @@ function Writing() {
               <Popover>
                 <PopoverTrigger
                   render={
-                    <Button tone="quiet" leading={<Icon icon={History} />} />
+                    isPhone ? (
+                      <IconButton label={t.versions}>
+                        <Icon icon={History} />
+                      </IconButton>
+                    ) : (
+                      <Button tone="quiet" leading={<Icon icon={History} />}>
+                        {t.versions}
+                      </Button>
+                    )
                   }
-                >
-                  {t.versions}
-                </PopoverTrigger>
+                />
                 <PopoverContent padded align="end">
                   <PopoverTitle>{t.versions}</PopoverTitle>
                   <VersionList

@@ -1643,5 +1643,9 @@ test.concurrent(
           () => (document.activeElement as HTMLElement).dataset["change"],
         ),
       ).toBe("third");
+
+      await page.keyboard.press("Control+z");
+      await page.getByRole("button", { name: "Take this sentence" }).waitFor();
+      expect(await mark("second").getAttribute("aria-expanded")).toBe("true");
     }),
 );
