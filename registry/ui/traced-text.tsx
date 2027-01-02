@@ -511,10 +511,7 @@ export interface ChangeAnchorProps extends Omit<ComponentProps<"div">, "id"> {
 // Anything else a change can reach, such as a row of a table. With the id of a statement in it, the whole row lies on the
 // sheet and not the words alone.
 export function ChangeAnchor({ id, ...rest }: ChangeAnchorProps) {
-  const { open } = use(TracingContext);
-  return (
-    <div {...rest} data-thread={id} data-raised={open === id || undefined} />
-  );
+  return <div {...rest} data-thread={id} />;
 }
 
 export interface SourceQuoteProps extends Omit<ComponentProps<"div">, "title"> {
@@ -591,14 +588,17 @@ export interface StatementSourceProps extends SourceQuoteProps {
   readonly reason?: ReactNode;
 }
 
+// Each sentence has a sheet of its own, so that one fades while the next one comes.
 export function StatementSource({ of, ...rest }: StatementSourceProps) {
+  return [of]
+    .flat()
+    .map((id: string) => <SheetOfStatement key={id} {...rest} of={id} />);
+}
+
+function SheetOfStatement(props: Omit<SheetProps, "closing">) {
   const { open } = use(TracingContext);
-  const isOpen = open !== undefined && [of].flat().includes(open);
-  const [shown, setShown] = useState(open);
-  if (isOpen && shown !== open) setShown(open);
-  const { mounted, closing } = usePresence(isOpen);
-  if (!mounted || shown === undefined) return null;
-  return <Sheet key={shown} {...rest} of={shown} closing={closing} />;
+  const { mounted, closing } = usePresence(open === props.of);
+  return mounted ? <Sheet {...props} closing={closing} /> : null;
 }
 
 interface SheetProps extends Omit<StatementSourceProps, "of"> {
@@ -829,6 +829,10 @@ function Sheet({
         element.style.left = `${(area.left - origin.left) / zoom}px`;
         element.style.top = `${(area.top - origin.top) / zoom}px`;
         element.style.width = `${width}px`;
+        // Of two sheets, one going and one coming, that lies on top which reaches over the sentence of the other.
+        const layer = 2 * (isAbove ? Math.max(0, at) : all.length - at) + 1;
+        element.style.zIndex = `${layer}`;
+        anchor.style.zIndex = `${layer + 1}`;
         content.style.top = `${top}px`;
         content.toggleAttribute("data-scrolls", whole > height + 1);
         content.toggleAttribute("data-single", isSingle);
@@ -877,6 +881,17 @@ function Sheet({
       say("");
     };
   }, [of, closing, say]);
+
+  // The sheet lives until it has faded, longer than its sentence is open.
+  useLayoutEffect(() => {
+    const box = sheet.current?.closest<HTMLElement>(".ui-traced-text");
+    const anchor = box ? placeOf(box, of) : null;
+    anchor?.setAttribute("data-on-sheet", "");
+    return () => {
+      anchor?.removeAttribute("data-on-sheet");
+      anchor?.style.removeProperty("z-index");
+    };
+  }, [of]);
 
   const opener = useRef<Element>(null);
   useLayoutEffect(() => {
