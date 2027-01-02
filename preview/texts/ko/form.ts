@@ -8,7 +8,7 @@ export default {
     name: "이름",
     nameNeeded: "이름을 입력해 주세요",
     mail: "이메일",
-    mailWrong: "유효한 이메일 주소를 입력해 주세요",
+    mailWrong: "이메일 주소가 올바르지 않습니다",
     mailHelp: "이 주소로 답장을 보내드립니다",
     send: "보내기",
     server: "서버 오류 표시",

@@ -14,7 +14,7 @@ export default {
     name: "姓名",
     nameValue: "陳品妤",
     mail: "電子郵件地址",
-    mailWrong: "請輸入如 pinyu@example.com 的電子郵件地址",
+    mailWrong: "電子郵件格式不正確",
     language: "語言",
     timeZone: "時區",
     zoneNear: "台北",

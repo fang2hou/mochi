@@ -116,6 +116,18 @@
     line-height: var(--leading-note);
   }
 
+  .ui-card__header[data-align="center"] {
+    text-align: center;
+  }
+
+  .ui-card__header[data-align="center"] > .ui-card__title-row {
+    justify-content: center;
+  }
+
+  .ui-card__header[data-align="center"] > .ui-card__description {
+    text-wrap-style: var(--centered-wrap);
+  }
+
   .ui-card__text {
     margin: 0;
   }

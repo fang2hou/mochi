@@ -28,8 +28,7 @@ export const texts = defineTexts({
     sizes: "サイズ",
     key: "API キー",
     save: "保存",
-    refused:
-      "このキーはサーバーに拒否されました。省略せずすべてコピーしたか確認してください。",
+    refused: "このキーはサーバーに拒否されました",
     doNote: "末尾4文字だけ表示すれば、どのキーか見分けられます。",
     dontNote: "一度保存したキーの全文は二度と返しません。",
     advice: "使い方の指針",
@@ -42,7 +41,7 @@ export const texts = defineTexts({
     sizes: "尺寸",
     key: "API 密钥",
     save: "保存",
-    refused: "服务器拒绝了此密钥，请检查是否已完整复制。",
+    refused: "服务器拒绝了此密钥",
     doNote: "仅显示末尾四位字符，就足以辨认是哪把密钥。",
     dontNote: "密钥保存后，绝不再返回完整明文。",
     advice: "设计建议",
@@ -55,8 +54,7 @@ export const texts = defineTexts({
     sizes: "Sizes",
     key: "API key",
     save: "Save",
-    refused:
-      "The server rejected this key. Make sure you copied the whole key.",
+    refused: "The server rejected this key",
     doNote: "The last four characters are enough to tell keys apart.",
     dontNote: "Once saved, a key is never sent back in full.",
     advice: "Do and don’t",

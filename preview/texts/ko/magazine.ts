@@ -18,7 +18,7 @@ export default {
     letterText: "무료이며 언제든 구독을 해지할 수 있어요.",
     email: "이메일 주소",
     emailHint: "name@example.com",
-    emailWrong: "name@example.com 같은 형식으로 입력해 주세요.",
+    emailWrong: "이메일 주소가 올바르지 않습니다",
     nightTitle: "가로등 불빛을 낮춘 항구 마을",
     nightLead:
       "작은 항구 마을이 한겨울 동안 가로등 밝기를 줄였어요. 예전 불빛으로 돌아가고 싶어 하는 사람은 아무도 없어요.",

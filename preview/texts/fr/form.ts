@@ -8,7 +8,7 @@ export default {
     name: "Nom",
     nameNeeded: "Saisissez votre nom",
     mail: "Adresse e-mail",
-    mailWrong: "Saisissez une adresse e-mail valide",
+    mailWrong: "Adresse e-mail incorrecte",
     mailHelp: "Nous vous répondrons à cette adresse",
     send: "Envoyer",
     server: "Erreurs du serveur",

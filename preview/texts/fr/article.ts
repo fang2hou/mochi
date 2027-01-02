@@ -46,11 +46,11 @@ export default {
     bridge: "Un pont rien que pour les vélos",
     readFor: (n: number) => `${n} min de lecture`,
     letterTitle: "Un récit chaque dimanche",
-    letterText: "Gratuit, et vous pouvez partir à tout moment.",
+    letterText: "Gratuit, désinscription à tout moment",
     email: "Adresse e-mail",
     emailHint: "name@example.com",
     subscribe: "S’abonner",
-    emailWrong: "Saisissez une adresse comme name@example.com.",
+    emailWrong: "Cette adresse e-mail est incorrecte",
     sentTitle: "Vérifiez votre boîte mail",
     sentText: (email: string) =>
       `Ouvrez le lien envoyé à ${email} pour confirmer.`,

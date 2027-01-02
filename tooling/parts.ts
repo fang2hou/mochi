@@ -64,7 +64,7 @@ import { Icon } from "./icon";
   },
   textarea: { use: "Multi-line text that grows with content." },
   field: {
-    use: "A label, description, and error message for one control; `Fieldset` for a group.",
+    use: 'A label, description, and error message for one control; `Fieldset` for a group. `align="center"` is for a field that stands alone, such as a one-time code; fields of a form stay at the start.',
     not: "controls with inline labels (`checkbox`, `radio-group`, `switch`).",
   },
   form: {
@@ -125,7 +125,7 @@ import { Icon } from "./icon";
 </Select>`,
   },
   "code-input": {
-    use: 'One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. The input discourages password manager autofill by default. Set `source="authenticator"` to allow it, or `pasteButton` to show a paste button instead.',
+    use: 'One-time codes and PINs: one real field under drawn cells, so paste, SMS autofill, and screen readers work as usual. Verify in `onValueComplete` and pass `feedback` while checking and once it was right; with `invalid`, the next character starts a new code. `mask` hides a PIN, and `groups` splits longer codes. The input discourages password manager autofill by default. Set `source="authenticator"` to allow it, or `pasteButton` to show a paste button instead. Alone under a centred title it goes into a `Field` with `align="center"`, which centres the label and the message as well.',
     not: "numbers that mean an amount (`number-field`), or passwords (`input`).",
     sample: `<CodeInput
   value={code}

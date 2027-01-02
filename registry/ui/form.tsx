@@ -244,8 +244,8 @@ export function FormRow({
 }
 
 export interface FormActionsProps extends ComponentProps<"div"> {
-  /** The side of the form the buttons stand at. */
-  readonly align?: "start" | "end";
+  /** Where in the form the buttons stand. */
+  readonly align?: "start" | "center" | "end";
 }
 
 // The buttons of a form. A `Button` of the type `reset` puts every field back to its first value.
