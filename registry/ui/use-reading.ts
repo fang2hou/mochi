@@ -16,6 +16,7 @@ import {
   type ReadingView,
   shareRead,
 } from "./reading-place";
+import { scrollerOf } from "./scroller-of";
 import { watchSize } from "./together";
 
 export interface ReadingPart {
@@ -27,17 +28,6 @@ export interface ReadingPart {
 
 export const hrefOf = ({ id, href }: ReadingPart) =>
   href ?? `#${encodeURIComponent(id)}`;
-
-// What scrolls around an element: a box of the page, or the page itself.
-export function scrollerOf(element: Element): Element {
-  const page = element.ownerDocument;
-  const root = page.scrollingElement ?? page.documentElement;
-  for (let each = element.parentElement; each; each = each.parentElement) {
-    if (each === root || each === page.body) break;
-    if (/auto|scroll/.test(getComputedStyle(each).overflowY)) return each;
-  }
-  return root;
-}
 
 interface Page {
   readonly headings: readonly HTMLElement[];

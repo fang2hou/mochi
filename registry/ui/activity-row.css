@@ -59,6 +59,10 @@
     }
   }
 
+  .ui-activity-row[data-lit] > .ui-activity-row__row {
+    background: var(--color-ai-tint);
+  }
+
   button.ui-activity-row__row:is(:active, [data-held]) {
     background: var(--color-fill);
   }

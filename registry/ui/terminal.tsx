@@ -17,6 +17,11 @@ import { useFollowEnd } from "./use-follow-end";
 import "./rest-unseen";
 import "./terminal.css";
 
+export interface TerminalOutputProps extends TerminalContent {
+  /** `card` has its own frame and grows with its lines, `plain` fills the panel it stands in. */
+  readonly form?: "card" | "plain";
+}
+
 interface TerminalContent {
   /** The executed shell command, with built-in copy support. */
   readonly command: string;
@@ -37,7 +42,8 @@ export function TerminalOutput({
   state = "done",
   exitCode,
   maxRows = 10,
-}: TerminalContent) {
+  form = "card",
+}: TerminalOutputProps) {
   const text = useUiText({
     ja: { output: "出力", none: "出力はありません", exit: "終了コード" },
     zh: { output: "输出", none: "无输出", exit: "退出码" },
@@ -50,7 +56,8 @@ export function TerminalOutput({
   const printed = output.replace(/\s+$/, "");
   return (
     <div
-      className="ui-terminal-output ui-lined"
+      className={classes("ui-terminal-output", form === "card" && "ui-lined")}
+      data-form={form}
       style={{ "--terminal-max-rows": maxRows } as CSSProperties}
     >
       <CodeCommand command={command} className="ui-terminal-output__command" />

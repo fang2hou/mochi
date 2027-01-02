@@ -211,10 +211,6 @@
     background: var(--color-popover);
   }
 
-  .ui-change-summary[data-steps] {
-    gap: var(--space-5) var(--space-6);
-  }
-
   .ui-change-steps {
     display: flex;
     flex: none;
@@ -225,15 +221,6 @@
   .ui-change-summary__text {
     flex: 1 1 240px;
     min-width: 0;
-  }
-
-  /* With too little room for all in one row the buttons have one of their own and fill it. */
-  .ui-change-summary[data-steps] > .ui-change-summary__text {
-    flex: 999 1 8em;
-  }
-
-  .ui-change-summary[data-steps] > .ui-change-summary__actions {
-    flex: 1 1 auto;
   }
 
   .ui-change-summary__title {

@@ -10,6 +10,10 @@ const scrolls = (element: Element) =>
   /auto|scroll/.test(getComputedStyle(element).overflowY) &&
   !(element instanceof HTMLTextAreaElement);
 
+// Panels one above the other share a new height only a frame later, so what scrolls in one grows with all of them.
+const growing = (element: Element) =>
+  element.closest('.ui-resizable[data-panels="vertical"]') ?? element;
+
 // How high a screen that fills its window has to be for nothing to be scrolled in it. Lists that keep their own height
 // do not count.
 function fittingHeight(screen: HTMLElement): number {
@@ -18,13 +22,13 @@ function fittingHeight(screen: HTMLElement): number {
   const cut = [screen, ...screen.querySelectorAll("*")]
     .filter(scrolls)
     .map((element) => ({
-      element,
-      room: element.clientHeight,
+      box: growing(element),
+      room: growing(element).clientHeight,
       hidden: element.scrollHeight - element.clientHeight,
     }));
   screen.style.setProperty("height", `${tall}px`);
   const needed = cut
-    .filter(({ element, room }) => element.clientHeight > room + 1)
+    .filter(({ box, room }) => box.clientHeight > room + 1)
     .map(({ hidden }) => hidden);
   screen.style.setProperty("height", height);
   return least + Math.max(0, ...needed);

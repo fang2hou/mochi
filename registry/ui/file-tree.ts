@@ -1,9 +1,12 @@
 export interface ChangedFile {
   // With slashes, from the root of the project: 契約/2026/見積書.docx.
   readonly path: string;
-  readonly change?: "added" | "edited" | "deleted";
+  // One that is `unchanged` only completes the project around the others.
+  readonly change?: "added" | "edited" | "deleted" | "unchanged";
   readonly added?: number;
   readonly removed?: number;
+  // Everything in it has been looked at and decided.
+  readonly reviewed?: boolean;
 }
 
 export interface FileNode {

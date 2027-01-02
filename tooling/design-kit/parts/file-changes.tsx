@@ -16,6 +16,8 @@ const files = [
 
 // The same places, said by the branch and not by each row, so that a row is one part at any depth.
 const sheet = `
+  [data-cell] .ui-file-changes { --added-letters: 3 !important; --removed-letters: 3 !important; }
+  [data-cell] .ui-file-changes [data-lines] { display: flex; justify-content: flex-end; }
   [data-cell] .ui-file-changes__row[data-change] { padding-inline-start: 10px; height: 32px; align-items: center; line-height: var(--leading-note); }
   [data-cell] .ui-file-changes__branch .ui-file-changes__branch > li { padding-inline-start: 20px; }`;
 
@@ -47,8 +49,8 @@ export default describePart(
       "[class*='ui-collapsible']": { inPlace: true },
       ".ui-file-changes__start": { text: "name" },
       ".ui-file-changes__start + span": { text: "ending" },
-      "[data-lines='added']": { text: "added", shown: "added" },
-      "[data-lines='removed']": { text: "removed", shown: "removed" },
+      "[data-lines='added']": { text: "added", width: "fixed" },
+      "[data-lines='removed']": { text: "removed", width: "fixed" },
     },
   },
   {

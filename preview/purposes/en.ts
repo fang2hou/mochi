@@ -2113,4 +2113,29 @@ export default {
       "suggesting mode",
     ],
   },
+  "code-changes": {
+    use: "List line-by-line code edits with their reasons",
+    words: [
+      "diff",
+      "code diff",
+      "side by side diff",
+      "code review",
+      "hunk",
+      "line changes",
+      "unified diff",
+      "patch",
+    ],
+  },
+  "coding-with-agent": {
+    use: "Review and commit an agent’s code changes",
+    words: [
+      "coding agent",
+      "code review",
+      "IDE",
+      "diff viewer",
+      "pull request",
+      "test run",
+      "commit message",
+    ],
+  },
 } satisfies Purposes;

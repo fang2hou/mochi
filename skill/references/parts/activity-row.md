@@ -23,6 +23,8 @@ Files: `activity-row.tsx`, `activity-row.css`. Comes with: `announcement`, `coll
   - `detail?: ReactNode`: Expandable content shown below the row, such as input and output. By default, the row is not interactive.
   - `open?: boolean`: The controlled open state. Update it in `onOpenChange`.
   - `onOpenChange?: (open: boolean) => void`: Called with the next open state when it opens or closes.
+  - `onPlace?: (() => void) | undefined`: Called when the row is clicked to go to the place it is about, such as a line of code. Only works without `detail`.
+  - `lit?: boolean | undefined`: Highlights the row, such as while the place it is about is shown.
   - `state: AgentStepState`: The current step status: `waiting`, `running`, `done`, or `failed`.
   - `icon?: LucideIcon`: Replaces the status checkmark with a custom icon. Use it for rows where the action type matters more than the outcome.
 

@@ -28,7 +28,7 @@ Files: `sub-agent.tsx`, `sub-agent.css`. Comes with: `activity-row`, `agent-icon
 ## Types
 
 - `RunState`: `Exclude<AgentStepState, "waiting">`
-- `AgentStep`: `{ id: string; state: AgentStepState; text: string; detail?: ReactNode; durationMs?: number }`
+- `AgentStep`: `{ id: string; state: AgentStepState; text: string; detail?: ReactNode; durationMs?: number; icon?: LucideIcon; onPlace?: () => void; lit?: boolean }`
 
 ## Sample
 

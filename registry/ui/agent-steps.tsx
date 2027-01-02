@@ -1,5 +1,6 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { classes } from "./part";
 import {
@@ -29,6 +30,12 @@ export interface AgentStep {
   // Opens under the sentence: what was found, `ToolCallDetail`, `TerminalOutput`, an error.
   readonly detail?: ReactNode;
   readonly durationMs?: number;
+  // What kind of work it is, such as a pen for an edit, in place of the tick.
+  readonly icon?: LucideIcon;
+  // Leads to what the step is about, such as a line of code. Only without `detail`.
+  readonly onPlace?: () => void;
+  // Its place is the one that is shown, or under the pointer.
+  readonly lit?: boolean;
 }
 
 export interface AgentStepListProps extends Omit<

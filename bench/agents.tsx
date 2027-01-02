@@ -30,6 +30,7 @@ import { EditableContent } from "../registry/ui/message-editor";
 import { MessageQueue } from "../registry/ui/message-queue";
 import { ModelPicker } from "../registry/ui/model-picker";
 import { Plan } from "../registry/ui/plan";
+import { CodeChanges, editsBetween } from "../registry/ui/code-changes";
 import { ProposedChange } from "../registry/ui/proposed-change";
 import { Questionnaire } from "../registry/ui/questionnaire";
 import { Comparison } from "../registry/ui/comparison";
@@ -60,6 +61,9 @@ import type { Cases } from "./case";
 
 const nothing = () => undefined;
 const quiet = () => 0;
+const benchCode = Array.from({ length: 60 }, (_, at) => `line(${at});`).join(
+  "\n",
+);
 const steps = [
   { id: "export", state: "done", text: "Exported 48 rows", durationMs: 6200 },
   { id: "compare", state: "done", text: "Compared them", durationMs: 14_300 },
@@ -968,6 +972,41 @@ export const agents = {
       </BaseCollapsible.Root>
     ),
     target: ".ui-statement, button",
+  },
+  "code-changes": {
+    mochi: ({ turn }) => (
+      <CodeChanges
+        label="lines.ts"
+        code={benchCode}
+        changes={[
+          {
+            id: "one",
+            edits: editsBetween(
+              benchCode,
+              benchCode.replace("line(30)", `line(${turn + 100})`),
+            ),
+            reason: "Counted wrongly.",
+          },
+        ]}
+        current="one"
+        onTake={nothing}
+        onLeave={nothing}
+      />
+    ),
+    bare: ({ turn }) => (
+      <div>
+        <p>Counted wrongly.</p>
+        <pre>
+          {"line(27);\nline(28);\nline(29);\n"}
+          <del>line(30);</del>
+          {"\n"}
+          <ins>line({turn + 100});</ins>
+          {"\nline(31);\nline(32);\nline(33);"}
+        </pre>
+        <button type="button">Keep</button>
+        <button type="button">Accept</button>
+      </div>
+    ),
   },
   "proposed-change": {
     mochi: ({ turn }) => (

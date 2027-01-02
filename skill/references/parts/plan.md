@@ -21,7 +21,7 @@ Files: `plan.tsx`, `plan.css`. Comes with: `agent-steps`, `collapsible`, `icon`,
 
 ## Types
 
-- `AgentStep`: `{ id: string; state: AgentStepState; text: string; detail?: ReactNode; durationMs?: number }`
+- `AgentStep`: `{ id: string; state: AgentStepState; text: string; detail?: ReactNode; durationMs?: number; icon?: LucideIcon; onPlace?: () => void; lit?: boolean }`
 
 ## Sample
 

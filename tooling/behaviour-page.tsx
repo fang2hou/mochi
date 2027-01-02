@@ -26,6 +26,7 @@ import {
 import { BarChart } from "../registry/ui/chart";
 import { ChipRemove } from "../registry/ui/chip-remove";
 import { CodeBlock } from "../registry/ui/code-block";
+import { CodeChanges } from "../registry/ui/code-changes";
 import { DataTable } from "../registry/ui/data-table";
 import { DateLabel } from "../registry/ui/date-label";
 import {
@@ -44,6 +45,11 @@ import {
 } from "../registry/ui/drawer";
 import { FeedbackButton, useFeedback } from "../registry/ui/feedback";
 import { InlineEdit } from "../registry/ui/inline-edit";
+import {
+  ChatThread,
+  type ChatThreadActions,
+  ChatThreadItem,
+} from "../registry/ui/chat-thread";
 import { Input } from "../registry/ui/input";
 import {
   List,
@@ -338,6 +344,77 @@ function ChangesInText() {
   );
 }
 
+const wide = Array.from(
+  { length: 30 },
+  (_, at) => `line ${at + 1}${" and on".repeat(at % 9 === 0 ? 12 : 1)}\n`,
+);
+
+function FoldsInChat() {
+  const [isFolded, setFolded] = useState(false);
+  const thread = useRef<ChatThreadActions>(null);
+  return (
+    <div style={{ height: 300 }}>
+      <button type="button" onClick={() => setFolded(true)}>
+        Fold
+      </button>
+      <button type="button" onClick={() => thread.current?.scrollToEnd()}>
+        End
+      </button>
+      <ChatThread actionsRef={thread} openAt="end" style={{ height: "100%" }}>
+        <ChatThreadItem message="steps">
+          <div style={{ height: isFolded ? 40 : 900 }}>Steps</div>
+        </ChatThreadItem>
+        <ChatThreadItem message="answer">
+          <p id="answer" style={{ margin: 0, height: 200 }}>
+            Answer
+          </p>
+        </ChatThreadItem>
+      </ChatThread>
+    </div>
+  );
+}
+
+function ChangesInCode() {
+  const [current, setCurrent] = useState<string>();
+  const [taken, setTaken] = useState<readonly string[]>([]);
+  const stateOf = (id: string) => (taken.includes(id) ? "taken" : "open");
+  const take = (id: string) => {
+    setTaken([...taken, id]);
+    setCurrent(id === "long" ? "short" : undefined);
+  };
+  return (
+    <ScrollArea style={{ width: 480, height: 300 }}>
+      <CodeChanges
+        code={["top\n", ...wide, "middle\n", "old end\n"].join("")}
+        changes={[
+          {
+            id: "long",
+            state: stateOf("long"),
+            reason: "Says it anew.",
+            edits: [{ line: 2, remove: 2, add: wide.slice(2, 28).join("") }],
+            earlier: [
+              {
+                edits: [{ line: 2, remove: 1, add: "first try\n" }],
+                outcome: "Its test failed.",
+              },
+            ],
+          },
+          {
+            id: "short",
+            state: stateOf("short"),
+            reason: "Ends it.",
+            edits: [{ line: 33, remove: 1, add: "new end\n" }],
+          },
+        ]}
+        current={current}
+        onCurrentChange={setCurrent}
+        onTake={take}
+        onLeave={() => setCurrent(undefined)}
+      />
+    </ScrollArea>
+  );
+}
+
 function BarOverText() {
   const [places, setPlaces] = useState([
     { id: "a", label: "Opening" },
@@ -365,6 +442,8 @@ function BarOverText() {
 }
 
 export const cases = {
+  "changes in code": () => <ChangesInCode />,
+  "folds in chat": () => <FoldsInChat />,
   "bar over text": () => <BarOverText />,
   "changes in text": () => <ChangesInText />,
   "cut title": () => (

@@ -1,4 +1,6 @@
 import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { grownAlike } from "../skill/scripts/dark-side";
 import {
   colour,
@@ -7,10 +9,14 @@ import {
   edges,
   goldEdges,
   goldLetters,
+  hexOfOklch,
   leastForEdges,
   leastForLetters,
   letters,
+  oklabOf,
   over,
+  rgbaOf,
+  type Rgba,
   sides,
   tooLow,
 } from "../skill/scripts/theme-colours";
@@ -25,6 +31,38 @@ const groups = [
   ["danger-sign", "warning-sign", "success-sign", "ai-strong"],
   ["danger-line", "warning-line", "ai-line"],
 ];
+
+// The grounds of lines that go and come, and how much of its sign each has where a word changed.
+const codeGrounds = [
+  ...readFileSync(
+    join(import.meta.dirname, "../registry/ui/code-changes.css"),
+    "utf8",
+  ).matchAll(
+    /color-mix\(\s*in oklab,\s*var\(--color-([\w-]+)\) (\d+)%,\s*var\(--color-([\w-]+)\)/g,
+  ),
+].map(
+  ([, sign = "", share, line = ""]) =>
+    [line, sign, Number(share) / 100] as const,
+);
+const codeInks = [
+  "text",
+  ...["comment", "keyword", "string", "constant", "name"].map(
+    (kind) => `code-${kind}`,
+  ),
+];
+
+function mixed(sign: Rgba, ground: Rgba, share: number): Rgba {
+  const [one, other] = [oklabOf(sign), oklabOf(ground)];
+  const [lightness = 0, a = 0, b = 0] = one.map(
+    (each, at) => each * share + (other[at] ?? 0) * (1 - share),
+  );
+  const hue = (Math.atan2(b, a) * 180) / Math.PI;
+  return rgbaOf(hexOfOklch({ lightness, chroma: Math.hypot(a, b), hue }));
+}
+
+test("the grounds of changed code are found", () => {
+  expect(codeGrounds.length).toBe(2);
+});
 
 for (const { name, onPage, onGold, inGold } of looks) {
   test(`${name}: what differs in the light differs in the dark`, () => {
@@ -58,6 +96,22 @@ for (const { name, onPage, onGold, inGold } of looks) {
       expect(tooLow(onPage, edges, side, leastForEdges)).toEqual([]);
     });
   }
+
+  test(`${name}: code can be read where lines and words go and come`, () => {
+    for (const side of sides)
+      for (const [line, sign, share] of codeGrounds) {
+        const ground = colour(onPage, line, side);
+        const word = mixed(colour(onPage, sign, side), ground, share);
+        const read = (ink: string, on: Rgba) =>
+          contrast(colour(onPage, ink, side), on);
+        for (const ink of codeInks)
+          expect(
+            read(ink, ground),
+            `${ink} on ${line}, ${side}`,
+          ).toBeGreaterThanOrEqual(leastForLetters);
+        expect(read("text", word)).toBeGreaterThanOrEqual(leastForLetters);
+      }
+  });
 
   test(`${name}: letters can be read on gold, dark`, () => {
     expect(tooLow(inGold, goldLetters, "dark", leastForLetters)).toEqual([]);

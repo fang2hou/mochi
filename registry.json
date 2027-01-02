@@ -76,7 +76,9 @@
         "fang2hou/mochi/chip-remove",
         "fang2hou/mochi/citation",
         "fang2hou/mochi/code-block",
+        "fang2hou/mochi/code-changes",
         "fang2hou/mochi/code-input",
+        "fang2hou/mochi/code-lines",
         "fang2hou/mochi/code-text",
         "fang2hou/mochi/code-versions",
         "fang2hou/mochi/collapsible",
@@ -122,6 +124,7 @@
         "fang2hou/mochi/file-tree",
         "fang2hou/mochi/finding-list",
         "fang2hou/mochi/floating-placement",
+        "fang2hou/mochi/foot-in-view",
         "fang2hou/mochi/form",
         "fang2hou/mochi/form-control-label",
         "fang2hou/mochi/form-value",
@@ -236,6 +239,7 @@
         "fang2hou/mochi/scan-code",
         "fang2hou/mochi/scroll-area",
         "fang2hou/mochi/scroll-fade",
+        "fang2hou/mochi/scroller-of",
         "fang2hou/mochi/search-field",
         "fang2hou/mochi/secret-field",
         "fang2hou/mochi/seen",
@@ -866,7 +870,7 @@
       "title": "Agent activity log",
       "description": "Step-by-step log of agent actions; collapses to one line when done.",
       "categories": ["agents"],
-      "dependencies": [],
+      "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/activity-row",
         "fang2hou/mochi/part",
@@ -1688,6 +1692,7 @@
         "fang2hou/mochi/change-mark",
         "fang2hou/mochi/glide",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/scroller-of",
         "fang2hou/mochi/sheet-shape",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
@@ -2048,6 +2053,48 @@
       ]
     },
     {
+      "name": "code-changes",
+      "type": "registry:ui",
+      "title": "Code changes",
+      "description": "What an agent changes in a file, line by line, in one column or side by side: unchanged lines fold, each change has its reason above it, and the one in hand (current) has the buttons to accept it, keep the code, edit it or ask for another version. A change may have several places (edits) and its earlier attempts. Put it into a ScrollArea, which scrolls up and down; it scrolls sideways itself. highlight takes the highlighter of the app. editsBetween makes the edits from two versions of a file, codeWith the file with the changes taken.",
+      "categories": ["agents"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/change-mark",
+        "fang2hou/mochi/code-lines",
+        "fang2hou/mochi/foot-in-view",
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/marked-text",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
+        "fang2hou/mochi/press",
+        "fang2hou/mochi/proposed-change",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/scroller-of",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/spinner",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/ui-text",
+        "fang2hou/mochi/use-joined-ref"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-changes.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-changes.tsx"
+        },
+        {
+          "path": "registry/ui/code-changes.css",
+          "type": "registry:ui",
+          "target": "@ui/code-changes.css"
+        }
+      ]
+    },
+    {
       "name": "code-input",
       "type": "registry:ui",
       "title": "Code input",
@@ -2081,6 +2128,24 @@
           "path": "registry/ui/code-input.css",
           "type": "registry:ui",
           "target": "@ui/code-input.css"
+        }
+      ]
+    },
+    {
+      "name": "code-lines",
+      "type": "registry:ui",
+      "title": "code-lines",
+      "description": "The lines of a file with its changes, folded, paired and counted, without any markup; used by code-changes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/text-difference",
+        "fang2hou/mochi/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-lines.ts",
+          "type": "registry:ui",
+          "target": "@ui/code-lines.ts"
         }
       ]
     },
@@ -3285,6 +3350,25 @@
       ]
     },
     {
+      "name": "foot-in-view",
+      "type": "registry:ui",
+      "title": "foot-in-view",
+      "description": "Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by code-changes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/scroller-of",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/together"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/foot-in-view.ts",
+          "type": "registry:ui",
+          "target": "@ui/foot-in-view.ts"
+        }
+      ]
+    },
+    {
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
@@ -4454,6 +4538,7 @@
         "fang2hou/mochi/press",
         "fang2hou/mochi/reveal-row",
         "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/scroller-of",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together",
@@ -5951,6 +6036,21 @@
           "path": "registry/ui/scroll-fade.ts",
           "type": "registry:ui",
           "target": "@ui/scroll-fade.ts"
+        }
+      ]
+    },
+    {
+      "name": "scroller-of",
+      "type": "registry:ui",
+      "title": "scroller-of",
+      "description": "The box that scrolls around an element, or the page.",
+      "dependencies": [],
+      "registryDependencies": ["fang2hou/mochi/theme"],
+      "files": [
+        {
+          "path": "registry/ui/scroller-of.ts",
+          "type": "registry:ui",
+          "target": "@ui/scroller-of.ts"
         }
       ]
     },
@@ -8116,6 +8216,7 @@
       "registryDependencies": [
         "fang2hou/mochi/glide",
         "fang2hou/mochi/reading-place",
+        "fang2hou/mochi/scroller-of",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/together"
       ],
@@ -8547,6 +8648,55 @@
           "path": "registry/screens/checkout.tsx",
           "type": "registry:component",
           "target": "@components/screens/checkout/checkout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "coding-with-agent",
+      "type": "registry:block",
+      "title": "Coding with an agent",
+      "description": "Review and commit an agent’s code changes. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "assisted"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/action-bar",
+        "fang2hou/mochi/activity-row",
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/agent-steps",
+        "fang2hou/mochi/approval",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/change-bar",
+        "fang2hou/mochi/change-in-text",
+        "fang2hou/mochi/chat-thread",
+        "fang2hou/mochi/code-block",
+        "fang2hou/mochi/code-changes",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/composer",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/file-changes",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/message",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/plan",
+        "fang2hou/mochi/popover",
+        "fang2hou/mochi/proposed-change",
+        "fang2hou/mochi/resizable",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/surface",
+        "fang2hou/mochi/terminal",
+        "fang2hou/mochi/textarea",
+        "fang2hou/mochi/toggle",
+        "fang2hou/mochi/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/coding-with-agent.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/coding-with-agent/coding-with-agent.tsx"
         }
       ]
     },
