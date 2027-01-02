@@ -5,6 +5,7 @@ Read before anything moves, fades, opens or answers a press. The grounds that sl
 ## In general
 
 - Everything fades or moves: hover, press, menus and popovers from the trigger side, opening and closing; a selection slides. `prefers-reduced-motion` is respected.
+- What fades has a height, if only of 1px: Safari paints no fade of a box without one, and it goes in a single frame at the end. What lies on a sheet stays above it until it is gone, and not until it begins to close.
 - Content exchanged in one place fades over through `ContentTransition` (`TabsPanel` has it), never from one frame to the next. What takes time is `loading` there with a `skeleton` in its shape; no `fallback={null}`, no lone spinner for a page. No place is empty on the way: old and new overlap and add up to a whole.
 - A word, a figure, a title or a command that changes is one lasting `TextMorph` (with `variants` at a fixed width), not two texts in a `ContentTransition`. It holds the whole words and the digits both texts have, and nothing between two texts with little in common.
 - Letters that come and go do so straight up or down where they are seen, wherever the text is aligned. In a text that keeps its width all of them do (`inPlace`), for nothing beside it makes room and a slide along the line would have no cause.
