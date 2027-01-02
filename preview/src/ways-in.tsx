@@ -7,11 +7,9 @@ import { pressClass } from "../../registry/ui/press";
 import { DemoBoundary } from "./demo-boundary";
 import { demos } from "./demos";
 import { useLanguage, useTexts } from "./language";
-import { LiveScreen } from "./live-screen";
 import { nothingToLoad } from "./loading";
-import { LiveShape, SceneSkeleton } from "./page-skeletons";
-import { ScreenSheet } from "./screen-context";
-import type { ExampleProps } from "./example";
+import { SceneSkeleton } from "./page-skeletons";
+import { ScreenPicture } from "./screen-picture";
 import { screenTexts } from "./screen-texts";
 import "./ways-in.css";
 
@@ -19,9 +17,9 @@ import "./ways-in.css";
 export const componentsPlace = "components";
 
 const shownParts = ["button", "switch", "segmented-control", "avatar"];
-const shownScreen = "dashboard";
-
 const pageOf = (name: string) => demos.find((demo) => demo.name === name);
+
+const shownScreen = pageOf("dashboard");
 
 function PartPicture({ name }: { readonly name: string }) {
   const Drawn = useLazyModule(pageOf(name)?.scene ?? nothingToLoad);
@@ -34,29 +32,6 @@ function PartPicture({ name }: { readonly name: string }) {
       className="pv-way__part"
     >
       {Drawn ? <Drawn key={language} /> : null}
-    </ContentTransition>
-  );
-}
-
-const Small = ({
-  examples: [screen],
-}: {
-  readonly examples: readonly ExampleProps[];
-}) => screen && <LiveScreen {...screen} />;
-
-function ScreenPicture() {
-  const Drawn = useLazyModule(pageOf(shownScreen)?.code ?? nothingToLoad);
-  const language = useLanguage();
-  return (
-    <ContentTransition
-      value={shownScreen}
-      loading={!Drawn}
-      skeleton={<LiveShape />}
-      className="pv-way__screen"
-    >
-      <ScreenSheet value={Small}>
-        {Drawn ? <Drawn key={language} /> : null}
-      </ScreenSheet>
     </ContentTransition>
   );
 }
@@ -110,7 +85,7 @@ export function WaysIn() {
         icon={ArrowRight}
         picture="screen"
       >
-        <ScreenPicture />
+        {shownScreen && <ScreenPicture demo={shownScreen} />}
       </Way>
     </section>
   );

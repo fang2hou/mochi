@@ -3,7 +3,7 @@ import { ContentTransition } from "../../registry/ui/content-transition";
 import { ResizableFrame } from "../../registry/ui/resizable-frame";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { useSidebar } from "../../registry/ui/sidebar";
-import { partsOf } from "./demos";
+import { type Demo, partsOf } from "./demos";
 import {
   Example,
   ExampleCode,
@@ -14,6 +14,7 @@ import {
   scrollTo,
   Section,
 } from "./example";
+import { useFittingHeight } from "./fitting-height";
 import { textsIn, useLanguage, useTexts } from "./language";
 import { Later } from "./later";
 import { LiveScreen } from "./live-screen";
@@ -22,6 +23,7 @@ import { usePurposes } from "./purposes";
 import { useRoute } from "./route";
 import { ScreenContext } from "./screen-context";
 import { screenTexts } from "./screen-texts";
+import { ScreenWindow } from "./screen-window";
 
 const leastWidth = 320;
 // More than any window has: the frame takes the room there is and keeps taking it.
@@ -30,16 +32,28 @@ const roomOfHandle = 16;
 // The code folded, with its bar.
 const codeHeight = 244;
 
-function Stage({ screen }: { readonly screen: ExampleProps }) {
+interface StageProps {
+  readonly demo: Demo;
+  readonly screen: ExampleProps;
+}
+
+function Stage({ demo, screen }: StageProps) {
+  const title = textsIn(demo.title, useLanguage());
   const t = useTexts(screenTexts);
   const { width, onWidthChange } = use(ScreenContext);
   const stage = useRef<HTMLDivElement>(null);
   const { narrow } = useSidebar();
   const { of, flush, ground } = screen;
-  const live = <LiveScreen of={of} flush={flush} ground={ground} />;
+  useFittingHeight(stage, width === undefined);
+  const live =
+    width === undefined ? (
+      <LiveScreen of={of} flush={flush} ground={ground} />
+    ) : (
+      <ScreenWindow name={demo.name} title={title} />
+    );
   if (narrow)
     return (
-      <div className="pv-screen__stage">
+      <div ref={stage} className="pv-screen__stage">
         <div className="pv-screen__frame">{live}</div>
       </div>
     );
@@ -130,7 +144,7 @@ export function ScreenDetails({
   return (
     <PageName value={own.name}>
       <div ref={page} className="pv-screen">
-        <Stage screen={screen} />
+        <Stage demo={own} screen={screen} />
         <div className="pv-screen__about">
           <p className="pv-screen__use">{purposes?.[own.name]?.use}</p>
           <Section id="components" title={t.madeOf}>

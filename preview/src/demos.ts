@@ -71,7 +71,6 @@ const filed = entries.map((entry): Demo => {
 });
 
 const [firstTopic] = screenTopics;
-const sceneOfChat = scenes["../scenes/chat.tsx"];
 
 // The one screen without a file of its own here: its page is a whole app.
 const chat: Demo = {
@@ -87,7 +86,7 @@ const chat: Demo = {
   inFrames: false,
   parts: [],
   code: chatCode,
-  scene: sceneOfChat && pageCode(sceneOfChat, "scenes/chat"),
+  scene: undefined,
   item: undefined,
 };
 

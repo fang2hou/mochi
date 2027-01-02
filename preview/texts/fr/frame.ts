@@ -282,6 +282,7 @@ export default {
     byHandNote: "Les composants utilisés s’installent à part.",
     copyPrompt: "Copier le prompt",
     copyCode: "Copier le code",
+    copyPartsCommand: "Copier la commande",
     madeOf: "Composants utilisés",
     states: "États",
     code: "Code",
@@ -291,16 +292,22 @@ export default {
   },
   screenPrompts: ({
     title,
-    command,
+    adding,
     address,
   }) => `Ajoute l’écran mochi « ${title} » à cette application.
 
-1. Lance ${command} à la racine du projet. La commande copie l’écran et tous ses composants. Si des fichiers existants doivent changer, montre-moi d’abord le résultat avec --dry-run.
+1. ${adding}
 2. Demande-moi sur quelle page il doit apparaître, puis intègre-le.
 3. Remplace les textes et les données d’exemple par ceux de l’application, et la fonction qui tient lieu de serveur par de vraies requêtes.
 4. Vérifie que le contrôle des types et le build passent, puis résume tes modifications.
 
 Aperçu : ${address}`,
+  screenSteps: {
+    byCommand: ({ command }) =>
+      `Lance ${command} à la racine du projet. La commande copie l’écran et tous ses composants. Si des fichiers existants doivent changer, montre-moi d’abord le résultat avec --dry-run.`,
+    fromGitHub: ({ command, file, name }) =>
+      `Lance ${command} à la racine du projet. La commande copie tous les composants utilisés et relie les styles. Si des fichiers existants doivent changer, montre-moi d’abord le résultat avec --dry-run. Enregistre ensuite ${file} sous screens/${name}/${name}.tsx dans le dossier des composants de l’application, puis fais pointer les imports qui commencent par @/registry/mochi/ui/ vers le dossier indiqué par la commande.`,
+  },
   headTexts: {
     title: "mochi - Composants UI souples et moelleux",
     description: () =>

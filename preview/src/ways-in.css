@@ -64,20 +64,6 @@
   --surface-color: var(--color-surface);
 }
 
-/* One window, which runs out over the edge. */
-.pv-way__screen {
-  position: absolute;
-  inset: var(--space-12) auto auto var(--space-12);
-  width: 920px;
-  height: 560px;
-  overflow: clip;
-  border-radius: var(--surface-radius-section);
-  corner-shape: squircle;
-  box-shadow: var(--shadow-popover);
-  transform: scale(0.62);
-  transform-origin: 0 0;
-}
-
 .pv-way-in h2,
 .pv-way-in p {
   margin: 0;

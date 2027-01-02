@@ -3,6 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     exampleWhole: "從提出需求到下載",
+    exampleReviewing: "檢視修改建議",
     newDocument: "新文件",
     startTitle: "想製作什麼文件？",
     request: "想製作的文件",

@@ -277,6 +277,7 @@ export default {
     byHandNote: "所用的元件需另外安裝。",
     copyPrompt: "複製提示詞",
     copyCode: "複製程式碼",
+    copyPartsCommand: "複製安裝指令",
     madeOf: "使用的元件",
     states: "各種狀態",
     code: "程式碼",
@@ -286,16 +287,22 @@ export default {
   },
   screenPrompts: ({
     title,
-    command,
+    adding,
     address,
   }) => `請把 mochi 的範例頁面「${title}」加入這個應用程式。
 
-1. 在專案根目錄執行 ${command}，它會複製這個頁面與所用的全部元件。如果會更動既有檔案，請先加上 --dry-run 執行，把結果給我看。
+1. ${adding}
 2. 先問我要放在哪個頁面，再接進去。
 3. 把範例文案與資料換成這個應用程式自己的，並把代替伺服器的那個函式換成真正的請求。
 4. 確認型別檢查與建置都能通過，最後告訴我改了什麼。
 
 參考畫面：${address}`,
+  screenSteps: {
+    byCommand: ({ command }) =>
+      `在專案根目錄執行 ${command}，它會複製這個頁面與所用的全部元件。如果會更動既有檔案，請先加上 --dry-run 執行，把結果給我看。`,
+    fromGitHub: ({ command, file, name }) =>
+      `在專案根目錄執行 ${command}，它會複製所用的全部元件並接好樣式。如果會更動既有檔案，請先加上 --dry-run 執行，把結果給我看。接著把 ${file} 存到應用程式元件資料夾下的 screens/${name}/${name}.tsx，並把以 @/registry/mochi/ui/ 開頭的匯入路徑改成指令輸出的那個資料夾。`,
+  },
   headTexts: {
     title: "mochi - 手感柔軟有彈性的 React 元件庫",
     description: (components) =>

@@ -1,20 +1,21 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
 import { mochiCommand } from "../../registry/setup/command";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { type Step, watchSize } from "../../registry/ui/together";
 import { AgentSetup } from "./agent-setup";
 import { CodeBlock } from "./code-block";
 import { CopyCommandWithChoice } from "./copy-command";
-import { demosIn, groupNames, zoneNames, zones } from "./demos";
+import { type Demo, demosIn, groupNames, zoneNames, zones } from "./demos";
 import { useLanguage, useTexts } from "./language";
 import { OpeningBanner } from "./opening-banner";
 import { OpeningWall } from "./opening-wall";
 import { usePackageManager } from "./package-manager";
 import { PageEnd } from "./page-end";
 import { useRoom } from "./room";
+import { fullRows } from "./row-sums";
 import { samePlace } from "./same-place";
 import { openingTexts } from "./texts";
-import { Tiles } from "./tiles";
+import { Tile } from "./tile";
 import { componentsPlace, WaysIn } from "./ways-in";
 import "./opening-page.css";
 
@@ -61,6 +62,33 @@ function Start() {
         <CodeBlock code={sides} />
       </li>
     </ol>
+  );
+}
+
+// A row of tiles is divided into six, for three, two or one of them.
+const spansOf = (count: number, most: 2 | 3) =>
+  fullRows(count, most).flatMap((tiles) =>
+    Array.from({ length: tiles }, () => 6 / tiles),
+  );
+
+function Tiles({ demos: shown }: { readonly demos: readonly Demo[] }) {
+  const threes = spansOf(shown.length, 3);
+  const pairs = spansOf(shown.length, 2);
+  return (
+    <div className="pv-tiles">
+      {shown.map((demo, index) => (
+        <Tile
+          key={demo.name}
+          demo={demo}
+          style={
+            {
+              "--of-three": threes[index],
+              "--of-two": pairs[index],
+            } as CSSProperties
+          }
+        />
+      ))}
+    </div>
   );
 }
 

@@ -1,0 +1,27 @@
+.pv-picture {
+  height: 100%;
+  overflow: clip;
+  container: pv-picture / size;
+  background: var(--color-desk);
+}
+
+.pv-picture__page {
+  --drawn: tan(atan2(100cqw, var(--page-width)));
+  width: var(--page-width);
+  height: calc(100cqh / var(--drawn));
+  transform: scale(var(--drawn));
+  transform-origin: 0 0;
+}
+
+/* Below the bar of the site, which is not in the picture. */
+.pv-picture__page .pv-below {
+  padding-top: var(--space-6);
+}
+
+.pv-picture__page[data-still],
+.pv-picture__page[data-still] *,
+.pv-picture__page[data-still] *::before,
+.pv-picture__page[data-still] *::after {
+  animation: none !important;
+  transition: none !important;
+}

@@ -9,7 +9,7 @@ import { TilesShape } from "./page-skeletons";
 import { usePurposes } from "./purposes";
 import { useRoom } from "./room";
 import { screenTexts } from "./screen-texts";
-import { Tiles } from "./tiles";
+import { ScreenTiles } from "./screen-tiles";
 import "./opening-page.css";
 import "./screens-page.css";
 
@@ -42,7 +42,7 @@ export function ScreensPage() {
           {screenTopics.map((topic) => (
             <section key={topic} className="pv-opening__group">
               <h2 className="ui-chrome">{names[topic]}</h2>
-              <Tiles demos={demosIn(topic)} large />
+              <ScreenTiles demos={demosIn(topic)} />
             </section>
           ))}
         </ContentTransition>

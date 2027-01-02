@@ -83,6 +83,7 @@ export const meta: DemoMeta = {
 export const texts = defineTexts({
   ja: {
     exampleWhole: "依頼からダウンロードまで",
+    exampleReviewing: "提案された変更を確認する",
     newDocument: "新しい資料",
     startTitle: "どんな資料を作りますか",
     request: "作りたい資料",
@@ -293,6 +294,7 @@ export const texts = defineTexts({
   },
   zh: {
     exampleWhole: "从提出需求到下载",
+    exampleReviewing: "查看修改建议",
     newDocument: "新文档",
     startTitle: "想做一份什么文档？",
     request: "想做的文档",
@@ -486,6 +488,7 @@ export const texts = defineTexts({
   },
   en: {
     exampleWhole: "From request to download",
+    exampleReviewing: "Reviewing a proposed change",
     newDocument: "New document",
     startTitle: "What would you like to make?",
     request: "The document you need",
@@ -1235,21 +1238,62 @@ function useAgent() {
     };
   };
 
+  const offersFor = (pages: readonly Sheet[], place?: Place) =>
+    answersTo(pages, place).map(({ offer }) => offer);
+
+  // A document that is there already, with a proposal still to be decided.
+  const opened = (): Work => {
+    const outline = outlineFor(emptyWork.direction);
+    const pages = outline.map((item) => pageFor(item, "board"));
+    const wish = offersFor(pages).at(0) ?? "";
+    const { said, changes } = mend(pages, { text: wish });
+    return {
+      ...emptyWork,
+      stage: "done",
+      outline,
+      pages,
+      entries: [
+        { id: "finished", kind: "agent", text: t.finished },
+        { id: "wish", kind: "user", text: wish },
+        { id: "said", kind: "agent", text: said },
+        {
+          id: "changes",
+          kind: "changes",
+          remark: wish,
+          changes,
+          state: "open",
+        },
+      ],
+      versions: [
+        {
+          id: "first",
+          name: t.firstVersion,
+          at: Date.now(),
+          byAgent: true,
+          extent: t.pageCount(pages.length),
+          pages,
+        },
+      ],
+    };
+  };
+
   return {
     nameOf,
     outlineFor,
     pageFor,
     extentOf,
     mend,
-    offersFor: (pages: readonly Sheet[], place?: Place) =>
-      answersTo(pages, place).map(({ offer }) => offer),
+    offersFor,
+    opened,
   };
 }
 
-function useStudio() {
+function useStudio(isOpened: boolean) {
   const t = useTexts(texts);
   const agent = useAgent();
-  const [work, setWork] = useState(emptyWork);
+  const [work, setWork] = useState(() =>
+    isOpened ? agent.opened() : emptyWork,
+  );
   const now = useRef(work);
   const running = useRef<AbortController>(undefined);
   useEffect(() => () => running.current?.abort(), []);
@@ -3109,9 +3153,9 @@ async function download(address: string, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 }
 
-function Making() {
+function Making({ opened: isOpened = false }: { readonly opened?: boolean }) {
   const t = useTexts(texts);
-  const studio = useStudio();
+  const studio = useStudio(isOpened);
   const { work, proposed, isOld } = studio;
   const { stage, kind } = work;
   const isPhone = useNarrow(720);
@@ -3336,11 +3380,16 @@ function Making() {
   );
 }
 
+function Reviewing() {
+  return <Making opened />;
+}
+
 export default function DocumentMakingDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
       <Example title={t.exampleWhole} flush of={Making} />
+      <Example title={t.exampleReviewing} flush of={Reviewing} />
     </Examples>
   );
 }

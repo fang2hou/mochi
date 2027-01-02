@@ -281,6 +281,7 @@ export default {
     byHandNote: "사용된 컴포넌트는 따로 설치해야 합니다.",
     copyPrompt: "프롬프트 복사",
     copyCode: "코드 복사",
+    copyPartsCommand: "설치 명령 복사",
     madeOf: "사용된 컴포넌트",
     states: "상태",
     code: "코드",
@@ -290,16 +291,22 @@ export default {
   },
   screenPrompts: ({
     title,
-    command,
+    adding,
     address,
   }) => `mochi의 화면 예시 “${title}”을(를) 이 앱에 추가해 주세요.
 
-1. 프로젝트 루트에서 ${command} 명령을 실행하세요. 화면과 사용된 컴포넌트가 모두 복사됩니다. 기존 파일이 바뀐다면 먼저 --dry-run 결과를 보여 주세요.
+1. ${adding}
 2. 어느 페이지에 넣을지 저에게 확인한 뒤 연결하세요.
 3. 예시 문구와 데이터를 이 앱의 것으로 바꾸고, 서버를 대신하는 함수는 실제 요청으로 교체하세요.
 4. 타입 검사와 빌드가 통과하는지 확인하고, 바꾼 내용을 정리해 알려 주세요.
 
 참고 화면: ${address}`,
+  screenSteps: {
+    byCommand: ({ command }) =>
+      `프로젝트 루트에서 ${command} 명령을 실행하세요. 화면과 사용된 컴포넌트가 모두 복사됩니다. 기존 파일이 바뀐다면 먼저 --dry-run 결과를 보여 주세요.`,
+    fromGitHub: ({ command, file, name }) =>
+      `프로젝트 루트에서 ${command} 명령을 실행하세요. 사용된 컴포넌트가 모두 복사되고 스타일도 연결됩니다. 기존 파일이 바뀐다면 먼저 --dry-run 결과를 보여 주세요. 그런 다음 ${file} 파일을 앱의 컴포넌트 폴더 아래 screens/${name}/${name}.tsx로 저장하고, @/registry/mochi/ui/로 시작하는 import 경로를 명령이 출력한 폴더에 맞게 바꾸세요.`,
+  },
   headTexts: {
     title: "mochi - 말랑하고 쫀득한 React UI 컴포넌트",
     description: (components) =>

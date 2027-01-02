@@ -3,6 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     example: "Rendre un avis plus court et plus chaleureux",
+    exampleReviewing: "Examiner les modifications une à une",
     file: "Avis sur les horaires",
     gap: " ",
     byWords: true,
