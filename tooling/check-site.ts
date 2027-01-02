@@ -167,21 +167,6 @@ function isThere(route: string): boolean {
   );
 }
 
-// As wide as a desk in one language and as a phone in another, each control with the focus of a key.
-async function lookAtRings(
-  page: Page,
-  width: string,
-  report: (problem: string) => void,
-) {
-  await page.evaluate((next) => {
-    document.body.style.width = next;
-  }, width);
-  await page.keyboard.press("Tab");
-  for (const ring of await page.evaluate(cutRings, ".pv-example *"))
-    report(ring);
-  await page.evaluate(() => document.body.style.removeProperty("width"));
-}
-
 // Row after row, as a reader does it: all tiles at once are too much for Safari's engine.
 async function passTiles() {
   for (const tile of document.querySelectorAll(".pv-tile")) {
@@ -300,9 +285,11 @@ async function visit(language: string, own: readonly string[]) {
           report(part);
         atRest = false;
       }
-      if (!route.endsWith("/props") && parts.includes(route)) {
-        if (language === "en") await lookAtRings(page, "", report);
-        if (language === "ja") await lookAtRings(page, "390px", report);
+      // On a phone `rings.ts` does it, for that takes a window of its own.
+      if (language === "en" && parts.includes(route)) {
+        await page.keyboard.press("Tab");
+        for (const ring of await page.evaluate(cutRings, ".pv-example *"))
+          report(ring);
       }
       // Last, for it leaves the parts turned. The tiles are looked at on their own, and a list of props has no rows.
       if (

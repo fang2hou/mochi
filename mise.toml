@@ -130,6 +130,11 @@ run = "bun tooling/check-base-ui-links.ts"
 description = "Measure what the parts changed against origin/main cost beside the bare ones; mise run perf [parts] | --all | --pages, with --accept to write the limits"
 run = "bun tooling/perf.ts"
 
+[tasks.rings]
+description = "Give the focus to every control of the demos at 1280 and 390 px and name rings that are cut or lie on an edge; mise run rings <page> for some alone"
+depends = ["build"]
+run = "bun tooling/rings.ts"
+
 [tasks."check:site"]
 description = "Build the preview and open every page of it in Chrome, or in Safari's engine with --webkit; mise run check:site <page> looks at some alone"
 depends = ["build"]
