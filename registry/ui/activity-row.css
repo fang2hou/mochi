@@ -147,10 +147,15 @@
     display: inline-block;
   }
 
+  /* It takes no width of its own but stands in the room kept at the end of every line, so it never begins one. */
+  .ui-activity-row__text:has(> .ui-activity-row__chevron) {
+    padding-inline-end: 20px;
+  }
+
   .ui-activity-row__text > .ui-activity-row__chevron {
     display: inline-block;
     margin-block: -2px;
-    margin-inline-start: var(--space-3);
+    margin-inline: var(--space-3) -20px;
     color: var(--color-text-3);
     rotate: -90deg;
     animation: ui-activity-row-in var(--fade-in);

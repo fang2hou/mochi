@@ -111,6 +111,10 @@
   margin-block-end: var(--space-8);
 }
 
+.pv-proposal [data-thread]:has(> .ui-proposed-change) {
+  margin-block-start: var(--space-3);
+}
+
 .pv-proposal__skeleton {
   display: grid;
 }

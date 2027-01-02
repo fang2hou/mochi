@@ -1660,6 +1660,55 @@ test.concurrent("the caret stays by its digit in a grouped number", () =>
   }),
 );
 
+test.concurrent(
+  "the words in hand keep their place in a whole passage, and the focus goes on with them",
+  () =>
+    on("changes in text", async (page) => {
+      const mark = (id: string) => page.locator(`[data-change="${id}"]`);
+      const topOf = (id: string) =>
+        mark(id).evaluate((each) =>
+          Math.round(each.getBoundingClientRect().top),
+        );
+      const card = page.getByRole("group", { name: "Proposed change" });
+      const second = await topOf("second");
+      await mark("second").click();
+      await card.waitFor();
+      await page.waitForTimeout(400);
+      expect(await topOf("second")).toBe(second);
+      expect(
+        await mark("second").evaluate(
+          (each) =>
+            each.parentElement?.querySelector(".ui-change-card") === null &&
+            each.parentElement.nextElementSibling?.querySelector(
+              ".ui-change-card",
+            ) !== null,
+        ),
+      ).toBe(true);
+      await page.keyboard.press("Escape");
+      await card.waitFor({ state: "detached" });
+      expect(await mark("second").getAttribute("aria-expanded")).toBe("false");
+
+      await mark("first").click();
+      await page.waitForTimeout(400);
+      await page.getByRole("button", { name: "Take this sentence" }).click();
+      await page.waitForTimeout(400);
+      expect(await mark("first").textContent()).toBe("The first one.");
+      expect(await mark("second").getAttribute("aria-expanded")).toBe("true");
+      await page.keyboard.press("Control+Enter");
+      await page.waitForTimeout(400);
+      expect(await mark("third").getAttribute("aria-expanded")).toBe("true");
+      expect(
+        await page.evaluate(
+          () => (document.activeElement as HTMLElement).dataset["change"],
+        ),
+      ).toBe("third");
+
+      await page.keyboard.press("Control+z");
+      await page.getByRole("button", { name: "Take this sentence" }).waitFor();
+      expect(await mark("second").getAttribute("aria-expanded")).toBe("true");
+    }),
+);
+
 test.concurrent.each(["chrome", "webkit"] as const)(
   "traced words are pressed without a mark and marked by a drag in %s",
   (engine) =>
