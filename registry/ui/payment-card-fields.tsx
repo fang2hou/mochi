@@ -4,6 +4,8 @@ import {
   type ComponentProps,
   type FocusEvent,
   type ReactNode,
+  useLayoutEffect,
+  useRef,
   useState,
 } from "react";
 import { DigitsInput } from "./digits-input";
@@ -26,7 +28,7 @@ import {
   ruleOf,
 } from "./payment-number";
 import { useUiText } from "./ui-text";
-import { useFormValue } from "./use-form-value";
+import { useFormValue, useWrittenText } from "./use-form-value";
 import "./payment-card-fields.css";
 
 export interface PaymentCardDetails {
@@ -89,6 +91,12 @@ const fieldTexts = {
   },
 };
 
+// Before the network is known the code may be one of four digits.
+function longestCode(number: string) {
+  const network = networkOf(number);
+  return network === undefined ? 4 : ruleOf(network).codeLength;
+}
+
 export interface PaymentCardFieldsProps extends Omit<
   ComponentProps<"div">,
   "defaultValue" | "onChange"
@@ -142,8 +150,20 @@ export function PaymentCardFields({
   });
   const network = networkOf(value.number);
   const { codeLength } = ruleOf(network);
-  const change = (part: Partial<PaymentCardDetails>) =>
-    setValue({ ...value, ...part });
+  // A filler goes on to the next field before the last one has been drawn.
+  const latest = useRef(value);
+  const [, setTurn] = useState(0);
+  useLayoutEffect(() => {
+    latest.current = value;
+  });
+  const change = (part: Partial<PaymentCardDetails>) => {
+    latest.current = { ...latest.current, ...part };
+    setTurn((turn) => turn + 1);
+    setValue(latest.current);
+  };
+  const name = useWrittenText(value.name, (input) =>
+    change({ name: input.value }),
+  );
   const partOf = (event: FocusEvent<HTMLDivElement>) =>
     (event.target as Element).closest<HTMLElement>("[data-part]")?.dataset[
       "part"
@@ -189,7 +209,7 @@ export function PaymentCardFields({
           onDigits={(number) =>
             change({
               number,
-              code: value.code.slice(0, ruleOf(networkOf(number)).codeLength),
+              code: latest.current.code.slice(0, longestCode(number)),
             })
           }
         />,
@@ -214,7 +234,9 @@ export function PaymentCardFields({
           placeholder={"1234".slice(0, codeLength)}
           value={value.code}
           format={(digits) => digits}
-          read={(text) => digitsOf(text).slice(0, codeLength)}
+          read={(text) =>
+            digitsOf(text).slice(0, longestCode(latest.current.number))
+          }
           onDigits={(code) => change({ code })}
         />,
       )}
@@ -225,7 +247,7 @@ export function PaymentCardFields({
           autoComplete="cc-name"
           spellCheck={false}
           value={value.name}
-          onChange={(event) => change({ name: event.currentTarget.value })}
+          {...name}
         />,
       )}
     </div>

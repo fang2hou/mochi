@@ -4,6 +4,7 @@ import {
   type Ref,
   type RefCallback,
   type RefObject,
+  type SyntheticEvent,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -160,6 +161,30 @@ export function useTextReset(
   useFormReset(field, () => {
     if (field.current !== null) writeInto(field.current, first);
   });
+}
+
+// Hears each text that comes into a field, by whatever hand. React names no change where a script of the page has used
+// its setter, and puts its own text back over one that came without any event.
+export function useWrittenText(
+  shown: string,
+  take: (field: HTMLInputElement, event: Event) => void,
+) {
+  const taken = useRef<Event>(undefined);
+  const hear = ({
+    currentTarget,
+    nativeEvent,
+  }: SyntheticEvent<HTMLInputElement>) => {
+    if (taken.current === nativeEvent) return;
+    taken.current = nativeEvent;
+    take(currentTarget, nativeEvent);
+  };
+  return {
+    onInput: hear,
+    onChange: hear,
+    onBlur: (event: SyntheticEvent<HTMLInputElement>) => {
+      if (event.currentTarget.value !== shown) hear(event);
+    },
+  };
 }
 
 export function writeInto(
