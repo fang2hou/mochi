@@ -1,6 +1,18 @@
 "use client";
 
-import type { ComponentProps, MouseEvent } from "react";
+import {
+  Children,
+  cloneElement,
+  type ComponentProps,
+  createContext,
+  Fragment,
+  isValidElement,
+  type MouseEvent,
+  type ReactNode,
+  use,
+} from "react";
+import { InlineCitation, type Source } from "./citation";
+import { citedPieces } from "./citation-marks";
 import { still } from "./glide";
 import { classes } from "./part";
 import { ScrollArea } from "./scroll-area";
@@ -98,5 +110,72 @@ export function ProseTable({
     >
       <table className={classes("ui-prose__table", className)} {...rest} />
     </ScrollArea>
+  );
+}
+
+const SourcesContext = createContext<readonly Source[]>([]);
+
+// Here brackets are code, or a button would stand inside a link.
+const asWritten = new Set(["a", "code", "kbd", "pre", "samp"]);
+
+function withCitations(
+  node: ReactNode,
+  sources: readonly Source[],
+  isEnd: boolean,
+): ReactNode {
+  if (typeof node === "string")
+    return citedPieces(node, isEnd).map((piece, index) => {
+      if (typeof piece === "string") return piece;
+      const source = sources[piece - 1];
+      return (
+        source && <InlineCitation key={index} source={source} number={piece} />
+      );
+    });
+  if (Array.isArray(node)) {
+    const all = Children.toArray(node);
+    const last = all.findLastIndex(
+      (each) => typeof each !== "string" || each.trim() !== "",
+    );
+    return all.map((each, index) =>
+      withCitations(each, sources, isEnd && index === last),
+    );
+  }
+  // What another component does with its children is not known: a Markdown renderer takes nothing but a string.
+  if (
+    !isValidElement<{ readonly children?: ReactNode }>(node) ||
+    (typeof node.type !== "string" && node.type !== Fragment) ||
+    asWritten.has(String(node.type)) ||
+    node.props.children === undefined
+  )
+    return node;
+  return cloneElement(node, {
+    children: withCitations(node.props.children, sources, isEnd),
+  });
+}
+
+export interface ProseCitationsProps {
+  /**
+   * The sources in the order of their numbers, so `[1]` is the first. A number without a source is left out. Inside
+   * another `ProseCitations` it defaults to the sources of that one.
+   */
+  readonly sources?: readonly Source[];
+  /**
+   * Text or plain elements such as `p`, `li`, and `strong` with `[1]`, `[1][2]`, or `[1, 2]` in their text. Inside your
+   * own components, such as those of a Markdown renderer, wrap the children in another `ProseCitations`.
+   */
+  readonly children?: ReactNode;
+}
+
+// Puts an `InlineCitation` in the place of each number in the text, also while the text is still coming.
+export function ProseCitations({
+  sources: own,
+  children,
+}: ProseCitationsProps) {
+  const around = use(SourcesContext);
+  const sources = own ?? around;
+  return (
+    <SourcesContext value={sources}>
+      {withCitations(children, sources, true)}
+    </SourcesContext>
   );
 }

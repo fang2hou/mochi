@@ -1,7 +1,7 @@
 import { BarChart } from "../../registry/ui/chart";
 import { CodeBlock } from "../../registry/ui/code-block";
 import { Message, MessageContent } from "../../registry/ui/message";
-import { Prose, ProseTable } from "../../registry/ui/prose";
+import { Prose, ProseCitations, ProseTable } from "../../registry/ui/prose";
 import {
   type DemoMeta,
   defineTexts,
@@ -74,6 +74,10 @@ export const texts = defineTexts({
     note1: "2026年春、従業員214名を対象とした調査。",
     note2: "6週間にわたる自社計測。",
     back: "本文に戻る",
+    sources: "出典",
+    sourcesNote:
+      "本文の [1] を ProseCitations が出典に変えます。Markdown の変換結果にも使えます。",
+    place: "社内ポータル",
   },
   zh: {
     article: "文章",
@@ -129,6 +133,10 @@ export const texts = defineTexts({
     note1: "2026 年春季针对 214 名员工的调查。",
     note2: "持续 6 周的内部实测数据。",
     back: "返回正文",
+    sources: "引用来源",
+    sourcesNote:
+      "ProseCitations 会把正文中的 [1] 变成来源标记，也适用于 Markdown 渲染结果。",
+    place: "公司内网",
   },
   en: {
     article: "Article",
@@ -191,6 +199,10 @@ export const texts = defineTexts({
     note1: "Survey of 214 employees, spring 2026.",
     note2: "Measured internally over six weeks.",
     back: "Back to text",
+    sources: "Citations",
+    sourcesNote:
+      "ProseCitations turns each [1] in the text into a citation, including in output from a Markdown renderer.",
+    place: "Company intranet",
   },
 });
 
@@ -326,6 +338,25 @@ function Footnotes() {
   );
 }
 
+function WithCitations() {
+  const t = useTexts(texts);
+  return (
+    <Prose>
+      <ProseCitations
+        sources={[
+          { title: t.note1, place: t.place },
+          { title: t.note2, place: t.place },
+        ]}
+      >
+        <p>
+          {t.notesText}[1]
+          {t.notesMore}[2]
+        </p>
+      </ProseCitations>
+    </Prose>
+  );
+}
+
 function AnswerInChat() {
   const t = useTexts(texts);
   return (
@@ -370,6 +401,7 @@ export default function ProseDemo() {
       <Example title={t.answer} note={t.answerNote} of={AnswerInChat} />
       <Example title={t.blocks} note={t.blocksNote} of={TableAndCode} />
       <Example title={t.notes} note={t.notesNote} of={Footnotes} />
+      <Example title={t.sources} note={t.sourcesNote} of={WithCitations} />
       <Example title={t.sizes} of={Sizes} />
     </Examples>
   );

@@ -55,5 +55,9 @@ export default {
     note1: "2026 年春季針對 214 名員工的調查。",
     note2: "為期 6 週的內部實測紀錄。",
     back: "返回內文",
+    sources: "引用來源",
+    sourcesNote:
+      "ProseCitations 會把內文中的 [1] 變成來源標記，也適用於 Markdown 的轉換結果。",
+    place: "公司內網",
   },
 } satisfies FurtherTexts<typeof import("../../demos/prose")>;

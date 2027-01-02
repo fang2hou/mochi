@@ -14,61 +14,41 @@ import {
   MessageRetryButton,
   type Rating,
 } from "../../registry/ui/message";
+import { ProseCitations } from "../../registry/ui/prose";
 import { type Reading, ReadAloud } from "../../registry/ui/read-aloud";
 import { type Answers, Questionnaire } from "../../registry/ui/questionnaire";
 import { Reasoning } from "../../registry/ui/reasoning";
 import { AgentSteps, type AgentStepState } from "../../registry/ui/agent-steps";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
-import { SourceList, InlineCitation } from "../../registry/ui/citation";
+import { SourceList } from "../../registry/ui/citation";
 import { useSteadyText } from "../../registry/ui/use-steady-text";
 import { formatClock } from "../../registry/ui/time-format";
 import { useUiLocale } from "../../registry/ui/ui-text";
 import { blocksOf, type Piece } from "./answer-text";
 import type { ChatAgent } from "./chat-agent";
-import type { Evidence, Inquiry, Request, Script } from "./chat-script";
+import type { Inquiry, Request, Script } from "./chat-script";
 import { chatTexts } from "./chat-texts";
 import { works } from "./chat-works";
 import { type AgentTurn, answerOf, isRunning } from "./chat-turns";
 import { useTexts } from "./language";
 
-interface PiecesProps {
-  readonly pieces: readonly Piece[];
-  readonly sources: readonly Evidence[];
-}
+const wordsOf = (pieces: readonly Piece[]): ReactNode =>
+  pieces.map(({ kind, text }, index) =>
+    kind === "text" ? text : <strong key={index}>{text}</strong>,
+  );
 
-function Pieces({ pieces, sources }: PiecesProps) {
-  return pieces.map((piece, index) => {
-    if (piece.kind === "source") {
-      const source = sources[piece.number - 1];
-      return source === undefined ? null : (
-        <InlineCitation key={index} source={source} number={piece.number} />
-      );
-    }
-    return piece.kind === "text" ? (
-      piece.text
-    ) : (
-      <strong key={index}>{piece.text}</strong>
-    );
-  });
-}
-
-function wordsOf(text: string, sources: readonly Evidence[]): ReactNode {
-  return blocksOf(text).map((block, index) =>
+const elementsOf = (text: string): ReactNode =>
+  blocksOf(text).map((block, index) =>
     block.kind === "paragraph" ? (
-      <p key={index}>
-        <Pieces pieces={block.pieces} sources={sources} />
-      </p>
+      <p key={index}>{wordsOf(block.pieces)}</p>
     ) : (
       <ul key={index}>
         {block.points.map((point, at) => (
-          <li key={at}>
-            <Pieces pieces={point} sources={sources} />
-          </li>
+          <li key={at}>{wordsOf(point)}</li>
         ))}
       </ul>
     ),
   );
-}
 
 function Steps({ turn }: { readonly turn: AgentTurn }) {
   const { steps: all = [] } = turn.script;
@@ -218,7 +198,9 @@ export const ChatAnswer = memo(function ChatAnswer({
           {text === "" ? (
             <ShimmerText>{t.thinking}</ShimmerText>
           ) : (
-            wordsOf(text, sources)
+            <ProseCitations sources={sources}>
+              {elementsOf(text)}
+            </ProseCitations>
           )}
         </MessageContent>
       )}

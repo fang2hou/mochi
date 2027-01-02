@@ -65,5 +65,9 @@ export default {
     note1: "Enquête menée auprès de 214 salariés au printemps 2026.",
     note2: "Mesure interne réalisée sur six semaines.",
     back: "Retour au texte",
+    sources: "Citations",
+    sourcesNote:
+      "ProseCitations transforme chaque [1] du texte en citation, y compris dans le rendu d’un moteur Markdown.",
+    place: "Intranet de l’entreprise",
   },
 } satisfies FurtherTexts<typeof import("../../demos/prose")>;
