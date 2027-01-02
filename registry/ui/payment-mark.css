@@ -1,5 +1,11 @@
 @layer theme, base, components, utilities;
 
+@property --mark-color {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 @layer components {
   /* What a mark is in says by `--mark-color` how much of its colours shows: 0 or 1. */
   .ui-payment-mark {
@@ -8,7 +14,10 @@
     width: auto;
     height: 32px;
     overflow: visible;
+    isolation: isolate;
     fill: currentColor;
+    /* The share moves and not the opacity, which would take a layer of its own and draw the shapes in it a little aside. */
+    transition: --mark-color 200ms var(--ease);
   }
 
   .ui-payment-mark[data-tone="color"] {
@@ -20,15 +29,13 @@
   }
 
   .ui-payment-mark__color {
-    opacity: var(--mark-color, 1);
-    transition: opacity 200ms var(--ease);
+    opacity: var(--mark-color);
+    mix-blend-mode: plus-lighter;
   }
 
-  /* It lies under the colours until they have come in whole, so that nothing shines through on the way. */
+  /* Both fade at once and are added up: laid over one another, their soft edges would count twice. */
   .ui-payment-mark__mono {
-    opacity: calc(1 - var(--mark-color, 1));
-    transition: opacity 0s;
-    transition-delay: calc(var(--mark-color, 1) * 200ms);
+    opacity: calc(1 - var(--mark-color));
   }
 
   @media (forced-colors: active) {
