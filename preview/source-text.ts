@@ -191,6 +191,44 @@ function calledText(
   return edited(`(${made});`, result, edits);
 }
 
+// Of two ways that a language chooses between, the code in that language has one.
+function knownBranch(
+  node: Node,
+  texts: unknown,
+  source: string,
+): Node | undefined {
+  const test = nodeOf(node["test"]);
+  if (node.type !== "ConditionalExpression" || test === undefined)
+    return undefined;
+  const answer = edited(source, test, textEdits(test, texts, source));
+  return answer === "true"
+    ? nodeOf(node["consequent"])
+    : answer === "false"
+      ? nodeOf(node["alternate"])
+      : undefined;
+}
+
+// Nothing depends on a text that is written out, so it leaves the list of a hook.
+function dependencyEdit(
+  node: Node,
+  list: Node | undefined,
+  call: Node | undefined,
+): Edit | undefined {
+  if (
+    list?.type !== "ArrayExpression" ||
+    !/^use[A-Z]/.test(nameOf(call?.["callee"])) ||
+    nodesOf(call?.["arguments"])[1] !== list
+  )
+    return undefined;
+  const all = nodesOf(list["elements"]);
+  const at = all.indexOf(node);
+  return {
+    start: all[at - 1]?.end ?? node.start,
+    end: at === 0 ? (all[1]?.start ?? node.end) : node.end,
+    text: "",
+  };
+}
+
 // With the source a text that takes values is written out where it is called, too.
 export function textEdits(
   root: Node,
@@ -199,6 +237,16 @@ export function textEdits(
 ): readonly Edit[] {
   const edits: Edit[] = [];
   const visit = (node: Node, above: readonly Node[]) => {
+    const branch =
+      source === undefined ? undefined : knownBranch(node, texts, source);
+    if (source !== undefined && branch !== undefined) {
+      edits.push({
+        start: node.start,
+        end: node.end,
+        text: edited(source, branch, textEdits(branch, texts, source)),
+      });
+      return;
+    }
     if (node.type === "Identifier" && nameOf(node) === "t") {
       const chain: Node[] = [];
       let inner = node;
@@ -215,6 +263,11 @@ export function textEdits(
       const parent = above[above.indexOf(found.node) + 1];
       const holder = above[above.indexOf(found.node) + 2];
       const { value } = found;
+      const dependency = dependencyEdit(found.node, parent, holder);
+      if (dependency !== undefined && typeof value !== "function") {
+        edits.push(dependency);
+        return;
+      }
       if (
         source !== undefined &&
         typeof value === "function" &&
@@ -248,9 +301,12 @@ export function textEdits(
           return;
         }
       }
+      // `t.prices[0]!` is a number once it is written out, and nothing to assert.
+      const whole =
+        parent?.type === "TSNonNullExpression" ? parent : found.node;
       edits.push({
-        start: found.node.start,
-        end: found.node.end,
+        start: whole.start,
+        end: whole.end,
         text:
           typeof value === "number" && parent?.type === "MemberExpression"
             ? `(${value})`

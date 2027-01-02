@@ -759,7 +759,7 @@ function LandingPage() {
     scrollMarginTop: "var(--space-8)",
   } as const;
   return (
-    <div style={{ height: 760 }}>
+    <div style={{ height: "100dvh" }}>
       <Page>
         <header
           style={{

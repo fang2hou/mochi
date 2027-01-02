@@ -613,7 +613,7 @@ function EndpointPage() {
   const endpoint = endpoints.find(({ id }) => id === chosen)!;
   const isPhone = useNarrow(600);
   return (
-    <div style={{ height: 760 }}>
+    <div style={{ height: "100dvh" }}>
       <Page>
         <header
           style={{

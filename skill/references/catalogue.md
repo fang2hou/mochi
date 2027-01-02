@@ -1,6 +1,6 @@
 # Catalogue
 
-Generated from the library; do not edit. One line per part: what it is for, and what it is not for. The props, the command and a sample of a part are in `parts/<name>.md`.
+Generated from the library; do not edit. One line per part: what it is for, and what it is not for. The props, the command and a sample of a part are in `parts/<name>.md`. Whole screens made of them stand in the last table.
 
 ## Actions and commands
 
@@ -318,3 +318,40 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `voice-look`: Eye and mouth geometry for `voice-avatar` across states, including blink and smile timing.
 - `voice-motion`: Voice-driven motion: the level as a number or a per-frame function, its rise and fall, and the spring of the avatar’s shape.
 - `whole-numbers`: Keeps block numbers and postal codes such as 1-2-3 on one line in an address: `{wholeNumbers(address)}`.
+
+## Screens
+
+Each is one file with sample texts and data, added by its name like a part ([take](take.md#take-a-whole-screen)). The states are those its demo shows besides.
+
+| Screen                | Topic                  | What for                                             | States                                                                    |
+| --------------------- | ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| `document-making`     | Working with AI        | Create, revise and download a document with an agent | Reviewing a proposed change                                               |
+| `writing-with-agent`  | Working with AI        | Review an agent’s edits to a text one by one         | Going through the changes                                                 |
+| `connections`         | Connected tools        | Manage linked third-party apps and accounts          | How sign-in can end; Loading, empty, failed                               |
+| `connections-in-chat` | Connected tools        | Link external accounts right inside a chat           | For a single conversation                                                 |
+| `mcp-servers`         | Connected tools        | Configure external AI tool servers and status        | From a configuration; One server and its tools; When something goes wrong |
+| `skills`              | Connected tools        | Turn on extra capabilities for an AI                 | Loading, empty, unreadable                                                |
+| `dashboard`           | Workspace and admin    | Track business metrics, charts, and records          | Loading, empty, failed                                                    |
+| `expense-report`      | Workspace and admin    | Group receipts and amounts to claim expenses         | Draft, sent back, not sent, paid                                          |
+| `files`               | Workspace and admin    | Browse folders and organize documents                | Uploading; Loading, empty, error                                          |
+| `notifications`       | Workspace and admin    | Review unread alerts and updates by category         | Bell in the header; Choosing what comes where; Loading, empty, error      |
+| `orders`              | Workspace and admin    | Look up customer purchases and shipments             | Loading, empty, failed                                                    |
+| `settings`            | Workspace and admin    | Change account details and app preferences           | Loading and errors                                                        |
+| `sign-in`             | Workspace and admin    | Let users log into their account                     | First steps; When the code doesn’t work                                   |
+| `team`                | Workspace and admin    | Manage workspace members, roles, and invites         | Loading, alone, long names, failed                                        |
+| `appointment`         | Storefront and booking | Pick an open date and time slot to book              | Full, taken, canceled                                                     |
+| `checkout`            | Storefront and booking | Confirm shipping and payment to buy                  | Empty, changed, and declined                                              |
+| `holiday-stay`        | Storefront and booking | Pick dates and guests to book a vacation stay        | Taken, updated, canceled                                                  |
+| `landing-page`        | Storefront and booking | Pitch a product and guide visitors to try it         | Sign-up outcomes                                                          |
+| `pricing-plans`       | Storefront and booking | Compare subscription tiers and pick a plan           | When the team grows                                                       |
+| `product-listing`     | Storefront and booking | Filter and sort items across a shopping grid         | Compare products; Loading, failed, and sold out                           |
+| `product-page`        | Storefront and booking | Check photos and details to buy an item              | Loading, sold out, and no reviews                                         |
+| `api-reference`       | Docs and editorial     | Browse endpoints, parameters, and responses          | Outcomes of a test request                                                |
+| `article`             | Docs and editorial     | Read an editorial story with media and notes         | Newsletter signup                                                         |
+| `changelog`           | Docs and editorial     | Read product updates and fixes by release date       | Loading, empty, failed                                                    |
+| `comments`            | Docs and editorial     | Read and reply in nested discussion threads          | Empty, not posted, closed                                                 |
+| `guide`               | Docs and editorial     | Follow a tutorial step by step from the start        | Loading, missing, failed                                                  |
+| `magazine`            | Docs and editorial     | Browse featured stories on an editorial front        | Loading, empty, failed                                                    |
+| `help-center`         | Help and service       | Search answers and read self-serve help guides       | Loading, no results, error                                                |
+| `status-page`         | Help and service       | Check live service uptime and past incidents         | All states                                                                |
+| `support-request`     | Help and service       | Describe a problem and send a support ticket         | Loading, not sent, solved                                                 |

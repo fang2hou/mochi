@@ -294,9 +294,9 @@ export async function examplesOf(
               edits,
             ),
           );
-          return each === component && each.type === "FunctionDeclaration"
-            ? `export ${text}`
-            : text;
+          // What the demo lends to a tool is no more than a helper here.
+          const plain = text.replace(/^export (?!default )/, "");
+          return each === component ? `export ${plain}` : plain;
         });
       const code = [importLines(wanted, used).join("\n"), ...parts].join(
         "\n\n",

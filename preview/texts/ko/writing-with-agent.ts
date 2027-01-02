@@ -3,6 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     example: "안내문을 더 짧고 친근하게 다듬기",
+    exampleReviewing: "제안을 하나씩 검토하기",
     file: "상담 시간 변경 안내",
     gap: " ",
     byWords: false,

@@ -850,7 +850,7 @@ function ServiceDrawer({
   );
 }
 
-const screen = { width: "100%", height: 640 } as const;
+const screen = { width: "100%", height: "100dvh" } as const;
 const narrow = { justifyContent: "center" } as const;
 
 function Services() {

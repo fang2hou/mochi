@@ -6,9 +6,9 @@ import { Button, type ButtonTone } from "../../registry/ui/button";
 import { Example, Examples, defineTexts, useTexts, Variants } from "../src/demo";
 
 const texts = defineTexts({
-  ja: { title: "例", save: "保存", steps: ["読む", "書く"], left: (count: number) => \`残り\${count}件\` },
-  zh: { title: "示例", save: "保存", steps: ["读", "写"], left: (count: number) => \`还剩 \${count} 条\` },
-  en: { title: "Example", save: "Save", steps: ["Read", "Write"], left: (count: number) => \`\${count} left\` },
+  ja: { title: "例", save: "保存", steps: ["読む", "書く"], isLong: false, left: (count: number) => \`残り\${count}件\` },
+  zh: { title: "示例", save: "保存", steps: ["读", "写"], isLong: false, left: (count: number) => \`还剩 \${count} 条\` },
+  en: { title: "Example", save: "Save", steps: ["Read", "Write"], isLong: true, left: (count: number) => \`\${count} left\` },
 });
 
 const quiet: ButtonTone = "quiet";
@@ -106,6 +106,18 @@ test("a method of a text or a list stays behind the value written out", async ()
 }`);
   expect(code).toContain('aria-label={"Save".slice(0, 2)}');
   expect(code).toContain('{["Read", "Write"].join(", ")}');
+});
+
+test("what a language decides is decided, and asserts and depends on nothing", async () => {
+  const code = await english(`function WithCount() {
+  const t = useTexts(texts);
+  const [first] = useState([t.save]);
+  const count = useMemo(() => first.length, [first, t.save]);
+  return <Button aria-label={t.steps[0]!}>{t.isLong ? count : t.save}</Button>;
+}`);
+  expect(code).toContain('useState(["Save"])');
+  expect(code).toContain("first.length, [first])");
+  expect(code).toContain('aria-label={"Read"}>{count}<');
 });
 
 test("a text that cannot be written out is named with its line", async () => {

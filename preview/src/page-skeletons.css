@@ -170,3 +170,10 @@
     padding-inline: var(--space-8);
   }
 }
+
+.pv-tiles-skeleton__tile {
+  display: flex;
+  grid-column: span 3;
+  flex-direction: column;
+  gap: var(--space-4);
+}

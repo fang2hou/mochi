@@ -52,6 +52,7 @@ const visitsInATab = 24;
 const patienceMs = 15_000;
 // A page that never answers would hold up everything after it.
 const limitMs = 420_000;
+const picturesMs = 60_000;
 const watchedFrames = 16;
 // The longest values stand in the field of an agent. The tokens page has whole cards in a column that an open sidebar
 // makes much narrower than the window.
@@ -76,6 +77,7 @@ const parts = (await readdir(join(root, "preview/demos")))
 const screens = [
   "",
   "tokens",
+  "screens",
   "chat",
   "chat/expenses",
   "chat/supplier",
@@ -157,12 +159,13 @@ function isThere(route: string): boolean {
   if (part === "chat") return has(".ui-chat-thread, [data-broken]");
   if (part === "") return has(".pv-main--opening");
   if (part === "tokens") return has(".pv-motion__durations");
+  if (part === "screens") return has(".pv-screens .pv-tile");
   return (
     document.querySelector(".pv-top__name")?.textContent === part &&
     has(
       view === "props"
         ? ".pv-part, [data-broken]"
-        : ".pv-section, .pv-example, [data-broken]",
+        : ".pv-section, .pv-example, .pv-screen, [data-broken]",
     )
   );
 }
@@ -221,6 +224,8 @@ async function lookAtMiddles(
     await page.evaluate((next) => {
       document.body.style.width = next;
     }, width);
+    // What works out its size from its room follows a frame later.
+    await page.evaluate(paintedTwice);
     for (const row of await page.evaluate(almostCentred, allowedOff))
       report(row);
     for (const row of await page.evaluate(unevenLines)) report(row);
@@ -260,6 +265,8 @@ async function visit(language: string, own: readonly string[]) {
     }, route);
     try {
       await page.waitForFunction(isThere, route, { timeout: patienceMs });
+      // What was built last asks for its letters when it is painted.
+      await page.evaluate(paintedTwice);
       await page.evaluate(() => document.fonts.ready);
       const broken = page.locator("[data-broken]");
       if ((await broken.count()) > 0) report(await broken.first().innerText());
@@ -289,12 +296,16 @@ async function visit(language: string, own: readonly string[]) {
       // On a phone `rings.ts` does it, for that takes a window of its own.
       if (language === "en" && parts.includes(route)) {
         await page.keyboard.press("Tab");
-        for (const ring of await page.evaluate(cutRings, ".pv-example *"))
+        for (const ring of await page.evaluate(
+          cutRings,
+          ":is(.pv-example, .pv-live) *",
+        ))
           report(ring);
       }
       // Last, for it leaves the parts turned. The tiles are looked at on their own, and a list of props has no rows.
       if (
         route !== "" &&
+        route !== "screens" &&
         !route.endsWith("/props") &&
         measuredMiddles.includes(language)
       )
@@ -463,11 +474,43 @@ async function lookAtTiles(language: SiteLanguage, report: Report) {
   standing.delete(name);
 }
 
+const namesWithoutPicture = () =>
+  [...document.querySelectorAll(".pv-screen-tile")]
+    .filter((tile) => tile.querySelector("[data-still]") === null)
+    .map((tile) => tile.querySelector("code")?.textContent);
+
+// Each screen is looked at on its own page in every language; here it has to come, and to leave nothing behind.
+async function lookAtPictures(report: Report) {
+  const name = "the pictures of #/screens";
+  standing.set(name, name);
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 40_000 },
+  });
+  const until = performance.now() + picturesMs;
+  try {
+    await page.goto(`${site.address}?lang=ja#/screens`);
+    await page.waitForSelector(".pv-screen-tile", { timeout: patienceMs });
+    let missing = await page.evaluate(namesWithoutPicture);
+    while (missing.length > 0 && performance.now() < until) {
+      await page.waitForTimeout(200);
+      missing = await page.evaluate(namesWithoutPicture);
+    }
+    if (missing.length > 0)
+      report(`#/screens: No picture of ${missing.join(", ")}`);
+    for (const leak of await page.evaluate(leaksOfTiles))
+      report(`#/screens: ${leak}`);
+  } catch (error) {
+    report(`#/screens: The pictures stop. ${String(error)}`);
+  }
+  await page.close();
+  standing.delete(name);
+}
+
 // As narrow as it can be drawn, with a few pixels less for the edge that gives, and in the drawer of a phone.
 async function lookAtSide(language: SiteLanguage, report: Report) {
   const name = `the sidebar (${language})`;
   standing.set(name, name);
-  const look = async (isPhone: boolean) => {
+  const look = async (isPhone: boolean, route: "tokens" | "screens") => {
     const page = await browser.newPage({
       viewport: isPhone
         ? { width: 390, height: 844 }
@@ -481,7 +524,7 @@ async function lookAtSide(language: SiteLanguage, report: Report) {
       localStorage.setItem("preview-open-groups", open);
       localStorage.setItem("preview-sidebar", '{"width":1}');
     }, JSON.stringify(sideGroups));
-    await page.goto(`${site.address}?lang=${language}#/tokens`);
+    await page.goto(`${site.address}?lang=${language}#/${route}`);
     if (isPhone) await page.locator(".pv-head__navigation button").click();
     await page.locator(".pv-side-group__row").first().waitFor();
     if (!isPhone)
@@ -491,11 +534,16 @@ async function lookAtSide(language: SiteLanguage, report: Report) {
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(paintedTwice);
     for (const row of await page.evaluate(unevenSideRows))
-      report(`#/ (${language}${isPhone ? ", phone" : ""}): ${row}`);
+      report(`#/${route} (${language}${isPhone ? ", phone" : ""}): ${row}`);
     await page.close();
   };
   try {
-    await Promise.all([look(false), look(true)]);
+    await Promise.all(
+      (["tokens", "screens"] as const).flatMap((route) => [
+        look(false, route),
+        look(true, route),
+      ]),
+    );
   } catch (error) {
     report(`#/ (${language}): The sidebar cannot be read. ${String(error)}`);
   }
@@ -793,12 +841,13 @@ await run([
   ["code-input", () => timed(followRing)],
   ["chat", async () => void (await watchThreads())],
 ]);
-await run(
-  completeLanguages.map((language): Job => [
+await run([
+  ...completeLanguages.map((language): Job => [
     "",
     () => timed((report) => lookAtTiles(language, report)),
   ]),
-);
+  ["screens", () => timed(lookAtPictures)],
+]);
 limit.refresh();
 for (const check of missed) await check((problem) => problems.add(problem));
 await browser.close();

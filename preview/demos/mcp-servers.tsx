@@ -867,7 +867,7 @@ function OneServer() {
     }));
   const group = { permissions, changed, onChange: change };
   return (
-    <div style={{ width: "100%", height: 760 }}>
+    <div style={{ width: "100%", height: "100dvh" }}>
       <Page>
         <PageHeader>
           <PageTitle

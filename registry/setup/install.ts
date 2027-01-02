@@ -25,6 +25,12 @@ import {
   type Step,
 } from "./update";
 import { gatherPageStyles, inlineStyles, pagesSheet } from "./pages-styles";
+import {
+  componentIn,
+  isScreenFile,
+  screenFileIn,
+  withPartsAt,
+} from "./screens";
 import { distTagOf, isEarlier } from "./versions";
 
 const recordName = "mochi.json";
@@ -41,6 +47,7 @@ export interface Record {
 
 interface Item {
   readonly name: string;
+  readonly type?: string;
   readonly registryDependencies?: readonly string[];
   readonly dependencies?: readonly string[];
   readonly files?: readonly {
@@ -161,6 +168,9 @@ export interface Listed extends Item {
   readonly categories?: readonly string[];
 }
 
+/** A whole screen and not a part. */
+export const isScreen = ({ type }: Listed) => type === "registry:block";
+
 /** All that can be added, with what each is for. */
 export function partsToAdd(from?: string): readonly Listed[] {
   const own = from === undefined ? ownEdition() : undefined;
@@ -200,7 +210,7 @@ function itemsAsked(
               (each) => each.includes(name) || name.includes(each),
             );
       throw new Refusal(
-        `mochi has no part ${name}.${near.length === 0 ? ` ${mochiCommand("npm", "list")} shows all.` : ` Did you mean ${near.slice(0, 5).join(", ")}?`}`,
+        `mochi has no part or screen ${name}.${near.length === 0 ? ` ${mochiCommand("npm", "list")} shows all.` : ` Did you mean ${near.slice(0, 5).join(", ")}?`}`,
       );
     }
     asked.set(name, item);
@@ -267,6 +277,8 @@ export interface Wish {
   /** Where the parts are, and where they go when files of others have their names there. */
   readonly folder: string;
   readonly otherFolder?: string | undefined;
+  /** Where the app has its components; the screens go into a folder there. */
+  readonly components?: string;
   /** A repository to read in place of what the package brings, and a commit of it. */
   readonly from?: string | undefined;
   readonly commit?: string | undefined;
@@ -275,6 +287,13 @@ export interface Wish {
   readonly packages: { readonly [name: string]: string };
   readonly isTrial: boolean;
   readonly nextPages?: boolean;
+}
+
+export interface Screen {
+  readonly file: string;
+  readonly component: string;
+  /** One that was there already belongs to the app. */
+  readonly isNew: boolean;
 }
 
 export interface Outcome {
@@ -287,6 +306,7 @@ export interface Outcome {
   readonly originals: string | undefined;
   readonly changes: readonly Change[];
   readonly packages: readonly string[];
+  readonly screens: readonly Screen[];
   readonly docs: readonly string[];
   readonly pagesStyles: boolean;
   readonly pagesStylesChanged: boolean;
@@ -399,6 +419,21 @@ export async function bring(wish: Wish): Promise<Outcome> {
     )
       ({ folder, record, copies, steps } = plan(wish.otherFolder));
 
+    const screens = asked.flatMap(({ files = [] }) =>
+      files
+        .filter(({ target }) => isScreenFile(target))
+        .map(({ path, target }) => {
+          const file = screenFileIn(wish.components ?? "components", target);
+          const code = library.textAt(library.commit, path) ?? "";
+          return {
+            file,
+            component: componentIn(code),
+            isNew: !existsSync(file),
+            text: withPartsAt(code, file, folder),
+          };
+        }),
+    );
+
     const left = [...copies.values()].flatMap(({ left: each }) => each ?? []);
     const firstLeft = earliest(library, left);
     const since =
@@ -430,9 +465,10 @@ export async function bring(wish: Wish): Promise<Outcome> {
           );
     const kept = new Set(stays);
     const packages = packagesToAdd(
-      [...items.values()].flatMap(({ files = [], dependencies = [] }) =>
-        files.some(({ target }) => kept.has(target.slice(4)))
-          ? dependencies
+      [...items.values()].flatMap((item) =>
+        item.files?.some(({ target }) => kept.has(target.slice(4))) === true ||
+        (isScreen(item) && asked.includes(item))
+          ? (item.dependencies ?? [])
           : [],
       ),
       versionIn(wish.packages),
@@ -474,6 +510,7 @@ export async function bring(wish: Wish): Promise<Outcome> {
         for (const { path, target } of files)
           if (target.startsWith("~/") && !existsSync(target.slice(2)))
             write(target.slice(2), library.textAt(library.commit, path) ?? "");
+      for (const { file, text, isNew } of screens) if (isNew) write(file, text);
       if (pages !== undefined) write(pagesPath, pages);
       write(join(folder, recordName), `${JSON.stringify(written, null, 2)}\n`);
     }
@@ -490,6 +527,7 @@ export async function bring(wish: Wish): Promise<Outcome> {
       originals,
       changes,
       packages,
+      screens,
       docs: asked.flatMap(({ docs }) => docs ?? []),
       pagesStyles,
       pagesStylesChanged: pages !== undefined,
@@ -507,7 +545,7 @@ const kinds = [
 
 /** What was done, or in a trial would be done, file by file where there is something to know. */
 export function reportOf(
-  { folder, steps, changes, since, originals }: Outcome,
+  { folder, steps, screens, changes, since, originals }: Outcome,
   isTrial: boolean,
 ): readonly string[] {
   const lines: string[] = [];
@@ -520,10 +558,22 @@ export function reportOf(
       `  ${names.length} ${names.length === 1 ? "file" : "files"} ${words}${isTrial || names.length <= 6 ? `: ${names.join(", ")}` : ""}`,
     );
   }
-  const list = (words: string, names: readonly string[]) => {
-    if (names.length > 0)
-      lines.push(words, ...names.map((each) => `    ${join(folder, each)}`));
+  const listPaths = (words: string, paths: readonly string[]) => {
+    if (paths.length > 0)
+      lines.push(words, ...paths.map((each) => `    ${each}`));
   };
+  const list = (words: string, names: readonly string[]) =>
+    listPaths(
+      words,
+      names.map((each) => join(folder, each)),
+    );
+  const screensThat = (isNew: boolean) =>
+    screens.filter((each) => each.isNew === isNew).map(({ file }) => file);
+  listPaths("  Screens added, yours from now on:", screensThat(true));
+  listPaths(
+    "  Screens that are there already, left as they are:",
+    screensThat(false),
+  );
   const merges = [...steps].flatMap(([name, step]) =>
     step.kind === "merge" ? [{ name, conflicts: step.conflicts }] : [],
   );

@@ -600,7 +600,7 @@ function Request() {
     text: t.setStatus(statuses[next]),
   });
   return (
-    <div style={{ width: "100%", height: 760 }}>
+    <div style={{ width: "100%", height: "100dvh" }}>
       <Page>
         <PageHeader>
           <PageTitle title={t.subject} />

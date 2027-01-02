@@ -167,7 +167,7 @@ function ChatList({ chats, current, onOpen, onCreate }: ChatListProps) {
         {found.length === 0 && <SidebarEmpty>{t.nothing}</SidebarEmpty>}
       </SidebarContent>
       <SidebarFooter>
-        <SidebarItem href="#/" icon={ArrowLeft}>
+        <SidebarItem href="#/screens" icon={ArrowLeft}>
           {t.back}
         </SidebarItem>
       </SidebarFooter>

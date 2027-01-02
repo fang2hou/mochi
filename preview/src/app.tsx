@@ -1,14 +1,5 @@
-import {
-  House,
-  Monitor,
-  Moon,
-  SwatchBook,
-  SlidersHorizontal,
-  Sun,
-} from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { AgentIcon } from "../../registry/ui/agent-icons";
-import { Badge } from "../../registry/ui/badge";
+import { Monitor, Moon, SlidersHorizontal, Sun } from "lucide-react";
+import { type ReactNode, useEffect } from "react";
 import { IconButton } from "../../registry/ui/button";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { Icon } from "../../registry/ui/icon";
@@ -21,190 +12,32 @@ import {
 import { pressClass } from "../../registry/ui/press";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarItem,
-  SidebarEmpty,
   SidebarInset,
   SidebarProvider,
-  SidebarSearch,
   SidebarTrigger,
-  useSidebar,
 } from "../../registry/ui/sidebar";
-import { Tooltip, TooltipProvider } from "../../registry/ui/tooltip";
-import {
-  componentCount,
-  demos,
-  demosIn,
-  findDemos,
-  groupNames,
-  isScreen,
-  zoneNames,
-  zones,
-  type Demo,
-} from "./demos";
-import { sideGroupOf } from "./groups";
+import { chatCode } from "./chat-code";
+import { componentCount } from "./demos";
 import { headTexts } from "./head-texts";
 import { textsIn, useLanguage, useTexts } from "./language";
 import { LanguageSwitch } from "./language-switch";
-import { loadsAhead, loadWhenIdle, nothingToLoad } from "./loading";
+import { loadWhenIdle, nothingToLoad } from "./loading";
 import { Mark, Wordmark } from "./mark";
+import { Navigation } from "./navigation";
 import { OpeningPage } from "./opening-page";
 import { RepositoryButton } from "./repository-button";
 import { FrameSkeleton, PageSkeleton } from "./page-skeletons";
-import { chatCode, codeFor, pageName, pageOf, propsCode } from "./pages";
+import { codeFor, pageName, pageOf, propsCode } from "./pages";
 import { PartPage } from "./part-page";
 import { useRoute, useShownRoute } from "./route";
-import { useOpenGroups } from "./open-groups";
-import { usePurposes } from "./purposes";
-import { SideGroup } from "./side-group";
+import { ScreenAlone } from "./screen-alone";
+import { ScreenPage } from "./screen-page";
+import { ScreensPage } from "./screens-page";
 import { leastSideWidths } from "./side-widths";
-import { groupSigns } from "./group-signs";
 import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
 import { frameTexts } from "./texts";
 import { TokensPage } from "./tokens-page";
-
-function Navigation() {
-  const [route] = useRoute().split("/");
-  const current = demos.find((demo) => demo.name === route);
-  const t = useTexts(frameTexts);
-  const language = useLanguage();
-  const names = useTexts(groupNames);
-  const zoneTitles = useTexts(zoneNames);
-  const { own, english } = usePurposes();
-  const [word, setWord] = useState("");
-  const searching = word.trim() !== "";
-  const found = searching ? findDemos(word, language, [own, english]) : [];
-  const parts = {
-    name: "parts",
-    rows: found.filter((demo) => !isScreen(demo)),
-  } as const;
-  const screens = { name: "screens", rows: found.filter(isScreen) } as const;
-  const [best] = found;
-  const results = (
-    best !== undefined && isScreen(best) ? [screens, parts] : [parts, screens]
-  ).filter(({ rows }) => rows.length > 0);
-  const { setOpen } = useSidebar();
-  const { open, toggle } = useOpenGroups(current && sideGroupOf(current));
-  const list = useRef<HTMLDivElement>(null);
-
-  const linkTo = (demo: Demo) => (
-    <SidebarItem
-      key={demo.name}
-      className={searching ? "pv-side-found" : "pv-side-group__row"}
-      href={`#/${demo.name}`}
-      current={demo === current}
-      trailing={<code>{demo.name}</code>}
-      description={searching ? own?.[demo.name]?.use : undefined}
-      {...loadsAhead(demo.code)}
-    >
-      {textsIn(demo.title, language)}
-    </SidebarItem>
-  );
-
-  const rowOf = (demo: Demo) => ({
-    name: demo.name,
-    link: (
-      <Tooltip
-        key={demo.name}
-        label={own?.[demo.name]?.use}
-        side="right"
-        disabled={own === undefined}
-      >
-        {linkTo(demo)}
-      </Tooltip>
-    ),
-  });
-
-  return (
-    <Sidebar className="pv-nav">
-      <SidebarSearch
-        focusKey="/"
-        label={t.search}
-        value={word}
-        onValueChange={(next) => {
-          setWord(next);
-          list.current
-            ?.closest(".ui-scroll-area__viewport")
-            ?.scrollTo({ top: 0 });
-        }}
-        onKeyDown={(event) => {
-          const first = results[0]?.rows[0];
-          if (
-            event.key !== "Enter" ||
-            event.nativeEvent.isComposing ||
-            first === undefined
-          )
-            return;
-          location.hash = `#/${first.name}`;
-          setOpen(false);
-        }}
-      />
-      <SidebarContent ref={list} className="pv-side-list">
-        {searching ? (
-          results.length === 0 ? (
-            <SidebarEmpty>{t.nothingFound(word.trim())}</SidebarEmpty>
-          ) : (
-            results.map(({ name, rows }) => (
-              <SidebarGroup key={name} heading={zoneTitles[name]}>
-                {rows.map(linkTo)}
-              </SidebarGroup>
-            ))
-          )
-        ) : (
-          <TooltipProvider>
-            <SidebarGroup>
-              <SidebarItem
-                href="#/"
-                icon={House}
-                current={
-                  current === undefined &&
-                  route !== "tokens" &&
-                  route !== "chat"
-                }
-              >
-                {t.overview}
-              </SidebarItem>
-              <SidebarItem
-                href="#/tokens"
-                icon={SwatchBook}
-                current={route === "tokens"}
-              >
-                {t.tokens}
-              </SidebarItem>
-              <SidebarItem
-                href="#/chat"
-                icon={AgentIcon}
-                trailing={<Badge>{t.example}</Badge>}
-                current={route === "chat"}
-                {...loadsAhead(chatCode)}
-              >
-                {t.chat}
-              </SidebarItem>
-            </SidebarGroup>
-            {zones.map((zone) => (
-              <SidebarGroup key={zone.name} heading={zoneTitles[zone.name]}>
-                {zone.groups.map((group) => (
-                  <SideGroup
-                    key={group}
-                    heading={names[group]}
-                    icon={groupSigns[group]}
-                    current={current?.name}
-                    open={open.includes(group)}
-                    onToggle={() => toggle(group)}
-                    rows={demosIn(group).map(rowOf)}
-                  />
-                ))}
-              </SidebarGroup>
-            ))}
-          </TooltipProvider>
-        )}
-      </SidebarContent>
-    </Sidebar>
-  );
-}
 
 const speeds = [
   { value: "1", label: "1x" },
@@ -334,7 +167,7 @@ export function App() {
   const leavesSheet = leaves && !leavesFrame && page.kind !== next.kind;
   const ChatPage = useLazyModule(chats ? chatCode : nothingToLoad);
   const Samples = useLazyModule(
-    page.kind === "part" ? page.demo.code : nothingToLoad,
+    "demo" in page ? page.demo.code : nothingToLoad,
   );
   useEffect(() => loadWhenIdle([propsCode, chatCode]), []);
   useEffect(() => {
@@ -344,6 +177,8 @@ export function App() {
       .querySelector("meta[name=description]")
       ?.setAttribute("content", description(componentCount));
   }, [language]);
+  if (page.kind === "alone")
+    return <ScreenAlone demo={page.demo} Samples={Samples ?? undefined} />;
   return (
     <SidebarProvider
       collapsible
@@ -388,6 +223,15 @@ export function App() {
                         asked={asked}
                         leaves={leaves}
                       />
+                    ) : page.kind === "screen" ? (
+                      <ScreenPage
+                        demo={page.demo}
+                        Samples={Samples ?? undefined}
+                        asked={asked}
+                        leaves={leaves}
+                      />
+                    ) : page.kind === "screens" ? (
+                      <ScreensPage />
                     ) : page.kind === "tokens" ? (
                       <TokensPage />
                     ) : (

@@ -634,7 +634,7 @@ function Plans() {
     ? plans.toSorted((a, b) => Number(b.id === best) - Number(a.id === best))
     : plans;
   return (
-    <div style={{ height: 760 }}>
+    <div style={{ height: "100dvh" }}>
       <Page>
         <ScrollArea style={{ flex: 1 }}>
           <main
