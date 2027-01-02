@@ -61,13 +61,40 @@
     clear: both;
   }
 
-  /* The ground of a whole block goes into the room around it, so that room is never smaller than between two passages. */
+  /* The ground of a whole block goes into the room around it, which is as large above it as below. */
   .ui-proposed-changes[data-form="paragraph"] :is(h1, h2, h3, h4) + * {
     margin-block-start: 1em;
   }
 
-  .ui-proposed-changes[data-form="paragraph"] li:has([data-hand]) {
-    margin-block: var(--space-8);
+  /* Without motion everything has a transition of no time, and the room would come a frame after the page was held. */
+  .ui-proposed-changes[data-form="paragraph"] :is(p, li, blockquote) {
+    transition-property: none;
+  }
+
+  .ui-proposed-changes[data-form="paragraph"]
+    :is(p, li, blockquote):has([data-hand]) {
+    margin-block-start: var(--space-12);
+  }
+
+  .ui-proposed-changes[data-form="paragraph"] li:has([data-hand="seat"]) {
+    margin-block-end: var(--space-8);
+  }
+
+  .ui-proposed-changes[data-form="paragraph"]
+    :is(p, li, blockquote):has([data-hand="other"]):not(
+      :has([data-hand="seat"])
+    ) {
+    margin-block-end: var(--space-12);
+  }
+
+  /* The line of a row would cut it from its own buttons. */
+  .ui-proposed-changes[data-form="paragraph"] tr:has([data-hand="seat"]) > * {
+    border-block-end-color: transparent;
+  }
+
+  /* With both values in one cell the old one gives way, or the table would be wider than the text. */
+  .ui-proposed-changes td .ui-changed-text[data-whole] > del {
+    white-space: normal;
   }
 
   .ui-proposed-changes[data-form="paragraph"] .ui-change-foot {

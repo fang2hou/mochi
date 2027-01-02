@@ -28,4 +28,4 @@ Files: `change-mark.tsx`, `change-mark.css`. Comes with: `button`, `change-conte
   - `ownText?: string`: Overrides the default text for the badge on a manually written passage.
   - `children?: ReactNode`: Custom content shown instead of plain text, such as table rows containing `ChangedText`.
 
-Also exports: `blockOf`, `wordsAround(mark: HTMLElement)`.
+Also exports: `blockOf`, `listsAround(block: HTMLElement): readonly HTMLElement[]`, `wordsAround(mark: HTMLElement)`.

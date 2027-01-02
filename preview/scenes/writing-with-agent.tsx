@@ -35,7 +35,7 @@ export default function WritingWithAgentScene() {
         </p>
         <p className="pv-plain-words__after">{t.after}</p>
         <Button
-          tone="secondary"
+          tone="primary"
           size="compact"
           tabIndex={-1}
           leading={<Icon icon={Check} size={14} />}

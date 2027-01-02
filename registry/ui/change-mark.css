@@ -204,11 +204,14 @@
     flex: 1 1 auto;
   }
 
-  .ui-change-card[data-form="paragraph"]
-    .ui-change-card__end
-    > .ui-change-card__tools,
   .ui-change-card__foot > .ui-change-card__tools {
     margin-inline-start: -6px;
+  }
+
+  @media (width >= 600px) {
+    .ui-change-card[data-form="paragraph"] .ui-change-card__tools {
+      margin-inline-start: -6px;
+    }
   }
 
   .ui-change-card__buttons {
@@ -233,8 +236,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 var(--space-3);
+    gap: 0 var(--space-6);
     color: var(--color-text-2);
+  }
+
+  /* In a line of its own its word begins where the text does. */
+  .ui-change-card__together > .ui-button {
+    margin-inline-start: -11px;
   }
 
   /* The small tools stand beside the reason, and the two buttons fill the row below. */

@@ -1661,7 +1661,7 @@ test.concurrent("the caret stays by its digit in a grouped number", () =>
 );
 
 test.concurrent(
-  "the words in hand keep their place, and the focus goes on with them",
+  "the words in hand keep their place in a whole passage, and the focus goes on with them",
   () =>
     on("changes in text", async (page) => {
       const mark = (id: string) => page.locator(`[data-change="${id}"]`);
@@ -1675,6 +1675,15 @@ test.concurrent(
       await card.waitFor();
       await page.waitForTimeout(400);
       expect(await topOf("second")).toBe(second);
+      expect(
+        await mark("second").evaluate(
+          (each) =>
+            each.parentElement?.querySelector(".ui-change-card") === null &&
+            each.parentElement.nextElementSibling?.querySelector(
+              ".ui-change-card",
+            ) !== null,
+        ),
+      ).toBe(true);
       await page.keyboard.press("Escape");
       await card.waitFor({ state: "detached" });
       expect(await mark("second").getAttribute("aria-expanded")).toBe("false");

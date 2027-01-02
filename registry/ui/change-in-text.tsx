@@ -17,7 +17,7 @@ import {
   ChangesInTextContext,
   type ChangesInText,
 } from "./change-context";
-import { blockOf, ChangeMark, wordsAround } from "./change-mark";
+import { blockOf, ChangeMark, listsAround, wordsAround } from "./change-mark";
 import { still } from "./glide";
 import { classes } from "./part";
 import { linesOf } from "./selected-lines";
@@ -114,6 +114,9 @@ function bodiesOf(rows: readonly SheetRow[]): readonly (readonly SheetRow[])[] {
   return bodies;
 }
 
+const insetOf = (box: HTMLElement) =>
+  Number.parseFloat(getComputedStyle(box).getPropertyValue("--change-inset"));
+
 // The ground of a whole block, with as much room around the letters above and below as at the sides.
 function groundsOf(
   box: HTMLElement,
@@ -121,9 +124,7 @@ function groundsOf(
   seat: string | undefined,
   fromBox: (rect: DOMRect) => SheetRow,
 ): readonly (readonly SheetRow[])[] {
-  const inset = Number.parseFloat(
-    getComputedStyle(box).getPropertyValue("--change-inset"),
-  );
+  const inset = insetOf(box);
   const blocks = new Map<HTMLElement, boolean>();
   for (const mark of marks) {
     const block = blockOf(mark) ?? mark;
@@ -136,13 +137,7 @@ function groundsOf(
     ".ui-change-card:not([data-closing])",
   );
   return [...blocks].map(([block, isSeat]) => {
-    let frame = block;
-    for (
-      let list = block.closest<HTMLElement>("ul, ol");
-      list !== null && box.contains(list);
-      list = list.parentElement?.closest<HTMLElement>("ul, ol") ?? null
-    )
-      frame = list;
+    const frame = listsAround(block).at(-1) ?? block;
     const { lineHeight, fontSize } = getComputedStyle(block);
     const leading =
       (Number.parseFloat(lineHeight) - Number.parseFloat(fontSize)) / 2;
@@ -432,7 +427,7 @@ export function ProposedChanges({
       .join("");
     const way = threadOf(
       signs.filter(({ inHand }) => inHand),
-      edge - corner,
+      edge - (form === "paragraph" ? insetOf(box) : corner),
     );
     return () => {
       for (const { sign, inline, block, covered } of signs) {
@@ -522,31 +517,33 @@ export function ProposedChanges({
     const [upper, lower] = isPage
       ? [0, scroller.clientHeight]
       : [view.top, view.bottom];
-    const card = box.querySelector(
-      ".ui-change-card:not([data-closing]) .ui-change-card__inside",
-    );
-    let to = from;
-    if (isOther && current !== undefined) {
+    const card = box.querySelector(".ui-change-card:not([data-closing])");
+    // Asked anew on the way, for the card learns only then how many lines it has.
+    const placeOf = () => {
+      if (!isOther || current === undefined) return from;
       const words = held.getBoundingClientRect();
       const whole =
         form === "paragraph"
           ? (blockOf(held)?.getBoundingClientRect() ?? words)
           : words;
+      const below = card?.getBoundingClientRect().top ?? words.bottom;
+      const inside = card?.querySelector(".ui-change-card__inside");
       const end =
         from +
-        (whole.bottom - words.top) +
-        (card?.getBoundingClientRect().height ?? 0) +
+        (below - words.top) +
+        (inside?.getBoundingClientRect().height ?? 0) +
         clearBelow;
-      to = Math.max(
+      return Math.max(
         upper + clear + (words.top - whole.top),
         from - Math.max(0, end - lower),
       );
-    }
+    };
     cancelAnimationFrame(frame.current);
     const begun = performance.now();
     const hold = (share: number) => {
       const off =
-        held.getBoundingClientRect().top - (from + (to - from) * eased(share));
+        held.getBoundingClientRect().top -
+        (from + (placeOf() - from) * eased(share));
       if (Math.abs(off) > 0.5) scroller.scrollTop += off;
       read()?.();
     };

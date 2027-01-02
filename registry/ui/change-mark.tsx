@@ -46,7 +46,20 @@ export const blockOf = (words: HTMLElement) =>
     "tr, p, li, h1, h2, h3, h4, blockquote, dd, figcaption",
   );
 
-// Where the foot of a change stands in the form `paragraph`: after the whole block, or at the end of a row of a list.
+// From the inside out, as far as the text goes.
+export function listsAround(block: HTMLElement): readonly HTMLElement[] {
+  const list = block.parentElement?.closest<HTMLElement>(
+    "ul, ol, .ui-proposed-changes",
+  );
+  return list === null ||
+    list === undefined ||
+    list.matches(".ui-proposed-changes")
+    ? []
+    : [list, ...listsAround(list)];
+}
+
+// Where the foot of a change stands in the form `paragraph`: after the whole block, or at the end of a row of a list,
+// and always as wide as the text.
 function useFoot(words: HTMLElement | null) {
   const [foot, setFoot] = useState<HTMLElement>();
   useLayoutEffect(() => {
@@ -55,8 +68,13 @@ function useFoot(words: HTMLElement | null) {
     const made = block.ownerDocument.createElement("div");
     made.className = "ui-change-foot";
     made.contentEditable = "false";
-    if (block.matches("li")) block.append(made);
-    else block.after(made);
+    if (block.matches("li")) {
+      let indent = 0;
+      for (const list of listsAround(block))
+        indent += Number.parseFloat(getComputedStyle(list).paddingInlineStart);
+      made.style.marginInlineStart = `${-indent}px`;
+      block.append(made);
+    } else block.after(made);
     setFoot(made);
     return () => {
       made.remove();
@@ -141,7 +159,7 @@ export function ChangeMark({
       data-change={id}
       data-seat={seat}
       data-kind={kind}
-      data-hand={isInHand || undefined}
+      data-hand={isInHand ? (isSeat ? "seat" : "other") : undefined}
       data-lit={inText.lit === id || undefined}
       data-working={working || undefined}
       onPointerEnter={({ pointerType }) => {
