@@ -828,7 +828,7 @@
   "Overrides the default text for the accessible name of the title input.": "覆寫標題輸入框無障礙名稱的預設文字。",
   "Maximum number of characters allowed in the title.": "標題允許的字元數上限。",
   "Side-by-side pane track sizes as `grid-template-columns`.": "並排窗格的軌道尺寸，格式同 `grid-template-columns`。",
-  "Minimum pane width before stacking vertically: 180 (`narrow`), 240 (`regular`), or 320 px (`wide`).": "改為垂直堆疊前的最小窗格寬度：180（`narrow`）、240（`regular`）或 320 px（`wide`）。",
+  "Minimum pane width before stacking vertically: `narrow` is 180 px, `regular` is 240 px, and `wide` is 320 px.": "改為垂直堆疊前的最小窗格寬度：180（`narrow`）、240（`regular`）或 320 px（`wide`）。",
   "The current 1-based page number.": "目前頁碼（從 1 開始）。",
   "The total number of pages.": "總頁數。",
   "Called with the 1-based page number when a page is selected.": "選取頁面時呼叫，並傳入頁碼（從 1 開始）。",

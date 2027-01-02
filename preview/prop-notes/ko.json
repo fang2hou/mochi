@@ -828,7 +828,7 @@
   "Overrides the default text for the accessible name of the title input.": "제목 입력란 접근성 이름의 기본 문구를 재정의합니다.",
   "Maximum number of characters allowed in the title.": "제목에 허용되는 최대 글자 수입니다.",
   "Side-by-side pane track sizes as `grid-template-columns`.": "`grid-template-columns` 형식의 나란히 놓인 패널 트랙 크기입니다.",
-  "Minimum pane width before stacking vertically: 180 (`narrow`), 240 (`regular`), or 320 px (`wide`).": "세로로 쌓이기 전 패널의 최소 너비입니다. 180(`narrow`), 240(`regular`), 또는 320 px(`wide`)입니다.",
+  "Minimum pane width before stacking vertically: `narrow` is 180 px, `regular` is 240 px, and `wide` is 320 px.": "세로로 쌓이기 전 패널의 최소 너비입니다. 180(`narrow`), 240(`regular`), 또는 320 px(`wide`)입니다.",
   "The current 1-based page number.": "1부터 시작하는 현재 페이지 번호입니다.",
   "The total number of pages.": "전체 페이지 수입니다.",
   "Called with the 1-based page number when a page is selected.": "페이지를 선택했을 때 1부터 시작하는 페이지 번호를 인자로 호출됩니다.",

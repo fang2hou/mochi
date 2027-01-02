@@ -13,7 +13,7 @@ Files: `page.tsx`, `page.css`. Comes with: `part`, `scroll-area`.
 - `Page`: plus the props of `<div>`
 - `PageBody`: plus the props of `<div>` and `render`
   - `columns?: string`: Side-by-side pane track sizes as `grid-template-columns`.
-  - `minColumnWidth?: "narrow" | "regular" | "wide"`: Minimum pane width before stacking vertically: 180 (`narrow`), 240 (`regular`), or 320 px (`wide`).
+  - `minColumnWidth?: "narrow" | "regular" | "wide"`: Minimum pane width before stacking vertically: `narrow` is 180 px, `regular` is 240 px, and `wide` is 320 px.
 - `PageColumn`: plus the props of `<div>`
 - `CenteredPage`: plus the props of `<main>`
 
