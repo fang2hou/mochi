@@ -16,6 +16,7 @@ import { cutCorners } from "./cut-corners";
 import { cutFields } from "./cut-fields";
 import { cutLabels } from "./cut-labels";
 import { cutLights, holdLights } from "./cut-light";
+import { cutRings } from "./cut-rings";
 import { flashesOver } from "./flashes";
 import { offCentre } from "./ink-centre";
 import { leaksOfTiles } from "./leaks";
@@ -283,6 +284,12 @@ async function visit(language: string, own: readonly string[]) {
         for (const part of await page.evaluate(restless, watchedFrames))
           report(part);
         atRest = false;
+      }
+      // On a phone `rings.ts` does it, for that takes a window of its own.
+      if (language === "en" && parts.includes(route)) {
+        await page.keyboard.press("Tab");
+        for (const ring of await page.evaluate(cutRings, ".pv-example *"))
+          report(ring);
       }
       // Last, for it leaves the parts turned. The tiles are looked at on their own, and a list of props has no rows.
       if (

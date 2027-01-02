@@ -90,7 +90,11 @@ export function VersionList({
   );
   return (
     <div {...rest} className={classes("ui-version-list", className)}>
-      <ScrollArea viewportProps={{ style: { marginInlineEnd: 0 } }}>
+      <ScrollArea
+        viewportProps={{
+          style: { marginInlineEnd: "calc(var(--scroll-reach-inline) * -1)" },
+        }}
+      >
         <ol aria-label={text.label} className="ui-version-list__versions">
           {versions.map(({ id, name, at, byAgent, extent }) => (
             <li key={id}>

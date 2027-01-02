@@ -17,10 +17,23 @@ export interface CardProps extends Omit<SurfaceProps, "radius"> {
   readonly size?: "regular" | "large" | "small";
 }
 
+// One length for all sides is also what the parts in the card reckon with. Two or more are for the box alone.
+function withPadding(style: CardProps["style"]): CardProps["style"] {
+  const padding = typeof style === "object" ? style.padding : undefined;
+  if (padding === undefined || /\s(?![^(]*\))/.test(String(padding).trim()))
+    return style;
+  return {
+    "--card-padding":
+      typeof padding === "number" ? `${padding}px` : padding.trim(),
+    ...style,
+  } as CSSProperties;
+}
+
 export function Card({
   size = "regular",
   className,
   render = <section />,
+  style,
   ...rest
 }: CardProps) {
   return (
@@ -31,6 +44,7 @@ export function Card({
         size !== "regular" && `ui-card--${size}`,
         className,
       )}
+      style={withPadding(style)}
       {...rest}
     />
   );

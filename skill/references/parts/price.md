@@ -20,9 +20,14 @@ Files: `price.tsx`, `price.css`. Comes with: `money-format`, `part`, `text-morph
   - `from?: boolean`: Says that it is the lowest of several prices.
   - `per?: string`: What one gets for it, after the amount: “per month”, “per 100 g”.
   - `size?: "small" | "regular" | "large"`: `large` for the price of a page, `regular` for a card, `small` for a row.
+  - `variants?: readonly Pick<PriceProps, "amount" | "before">[]`: Every price it shows in turn, as with a switch of the period. It keeps the height of the tallest.
   - `nowLabel?: string | undefined`: Your own words for the price of now, for a screen reader.
   - `beforeLabel?: string | undefined`: Your own words for the former price, for a screen reader.
   - `fromText?: string`: Your own words for a lowest price, with `{amount}` in the place of the amount.
+
+## Types
+
+- `PriceProps`: `{ amount: number | string; currency?: string; locale?: string; before?: number | string | undefined; from?: boolean; per?: string; size?: "small" | "regular" | "large"; variants?: readonly Pick<PriceProps, "amount" | "before">[]; nowLabel?: string | undefined; beforeLabel?: string | undefined; fromText?: string }`
 
 ## Sample
 

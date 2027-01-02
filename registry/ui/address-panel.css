@@ -42,6 +42,8 @@
   }
 
   .ui-address-panel__scroll {
+    --scroll-reach-block: 0px;
+    --scroll-reach-inline: 0px;
     --scroll-fade-top: 28px;
     --scroll-fade-bottom: 28px;
     --scroll-track-inset: -14px;
