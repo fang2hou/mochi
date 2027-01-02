@@ -1903,3 +1903,17 @@ test.each(["chrome", "webkit"] as const)(
       { engine },
     ),
 );
+
+test("answers given earlier are there at once, in the words of the questions", () =>
+  on(
+    "earlier answers",
+    async (page) => {
+      expect(await page.getByRole("listitem").allInnerTexts()).toEqual([
+        "Which train?\nThe night train",
+        "What should the hotel have?\nA short walk\nA quiet room",
+        "Anything else?\nSkipped",
+      ]);
+      expect(await page.getByRole("button").count()).toBe(0);
+    },
+    { options: { reducedMotion: "no-preference" } },
+  ));

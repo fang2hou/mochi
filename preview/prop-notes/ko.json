@@ -961,6 +961,7 @@
   "The ordered list of questions, each with an `id`, prompt text, and options.": "각각 `id`, 질문 문구, 선택지를 가진 순서가 있는 질문 목록입니다.",
   "Called with the answers keyed by question ID. Skipped questions are omitted, and `text` holds a free-form response.": "질문 ID를 키로 하는 답변을 인자로 호출됩니다. 건너뛴 질문은 생략되며 `text`에는 자유 입력 응답이 담깁니다.",
   "The initial answers keyed by question ID, when uncontrolled.": "비제어 상태일 때 질문 ID를 키로 하는 초기 답변입니다.",
+  "The answers given earlier, keyed by question ID, such as those of a saved conversation. Shows their summary from the start in place of the questions.": "저장된 대화 등에서 이전에 받은 답변으로, 질문 ID를 키로 합니다. 질문 대신 처음부터 답변 요약을 표시합니다.",
   "Closes the questionnaire when the user replies with a chat message instead. Forward that message to the agent as the answer.": "사용자가 대신 채팅 메시지로 답했을 때 질문 카드를 닫습니다. 해당 메시지를 답변으로 에이전트에 전달하세요.",
   "Overrides the default text for the heading above the answers summary before submission.": "제출 전 답변 요약 위의 제목 기본 문구를 재정의합니다.",
   "Overrides the default label of the submit button.": "제출 버튼의 기본 레이블을 재정의합니다.",

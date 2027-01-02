@@ -961,6 +961,7 @@
   "The ordered list of questions, each with an `id`, prompt text, and options.": "それぞれ `id` ・質問文・選択肢を持つ、順序付きの質問リストです。",
   "Called with the answers keyed by question ID. Skipped questions are omitted, and `text` holds a free-form response.": "質問IDをキーとする回答を引数に呼ばれます。スキップされた質問は含まれず、自由記述の回答は `text` に入ります。",
   "The initial answers keyed by question ID, when uncontrolled.": "非制御時の、質問IDをキーとする初期回答です。",
+  "The answers given earlier, keyed by question ID, such as those of a saved conversation. Shows their summary from the start in place of the questions.": "保存済みの会話などで以前に受け取った、質問IDをキーとする回答です。質問の代わりに、最初から回答の一覧を表示します。",
   "Closes the questionnaire when the user replies with a chat message instead. Forward that message to the agent as the answer.": "ユーザーが代わりにチャットメッセージで返答したときに質問フォームを閉じます。そのメッセージを回答としてエージェントに転送してください。",
   "Overrides the default text for the heading above the answers summary before submission.": "送信前の回答一覧の上にある見出しのデフォルトテキストを上書きします。",
   "Overrides the default label of the submit button.": "送信ボタンのデフォルトラベルを上書きします。",

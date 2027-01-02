@@ -961,6 +961,7 @@
   "The ordered list of questions, each with an `id`, prompt text, and options.": "依序排列的問題清單，每題包含 `id`、題目文字與選項。",
   "Called with the answers keyed by question ID. Skipped questions are omitted, and `text` holds a free-form response.": "送出時呼叫，傳入以題目 ID 為鍵值的作答內容。略過的題目不會包含在內，自由填答內容則存於 `text`。",
   "The initial answers keyed by question ID, when uncontrolled.": "非受控時，以題目 ID 為鍵值的初始作答內容。",
+  "The answers given earlier, keyed by question ID, such as those of a saved conversation. Shows their summary from the start in place of the questions.": "先前提交的回答，以題目 ID 為鍵值，例如來自已儲存的對話。一開始就顯示回答摘要，不再顯示題目。",
   "Closes the questionnaire when the user replies with a chat message instead. Forward that message to the agent as the answer.": "當使用者改以對話訊息回覆時關閉問卷。請將該則訊息作為回答轉交給 Agent。",
   "Overrides the default text for the heading above the answers summary before submission.": "覆寫送出前作答摘要上方標題的預設文字。",
   "Overrides the default label of the submit button.": "覆寫送出按鈕的預設標籤。",

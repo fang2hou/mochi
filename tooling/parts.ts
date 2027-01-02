@@ -820,7 +820,7 @@ const id = toast.add({
     not: "past actions logged in the chat (`agent-steps`).",
   },
   questionnaire: {
-    use: "Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`).",
+    use: "Step-by-step clarifying questions from an agent (single choice, multi-select, or free text) with review before submit. Choice lists include a custom-answer row, and sending from the `composer` below also resolves the prompt (`closed`). `answers` shows what was answered earlier, such as in a saved conversation.",
     not: "confirming an action (`approval`) or a regular form (`field`).",
   },
   "model-picker": {

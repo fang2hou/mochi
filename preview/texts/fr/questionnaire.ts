@@ -13,6 +13,9 @@ export default {
     filled: "Réponses préremplies",
     filledNote:
       "Préremplissez les réponses connues via defaultAnswers pour ne laisser que la relecture et l’envoi.",
+    earlier: "Réponses précédentes",
+    earlierNote:
+      "Transmettez les réponses enregistrées à answers pour afficher leur résumé à la réouverture d’une conversation.",
     only: "Choix fermés",
     onlyNote:
       "Masquez la ligne de saisie libre lorsque la réponse doit obligatoirement figurer parmi les options.",

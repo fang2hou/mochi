@@ -961,6 +961,7 @@
   "The ordered list of questions, each with an `id`, prompt text, and options.": "Liste ordonnée des questions, chacune avec un `id`, un intitulé et des options.",
   "Called with the answers keyed by question ID. Skipped questions are omitted, and `text` holds a free-form response.": "Appelé avec les réponses indexées par identifiant de question. Les questions passées sont omises et `text` contient une réponse libre.",
   "The initial answers keyed by question ID, when uncontrolled.": "Réponses initiales indexées par identifiant de question, en mode non contrôlé.",
+  "The answers given earlier, keyed by question ID, such as those of a saved conversation. Shows their summary from the start in place of the questions.": "Réponses données précédemment, indexées par identifiant de question, par exemple celles d’une conversation enregistrée. Affiche d’emblée leur résumé à la place des questions.",
   "Closes the questionnaire when the user replies with a chat message instead. Forward that message to the agent as the answer.": "Ferme le questionnaire lorsque l’utilisateur répond plutôt par un message dans le chat. Transmettre ce message à l’agent comme réponse.",
   "Overrides the default text for the heading above the answers summary before submission.": "Remplace le texte par défaut du titre au-dessus du récapitulatif des réponses avant l’envoi.",
   "Overrides the default label of the submit button.": "Remplace le libellé par défaut du bouton d’envoi.",

@@ -62,6 +62,11 @@ export interface QuestionnaireProps extends Omit<
   /** The initial answers keyed by question ID, when uncontrolled. */
   readonly defaultAnswers?: Answers;
   /**
+   * The answers given earlier, keyed by question ID, such as those of a saved conversation. Shows their summary from
+   * the start in place of the questions.
+   */
+  readonly answers?: Answers | undefined;
+  /**
    * Closes the questionnaire when the user replies with a chat message instead. Forward that message to the agent as
    * the answer.
    */
@@ -276,6 +281,7 @@ export function Questionnaire({
   questions,
   onSubmit,
   defaultAnswers = {},
+  answers: given,
   closed = false,
   summaryTitle,
   submitLabel,
@@ -393,15 +399,17 @@ export function Questionnaire({
       ]),
     ),
   );
-  const answers = answersIn(questions, drafts);
+  const answers = given ?? answersIn(questions, drafts);
   const [place, setPlace] = useState<Place>({ at: 0, fromSummary: false });
   const [forward, setForward] = useState(true);
-  const [sent, setSent] = useState(false);
+  const [hasSent, setSent] = useState(false);
+  const sent = hasSent || given !== undefined;
+  const [isStill] = useState(sent);
   const id = useId();
   const result = useRef<HTMLParagraphElement>(null);
   const moved = useRef(false);
   const content = useGrowing();
-  const { at } = place;
+  const at = given === undefined ? place.at : questions.length;
   const titleId = `${id}-title`;
   const alone = questions.length === 1;
   const answeredElsewhere = closed && !sent;
@@ -425,24 +433,24 @@ export function Questionnaire({
     setForward(ahead);
     setPlace(next);
   };
-  const submit = (given: Answers) => {
+  const submit = (final: Answers) => {
     moved.current = true;
     setSent(true);
-    onSubmit(given);
+    onSubmit(final);
   };
   // One answer alone needs no second look; it is sent and stays to be read.
-  const goOn = (given: Answers) => {
+  const goOn = (final: Answers) => {
     go(placeAfter(place, questions.length), true);
-    if (alone) submit(given);
+    if (alone) submit(final);
   };
   const next = () => {
     if (answered) goOn(answers);
   };
   const skip = () => {
     if (question === undefined) return;
-    const given = without(drafts, question.id);
-    setDrafts(given);
-    goOn(answersIn(questions, given));
+    const rest = without(drafts, question.id);
+    setDrafts(rest);
+    goOn(answersIn(questions, rest));
   };
   const nextOnEnter = (event: KeyboardEvent) => {
     if (
@@ -470,6 +478,7 @@ export function Questionnaire({
       aria-label={answeredElsewhere ? text.closed : undefined}
       {...rest}
       className={classes("ui-questionnaire ui-lined", className)}
+      data-still={isStill || undefined}
     >
       <div className="ui-questionnaire__stage">
         <div ref={content} className="ui-questionnaire__content">
@@ -510,7 +519,11 @@ export function Questionnaire({
                     {question === undefined ? (
                       <ul className="ui-questionnaire__summary">
                         {questions.map((each, index) => {
-                          const given = answers[each.id];
+                          const answer = answers[each.id];
+                          const words =
+                            answer === undefined
+                              ? []
+                              : answerWords(each, answer);
                           return (
                             <li key={each.id}>
                               <span className="ui-questionnaire__asked">
@@ -518,28 +531,28 @@ export function Questionnaire({
                               </span>
                               <span
                                 className="ui-questionnaire__given"
-                                data-skipped={given === undefined || undefined}
+                                data-skipped={words.length === 0 || undefined}
                               >
-                                {given === undefined
+                                {words.length === 0
                                   ? text.skipped
-                                  : answerWords(each, given).map(
-                                      (words, line) => (
-                                        <span key={line}>{words}</span>
-                                      ),
-                                    )}
+                                  : words.map((each, line) => (
+                                      <span key={line}>{each}</span>
+                                    ))}
                               </span>
-                              <Button
-                                tone="quiet"
-                                size="compact"
-                                aria-label={`${text.edit} ${each.question}`}
-                                className="ui-questionnaire__edit"
-                                inert={sent}
-                                onClick={() =>
-                                  go({ at: index, fromSummary: true }, false)
-                                }
-                              >
-                                {text.edit}
-                              </Button>
+                              {!(isStill && sent) && (
+                                <Button
+                                  tone="quiet"
+                                  size="compact"
+                                  aria-label={`${text.edit} ${each.question}`}
+                                  className="ui-questionnaire__edit"
+                                  inert={sent}
+                                  onClick={() =>
+                                    go({ at: index, fromSummary: true }, false)
+                                  }
+                                >
+                                  {text.edit}
+                                </Button>
+                              )}
                             </li>
                           );
                         })}

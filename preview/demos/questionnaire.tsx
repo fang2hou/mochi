@@ -26,6 +26,9 @@ export const texts = defineTexts({
     severalNote: "1問ずつ回答し、最後に一覧で確認してから送信します。",
     filled: "初期値あり",
     filledNote: "defaultAnswers を指定しておくと、確認するだけで送信できます。",
+    earlier: "過去の回答",
+    earlierNote:
+      "保存した回答を answers に渡すと、会話を開き直したときに回答内容が表示されます。",
     only: "選択肢のみ",
     onlyNote: "定型の回答が必要な質問では、自由記述の入力欄を省けます。",
     closed: "入力欄からの回答",
@@ -67,6 +70,8 @@ export const texts = defineTexts({
     severalNote: "按步骤依次选择，提交前可以统一检查和修改。",
     filled: "预设答案",
     filledNote: "Agent 已知的信息可预先填入，用户核对后直接提交。",
+    earlier: "以往的回答",
+    earlierNote: "把保存的回答传给 answers，重新打开对话时会直接显示回答汇总。",
     only: "固定选项",
     onlyNote: "需要明确二选一时，可关闭底部的自定义填写项。",
     closed: "直接输入回复",
@@ -109,6 +114,9 @@ export const texts = defineTexts({
     filled: "Pre-filled answers",
     filledNote:
       "Pre-fill known answers with defaultAnswers so the user only needs to review and submit.",
+    earlier: "Earlier answers",
+    earlierNote:
+      "Pass saved answers to show their summary when a conversation is opened again.",
     only: "Options only",
     onlyNote:
       "Hide the custom-answer row when users have to pick from the listed choices.",
@@ -300,6 +308,50 @@ function Filled() {
   );
 }
 
+function Earlier() {
+  const t = useTexts(texts);
+  return (
+    <Questionnaire
+      style={{ width: 560 }}
+      questions={[
+        {
+          id: "transport",
+          question: t.transport,
+          note: t.transportNote,
+          kind: "single",
+          options: [
+            { value: "morning", label: t.morning, note: t.morningNote },
+            { value: "evening", label: t.evening, note: t.eveningNote },
+            { value: "plane", label: t.plane },
+          ],
+        },
+        {
+          id: "hotel",
+          question: t.hotel,
+          kind: "multiple",
+          placeholder: t.hotelMore,
+          options: [
+            { value: "near", label: t.near },
+            { value: "breakfast", label: t.breakfast },
+            { value: "quiet", label: t.quiet },
+          ],
+        },
+        {
+          id: "wishes",
+          question: t.wishes,
+          kind: "text",
+          optional: true,
+        },
+      ]}
+      answers={{
+        transport: { chosen: ["evening"], text: "" },
+        hotel: { chosen: ["near", "quiet"], text: t.gym },
+      }}
+      onSubmit={(answers) => console.log(answers)}
+    />
+  );
+}
+
 function OnlyOptions() {
   const t = useTexts(texts);
   return (
@@ -396,6 +448,7 @@ export default function QuestionnaireDemo() {
       <Example title={t.text} of={OwnWords} />
       <Example title={t.several} note={t.severalNote} of={Several} />
       <Example title={t.filled} note={t.filledNote} of={Filled} />
+      <Example title={t.earlier} note={t.earlierNote} of={Earlier} />
       <Example title={t.only} note={t.onlyNote} of={OnlyOptions} />
       <Example title={t.closed} note={t.closedNote} of={AnsweredBelow} />
     </Examples>

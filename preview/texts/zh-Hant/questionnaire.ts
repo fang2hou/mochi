@@ -11,6 +11,8 @@ export default {
     filled: "預填答案",
     filledNote:
       "透過 defaultAnswers 預先帶入已知答案，使用者只需檢查即可送出。",
+    earlier: "先前的回答",
+    earlierNote: "將已儲存的回答傳入 answers，重新開啟對話時會直接顯示摘要。",
     only: "僅限固定選項",
     onlyNote: "必須從既有選項擇一時，可隱藏自訂回答列。",
     closed: "已在訊息中回覆",

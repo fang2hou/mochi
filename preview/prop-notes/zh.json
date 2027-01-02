@@ -961,6 +961,7 @@
   "The ordered list of questions, each with an `id`, prompt text, and options.": "有序的问题列表，每项包含 `id`、提问文本和选项。",
   "Called with the answers keyed by question ID. Skipped questions are omitted, and `text` holds a free-form response.": "提交时调用，传入按问题 ID 索引的答案对象。跳过的问题不含在内，`text` 字段保存自由填写的回答。",
   "The initial answers keyed by question ID, when uncontrolled.": "非受控时按问题 ID 索引的初始答案。",
+  "The answers given earlier, keyed by question ID, such as those of a saved conversation. Shows their summary from the start in place of the questions.": "此前已提交的回答，以问题 ID 为键，例如来自已保存的对话。从一开始就显示回答汇总，不再显示问题。",
   "Closes the questionnaire when the user replies with a chat message instead. Forward that message to the agent as the answer.": "当用户改为直接发送聊天消息作答时关闭追问表单。请将该消息作为回答转发给 Agent。",
   "Overrides the default text for the heading above the answers summary before submission.": "覆盖提交前答案汇总上方标题的默认文案。",
   "Overrides the default label of the submit button.": "覆盖提交按钮的默认标签。",
