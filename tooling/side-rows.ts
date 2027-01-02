@@ -7,7 +7,9 @@ export function unevenSideRows(): readonly string[] {
     ),
   ];
   const [first] = rows;
-  const sides = document.querySelector(".pv-side-switch .ui-segmented__row");
+  const sides = [
+    ...document.querySelectorAll(".pv-side-switch .ui-segmented__item"),
+  ];
   if (first === undefined) return ["The sidebar has no rows"];
   const seen = rows.flatMap((row) => {
     const code = row.querySelector("code");
@@ -20,7 +22,11 @@ export function unevenSideRows(): readonly string[] {
   });
   const areShown = seen.some(({ isShown }) => isShown);
   return [
-    ...(sides === null || sides.scrollWidth > sides.clientWidth
+    ...(sides.length !== 2 ||
+    sides.some((side) => {
+      const words = side.querySelector(".ui-bold-room");
+      return words === null || words.scrollWidth > side.clientWidth - 8;
+    })
       ? ["The sidebar has no room for the names of its two sides"]
       : []),
     ...rows.flatMap((row) => {

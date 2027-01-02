@@ -1287,7 +1287,9 @@ function Writing() {
         onUndo: undo,
       })}
     >
-      <Page style={{ background: "var(--color-surface)" }}>
+      <Page
+        style={{ "--surface-color": "var(--color-surface)" } as CSSProperties}
+      >
         <PageHeader>
           <PageTitle title={t.file} />
           <PageHeaderActions>

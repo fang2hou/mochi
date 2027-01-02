@@ -32,7 +32,9 @@
 
 .pv-page-skeleton .pv-screen__frame {
   flex: 1;
+  margin-inline-end: 16px;
   overflow: clip;
+  border: 1px solid var(--color-border);
   border-radius: var(--surface-radius-card);
   corner-shape: squircle;
 }
@@ -146,6 +148,10 @@
     border: 1px solid var(--color-border);
     border-radius: var(--surface-radius-card);
     corner-shape: squircle;
+  }
+
+  .pv-page-skeleton .pv-screen__frame {
+    margin-inline-end: 0;
   }
 
   .pv-screen-page .pv-top__tools .ui-icon-button {

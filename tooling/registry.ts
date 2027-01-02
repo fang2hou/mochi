@@ -51,7 +51,10 @@ problems.push(
   ...unexplainedProps(files),
   ...formerUses(files, formerFiles(files)),
   ...formerUses(demoSources, formerFiles(files)),
-  ...sceneProblems(await sources("preview/scenes", "*"), new Set(demos.keys())),
+  ...sceneProblems(
+    await sources("preview/scenes", "*"),
+    new Set([...demos.keys(), "chat"]),
+  ),
 );
 
 const manifest = (await Bun.file(join(root, "package.json")).json()) as {

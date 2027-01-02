@@ -168,7 +168,7 @@ export function ScreenShape() {
   return (
     <div className="pv-page">
       <div className="pv-screen__stage">
-        <div className="pv-screen__frame ui-lined">
+        <div className="pv-screen__frame">
           <LiveShape />
         </div>
       </div>
