@@ -1,37 +1,14 @@
-import { afterAll, beforeAll, expect, test } from "bun:test";
-import { join } from "node:path";
-import { type Browser, chromium, webkit } from "playwright-core";
+import { expect, test } from "bun:test";
+import { enginesForTests } from "./browser-hooks";
 
-let script = "";
-let sheet = "";
-const browsers: Partial<Record<"chrome" | "webkit", Browser>> = {};
-
-beforeAll(async () => {
-  const [built, chrome, safari] = await Promise.all([
-    Bun.build({
-      entrypoints: [join(import.meta.dir, "reading-bar-page.tsx")],
-      target: "browser",
-    }),
-    chromium.launch({ channel: "chrome" }),
-    webkit.launch(),
-  ]);
-  for (const file of built.outputs) {
-    if (file.path.endsWith(".css")) sheet += await file.text();
-    else script += await file.text();
-  }
-  browsers.chrome = chrome;
-  browsers.webkit = safari;
-}, 30_000);
-afterAll(() =>
-  Promise.all(Object.values(browsers).map((each) => each.close())),
-);
+const built = enginesForTests("reading-bar-page.tsx");
 
 async function filledAt(
   engine: "chrome" | "webkit",
   width: number,
   { still = false, isOlder = false } = {},
 ) {
-  const page = await browsers[engine]!.newPage({
+  const page = await built.browsers[engine]!.newPage({
     viewport: { width, height: 800 },
     reducedMotion: still ? "reduce" : "no-preference",
   });
@@ -41,8 +18,8 @@ async function filledAt(
     });
   await page.goto("about:blank");
   await page.setContent("<div id=root></div>");
-  await page.addStyleTag({ content: sheet });
-  await page.addScriptTag({ content: script, type: "module" });
+  await page.addStyleTag({ content: built.sheet });
+  await page.addScriptTag({ content: built.script, type: "module" });
   await page.waitForSelector("article");
   const result = await page.evaluate(async () => {
     const find = (name: string) => document.querySelector<HTMLElement>(name)!;

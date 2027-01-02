@@ -1,13 +1,8 @@
-import { afterAll, beforeAll, expect, test } from "bun:test";
-import {
-  type Browser,
-  findBrowser,
-  startBrowser,
-  type Tab,
-} from "../registry/setup/browser";
+import { expect, test } from "bun:test";
 import { asideTexts } from "./aside-texts";
 import { bareSigns } from "./bare-signs";
 import { brokenValues } from "./broken-values";
+import { tabForTests } from "./browser-hooks";
 import { clippedTexts } from "./clipped-texts";
 import { crossingWords } from "./crossing-words";
 import { cutRings } from "./cut-rings";
@@ -19,16 +14,7 @@ import { sharedForms } from "./shared-forms";
 import { almostCentred } from "./true-middle";
 import { unevenLines } from "./uneven-lines";
 
-let browser: Browser;
-let tab: Tab;
-
-beforeAll(async () => {
-  const path = findBrowser(process.cwd());
-  if (path === undefined) throw new Error("No browser to measure in");
-  browser = startBrowser(path);
-  tab = await browser.open();
-});
-afterAll(() => browser.close());
+const tab = tabForTests();
 
 // Each picture is wrong with the first style and right with the second.
 async function both(

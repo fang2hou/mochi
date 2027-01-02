@@ -1,30 +1,16 @@
-import { afterAll, beforeAll, expect, test } from "bun:test";
+import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import {
-  type Browser,
-  findBrowser,
-  startBrowser,
-  type Tab,
-} from "../registry/setup/browser";
 import { CodeInput, type CodeInputProps } from "../registry/ui/code-input";
 import { Field, FieldMessage } from "../registry/ui/field";
+import { tabForTests } from "./browser-hooks";
 
-let browser: Browser;
-let tab: Tab;
+const tab = tabForTests();
 
 const sheets = ["tokens", "base", "field", "code-input"].map((name) =>
   readFileSync(join(import.meta.dir, `../registry/ui/${name}.css`), "utf8"),
 );
-
-beforeAll(async () => {
-  const path = findBrowser(process.cwd());
-  if (path === undefined) throw new Error("No browser to measure in");
-  browser = startBrowser(path);
-  tab = await browser.open();
-});
-afterAll(() => browser.close());
 
 // How far the boxes, and the error with its sign, stand off the middle of their field.
 async function offMiddle(width: number, props: CodeInputProps) {
