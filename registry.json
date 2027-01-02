@@ -59,6 +59,7 @@
         "fang2hou/mochi/card-pattern",
         "fang2hou/mochi/carousel",
         "fang2hou/mochi/carousel-stops",
+        "fang2hou/mochi/change-in-text",
         "fang2hou/mochi/chart",
         "fang2hou/mochi/chart-reading",
         "fang2hou/mochi/chart-shape",
@@ -1617,6 +1618,36 @@
           "path": "registry/ui/carousel-stops.ts",
           "type": "registry:ui",
           "target": "@ui/carousel-stops.ts"
+        }
+      ]
+    },
+    {
+      "name": "change-in-text",
+      "type": "registry:ui",
+      "title": "change-in-text",
+      "description": "Holds the words in hand in their place while a change opens, closes or is exchanged, and draws the one sheet under them and their card; used by proposed-change.",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/glide",
+        "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/part",
+        "fang2hou/mochi/selected-lines",
+        "fang2hou/mochi/sheet-shape",
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/thread-path",
+        "fang2hou/mochi/together",
+        "fang2hou/mochi/use-joined-ref"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/change-in-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/change-in-text.tsx"
+        },
+        {
+          "path": "registry/ui/change-in-text.css",
+          "type": "registry:ui",
+          "target": "@ui/change-in-text.css"
         }
       ]
     },
@@ -5163,19 +5194,30 @@
       "name": "proposed-change",
       "type": "registry:ui",
       "title": "Proposed change",
-      "description": "A change an agent proposes in running text, to accept or keep as is in its place, and a bar for several that belong together.",
+      "description": "Changes an agent proposes in running text. In a ProposedChanges each is a quiet mark, and the one in hand opens with its reason and buttons under its words; places with one id belong together. Keep room in the margin for the signs (--change-sign-at), and pass changeKeys to onKeyDown around text and panel. ChangeSlot opens a card below a table row or a heading. By itself ProposedChange is a card. What acts on all changes stands in ChangeSummary, and ChangeList names them in a panel.",
       "categories": ["evidence"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
         "fang2hou/mochi/agent-icons",
         "fang2hou/mochi/badge",
         "fang2hou/mochi/button",
+        "fang2hou/mochi/change-in-text",
+        "fang2hou/mochi/content-transition",
         "fang2hou/mochi/icon",
+        "fang2hou/mochi/input",
+        "fang2hou/mochi/is-composing",
+        "fang2hou/mochi/kbd",
+        "fang2hou/mochi/locale",
+        "fang2hou/mochi/marked-text",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/presence",
         "fang2hou/mochi/press",
+        "fang2hou/mochi/rest-unseen",
         "fang2hou/mochi/text-difference",
         "fang2hou/mochi/text-morph",
+        "fang2hou/mochi/textarea",
         "fang2hou/mochi/theme",
+        "fang2hou/mochi/tooltip",
         "fang2hou/mochi/ui-text"
       ],
       "files": [

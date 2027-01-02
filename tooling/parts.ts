@@ -919,7 +919,7 @@ const id = toast.add({
     not: "small source numbers in an answer (`citation`), or single values (`agent-field`).",
   },
   "proposed-change": {
-    use: "A change an agent proposes in running text, to accept or keep as is in its place, and a bar for several that belong together.",
+    use: "Changes an agent proposes in running text. In a `ProposedChanges` each is a quiet mark, and the one in hand opens with its reason and buttons under its words; places with one `id` belong together. Keep room in the margin for the signs (`--change-sign-at`), and pass `changeKeys` to `onKeyDown` around text and panel. `ChangeSlot` opens a card below a table row or a heading. By itself `ProposedChange` is a card. What acts on all changes stands in `ChangeSummary`, and `ChangeList` names them in a panel.",
     not: "changed files (`file-changes`), or permission for an action (`approval`).",
   },
   timeline: {
@@ -992,6 +992,9 @@ const id = toast.add({
   },
   "sheet-shape": {
     use: "Outline of a sheet that is one body with the lines of a sentence, and where it ends without cutting a line; used by `traced-text`.",
+  },
+  "change-in-text": {
+    use: "Holds the words in hand in their place while a change opens, closes or is exchanged, and draws the one sheet under them and their card; used by `proposed-change`.",
   },
   "selected-lines": {
     use: "The lines a selection covers, and which of their corners are round; used by `selection-drawing`.",

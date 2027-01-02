@@ -10,6 +10,7 @@ export default {
     "holiday-stay": "Séjour de vacances",
     appointment: "Rendez-vous",
     "document-making": "Création de documents",
+    "writing-with-agent": "Écrire avec un agent",
     files: "Fichiers",
     "support-request": "Demande d’assistance",
     "help-center": "Centre d’aide",

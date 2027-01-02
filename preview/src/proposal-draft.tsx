@@ -182,6 +182,7 @@ export function ProposalDraft({
         bar: (
           <div className="pv-proposal__summary">
             <ChangeSummary
+              form="bar"
               title={t.wishes[suggested.wish].label}
               places={suggested.open.map((id) => ({ id, label: t.places[id] }))}
               outcome={outcomeOf(suggested.wish)}

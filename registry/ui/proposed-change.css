@@ -28,10 +28,17 @@
     text-underline-offset: 4px;
   }
 
+  /* One object: the words, the reason and the buttons lie on one ground. */
   .ui-proposed-change {
+    --section-air: var(--space-7);
+
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-5);
     min-width: 0;
+    padding: var(--section-air);
+    border-radius: var(--block-radius, var(--surface-radius-inside));
+    corner-shape: squircle;
+    background: var(--color-popover);
     font-size: var(--text-body);
     line-height: var(--leading-heading);
     animation: ui-change-comes var(--duration-screen) var(--ease);
@@ -84,6 +91,303 @@
     margin-inline-start: auto;
   }
 
+  /* A passage in the text that the agent would change: it can be read over, and its sign stands in the margin. */
+  .ui-change-mark {
+    border-radius: var(--radius-tag);
+    outline: none;
+    transition: background-color var(--fade-out);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Its sign goes by the text as a whole. */
+  .ui-change-mark.ui-touch {
+    position: static;
+  }
+
+  .ui-change-mark[role="button"] {
+    cursor: pointer;
+  }
+
+  /* An area out of the flow would add nothing and narrow it in Safari before 27. */
+  .ui-change-mark.ui-touch::before {
+    content: none;
+  }
+
+  .ui-change-mark__words {
+    transition: color var(--fade-out);
+  }
+
+  .ui-change-mark[data-kind]:not([data-hand]) > .ui-change-mark__words {
+    text-decoration: underline 1.5px var(--color-ai-line);
+    text-underline-offset: 0.3em;
+  }
+
+  .ui-change-mark[data-kind]:focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 2px;
+  }
+
+  .ui-change-mark[data-lit]:not([data-hand]) {
+    background: var(--color-ai-tint);
+  }
+
+  /* In the line its passage begins in, at the edge of the text. */
+  .ui-change-mark__sign {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    margin-block-start: calc((1lh - 20px) / 2);
+    inset-inline-start: var(--change-sign-at, -42px);
+    border-radius: var(--radius-button-tiny);
+    corner-shape: squircle;
+    background: var(--color-ai-tint);
+    color: var(--color-ai);
+    font-size: inherit;
+    transition:
+      background-color var(--fade-out),
+      color var(--fade-out);
+  }
+
+  .ui-change-mark__sign[data-covered] {
+    visibility: hidden;
+  }
+
+  .ui-change-mark[data-lit] > .ui-change-mark__sign {
+    background: var(--color-ai-selected);
+  }
+
+  .ui-change-mark[data-hand] > .ui-change-mark__sign {
+    z-index: 1;
+    background: var(--color-hit-current);
+    color: var(--color-on-hit);
+  }
+
+  .ui-change-mark__place {
+    color: var(--color-ai);
+    font-size: var(--text-note);
+    font-weight: 500;
+  }
+
+  .ui-change-mark[data-working] {
+    cursor: default;
+  }
+
+  .ui-change-mark[data-working] > :not(.ui-beside-words) {
+    animation: ui-change-works 900ms var(--ease-move) infinite alternate;
+  }
+
+  .ui-change-mark[data-hand] .ui-changed-text > ins,
+  .ui-change-card .ui-changed-text > ins {
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+    text-decoration-color: var(--color-hit-current);
+  }
+
+  /* It grows from no height to its own, and the lines below it with it. */
+  .ui-change-card {
+    --block-radius: var(--surface-radius-inside);
+    --surface-color: var(--color-popover);
+
+    display: grid;
+    grid-template-rows: 1fr;
+    margin-block-end: var(--space-5);
+    margin-inline: calc(var(--space-6) * -1);
+    color: var(--color-text);
+    font-size: var(--text-note);
+    font-weight: 400;
+    line-height: var(--leading-note);
+    text-align: start;
+    white-space: normal;
+    transition:
+      grid-template-rows var(--duration-screen) var(--ease-move),
+      margin-block-end var(--duration-screen) var(--ease-move),
+      opacity var(--duration-screen) var(--ease);
+  }
+
+  .ui-change-card[data-form="bar"] {
+    width: fit-content;
+    max-width: calc(100% + var(--space-6) * 2);
+  }
+
+  .ui-change-card[data-closing] {
+    grid-template-rows: 0fr;
+    margin-block-end: 0;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--duration-screen) var(--ease-move),
+      margin-block-end var(--duration-screen) var(--ease-move),
+      opacity var(--duration-pop-out) var(--ease);
+  }
+
+  @starting-style {
+    .ui-change-card {
+      grid-template-rows: 0fr;
+      margin-block-end: 0;
+      opacity: 0;
+    }
+  }
+
+  .ui-change-card__fold {
+    min-height: 0;
+    overflow: visible clip;
+  }
+
+  .ui-change-card__inside {
+    padding: var(--space-3) var(--space-6) var(--space-6);
+  }
+
+  .ui-change-card[data-form="bar"] .ui-change-card__inside {
+    padding-block: var(--space-3);
+  }
+
+  .ui-change-card__lines {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  /* As large as the text around it, for one weighs the new words against the old ones. */
+  .ui-change-card__words {
+    color: var(--color-text-strong);
+    font-size: var(--prose-size, var(--text-body));
+    line-height: 1.7;
+  }
+
+  .ui-change-card__foot,
+  .ui-change-card__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .ui-change-card__tools {
+    display: flex;
+    flex: none;
+    gap: var(--group-gap);
+  }
+
+  .ui-change-card__foot > .ui-change-card__tools {
+    margin-inline-start: -6px;
+  }
+
+  .ui-change-card__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--group-gap);
+    margin-inline-start: auto;
+  }
+
+  .ui-change-card__row > .ui-proposed-change__reason {
+    flex: 0 1 auto;
+  }
+
+  .ui-change-card__together {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-3);
+    color: var(--color-text-2);
+  }
+
+  .ui-change-list {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-note);
+    line-height: var(--leading-note);
+  }
+
+  .ui-change-list__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    transition: background-color var(--fade-out);
+  }
+
+  .ui-change-list__row[data-lit] {
+    background: var(--color-ai-tint);
+  }
+
+  .ui-change-list__row[data-hand] {
+    background: var(--color-accent-tint);
+    color: var(--color-on-accent-tint);
+  }
+
+  .ui-change-list__place {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+    min-height: 36px;
+    padding: var(--space-3) var(--space-5);
+    border: 0;
+    border-radius: inherit;
+    corner-shape: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .ui-change-list__place:disabled {
+    color: var(--color-text-2);
+    cursor: default;
+  }
+
+  .ui-change-list__place:focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: -2px;
+  }
+
+  .ui-change-list__sign {
+    flex: none;
+    color: var(--color-ai);
+  }
+
+  .ui-change-list__row[data-hand] .ui-change-list__sign {
+    color: inherit;
+  }
+
+  .ui-change-list__row:not([data-state="open"]) .ui-change-list__sign {
+    color: var(--color-text-3);
+  }
+
+  .ui-change-list__row[data-state="taken"] .ui-change-list__sign {
+    color: var(--color-success);
+  }
+
+  .ui-change-list__label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-change-list__state {
+    flex: none;
+    color: var(--color-text-3);
+    font-size: var(--text-label);
+  }
+
+  .ui-change-list__row[data-hand] .ui-change-list__state {
+    color: inherit;
+  }
+
+  .ui-change-list__undo {
+    margin-inline-end: var(--space-2);
+  }
+
   .ui-change-summary {
     display: flex;
     flex-wrap: wrap;
@@ -94,9 +398,46 @@
     line-height: var(--leading-note);
   }
 
+  .ui-change-summary[data-form="card"] {
+    --section-air: var(--space-7);
+
+    padding: var(--section-air);
+    border-radius: var(--block-radius, var(--surface-radius-inside));
+    corner-shape: squircle;
+    background: var(--color-popover);
+  }
+
+  .ui-change-summary[data-steps] {
+    flex-wrap: nowrap;
+    gap: var(--space-6);
+  }
+
+  .ui-change-summary__steps {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .ui-change-summary__count {
+    min-width: 5ch;
+    color: var(--color-text-strong);
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+  }
+
   .ui-change-summary__text {
     flex: 1 1 240px;
     min-width: 0;
+  }
+
+  .ui-change-summary[data-steps] > .ui-change-summary__text {
+    flex-basis: 0;
+  }
+
+  .ui-change-summary[data-steps] > .ui-change-summary__actions {
+    flex: none;
   }
 
   .ui-change-summary__title {
@@ -164,6 +505,22 @@
     }
   }
 
+  @media (width < 600px) {
+    .ui-change-summary[data-steps] > .ui-change-summary__text {
+      display: none;
+    }
+
+    .ui-change-card__foot > .ui-change-card__tools {
+      margin-inline-end: auto;
+    }
+  }
+
+  @keyframes ui-change-works {
+    to {
+      opacity: 0.45;
+    }
+  }
+
   @keyframes ui-change-comes {
     from {
       opacity: 0;
@@ -171,8 +528,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-proposed-change {
+    .ui-proposed-change,
+    .ui-change-mark[data-working] > * {
       animation: none;
+    }
+
+    .ui-change-card {
+      transition: none;
     }
   }
 }

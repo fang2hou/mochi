@@ -81,6 +81,11 @@ import { heldParts } from "./held-page";
 import { tell, told } from "./told";
 import "../registry/ui/tokens.css";
 import "../registry/ui/base.css";
+import {
+  changeKeys,
+  ProposedChange,
+  ProposedChanges,
+} from "../registry/ui/proposed-change";
 
 // A ref with a clean-up of its own, as React lets a project write one.
 const followed = (name: string) => () => {
@@ -277,7 +282,53 @@ function FilledFields() {
   );
 }
 
+function ChangesInText() {
+  const [current, setCurrent] = useState<string>();
+  const [taken, setTaken] = useState<readonly string[]>([]);
+  const ids = ["first", "second", "third"];
+  const open = ids.filter((id) => !taken.includes(id));
+  const take = (id: string) => {
+    setTaken([...taken, id]);
+    setCurrent(open[open.indexOf(id) + 1]);
+  };
+  return (
+    <div
+      onKeyDown={changeKeys({
+        onNext: () => setCurrent(open[current ? open.indexOf(current) + 1 : 0]),
+        onTake: () => current && take(current),
+      })}
+    >
+      <div id="view" style={{ height: 240, overflowY: "auto" }}>
+        <ProposedChanges
+          current={current}
+          onCurrentChange={setCurrent}
+          style={{ width: 320, padding: "40px 40px 400px" }}
+        >
+          {ids.map((id) => (
+            <p key={id}>
+              Before it.{" "}
+              <ProposedChange
+                id={id}
+                unit="sentence"
+                before={`The ${id} sentence as it was, over more than one line.`}
+                after={`The ${id} one.`}
+                reason="Shorter."
+                editable
+                state={taken.includes(id) ? "taken" : "open"}
+                onTake={() => take(id)}
+                onLeave={() => setCurrent(undefined)}
+              />{" "}
+              After it.
+            </p>
+          ))}
+        </ProposedChanges>
+      </div>
+    </div>
+  );
+}
+
 export const cases = {
+  "changes in text": () => <ChangesInText />,
   "cut title": () => (
     <Card size="small" style={{ width: 160 }}>
       <CardTitle lines={1} trailing={<Badge>New</Badge>}>

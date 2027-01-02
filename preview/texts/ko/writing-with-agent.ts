@@ -1,0 +1,141 @@
+import type { FurtherTexts } from "../../src/define-texts";
+
+export default {
+  texts: {
+    example: "안내문을 더 짧고 친근하게 다듬기",
+    file: "상담 시간 변경 안내",
+    gap: " ",
+    byWords: false,
+    count: (count: number) => `전체 ${count}자`,
+    words: {
+      title: "고객 상담 운영 시간 변경에 관한 안내",
+      greeting:
+        "평소 저희 서비스에 보내 주시는 각별한 성원에 깊이 감사드립니다.",
+      why: "문의 증가에 대응하고자 ",
+      nameFirst: "고객상담지원센터",
+      whyEnd: " 운영 방식을 개편하였습니다.",
+      hoursHeading: "변경 내용",
+      fromBefore: "2월 3일(수)",
+      from: "부로",
+      fromAfter:
+        " 상담 시간이 1시간 늘어나며, 토요일에도 전화 상담이 가능합니다.",
+      saturday: "운영하지 않음",
+      asksHeading: "이용 안내",
+      busy: "변경 직후 3일간은 전화 연결이 지연될 것으로 예상됩니다.",
+      urgent: "급하신 경우 ",
+      nameSecond: "고객상담지원센터",
+      urgentEnd: " 채팅을 이용해 주십시오.",
+      contract:
+        "계약 내용 변경을 희망하시는 경우 1월 29일(금)까지 신청하여 주시기 바랍니다.",
+      detour:
+        "아울러 이번 개편에 이르게 된 상세 경위는 지면 관계상 본 안내문에서 생략함을 양해하여 주시기 바랍니다.",
+      sorry:
+        "연말에 전화를 오래 기다리시게 한 점, 담당자 모두 정말 죄송하게 생각하고 있습니다.",
+      reply: "",
+      closing: "앞으로도 변함없는 관심과 성원을 부탁드립니다.",
+    },
+    table: "상담 시간",
+    day: "요일",
+    until: "2월 2일까지",
+    since: "2월 3일부터",
+    weekdays: "월–금",
+    weekdaysUntil: "9:00–18:00",
+    weekdaysSince: "9:00–19:00",
+    saturdays: "토",
+    saturdaysSince: "10:00–17:00",
+    sundays: "일·공휴일",
+    closed: "휴무",
+    changes: {
+      title: {
+        label: "제목",
+        after: "상담 시간이 길어집니다",
+        reason: "제목만 보아도 무엇이 바뀌는지 알 수 있습니다.",
+        again: "이제 토요일에도 전화 주세요",
+      },
+      greeting: {
+        label: "첫인사",
+        after: "늘 이용해 주셔서 감사합니다.",
+        reason: "틀에 박힌 인사를 평소 쓰는 말로 바꿨습니다.",
+        again: "늘 감사합니다.",
+      },
+      name: {
+        label: "상담 창구 이름(2곳)",
+        after: "고객센터",
+        reason: "고객용 페이지에서 쓰는 이름과 맞췄습니다.",
+      },
+      from: {
+        label: "‘부로’를 ‘부터’로",
+        after: "부터",
+        reason: "말할 때 쓰는 표현에 더 가깝습니다.",
+      },
+      saturday: {
+        label: "표: 토요일 칸",
+        after: "휴무",
+        reason: "바로 아래 ‘일·공휴일’과 표기를 맞췄습니다.",
+      },
+      detour: {
+        label: "경위 생략을 알리는 단락",
+        after: "",
+        reason: "생략한다는 말만 있는 단락이라 없어도 괜찮습니다.",
+      },
+      sorry: {
+        label: "연말 사과",
+        after: "연말에 전화를 오래 기다리시게 해서 죄송합니다.",
+        reason: "줄인다면 이렇게 쓸 수 있습니다.",
+        again: "연말에 오래 기다리셨지요. 죄송합니다.",
+      },
+      reply: {
+        label: "문의 방법 단락",
+        after:
+          "궁금한 점은 이 메일에 바로 답장해 주세요. 영업일 기준 하루 안에 답변드리겠습니다.",
+        reason: "다 읽고 나서 어디에 물어보면 되는지 알 수 있습니다.",
+        again: "궁금한 점은 이 메일에 답장해 주세요.",
+      },
+    },
+    shorter: {
+      busy: "변경 후 3일 동안은 전화 연결이 늦어질 수 있습니다.",
+      contract: "계약을 변경하시려면 1월 29일(금)까지 연락해 주세요.",
+      closing: "앞으로도 잘 부탁드립니다.",
+    },
+    wish: "더 짧고 친근하게 고쳐 줘",
+    steps: [
+      "안내문을 끝까지 읽었습니다",
+      "지난 안내문 2건의 말투를 확인했습니다",
+      "고칠 곳 8곳을 정리했습니다",
+    ],
+    running: "안내문을 읽는 중",
+    ran: "다 읽고 제안을 정리했습니다",
+    answer:
+      "8곳의 수정을 제안했습니다. 딱딱한 표현을 풀고, 없어도 되는 단락 하나를 뺐습니다. 직접 쓰신 문장은 ‘모두 반영’을 눌러도 바뀌지 않습니다.",
+    chat: "에이전트",
+    askAgent: "에이전트에게 맡기기",
+    close: "닫기",
+    placeholder: "고치고 싶은 점을 입력하세요",
+    onlyHere: "본문에서 고칠 곳을 선택하시면 그 부분만 다시 쓰겠습니다.",
+    short: "더 짧게",
+    soft: "더 부드럽게",
+    how: "어떻게 고칠까요?",
+    passage: "선택한 부분 다시 쓰기",
+    asked: (passage: string, how: string) => `‘${passage}’ ${how}`,
+    rewritten: "다시 썼습니다. 본문에서 확인해 주세요.",
+    rewrittenReason: "선택하신 부분만 고쳤습니다.",
+    asItIs: "이미 충분히 짧습니다. 더 줄이면 뜻이 달라져서 그대로 두었습니다.",
+    open: (count: number) => `남은 제안 ${count}개`,
+    apart: "직접 쓴 문장은 따로 확인",
+    leaveAll: "모두 그대로 두기",
+    done: (taken: number, left: number) =>
+      left === 0
+        ? `${taken}곳을 반영했습니다.`
+        : `${taken}곳을 반영하고 ${left}곳은 그대로 두었습니다.`,
+    unchanged: "본문은 그대로입니다.",
+    back: "수정 전으로 되돌리기",
+    wentBack: "수정 전 본문으로 되돌렸습니다.",
+    versions: "버전 기록",
+    original: "수정 전",
+    revised: "더 짧고 친근하게",
+    returned: "수정 전으로 되돌림",
+    looking: "이전 버전을 보고 있습니다",
+    toLatest: "최신 버전으로",
+    bringBack: "이 버전 복원",
+  },
+} satisfies FurtherTexts<typeof import("../../demos/writing-with-agent")>;

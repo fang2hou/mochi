@@ -1,0 +1,49 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* The sheet lies under the text, so no word is ever covered. */
+  .ui-proposed-changes {
+    position: relative;
+    min-width: 0;
+    isolation: isolate;
+    outline: none;
+  }
+
+  .ui-proposed-changes__ground {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    overflow: visible;
+    filter: drop-shadow(var(--shadow-floating));
+    pointer-events: none;
+  }
+
+  .ui-proposed-changes__ground > path {
+    fill: var(--color-popover);
+    stroke: var(--color-hit-current);
+    stroke-width: 1.5px;
+  }
+
+  .ui-proposed-changes__ground > .ui-proposed-changes__thread {
+    fill: none;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* As wide as the text, it has no room in the line of its words and goes below it, and only the lines after that one
+     make way. */
+  .ui-change-room {
+    display: block;
+    float: inline-start;
+    width: 100%;
+  }
+
+  .ui-proposed-changes .ui-change-row > td {
+    padding: 0;
+    border: 0;
+  }
+}

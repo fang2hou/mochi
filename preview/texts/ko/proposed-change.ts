@@ -2,6 +2,22 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    inText: "글 안에서 제안을 하나씩 고르기",
+    inTextNote:
+      "열린 제안은 하나뿐이고, 나머지는 밑줄과 여백 표시만 있어 글을 그대로 읽을 수 있습니다.",
+    thanks: "평소 저희 서비스에 보내 주시는 각별한 성원에 깊이 감사드립니다.",
+    thanksAfter: "늘 이용해 주셔서 감사합니다.",
+    thanksReason: "틀에 박힌 인사를 평소 쓰는 말로 바꿨습니다.",
+    hours: "다음 달부터 상담 시간이 1시간 늘어납니다. 토요일에도 ",
+    hoursWord: "전화 상담을 실시합니다",
+    hoursWordAfter: "전화하실 수 있습니다",
+    hoursWordReason: "말할 때 쓰는 표현에 더 가깝습니다.",
+    hoursEnd: ".",
+    omitted:
+      "아울러 이번 변경의 상세 경위는 지면 관계상 생략함을 양해하여 주시기 바랍니다.",
+    omittedReason: "생략한다는 말만 있는 단락이라 없어도 괜찮습니다.",
+    left: "남은 제안",
+    screen: "편집 화면에서 보기",
     basic: "수정안 반영과 유지",
     own: "직접 작성한 문장",
     ownNote:

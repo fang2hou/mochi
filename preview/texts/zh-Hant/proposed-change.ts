@@ -2,6 +2,20 @@ import type { FurtherTexts } from "../../src/define-texts";
 
 export default {
   texts: {
+    inText: "在內文中逐一決定",
+    inTextNote: "一次只展開一則建議，其餘只有底線和頁邊標記，不影響閱讀。",
+    thanks: "承蒙各位客戶長期以來之支持與愛護，謹此致上誠摯謝意。",
+    thanksAfter: "謝謝您一直以來的支持。",
+    thanksReason: "把客套話換成平常說的話。",
+    hours: "從下個月起，客服受理時間延長一小時，週六也",
+    hoursWord: "提供電話受理服務",
+    hoursWordAfter: "可以打電話來",
+    hoursWordReason: "更接近口語。",
+    hoursEnd: "。",
+    omitted: "另，有關本次調整之詳細緣由，因篇幅所限，恕不逐一說明。",
+    omittedReason: "這一段只說了「不說明」，拿掉也不影響理解。",
+    left: "剩餘建議",
+    screen: "在編輯畫面中查看",
     basic: "採用或保留原樣",
     own: "使用者親手撰寫的句子",
     ownNote: "加上 own 之後，只有單獨點選該處變更才會取代使用者原本寫的文字。",
