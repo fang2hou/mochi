@@ -318,20 +318,8 @@
   }
 
   .ui-dialog__footer {
-    display: grid;
-    grid-auto-columns: minmax(96px, 1fr);
-    grid-auto-flow: column;
-    gap: var(--space-4);
     flex: none;
-    align-self: flex-end;
     margin-block-start: auto;
-  }
-
-  @media (max-width: 400px) {
-    .ui-dialog__footer {
-      grid-auto-columns: minmax(0, 1fr);
-      align-self: stretch;
-    }
   }
 
   /* Too little room for a card of that size: one surface from edge to edge. */

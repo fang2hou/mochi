@@ -79,8 +79,7 @@
   }
 
   .ui-proposed-change__actions {
-    display: flex;
-    flex: none;
+    max-width: 100%;
     gap: var(--group-gap);
     margin-inline-start: auto;
   }
@@ -147,10 +146,22 @@
   }
 
   .ui-change-summary__actions {
-    display: flex;
-    flex: none;
+    max-width: 100%;
     gap: var(--group-gap);
     margin-inline-start: auto;
+  }
+
+  /* Below the text the buttons fill the row; beside it the text takes the room. */
+  @media (max-width: 400px) {
+    .ui-proposed-change__reason,
+    .ui-change-summary__text {
+      flex-grow: 999;
+    }
+
+    .ui-proposed-change__actions,
+    .ui-change-summary__actions {
+      flex-grow: 1;
+    }
   }
 
   @keyframes ui-change-comes {

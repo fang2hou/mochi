@@ -195,7 +195,7 @@ export function ProposedChange({
             </span>
           </span>
         )}
-        <span className="ui-proposed-change__actions">
+        <span className="ui-proposed-change__actions ui-button-row">
           <Button
             tone="quiet"
             size="compact"
@@ -283,7 +283,7 @@ export function ChangeSummary({
           )}
         </ul>
       </div>
-      <div className="ui-change-summary__actions">
+      <div className="ui-change-summary__actions ui-button-row">
         <Button tone="quiet" onClick={onLeaveAll}>
           {leaveAllLabel ?? text.leaveAll}
         </Button>

@@ -218,7 +218,13 @@ export type DrawerFooterProps = Readonly<ComponentProps<"footer">>;
 
 export function DrawerFooter({ className, ...rest }: DrawerFooterProps) {
   return (
-    <footer className={classes("ui-drawer__footer", className)} {...rest} />
+    <footer
+      className={classes(
+        "ui-drawer__footer ui-button-row ui-button-row--end",
+        className,
+      )}
+      {...rest}
+    />
   );
 }
 

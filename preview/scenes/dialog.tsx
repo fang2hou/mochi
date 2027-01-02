@@ -44,7 +44,7 @@ export default function DialogScene() {
           <strong className="ui-dialog__title">{t.title}</strong>
           <span className="ui-dialog__description">{t.text}</span>
         </div>
-        <div className="ui-dialog__footer">
+        <div className="ui-dialog__footer ui-button-row ui-button-row--end">
           <Button tone="ghost">{t.cancel}</Button>
           <Button tone="primary">{t.send}</Button>
         </div>

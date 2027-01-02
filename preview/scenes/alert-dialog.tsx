@@ -35,7 +35,7 @@ export default function AlertDialogScene() {
       <div className="ui-dialog ui-dialog--small" data-open>
         <Icon icon={Trash2} size={24} />
         <strong className="ui-dialog__title">{t.title}</strong>
-        <div className="ui-dialog__footer">
+        <div className="ui-dialog__footer ui-button-row ui-button-row--end">
           <Button tone="ghost">{t.cancel}</Button>
           <Button tone="danger">{t.remove}</Button>
         </div>
