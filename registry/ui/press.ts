@@ -280,13 +280,13 @@ function keepHoldFromSelecting(page: Document) {
         passive: true,
       };
       const waiting = setTimeout(
-        () => words.setAttribute("data-resting", ""),
+        () => words.setAttribute("data-finger-rests", ""),
         beforeHoldMs,
       );
       const end = ({ pointerId }: PointerEvent) => {
         if (pointerId !== event.pointerId) return;
         clearTimeout(waiting);
-        words.removeAttribute("data-resting");
+        words.removeAttribute("data-finger-rests");
         listening.abort();
       };
       const move = (now: PointerEvent) => {
