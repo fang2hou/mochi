@@ -4,6 +4,6 @@ export default {
   texts: {
     before: "Nous vous témoignons notre profonde gratitude.",
     after: "Merci de votre confiance.",
-    take: "Prendre cette phrase",
+    take: "Prendre",
   },
 } satisfies FurtherTexts<typeof import("../../../scenes/writing-with-agent")>;

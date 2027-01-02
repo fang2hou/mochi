@@ -69,7 +69,7 @@ import {
 export const meta: DemoMeta = {
   title: {
     ja: "エージェントと文書を編集",
-    zh: "与 Agent 一起改稿",
+    zh: "协作改稿",
     en: "Writing with an agent",
   },
   group: "screens",
