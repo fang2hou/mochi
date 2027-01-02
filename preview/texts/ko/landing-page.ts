@@ -63,7 +63,7 @@ export default {
     startTitle: "무료로 시작",
     email: "업무용 이메일",
     emailHint: "jiyeon@example.com",
-    emailWrong: "jiyeon@example.com 형식으로 입력해 주세요",
+    emailWrong: "이메일 주소가 올바르지 않습니다",
     sendLink: "링크 보내기",
     sentTitle: "이메일을 확인해 주세요",
     sentText: (email: string) =>

@@ -581,7 +581,6 @@
   "Called with any error thrown by `onFormSubmit`, after which the form displays `failedText`.": "`onFormSubmit`에서 던진 오류를 인자로 호출되며, 이후 폼에 `failedText`가 표시됩니다.",
   "Overrides the default text for the submission failure message.": "제출 실패 메시지의 기본 문구를 재정의합니다.",
   "The minimum field width, in pixels, before fields wrap onto separate lines.": "필드들이 다음 줄로 넘어가기 전까지 유지할 픽셀 단위의 최소 필드 너비입니다.",
-  "Aligns the action buttons to the start or end of the form.": "작업 버튼을 폼의 시작 또는 끝에 정렬합니다.",
   "`primary` for the main submit button, or a quieter tone when paired with a more prominent action.": "주요 제출 버튼에는 `primary`를, 더 눈에 띄는 작업과 함께 배치할 때는 더 차분한 톤을 사용합니다.",
   "The card number shown below the barcode or QR code, paired with a copy button.": "바코드나 QR 코드 아래에 복사 버튼과 함께 표시되는 카드 번호입니다.",
   "The raw payload encoded in the barcode or QR code when different from the visible card number.": "화면에 보이는 카드 번호와 다를 때 바코드나 QR 코드에 인코딩할 원본 페이로드입니다.",
@@ -1348,5 +1347,9 @@
   "Overrides the default text for the status line while listening.": "듣는 중 상태 줄의 기본 문구를 재정의합니다.",
   "Overrides the default text for the status line while speaking.": "말하는 중 상태 줄의 기본 문구를 재정의합니다.",
   "Overrides the default text for the status line while muted.": "음소거 상태 줄의 기본 문구를 재정의합니다.",
-  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "청구 주기별 가격처럼 전환하며 표시되는 모든 가격입니다. 가장 높은 항목의 높이를 미리 확보합니다."
+  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "청구 주기별 가격처럼 전환하며 표시되는 모든 가격입니다. 가장 높은 항목의 높이를 미리 확보합니다.",
+  "Aligns the title and description. Use `center` above centered content, without `CardActions`.": "제목과 설명을 정렬합니다. `CardActions` 없이 가운데 정렬된 콘텐츠 위에 배치할 때 `center`를 사용합니다.",
+  "Aligns the character boxes. Defaults to the `align` of the surrounding `Field`.": "문자 칸을 정렬합니다. 기본값은 감싸는 `Field`의 `align`입니다.",
+  "Aligns the label, a code input, and the message. Use `center` for a single field below a centered title, such as a one-time code.": "레이블, 코드 입력, 메시지를 정렬합니다. 일회용 코드처럼 가운데 정렬된 제목 아래의 단일 필드에는 `center`를 사용합니다.",
+  "Aligns the action buttons to the start, center, or end of the form.": "작업 버튼을 폼의 시작, 가운데 또는 끝에 정렬합니다."
 }

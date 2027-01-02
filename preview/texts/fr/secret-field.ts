@@ -9,8 +9,7 @@ export default {
     sizes: "Tailles",
     key: "Clé API",
     save: "Enregistrer",
-    refused:
-      "Le serveur a refusé cette clé. Vérifiez qu’elle a été copiée en entier.",
+    refused: "Le serveur a refusé cette clé",
     doNote: "Les quatre derniers caractères suffisent à identifier une clé.",
     dontNote: "Une clé enregistrée n’est plus jamais réaffichée en entier.",
     advice: "Bonnes pratiques",

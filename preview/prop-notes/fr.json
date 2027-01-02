@@ -581,7 +581,6 @@
   "Called with any error thrown by `onFormSubmit`, after which the form displays `failedText`.": "Appelé avec toute erreur levée par `onFormSubmit`, après quoi le formulaire affiche `failedText`.",
   "Overrides the default text for the submission failure message.": "Remplace le texte par défaut du message d’échec d’envoi.",
   "The minimum field width, in pixels, before fields wrap onto separate lines.": "Largeur minimale d’un champ, en pixels, avant retour des champs sur des lignes séparées.",
-  "Aligns the action buttons to the start or end of the form.": "Aligne les boutons d’action au début ou à la fin du formulaire.",
   "`primary` for the main submit button, or a quieter tone when paired with a more prominent action.": "`primary` pour le bouton d’envoi principal, ou un ton plus discret lorsqu’il accompagne une action plus importante.",
   "The card number shown below the barcode or QR code, paired with a copy button.": "Numéro de carte affiché sous le code-barres ou le code QR, accompagné d’un bouton de copie.",
   "The raw payload encoded in the barcode or QR code when different from the visible card number.": "Données brutes encodées dans le code-barres ou le code QR lorsqu’elles diffèrent du numéro de carte affiché.",
@@ -1348,5 +1347,9 @@
   "Overrides the default text for the status line while listening.": "Remplace le texte par défaut de la ligne d’état pendant l’écoute.",
   "Overrides the default text for the status line while speaking.": "Remplace le texte par défaut de la ligne d’état pendant la prise de parole.",
   "Overrides the default text for the status line while muted.": "Remplace le texte par défaut de la ligne d’état lorsque le micro est coupé.",
-  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "Ensemble des prix affichés tour à tour, par exemple un par période de facturation. Réserve la hauteur du plus haut."
+  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "Ensemble des prix affichés tour à tour, par exemple un par période de facturation. Réserve la hauteur du plus haut.",
+  "Aligns the title and description. Use `center` above centered content, without `CardActions`.": "Aligne le titre et la description. Utiliser `center` au-dessus d’un contenu centré, sans `CardActions`.",
+  "Aligns the character boxes. Defaults to the `align` of the surrounding `Field`.": "Aligne les cases de caractères. Prend par défaut la valeur `align` du `Field` englobant.",
+  "Aligns the label, a code input, and the message. Use `center` for a single field below a centered title, such as a one-time code.": "Aligne le libellé, une saisie de code et le message. Utiliser `center` pour un champ unique sous un titre centré, tel qu’un code à usage unique.",
+  "Aligns the action buttons to the start, center, or end of the form.": "Aligne les boutons d’action au début, au centre ou à la fin du formulaire."
 }

@@ -27,7 +27,7 @@ export default {
     postalHelp: "Cinq chiffres sans espace",
     plan: "Forfait",
     standard: "Standard",
-    planHelp: "Contactez un administrateur pour changer de forfait",
+    planHelp: "Seul un administrateur peut le changer",
     scene: "Formulaire d’invitation",
     invite: "Inviter un membre",
     email: "Adresse e-mail",

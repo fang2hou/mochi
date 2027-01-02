@@ -581,7 +581,6 @@
   "Called with any error thrown by `onFormSubmit`, after which the form displays `failedText`.": "`onFormSubmit` 抛出任何错误时调用，随后表单显示 `failedText`。",
   "Overrides the default text for the submission failure message.": "覆盖提交失败提示的默认文案。",
   "The minimum field width, in pixels, before fields wrap onto separate lines.": "表单项换行折行前的最小像素宽度。",
-  "Aligns the action buttons to the start or end of the form.": "将操作按钮对齐到表单起始端或末尾端。",
   "`primary` for the main submit button, or a quieter tone when paired with a more prominent action.": "主提交按钮用 `primary`，与更醒目的操作并列时可使用更克制的色调。",
   "The card number shown below the barcode or QR code, paired with a copy button.": "显示在条形码或二维码下方的卡号，配有复制按钮。",
   "The raw payload encoded in the barcode or QR code when different from the visible card number.": "条形码或二维码中编码的原始数据内容（与可见卡号不同时使用）。",
@@ -1348,5 +1347,9 @@
   "Overrides the default text for the status line while listening.": "覆盖倾听中状态行的默认文案。",
   "Overrides the default text for the status line while speaking.": "覆盖说话中状态行的默认文案。",
   "Overrides the default text for the status line while muted.": "覆盖已静音状态行的默认文案。",
-  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "可切换显示的全部价格，如各计费周期的价格。按最高项预留高度。"
+  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "可切换显示的全部价格，如各计费周期的价格。按最高项预留高度。",
+  "Aligns the title and description. Use `center` above centered content, without `CardActions`.": "将标题与描述对齐。位于居中内容上方且不含 `CardActions` 时使用 `center`。",
+  "Aligns the character boxes. Defaults to the `align` of the surrounding `Field`.": "将字符框对齐。默认为外层 `Field` 的 `align`。",
+  "Aligns the label, a code input, and the message. Use `center` for a single field below a centered title, such as a one-time code.": "将标签、验证码输入框与提示信息对齐。在居中标题下方仅有单个字段（如一次性验证码）时使用 `center`。",
+  "Aligns the action buttons to the start, center, or end of the form.": "将操作按钮对齐到表单起始端、中间或末尾端。"
 }

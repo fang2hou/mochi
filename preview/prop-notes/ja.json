@@ -581,7 +581,6 @@
   "Called with any error thrown by `onFormSubmit`, after which the form displays `failedText`.": "`onFormSubmit` が投げたエラーを引数として呼ばれます。その後、フォームには `failedText` が表示されます。",
   "Overrides the default text for the submission failure message.": "送信失敗メッセージのデフォルトテキストを上書きします。",
   "The minimum field width, in pixels, before fields wrap onto separate lines.": "フィールドが別々の行へ折り返されるまでの最小フィールド幅（ピクセル単位）です。",
-  "Aligns the action buttons to the start or end of the form.": "アクションボタンをフォームの先頭または末尾に揃えます。",
   "`primary` for the main submit button, or a quieter tone when paired with a more prominent action.": "メインの送信ボタンには `primary` を、より目立つアクションと並べる場合は控えめなトーンを使用します。",
   "The card number shown below the barcode or QR code, paired with a copy button.": "バーコードや QR コードの下にコピーボタン付きで表示されるカード番号です。",
   "The raw payload encoded in the barcode or QR code when different from the visible card number.": "表示されるカード番号と異なる場合に、バーコードや QR コードにエンコードされる生のデータです。",
@@ -1348,5 +1347,9 @@
   "Overrides the default text for the status line while listening.": "聞き取り中のステータス行のデフォルトテキストを上書きします。",
   "Overrides the default text for the status line while speaking.": "発話中のステータス行のデフォルトテキストを上書きします。",
   "Overrides the default text for the status line while muted.": "ミュート中のステータス行のデフォルトテキストを上書きします。",
-  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "請求期間ごとの価格など、切り替えて表示するすべての価格です。最大の高さを確保します。"
+  "All prices it shows in turn, such as one for each billing period. Reserves the height of the tallest.": "請求期間ごとの価格など、切り替えて表示するすべての価格です。最大の高さを確保します。",
+  "Aligns the title and description. Use `center` above centered content, without `CardActions`.": "タイトルと説明を揃えます。中央揃えのコンテンツの上で `CardActions` を使わない場合に `center` を使用します。",
+  "Aligns the character boxes. Defaults to the `align` of the surrounding `Field`.": "文字ボックスを揃えます。デフォルトは外側の `Field` の `align` です。",
+  "Aligns the label, a code input, and the message. Use `center` for a single field below a centered title, such as a one-time code.": "ラベル、コード入力、メッセージを揃えます。ワンタイムコードなど、中央揃えのタイトルの下にある単一のフィールドには `center` を使用します。",
+  "Aligns the action buttons to the start, center, or end of the form.": "アクションボタンをフォームの先頭、中央、または末尾に揃えます。"
 }

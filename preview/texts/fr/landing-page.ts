@@ -63,7 +63,7 @@ export default {
     startTitle: "Essayer gratuitement",
     email: "E-mail professionnel",
     emailHint: "camille@example.com",
-    emailWrong: "Saisissez une adresse comme camille@example.com",
+    emailWrong: "Cette adresse e-mail est incorrecte",
     sendLink: "Envoyer le lien",
     sentTitle: "Vérifiez votre boîte mail",
     sentText: (email: string) =>

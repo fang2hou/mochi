@@ -21,7 +21,7 @@ Files: `form.tsx`, `form.css`. Comes with: `feedback`, `notice`, `part`, `ui-tex
 - `FormRow`: plus the props of `<div>`
   - `least?: number`: The minimum field width, in pixels, before fields wrap onto separate lines.
 - `FormActions`: plus the props of `<div>`
-  - `align?: "start" | "end"`: Aligns the action buttons to the start or end of the form.
+  - `align?: "start" | "center" | "end"`: Aligns the action buttons to the start, center, or end of the form.
 - `FormSubmit`: plus the props of Base UI [`Button`](https://base-ui.com/react/components/button#api-reference)
   - `tone?: "primary" | "secondary" | "ghost" | "quiet" | "plain" | "danger" | "danger-soft" | "danger-tint" | "warning" | "warning-soft" | "surface" | "ai"`: `primary` for the main submit button, or a quieter tone when paired with a more prominent action.
   - `size?: ButtonSize`: The button dimensions: `regular` by default, `small` or `compact` in toolbars, rows, and cards, and `tiny` nested inside another control.

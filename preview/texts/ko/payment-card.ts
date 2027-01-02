@@ -26,7 +26,7 @@ export default {
       "color로 카드 바탕색을 정하고, marks에는 기본 로고 대신 쓸 이미지를 넘깁니다.",
     errors: "오류 표시",
     numberError: "카드 번호를 확인해 주세요",
-    expiryError: "유효기간이 지난 카드입니다",
+    expiryError: "만료된 카드입니다",
     holder: "KIM SEOYEON",
     work: "법인 카드",
     private: "개인 카드",

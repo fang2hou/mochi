@@ -17,6 +17,7 @@ Files: `card.tsx`, `card.css`. Comes with: `card-actions`, `part`, `press`, `sur
   - `tone?: SurfaceTone`: The background color: `surface` for standard cards, `subtle` or `sunken` for recessed areas, `ai` for agent content, and status tones for alerts.
   - `outlined?: boolean`: Draws a border around the container. Use it when matching the surrounding background color.
 - `CardHeader`: plus the props of `<div>` and `render`
+  - `align?: "start" | "center"`: Aligns the title and description. Use `center` above centered content, without `CardActions`.
 - `CardTitle`: plus the props of `<div>` and `render`
   - `trailing?: ReactNode`: Content placed beside the title, such as a badge or count, remaining untruncated when the title clips.
   - `lines?: TextLines`: Maximum visible lines before truncating with an ellipsis (showing full text in a tooltip), or `free` for no limit.

@@ -130,7 +130,7 @@ export const texts = defineTexts({
     startTitle: "無料で始める",
     email: "仕事用メールアドレス",
     emailHint: "mei@example.com",
-    emailWrong: "mei@example.com の形式で入力してください",
+    emailWrong: "メールアドレスの形式が違います",
     sendLink: "リンクを送信",
     sentTitle: "メールをご確認ください",
     sentText: (email: string) =>
@@ -207,7 +207,7 @@ export const texts = defineTexts({
     startTitle: "免费开始",
     email: "工作邮箱",
     emailHint: "linwei@example.com",
-    emailWrong: "请输入有效邮箱，例如 linwei@example.com",
+    emailWrong: "邮箱格式不正确",
     sendLink: "发送链接",
     sentTitle: "请查收邮件",
     sentText: (email: string) => `已发送至 ${email} 的链接在 1 小时内有效。`,
@@ -283,7 +283,7 @@ export const texts = defineTexts({
     startTitle: "Start free",
     email: "Work email",
     emailHint: "maya@example.com",
-    emailWrong: "Enter an address like maya@example.com",
+    emailWrong: "Enter a valid email address",
     sendLink: "Send link",
     sentTitle: "Check your email",
     sentText: (email: string) =>

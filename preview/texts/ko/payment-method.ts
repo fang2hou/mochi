@@ -28,7 +28,7 @@ export default {
       "주문이 접수되면 입금 계좌를 안내해 드립니다. 3일 안에 입금해 주세요.",
     phone: "휴대폰 번호",
     phoneSample: "010-1234-5678",
-    phoneNote: "편의점 계산대에서 보여 줄 결제 번호를 문자로 보내 드립니다.",
+    phoneNote: "매장용 결제 번호를 문자로 보냅니다",
     bankTime: "영업일 기준 1~2일 소요",
     cashTime: "3일 이내 결제",
     ownName: "키나코페이",

@@ -1,6 +1,6 @@
 # field
 
-A label, description, and error message for one control; `Fieldset` for a group.
+A label, description, and error message for one control; `Fieldset` for a group. `align="center"` is for a field that stands alone, such as a one-time code; fields of a form stay at the start.
 
 Not for: controls with inline labels (`checkbox`, `radio-group`, `switch`).
 
@@ -13,6 +13,7 @@ Files: `field.tsx`, `field.css`. Comes with: `icon`, `part`, `state-sign`, `use-
 ## Components
 
 - `Field`: plus the props of Base UI [`Field.Root`](https://base-ui.com/react/components/field#root)
+  - `align?: "start" | "center"`: Aligns the label, a code input, and the message. Use `center` for a single field below a centered title, such as a one-time code.
   - `className?: string`: Adds CSS classes to the root element.
   - `disabled?: boolean`, from Base UI: Whether the component should ignore user interaction.
 - `FieldLabel`: plus the props of Base UI [`Field.Label`](https://base-ui.com/react/components/field#label)

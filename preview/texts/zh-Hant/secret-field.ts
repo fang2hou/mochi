@@ -9,7 +9,7 @@ export default {
     sizes: "尺寸",
     key: "API 金鑰",
     save: "儲存",
-    refused: "伺服器拒絕了這組金鑰，請確認是否已完整複製。",
+    refused: "伺服器拒絕了這組金鑰",
     doNote: "只顯示末四碼，就足以辨識是哪一組金鑰。",
     dontNote: "金鑰儲存後，絕不再回傳完整內容。",
     advice: "設計建議",
