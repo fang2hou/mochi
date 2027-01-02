@@ -1373,5 +1373,12 @@
   "All changes in text order, including resolved ones.": "按文中顺序排列的所有修改，包括已处理的。",
   "The ID of the highlighted change, such as the one hovered in the text.": "高亮显示的修改的 ID，例如正文中指针悬停的那一处。",
   "Called with the ID of the clicked open change.": "点击某处未处理的修改时调用并传入其 ID。",
-  "Called with the ID of a resolved change to reopen it. Omit it to hide the button.": "重新打开已处理的修改时调用并传入其 ID。省略则不显示按钮。"
+  "Called with the ID of a resolved change to reopen it. Omit it to hide the button.": "重新打开已处理的修改时调用并传入其 ID。省略则不显示按钮。",
+  "Controls that float over the lower edge while the content scrolls on behind them, such as an `ActionBar`. The content ends clear above them.": "悬浮在底部边缘的操作，例如 `ActionBar`。内容在其后方继续滚动，末尾不会被遮住。",
+  "Called with the ID of the previous or next change.": "跳到上一处或下一处修改时调用并传入其 ID。",
+  "Button size, such as `small` or `compact`.": "按钮尺寸，例如 `small` 或 `compact`。",
+  "The number of changes, such as “8 suggestions”. The position of the active change replaces it.": "修改的数量，例如“8 条建议”。选中某处修改时会改为显示其序号。",
+  "Called when all changes are accepted. Omit it to disable the button when nothing remains to accept in bulk.": "全部接受所有修改时调用。无可批量接受的修改时省略以禁用该按钮。",
+  "Keeps the bar in place while the agent rewrites the last remaining change.": "Agent 改写最后一处修改期间，操作栏保持显示。",
+  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "所有修改处理完毕后、操作栏消失前短暂显示的一句话。"
 }

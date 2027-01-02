@@ -73,6 +73,13 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .ui-scroll-area__foot > .ui-action-bar {
+    position: relative;
+    inset: auto;
+    max-width: 100%;
+    margin: 0;
+  }
+
   /* The bar with the same gap above it as below; the page's own padding is part of it. */
   .ui-page:has(> .ui-action-bar[data-open])
     > .ui-page__body

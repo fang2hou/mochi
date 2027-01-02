@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../registry/ui/button";
+import { ChangeBar } from "../../registry/ui/change-bar";
 import { Icon } from "../../registry/ui/icon";
 import { Prose } from "../../registry/ui/prose";
 import { changeKeys, ProposedChanges } from "../../registry/ui/change-in-text";
@@ -9,6 +10,7 @@ import {
   ChangeSummary,
   ProposedChange,
 } from "../../registry/ui/proposed-change";
+import { ScrollArea } from "../../registry/ui/scroll-area";
 import {
   Example,
   Examples,
@@ -186,65 +188,10 @@ function InText() {
     setCurrent(open[(Math.max(at, 0) + by + open.length) % open.length]?.id);
   };
   return (
-    <div
-      style={{ display: "grid", gap: "var(--space-10)", width: 560 }}
-      onKeyDown={changeKeys({
-        onNext: () => step(1),
-        onPrevious: () => step(-1),
-        onTake: () => current !== undefined && settle(current, "taken"),
-        onLeave: () => current !== undefined && settle(current, "left"),
-      })}
-    >
-      <ProposedChanges
-        showsKeys
-        current={current}
-        onCurrentChange={setCurrent}
-        style={{ paddingInline: "42px 16px" }}
-      >
-        <Prose>
-          <p>
-            <ProposedChange
-              id="thanks"
-              unit="sentence"
-              before={t.thanks}
-              after={t.thanksAfter}
-              reason={t.thanksReason}
-              state={states["thanks"] ?? "open"}
-              onTake={() => settle("thanks", "taken")}
-              onLeave={() => settle("thanks", "left")}
-            />
-          </p>
-          <p>
-            {t.hours}
-            <ProposedChange
-              id="hours"
-              unit="word"
-              before={t.hoursWord}
-              after={t.hoursWordAfter}
-              reason={t.hoursWordReason}
-              state={states["hours"] ?? "open"}
-              onTake={() => settle("hours", "taken")}
-              onLeave={() => settle("hours", "left")}
-            />
-            {t.hoursEnd}
-          </p>
-          <p>
-            <ProposedChange
-              id="omitted"
-              unit="paragraph"
-              before={t.omitted}
-              after=""
-              reason={t.omittedReason}
-              state={states["omitted"] ?? "open"}
-              onTake={() => settle("omitted", "taken")}
-              onLeave={() => settle("omitted", "left")}
-            />
-          </p>
-        </Prose>
-      </ProposedChanges>
-      {open.length > 0 && (
-        <ChangeSummary
-          form="bar"
+    <ScrollArea
+      style={{ height: 400 }}
+      foot={
+        <ChangeBar
           showsKeys
           title={t.left(open.length)}
           places={open}
@@ -259,19 +206,81 @@ function InText() {
             setCurrent(undefined);
           }}
         />
-      )}
-      <div>
-        <Button
-          tone="secondary"
-          size="small"
-          trailing={<Icon icon={ArrowRight} />}
-          nativeButton={false}
-          render={<a href="#/writing-with-agent" />}
+      }
+      onKeyDown={changeKeys({
+        onNext: () => step(1),
+        onPrevious: () => step(-1),
+        onTake: () => current !== undefined && settle(current, "taken"),
+        onLeave: () => current !== undefined && settle(current, "left"),
+      })}
+    >
+      <div
+        style={{
+          maxWidth: 560,
+          margin: "0 auto",
+          padding: "var(--space-12) 0",
+        }}
+      >
+        <ProposedChanges
+          showsKeys
+          current={current}
+          onCurrentChange={setCurrent}
+          style={{ paddingInline: "42px 16px" }}
         >
-          {t.screen}
-        </Button>
+          <Prose>
+            <p>
+              <ProposedChange
+                id="thanks"
+                unit="sentence"
+                before={t.thanks}
+                after={t.thanksAfter}
+                reason={t.thanksReason}
+                state={states["thanks"] ?? "open"}
+                onTake={() => settle("thanks", "taken")}
+                onLeave={() => settle("thanks", "left")}
+              />
+            </p>
+            <p>
+              {t.hours}
+              <ProposedChange
+                id="hours"
+                unit="word"
+                before={t.hoursWord}
+                after={t.hoursWordAfter}
+                reason={t.hoursWordReason}
+                state={states["hours"] ?? "open"}
+                onTake={() => settle("hours", "taken")}
+                onLeave={() => settle("hours", "left")}
+              />
+              {t.hoursEnd}
+            </p>
+            <p>
+              <ProposedChange
+                id="omitted"
+                unit="paragraph"
+                before={t.omitted}
+                after=""
+                reason={t.omittedReason}
+                state={states["omitted"] ?? "open"}
+                onTake={() => settle("omitted", "taken")}
+                onLeave={() => settle("omitted", "left")}
+              />
+            </p>
+          </Prose>
+        </ProposedChanges>
+        <div style={{ padding: "var(--space-10) 42px 0" }}>
+          <Button
+            tone="secondary"
+            size="small"
+            trailing={<Icon icon={ArrowRight} />}
+            nativeButton={false}
+            render={<a href="#/writing-with-agent" />}
+          >
+            {t.screen}
+          </Button>
+        </div>
       </div>
-    </div>
+    </ScrollArea>
   );
 }
 
@@ -395,7 +404,7 @@ export default function ProposedChangeDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
-      <Example title={t.inText} note={t.inTextNote} of={InText} />
+      <Example title={t.inText} note={t.inTextNote} flush of={InText} />
       <Example title={t.basic} of={TakeOrLeave} />
       <Example title={t.own} note={t.ownNote} of={OwnWords} />
       <Example title={t.words} note={t.wordsNote} of={WordsAndValues} />

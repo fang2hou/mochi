@@ -1373,5 +1373,12 @@
   "All changes in text order, including resolved ones.": "Toutes les modifications dans l’ordre du texte, y compris celles déjà traitées.",
   "The ID of the highlighted change, such as the one hovered in the text.": "L’ID de la modification mise en évidence, par exemple celle survolée dans le texte.",
   "Called with the ID of the clicked open change.": "Appelé avec l’ID de la modification en attente cliquée.",
-  "Called with the ID of a resolved change to reopen it. Omit it to hide the button.": "Appelé avec l’ID d’une modification traitée pour la rouvrir. Sans lui, le bouton est masqué."
+  "Called with the ID of a resolved change to reopen it. Omit it to hide the button.": "Appelé avec l’ID d’une modification traitée pour la rouvrir. Sans lui, le bouton est masqué.",
+  "Controls that float over the lower edge while the content scrolls on behind them, such as an `ActionBar`. The content ends clear above them.": "Contrôles flottant au bord inférieur, comme une `ActionBar`. Le contenu défile derrière eux et sa fin reste dégagée.",
+  "Called with the ID of the previous or next change.": "Appelé avec l’ID de la modification précédente ou suivante.",
+  "Button size, such as `small` or `compact`.": "Taille des boutons, comme `small` ou `compact`.",
+  "The number of changes, such as “8 suggestions”. The position of the active change replaces it.": "Le nombre de modifications, comme « 8 suggestions ». La position de la modification active le remplace.",
+  "Called when all changes are accepted. Omit it to disable the button when nothing remains to accept in bulk.": "Appelé lorsque toutes les modifications sont acceptées. À omettre pour désactiver le bouton lorsqu’il ne reste rien à accepter en lot.",
+  "Keeps the bar in place while the agent rewrites the last remaining change.": "Garde la barre en place pendant que l’agent réécrit la dernière modification restante.",
+  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "Phrase affichée un instant une fois toutes les modifications traitées, avant que la barre disparaisse."
 }

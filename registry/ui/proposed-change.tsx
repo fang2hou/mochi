@@ -41,6 +41,8 @@ export const useChangeText = () =>
         take: "反映する",
         leave: "元のまま",
         takeAll: "すべて反映",
+        all: "すべて…",
+        done: "すべて確認しました",
         leaveAll: "提案を採用しない",
         own: "手入力",
         apart: "手入力のため、個別に反映します",
@@ -67,6 +69,8 @@ export const useChangeText = () =>
         take: "采纳",
         leave: "保留原文",
         takeAll: "全部采纳",
+        all: "全部…",
+        done: "已全部处理",
         leaveAll: "不采纳建议",
         own: "手动编写",
         apart: "手动编写，需单独确认",
@@ -93,6 +97,8 @@ export const useChangeText = () =>
         take: "採用",
         leave: "保留原樣",
         takeAll: "全部採用",
+        all: "全部…",
+        done: "已全部處理",
         leaveAll: "捨棄建議",
         own: "你寫的內容",
         apart: "你寫的內容，需個別確認",
@@ -119,6 +125,8 @@ export const useChangeText = () =>
         take: "반영",
         leave: "그대로 두기",
         takeAll: "모두 반영",
+        all: "모두…",
+        done: "모두 확인했습니다",
         leaveAll: "제안 적용 안 함",
         own: "직접 작성",
         apart: "직접 작성한 내용이라 따로 확인합니다",
@@ -145,6 +153,8 @@ export const useChangeText = () =>
         take: "Accepter",
         leave: "Garder tel quel",
         takeAll: "Tout accepter",
+        all: "Tout…",
+        done: "Tout est traité",
         leaveAll: "Écarter les suggestions",
         own: "Écrit par vous",
         apart: "Écrit par vous, à valider à part",
@@ -171,6 +181,8 @@ export const useChangeText = () =>
         take: "Accept",
         leave: "Keep as is",
         takeAll: "Accept all",
+        all: "All…",
+        done: "All changes reviewed",
         leaveAll: "Discard suggestions",
         own: "Your edit",
         apart: "Your edit, to accept on its own",
@@ -754,38 +766,40 @@ export interface ChangeSummaryProps extends Omit<
   readonly leaveAllLabel?: string;
 }
 
-// One wish and everything that follows from it. What acts on all changes stands here and never beside a single one.
-export function ChangeSummary({
-  title,
+export interface ChangeStepsProps {
+  /** The remaining unresolved locations in text order, each with an `id` and a name. */
+  readonly places: readonly ChangedPlace[];
+  /** The ID of the active change. */
+  readonly current: string | undefined;
+  /** Called with the ID of the previous or next change. */
+  readonly onCurrentChange: (id: string) => void;
+  /** Shows the `changeKeys` shortcuts in tooltips. */
+  readonly showsKeys: boolean;
+  /** Button size, such as `small` or `compact`. */
+  readonly size?: "small" | "compact";
+}
+
+// The arrows through the changes of a text, round and round.
+export function ChangeSteps({
   places,
-  form = "card",
   current,
   onCurrentChange,
-  outcome,
-  onPlace,
-  onTakeAll,
-  onLeaveAll,
-  showsKeys = false,
-  takeAllLabel,
-  leaveAllLabel,
-  className,
-  ...rest
-}: ChangeSummaryProps) {
+  showsKeys,
+  size = "compact",
+}: ChangeStepsProps) {
   const text = useChangeText();
   const at = places.findIndex(({ id }) => id === current);
-  const showsSteps = onCurrentChange !== undefined;
-  const showsPlaces = form === "card" || onPlace !== undefined;
   const step = (by: 1 | -1) => {
     const from = at === -1 && by === -1 ? 0 : at;
     const next = places[(from + by + places.length) % places.length];
-    if (next !== undefined) onCurrentChange?.(next.id);
+    if (next !== undefined) onCurrentChange(next.id);
   };
   const stepButton = (by: 1 | -1) => {
     const label = by === 1 ? text.next : text.previous;
     const button = (
       <IconButton
         label={label}
-        size="compact"
+        size={size}
         tone="plain"
         tooltip={false}
         disabled={places.length === 0}
@@ -812,6 +826,35 @@ export function ChangeSummary({
     );
   };
   return (
+    <span className="ui-change-steps">
+      {stepButton(-1)}
+      {stepButton(1)}
+    </span>
+  );
+}
+
+// One wish and everything that follows from it. What acts on all changes stands here and never beside a single one.
+export function ChangeSummary({
+  title,
+  places,
+  form = "card",
+  current,
+  onCurrentChange,
+  outcome,
+  onPlace,
+  onTakeAll,
+  onLeaveAll,
+  showsKeys = false,
+  takeAllLabel,
+  leaveAllLabel,
+  className,
+  ...rest
+}: ChangeSummaryProps) {
+  const text = useChangeText();
+  const at = places.findIndex(({ id }) => id === current);
+  const showsSteps = onCurrentChange !== undefined;
+  const showsPlaces = form === "card" || onPlace !== undefined;
+  return (
     <div
       role="group"
       aria-label={title}
@@ -825,10 +868,7 @@ export function ChangeSummary({
       data-steps={showsSteps || undefined}
     >
       {showsSteps && (
-        <span className="ui-change-summary__steps">
-          {stepButton(-1)}
-          {stepButton(1)}
-        </span>
+        <ChangeSteps {...{ places, current, onCurrentChange, showsKeys }} />
       )}
       <div className="ui-change-summary__text">
         <strong className="ui-change-summary__title ui-tabular">

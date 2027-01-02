@@ -1,0 +1,78 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-action-bar.ui-change-bar[data-open] {
+    display: grid;
+  }
+
+  .ui-change-bar > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    transition: opacity var(--fade-in);
+  }
+
+  .ui-change-bar > [data-away] {
+    opacity: 0;
+  }
+
+  .ui-change-bar__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+
+  .ui-change-bar .ui-press {
+    border-radius: var(--inner-radius);
+  }
+
+  .ui-change-bar__steps,
+  .ui-change-bar__all {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--group-gap);
+  }
+
+  .ui-change-bar__count {
+    padding-inline: var(--space-6) var(--space-3);
+    color: var(--color-text-strong);
+    font-weight: 700;
+  }
+
+  .ui-change-bar__says {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    /* A long sentence takes a second line and never makes the bar wider. */
+    contain: inline-size;
+    padding-inline: var(--space-6);
+    color: var(--color-text);
+    line-height: 18px;
+    white-space: normal;
+    pointer-events: none;
+  }
+
+  /* All of a row for the thumb: what is needed again and again at its end. */
+  @media (width < 600px) {
+    .ui-action-bar.ui-change-bar {
+      width: 100%;
+    }
+  }
+
+  @media (width < 600px), (pointer: coarse) {
+    .ui-action-bar.ui-change-bar {
+      --holder-height: 54px;
+    }
+
+    .ui-change-bar :is(.ui-button, .ui-icon-button) {
+      --icon-button-size: 44px;
+      height: 44px;
+    }
+
+    .ui-change-bar .ui-change-steps {
+      gap: var(--space-4);
+    }
+  }
+}

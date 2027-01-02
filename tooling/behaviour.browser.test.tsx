@@ -1485,6 +1485,33 @@ test("the buttons of a card go below its text in the document too, and keep the 
     expect(await focused(page)).toBe("Confirmed");
   }));
 
+test("the bar of a text keeps its place, leaves the last line clear and goes once all is decided", () =>
+  on("bar over text", async (page) => {
+    const bar = page.getByRole("group", { name: "suggestions" });
+    const atRest = await bar.boundingBox();
+    await page.getByRole("button", { name: "Next change" }).click();
+    await bar.getByText("1 / 2").first().waitFor();
+    expect(await bar.boundingBox()).toEqual(atRest);
+    const roomAtEnd = () =>
+      page.evaluate(() => {
+        const last = document.getElementById("last")!;
+        const view = last.closest(".ui-scroll-area__viewport")!;
+        view.scrollTop = view.scrollHeight;
+        return (
+          view.getBoundingClientRect().bottom -
+          last.getBoundingClientRect().bottom
+        );
+      });
+    const withBar = await roomAtEnd();
+    expect(withBar).toBeGreaterThan(atRest!.height + 16);
+    await page.setViewportSize({ width: 390, height: 700 });
+    await page.getByRole("button", { name: "All…" }).click();
+    await page.getByRole("menuitem", { name: "Accept all" }).click();
+    await page.getByRole("status").getByText("All changes reviewed").waitFor();
+    await bar.waitFor({ state: "hidden" });
+    expect(await roomAtEnd()).toBeLessThan(withBar - atRest!.height);
+  }));
+
 // Public test numbers.
 const filled = [
   ["Card number", "4242424242424242", "4242 4242 4242 4242"],
