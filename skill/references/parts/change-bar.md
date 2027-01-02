@@ -1,12 +1,12 @@
 # change-bar
 
-`ChangeBar`, the `foot` of the `ScrollArea` around a text with changes: which one is in hand, the way through them and what is done with all. It floats over the text, folds the two buttons for all into a menu where there is no room, and goes once all is decided.
+`ChangeBar`, the `foot` of the `ScrollArea` around a text with changes: which one is in hand, the way through them and what is done with all. It floats over the text, opens into the two buttons for all by a press on their sign where there is no room, and goes once all is decided.
 
 ```sh
 npx @fang2hou/mochi@latest add change-bar
 ```
 
-Files: `change-bar.tsx`, `change-bar.css`. Comes with: `action-bar`, `button`, `icon`, `menu`, `part`, `proposed-change`, `spinner`, `state-sign`, `text-morph`, `together`, `use-narrow`. npm: `lucide-react@^1.91.0`.
+Files: `change-bar.tsx`, `change-bar.css`. Comes with: `action-bar`, `button`, `glide`, `icon`, `part`, `presence`, `proposed-change`, `spinner`, `state-sign`, `text-morph`, `together`, `use-narrow`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 

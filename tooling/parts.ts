@@ -997,7 +997,7 @@ const id = toast.add({
     use: "`ProposedChanges` around a text with a `ProposedChange` in each place: the words in hand keep their place while a change opens, closes or is exchanged, and the passage they stand in lies on one ground with the reason and the buttons at its foot. With `ChangeSlot` for the foot below a table row, and `changeKeys`.",
   },
   "change-bar": {
-    use: "`ChangeBar`, the `foot` of the `ScrollArea` around a text with changes: which one is in hand, the way through them and what is done with all. It floats over the text, folds the two buttons for all into a menu where there is no room, and goes once all is decided.",
+    use: "`ChangeBar`, the `foot` of the `ScrollArea` around a text with changes: which one is in hand, the way through them and what is done with all. It floats over the text, opens into the two buttons for all by a press on their sign where there is no room, and goes once all is decided.",
   },
   "change-mark": {
     use: "A change as a mark in the text, with its sign in the margin and the reason and buttons at the foot of its passage; used by `change-in-text`.",

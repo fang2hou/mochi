@@ -1,18 +1,21 @@
 "use client";
 
-import { Check, ChevronUp, X } from "lucide-react";
+import { CheckCheck, X } from "lucide-react";
 import {
   type ComponentProps,
+  type RefObject,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { ActionBar } from "./action-bar";
-import { Button } from "./button";
+import { Button, IconButton } from "./button";
+import { still } from "./glide";
 import { Icon } from "./icon";
-import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu";
 import { classes } from "./part";
+import { presenceProps, tokenMs, usePresence } from "./presence";
 import {
   type ChangedPlace,
   ChangeSteps,
@@ -27,6 +30,7 @@ import "./change-bar.css";
 
 // Long enough to read a sentence.
 const doneMs = 2600;
+const easeMove = "cubic-bezier(0.65, 0, 0.35, 1)";
 
 export interface ChangeBarProps extends Omit<
   ComponentProps<"div">,
@@ -56,7 +60,7 @@ export interface ChangeBarProps extends Omit<
   readonly leaveAllLabel?: string;
 }
 
-// The two buttons for all go into a menu where the row has no room for them beside the arrows.
+// The two buttons for all go behind a sign where the row has no room for them beside the arrows.
 function useFolds(isNarrow: boolean) {
   const row = useRef<HTMLDivElement>(null);
   const needed = useRef(0);
@@ -91,6 +95,123 @@ function useFolds(isNarrow: boolean) {
     return watch.disconnect;
   }, [isNarrow, folds]);
   return { row, isFolded };
+}
+
+// A text that only settles under the bar does not close it.
+const scrollSlack = 8;
+
+interface Size {
+  readonly width: number;
+  readonly height: number;
+  readonly choice: number;
+}
+
+// To the fraction: a width cut to whole pixels breaks the row of buttons.
+const sizeOf = (box: Element) => {
+  const { width, height } = box.getBoundingClientRect();
+  return { width, height };
+};
+
+// Behind the sign for all the bar opens in its place into the two buttons. They stand where they will be from the first
+// frame, and the edge of the bar uncovers them.
+function useChoice(row: RefObject<HTMLDivElement | null>, isOffered: boolean) {
+  const sign = useRef<HTMLButtonElement>(null);
+  const choice = useRef<HTMLSpanElement>(null);
+  const before = useRef<Size>(undefined);
+  const growth = useRef<Animation>(undefined);
+  const [isOpen, setIsOpen] = useState(false);
+  if (isOpen && !isOffered) setIsOpen(false);
+  const showsAll = isOpen && isOffered;
+  const all = usePresence(showsAll, "--duration-screen");
+
+  const turn = useCallback(
+    (opens: boolean) => {
+      const bar = row.current?.parentElement;
+      if (!bar) return;
+      before.current = {
+        ...sizeOf(bar),
+        choice: choice.current ? sizeOf(choice.current).width : 0,
+      };
+      if (!opens && choice.current?.contains(document.activeElement))
+        sign.current?.focus({ preventScroll: true });
+      setIsOpen(opens);
+    },
+    [row],
+  );
+
+  useLayoutEffect(() => {
+    const from = before.current;
+    const bar = row.current?.parentElement;
+    const buttons = choice.current;
+    before.current = undefined;
+    if (!from || !bar) return;
+    growth.current?.cancel();
+    if (showsAll)
+      buttons?.querySelector("button")?.focus({ preventScroll: true });
+    const rest = () => {
+      buttons?.style.removeProperty("width");
+      buttons?.removeAttribute("data-moving");
+    };
+    rest();
+    if (still()) return;
+    const to = sizeOf(bar);
+    const timing = {
+      duration: tokenMs("--duration-screen", document),
+      easing: easeMove,
+    };
+    if (buttons !== null) {
+      buttons.style.width = `${showsAll ? sizeOf(buttons).width : from.choice}px`;
+      buttons.dataset["moving"] = "";
+      const hidden = `inset(${Math.abs(to.height - from.height) - 4}px -4px -4px ${Math.abs(to.width - from.width)}px)`;
+      const shown = "inset(-4px)";
+      buttons.animate(
+        { clipPath: showsAll ? [hidden, shown] : [shown, hidden] },
+        timing,
+      );
+    }
+    const grows = bar.animate(
+      [
+        { width: `${from.width}px`, height: `${from.height}px` },
+        { width: `${to.width}px`, height: `${to.height}px` },
+      ],
+      timing,
+    );
+    growth.current = grows;
+    grows.onfinish = rest;
+  }, [row, showsAll]);
+
+  useEffect(() => {
+    if (!showsAll) return undefined;
+    const bar = row.current?.parentElement;
+    const closeFrom = ({ target }: Event) => {
+      if (!(target instanceof Node)) return;
+      if (!bar?.contains(target)) turn(false);
+    };
+    const tops = new Map<EventTarget, number>();
+    for (let at = bar?.parentElement; at; at = at.parentElement)
+      tops.set(at, at.scrollTop);
+    const closeByScroll = ({ target }: Event) => {
+      const scroller = target === document ? document.documentElement : target;
+      if (!(scroller instanceof Element)) return;
+      const top = tops.get(scroller) ?? scroller.scrollTop;
+      if (Math.abs(scroller.scrollTop - top) > scrollSlack) turn(false);
+    };
+    const closeByKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.isComposing) return;
+      event.preventDefault();
+      event.stopPropagation();
+      turn(false);
+    };
+    document.addEventListener("pointerdown", closeFrom, true);
+    document.addEventListener("scroll", closeByScroll, true);
+    document.addEventListener("keydown", closeByKey, true);
+    return () => {
+      document.removeEventListener("pointerdown", closeFrom, true);
+      document.removeEventListener("scroll", closeByScroll, true);
+      document.removeEventListener("keydown", closeByKey, true);
+    };
+  }, [row, showsAll, turn]);
+  return { sign, choice, showsAll, turn, all };
 }
 
 // What acts on the changes of a text, floating over it as the `foot` of its `ScrollArea`: which one is in hand and the
@@ -132,8 +253,29 @@ export function ChangeBar({
   const saying = working ? "working" : "done";
   if (!hasPlaces && open && says !== saying) setSays(saying);
 
-  const takeAll = takeAllLabel ?? text.takeAll;
-  const leaveAll = leaveAllLabel ?? text.leaveAll;
+  const { sign, choice, showsAll, turn, all } = useChoice(
+    row,
+    isFolded && hasPlaces,
+  );
+  const decide = (act: (() => void) | undefined) => () => {
+    act?.();
+    turn(false);
+  };
+  const buttons = (
+    <>
+      <Button tone="quiet" size="small" onClick={decide(onLeaveAll)}>
+        {leaveAllLabel ?? text.leaveAll}
+      </Button>
+      <Button
+        tone={at === -1 ? "primary" : "quiet"}
+        size="small"
+        disabled={onTakeAll === undefined}
+        onClick={decide(onTakeAll)}
+      >
+        {takeAllLabel ?? text.takeAll}
+      </Button>
+    </>
+  );
   const steps = (
     <span className="ui-change-bar__steps">
       <TextMorph
@@ -166,50 +308,39 @@ export function ChangeBar({
       >
         {isFolded ? (
           <>
-            <Menu>
-              <MenuTrigger
-                render={
-                  <Button
-                    tone="quiet"
-                    size="small"
-                    trailing={<Icon icon={ChevronUp} size={14} />}
-                  />
-                }
+            <IconButton
+              ref={sign}
+              label={showsAll ? text.back : text.all}
+              tooltipSide="top"
+              size="small"
+              className="ui-change-bar__sign"
+              data-all={showsAll || undefined}
+              onClick={() => turn(!showsAll)}
+            >
+              <Icon icon={CheckCheck} />
+              <Icon icon={X} />
+            </IconButton>
+            <span
+              className="ui-change-bar__rest"
+              data-away={showsAll || undefined}
+              inert={showsAll}
+            >
+              {steps}
+            </span>
+            {all.mounted && (
+              <span
+                ref={choice}
+                className="ui-change-bar__choice ui-button-row"
+                {...presenceProps(all.closing)}
               >
-                {text.all}
-              </MenuTrigger>
-              <MenuContent side="top" align="start" sideOffset={10}>
-                <MenuItem
-                  disabled={onTakeAll === undefined}
-                  onClick={onTakeAll}
-                >
-                  <Icon icon={Check} />
-                  {takeAll}
-                </MenuItem>
-                <MenuItem onClick={onLeaveAll}>
-                  <Icon icon={X} />
-                  {leaveAll}
-                </MenuItem>
-              </MenuContent>
-            </Menu>
-            {steps}
+                {buttons}
+              </span>
+            )}
           </>
         ) : (
           <>
             {steps}
-            <span className="ui-change-bar__all">
-              <Button tone="quiet" size="small" onClick={onLeaveAll}>
-                {leaveAll}
-              </Button>
-              <Button
-                tone={at === -1 ? "primary" : "quiet"}
-                size="small"
-                disabled={onTakeAll === undefined}
-                onClick={onTakeAll}
-              >
-                {takeAll}
-              </Button>
-            </span>
+            <span className="ui-change-bar__all">{buttons}</span>
           </>
         )}
       </div>

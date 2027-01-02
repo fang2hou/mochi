@@ -1505,8 +1505,15 @@ test("the bar of a text keeps its place, leaves the last line clear and goes onc
     const withBar = await roomAtEnd();
     expect(withBar).toBeGreaterThan(atRest!.height + 16);
     await page.setViewportSize({ width: 390, height: 700 });
-    await page.getByRole("button", { name: "All…" }).click();
-    await page.getByRole("menuitem", { name: "Accept all" }).click();
+    await page.getByRole("button", { name: "Decide on all" }).click();
+    expect(await focused(page)).toBe("Discard suggestions");
+    await page.keyboard.press("Escape");
+    expect(await focused(page)).toBe("Decide on all");
+    await page.keyboard.press("Enter");
+    await page.mouse.click(20, 20);
+    await page.getByRole("button", { name: "Next change" }).waitFor();
+    await page.getByRole("button", { name: "Decide on all" }).click();
+    await page.getByRole("button", { name: "Accept all" }).click();
     await page.getByRole("status").getByText("All changes reviewed").waitFor();
     await bar.waitFor({ state: "hidden" });
     expect(await roomAtEnd()).toBeLessThan(withBar - atRest!.height);
