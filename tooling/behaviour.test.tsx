@@ -1609,3 +1609,73 @@ test.concurrent("the caret stays by its digit in a grouped number", () =>
     await expectShown("4242 4|242 4");
   }),
 );
+
+test.concurrent.each(["chrome", "webkit"] as const)(
+  "traced words are pressed without a mark and marked by a drag in %s",
+  (engine) =>
+    on(
+      "traced",
+      async (page) => {
+        const [first, second] = ["a", "b"].map((id) =>
+          page.locator(`[data-thread=${id}] .ui-statement__words`).first(),
+        );
+        const marked = () =>
+          page.evaluate(() => getSelection()?.toString() ?? "");
+        const sheets = page.locator(".ui-statement-source");
+        const isOpen = () =>
+          page.locator("[data-thread=a][aria-expanded=true]").count();
+
+        for (const clickCount of [1, 2, 3]) {
+          await first!.click({ clickCount, position: { x: 30, y: 10 } });
+          expect(await marked()).toBe("");
+        }
+
+        await page.keyboard.press("Escape");
+        await sheets.waitFor({ state: "detached" });
+        const from = (await first!.boundingBox())!;
+        const to = (await second!.boundingBox())!;
+        await page.mouse.move(from.x + 40, from.y + 10);
+        await page.mouse.down();
+        await page.mouse.move(to.x + 40, to.y + 10, { steps: 5 });
+        await page.mouse.up();
+        expect(await marked()).toContain("Words between.");
+        expect(await sheets.count()).toBe(0);
+
+        await page.mouse.click(5, 600);
+        await page.mouse.move(from.x + 40, from.y + 10);
+        await page.mouse.down();
+        await page.mouse.move(from.x + 120, from.y + 10, { steps: 5 });
+        await page.mouse.up();
+        expect(await marked()).not.toBe("");
+        expect(await isOpen()).toBe(0);
+      },
+      { engine },
+    ),
+);
+
+test.concurrent("a sentence lies on its sheet until that has faded", () =>
+  on("traced", async (page) => {
+    await page.locator("[data-thread=a]").focus();
+    await press(page, "Enter");
+    const isOnSheet = () =>
+      page.evaluate(() => {
+        const layerOf = (selector: string) =>
+          Number(getComputedStyle(document.querySelector(selector)!).zIndex);
+        return (
+          layerOf("[data-thread=a]") >
+          layerOf(".ui-statement-source[data-closing], .ui-statement-source")
+        );
+      });
+    expect(await isOnSheet()).toBe(true);
+    await page.clock.install();
+    await page.clock.pauseAt(Date.now() + 1000);
+    await press(page, "ArrowDown");
+    await page
+      .locator(".ui-statement-source[data-closing]")
+      .waitFor({ state: "attached" });
+    expect(await page.locator(".ui-statement-source").count()).toBe(2);
+    expect(await isOnSheet()).toBe(true);
+    await page.clock.runFor(200);
+    expect(await page.locator("[data-on-sheet]").count()).toBe(1);
+  }),
+);

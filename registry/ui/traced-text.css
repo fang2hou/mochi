@@ -5,6 +5,8 @@
      or more: so the text keeps the edge of its neighbours. */
   .ui-traced-text {
     position: relative;
+    /* The sentence lies on the sheet, the lines below under it. */
+    isolation: isolate;
     min-width: 0;
     font-size: var(--text-body);
     line-height: var(--leading-heading);
@@ -13,9 +15,9 @@
     transition: padding-block-end var(--duration-fade-in) var(--ease-arrive);
   }
 
-  /* The sentence lies on the sheet, the lines below under it. */
-  .ui-traced-text[data-open] {
-    isolation: isolate;
+  /* What follows closes up at once and would pass over the sheet that fades. */
+  .ui-traced-text:has(.ui-statement-source[data-closing]) {
+    z-index: 1;
   }
 
   .ui-traced-text__threads {
@@ -70,8 +72,8 @@
     content: none;
   }
 
-  .ui-statement[aria-expanded="true"],
-  [data-thread][data-raised] {
+  /* The words stay on their sheet until it is gone, or it would cover them while it fades. */
+  [data-thread][data-on-sheet] {
     position: relative;
     z-index: 2;
   }
