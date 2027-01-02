@@ -24,6 +24,8 @@ import {
   CommandPage,
   useRecentCommands,
 } from "../../registry/ui/command";
+import { Shortcut } from "../../registry/ui/kbd";
+import { ToastProvider, useToast } from "../../registry/ui/toast";
 import {
   type DemoMeta,
   defineTexts,
@@ -84,6 +86,8 @@ export const texts = defineTexts({
     ],
     cities: ["横浜", "神戸", "仙台", "福岡", "札幌", "名古屋"],
     chosen: "最後に実行",
+    ran: "サンプルのコマンドを実行しました",
+    customer: "選択した取引先",
     none: "まだありません",
     keywordsHint: "たとえば「せいきゅうしょ」",
     keywordsOf: {
@@ -138,6 +142,8 @@ export const texts = defineTexts({
     ],
     cities: ["杭州", "宁波", "苏州", "成都", "青岛", "无锡"],
     chosen: "上次执行",
+    ran: "示例命令已执行",
+    customer: "已选客户",
     none: "暂无记录",
     keywordsHint: "试试“发票”",
     keywordsOf: {
@@ -192,6 +198,8 @@ export const texts = defineTexts({
     ],
     cities: ["Seattle", "Austin", "Denver", "Portland", "Boston", "Madison"],
     chosen: "Last run",
+    ran: "The sample command ran",
+    customer: "Selected customer",
     none: "Nothing yet",
     keywordsHint: "Try “billing”",
     keywordsOf: {
@@ -203,12 +211,18 @@ export const texts = defineTexts({
   },
 });
 
-function InDialog() {
+function Palette() {
   const t = useTexts(texts);
+  const toast = useToast();
   const [open, setOpen] = useState(false);
+  const run = (title: string) => toast.add({ title, description: t.ran });
   return (
     <>
-      <Button tone="secondary" onClick={() => setOpen(true)}>
+      <Button
+        tone="secondary"
+        trailing={<Shortcut keys={["mod", "K"]} />}
+        onClick={() => setOpen(true)}
+      >
         {t.open}
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen} hotkey="k">
@@ -217,14 +231,26 @@ function InDialog() {
           <CommandList>
             <CommandEmpty />
             <CommandGroup heading={t.goTo}>
-              <CommandItem icon={Calendar}>{t.calendar}</CommandItem>
-              <CommandItem icon={Users}>{t.members}</CommandItem>
-              <CommandItem icon={FileText}>{t.invoices}</CommandItem>
+              <CommandItem icon={Calendar} onSelect={() => run(t.calendar)}>
+                {t.calendar}
+              </CommandItem>
+              <CommandItem icon={Users} onSelect={() => run(t.members)}>
+                {t.members}
+              </CommandItem>
+              <CommandItem icon={FileText} onSelect={() => run(t.invoices)}>
+                {t.invoices}
+              </CommandItem>
             </CommandGroup>
             <CommandGroup heading={t.create}>
-              <CommandItem icon={NotebookPen}>{t.note}</CommandItem>
-              <CommandItem icon={CalendarPlus}>{t.event}</CommandItem>
-              <CommandItem icon={UserPlus}>{t.invite}</CommandItem>
+              <CommandItem icon={NotebookPen} onSelect={() => run(t.note)}>
+                {t.note}
+              </CommandItem>
+              <CommandItem icon={CalendarPlus} onSelect={() => run(t.event)}>
+                {t.event}
+              </CommandItem>
+              <CommandItem icon={UserPlus} onSelect={() => run(t.invite)}>
+                {t.invite}
+              </CommandItem>
             </CommandGroup>
           </CommandList>
         </Command>
@@ -233,71 +259,130 @@ function InDialog() {
   );
 }
 
+function InDialog() {
+  return (
+    <ToastProvider>
+      <Palette />
+    </ToastProvider>
+  );
+}
+
 function Inline() {
   const t = useTexts(texts);
+  const [chosen, setChosen] = useState(t.none);
   return (
-    <Command style={{ width: 440 }}>
-      <CommandInput />
-      <CommandList>
-        <CommandEmpty />
-        <CommandGroup heading={t.goTo}>
-          <CommandItem icon={Calendar} shortcut={["G", "C"]}>
-            {t.calendar}
-          </CommandItem>
-          <CommandItem icon={Users} shortcut={["G", "M"]}>
-            {t.members}
-          </CommandItem>
-          <CommandItem icon={FileText} shortcut={["G", "I"]}>
-            {t.invoices}
-          </CommandItem>
-        </CommandGroup>
-        <CommandGroup heading={t.create}>
-          <CommandItem icon={NotebookPen} shortcut={["mod", "J"]}>
-            {t.note}
-          </CommandItem>
-          <CommandItem icon={CalendarPlus} shortcut={["mod", "E"]}>
-            {t.event}
-          </CommandItem>
-          <CommandItem icon={UserPlus}>{t.invite}</CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </Command>
+    <div style={{ width: 440 }}>
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty />
+          <CommandGroup heading={t.goTo}>
+            <CommandItem
+              icon={Calendar}
+              shortcut={["G", "C"]}
+              onSelect={() => setChosen(t.calendar)}
+            >
+              {t.calendar}
+            </CommandItem>
+            <CommandItem
+              icon={Users}
+              shortcut={["G", "M"]}
+              onSelect={() => setChosen(t.members)}
+            >
+              {t.members}
+            </CommandItem>
+            <CommandItem
+              icon={FileText}
+              shortcut={["G", "I"]}
+              onSelect={() => setChosen(t.invoices)}
+            >
+              {t.invoices}
+            </CommandItem>
+          </CommandGroup>
+          <CommandGroup heading={t.create}>
+            <CommandItem
+              icon={NotebookPen}
+              shortcut={["mod", "J"]}
+              onSelect={() => setChosen(t.note)}
+            >
+              {t.note}
+            </CommandItem>
+            <CommandItem
+              icon={CalendarPlus}
+              shortcut={["mod", "E"]}
+              onSelect={() => setChosen(t.event)}
+            >
+              {t.event}
+            </CommandItem>
+            <CommandItem icon={UserPlus} onSelect={() => setChosen(t.invite)}>
+              {t.invite}
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+      <p style={{ margin: "var(--space-6) 0 0", fontSize: "var(--text-note)" }}>
+        {t.chosen}: {chosen}
+      </p>
+    </div>
   );
 }
 
 function NestedPages() {
   const t = useTexts(texts);
+  const [chosen, setChosen] = useState(t.none);
   return (
-    <Command style={{ width: 440 }}>
-      <CommandInput />
-      <CommandList>
-        <CommandEmpty />
-        <CommandGroup heading={t.settings}>
-          <CommandItem icon={Contrast} page="theme">
-            {t.theme}
-          </CommandItem>
-          <CommandItem icon={UserRound} page="assign">
-            {t.assign}
-          </CommandItem>
-        </CommandGroup>
-        <CommandGroup heading={t.create}>
-          <CommandItem icon={NotebookPen}>{t.note}</CommandItem>
-          <CommandItem icon={CalendarPlus}>{t.event}</CommandItem>
-        </CommandGroup>
-        <CommandPage name="theme">
-          <CommandItem icon={Sun}>{t.light}</CommandItem>
-          <CommandItem icon={Moon}>{t.dark}</CommandItem>
-          <CommandItem icon={SunMoon}>{t.auto}</CommandItem>
-        </CommandPage>
-        <CommandPage name="assign">
-          {t.people.map((person) => (
-            <CommandItem key={person} icon={UserRound}>
-              {person}
+    <div style={{ width: 440 }}>
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty />
+          <CommandGroup heading={t.settings}>
+            <CommandItem icon={Contrast} page="theme">
+              {t.theme}
             </CommandItem>
-          ))}
-        </CommandPage>
-      </CommandList>
-    </Command>
+            <CommandItem icon={UserRound} page="assign">
+              {t.assign}
+            </CommandItem>
+          </CommandGroup>
+          <CommandGroup heading={t.create}>
+            <CommandItem icon={NotebookPen} onSelect={() => setChosen(t.note)}>
+              {t.note}
+            </CommandItem>
+            <CommandItem
+              icon={CalendarPlus}
+              onSelect={() => setChosen(t.event)}
+            >
+              {t.event}
+            </CommandItem>
+          </CommandGroup>
+          <CommandPage name="theme">
+            <CommandItem icon={Sun} onSelect={() => setChosen(t.light)}>
+              {t.light}
+            </CommandItem>
+            <CommandItem icon={Moon} onSelect={() => setChosen(t.dark)}>
+              {t.dark}
+            </CommandItem>
+            <CommandItem icon={SunMoon} onSelect={() => setChosen(t.auto)}>
+              {t.auto}
+            </CommandItem>
+          </CommandPage>
+          <CommandPage name="assign">
+            {t.people.map((person) => (
+              <CommandItem
+                key={person}
+                icon={UserRound}
+                onSelect={() => setChosen(person)}
+              >
+                {person}
+              </CommandItem>
+            ))}
+          </CommandPage>
+        </CommandList>
+      </Command>
+      <p style={{ margin: "var(--space-6) 0 0", fontSize: "var(--text-note)" }}>
+        {t.chosen}: {chosen}
+      </p>
+    </div>
   );
 }
 
@@ -331,6 +416,7 @@ function RecentlyUsed() {
 
 function ServerResults() {
   const t = useTexts(texts);
+  const [chosen, setChosen] = useState(t.none);
   const [query, setQuery] = useState("");
   const [answered, setAnswered] = useState("");
   useEffect(() => {
@@ -338,25 +424,29 @@ function ServerResults() {
     return () => clearTimeout(timer);
   }, [query]);
   return (
-    <Command
-      value={query}
-      onValueChange={setQuery}
-      shouldFilter={false}
-      style={{ width: 440 }}
-    >
-      <CommandInput placeholder={t.searchCustomers} />
-      <CommandList loading={query !== answered}>
-        <CommandEmpty />
-        {t.customers.map(
-          (customer, index) =>
-            customer.toLowerCase().includes(answered.toLowerCase()) && (
-              <CommandItem key={customer} description={t.cities[index]}>
-                {customer}
-              </CommandItem>
-            ),
-        )}
-      </CommandList>
-    </Command>
+    <div style={{ width: 440 }}>
+      <Command value={query} onValueChange={setQuery} shouldFilter={false}>
+        <CommandInput placeholder={t.searchCustomers} />
+        <CommandList loading={query !== answered}>
+          <CommandEmpty />
+          {t.customers.map(
+            (customer, index) =>
+              customer.toLowerCase().includes(answered.toLowerCase()) && (
+                <CommandItem
+                  key={customer}
+                  description={t.cities[index]}
+                  onSelect={() => setChosen(customer)}
+                >
+                  {customer}
+                </CommandItem>
+              ),
+          )}
+        </CommandList>
+      </Command>
+      <p style={{ margin: "var(--space-6) 0 0", fontSize: "var(--text-note)" }}>
+        {t.customer}: {chosen}
+      </p>
+    </div>
   );
 }
 

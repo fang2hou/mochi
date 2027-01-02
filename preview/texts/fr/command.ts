@@ -47,6 +47,8 @@ export default {
     ],
     cities: ["Lyon", "Nantes", "Bordeaux", "Lille", "Toulouse", "Rennes"],
     chosen: "Dernière exécution",
+    ran: "La commande d’exemple a été exécutée",
+    customer: "Client choisi",
     none: "Aucune pour l’instant",
     keywordsHint: "Essayez « règlement »",
     keywordsOf: {

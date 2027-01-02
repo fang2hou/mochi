@@ -23,6 +23,13 @@ import { ChipRemove } from "../registry/ui/chip-remove";
 import { CodeBlock } from "../registry/ui/code-block";
 import { DataTable } from "../registry/ui/data-table";
 import { DateLabel } from "../registry/ui/date-label";
+import {
+  Command,
+  CommandDialog,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "../registry/ui/command";
 import { Dialog, DialogContent, DialogTitle } from "../registry/ui/dialog";
 import {
   Drawer,
@@ -211,6 +218,27 @@ const chose = ({ start, end }: ClockRange) => tell(`chose ${start} to ${end}`);
 
 const writtenInPlace =
   "Launch の導入時期と開発チームの役割分担を先方に確認する。既存システムとの連携もあわせて聞いておく";
+
+function LongPalette() {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <div style={{ height: 3000 }}>
+      <button onClick={() => setIsOpen(true)}>Open</button>
+      <CommandDialog open={isOpen} onOpenChange={setIsOpen}>
+        <Command>
+          <CommandInput />
+          <CommandList>
+            {Array.from({ length: 40 }, (_, row) => (
+              <CommandItem key={row} onSelect={() => tell(`ran ${row}`)}>
+                Command {row}
+              </CommandItem>
+            ))}
+          </CommandList>
+        </Command>
+      </CommandDialog>
+    </div>
+  );
+}
 
 export const cases = {
   "broken-picture": () => (
@@ -494,6 +522,7 @@ export const cases = {
       <a href="#terms">Terms</a>
     </Card>
   ),
+  "long palette": LongPalette,
   "pressed rows": () => (
     <ScrollArea style={{ height: 600 }}>
       {Array.from({ length: 80 }, (_, row) => (

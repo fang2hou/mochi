@@ -2080,7 +2080,7 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command palette",
-      "description": "Command palette: search across an app’s actions, pages, and records, inline or in a CommandDialog with hotkey. CommandItem takes keywords, shortcut, and page to open a CommandPage; useRecentCommands keeps the latest choices. For server search, pass shouldFilter={false} and loading on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script.",
+      "description": "Command palette: search across an app’s actions, pages, and records, inline or in a CommandDialog with hotkey. CommandItem takes keywords, shortcut, and page to open a CommandPage; useRecentCommands keeps the latest choices. On a phone the dialog fills the screen; no phone has the key, so a visible button opens it too, with Shortcut as its trailing. For server search, pass shouldFilter={false} and loading on the list. The list keeps its height whatever is found, and matching ignores case, accents, character width, and kana script.",
       "categories": ["actions"],
       "dependencies": ["@base-ui/react@^1.10.0", "lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -2092,6 +2092,7 @@
         "fang2hou/mochi/kbd",
         "fang2hou/mochi/option-list",
         "fang2hou/mochi/part",
+        "fang2hou/mochi/press",
         "fang2hou/mochi/remembered",
         "fang2hou/mochi/skeleton",
         "fang2hou/mochi/skeleton-shape",
