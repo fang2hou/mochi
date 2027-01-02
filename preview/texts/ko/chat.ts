@@ -6,7 +6,7 @@ export default {
     search: "대화 검색",
     nothing: "일치하는 대화 없음",
     create: "새 대화",
-    back: "컴포넌트로 돌아가기",
+    back: "화면 예시로 돌아가기",
     groups: { today: "오늘", yesterday: "어제", earlier: "지난주" },
     scenes: "시나리오",
     restart: "처음부터 다시",

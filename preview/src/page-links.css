@@ -1,0 +1,8 @@
+.pv-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--group-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

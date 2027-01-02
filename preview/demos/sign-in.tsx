@@ -643,7 +643,7 @@ function Checklist({ start }: ChecklistProps) {
   );
 }
 
-const screen = { display: "grid", width: "100%", height: 600 } as const;
+const screen = { display: "grid", width: "100%", height: "100dvh" } as const;
 const narrow = { width: "min(100%, 400px)" } as const;
 
 function AlmostAlone({ children }: { readonly children: ReactNode }) {
@@ -691,7 +691,7 @@ function SignInWithCode() {
 
 function FirstSteps() {
   return (
-    <div style={{ ...screen, height: 620 }}>
+    <div style={screen}>
       <Checklist start={["photo"]} />
     </div>
   );

@@ -925,7 +925,7 @@ function HelpCenter() {
   };
   const place = articleId ?? subjectId ?? "home";
   return (
-    <div style={{ width: "100%", height: 760 }}>
+    <div style={{ width: "100%", height: "100dvh" }}>
       <Page>
         <PageBody
           columns="minmax(0, 640px)"

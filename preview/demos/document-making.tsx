@@ -77,7 +77,7 @@ import {
 export const meta: DemoMeta = {
   title: { ja: "資料作成", zh: "文档制作", en: "Document making" },
   group: "screens",
-  topic: "app",
+  topic: "assisted",
 };
 
 export const texts = defineTexts({
@@ -3144,7 +3144,7 @@ function Making() {
 
   if (stage === "start")
     return (
-      <div style={{ height: 540 }}>
+      <div style={{ height: "100dvh" }}>
         <Page>
           <Start studio={studio} />
         </Page>
@@ -3218,7 +3218,7 @@ function Making() {
     );
 
   return (
-    <div style={{ height: isPhone ? 680 : 540 }}>
+    <div style={{ height: "100dvh" }}>
       <Page>
         <PageHeader>
           <PageTitle

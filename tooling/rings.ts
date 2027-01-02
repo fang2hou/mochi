@@ -20,7 +20,7 @@ if (wanted.some((each) => !parts.includes(each))) {
 
 const isThere = (part: string) =>
   document.querySelector(".pv-top__name")?.textContent === part &&
-  document.querySelector(".pv-example, .pv-section") !== null &&
+  document.querySelector(".pv-example, .pv-section, .pv-screen") !== null &&
   document.querySelector(
     ".pv-part-page__view:is([data-leaving], [data-exchanging], :has(> [data-skeleton])), .pv-later:not([data-here])",
   ) === null;
@@ -45,7 +45,10 @@ async function look(width: number, left: string[]) {
       }, part);
       await page.waitForFunction(isThere, part, { timeout: patienceMs });
       await page.keyboard.press("Tab");
-      for (const ring of await page.evaluate(cutRings, ".pv-example *"))
+      for (const ring of await page.evaluate(
+        cutRings,
+        ":is(.pv-example, .pv-live) *",
+      ))
         report(ring);
     } catch (error) {
       report(`The page cannot be looked at. ${String(error)}`);

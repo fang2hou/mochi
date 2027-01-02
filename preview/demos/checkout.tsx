@@ -955,7 +955,7 @@ function CheckoutScreen() {
 
 function BasketToConfirmation() {
   return (
-    <div style={{ width: "100%", height: 760 }}>
+    <div style={{ width: "100%", height: "100dvh" }}>
       <ToastProvider>
         <CheckoutScreen />
       </ToastProvider>

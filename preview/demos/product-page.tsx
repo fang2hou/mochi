@@ -789,7 +789,7 @@ function ProductScreen() {
 
 function ProductWithReviews() {
   return (
-    <div style={{ width: "100%", height: 760 }}>
+    <div style={{ width: "100%", height: "100dvh" }}>
       <ToastProvider>
         <ProductScreen />
       </ToastProvider>

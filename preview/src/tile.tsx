@@ -19,6 +19,7 @@ import { JointedText } from "./jointed-text";
 import { textsIn, useLanguage } from "./language";
 import { nothingToLoad } from "./loading";
 import { isAtRest, onRest } from "./rest";
+import { ReviewedBadge } from "./reviewed-badge";
 import { SceneSkeleton, TileSkeleton } from "./page-skeletons";
 import { ScenePlays } from "./scene";
 import "./tile.css";
@@ -71,10 +72,12 @@ function PageStage({ name, Drawn }: StageProps) {
 
 interface TileProps {
   readonly demo: Demo;
+  // Said below the name, on a page whose tiles are large.
+  readonly note?: string | undefined;
   readonly style: CSSProperties;
 }
 
-export function Tile({ demo, style }: TileProps): ReactNode {
+export function Tile({ demo, note, style }: TileProps): ReactNode {
   const language = useLanguage();
   const stage = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -164,7 +167,9 @@ export function Tile({ demo, style }: TileProps): ReactNode {
         </strong>
         <code>{demo.name}</code>
         <Icon icon={ArrowRight} size={16} />
+        <ReviewedBadge screen={demo.name} />
       </a>
+      {note === undefined ? null : <p className="pv-tile__note">{note}</p>}
     </div>
   );
 }

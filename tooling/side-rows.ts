@@ -1,4 +1,4 @@
-// In the page: the rows of the open sidebar that are higher than one line, cut, or without the English name that others
+// In the page: the switch at the top of the open sidebar where it does not fit, and the rows that are higher than one line, cut, or without the English name that others
 // have.
 export function unevenSideRows(): readonly string[] {
   const rows = [
@@ -7,6 +7,7 @@ export function unevenSideRows(): readonly string[] {
     ),
   ];
   const [first] = rows;
+  const sides = document.querySelector(".pv-side-switch .ui-segmented__row");
   if (first === undefined) return ["The sidebar has no rows"];
   const seen = rows.flatMap((row) => {
     const code = row.querySelector("code");
@@ -19,6 +20,9 @@ export function unevenSideRows(): readonly string[] {
   });
   const areShown = seen.some(({ isShown }) => isShown);
   return [
+    ...(sides === null || sides.scrollWidth > sides.clientWidth
+      ? ["The sidebar has no room for the names of its two sides"]
+      : []),
     ...rows.flatMap((row) => {
       const label = row.querySelector(
         ".ui-sidebar__label, .pv-side-group__label",

@@ -76,6 +76,7 @@ const parts = (await readdir(join(root, "preview/demos")))
 const screens = [
   "",
   "tokens",
+  "screens",
   "chat",
   "chat/expenses",
   "chat/supplier",
@@ -157,12 +158,13 @@ function isThere(route: string): boolean {
   if (part === "chat") return has(".ui-chat-thread, [data-broken]");
   if (part === "") return has(".pv-main--opening");
   if (part === "tokens") return has(".pv-motion__durations");
+  if (part === "screens") return has(".pv-screens .pv-tile");
   return (
     document.querySelector(".pv-top__name")?.textContent === part &&
     has(
       view === "props"
         ? ".pv-part, [data-broken]"
-        : ".pv-section, .pv-example, [data-broken]",
+        : ".pv-section, .pv-example, .pv-screen, [data-broken]",
     )
   );
 }
@@ -289,12 +291,16 @@ async function visit(language: string, own: readonly string[]) {
       // On a phone `rings.ts` does it, for that takes a window of its own.
       if (language === "en" && parts.includes(route)) {
         await page.keyboard.press("Tab");
-        for (const ring of await page.evaluate(cutRings, ".pv-example *"))
+        for (const ring of await page.evaluate(
+          cutRings,
+          ":is(.pv-example, .pv-live) *",
+        ))
           report(ring);
       }
       // Last, for it leaves the parts turned. The tiles are looked at on their own, and a list of props has no rows.
       if (
         route !== "" &&
+        route !== "screens" &&
         !route.endsWith("/props") &&
         measuredMiddles.includes(language)
       )
@@ -400,8 +406,13 @@ const paintedTwice = () =>
 // With the larger letters of a finger, at rest and while every scene plays. They load on the desk, where it takes a third
 // of the time, and all of them are near at once in a window as high as the page; Safari's engine takes them one after the
 // other.
-async function lookAtTiles(language: SiteLanguage, report: Report) {
-  const name = `the tiles of the opening page (${language})`;
+async function lookAtTiles(
+  language: SiteLanguage,
+  route: "" | "screens",
+  report: Report,
+) {
+  const where = `#/${route}`;
+  const name = `the tiles of ${where} (${language})`;
   standing.set(name, name);
   const page = await browser.newPage({
     hasTouch: true,
@@ -413,11 +424,11 @@ async function lookAtTiles(language: SiteLanguage, report: Report) {
       await (inSafari ? page.evaluate(passTiles) : page.waitForTimeout(100));
   };
   try {
-    await page.goto(`${site.address}?lang=${language}#/`);
+    await page.goto(`${site.address}?lang=${language}${where}`);
     await page.waitForSelector(".pv-tile", { timeout: patienceMs });
     await areThere();
     for (const leak of await page.evaluate(leaksOfTiles))
-      problems.add(`#/: ${leak}`);
+      problems.add(`${where}: ${leak}`);
     await page.addStyleTag({
       content: ".pv-tile__stage { content-visibility: visible !important; }",
     });
@@ -451,13 +462,13 @@ async function lookAtTiles(language: SiteLanguage, report: Report) {
         before = found;
       }
       for (const problem of twice) {
-        const named = `#/ (${language}, ${width} px): ${problem}`;
+        const named = `${where} (${language}, ${width} px): ${problem}`;
         if (before.includes(problem)) problems.add(named);
         else report(named);
       }
     }
   } catch (error) {
-    report(`#/ (${language}): The tiles stop. ${String(error)}`);
+    report(`${where} (${language}): The tiles stop. ${String(error)}`);
   }
   await page.close();
   standing.delete(name);
@@ -467,7 +478,7 @@ async function lookAtTiles(language: SiteLanguage, report: Report) {
 async function lookAtSide(language: SiteLanguage, report: Report) {
   const name = `the sidebar (${language})`;
   standing.set(name, name);
-  const look = async (isPhone: boolean) => {
+  const look = async (isPhone: boolean, route: "tokens" | "screens") => {
     const page = await browser.newPage({
       viewport: isPhone
         ? { width: 390, height: 844 }
@@ -481,7 +492,7 @@ async function lookAtSide(language: SiteLanguage, report: Report) {
       localStorage.setItem("preview-open-groups", open);
       localStorage.setItem("preview-sidebar", '{"width":1}');
     }, JSON.stringify(sideGroups));
-    await page.goto(`${site.address}?lang=${language}#/tokens`);
+    await page.goto(`${site.address}?lang=${language}#/${route}`);
     if (isPhone) await page.locator(".pv-head__navigation button").click();
     await page.locator(".pv-side-group__row").first().waitFor();
     if (!isPhone)
@@ -491,11 +502,16 @@ async function lookAtSide(language: SiteLanguage, report: Report) {
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(paintedTwice);
     for (const row of await page.evaluate(unevenSideRows))
-      report(`#/ (${language}${isPhone ? ", phone" : ""}): ${row}`);
+      report(`#/${route} (${language}${isPhone ? ", phone" : ""}): ${row}`);
     await page.close();
   };
   try {
-    await Promise.all([look(false), look(true)]);
+    await Promise.all(
+      (["tokens", "screens"] as const).flatMap((route) => [
+        look(false, route),
+        look(true, route),
+      ]),
+    );
   } catch (error) {
     report(`#/ (${language}): The sidebar cannot be read. ${String(error)}`);
   }
@@ -794,10 +810,12 @@ await run([
   ["chat", async () => void (await watchThreads())],
 ]);
 await run(
-  completeLanguages.map((language): Job => [
-    "",
-    () => timed((report) => lookAtTiles(language, report)),
-  ]),
+  (["", "screens"] as const).flatMap((route) =>
+    completeLanguages.map((language): Job => [
+      route,
+      () => timed((report) => lookAtTiles(language, route, report)),
+    ]),
+  ),
 );
 limit.refresh();
 for (const check of missed) await check((problem) => problems.add(problem));

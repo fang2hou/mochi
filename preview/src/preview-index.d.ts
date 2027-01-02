@@ -11,6 +11,8 @@ declare module "virtual:preview-index" {
     readonly topic?: string;
     // Its samples are examples in frames, each with its code.
     readonly inFrames: boolean;
+    // The files of the library a whole screen imports.
+    readonly parts: readonly string[];
   }
   export interface ItemEntry {
     readonly name: string;

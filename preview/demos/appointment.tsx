@@ -551,7 +551,7 @@ function Booking() {
   const [view, setView] = useState<"choose" | "booked" | "cancelled">("choose");
   const [isAsking, setIsAsking] = useState(false);
   return (
-    <div style={{ height: 680 }}>
+    <div style={{ height: "100dvh" }}>
       <Page>
         <ScrollArea style={{ flex: 1 }}>
           <main

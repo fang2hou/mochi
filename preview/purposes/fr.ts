@@ -332,6 +332,16 @@ export default {
       "visualisation",
     ],
   },
+  chat: {
+    use: "Confier une tâche à un agent qui lit vos fichiers et vos mails",
+    words: [
+      "chatbot",
+      "assistant ia",
+      "messagerie ia",
+      "copilote",
+      "conversation ia",
+    ],
+  },
   "chat-thread": {
     use: "Épingler la question et suivre le fil en direct",
     words: [

@@ -24,3 +24,9 @@ export function fullRows(count: number, most: number): readonly number[] {
     Math.floor((count + rows - 1 - row) / rows),
   );
 }
+
+// Two in a row, and three in the first where one would be left over.
+export const pairsAfterThree = (count: number): readonly number[] =>
+  count % 2 === 0 || count < 3
+    ? fullRows(count, 2)
+    : [3, ...fullRows(count - 3, 2)];

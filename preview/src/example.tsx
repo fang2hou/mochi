@@ -29,11 +29,14 @@ import { packageCommand } from "../../tooling/package-managers";
 import { painted } from "./code-block";
 import { DemoCompare } from "./compare";
 import { Code } from "./demo";
-import { demos } from "virtual:preview-index";
+import { demos, screensWith } from "./demos";
 import { useTexts, type Texts } from "./language";
 import { Later } from "./later";
 import { usePackageManager } from "./package-manager";
+import { PageLinks } from "./page-links";
 import { useRoute } from "./route";
+import { ScreenSheet } from "./screen-context";
+import { screenTexts } from "./screen-texts";
 import { frameTexts } from "./texts";
 import "./example.css";
 
@@ -47,7 +50,7 @@ const BuiltFirst = createContext<ReadonlySet<string>>(new Set());
 const firstExamples = 2;
 
 // The part the page is about.
-const PageName = createContext<string | undefined>(undefined);
+export const PageName = createContext<string | undefined>(undefined);
 
 // Where a page is only a small picture of itself, its examples stand there without frame, name or code, and nothing
 // they open leaves the picture.
@@ -69,7 +72,7 @@ const importsOf = (code: string) =>
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function scrollTo(section: Element, glides: boolean) {
+export function scrollTo(section: Element, glides: boolean) {
   section.scrollIntoView({
     block: "start",
     behavior: glides && !reduced() ? "smooth" : "instant",
@@ -81,7 +84,7 @@ interface CodeProps {
   readonly fileName: string;
 }
 
-function ExampleCode({ code, fileName }: CodeProps) {
+export function ExampleCode({ code, fileName }: CodeProps) {
   const t = useTexts(frameTexts);
   const id = useId();
   const part = useRef<HTMLDivElement>(null);
@@ -200,6 +203,9 @@ function Needs({ parts, packages }: NeedsProps) {
   );
 }
 
+// Under a heading of their own the examples stand one level lower.
+export const Nested = createContext(false);
+
 interface SectionProps {
   readonly id: string;
   readonly title: string;
@@ -208,12 +214,13 @@ interface SectionProps {
   readonly children: ReactNode;
 }
 
-function Section({ id, title, note, children }: SectionProps) {
+export function Section({ id, title, note, children }: SectionProps) {
   const part = use(PageName);
+  const Heading = use(Nested) ? "h3" : "h2";
   return (
     <section id={`${part}-${id}`} className="pv-example" data-example={id}>
       <header className="pv-example__head">
-        <h2 className="pv-example__title ui-chrome">
+        <Heading className="pv-example__title ui-chrome">
           <a
             href={`#/${part}/${id}`}
             className="ui-touch"
@@ -225,7 +232,7 @@ function Section({ id, title, note, children }: SectionProps) {
             {title}
             <Icon icon={Link} size={16} />
           </a>
-        </h2>
+        </Heading>
         {note ? <p>{note}</p> : null}
       </header>
       {children}
@@ -247,9 +254,9 @@ function roomOf(code: string | undefined): number {
   );
 }
 
-const noCode: Texts<string> = { ja: "", zh: "", en: "" };
+export const noCode: Texts<string> = { ja: "", zh: "", en: "" };
 
-interface ExampleProps {
+export interface ExampleProps {
   readonly title: string;
   readonly note?: string;
   // A function of the same file. The build takes its source for the code, so it has to stand on its own.
@@ -310,6 +317,7 @@ interface AdviceProps {
 }
 
 const adviceId = "advice";
+const usedInId = "screens";
 
 // What to do and what not to do, at the end of a page.
 export function Advice({ title, note, id = adviceId, children }: AdviceProps) {
@@ -388,10 +396,20 @@ const placesOf = (children: ReactNode): readonly Place[] =>
     )
     .map(({ props }) => ({ id: props.id ?? adviceId, title: props.title }));
 
+const examplesIn = (children: ReactNode): readonly ExampleProps[] =>
+  Children.toArray(children)
+    .filter((child) => isValidElement<ExampleProps>(child))
+    .map(({ props }) => props);
+
 // The page of a part: its examples one under the other, and their names to jump to.
 export function Examples(props: ExamplesProps) {
-  const alone = use(Alone);
-  return alone ? props.children : <ExamplesPage {...props} />;
+  const Sheet = use(ScreenSheet);
+  if (use(Alone)) return props.children;
+  return Sheet === undefined ? (
+    <ExamplesPage {...props} />
+  ) : (
+    <Sheet examples={examplesIn(props.children)} />
+  );
 }
 
 interface ExamplesProps {
@@ -407,7 +425,13 @@ function ExamplesPage({ showsMarks = false, children }: ExamplesProps) {
   const [part, asked] = useRoute().split("/");
   // The page that is left stays there for a moment beside the next one.
   const [prefix] = useState(part);
-  const places = placesOf(children);
+  const { usedIn } = useTexts(screenTexts);
+  const own = demos.find(({ name }) => name === prefix);
+  const users = own === undefined ? [] : screensWith(own);
+  const places = [
+    ...placesOf(children),
+    ...(users.length > 0 ? [{ id: usedInId, title: usedIn }] : []),
+  ];
   const first = new Set(
     places
       .slice(
@@ -476,6 +500,13 @@ function ExamplesPage({ showsMarks = false, children }: ExamplesProps) {
         <PageName value={prefix}>
           <BuiltFirst value={first}>{children}</BuiltFirst>
         </PageName>
+        {users.length > 0 && (
+          <PageName value={prefix}>
+            <Section id={usedInId} title={usedIn}>
+              <PageLinks pages={users} />
+            </Section>
+          </PageName>
+        )}
         {showsMarks && <p className="pv-examples__marks">{t.marksNotice}</p>}
       </div>
     </div>

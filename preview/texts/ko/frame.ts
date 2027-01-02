@@ -228,7 +228,6 @@ export default {
   zoneNames: {
     parts: "컴포넌트",
     ai: "AI 컴포넌트",
-    screens: "화면 모음",
     developers: "개발자 도구",
   },
   groupNames: {
@@ -249,12 +248,57 @@ export default {
     voice: "음성 상호작용",
     motion: "모션",
     setup: "앱 기본 설정",
+    assisted: "AI와 함께 작업",
     connecting: "외부 연동",
     app: "업무용 앱",
     shop: "상점과 예약",
     reading: "문서와 읽을거리",
     support: "고객 지원",
   },
+  screenTexts: {
+    sides: "컴포넌트와 화면 예시 전환",
+    components: "컴포넌트",
+    screens: "화면 예시",
+    allScreens: "모든 화면 예시",
+    allScreensText:
+      "컴포넌트를 조합해 만든 완성 화면입니다. 복사해서 앱의 출발점으로 쓰세요.",
+    componentsWay:
+      "버튼, 입력란 같은 기본 부품입니다. 필요한 것만 골라 설치하세요.",
+    screensWay:
+      "부품을 조합해 만든 완성 화면입니다. 통째로 복사해 앱의 출발점으로 쓰세요.",
+    width: "화면 너비",
+    desktop: "데스크톱",
+    tablet: "태블릿",
+    phone: "휴대폰",
+    alone: "새 탭에서 이 화면만 열기",
+    use: "이 화면 사용하기",
+    byCommand: "명령어로 추가",
+    byCommandNote: "화면과 사용된 컴포넌트를 한 번에 설치합니다.",
+    byAgent: "에이전트에게 맡기기",
+    byAgentNote: "화면 추가부터 문구와 데이터 교체까지 담은 프롬프트입니다.",
+    byHand: "코드 복사",
+    byHandNote: "사용된 컴포넌트는 따로 설치해야 합니다.",
+    copyPrompt: "프롬프트 복사",
+    copyCode: "코드 복사",
+    madeOf: "사용된 컴포넌트",
+    states: "상태",
+    code: "코드",
+    file: "파일",
+    usedIn: "이 컴포넌트를 사용한 화면",
+    reviewed: "제작자 검토 완료",
+  },
+  screenPrompts: ({
+    title,
+    command,
+    address,
+  }) => `mochi의 화면 예시 “${title}”을(를) 이 앱에 추가해 주세요.
+
+1. 프로젝트 루트에서 ${command} 명령을 실행하세요. 화면과 사용된 컴포넌트가 모두 복사됩니다. 기존 파일이 바뀐다면 먼저 --dry-run 결과를 보여 주세요.
+2. 어느 페이지에 넣을지 저에게 확인한 뒤 연결하세요.
+3. 예시 문구와 데이터를 이 앱의 것으로 바꾸고, 서버를 대신하는 함수는 실제 요청으로 교체하세요.
+4. 타입 검사와 빌드가 통과하는지 확인하고, 바꾼 내용을 정리해 알려 주세요.
+
+참고 화면: ${address}`,
   headTexts: {
     title: "mochi - 말랑하고 쫀득한 React UI 컴포넌트",
     description: (components) =>
@@ -266,6 +310,7 @@ export default {
   typeof import("../../src/texts") &
     typeof import("../../src/groups") &
     typeof import("../../src/head-texts") &
+    typeof import("../../src/screen-texts") &
     typeof import("../../src/replay") &
     typeof import("../../src/language-switch")
 > &
