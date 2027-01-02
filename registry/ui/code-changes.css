@@ -425,6 +425,13 @@
     opacity: 0;
   }
 
+  @media (width < 600px) {
+    .ui-code-changes__outcome {
+      flex: 1 0 100%;
+      order: 1;
+    }
+  }
+
   .ui-change-card__code textarea {
     font-family: ui-monospace, Menlo, Consolas, monospace;
   }

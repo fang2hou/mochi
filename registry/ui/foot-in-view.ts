@@ -29,12 +29,16 @@ export function keepFootInView(
     foot.style.setProperty("--foot-fade", `${fadeAt(scroller.scrollTop)}`);
   };
   const measure = () => {
-    const { clientHeight, scrollHeight, scrollTop } = scroller;
+    const { scrollHeight, scrollTop } = scroller;
+    const way = scrollHeight - scroller.clientHeight;
+    // What floats over the lower edge keeps its room by this.
+    const clientHeight =
+      scroller.clientHeight -
+      (Number.parseFloat(getComputedStyle(scroller).scrollPaddingBottom) || 0);
     const edge = isPage ? 0 : scroller.getBoundingClientRect().top;
     const top = box.getBoundingClientRect().top - edge + scrollTop;
     const below = top + foot.offsetTop + foot.offsetHeight - clientHeight;
     const highest = top + least() + foot.offsetHeight - clientHeight;
-    const way = scrollHeight - clientHeight;
     return () => {
       [begin, end] = [Math.min(highest, below), below];
       if (timeline === undefined) follow();

@@ -45,6 +45,11 @@ import {
 } from "../registry/ui/drawer";
 import { FeedbackButton, useFeedback } from "../registry/ui/feedback";
 import { InlineEdit } from "../registry/ui/inline-edit";
+import {
+  ChatThread,
+  type ChatThreadActions,
+  ChatThreadItem,
+} from "../registry/ui/chat-thread";
 import { Input } from "../registry/ui/input";
 import {
   List,
@@ -343,6 +348,31 @@ const wide = Array.from(
   (_, at) => `line ${at + 1}${" and on".repeat(at % 9 === 0 ? 12 : 1)}\n`,
 );
 
+function FoldsInChat() {
+  const [isFolded, setFolded] = useState(false);
+  const thread = useRef<ChatThreadActions>(null);
+  return (
+    <div style={{ height: 300 }}>
+      <button type="button" onClick={() => setFolded(true)}>
+        Fold
+      </button>
+      <button type="button" onClick={() => thread.current?.scrollToEnd()}>
+        End
+      </button>
+      <ChatThread actionsRef={thread} openAt="end" style={{ height: "100%" }}>
+        <ChatThreadItem message="steps">
+          <div style={{ height: isFolded ? 40 : 900 }}>Steps</div>
+        </ChatThreadItem>
+        <ChatThreadItem message="answer">
+          <p id="answer" style={{ margin: 0, height: 200 }}>
+            Answer
+          </p>
+        </ChatThreadItem>
+      </ChatThread>
+    </div>
+  );
+}
+
 function ChangesInCode() {
   const [current, setCurrent] = useState<string>();
   const [taken, setTaken] = useState<readonly string[]>([]);
@@ -386,6 +416,7 @@ function ChangesInCode() {
 
 export const cases = {
   "changes in code": () => <ChangesInCode />,
+  "folds in chat": () => <FoldsInChat />,
   "changes in text": () => <ChangesInText />,
   "cut title": () => (
     <Card size="small" style={{ width: 160 }}>

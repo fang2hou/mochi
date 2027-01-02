@@ -1727,6 +1727,24 @@ test.concurrent.each(["chrome", "webkit"] as const)(
 );
 
 test.concurrent(
+  "the end of a conversation is the end of what is there once something has folded",
+  () =>
+    on("folds in chat", async (page) => {
+      const beginning = () =>
+        page.evaluate(() => {
+          const view = document.querySelector(".ui-chat-thread__view")!;
+          return view.scrollTop;
+        });
+      await page.getByRole("button", { name: "Fold" }).click();
+      await page.waitForTimeout(100);
+      expect(await beginning()).toBeGreaterThan(400);
+      await page.getByRole("button", { name: "End" }).click();
+      await page.waitForTimeout(100);
+      expect(await beginning()).toBeLessThan(60);
+    }),
+);
+
+test.concurrent(
   "code is copied as it is now, and lines that come and go are named",
   () =>
     on("changes in code", async (page) => {

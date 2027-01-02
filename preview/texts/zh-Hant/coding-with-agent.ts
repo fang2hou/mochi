@@ -3,6 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     example: "修好折扣計算並提交",
+    exampleReviewing: "逐處檢視修改",
     project: "民宿訂房網站",
     wish: "住 3 晚時，會員折扣比櫃台收據多 2 元。應該是 NT$4,441，現在是 NT$4,443，請修一下。",
     plan: [
@@ -78,10 +79,7 @@ export default {
       },
     },
     leave: "可以執行 price.test.ts 裡的測試嗎？",
-    leaveName: "會更動的內容",
-    leaveValue: "無",
-    answer:
-      "共有 6 處修改。住 3 晚的折扣現在是 NT$4,441，與收據一致。第一版用了四捨五入，測試沒有通過，所以改成捨去零頭。",
+    answer: "共有 6 處修改。住 3 晚的折扣現在是 NT$4,441，與收據一致。",
     answerByHand:
       "共有 6 處修改。照計算，住 3 晚的折扣是 NT$4,441，但還沒有執行測試。",
     chat: "代理",
@@ -114,8 +112,6 @@ export default {
     filesName: "檔案",
     linesName: "行",
     testsName: "測試",
-    tests: (all: number, failed: number) =>
-      failed === 0 ? `${all} 項全部通過` : `${all} 項中有 ${failed} 項失敗`,
     untested: "未執行",
     testsBefore: (all: number) => `檢視前 ${all} 項全部通過`,
     retest: {
@@ -129,6 +125,16 @@ export default {
     commitText:
       "會員折扣只捨入一次\n\n不再每晚四捨五入，改成對整段住宿的合計捨去零頭。",
     commit: "提交",
+    mend: "幫我修好",
+    commitAnyway: "仍要提交",
+    wouldPass: (labels: readonly string[]) =>
+      `${labels.map((label) => `「${label}」`).join("和")}照我的建議修改，測試就會通過。`,
+    mending: {
+      doing: (labels: readonly string[]) =>
+        `正在修改${labels.map((label) => `「${label}」`).join("和")}`,
+      done: (labels: readonly string[]) =>
+        `改好了${labels.map((label) => `「${label}」`).join("和")}`,
+    },
     committed: "已提交",
     close: "關閉",
   },

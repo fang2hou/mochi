@@ -283,6 +283,28 @@
     }
   }
 
+  /* The reason of a change in code stands above its lines, so the tools share the row of the buttons. */
+  @media (width < 600px) {
+    .ui-change-card[data-code] .ui-change-card__row {
+      display: flex;
+    }
+
+    .ui-change-card[data-code] .ui-segmented + .ui-change-card__together {
+      margin-inline-start: auto;
+    }
+
+    .ui-change-card[data-code] .ui-change-card__end {
+      display: flex;
+      flex: 1 0 100%;
+      order: 1;
+    }
+
+    .ui-change-card[data-code] .ui-change-card__end > .ui-change-card__tools {
+      align-self: center;
+      margin: 0 0 0 -6px;
+    }
+  }
+
   @keyframes ui-change-works {
     to {
       opacity: 0.45;

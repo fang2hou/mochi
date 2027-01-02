@@ -3,6 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     example: "할인 계산을 고치고 커밋하기",
+    exampleReviewing: "변경을 하나씩 확인하기",
     project: "게스트하우스 예약",
     wish: "3박 회원 할인이 프런트 영수증보다 2원 많아요. 4,443원이 아니라 4,441원이 나오게 고쳐 주세요.",
     plan: [
@@ -78,10 +79,8 @@ export default {
       },
     },
     leave: "price.test.ts의 테스트를 실행해도 될까요?",
-    leaveName: "바뀌는 것",
-    leaveValue: "없음",
     answer:
-      "모두 6곳을 바꿨습니다. 3박 할인은 이제 4,441원으로 영수증과 같습니다. 처음에는 반올림으로 했다가 테스트에 실패해서 버림으로 바꿨습니다.",
+      "모두 6곳을 바꿨습니다. 3박 할인은 이제 4,441원으로 영수증과 같습니다.",
     answerByHand:
       "모두 6곳을 바꿨습니다. 계산으로는 3박 할인이 4,441원이지만, 테스트는 실행하지 않았습니다.",
     chat: "에이전트",
@@ -114,8 +113,6 @@ export default {
     filesName: "파일",
     linesName: "줄",
     testsName: "테스트",
-    tests: (all: number, failed: number) =>
-      failed === 0 ? `${all}개 모두 통과` : `${all}개 중 ${failed}개 실패`,
     untested: "실행 안 함",
     testsBefore: (all: number) => `확인 전에 ${all}개 모두 통과`,
     retest: {
@@ -129,6 +126,16 @@ export default {
     commitText:
       "회원 할인을 한 번만 반올림\n\n1박마다 반올림하지 않고 숙박 합계에서 한 번만 버림한다.",
     commit: "커밋",
+    mend: "고쳐 달라고 하기",
+    commitAnyway: "그대로 커밋",
+    wouldPass: (labels: readonly string[]) =>
+      ` 제안한 대로 ${labels.map((label) => `‘${label}’`).join(", ")} 항목을 바꾸면 테스트를 통과합니다.`,
+    mending: {
+      doing: (labels: readonly string[]) =>
+        `${labels.map((label) => `‘${label}’`).join(", ")} 항목을 고치는 중`,
+      done: (labels: readonly string[]) =>
+        `${labels.map((label) => `‘${label}’`).join(", ")} 항목을 고쳤습니다`,
+    },
     committed: "커밋했습니다",
     close: "닫기",
   },

@@ -489,6 +489,7 @@ export function ChangeCard({
       role="group"
       aria-label={text.proposed}
       className="ui-change-card"
+      data-code={isCode || undefined}
       {...presenceProps(closing)}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || isComposing(event)) return;

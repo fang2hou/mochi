@@ -37,6 +37,7 @@ import {
   countLines,
   editOf,
 } from "../../registry/ui/code-changes";
+import { Collapsible, CollapsiblePanel } from "../../registry/ui/collapsible";
 import { Composer } from "../../registry/ui/composer";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import {
@@ -90,12 +91,13 @@ export const meta: DemoMeta = {
     en: "Coding with an agent",
   },
   group: "screens",
-  topic: "app",
+  topic: "assisted",
 };
 
 export const texts = defineTexts({
   ja: {
     example: "割引の計算を直してコミットする",
+    exampleReviewing: "変更をひとつずつ確認する",
     project: "宿泊予約サイト",
     wish: "3泊の会員割引が、フロントの領収書より2円多くなっています。¥4,443ではなく¥4,441になるように直してください。",
     plan: [
@@ -172,10 +174,8 @@ export const texts = defineTexts({
       },
     },
     leave: "price.test.ts のテストを実行してもよいですか？",
-    leaveName: "変更するもの",
-    leaveValue: "なし",
     answer:
-      "6件の変更ができました。3泊の割引は¥4,441になり、領収書と一致します。最初は四捨五入にしてテストに失敗したため、切り捨てに直しました。",
+      "6件の変更ができました。3泊の割引は¥4,441になり、領収書と一致します。",
     answerByHand:
       "6件の変更ができました。3泊の割引は¥4,441になる計算ですが、テストは実行していません。",
     chat: "エージェント",
@@ -209,8 +209,6 @@ export const texts = defineTexts({
     filesName: "ファイル",
     linesName: "行",
     testsName: "テスト",
-    tests: (all: number, failed: number) =>
-      failed === 0 ? `${all}件すべて成功` : `${all}件中${failed}件が失敗`,
     untested: "未実行",
     testsBefore: (all: number) => `確認の前に、${all}件すべて成功`,
     retest: {
@@ -224,11 +222,22 @@ export const texts = defineTexts({
     commitText:
       "会員割引の端数処理を1回にまとめる\n\n1泊ごとの四捨五入をやめ、滞在の合計から1回だけ切り捨てる。",
     commit: "コミット",
+    mend: "直してもらう",
+    commitAnyway: "このままコミット",
+    wouldPass: (labels: readonly string[]) =>
+      `${labels.map((label) => `「${label}」`).join("と")}を提案どおりにすれば、テストは成功します。`,
+    mending: {
+      doing: (labels: readonly string[]) =>
+        `${labels.map((label) => `「${label}」`).join("と")}を直しています`,
+      done: (labels: readonly string[]) =>
+        `${labels.map((label) => `「${label}」`).join("と")}を直しました`,
+    },
     committed: "コミットしました",
     close: "閉じる",
   },
   zh: {
     example: "修好折扣计算并提交",
+    exampleReviewing: "逐处查看修改",
     project: "民宿预订网站",
     wish: "住 3 晚时，会员折扣比前台收据多 2 分钱。应该是 ¥44.41，现在是 ¥44.43，请修一下。",
     plan: [
@@ -304,10 +313,7 @@ export const texts = defineTexts({
       },
     },
     leave: "可以运行 price.test.ts 里的测试吗？",
-    leaveName: "会改动的内容",
-    leaveValue: "无",
-    answer:
-      "共有 6 处修改。住 3 晚的折扣现在是 ¥44.41，与收据一致。第一版用了四舍五入，测试没有通过，所以改为舍去零头。",
+    answer: "共有 6 处修改。住 3 晚的折扣现在是 ¥44.41，与收据一致。",
     answerByHand:
       "共有 6 处修改。按计算，住 3 晚的折扣是 ¥44.41，但还没有运行测试。",
     chat: "智能体",
@@ -340,8 +346,6 @@ export const texts = defineTexts({
     filesName: "文件",
     linesName: "行",
     testsName: "测试",
-    tests: (all: number, failed: number) =>
-      failed === 0 ? `${all} 项全部通过` : `${all} 项中有 ${failed} 项失败`,
     untested: "未运行",
     testsBefore: (all: number) => `审阅前 ${all} 项全部通过`,
     retest: {
@@ -355,11 +359,22 @@ export const texts = defineTexts({
     commitText:
       "会员折扣只取整一次\n\n不再按每晚四舍五入，改为对整段入住的合计舍去零头。",
     commit: "提交",
+    mend: "帮我修好",
+    commitAnyway: "仍然提交",
+    wouldPass: (labels: readonly string[]) =>
+      `${labels.map((label) => `“${label}”`).join("和")}照我的建议修改，测试就能通过。`,
+    mending: {
+      doing: (labels: readonly string[]) =>
+        `正在修改${labels.map((label) => `“${label}”`).join("和")}`,
+      done: (labels: readonly string[]) =>
+        `改好了${labels.map((label) => `“${label}”`).join("和")}`,
+    },
     committed: "已提交",
     close: "关闭",
   },
   en: {
     example: "Fix a discount and commit it",
+    exampleReviewing: "Going through the changes",
     project: "Guesthouse booking",
     wish: "On a 3-night stay, the member discount is 2 cents more than on the front desk receipt. It should be $44.41, not $44.43. Please fix it.",
     plan: [
@@ -439,10 +454,8 @@ export const texts = defineTexts({
       },
     },
     leave: "May I run the tests in price.test.ts?",
-    leaveName: "What it changes",
-    leaveValue: "Nothing",
     answer:
-      "There are 6 changes. The discount for 3 nights is now $44.41, the same as on the receipt. My first version rounded to the nearest cent and failed the test, so now it rounds down.",
+      "There are 6 changes. The discount for 3 nights is now $44.41, the same as on the receipt.",
     answerByHand:
       "There are 6 changes. By my calculation the discount for 3 nights is now $44.41, but I haven’t run the tests.",
     chat: "Agent",
@@ -477,8 +490,6 @@ export const texts = defineTexts({
     filesName: "Files",
     linesName: "Lines",
     testsName: "Tests",
-    tests: (all: number, failed: number) =>
-      failed === 0 ? `All ${all} passed` : `${failed} of ${all} failed`,
     untested: "Not run",
     testsBefore: (all: number) => `All ${all} passed before your review`,
     retest: {
@@ -492,6 +503,16 @@ export const texts = defineTexts({
     commitText:
       "Round the member discount once\n\nRound the total of the stay down instead of rounding every night.",
     commit: "Commit",
+    mend: "Fix it for me",
+    commitAnyway: "Commit anyway",
+    wouldPass: (labels: readonly string[]) =>
+      ` With ${labels.map((label) => `“${label}”`).join(" and ")} the way I suggested, the tests would pass.`,
+    mending: {
+      doing: (labels: readonly string[]) =>
+        `Fixing ${labels.map((label) => `“${label}”`).join(" and ")}`,
+      done: (labels: readonly string[]) =>
+        `Fixed ${labels.map((label) => `“${label}”`).join(" and ")}`,
+    },
     committed: "Committed",
     close: "Close",
   },
@@ -888,6 +909,17 @@ const order: readonly ChangeId[] = [
   "note",
 ];
 
+// Left out or rewritten, these can make the tests fail. The fewest that help go first.
+const mends: readonly (readonly ChangeId[])[] = [
+  ["check"],
+  ["round"],
+  ["cases"],
+  ["check", "round"],
+  ["check", "cases"],
+  ["round", "cases"],
+  ["check", "round", "cases"],
+];
+
 type StepId =
   | "read"
   | "find"
@@ -904,7 +936,6 @@ type StepId =
 interface RunStep {
   readonly id: StepId;
   readonly state: "waiting" | "running" | "done" | "failed";
-  readonly durationMs?: number;
 }
 
 const stages: readonly (readonly StepId[])[] = [
@@ -1090,8 +1121,25 @@ interface Change {
 
 type Entry = { readonly id: string } & (
   | { readonly kind: "user" | "agent"; readonly text: string }
-  | { readonly kind: "run" | "answer" | "again" }
-  | { readonly kind: "done"; readonly isRetested: boolean }
+  | { readonly kind: "run" | "answer" }
+  | {
+      readonly kind: "again";
+      readonly state: "running" | "done" | "failed";
+      readonly run: number;
+      readonly failures: number;
+      readonly isMended: boolean;
+    }
+  | {
+      readonly kind: "mend";
+      readonly state: "running" | "done";
+      readonly changes: readonly ChangeId[];
+    }
+  | {
+      readonly kind: "done";
+      readonly isRetested: boolean;
+      // What the agent would take as it proposed it, for the tests to pass.
+      readonly mends: readonly ChangeId[];
+    }
 );
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -1106,6 +1154,24 @@ const wholeOf = (changes: readonly Change[]) =>
   Object.keys(files)
     .map((path) => finalOf(path, changes))
     .join("\n");
+const testedIn = (changes: readonly Change[]) => {
+  const tests = finalOf("src/price.test.ts", changes);
+  const results = runTests(finalOf("src/price.ts", changes), tests);
+  return { results, output: outputOf(results, tests) };
+};
+const mendedWith = (
+  ids: readonly ChangeId[],
+  changes: readonly Change[],
+): readonly Change[] =>
+  changes.map((each) =>
+    ids.includes(each.id)
+      ? { ...each, state: "taken", edits: planned[each.id].edits }
+      : each,
+  );
+const mendsFor = (changes: readonly Change[]) =>
+  mends.find(
+    (ids) => failuresIn(testedIn(mendedWith(ids, changes)).results) === 0,
+  ) ?? [];
 const nameOf = (path: string) => path.split("/").at(-1) ?? path;
 
 function useWidth(ref: { readonly current: HTMLElement | null }) {
@@ -1121,42 +1187,90 @@ function useWidth(ref: { readonly current: HTMLElement | null }) {
   return width;
 }
 
-function Coding() {
+// With `reviewed` the agent is through already, and its changes wait for a decision.
+function Coding({ reviewed = false }: { readonly reviewed?: boolean }) {
   const t = useTexts(texts);
   const box = useRef<HTMLDivElement>(null);
   const width = useWidth(box);
   const isPhone = width < 720;
   const isWide = width >= 1020;
 
-  const [changes, setChanges] = useState<readonly Change[]>([]);
+  const [changes, setChanges] = useState<readonly Change[]>(() => {
+    const own = t.changes;
+    const firstRound = {
+      edits: roundTo("round"),
+      reason: own.round.first,
+      outcome: own.round.outcome,
+    };
+    return reviewed
+      ? order.map((id) => ({
+          id,
+          path: planned[id].path,
+          edits: planned[id].edits,
+          reason: own[id].reason,
+          state: "open",
+          working: false,
+          earlier: id === "round" ? [firstRound] : [],
+        }))
+      : [];
+  });
   const [past, setPast] = useState<readonly (readonly Change[])[]>([]);
-  const [current, setCurrent] = useState<string>();
+  const [current, setCurrent] = useState<string | undefined>(
+    reviewed ? "round" : undefined,
+  );
   const [lit, setLit] = useState<string>();
-  const [steps, setSteps] = useState<readonly RunStep[]>([]);
+  const [steps, setSteps] = useState<readonly RunStep[]>(
+    reviewed
+      ? stages
+          .flat()
+          .map((id) => ({ id, state: id === "fail" ? "failed" : "done" }))
+      : [],
+  );
   const [litStep, setLitStep] = useState<StepId>();
-  const [stepsAreOpen, setStepsAreOpen] = useState(true);
-  const [entries, setEntries] = useState<readonly Entry[]>([]);
-  const [wish, setWish] = useState(t.wish);
-  const [phase, setPhase] = useState<"calm" | "running" | "review">("calm");
+  const [stepsAreOpen, setStepsAreOpen] = useState(!reviewed);
+  const [entries, setEntries] = useState<readonly Entry[]>(
+    reviewed
+      ? [
+          { id: "wish", kind: "user", text: t.wish },
+          { id: "run", kind: "run" },
+          { id: "answer", kind: "answer" },
+        ]
+      : [],
+  );
+  const [wish, setWish] = useState(reviewed ? "" : t.wish);
+  const [phase, setPhase] = useState<"calm" | "running" | "review">(
+    reviewed ? "review" : "calm",
+  );
   const [asks, setAsks] = useState(false);
   const [isTested, setTested] = useState(true);
-  const [retest, setRetest] = useState<"running" | "done" | "failed">();
 
   const [path, setPath] = useState("src/price.ts");
   const [attempt, setAttempt] = useState<number>();
   const [shownLines, setShownLines] = useState<LineRange>();
   const [follows, setFollows] = useState(true);
-  const [list, setList] = useState<"changed" | "all">("all");
+  const [list, setList] = useState<"changed" | "all">(
+    reviewed ? "changed" : "all",
+  );
   const [isBeside, setBeside] = useState(false);
-  const [wraps, setWraps] = useState<boolean>();
+  const [wraps, setWraps] = useState(false);
 
   const [side, setSide] = useState<"files" | "chat" | undefined>("chat");
   const [filesAreShown, setFilesAreShown] = useState(true);
   const [chatIsOpen, setChatIsOpen] = useState(false);
   const [listIsOpen, setListIsOpen] = useState(false);
-  const [runs, setRuns] = useState<readonly TestRun[]>([]);
-  const [shownRun, setShownRun] = useState(0);
-  const [printed, setPrinted] = useState("");
+  const [runs, setRuns] = useState<readonly TestRun[]>(() => {
+    if (!reviewed) return [];
+    const first = changes.slice(0, 2).map((each) => ({
+      ...each,
+      edits: each.earlier[0]?.edits ?? each.edits,
+    }));
+    return [first, changes].map((each, index) => ({
+      id: index + 1,
+      ...testedIn(each),
+    }));
+  });
+  const [shownRun, setShownRun] = useState(runs.length);
+  const [printed, setPrinted] = useState(runs.at(-1)?.output ?? "");
   const [terminalIsOpen, setTerminalIsOpen] = useState(false);
 
   const [commitText, setCommitText] = useState(t.commitText);
@@ -1168,16 +1282,18 @@ function Coding() {
   }, [changes, follows]);
   const answer = useRef<(isAllowed: boolean) => void>(undefined);
   // The code the last tests ran on, and whether that was before anything was decided.
-  const tested = useRef<{ code: string; isBefore: boolean }>(undefined);
+  const tested = useRef<{ code: string; isBefore: boolean } | undefined>(
+    reviewed ? { code: wholeOf(changes), isBefore: true } : undefined,
+  );
   const decision = useRef(0);
   const thread = useRef<ChatThreadActions>(null);
-  const lastRun = useRef(0);
+  const lastRun = useRef(runs.length);
   const room = useRef({ filesAreShown, side });
 
-  // The summary answers the last decision, which was made in the code and not in the conversation.
+  // What answers a decision in the code, or comes once plan and steps have folded, is read from its beginning.
   const last = entries.at(-1);
   useEffect(() => {
-    if (last?.kind === "again" || last?.kind === "done")
+    if (last && ["answer", "again", "mend", "done"].includes(last.kind))
       thread.current?.scrollToEnd();
   }, [last]);
 
@@ -1189,7 +1305,13 @@ function Coding() {
     .toSorted((one, other) => order.indexOf(one.id) - order.indexOf(other.id));
   const isReview = phase === "review";
 
+  const isMending = last?.kind === "mend" && last.state === "running";
+
   const say = (entry: Entry) => setEntries((all) => [...all, entry]);
+  const sayNow = (entry: Entry) =>
+    setEntries((all) =>
+      all.map((each) => (each.id === entry.id ? entry : each)),
+    );
   const put = (id: ChangeId, next: Partial<Change>) =>
     setChanges((all) =>
       all.map((each) => (each.id === id ? { ...each, ...next } : each)),
@@ -1218,11 +1340,7 @@ function Coding() {
     setSteps((all) =>
       all.map((each) =>
         each.id === id
-          ? {
-              ...each,
-              state: id === "fail" ? "failed" : "done",
-              durationMs: Date.now() - begun,
-            }
+          ? { ...each, state: id === "fail" ? "failed" : "done" }
           : each,
       ),
     );
@@ -1274,11 +1392,7 @@ function Coding() {
   };
 
   const test = async (isWanted = () => true) => {
-    const [price, tests] = ["src/price.ts", "src/price.test.ts"].map((at) =>
-      finalOf(at, now.current.changes),
-    );
-    const results = runTests(price ?? "", tests ?? "");
-    const output = outputOf(results, tests ?? "");
+    const { results, output } = testedIn(now.current.changes);
     const id = ++lastRun.current;
     setRuns((all) => [...all, { id, results, output }]);
     setShownRun(id);
@@ -1375,9 +1489,11 @@ function Coding() {
     setPhase("review");
     setStepsAreOpen(false);
     setShownLines(undefined);
-    say({ id: "answer", kind: "answer" });
     setPath("src/price.ts");
     setCurrent("round");
+    // Plan and steps fold first, or the answer would move while one reads it.
+    await wait(400);
+    say({ id: "answer", kind: "answer" });
   };
 
   const goTo = (id: string | undefined, all = changes) => {
@@ -1386,10 +1502,13 @@ function Coding() {
     setAttempt(undefined);
     setShownLines(undefined);
     setLitStep(undefined);
-    if (change !== undefined) setPath(change.path);
+    if (change === undefined) return;
+    setPath(change.path);
+    // A phone shows one thing at a time.
+    if (isPhone && phase === "review") setTerminalIsOpen(false);
   };
   // What was tested is not always what was decided, and a result only counts for the code it was made with.
-  const finish = async (decided: readonly Change[]) => {
+  const finish = async (decided: readonly Change[], isMended = false) => {
     const round = ++decision.current;
     const isWanted = () => decision.current === round;
     const code = wholeOf(decided);
@@ -1397,15 +1516,28 @@ function Coding() {
       tested.current !== undefined &&
       decided.some(isTaken) &&
       tested.current.code !== code;
+    let failures = 0;
     if (isOther) {
-      setRetest("running");
-      say({ id: crypto.randomUUID(), kind: "again" });
+      const again = {
+        id: crypto.randomUUID(),
+        kind: "again",
+        state: "running",
+        run: 0,
+        failures,
+        isMended,
+      } as const;
+      say(again);
       await wait(600);
       if (!isWanted()) return;
-      const failures = await test(isWanted);
+      failures = await test(isWanted);
       if (!isWanted()) return;
       tested.current = { code, isBefore: false };
-      setRetest(failures === 0 ? "done" : "failed");
+      sayNow({
+        ...again,
+        state: failures === 0 ? "done" : "failed",
+        run: lastRun.current,
+        failures,
+      });
       await wait(900);
       if (!isWanted()) return;
       if (failures === 0) setTerminalIsOpen(false);
@@ -1414,13 +1546,42 @@ function Coding() {
       id: crypto.randomUUID(),
       kind: "done",
       isRetested: tested.current?.isBefore === false,
+      mends: failures === 0 ? [] : mendsFor(decided),
     });
   };
   const reconsider = () => {
     decision.current++;
     setEntries((all) =>
-      all.filter(({ kind }) => kind !== "done" && kind !== "again"),
+      all.filter(({ kind }) => !["again", "mend", "done"].includes(kind)),
     );
+  };
+  // It was asked to, so what it puts right needs no second decision, and can be undone like one.
+  const mend = async (ids: readonly ChangeId[]) => {
+    const round = ++decision.current;
+    const mended = mendedWith(ids, changes);
+    const entry = {
+      id: crypto.randomUUID(),
+      kind: "mend",
+      state: "running",
+      changes: ids,
+    } as const;
+    setPast([...past, changes]);
+    setEntries((all) => [...all.filter(({ kind }) => kind !== "done"), entry]);
+    setChanges(
+      mended.map((each) =>
+        ids.includes(each.id)
+          ? { ...each, state: "open", working: true }
+          : each,
+      ),
+    );
+    goTo(ids[0]);
+    await wait(1800);
+    if (decision.current !== round) return;
+    setChanges(mended);
+    now.current = { ...now.current, changes: mended };
+    sayNow({ ...entry, state: "done" });
+    await wait(700);
+    if (decision.current === round) await finish(mended, true);
   };
   const settle = (
     ids: readonly string[],
@@ -1445,9 +1606,10 @@ function Coding() {
       void finish(next);
   };
   const reopen = (id: string) => {
-    setPast([...past, changes]);
+    const before = (isMending ? past.at(-1) : undefined) ?? changes;
+    setPast(isMending ? past : [...past, changes]);
     setChanges(
-      changes.map((each) =>
+      before.map((each) =>
         each.id === id ? { ...each, state: "open" } : each,
       ),
     );
@@ -1464,8 +1626,10 @@ function Coding() {
     );
     setPast(past.slice(0, -1));
     setChanges(before);
+    now.current = { ...now.current, changes: before };
     reconsider();
     goTo(back?.id, before);
+    if (!before.some(isOpen)) void finish(before);
   };
   const stepBy = (by: 1 | -1) => {
     const at = ready.findIndex(({ id }) => id === current);
@@ -1567,6 +1731,10 @@ function Coding() {
   const taken = changes.filter(isTaken);
   const left = changes.filter(({ state }) => state === "left");
   const results = runs.at(-1)?.results ?? [];
+  const labelsOf = (ids: readonly ChangeId[]) => {
+    const own = t.changes;
+    return ids.map((id) => own[id].label);
+  };
   const sumOf = (which: readonly Change[]) =>
     [...new Set(which.map(({ path }) => path))].reduce(
       (sum, at) => {
@@ -1691,49 +1859,54 @@ function Coding() {
           startsTurn={entry.kind === "user"}
         >
           {entry.kind === "run" ? (
-            <div style={{ display: "grid", gap: "var(--space-6)" }}>
-              <Plan
-                open={phase === "running"}
-                steps={stages.map((stage, index) => ({
-                  id: `${index}`,
-                  text: t.plan[index] ?? "",
-                  state: stateOfStage(stage),
-                }))}
-              />
-              {steps.length > 0 && (
-                <AgentSteps
-                  runningLabel={t.running}
-                  doneLabel={t.ran(steps.length)}
-                  open={stepsAreOpen}
-                  onOpenChange={setStepsAreOpen}
-                  steps={steps.map((step) => ({
-                    ...step,
-                    text: textOf(step),
-                    icon:
-                      step.id in stepIcons
-                        ? stepIcons[step.id as keyof typeof stepIcons]
-                        : PencilLine,
-                    lit: litStep === step.id,
-                    ...(step.state !== "waiting" && {
-                      onPlace: () => goToStep(step.id),
-                    }),
-                  }))}
-                />
-              )}
-              {asks && (
-                <Approval
-                  request={t.leave}
-                  hideReply
-                  allowAlways
-                  facts={[[t.leaveName, t.leaveValue]]}
-                  onDecide={(decision) => {
-                    answer.current?.(decision !== "refused");
-                    setChatIsOpen(false);
-                  }}
-                >
-                  <CodeCommand command={command} />
-                </Approval>
-              )}
+            <div style={{ display: "grid" }}>
+              <Collapsible open={phase === "running"}>
+                <CollapsiblePanel>
+                  <Plan
+                    steps={stages.map((stage, index) => ({
+                      id: `${index}`,
+                      text: t.plan[index] ?? "",
+                      state: stateOfStage(stage),
+                    }))}
+                    style={{ marginBlockEnd: "var(--space-6)" }}
+                  />
+                </CollapsiblePanel>
+              </Collapsible>
+              <div style={{ display: "grid", gap: "var(--space-6)" }}>
+                {steps.length > 0 && (
+                  <AgentSteps
+                    runningLabel={t.running}
+                    doneLabel={t.ran(steps.length)}
+                    open={stepsAreOpen}
+                    onOpenChange={setStepsAreOpen}
+                    steps={steps.map((step) => ({
+                      ...step,
+                      text: textOf(step),
+                      icon:
+                        step.id in stepIcons
+                          ? stepIcons[step.id as keyof typeof stepIcons]
+                          : PencilLine,
+                      lit: litStep === step.id,
+                      ...(step.state !== "waiting" && {
+                        onPlace: () => goToStep(step.id),
+                      }),
+                    }))}
+                  />
+                )}
+                {asks && (
+                  <Approval
+                    request={t.leave}
+                    hideReply
+                    allowAlways
+                    onDecide={(decision) => {
+                      answer.current?.(decision !== "refused");
+                      setChatIsOpen(false);
+                    }}
+                  >
+                    <CodeCommand command={command} />
+                  </Approval>
+                )}
+              </div>
             </div>
           ) : entry.kind === "answer" ? (
             <Message from="agent">
@@ -1765,18 +1938,36 @@ function Coding() {
           ) : entry.kind === "again" ? (
             <ActivityRow
               icon={SquareTerminal}
-              state={retest ?? "running"}
+              state={entry.state}
               text={
-                retest === "done" || retest === "failed"
-                  ? t.retest.done(failuresIn(results))
-                  : t.retest.doing
+                entry.isMended
+                  ? entry.state === "running"
+                    ? t.doing.pass
+                    : t.steps.pass
+                  : entry.state === "running"
+                    ? t.retest.doing
+                    : t.retest.done(entry.failures)
               }
-              {...(retest !== "running" && {
+              {...(entry.state !== "running" && {
                 onPlace: () => {
                   setChatIsOpen(false);
-                  showTests(lastRun.current);
+                  showTests(entry.run);
                 },
               })}
+            />
+          ) : entry.kind === "mend" ? (
+            <ActivityRow
+              icon={PencilLine}
+              state={entry.state}
+              text={
+                entry.state === "running"
+                  ? t.mending.doing(labelsOf(entry.changes))
+                  : t.mending.done(labelsOf(entry.changes))
+              }
+              onPlace={() => {
+                setChatIsOpen(false);
+                goTo(entry.changes[0]);
+              }}
             />
           ) : entry.kind === "done" ? (
             <Message from="agent">
@@ -1784,6 +1975,7 @@ function Coding() {
                 {taken.length === 0
                   ? t.unchanged
                   : t.done(taken.length, left.length)}
+                {entry.mends.length > 0 && t.wouldPass(labelsOf(entry.mends))}
               </MessageContent>
               {taken.length > 0 && (
                 <Surface
@@ -1801,14 +1993,17 @@ function Coding() {
                         `${new Set(taken.map(({ path }) => path)).size}`,
                       ],
                       [t.linesName, `+${lines.added} −${lines.removed}`],
-                      [
-                        t.testsName,
-                        !isTested
-                          ? t.untested
-                          : entry.isRetested
-                            ? t.tests(results.length, failuresIn(results))
-                            : t.testsBefore(results.length),
-                      ],
+                      // Tests that ran again say so right above.
+                      ...(entry.isRetested
+                        ? []
+                        : ([
+                            [
+                              t.testsName,
+                              isTested
+                                ? t.testsBefore(results.length)
+                                : t.untested,
+                            ],
+                          ] as const)),
                     ]}
                   />
                   <Textarea
@@ -1818,13 +2013,35 @@ function Coding() {
                     onValueChange={setCommitText}
                     readOnly={isCommitted}
                   />
-                  <Button
-                    tone={isCommitted ? "quiet" : "primary"}
-                    disabled={isCommitted || commitText.trim() === ""}
-                    onClick={() => setCommitted(true)}
+                  <div
+                    className="ui-button-row"
+                    // In two rows the solid one stands first.
+                    style={{ flexWrap: "wrap-reverse" }}
                   >
-                    {isCommitted ? t.committed : t.commit}
-                  </Button>
+                    <Button
+                      tone={
+                        isCommitted || entry.mends.length > 0
+                          ? "quiet"
+                          : "primary"
+                      }
+                      disabled={isCommitted || commitText.trim() === ""}
+                      onClick={() => setCommitted(true)}
+                    >
+                      {isCommitted
+                        ? t.committed
+                        : entry.mends.length > 0
+                          ? t.commitAnyway
+                          : t.commit}
+                    </Button>
+                    {entry.mends.length > 0 && !isCommitted && (
+                      <Button
+                        tone="primary"
+                        onClick={() => void mend(entry.mends)}
+                      >
+                        {t.mend}
+                      </Button>
+                    )}
+                  </div>
                 </Surface>
               )}
             </Message>
@@ -1926,7 +2143,7 @@ function Coding() {
           )}
           {ownChanges.length > 0 && <LineCounts {...counts} />}
         </div>
-        {isReview && toTake.length > 0 && !isPhone && (
+        {isReview && toTake.length > 1 && !isPhone && (
           <Button
             tone="quiet"
             size="compact"
@@ -1951,15 +2168,27 @@ function Coding() {
             <Icon icon={Columns2} />
           </Toggle>
         )}
-        <Toggle
-          label={t.wrap}
-          tone="plain"
-          size="compact"
-          pressed={wraps ?? isPhone}
-          onPressedChange={setWraps}
-        >
-          <Icon icon={WrapText} />
-        </Toggle>
+        {isPhone ? (
+          <IconButton
+            label={t.chat}
+            size="compact"
+            tone="plain"
+            tooltipAlign="end"
+            onClick={showChat}
+          >
+            <Icon icon={MessagesSquare} />
+          </IconButton>
+        ) : (
+          <Toggle
+            label={t.wrap}
+            tone="plain"
+            size="compact"
+            pressed={wraps}
+            onPressedChange={setWraps}
+          >
+            <Icon icon={WrapText} />
+          </Toggle>
+        )}
       </div>
       <ContentTransition
         value={path}
@@ -1972,14 +2201,22 @@ function Coding() {
             code={codeOf(path)}
             changes={ownChanges.map((change) => ({
               ...change,
-              step: numberOf(stepOfChange[change.id], change.working),
+              // On a phone the words need the whole width, and the run is a press away.
+              step: isPhone
+                ? undefined
+                : numberOf(
+                    stepOfChange[change.id],
+                    change.working && !isReview,
+                  ),
               earlier: change.earlier.map((attempt, index) => ({
                 ...attempt,
-                step: numberOf(index === 0 ? change.id : "again"),
+                step: isPhone
+                  ? undefined
+                  : numberOf(index === 0 ? change.id : "again"),
               })),
             }))}
             view={isBeside ? "beside" : "stacked"}
-            wrap={wraps ?? isPhone}
+            wrap={isPhone || wraps}
             {...(!path.endsWith(".md") && { highlight })}
             shownLines={shownLines}
             current={current}
@@ -2153,10 +2390,7 @@ function Coding() {
     if (isWide) setFilesAreShown(!filesAreShown);
     else setSide(side === "files" ? undefined : "files");
   };
-  const toggleChat = () => {
-    if (isPhone) setChatIsOpen(true);
-    else setSide(showsChat ? undefined : "chat");
-  };
+  const toggleChat = () => setSide(showsChat ? undefined : "chat");
   // An earlier attempt is for reading, so no key decides over the one behind it.
   const decide = (state: "taken" | "left") => {
     if (isReview && current !== undefined && attempt === undefined)
@@ -2166,7 +2400,7 @@ function Coding() {
   return (
     <div
       ref={box}
-      style={{ height: isPhone ? 700 : 820 }}
+      style={{ height: "100dvh" }}
       onKeyDown={changeKeys({
         onNext: () => stepBy(1),
         onPrevious: () => stepBy(-1),
@@ -2178,19 +2412,23 @@ function Coding() {
       <Page
         style={{ "--surface-color": "var(--color-surface)" } as CSSProperties}
       >
-        <PageHeader>
-          <PageTitle title={t.project} />
-          <PageHeaderActions>
-            {!isPhone && (
+        {!isPhone && (
+          <PageHeader>
+            <PageTitle title={t.project} />
+            <PageHeaderActions>
               <IconButton label={t.files} onClick={toggleFiles}>
                 <Icon icon={PanelLeft} />
               </IconButton>
-            )}
-            <IconButton label={t.chat} tooltipAlign="end" onClick={toggleChat}>
-              <Icon icon={isPhone ? MessagesSquare : PanelRight} />
-            </IconButton>
-          </PageHeaderActions>
-        </PageHeader>
+              <IconButton
+                label={t.chat}
+                tooltipAlign="end"
+                onClick={toggleChat}
+              >
+                <Icon icon={PanelRight} />
+              </IconButton>
+            </PageHeaderActions>
+          </PageHeader>
+        )}
         {isPhone ? (
           <>
             <div style={{ flex: 1, minHeight: 0 }}>{desk}</div>
@@ -2199,7 +2437,7 @@ function Coding() {
               open={chatIsOpen}
               onOpenChange={setChatIsOpen}
             >
-              <DrawerContent style={{ height: "min(620px, 88dvh)" }}>
+              <DrawerContent style={{ height: "88dvh" }}>
                 <DrawerHeader>
                   <DrawerTitle>{t.chat}</DrawerTitle>
                   <DrawerClose label={t.close} />
@@ -2257,11 +2495,16 @@ function Coding() {
   );
 }
 
+function Reviewing() {
+  return <Coding reviewed />;
+}
+
 export default function CodingWithAgentDemo() {
   const t = useTexts(texts);
   return (
     <Examples>
       <Example title={t.example} flush of={Coding} />
+      <Example title={t.exampleReviewing} flush of={Reviewing} />
     </Examples>
   );
 }

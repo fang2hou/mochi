@@ -3,6 +3,7 @@ import type { FurtherTexts } from "../../src/define-texts";
 export default {
   texts: {
     example: "Corriger une remise et la valider",
+    exampleReviewing: "Relire les modifications une à une",
     project: "Réservation de chambres d’hôtes",
     wish: "Pour 3 nuits, la remise membre dépasse de 2 centimes celle du reçu de la réception. Il faudrait 44,41 € et non 44,43 €. Peux-tu corriger ça ?",
     plan: [
@@ -83,10 +84,8 @@ export default {
       },
     },
     leave: "Puis-je lancer les tests de price.test.ts ?",
-    leaveName: "Ce que cela modifie",
-    leaveValue: "Rien",
     answer:
-      "Il y a 6 modifications. La remise pour 3 nuits est maintenant de 44,41 €, comme sur le reçu. Ma première version arrondissait au plus proche et le test a échoué : elle arrondit donc vers le bas.",
+      "Il y a 6 modifications. La remise pour 3 nuits est maintenant de 44,41 €, comme sur le reçu.",
     answerByHand:
       "Il y a 6 modifications. D’après mon calcul, la remise pour 3 nuits est de 44,41 €, mais je n’ai pas lancé les tests.",
     chat: "Agent",
@@ -121,8 +120,6 @@ export default {
     filesName: "Fichiers",
     linesName: "Lignes",
     testsName: "Tests",
-    tests: (all: number, failed: number) =>
-      failed === 0 ? `${all} tests réussis` : `${failed} sur ${all} en échec`,
     untested: "Non lancés",
     testsBefore: (all: number) => `${all} tests réussis avant votre relecture`,
     retest: {
@@ -136,6 +133,16 @@ export default {
     commitText:
       "Arrondir une seule fois la remise membre\n\nArrondit vers le bas le total du séjour, et non plus chaque nuit.",
     commit: "Valider",
+    mend: "Corriger",
+    commitAnyway: "Valider quand même",
+    wouldPass: (labels: readonly string[]) =>
+      ` Avec ma proposition pour ${labels.map((label) => `« ${label} »`).join(" et ")}, les tests réussiraient.`,
+    mending: {
+      doing: (labels: readonly string[]) =>
+        `Correction de ${labels.map((label) => `« ${label} »`).join(" et ")}`,
+      done: (labels: readonly string[]) =>
+        `Corrigé : ${labels.map((label) => `« ${label} »`).join(" et ")}`,
+    },
     committed: "Commit créé",
     close: "Fermer",
   },

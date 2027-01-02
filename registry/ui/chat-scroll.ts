@@ -748,7 +748,8 @@ export function followChat({
       whenStill(() => {
         following = follows();
         waits = false;
-        glideFar(() => endOf(sizes()));
+        // Asked for, it is the end of what is there, without the room kept where something has folded.
+        glideFar(() => endOf({ ...sizes(), kept: undefined }));
       }),
     toMessage: (id) => {
       const item = [...items()].find((each) => each.dataset["message"] === id);

@@ -353,7 +353,10 @@ function Changed({
   const { step } = shown;
   const { place } = part;
   const isSeat = hand === "seat";
-  const { mounted, closing } = usePresence(isSeat, "--duration-screen");
+  const { mounted, closing } = usePresence(
+    isSeat && !working,
+    "--duration-screen",
+  );
   const canPress = actions.canDecide && !working && going === undefined;
   const isEarlier = attempt < earlier.length;
   const press = () => actions.choose(isSeat ? undefined : id, seat);
@@ -880,9 +883,13 @@ export function CodeChanges({
     const isPage = scroller === box.ownerDocument.documentElement;
     const upper = isPage ? 0 : scroller.getBoundingClientRect().top;
     const from = held.getBoundingClientRect().top;
-    // Asked anew on the way, for the foot of the change is still growing.
+    // Asked anew on the way, for the foot of the change is still growing, and what floats below it may be coming.
     const placeOf = () => {
       if (target === undefined || target === null) return from;
+      const below = Math.max(
+        clearBelow,
+        Number.parseFloat(getComputedStyle(scroller).scrollPaddingBottom) || 0,
+      );
       const lines =
         target.closest(".ui-code-changes__change") === target
           ? target
@@ -900,7 +907,7 @@ export function CodeChanges({
         (fold?.getBoundingClientRect().height ?? 0);
       const top = Math.max(
         upper + clear,
-        Math.min(from, upper + scroller.clientHeight - clearBelow - height),
+        Math.min(from, upper + scroller.clientHeight - below - height),
       );
       return from < upper + clear ? upper + clear + 24 : top;
     };

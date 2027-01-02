@@ -8617,6 +8617,53 @@
       ]
     },
     {
+      "name": "coding-with-agent",
+      "type": "registry:block",
+      "title": "Coding with an agent",
+      "description": "Review and commit an agent’s code changes. A whole screen made of the parts, with sample texts and data.",
+      "categories": ["screens", "assisted"],
+      "dependencies": ["lucide-react@^1.91.0"],
+      "registryDependencies": [
+        "fang2hou/mochi/activity-row",
+        "fang2hou/mochi/agent-icons",
+        "fang2hou/mochi/agent-steps",
+        "fang2hou/mochi/approval",
+        "fang2hou/mochi/button",
+        "fang2hou/mochi/change-in-text",
+        "fang2hou/mochi/chat-thread",
+        "fang2hou/mochi/code-block",
+        "fang2hou/mochi/code-changes",
+        "fang2hou/mochi/collapsible",
+        "fang2hou/mochi/composer",
+        "fang2hou/mochi/content-transition",
+        "fang2hou/mochi/drawer",
+        "fang2hou/mochi/file-changes",
+        "fang2hou/mochi/icon",
+        "fang2hou/mochi/message",
+        "fang2hou/mochi/metadata",
+        "fang2hou/mochi/page",
+        "fang2hou/mochi/page-header",
+        "fang2hou/mochi/plan",
+        "fang2hou/mochi/popover",
+        "fang2hou/mochi/proposed-change",
+        "fang2hou/mochi/resizable",
+        "fang2hou/mochi/scroll-area",
+        "fang2hou/mochi/segmented-control",
+        "fang2hou/mochi/surface",
+        "fang2hou/mochi/terminal",
+        "fang2hou/mochi/textarea",
+        "fang2hou/mochi/toggle",
+        "fang2hou/mochi/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/screens/coding-with-agent.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/coding-with-agent/coding-with-agent.tsx"
+        }
+      ]
+    },
+    {
       "name": "comments",
       "type": "registry:block",
       "title": "Comments",

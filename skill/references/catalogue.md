@@ -325,6 +325,7 @@ Each is one file with sample texts and data, added by its name like a part ([tak
 
 | Screen                | Topic                  | What for                                             | States                                                                    |
 | --------------------- | ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| `coding-with-agent`   | Working with AI        | Review and commit an agent’s code changes            | Going through the changes                                                 |
 | `document-making`     | Working with AI        | Create, revise and download a document with an agent | Reviewing a proposed change                                               |
 | `writing-with-agent`  | Working with AI        | Review an agent’s edits to a text one by one         | Going through the changes                                                 |
 | `connections`         | Connected tools        | Manage linked third-party apps and accounts          | How sign-in can end; Loading, empty, failed                               |
