@@ -192,6 +192,8 @@
   }
 
   .ui-list__cells {
+    --picture-room: var(--space-2);
+
     display: flex;
     flex: 1;
     align-items: center;
@@ -204,61 +206,27 @@
     );
   }
 
-  /* The dot stands clear of the words and of the edge: the ground is wider for it, and the words stay on their line. */
-  .ui-list:has(> .ui-list__item > .ui-list__row[data-unread])
-    > .ui-list__item
-    > .ui-list__row {
-    --row-reach: var(--space-5);
-
-    width: calc(100% + var(--row-reach) * 2);
-    margin-inline: calc(var(--row-reach) * -1);
-    padding-inline: calc(var(--space-6) + var(--row-reach));
-  }
-
-  /* A popover holds its rows close and clips them, so there the list keeps that room inside. */
-  .ui-popover:not(.ui-popover--padded)
-    > .ui-list:has(> .ui-list__item > .ui-list__row[data-unread]) {
-    margin-inline: var(--space-5);
-  }
-
-  /* In the room before the content, so no row moves when it has been read. */
+  /* In the first line before the time, however many lines there are. It keeps its room, so nothing moves when the row has
+     been read. */
   .ui-list__unread {
-    position: absolute;
-    inset-block-start: calc(50% - 0.5lh);
-    inset-inline-start: 6px;
-    margin-block-start: calc(0.5lh - 3px);
+    position: relative;
+    flex: none;
+    align-self: flex-start;
     width: 6px;
     height: 6px;
+    margin-block: calc((1lh - 6px) / 2);
     border-radius: 50%;
     background: var(--color-accent-mark);
-    pointer-events: none;
     transition:
       opacity var(--fade-out),
-      scale var(--fade-out),
-      display var(--fade-out) allow-discrete;
-
-    @starting-style {
-      opacity: 0;
-    }
+      scale var(--fade-out);
   }
 
-  /* Level with the first line of the title, however many lines there are. */
-  @supports (anchor-scope: --list-title) {
-    .ui-list__row[data-unread] {
-      anchor-scope: --list-title;
-    }
-
-    .ui-list__row[data-unread] .ui-list__title {
-      anchor-name: --list-title;
-    }
-
-    .ui-list__unread {
-      inset-block-start: anchor(--list-title top, calc(50% - 0.5lh));
-    }
+  .ui-list__unread:not(:last-child) {
+    margin-inline-end: calc(var(--space-4) - var(--space-6));
   }
 
-  .ui-list__row[data-unread="false"] > .ui-list__unread {
-    display: none;
+  .ui-list__unread[data-read] {
     opacity: 0;
     scale: 0.4;
   }
@@ -277,7 +245,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .ui-list__unread::after {
+    .ui-list__unread:not([data-read])::after {
       animation: ui-list-unread-glow 2800ms linear infinite;
     }
   }
@@ -458,13 +426,15 @@
     position: relative;
   }
 
-  .ui-list__text[data-meta] .ui-list__line {
+  .ui-list__text[data-meta] .ui-list__line,
+  .ui-list__line:has(> .ui-list__unread) {
     display: flex;
     align-items: baseline;
     column-gap: var(--space-6);
   }
 
-  .ui-list__text[data-meta] .ui-list__title {
+  .ui-list__text[data-meta] .ui-list__title,
+  .ui-list__line:has(> .ui-list__unread) .ui-list__title {
     flex: 1;
   }
 
@@ -582,6 +552,10 @@
     font-weight: 700;
   }
 
+  .ui-list__row[data-unread="false"] .ui-list__title {
+    font-weight: 400;
+  }
+
   .ui-list__row[data-selected] .ui-list__title,
   .ui-list__title.ui-bold-room {
     color: inherit;
@@ -685,6 +659,7 @@
         .ui-list__description,
         .ui-list__count,
         .ui-list__meta,
+        .ui-list__unread,
         .ui-list__cell,
         .ui-list__arrow,
         .ui-list__actions,
@@ -711,6 +686,7 @@
         .ui-list__description,
         .ui-list__count,
         .ui-list__meta,
+        .ui-list__unread,
         .ui-list__cell,
         .ui-list__arrow,
         .ui-list__actions,

@@ -73,8 +73,7 @@
           .ui-collapsible__trigger,
           .ui-accordion[data-variant="lines"],
           .ui-source-list__row,
-          .ui-trip-timeline__line,
-          .ui-list__row[data-unread]
+          .ui-trip-timeline__line
         )
     ) {
     --scroll-reach-inline: var(--space-6);

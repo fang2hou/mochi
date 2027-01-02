@@ -43,6 +43,18 @@
     --timeline-head: 24px;
   }
 
+  .ui-timeline__item:has(> .ui-timeline__mark .ui-avatar--compact) {
+    --timeline-head: 28px;
+  }
+
+  .ui-timeline__item:has(> .ui-timeline__mark .ui-avatar--regular) {
+    --timeline-head: 36px;
+  }
+
+  .ui-timeline__item:has(> .ui-timeline__mark .ui-avatar--large) {
+    --timeline-head: 48px;
+  }
+
   @starting-style {
     .ui-timeline__item[data-arrives] {
       height: 0;
@@ -102,6 +114,25 @@
     align-items: center;
     min-width: 0;
     padding-block: calc((var(--timeline-head) - var(--leading-body)) / 2);
+  }
+
+  /* A picture begins where the letters of the first line do; one line alone stands in its middle. */
+  .ui-timeline__item:has(> .ui-timeline__mark .ui-avatar)
+    > .ui-timeline__body
+    > .ui-timeline__head {
+    --room-over: calc((1lh - 1cap) / 2 - var(--ink-over) * 1em);
+    --room-under: calc((1lh - 1cap) / 2 - var(--ink-under) * 1em);
+
+    margin-block-start: calc(var(--room-over) * -1);
+    padding-block: 0;
+
+    &:only-child {
+      align-content: center;
+      min-height: calc(
+        var(--timeline-head) + var(--room-over) + var(--room-under)
+      );
+      margin-block-end: calc(var(--room-under) * -1);
+    }
   }
 
   /* With less room than this for the words, what stands at the end goes below them. */

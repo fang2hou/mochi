@@ -6,17 +6,34 @@ import {
   ReceiptText,
   Undo2,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import {
+  type CSSProperties,
+  type KeyboardEvent,
+  useEffect,
+  useId,
+  useState,
+} from "react";
 import { Avatar, type AvatarFace } from "../../registry/ui/avatar";
 import { Badge } from "../../registry/ui/badge";
 import { Button, IconButton } from "../../registry/ui/button";
-import { Card, CardHeader, CardTitle } from "../../registry/ui/card";
+import {
+  Card,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "../../registry/ui/card";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import { EmptyState } from "../../registry/ui/empty-state";
 import { ErrorBanner, Notice } from "../../registry/ui/notice";
 import { FormControlLabel } from "../../registry/ui/form-control-label";
 import { Icon } from "../../registry/ui/icon";
-import { List, ListItem, ListRow, ListText } from "../../registry/ui/list";
+import {
+  List,
+  ListItem,
+  ListLabel,
+  ListRow,
+  ListText,
+} from "../../registry/ui/list";
 import { DescriptionList } from "../../registry/ui/metadata";
 import { Page, PageBody, PageColumn } from "../../registry/ui/page";
 import {
@@ -27,11 +44,11 @@ import {
 import {
   Popover,
   PopoverContent,
+  PopoverTitle,
   PopoverTrigger,
 } from "../../registry/ui/popover";
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
-import { Separator } from "../../registry/ui/separator";
 import { SkeletonGroup, SkeletonShape } from "../../registry/ui/skeleton-shape";
 import { Switch } from "../../registry/ui/switch";
 import {
@@ -131,8 +148,10 @@ export const texts = defineTexts({
     undo: "元に戻す",
     reply: "返信を入力",
     send: "送信",
-    at3: "昨日",
-    at4: "月曜",
+    today: "今日",
+    yesterday: "昨日",
+    earlier: "それ以前",
+    monday: "月曜",
     settings: "通知の受け取り方",
     matter: "種類",
     inApp: "アプリ",
@@ -223,8 +242,10 @@ export const texts = defineTexts({
     undo: "撤消",
     reply: "输入回复",
     send: "发送",
-    at3: "昨天",
-    at4: "周一",
+    today: "今天",
+    yesterday: "昨天",
+    earlier: "更早",
+    monday: "周一",
     settings: "通知接收方式",
     matter: "通知类型",
     inApp: "应用内",
@@ -319,8 +340,10 @@ export const texts = defineTexts({
     undo: "Undo",
     reply: "Write a reply",
     send: "Send",
-    at3: "Yesterday",
-    at4: "Mon",
+    today: "Today",
+    yesterday: "Yesterday",
+    earlier: "Earlier",
+    monday: "Mon",
     settings: "Where notifications go",
     matter: "Activity",
     inApp: "App",
@@ -362,8 +385,9 @@ interface News {
   readonly line: string;
   readonly verb?: string;
   readonly text: string;
-  // Left out where it was today, which has a time.
-  readonly day?: string;
+  readonly day: "today" | "yesterday" | "earlier";
+  // Instead of the time, where the heading does not name the day.
+  readonly weekday?: string;
   readonly at: number;
   readonly facts?: readonly (readonly [name: string, value: string])[];
   // Yes and no; without them one writes.
@@ -381,6 +405,7 @@ function useNews(): readonly News[] {
       line: t.budgetLine,
       verb: t.budgetVerb,
       text: t.budgetText,
+      day: "today",
       at: new Date(2026, 11, 17, 10, 24).getTime(),
     },
     {
@@ -391,6 +416,7 @@ function useNews(): readonly News[] {
       line: t.leaveLine,
       verb: t.leaveVerb,
       text: t.leaveText,
+      day: "today",
       at: new Date(2026, 11, 17, 9, 5).getTime(),
       facts: [
         [t.when, t.leaveWhen],
@@ -409,7 +435,7 @@ function useNews(): readonly News[] {
       line: t.moveLine,
       verb: t.moveVerb,
       text: t.moveText,
-      day: t.at3,
+      day: "yesterday",
       at: new Date(2026, 11, 16, 16, 40).getTime(),
     },
     {
@@ -420,7 +446,7 @@ function useNews(): readonly News[] {
       line: t.reviewLine,
       verb: t.reviewVerb,
       text: t.reviewText,
-      day: t.at3,
+      day: "yesterday",
       at: new Date(2026, 11, 16, 11, 15).getTime(),
       facts: [
         [t.when, t.reviewWhen],
@@ -439,7 +465,8 @@ function useNews(): readonly News[] {
       line: t.planLine,
       verb: t.planVerb,
       text: t.planText,
-      day: t.at4,
+      day: "earlier",
+      weekday: t.monday,
       at: new Date(2026, 11, 14, 14, 2).getTime(),
     },
     {
@@ -447,7 +474,8 @@ function useNews(): readonly News[] {
       matter: t.claim,
       line: t.claimLine,
       text: t.claimText,
-      day: t.at4,
+      day: "earlier",
+      weekday: t.monday,
       at: new Date(2026, 11, 14, 8, 30).getTime(),
       facts: [
         [t.amount, t.claimAmount],
@@ -463,6 +491,13 @@ const column = {
   gap: "var(--space-8)",
 } as const;
 
+// A box 12 px around its rows, with a corner parallel to theirs.
+const aroundRows = {
+  "--enclosed-inset": "var(--space-6)",
+  padding: "var(--enclosed-inset)",
+  borderRadius: "var(--enclosing-radius)",
+} as CSSProperties;
+
 interface NewsListProps {
   readonly news: readonly News[];
   readonly unread: readonly string[];
@@ -470,31 +505,64 @@ interface NewsListProps {
   readonly onOpen: (id: string) => void;
 }
 
+function throughRows(event: KeyboardEvent<HTMLElement>) {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (step === undefined) return;
+  const rows = [...event.currentTarget.querySelectorAll("button")];
+  const row = rows[rows.indexOf(event.target as HTMLButtonElement) + step];
+  event.preventDefault();
+  row?.focus();
+}
+
 function NewsList({ news, unread, opened, onOpen }: NewsListProps) {
+  const t = useTexts(texts);
   const locale = useUiLocale();
+  const headings = useId();
+  const days = [
+    ["today", t.today],
+    ["yesterday", t.yesterday],
+    ["earlier", t.earlier],
+  ] as const;
   return (
-    <List>
-      {news.map(({ id, by, face, matter, line, day, at }) => (
-        <ListItem key={id}>
-          <ListRow
-            unread={unread.includes(id)}
-            selected={opened === id}
-            onClick={() => onOpen(id)}
-          >
-            {by === undefined ? (
-              <Icon icon={ReceiptText} sign />
-            ) : (
-              <Avatar name={by} face={face} aria-hidden />
-            )}
-            <ListText
-              title={by ?? matter}
-              description={line}
-              meta={day ?? formatClock(at, locale)}
-            />
-          </ListRow>
-        </ListItem>
-      ))}
-    </List>
+    <div
+      onKeyDown={throughRows}
+      style={{ display: "grid", gap: "var(--space-6)" }}
+    >
+      {days.map(([day, heading]) => {
+        const rows = news.filter((each) => each.day === day);
+        return rows.length === 0 ? null : (
+          <section key={day} style={{ minWidth: 0 }}>
+            <ListLabel id={`${headings}-${day}`}>{heading}</ListLabel>
+            <List
+              aria-labelledby={`${headings}-${day}`}
+              style={{ gap: "var(--space-2)" }}
+            >
+              {rows.map(({ id, by, face, matter, line, weekday, at }) => (
+                <ListItem key={id}>
+                  <ListRow
+                    unread={unread.includes(id)}
+                    selected={opened === id}
+                    onClick={() => onOpen(id)}
+                  >
+                    {by === undefined ? (
+                      <Icon icon={ReceiptText} sign />
+                    ) : (
+                      <Avatar name={by} face={face} aria-hidden />
+                    )}
+                    <ListText
+                      lines={1}
+                      title={by ?? matter}
+                      description={line}
+                      meta={weekday ?? formatClock(at, locale)}
+                    />
+                  </ListRow>
+                </ListItem>
+              ))}
+            </List>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
@@ -511,7 +579,7 @@ function Matter({ news }: { readonly news: News }) {
     setDraft("");
   };
   return (
-    <Card>
+    <Card style={{ gap: "var(--section-air)" }}>
       <CardHeader>
         <CardTitle>{matter}</CardTitle>
       </CardHeader>
@@ -529,11 +597,13 @@ function Matter({ news }: { readonly news: News }) {
           </TimelineItem>
         ))}
       </Timeline>
-      {facts !== undefined && <DescriptionList items={facts} />}
+      {facts !== undefined && (
+        <DescriptionList items={facts} style={{ wordBreak: "keep-all" }} />
+      )}
       {answers !== undefined ? (
         <ContentTransition value={outcome ?? ""}>
           {outcome === undefined ? (
-            <div style={{ display: "flex", gap: "var(--group-gap)" }}>
+            <CardFooter style={{ maxWidth: 320, paddingTop: 0 }}>
               <Button
                 tone="primary"
                 onClick={() => setOutcome(answers[0].outcome)}
@@ -546,7 +616,7 @@ function Matter({ news }: { readonly news: News }) {
               >
                 {answers[1].label}
               </Button>
-            </div>
+            </CardFooter>
           ) : (
             <Notice
               tone={outcome === answers[0].outcome ? "success" : "neutral"}
@@ -615,7 +685,7 @@ function Inbox() {
       : news.filter(({ id }) => unread.includes(id) || id === chosen);
   const matter = news.find(({ id }) => id === opened);
   const list = (
-    <Card style={{ padding: "var(--space-6)" }}>
+    <Card className="ui-encloses" style={aroundRows}>
       <SegmentedControl
         label={t.show}
         size="compact"
@@ -697,7 +767,7 @@ function Inbox() {
             <ScrollArea key={opened ?? "list"}>{detail || list}</ScrollArea>
           </PageBody>
         ) : (
-          <PageBody columns="minmax(0, 1fr) minmax(0, 1fr)">
+          <PageBody columns="minmax(0, 360px) minmax(0, 640px)">
             <ScrollArea>{list}</ScrollArea>
             <ScrollArea key={opened}>{detail}</ScrollArea>
           </PageBody>
@@ -739,21 +809,43 @@ function BellInHeader() {
               />
               <PopoverContent
                 align="end"
-                aria-label={t.title}
-                style={{ width: 380 }}
+                padded
+                className="ui-encloses"
+                style={{ ...aroundRows, width: 380 }}
               >
-                <NewsList
-                  news={news.slice(0, 4)}
-                  unread={unread}
-                  onOpen={(id) => {
-                    setPlace(id);
-                    setUnread((now) => now.filter((each) => each !== id));
-                    setIsOpen(false);
+                <PopoverTitle
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
                   }}
-                />
-                <Separator />
+                >
+                  {t.title}
+                  {unread.length > 0 && (
+                    <Badge leading={null}>{t.newCount(unread.length)}</Badge>
+                  )}
+                </PopoverTitle>
+                <ScrollArea
+                  style={
+                    {
+                      "--scroll-track-inset": "-14px",
+                      flexShrink: 1,
+                      maxHeight: 360,
+                    } as CSSProperties
+                  }
+                >
+                  <NewsList
+                    news={news}
+                    unread={unread}
+                    onOpen={(id) => {
+                      setPlace(id);
+                      setUnread((now) => now.filter((each) => each !== id));
+                      setIsOpen(false);
+                    }}
+                  />
+                </ScrollArea>
                 <Button
-                  tone="ghost"
+                  tone="secondary"
                   leading={<Icon icon={CheckCheck} />}
                   disabled={unread.length === 0}
                   onClick={() => setUnread([])}
@@ -820,7 +912,7 @@ function Settings() {
           <TableRow>
             <TableHead>{t.matter}</TableHead>
             {places.map(([place, name]) => (
-              <TableHead key={place} numeric>
+              <TableHead key={place} style={{ textAlign: "center" }}>
                 {name}
               </TableHead>
             ))}
@@ -833,9 +925,10 @@ function Settings() {
               {places.map(([place, placeName]) => {
                 const id = `${matter} ${place}`;
                 return (
-                  <TableCell key={place} numeric>
+                  <TableCell key={place}>
                     <Switch
                       size="small"
+                      style={{ marginInline: "auto" }}
                       label={t.switchName(name, placeName)}
                       disabled={id === "signIn mail"}
                       checked={on.includes(id)}

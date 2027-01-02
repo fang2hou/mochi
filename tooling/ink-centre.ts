@@ -49,11 +49,18 @@ export function offCentre(sample: string): string[] {
     const under = measured(last.parent);
     const inkBottom =
       bottom - under.fontBoundingBoxDescent + under.actualBoundingBoxDescent;
-    const off = (inkTop + inkBottom - mark.top - mark.bottom) / 2;
+    // A picture beside higher text begins with it, see `ui-picture-row`.
+    const begins =
+      !onFirst &&
+      sign !== null &&
+      getComputedStyle(sign).alignSelf.endsWith("start") &&
+      inkBottom - inkTop > mark.height;
+    const off = begins
+      ? inkTop - mark.top
+      : (inkTop + inkBottom - mark.top - mark.bottom) / 2;
+    const place = `${begins ? "top" : "middle"} of its ${onFirst ? "sign" : "mark"}`;
     return Math.abs(off) > allowed
-      ? [
-          `${lines.textContent}: ${off.toFixed(2)} px off the middle of its ${onFirst ? "sign" : "mark"}`,
-        ]
+      ? [`${lines.textContent}: ${off.toFixed(2)} px off the ${place}`]
       : [];
   });
 }

@@ -639,7 +639,7 @@
   "Triggers the collapse exit animation on a removed row; unmount it after `listLeaveMs`.": "为已移除的行触发折叠退场动画；请在 `listLeaveMs` 后卸载组件。",
   "Marks the row as currently open or selected.": "将该行标记为当前打开或已选中。",
   "Indicates that the row's content is loading or in progress.": "表示该行内容正在加载或处理中。",
-  "Shows an unread indicator dot before the row that fades out when set to `false`.": "在行前显示未读指示圆点，设为 `false` 时淡出。",
+  "Shows an unread dot at the end of the first line, before the time. It fades out when set to `false`.": "在第一行末尾、时间之前显示未读圆点，设为 `false` 时淡出。",
   "Keeps row action buttons always visible instead of revealing them only on hover or focus.": "使行操作按钮始终可见，而非仅在悬停或聚焦时显示。",
   "The primary label of the row.": "该行的主标题。",
   "Secondary muted text shown below the title.": "显示在标题下方的次要弱化文本。",

@@ -13,6 +13,7 @@ import {
 import { Button } from "../registry/ui/button";
 import { Card } from "../registry/ui/card";
 import { CodeBlock } from "../registry/ui/code-block";
+import { List, ListItem, ListRow, ListText } from "../registry/ui/list";
 import { Notice } from "../registry/ui/notice";
 
 let browser: Browser;
@@ -29,6 +30,7 @@ const sheets = [
   "copy-button",
   "scroll-area",
   "code-block",
+  "list",
   "notice",
 ].map((name) =>
   readFileSync(join(import.meta.dir, `../registry/ui/${name}.css`), "utf8"),
@@ -101,3 +103,57 @@ test.each(Object.entries(blocks))(
     }
   },
 );
+
+test("An unread dot stands in the first line before the time and moves nothing", async () => {
+  const placesOf = async (unread: boolean) => {
+    const html = renderToStaticMarkup(
+      <List>
+        <ListItem>
+          <ListRow unread={unread}>
+            <ListText
+              title="Maya Reed"
+              description="Mentioned you"
+              meta="10:24"
+            />
+          </ListRow>
+        </ListItem>
+      </List>,
+    );
+    await tab.run(
+      (body) => {
+        document.body.innerHTML = body;
+      },
+      `<style>${sheets.join("\n")}</style><div style="width: 320px">${html}</div>`,
+    );
+    return tab.run(() => {
+      const edgesOf = (name: string) => {
+        const { left, right, top, bottom } = document
+          .querySelector(`.ui-list${name}`)!
+          .getBoundingClientRect();
+        return [left, right, top, bottom].map(Math.round) as [
+          number,
+          number,
+          number,
+          number,
+        ];
+      };
+      return {
+        list: edgesOf(""),
+        row: edgesOf("__row"),
+        title: edgesOf("__title"),
+        time: edgesOf("__meta"),
+        description: edgesOf("__description"),
+        dot: edgesOf("__unread"),
+      };
+    });
+  };
+  const places = await placesOf(true);
+  const { list, row, title, time, description, dot } = places;
+  expect(row.slice(0, 2)).toEqual(list.slice(0, 2));
+  expect(title[0] - row[0]).toBe(row[1] - time[1]);
+  expect(time[0] - dot[1]).toBe(8);
+  expect(dot[3]).toBeLessThan(description[2]);
+  expect(description[1]).toBe(time[1]);
+  const read = await placesOf(false);
+  expect({ ...read, dot }).toEqual(places);
+});

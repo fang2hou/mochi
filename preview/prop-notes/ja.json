@@ -639,7 +639,7 @@
   "Triggers the collapse exit animation on a removed row; unmount it after `listLeaveMs`.": "削除された行で折りたたみの退場アニメーションを開始します。`listLeaveMs` の経過後にアンマウントしてください。",
   "Marks the row as currently open or selected.": "行を現在開いている、または選択されている状態としてマークします。",
   "Indicates that the row's content is loading or in progress.": "行のコンテンツが読み込み中または処理中であることを示します。",
-  "Shows an unread indicator dot before the row that fades out when set to `false`.": "行の前に未読インジケーターのドットを表示します。`false` になるとフェードアウトします。",
+  "Shows an unread dot at the end of the first line, before the time. It fades out when set to `false`.": "1 行目の末尾、時刻の手前に未読を示すドットを表示します。`false` になるとフェードアウトします。",
   "Keeps row action buttons always visible instead of revealing them only on hover or focus.": "行のアクションボタンをホバーやフォーカス時だけでなく常に表示したままにします。",
   "The primary label of the row.": "行のメインラベルです。",
   "Secondary muted text shown below the title.": "タイトルの下に表示される控えめな補足テキストです。",
