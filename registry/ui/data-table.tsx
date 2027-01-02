@@ -177,6 +177,8 @@ export interface DataTableProps<Row> extends Omit<
   readonly maxHeight?: number;
   // In a place narrower than this each row is a card. With 0 it stays a table.
   readonly cardsBelow?: number;
+  // An ordinary wheel, which only goes up and down, moves the columns sideways. Off, for one reads past a table.
+  readonly wheelSideways?: boolean;
   readonly sort?: DataTableSort | null;
   readonly defaultSort?: DataTableSort;
   readonly onSortChange?: (sort: DataTableSort | null) => void;
@@ -307,6 +309,7 @@ export function DataTable<Row>({
   loading = false,
   maxHeight,
   cardsBelow = 560,
+  wheelSideways,
   sort: givenSort,
   defaultSort,
   onSortChange,
@@ -779,6 +782,7 @@ export function DataTable<Row>({
       <ScrollArea
         key={form}
         horizontal={!isNarrow}
+        wheelSideways={wheelSideways}
         className={classes("ui-data-table__scroll", !isNarrow && "ui-lined")}
         data-sticky={maxHeight === undefined ? undefined : ""}
         style={{ maxHeight }}

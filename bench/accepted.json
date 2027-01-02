@@ -414,7 +414,7 @@
     "layers": 3,
     "endless": 0,
     "restWork": 0,
-    "js": 10.2,
+    "js": 12.5,
     "css": 2.9
   },
   "chart": {
@@ -2105,7 +2105,7 @@
     "layers": 5,
     "endless": 0,
     "restWork": 0,
-    "js": 2.2,
+    "js": 3.9,
     "css": 1.1
   },
   "search-field": {
@@ -2148,7 +2148,7 @@
   },
   "segmented-control": {
     "nodes": 13,
-    "listeners": 3,
+    "listeners": 7,
     "observers": 12,
     "mountRenders": 18,
     "mountCommits": 2,

@@ -14,8 +14,9 @@ Files: `prose.tsx`, `prose.css`. Comes with: `glide`, `part`, `scroll-area`, `ui
 
 - `Prose`: `size?: ProseSize`; plus the props of `<div>`
   - `size`: `compact` is the size of the messages in a chat and of a note inside an app.
-- `ProseTable`: `label?: string`; plus the props of `<table>`
+- `ProseTable`: `label?: string`, `wheelSideways?: boolean`; plus the props of `<table>`
   - `label`: What it shows, for a screen reader.
+  - `wheelSideways`: An ordinary wheel, which only goes up and down, moves it sideways. Off, for one reads past a table.
 
 ## Types
 

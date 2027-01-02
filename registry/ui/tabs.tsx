@@ -21,6 +21,7 @@ import { SegmentName, type SegmentShort } from "./segment-name";
 import { segmentRowClass, type SegmentWidths } from "./segment-layout";
 import { segmentClass, segmentedClass, type SegmentedSize } from "./segmented";
 import { SelectionIndicator } from "./selection-indicator";
+import { useSidewaysWheel } from "./use-sideways-wheel";
 import "./tabs.css";
 
 type Styled<Props> = Omit<Props, "className"> & { readonly className?: string };
@@ -86,6 +87,8 @@ export interface TabsListProps extends Styled<
   readonly shorten?: SegmentShortening;
   // Lists with the same name on different screens let the background glide from one to the other.
   readonly thumbGroup?: string;
+  // An ordinary wheel, which only goes up and down, moves the row where it is wider than its room.
+  readonly wheelSideways?: boolean;
 }
 
 export function TabsList({
@@ -95,12 +98,15 @@ export function TabsList({
   widths,
   shorten,
   thumbGroup,
+  wheelSideways = true,
   activateOnFocus = true,
   className,
   children,
   ...rest
 }: TabsListProps) {
   const shortening = shorten === "never" ? undefined : shorten;
+  const row = useRef<HTMLDivElement>(null);
+  useSidewaysWheel(row, wheelSideways);
   const look = useMemo(() => ({ size, shorten }), [size, shorten]);
   return (
     <BaseTabs.List
@@ -110,6 +116,7 @@ export function TabsList({
       {...rest}
     >
       <div
+        ref={row}
         className={segmentRowClass}
         data-widths={widths}
         data-shorten={shortening}

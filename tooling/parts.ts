@@ -417,7 +417,7 @@ const id = toast.add({
     not: "nested cards (use `surface` or spacing), or list rows (`list`).",
   },
   "scroll-area": {
-    use: "Scroll container with edge fades and custom scrollbar.",
+    use: "Scroll container with edge fades and custom scrollbar. `horizontal` for what is wider than its room. Add `wheelSideways` where the strip is what one wants to move (chips, cards, pictures), so an ordinary wheel moves it too; leave it off for wide content one reads past, such as code and tables. `carousel`, `tabs` and `segmented-control` have it on.",
     not: "dialog bodies (`DialogScroll`), or menus and selects, which scroll on their own.",
   },
   "button-pair": {
@@ -1040,6 +1040,12 @@ const id = toast.add({
   },
   "use-steady-text": {
     use: "Displays a streamed reply at a steady rate even when the model sends it in chunks, with at most 300 ms of delay.",
+  },
+  "sideways-wheel": {
+    use: "How a vertical wheel moves an element that only scrolls sideways; `use-sideways-wheel` loads it.",
+  },
+  "use-sideways-wheel": {
+    use: "Lets a vertical wheel move an element that only scrolls sideways, and hands over to the page at either end. `ScrollArea` has it as `wheelSideways`.",
   },
   "use-follow-end": {
     use: "Follows growing content at the end of a `scroll-area` until the user scrolls up.",

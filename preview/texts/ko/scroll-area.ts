@@ -5,6 +5,10 @@ export default {
     shrinking: "유동적인 높이",
     coloured: "배경색 적용",
     sideways: "가로 스크롤",
+    wheel: "휠로 가로 스크롤",
+    wheelNote:
+      "세로 휠만 있는 마우스로도 옆으로 움직일 수 있습니다. 끝에 닿으면 페이지가 이어서 스크롤됩니다.",
+    wheelSwitch: "휠로 가로 스크롤",
     fades: "페이드 마스크와 스크롤바",
     fadesNote: "",
     header: "고정 헤더와 가로 스크롤",

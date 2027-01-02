@@ -8,15 +8,16 @@ Not for: choosing a value (`segmented-control`), or navigating between pages (li
 npx @fang2hou/mochi@latest add tabs
 ```
 
-Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transition-layers`, `icon`, `option-list`, `part`, `segment-forms`, `segment-layout`, `segment-name`, `segmented`, `selection-indicator`. npm: `@base-ui/react@^1.10.0`.
+Files: `tabs.tsx`, `tabs.css`. Comes with: `content-transition`, `content-transition-layers`, `icon`, `option-list`, `part`, `segment-forms`, `segment-layout`, `segment-name`, `segmented`, `selection-indicator`, `use-sideways-wheel`. npm: `@base-ui/react@^1.10.0`.
 
 ## Components
 
 - `Tabs`: `value?: Value`, `defaultValue?: Value`, `onValueChange?: (value: Value) => void`, `className?: string`; plus the props of Base UI `Tabs.Root`
-- `TabsList`: `label: string`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `shorten?: SegmentShortening`, `thumbGroup?: string`, `className?: string`; plus the props of Base UI `Tabs.List`
+- `TabsList`: `label: string`, `size?: SegmentedSize`, `fill?: boolean`, `widths?: SegmentWidths`, `shorten?: SegmentShortening`, `thumbGroup?: string`, `wheelSideways?: boolean`, `className?: string`; plus the props of Base UI `Tabs.List`
   - `widths`: Each item as wide as its own name instead of the widest: for names of clearly unequal length.
   - `shorten`: Which tabs stand there in their short form until they are pointed at or have the focus: all of them once there is no room for the names, all but the chosen one, or all.
   - `thumbGroup`: Lists with the same name on different screens let the background glide from one to the other.
+  - `wheelSideways`: An ordinary wheel, which only goes up and down, moves the row where it is wider than its room.
 - `TabsTab`: `className?: string`, `short?: SegmentShort`, `iconColor?: IconColor`, `children?: string`; plus the props of Base UI `Tabs.Tab`
   - `short`: What `shorten` may leave of the name: a shorter text, or an icon, which also stays beside the full name.
   - `iconColor`: The colour of a maker or a product, which the icon has while the tab is chosen. An `Icon` in the content of a tab takes it as its `color`.

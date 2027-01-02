@@ -25,8 +25,9 @@ Files: `dialog.tsx`, `dialog.css`. Comes with: `button`, `icon`, `part`, `portal
 - `DialogBody`: `className?: string`, `flush?: boolean`, `columns?: string`; plus the props of `<div>`
   - `flush`: Reaches the edges of the dialog, for a table, a picture or columns, which bring their own scroll areas.
   - `columns`: Columns with a line between them, as `grid-template-columns`; one below the other where the dialog is narrow.
-- `DialogScroll`: `viewportRef?: Ref<HTMLDivElement>`, `viewportClassName?: string`, `viewportProps?: HTMLAttributes<HTMLDivElement>`, `header?: ReactNode`, `horizontal?: boolean`, `children: ReactNode`; plus the props of `<div>`
+- `DialogScroll`: `viewportRef?: Ref<HTMLDivElement>`, `viewportClassName?: string`, `viewportProps?: HTMLAttributes<HTMLDivElement>`, `header?: ReactNode`, `horizontal?: boolean`, `wheelSideways?: boolean`, `children: ReactNode`; plus the props of `<div>`
   - `header`: Lies above the content and outside what scrolls vertically, so a bounce at either end leaves it in place.
+  - `wheelSideways`: With `horizontal`: an ordinary wheel, which only goes up and down, moves it sideways. For a strip one wants to move, such as chips or cards, and not for wide content in a page one reads past, such as code or a table.
 - `DialogFooter`: `className?: string`; plus the props of `<footer>`
 - `DialogClose`: plus the props of Base UI `Dialog.Close`
 - `DialogCloseButton`: `className?: string`, `label?: string`, `children?: ReactNode`; plus the props of Base UI `Dialog.Close`

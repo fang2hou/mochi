@@ -100,7 +100,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `page-header`: Top bar of a screen: current location, title, and actions.
 - `resizable`: Horizontal or vertical split panels resized by dragging or with the keyboard, such as a list-detail view: `ResizablePanelGroup`, `ResizablePanel` (sized in pixels or percentages), and `ResizableHandle`. The group binds `ResizableHandle` to its adjacent panels; `PanelResizeHandle` is the lower-level control for layouts that manage their own sizes. `collapsible` collapses a panel to zero, or to an icon rail with `collapsedSize`, where a `List` shows only icons, `count` as a dot, and `ListLabel` as a divider. Size the rail to the icon plus horizontal spacing (56 px for 16 px icons in rows with 8 px padding), and wrap rows in a `Tooltip` when `onCollapsedChange` reports that the panel is collapsed. Use a rail for a few familiar destinations with distinct icons; collapse uniform lists like messages or files to zero. `ResizablePanelHeader` renders the panel title and collapse button, and `storageKey` persists sizes. Not for: app navigation (`sidebar`, which includes resize), or responsive multi-column layouts (`page`).
 - `resizable-frame`: A preview box whose width, height, or both (`axis`) people resize with a handle outside its edge to check how content adapts, as in documentation, previews, and playgrounds. Set `defaultSize`, `minSize`, and `maxSize` in pixels as `{ width, height }`, or control the size with `size` and `onSizeChange`, with `onSizeCommitted` firing once at the end. The frame never grows wider than its container, `snaps` replaces the common widths at which dragging catches, and double-clicking or pressing Enter restores the initial size. Not for: app panes that share a space (`resizable`), or text fields that grow with their text (`textarea`).
-- `scroll-area`: Scroll container with edge fades and custom scrollbar. Not for: dialog bodies (`DialogScroll`), or menus and selects, which scroll on their own.
+- `scroll-area`: Scroll container with edge fades and custom scrollbar. `horizontal` for what is wider than its room. Add `wheelSideways` where the strip is what one wants to move (chips, cards, pictures), so an ordinary wheel moves it too; leave it off for wide content one reads past, such as code and tables. `carousel`, `tabs` and `segmented-control` have it on. Not for: dialog bodies (`DialogScroll`), or menus and selects, which scroll on their own.
 - `separator`: Divider between groups where spacing isn’t enough. Not for: dividers between inline facts (use spacing, color, or `chip`), or under a page header.
 - `surface`: Background container with themed corners for custom layouts. Not for: ordinary content (`card`).
 
@@ -278,6 +278,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `selected-lines`: The lines a selection covers, and which of their corners are round; used by `selection-drawing`.
 - `selection-drawing`: Draws a selection behind its text with round corners and follows it in every frame; used by `inline-edit` and `round-selection`.
 - `sheet-shape`: Outline of a sheet that is one body with the lines of a sentence, and where it ends without cutting a line; used by `traced-text`.
+- `sideways-wheel`: How a vertical wheel moves an element that only scrolls sideways; `use-sideways-wheel` loads it.
 - `sliding-ground`: Single element that slides along a row to any width via transforms, preserves corner radius, and redirects smoothly from its current position and velocity.
 - `small-mochi`: The mochi as a small passenger, used by `transit-card` and `transit-gate`.
 - `soft-code`: Turns a QR matrix into one SVG path with rounded, merging modules.
@@ -303,6 +304,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `use-narrow`: Whether the window is narrower than a breakpoint.
 - `use-now`: Live current time for timers and counters.
 - `use-reading`: The heading being read (`useReadingPlace`) and how much of the article has been read, as a number (`useReadingShare`) and as a bar that keeps to the scrolling (`useReadingBar`), from the ids of its headings.
+- `use-sideways-wheel`: Lets a vertical wheel move an element that only scrolls sideways, and hands over to the page at either end. `ScrollArea` has it as `wheelSideways`.
 - `use-steady-text`: Displays a streamed reply at a steady rate even when the model sends it in chunks, with at most 300 ms of delay.
 - `use-takeover`: Focus management for a mode that replaces the current view: claims focus, closes on Escape, and restores focus.
 - `use-wake-lock`: Keeps the screen awake while something has to be scanned.
