@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Card, CardFooter } from "../../registry/ui/card";
+import { Separator } from "../../registry/ui/separator";
 import {
   type Attendee,
   AttendeeList,
@@ -41,7 +43,6 @@ import {
   weekFrom,
   weekTo,
 } from "./meeting-times";
-import { WorkFoot } from "./work-foot";
 import "./agent-work.css";
 import "./time-work.css";
 
@@ -227,7 +228,11 @@ export function MeetingTime({
   const nameOf = (id: string) => t.people[id as PersonId].short;
   const [before, after] = t.takenNote("\n").split("\n");
   return (
-    <section className="pv-work pv-time-work ui-lined" aria-label={t.title}>
+    <Card
+      size="small"
+      className="pv-work pv-time-work ui-lined"
+      aria-label={t.title}
+    >
       <div
         className="pv-meeting__head"
         // From the start, for the proposals below it come only with the last calendar.
@@ -296,7 +301,8 @@ export function MeetingTime({
             ? t.updateNote
             : t.sendNote}
       </p>
-      <WorkFoot>
+      <Separator />
+      <CardFooter className="pv-work__bar" sticky={!delivered}>
         {isTaken && next !== undefined && (
           <Notice
             tone="warning"
@@ -346,7 +352,7 @@ export function MeetingTime({
             </FeedbackButton>
           )}
         </div>
-      </WorkFoot>
-    </section>
+      </CardFooter>
+    </Card>
   );
 }

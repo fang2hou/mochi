@@ -11,7 +11,13 @@ import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { Availability } from "../registry/ui/availability";
 import { Badge } from "../registry/ui/badge";
 import { Button } from "../registry/ui/button";
-import { Card, CardActions, CardHeader, CardTitle } from "../registry/ui/card";
+import {
+  Card,
+  CardActions,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "../registry/ui/card";
 import { CodeInput } from "../registry/ui/code-input";
 import { MemberLink } from "../registry/ui/member-link";
 import { PaymentCardForm } from "../registry/ui/payment-card-fields";
@@ -64,6 +70,7 @@ import { PageContents } from "../registry/ui/page-contents";
 import { Pagination } from "../registry/ui/pagination";
 import { Popover, PopoverContent } from "../registry/ui/popover";
 import { RadioGroup, RadioTile } from "../registry/ui/radio-group";
+import { Questionnaire } from "../registry/ui/questionnaire";
 import { ScrollArea } from "../registry/ui/scroll-area";
 import { SearchField } from "../registry/ui/search-field";
 import { SecretField } from "../registry/ui/secret-field";
@@ -345,6 +352,40 @@ function ChangesInText() {
   );
 }
 
+function LongCard() {
+  return (
+    <ScrollArea style={{ width: 300, height: 300 }}>
+      <Card>
+        {Array.from({ length: 12 }, (_, at) => (
+          <input key={at} aria-label={`Line ${at + 1}`} />
+        ))}
+        <CardFooter sticky>
+          <button>Send</button>
+        </CardFooter>
+      </Card>
+    </ScrollArea>
+  );
+}
+
+const trip = [
+  {
+    id: "train",
+    question: "Which train?",
+    kind: "single",
+    options: [{ value: "early", label: "The early one" }],
+  },
+  {
+    id: "hotel",
+    question: "What should the hotel have?",
+    kind: "multiple",
+    options: [
+      { value: "near", label: "A short walk" },
+      { value: "quiet", label: "A quiet room" },
+    ],
+  },
+  { id: "wishes", question: "Anything else?", kind: "text", optional: true },
+] as const;
+
 const wide = Array.from(
   { length: 30 },
   (_, at) => `line ${at + 1}${" and on".repeat(at % 9 === 0 ? 12 : 1)}\n`,
@@ -466,6 +507,17 @@ export const cases = {
   "changes in code": () => <ChangesInCode />,
   "folds in chat": () => <FoldsInChat />,
   "bar over text": () => <BarOverText />,
+  "long card": () => <LongCard />,
+  "earlier answers": () => (
+    <Questionnaire
+      questions={trip}
+      answers={{
+        train: { chosen: [], text: "The night train" },
+        hotel: { chosen: ["near", "quiet"], text: "" },
+      }}
+      onSubmit={() => {}}
+    />
+  ),
   "changes in text": () => <ChangesInText />,
   "cut title": () => (
     <Card size="small" style={{ width: 160 }}>

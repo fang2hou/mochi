@@ -1,5 +1,7 @@
 import { Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Card, CardFooter } from "../../registry/ui/card";
+import { Separator } from "../../registry/ui/separator";
 import { Button, IconButton } from "../../registry/ui/button";
 import { DrawnCheck } from "../../registry/ui/feedback";
 import { FindingList } from "../../registry/ui/finding-list";
@@ -20,7 +22,6 @@ import {
   type Premises,
   recordingMs,
 } from "./proposal-state";
-import { WorkFoot } from "./work-foot";
 import "./agent-work.css";
 import "./proposal-work.css";
 
@@ -114,7 +115,8 @@ export function ProposalRecording({
   };
   const isGapHeard = heard >= lostSpan.end;
   return (
-    <section
+    <Card
+      size="small"
       className="pv-work pv-proposal ui-lined"
       aria-label={t.documents.recording.name}
     >
@@ -227,7 +229,8 @@ export function ProposalRecording({
           />
         </div>
       )}
-      <WorkFoot>
+      <Separator />
+      <CardFooter className="pv-work__bar" sticky={!delivered}>
         <div className="pv-work__foot">
           {isHeard ? (
             <>
@@ -269,7 +272,7 @@ export function ProposalRecording({
             </>
           )}
         </div>
-      </WorkFoot>
-    </section>
+      </CardFooter>
+    </Card>
   );
 }

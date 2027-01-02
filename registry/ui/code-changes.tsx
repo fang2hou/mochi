@@ -375,11 +375,9 @@ function Changed({
     const lines = box.current.querySelector<HTMLElement>(
       ".ui-code-changes__lines",
     );
-    return keepFootInView(
-      foot.current,
-      box.current,
-      () => lines?.offsetTop ?? 0,
-    );
+    return keepFootInView(foot.current, box.current, {
+      least: () => lines?.offsetTop ?? 0,
+    });
   }, [hasFoot]);
   return (
     <section

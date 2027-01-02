@@ -174,6 +174,69 @@
     padding-top: 0;
   }
 
+  /* What passes behind a footer that stays ends where the round corners do. */
+  .ui-card:has(> .ui-card__footer[data-sticky]) {
+    overflow: clip;
+  }
+
+  /* Wherever it stands it is the lower end of the card, with its padding, corners and line. Outside the corners is the
+     ground around the card, which the area that scrolls knows. */
+  .ui-card > .ui-card__footer[data-sticky] {
+    --ground-around: var(--scroll-fade-color, var(--color-desk));
+
+    position: relative;
+    z-index: 2;
+    margin: auto calc(var(--card-padding) * -1) calc(var(--card-padding) * -1);
+    padding-inline: var(--card-padding);
+    padding-bottom: var(--card-padding);
+    background: linear-gradient(
+      to top,
+      var(--ground-around) var(--card-corner),
+      var(--surface-color) 0
+    );
+    box-shadow: 0 calc(var(--foot-gap, 0px) + 1px) var(--ground-around);
+  }
+
+  /* Room for the ring of a button in it, taken from the air below the line. */
+  .ui-card > .ui-card__footer.ui-card__footer[data-sticky] {
+    padding-top: var(--space-3);
+  }
+
+  .ui-card > .ui-separator + .ui-card__footer.ui-card__footer[data-sticky] {
+    margin-top: calc(var(--space-3) * -1);
+  }
+
+  .ui-card__footer > .ui-card__footer-sheet {
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--card-corner) * -1) 0 0;
+    border-radius: 0 0 var(--card-corner) var(--card-corner);
+    corner-shape: squircle;
+    background: var(--surface-color);
+    clip-path: inset(var(--card-corner) 0 0);
+  }
+
+  .ui-card.ui-lined > .ui-card__footer > .ui-card__footer-sheet {
+    border: var(--line-width) solid var(--line-color);
+  }
+
+  /* `foot-in-view.ts` shows it while something lies behind. */
+  .ui-card > .ui-card__footer[data-sticky]::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(100% - 1px);
+    height: calc(var(--section-air) * 2);
+    background: linear-gradient(
+      to top,
+      var(--surface-color) 0%,
+      color-mix(in srgb, var(--surface-color) 67%, transparent) 38%,
+      color-mix(in srgb, var(--surface-color) 25%, transparent) 62%,
+      color-mix(in srgb, var(--surface-color) 0%, transparent) 100%
+    );
+    opacity: var(--foot-fade, 0);
+    pointer-events: none;
+  }
+
   /* The scrollbar takes its place in the padding of the card, beside the content. */
   .ui-card > .ui-scroll-area {
     --scroll-track-inset: -14px;

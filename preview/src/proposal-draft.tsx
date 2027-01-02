@@ -1,5 +1,7 @@
 import { ArrowLeft, History } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { Card, CardFooter } from "../../registry/ui/card";
+import { Separator } from "../../registry/ui/separator";
 import { Button } from "../../registry/ui/button";
 import { ContentTransition } from "../../registry/ui/content-transition";
 import {
@@ -34,7 +36,6 @@ import {
   type WishId,
   withTaken,
 } from "./proposal-state";
-import { WorkFoot } from "./work-foot";
 import "./agent-work.css";
 import "./proposal-work.css";
 
@@ -68,7 +69,7 @@ export function ProposalDraft({
   const [passage, setPassage] = useState<string>();
   const [settling, setSettling] = useState<readonly string[]>();
   const { state, run } = useFeedback();
-  const card = useRef<HTMLElement>(null);
+  const card = useRef<HTMLDivElement>(null);
   const isWritten = written >= passages.length;
   const isLooking = shown !== last;
 
@@ -267,7 +268,8 @@ export function ProposalDraft({
   };
   const { mode, bar } = foot();
   return (
-    <section
+    <Card
+      size="small"
       ref={card}
       className="pv-work pv-proposal ui-lined"
       aria-label={t.title}
@@ -337,9 +339,10 @@ export function ProposalDraft({
           />
         )}
       </ContentTransition>
-      <WorkFoot>
+      <Separator />
+      <CardFooter className="pv-work__bar" sticky={!delivered}>
         <ContentTransition value={mode}>{bar}</ContentTransition>
-      </WorkFoot>
-    </section>
+      </CardFooter>
+    </Card>
   );
 }

@@ -3,7 +3,6 @@ import { type ReactNode, memo, useState } from "react";
 import { Approval } from "../../registry/ui/approval";
 import { Attachment, AttachmentList } from "../../registry/ui/attachment";
 import { Button } from "../../registry/ui/button";
-import { DescriptionList } from "../../registry/ui/metadata";
 import { Icon } from "../../registry/ui/icon";
 import { Marker } from "../../registry/ui/marker";
 import {
@@ -16,12 +15,7 @@ import {
   type Rating,
 } from "../../registry/ui/message";
 import { type Reading, ReadAloud } from "../../registry/ui/read-aloud";
-import { Questionnaire } from "../../registry/ui/questionnaire";
-import {
-  type Answers,
-  answerWords,
-  emptyAnswer,
-} from "../../registry/ui/questionnaire-state";
+import { type Answers, Questionnaire } from "../../registry/ui/questionnaire";
 import { Reasoning } from "../../registry/ui/reasoning";
 import { AgentSteps, type AgentStepState } from "../../registry/ui/agent-steps";
 import { ShimmerText } from "../../registry/ui/shimmer-text";
@@ -139,28 +133,14 @@ interface InquiredProps {
 }
 
 function Inquired({ inquiry, answers, onAnswer }: InquiredProps) {
-  // The part shows what it has sent itself; after a visit to another conversation the answers alone are left.
-  const [isOwn, setOwn] = useState(false);
-  const given = inquiry.questions.filter(
-    ({ id }) => answers?.[id] !== undefined,
-  );
-  if (isOwn || given.length === 0)
-    return (
-      <Questionnaire
-        questions={inquiry.questions}
-        closed={answers !== undefined && !isOwn}
-        onSubmit={(sent) => {
-          setOwn(true);
-          onAnswer(sent);
-        }}
-      />
-    );
+  // A message instead of a choice leaves none.
+  const isChosen = answers !== undefined && Object.keys(answers).length > 0;
   return (
-    <DescriptionList
-      items={given.map((question) => [
-        question.question,
-        answerWords(question, answers?.[question.id] ?? emptyAnswer).join(" "),
-      ])}
+    <Questionnaire
+      questions={inquiry.questions}
+      answers={isChosen ? answers : undefined}
+      closed={answers !== undefined}
+      onSubmit={onAnswer}
     />
   );
 }

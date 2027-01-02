@@ -11,6 +11,7 @@ import { LimitedText, type TextLines } from "./text-lines";
 import "./card.css";
 
 export { CardActions } from "./card-actions";
+export { CardFooter, type CardFooterProps } from "./card-footer";
 
 export interface CardProps extends Omit<SurfaceProps, "radius"> {
   /** Padding and typography scale: `small` for dense card grids, or `large` for a hero card. */
@@ -99,15 +100,6 @@ export function CardDescription({ lines, ...rest }: CardTextProps) {
 // A text in the body of the card, for one that is not to be longer than so many lines.
 export function CardText({ lines, ...rest }: CardTextProps) {
   return withLines(usePart("p", "ui-card__text", rest), lines);
-}
-
-export function CardFooter({ className, ...rest }: ComponentProps<"footer">) {
-  return (
-    <footer
-      className={classes("ui-card__footer ui-button-row", className)}
-      {...rest}
-    />
-  );
 }
 
 // In the title: the whole card leads where it leads, and what else can be pressed in the card still works by itself.

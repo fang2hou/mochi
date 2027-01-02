@@ -1,4 +1,6 @@
 import { type ReactNode, useRef, useState } from "react";
+import { Card, CardFooter } from "../../registry/ui/card";
+import { Separator } from "../../registry/ui/separator";
 import { type AddressEntry, addressList } from "../../registry/ui/address-list";
 import {
   type AddressCountry,
@@ -58,7 +60,6 @@ import {
   writtenDay,
 } from "./shopping-goods";
 import { type ShoppingTexts, shoppingTexts } from "./shopping-texts";
-import { WorkFoot } from "./work-foot";
 import { useWorkMoney } from "./work-money";
 import "./agent-work.css";
 import "./shopping.css";
@@ -241,7 +242,7 @@ export function ShoppingOrder({
   };
   const { shop, colour, quantity, place, pay, gone } = order;
   const { state, run } = useFeedback();
-  const section = useRef<HTMLElement>(null);
+  const section = useRef<HTMLDivElement>(null);
   const [asking, setAsking] = useState(false);
   const change = (next: Partial<Order>) => onKeep({ ...order, ...next });
   // The button that was pressed goes with what it has put right.
@@ -293,7 +294,8 @@ export function ShoppingOrder({
       return true;
     });
   return (
-    <section
+    <Card
+      size="small"
       ref={section}
       className="pv-work pv-shopping ui-lined"
       aria-label={t.order}
@@ -392,7 +394,8 @@ export function ShoppingOrder({
         note={points > 0 ? t.pointsLater(money.write(points)) : undefined}
       />
       <p className="pv-shopping__marks">{t.marks}</p>
-      <WorkFoot>
+      <Separator />
+      <CardFooter className="pv-work__bar" sticky={!delivered}>
         {isGone && (
           <Notice
             tone="warning"
@@ -442,7 +445,7 @@ export function ShoppingOrder({
             </FeedbackButton>
           )}
         </div>
-      </WorkFoot>
-    </section>
+      </CardFooter>
+    </Card>
   );
 }

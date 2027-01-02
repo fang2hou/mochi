@@ -8,6 +8,8 @@ import {
   Warehouse,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Card, CardFooter } from "../../registry/ui/card";
+import { Separator } from "../../registry/ui/separator";
 import { Button } from "../../registry/ui/button";
 import {
   DrawnCheck,
@@ -48,7 +50,6 @@ import {
   tripDays,
   type TripPlace,
 } from "./trip-times";
-import { WorkFoot } from "./work-foot";
 import { useWorkMoney } from "./work-money";
 import "./agent-work.css";
 import "./time-work.css";
@@ -146,7 +147,7 @@ export function TripPlan({
   const isChange = work.without?.includes("night") === true;
   const [open, setOpen] = useState<string | null>(null);
   const { state, run } = useFeedback();
-  const section = useRef<HTMLElement>(null);
+  const section = useRef<HTMLDivElement>(null);
   // The button that was pressed goes with what it has put right.
   const focusNext = (selector: string) =>
     requestAnimationFrame(() =>
@@ -336,7 +337,8 @@ export function TripPlan({
       return true;
     });
   return (
-    <section
+    <Card
+      size="small"
       ref={section}
       className="pv-work pv-time-work ui-lined"
       aria-label={t.title}
@@ -350,7 +352,8 @@ export function TripPlan({
       <p className="pv-time-work__note">
         {isChange ? t.changeNote : t.until(money.write(rides))}
       </p>
-      <WorkFoot>
+      <Separator />
+      <CardFooter className="pv-work__bar" sticky={!delivered}>
         {isGone && next !== undefined && (
           <Notice
             tone="warning"
@@ -398,7 +401,7 @@ export function TripPlan({
             </FeedbackButton>
           )}
         </div>
-      </WorkFoot>
-    </section>
+      </CardFooter>
+    </Card>
   );
 }

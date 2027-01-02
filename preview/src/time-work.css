@@ -1,6 +1,6 @@
 .pv-time-work {
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-8);
+  --card-gap: var(--space-8);
   padding-block: var(--space-8);
 }
 
