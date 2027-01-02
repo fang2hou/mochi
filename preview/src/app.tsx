@@ -59,6 +59,7 @@ import { useRoute, useShownRoute } from "./route";
 import { useOpenGroups } from "./open-groups";
 import { usePurposes } from "./purposes";
 import { SideGroup } from "./side-group";
+import { leastSideWidths } from "./side-widths";
 import { groupSigns } from "./group-signs";
 import { setSide, sides, useSide } from "./side";
 import { setSpeed, useSpeed } from "./speed";
@@ -92,11 +93,10 @@ function Navigation() {
   const linkTo = (demo: Demo) => (
     <SidebarItem
       key={demo.name}
-      className={searching ? undefined : "pv-side-group__row"}
+      className={searching ? "pv-side-found" : "pv-side-group__row"}
       href={`#/${demo.name}`}
       current={demo === current}
       trailing={<code>{demo.name}</code>}
-      trailingWraps
       description={searching ? own?.[demo.name]?.use : undefined}
       {...loadsAhead(demo.code)}
     >
@@ -348,7 +348,8 @@ export function App() {
     <SidebarProvider
       collapsible
       resizable
-      defaultWidth={288}
+      defaultWidth={Math.max(288, leastSideWidths[language])}
+      minWidth={leastSideWidths[language]}
       storageKey="preview-sidebar"
     >
       <div className="pv-frame">

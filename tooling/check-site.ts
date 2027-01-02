@@ -2,7 +2,9 @@ import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, type Page, webkit } from "playwright-core";
+import { sideGroups } from "../preview/src/groups";
 import { completeLanguages, type SiteLanguage } from "../preview/src/languages";
+import { leastSideWidths } from "../preview/src/side-widths";
 import { bannerFaults } from "./banner-look";
 import { bareNames } from "./bare-names";
 import { brokenValues } from "./broken-values";
@@ -30,6 +32,7 @@ import { clippedTexts } from "./clipped-texts";
 import { unevenLines } from "./uneven-lines";
 import { squareGrounds } from "./square-grounds";
 import { almostCentred, showHoverGrounds, turnParts } from "./true-middle";
+import { unevenSideRows } from "./side-rows";
 import { unsteadyCard, unsteadySteps } from "./steady-thread";
 import { unparallelCorners } from "./parallel-corners";
 import { visitsOf } from "./site-visits";
@@ -450,6 +453,45 @@ async function lookAtTiles(language: SiteLanguage, report: Report) {
   standing.delete(name);
 }
 
+// As narrow as it can be drawn, with a few pixels less for the edge that gives, and in the drawer of a phone.
+async function lookAtSide(language: SiteLanguage, report: Report) {
+  const name = `the sidebar (${language})`;
+  standing.set(name, name);
+  const look = async (isPhone: boolean) => {
+    const page = await browser.newPage({
+      viewport: isPhone
+        ? { width: 390, height: 844 }
+        : { width: 1280, height: 900 },
+      hasTouch: isPhone,
+      ...(!inSafari && { isMobile: isPhone }),
+      reducedMotion: "reduce",
+    });
+    page.setDefaultTimeout(patienceMs);
+    await page.addInitScript((open) => {
+      localStorage.setItem("preview-open-groups", open);
+      localStorage.setItem("preview-sidebar", '{"width":1}');
+    }, JSON.stringify(sideGroups));
+    await page.goto(`${site.address}?lang=${language}#/tokens`);
+    if (isPhone) await page.locator(".pv-head__navigation button").click();
+    await page.locator(".pv-side-group__row").first().waitFor();
+    if (!isPhone)
+      await page.addStyleTag({
+        content: `:is(.ui-sidebar-place, .ui-sidebar-sheet) { --sidebar-size: ${leastSideWidths[language] - 7}px !important; }`,
+      });
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(paintedTwice);
+    for (const row of await page.evaluate(unevenSideRows))
+      report(`#/ (${language}${isPhone ? ", phone" : ""}): ${row}`);
+    await page.close();
+  };
+  try {
+    await Promise.all([look(false), look(true)]);
+  } catch (error) {
+    report(`#/ (${language}): The sidebar cannot be read. ${String(error)}`);
+  }
+  standing.delete(name);
+}
+
 async function watchSteps(report: Report) {
   const page = await browser.newPage();
   standing.set("steps", "the steps of a run on the opening page");
@@ -725,6 +767,10 @@ await run(
         () => narrow(language, each),
       ]),
     ),
+    ...completeLanguages.map((language): Job => [
+      "",
+      () => timed((report) => lookAtSide(language, report)),
+    ]),
     ...chunks.map((chunk): Job => [wanted[0] ?? "", chunk]),
   ],
   tabs,

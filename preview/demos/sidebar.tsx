@@ -495,7 +495,7 @@ function HideAndWiden() {
       resizable
       breakpoint={0}
       defaultWidth={220}
-      minWidth={160}
+      minWidth={184}
       maxWidth={320}
     >
       <div style={{ background: "var(--color-desk)" }}>

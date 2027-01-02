@@ -232,6 +232,19 @@ function foldedAt(
   return undefined;
 }
 
+// What folds when a key goes on from where the line stands: a panel that is at its least size already.
+export function foldedByStep(
+  size: number,
+  by: number,
+  { least, most, foldsAt = {} }: LineLimits,
+): Folded {
+  if (by < 0 && foldsAt.before !== undefined && size <= least + 0.5)
+    return "before";
+  if (by > 0 && foldsAt.after !== undefined && size >= most - 0.5)
+    return "after";
+  return undefined;
+}
+
 // Where the line goes when the hand is there.
 export function placeOf(
   wanted: number,

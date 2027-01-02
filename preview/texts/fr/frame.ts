@@ -59,7 +59,7 @@ export default {
     "member-link": "Associer une carte de fidélité",
     "gift-card": "Carte cadeau",
     "redeem-code": "Utiliser un code",
-    "order-savings": "Codes promo, points et cartes cadeaux",
+    "order-savings": "Codes promo et points",
     "transit-card": "Carte de transport",
     button: "Bouton",
     icon: "Icône",
