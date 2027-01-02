@@ -6,9 +6,9 @@ The heading being read (`useReadingPlace`) and how much of the article has been 
 npx @fang2hou/mochi@latest add use-reading
 ```
 
-Files: `use-reading.ts`. Comes with: `glide`, `reading-place`, `together`. npm: `motion@^14.14.0`.
+Files: `use-reading.ts`. Comes with: `glide`, `reading-place`, `scroller-of`, `together`. npm: `motion@^14.14.0`.
 
-Also exports: `hrefOf`, `scrollerOf(element: Element): Element`, `useReadingPlace( parts: readonly ReadingPart[], ): string | undefined`, `useReadingShare(parts: readonly ReadingPart[]): number`, `useReadingBar( parts: readonly ReadingPart[], ): RefCallback<HTMLElement>`.
+Also exports: `hrefOf`, `useReadingPlace( parts: readonly ReadingPart[], ): string | undefined`, `useReadingShare(parts: readonly ReadingPart[]): number`, `useReadingBar( parts: readonly ReadingPart[], ): RefCallback<HTMLElement>`.
 
 ## Sample
 

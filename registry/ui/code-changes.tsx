@@ -1,6 +1,6 @@
 "use client";
 
-import { PencilLine, UnfoldVertical } from "lucide-react";
+import { PencilLine, UnfoldVertical, X } from "lucide-react";
 import {
   type ClipboardEvent,
   Component,
@@ -21,16 +21,16 @@ import {
   type ChangedLines,
   type CodeEdit,
   type CodeLine,
-  type CodePart,
   type CodeToken,
   codeWith,
+  groupsOf,
   linesIn,
   type LinePair,
   partsOf,
   piecesOf,
-  type SameLines,
   stackedLines,
 } from "./code-lines";
+import { keepFootInView } from "./foot-in-view";
 import { still } from "./glide";
 import { Icon } from "./icon";
 import { type ByLanguage, textIn } from "./locale";
@@ -62,6 +62,8 @@ export interface CodeAttempt {
   readonly reason?: ReactNode;
   // The step of the run that made it, such as "Step 4": a button that leads there.
   readonly step?: string;
+  // What came of it, such as a failed test: it is told where one reads an earlier attempt.
+  readonly outcome?: ReactNode;
 }
 
 // Of several places that change together the first one is the main one, wherever it stands in the file: it has the reason
@@ -76,11 +78,12 @@ export interface CodeChange extends CodeAttempt {
 }
 
 const passageMs = 240;
+// What was decided goes its way before it is a part of the code around it, a little after the passage to the next one.
+const settlingMs = 320;
 const clear = 16;
 // The view fades out at its foot.
 const clearBelow = 48;
 const leastBeside = 600;
-const leastFolded = 4;
 const linesInChunk = 60;
 
 const eased = (share: number) =>
@@ -95,23 +98,37 @@ const hiddenLines: ByLanguage<(lines: number) => string> = {
   en: (lines) => `Show ${lines} lines`,
 };
 
-const takeAttempt: ByLanguage<(attempt: number) => string> = {
-  ja: (attempt) => `${attempt}回目の案を反映`,
-  zh: (attempt) => `采纳第 ${attempt} 版`,
-  "zh-Hant": (attempt) => `採用第 ${attempt} 版`,
-  ko: (attempt) => `${attempt}차안 반영`,
-  fr: (attempt) => `Accepter l’essai ${attempt}`,
-  en: (attempt) => `Accept attempt ${attempt}`,
+const ordinalEnds: Partial<Record<Intl.LDMLPluralRule, string>> = {
+  one: "st",
+  two: "nd",
+  few: "rd",
 };
+const englishPlural = new Intl.PluralRules("en", { type: "ordinal" });
+const inEnglish = (place: number) =>
+  `${place}${ordinalEnds[englishPlural.select(place)] ?? "th"}`;
 
 const attemptNames: ByLanguage<(attempt: number) => string> = {
   ja: (attempt) => `${attempt}回目`,
   zh: (attempt) => `第 ${attempt} 版`,
   "zh-Hant": (attempt) => `第 ${attempt} 版`,
   ko: (attempt) => `${attempt}차`,
-  fr: (attempt) => `Essai ${attempt}`,
-  en: (attempt) => `Attempt ${attempt}`,
+  fr: (attempt) => (attempt === 1 ? "1er" : `${attempt}e`),
+  en: inEnglish,
 };
+
+const backTo: ByLanguage<(attempt: number) => string> = {
+  ja: (attempt) => `${attempt}回目に戻る`,
+  zh: (attempt) => `回到第 ${attempt} 版`,
+  "zh-Hant": (attempt) => `回到第 ${attempt} 版`,
+  ko: (attempt) => `${attempt}차로 돌아가기`,
+  fr: (attempt) => `Revenir au ${attempt}e`,
+  en: (attempt) => `Back to the ${inEnglish(attempt)}`,
+};
+
+const noChanges: readonly CodeChange[] = [];
+
+const isSettled = ({ state }: CodeChange) =>
+  state === "taken" || state === "left";
 
 const plainTokens = (code: string): readonly (readonly CodeToken[])[] =>
   linesIn(code).map((text) => [{ text }]);
@@ -166,9 +183,7 @@ const Line = memo(function Line({
                 {text}
               </span>
             ) : isChanged ? (
-              <mark key={from} data-kind={kind}>
-                {text}
-              </mark>
+              <mark key={from}>{text}</mark>
             ) : kind === undefined ? (
               text
             ) : (
@@ -239,14 +254,9 @@ function Lines({ pairs, beside, painted, shown }: LinesProps) {
   ));
 }
 
-interface ChunksProps extends LinesProps {
-  readonly from: number;
-}
-
 // Far from the view the browser leaves out what a chunk holds, so a long file scrolls as a short one does.
-function Chunks({ pairs, from, ...rest }: ChunksProps) {
-  if (pairs.length <= linesInChunk)
-    return <Lines key={from} pairs={pairs} {...rest} />;
+function Chunks({ pairs, ...rest }: LinesProps) {
+  if (pairs.length <= linesInChunk) return <Lines pairs={pairs} {...rest} />;
   return Array.from(
     { length: Math.ceil(pairs.length / linesInChunk) },
     (_, index) => {
@@ -267,47 +277,22 @@ function Chunks({ pairs, from, ...rest }: ChunksProps) {
   );
 }
 
-interface SameProps extends Omit<LinesProps, "pairs"> {
-  readonly part: SameLines;
-  readonly context: number;
-  readonly isFirst: boolean;
-  readonly isLast: boolean;
+interface FoldProps {
+  readonly lines: number;
+  readonly onOpen: () => void;
 }
 
-function Same({ part, context, isFirst, isLast, shown, ...rest }: SameProps) {
+function Fold({ lines, onOpen }: FoldProps) {
   const locale = useUiLocale();
-  const [isOpen, setOpen] = useState(false);
-  const { pairs } = part;
-  const head = isFirst ? 0 : context;
-  const tail = isLast ? 0 : context;
-  const hidden = pairs.slice(head, pairs.length - tail);
-  const isShown =
-    shown !== undefined &&
-    hidden.some(
-      ({ next }) =>
-        next?.next !== undefined &&
-        next.next >= shown[0] &&
-        next.next <= shown[1],
-    );
-  if (isShown && !isOpen) setOpen(true);
-  const lines = { ...rest, shown };
-  if (isOpen || (isFirst && isLast) || hidden.length < leastFolded)
-    return <Chunks pairs={pairs} from={0} {...lines} />;
   return (
-    <>
-      <Lines pairs={pairs.slice(0, head)} {...lines} />
-      <button
-        type="button"
-        className={`ui-code-changes__fold ${pressClass}`}
-        onClick={() => setOpen(true)}
-      >
-        <Icon icon={UnfoldVertical} size={14} />
-        <span className="ui-tabular">
-          {textIn(hiddenLines, locale)(hidden.length)}
-        </span>
-      </button>
-      <Lines pairs={pairs.slice(pairs.length - tail)} {...lines} />
-    </>
+    <button
+      type="button"
+      className={`ui-code-changes__fold ${pressClass}`}
+      onClick={onOpen}
+    >
+      <Icon icon={UnfoldVertical} size={14} />
+      <span className="ui-tabular">{textIn(hiddenLines, locale)(lines)}</span>
+    </button>
   );
 }
 
@@ -329,6 +314,8 @@ interface ChangedProps extends Omit<LinesProps, "pairs"> {
   readonly attempt: number;
   readonly onAttempt: (attempt: number) => void;
   readonly hand: "seat" | "other" | undefined;
+  // Decided a moment ago: what does not stay goes.
+  readonly going: "taken" | "left" | undefined;
   readonly isLit: boolean;
   readonly actions: Actions;
 }
@@ -339,6 +326,7 @@ function Changed({
   attempt,
   onAttempt,
   hand,
+  going,
   isLit,
   actions,
   ...rest
@@ -357,6 +345,8 @@ function Changed({
     en: { attempts: "Attempts", same: "Part of the same change" },
   });
   const seat = useId();
+  const box = useRef<HTMLElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
   const { noteStart, hasMarked } = useMarking();
   const { id, working = false, earlier = [] } = change;
   const shown = earlier[attempt] ?? change;
@@ -364,7 +354,8 @@ function Changed({
   const { place } = part;
   const isSeat = hand === "seat";
   const { mounted, closing } = usePresence(isSeat, "--duration-screen");
-  const canPress = actions.canDecide && !working;
+  const canPress = actions.canDecide && !working && going === undefined;
+  const isEarlier = attempt < earlier.length;
   const press = () => actions.choose(isSeat ? undefined : id, seat);
   const edit = shown.edits[place];
   const attemptName = textIn(attemptNames, locale);
@@ -374,9 +365,24 @@ function Changed({
     working ||
     shown.reason !== undefined ||
     step !== undefined;
+  const hasFoot = mounted && edit !== undefined;
+  useLayoutEffect(() => {
+    if (!hasFoot || box.current === null || foot.current === null)
+      return undefined;
+    const lines = box.current.querySelector<HTMLElement>(
+      ".ui-code-changes__lines",
+    );
+    return keepFootInView(
+      foot.current,
+      box.current,
+      () => lines?.offsetTop ?? 0,
+    );
+  }, [hasFoot]);
   return (
     <section
+      ref={box}
       className="ui-code-changes__change"
+      data-going={going}
       data-hand={hand}
       data-lit={isLit || undefined}
       data-working={working || undefined}
@@ -388,55 +394,57 @@ function Changed({
       <span className="ui-code-changes__ground" aria-hidden />
       {hasHead && (
         <div className="ui-code-changes__head ui-content">
-          {step !== undefined &&
-            place === 0 &&
-            actions.onStep !== undefined && (
-              <Button
-                tone="plain"
-                size="tiny"
-                className="ui-code-changes__step"
-                onClick={() => actions.onStep?.(id, attempt)}
-              >
-                {step}
-              </Button>
-            )}
-          <div
-            className="ui-code-changes__reason ui-touch"
-            data-change={id}
-            data-seat={seat}
-            data-place={place}
-            onMouseDown={noteStart}
-            {...(canPress && {
-              role: "button",
-              tabIndex: 0,
-              "aria-expanded": isSeat,
-              onClick: (event) => {
-                if (!hasMarked(event, event.currentTarget)) press();
-              },
-              onKeyDown: (event) => {
-                const isMod = event.metaKey || event.ctrlKey || event.altKey;
-                if (isMod) return;
-                if (event.key === "Enter" || event.key === " ") press();
-                else if (event.key === "Escape" && hand !== undefined)
-                  actions.choose(undefined);
-                else return;
-                event.preventDefault();
-              },
-            })}
-          >
-            <span className="ui-code-changes__mark" aria-hidden>
-              {working ? (
-                <Spinner size={12} />
-              ) : (
-                <Icon icon={PencilLine} size={12} />
+          <div className="ui-code-changes__told">
+            {step !== undefined &&
+              place === 0 &&
+              actions.onStep !== undefined && (
+                <Button
+                  tone="plain"
+                  size="tiny"
+                  className="ui-code-changes__step"
+                  onClick={() => actions.onStep?.(id, attempt)}
+                >
+                  {step}
+                </Button>
               )}
-            </span>
-            <span className="ui-beside-words">
-              <span className="ui-spoken">
-                {working ? text.working : text.proposed}{" "}
+            <div
+              className="ui-code-changes__reason ui-touch"
+              data-change={id}
+              data-seat={seat}
+              data-place={place}
+              onMouseDown={noteStart}
+              {...(canPress && {
+                role: "button",
+                tabIndex: 0,
+                "aria-expanded": isSeat,
+                onClick: (event) => {
+                  if (!hasMarked(event, event.currentTarget)) press();
+                },
+                onKeyDown: (event) => {
+                  const isMod = event.metaKey || event.ctrlKey || event.altKey;
+                  if (isMod) return;
+                  if (event.key === "Enter" || event.key === " ") press();
+                  else if (event.key === "Escape" && hand !== undefined)
+                    actions.choose(undefined);
+                  else return;
+                  event.preventDefault();
+                },
+              })}
+            >
+              <span className="ui-code-changes__mark" aria-hidden>
+                {working ? (
+                  <Spinner size={12} />
+                ) : (
+                  <Icon icon={PencilLine} size={12} />
+                )}
               </span>
-            </span>
-            {place === 0 ? shown.reason : ui.same}
+              <span className="ui-beside-words">
+                <span className="ui-spoken">
+                  {working ? text.working : text.proposed}{" "}
+                </span>
+              </span>
+              {place === 0 ? shown.reason : ui.same}
+            </div>
           </div>
         </div>
       )}
@@ -450,8 +458,8 @@ function Changed({
       >
         <Lines pairs={part.pairs} {...rest} />
       </div>
-      {mounted && edit !== undefined && (
-        <div className="ui-code-changes__foot ui-chrome">
+      {hasFoot && (
+        <div ref={foot} className="ui-code-changes__foot ui-chrome">
           <ChangeCard
             isCode
             id={id}
@@ -466,7 +474,7 @@ function Changed({
               actions.onTake(
                 id,
                 edited === undefined
-                  ? shown.edits
+                  ? undefined
                   : shown.edits.map((each, index) =>
                       index === place
                         ? {
@@ -484,11 +492,7 @@ function Changed({
                 ? undefined
                 : (why) => actions.onAskAgain?.(id, why)
             }
-            take={
-              attempt < earlier.length
-                ? textIn(takeAttempt, locale)(attempt + 1)
-                : text.take
-            }
+            take={text.take}
             leave={text.leave}
             text={text}
             closing={closing}
@@ -496,6 +500,17 @@ function Changed({
               showsKeys: actions.showsKeys,
               choose: actions.choose,
             }}
+            instead={
+              isEarlier ? (
+                <Button
+                  tone="quiet"
+                  size="compact"
+                  onClick={() => onAttempt(earlier.length)}
+                >
+                  {textIn(backTo, locale)(earlier.length + 1)}
+                </Button>
+              ) : undefined
+            }
           >
             {earlier.length > 0 && (
               <SegmentedControl
@@ -508,6 +523,12 @@ function Changed({
                 value={`${attempt}`}
                 onValueChange={(value) => onAttempt(Number(value))}
               />
+            )}
+            {isEarlier && shown.outcome !== undefined && (
+              <span className="ui-code-changes__outcome">
+                <Icon icon={X} size={14} />
+                <span>{shown.outcome}</span>
+              </span>
             )}
           </ChangeCard>
         </div>
@@ -611,7 +632,11 @@ export interface CodeChangesProps extends Omit<
   readonly lit?: string | undefined;
   /** Called with the ID of the change under the pointer, or `undefined` when the pointer leaves. */
   readonly onPoint?: (id: string | undefined) => void;
-  /** Called when a change is accepted, with its edits as the user saw or rewrote them. Omit it to only compare. */
+  /** Which attempt of the active change is shown, counted from 0. Leave it out for the latest one; the earlier ones can only be read. */
+  readonly attempt?: number | undefined;
+  /** Called with the chosen attempt, or `undefined` for the latest one. */
+  readonly onAttemptChange?: (attempt: number | undefined) => void;
+  /** Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare. */
   readonly onTake?: (id: string, edits?: readonly CodeEdit[]) => void;
   /** Called when a change is rejected. */
   readonly onLeave?: (id: string) => void;
@@ -629,7 +654,7 @@ export interface CodeChangesProps extends Omit<
 // ground with its buttons.
 export function CodeChanges({
   code,
-  changes = [],
+  changes = noChanges,
   view = "stacked",
   wrap = false,
   context = 3,
@@ -639,6 +664,8 @@ export function CodeChanges({
   onCurrentChange,
   lit,
   onPoint,
+  attempt,
+  onAttemptChange,
   onTake,
   onLeave,
   onAskAgain,
@@ -666,23 +693,53 @@ export function CodeChanges({
   const focused = useRef<Element>(null);
   const before = useRef<{ current?: string | undefined; shown?: string }>({});
   const [chosen, setChosen] = useState<{ id: string; place: number }>();
-  const [attempts, setAttempts] = useState<Readonly<Record<string, number>>>(
-    {},
-  );
+  const [ownAttempt, setOwnAttempt] = useState<{ id: string; at: number }>();
+  const [opened, setOpened] = useState<readonly string[]>([]);
   const [isNarrow, setNarrow] = useState(false);
 
+  const states = changes
+    .map(({ id, state = "open" }) => `${id} ${state}`)
+    .join("\n");
+  const [known, setKnown] = useState(states);
+  const [going, setGoing] = useState<readonly string[]>([]);
+  if (known !== states) {
+    setKnown(states);
+    const open = new Set(known.split("\n"));
+    const decided = changes.filter(
+      (change) => isSettled(change) && open.has(`${change.id} open`),
+    );
+    if (decided.length > 0 && !still()) setGoing(decided.map(({ id }) => id));
+  }
+  useEffect(() => {
+    if (going.length === 0) return undefined;
+    const end = window.setTimeout(() => setGoing([]), settlingMs);
+    return () => window.clearTimeout(end);
+  }, [going]);
+
+  if (ownAttempt !== undefined && ownAttempt.id !== current)
+    setOwnAttempt(undefined);
+  const chosenAttempt =
+    onAttemptChange === undefined ? ownAttempt?.at : attempt;
   const attemptOf = ({ id, earlier = [] }: CodeChange) =>
-    Math.min(attempts[id] ?? earlier.length, earlier.length);
+    id === current
+      ? Math.min(chosenAttempt ?? earlier.length, earlier.length)
+      : earlier.length;
+  const triedOf = chosenAttempt === undefined ? undefined : current;
   const shownChanges = useMemo(
     () =>
       changes.map((change) => {
-        const { earlier = [], state = "open" } = change;
-        const at = attempts[change.id];
+        const { id, earlier = [], state = "open" } = change;
         const tried =
-          state !== "open" || at === undefined ? undefined : earlier[at];
-        return { ...change, edits: tried?.edits ?? change.edits };
+          state !== "open" || id !== triedOf || chosenAttempt === undefined
+            ? undefined
+            : earlier[chosenAttempt];
+        return {
+          ...change,
+          state: going.includes(id) ? "open" : state,
+          edits: tried?.edits ?? change.edits,
+        } as const;
       }),
-    [changes, attempts],
+    [changes, triedOf, chosenAttempt, going],
   );
   const parts = useMemo(
     () => partsOf(code, shownChanges),
@@ -707,6 +764,33 @@ export function CodeChanges({
       Math.max(0, ...lines.map(lettersIn)),
     ];
   }, [parts, code, now]);
+
+  const groups = useMemo(
+    () =>
+      parts.map((part, index) =>
+        part.kind === "changed"
+          ? []
+          : groupsOf(part, context, index === 0, index === parts.length - 1),
+      ),
+    [parts, context],
+  );
+  const foldOf = ([first]: readonly LinePair[]) => `${first?.old?.old}`;
+  const sought =
+    shownLines &&
+    groups
+      .flat()
+      .find(
+        ({ pairs, isFar }) =>
+          isFar &&
+          !opened.includes(foldOf(pairs)) &&
+          pairs.some(
+            ({ next }) =>
+              next?.next !== undefined &&
+              next.next >= shownLines[0] &&
+              next.next <= shownLines[1],
+          ),
+      );
+  if (sought !== undefined) setOpened([...opened, foldOf(sought.pairs)]);
 
   const seatAt = chosen?.id === current ? (chosen?.place ?? 0) : 0;
   const isBeside = view === "beside" && !isNarrow;
@@ -852,8 +936,9 @@ export function CodeChanges({
 
   useEffect(() => {
     const active = focused.current;
-    if (active === null || active.isConnected) return;
-    // The button that was pressed is gone with its change, so the keys go on from the next one.
+    if (active === null) return;
+    if (active.isConnected && active.closest("[data-going]") === null) return;
+    // The button that was pressed goes with its change, so the keys go on from the next one.
     (headAt(current) ?? root.current)?.focus({ preventScroll: true });
   }, [current]);
 
@@ -887,10 +972,8 @@ export function CodeChanges({
     onStep,
   };
   const lines = { beside: isBeside, painted, shown: shownLines };
-  const keyOf = (part: CodePart) =>
-    part.kind === "changed"
-      ? `${part.id} ${part.place}`
-      : `same ${part.pairs[0]?.old?.old ?? `+${part.pairs[0]?.next?.next}`}`;
+  const keyOfLine = (pair: LinePair | undefined) =>
+    pair?.old?.old ?? `+${pair?.next?.next}`;
 
   return (
     <div
@@ -925,27 +1008,36 @@ export function CodeChanges({
         >
           {parts.map((part, index) => {
             if (part.kind === "same")
-              return (
-                <Same
-                  key={keyOf(part)}
-                  part={part}
-                  context={context}
-                  isFirst={index === 0}
-                  isLast={index === parts.length - 1}
-                  {...lines}
-                />
-              );
+              return groups[index]?.map(({ pairs, isFar }) => {
+                const key = foldOf(pairs);
+                return isFar && !opened.includes(key) ? (
+                  <Fold
+                    key={`fold ${key}`}
+                    lines={pairs.length}
+                    onOpen={() => setOpened([...opened, key])}
+                  />
+                ) : (
+                  <Chunks key={keyOfLine(pairs[0])} pairs={pairs} {...lines} />
+                );
+              });
             const change = changes.find(({ id }) => id === part.id);
             if (change === undefined) return null;
             return (
               <Changed
-                key={keyOf(part)}
+                key={`${part.id} ${part.place}`}
                 part={part}
                 change={change}
-                attempt={attemptOf(change)}
-                onAttempt={(attempt) =>
-                  setAttempts((all) => ({ ...all, [part.id]: attempt }))
+                going={
+                  isSettled(change)
+                    ? (change.state as "taken" | "left")
+                    : undefined
                 }
+                attempt={attemptOf(change)}
+                onAttempt={(at) => {
+                  const isLatest = at >= (change.earlier?.length ?? 0);
+                  setOwnAttempt(isLatest ? undefined : { id: part.id, at });
+                  onAttemptChange?.(isLatest ? undefined : at);
+                }}
                 hand={
                   current !== part.id || onTake === undefined
                     ? undefined

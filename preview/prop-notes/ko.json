@@ -1385,7 +1385,6 @@
   "Splits code into lines of tokens with a `kind`, using a highlighter of yours. Keep the function stable between renders.": "원하는 구문 강조 도구로 코드를 줄마다 `kind`가 붙은 토큰으로 나눕니다. 렌더링 사이에 같은 함수를 유지하세요.",
   "The first and last line to highlight and scroll to, counted in the code as it is now.": "강조하고 스크롤해 보여 줄 첫 줄과 마지막 줄이며, 현재 코드의 줄 번호로 셉니다.",
   "The ID of the active change, whose buttons are shown.": "버튼이 표시되는, 현재 선택된 변경의 ID입니다.",
-  "Called when a change is accepted, with its edits as the user saw or rewrote them. Omit it to only compare.": "변경을 수락하면 사용자가 보았거나 고쳐 쓴 편집 내용과 함께 호출됩니다. 생략하면 비교만 합니다.",
   "Called when a change is rejected.": "변경을 거절하면 호출됩니다.",
   "Called with the user's instructions when they ask for another version.": "사용자가 다른 안을 요청하면 그 지시와 함께 호출됩니다.",
   "Called with the ID of a change when its `step` is clicked, and with the attempt that is shown, counted from 0.": "변경의 `step`을 클릭하면 그 ID와 표시 중인 시도의 번호(0부터)와 함께 호출됩니다.",
@@ -1401,5 +1400,11 @@
   "The label of the accept button.": "반영 버튼의 레이블입니다.",
   "The label of the reject button.": "그대로 두기 버튼의 레이블입니다.",
   "The built-in texts of the buttons and fields, from `useChangeText`.": "버튼과 입력란의 기본 텍스트이며, `useChangeText`에서 가져옵니다.",
-  "Whether the card is on its way out.": "카드가 닫히는 중인지 나타냅니다."
+  "Whether the card is on its way out.": "카드가 닫히는 중인지 나타냅니다.",
+  "Replaces the tools and buttons while there is nothing to decide, such as for an earlier version.": "이전 버전을 볼 때처럼 결정할 것이 없는 동안 도구와 버튼 대신 표시할 내용입니다.",
+  "How many lines were added.": "추가된 줄 수입니다.",
+  "How many lines were removed.": "삭제된 줄 수입니다.",
+  "Which attempt of the active change is shown, counted from 0. Leave it out for the latest one; the earlier ones can only be read.": "활성 변경에서 표시할 시도를 0부터 센 번호로 지정합니다. 생략하면 최신 시도를 표시하며, 이전 시도는 읽기만 할 수 있습니다.",
+  "Called with the chosen attempt, or `undefined` for the latest one.": "선택한 시도의 번호와 함께 호출됩니다. 최신 시도이면 `undefined`입니다.",
+  "Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare.": "변경을 반영할 때 호출되며, 사용자가 고쳐 쓴 경우 그 편집 내용도 함께 전달됩니다. 생략하면 비교만 할 수 있습니다."
 }

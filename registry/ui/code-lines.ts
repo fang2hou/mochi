@@ -15,7 +15,7 @@ export interface CodeToken {
   readonly kind?: string | undefined;
 }
 
-// From one letter to another in a line.
+// From one place to another.
 export type Span = readonly [from: number, to: number];
 
 export interface CodeLine {
@@ -36,6 +36,8 @@ export interface LinePair {
 export interface SameLines {
   readonly kind: "same";
   readonly pairs: readonly LinePair[];
+  // Where a change was taken or left, from one pair to another.
+  readonly settled: readonly Span[];
 }
 
 export interface ChangedLines {
@@ -147,12 +149,17 @@ interface Versions {
   readonly new: readonly Span[];
 }
 
+const unmarked: Versions = { gone: [], new: [] };
+// With less in common, marks would be all over both lines.
+const leastKept = 0.6;
+const hasWord = /[\p{L}\p{N}_$]/u;
+
 // What two versions of a line do not have in common, or nothing where they are two different lines.
 function versionsOf(old: string, next: string): Versions | undefined {
   if (old.trim() === "" || next.trim() === "") return undefined;
   const found = { gone: [] as Span[], new: [] as Span[] };
   const at = { gone: 0, new: 0 };
-  let kept = 0;
+  let [kept, words, signs] = [0, 0, 0];
   for (const { kind, text } of differenceOf(old, next)) {
     if (kind === "same") {
       kept += text.trim().length;
@@ -162,11 +169,17 @@ function versionsOf(old: string, next: string): Versions | undefined {
     }
     const from = at[kind] + (text.length - text.trimStart().length);
     const to = at[kind] + text.trimEnd().length;
-    if (to > from) found[kind].push([from, to]);
+    if (hasWord.test(text)) {
+      found[kind].push([from, to]);
+      words++;
+    } else if (to > from) signs++;
     at[kind] += text.length;
   }
-  return kept * 2 < Math.min(old.trim().length, next.trim().length)
-    ? undefined
+  const lengths = [old.trim().length, next.trim().length];
+  if (kept * 2 < Math.min(...lengths)) return undefined;
+  // Where mostly signs differ the line has another form, and its words have not changed.
+  return kept < Math.max(...lengths) * leastKept || signs > words
+    ? unmarked
     : found;
 }
 
@@ -230,25 +243,32 @@ export function partsOf(
 ): readonly CodePart[] {
   const old = linesIn(code);
   const edits = changes
-    .filter((change) => !isLeft(change))
     .flatMap(({ id, edits, state = "open" }) =>
       edits.map((edit, place) => ({
         ...bareEdit(old, edit),
         id,
         place,
         places: edits.length,
-        isOpen: state === "open",
+        state,
       })),
     )
     .toSorted((one, other) => one.line - other.line);
-  const parts: (CodePart & { pairs: LinePair[] })[] = [];
+  const parts: (
+    ChangedLines | (SameLines & { pairs: LinePair[]; settled: Span[] })
+  )[] = [];
   let [row, line] = [0, 0];
-  const same = (pairs: readonly LinePair[]) => {
-    const last = parts.at(-1);
-    if (last?.kind === "same") last.pairs.push(...pairs);
-    else if (pairs.length > 0) parts.push({ kind: "same", pairs: [...pairs] });
+  const same = (pairs: readonly LinePair[], isSettled = false) => {
+    let last = parts.at(-1);
+    if (last?.kind !== "same") {
+      if (pairs.length === 0) return;
+      last = { kind: "same", pairs: [], settled: [] };
+      parts.push(last);
+    }
+    const from = last.pairs.length;
+    last.pairs.push(...pairs);
+    if (isSettled) last.settled.push([from, last.pairs.length]);
   };
-  const stay = (end: number) => {
+  const stay = (end: number, isSettled = false) => {
     const pairs: LinePair[] = [];
     while (row < end && row < old.length) {
       const each: CodeLine = {
@@ -260,12 +280,16 @@ export function partsOf(
       };
       pairs.push({ old: each, next: each });
     }
-    same(pairs);
+    same(pairs, isSettled);
   };
-  for (const { id, place, places, isOpen, ...edit } of edits) {
+  for (const { id, place, places, state, ...edit } of edits) {
     stay(edit.line - 1);
     const { added } = edit;
-    if (!isOpen) {
+    if (state === "left") {
+      stay(edit.line - 1 + edit.remove, true);
+      continue;
+    }
+    if (state === "taken") {
       row += edit.remove;
       same(
         added.map((text) => {
@@ -277,6 +301,7 @@ export function partsOf(
           };
           return { old: each, next: each };
         }),
+        true,
       );
       continue;
     }
@@ -315,6 +340,44 @@ export function partsOf(
   }
   stay(old.length);
   return parts;
+}
+
+export interface LineGroup {
+  readonly pairs: readonly LinePair[];
+  // Far from every change, so the lines are folded until one asks for them.
+  readonly isFar: boolean;
+}
+
+const leastFolded = 4;
+
+// Without a change beside them or in them, lines are all there is to read.
+export function groupsOf(
+  { pairs, settled }: SameLines,
+  context: number,
+  isFirst: boolean,
+  isLast: boolean,
+): readonly LineGroup[] {
+  if (isFirst && isLast && settled.length === 0)
+    return [{ pairs, isFar: false }];
+  const near: Span[] = [
+    [0, isFirst ? 0 : context],
+    ...settled.map(([from, to]): Span => [from - context, to + context]),
+    [pairs.length - (isLast ? 0 : context), pairs.length],
+  ];
+  const groups: LineGroup[] = [];
+  let [begin, end] = [0, 0];
+  const close = (next: number) => {
+    if (end > begin)
+      groups.push({ pairs: pairs.slice(begin, end), isFar: false });
+    if (next > end) groups.push({ pairs: pairs.slice(end, next), isFar: true });
+    begin = next;
+  };
+  for (const [from, to] of near) {
+    if (from - end >= leastFolded) close(from);
+    end = Math.min(Math.max(end, to), pairs.length);
+  }
+  close(pairs.length);
+  return groups;
 }
 
 // The file as it is with its changes; one that was left is not in it.

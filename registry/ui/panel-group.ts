@@ -383,12 +383,13 @@ export class PanelGroup {
     for (const element of this.#lines.keys()) {
       const pair = this.#pairAt(element);
       if (pair === undefined) continue;
+      const place = this.#placeOf(pair, sizes);
+      const folded = pair[place.folded === "before" ? 0 : 1];
+      const isGone = place.folded !== undefined && folded.wish.foldsTo === 0;
+      if (isGone) element.dataset["folded"] = place.folded;
+      else delete element.dataset["folded"];
       element.setAttribute("aria-controls", pair[0].box.id);
-      sayPlace(
-        element,
-        this.#limitsOf(pair, room, sizes),
-        this.#placeOf(pair, sizes),
-      );
+      sayPlace(element, this.#limitsOf(pair, room, sizes), place);
     }
   }
 

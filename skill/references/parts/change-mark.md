@@ -46,6 +46,7 @@ Files: `change-mark.tsx`, `change-mark.css`. Comes with: `button`, `change-conte
   - `inText: Pick<ChangesInText, "showsKeys" | "choose">`: The part of the changes around the card that it needs: whether shortcuts are shown, and how another change is chosen.
   - `isCode?: boolean`: Treats the words as lines of code, which keep their indent and use the font of code.
   - `children?: ReactNode`: What stands at the beginning of the row, such as a choice between two versions.
+  - `instead?: ReactNode`: Replaces the tools and buttons while there is nothing to decide, such as for an earlier version.
 
 Also exports: `blockOf`, `listsAround(block: HTMLElement): readonly HTMLElement[]`.
 

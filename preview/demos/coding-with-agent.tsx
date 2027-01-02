@@ -1,4 +1,5 @@
 import {
+  ChevronDown,
   Columns2,
   FileSearch,
   MessagesSquare,
@@ -16,12 +17,17 @@ import {
   useRef,
   useState,
 } from "react";
+import { ActivityRow } from "../../registry/ui/activity-row";
 import { AgentIcon } from "../../registry/ui/agent-icons";
 import { AgentSteps } from "../../registry/ui/agent-steps";
 import { Approval } from "../../registry/ui/approval";
 import { Button, IconButton } from "../../registry/ui/button";
 import { changeKeys } from "../../registry/ui/change-in-text";
-import { ChatThread, ChatThreadItem } from "../../registry/ui/chat-thread";
+import {
+  ChatThread,
+  type ChatThreadActions,
+  ChatThreadItem,
+} from "../../registry/ui/chat-thread";
 import { CodeCommand } from "../../registry/ui/code-block";
 import {
   CodeChanges,
@@ -40,7 +46,7 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "../../registry/ui/drawer";
-import { FileChanges } from "../../registry/ui/file-changes";
+import { FileChanges, LineCounts } from "../../registry/ui/file-changes";
 import { Icon } from "../../registry/ui/icon";
 import { Message, MessageContent } from "../../registry/ui/message";
 import { DescriptionList } from "../../registry/ui/metadata";
@@ -51,6 +57,11 @@ import {
   PageTitle,
 } from "../../registry/ui/page-header";
 import { Plan } from "../../registry/ui/plan";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "../../registry/ui/popover";
 import { ChangeList, ChangeSummary } from "../../registry/ui/proposed-change";
 import {
   ResizableHandle,
@@ -60,10 +71,10 @@ import {
 import { ScrollArea } from "../../registry/ui/scroll-area";
 import { SegmentedControl } from "../../registry/ui/segmented-control";
 import { Surface } from "../../registry/ui/surface";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "../../registry/ui/tabs";
 import { TerminalOutput } from "../../registry/ui/terminal";
 import { Textarea } from "../../registry/ui/textarea";
 import { Toggle } from "../../registry/ui/toggle";
+import { Tooltip } from "../../registry/ui/tooltip";
 import {
   defineTexts,
   type DemoMeta,
@@ -132,8 +143,8 @@ export const texts = defineTexts({
         reason:
           "1泊ごとに四捨五入していたため、3泊で2円多くなっていました。合計に対して1回だけ、領収書と同じく切り捨てます。",
         first: "合計に対して1回だけ四捨五入します。",
-        failed:
-          "合計に対して1回だけ四捨五入する案です。3泊で¥4,442になり、テストに失敗しました。",
+        outcome: "3泊で¥4,442になり、テストに失敗しました",
+        outcomeByHand: "3泊で¥4,442になり、まだ1円多くなります",
         redone: "関数を分けず、合計の計算と同じ場所で切り捨てます。",
       },
       check: {
@@ -201,6 +212,14 @@ export const texts = defineTexts({
     tests: (all: number, failed: number) =>
       failed === 0 ? `${all}件すべて成功` : `${all}件中${failed}件が失敗`,
     untested: "未実行",
+    testsBefore: (all: number) => `確認の前に、${all}件すべて成功`,
+    retest: {
+      doing: "反映した内容でテストを実行しています",
+      done: (failed: number) =>
+        failed === 0
+          ? "反映した内容でテストを実行し、すべて成功しました"
+          : `反映した内容でテストを実行し、${failed}件失敗しました`,
+    },
     message: "コミットメッセージ",
     commitText:
       "会員割引の端数処理を1回にまとめる\n\n1泊ごとの四捨五入をやめ、滞在の合計から1回だけ切り捨てる。",
@@ -257,7 +276,8 @@ export const texts = defineTexts({
         reason:
           "原来每晚各自四舍五入，住 3 晚就多了 2 分钱。现在只对合计取整一次，并和收据一样舍去零头。",
         first: "只对合计四舍五入一次。",
-        failed: "这一版对合计四舍五入，住 3 晚得到 ¥44.42，测试没有通过。",
+        outcome: "住 3 晚得到 ¥44.42，测试没有通过",
+        outcomeByHand: "住 3 晚得到 ¥44.42，仍然多 1 分钱",
         redone: "不再单独写函数，直接在计算合计的地方取整。",
       },
       check: {
@@ -323,6 +343,14 @@ export const texts = defineTexts({
     tests: (all: number, failed: number) =>
       failed === 0 ? `${all} 项全部通过` : `${all} 项中有 ${failed} 项失败`,
     untested: "未运行",
+    testsBefore: (all: number) => `审阅前 ${all} 项全部通过`,
+    retest: {
+      doing: "正在按采纳的内容重新运行测试",
+      done: (failed: number) =>
+        failed === 0
+          ? "按采纳的内容重新运行了测试，全部通过"
+          : `按采纳的内容重新运行了测试，${failed} 项失败`,
+    },
     message: "提交说明",
     commitText:
       "会员折扣只取整一次\n\n不再按每晚四舍五入，改为对整段入住的合计舍去零头。",
@@ -379,8 +407,8 @@ export const texts = defineTexts({
         reason:
           "Each night was rounded on its own, which added up to 2 cents too much. Now the total is rounded once, and down, as on the receipt.",
         first: "Rounds the total once, to the nearest cent.",
-        failed:
-          "This version rounds the total to the nearest cent. That gives $44.42 for 3 nights, and the test failed.",
+        outcome: "Gives $44.42 for 3 nights, and the test failed",
+        outcomeByHand: "Gives $44.42 for 3 nights, still 1 cent too much",
         redone:
           "Rounds down right where the total is worked out, without a function of its own.",
       },
@@ -452,6 +480,14 @@ export const texts = defineTexts({
     tests: (all: number, failed: number) =>
       failed === 0 ? `All ${all} passed` : `${failed} of ${all} failed`,
     untested: "Not run",
+    testsBefore: (all: number) => `All ${all} passed before your review`,
+    retest: {
+      doing: "Running the tests on what you accepted",
+      done: (failed: number) =>
+        failed === 0
+          ? "Ran the tests on what you accepted, all passed"
+          : `Ran the tests on what you accepted, ${failed} failed`,
+    },
     message: "Commit message",
     commitText:
       "Round the member discount once\n\nRound the total of the stay down instead of rounding every night.",
@@ -767,7 +803,7 @@ const newNights = oldNights
   .replace(oldNight, "")
   .replace("date, amount, discount", "date, amount");
 
-const sevenNights = `  expect(discountUntil("2027-03-15")).toBe(11503);
+const sevenNights = `  expect(discountUntil("2027-03-15")).toBe(11122);
 `;
 
 type ChangeId = "round" | "check" | "cases" | "row" | "columns" | "note";
@@ -912,41 +948,110 @@ const linesOf = (path: string, text: string): LineRange | undefined => {
 
 const command = "bun test price";
 
-const outputs = {
-  fail: `bun test v1.5.0
+interface TestResult {
+  readonly name: string;
+  // The line it begins on, and the one that was not as expected.
+  readonly begins: number;
+  readonly failed?: { readonly at: number; readonly received: number };
+}
 
-src/price.test.ts:
-✓ adds up the nights [0.38ms]
-11 | test("gives members 15% off", () => {
-12 |   expect(priceOf(member).discount).toBe(4441);
-                                        ^
-error: expect(received).toBe(expected)
+const roundings: Readonly<Record<string, (amount: number) => number>> = {
+  round: Math.round,
+  floor: Math.floor,
+  ceil: Math.ceil,
+  trunc: Math.trunc,
+};
 
-Expected: 4441
-Received: 4442
+const nightsUntil = (to: string) => {
+  const nights: number[] = [];
+  for (
+    let at = Date.parse("2027-03-08");
+    at < Date.parse(to);
+    at += 24 * 60 * 60 * 1000
+  )
+    nights.push([5, 6].includes(new Date(at).getUTCDay()) ? 12400 : 9870);
+  return nights;
+};
 
-✗ gives members 15% off [0.61ms]
-✓ keeps half of it in the last week [0.07ms]
+// An app runs its tests. Here their results are worked out from the two files as they are after the review.
+function runTests(price: string, tests: string): readonly TestResult[] {
+  const percent = Number(/memberPercent = (\d+)/.exec(price)?.[1] ?? 15);
+  const rounding = /Math\.(\w+)\(\(\w+ \* memberPercent/.exec(price)?.[1];
+  const round = roundings[rounding ?? "floor"] ?? Math.floor;
+  const sum = (amounts: readonly number[]) =>
+    amounts.reduce((all, amount) => all + amount, 0);
+  const share = (amount: number) => round((amount * percent) / 100);
+  const discountUntil = (to: string) => {
+    const nights = nightsUntil(to);
+    return price.includes("return { date, amount, discount }")
+      ? sum(nights.map(share))
+      : share(sum(nights));
+  };
+  const resultOf = (line: string) => {
+    if (line.includes("refundOf")) return 14805;
+    if (line.includes(".total")) return 29610;
+    const [, to = "2027-03-11"] = /Until\("(.+?)"\)/.exec(line) ?? [];
+    return discountUntil(to);
+  };
+  const results: TestResult[] = [];
+  for (const [at, line] of tests.split("\n").entries()) {
+    const name = /^test\("(.+?)"/.exec(line)?.[1];
+    const expected = /\.toBe\((\d+)\)/.exec(line)?.[1];
+    const last = results.at(-1);
+    if (name !== undefined) results.push({ name, begins: at });
+    else if (expected !== undefined && last && !last.failed) {
+      const received = resultOf(line);
+      if (received !== Number(expected))
+        results.splice(-1, 1, { ...last, failed: { at, received } });
+    }
+  }
+  return results;
+}
 
- 2 pass
- 1 fail
-Ran 3 tests across 1 file. [14.00ms]
-`,
-  pass: `bun test v1.5.0
+const failuresIn = (results: readonly TestResult[]) =>
+  results.filter(({ failed }) => failed !== undefined).length;
 
-src/price.test.ts:
-✓ adds up the nights [0.36ms]
-✓ gives members 15% off [0.09ms]
-✓ rounds the discount once, however long the stay [0.11ms]
-✓ keeps half of it in the last week [0.05ms]
+const testMs = ["0.38", "0.61", "0.11", "0.07"];
 
- 4 pass
- 0 fail
-Ran 4 tests across 1 file. [13.00ms]
-`,
-} as const;
+function outputOf(results: readonly TestResult[], tests: string): string {
+  const lines = tests.split("\n");
+  const told = results.flatMap(({ name, begins, failed }, index) => {
+    const end = `${name} [${testMs[index] ?? "0.05"}ms]`;
+    if (failed === undefined) return `✓ ${end}`;
+    const { at, received } = failed;
+    const wrong = lines[at] ?? "";
+    return [
+      ...lines
+        .slice(begins, at + 1)
+        .map((line, count) => `${begins + count + 1} | ${line}`),
+      " ".repeat(`${at + 1} | `.length + wrong.indexOf("toBe")) + "^",
+      "error: expect(received).toBe(expected)",
+      "",
+      `Expected: ${/toBe\((\d+)/.exec(wrong)?.[1]}`,
+      `Received: ${received}`,
+      "",
+      `✗ ${end}`,
+    ];
+  });
+  const failures = failuresIn(results);
+  return [
+    "bun test v1.5.0",
+    "",
+    "src/price.test.ts:",
+    ...told,
+    "",
+    ` ${results.length - failures} pass`,
+    ` ${failures} fail`,
+    `Ran ${results.length} tests across 1 file. [14.00ms]`,
+    "",
+  ].join("\n");
+}
 
-type TestRun = keyof typeof outputs;
+interface TestRun {
+  readonly id: number;
+  readonly results: readonly TestResult[];
+  readonly output: string;
+}
 
 const grammar =
   /(\/\/.*|\/\*.*?\*\/|^#.*)|("(?:[^"\\]|\\.)*")|\b(import|from|export|const|let|return|function|interface|type|readonly|if|for|throw|new|true|false)\b|\b(\d+(?:\.\d+)?(?:rem|px)?)\b|(<\/?[A-Za-z][\w.]*|^\.[\w-]+|^ {2}[a-z-]+(?=:))/g;
@@ -973,21 +1078,34 @@ interface Change {
   readonly path: string;
   readonly edits: readonly CodeEdit[];
   readonly reason: string;
+  readonly outcome?: string;
   readonly state: "open" | "taken" | "left";
   readonly working: boolean;
   readonly earlier: readonly {
     readonly edits: readonly CodeEdit[];
     readonly reason: string;
+    readonly outcome?: string | undefined;
   }[];
 }
 
 type Entry = { readonly id: string } & (
   | { readonly kind: "user" | "agent"; readonly text: string }
-  | { readonly kind: "run" | "answer" | "done" }
+  | { readonly kind: "run" | "answer" | "again" }
+  | { readonly kind: "done"; readonly isRetested: boolean }
 );
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const isOpen = ({ state }: Change) => state === "open";
+const isTaken = ({ state }: Change) => state === "taken";
+const finalOf = (path: string, changes: readonly Change[]) =>
+  codeWith(
+    codeOf(path),
+    changes.filter((each) => each.path === path),
+  );
+const wholeOf = (changes: readonly Change[]) =>
+  Object.keys(files)
+    .map((path) => finalOf(path, changes))
+    .join("\n");
 const nameOf = (path: string) => path.split("/").at(-1) ?? path;
 
 function useWidth(ref: { readonly current: HTMLElement | null }) {
@@ -1022,9 +1140,10 @@ function Coding() {
   const [phase, setPhase] = useState<"calm" | "running" | "review">("calm");
   const [asks, setAsks] = useState(false);
   const [isTested, setTested] = useState(true);
+  const [retest, setRetest] = useState<"running" | "done" | "failed">();
 
   const [path, setPath] = useState("src/price.ts");
-  const [opened, setOpened] = useState<readonly string[]>(["src/price.ts"]);
+  const [attempt, setAttempt] = useState<number>();
   const [shownLines, setShownLines] = useState<LineRange>();
   const [follows, setFollows] = useState(true);
   const [list, setList] = useState<"changed" | "all">("all");
@@ -1033,9 +1152,10 @@ function Coding() {
 
   const [side, setSide] = useState<"files" | "chat" | undefined>("chat");
   const [filesAreShown, setFilesAreShown] = useState(true);
-  const [drawer, setDrawer] = useState<"files" | "chat">();
+  const [chatIsOpen, setChatIsOpen] = useState(false);
+  const [listIsOpen, setListIsOpen] = useState(false);
   const [runs, setRuns] = useState<readonly TestRun[]>([]);
-  const [shownRun, setShownRun] = useState<TestRun>("fail");
+  const [shownRun, setShownRun] = useState(0);
   const [printed, setPrinted] = useState("");
   const [terminalIsOpen, setTerminalIsOpen] = useState(false);
 
@@ -1047,6 +1167,19 @@ function Coding() {
     now.current = { changes, follows };
   }, [changes, follows]);
   const answer = useRef<(isAllowed: boolean) => void>(undefined);
+  // The code the last tests ran on, and whether that was before anything was decided.
+  const tested = useRef<{ code: string; isBefore: boolean }>(undefined);
+  const decision = useRef(0);
+  const thread = useRef<ChatThreadActions>(null);
+  const lastRun = useRef(0);
+  const room = useRef({ filesAreShown, side });
+
+  // The summary answers the last decision, which was made in the code and not in the conversation.
+  const last = entries.at(-1);
+  useEffect(() => {
+    if (last?.kind === "again" || last?.kind === "done")
+      thread.current?.scrollToEnd();
+  }, [last]);
 
   const showsFiles = isWide ? filesAreShown : side === "files";
   const showsChat = isWide ? side !== undefined : side === "chat";
@@ -1062,14 +1195,10 @@ function Coding() {
       all.map((each) => (each.id === id ? { ...each, ...next } : each)),
     );
 
-  const openFile = (next: string) => {
-    setPath(next);
-    setOpened((all) => (all.includes(next) ? all : [...all, next]));
-  };
   // To where the agent is at work, as long as one has not gone one's own way.
   const followTo = (next: string, id?: ChangeId, lines?: LineRange) => {
     if (!now.current.follows) return;
-    openFile(next);
+    setPath(next);
     setCurrent(id);
     setShownLines(lines);
   };
@@ -1114,7 +1243,10 @@ function Coding() {
       earlier:
         old === undefined
           ? []
-          : [...old.earlier, { edits: old.edits, reason: old.reason }],
+          : [
+              ...old.earlier,
+              { edits: old.edits, reason: old.reason, outcome: old.outcome },
+            ],
       ...whole,
     };
     setList("changed");
@@ -1141,16 +1273,27 @@ function Coding() {
     put(id, { working: false });
   };
 
-  const test = async (run: TestRun) => {
-    setRuns((all) => [...all, run]);
-    setShownRun(run);
+  const test = async (isWanted = () => true) => {
+    const [price, tests] = ["src/price.ts", "src/price.test.ts"].map((at) =>
+      finalOf(at, now.current.changes),
+    );
+    const results = runTests(price ?? "", tests ?? "");
+    const output = outputOf(results, tests ?? "");
+    const id = ++lastRun.current;
+    setRuns((all) => [...all, { id, results, output }]);
+    setShownRun(id);
     setPrinted("");
     setTerminalIsOpen(true);
-    const lines = outputs[run].split("\n");
+    const lines = output.split("\n");
     for (const count of lines.keys()) {
+      if (!isWanted()) break;
       setPrinted(lines.slice(0, count + 1).join("\n"));
       await wait(70);
     }
+    if (isWanted()) return failuresIn(results);
+    setRuns((all) => all.filter((each) => each.id !== id));
+    setTerminalIsOpen(false);
+    return 0;
   };
 
   // What an app asks its server for.
@@ -1188,16 +1331,20 @@ function Coding() {
     setTested(isAllowed);
     await wait(700);
     setAsks(false);
-    await work("fail", 1500, isAllowed ? () => test("fail") : undefined);
+    await work(
+      "fail",
+      1500,
+      isAllowed ? async () => void (await test()) : undefined,
+    );
     await work("again", 2300, async () => {
       await wait(900);
-      put("round", { reason: t.changes.round.failed });
+      const outcome = isAllowed
+        ? t.changes.round.outcome
+        : t.changes.round.outcomeByHand;
       now.current = {
         ...now.current,
         changes: now.current.changes.map((each) =>
-          each.id === "round"
-            ? { ...each, reason: t.changes.round.failed }
-            : each,
+          each.id === "round" ? { ...each, outcome } : each,
         ),
       };
       return write("round", {
@@ -1211,51 +1358,91 @@ function Coding() {
         reason: t.changes.cases.reason,
       }),
     );
-    await work("pass", 1300, isAllowed ? () => test("pass") : undefined);
+    await work(
+      "pass",
+      1300,
+      isAllowed ? async () => void (await test()) : undefined,
+    );
     await wait(1200);
     setTerminalIsOpen(false);
     for (const id of ["row", "columns", "note"] as const)
       await work(id, 900, () =>
         write(id, { edits: planned[id].edits, reason: t.changes[id].reason }),
       );
+    await wait(0);
+    if (isAllowed)
+      tested.current = { code: wholeOf(now.current.changes), isBefore: true };
     setPhase("review");
     setStepsAreOpen(false);
     setShownLines(undefined);
     say({ id: "answer", kind: "answer" });
-    openFile("src/price.ts");
+    setPath("src/price.ts");
     setCurrent("round");
   };
 
   const goTo = (id: string | undefined, all = changes) => {
     const change = all.find((each) => each.id === id);
     setCurrent(id);
+    setAttempt(undefined);
     setShownLines(undefined);
     setLitStep(undefined);
-    if (change !== undefined) openFile(change.path);
+    if (change !== undefined) setPath(change.path);
+  };
+  // What was tested is not always what was decided, and a result only counts for the code it was made with.
+  const finish = async (decided: readonly Change[]) => {
+    const round = ++decision.current;
+    const isWanted = () => decision.current === round;
+    const code = wholeOf(decided);
+    const isOther =
+      tested.current !== undefined &&
+      decided.some(isTaken) &&
+      tested.current.code !== code;
+    if (isOther) {
+      setRetest("running");
+      say({ id: crypto.randomUUID(), kind: "again" });
+      await wait(600);
+      if (!isWanted()) return;
+      const failures = await test(isWanted);
+      if (!isWanted()) return;
+      tested.current = { code, isBefore: false };
+      setRetest(failures === 0 ? "done" : "failed");
+      await wait(900);
+      if (!isWanted()) return;
+      if (failures === 0) setTerminalIsOpen(false);
+    }
+    say({
+      id: crypto.randomUUID(),
+      kind: "done",
+      isRetested: tested.current?.isBefore === false,
+    });
+  };
+  const reconsider = () => {
+    decision.current++;
+    setEntries((all) =>
+      all.filter(({ kind }) => kind !== "done" && kind !== "again"),
+    );
   };
   const settle = (
     ids: readonly string[],
     state: "taken" | "left",
     edited?: readonly CodeEdit[],
   ) => {
-    setPast([...past, changes]);
-    setChanges(
-      changes.map((each) =>
-        ids.includes(each.id)
-          ? { ...each, state, edits: edited ?? each.edits }
-          : each,
-      ),
+    const next = changes.map((each) =>
+      ids.includes(each.id)
+        ? { ...each, state, edits: edited ?? each.edits }
+        : each,
     );
+    setPast([...past, changes]);
+    setChanges(next);
+    now.current = { ...now.current, changes: next };
+    reconsider();
     const at = ready.findIndex(({ id }) => id === current);
     const left = [...ready.slice(at + 1), ...ready.slice(0, at + 1)].filter(
       ({ id }) => !ids.includes(id),
     );
     goTo(left[0]?.id);
     if (left.length === 0 && open.every(({ working }) => !working))
-      setEntries((all) => [
-        ...all.filter(({ kind }) => kind !== "done"),
-        { id: crypto.randomUUID(), kind: "done" },
-      ]);
+      void finish(next);
   };
   const reopen = (id: string) => {
     setPast([...past, changes]);
@@ -1264,7 +1451,7 @@ function Coding() {
         each.id === id ? { ...each, state: "open" } : each,
       ),
     );
-    setEntries((all) => all.filter(({ kind }) => kind !== "done"));
+    reconsider();
     goTo(id);
   };
   const undo = () => {
@@ -1277,7 +1464,7 @@ function Coding() {
     );
     setPast(past.slice(0, -1));
     setChanges(before);
-    setEntries((all) => all.filter(({ kind }) => kind !== "done"));
+    reconsider();
     goTo(back?.id, before);
   };
   const stepBy = (by: 1 | -1) => {
@@ -1315,21 +1502,23 @@ function Coding() {
     setWish("");
     say({ id: crypto.randomUUID(), kind: "user", text });
     if (phase === "calm") {
-      if (isPhone) setDrawer(undefined);
+      setChatIsOpen(false);
       void run();
     } else say({ id: crypto.randomUUID(), kind: "agent", text: t.onlyHere });
   };
 
-  const showTests = (which: TestRun) => {
-    setShownRun(which);
-    setPrinted(outputs[which]);
+  const showTests = (id: number) => {
+    const run = runs.find((each) => each.id === id);
+    if (run === undefined) return;
+    setShownRun(id);
+    setPrinted(run.output);
     setTerminalIsOpen(true);
   };
   const goToStep = (id: StepId) => {
     setFollows(false);
-    setDrawer(undefined);
+    setChatIsOpen(false);
     if (id === "fail" || id === "pass") {
-      if (runs.includes(id)) showTests(id);
+      showTests(id === "fail" ? 1 : 2);
       return;
     }
     const change = changeOfStep[id];
@@ -1340,7 +1529,7 @@ function Coding() {
         id === "read"
           ? (["src/price.ts", oldPrice] as const)
           : (["src/price-summary.tsx", oldNight] as const);
-      openFile(at);
+      setPath(at);
       setShownLines(linesOf(at, text));
     }
     setLitStep(id);
@@ -1349,13 +1538,13 @@ function Coding() {
     const at = steps.findIndex((each) => each.id === id);
     return t.step(at === -1 || isLast ? steps.length : at + 1);
   };
+  const showChat = () => (isPhone ? setChatIsOpen(true) : setSide("chat"));
   const showStep = (id: string, attempt: number) => {
     const isFirst = id === "round" && attempt === 0;
     const step = isFirst ? "round" : stepOfChange[id as ChangeId];
     setStepsAreOpen(true);
     setLitStep(step);
-    if (isPhone) setDrawer("chat");
-    else setSide("chat");
+    showChat();
   };
 
   const textOf = ({ id, state }: RunStep) =>
@@ -1375,18 +1564,9 @@ function Coding() {
       : "running";
   };
 
-  const taken = changes.filter(({ state }) => state === "taken");
+  const taken = changes.filter(isTaken);
   const left = changes.filter(({ state }) => state === "left");
-  const finalOf = (at: string) =>
-    codeWith(
-      codeOf(at),
-      changes.filter((each) => each.path === at),
-    );
-  const isRight = finalOf("src/price.ts").includes("Math.floor((");
-  const has = (id: ChangeId) => taken.some((each) => each.id === id);
-  const testCount = has("cases") ? 4 : 3;
-  const failures =
-    (isRight === has("check") ? 0 : 1) + (has("cases") && !isRight ? 1 : 0);
+  const results = runs.at(-1)?.results ?? [];
   const sumOf = (which: readonly Change[]) =>
     [...new Set(which.map(({ path }) => path))].reduce(
       (sum, at) => {
@@ -1424,8 +1604,15 @@ function Coding() {
     );
 
   const fileList = (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
-      <div style={{ padding: "var(--space-5) var(--space-5) var(--space-3)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        minHeight: 0,
+        maxHeight: "100%",
+      }}
+    >
+      <div style={{ padding: "var(--space-5) 14px var(--space-3) 8px" }}>
         <SegmentedControl
           fill
           size="compact"
@@ -1438,7 +1625,16 @@ function Coding() {
           onValueChange={setList}
         />
       </div>
-      <ScrollArea style={{ flex: 1, minHeight: 0 }}>
+      <ScrollArea
+        style={
+          {
+            "--scroll-track-inset": "-8px",
+            flex: 1,
+            minHeight: 0,
+            marginInline: 8,
+          } as CSSProperties
+        }
+      >
         {list === "changed" && changedFiles.length === 0 ? (
           <p
             style={{
@@ -1459,12 +1655,11 @@ function Coding() {
             current={path}
             onOpenFile={(file) => {
               setFollows(false);
-              setDrawer(undefined);
-              setCurrent(undefined);
-              setShownLines(undefined);
-              openFile(file.path);
+              setListIsOpen(false);
+              goTo(undefined);
+              setPath(file.path);
             }}
-            style={{ padding: "0 var(--space-4) var(--space-8)" }}
+            style={{ paddingBlockEnd: "var(--space-8)" }}
           />
         )}
       </ScrollArea>
@@ -1473,6 +1668,7 @@ function Coding() {
 
   const chat = (
     <ChatThread
+      actionsRef={thread}
       label={t.chat}
       openAt="end"
       style={{ height: "100%" }}
@@ -1532,7 +1728,7 @@ function Coding() {
                   facts={[[t.leaveName, t.leaveValue]]}
                   onDecide={(decision) => {
                     answer.current?.(decision !== "refused");
-                    if (isPhone) setDrawer(undefined);
+                    setChatIsOpen(false);
                   }}
                 >
                   <CodeCommand command={command} />
@@ -1559,13 +1755,29 @@ function Coding() {
                 current={current}
                 lit={lit}
                 onPlace={(id) => {
-                  setDrawer(undefined);
+                  setChatIsOpen(false);
                   goTo(id);
                 }}
                 onPoint={setLit}
                 {...(!isCommitted && { onUndo: reopen })}
               />
             </Message>
+          ) : entry.kind === "again" ? (
+            <ActivityRow
+              icon={SquareTerminal}
+              state={retest ?? "running"}
+              text={
+                retest === "done" || retest === "failed"
+                  ? t.retest.done(failuresIn(results))
+                  : t.retest.doing
+              }
+              {...(retest !== "running" && {
+                onPlace: () => {
+                  setChatIsOpen(false);
+                  showTests(lastRun.current);
+                },
+              })}
+            />
           ) : entry.kind === "done" ? (
             <Message from="agent">
               <MessageContent>
@@ -1591,7 +1803,11 @@ function Coding() {
                       [t.linesName, `+${lines.added} −${lines.removed}`],
                       [
                         t.testsName,
-                        isTested ? t.tests(testCount, failures) : t.untested,
+                        !isTested
+                          ? t.untested
+                          : entry.isRetested
+                            ? t.tests(results.length, failuresIn(results))
+                            : t.testsBefore(results.length),
                       ],
                     ]}
                   />
@@ -1622,8 +1838,7 @@ function Coding() {
     </ChatThread>
   );
 
-  const chatIsSeen = isPhone ? drawer === "chat" : showsChat;
-  const showChat = () => (isPhone ? setDrawer("chat") : setSide("chat"));
+  const chatIsSeen = isPhone ? chatIsOpen : showsChat;
   const running = steps.at(-1);
   const isDeciding = isReview && ready.length > 0;
   const nextAct =
@@ -1642,40 +1857,74 @@ function Coding() {
                 if (at !== undefined) goTo(at);
               },
             }
-          : isReview && !isDeciding && !chatIsSeen
+          : last?.kind === "done" && !chatIsSeen
             ? { id: "sum", label: t.toSummary, icon: AgentIcon, does: showChat }
             : undefined;
 
   const ownChanges = changes.filter((each) => each.path === path);
   const toTake = ownChanges.filter((each) => isOpen(each) && !each.working);
+  const counts = countLines(codeOf(path), ownChanges);
+  const name = nameOf(path);
+  const showBeside = (isOn: boolean) => {
+    setBeside(isOn);
+    // Two versions need the room of a side column, which comes back after them.
+    if (isOn) {
+      room.current = { filesAreShown, side };
+      if (isWide) setFilesAreShown(false);
+      else setSide(undefined);
+      return;
+    }
+    if (room.current.filesAreShown) setFilesAreShown(true);
+    if (side === undefined) setSide(room.current.side);
+  };
   const editor = (
-    <Tabs
-      value={path}
-      onValueChange={(next) => {
-        setFollows(false);
-        setCurrent(undefined);
-        setShownLines(undefined);
-        setPath(next);
-      }}
-      style={{ display: "flex", flexDirection: "column", height: "100%" }}
-    >
+    <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
       <div
         style={{
           display: "flex",
           alignItems: "center",
           gap: "var(--space-4)",
-          padding: "var(--space-4) var(--space-5)",
+          minHeight: 32,
+          padding:
+            "var(--space-4) var(--space-5) var(--space-4) var(--space-8)",
           borderBlockEnd: "1px solid var(--color-border)",
         }}
       >
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <TabsList label={t.files} size="compact" widths="own">
-            {opened.map((at) => (
-              <TabsTab key={at} value={at}>
-                {nameOf(at)}
-              </TabsTab>
-            ))}
-          </TabsList>
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            alignItems: "center",
+            gap: "var(--space-6)",
+            minWidth: 0,
+          }}
+        >
+          {showsFiles && !isPhone ? (
+            <Tooltip label={path} align="start">
+              <strong style={{ fontSize: "var(--text-note)" }}>{name}</strong>
+            </Tooltip>
+          ) : (
+            <Popover open={listIsOpen} onOpenChange={setListIsOpen}>
+              <PopoverTrigger
+                render={
+                  <Button
+                    tone="plain"
+                    size="compact"
+                    trailing={<Icon icon={ChevronDown} size={14} />}
+                    style={{ marginInlineStart: "calc(var(--space-6) * -1)" }}
+                  />
+                }
+              >
+                {name}
+              </PopoverTrigger>
+              <PopoverContent align="start" aria-label={t.files}>
+                <div style={{ display: "grid", width: 272, maxHeight: 420 }}>
+                  {fileList}
+                </div>
+              </PopoverContent>
+            </Popover>
+          )}
+          {ownChanges.length > 0 && <LineCounts {...counts} />}
         </div>
         {isReview && toTake.length > 0 && !isPhone && (
           <Button
@@ -1697,12 +1946,7 @@ function Coding() {
             tone="plain"
             size="compact"
             pressed={isBeside}
-            onPressedChange={(isOn) => {
-              setBeside(isOn);
-              // Two versions need the room of a side column.
-              if (isWide) setFilesAreShown(!isOn);
-              else if (isOn) setSide(undefined);
-            }}
+            onPressedChange={showBeside}
           >
             <Icon icon={Columns2} />
           </Toggle>
@@ -1717,12 +1961,12 @@ function Coding() {
           <Icon icon={WrapText} />
         </Toggle>
       </div>
-      <TabsPanel
-        key={path}
+      <ContentTransition
         value={path}
-        style={{ flex: 1, minHeight: 0, display: "flex", outlineOffset: -2 }}
+        animateHeight={false}
+        style={{ flex: 1, minHeight: 0 }}
       >
-        <ScrollArea style={{ flex: 1, minWidth: 0 }}>
+        <ScrollArea style={{ height: "100%" }}>
           <CodeChanges
             label={path}
             code={codeOf(path)}
@@ -1742,6 +1986,8 @@ function Coding() {
             onCurrentChange={(id) =>
               id === undefined ? setCurrent(id) : goTo(id)
             }
+            attempt={attempt}
+            onAttemptChange={setAttempt}
             lit={lit}
             onPoint={setLit}
             showsKeys
@@ -1755,10 +2001,11 @@ function Coding() {
             style={{ padding: "var(--space-4) var(--space-4) var(--space-16)" }}
           />
         </ScrollArea>
-      </TabsPanel>
-    </Tabs>
+      </ContentTransition>
+    </div>
   );
 
+  const shown = runs.find(({ id }) => id === shownRun);
   const terminal = (
     <div
       style={{
@@ -1781,12 +2028,12 @@ function Coding() {
             <SegmentedControl
               size="compact"
               label={t.terminal}
-              options={runs.map((run, index) => ({
-                value: run,
-                label: t.runs(index + 1, run === "fail"),
+              options={runs.slice(-3).map(({ id, results }) => ({
+                value: `${id}`,
+                label: t.runs(id, failuresIn(results) > 0),
               }))}
-              value={shownRun}
-              onValueChange={showTests}
+              value={`${shownRun}`}
+              onValueChange={(id) => showTests(Number(id))}
             />
           ) : (
             <strong style={{ fontSize: "var(--text-note)" }}>
@@ -1809,9 +2056,9 @@ function Coding() {
           command={command}
           output={printed}
           state={
-            printed.length < outputs[shownRun].length
+            shown === undefined || printed.length < shown.output.length
               ? "running"
-              : shownRun === "fail"
+              : failuresIn(shown.results) > 0
                 ? "failed"
                 : "done"
           }
@@ -1855,7 +2102,7 @@ function Coding() {
             </ContentTransition>
           </div>
         </ResizablePanel>
-        <ResizableHandle disabled={!terminalIsOpen} />
+        <ResizableHandle disabled={isPhone && !terminalIsOpen} />
         <ResizablePanel
           defaultSize={260}
           minSize={140}
@@ -1903,13 +2150,17 @@ function Coding() {
   );
 
   const toggleFiles = () => {
-    if (isPhone) setDrawer("files");
-    else if (isWide) setFilesAreShown(!filesAreShown);
+    if (isWide) setFilesAreShown(!filesAreShown);
     else setSide(side === "files" ? undefined : "files");
   };
   const toggleChat = () => {
-    if (isPhone) setDrawer("chat");
+    if (isPhone) setChatIsOpen(true);
     else setSide(showsChat ? undefined : "chat");
+  };
+  // An earlier attempt is for reading, so no key decides over the one behind it.
+  const decide = (state: "taken" | "left") => {
+    if (isReview && current !== undefined && attempt === undefined)
+      settle([current], state);
   };
 
   return (
@@ -1919,12 +2170,8 @@ function Coding() {
       onKeyDown={changeKeys({
         onNext: () => stepBy(1),
         onPrevious: () => stepBy(-1),
-        onTake: () => {
-          if (isReview && current !== undefined) settle([current], "taken");
-        },
-        onLeave: () => {
-          if (isReview && current !== undefined) settle([current], "left");
-        },
+        onTake: () => decide("taken"),
+        onLeave: () => decide("left"),
         onUndo: undo,
       })}
     >
@@ -1934,9 +2181,11 @@ function Coding() {
         <PageHeader>
           <PageTitle title={t.project} />
           <PageHeaderActions>
-            <IconButton label={t.files} onClick={toggleFiles}>
-              <Icon icon={PanelLeft} />
-            </IconButton>
+            {!isPhone && (
+              <IconButton label={t.files} onClick={toggleFiles}>
+                <Icon icon={PanelLeft} />
+              </IconButton>
+            )}
             <IconButton label={t.chat} tooltipAlign="end" onClick={toggleChat}>
               <Icon icon={isPhone ? MessagesSquare : PanelRight} />
             </IconButton>
@@ -1947,16 +2196,12 @@ function Coding() {
             <div style={{ flex: 1, minHeight: 0 }}>{desk}</div>
             <Drawer
               side="bottom"
-              open={drawer !== undefined}
-              onOpenChange={(isShown) => {
-                if (!isShown) setDrawer(undefined);
-              }}
+              open={chatIsOpen}
+              onOpenChange={setChatIsOpen}
             >
               <DrawerContent style={{ height: "min(620px, 88dvh)" }}>
                 <DrawerHeader>
-                  <DrawerTitle>
-                    {drawer === "files" ? t.files : t.chat}
-                  </DrawerTitle>
+                  <DrawerTitle>{t.chat}</DrawerTitle>
                   <DrawerClose label={t.close} />
                 </DrawerHeader>
                 <div
@@ -1966,7 +2211,7 @@ function Coding() {
                     marginInline: "calc(var(--space-8) * -1)",
                   }}
                 >
-                  {drawer === "files" ? fileList : chat}
+                  {chat}
                 </div>
               </DrawerContent>
             </Drawer>
@@ -1974,8 +2219,8 @@ function Coding() {
         ) : (
           <ResizablePanelGroup style={{ flex: 1, minHeight: 0 }}>
             <ResizablePanel
-              defaultSize={220}
-              minSize={180}
+              defaultSize={260}
+              minSize={200}
               maxSize={320}
               collapsible
               collapsed={!showsFiles}
@@ -1987,11 +2232,11 @@ function Coding() {
             >
               {fileList}
             </ResizablePanel>
-            <ResizableHandle disabled={!showsFiles} />
+            <ResizableHandle />
             <ResizablePanel minSize={420} style={{ height: "100%" }}>
               {desk}
             </ResizablePanel>
-            <ResizableHandle disabled={!showsChat} />
+            <ResizableHandle />
             <ResizablePanel
               defaultSize={332}
               minSize={290}

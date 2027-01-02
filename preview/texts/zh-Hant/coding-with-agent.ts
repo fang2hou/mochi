@@ -50,7 +50,8 @@ export default {
         reason:
           "原本每晚各自四捨五入，住 3 晚就多了 2 元。現在只對合計處理一次，並和收據一樣捨去零頭。",
         first: "只對合計四捨五入一次。",
-        failed: "這一版對合計四捨五入，住 3 晚得到 NT$4,442，測試沒有通過。",
+        outcome: "住 3 晚得到 NT$4,442，測試沒有通過",
+        outcomeByHand: "住 3 晚得到 NT$4,442，仍然多 1 元",
         redone: "不再另外寫函式，直接在計算合計的地方捨去零頭。",
       },
       check: {
@@ -116,6 +117,14 @@ export default {
     tests: (all: number, failed: number) =>
       failed === 0 ? `${all} 項全部通過` : `${all} 項中有 ${failed} 項失敗`,
     untested: "未執行",
+    testsBefore: (all: number) => `檢視前 ${all} 項全部通過`,
+    retest: {
+      doing: "正在依採用的內容重新執行測試",
+      done: (failed: number) =>
+        failed === 0
+          ? "依採用的內容重新執行測試，全部通過"
+          : `依採用的內容重新執行測試，${failed} 項失敗`,
+    },
     message: "提交訊息",
     commitText:
       "會員折扣只捨入一次\n\n不再每晚四捨五入，改成對整段住宿的合計捨去零頭。",

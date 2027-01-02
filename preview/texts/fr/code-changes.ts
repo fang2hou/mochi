@@ -11,8 +11,9 @@ export default {
     beside: "Deux versions côte à côte",
     attempts: "Un deuxième essai et le premier",
     attemptsNote:
-      "Avec earlier, on passe d’un essai à l’autre et on accepte celui que l’on préfère.",
-    first: "L’arrondi au plus proche donnait 1 centime de trop pour 3 nuits.",
+      "Passez les essais précédents dans earlier pour passer de l’un à l’autre. Ils sont en lecture seule : seul le dernier peut être accepté.",
+    first: "Arrondit au centime le plus proche.",
+    outcome: "1 centime de trop pour 3 nuits",
     second: "Arrondit vers le bas, comme sur le reçu.",
     working: "Pendant que l’agent réécrit",
     workingReason: "Une autre version est en cours d’écriture.",

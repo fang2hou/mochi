@@ -50,8 +50,8 @@ export default {
         reason:
           "1박마다 따로 반올림해서 3박이면 2원이 많아졌습니다. 이제 합계에서 한 번만, 영수증처럼 버림합니다.",
         first: "합계를 한 번만 반올림합니다.",
-        failed:
-          "합계를 한 번만 반올림한 안입니다. 3박이 4,442원이 되어 테스트에 실패했습니다.",
+        outcome: "3박이 4,442원이 되어 테스트에 실패했습니다",
+        outcomeByHand: "3박이 4,442원이 되어 아직 1원이 많습니다",
         redone: "함수를 따로 두지 않고 합계를 계산하는 곳에서 바로 버림합니다.",
       },
       check: {
@@ -117,6 +117,14 @@ export default {
     tests: (all: number, failed: number) =>
       failed === 0 ? `${all}개 모두 통과` : `${all}개 중 ${failed}개 실패`,
     untested: "실행 안 함",
+    testsBefore: (all: number) => `확인 전에 ${all}개 모두 통과`,
+    retest: {
+      doing: "반영한 내용으로 테스트를 다시 실행하는 중",
+      done: (failed: number) =>
+        failed === 0
+          ? "반영한 내용으로 테스트를 다시 실행했고 모두 통과했습니다"
+          : `반영한 내용으로 테스트를 다시 실행했고 ${failed}개가 실패했습니다`,
+    },
     message: "커밋 메시지",
     commitText:
       "회원 할인을 한 번만 반올림\n\n1박마다 반올림하지 않고 숙박 합계에서 한 번만 버림한다.",

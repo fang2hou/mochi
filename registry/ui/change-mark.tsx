@@ -264,6 +264,8 @@ export interface ChangeCardProps {
   readonly isCode?: boolean;
   /** What stands at the beginning of the row, such as a choice between two versions. */
   readonly children?: ReactNode;
+  /** Replaces the tools and buttons while there is nothing to decide, such as for an earlier version. */
+  readonly instead?: ReactNode;
 }
 
 // What one does with the change in hand, under its words or its lines.
@@ -286,6 +288,7 @@ export function ChangeCard({
   inText,
   isCode = false,
   children,
+  instead,
 }: ChangeCardProps) {
   const [mode, setMode] = useState<"read" | "edit" | "ask">("read");
   const [words, setWords] = useState(after);
@@ -405,11 +408,21 @@ export function ChangeCard({
       <div className="ui-change-card__row">
         {children}
         {reasonLine}
-        {together}
-        <span className="ui-change-card__end">
-          {tools}
-          {buttons}
-        </span>
+        {instead === undefined ? (
+          <>
+            {together}
+            <span className="ui-change-card__end">
+              {tools}
+              {buttons}
+            </span>
+          </>
+        ) : (
+          <span className="ui-change-card__end">
+            <span className="ui-change-card__buttons ui-button-row">
+              {instead}
+            </span>
+          </span>
+        )}
       </div>
     ),
     edit: (

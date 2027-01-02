@@ -1385,7 +1385,6 @@
   "Splits code into lines of tokens with a `kind`, using a highlighter of yours. Keep the function stable between renders.": "Découpe le code en lignes de jetons munis d’un `kind`, avec votre outil de coloration. Garder la même fonction d’un rendu à l’autre.",
   "The first and last line to highlight and scroll to, counted in the code as it is now.": "Première et dernière ligne à mettre en évidence et à faire défiler à l’écran, comptées dans le code actuel.",
   "The ID of the active change, whose buttons are shown.": "L’ID de la modification active, dont les boutons sont affichés.",
-  "Called when a change is accepted, with its edits as the user saw or rewrote them. Omit it to only compare.": "Appelé quand une modification est acceptée, avec ses changements tels que l’utilisateur les a vus ou réécrits. Sans lui, le code est seulement comparé.",
   "Called when a change is rejected.": "Appelé quand une modification est refusée.",
   "Called with the user's instructions when they ask for another version.": "Appelé avec les consignes de l’utilisateur quand il demande une autre version.",
   "Called with the ID of a change when its `step` is clicked, and with the attempt that is shown, counted from 0.": "Appelé avec l’ID d’une modification au clic sur son `step`, et avec la tentative affichée, comptée à partir de 0.",
@@ -1401,5 +1400,11 @@
   "The label of the accept button.": "Libellé du bouton d’acceptation.",
   "The label of the reject button.": "Libellé du bouton de refus.",
   "The built-in texts of the buttons and fields, from `useChangeText`.": "Les textes intégrés des boutons et des champs, issus de `useChangeText`.",
-  "Whether the card is on its way out.": "Indique si la carte est en train de se fermer."
+  "Whether the card is on its way out.": "Indique si la carte est en train de se fermer.",
+  "Replaces the tools and buttons while there is nothing to decide, such as for an earlier version.": "Remplace les outils et les boutons quand il n’y a rien à décider, par exemple pour une version antérieure.",
+  "How many lines were added.": "Nombre de lignes ajoutées.",
+  "How many lines were removed.": "Nombre de lignes supprimées.",
+  "Which attempt of the active change is shown, counted from 0. Leave it out for the latest one; the earlier ones can only be read.": "Essai affiché pour la modification active, compté à partir de 0. Sans cette valeur, le dernier est affiché ; les précédents sont en lecture seule.",
+  "Called with the chosen attempt, or `undefined` for the latest one.": "Appelé avec l’essai choisi, ou `undefined` pour le dernier.",
+  "Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare.": "Appelé quand une modification est acceptée, avec ses changements si l’utilisateur les a réécrits. Omettez-le pour une simple comparaison."
 }

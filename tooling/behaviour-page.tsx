@@ -26,6 +26,7 @@ import {
 import { BarChart } from "../registry/ui/chart";
 import { ChipRemove } from "../registry/ui/chip-remove";
 import { CodeBlock } from "../registry/ui/code-block";
+import { CodeChanges } from "../registry/ui/code-changes";
 import { DataTable } from "../registry/ui/data-table";
 import { DateLabel } from "../registry/ui/date-label";
 import {
@@ -337,7 +338,54 @@ function ChangesInText() {
   );
 }
 
+const wide = Array.from(
+  { length: 30 },
+  (_, at) => `line ${at + 1}${" and on".repeat(at % 9 === 0 ? 12 : 1)}\n`,
+);
+
+function ChangesInCode() {
+  const [current, setCurrent] = useState<string>();
+  const [taken, setTaken] = useState<readonly string[]>([]);
+  const stateOf = (id: string) => (taken.includes(id) ? "taken" : "open");
+  const take = (id: string) => {
+    setTaken([...taken, id]);
+    setCurrent(id === "long" ? "short" : undefined);
+  };
+  return (
+    <ScrollArea style={{ width: 480, height: 300 }}>
+      <CodeChanges
+        code={["top\n", ...wide, "middle\n", "old end\n"].join("")}
+        changes={[
+          {
+            id: "long",
+            state: stateOf("long"),
+            reason: "Says it anew.",
+            edits: [{ line: 2, remove: 2, add: wide.slice(2, 28).join("") }],
+            earlier: [
+              {
+                edits: [{ line: 2, remove: 1, add: "first try\n" }],
+                outcome: "Its test failed.",
+              },
+            ],
+          },
+          {
+            id: "short",
+            state: stateOf("short"),
+            reason: "Ends it.",
+            edits: [{ line: 33, remove: 1, add: "new end\n" }],
+          },
+        ]}
+        current={current}
+        onCurrentChange={setCurrent}
+        onTake={take}
+        onLeave={() => setCurrent(undefined)}
+      />
+    </ScrollArea>
+  );
+}
+
 export const cases = {
+  "changes in code": () => <ChangesInCode />,
   "changes in text": () => <ChangesInText />,
   "cut title": () => (
     <Card size="small" style={{ width: 160 }}>

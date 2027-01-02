@@ -8,4 +8,4 @@ npx @fang2hou/mochi@latest add scroller-of
 
 Files: `scroller-of.ts`.
 
-Also exports: `scrollerOf(element: HTMLElement): HTMLElement`.
+Also exports: `scrollerOf(element: Element): HTMLElement`.

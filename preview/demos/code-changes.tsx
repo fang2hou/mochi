@@ -33,8 +33,9 @@ export const texts = defineTexts({
     beside: "2つの版を左右に並べる",
     attempts: "やり直した変更と前の案",
     attemptsNote:
-      "earlier に前の案を渡すと、切り替えて見比べ、どちらでも反映できます。",
-    first: "四捨五入では、3泊で1円多くなりました。",
+      "前の案を earlier に渡すと、切り替えて見比べられます。前の案は読むだけで、反映できるのは最新の案です。",
+    first: "合計を四捨五入します。",
+    outcome: "3泊で1円多くなりました",
     second: "領収書と同じく切り捨てます。",
     working: "エージェントが直している間",
     workingReason: "別の案を書いています。",
@@ -48,8 +49,10 @@ export const texts = defineTexts({
     screen: "在修改页面中查看",
     beside: "左右对照两个版本",
     attempts: "重做后的改动与之前的写法",
-    attemptsNote: "用 earlier 传入之前的写法，就能来回对比，采纳哪一版都可以。",
-    first: "四舍五入时，住 3 晚会多 1 分钱。",
+    attemptsNote:
+      "用 earlier 传入之前的写法，就能来回对比。之前的只能查看，能采纳的是最新一版。",
+    first: "对合计四舍五入。",
+    outcome: "住 3 晚会多 1 分钱",
     second: "和收据一样舍去零头。",
     working: "智能体正在改写",
     workingReason: "正在换一种写法。",
@@ -65,8 +68,9 @@ export const texts = defineTexts({
     beside: "Both versions side by side",
     attempts: "A second attempt and the first",
     attemptsNote:
-      "Pass what was tried before as earlier to switch between the attempts and accept either one.",
-    first: "Rounding to the nearest cent gave 1 cent too much for 3 nights.",
+      "Pass what was tried before as earlier to switch between the attempts. Earlier ones are for reading, only the latest can be accepted.",
+    first: "Rounds to the nearest cent.",
+    outcome: "1 cent too much for 3 nights",
     second: "Rounds down, as on the receipt.",
     working: "While the agent rewrites it",
     workingReason: "Writing another version.",
@@ -203,7 +207,7 @@ function Attempts() {
           state,
           edits,
           reason: t.second,
-          earlier: [{ edits: toNearest, reason: t.first }],
+          earlier: [{ edits: toNearest, reason: t.first, outcome: t.outcome }],
         },
       ]}
       current={current}

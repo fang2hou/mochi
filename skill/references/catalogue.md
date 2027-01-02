@@ -238,6 +238,7 @@ Generated from the library; do not edit. One line per part: what it is for, and 
 - `error-reports`: Dispatches errors caught by `error-boundary`.
 - `file-name`: File type, formatted size, and middle-truncated filename preserving the extension.
 - `file-tree`: Builds a folder and file tree from paths, summing their changed lines.
+- `foot-in-view`: Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by `code-changes`.
 - `form-control-label`: Label, description, and card wrapper for a checkbox, radio, or switch.
 - `glide`: Springs for motion along a single axis.
 - `glow-bounds`: Measures how far `success-glow` can extend on each side of a control, and makes the mask with which it runs out.

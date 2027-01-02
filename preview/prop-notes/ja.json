@@ -1385,7 +1385,6 @@
   "Splits code into lines of tokens with a `kind`, using a highlighter of yours. Keep the function stable between renders.": "任意のハイライターで、コードを行ごとの `kind` つきトークンに分けます。関数は再レンダリングの間も同じものを渡してください。",
   "The first and last line to highlight and scroll to, counted in the code as it is now.": "強調してスクロール先にする最初と最後の行。現在のコードでの行番号です。",
   "The ID of the active change, whose buttons are shown.": "操作ボタンを表示する、選択中の変更のID。",
-  "Called when a change is accepted, with its edits as the user saw or rewrote them. Omit it to only compare.": "変更を反映するときに、ユーザーが見た、または書き直した編集内容とともに呼ばれます。省略すると比較表示だけになります。",
   "Called when a change is rejected.": "変更を元のままにしたときに呼ばれます。",
   "Called with the user's instructions when they ask for another version.": "別の案を頼まれたときに、ユーザーの指示とともに呼ばれます。",
   "Called with the ID of a change when its `step` is clicked, and with the attempt that is shown, counted from 0.": "変更の `step` がクリックされたときに、そのIDと、表示中の案の番号（0から）とともに呼ばれます。",
@@ -1401,5 +1400,11 @@
   "The label of the accept button.": "反映するボタンのラベル。",
   "The label of the reject button.": "元のままにするボタンのラベル。",
   "The built-in texts of the buttons and fields, from `useChangeText`.": "ボタンと入力欄の組み込みテキスト。`useChangeText` から渡します。",
-  "Whether the card is on its way out.": "カードが閉じている途中かどうか。"
+  "Whether the card is on its way out.": "カードが閉じている途中かどうか。",
+  "Replaces the tools and buttons while there is nothing to decide, such as for an earlier version.": "以前の案を見ているときなど、決めることがない間、ツールとボタンの代わりに表示する内容です。",
+  "How many lines were added.": "追加された行数です。",
+  "How many lines were removed.": "削除された行数です。",
+  "Which attempt of the active change is shown, counted from 0. Leave it out for the latest one; the earlier ones can only be read.": "操作中の変更のうち、どの案を表示するかを0から数えた番号で指定します。省略すると最新の案になり、それより前の案は読むだけです。",
+  "Called with the chosen attempt, or `undefined` for the latest one.": "選んだ案の番号とともに呼ばれます。最新の案では `undefined` になります。",
+  "Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare.": "変更を反映するときに呼ばれます。ユーザーが書き直した場合は、その編集内容も渡されます。省略すると比較表示だけになります。"
 }

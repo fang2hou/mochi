@@ -12,6 +12,9 @@ Files: `file-changes.tsx`, `file-changes.css`. Comes with: `collapsible`, `file-
 
 ## Components
 
+- `LineCounts`
+  - `added?: number | undefined`: How many lines were added.
+  - `removed?: number | undefined`: How many lines were removed.
 - `FileChanges`: plus the props of `<section>`
   - `files: readonly ChangedFile[]`: The modified files, including each file's path and added or removed line counts.
   - `title?: string`: Overrides the default heading that shows the file count.

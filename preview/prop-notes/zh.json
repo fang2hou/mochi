@@ -1385,7 +1385,6 @@
   "Splits code into lines of tokens with a `kind`, using a highlighter of yours. Keep the function stable between renders.": "用你自己的高亮工具，把代码拆成每行带 `kind` 的标记。请在多次渲染之间保持同一个函数。",
   "The first and last line to highlight and scroll to, counted in the code as it is now.": "要高亮并滚动到的起始行和结束行，按当前代码的行号计算。",
   "The ID of the active change, whose buttons are shown.": "当前选中的改动 ID，会显示其操作按钮。",
-  "Called when a change is accepted, with its edits as the user saw or rewrote them. Omit it to only compare.": "采纳改动时调用，并传入用户看到或改写后的编辑内容。省略时仅用于对比。",
   "Called when a change is rejected.": "拒绝改动时调用。",
   "Called with the user's instructions when they ask for another version.": "用户要求换一种写法时调用，并传入用户的说明。",
   "Called with the ID of a change when its `step` is clicked, and with the attempt that is shown, counted from 0.": "点击改动的 `step` 时调用，传入改动 ID 和当前显示的是第几版（从 0 开始）。",
@@ -1401,5 +1400,11 @@
   "The label of the accept button.": "采纳按钮的文字。",
   "The label of the reject button.": "拒绝按钮的文字。",
   "The built-in texts of the buttons and fields, from `useChangeText`.": "按钮和输入框的内置文字，来自 `useChangeText`。",
-  "Whether the card is on its way out.": "卡片是否正在关闭。"
+  "Whether the card is on its way out.": "卡片是否正在关闭。",
+  "Replaces the tools and buttons while there is nothing to decide, such as for an earlier version.": "在没有可决定的内容时（例如查看之前的版本），代替工具和按钮显示的内容。",
+  "How many lines were added.": "新增的行数。",
+  "How many lines were removed.": "删除的行数。",
+  "Which attempt of the active change is shown, counted from 0. Leave it out for the latest one; the earlier ones can only be read.": "当前修改显示第几版，从 0 开始计数。省略时显示最新一版；之前的版本只能查看。",
+  "Called with the chosen attempt, or `undefined` for the latest one.": "选择某一版时调用，并传入其序号；最新一版为 `undefined`。",
+  "Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare.": "采纳修改时调用；如果用户改写过，还会传入改写后的编辑内容。省略时仅供对比。"
 }

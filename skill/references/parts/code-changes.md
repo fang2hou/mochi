@@ -8,7 +8,7 @@ Not for: code to read or copy (`code-block`), a list of changed files (`file-cha
 npx @fang2hou/mochi@latest add code-changes
 ```
 
-Files: `code-changes.tsx`, `code-changes.css`. Comes with: `button`, `change-mark`, `code-lines`, `glide`, `icon`, `locale`, `marked-text`, `part`, `presence`, `press`, `proposed-change`, `scroll-area`, `scroller-of`, `segmented-control`, `spinner`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
+Files: `code-changes.tsx`, `code-changes.css`. Comes with: `button`, `change-mark`, `code-lines`, `foot-in-view`, `glide`, `icon`, `locale`, `marked-text`, `part`, `presence`, `press`, `proposed-change`, `scroll-area`, `scroller-of`, `segmented-control`, `spinner`, `together`, `ui-text`, `use-joined-ref`. npm: `lucide-react@^1.91.0`.
 
 ## Components
 
@@ -24,7 +24,9 @@ Files: `code-changes.tsx`, `code-changes.css`. Comes with: `button`, `change-mar
   - `onCurrentChange?: (id: string | undefined) => void`: Called with the ID of the clicked change, or `undefined` when it closes.
   - `lit?: string | undefined`: The ID of the highlighted change, such as the one whose list row is hovered.
   - `onPoint?: (id: string | undefined) => void`: Called with the ID of the change under the pointer, or `undefined` when the pointer leaves.
-  - `onTake?: (id: string, edits?: readonly CodeEdit[]) => void`: Called when a change is accepted, with its edits as the user saw or rewrote them. Omit it to only compare.
+  - `attempt?: number | undefined`: Which attempt of the active change is shown, counted from 0. Leave it out for the latest one; the earlier ones can only be read.
+  - `onAttemptChange?: (attempt: number | undefined) => void`: Called with the chosen attempt, or `undefined` for the latest one.
+  - `onTake?: (id: string, edits?: readonly CodeEdit[]) => void`: Called when a change is accepted, with its edits if the user rewrote them. Omit it to only compare.
   - `onLeave?: (id: string) => void`: Called when a change is rejected.
   - `onAskAgain?: (id: string, why: string) => void`: Called with the user's instructions when they ask for another version.
   - `onStep?: (id: string, attempt: number) => void`: Called with the ID of a change when its `step` is clicked, and with the attempt that is shown, counted from 0.
@@ -33,8 +35,8 @@ Files: `code-changes.tsx`, `code-changes.css`. Comes with: `button`, `change-mar
 
 ## Types
 
-- `CodeChange`: `{ id: string; state?: "open" | "taken" | "left"; working?: boolean; earlier?: readonly CodeAttempt[]; edits: readonly CodeEdit[]; reason?: ReactNode; step?: string }`
-- `CodeAttempt`: `{ edits: readonly CodeEdit[]; reason?: ReactNode; step?: string }`
+- `CodeChange`: `{ id: string; state?: "open" | "taken" | "left"; working?: boolean; earlier?: readonly CodeAttempt[]; edits: readonly CodeEdit[]; reason?: ReactNode; step?: string; outcome?: ReactNode }`
+- `CodeAttempt`: `{ edits: readonly CodeEdit[]; reason?: ReactNode; step?: string; outcome?: ReactNode }`
 - `CodeEdit`: `{ line: number; remove: number; add: string }`
 - `CodeToken`: `{ text: string; kind?: string | undefined }`
 

@@ -50,8 +50,8 @@ export default {
         reason:
           "Chaque nuit était arrondie à part, soit 2 centimes de trop au total. Le total est maintenant arrondi une seule fois, vers le bas, comme sur le reçu.",
         first: "Arrondit le total une seule fois, au centime le plus proche.",
-        failed:
-          "Cette version arrondit le total au centime le plus proche. Elle donne 44,42 € pour 3 nuits, et le test a échoué.",
+        outcome: "44,42 € pour 3 nuits : le test a échoué",
+        outcomeByHand: "44,42 € pour 3 nuits : encore 1 centime de trop",
         redone:
           "Arrondit vers le bas là où le total est calculé, sans fonction à part.",
       },
@@ -124,6 +124,14 @@ export default {
     tests: (all: number, failed: number) =>
       failed === 0 ? `${all} tests réussis` : `${failed} sur ${all} en échec`,
     untested: "Non lancés",
+    testsBefore: (all: number) => `${all} tests réussis avant votre relecture`,
+    retest: {
+      doing: "Nouveau lancement des tests sur le code retenu",
+      done: (failed: number) =>
+        failed === 0
+          ? "Tests relancés sur le code retenu, tous réussis"
+          : `Tests relancés sur le code retenu, ${failed} en échec`,
+    },
     message: "Message de commit",
     commitText:
       "Arrondir une seule fois la remise membre\n\nArrondit vers le bas le total du séjour, et non plus chaque nuit.",

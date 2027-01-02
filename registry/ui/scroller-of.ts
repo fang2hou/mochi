@@ -1,13 +1,14 @@
-// What scrolls around an element, or the page.
-export function scrollerOf(element: HTMLElement): HTMLElement {
-  const page = element.ownerDocument.documentElement;
+// What scrolls around an element: a box of the page, or the page itself.
+export function scrollerOf(element: Element): HTMLElement {
+  const page = element.ownerDocument;
+  const root = (page.scrollingElement ?? page.documentElement) as HTMLElement;
   for (
     let around = element.parentElement;
-    around !== null && around !== page;
+    around;
     around = around.parentElement
   ) {
-    const { overflowY } = getComputedStyle(around);
-    if (overflowY === "auto" || overflowY === "scroll") return around;
+    if (around === root || around === page.body) break;
+    if (/auto|scroll/.test(getComputedStyle(around).overflowY)) return around;
   }
-  return page;
+  return root;
 }

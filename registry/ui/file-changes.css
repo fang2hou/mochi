@@ -22,29 +22,9 @@
     background: none;
   }
 
-  /* In a narrow panel the name is never cut: what has no room beside it goes below. */
   .ui-file-changes[data-form="plain"] .ui-file-changes__row {
-    flex-wrap: wrap;
-    gap: 0 var(--space-3);
-    padding-block: 6px;
     padding-inline: calc(var(--space-4) + var(--tree-depth) * 14px)
       var(--space-4);
-    line-height: 20px;
-  }
-
-  .ui-file-changes[data-form="plain"] .ui-file-changes__name {
-    flex: 1 0 auto;
-    max-width: calc(100% - 22px);
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  .ui-file-changes[data-form="plain"] .ui-file-changes__start {
-    overflow: visible;
-  }
-
-  .ui-file-changes[data-form="plain"] .ui-file-changes__lines {
-    margin-inline-start: 22px;
   }
 
   .ui-file-changes__head {
@@ -176,17 +156,21 @@
   .ui-file-changes__lines {
     display: flex;
     flex: none;
-    gap: var(--space-4);
+    align-items: baseline;
     font-size: var(--text-label);
     line-height: var(--leading-label);
     font-weight: 700;
   }
 
-  .ui-file-changes__lines > [data-lines="added"] {
+  .ui-file-changes__lines > [data-lines] {
+    min-width: calc(var(--added-letters, 0) * 1ch);
     color: var(--color-success);
+    text-align: end;
   }
 
   .ui-file-changes__lines > [data-lines="removed"] {
+    min-width: calc(var(--removed-letters, 0) * 1ch);
+    margin-inline-start: min(var(--removed-letters, 1) * 1em, var(--space-3));
     color: var(--color-danger);
   }
 }

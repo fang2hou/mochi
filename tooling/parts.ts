@@ -1012,6 +1012,9 @@ const id = toast.add({
   "scroller-of": {
     use: "The box that scrolls around an element, or the page.",
   },
+  "foot-in-view": {
+    use: "Keeps the foot of a box in view while the box goes on below it, also across something that scrolls sideways; used by `code-changes`.",
+  },
   "selected-lines": {
     use: "The lines a selection covers, and which of their corners are round; used by `selection-drawing`.",
   },

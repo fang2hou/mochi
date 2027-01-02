@@ -45,12 +45,13 @@ const keptAtEnd = 4;
 // letters before it, where versions and dates stand. macOS hands over が as two characters, hence the graphemes.
 export function cutFileName(
   name: string,
+  atEnd = keptAtEnd,
 ): readonly [start: string, end: string] {
   const extension = extensionOf(name);
   const stem = [
     ...segmenter.segment(name.slice(0, name.length - extension.length)),
   ].map(({ segment }) => segment);
-  const kept = stem.length > keptAtEnd * 2 ? keptAtEnd : 0;
+  const kept = stem.length > atEnd * 2 ? atEnd : 0;
   const from = stem.length - kept;
   // Rather a whole word than the end of one: v3, not l v3.
   const word = stem.findIndex(
