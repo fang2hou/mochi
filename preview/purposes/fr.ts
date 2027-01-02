@@ -1730,6 +1730,16 @@ export default {
       "barre de niveau",
     ],
   },
+  "sortable-list": {
+    use: "Mettre des éléments en ordre à la souris ou au clavier",
+    words: [
+      "glisser-déposer",
+      "réordonner",
+      "changer l’ordre",
+      "poignée",
+      "priorités",
+    ],
+  },
   "source-conflict": {
     use: "Confronter deux sources opposées pour trancher",
     words: [

@@ -463,6 +463,10 @@ const id = toast.add({
     use: "Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. A short text such as a time is its `meta`: it stands at the end of the line of the title, and running text below takes the whole width. `unread` on a `ListRow` puts a dot at the end of the first line of its `ListText`, before the time, which is announced too and fades once it is false. In a narrow panel, `lines={1}` on `ListText` keeps title and description on one line each.",
     not: "metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).",
   },
+  "sortable-list": {
+    use: "Rows one puts in order by a grip, with a mouse, a finger or the keyboard. Give it `items`, their `itemKey` and `itemName`, and take the new order from `onItemsChange`; the children render what stands in a row, with the place it has at the moment. A name takes `flex: 1`, and compact buttons and a small switch stand directly beside it. `isFixed` keeps a row in its place.",
+    not: "records sorted by a column (`data-table`), an order worked out from what counts to somebody (`ranked-choice`), or rows that only open an item (`list`).",
+  },
   "resizable-frame": {
     use: "A preview box whose width, height, or both (`axis`) people resize with a handle outside its edge to check how content adapts, as in documentation, previews, and playgrounds. Set `defaultSize`, `minSize`, and `maxSize` in pixels as `{ width, height }`, or control the size with `size` and `onSizeChange`, with `onSizeCommitted` firing once at the end. The frame never grows wider than its container, `snaps` replaces the common widths at which dragging catches, and double-clicking or pressing Enter restores the initial size.",
     not: "app panes that share a space (`resizable`), or text fields that grow with their text (`textarea`).",

@@ -54,7 +54,6 @@ export default {
     planning: "구성을 짜고 있습니다",
     outlineSaid: "이 흐름이면 될까요? 순서와 제목을 바꿀 수 있습니다.",
     outlineTitle: "구성",
-    move: (title: string) => `‘${title}’ 이동`,
     rename: (title: string) => `‘${title}’ 제목 수정`,
     remove: (title: string) => `‘${title}’ 삭제`,
     heading: "제목",

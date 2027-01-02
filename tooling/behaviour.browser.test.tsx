@@ -1929,6 +1929,46 @@ test.concurrent("a sentence lies on its sheet until that has faded", () =>
   }),
 );
 
+test.concurrent(
+  "a key moves a row past a fixed one, and Escape puts it back",
+  () =>
+    on("errands in order", async (page, told) => {
+      await page.getByRole("button", { name: "Move Post" }).focus();
+      await page.keyboard.press("Space");
+      await page.keyboard.press("ArrowDown");
+      await page.getByText("Post, place 3 of 4").waitFor();
+      await page.keyboard.press("Escape");
+      expect(await told()).toEqual([]);
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Space");
+      await expectTold(page, ["Baker Bank Post Florist"]);
+      await expectFocus(page, "button Move Post");
+    }),
+);
+
+test.concurrent("a hand moves a row by its grip, and Escape puts it back", () =>
+  on("errands in order", async (page, told) => {
+    const pull = async () => {
+      const grip = page.getByRole("button", { name: "Move Florist" });
+      const { x, y } = (await grip.boundingBox())!;
+      await page.mouse.move(x + 14, y + 14);
+      await page.mouse.down();
+      await page.mouse.move(x + 14, y - 100, { steps: 4 });
+      await page.locator('[data-lifted="hand"]').waitFor();
+    };
+    await pull();
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    expect(await page.locator("[data-lifted]").count()).toBe(0);
+    expect(await told()).toEqual([]);
+    await pull();
+    await page.waitForTimeout(100);
+    await page.mouse.up();
+    await expectTold(page, ["Florist Bank Post Baker"]);
+    await expectFocus(page, "button Move Florist");
+  }),
+);
+
 test.each(["chrome", "webkit"] as const)(
   "a field that takes the focus is never below the footer that stays, in %s",
   (engine) =>

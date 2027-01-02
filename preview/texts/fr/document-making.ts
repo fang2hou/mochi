@@ -55,7 +55,6 @@ export default {
     outlineSaid:
       "Ce déroulé vous convient-il ? Vous pouvez changer l’ordre et les titres.",
     outlineTitle: "Plan",
-    move: (title: string) => `Déplacer « ${title} »`,
     rename: (title: string) => `Modifier le titre « ${title} »`,
     remove: (title: string) => `Supprimer « ${title} »`,
     heading: "Titre",
