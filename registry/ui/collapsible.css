@@ -2,16 +2,23 @@
 
 @layer components {
   .ui-collapsible__trigger {
-    /* Sign and count stand on the edges of the text around it, and the ground reaches out. */
-    --trigger-room: var(--space-5);
+    /* Sign and count stand on the edges of the text around it, and the ground reaches out, as far as 8 px before the
+       edge of the box. */
+    --trigger-reach: clamp(
+      0px,
+      var(--section-air) - var(--space-4),
+      var(--space-5)
+    );
+    --trigger-room: max(var(--trigger-reach), var(--space-3));
     display: flex;
     align-items: center;
     gap: var(--space-3);
     width: calc(
-      100% + var(--trigger-room) + var(--trigger-reach-end, var(--trigger-room))
+      100% + var(--trigger-reach) +
+        var(--trigger-reach-end, var(--trigger-reach))
     );
-    margin-inline: calc(var(--trigger-room) * -1)
-      calc(var(--trigger-reach-end, var(--trigger-room)) * -1);
+    margin-inline: calc(var(--trigger-reach) * -1)
+      calc(var(--trigger-reach-end, var(--trigger-reach)) * -1);
     min-height: 36px;
     padding: var(--space-3) var(--trigger-room);
     border: 0;

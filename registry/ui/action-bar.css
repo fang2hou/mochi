@@ -79,7 +79,8 @@
     > .ui-scroll-area
     > .ui-scroll-area__viewport {
     padding-bottom: calc(
-      var(--action-bar-inset, 24px) * 2 + 36px - var(--space-16)
+      var(--action-bar-inset, 24px) * 2 + 36px - var(--space-16) +
+        var(--scroll-reach-block)
     );
   }
 

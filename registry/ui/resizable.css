@@ -81,7 +81,7 @@
   .ui-resizable__panel[data-rail]
     .ui-scroll-area
     > .ui-scroll-area__viewport.ui-scroll-area__viewport {
-    margin-inline-end: 0;
+    margin-inline-end: calc(var(--scroll-reach-inline) * -1);
   }
 
   @media (prefers-reduced-motion: reduce) {
