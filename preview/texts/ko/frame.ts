@@ -126,6 +126,7 @@ export default {
     "navigation-menu": "내비게이션 메뉴",
     prose: "본문",
     table: "테이블",
+    "sortable-list": "순서 변경 리스트",
     list: "리스트",
     page: "페이지 레이아웃",
     "page-header": "페이지 헤더",

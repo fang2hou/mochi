@@ -1414,5 +1414,13 @@
   "The number of changes, such as “8 suggestions”. The position of the active change replaces it.": "「提案 8件」のような変更の件数です。変更を選択している間は、その位置に切り替わります。",
   "Called when all changes are accepted. Omit it to disable the button when nothing remains to accept in bulk.": "すべての変更が一括承認されたときに呼ばれます。一括承認できる残り項目がない場合は、省略してボタンを無効にします。",
   "Keeps the bar in place while the agent rewrites the last remaining change.": "最後に残った変更をエージェントが書き直している間も、バーを表示し続けます。",
-  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "すべての変更を確認し終えたあと、バーが消える前に少しの間表示する文です。"
+  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "すべての変更を確認し終えたあと、バーが消える前に少しの間表示する文です。",
+  "The accessible name of the list.": "リストのアクセシブルネーム。",
+  "The items in their present order.": "現在の順に並んだ項目。",
+  "Returns the key of an item, which stays the same wherever it goes.": "項目のキーを返す関数。どこに移動しても変わらない値にします。",
+  "Returns the name of an item, by which its grip and its moves are announced.": "項目の名前を返す関数。つまみや移動の読み上げに使われます。",
+  "Returns whether an item keeps its place. It has a pin instead of a grip, and the others pass over it.": "項目の位置を固定するかどうかを返す関数。固定した行はつまみの代わりにピンを表示し、ほかの行はそこを飛び越えます。",
+  "Called with all items in their new order once a row has been dropped at another place.": "行が別の位置に置かれたとき、新しい順の全項目を渡して呼び出されます。",
+  "Renders what stands in a row. `index` is the place the row has at the moment, also while one is dragged.": "行の中身を描画します。`index` はその時点での位置で、ドラッグ中も更新されます。",
+  "Overrides the default texts for the grips and the announcements.": "つまみの名前と読み上げの既定テキストを上書きします。"
 }

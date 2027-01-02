@@ -1707,6 +1707,16 @@ export default {
       "volume track",
     ],
   },
+  "sortable-list": {
+    use: "Put items in order by dragging or with the keyboard",
+    words: [
+      "drag and drop",
+      "reorder rows",
+      "rearrange",
+      "priority order",
+      "drag handle",
+    ],
+  },
   "source-conflict": {
     use: "Compare two clashing sources so users can pick",
     words: [

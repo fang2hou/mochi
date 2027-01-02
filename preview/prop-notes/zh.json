@@ -1414,5 +1414,13 @@
   "The number of changes, such as “8 suggestions”. The position of the active change replaces it.": "修改的数量，例如“8 条建议”。选中某处修改时会改为显示其序号。",
   "Called when all changes are accepted. Omit it to disable the button when nothing remains to accept in bulk.": "全部接受所有修改时调用。无可批量接受的修改时省略以禁用该按钮。",
   "Keeps the bar in place while the agent rewrites the last remaining change.": "Agent 改写最后一处修改期间，操作栏保持显示。",
-  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "所有修改处理完毕后、操作栏消失前短暂显示的一句话。"
+  "The sentence shown for a moment once every change is resolved, before the bar disappears.": "所有修改处理完毕后、操作栏消失前短暂显示的一句话。",
+  "The accessible name of the list.": "列表的无障碍名称。",
+  "The items in their present order.": "按当前顺序排列的各项。",
+  "Returns the key of an item, which stays the same wherever it goes.": "返回某一项的 key，无论移到哪里都保持不变。",
+  "Returns the name of an item, by which its grip and its moves are announced.": "返回某一项的名称，朗读把手和移动结果时使用。",
+  "Returns whether an item keeps its place. It has a pin instead of a grip, and the others pass over it.": "返回某一项是否固定不动。固定的行以图钉代替把手，其他行会越过它。",
+  "Called with all items in their new order once a row has been dropped at another place.": "某一行放到新位置后调用，传入按新顺序排列的全部项。",
+  "Renders what stands in a row. `index` is the place the row has at the moment, also while one is dragged.": "渲染行内的内容。`index` 是该行此刻的位置，拖动过程中也会更新。",
+  "Overrides the default texts for the grips and the announcements.": "覆盖把手名称和朗读内容的默认文本。"
 }

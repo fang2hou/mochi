@@ -126,6 +126,7 @@ export default {
     "navigation-menu": "導覽選單",
     prose: "內文排版",
     table: "表格",
+    "sortable-list": "可排序列表",
     list: "列表",
     page: "頁面",
     "page-header": "頁面標題列",
