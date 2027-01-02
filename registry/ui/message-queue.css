@@ -23,7 +23,7 @@
   }
 
   @starting-style {
-    .ui-message-queue__item {
+    .ui-message-queue__item:not([data-first]) {
       height: 0;
       padding-block-end: 0;
       opacity: 0;

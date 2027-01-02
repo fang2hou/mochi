@@ -53,6 +53,7 @@ import {
   ListText,
 } from "../registry/ui/list";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../registry/ui/menu";
+import { MessageQueue } from "../registry/ui/message-queue";
 import { PageContents } from "../registry/ui/page-contents";
 import { Pagination } from "../registry/ui/pagination";
 import { Popover, PopoverContent } from "../registry/ui/popover";
@@ -70,6 +71,8 @@ import {
 } from "../registry/ui/select";
 import { type ClockRange, TimePicker } from "../registry/ui/time-picker";
 import { TimeRangePicker } from "../registry/ui/time-range-picker";
+import { Slider } from "../registry/ui/slider";
+import { Tabs, TabsList, TabsTab } from "../registry/ui/tabs";
 import { Avatar } from "../registry/ui/avatar";
 import { Timeline, TimelineItem } from "../registry/ui/timeline";
 import {
@@ -581,6 +584,31 @@ export const cases = {
         </DrawerContent>
       </Drawer>
     </main>
+  ),
+  "first places": () => (
+    <div id="around" style={{ width: 300 }}>
+      <Slider aria-label="Volume" defaultValue={70} />
+      <MessageQueue
+        messages={[{ id: "one", text: "And the invoice?" }]}
+        onEdit={() => undefined}
+        onRemove={() => undefined}
+        onSendNow={() => undefined}
+      />
+    </div>
+  ),
+  "short names": () => (
+    <div id="around" style={{ width: 600 }}>
+      <Tabs defaultValue="list">
+        <TabsList label="View" widths="own" shorten="auto">
+          <TabsTab value="list" short={Bed}>
+            Checklist
+          </TabsTab>
+          <TabsTab value="talk" short={Bed}>
+            Transcript
+          </TabsTab>
+        </TabsList>
+      </Tabs>
+    </div>
   ),
   "card actions": () => (
     <Card style={{ width: "100%" }}>

@@ -146,6 +146,8 @@ export function MessageQueue({
   const [rows, setRows] = useState<readonly Row[]>(() =>
     withLeaving([], messages),
   );
+  // Those that come with the list stand there at once.
+  const [first] = useState(() => new Set(messages.map(({ id }) => id)));
   const next = withLeaving(rows, messages);
   if (!isSame(rows, next)) setRows(next);
   const hasLeaving = rows.some((row) => row.leaving);
@@ -202,6 +204,7 @@ export function MessageQueue({
             key={id}
             className="ui-message-queue__item"
             data-queued={id}
+            data-first={first.has(id) || undefined}
             data-leaving={leaving || undefined}
             inert={leaving}
           >
