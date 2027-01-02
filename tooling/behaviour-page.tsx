@@ -9,6 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import { createRoot, hydrateRoot, type Root } from "react-dom/client";
 import { Availability } from "../registry/ui/availability";
+import { Badge } from "../registry/ui/badge";
 import { Button } from "../registry/ui/button";
 import { Card, CardActions, CardHeader, CardTitle } from "../registry/ui/card";
 import { Calendar } from "../registry/ui/calendar";
@@ -213,6 +214,14 @@ const writtenInPlace =
   "Launch の導入時期と開発チームの役割分担を先方に確認する。既存システムとの連携もあわせて聞いておく";
 
 export const cases = {
+  "cut title": () => (
+    <Card size="small" style={{ width: 160 }}>
+      <CardTitle lines={1} trailing={<Badge>New</Badge>}>
+        A title that goes on for longer than its card
+      </CardTitle>
+      <CardTitle lines={1}>Short</CardTitle>
+    </Card>
+  ),
   "broken-picture": () => (
     <>
       <Avatar name="Emma Clark" identity="u-1" />

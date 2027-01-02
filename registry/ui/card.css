@@ -102,7 +102,8 @@
     line-height: var(--leading-body);
   }
 
-  .ui-card:is(.ui-card--small, :has(> .ui-card__media)) .ui-card__title {
+  .ui-card:is(.ui-card--small, :has(> .ui-card__media))
+    .ui-card__title:not([data-lines]) {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -113,6 +114,10 @@
     color: var(--color-text-2);
     font-size: var(--text-note);
     line-height: var(--leading-note);
+  }
+
+  .ui-card__text {
+    margin: 0;
   }
 
   .ui-card__actions {

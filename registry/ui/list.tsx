@@ -5,6 +5,7 @@ import {
   type ComponentProps,
   createContext,
   type CSSProperties,
+  type ReactElement,
   type ReactNode,
   type RefObject,
   use,
@@ -18,6 +19,7 @@ import { ListHighlight } from "./list-highlight";
 import { Icon } from "./icon";
 import { classes, type PartProps, usePart } from "./part";
 import { pressClass } from "./press";
+import { LimitedText, type TextLines } from "./text-lines";
 import { useUiText } from "./ui-text";
 import "./rest-unseen";
 import "./list.css";
@@ -279,31 +281,43 @@ export interface ListTextProps extends Omit<ComponentProps<"span">, "title"> {
   readonly meta?: ReactNode;
   // A badge. It goes below the words where both have no room side by side.
   readonly status?: ReactNode;
+  // For the title and for the line below it: one line or several, which end in an ellipsis, or `free`. A tooltip shows
+  // all of a text that is cut, and a count stays beside it.
+  readonly lines?: TextLines;
 }
 
-// A title with a line below it. In a regular row without columns the title is never cut, and the line below it only
-// after three lines.
+// A title with a line below it. In a regular row without columns the title is never cut unless `lines` says so, and the
+// line below it only after three lines.
 export function ListText({
   title,
   description,
   count,
   meta,
   status,
+  lines,
   className,
   ...rest
 }: ListTextProps) {
   const { highlight } = use(ListContext);
   const isName = highlight && description === undefined;
   const hasStatus = status !== undefined && status !== null && status !== false;
+  const limited = (text: ReactElement<Record<string, unknown>>) =>
+    lines === undefined ? (
+      text
+    ) : (
+      <LimitedText lines={lines}>{text}</LimitedText>
+    );
   const words = (
     <>
       <span className="ui-list__line">
-        <span
-          className={classes("ui-list__title", isName && "ui-bold-room")}
-          data-text={isName && typeof title === "string" ? title : undefined}
-        >
-          {title}
-        </span>
+        {limited(
+          <span
+            className={classes("ui-list__title", isName && "ui-bold-room")}
+            data-text={isName && typeof title === "string" ? title : undefined}
+          >
+            {title}
+          </span>,
+        )}
         {count !== undefined && (
           <span className="ui-list__count ui-tabular">{count}</span>
         )}
@@ -311,9 +325,8 @@ export function ListText({
           <span className="ui-list__meta ui-tabular">{meta}</span>
         )}
       </span>
-      {description !== undefined && (
-        <span className="ui-list__description">{description}</span>
-      )}
+      {description !== undefined &&
+        limited(<span className="ui-list__description">{description}</span>)}
     </>
   );
   return (

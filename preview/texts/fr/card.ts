@@ -10,6 +10,12 @@ export default {
     sizes: "Tailles",
     sizesNote:
       "La taille large augmente l’espacement intérieur et le corps du titre.",
+    lines: "Nombre de lignes",
+    linesNote:
+      "Avec lines, le texte s’arrête après une ou plusieurs lignes, et une infobulle le montre en entier.",
+    moveTitle: "Déménagement dans les nouveaux bureaux du troisième étage",
+    moveText:
+      "Les cartons arrivent jeudi. Notez votre nom et votre étage, puis laissez-les dans le couloir avant vendredi soir.",
     minutesTitle: "Compte rendu",
     shared: "Partagé",
     updated: "Modifié le 17 déc.",

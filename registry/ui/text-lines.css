@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ui-text-lines[data-lines] {
+    display: -webkit-box;
+    min-width: 0;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--text-lines);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  /* One line goes on to the last letter that fits, also within a word. */
+  .ui-text-lines[data-lines="1"] {
+    display: block;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-text-lines[data-lines="free"] {
+    display: block;
+    overflow: visible;
+  }
+}

@@ -447,6 +447,13 @@
     overflow-y: clip;
   }
 
+  /* There the title gives way to the count. */
+  .ui-list__text[data-counted] > .ui-list__line:has(> [data-lines]) {
+    flex-wrap: nowrap;
+    height: auto;
+    overflow: visible;
+  }
+
   .ui-list__text[data-counted] {
     position: relative;
   }
@@ -506,7 +513,7 @@
     > .ui-list__item
     > .ui-list__row:not(.ui-highlight-row)
     .ui-list__text:not([data-counted])
-    :is(.ui-list__title, .ui-list__description) {
+    :is(.ui-list__title, .ui-list__description):not([data-lines]) {
     overflow-wrap: anywhere;
     white-space: normal;
   }
@@ -515,7 +522,7 @@
     > .ui-list__item
     > .ui-list__row:not(.ui-highlight-row)
     .ui-list__text:not([data-counted])
-    .ui-list__description {
+    .ui-list__description:not([data-lines]) {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -533,6 +540,12 @@
     flex: 1 1 auto;
     min-width: 0;
     max-width: 100%;
+  }
+
+  /* A title that may be cut gives way to the state, until hardly a word of it would be left. */
+  .ui-list__words:has(> .ui-list__line > [data-lines]) {
+    flex-basis: 0;
+    min-width: min(6em, 100%);
   }
 
   /* Beside a name a field that opens a list is as wide as what is chosen in it. */

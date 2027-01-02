@@ -281,6 +281,7 @@
         "fang2hou/mochi/terminal",
         "fang2hou/mochi/text-diff",
         "fang2hou/mochi/text-difference",
+        "fang2hou/mochi/text-lines",
         "fang2hou/mochi/text-match",
         "fang2hou/mochi/text-morph",
         "fang2hou/mochi/textarea",
@@ -1481,7 +1482,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A page section with a title, content, and actions. CardMedia is a picture from edge to edge, and CardLink in the title makes the whole card one link while its buttons still work: products, articles, events.",
+      "description": "A page section with a title, content, and actions. CardMedia is a picture from edge to edge, and CardLink in the title makes the whole card one link while its buttons still work: products, articles, events. lines on CardTitle, CardDescription and CardText limits the text to one line or several, with a tooltip for what is cut; free lifts the two lines of a small card.",
       "categories": ["layout"],
       "dependencies": [],
       "registryDependencies": [
@@ -1489,6 +1490,7 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/surface",
+        "fang2hou/mochi/text-lines",
         "fang2hou/mochi/theme"
       ],
       "files": [
@@ -3557,7 +3559,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them. A short text such as a time is its meta: it stands at the end of the line of the title, and running text below takes the whole width. unread on a ListRow puts a dot before it, which is announced too and fades once it is false.",
+      "description": "Interactive rows that open an item, with status and actions. A badge is the status of ListText: it goes below the words where there is no room beside them. A short text such as a time is its meta: it stands at the end of the line of the title, and running text below takes the whole width. unread on a ListRow puts a dot before it, which is announced too and fades once it is false. In a narrow panel, lines={1} on ListText keeps title and description on one line each.",
       "categories": ["data"],
       "dependencies": ["lucide-react@^1.91.0"],
       "registryDependencies": [
@@ -3567,6 +3569,7 @@
         "fang2hou/mochi/part",
         "fang2hou/mochi/press",
         "fang2hou/mochi/rest-unseen",
+        "fang2hou/mochi/text-lines",
         "fang2hou/mochi/theme",
         "fang2hou/mochi/ui-text"
       ],
@@ -7003,6 +7006,28 @@
           "path": "registry/ui/text-difference.ts",
           "type": "registry:ui",
           "target": "@ui/text-difference.ts"
+        }
+      ]
+    },
+    {
+      "name": "text-lines",
+      "type": "registry:ui",
+      "title": "text-lines",
+      "dependencies": [],
+      "registryDependencies": [
+        "fang2hou/mochi/theme",
+        "fang2hou/mochi/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/text-lines.tsx",
+          "type": "registry:ui",
+          "target": "@ui/text-lines.tsx"
+        },
+        {
+          "path": "registry/ui/text-lines.css",
+          "type": "registry:ui",
+          "target": "@ui/text-lines.css"
         }
       ]
     },
