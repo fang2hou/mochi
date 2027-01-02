@@ -988,7 +988,7 @@ function AsTiles({ entries, chosen, onChoose, onOpen }: EntriesProps) {
                 />
               </CardActions>
             </CardMedia>
-            <CardTitle>
+            <CardTitle lines={1}>
               <CardLink
                 render={<button type="button" />}
                 onClick={() => onOpen(entry)}

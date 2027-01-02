@@ -1305,6 +1305,23 @@ test("a block too low for its sentence says it in a tooltip", () =>
     expect(await hint.textContent()).toBe("Unavailable: Grace, Daniel");
   }));
 
+test("a title of one line shows all of it in a tooltip where it is cut, and only there", () =>
+  on("cut title", async (page) => {
+    const [cut, short] = [
+      page.locator(".ui-card__title").first(),
+      page.locator(".ui-card__title").last(),
+    ];
+    const hint = page.locator(".ui-tooltip");
+    await short.hover();
+    await page.waitForTimeout(600);
+    expect(await hint.count()).toBe(0);
+    await cut.hover();
+    await hint.waitFor();
+    expect(await hint.textContent()).toBe(
+      "A title that goes on for longer than its card",
+    );
+  }));
+
 test("a list in a drawer scrolls under a slanted flick, and a swipe aside still closes it", () =>
   on(
     "side drawer",

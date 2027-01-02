@@ -9,6 +9,13 @@ export default {
     danger: "주의",
     sizes: "크기",
     sizesNote: "large 크기는 안쪽 여백이 넓어지고 제목이 더 크게 표시됩니다.",
+    lines: "줄 수 제한",
+    linesNote:
+      "lines에 1 이상의 값을 지정하면 넘치는 글이 말줄임표로 줄어들고, 전체 글은 툴팁으로 볼 수 있습니다.",
+    moveTitle:
+      "디자인팀과 고객지원팀, 총무팀의 3층 새 사무실 이전 일정과 준비 사항",
+    moveText:
+      "상자는 목요일에 도착합니다. 이름과 층을 적어 금요일 저녁까지 복도에 내놓아 주세요.",
     minutesTitle: "회의록",
     shared: "공유됨",
     updated: "12월 17일 수정",
