@@ -1,6 +1,6 @@
 # list
 
-Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. A short text such as a time is its `meta`: it stands at the end of the line of the title, and running text below takes the whole width. `unread` on a `ListRow` puts a dot before it, which is announced too and fades once it is false. In a narrow panel, `lines={1}` on `ListText` keeps title and description on one line each.
+Interactive rows that open an item, with status and actions. A badge is the `status` of `ListText`: it goes below the words where there is no room beside them. A short text such as a time is its `meta`: it stands at the end of the line of the title, and running text below takes the whole width. `unread` on a `ListRow` puts a dot at the end of the first line of its `ListText`, before the time, which is announced too and fades once it is false. In a narrow panel, `lines={1}` on `ListText` keeps title and description on one line each.
 
 Not for: metrics to compare (`table`), or rows in a card that are not pressed themselves and only hold a button (a plain row at the edge of the card).
 
@@ -28,7 +28,7 @@ Files: `list.tsx`, `list.css`. Comes with: `column-layout`, `icon`, `list-highli
 - `ListRow`: plus the props of `<button>` and `render`
   - `selected?: boolean`: Marks the row as currently open or selected.
   - `busy?: boolean`: Indicates that the row's content is loading or in progress.
-  - `unread?: boolean`: Shows an unread indicator dot before the row that fades out when set to `false`.
+  - `unread?: boolean`: Shows an unread dot at the end of the first line, before the time. It fades out when set to `false`.
 - `ListRowActions`: plus the props of `<div>` and `render`
   - `always?: boolean`: Keeps row action buttons always visible instead of revealing them only on hover or focus.
 - `ListText`: plus the props of `<span>`

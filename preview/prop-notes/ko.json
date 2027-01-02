@@ -639,7 +639,7 @@
   "Triggers the collapse exit animation on a removed row; unmount it after `listLeaveMs`.": "제거된 행에 접히며 사라지는 퇴장 애니메이션을 실행합니다. `listLeaveMs`가 지난 뒤 언마운트합니다.",
   "Marks the row as currently open or selected.": "행을 현재 열려 있거나 선택된 상태로 표시합니다.",
   "Indicates that the row's content is loading or in progress.": "행의 콘텐츠를 불러오는 중이거나 작업 진행 중임을 나타냅니다.",
-  "Shows an unread indicator dot before the row that fades out when set to `false`.": "행 앞에 읽지 않음 표시 점을 보여 주며, `false`로 설정하면 서서히 사라집니다.",
+  "Shows an unread dot at the end of the first line, before the time. It fades out when set to `false`.": "첫 줄 끝, 시간 앞에 읽지 않음을 나타내는 점을 표시합니다. `false`로 설정하면 서서히 사라집니다.",
   "Keeps row action buttons always visible instead of revealing them only on hover or focus.": "행 작업 버튼을 호버나 포커스 시에만 드러내지 않고 항상 보이게 유지합니다.",
   "The primary label of the row.": "행의 기본 레이블입니다.",
   "Secondary muted text shown below the title.": "제목 아래에 흐리게 표시되는 보조 텍스트입니다.",

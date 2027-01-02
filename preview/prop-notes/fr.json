@@ -639,7 +639,7 @@
   "Triggers the collapse exit animation on a removed row; unmount it after `listLeaveMs`.": "Déclenche l’animation de repli de sortie sur une ligne supprimée ; démonter l’élément après `listLeaveMs`.",
   "Marks the row as currently open or selected.": "Marque la ligne comme actuellement ouverte ou sélectionnée.",
   "Indicates that the row's content is loading or in progress.": "Indique que le contenu de la ligne est en chargement ou en traitement.",
-  "Shows an unread indicator dot before the row that fades out when set to `false`.": "Affiche avant la ligne un point de non-lu qui s’estompe lorsqu’il passe à `false`.",
+  "Shows an unread dot at the end of the first line, before the time. It fades out when set to `false`.": "Affiche un point de non-lu à la fin de la première ligne, avant l’heure. Il s’estompe lorsque la valeur passe à `false`.",
   "Keeps row action buttons always visible instead of revealing them only on hover or focus.": "Garde les boutons d’action de ligne toujours visibles au lieu de ne les révéler qu’au survol ou au focus.",
   "The primary label of the row.": "Libellé principal de la ligne.",
   "Secondary muted text shown below the title.": "Texte secondaire atténué affiché sous le titre.",

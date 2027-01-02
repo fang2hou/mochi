@@ -345,7 +345,7 @@ export function NavigationMenuLink({
   const { isFolded, onGone } = use(FormContext);
   const isInPanel = use(PanelContext);
   const look = isInPanel
-    ? classes("ui-navigation-menu__link", pressClass)
+    ? classes("ui-navigation-menu__link ui-picture-row", pressClass)
     : isFolded
       ? classes("ui-navigation-menu__fold", pressClass)
       : classes("ui-navigation-menu__name", pressClass);
