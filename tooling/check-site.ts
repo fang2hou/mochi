@@ -259,6 +259,7 @@ async function visit(language: string, own: readonly string[]) {
     }, route);
     try {
       await page.waitForFunction(isThere, route, { timeout: patienceMs });
+      await page.evaluate(() => document.fonts.ready);
       const broken = page.locator("[data-broken]");
       if ((await broken.count()) > 0) report(await broken.first().innerText());
       for (const lines of await page.evaluate(offCentre, inkSampleOf(language)))

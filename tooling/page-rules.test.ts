@@ -10,6 +10,7 @@ import { bareSigns } from "./bare-signs";
 import { brokenValues } from "./broken-values";
 import { clippedTexts } from "./clipped-texts";
 import { crossingWords } from "./crossing-words";
+import { offCentre } from "./ink-centre";
 import { markedNames } from "./marked-names";
 import { overTheBar } from "./over-the-bar";
 import { unparallelCorners } from "./parallel-corners";
@@ -63,6 +64,16 @@ test("fields a password manager fills stand in a form of their own", () =>
       `<section data-example="pay"><form id="own"></form><input autocomplete="cc-number" form="${form}"></section>`,
     "",
     "own",
+  ));
+
+test("a picture beside higher text begins with its letters", () =>
+  both(
+    offCentre,
+    (style) =>
+      `<div style="display: flex"><img width="36" height="36" style="align-self: flex-start"><div class="ui-ink-box" style="${style}"><div>Maya Reed</div><div>Can we move</div><div>the travel costs?</div></div></div>`,
+    "",
+    "margin-top: -5px",
+    "H",
   ));
 
 test("one line stands in the middle of its ground", () =>
